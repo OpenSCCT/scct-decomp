@@ -71,9 +71,9 @@ struct FVector {
     }
     FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
+    FLOAT Size() const { return ((FLOAT)sqrt(X * X + Y * Y + Z * Z)); }
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FLOAT Size2D() const { return (FLOAT)sqrt(X * X + Y * Y); }
+    FLOAT Size2D() const { return ((FLOAT)sqrt(X * X + Y * Y)); }
     UBOOL IsZero() const;
     UBOOL Normalize();
     FVector SafeNormal() const;

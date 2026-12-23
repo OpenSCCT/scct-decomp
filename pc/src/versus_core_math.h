@@ -60,7 +60,7 @@ struct FVector {
 
     FLOAT Size() const;                             // 0x40750
     FLOAT SizeSquared() const;                      // 0x40780
-    FLOAT Size2D() const { return appSqrt(X * X + Y * Y); }
+    FLOAT Size2D() const { return (appSqrt(X * X + Y * Y)); }
     FLOAT SizeSquared2D() const { return X * X + Y * Y; }
     UBOOL IsZero() const;                           // 0x407a0
     UBOOL IsNearlyZero() const;                     // 0x11dcd0
@@ -181,7 +181,9 @@ inline UBOOL FVector::operator!=(const FVector &V) const
 }
 #endif
 #ifndef VERSUS_VECTOR_SIZE_CALLED
-inline FLOAT FVector::Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
+// The brackets round the result are the original's: callers that keep the length across another
+// store (0x1b90f0, 0x194e00, 0x1a5a10) show the extra copy of the value that they make.
+inline FLOAT FVector::Size() const { return (appSqrt(X * X + Y * Y + Z * Z)); }
 #endif
 #ifndef VERSUS_VECTOR_SIZE_SQUARED_CALLED
 inline FLOAT FVector::SizeSquared() const { return X * X + Y * Y + Z * Z; }

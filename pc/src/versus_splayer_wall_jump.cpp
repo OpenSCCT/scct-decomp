@@ -41,10 +41,6 @@ void ASPlayerController::execCheckWallJump(FFrame &Stack, RESULT_DECL)
     P_GET_VECTOR_REF(HitNormal);
     P_FINISH;
 
-    // FAKEMATCH: the original is not known here. This local is not used and leaves no code, but the
-    // order of the terms in the distances below needs more values than the visible code holds.
-    // execCheckGEForWallJump (0x1a6250) declares the same local at the same place.
-    FCheckResult Hit(1.0f);
     *(INT *)Result = 0;
 
     FVector Start, End, FirstLocation, SecondLocation, FirstNormal, SecondNormal;
@@ -79,12 +75,10 @@ void ASPlayerController::execCheckWallJump(FFrame &Stack, RESULT_DECL)
         Start += Pawn->PrePivot - Pawn->GetClass()->GetDefaultActor()->PrePivot;
         End = Start + *HitNormal * 200.0f;
         if (TraceWall(FirstLocation, FirstNormal, End, Start) == 1) {
-            DOUBLE Length = (Start - FirstLocation).Size();
-            First = Length;
+            First = (Start - FirstLocation).Size();
             End = Start - *HitNormal * 200.0f;
             if (TraceWall(SecondLocation, SecondNormal, End, Start) == 1) {
-                DOUBLE Length = (Start - SecondLocation).Size();
-                Second = Length;
+                Second = (Start - SecondLocation).Size();
                 Width = First + Second;
                 Reach = Pawn->CollisionRadius + 3.0f;
                 if (Second >= Reach && First >= Reach)
@@ -102,12 +96,10 @@ void ASPlayerController::execCheckWallJump(FFrame &Stack, RESULT_DECL)
         Start += Pawn->PrePivot - Pawn->GetClass()->GetDefaultActor()->PrePivot;
         End = Start + Y * 200.0f;
         if (TraceWall(FirstLocation, FirstNormal, End, Start) == 1) {
-            DOUBLE Length = (Start - FirstLocation).Size();
-            First = Length;
+            First = (Start - FirstLocation).Size();
             End = Start - Y * 200.0f;
             if (TraceWall(SecondLocation, SecondNormal, End, Start) == 1) {
-                DOUBLE Length = (Start - SecondLocation).Size();
-                Second = Length;
+                Second = (Start - SecondLocation).Size();
                 Width = First + Second;
                 Reach = Pawn->CollisionRadius + 3.0f;
                 if (Second < Reach) {

@@ -1,5 +1,4 @@
 // versus_pawn_vertical_plane_physics.cpp -- moves a pawn over the fence it climbs
-#define PAWN_ZERO_THROUGH_POINTER
 #include "versus_pawn_physics_layout.h"
 
 // ASBasePawn::physOnVerticalPlane. The name is that of the symbol list for this address.

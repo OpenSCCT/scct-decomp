@@ -62,9 +62,7 @@ void ASProjGrenade::HitWall(const FVector &HitNormal, AActor *Wall)
     }
     bAlreadyRebounded = 1;
     Velocity = (HitNormal * (HitNormal | Velocity) * -2.0f + Velocity) * WallReboundFactor;
-    // FAKEMATCH: the original has no such parentheses; without them the compiler orders this
-    // statement differently, for a reason not found.
-    ProjectileSpeed = (Velocity.Size());
+    ProjectileSpeed = Velocity.Size();
     if (ProjectileSpeed > GRENADE_SPIN_SPEED && Level->NetMode != NM_DedicatedServer
         && GetLevel()->Engine->Audio)
         GetLevel()->Engine->Audio->PlaySound(this, 1, SoundImpact, Location, 1.5f, 150.0f, 1.0f,

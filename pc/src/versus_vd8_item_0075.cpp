@@ -2,7 +2,6 @@
 // BSP model collision (UnModel.cpp), compiled with VC7.0 /GL and linked with /LTCG:
 // FastLineCheck (0x141f40) and FBoxLineCheck::FBoxLineCheck (0x1423d0).
 
-#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_render_globals.h"
@@ -20,12 +19,6 @@ extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 DOUBLE appSqrt(DOUBLE Value)
 {
     return sqrt(Value);
-}
-
-FLOAT FVector::Size() const
-{
-    FLOAT Result = (FLOAT)appSqrt(X * X + Y * Y + Z * Z);
-    return Result;
 }
 
 class AActor

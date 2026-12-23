@@ -67,7 +67,5 @@ void ASProjFlare::ProcessTouch(AActor *Other, const FVector &HitLocation, const 
     Velocity = (HitNormal * (Velocity | HitNormal) * -2.0f + Velocity) * ActorReboundFactor;
     Velocity.X = 0.0f;
     Velocity.Y = 0.0f;
-    // FAKEMATCH: the original has no such parentheses; without them the compiler orders this
-    // statement differently, as in ASProjGrenade::ProcessTouch (0x1b90f0).
-    ProjectileSpeed = (Velocity.Size());
+    ProjectileSpeed = Velocity.Size();
 }

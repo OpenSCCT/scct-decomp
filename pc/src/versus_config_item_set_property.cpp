@@ -22,7 +22,7 @@ void FObjectConfigItem::SetProperty(FTreeItem *Child, const TCHAR *Value)
     if (Cast<UClassProperty>(Item->Property)
         && !appStricmp(*Item->Property->Category, L"Drivers")) {
         UClassProperty *ClassProperty = static_cast<UClassProperty *>(Item->Property);
-        TInfoArray<FRegistryObjectInfo> Classes;
+        TArray<FRegistryObjectInfo> Classes;
         GetRegistryObjects(Classes, UClass::StaticClass(), ClassProperty->MetaClass, 0);
         for (INT i = 0; i < Classes.Num(); i++) {
             TCHAR Path[4096];

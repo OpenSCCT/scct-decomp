@@ -18,6 +18,8 @@ inline UProperty::UProperty() : UField(0), ArrayDim(1), NextRef(0) {}
 
 class UIntProperty : public UProperty {
 public:
+    virtual void CopySingleValue(void *Dest, void *Src, UObject *SuperObject);
+    virtual void CopyCompleteValue(void *Dest, void *Src, UObject *SuperObject);
     virtual UBOOL Identical(const void *A, const void *B) const;
     virtual void SerializeItem(FArchive &Ar, void *Value, INT MaxReadBytes) const;
     virtual UBOOL NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Data) const;
@@ -28,6 +30,7 @@ public:
 };
 class UBoolProperty : public UProperty {
 public:
+    virtual void CopySingleValue(void *Dest, void *Src, UObject *SuperObject);
     DWORD BitMask;
     DECLARE_NATIVE_PROPERTY(UBoolProperty);
 };
@@ -75,6 +78,7 @@ public:
 };
 class UByteProperty : public UProperty {
 public:
+    virtual void CopySingleValue(void *Dest, void *Src, UObject *SuperObject);
     virtual void SerializeItem(FArchive &Ar, void *Value, INT MaxReadBytes) const;
     virtual INT Link(FArchive &Ar, UProperty *Prev);
     UEnum *Enum;
@@ -143,6 +147,7 @@ public:
 class UDelegateProperty : public UProperty {
 public:
     virtual INT Link(FArchive &Ar, UProperty *Prev);
+    virtual void CopySingleValue(void *Dest, void *Src, UObject *SuperObject);
     virtual void CopyCompleteValue(void *Dest, void *Src, UObject *SuperObject);
 };
 

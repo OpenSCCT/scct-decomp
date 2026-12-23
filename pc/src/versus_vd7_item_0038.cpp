@@ -31,7 +31,7 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
-class FArchive;
+#include "versus_core_archive.h"
 
 struct FFrame;
 class UClass;
@@ -98,6 +98,7 @@ public:
     void execSaveTagLog(FFrame &Stack, RESULT_DECL);
     void execLoadTagLog(FFrame &Stack, RESULT_DECL);
     void execOpenEventLog(FFrame &Stack, RESULT_DECL);
+    void execCloseEventLog(FFrame &Stack, RESULT_DECL);
 };
 
 // AActor::execDrawDebugLine (RVA 0x12a420)
@@ -150,4 +151,15 @@ void ASLogManager::execOpenEventLog(FFrame &Stack, RESULT_DECL)
         EventLogAr = GFileManager->CreateFileWriter(*EventLogFileName,
                                                     FILEWRITE_EvenIfReadOnly | FILEWRITE_Append,
                                                     GNull, 0);
+}
+
+// ASLogManager::execCloseEventLog
+void ASLogManager::execCloseEventLog(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+    if (bLogging) {
+        if (EventLogAr)
+            delete EventLogAr;
+        EventLogAr = 0;
+    }
 }

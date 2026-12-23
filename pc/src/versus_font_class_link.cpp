@@ -4,20 +4,6 @@
 #include "versus_font_class.h"
 #include <string.h>
 
-// 0x44e0: FArray::Add
-INT FArray::Add(INT Count, INT ElementSize)
-{
-    INT Index = ArrayNum;
-    if ((ArrayNum += Count) > ArrayMax) {
-        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-        if (!Data)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    return Index;
-}
-
 // FArray::Empty (versus-vd-4550)
 void FArray::Empty(INT ElementSize, INT Slack)
 {

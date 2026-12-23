@@ -105,3 +105,35 @@ void ASGadBomb::execCanUse(FFrame &Stack, RESULT_DECL)
     else
         WhyCantUse = 0;
 }
+
+// ASGadget::execServerDecCharge
+void ASGadget::execServerDecCharge(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_BYTE_OPTX(NbCharge, 1);
+    P_FINISH;
+    Charge -= NbCharge;
+}
+
+// ASGadget::execServerAddCharge
+void ASGadget::execServerAddCharge(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_BYTE_OPTX(NbCharge, 1);
+    P_FINISH;
+    Charge += NbCharge;
+}
+
+// ASGadMultiMinesLauncher::execSelectNextMineType
+void ASGadMultiMinesLauncher::execSelectNextMineType(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+    if (++iCurrentMineType >= NbIT)
+        iCurrentMineType = 0;
+}
+
+// ASGadMultiMinesLauncher::execSelectPreviousMineType
+void ASGadMultiMinesLauncher::execSelectPreviousMineType(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+    if (--iCurrentMineType < 0)
+        iCurrentMineType = NbIT - 1;
+}

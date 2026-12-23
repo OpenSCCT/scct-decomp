@@ -29,24 +29,10 @@ struct mover_fields {
 struct static_mesh;
 
 /* Stock Steam 252084 pooled floats. */
-#define radius_bias (*(const float *)0x10c109fcu)
-#define light_unit_scale (*(const float *)0x10c10a58u)
-
-void __fastcall actor_get_transform(const struct actor_fields *self, void *unused,
-                                    struct vector3 *location, struct rotator *rotation)
-{
-    *location = self->location;
-    *rotation = self->rotation;
-}
 
 int __fastcall actor_pending_delete(const struct actor_fields *self)
 {
     return (self->flags >> 15) & 1u;
-}
-
-float __fastcall actor_world_light_radius(const struct actor_fields *self)
-{
-    return (self->light_radius + radius_bias) * light_unit_scale;
 }
 
 int __fastcall static_mesh_uses_collision_cylinder(const struct static_mesh *self, void *unused,

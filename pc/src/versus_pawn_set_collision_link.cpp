@@ -2,7 +2,6 @@
 //
 // Never a unit of its own: the function's unit is versus_actor_set_collision.cpp. This copy is on
 // the pawn header's classes, whose IsA has no body in sight. Retail calls IsA.
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_pawn_action_layout.h"
 #include "versus_mem_mark.h"
 

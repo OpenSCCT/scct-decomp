@@ -6,29 +6,6 @@ inline void *operator new(unsigned int Size, const TCHAR *Tag)
     return GMalloc->Malloc(Size, Tag);
 }
 
-// FAKEMATCH: the original is a plain TArray<FName>. The link calls the destructor of the first of
-// two such arrays and expands the other; here a class whose destructor stays outside the file
-// stands for the first.
-class FCategoryNames : public TArray<FName> {
-public:
-    ~FCategoryNames();
-};
-
-// FAKEMATCH: the original is TArray::AddItem. The link expands FArray::Add here and calls it in
-// the last loop of Expand; this inline stands for the expanded copies.
-inline void AddChild(TArray<FTreeItem *> &A, FTreeItem *Item)
-{
-    INT Index = A.ArrayNum;
-    if ((A.ArrayNum += 1) > A.ArrayMax) {
-        A.ArrayMax = A.ArrayNum + 3 * A.ArrayNum / 8 + 32;
-        if (!A.Data)
-            A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(FTreeItem *), L"FArray::Add");
-        else
-            A.Data = GMalloc->Realloc(A.Data, A.ArrayMax * sizeof(FTreeItem *), L"FArray");
-    }
-    A(Index) = Item;
-}
-
 // FObjectsItem::Expand: the properties of the class, below one item for each category when the
 // window sorts by category.
 void FObjectsItem::Expand()
@@ -37,14 +14,14 @@ void FObjectsItem::Expand()
     if (ByCategory) {
         if (BaseClass && (BaseClass->ClassFlags & CLASS_CollapseCategories)) {
             Sorted = 0;
-            FCategoryNames Categories;
+            TArray<FName> Categories;
             for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(BaseClass); It; ++It)
                 if (BaseClass->HideCategories.FindItemIndex(It->Category) == -1)
                     Categories.AddUniqueItem(It->Category);
             for (INT i = 0; i < Categories.Num(); i++)
                 for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(BaseClass); It; ++It)
                     if (It->Category == Categories(i) && AcceptFlags(It->PropertyFlags))
-                        AddChild(Children, new(L"FPropertyItem") FPropertyItem(OwnerProperties,
+                        Children.AddItem(new(L"FPropertyItem") FPropertyItem(OwnerProperties,
                             this, *It, It->GetFName(), It->Offset, -1, 666));
         } else {
             TArray<FName> Categories;
@@ -53,7 +30,7 @@ void FObjectsItem::Expand()
                     && BaseClass->HideCategories.FindItemIndex(It->Category) == -1)
                     Categories.AddUniqueItem(It->Category);
             for (INT i = 0; i < Categories.Num(); i++)
-                AddChild(Children, new(L"FCategoryItem") FCategoryItem(OwnerProperties, this,
+                Children.AddItem(new(L"FCategoryItem") FCategoryItem(OwnerProperties, this,
                     BaseClass, Categories(i)));
         }
     } else {

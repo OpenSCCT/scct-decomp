@@ -16,3 +16,12 @@ void AFileLog::execLogf(FFrame &Stack, RESULT_DECL)
     Line[i] = 0;
     LogAr->Serialize(Line, i);
 }
+
+// AFileLog::execCloseLog
+void AFileLog::execCloseLog(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+    if (LogAr)
+        delete LogAr;
+    LogAr = 0;
+}

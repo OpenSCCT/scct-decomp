@@ -1,9 +1,7 @@
 // versus_level_move_actor_link.cpp -- bodies ULevel::MoveActor needs in the link
 //
 // Not a reconstruction and never a unit: the link takes register conventions from these bodies.
-#define VERSUS_ROTATOR_ADD_TO_CALLED   // retail calls the copy out of line
 #define VERSUS_ROTATOR_EQUAL_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_SUBTRACT_FROM_CALLED   // retail calls the copy out of line
 #include "versus_core_math.h"
 
 #include "versus_level_collision_layout.h"
@@ -149,24 +147,6 @@ __declspec(noinline) UBOOL ActorsRelated_91680(AActor *A, AActor *B)
 __declspec(noinline) UBOOL FRotator::operator==(const FRotator &R) const
 {
     return Pitch == R.Pitch && Yaw == R.Yaw && Roll == R.Roll;
-}
-
-// 0x40910 (versus_vd3_item_0154.cpp)
-__declspec(noinline) FRotator FRotator::operator+=(const FRotator &R)
-{
-    Pitch += R.Pitch;
-    Yaw += R.Yaw;
-    Roll += R.Roll;
-    return *this;
-}
-
-// 0x406b0 (versus_vd3_item_0152.cpp)
-__declspec(noinline) FVector FVector::operator-=(const FVector &V)
-{
-    X -= V.X;
-    Y -= V.Y;
-    Z -= V.Z;
-    return *this;
 }
 
 // 0xc20f0 (versus_pawn_emitter_casts.cpp)

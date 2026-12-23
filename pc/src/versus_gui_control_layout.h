@@ -415,6 +415,8 @@ struct FGUIComponent_OnDraw_Parms {
 // GUI.GUIComponent: 0x190 bytes
 class UGUIComponent : public UGUI {
 public:
+    DECLARE_NATIVE(execKillTimer)
+
     virtual void PreDraw(UCanvas *Canvas);
     virtual void Draw(UCanvas *Canvas);
     virtual UBOOL PerformInBounds(INT MouseX, INT MouseY);
@@ -565,6 +567,7 @@ public:
 
     BITFIELD delegateOnCanClose(BITFIELD bCanceled);
 
+    DECLARE_NATIVE(execSleep)
     DECLARE_NATIVE(execPollSleep)
 
     static UClass PrivateStaticClass;

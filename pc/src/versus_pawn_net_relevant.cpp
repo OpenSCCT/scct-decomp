@@ -1,7 +1,4 @@
 // versus_pawn_net_relevant.cpp -- for which players a pawn is replicated
-#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_SIZE_SQUARED_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #include "versus_pawn_net_relevant.h"
 #include "versus_sound_radius.h"
 

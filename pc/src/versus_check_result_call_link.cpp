@@ -3,7 +3,6 @@
 //
 // The body is that of the recorded unit in versus_check_result.cpp. It is kept out of line here,
 // because retail calls it from the pawn movement functions these links build. Never a unit.
-#define PAWN_ZERO_THROUGH_POINTER
 #include "versus_pawn_physics_layout.h"
 
 __declspec(noinline) FCheckResult::FCheckResult(FLOAT InTime, FCheckResult *InNext)

@@ -49,8 +49,7 @@ inline UBOOL IsKindOf(UObject *Object, UClass *SomeBase)
 // Whether Mode is one of the climbing camera modes. Name invented.
 inline UBOOL IsClimb(BYTE Mode) { return Mode == 4 || Mode == 0x1c || Mode == 5; }
 
-// FAKEMATCH: the original is a distance helper whose result reaches the caller through a conversion
-// the x87 code shows; its callers here multiply by 1.0 to get one.
+// The distance between two points. Name invented.
 inline FLOAT DistanceBetween(FVector A, FVector B) { return (A - B).Size(); }
 
 // ASPlayerCam::UpdateCamera: places the controller behind the pawn that the camera follows, at the
@@ -216,7 +215,7 @@ void ASPlayerCam::UpdateCamera()
                 CollSpeed = m_camParam[m_camMode].collCBInterSpeed;
             else
                 CollSpeed = m_camParam[m_camMode].collInterSpeed;
-            Delta = (Hit.Location - TraceStart).Size();
+            Delta = DistanceBetween(Hit.Location, TraceStart);
             Distance = Delta;
             Delta -= m_prevDistance;
             if (Abs(Delta) / Level->m_dT > CollSpeed) {
@@ -234,12 +233,12 @@ void ASPlayerCam::UpdateCamera()
         if (m_camMode == 4 || m_camMode == 5) {
             if (!GetLevel()->SingleLineCheck(Hit, m_sam, CamLocation, Target, TraceFlags,
                                              FVector(2.0f, 2.0f, 2.0f))) {
-                Distance = (FLOAT)(DistanceBetween(Hit.Location, Target) * 1.0);
+                Distance = DistanceBetween(Hit.Location, Target);
                 CamLocation = Target + m_EPC->Rotation.Vector() * -Distance;
             }
             if (!GetLevel()->SingleLineCheck(Hit, m_sam, CamLocation, Target, TraceFlags,
                                              FVector(12.0f, 12.0f, 12.0f))) {
-                Distance = (FLOAT)(DistanceBetween(Hit.Location, Target) * 1.0);
+                Distance = DistanceBetween(Hit.Location, Target);
                 CamLocation = Target + m_EPC->Rotation.Vector() * -Distance;
             }
         } else {

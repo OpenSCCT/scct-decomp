@@ -1,5 +1,4 @@
 // versus_pawn_rotated_fall_physics.cpp -- falling of a pawn whose animation moves its root
-#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #include "versus_pawn_fall_layout.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
@@ -12,13 +11,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
 inline void AController::eventFellOutOfWorld()
 {
     ProcessEvent(FindFunctionChecked(NAME_FellOutOfWorld, 0), 0, 0);
-}
-
-// The distance between two points.
-inline FLOAT FDist(const FVector &A, const FVector &B)
-{
-    FVector D(A.X - B.X, A.Y - B.Y, A.Z - B.Z);
-    return D.Size();
 }
 
 struct AController_eventCanBeDropAttacked_Parms {
@@ -53,7 +45,7 @@ void ASBasePawn::physFallingRotated(FLOAT DeltaTime, INT Iterations, FRotator De
                      || Health > (Fallen - Fell_MinHeightForDmg)
                                      / (Fell_MaxHeightForDmg - Fell_MinHeightForDmg)
                                      * ((ASBasePawn *)GetClass()->ClassDefaultObject)->Health)
-                    && FDist(Location, Other->Location) < CollisionHeight * 2.1
+                    && (Location - Other->Location).Size() < CollisionHeight * 2.1
                     && ((Other->Location - Location) | Rotation.Vector()) > 0.7) {
                     FLOAT Above = Location.Z - Other->Location.Z;
                     if (Above < CollisionHeight * 0.5 && Above >= -100.f
@@ -89,8 +81,9 @@ void ASBasePawn::physFallingRotated(FLOAT DeltaTime, INT Iterations, FRotator De
             Controller->eventNotifyHitWall(Hit.Normal, Hit.Actor);
         }
     }
-    if (Controller && ((ASPlayerController *)Controller)->fZMaxFalling < Location.Z)
-        ((ASPlayerController *)Controller)->fZMaxFalling = Location.Z;
+    ASPlayerController *Player = (ASPlayerController *)Controller;
+    if (Player && Player->fZMaxFalling < Location.Z)
+        Player->fZMaxFalling = Location.Z;
 }
 
 void Escape(void *);

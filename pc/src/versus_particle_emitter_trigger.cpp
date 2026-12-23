@@ -18,3 +18,11 @@ void UParticleEmitter::execTrigger(FFrame &Stack, RESULT_DECL)
         AllParticlesDead = 0;
     }
 }
+
+// UParticleEmitter::execSpawnParticle
+void UParticleEmitter::execSpawnParticle(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_INT(Amount);
+    P_FINISH;
+    DeferredParticles += Amount;
+}

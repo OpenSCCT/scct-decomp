@@ -26,3 +26,34 @@ void ASObjective::execNotifyTriggering(FFrame &Stack, RESULT_DECL)
     }
     Alpha = 1.0f;
 }
+
+// ASObjective::execScheduleReset
+void ASObjective::execScheduleReset(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_INT(Time);
+    P_FINISH;
+    TimerRate = Time;
+    TimerCounter = 0.0f;
+    bTimerLoop = 0;
+}
+
+// ASObjectiveTrigger::execGetTriggerTime: when the trigger completes, or 0
+void ASObjectiveTrigger::execGetTriggerTime(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+    *(FLOAT *)Result = bTriggering ? CaptureTime + TriggerTime : 0.0f;
+}
+
+// ASObjectiveTrigger::execIsActive: gives the opposite of bActive
+void ASObjectiveTrigger::execIsActive(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+    *(UBOOL *)Result = !bActive;
+}
+
+// ASObjectiveTrigger::execDesactivate
+void ASObjectiveTrigger::execDesactivate(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+    Desactivate();
+}

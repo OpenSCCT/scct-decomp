@@ -1,5 +1,4 @@
 // versus_pawn_zip_line_physics.cpp -- moves a pawn along a zip line
-#define PAWN_ZERO_THROUGH_POINTER
 #include "versus_pawn_vector_normalize.h"
 
 FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point, const FVector &Origin,

@@ -45,9 +45,7 @@ void ASProjGrenade::ProcessTouch(AActor *Other, const FVector &HitLocation,
         return;
     Velocity = (HitNormal * (Velocity | HitNormal) * -2.0f + Velocity) * ActorReboundFactor;
     Location = HitLocation;
-    // FAKEMATCH: the original has no such parentheses; without them the compiler orders this
-    // statement differently, for a reason not found.
-    ProjectileSpeed = (Velocity.Size());
+    ProjectileSpeed = Velocity.Size();
     bAlreadyRebounded = 1;
 }
 

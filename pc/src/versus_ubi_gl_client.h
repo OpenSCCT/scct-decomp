@@ -43,6 +43,67 @@ public:
     bool AskPlayers( const char** Names, unsigned Count );
     bool AskPlayersInfo( const char** Names, unsigned Count );
 
+    // Requests that go to the clients as they are.
+    bool TickAccounts( unsigned int Limit, unsigned int DispatchLimit );
+    bool CloseRouter();
+    bool SendAccountRequest4d( const char* Name );
+    bool SendAccountRequest5d();
+    bool SendAccountRequest13( const char* Text );
+    bool SendAccountRequest62( const char* First, const char* Second, const char* Third, const
+        char* Fourth, const char* Fifth );
+    bool SendAccountRequest01( const char* First, const char* Second, const char* Third, const
+        char* Fourth, const char* Fifth, const char* Sixth, const char* Seventh );
+    bool SendAccountRequestde( const char* Text );
+    bool TickQueries( unsigned int Limit, unsigned int DispatchLimit );
+    bool SendQueryRequest5c();
+    bool OpenQueries( const char* Name, int Flag );
+    bool SendQueryRequest4b( const char* First, const char* Second, int Number );
+    bool SendQueryRequest4c( const char* Text );
+    bool SendQueryRequest5b( const char* Text, const void* Block, int BlockSize );
+    bool TickLobby( unsigned int Limit, unsigned int DispatchLimit );
+    bool CloseLobby();
+    bool ConfirmLobbyServer( int ServerId );
+    bool SendLobbyRequest17( int RoomId, int ServerId, const char* Text, int Number );
+    bool SendLobbyRequest08( int RoomId, int ServerId );
+    bool SendLobbyRequest09( int RoomId, int ServerId, int Number );
+    bool SendLobbyRequest11( int RoomId, int ServerId, int Number );
+    bool SendLobbyRequest2d( int RoomId, int ServerId );
+    bool OpenResults( int Id );
+    bool SetResult( const char* Name, int Key, int Value );
+    bool SendResults( int RoomId, int ServerId );
+    bool CloseResults();
+    bool SendLobbyRequest2c( int RoomId, int ServerId );
+    bool SendLobbyRequest46( int RoomId, int ServerId );
+    bool SendLobbyRequest0a( int RoomId, int ServerId, const char* First, const char* Second );
+    bool SendLobbyRequest23( int RoomId, int ServerId );
+    bool SendLobbyRequest22( int RoomId, int ServerId );
+    bool SendLobbyRequest0f( int RoomId, int ServerId );
+    bool SendLobbyRequest24( int RoomId, int ServerId, const char* First, const char* Second );
+    bool SendLobbyRequest28( int RoomId, int ServerId, const char* Text );
+    bool SendLobbyRequest2a( const void* Block, int BlockSize );
+    bool SendLobbyRequest6a( const char* Text );
+    bool SendLobbyRequest6d( const char* Text );
+    bool OpenLadders( const char* Language );
+    bool CloseLadders();
+    void TickLadders( unsigned int Limit, unsigned int DispatchLimit );
+    int SendLadderRequest();
+    bool AskLadder( const char* Name, int In2c, int In30 );
+    bool AskLadderPlayer( const char* PlayerName, int Count );
+    bool AskLadderRange( int First, int Count );
+    bool SetLadderFields( const char** FieldNames, unsigned int Count );
+    bool GetLadderSize( unsigned int RequestId, int* Size );
+    bool GetLadderResultCount( unsigned int RequestId, int* Count );
+    bool SeekLadderResult( unsigned int RequestId, unsigned int Index );
+    bool NextLadderResult( unsigned int RequestId );
+    bool GetLadderResultNumber( unsigned int RequestId, const char* Name, int* Value );
+    bool GetLadderResultText( unsigned int RequestId, const char* Name, char* Value );
+    void DropLadderResults( unsigned int RequestId );
+    int OpenAlgorithms( const char* InName );
+    int CloseAlgorithms();
+    int TickAlgorithms( unsigned int Limit, unsigned int DispatchLimit );
+    int CallAlgorithm( int Function, const AlgorithmValue* Values, int Count, AlgorithmCallback
+        Callback, void* UserData, unsigned int* CallId );
+
     UbiClients* Clients;
 };
 

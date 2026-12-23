@@ -2,7 +2,6 @@
 //
 // Never a unit of its own and not a reconstruction. The bodies tell the link what the callers may
 // assume: the actor, the level and the hit result change, and no address passed in is kept.
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_pawn_action_layout.h"
 
 void AnyMemory(FCheckResult Hit);

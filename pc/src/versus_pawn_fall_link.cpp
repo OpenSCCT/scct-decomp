@@ -3,7 +3,6 @@
 //
 // Never a unit of its own. The events have their units elsewhere; the copies here are written on
 // this header's classes, so that the link gives the callers the registers retail uses.
-#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #include "versus_pawn_fall_layout.h"
 
 struct AController_eventStickyBlast_Parms {

@@ -185,7 +185,7 @@
     },
     "match": {
       "bytes_sha256": "82d46de1cf10dc4cfa661f6243329cb8733dc2741a81c6773d88595e7b2fae61",
-      "inputs_sha256": "397945cd3e9e66560ebb94c9de1abf3d2c265350c7c2dc10a9321aca759253f8"
+      "inputs_sha256": "61ed7e7552ccacdf400b54c492078caecc20f41215ebfbfdf87615912f9a3432"
     }
   },
   {
@@ -257,7 +257,7 @@
     },
     "match": {
       "bytes_sha256": "f0e31f6cfb894fcc73b8243933972c1817c0a153c0760dec65bb25663cfe8124",
-      "inputs_sha256": "23b4bba8e701c45c97dde4b6ac40f668b5356e055647e21ae5d1e573fddbdd26"
+      "inputs_sha256": "13604d3925a84674812b8d40d815ed740694c9e13887710e82de39005b809c00"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -328,7 +328,7 @@
     },
     "match": {
       "bytes_sha256": "aee8463c8609de36319ef571253fb3d660b030d7bfee40ac6aaac55cddb05e3e",
-      "inputs_sha256": "0dee3e2e68e3bef5c373e286b8285a8e8270ecc2a3c7009902c3b986c22d8a98"
+      "inputs_sha256": "7ebf6cbe4b33de0412041adaa71ee3fbd7fc5fc6d4723a8b6c761dd1a79d00b6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -349,7 +349,8 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_core_math.h",
-      "src/versus_sound_radius.h"
+      "src/versus_sound_radius.h",
+      "src/versus_core_math_users.cpp"
     ],
     "rebuilt_symbol": "?IsNetRelevantFor@APawn@@UAEKPAVAPlayerController@@PAVAActor@@ABUFVector@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -391,13 +392,15 @@
       ],
       "stubs": [
         "??GFVector@@QBE?AU0@ABU0@@Z",
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
         "?Escape@@YAXPAX@Z",
         "?GFastLineCheckNodes@@3PAUFBspNode@@A",
+        "?GMath@@3UFGlobalMath@@A",
         "?GSoundRadiusScale@@3MA",
         "?Size@FVector@@QBEMXZ"
       ],
-      "rebuilt_offset": 1104,
-      "rebuilt_address": 268439632,
+      "rebuilt_offset": 1232,
+      "rebuilt_address": 268439760,
       "fields": [
         [
           166,
@@ -461,13 +464,13 @@
         ]
       ],
       "symbols": {
-        "?GSoundRadiusScale@@3MA": 268440835,
-        "??GFVector@@QBE?AU0@ABU0@@Z": 268440832,
-        "?SizeSquared@FVector@@QBEMXZ": 268440752,
-        "?CacheNetRelevant@APawn@@QAEKKPAVAPlayerController@@PAVAActor@@@Z": 268439552,
-        "?Size@FVector@@QBEMXZ": 268440836,
-        "__real@451c4000": 268443648,
-        "?FastLineCheck@UModel@@QAEEABUFVector@@0@Z": 268440640
+        "?GSoundRadiusScale@@3MA": 268441236,
+        "??GFVector@@QBE?AU0@ABU0@@Z": 268439552,
+        "?SizeSquared@FVector@@QBEMXZ": 268439648,
+        "?CacheNetRelevant@APawn@@QAEKKPAVAPlayerController@@PAVAActor@@@Z": 268439680,
+        "?Size@FVector@@QBEMXZ": 268439600,
+        "__real@451c4000": 268443652,
+        "?FastLineCheck@UModel@@QAEEABUFVector@@0@Z": 268440768
       },
       "constants": {
         "__real@451c4000": 4
@@ -487,8 +490,20 @@
     },
     "match": {
       "bytes_sha256": "cc5a80631cc2770718f93b0923cbfc51f6b32be8fc8062dcd3a80f0d4c7a8a5c",
-      "inputs_sha256": "674ca5e244ca664109bbf82d6808fb67e3551bfa4373d5eb3644261272847dfa"
-    }
+      "inputs_sha256": "04a0dc224fcfa5e677560a40c2e7e14a5f9fe0f3d055cd510a82d3eb5b5e9150"
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-core-math-users",
+        "inputs": [
+          "src/versus_core_math_users.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_core_math_users_ctx.obj src/versus_core_math_users.cpp"
+      }
+    ]
   },
   {
     "id": "versus-level-server-tick-client",
@@ -767,7 +782,7 @@
     },
     "match": {
       "bytes_sha256": "a7c74b642352cb355171eb7fd9926c8f9c81c733ea2e35971d4bfc12b09d1e0a",
-      "inputs_sha256": "3ba2d9f59544ec28ba115141d0e3e8e1242219a7f3fedf7a69496c7db15210bd"
+      "inputs_sha256": "06e7e6502a22d875ee49e145c50a67601057c725dc932b3268036a62b7294ade"
     }
   },
   {
@@ -1224,7 +1239,7 @@
     },
     "match": {
       "bytes_sha256": "0d93d324996359766bca259909211ad445f2cb6216da22cd659e732cd0901645",
-      "inputs_sha256": "24c66faaadf3ad223801cf360ae14ca01b1167fa34c6954d9c09b8e92a6c75d9"
+      "inputs_sha256": "fb557e644f42f76b84c2d6cfe4bee55479b91666fdc09983c424f064d4821bdf"
     }
   },
   {
@@ -2301,7 +2316,7 @@
     },
     "match": {
       "bytes_sha256": "4eca90987f78f0c331e653d322a6e654cc741464788e9150fd4cab1818f45b0d",
-      "inputs_sha256": "36a9c3a635047dd68a657f73767264788662517481d9121d00785591c95483d7"
+      "inputs_sha256": "ebdff16112b345ca8d8e907f1b9edc2803ddd67ea2b8bdc4f6e65cb3f69102d0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2346,7 +2361,7 @@
     },
     "match": {
       "bytes_sha256": "1efcf5a668b12ac853fac8ce2627019b240213d9fb4a6a2dcf6954a94f0cbac8",
-      "inputs_sha256": "e4a0ae0fc58da406ae9150f22eaa99edf5711c38a9125b1c17baf9e109a7edbc"
+      "inputs_sha256": "1cdcab6fa292acfa54c7d30457bb58922d66afc6481f1085ff6ccf3567f6e5d8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2386,7 +2401,7 @@
     },
     "match": {
       "bytes_sha256": "88e461a27bb9b8a93b2cf2a02e0890a78baec6f6ed6f4fe33ce3284ec63306ad",
-      "inputs_sha256": "fe687fa1c4c3b9cc3ba644f6e16d2a42ad4e948d429be87c8127d63ff7966cee"
+      "inputs_sha256": "4d5e21cdbb6fac6e921f8ed2e5d62db4f8484d54c629fff677184b5bb24768c2"
     }
   },
   {
@@ -3268,7 +3283,7 @@
     },
     "match": {
       "bytes_sha256": "948e114bd70429150c6d89705b98a037235a2cc7d575a2917beab60e83a84c31",
-      "inputs_sha256": "d4248c22f7761a2a9c66815ace3167d1a135e5a092c89bc77f39ac54ceec8cfe"
+      "inputs_sha256": "43473e1dc25afa604a0ff94589f4476def46a012edf28e2a3f7df6ed2c40490c"
     }
   },
   {
@@ -6490,7 +6505,7 @@
     },
     "match": {
       "bytes_sha256": "9d8f4aa88c9461c7993facba5d4d658f5d0e91c12d38cbd320f2c9612912eb51",
-      "inputs_sha256": "b0a2e469e3875e15a282dfafe2dcc33222084d3d537ce1561a8b44842c764075"
+      "inputs_sha256": "8ee63e6a836c6567c90a75111efc482754ee37f1dd2502cd68cb50b3c4a949a6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6597,7 +6612,7 @@
     },
     "match": {
       "bytes_sha256": "67aa4a5cb785637ca866fbe946f121af1dd0b0d9a3b9079ff28230d933d64e2a",
-      "inputs_sha256": "807892038d9eb3d6bef98cc3d21f86d3d92267993231de6a39cf72195ab1c1e8"
+      "inputs_sha256": "8bb6f1b97235eab3ed47014119122221dcc0858c8c16b1be151aa8c6f2847cd0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6671,7 +6686,7 @@
     },
     "match": {
       "bytes_sha256": "f682f6aac7a40bba476912d32017e24c175bbcfc01302fa013db2d8fb92a2f08",
-      "inputs_sha256": "9702024e5eafd3815cf0b9a4391f5bc2b2a67a843d4fe766f371a758669a5f4d"
+      "inputs_sha256": "1cdcb51518991710efa4ab3511caf9e6dd15f67e16acfd0515125c9131efaad9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6798,7 +6813,7 @@
     },
     "match": {
       "bytes_sha256": "1d84903dd04c5c7fb7467b6e2d39c6875c4da681c94b581b5228bc6365fdefb8",
-      "inputs_sha256": "192d1b68a35d4e7bb4eae6ccb101712fc98ff9334ae65091f6759aaaf37c5541"
+      "inputs_sha256": "048eff657ad9737b9821a60dfa8e2836cfdc0a8d3b07eac36d3dc195db7ac4e3"
     }
   },
   {
@@ -6926,7 +6941,7 @@
     },
     "match": {
       "bytes_sha256": "1495fe20643f9fa9af1f07f8529d69a16815c37a70f85dfa47ac03625f9ba984",
-      "inputs_sha256": "92154891e9f5e421c6577ffe8ee747409b9816ed7b90775947bc1fcd8bdf99f6"
+      "inputs_sha256": "cadd2b8e96249defe6c0aeb09851eefdd686790dcc7fe161633a4a775c59ed5d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -7096,7 +7111,7 @@
     },
     "match": {
       "bytes_sha256": "0457ceaade95fb2982497a35c4a256bf1784b4fb7b8893e45297dad1f4053761",
-      "inputs_sha256": "ff2331a8132a56b8e97f6dfcb5031424a62ee9e65fabfd8600874f7071f3a75a"
+      "inputs_sha256": "054bae3a4ace1d5399b4b59828e666c8d9f9eb40e3af94fa583fb749e947b053"
     }
   },
   {
@@ -7196,7 +7211,7 @@
     },
     "match": {
       "bytes_sha256": "13bd3c0a2deb019b7a5f62e8371f4885e05d2b0769eed68b77ff82c9e94399df",
-      "inputs_sha256": "18f2faa02e89dce323494fad7f5a24b112f638589f2e392460ba91101f164469"
+      "inputs_sha256": "cbcc10c977453de378f96cd35bb906c42eb0d24514d556f67c2c5263e8047c25"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -7330,7 +7345,7 @@
     },
     "match": {
       "bytes_sha256": "ca220e56f2596877b09db14ad55a1a8d89711d491d09dce251ae8fd931f3be37",
-      "inputs_sha256": "5dd7ca54db3694345b552180904fc46258165b6e54576a05e960b13060138be4"
+      "inputs_sha256": "cc49a3a8a47df75cb0138bd296f0896721710c94d9ec590aa7bc719be02e207d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -7379,7 +7394,7 @@
     },
     "match": {
       "bytes_sha256": "1fa53d8897f0d3c33d68e60c95ec900aa7612f1ed4981455ee74cf591b64f6f2",
-      "inputs_sha256": "d2b30e7d89c09fadbd57857a32bbf15870ecd87bb911ac803f2d1c1af44911ad"
+      "inputs_sha256": "34ee2876bd080082986f7750ad8431f3e9a2a770512c7bee2de5229ec77155a4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -7431,7 +7446,7 @@
     },
     "match": {
       "bytes_sha256": "df692c133bf1af315047eb6dea4b9c992ef2a1eefcf8d5a1243fae450bb6ff37",
-      "inputs_sha256": "96fda0d2f430f71ae572690b325923809eb12c54f4234103c2e129557b2f4035"
+      "inputs_sha256": "6bc705003a0010dd6d2162525467e291c4d2a4ab19403468cc6893af82d4197b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -8808,7 +8823,7 @@
     },
     "match": {
       "bytes_sha256": "89e23b3415053944ef0b7b9d1abe37c81856ecebccfccbec8e39f63415a15e98",
-      "inputs_sha256": "655826bfc50a892c4dfc6870085a28d3ceecd8f4af28917aa5edae02acbe6f2a"
+      "inputs_sha256": "99c2319f505646d049009e19276cfe82e66cbd6082d65c59d00f0ef722fcea0b"
     }
   },
   {
@@ -9558,7 +9573,7 @@
     },
     "match": {
       "bytes_sha256": "29f329b16abace428c837245cf1d09f2b8251f14224caa598195ee001a2428a8",
-      "inputs_sha256": "12c8318fc79886012f0adc8ed15fb7d28e9ab0fdfc648f3548cadf89cabff085"
+      "inputs_sha256": "f64b7af035a383124a86640c2fdd46b9d5a4af5188f64d30eb34fa993465af99"
     }
   },
   {
@@ -9677,7 +9692,7 @@
     },
     "match": {
       "bytes_sha256": "59d997618d90866838cd790d81a74427a4436475142d355ed125ab8cf736b27b",
-      "inputs_sha256": "97d8bfab9e216a94538fb81d2b522dd26fd5ea5f783740d51e4e89829deb3594"
+      "inputs_sha256": "cabca61a2067e0344d173df68fd57b932b499085039327f006656f1b507b2320"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9749,7 +9764,7 @@
     },
     "match": {
       "bytes_sha256": "64195e7d89864d44a763b555ab66573b3d57285b3b8f4097f8a5820a89a80730",
-      "inputs_sha256": "ab1bcb37061483a07091e7c7b98e1735e4fc6e40d4b9d9e66ab669fa94c114e6"
+      "inputs_sha256": "de04bfe0f06c5393fa67eb496f5d840e8cf5a9844ff8245c1739e998aefeb2f7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9895,7 +9910,7 @@
     },
     "match": {
       "bytes_sha256": "f0d52a7d0b93ef3fef047530e8ce4cf2b707a102a0e06c97d3d8a43270dcd527",
-      "inputs_sha256": "7a81b60f40cfa94f9c08f2fae437308195e31a291d9b97a09c8c5908899e850b"
+      "inputs_sha256": "a37d7627da6064e87ddd22484b1587a914855ba02552e47c6ca8a5b7c9d2b278"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9987,7 +10002,7 @@
     },
     "match": {
       "bytes_sha256": "113d4622190bba459e870a33802e3649a72bf9e99cf79de18960c9e935ec91c0",
-      "inputs_sha256": "3db1fea12a347610146f44218931b73264f053f2d6a6d8858436bc211cdbbbda"
+      "inputs_sha256": "423b0e7e3e92368b8e8fe89509d783da50e886d656e7f10500c16d91a6de080c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -10505,7 +10520,7 @@
     },
     "match": {
       "bytes_sha256": "4758ea8be72a8ba0269064cea81b949adad8b5c5f1ad6fc02062715d31cd1dc8",
-      "inputs_sha256": "6a4c501a579edafc540c779323b266cf08dbde2ad6ebbeb9e04d264987e0e9ad"
+      "inputs_sha256": "67d06820df7aed266833428399b0e1badea4b2375ae4add14f7c0f8a0209878a"
     }
   },
   {
@@ -10683,7 +10698,7 @@
     },
     "match": {
       "bytes_sha256": "0c5baf82ad39972fc6bd27ab4ea93dba1606c8614ac46fe3c4181d9457eaf745",
-      "inputs_sha256": "d94e95eaf4be4057da146df42f2221791e4031c64854372eb9ead90087429b0f"
+      "inputs_sha256": "7d5d8f60cf066affd5702c0f9a34869a5bdc2a43c7c68040477ede24f64c3eac"
     }
   },
   {
@@ -10807,7 +10822,7 @@
     },
     "match": {
       "bytes_sha256": "85ccd61ac3eb2e30ed28e5c643643e84f06c59a4f18edc9fa053df4a909d1015",
-      "inputs_sha256": "10a55c5439eedc23d6fb9c8613bb2418ef753f92c0762c56e6ac6dd4c8da86d2"
+      "inputs_sha256": "c5f07549ed2b166750f67f84163ab265a6a6f38a33e3841d4cea2485245c4b73"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11545,7 +11560,7 @@
     },
     "match": {
       "bytes_sha256": "6330f7427ce1885c332a2b78f6f3bdbee7560e3293aa029b4ba663cbfd8a8354",
-      "inputs_sha256": "abe081bad5cded6fc9191a77021ce96bb58b2ed1c785f6b03aea37286cfc74f7"
+      "inputs_sha256": "4b44b265450f0047b427f85f459613daa829bf73124d4d2c676e8044e62d5a52"
     }
   },
   {
@@ -12327,7 +12342,7 @@
     },
     "match": {
       "bytes_sha256": "d933da1a7a69f0fdb1bf657c9a7debf5a91cde444053f0dac9661cd19e926c8a",
-      "inputs_sha256": "c39df93519d664209e16f6dad93e9b1ed3b2b20c97c1fbfc9113ace56c909a2f"
+      "inputs_sha256": "6aa03ea579956bf84a2e69a59e61c02f5db280bdf92e36911ceb9b338459bb1d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -12944,7 +12959,7 @@
     },
     "match": {
       "bytes_sha256": "759db7699c8758e8ecf13bd078ad911bb8b91fff40d6277b416e93df4114a29c",
-      "inputs_sha256": "c41e9dbc8252763cd552c0a0024a5bf6ee16475d0229113e8f3bd879eb61eca9"
+      "inputs_sha256": "f12aac0a42befb9d1bbf5f8af17a9853b851ee44c29fad462e952370c21ffc4f"
     }
   },
   {
@@ -13899,7 +13914,7 @@
     },
     "match": {
       "bytes_sha256": "c1a2cc7fac7bc77c7977e696074841a09d66dda6efd869b02595d2e68c12d39e",
-      "inputs_sha256": "6e7ee6055b43777885ace9ba22e0593dea1bd4b8221d4450d9eec7efcac41292"
+      "inputs_sha256": "80a0fb7fb392660f03982da3fab4590ea03430b3831283b2699654a4622e341b"
     }
   },
   {
@@ -13971,7 +13986,7 @@
     },
     "match": {
       "bytes_sha256": "346be09ddc4488031cfec24945348781d70e8e7b7b256823825a0556e82f40bd",
-      "inputs_sha256": "cba9b30770a4ff602ce4c510bfb31f1e6868500b02bd5b031ac14ab5f9344e33"
+      "inputs_sha256": "167931c38ab4643960e785eff96ca849224fff9064b0882c63a0bd561c870254"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14055,7 +14070,7 @@
     },
     "match": {
       "bytes_sha256": "c7a7c1366ce00abb51c56db6813c60cffade4aa85e81201a384c9dcdf5038822",
-      "inputs_sha256": "09aaa3141cbb1deff61c89c3cb686119a812dd0929c44fa72fe7b89cdcb2a3fc"
+      "inputs_sha256": "e96cfd5be0214b669d01a4850a3beb10b4a66dca0aae4f3e52943f46d977fb18"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14708,7 +14723,7 @@
     },
     "match": {
       "bytes_sha256": "3a9795d748c6b3eca72aafff988aa79a4f586d964793ad38f4d9569549e062e7",
-      "inputs_sha256": "6aa5e181797735532583c4900cc6faf9df0d0cdd9b9a5ed52ff737e2add67624"
+      "inputs_sha256": "694a1666588dc14c8a41a659cd4b6d1e97fdf743c9b175168261aacf214044b6"
     }
   },
   {
@@ -15923,7 +15938,7 @@
     },
     "match": {
       "bytes_sha256": "c40a666b824ddaa154319562a48fef5e1ecc93fab3e04a81a3acf3a026b97412",
-      "inputs_sha256": "a8896683c5c677a0dfc4741272f792d996903a228455eec99896c9887152af52"
+      "inputs_sha256": "fff06d67e23a9017f461774ce9cb4da8b28f91fe6b4d9eeeda0a501674962de7"
     }
   },
   {
@@ -17310,7 +17325,7 @@
     },
     "match": {
       "bytes_sha256": "efca4d02aa4f8d3f640d942d6c969f31c39ae87fc3812d52a1ece41ffea055e5",
-      "inputs_sha256": "9eb5014d2cd36e7d44d961f138e0a6eb1e9b25246e52644e95d4cc7d3e4a8306"
+      "inputs_sha256": "aa325925395ac73c6c39fd47cff64aafaa187b118fb431e500c91a3e5e541b20"
     }
   },
   {
@@ -17370,7 +17385,7 @@
     },
     "match": {
       "bytes_sha256": "00972d5c12af8f4840fd9e44af254af73a154c47a3727fdcccbd1e92e0bf11ba",
-      "inputs_sha256": "2599cac0eda1f7a94e91d650d08bf5bcaf3265cb82dcf4c82409fb581dd9b6a9"
+      "inputs_sha256": "7c8909951d94b249ac69205068707804dffcde3a93d6c00866cdb8771fc426e2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17455,7 +17470,7 @@
     },
     "match": {
       "bytes_sha256": "c77a93c0708f0d2e8e029b43dd667d4af2f2a2cfc329ac620337f8d55cf10aef",
-      "inputs_sha256": "8670ac1bdaeb492b4217df107ef91bbc1364b2975aac3bcd6468f7035b290ee8"
+      "inputs_sha256": "26baddecfee063b6eafdaff570837199cea7b5fb4cf014ba84e6e66f71efdaad"
     },
     "ltcg_context": [
       {
@@ -17501,7 +17516,7 @@
     },
     "match": {
       "bytes_sha256": "858cb103c6169ff3d1f6e8355c704e424b6f20ce45b51f2d2bd981e818014b59",
-      "inputs_sha256": "d5bef772518f02aa28f4a7c7dd66bbd480b518b6d3ea849f9301d79800144604"
+      "inputs_sha256": "97c669df1c599d28dc749d3529c6b6014c8ef1dcb70e723ec93a65f4fc96c912"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17720,7 +17735,7 @@
     },
     "match": {
       "bytes_sha256": "81435b325ea76d03bc6062c6d99e21210ce12f986dc471aa381e55a6dac5423e",
-      "inputs_sha256": "cbe2ef374d23ee7a6924cd1f844d165f0e14fa9e324f3bb755dec301a6c160c6"
+      "inputs_sha256": "25266b4f10dee95655a8226ec8747af68d0d66d501bfe3bc3d9fbb7478b9a69b"
     },
     "ltcg_context": [
       {
@@ -18156,7 +18171,7 @@
     },
     "match": {
       "bytes_sha256": "0cb5118f06955002377bcbfb6a6a8fec4d4754907d9e5bd80d33b6b6a8c9fc5e",
-      "inputs_sha256": "9054084e5632b783711161aff63a78e7b07e602b30f393fe7dc6dbbdcfd19d2c"
+      "inputs_sha256": "c610f784477e4ba041ff1d07629cb0ffba6b8f6a84ab53d09756e745d96f399a"
     }
   },
   {
@@ -18689,7 +18704,7 @@
     },
     "match": {
       "bytes_sha256": "fdff8fb771b65a7ecba51081cfddf2cc11bd00d5e2081eb48ea7f8b16259d157",
-      "inputs_sha256": "4cb709ea5c9cb50930ad0d543b3dbc7a20d7e931a6dbf79b2a376d6bf169785d"
+      "inputs_sha256": "534d5f9269f0e79f44ac950ca21f8f8856c3615859f0d5641c82d46252730209"
     }
   },
   {
@@ -22446,7 +22461,7 @@
     },
     "match": {
       "bytes_sha256": "cb22a993372bb7e800081296cca7444c1f6ca0bd625598dbfa2c5084728c648f",
-      "inputs_sha256": "45cf4b0fe2f514a381c0af4867c302fa2d203142b8e7d6be67410c837b2f5eb3"
+      "inputs_sha256": "15371b06951284bc34888be409a45380ecf7f3baeb911f6583e0d30b0f2fe3a0"
     }
   }
 ]

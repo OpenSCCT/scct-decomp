@@ -16,6 +16,12 @@ INT UDelegateProperty::Link(FArchive &Ar, UProperty *Prev)
     return Offset - static_cast<UField *>(Outer)->GetPropertiesSize();
 }
 
+// UDelegateProperty::CopySingleValue
+void UDelegateProperty::CopySingleValue(void *Dest, void *Src, UObject *SuperObject)
+{
+    *static_cast<FScriptDelegate *>(Dest) = *static_cast<FScriptDelegate *>(Src);
+}
+
 void UDelegateProperty::CopyCompleteValue(void *Dest, void *Src, UObject *SuperObject)
 {
     FScriptDelegate *DestValue = static_cast<FScriptDelegate *>(Dest);

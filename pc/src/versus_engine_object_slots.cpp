@@ -19,11 +19,20 @@ public:
 class UClient : public UObject {
 public:
     virtual void Destroy();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void UpdateGamma();         // slot 24
+    virtual void RestoreGamma();
 };
 
 class UEngine : public UObject {
 public:
+    virtual void UpdateGamma();
+    virtual void RestoreGamma();
     virtual FLOAT GetMaxTickRate();     // slot 40
+
+    BYTE unk_28[0x30 - 0x28];
+    UClient *Client;                    // +0x30
 };
 
 class AActor : public UObject {
@@ -48,6 +57,20 @@ public:
     DWORD Initialized : 1;
     DWORD Inactive : 1;
 };
+
+// UEngine::UpdateGamma
+void UEngine::UpdateGamma()
+{
+    if (Client)
+        Client->UpdateGamma();
+}
+
+// UEngine::RestoreGamma
+void UEngine::RestoreGamma()
+{
+    if (Client)
+        Client->RestoreGamma();
+}
 
 // UEngine::GetMaxTickRate: no limit.
 FLOAT UEngine::GetMaxTickRate()

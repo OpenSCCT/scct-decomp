@@ -55,6 +55,7 @@ public:
     FArchive *LogAr;            // the open log file; the name is invented
 
     void execLogf(FFrame &Stack, RESULT_DECL);
+    void execCloseLog(FFrame &Stack, RESULT_DECL);
 };
 
 #endif // VERSUS_FILE_LOG_H

@@ -21,7 +21,7 @@ public:
     virtual void CopyCompleteValue(void *Dest, void *Src, UObject *SuperObject);
     virtual void DestroyValue(void *Dest);
     virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
+    virtual BYTE GetID() const;
 
     short ArrayDim;
     short ElementSize;

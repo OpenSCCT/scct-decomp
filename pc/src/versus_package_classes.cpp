@@ -1,35 +1,24 @@
-// Construct each package's stock UClass objects in the order used by its native registrar.
-#include "versus_build.h"
-#include "unreal_types.h"
-#include "versus_class_registration.h"
+// versus_package_classes.cpp -- the driver and support packages construct their UClass objects
+#include "versus_registered_classes.h"
 
-inline void *operator new(unsigned int, void *Storage) { return Storage; }
+DECLARE_BASE_CLASS(AActor, UObject);
+DECLARE_BASE_CLASS(AESoftBodyActor, AActor);
+DECLARE_BASE_CLASS(AInfo, AActor);
+DECLARE_BASE_CLASS(AInternetInfo, AInfo);
+DECLARE_BASE_CLASS(UClient, UObject);
+DECLARE_BASE_CLASS(UPlayer, UObject);
+DECLARE_BASE_CLASS(UPrimitive, UObject);
 
-class UObject
-{
-public:
-    static UClass PrivateStaticClass;
-    static FName StaticConfigName() { return NAME_System; }
-    void StaticConstructor();
-};
-
-class AActor : public UObject { public: static UClass PrivateStaticClass; };
-class AESoftBodyActor : public AActor { public: static UClass PrivateStaticClass; };
-class AInfo : public AActor { public: static UClass PrivateStaticClass; };
-class AInternetInfo : public AInfo { public: static UClass PrivateStaticClass; };
-class UClient : public UObject { public: static UClass PrivateStaticClass; };
-class UPlayer : public UObject { public: static UClass PrivateStaticClass; };
-class UPrimitive : public UObject { public: static UClass PrivateStaticClass; };
 class FString;
 template<class T> class TArray;
 #include "versus_matchmaking_subsystem.h"
-class UViewport : public UPlayer { public: static UClass PrivateStaticClass; };
-class UAudioSubsystem : public USubsystem { public: static UClass PrivateStaticClass; };
-class UESoftBody : public UPrimitive { public: static UClass PrivateStaticClass; };
-class UNetConnection : public UPlayer { public: static UClass PrivateStaticClass; };
-class UNetDriver : public USubsystem { public: static UClass PrivateStaticClass; };
-class URenderDevice : public USubsystem { public: static UClass PrivateStaticClass; };
-class USaveGameDevice : public USubsystem { public: static UClass PrivateStaticClass; };
+DECLARE_BASE_CLASS(UViewport, UPlayer);
+DECLARE_BASE_CLASS(UAudioSubsystem, USubsystem);
+DECLARE_BASE_CLASS(UESoftBody, UPrimitive);
+DECLARE_BASE_CLASS(UNetConnection, UPlayer);
+DECLARE_BASE_CLASS(UNetDriver, USubsystem);
+DECLARE_BASE_CLASS(URenderDevice, USubsystem);
+DECLARE_BASE_CLASS(USaveGameDevice, USubsystem);
 
 class UD3DRenderDevice : public URenderDevice
 {
@@ -39,26 +28,9 @@ public:
     void StaticConstructor();
 };
 
-class AInternetLink : public AInternetInfo
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-
-class ATcpLink : public AInternetLink
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-
-class UTcpipConnection : public UNetConnection
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
+DECLARE_REGISTERED_CLASS(AInternetLink, AInternetInfo);
+DECLARE_REGISTERED_CLASS(ATcpLink, AInternetLink);
+DECLARE_REGISTERED_CLASS(UTcpipConnection, UNetConnection);
 
 class UTcpNetDriver : public UNetDriver
 {
@@ -68,54 +40,13 @@ public:
     void StaticConstructor();
 };
 
-class AUdpLink : public AInternetLink
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-
-class AESBPatchActor : public AESoftBodyActor
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-
-class AESBRopeActor : public AESoftBodyActor
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-
-class AESBStripDoorActor : public AESBPatchActor
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-
-class UESBPatch : public UESoftBody
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-
-class UESBRope : public UESoftBody
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-
-class UESBStripDoor : public UESBPatch
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
+DECLARE_REGISTERED_CLASS(AUdpLink, AInternetLink);
+DECLARE_REGISTERED_CLASS(AESBPatchActor, AESoftBodyActor);
+DECLARE_REGISTERED_CLASS(AESBRopeActor, AESoftBodyActor);
+DECLARE_REGISTERED_CLASS(AESBStripDoorActor, AESBPatchActor);
+DECLARE_REGISTERED_CLASS(UESBPatch, UESoftBody);
+DECLARE_REGISTERED_CLASS(UESBRope, UESoftBody);
+DECLARE_REGISTERED_CLASS(UESBStripDoor, UESBPatch);
 
 class UUNIAudioSubsystem : public UAudioSubsystem
 {
@@ -133,47 +64,12 @@ public:
     void StaticConstructor();
 };
 
-class UWindowsViewport : public UViewport
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-
-class UPCSaveGameDevice : public USaveGameDevice
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-
-class UGameServiceSubsystem : public UMatchmakingSubsystem
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-
-class UWindowManager : public UObject
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-
-class AESBChainActor : public AESBRopeActor
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-
-class UESBChain : public UESBRope
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
+DECLARE_REGISTERED_CLASS(UWindowsViewport, UViewport);
+DECLARE_REGISTERED_CLASS(UPCSaveGameDevice, USaveGameDevice);
+DECLARE_REGISTERED_CLASS(UGameServiceSubsystem, UMatchmakingSubsystem);
+DECLARE_REGISTERED_CLASS(UWindowManager, UObject);
+DECLARE_REGISTERED_CLASS(AESBChainActor, AESBRopeActor);
+DECLARE_REGISTERED_CLASS(UESBChain, UESBRope);
 
 void RegisterD3DDrvClasses()
 {

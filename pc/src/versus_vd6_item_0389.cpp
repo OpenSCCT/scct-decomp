@@ -1,6 +1,5 @@
 // w3_item_0389.cpp -- Versus RVA 0x11db70-0x11dd5f (6 functions)
 
-#define VERSUS_ROTATOR_EQUAL_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
@@ -133,12 +132,6 @@ UBOOL FVector::IsNearlyZero() const
     return Abs(X) < KINDA_SMALL_NUMBER &&
            Abs(Y) < KINDA_SMALL_NUMBER &&
            Abs(Z) < KINDA_SMALL_NUMBER;
-}
-
-// RVA 0x11dd40: FRotator::operator==
-UBOOL FRotator::operator==(const FRotator &R) const
-{
-    return Pitch == R.Pitch && Yaw == R.Yaw && Roll == R.Roll;
 }
 
 // Scaffolding for LTCG links, not part of the unit.

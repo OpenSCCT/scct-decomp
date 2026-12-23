@@ -205,7 +205,7 @@ void RegisterCoreClasses_3f530();
 void RegisterD3DDrvClasses();
 void RegisterEngineClasses();
 void RegisterIpDrvClasses();
-void RegisterClasses_1ea780();
+void RegisterSBaseClasses();
 void RegisterSoftBodyClasses();
 void RegisterUNIAudioClasses();
 void RegisterWinDrvClasses();
@@ -295,7 +295,7 @@ extern "C" INT __stdcall WinMain(HINSTANCE hInInstance, HINSTANCE hPrevInstance,
     RegisterEngineClasses();
     UnkType_10a649c0::Unk_10a649c0();
     RegisterIpDrvClasses();
-    RegisterClasses_1ea780();
+    RegisterSBaseClasses();
     RegisterSoftBodyClasses();
     RegisterUNIAudioClasses();
     RegisterWinDrvClasses();

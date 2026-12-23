@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_core_property_globals.h"
 #include "versus_core_math.h"
+#include "versus_debug_log.h"
 
 extern "C" double __cdecl sqrt(double Value);
 #pragma intrinsic(sqrt)
@@ -34,6 +35,7 @@ public:
     INT  ArrayNum;
     INT  ArrayMax;
 
+    INT Num() const { return ArrayNum; }
     T &operator()(INT Index) { return Data[Index]; }
 };
 
@@ -72,9 +74,14 @@ public:
 class UClass : public UObject {
 public:
     BYTE         unk_28[0xac - 0x28];
-    TArray<BYTE> Defaults;      // the shipped editor asserts Defaults.Num() before it is indexed
+    TArray<BYTE> Defaults;
 
-    UObject *GetDefaultObject() { return (UObject *)&Defaults(0); }
+    // The assertion is the shipped editor's (0x10e1c9e0).
+    UObject *GetDefaultObject()
+    {
+        DebugCheck(Defaults.Num());
+        return (UObject *)&Defaults(0);
+    }
     AActor *GetDefaultActor();
 };
 

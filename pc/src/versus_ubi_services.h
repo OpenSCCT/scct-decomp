@@ -122,6 +122,8 @@ public:
     bool HandlePersistentStored();
     bool HandlePersistentRead();
 
+    // OpenLadders: accepts any language and does nothing.
+    bool OpenLadders( const char* Language );
     bool AskLadderService();
     bool DisconnectLadders();
     void OnLadderService( unsigned char Result, int Error );
@@ -137,6 +139,8 @@ public:
     bool AskLadderRange( int First, int Count );
     bool SetLadderGroup( const char* Group, bool InC9 );
     bool SetLadderFields( const char** FieldNames, unsigned int Count );
+    bool GetLadderSize( unsigned int RequestId, int* Size );
+    bool GetResultCount( unsigned int RequestId, int* Count );
     bool SeekResult( unsigned int RequestId, unsigned int Index );
     bool NextResult( unsigned int RequestId );
     bool GetResultNumber( unsigned int RequestId, const char* Name, int* Value );

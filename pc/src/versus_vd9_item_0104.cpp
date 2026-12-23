@@ -1,7 +1,6 @@
 // Work item 0104 (wave 3): Versus RVA 0xafe30-0xb012e.
 // APawn-family ShouldTrace override, a probe-event forwarder, and
 // AActor::execPlayerCanSeeMe with its TestCanSeeMe helper (LTCG).
-#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"

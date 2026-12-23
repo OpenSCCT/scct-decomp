@@ -1,20 +1,16 @@
 // versus_sbase_fire_trace.cpp -- the visible trace a shot leaves on its way to the impact point
-#define VECTOR_MINUS_OUT_OF_LINE
 #include "versus_sbase_effect_projectiles.h"
 
 // The scaled vector, 0x40570.
 FVector operator*(FLOAT Scale, const FVector &V);
 
-// Distance: the length of the way between two points. The name is ours.
-// FAKEMATCH: the original is most likely (To - From).Size() with FVector::operator-, 0x405d0, which
-// the link inlined at this one place.
+// Distance: how far apart two points are. The name is ours; retail expands the function here.
 inline FLOAT Distance(const FVector &To, const FVector &From)
 {
-    FVector Offset;
-    Offset.X = To.X - From.X;
-    Offset.Y = To.Y - From.Y;
-    Offset.Z = To.Z - From.Z;
-    return Offset.Size();
+    FLOAT X = To.X - From.X;
+    FLOAT Y = To.Y - From.Y;
+    FLOAT Z = To.Z - From.Z;
+    return (FLOAT)sqrt(X * X + Y * Y + Z * Z);
 }
 
 // ASFireTrace::Tick: hides the trace when it has no impact point, has nearly reached it or has

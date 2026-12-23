@@ -5,26 +5,12 @@
 // noinline stands for the callers this link does not have.
 #include "versus_registry_objects.h"
 
-// TArray<FRegistryObjectInfo>::Remove
-template <> __declspec(noinline) void TInfoArray<FRegistryObjectInfo>::Remove(INT Index, INT Count)
-{
-    for (INT i = Index; i < Index + Count; i++)
-        (&(*this)(i))->~FRegistryObjectInfo();
-    FArray::Remove(Index, Count, sizeof(FRegistryObjectInfo));
-}
-
-// TArray<FRegistryObjectInfo>::~TArray
-template <> __declspec(noinline) TInfoArray<FRegistryObjectInfo>::~TInfoArray()
-{
-    Remove(0, ArrayNum);
-}
-
-extern TInfoArray<FRegistryObjectInfo> GObjDrivers;
+extern TArray<FRegistryObjectInfo> GObjDrivers;
 void CacheDrivers(UBOOL bForceRefresh);
 
-inline void *operator new(unsigned int, TInfoArray<FRegistryObjectInfo> &Array)
+inline void *operator new(unsigned int, TArray<FRegistryObjectInfo> &Array)
 {
-    INT Index = Array.Add(1, sizeof(FRegistryObjectInfo));
+    INT Index = Array.Add();
     return &Array(Index);
 }
 
@@ -36,16 +22,12 @@ __declspec(noinline) FRegistryObjectInfo::FRegistryObjectInfo(const FRegistryObj
 }
 
 // UObject::GetRegistryObjects
-__declspec(noinline) void GetRegistryObjects(TInfoArray<FRegistryObjectInfo> &Results,
+__declspec(noinline) void GetRegistryObjects(TArray<FRegistryObjectInfo> &Results,
     UClass *Class, UClass *MetaClass, UBOOL bForceRefresh)
 {
     CacheDrivers(bForceRefresh);
     const TCHAR *ClassName = Class->GetName();
-    // FAKEMATCH: the original is MetaClass->GetPathName(). The two variables only keep the link
-    // from expanding the call, which it does for literal arguments.
-    UObject *StopOuter = 0;
-    TCHAR *Buffer = 0;
-    const TCHAR *MetaClassName = MetaClass ? MetaClass->GetPathName(StopOuter, Buffer) : L"";
+    const TCHAR *MetaClassName = MetaClass ? MetaClass->GetPathName() : L"";
     for (INT i = 0; i < GObjDrivers.Num(); i++)
         if (appStricmp(*GObjDrivers(i).Class, ClassName) == 0
             && appStricmp(*GObjDrivers(i).MetaClass, MetaClassName) == 0)
@@ -53,7 +35,7 @@ __declspec(noinline) void GetRegistryObjects(TInfoArray<FRegistryObjectInfo> &Re
 }
 
 // Scaffolding for the link: callers like those of the unit
-void Driver_RegistryObjects(TInfoArray<FRegistryObjectInfo> *Results, UClass *Class)
+void Driver_RegistryObjects(TArray<FRegistryObjectInfo> *Results, UClass *Class)
 {
     GetRegistryObjects(Results[0], Class, Class, 0);
     GetRegistryObjects(Results[1], Class, 0, 1);

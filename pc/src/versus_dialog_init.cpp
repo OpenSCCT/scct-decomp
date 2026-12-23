@@ -12,21 +12,6 @@ __declspec(dllimport) LONG __stdcall SetWindowLongW(HWND Window, INT Index, LONG
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
-// FAKEMATCH: TArray<WWindow *>::AddItem. The link expands FArray::Add here and calls it in other
-// functions, so this copy has the body of both.
-inline void AddWindow(TArray<WWindow *> &A, WWindow *Window)
-{
-    INT Index = A.ArrayNum;
-    if (++A.ArrayNum > A.ArrayMax) {
-        A.ArrayMax = A.ArrayNum + 3 * A.ArrayNum / 8 + 32;
-        if (!A.Data)
-            A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(WWindow *), L"FArray::Add");
-        else
-            A.Data = GMalloc->Realloc(A.Data, A.ArrayMax * sizeof(WWindow *), L"FArray");
-    }
-    A(Index) = Window;
-}
-
 // WDialog::OnInitDialog: the controls the dialog declares get the windows of its template, whose
 // messages pass through WWindow::StaticProc from then on; then its texts are translated.
 void WDialog::OnInitDialog()
@@ -35,7 +20,7 @@ void WDialog::OnInitDialog()
     for (INT i = 0; i < Controls.Num(); i++) {
         WControl *Control = static_cast<WControl *>(Controls(i));
         Control->hWnd = GetDlgItem(*this, Control->ControlId);
-        AddWindow(GWindows, Control);
+        GWindows.AddItem(Control);
         Control->WindowDefWndProc = (WNDPROC)GetWindowLongW(Control->hWnd, GWL_WNDPROC);
         SetWindowLongW(Control->hWnd, GWL_WNDPROC, (LONG)StaticProc);
     }

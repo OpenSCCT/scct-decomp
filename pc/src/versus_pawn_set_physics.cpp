@@ -1,5 +1,4 @@
 // versus_pawn_set_physics.cpp -- the change of movement mode of ASBasePawn
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_pawn_action_layout.h"
 #include "versus_pawn_actions.h"
 

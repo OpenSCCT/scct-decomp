@@ -1,5 +1,4 @@
 // versus_pawn_follow_attacker.cpp -- how a grabbed pawn is carried along
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_pawn_action_layout.h"
 #include "versus_pawn_actions.h"
 

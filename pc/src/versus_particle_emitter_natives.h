@@ -83,10 +83,12 @@ public:
     INT    OtherIndex;
     FLOAT  InitialDelay;        // a random value between unk_31c and unk_318
     FLOAT  TimeTillReset;       // a random value between unk_158 and unk_154
-    BYTE   unk_3c4[0x3e4 - 0x3c4];
+    BYTE   unk_3c4[0x3e0 - 0x3c4];
+    INT    DeferredParticles;      // particles SpawnParticle asked for
     INT    CurrentSpawnOnTrigger;  // a count Trigger raises by a random amount in the range above
 
     DECLARE_NATIVE(execTrigger)
+    DECLARE_NATIVE(execSpawnParticle)
 };
 
 // Engine.TrailEmitter: 0x424 bytes, 32 virtual functions

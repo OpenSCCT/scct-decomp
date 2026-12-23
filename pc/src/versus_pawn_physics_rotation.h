@@ -22,6 +22,9 @@ template <class T> inline T Clamp(const T X, const T Low, const T High)
     return X < Low ? Low : X < High ? X : High;
 }
 
+// FAKEMATCH: the original is the inline member of versus_core_math.h, which the link does not expand in
+// APawn::physicsRotation. With that member the link here expands it: 97.44%, and 92.26% at best with
+// versus_program_size_link.cpp, whole or in part.
 __declspec(noinline) inline FLOAT FVector::SizeSquared() const { return X * X + Y * Y + Z * Z; }
 
 enum EPhysics {

@@ -142,3 +142,23 @@ void UGUIPage::ProcessState(FLOAT DeltaSeconds)
         }
     }
 }
+
+enum { EPOLL_Sleep = 333 };     // the index of PollSleep in GNatives
+
+// UGUIPage::execSleep
+void UGUIPage::execSleep(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_FLOAT(Seconds);
+    P_FINISH;
+    StateFrame->LatentAction = EPOLL_Sleep;
+    LatentFloat = Seconds;
+}
+
+// UGUIComponent::execKillTimer
+void UGUIComponent::execKillTimer(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+    TimerInterval = 0.f;
+    TimerCountdown = 0.f;
+    bTimerRepeat = 0;
+}

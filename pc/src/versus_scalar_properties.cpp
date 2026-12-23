@@ -36,6 +36,43 @@ UBOOL UObjectProperty::Identical(const void *A, const void *B) const
     return *static_cast<UObject *const *>(A) == (B ? *static_cast<UObject *const *>(B) : 0);
 }
 
+// UProperty::GetID: the name of the class of the property, which fits a byte
+BYTE UProperty::GetID() const
+{
+    return GetClass()->GetFName().GetIndex();
+}
+
+// UByteProperty::CopySingleValue
+void UByteProperty::CopySingleValue(void *Dest, void *Src, UObject *SuperObject)
+{
+    *static_cast<BYTE *>(Dest) = *static_cast<BYTE *>(Src);
+}
+
+// UIntProperty::CopySingleValue. The linker folded those of the float, name and object
+// properties into it.
+void UIntProperty::CopySingleValue(void *Dest, void *Src, UObject *SuperObject)
+{
+    *static_cast<INT *>(Dest) = *static_cast<INT *>(Src);
+}
+
+// UIntProperty::CopyCompleteValue. The linker folded those of the float and name properties
+// into it.
+void UIntProperty::CopyCompleteValue(void *Dest, void *Src, UObject *SuperObject)
+{
+    if (ArrayDim == 1)
+        *static_cast<INT *>(Dest) = *static_cast<INT *>(Src);
+    else
+        for (INT i = 0; i < ArrayDim; i++)
+            static_cast<INT *>(Dest)[i] = static_cast<INT *>(Src)[i];
+}
+
+// UBoolProperty::CopySingleValue: replaces one bit of a word of bits.
+void UBoolProperty::CopySingleValue(void *Dest, void *Src, UObject *SuperObject)
+{
+    *static_cast<DWORD *>(Dest) = (*static_cast<DWORD *>(Dest) & ~BitMask)
+        | (*static_cast<DWORD *>(Src) & BitMask);
+}
+
 void UByteProperty::SerializeItem(FArchive &Ar, void *Value, INT MaxReadBytes) const
 {
     Ar << *static_cast<BYTE *>(Value);

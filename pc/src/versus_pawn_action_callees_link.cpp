@@ -3,7 +3,6 @@
 //
 // Never a unit of its own. The functions that have a unit elsewhere are copies on this header's
 // classes, so that the link gives the caller the registers retail uses.
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_pawn_action_layout.h"
 #include "versus_pawn_actions.h"
 

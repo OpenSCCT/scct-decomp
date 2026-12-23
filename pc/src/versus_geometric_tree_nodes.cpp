@@ -1,8 +1,8 @@
-// versus_geometric_tree_nodes.cpp -- searching, sorting, loading and saving the tree's nodes
+// versus_geometric_tree_nodes.cpp -- the nodes of the search tree over a level's elements
 
 #include "versus_geometric_tree.h"
 
-// Reads or writes a node by pointer, creating it when the archive loads.
+// operator<<: reads or writes a node by pointer, creating it when the archive loads.
 FArchive &operator<<(FArchive &Ar, FGeometricNode *&Node)
 {
     INT Kind;
@@ -37,6 +37,13 @@ FArchive &operator<<(FArchive &Ar, FGeometricNode *&Node)
     }
     Node->Serialize(Ar);
     return Ar;
+}
+
+// FGeometricSplit::~FGeometricSplit
+FGeometricSplit::~FGeometricSplit()
+{
+    delete Below;
+    delete Above;
 }
 
 // FGeometricSplitX::Find

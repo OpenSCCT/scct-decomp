@@ -2,7 +2,6 @@
 // context
 //
 // Compiled without /GL, so the link keeps the function on the ordinary member convention.
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_sbase_mission_types.h"
 
 void UseLevelTrace(ULevel *Level, FCheckResult &Hit, AActor *Actor, const FVector &End,

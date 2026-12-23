@@ -32,7 +32,24 @@ public:
         ArrayNum = ArrayMax = 0;
     }
     INT Num() const { return ArrayNum; }
-    __declspec(noinline) INT Add(INT Count, INT ElementSize);
+    INT Add(INT Count, INT ElementSize)
+    {
+        INT Index = ArrayNum;
+        if ((ArrayNum += Count) > ArrayMax) {
+            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+            if (!Data)
+                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
+            else
+                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
+        }
+        return Index;
+    }
+    INT AddZeroed(INT ElementSize, INT Count)
+    {
+        INT Index = Add(Count, ElementSize);
+        appMemzero((BYTE *)Data + Index * ElementSize, Count * ElementSize);
+        return Index;
+    }
     __declspec(noinline) void Empty(INT ElementSize, INT Slack);
     __declspec(noinline) void Remove(INT Index, INT Count, INT ElementSize);
 };
@@ -43,21 +60,7 @@ public:
     ~TArray();
     T &operator()(INT i) { return ((T *)Data)[i]; }
     void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    // FAKEMATCH: the original calls FArray::AddZeroed, 0x15400, which calls FArray::Add. Retail
-    // expands both calls in the one place that uses this; here the growth is written out.
-    __forceinline INT AddZeroed(INT Count = 1)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (!Data)
-                Data = GMalloc->Malloc(ArrayMax * sizeof(T), L"FArray::Add");
-            else
-                Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
-        }
-        appMemzero(&(*this)(Index), Count * sizeof(T));
-        return Index;
-    }
+    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
     void Remove(INT Index, INT Count = 1);
     void Empty(INT Slack = 0);
     INT AddItem(const T &Item);

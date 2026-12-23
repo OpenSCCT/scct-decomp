@@ -2,7 +2,6 @@
 //
 // Never a unit of its own and not a reconstruction. The bodies tell the link which registers the
 // level's functions take their arguments in and what their callers may assume.
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_sbase_mission_types.h"
 
 UBOOL LineTouches(AActor *Actor, FLOAT Length, DWORD TraceFlags);

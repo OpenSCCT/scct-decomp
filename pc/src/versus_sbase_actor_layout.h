@@ -194,6 +194,8 @@ struct FFrame {
 struct FStateFrame : public FFrame {
     BYTE    unk_14[0x4];
     UState *StateNode;
+    BYTE    unk_1c[0x8];
+    INT     LatentAction;       // the latent function the state waits for; name inferred
 };
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
@@ -444,14 +446,17 @@ public:
     struct FCheckResult TraceBone(FVector TraceEnd, FVector TraceStart, bool bTraceActors,
                                   bool bGetMaterial);
 
-    virtual void VirtualSlot22();
+    DECLARE_NATIVE(execSleep)
+    DECLARE_NATIVE(execSetTimer)
+
+    virtual void GetViewpoint(FVector &OutLocation, FRotator &OutRotation); // name invented
     virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
                                      UPackageMap *Map, UActorChannel *Channel);
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
     virtual void VirtualSlot26();
     virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
+    virtual FLOAT WorldLightRadius();
     virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
     virtual void VirtualSlot30();
     virtual void VirtualSlot31();
@@ -1280,6 +1285,8 @@ public:
     DECLARE_NATIVE(execSelectNextPadUp)
     DECLARE_NATIVE(execDecCharge)
     DECLARE_NATIVE(execAddCharge)
+    DECLARE_NATIVE(execServerDecCharge)
+    DECLARE_NATIVE(execServerAddCharge)
     void eventServerDecCharge(BYTE NbCharge);
     void eventServerAddCharge(BYTE NbCharge);
 
@@ -1332,6 +1339,8 @@ public:
 class ASGadMultiMinesLauncher : public ASGadget {
 public:
     DECLARE_NATIVE(execUseMine)
+    DECLARE_NATIVE(execSelectNextMineType)
+    DECLARE_NATIVE(execSelectPreviousMineType)
 
     BYTE NbIT;
     UClass *MineClass[3];
@@ -1582,10 +1591,12 @@ public:
 // Engine.Controller: 0x3c4 bytes
 class AController : public AActor {
 public:
+    DECLARE_NATIVE(execInLatentExecution)
+    DECLARE_NATIVE(execWaitForLanding)
     virtual void VirtualSlot78();
     virtual void VirtualSlot79();
-    virtual void VirtualSlot80();
-    virtual void VirtualSlot81();
+    virtual UBOOL IsLocalPlayerController();
+    virtual UBOOL WantsLedgeCheck();
     virtual void VirtualSlot82();
 
     FName PreviousState;
@@ -1648,6 +1659,7 @@ public:
 // Engine.PlayerController: 0x604 bytes
 class APlayerController : public AController {
 public:
+    virtual UBOOL WantsLedgeCheck();
     virtual void VirtualSlot83();
     DECLARE_NATIVE(execStartFadeEffect)
 
@@ -1765,6 +1777,8 @@ public:
 // SBase.SPlayerController: 0xc70 bytes
 class ASPlayerController : public APlayerController {
 public:
+    virtual void GetViewpoint(FVector &OutLocation, FRotator &OutRotation);
+
     BYTE GrabReleaseMethode;
     BYTE LocToRelease;
     BYTE FRDir;
@@ -2123,6 +2137,7 @@ public:
     DECLARE_NATIVE(execUpdateView)
     DECLARE_NATIVE(execSGetCamModeStringFromEnum)
     DECLARE_NATIVE(execInitCameraSettings)
+    DECLARE_NATIVE(execSetMode)
     UBOOL LoadCameraParameters(INT Mode);
     FString GetCamModeStringFromEnum(INT Mode);
     void UpdateView(FRotator Rot);
@@ -2200,6 +2215,7 @@ class ASObjective : public AActor {
 public:
     virtual void Desactivate();
     DECLARE_NATIVE(execNotifyTriggering)
+    DECLARE_NATIVE(execScheduleReset)
     void Reset();
     void ScheduleReset(INT Time);
     void eventEv_AddRemoveObjectiveOnClientHud(UBOOL bAdd);
@@ -2295,6 +2311,7 @@ public:
                                      UPackageMap *Map, UActorChannel *Channel);
     virtual UBOOL CanUse(ASPlayerController *TheController);
     virtual void VirtualSlot79();
+    DECLARE_NATIVE(execPostInteract)
 
     FLOAT ItRadius;
     FLOAT ItHeight;
@@ -2323,6 +2340,9 @@ public:
                                      UPackageMap *Map, UActorChannel *Channel);
     virtual void Desactivate();
     virtual INT GetProgress();  // name invented
+    DECLARE_NATIVE(execGetTriggerTime)
+    DECLARE_NATIVE(execIsActive)
+    DECLARE_NATIVE(execDesactivate)
     void eventTriggering(UBOOL Status);
     void eventDoReset();
 
@@ -2475,6 +2495,7 @@ class ASCamNetwork : public ASStickyCam {
 public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
+    DECLARE_NATIVE(execAuthorizeEnergy)
 
     ASCamNetwork *NextCam;
     ASCamNetwork *PrevCam;

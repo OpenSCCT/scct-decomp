@@ -17,19 +17,8 @@ inline FString::~FString()
     }
 }
 
-// FAKEMATCH: the original is TArray::AddItem with FArray::Add expanded by the link.
-inline void AddChild(TArray<FTreeItem *> &A, FTreeItem *Item)
-{
-    INT Index = A.ArrayNum;
-    if ((A.ArrayNum += 1) > A.ArrayMax) {
-        A.ArrayMax = A.ArrayNum + 3 * A.ArrayNum / 8 + 32;
-        if (!A.Data)
-            A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(FTreeItem *), L"FArray::Add");
-        else
-            A.Data = GMalloc->Realloc(A.Data, A.ArrayMax * sizeof(FTreeItem *), L"FArray");
-    }
-    A(Index) = Item;
-}
+// Retail keeps this text in writable data, apart from the pooled literals.
+TCHAR NoClass[] = L"";
 
 // FConfigItem::Expand: one line for every registered preference whose parent is this heading,
 // unless a line of that caption is there already.
@@ -43,12 +32,12 @@ void FConfigItem::Expand()
             if (!appStricmp(*Children(j)->GetCaption(), *NewPrefs(i).Caption))
                 break;
         if (j == Children.Num()) {
-            if (appStricmp(*NewPrefs(i).Class, L""))
-                AddChild(Children, new(L"FObjectConfigItem") FObjectConfigItem(OwnerProperties,
+            if (appStricmp(*NewPrefs(i).Class, NoClass))
+                Children.AddItem(new(L"FObjectConfigItem") FObjectConfigItem(OwnerProperties,
                     this, *NewPrefs(i).Caption, *NewPrefs(i).Class, NewPrefs(i).Immediate,
                     NewPrefs(i).Category));
             else
-                AddChild(Children, new(L"FConfigItem") FConfigItem(
+                Children.AddItem(new(L"FConfigItem") FConfigItem(
                     NewPrefs(i), OwnerProperties, this));
         }
     }

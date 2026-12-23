@@ -1,7 +1,5 @@
 // versus_level_move_actor.cpp -- ULevel::MoveActor
-#define VERSUS_ROTATOR_ADD_TO_CALLED   // retail calls the copy out of line
 #define VERSUS_ROTATOR_EQUAL_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_SUBTRACT_FROM_CALLED   // retail calls the copy out of line
 #include "versus_level_collision_layout.h"
 
 extern UClass Unnamed_10cc1568;
@@ -14,6 +12,9 @@ UBOOL ActorsRelated_91680(AActor *A, AActor *B);
 
 // ULevel::MoveActor: moves an actor by Delta and turns it to NewRotation, up to the first thing
 // that blocks it, and takes the actors attached to it along
+// FAKEMATCH: the original has no VERSUS_ROTATOR_EQUAL_CALLED. FRotator::operator== is an inline member
+// there too, and the link calls it from here and expands the three != beside it. Without the switch this
+// link expands it as well: 98.85%, and 86 to 93% with versus_program_size_link.cpp whole or in part.
 UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta, const FRotator &NewRotation,
                         FCheckResult &Hit, UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases,
                         UBOOL bNoFail, FVector *Refused)

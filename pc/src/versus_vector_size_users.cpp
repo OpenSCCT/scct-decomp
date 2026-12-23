@@ -3,7 +3,6 @@
 //
 // Never a unit of its own. Retail calls the out-of-line copy (0x40750) from objects outside the
 // link-time code generation too, so it keeps the ordinary convention.
-#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
 #include "versus_core_math.h"
 
 

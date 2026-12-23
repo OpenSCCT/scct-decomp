@@ -100,3 +100,10 @@ void Driver_internet_link(Native *Out)
     *Out++ = (Native)&AInternetLink::execGetLastError;
     *Out++ = (Native)&AInternetLink::execGetLocalIP;
 }
+
+// AInternetLink::execIsDataPending
+void AInternetLink::execIsDataPending(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+    *(UBOOL *)Result = DataPending != 0;
+}

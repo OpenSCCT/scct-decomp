@@ -1,7 +1,6 @@
 // versus_pawn_set_physics_link.cpp -- the function ASBasePawn::setPhysics calls, for its link
 //
 // Never a unit of its own: versus_pawn_place_on_reposition.cpp holds the unit.
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_pawn_action_layout.h"
 #include "versus_pawn_actions.h"
 

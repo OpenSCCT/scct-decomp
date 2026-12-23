@@ -24,13 +24,3 @@ void __fastcall versus_compare_interactions(void *self, unsigned reserved_edx,
     ++frame->code;
     *result = compare_priority(first, second);
 }
-void __fastcall versus_post_interact(struct Interaction *self, unsigned reserved_edx,
-                                     struct ScriptFrame *frame, void *result) {
-    void *instigator = 0;
-    int subinteraction;
-    read_argument(frame, &instigator);
-    subinteraction = 0;
-    read_argument(frame, &subinteraction);
-    ++frame->code;
-    self->flags &= ~1u;
-}

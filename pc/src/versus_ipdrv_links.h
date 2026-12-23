@@ -86,6 +86,7 @@ public:
     DECLARE_NATIVE(execIpAddrToString)
     DECLARE_NATIVE(execStringToIpAddr)
     DECLARE_NATIVE(execGetLocalIP)
+    DECLARE_NATIVE(execIsDataPending)
 
     void eventResolved(FIpAddr Addr)
     {
