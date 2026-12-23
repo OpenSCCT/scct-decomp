@@ -36,12 +36,7 @@ public:
 };
 #pragma pack(pop)
 
-// This array clears 16-byte elements and reserves four entries after the viewport pass.
-class UnnamedPlaneArray_68dc0 : public FArray {
-public:
-    void Reset();
-};
-
+#include "versus_plane_array.h"
 
 // Engine registers Player with a size of 0x68 and Viewport with a size of 0x190.
 class UPlayer : public UObject, public FOutputDevice, public FExec {

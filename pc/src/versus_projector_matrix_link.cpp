@@ -70,8 +70,8 @@ FMatrix FCoords::Matrix() const
 template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-// UnnamedBox_4f800::operator+=
-UnnamedBox_4f800 &UnnamedBox_4f800::operator+=(const FVector &Other)
+// FBox::operator+=
+FBox &FBox::operator+=(const FVector &Other)
 {
     if (Min.X - Max.X != 1.f) {
         Min.X = ::Min(Min.X, Other.X);

@@ -47,15 +47,14 @@ struct FRangeVector {
 };
 
 // A box whose corners span exactly one unit along X is empty.
-struct UnnamedBox_86830 {
+struct FBox {
     FVector Min;
     FVector Max;
 
     UBOOL IsEmpty() const { return Min.X - Max.X == 1.0f; }
     void Init();                                            // RVA 0x81b40
-    UnnamedBox_86830 &operator+=(const UnnamedBox_86830 &Other);        // RVA 0x86830
+    FBox &operator+=(const FBox &Other);        // RVA 0x86830
 };
-typedef UnnamedBox_86830 FBox;
 
 enum ELevelTick {
     LEVELTICK_TimeOnly = 0,
@@ -363,7 +362,7 @@ UBOOL AEmitter::Tick(FLOAT DeltaTime, ELevelTick TickType)
 void Escape(void *);
 extern const FVector *GMath_UnitX;
 extern const FVector *GMath_Zero;
-__declspec(noinline) void UnnamedBox_86830::Init()
+__declspec(noinline) void FBox::Init()
 {
     Min = *GMath_UnitX;
     Max = *GMath_Zero;

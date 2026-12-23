@@ -42,14 +42,9 @@ public:
     void Remove(INT Index, INT Count, INT ElementSize); // 0x119c0
 };
 
-// Neutral name: array of 16-byte elements reset to four slots of slack.
-class UnnamedPlaneArray_68dc0 : public FArray
-{
-public:
-    __declspec(noinline) void Reset();
-};
+#include "versus_plane_array.h"
 
-void UnnamedPlaneArray_68dc0::Reset()
+__declspec(noinline) void UnnamedPlaneArray_68dc0::Reset()
 {
     Empty(sizeof(FPlane), 4);
 }

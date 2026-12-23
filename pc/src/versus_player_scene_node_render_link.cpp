@@ -92,11 +92,7 @@ __declspec(noinline) void UProxyBitmapMaterial::SetTextureInterface(FTexture *Te
     unk_5f[1] = appCeilLogTwo(Height);
 }
 
-// The array of planes a viewport resets when it has drawn them. Name of the class neutral.
-class UnnamedPlaneArray_68dc0 : public FArray {
-public:
-    void Reset();
-};
+#include "versus_plane_array.h"
 
 // UnnamedPlaneArray_68dc0::Reset, 0x68dc0
 __declspec(noinline) void UnnamedPlaneArray_68dc0::Reset()

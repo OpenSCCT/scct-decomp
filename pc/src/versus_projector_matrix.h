@@ -104,8 +104,7 @@ extern const FVector *GMath_Zero;
 extern const FVector *GMath_UnitX;
 
 // An empty box is marked by Min.X - Max.X == 1.
-class UnnamedBox_4f800 {
-public:
+struct FBox {
     FVector Min;
     FVector Max;
 
@@ -115,7 +114,7 @@ public:
         Min = *GMath_UnitX;
         Max = *GMath_Zero;
     }
-    UnnamedBox_4f800 &operator+=(const FVector &Other);
+    FBox &operator+=(const FVector &Other);
 };
 
 class UMaterial {
@@ -187,7 +186,7 @@ public:
     FMatrix GradientMatrix;      // 0x3b8
     FMatrix Matrix;              // 0x3f8
     FVector OldLocation;         // 0x438
-    UnnamedBox_4f800 Box;        // 0x444
+    FBox Box;        // 0x444
     INT FOV;                     // 0x45c
     INT MaxTraceDistance;        // 0x460
     FProjectorRenderInfo *RenderInfo; // 0x464

@@ -228,6 +228,8 @@ struct FModifierFields
 extern UClass *UTexModifier_StaticClass;
 struct UnnamedLevel_3b0 { BYTE unk_0[0x3b0]; void *TimeSource; };
 
+// FAKEMATCH: the original is the template CheckMaterial, 0x73830, whose last parameter is a plain UBOOL.
+// volatile on it makes this stand-in read the argument from the stack each time, as retail does.
 __declspec(noinline) UMaterial *CheckBitmapMaterial_73830(FD3DRenderInterface *RI, UMaterial *Material, FD3DModifierInfo *ModifierInfo, volatile UBOOL UseFallback)
 {
     UMaterial *M = Resolve(Material, UseFallback);
@@ -254,6 +256,8 @@ __declspec(noinline) UMaterial *CheckBitmapMaterial_73830(FD3DRenderInterface *R
     return Result;
 }
 
+// FAKEMATCH: the original is the template CheckMaterial, 0x74100, whose last parameter is a plain UBOOL.
+// volatile on it makes this stand-in read the argument from the stack each time, as retail does.
 __declspec(noinline) UMaterial *CheckConstantMaterial_74100(FD3DRenderInterface *RI, UMaterial *Material, FD3DModifierInfo *ModifierInfo, volatile UBOOL UseFallback)
 {
     UMaterial *M = Resolve(Material, UseFallback);

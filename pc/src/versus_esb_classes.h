@@ -109,16 +109,14 @@ extern const FVector &GMath_Zero;
 extern const FVector &GMath_UnitX;
 
 // A box between two corners. An empty box has the unit vector X for its lower corner and zero for
-// its upper one, which no real box can have. The link names it after its first known function.
-class UnnamedBox_4f800 {
-public:
-    UnnamedBox_4f800() : Min(GMath_UnitX), Max(GMath_Zero) {}
-    UnnamedBox_4f800 &operator+=(const FVector &Other);     // RVA 0x4f820
+// its upper one, which no real box can have.
+struct FBox {
+    FBox() : Min(GMath_UnitX), Max(GMath_Zero) {}
+    FBox &operator+=(const FVector &Other);     // RVA 0x4f820
 
     FVector Min;
     FVector Max;
 };
-typedef UnnamedBox_4f800 FBox;
 
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };

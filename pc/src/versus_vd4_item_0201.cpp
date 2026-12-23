@@ -99,27 +99,15 @@ UBOOL FVector::Normalize()
     return 0;
 }
 
-// Box with Min/Max corners and no IsValid flag: SCCT marks an empty box by
-// Min.X - Max.X == 1 (neutral name; the class name is not recovered).
-class UnnamedBox_4f800
-{
-public:
-    FVector Min;
-    FVector Max;
-    UBOOL IsValid() const { return Min.X - Max.X != 1.f; }
-    UBOOL CheckValid() const;
-    UnnamedBox_4f800 &operator+=(const FVector &Other);
-};
-
 #pragma auto_inline(off)
 // 0x4f800 (LTCG: this in EAX)
-UBOOL UnnamedBox_4f800::CheckValid() const
+UBOOL FBox::CheckValid() const
 {
     return IsValid();
 }
 
 // 0x4f820 (LTCG: this in ECX, Other in EDX)
-UnnamedBox_4f800 &UnnamedBox_4f800::operator+=(const FVector &Other)
+FBox &FBox::operator+=(const FVector &Other)
 {
     if (IsValid())
     {
@@ -277,6 +265,6 @@ void Escape(void *);
 TMap<UObject *, INT> *Driver_4f670(void *Mem) { Escape(&GMalloc); return new(Mem) TMap<UObject *, INT>; }
 typedef FArchive &(*SerializeArrayFn)(FArchive &, TArrayUnnamed &);
 FArchive *Driver_4f6c0(FArchive *Ar, TArrayUnnamed *A) { Escape((void *)(SerializeArrayFn)operator<<); return &(*Ar << *A); }
-UBOOL Driver_4f800(const UnnamedBox_4f800 *B) { return B->CheckValid(); }
-void Driver_4f820(UnnamedBox_4f800 *B, const FVector *V) { *B += *V; }
+UBOOL Driver_4f800(const FBox *B) { return B->CheckValid(); }
+void Driver_4f820(FBox *B, const FVector *V) { *B += *V; }
 FLOAT Driver_4f910(const FVector *A, const FVector *B) { return FDistSquared(*A, *B); }

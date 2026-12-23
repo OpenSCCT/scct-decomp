@@ -109,15 +109,15 @@ template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B;
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
 // Six-float box; neutral name. Min.X - Max.X == 1 marks it as empty.
-struct UnnamedBox_86830 {
+struct FBox {
     FVector Min;
     FVector Max;
-    UnnamedBox_86830 &operator+=(const UnnamedBox_86830 &Other);
-    UnnamedBox_86830 operator+(const UnnamedBox_86830 &Other) const;
+    FBox &operator+=(const FBox &Other);
+    FBox operator+(const FBox &Other) const;
 };
 
 // RVA 0x86830: `this` in EDX, Other in EAX.
-UnnamedBox_86830 &UnnamedBox_86830::operator+=(const UnnamedBox_86830 &Other)
+FBox &FBox::operator+=(const FBox &Other)
 {
     if (Min.X - Max.X != 1.f)
     {
@@ -136,9 +136,9 @@ UnnamedBox_86830 &UnnamedBox_86830::operator+=(const UnnamedBox_86830 &Other)
 }
 
 // RVA 0x867c0: `this` in EAX, result in ESI, Other on the stack.
-UnnamedBox_86830 UnnamedBox_86830::operator+(const UnnamedBox_86830 &Other) const
+FBox FBox::operator+(const FBox &Other) const
 {
-    return UnnamedBox_86830(*this) += Other;
+    return FBox(*this) += Other;
 }
 
 // 32-byte element; serializer at RVA 0x86b40. Neutral name.
@@ -287,7 +287,7 @@ struct UnnamedGroup_82440 {
     DWORD B;                    // +0x1c
     TArray<UnnamedRecord_869e0> Records;  // +0x20
 };
-void Driver_867c0(UnnamedBox_86830 *R, const UnnamedBox_86830 *A, const UnnamedBox_86830 *B)
+void Driver_867c0(FBox *R, const FBox *A, const FBox *B)
 {
     R[0] = A[0] + B[0];
     R[1] = A[1] + B[1];
