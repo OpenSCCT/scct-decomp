@@ -1,6 +1,4 @@
-// actor_physics_rotation.cpp -- AActor::physicsRotation (Versus)
-//
-// Member names and offsets come from the script class index. Built with /GL and linked with /LTCG.
+// actor_physics_rotation.cpp -- AActor::physicsRotation: turns an actor by its rotation rate
 #include "actor_turning.h"
 
 // AActor::physicsRotation: turns the actor by RotationRate, freely or as far as DesiredRotation.

@@ -1,12 +1,5 @@
-// Work item 0074 (RVA 0xa8df0-0xa9054): TLazyArray<BYTE> and a TArray of an
-// unnamed 0xa4-byte element, from an LTCG object (custom register conventions).
-//  0xa8df0 TLazyArray<BYTE>::~TLazyArray (vtable 0x10c08b00; SavedAr->DetachLazyLoader).
-//  0xa8e50 TLazyArray<BYTE>::Load (Tell / Seek / serialize / SavedPos *= -1).
-//  0xa8ea0 operator<<(FArchive&, TArray<BYTE>&): archive in EAX, array in EBX.
-//  0xa8f40 TArray<FUnnamedElement_a9000>::~TArray, this on the stack.
-//  0xa8fb0 TArray<FUnnamedElement_a9000>::Remove, this on the stack, Index in EDI.
-//  0xa9000 FUnnamedElement_a9000::~FUnnamedElement_a9000 (implicit), this on the stack.
-// The 0xa4-byte element type is not named anywhere in the binary.
+// texture_lazy_arrays_load.cpp -- mip data that is loaded when it is needed: loading and
+// destruction
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -27,7 +20,7 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 // TArray<BYTE>::~TArray is out of line at 0xf250 (another object).
 
-// RVA 0xa8ea0.
+// operator<<
 FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A)
 {
     A.CountBytes(Ar);
@@ -55,14 +48,14 @@ FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A)
     return Ar;
 }
 
-// RVA 0xa8df0.
+// TLazyArray<BYTE>::~TLazyArray
 template <> TLazyArray<BYTE>::~TLazyArray()
 {
     if (SavedAr)
         SavedAr->DetachLazyLoader(this);
 }
 
-// RVA 0xa8e50.
+// TLazyArray<BYTE>::Load
 template <> void TLazyArray<BYTE>::Load()
 {
     if (SavedPos > 0) {
@@ -74,38 +67,35 @@ template <> void TLazyArray<BYTE>::Load()
     }
 }
 
-struct FUnnamedPartA_a9060 { INT V[3]; };
+struct FElement12 { INT V[3]; };
 // Part element contents are unknown (their arrays only matter here).
-struct FUnnamedPartB_a7bf30 { INT V; };
-// TArray<FUnnamedPartA_a9060>::~TArray is at 0xa9060, TArray<FUnnamedPartB_a7bf30>::~TArray at 0xa7bf30.
+struct FElement4 { INT V; };
 
 // 0xa4-byte element; only the two trailing arrays need destruction.
 struct FUnnamedElement_a9000
 {
     BYTE Header[0x8c];
-    TArray<FUnnamedPartA_a9060> A;     // +0x8c
-    TArray<FUnnamedPartB_a7bf30> B;    // +0x98
+    TArray<FElement12> A;     // +0x8c
+    TArray<FElement4> B;    // +0x98
 };
 
-// RVA 0xa8f40 (with Remove at 0xa8fb0 and the element destructor at 0xa9000).
+// TArray<FUnnamedElement_a9000>::~TArray
 template <> TArray<FUnnamedElement_a9000>::~TArray()
 {
     Remove(0, ArrayNum);
 }
 
-// The part arrays' destructors (0xa9060, 0xa7bf30) are the same template body;
-// defined here so the LTCG link gives them their retail this-on-stack form.
-template <> TArray<FUnnamedPartA_a9060>::~TArray()
+// Recorded from another file. This copy is here for the link.
+template <> TArray<FElement12>::~TArray()
 {
     Remove(0, ArrayNum);
 }
-template <> TArray<FUnnamedPartB_a7bf30>::~TArray()
+template <> TArray<FElement4>::~TArray()
 {
     Remove(0, ArrayNum);
 }
 
-// Stand-in for the compact index serializer (RVA 0x1ea40, published in
-// item 0116), defined so the LTCG link gives it its retail ESI/EDI form.
+// Recorded from another file. This copy is here for the link.
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.IsSaving()) {
@@ -163,7 +153,7 @@ FArchive &Driver_a8ea0(FArchive &Ar, char *Owner)
     Escape(&GMalloc);
     return Ar << *(TArray<BYTE> *)(Owner + 0x10);
 }
-void Driver_a8f40(TArray<FUnnamedElement_a9000> *A, TArray<FUnnamedElement_a9000> *B)
+void Driver_TPairArray_dtor(TArray<FUnnamedElement_a9000> *A, TArray<FUnnamedElement_a9000> *B)
 {
     A->~TArray();
     B->~TArray();

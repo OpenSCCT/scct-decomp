@@ -1,4 +1,5 @@
-// Work item 0338: Versus RVA 0x92b40-0x92db2.
+// actor_transpose.cpp -- a phase name's comparison, two yes-or-no questions about an actor, and
+// the transpose of an axis system
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
@@ -7,70 +8,68 @@
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
-// Neutral name: an object holding a period-like divisor at 0x10c and a
-// counter at 0x110 (evidence too thin for an Unreal name).
-struct UnnamedTick_92b40
+// Something that happens once every Prime ticks of a counter.
+struct UClass
 {
     char unk_0[0x10c];
-    DWORD Period;   // 0x10c
-    DWORD Counter;  // 0x110
+    DWORD Prime;   // 0x10c
+    DWORD PrimeProduct;  // 0x110
 };
 
-// Neutral name for the thiscall owner at 0x92b40.
-class UnnamedClass_92b40
+// The object that knows which one is current.
+class UObject
 {
 public:
     char unk_0[0x24];
-    UnnamedTick_92b40 *Current; // 0x24
-    UBOOL IsInPhase(UnnamedTick_92b40 *Other);
+    UClass *Class; // 0x24
+    UBOOL IsA(UClass *Other);
 };
 
-// RVA 0x92b40
-UBOOL UnnamedClass_92b40::IsInPhase(UnnamedTick_92b40 *Other)
+// UObject::IsA
+UBOOL UObject::IsA(UClass *Other)
 {
-    if (Other && Current != Other)
-        return Current->Counter % Other->Period == 0;
+    if (Other && Class != Other)
+        return Class->PrimeProduct % Other->Prime == 0;
     return 1;
 }
 
-// RVA 0x92bf0
+// FString::operator!=
 UBOOL FString::operator!=(const FString &Other) const
 {
     return appStricmp(**this, *Other) != 0;
 }
 
-// Neutral name: an actor-like object with flag words at 0x2f0/0x2f4
-// (LTCG: this arrives in EAX). Bit meanings are not recovered.
-class UnnamedActor_92b80
+// An actor whose class is not identified.
+class AActor
 {
 public:
     char unk_0[0x100];
-    void *Ref100;        // 0x100
+    void *StaticMesh;        // 0x100
     char unk_104[0x238 - 0x104];
-    void *Ref238;        // 0x238
+    void *Brush;        // 0x238
     char unk_23c[0x2f0 - 0x23c];
     DWORD Flags2F0;      // 0x2f0
     DWORD Flags2F4;      // 0x2f4
-    UBOOL CheckA();
-    UBOOL CheckB();
+    UBOOL IsMovingMesh();
+    UBOOL HasBrushModel();
 };
 
-// RVA 0x92b80
-UBOOL UnnamedActor_92b80::CheckA()
+// AActor::IsMovingMesh
+UBOOL AActor::IsMovingMesh()
 {
-    return (Flags2F0 & 0x1000) && Ref100 && (Flags2F4 & 0x4000);
+    return (Flags2F0 & 0x1000) && StaticMesh && (Flags2F4 & 0x4000);
 }
 
-// RVA 0x92bb0
-UBOOL UnnamedActor_92b80::CheckB()
+// AActor::HasBrushModel
+UBOOL AActor::HasBrushModel()
 {
-    return Ref238 && (Flags2F4 & 0x2000);
+    return Brush && (Flags2F4 & 0x2000);
 }
 
-// Retail helper at 0x40ab0 (cdecl, writes the result through Out).
+// The direction V, turned into the axes of Coords.
 void TransformVectorByCoords(const FCoords &Coords, const FVector &V, FVector &Out);
 
-// The expansion of FVector::TransformVectorBy (0x40b60). A function of its own here, because the member
+// The expansion of FVector::TransformVectorBy. A function of its own here, because the member
 // is also called out of line by a unit that this file is linked into.
 inline FVector TransformedBy(const FVector &V, const FCoords &Coords)
 {
@@ -79,7 +78,7 @@ inline FVector TransformedBy(const FVector &V, const FCoords &Coords)
     return Result;
 }
 
-// RVA 0x92c40
+// FCoords::Transpose
 FCoords FCoords::Transpose() const
 {
     return FCoords
@@ -91,14 +90,14 @@ FCoords FCoords::Transpose() const
     );
 }
 
-// RVA 0x92d00
+// FCoords::operator*
 FCoords FCoords::operator*(const FCoords &Coords) const
 {
     return FCoords(*this) *= Coords;
 }
 
 // Scaffolding for the link, not part of the unit.
-UBOOL Driver_92b80(UnnamedActor_92b80 *A) { return A->CheckA(); }
-UBOOL Driver_92bb0(UnnamedActor_92b80 *A) { return A->CheckB(); }
-void Driver_92c40(FCoords *Out, const FCoords *C) { *Out = C->Transpose(); }
+UBOOL Driver_AActor_IsMovingMesh(AActor *A) { return A->IsMovingMesh(); }
+UBOOL Driver_AActor_HasBrushModel(AActor *A) { return A->HasBrushModel(); }
+void Driver_FCoords_Transpose(FCoords *Out, const FCoords *C) { *Out = C->Transpose(); }
 void Driver_92d00(FCoords *Out, const FCoords *C, const FCoords *Transform) { *Out = *C * *Transform; }

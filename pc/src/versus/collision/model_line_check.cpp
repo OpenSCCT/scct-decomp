@@ -1,5 +1,8 @@
-// model_line_check.cpp -- BSP model checks of a box against the leaf hulls (Versus)
+// model_line_check.cpp -- UModel::PointCheck: does a box around a point touch the level's solid
 #include "model_hull_check.h"
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../math/core_math.h"
 
 // State shared by the box checks: the hull of the leaf being tested, in world space.
 class FModelHullCheck {
@@ -164,46 +167,6 @@ public:
     }
 };
 
-// UModel::PointCheck
-UBOOL UModel::PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Location,
-                         const FVector &Extent, DWORD ExtraNodeFlags)
-{
-    Result.Normal = GMath_Zero;
-    Result.Location = Location;
-    Result.Primitive = this;
-    Result.Actor = Owner;
-    Result.Time = 0.f;
-    UBOOL Outside = RootOutside;
-    if (Nodes.Num()) {
-        if (!(Extent == GMath_Zero)) {
-            FModelPointHullCheck Check(Result, this, Owner, Location, Extent, ExtraNodeFlags);
-            return Check.Filter(0, 0, Outside);
-        }
-
-        INT iNode = 0;
-        INT iPrevNode;
-        INT IsFront;
-        FMatrix LocalToWorld;
-        FMatrix TA;
-        if (Owner) {
-            Owner->LocalToWorld(LocalToWorld);
-            TA = LocalToWorld.TransposeAdjoint();
-        } else {
-            TA = LocalToWorld = GIdentityMatrix;
-        }
-        do {
-            iPrevNode = iNode;
-            const FBspNode &Node = Nodes(iNode);
-            IsFront = Node.Plane.TransformByUsingAdjointT(LocalToWorld, TA)
-                          .PlaneDot(Location) > 0.f;
-            Outside = Node.ChildOutside(IsFront, Outside);
-            iNode = Node.iChild[IsFront];
-        } while (iNode != INDEX_NONE);
-        Result.Item = iPrevNode * 2 + IsFront;
-    }
-    return Outside;
-}
-
 class FModelLineHullCheck : public FModelHullCheck {
 public:
     FVector End;                          // 0x5d0
@@ -338,6 +301,64 @@ public:
     }
 };
 
+// Scaffolding for the link, not part of the unit.
+inline void *operator new(unsigned int, void *Mem) { return Mem; }
+
+void Escape(void *);
+
+// for the collision clip state (no symbol in the original).
+// UModel::PointCheck
+UBOOL UModel::PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Location,
+                         const FVector &Extent, DWORD ExtraNodeFlags)
+{
+    Result.Normal = GMath_Zero;
+    Result.Location = Location;
+    Result.Primitive = this;
+    Result.Actor = Owner;
+    Result.Time = 0.f;
+    UBOOL Outside = RootOutside;
+    if (Nodes.Num()) {
+        if (!(Extent == GMath_Zero)) {
+            FModelPointHullCheck Check(Result, this, Owner, Location, Extent, ExtraNodeFlags);
+            return Check.Filter(0, 0, Outside);
+        }
+
+        INT iNode = 0;
+        INT iPrevNode;
+        INT IsFront;
+        FMatrix LocalToWorld;
+        FMatrix TA;
+        if (Owner) {
+            Owner->LocalToWorld(LocalToWorld);
+            TA = LocalToWorld.TransposeAdjoint();
+        } else {
+            TA = LocalToWorld = GIdentityMatrix;
+        }
+        do {
+            iPrevNode = iNode;
+            const FBspNode &Node = Nodes(iNode);
+            IsFront = Node.Plane.TransformByUsingAdjointT(LocalToWorld, TA)
+                          .PlaneDot(Location) > 0.f;
+            Outside = Node.ChildOutside(IsFront, Outside);
+            iNode = Node.iChild[IsFront];
+        } while (iNode != INDEX_NONE);
+        Result.Item = iPrevNode * 2 + IsFront;
+    }
+    return Outside;
+}
+
+// Scaffolding for the link, not part of the unit.
+UBOOL Driver_FModelLineHullCheck_ClipPlane(FModelLineHullCheck *Check, const FPlane *Planes, INT Count, INT Item)
+{
+    for (INT i = 0; i < Count; i++) {
+        if (!Check->ClipPlane(Planes[i], Item))
+            return 0;
+    }
+    if (!Check->ClipPlane(Planes[0], -1))
+        return 0;
+    return 1;
+}
+
 // FindHitNode: the coplanar node whose polygon holds the point, or INDEX_NONE.
 INT FindHitNode(UModel *Model, const FVector &Point, INT iNode)
 {
@@ -362,9 +383,6 @@ INT FindHitNode(UModel *Model, const FVector &Point, INT iNode)
     return INDEX_NONE;
 }
 
-// Scaffolding for the link, not part of the unit.
-inline void *operator new(unsigned int, void *Mem) { return Mem; }
-void Escape(void *);
 void Driver_HullCheck(FCheckResult &Hit, UModel *Model, AActor *Owner, const FVector &Location,
                       const FVector &Extent, DWORD Flags, FModelLineHullCheck *Check)
 {

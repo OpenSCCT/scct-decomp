@@ -54,7 +54,7 @@ ASGamePlayObject::~ASGamePlayObject()
     ConditionalDestroy();
 }
 
-// Scaffolding for the link, not part of the units.
+// Scaffolding for the link, not part of the unit.
 void Driver_SBaseArrayOwners(ASMission *Mission, ASBasePawn *Pawn, ASProjMarqueurSpy *Marker,
                              ASTriggerLight *Light, ASVolumetricSensor *Sensor,
                              USXBoxLiveRef *Live, ASLift *Lift, ASGamePlayObject *Object)

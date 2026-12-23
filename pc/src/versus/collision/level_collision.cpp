@@ -1,7 +1,10 @@
+// level_collision.cpp -- ULevel: moves, traces and checks against the level's actors
+
 #include "../build.h"
 #include "check_result.h"
 #include "level_collision.h"
 
+// ULevel::SingleLineCheck
 UBOOL ULevel::SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
                               const FVector &Start, DWORD TraceFlags, const FVector &Extent)
 {

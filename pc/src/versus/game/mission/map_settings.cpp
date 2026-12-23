@@ -1,3 +1,4 @@
+// map_settings.cpp -- the settings a server keeps for each map
 #include "../../build.h"
 #include "../../object/object_unmerged.h"
 #include "../../core/memory_allocator.h"

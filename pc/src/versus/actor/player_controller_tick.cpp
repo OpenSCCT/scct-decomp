@@ -1,7 +1,7 @@
 // player_controller_tick.cpp -- the per-frame work of a player controller
 #include "actor_tick_layout.h"
 
-// APlayerController::Tick, 0x130240
+// APlayerController::Tick
 UBOOL APlayerController::Tick(FLOAT DeltaTime, ELevelTick TickType)
 {
     bTicked = GetLevel()->Ticked;
@@ -45,7 +45,7 @@ UBOOL APlayerController::Tick(FLOAT DeltaTime, ELevelTick TickType)
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_130240(APlayerController *Controller, FLOAT DeltaTime, ELevelTick TickType)
+void Driver_APlayerController_Tick(APlayerController *Controller, FLOAT DeltaTime, ELevelTick TickType)
 {
     Controller->APlayerController::Tick(DeltaTime, TickType);
 }

@@ -34,7 +34,7 @@ UBOOL LineTouchesBox(const FVector &Center, const FVector &Radii, const FVector 
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_118020(const FVector *V)
+void Driver_LineTouchesBox(const FVector *V)
 {
     if (LineTouchesBox(V[0], V[1], V[2], V[3], V[4]) || LineTouchesBox(V[5], V[6], V[7], V[8], V[9]))
         Escape(0);

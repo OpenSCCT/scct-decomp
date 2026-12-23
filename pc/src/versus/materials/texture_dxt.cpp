@@ -1,3 +1,4 @@
+// texture_dxt.cpp -- texture compression: DXT3 and DXT5 from colours, and DXT1 and DXT3 back
 #include "../build.h"
 #include "../object/native_class_types.h"
 #include "../canvas/canvas_materials.h"
@@ -20,7 +21,7 @@ void DecompressDXT1(const DWORD *Src, INT Width, INT Height, DWORD *Dest);
 void DecompressDXT3(const DWORD *Src, INT Width, INT Height, DWORD *Dest);
 void DecompressDXT5(const DWORD *Src, INT Width, INT Height, DWORD *Dest);
 
-// 0xf30a0: a DXT3 surface with no transparency becomes DXT1; otherwise decompress to RGBA.
+// a DXT3 surface with no transparency becomes DXT1; otherwise decompress to RGBA.
 // Returns 1 when DXT1 data was produced.
 UBOOL ConvertDXT3(INT USize, FDXT3Block *Src, INT VSize, UBOOL NoData, BYTE **Dest, UBOOL NoDXT1)
 {
@@ -71,7 +72,7 @@ struct FDXT5Block {
     FDXTColorBlock Color;
 };
 
-// 0xf31b0: a DXT5 surface whose alpha endpoints are all opaque becomes DXT1.
+// a DXT5 surface whose alpha endpoints are all opaque becomes DXT1.
 UBOOL ConvertDXT5(INT USize, FDXT5Block *Src, INT VSize, UBOOL NoData, BYTE **Dest, UBOOL NoDXT1)
 {
     _WORD AlphaEnds = 0xffff;

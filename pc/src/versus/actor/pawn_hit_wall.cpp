@@ -1,10 +1,9 @@
-// pawn_hit_wall.cpp -- APawn::processHitWall (0x12ced0): lets the pawn's controller and script
-// react to a wall, unless the pawn can get past it by crouching.
+// pawn_hit_wall.cpp -- APawn::processHitWall: tells the script about a wall the pawn ran into
 #include "actor_physics_layout.h"
 
 #define MAXSTEPHEIGHT 34.f      // the script constant Engine.Actor.MAXSTEPHEIGHT
 
-// APawn::processHitWall, 0x12ced0
+// APawn::processHitWall
 void APawn::processHitWall(FVector &HitNormal, AActor *HitActor)
 {
     if (!HitActor || HitActor->IsA(APawn::StaticClass()))
@@ -43,7 +42,7 @@ void APawn::processHitWall(FVector &HitNormal, AActor *HitActor)
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_12ced0(APawn *Pawn, FVector &HitNormal, AActor *Wall)
+void Driver_APawn_processHitWall(APawn *Pawn, FVector &HitNormal, AActor *Wall)
 {
     Pawn->APawn::processHitWall(HitNormal, Wall);
     Pawn->APawn::processHitWall(HitNormal, Wall);

@@ -1,3 +1,5 @@
+/* modifier_changed.c -- what a modifier does after one of its properties changed */
+
 /* FAKEMATCH: the original members in this range are not recovered; these padding members are not
    named by offset and only push later members into place. */
 struct ObjectClass {

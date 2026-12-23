@@ -1,3 +1,5 @@
+/* class_placement.c -- constructors the class objects call on storage that is already there */
+
 /* Native UClass placement callbacks. The registry supplies allocated storage. */
 
 #include "../core/global_context.h"

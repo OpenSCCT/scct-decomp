@@ -80,8 +80,7 @@ void AActor::SetCollision(UBOOL NewCollideActors, UBOOL NewBlockActors, UBOOL Ne
     bNetDirty = 1;
 }
 
-// Scaffolding for the link, not part of the unit. ActorEncroachmentCheck and BeginTouch have
-// stand-in bodies that take the registers of the retail functions.
+// Scaffolding for the link, not part of the unit.
 void Escape(void *);
 class UPrimitive : public UObject {
 public:

@@ -1,5 +1,5 @@
 // level_move_actor_link.cpp -- bodies ULevel::MoveActor needs in the link
-#define VERSUS_ROTATOR_EQUAL_CALLED   // retail calls the copy out of line
+#define VERSUS_ROTATOR_EQUAL_CALLED   // the original calls the copy out of line
 #include "../math/core_math.h"
 
 #include "level_collision_layout.h"

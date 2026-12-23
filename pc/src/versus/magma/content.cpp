@@ -2,6 +2,15 @@
 #include "heap.h"
 #include "contents.h"
 #include "inlines.h"
+#include "interface/library.h"
+
+template class std::_Tree<std::_Tmap_traits<INT, MagmaWideString, std::less<INT>,
+    MagmaAllocator<std::pair<const INT, MagmaWideString> >, false> >;
+
+template class std::_Tree<std::_Tmap_traits<INT, INT, std::less<INT>,
+    MagmaAllocator<std::pair<const INT, INT> >, false> >;
+
+template class std::basic_string<wchar_t, std::char_traits<wchar_t>, MagmaAllocator<wchar_t> >;
 
 // MgmButtonContent::OnKeyDown
 bool MgmButtonContent::OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event)

@@ -25,6 +25,6 @@ void FArray::Remove(INT Index, INT Count, INT ElementSize)
     }
 }
 
-// Keeps FArray::Remove an ordinary __thiscall function, as retail has it.
+// Keeps FArray::Remove an ordinary __thiscall function, as the original has it.
 void (FArray::*GArrayRemove)(INT, INT, INT) = &FArray::Remove;
 INT (FArray::*GArrayAdd)(INT, INT) = &FArray::Add;

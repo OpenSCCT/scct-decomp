@@ -5,6 +5,7 @@
 #include "../magma/children.h"
 #include "../magma/contents.h"
 
+// UObject::IsA
 inline UBOOL UObject::IsA(UClass *Base) const
 {
     for (const UField *Field = Class; Field; Field = Field->SuperField)

@@ -1,3 +1,4 @@
+/* material_cycles.c -- looks for a material that contains itself */
 #include "material_methods.h"
 
 struct IntArg { int value; };

@@ -1,3 +1,4 @@
+/* static_install.c -- static initializers that install one pointer */
 #include "../core/static_methods_reset.h"
 #include "../core/global_context.h"
 

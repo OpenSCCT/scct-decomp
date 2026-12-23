@@ -19,8 +19,7 @@ void AActor::UpdateRelativeRotation()
     }
 }
 
-// Scaffolding for the link, not part of the unit. The bodies only give the calls the register
-// conventions retail has.
+// Scaffolding for the link, not part of the unit.
 INT appRound(FLOAT F);
 FLOAT appAtan2(FLOAT Y, FLOAT X);
 void TurnCoords(FCoords *Coords, FLOAT Cos, FLOAT Sin, INT Axis);

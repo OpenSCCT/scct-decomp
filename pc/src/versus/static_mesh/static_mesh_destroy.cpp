@@ -1,4 +1,4 @@
-// static_mesh_destroy.cpp -- UStaticMesh neighbours.
+// static_mesh_destroy.cpp -- the end of a static mesh, and one of its triangles in a package
 #include "../build.h"
 #include "triangle.h"
 #include "../core/memory_allocator.h"
@@ -9,47 +9,29 @@
 #include "../core/array_free.h"
 #include "../core/array_remove.h"
 
-struct FUnnamedRevision_caff0 { INT Unknown0; INT Revision; INT LastRevision; };
+// What the mesh owns besides its streams. Its purpose is not known. The names are invented.
+struct FStaticMeshOwnedData {
+    struct FRecord { INT unk_0[3]; };
 
-struct FUnnamedElement_cb060 { INT Unknown[3]; };
-
-struct FUnnamedRenderData_cb060 {
-    INT Unknown0;
-    TArray<FUnnamedElement_cb060> Elements; // +4
-    void operator delete(void *P) { GMalloc->Free(P); }
+    INT unk_0;
+    TArray<FRecord> Records;
+    void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 };
 
-// UStaticMesh fragment (offsets only; the vtable pointer lives in Pad).
 class UStaticMesh : public UObject {
 public:
     BYTE unk_28[0xbc - 0x28];
-    FUnnamedRenderData_cb060 *RenderData;       // 0xbc
-    BYTE unk_c0[0xdc - 0xc0];
-    TArray<FUnnamedRevision_caff0> Revisions;   // 0xdc
-    INT UpdateRevisions();
+    FStaticMeshOwnedData *OwnedData;            // 0xbc
+
     void Destroy();
 };
 
-// UStaticMesh vtable slot 16.
-INT UStaticMesh::UpdateRevisions()
-{
-    INT i;
-    for (i = 0; i < Revisions.Num(); i++)
-    {
-        FUnnamedRevision_caff0 &R = Revisions(i);
-        if (R.Revision != R.LastRevision)
-            return R.LastRevision = R.Revision;
-    }
-    return i;
-}
-
-// UStaticMesh vtable slot 9.
+// UStaticMesh::Destroy, vtable slot 9
 void UStaticMesh::Destroy()
 {
-    if (RenderData)
-    {
-        delete RenderData;
-        RenderData = 0;
+    if (OwnedData) {
+        delete OwnedData;
+        OwnedData = 0;
     }
     UObject::Destroy();
 }
@@ -64,13 +46,13 @@ inline FColor MeshColor(BYTE R, BYTE G, BYTE B, BYTE A)
     return FColor(R, G, B, A);
 }
 
-struct FStaticMeshVertexLegacy_86b40 {
+struct FStreamVertex {
     FVector Position;
     FVector Normal;
     FStaticMeshUV UV;
 };
-// operator<< for FStaticMeshVertexLegacy_86b40
-FArchive &operator<<(FArchive &Ar, FStaticMeshVertexLegacy_86b40 &V)
+// operator<< for FStreamVertex
+FArchive &operator<<(FArchive &Ar, FStreamVertex &V)
 {
     return Ar << V.Position << V.Normal << V.UV;
 }
@@ -80,7 +62,7 @@ FArchive &operator<<(FArchive &Ar, FStaticMeshTriangle &T)
 {
     if (Ar.Ver() < 111)
     {
-        FStaticMeshVertexLegacy_86b40 OldVertices[3];
+        FStreamVertex OldVertices[3];
         Ar << OldVertices[0] << OldVertices[1] << OldVertices[2];
         T.Vertices[0] = OldVertices[0].Position;
         T.UVs[0][0] = OldVertices[0].UV;
@@ -115,7 +97,5 @@ FArchive &operator<<(FArchive &Ar, FStaticMeshTriangle &T)
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-// Scaffolding for the link, not part of the unit.
-void Driver_caff0() { INT (UStaticMesh::*P)() = &UStaticMesh::UpdateRevisions; Escape(&P); }
 void Driver_cb020() { Escape(&GMalloc); UStaticMesh Mesh; Escape(&Mesh); }
 void Driver_cb070(FArchive &Ar, FStaticMeshTriangle &T) { Ar << T; }

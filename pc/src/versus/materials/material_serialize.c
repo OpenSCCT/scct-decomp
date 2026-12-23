@@ -1,3 +1,5 @@
+/* material_serialize.c -- how materials and material sequences are saved */
+
 struct Material;
 /* FAKEMATCH: the original members in this range are not recovered; these padding members are not
    named by offset and only push later members into place. */

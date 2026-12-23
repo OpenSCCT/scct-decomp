@@ -13,7 +13,7 @@ extern "C" __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Cou
 
 int __cdecl CompareInts(const void *A, const void *B);
 
-// FArray::Add for one element. Retail has its growth in line in every function of this file.
+// FArray::Add for one element. The original has its growth in line in every function of this file.
 inline INT AddOne(FArray &Array, INT ElementSize)
 {
     INT Index = Array.ArrayNum;

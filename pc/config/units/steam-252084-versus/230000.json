@@ -5,24 +5,33 @@
     "size": 32,
     "rebuilt_symbol": "??0MgmHudPage@@QAE@ABVFString@@0@Z",
     "inputs": [
-      "src/versus/menus/mgm_hud_pages.cpp",
+      "src/versus/menus/game_screen.cpp",
       "src/versus/build.h",
-      "src/versus/core/ansi_fstring.h",
+      "src/versus/core/containers.h",
       "src/unreal_types.h",
       "src/versus/core/memory_allocator.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/array_construct.h",
-      "src/versus/menus/mgm_hud_pages.h",
       "src/versus/menus/mgm_screen_types.h",
       "src/versus/magma/areas.h",
       "src/versus/magma/handlers.h",
       "src/versus/magma/visitor.h",
       "src/versus/magma/magma_geometry.h",
       "src/versus/magma/counted.h",
-      "src/versus/magma/interface/allocator.h"
+      "src/versus/magma/interface/allocator.h",
+      "src/versus/menus/mgm_menu_system.h",
+      "src/versus/magma/children.h",
+      "src/versus/magma/key_states.h",
+      "src/versus/magma/interpolator.h",
+      "src/versus/magma/page_visitor.h",
+      "src/versus/menus/mgm_hud_context.h",
+      "src/versus/magma/files.h",
+      "src/versus/magma/fonts.h",
+      "src/versus/magma/magma_memory.h",
+      "src/versus/core/ansi_fstring.h",
+      "src/versus/core/array_construct.h",
+      "src/versus/menus/mgm_hud_pages.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /Ob1 /GX /Gf /c /Folocal/mgm_hud_pages.obj src/versus/menus/mgm_hud_pages.cpp",
+    "build_command": "cl /nologo /O2 /Gy /Ob1 /GX /Gf /c /Folocal/game_screen.obj src/versus/menus/game_screen.cpp",
     "identification": "Forwards both FString references to its immediate parent constructor and installs its primary vftable at VA 0x10be0f58. The named P_EndGame, P_SpectatorMode, P_InterDEF and P_InterATT construction chains establish this MGM screen hierarchy.",
     "link_bindings": {
       "??0MgmGameScreen@@QAE@ABVFString@@0@Z": {
@@ -46,7 +55,7 @@
     },
     "match": {
       "bytes_sha256": "28719fab0b9985e15eedd9f970f19f0d3362bd0d95206eb1ea872106c4ad5a4b",
-      "inputs_sha256": "735ae48c3c9b0356d18acd5f8197859faf80cdd752161a8a03ecaf77ad9ea39c"
+      "inputs_sha256": "af343d086b20e310a2d3bbc38f09b51e955889147865cfd8ac6eda2455dbcf60"
     },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -68,6 +77,7 @@
       "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
       "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
       "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
       "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
       "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
       "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
@@ -94,6 +104,7 @@
       "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
       "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
       "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
       "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
       "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
     }
@@ -1532,7 +1543,7 @@
     },
     "match": {
       "bytes_sha256": "c9dbd8abef210da43efaf7e9f5715d068f4902c91d40f4e8578665aef30d0dfd",
-      "inputs_sha256": "bc58378cadc959e3fcc952621d9d9d7d79d0e1f148d800b9797f9109f24787b6"
+      "inputs_sha256": "a7cd589a84fa611245affcbb2f510604c75fd0f1ee77264e0485d9add4bcd212"
     }
   },
   {
@@ -2077,7 +2088,7 @@
     "identification": "MgmPlayerHud::UpdateTutorialMessage. Slot 28 is shared by the base, spy and mercenary HUD vtables at 0x2e0fa0, 0x2e0d48 and 0x2e0e00. SBase.u SHud.sTutoMap is a StrProperty at +0x5b8. For text of at least four characters in a standalone level, the function formats the tutorial message into its 1024-TCHAR buffer at +0x1af0 and starts the tutorial area animation. Engine.u LevelInfo.NetMode immediately precedes ComputerName at +0x4ac. The cdecl variadic format call passes the three-word FString by value, with its TCHAR pointer in the first word.",
     "match": {
       "bytes_sha256": "ce9b412dda18e1b0552456afe94e5a41a237a83229b3d9a3543482e4c94e4f53",
-      "inputs_sha256": "2a3621342dd5b120114185c9cf118d33744a685656a66e56014e952c53a9c6c4"
+      "inputs_sha256": "ab5ae0bf21b0404e5341ca83743acc52aab6f9997bb8d029fdc9264024cc4b04"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2088,16 +2099,11 @@
       "basis": "evidence/versus-player-hud-updates.md"
     },
     "inputs": [
-      "src/versus/menus/player_hud_tutorial.cpp",
+      "src/versus/menus/player_hud.cpp",
       "src/versus/build.h",
-      "src/versus/core/arrays.h",
-      "src/unreal_types.h",
       "src/versus/core/containers.h",
+      "src/unreal_types.h",
       "src/versus/core/memory_allocator.h",
-      "src/versus/core/array_add_item.h",
-      "src/versus/core/array_remove.h",
-      "src/versus/core/array_clear.h",
-      "src/versus/core/array_add_unique.h",
       "src/versus/menus/player_hud_classes.h",
       "src/versus/menus/mgm_hud_pages.h",
       "src/versus/menus/mgm_screen_types.h",
@@ -2114,6 +2120,14 @@
       "src/versus/magma/key_states.h",
       "src/versus/magma/interpolator.h",
       "src/versus/magma/contents.h",
+      "src/versus/core/arrays.h",
+      "src/versus/core/array_add_item.h",
+      "src/versus/core/array_remove.h",
+      "src/versus/core/array_clear.h",
+      "src/versus/core/array_add_unique.h",
+      "src/versus/menus/mgm_bindings.h",
+      "src/versus/menus/mgm_hud_context.h",
+      "src/versus/menus/mgm_menu_system.h",
       "src/versus/game/pawn/pawn_action_events.h",
       "src/versus/core/name.h",
       "src/versus/object/hardcoded_names.inl",
@@ -2123,25 +2137,28 @@
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
       "src/unreal_math.h",
-      "src/versus/render/scene_level_types.h",
-      "src/versus/net/network_notify.h",
+      "src/versus/actor/game_replication_info.h",
+      "src/versus/actor/actor.h",
+      "src/versus/object/object_unmerged.h",
       "src/versus/core/array_no_init.h",
       "src/versus/actor/info.h",
+      "src/versus/core/registration_arrays.h",
+      "src/versus/core/array_growth.inl",
+      "src/versus/render/scene_level_types.h",
+      "src/versus/net/network_notify.h",
       "src/versus/game/hud/hud_objective_types.h",
       "src/versus/game/objects/objects_interaction_types.h",
       "src/versus/game/hud/hud_types.h",
-      "src/versus/ubi/stacked_message.h",
-      "src/versus/menus/mgm_hud_context.h",
-      "src/versus/menus/mgm_menu_system.h"
+      "src/versus/ubi/stacked_message.h"
     ],
     "rebuilt_symbol": "?UpdateTutorialMessage@MgmPlayerHud@@UAEXXZ",
-    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/player_hud_tutorial_70gf.obj src/versus/menus/player_hud_tutorial.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/player_hud_70gf.obj src/versus/menus/player_hud.cpp",
     "link_bindings": {
       "?GetMgmPlayerController@@YAPAVAPlayerController@@XZ": {
         "va": 280163808,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "$SG31867": {
+      "$SG32217": {
         "va": 281244460,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2161,16 +2178,16 @@
         "va": 280644064,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "$SG31870": {
+      "$SG32220": {
         "va": 281497160,
         "basis": "Retail operand at the same position of the complete function."
       }
     },
     "coff_private_strings": {
-      "$SG31867": {
+      "$SG32217": {
         "utf16": 6
       },
-      "$SG31870": {
+      "$SG32220": {
         "utf16": 2
       }
     },
@@ -2711,22 +2728,17 @@
     },
     "match": {
       "bytes_sha256": "85a1fa0156fc6c84142ae977f33da3d56fbfeba0e81303f7c27dcd02a41604e8",
-      "inputs_sha256": "8ef7f25c0ebf32a3aa37c5f90529af771dc96aa939af2043ed0470b4a59f6dc0"
+      "inputs_sha256": "476032eb27990a4e1077fec9a00f827199d86deff61bdf449c143cdbe71f9640"
     }
   },
   {
     "id": "versus-player-hud-init-resources",
     "inputs": [
-      "src/versus/menus/player_hud_resources.cpp",
+      "src/versus/menus/player_hud.cpp",
       "src/versus/build.h",
-      "src/versus/core/arrays.h",
-      "src/unreal_types.h",
       "src/versus/core/containers.h",
+      "src/unreal_types.h",
       "src/versus/core/memory_allocator.h",
-      "src/versus/core/array_add_item.h",
-      "src/versus/core/array_remove.h",
-      "src/versus/core/array_clear.h",
-      "src/versus/core/array_add_unique.h",
       "src/versus/menus/player_hud_classes.h",
       "src/versus/menus/mgm_hud_pages.h",
       "src/versus/menus/mgm_screen_types.h",
@@ -2743,6 +2755,11 @@
       "src/versus/magma/key_states.h",
       "src/versus/magma/interpolator.h",
       "src/versus/magma/contents.h",
+      "src/versus/core/arrays.h",
+      "src/versus/core/array_add_item.h",
+      "src/versus/core/array_remove.h",
+      "src/versus/core/array_clear.h",
+      "src/versus/core/array_add_unique.h",
       "src/versus/menus/mgm_bindings.h",
       "src/versus/menus/mgm_hud_context.h",
       "src/versus/menus/mgm_menu_system.h",
@@ -2761,13 +2778,19 @@
       "src/versus/core/array_no_init.h",
       "src/versus/actor/info.h",
       "src/versus/core/registration_arrays.h",
-      "src/versus/core/array_growth.inl"
+      "src/versus/core/array_growth.inl",
+      "src/versus/render/scene_level_types.h",
+      "src/versus/net/network_notify.h",
+      "src/versus/game/hud/hud_objective_types.h",
+      "src/versus/game/objects/objects_interaction_types.h",
+      "src/versus/game/hud/hud_types.h",
+      "src/versus/ubi/stacked_message.h"
     ],
     "rebuilt_symbol": "?InitResources@MgmPlayerHud@@UAEXXZ",
     "offset": 2300128,
     "size": 4156,
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/player_hud_resources.obj src/versus/menus/player_hud_resources.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/player_hud.obj src/versus/menus/player_hud.cpp",
     "identification": "MgmPlayerHud::InitResources. The MgmPlayerHud constructor at 0x233210 installs the table at 0x2e0fa0, whose seventh entry is this function. The SpyHud resource initializer at 0x22de50 calls it. It resolves the shipped Hud.mgm gauges, clocks, radar icons, messages and four player rows, branches on Core.Object.EGameMode.GM_DeathMatch, then tail-calls MgmHudPage::InitResources. The final five-byte jump spans 0x232917 through 0x23291b.",
     "link_bindings": {
       "?SetVisible@MgmArea@@QAEX_N0@Z": {
@@ -2814,359 +2837,359 @@
         "va": 280165808,
         "basis": "The last instruction jumps to the immediate parent initializer at slot 6 of the MgmHudPage table at RVA 0x2e0f58."
       },
-      "$SG30816": {
+      "$SG32225": {
         "va": 281243012,
         "basis": "The shipped Hud.mgm resource declares 'A_Jauge'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30817": {
+      "$SG32226": {
         "va": 281243020,
         "basis": "The shipped Hud.mgm resource declares 'jaugeinterne'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30818": {
+      "$SG32227": {
         "va": 281243036,
         "basis": "The shipped Hud.mgm resource declares 'jaugeindicator_gauche'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30819": {
+      "$SG32228": {
         "va": 281243060,
         "basis": "The shipped Hud.mgm resource declares 'jaugeindicator_droite'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30820": {
+      "$SG32229": {
         "va": 281243084,
         "basis": "The shipped Hud.mgm resource declares 'jauge_poison'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30821": {
+      "$SG32230": {
         "va": 281243100,
         "basis": "The shipped Hud.mgm resource declares 'A_Gadget'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30823": {
+      "$SG32232": {
         "va": 281243112,
         "basis": "The shipped Hud.mgm resource declares 'Gadget'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30825": {
+      "$SG32234": {
         "va": 281243120,
         "basis": "The shipped Hud.mgm resource declares 'NomGadget'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30827": {
+      "$SG32236": {
         "va": 281243132,
         "basis": "The shipped Hud.mgm resource declares 'NbGadget'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30828": {
+      "$SG32237": {
         "va": 281243144,
         "basis": "The shipped Hud.mgm resource declares 'A_Chrono'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30830": {
+      "$SG32239": {
         "va": 281243156,
         "basis": "The shipped Hud.mgm resource declares 'Chrono'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30832": {
+      "$SG32241": {
         "va": 281243164,
         "basis": "The shipped Hud.mgm resource declares 'A_Objectif'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30833": {
+      "$SG32242": {
         "va": 281243176,
         "basis": "The shipped Hud.mgm resource declares 'A_deathmatch'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30835": {
+      "$SG32244": {
         "va": 281243192,
         "basis": "The shipped Hud.mgm resource declares 'objectif'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30837": {
+      "$SG32246": {
         "va": 281243204,
         "basis": "The shipped Hud.mgm resource declares 'A_deathmatch'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30838": {
+      "$SG32247": {
         "va": 281243220,
         "basis": "The shipped Hud.mgm resource declares 'A_Objectif'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30840": {
+      "$SG32249": {
         "va": 281243232,
         "basis": "The shipped Hud.mgm resource declares 'objectif'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30841": {
+      "$SG32250": {
         "va": 281243244,
         "basis": "The shipped Hud.mgm resource declares 'A_ChronoHack'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30843": {
+      "$SG32252": {
         "va": 281243260,
         "basis": "The shipped Hud.mgm resource declares 'Chrono_Hack'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30844": {
+      "$SG32253": {
         "va": 281243272,
         "basis": "The shipped Hud.mgm resource declares 'A_ChronoObjectif'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30846": {
+      "$SG32255": {
         "va": 281243292,
         "basis": "The shipped Hud.mgm resource declares 'Chrono_Objectif'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30847": {
+      "$SG32256": {
         "va": 281243308,
         "basis": "The shipped Hud.mgm resource declares 'A_ChronoObjectif2'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30849": {
+      "$SG32258": {
         "va": 281243328,
         "basis": "The shipped Hud.mgm resource declares 'Chrono_Objectif2'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30850": {
+      "$SG32259": {
         "va": 281243348,
         "basis": "The shipped Hud.mgm resource declares 'A_ChronoAlarme'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30852": {
+      "$SG32261": {
         "va": 281243364,
         "basis": "The shipped Hud.mgm resource declares 'Chrono_Alarm'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30853": {
+      "$SG32262": {
         "va": 281243380,
         "basis": "The shipped Options.mgm package declares the name 'Options'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30854": {
+      "$SG32263": {
         "va": 281243388,
         "basis": "The shipped Hud.mgm resource declares 'A_Ballistic'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30855": {
+      "$SG32264": {
         "va": 281243400,
         "basis": "The shipped Hud.mgm resource declares 'A_Radar'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30856": {
+      "$SG32265": {
         "va": 281243408,
         "basis": "The shipped Hud.mgm resource declares 'FondBoussole'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30861": {
+      "$SG32270": {
         "va": 281243424,
         "basis": "The shipped Hud.mgm resource declares 'IconTeammate1'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30863": {
+      "$SG32272": {
         "va": 281243440,
         "basis": "The shipped Hud.mgm resource declares 'IconTeammate1Higher'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30865": {
+      "$SG32274": {
         "va": 281243460,
         "basis": "The shipped Hud.mgm resource declares 'IconTeammate1Lower'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30867": {
+      "$SG32276": {
         "va": 281243480,
         "basis": "The shipped Hud.mgm resource declares 'IconTeammate2'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30869": {
+      "$SG32278": {
         "va": 281243496,
         "basis": "The shipped Hud.mgm resource declares 'IconTeammate2Higher'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30871": {
+      "$SG32280": {
         "va": 281243516,
         "basis": "The shipped Hud.mgm resource declares 'IconTeammate2Lower'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30881": {
+      "$SG32290": {
         "va": 281243536,
         "basis": "The shipped Hud.mgm resource declares 'IconEnemy1'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30883": {
+      "$SG32292": {
         "va": 281243548,
         "basis": "The shipped Hud.mgm resource declares 'IconEnemy1Higher'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30885": {
+      "$SG32294": {
         "va": 281243568,
         "basis": "The shipped Hud.mgm resource declares 'IconEnemy1Lower'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30887": {
+      "$SG32296": {
         "va": 281243584,
         "basis": "The shipped Hud.mgm resource declares 'IconEnemyArrow1'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30889": {
+      "$SG32298": {
         "va": 281243600,
         "basis": "The shipped Hud.mgm resource declares 'IconEnemy2'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30891": {
+      "$SG32300": {
         "va": 281243612,
         "basis": "The shipped Hud.mgm resource declares 'IconEnemy2Higher'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30893": {
+      "$SG32302": {
         "va": 281243632,
         "basis": "The shipped Hud.mgm resource declares 'IconEnemy2Lower'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30895": {
+      "$SG32304": {
         "va": 281243648,
         "basis": "The shipped Hud.mgm resource declares 'IconEnemyArrow2'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30897": {
+      "$SG32306": {
         "va": 281243664,
         "basis": "The shipped Hud.mgm resource declares 'IconEnemy3'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30899": {
+      "$SG32308": {
         "va": 281243676,
         "basis": "The shipped Hud.mgm resource declares 'IconEnemy3Higher'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30901": {
+      "$SG32310": {
         "va": 281243696,
         "basis": "The shipped Hud.mgm resource declares 'IconEnemy3Lower'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30903": {
+      "$SG32312": {
         "va": 281243712,
         "basis": "The shipped Hud.mgm resource declares 'IconEnemyArrow3'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30908": {
+      "$SG32317": {
         "va": 281243728,
         "basis": "The shipped Hud.mgm resource declares 'Fond'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30910": {
+      "$SG32319": {
         "va": 281243736,
         "basis": "The shipped Hud.mgm resource declares 'A_MessageSystem'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30911": {
+      "$SG32320": {
         "va": 281243752,
         "basis": "The shipped Hud.mgm resource declares 'A_MessageState'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30912": {
+      "$SG32321": {
         "va": 281243768,
         "basis": "The shipped Hud.mgm resource declares 'A_MessageGame'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30913": {
+      "$SG32322": {
         "va": 281243784,
         "basis": "The shipped Hud.mgm resource declares 'A_TutoMessage'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30914": {
+      "$SG32323": {
         "va": 281243800,
         "basis": "The shipped Hud.mgm resource declares 'messageTuto'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30915": {
+      "$SG32324": {
         "va": 281243812,
         "basis": "The shipped Hud.mgm resource declares 'A_ZoneMessage'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30916": {
+      "$SG32325": {
         "va": 281243828,
         "basis": "The shipped Hud.mgm resource declares '_ZoneMessage'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30918": {
+      "$SG32327": {
         "va": 281243844,
         "basis": "The shipped Hud.mgm resource declares 'messageSystem'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30920": {
+      "$SG32329": {
         "va": 281243860,
         "basis": "The shipped Hud.mgm resource declares 'messageState'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30922": {
+      "$SG32331": {
         "va": 281243876,
         "basis": "The shipped Hud.mgm resource declares 'messageGame'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30925": {
+      "$SG32334": {
         "va": 281243888,
         "basis": "The shipped Hud.mgm resource declares 'A_Heart'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30926": {
+      "$SG32335": {
         "va": 281243896,
         "basis": "The shipped Hud.mgm resource declares 'A_Heart1'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30927": {
+      "$SG32336": {
         "va": 281243908,
         "basis": "The shipped Hud.mgm resource declares 'radar_piege'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30928": {
+      "$SG32337": {
         "va": 281243920,
         "basis": "The shipped Hud.mgm resource declares 'A_PCConnectedPlayers'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30929": {
+      "$SG32338": {
         "va": 281243944,
         "basis": "The shipped Hud.mgm resource declares 'PCTextPlayer1'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30930": {
+      "$SG32339": {
         "va": 281243960,
         "basis": "The shipped Hud.mgm resource declares 'PCTextPlayer2'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30931": {
+      "$SG32340": {
         "va": 281243976,
         "basis": "The shipped Hud.mgm resource declares 'PCTextPlayer3'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30932": {
+      "$SG32341": {
         "va": 281243992,
         "basis": "The shipped Hud.mgm resource declares 'PCTextPlayer4'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30933": {
+      "$SG32342": {
         "va": 281244008,
         "basis": "The shipped Hud.mgm resource declares 'PCText_ObjOrKills1'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30934": {
+      "$SG32343": {
         "va": 281244028,
         "basis": "The shipped Hud.mgm resource declares 'PCText_ObjOrKills2'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30935": {
+      "$SG32344": {
         "va": 281244048,
         "basis": "The shipped Hud.mgm resource declares 'PCText_ObjOrKills3'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30936": {
+      "$SG32345": {
         "va": 281244068,
         "basis": "The shipped Hud.mgm resource declares 'PCText_ObjOrKills4'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30937": {
+      "$SG32346": {
         "va": 281244088,
         "basis": "The shipped Hud.mgm resource declares 'PCText_Lives1'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30938": {
+      "$SG32347": {
         "va": 281244104,
         "basis": "The shipped Hud.mgm resource declares 'PCText_Lives2'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30939": {
+      "$SG32348": {
         "va": 281244120,
         "basis": "The shipped Hud.mgm resource declares 'PCText_Lives3'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30940": {
+      "$SG32349": {
         "va": 281244136,
         "basis": "The shipped Hud.mgm resource declares 'PCText_Lives4'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30948": {
+      "$SG32357": {
         "va": 281497148,
         "basis": "Distinct empty UTF-16 format string passed to appSprintf when clearing the player label buffers. Its COFF .bss object and the file-backed writable retail terminator agree."
       },
-      "$SG30949": {
+      "$SG32358": {
         "va": 281497152,
         "basis": "Distinct empty UTF-16 format string passed to appSprintf when clearing the player label buffers. Its COFF .bss object and the file-backed writable retail terminator agree."
       },
-      "$SG30950": {
+      "$SG32359": {
         "va": 281244152,
         "basis": "The shipped Hud.mgm resource declares 'IcoSpy1'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30951": {
+      "$SG32360": {
         "va": 281244160,
         "basis": "The shipped Hud.mgm resource declares 'IcoSpy2'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30952": {
+      "$SG32361": {
         "va": 281244168,
         "basis": "The shipped Hud.mgm resource declares 'IcoSpy3'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30953": {
+      "$SG32362": {
         "va": 281244176,
         "basis": "The shipped Hud.mgm resource declares 'IcoSpy4'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30954": {
+      "$SG32363": {
         "va": 281244184,
         "basis": "The shipped Hud.mgm resource declares 'IcoMerc1'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30955": {
+      "$SG32364": {
         "va": 281244196,
         "basis": "The shipped Hud.mgm resource declares 'IcoMerc2'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30956": {
+      "$SG32365": {
         "va": 281244208,
         "basis": "The shipped Hud.mgm resource declares 'IcoMerc3'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30957": {
+      "$SG32366": {
         "va": 281244220,
         "basis": "The shipped Hud.mgm resource declares 'IcoMerc4'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30958": {
+      "$SG32367": {
         "va": 281244232,
         "basis": "The shipped Hud.mgm resource declares 'IcoSpectator1'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30959": {
+      "$SG32368": {
         "va": 281244248,
         "basis": "The shipped Hud.mgm resource declares 'IcoSpectator2'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30960": {
+      "$SG32369": {
         "va": 281244264,
         "basis": "The shipped Hud.mgm resource declares 'IcoSpectator3'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30961": {
+      "$SG32370": {
         "va": 281244280,
         "basis": "The shipped Hud.mgm resource declares 'IcoSpectator4'. The complete private ASCII object including its terminator agrees at this writable retail address."
       },
-      "$SG30962": {
+      "$SG32371": {
         "va": 281244296,
         "basis": "The shipped Hud.mgm resource declares 'A_GameInvite'. The complete private ASCII object including its terminator agrees at this writable retail address."
       }
@@ -3181,277 +3204,285 @@
       }
     },
     "coff_private_strings": {
-      "$SG30816": {
+      "$SG32225": {
         "ascii": 8
       },
-      "$SG30817": {
+      "$SG32226": {
         "ascii": 13
       },
-      "$SG30818": {
+      "$SG32227": {
         "ascii": 22
       },
-      "$SG30819": {
+      "$SG32228": {
         "ascii": 22
       },
-      "$SG30820": {
+      "$SG32229": {
         "ascii": 13
       },
-      "$SG30821": {
+      "$SG32230": {
         "ascii": 9
       },
-      "$SG30823": {
+      "$SG32232": {
         "ascii": 7
       },
-      "$SG30825": {
+      "$SG32234": {
         "ascii": 10
       },
-      "$SG30827": {
+      "$SG32236": {
         "ascii": 9
       },
-      "$SG30828": {
+      "$SG32237": {
         "ascii": 9
       },
-      "$SG30830": {
+      "$SG32239": {
         "ascii": 7
       },
-      "$SG30832": {
+      "$SG32241": {
         "ascii": 11
       },
-      "$SG30833": {
+      "$SG32242": {
         "ascii": 13
       },
-      "$SG30835": {
+      "$SG32244": {
         "ascii": 9
       },
-      "$SG30837": {
+      "$SG32246": {
         "ascii": 13
       },
-      "$SG30838": {
+      "$SG32247": {
         "ascii": 11
       },
-      "$SG30840": {
+      "$SG32249": {
         "ascii": 9
       },
-      "$SG30841": {
+      "$SG32250": {
         "ascii": 13
       },
-      "$SG30843": {
+      "$SG32252": {
         "ascii": 12
       },
-      "$SG30844": {
+      "$SG32253": {
         "ascii": 17
       },
-      "$SG30846": {
+      "$SG32255": {
         "ascii": 16
       },
-      "$SG30847": {
+      "$SG32256": {
         "ascii": 18
       },
-      "$SG30849": {
+      "$SG32258": {
         "ascii": 17
       },
-      "$SG30850": {
+      "$SG32259": {
         "ascii": 15
       },
-      "$SG30852": {
+      "$SG32261": {
         "ascii": 13
       },
-      "$SG30853": {
+      "$SG32262": {
         "ascii": 8
       },
-      "$SG30854": {
+      "$SG32263": {
         "ascii": 12
       },
-      "$SG30855": {
+      "$SG32264": {
         "ascii": 8
       },
-      "$SG30856": {
+      "$SG32265": {
         "ascii": 13
       },
-      "$SG30861": {
+      "$SG32270": {
         "ascii": 14
       },
-      "$SG30863": {
+      "$SG32272": {
         "ascii": 20
       },
-      "$SG30865": {
+      "$SG32274": {
         "ascii": 19
       },
-      "$SG30867": {
+      "$SG32276": {
         "ascii": 14
       },
-      "$SG30869": {
+      "$SG32278": {
         "ascii": 20
       },
-      "$SG30871": {
+      "$SG32280": {
         "ascii": 19
       },
-      "$SG30881": {
+      "$SG32290": {
         "ascii": 11
       },
-      "$SG30883": {
+      "$SG32292": {
         "ascii": 17
       },
-      "$SG30885": {
+      "$SG32294": {
         "ascii": 16
       },
-      "$SG30887": {
+      "$SG32296": {
         "ascii": 16
       },
-      "$SG30889": {
+      "$SG32298": {
         "ascii": 11
       },
-      "$SG30891": {
+      "$SG32300": {
         "ascii": 17
       },
-      "$SG30893": {
+      "$SG32302": {
         "ascii": 16
       },
-      "$SG30895": {
+      "$SG32304": {
         "ascii": 16
       },
-      "$SG30897": {
+      "$SG32306": {
         "ascii": 11
       },
-      "$SG30899": {
+      "$SG32308": {
         "ascii": 17
       },
-      "$SG30901": {
+      "$SG32310": {
         "ascii": 16
       },
-      "$SG30903": {
+      "$SG32312": {
         "ascii": 16
       },
-      "$SG30908": {
+      "$SG32317": {
         "ascii": 5
       },
-      "$SG30910": {
+      "$SG32319": {
         "ascii": 16
       },
-      "$SG30911": {
+      "$SG32320": {
         "ascii": 15
       },
-      "$SG30912": {
+      "$SG32321": {
         "ascii": 14
       },
-      "$SG30913": {
+      "$SG32322": {
         "ascii": 14
       },
-      "$SG30914": {
+      "$SG32323": {
         "ascii": 12
       },
-      "$SG30915": {
+      "$SG32324": {
         "ascii": 14
       },
-      "$SG30916": {
+      "$SG32325": {
         "ascii": 13
       },
-      "$SG30918": {
+      "$SG32327": {
         "ascii": 14
       },
-      "$SG30920": {
+      "$SG32329": {
         "ascii": 13
       },
-      "$SG30922": {
+      "$SG32331": {
         "ascii": 12
       },
-      "$SG30925": {
+      "$SG32334": {
         "ascii": 8
       },
-      "$SG30926": {
+      "$SG32335": {
         "ascii": 9
       },
-      "$SG30927": {
+      "$SG32336": {
         "ascii": 12
       },
-      "$SG30928": {
+      "$SG32337": {
         "ascii": 21
       },
-      "$SG30929": {
+      "$SG32338": {
         "ascii": 14
       },
-      "$SG30930": {
+      "$SG32339": {
         "ascii": 14
       },
-      "$SG30931": {
+      "$SG32340": {
         "ascii": 14
       },
-      "$SG30932": {
+      "$SG32341": {
         "ascii": 14
       },
-      "$SG30933": {
+      "$SG32342": {
         "ascii": 19
       },
-      "$SG30934": {
+      "$SG32343": {
         "ascii": 19
       },
-      "$SG30935": {
+      "$SG32344": {
         "ascii": 19
       },
-      "$SG30936": {
+      "$SG32345": {
         "ascii": 19
       },
-      "$SG30937": {
+      "$SG32346": {
         "ascii": 14
       },
-      "$SG30938": {
+      "$SG32347": {
         "ascii": 14
       },
-      "$SG30939": {
+      "$SG32348": {
         "ascii": 14
       },
-      "$SG30940": {
+      "$SG32349": {
         "ascii": 14
       },
-      "$SG30948": {
+      "$SG32357": {
         "utf16": 2
       },
-      "$SG30949": {
+      "$SG32358": {
         "utf16": 2
       },
-      "$SG30950": {
+      "$SG32359": {
         "ascii": 8
       },
-      "$SG30951": {
+      "$SG32360": {
         "ascii": 8
       },
-      "$SG30952": {
+      "$SG32361": {
         "ascii": 8
       },
-      "$SG30953": {
+      "$SG32362": {
         "ascii": 8
       },
-      "$SG30954": {
+      "$SG32363": {
         "ascii": 9
       },
-      "$SG30955": {
+      "$SG32364": {
         "ascii": 9
       },
-      "$SG30956": {
+      "$SG32365": {
         "ascii": 9
       },
-      "$SG30957": {
+      "$SG32366": {
         "ascii": 9
       },
-      "$SG30958": {
+      "$SG32367": {
         "ascii": 14
       },
-      "$SG30959": {
+      "$SG32368": {
         "ascii": 14
       },
-      "$SG30960": {
+      "$SG32369": {
         "ascii": 14
       },
-      "$SG30961": {
+      "$SG32370": {
         "ascii": 14
       },
-      "$SG30962": {
+      "$SG32371": {
         "ascii": 13
       }
     },
     "match": {
       "bytes_sha256": "9d8fa8c69926c015a505d3bf3acf6430373b87c1cffb78d2db435a2f18e83e95",
-      "inputs_sha256": "df75247011159d69c5246f9b506b679993d2e27c640940da5b6bf401052cbd78"
+      "inputs_sha256": "742291a0dcf7fa6393ab6f2bdbf6ca83799213ef1dbff8d97b4a35c4d33f9dd3"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ],
+      "basis": "evidence/versus-player-hud-updates.md"
     },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -3503,14 +3534,6 @@
       "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
       "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
       "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GF-"
-      ],
-      "basis": "evidence/versus-player-hud-updates.md"
     }
   },
   {
@@ -3828,7 +3851,7 @@
     },
     "match": {
       "bytes_sha256": "10e72ad8dea22516107ad37b1d69b28f3d3a7d341de50e7f4ec10afced750db2",
-      "inputs_sha256": "e9991c344b85b900824dcc8ae05bd4c56d850a27b79565ff254de5bc57612cd4"
+      "inputs_sha256": "088073bb316e50138b65bff341e4b604f12b80f7ecfdee8ceaa3ca71d941e3ea"
     }
   },
   {
@@ -3836,18 +3859,13 @@
     "offset": 2304832,
     "size": 231,
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/player_hud_update.obj src/versus/menus/player_hud_update.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/player_hud.obj src/versus/menus/player_hud.cpp",
     "inputs": [
-      "src/versus/menus/player_hud_update.cpp",
+      "src/versus/menus/player_hud.cpp",
       "src/versus/build.h",
-      "src/versus/core/arrays.h",
-      "src/unreal_types.h",
       "src/versus/core/containers.h",
+      "src/unreal_types.h",
       "src/versus/core/memory_allocator.h",
-      "src/versus/core/array_add_item.h",
-      "src/versus/core/array_remove.h",
-      "src/versus/core/array_clear.h",
-      "src/versus/core/array_add_unique.h",
       "src/versus/menus/player_hud_classes.h",
       "src/versus/menus/mgm_hud_pages.h",
       "src/versus/menus/mgm_screen_types.h",
@@ -3864,6 +3882,14 @@
       "src/versus/magma/key_states.h",
       "src/versus/magma/interpolator.h",
       "src/versus/magma/contents.h",
+      "src/versus/core/arrays.h",
+      "src/versus/core/array_add_item.h",
+      "src/versus/core/array_remove.h",
+      "src/versus/core/array_clear.h",
+      "src/versus/core/array_add_unique.h",
+      "src/versus/menus/mgm_bindings.h",
+      "src/versus/menus/mgm_hud_context.h",
+      "src/versus/menus/mgm_menu_system.h",
       "src/versus/game/pawn/pawn_action_events.h",
       "src/versus/core/name.h",
       "src/versus/object/hardcoded_names.inl",
@@ -3877,8 +3903,44 @@
       "src/versus/actor/actor.h",
       "src/versus/object/object_unmerged.h",
       "src/versus/core/array_no_init.h",
-      "src/versus/actor/info.h"
+      "src/versus/actor/info.h",
+      "src/versus/core/registration_arrays.h",
+      "src/versus/core/array_growth.inl",
+      "src/versus/render/scene_level_types.h",
+      "src/versus/net/network_notify.h",
+      "src/versus/game/hud/hud_objective_types.h",
+      "src/versus/game/objects/objects_interaction_types.h",
+      "src/versus/game/hud/hud_types.h",
+      "src/versus/ubi/stacked_message.h"
     ],
+    "rebuilt_symbol": "?OnTick@MgmPlayerHud@@UAE_NPAVMgmPage@@M@Z",
+    "identification": "MgmPlayerHud::UpdateScreen. The two-argument MGM screen update at vtable slot 5 dispatches the gauge, gadget, clock, objective, hack timer, alarm timer, radar, message, ballistic, voice, radar-trap and connected-player updates. On first activation with both replication objects, it resets the MGM page child areas, starts Radar playback and shows the page. Its final call targets the tutorial update at slot 28. Named GUI objects and page children are shared with InitResources at 0x2318e0.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?SetTime@MgmArea@@QAEXM_N@Z": {
+        "va": 280644128,
+        "basis": "The matched MgmArea time setter moves the area to zero seconds and reevaluates its children."
+      },
+      "?SetPlaying@MgmArea@@QAEX_N@Z": {
+        "va": 280644064,
+        "basis": "The matched MgmArea playback method stops reset child areas and starts the radar or tutorial animation."
+      },
+      "?SetVisible@MgmArea@@QAEX_N0@Z": {
+        "va": 280643968,
+        "basis": "The matched MgmArea visibility method changes Visible and propagates its value to the children."
+      }
+    },
+    "match": {
+      "bytes_sha256": "27ed399cfc7167603e6dca99a88d7a2cc8a69753aeb420bb2019edad183acfc8",
+      "inputs_sha256": "203c587ad78a5cbcd041f1e4c4f5e025a5eea73f9f213a68040c3ca694f9eae8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
@@ -3929,34 +3991,6 @@
       "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
       "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
       "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
-    },
-    "rebuilt_symbol": "?OnTick@MgmPlayerHud@@UAE_NPAVMgmPage@@M@Z",
-    "identification": "MgmPlayerHud::UpdateScreen. The two-argument MGM screen update at vtable slot 5 dispatches the gauge, gadget, clock, objective, hack timer, alarm timer, radar, message, ballistic, voice, radar-trap and connected-player updates. On first activation with both replication objects, it resets the MGM page child areas, starts Radar playback and shows the page. Its final call targets the tutorial update at slot 28. Named GUI objects and page children are shared with InitResources at 0x2318e0.",
-    "coff_alignment": 16,
-    "link_bindings": {
-      "?SetTime@MgmArea@@QAEXM_N@Z": {
-        "va": 280644128,
-        "basis": "The matched MgmArea time setter moves the area to zero seconds and reevaluates its children."
-      },
-      "?SetPlaying@MgmArea@@QAEX_N@Z": {
-        "va": 280644064,
-        "basis": "The matched MgmArea playback method stops reset child areas and starts the radar or tutorial animation."
-      },
-      "?SetVisible@MgmArea@@QAEX_N0@Z": {
-        "va": 280643968,
-        "basis": "The matched MgmArea visibility method changes Visible and propagates its value to the children."
-      }
-    },
-    "match": {
-      "bytes_sha256": "27ed399cfc7167603e6dca99a88d7a2cc8a69753aeb420bb2019edad183acfc8",
-      "inputs_sha256": "d35e38588251734fa3e96af8b62fa4ba116fcea0d18cc9b48c8c4a914efb0c39"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -3975,7 +4009,7 @@
     },
     "match": {
       "bytes_sha256": "956791530a874bff47ba7e0e2ce0d53c55ab8a2c25e91542c03fba1382ab0a5b",
-      "inputs_sha256": "445571d9b6882ca5d994f4c1083851d76757f51f0b77d9854454da574994499f"
+      "inputs_sha256": "f97fde3fe098ccf0eeacd6a86d3a6f0026ec699aabed6986d19a8c9c849195de"
     },
     "inputs": [
       "src/versus/menus/player_hud_messages.cpp",
@@ -5201,7 +5235,7 @@
     },
     "match": {
       "bytes_sha256": "f065ebd353315b35904b23ff283a80ef04eecf99d03d85d29f76f32f0e4d11a0",
-      "inputs_sha256": "548d700c0d1bf16be639234abc7ac1f6206c0345eb91e11828c19388dec6cc74"
+      "inputs_sha256": "17c6c7b49b36dd17373f8a4de205aa89de873c7bbb3528bff4a5e7a697215221"
     }
   },
   {
@@ -6263,7 +6297,7 @@
     },
     "match": {
       "bytes_sha256": "4b512a1bbac0f0c1482d790f92d0ac330f6e9a8787055d1b4992833e70bdff11",
-      "inputs_sha256": "1c65270ac942c8ae96d10225e79f16d984681f27589dd3d3e354f99e57f2cb39"
+      "inputs_sha256": "0165403b21b14edac4b760d7581130a515d27a48b0a4194d7a555ea5cd22b2c3"
     }
   },
   {
@@ -6401,7 +6435,7 @@
     },
     "match": {
       "bytes_sha256": "1dabd1977723cad86835122b2de2a7553ad364755b1328537274b8492664adb8",
-      "inputs_sha256": "620ce7c122cc5f0eae48069f2badec2a5b27cf9b93c2fdd881314aed3b5b3a4b"
+      "inputs_sha256": "e5cd1eed3a281df54d0713537fc169991c5e0492fe81575a469a9f79a1fab4d3"
     }
   },
   {
@@ -7476,7 +7510,7 @@
     },
     "match": {
       "bytes_sha256": "03fb5a255c2ada49a1d23a11e5702b597bdfc84af738d32e19c179852aa38864",
-      "inputs_sha256": "824e1ca1c63c2af49a0d9e9830056429b6292401a17dc0032c18f4506e7d8573"
+      "inputs_sha256": "a6ea7774a0238528fee8bf36a0d22367c3e179dda462295466cf0bd5c9931cc2"
     }
   },
   {
@@ -8299,7 +8333,7 @@
     },
     "match": {
       "bytes_sha256": "df6fabd5f5a9c3372ba9c221f3052217843b770ebd8b57b77c5de210384a044c",
-      "inputs_sha256": "87f22712a06f42c415a58659fa9c7d53863904f63ccfae55e385f47c1d8e28e1"
+      "inputs_sha256": "2057ca854583edebda0423d888342b23af3fdfd596c78b05b9fff5367ef8d554"
     }
   },
   {
@@ -8663,7 +8697,26 @@
       "src/versus/magma/interface/allocator.h",
       "src/versus/menus/mgm_device_pages.h",
       "src/versus/menus/mgm_hud_context.h",
-      "src/versus/menus/mgm_menu_system.h"
+      "src/versus/menus/mgm_menu_system.h",
+      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/core/output_device.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/unreal_math.h",
+      "src/versus/game/mission/persistent_data.h",
+      "src/versus/game/mission/persistent_data_types.h",
+      "src/versus/magma/contents.h",
+      "src/versus/magma/children.h",
+      "src/versus/magma/key_states.h",
+      "src/versus/magma/interpolator.h",
+      "src/versus/magma/magma_memory.h",
+      "src/versus/menus/mgm_bindings.h",
+      "src/versus/magma/files.h",
+      "src/versus/magma/fonts.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gf /c /Folocal/spy_binocular_hud.obj src/versus/menus/spy_binocular_hud.cpp",
@@ -8698,7 +8751,7 @@
         "va": 280891636,
         "basis": "The primary table installed by this named page constructor. Its slot 0 is a scalar deleting destructor and slot 6 initializes its HUD resources."
       },
-      "$L19547": {
+      "$L33649": {
         "va": 280772552,
         "basis": "This constructor pushes its own exception frame handler before constructing the two FString temporaries."
       }
@@ -8714,7 +8767,7 @@
     },
     "match": {
       "bytes_sha256": "4e2e77ce51d8c9c3d0dce1f97ad12437d29ae746e0b2a97ad3ad64c0f1a2b307",
-      "inputs_sha256": "5d928be250297369bf4c5c8cb2457b30a3fa69e09c9127f88fe8571296f1965e"
+      "inputs_sha256": "2e285e931acbaa9b134d0c7ebce7e1124fe643167e9cb706ca73c71c07a772b3"
     },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -8736,6 +8789,7 @@
       "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
       "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
       "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
       "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
       "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
       "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
@@ -8762,6 +8816,7 @@
       "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
       "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
       "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
       "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
       "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
     }
@@ -9113,22 +9168,13 @@
     "offset": 2313584,
     "size": 241,
     "inputs": [
-      "src/versus/menus/hud_sticky_camera_resources.cpp",
+      "src/versus/menus/sticky_camera_hud.cpp",
       "src/versus/build.h",
-      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/core/ansi_fstring.h",
       "src/unreal_types.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
-      "src/versus/object/object.h",
-      "src/versus/core/unknown.h",
-      "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
-      "src/versus/game/mission/persistent_data.h",
-      "src/versus/game/mission/persistent_data_types.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/array_construct.h",
       "src/versus/menus/mgm_device_pages.h",
       "src/versus/menus/mgm_screen_types.h",
       "src/versus/magma/areas.h",
@@ -9139,6 +9185,17 @@
       "src/versus/magma/interface/allocator.h",
       "src/versus/menus/mgm_hud_context.h",
       "src/versus/menus/mgm_menu_system.h",
+      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/core/output_device.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/unreal_math.h",
+      "src/versus/game/mission/persistent_data.h",
+      "src/versus/game/mission/persistent_data_types.h",
       "src/versus/menus/mgm_bindings.h",
       "src/versus/magma/files.h",
       "src/versus/magma/fonts.h",
@@ -9149,7 +9206,7 @@
     ],
     "rebuilt_symbol": "?InitResources@StickyCameraHudPage@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /Gf /c /Folocal/hud_sticky_camera_resources.obj src/versus/menus/hud_sticky_camera_resources.cpp",
+    "build_command": "cl /nologo /O2 /Gy /Gf /c /Folocal/sticky_camera_hud.obj src/versus/menus/sticky_camera_hud.cpp",
     "identification": "Slot 6 of the P_StickyCam screen binds the active HUD and player profile, hides the seven named children of StickyCamFond and the A_GameInvite area from Hud.mgm, refreshes its key bindings and initializes the parent HUD page.",
     "coff_alignment": 16,
     "link_bindings": {
@@ -9214,6 +9271,154 @@
         "basis": "Initializes the parent MGM HUD page at its own vtable slot 6."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Gf"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "87162d1cbca68e0cae41209a5011330a3c66e544492d134d1f7b1431d6c71250",
+      "inputs_sha256": "058f0c17bdd02f431dfb633d88f150ef166faa654cf6c52b3d34036ab0f04c1a"
+    },
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    }
+  },
+  {
+    "id": "versus-sticky-camera-hud-constructor",
+    "offset": 2313840,
+    "size": 152,
+    "rebuilt_symbol": "??0StickyCameraHudPage@@QAE@XZ",
+    "inputs": [
+      "src/versus/menus/sticky_camera_hud.cpp",
+      "src/versus/build.h",
+      "src/versus/core/ansi_fstring.h",
+      "src/unreal_types.h",
+      "src/versus/core/memory_allocator.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/array_construct.h",
+      "src/versus/menus/mgm_device_pages.h",
+      "src/versus/menus/mgm_screen_types.h",
+      "src/versus/magma/areas.h",
+      "src/versus/magma/handlers.h",
+      "src/versus/magma/visitor.h",
+      "src/versus/magma/magma_geometry.h",
+      "src/versus/magma/counted.h",
+      "src/versus/magma/interface/allocator.h",
+      "src/versus/menus/mgm_hud_context.h",
+      "src/versus/menus/mgm_menu_system.h",
+      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/core/output_device.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/unreal_math.h",
+      "src/versus/game/mission/persistent_data.h",
+      "src/versus/game/mission/persistent_data_types.h",
+      "src/versus/menus/mgm_bindings.h",
+      "src/versus/magma/files.h",
+      "src/versus/magma/fonts.h",
+      "src/versus/magma/magma_memory.h",
+      "src/versus/magma/children.h",
+      "src/versus/magma/key_states.h",
+      "src/versus/magma/interpolator.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gf /c /Folocal/sticky_camera_hud.obj src/versus/menus/sticky_camera_hud.cpp",
+    "identification": "Caches the local player controller after the Hud/P_StickyCam base has finished construction.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__except_list": {
+        "va": 0,
+        "basis": "The x86 SEH chain is addressed at FS offset zero."
+      },
+      "??_C@_0M@FPJHDGAN@P_StickyCam?$AA@": {
+        "va": 281245776,
+        "basis": "The distinct writable retail MGM literal P_StickyCam matches the named Package or Page in the shipped Hud.mgm."
+      },
+      "??0FString@@QAE@PBD@Z": {
+        "va": 278847680,
+        "basis": "FString constructs its temporary Unicode representation from the referenced narrow MGM asset name."
+      },
+      "??_C@_03NDLAFECJ@Hud?$AA@": {
+        "va": 281245788,
+        "basis": "The distinct writable retail MGM literal Hud matches the named Package or Page in the shipped Hud.mgm."
+      },
+      "??0MgmHudPage@@QAE@ABVFString@@0@Z": {
+        "va": 280166400,
+        "basis": "Receives both package and page FString references and constructs the shared MGM HUD base."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "FString destroys a completed temporary or owned text member."
+      },
+      "??_7StickyCameraHudPage@@6B@": {
+        "va": 280891696,
+        "basis": "Primary table installed by the constructor of the named Hud.mgm page."
+      },
+      "?GetMgmPlayerController@@YAPAVAPlayerController@@XZ": {
+        "va": 280163808,
+        "basis": "Returns Actor from the current MGM viewport. The shared UPlayer layout places its APlayerController at +0x30."
+      },
+      "$L29654": {
+        "va": 280772600,
+        "basis": "The function pushes its own VC7 frame handler for the FString construction or destruction states."
+      }
+    },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
@@ -9270,141 +9475,13 @@
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/Gf"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "87162d1cbca68e0cae41209a5011330a3c66e544492d134d1f7b1431d6c71250",
-      "inputs_sha256": "d06557576c2bc1722c66c69d08b8ed030de831ee9b647e547032943ea4d96cc6"
-    }
-  },
-  {
-    "id": "versus-sticky-camera-hud-constructor",
-    "offset": 2313840,
-    "size": 152,
-    "rebuilt_symbol": "??0StickyCameraHudPage@@QAE@XZ",
-    "inputs": [
-      "src/versus/menus/sticky_camera_hud.cpp",
-      "src/versus/build.h",
-      "src/versus/core/ansi_fstring.h",
-      "src/unreal_types.h",
-      "src/versus/core/memory_allocator.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/array_construct.h",
-      "src/versus/menus/mgm_device_pages.h",
-      "src/versus/menus/mgm_screen_types.h",
-      "src/versus/magma/areas.h",
-      "src/versus/magma/handlers.h",
-      "src/versus/magma/visitor.h",
-      "src/versus/magma/magma_geometry.h",
-      "src/versus/magma/counted.h",
-      "src/versus/magma/interface/allocator.h",
-      "src/versus/menus/mgm_hud_context.h",
-      "src/versus/menus/mgm_menu_system.h"
-    ],
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gf /c /Folocal/sticky_camera_hud.obj src/versus/menus/sticky_camera_hud.cpp",
-    "identification": "Caches the local player controller after the Hud/P_StickyCam base has finished construction.",
-    "coff_alignment": 16,
-    "link_bindings": {
-      "__except_list": {
-        "va": 0,
-        "basis": "The x86 SEH chain is addressed at FS offset zero."
-      },
-      "??_C@_0M@FPJHDGAN@P_StickyCam?$AA@": {
-        "va": 281245776,
-        "basis": "The distinct writable retail MGM literal P_StickyCam matches the named Package or Page in the shipped Hud.mgm."
-      },
-      "??0FString@@QAE@PBD@Z": {
-        "va": 278847680,
-        "basis": "FString constructs its temporary Unicode representation from the referenced narrow MGM asset name."
-      },
-      "??_C@_03NDLAFECJ@Hud?$AA@": {
-        "va": 281245788,
-        "basis": "The distinct writable retail MGM literal Hud matches the named Package or Page in the shipped Hud.mgm."
-      },
-      "??0MgmHudPage@@QAE@ABVFString@@0@Z": {
-        "va": 280166400,
-        "basis": "Receives both package and page FString references and constructs the shared MGM HUD base."
-      },
-      "??1FString@@QAE@XZ": {
-        "va": 277891248,
-        "basis": "FString destroys a completed temporary or owned text member."
-      },
-      "??_7StickyCameraHudPage@@6B@": {
-        "va": 280891696,
-        "basis": "Primary table installed by the constructor of the named Hud.mgm page."
-      },
-      "?GetMgmPlayerController@@YAPAVAPlayerController@@XZ": {
-        "va": 280163808,
-        "basis": "Returns Actor from the current MGM viewport. The shared UPlayer layout places its APlayerController at +0x30."
-      },
-      "$L19334": {
-        "va": 280772600,
-        "basis": "The function pushes its own VC7 frame handler for the FString construction or destruction states."
-      }
-    },
-    "system_headers": {
-      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
-      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
-      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
-      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
-      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
-      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
-      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
-      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
-      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
-      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
-      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
-      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
-      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
-      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
-      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
-      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
-      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
-      "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
-      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
-      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
-      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
-      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
-      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
-      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
-      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
-      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
-      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
-      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
-      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
-      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
-      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
-      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
-      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
-      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
-      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
-      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
-      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
-      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
-      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
-      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
-      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
-      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
-      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
-      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
-      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
-      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
-      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
         "/GX",
         "/Gf"
       ]
     },
     "match": {
       "bytes_sha256": "d42556800a14ca6dc1fd8e6c3c046dba2b092e67a33c46416bdc708d09114311",
-      "inputs_sha256": "e7d8fd629c9cbbacbf2ee480018d287cce4076bd11e11d248f47ed4048d296ba"
+      "inputs_sha256": "9e6695bcd3347963eadcc9f694752fe230156d67d1f00ba009ba93fc76e7965c"
     }
   },
   {
@@ -9871,7 +9948,7 @@
     },
     "match": {
       "bytes_sha256": "8a6ef4b42ce858f85516d664da5163debeed7e2c78739f4a995bd715305bf186",
-      "inputs_sha256": "27a277bba2b9990c1c878e58f719bb1a8d4c0757e2397654785bc4b2feec903b"
+      "inputs_sha256": "248d6ffa8fe08541760faf1438cad462c9d5161ff72ee0ff6551346d8157a4b6"
     }
   },
   {
@@ -10005,10 +10082,25 @@
     "offset": 2314640,
     "size": 479,
     "inputs": [
-      "src/versus/menus/hud_spy_binocular_resources.cpp",
+      "src/versus/menus/spy_binocular_hud.cpp",
       "src/versus/build.h",
-      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/core/ansi_fstring.h",
       "src/unreal_types.h",
+      "src/versus/core/memory_allocator.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/array_construct.h",
+      "src/versus/menus/mgm_hud_pages.h",
+      "src/versus/menus/mgm_screen_types.h",
+      "src/versus/magma/areas.h",
+      "src/versus/magma/handlers.h",
+      "src/versus/magma/visitor.h",
+      "src/versus/magma/magma_geometry.h",
+      "src/versus/magma/counted.h",
+      "src/versus/magma/interface/allocator.h",
+      "src/versus/menus/mgm_device_pages.h",
+      "src/versus/menus/mgm_hud_context.h",
+      "src/versus/menus/mgm_menu_system.h",
+      "src/versus/game/pawn/pawn_action_events.h",
       "src/versus/core/name.h",
       "src/versus/object/hardcoded_names.inl",
       "src/versus/core/output_device.h",
@@ -10017,20 +10109,8 @@
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
       "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h",
       "src/versus/game/mission/persistent_data.h",
       "src/versus/game/mission/persistent_data_types.h",
-      "src/versus/menus/mgm_device_pages.h",
-      "src/versus/menus/mgm_screen_types.h",
-      "src/versus/magma/areas.h",
-      "src/versus/magma/handlers.h",
-      "src/versus/magma/visitor.h",
-      "src/versus/magma/magma_geometry.h",
-      "src/versus/magma/counted.h",
-      "src/versus/magma/interface/allocator.h",
-      "src/versus/menus/mgm_hud_context.h",
-      "src/versus/menus/mgm_menu_system.h",
       "src/versus/magma/contents.h",
       "src/versus/magma/children.h",
       "src/versus/magma/key_states.h",
@@ -10042,47 +10122,67 @@
     ],
     "rebuilt_symbol": "?InitResources@SpyBinocularHudPage@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/hud_spy_binocular_resources.obj src/versus/menus/hud_spy_binocular_resources.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/spy_binocular_hud.obj src/versus/menus/spy_binocular_hud.cpp",
     "identification": "Slot 6 of the P_BinocularsATT screen binds the reflected player HUD and profile, initializes the named A_ZoomAtt and A_SpeakATTBin controls, formats three zoom labels and gets the current zoomInside image keyframe position. The reference point and its two horizontal neighbors are the three signed-short points initialized by the published constructor.",
     "ltcg_link": {
       "roots": [
         "?InitResources@SpyBinocularHudPage@@UAEXXZ"
       ],
       "stubs": [
+        "??0FString@@QAE@PBD@Z",
+        "??0MgmHudPage@@QAE@ABVFString@@0@Z",
+        "??0MgmInteractionPage@@QAE@ABVFString@@0@Z",
+        "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?ApplyPlayerSettings@MgmGameScreen@@UAEXXZ",
+        "?CloseScreen@MgmInteractionPage@@UAEXXZ",
+        "?CloseScreen@SpyBinocularHudPage@@UAEXXZ",
+        "?FindBoundKey@MgmHudPage@@UAEHPBG@Z",
         "?FindMgmArea@@YAPAVMgmArea@@PAVMgmPackage@@PBD@Z",
         "?FindMgmChild@@YAPAVMgmChild@@PAVMgmArea@@PBD@Z",
         "?GetMgmPersistentData@@YAPAVUSPersistentData@@XZ",
         "?GetMgmPlayerController@@YAPAVAPlayerController@@XZ",
         "?InitResources@MgmHudPage@@UAEXXZ",
+        "?InitResources@MgmInteractionPage@@UAEXXZ",
+        "?OnActivate@MgmHudPage@@UAE_NPAVMgmPage@@@Z",
+        "?OnTick@MgmInteractionPage@@UAE_NPAVMgmPage@@M@Z",
+        "?OnTick@SpyBinocularHudPage@@UAE_NPAVMgmPage@@M@Z",
+        "?ReadPlayerSettings@MgmGameScreen@@UAEXXZ",
+        "?RefreshKeyBindings@SpyBinocularHudPage@@UAEXXZ",
+        "?ScreenEvent10@MgmScreen@@UAE_NHHH@Z",
+        "?ScreenEvent11@MgmScreen@@UAEXH@Z",
+        "?ScreenQuery8@MgmScreen@@UAE_NXZ",
+        "?ScreenQuery9@MgmScreen@@UAEHHH@Z",
         "?SetVisible@MgmArea@@QAEX_N0@Z",
+        "?UpdateSpeak@SpyBinocularHudPage@@UAEXXZ",
         "?appSprintf@@YAHPAGPBGZZ"
       ],
       "rebuilt_offset": 1024,
       "rebuilt_address": 268439552,
       "symbols": {
-        "?GetMgmPlayerController@@YAPAVAPlayerController@@XZ": 268440035,
-        "?GetMgmPersistentData@@YAPAVUSPersistentData@@XZ": 268440034,
-        "$SG12876": 268443648,
-        "?FindMgmArea@@YAPAVMgmArea@@PAVMgmPackage@@PBD@Z": 268440032,
-        "$SG12877": 268443660,
-        "?FindMgmChild@@YAPAVMgmChild@@PAVMgmArea@@PBD@Z": 268440033,
-        "$SG12878": 268443672,
-        "$SG12879": 268443688,
-        "$SG12880": 268443704,
-        "$SG12881": 268443720,
-        "$SG12882": 268443736,
-        "$SG12883": 268443760,
-        "?appSprintf@@YAHPAGPBGZZ": 268440038,
-        "$SG12884": 268443768,
-        "$SG12885": 268443776,
-        "$SG12887": 268443784,
-        "$SG12889": 268443796,
-        "$SG12890": 268443808,
-        "$SG12891": 268443824,
-        "$SG12892": 268443840,
-        "$SG12893": 268443852,
-        "?SetVisible@MgmArea@@QAEX_N0@Z": 268440037,
-        "?InitResources@MgmHudPage@@UAEXXZ": 268440036
+        "?GetMgmPlayerController@@YAPAVAPlayerController@@XZ": 268440044,
+        "?GetMgmPersistentData@@YAPAVUSPersistentData@@XZ": 268440043,
+        "$SG12876": 268443664,
+        "?FindMgmArea@@YAPAVMgmArea@@PAVMgmPackage@@PBD@Z": 268440041,
+        "$SG12877": 268443676,
+        "?FindMgmChild@@YAPAVMgmChild@@PAVMgmArea@@PBD@Z": 268440042,
+        "$SG12878": 268443688,
+        "$SG12879": 268443704,
+        "$SG12880": 268443720,
+        "$SG12881": 268443736,
+        "$SG12882": 268443752,
+        "$SG12883": 268443776,
+        "?appSprintf@@YAHPAGPBGZZ": 268440058,
+        "$SG12884": 268443784,
+        "$SG12885": 268443792,
+        "$SG12887": 268443800,
+        "$SG12889": 268443812,
+        "$SG12890": 268443824,
+        "$SG12891": 268443840,
+        "$SG12892": 268443856,
+        "$SG12893": 268443868,
+        "?SetVisible@MgmArea@@QAEX_N0@Z": 268440056,
+        "?InitResources@MgmHudPage@@UAEXXZ": 268440045
       },
       "fields": [
         [
@@ -10467,7 +10567,7 @@
     },
     "match": {
       "bytes_sha256": "23462c34ebc22d91c03d6c1f6acec127fd9e9a28dbc5b3a37f53b2c9e90c63fd",
-      "inputs_sha256": "a77f7291ad450e29e93b11065b884adc038c9fd7742c1e2f02d03c5de4c26fb4"
+      "inputs_sha256": "b0a91bd3ad89ded25c2475da5f78a5ae28d84607a26623c367f9ca2e869a9236"
     }
   },
   {
@@ -10641,7 +10741,26 @@
       "src/versus/magma/interface/allocator.h",
       "src/versus/menus/mgm_device_pages.h",
       "src/versus/menus/mgm_hud_context.h",
-      "src/versus/menus/mgm_menu_system.h"
+      "src/versus/menus/mgm_menu_system.h",
+      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/core/output_device.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/unreal_math.h",
+      "src/versus/game/mission/persistent_data.h",
+      "src/versus/game/mission/persistent_data_types.h",
+      "src/versus/magma/contents.h",
+      "src/versus/magma/children.h",
+      "src/versus/magma/key_states.h",
+      "src/versus/magma/interpolator.h",
+      "src/versus/magma/magma_memory.h",
+      "src/versus/menus/mgm_bindings.h",
+      "src/versus/magma/files.h",
+      "src/versus/magma/fonts.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gf /c /Folocal/spy_binocular_hud.obj src/versus/menus/spy_binocular_hud.cpp",
@@ -10676,7 +10795,7 @@
         "va": 280891760,
         "basis": "Primary table installed by the constructor of the named Hud.mgm page."
       },
-      "$L19499": {
+      "$L33601": {
         "va": 280772648,
         "basis": "The function pushes its own VC7 frame handler for the FString construction or destruction states."
       }
@@ -10692,7 +10811,7 @@
     },
     "match": {
       "bytes_sha256": "56d64e6717a158fd606b608d5db8f27bd568e4a7a0eb5ab55d0d965fd14d389d",
-      "inputs_sha256": "8a0a6168223f890ddf38ba53642908e431b60fc3a014eff087963224ce4baed8"
+      "inputs_sha256": "9893fdbb735e38837264605a171aac32a01777551a72b81fd3ef304ebf58f94d"
     },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -10714,6 +10833,7 @@
       "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
       "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
       "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
       "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
       "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
       "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
@@ -10740,6 +10860,7 @@
       "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
       "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
       "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
       "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
       "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
     }
@@ -11566,24 +11687,33 @@
     "size": 32,
     "rebuilt_symbol": "??0MgmInteractionPage@@QAE@ABVFString@@0@Z",
     "inputs": [
-      "src/versus/menus/mgm_hud_pages.cpp",
+      "src/versus/menus/game_screen.cpp",
       "src/versus/build.h",
-      "src/versus/core/ansi_fstring.h",
+      "src/versus/core/containers.h",
       "src/unreal_types.h",
       "src/versus/core/memory_allocator.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/array_construct.h",
-      "src/versus/menus/mgm_hud_pages.h",
       "src/versus/menus/mgm_screen_types.h",
       "src/versus/magma/areas.h",
       "src/versus/magma/handlers.h",
       "src/versus/magma/visitor.h",
       "src/versus/magma/magma_geometry.h",
       "src/versus/magma/counted.h",
-      "src/versus/magma/interface/allocator.h"
+      "src/versus/magma/interface/allocator.h",
+      "src/versus/menus/mgm_menu_system.h",
+      "src/versus/magma/children.h",
+      "src/versus/magma/key_states.h",
+      "src/versus/magma/interpolator.h",
+      "src/versus/magma/page_visitor.h",
+      "src/versus/menus/mgm_hud_context.h",
+      "src/versus/magma/files.h",
+      "src/versus/magma/fonts.h",
+      "src/versus/magma/magma_memory.h",
+      "src/versus/core/ansi_fstring.h",
+      "src/versus/core/array_construct.h",
+      "src/versus/menus/mgm_hud_pages.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /Ob1 /GX /Gf /c /Folocal/mgm_hud_pages.obj src/versus/menus/mgm_hud_pages.cpp",
+    "build_command": "cl /nologo /O2 /Gy /Ob1 /GX /Gf /c /Folocal/game_screen.obj src/versus/menus/game_screen.cpp",
     "identification": "Forwards both FString references to its immediate parent constructor and installs its primary vftable at VA 0x10be11b4. The named P_EndGame, P_SpectatorMode, P_InterDEF and P_InterATT construction chains establish this MGM screen hierarchy.",
     "link_bindings": {
       "??0MgmHudPage@@QAE@ABVFString@@0@Z": {
@@ -11607,7 +11737,7 @@
     },
     "match": {
       "bytes_sha256": "a1a40220865335018737205e759a8df43da1cba1edd65bd9843d09996f1c5bf5",
-      "inputs_sha256": "69494e8851aa5489750f2ccbb4f0b501c61a2834e4d69fe7a7d131f82ee20bf5"
+      "inputs_sha256": "70ba21fd88b400a27d1f75026560401b82d3f801b623d428139cacce9e8ec882"
     },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -11629,6 +11759,7 @@
       "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
       "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
       "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
       "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
       "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
       "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
@@ -11655,6 +11786,7 @@
       "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
       "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
       "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
       "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
       "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
     }

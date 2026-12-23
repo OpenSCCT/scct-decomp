@@ -1,7 +1,7 @@
 // player_profile_link.cpp -- the profile's own functions, linked in as context
 //
-// Never a unit of its own: the body stands for the function at 0x18e400, so that the link chooses
-// the convention it has in retail (this in ESI, the text on the stack).
+// Never a unit of its own: the body stands for the function, so that the link chooses
+// the convention it has in the original.
 #include "player_profile_natives.h"
 
 // FAKEMATCH: the original is the member FString::Right (0x40310), which the shared header does not

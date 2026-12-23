@@ -1,4 +1,4 @@
-// replistb_weapon_attaque.cpp -- ASWeaponAttaque::GetOptimizedRepList
+// weapon_attaque_replication.cpp -- ASWeaponAttaque::GetOptimizedRepList
 #include "../../build.h"
 #include "replistb_weapon_attaque.h"
 

@@ -1,8 +1,7 @@
-// pawn_flying_physics.cpp -- APawn::physFlying (0x12e960): moves a flying pawn, sliding it
-// along or lifting it over what it meets.
+// pawn_flying_physics.cpp -- APawn::physFlying: a pawn that flies
 #include "actor_physics_inlines.h"
 
-// APawn::physFlying, 0x12e960
+// APawn::physFlying
 void APawn::physFlying(FLOAT DeltaTime, INT Iterations)
 {
     if (bCollideWorld && Region.ZoneNumber == 0 && !bIgnoreOutOfWorld) {
@@ -59,7 +58,7 @@ void APawn::physFlying(FLOAT DeltaTime, INT Iterations)
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_12e960(APawn *Pawn, FLOAT DeltaTime)
+void Driver_APawn_physFlying(APawn *Pawn, FLOAT DeltaTime)
 {
     Pawn->physFlying(DeltaTime, 0);
     Pawn->physFlying(DeltaTime, 1);

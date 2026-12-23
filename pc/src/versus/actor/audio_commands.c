@@ -1,3 +1,4 @@
+/* audio_commands.c -- the script native that stops a sound */
 #include "../script/vm_argument.h"
 
 struct Sound;

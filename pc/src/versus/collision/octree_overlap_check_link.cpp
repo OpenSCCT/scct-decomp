@@ -1,7 +1,7 @@
 // octree_overlap_check_link.cpp -- the box test the octree's overlap check calls
 #include "level_collision_layout.h"
 
-// as in collision/octree_node_more.cpp
+// as in collision/octree_node.cpp
 __declspec(noinline) UBOOL BoxesOverlap(const FBox &A, const FBox &B)
 {
     if (A.Min.X > B.Max.X || B.Min.X > A.Max.X)

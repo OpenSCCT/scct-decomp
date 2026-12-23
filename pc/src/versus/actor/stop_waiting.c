@@ -1,3 +1,4 @@
+/* stop_waiting.c -- the script native that ends a controller's wait */
 #include "../script/c_script_frame.h"
 
 struct StateFrame {
@@ -11,7 +12,7 @@ struct Controller {
     float move_timer;
 };
 
-void __fastcall versus_stop_waiting(struct Controller *self, unsigned reserved_edx,
+void __fastcall AController_execStopWaiting(struct Controller *self, unsigned reserved_edx,
                                     struct ScriptFrame *frame, void *result) {
     ++frame->code;
     if (self->state->latent_action == 384) {

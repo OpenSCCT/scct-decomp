@@ -1,7 +1,5 @@
-// Work item w4_0078: Versus RVA 0x143490-0x14377f (UModel::ConvexVolumeMultiCheck and helper).
-//   0x143490 ConvexVolumeMultiCheckFilter (BSP traversal helper)
-//   0x143590 UModel::ConvexVolumeMultiCheck
-// Compiled with VC7.0 /GL and linked with /LTCG.
+// model_line_check_convex_volume_multi_check.cpp -- FConvexVolume: a line or box against a convex
+// volume
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -60,7 +58,7 @@ public:
         FBox &Box, FPlane *Planes, INT NumPlanes, const FVector &Dir, TArray<INT> &Result);
 };
 
-// RVA 0x143490: recursive BSP node filter for ConvexVolumeMultiCheck.
+// recursive BSP node filter for ConvexVolumeMultiCheck.
 void ConvexVolumeMultiCheckFilter(
     UModel *Model, INT iNode, const FVector &Location, const FVector &Extent,
     const FVector &Dir, TArray<INT> &Result)
@@ -94,7 +92,7 @@ void ConvexVolumeMultiCheckFilter(
     }
 }
 
-// RVA 0x143590: UModel::ConvexVolumeMultiCheck.
+// UModel::ConvexVolumeMultiCheck.
 INT UModel::ConvexVolumeMultiCheck(
     FBox &Box, FPlane *Planes, INT NumPlanes, const FVector &Dir, TArray<INT> &Result)
 {
@@ -132,12 +130,10 @@ INT UModel::ConvexVolumeMultiCheck(
     return Result.Num();
 }
 
-// Scaffolding for the LTCG link, not part of the unit.
+// Scaffolding for the link, not part of the unit.
 void Escape(void *);
 
-// Stand-in for retail 0xc9d60 (BoxPushOut, published in render/projector.cpp).
-// Reproduces its LTCG calling convention (Normal in ecx, Size in eax), no-memory-write
-// property, and caller-saved edx kill-set from the retail multi-object link.
+// BoxPushOut
 __declspec(noinline) FLOAT BoxPushOut(const FVector &Normal, const FVector &Size)
 {
     FLOAT PX = Normal.X * Size.X;

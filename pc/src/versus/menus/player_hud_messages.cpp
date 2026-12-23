@@ -3,6 +3,7 @@
 #include "player_hud_classes.h"
 #include "../lib/crt/kept_text.h"
 
+// GetText
 static inline const TCHAR *GetText(const FString &Text)
 {
     return Text.ArrayNum ? static_cast<const TCHAR *>(Text.Data) : EmptyText;

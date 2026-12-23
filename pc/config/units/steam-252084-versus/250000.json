@@ -24362,27 +24362,11 @@
     "id": "finalize-record-r25cd60",
     "size": 10,
     "offset": 2477408,
-    "inputs": [
-      "src/versus/classes/shutdown_callbacks.c",
-      "src/versus/core/global_context.h"
-    ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shutdown_callbacks.obj src/versus/classes/shutdown_callbacks.c",
-    "rebuilt_symbol": "_finalize_record_r25cd60",
     "identification": "Stock exit registration RVA 0x25cd40 pushes the full callback address RVA 0x25cd60 before calling the reproduced atexit function. Loads the static object into ECX and tail-calls its destructor. Static writable record loaded as the receiver of the cleanup call.",
-    "link_bindings": {
-      "_exit_object_374f00": {
-        "va": 281497344,
-        "basis": "Static writable record loaded as the receiver of the cleanup call."
-      },
-      "@destroy_record_262b80@4": {
-        "va": 280374144,
-        "basis": "Executable destructor entry at RVA 0x262b80 reached by the terminal direct branch."
-      }
-    },
     "match": {
       "bytes_sha256": "963b9bfce8d9e8333c6793b6e241295c65025c924531034ed4fd71058fbf6c26",
-      "inputs_sha256": "b3e50168211022985b768a4e0152013de34c871fb2721aed0a68f2bc6674ea8b"
+      "inputs_sha256": "25ed049017a54fb1c987b19fc863684ddbd18a8d61dbd28c590901b64999cda8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -24391,6 +24375,21 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    },
+    "inputs": [
+      "src/versus/classes/static_objects.c"
+    ],
+    "rebuilt_symbol": "_finalize_GCipher_25cd60",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_objects_71.obj src/versus/classes/static_objects.c",
+    "link_bindings": {
+      "_GCipher_25cd60": {
+        "va": 281497344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@destroy_ubi_owner@4": {
+        "va": 280374144,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {

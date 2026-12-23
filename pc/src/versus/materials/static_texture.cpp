@@ -1,3 +1,4 @@
+// static_texture.cpp -- the native face of a texture with fixed mips
 #include "../build.h"
 #include "../core/registration_arrays.h"
 #include "../canvas/canvas_materials.h"

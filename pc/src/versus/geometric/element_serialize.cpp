@@ -52,8 +52,7 @@ FArchive &operator<<(FArchive &Ar, FGeometricElement *&Element)
     return Ar;
 }
 
-// Scaffolding for the link, not part of the unit. The rest of the engine takes the address of the
-// zero vector's pointer, which keeps the compiler from holding it in a register across stores.
+// Scaffolding for the link, not part of the unit.
 void Escape(void *Address);
 void Driver_GeometricElement(FArchive &Ar, FGeometricElement **Elements, INT Count)
 {

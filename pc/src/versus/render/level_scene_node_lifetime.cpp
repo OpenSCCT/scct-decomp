@@ -1,92 +1,91 @@
-// level_scene_node_lifetime.cpp -- Class names are neutral; no vtable label or string names them.
+// level_scene_node_lifetime.cpp -- FLevelSceneNode: how the view of a level begins
 typedef unsigned long DWORD;
 typedef int INT;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-// Level-side data reached through Owner->+0x30->+0x1a4.
-struct UnnamedGraph_090c0
+struct UModel
 {
     char unk_0[0xd8];
-    INT Count;                              // +0xd8
-    void Rebuild();
+    INT NumSurfs;                              // +0xd8
+    void BuildRenderData();
 };
 
-struct UnnamedLevel_115450
+struct ULevel
 {
     char unk_0[0x13c];
-    UnnamedGraph_090c0 *Graph;              // +0x13c
+    UModel *Model;  // +0x13c
     char unk_140[0x4ae0 - 0x140];
-    INT Ready;                              // +0x4ae0
+    INT Ready;      // +0x4ae0
 };
 // FAKEMATCH: the original is an ordinary member function; the link passes its
 // object on the stack, which __stdcall imitates here.
-void __stdcall UnnamedPrepare_f5830(UnnamedLevel_115450 *Level);
+void __stdcall PrepareLevel(ULevel *Level);
 
-struct UnnamedLevelInfo_115450
+struct APlayerController
 {
     char unk_0[0x1a4];
-    UnnamedLevel_115450 *Level;             // +0x1a4
+    ULevel *XLevel;             // +0x1a4
 };
 
-struct UnnamedOwner_115450
+struct UViewport
 {
     char unk_0[0x30];
-    UnnamedLevelInfo_115450 *Info;          // +0x30
+    APlayerController *Actor;          // +0x30
 };
 
-// Non-polymorphic base at +4 with a destructor.
-struct UnnamedLink_115450
+// The part of a scene node behind the vtable.
+struct FSceneNode
 {
-    UnnamedOwner_115450 *Owner;             // +0x04
-    void *Context;                          // +0x08
-    INT Field0C;                            // +0x0c
-    INT Field10;                            // +0x10
-    UnnamedLink_115450(void *InContext, UnnamedOwner_115450 *InOwner)
+    UViewport *Viewport;    // +0x04
+    void *RenderTarget;     // +0x08
+    INT Parent;             // +0x0c
+    INT Recursion;          // +0x10
+    FSceneNode(void *InRenderTarget, UViewport *InViewport)
     {
-        Field0C = 0;
-        Owner = InOwner;
-        Context = InContext;
-        Field10 = 0;
+        Parent = 0;
+        Viewport = InViewport;
+        RenderTarget = InRenderTarget;
+        Recursion = 0;
     }
-    ~UnnamedLink_115450();
+    ~FSceneNode();
 };
 
-class UnnamedClass_115450 : public UnnamedLink_115450
+class FLevelSceneNode : public FSceneNode
 {
 public:
     char unk_14[0x1bc - 0x14];
-    UnnamedLevel_115450 *Level;             // +0x1bc
-    UnnamedGraph_090c0 *Graph;              // +0x1c0
-    INT Field1C4;                           // +0x1c4
-    INT Field1C8;                           // +0x1c8
-    INT Field1CC;                           // +0x1cc
-    INT Field1D0;                           // +0x1d0
-    UnnamedClass_115450(void *InContext, UnnamedOwner_115450 *InOwner);
-    virtual ~UnnamedClass_115450();
+    ULevel *Level;      // +0x1bc
+    UModel *Model;      // +0x1c0
+    INT ViewActor;      // +0x1c4
+    INT ViewZone;       // +0x1c8
+    INT InvisibleZone;  // +0x1cc
+    INT unk_1d0;        // +0x1d0
+    FLevelSceneNode(void *InRenderTarget, UViewport *InViewport);
+    virtual ~FLevelSceneNode();
     virtual void Slot1();
 };
 
-// UnnamedClass_115450::UnnamedClass_115450
-UnnamedClass_115450::UnnamedClass_115450(void *InContext, UnnamedOwner_115450 *InOwner)
-    : UnnamedLink_115450(InContext, InOwner)
+// FLevelSceneNode::FLevelSceneNode
+FLevelSceneNode::FLevelSceneNode(void *InRenderTarget, UViewport *InViewport)
+    : FSceneNode(InRenderTarget, InViewport)
 {
-    Level = InOwner->Info->Level;
-    Graph = Level->Graph;
-    Field1C8 = -1;
-    Field1CC = -1;
-    Field1C4 = 0;
-    Field1D0 = 0;
-    if (Graph->Count == 0)
-        Graph->Rebuild();
+    Level = InViewport->Actor->XLevel;
+    Model = Level->Model;
+    ViewZone = -1;
+    InvisibleZone = -1;
+    ViewActor = 0;
+    unk_1d0 = 0;
+    if (Model->NumSurfs == 0)
+        Model->BuildRenderData();
     if (Level->Ready == 0)
-        UnnamedPrepare_f5830(Level);
+        PrepareLevel(Level);
 }
 
 // Scaffolding for the link, not part of the unit.
 void Opaque(void *);
-__declspec(noinline) void UnnamedGraph_090c0::Rebuild() { Opaque(this); Opaque(&Count); }
-void Driver_115450(void *Mem, void *InContext, UnnamedOwner_115450 *InOwner)
+__declspec(noinline) void UModel::BuildRenderData() { Opaque(this); Opaque(&NumSurfs); }
+void Driver_115450(void *Mem, void *InRenderTarget, UViewport *InViewport)
 {
-    new (Mem) UnnamedClass_115450(InContext, InOwner);
+    new (Mem) FLevelSceneNode(InRenderTarget, InViewport);
 }

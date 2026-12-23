@@ -1,8 +1,7 @@
-// actor_projectile_physics.cpp -- AActor::physProjectile (0x12ef10): flies an actor along its
-// velocity, bouncing it off what it hits.
+// actor_projectile_physics.cpp -- AActor::physProjectile: moves a projectile
 #include "actor_physics_inlines.h"
 
-// AActor::physProjectile, 0x12ef10
+// AActor::physProjectile
 void AActor::physProjectile(FLOAT DeltaTime, INT Iterations)
 {
     if (!bIgnoreOutOfWorld && Region.ZoneNumber == 0) {
@@ -49,7 +48,7 @@ void AActor::physProjectile(FLOAT DeltaTime, INT Iterations)
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_12ef10(AActor *Actor, FLOAT DeltaTime)
+void Driver_AActor_physProjectile(AActor *Actor, FLOAT DeltaTime)
 {
     Actor->physProjectile(DeltaTime, 0);
     Actor->physProjectile(DeltaTime, 1);

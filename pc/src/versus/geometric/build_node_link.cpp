@@ -147,8 +147,8 @@ UBOOL FAxisProfile::ThinsAtMax()
     return bThins;
 }
 
-// FAxisProfile::~FAxisProfile (0x17f3f0)
-// Retail calls it at every site; noinline stands for the callers this link does not have.
+// FAxisProfile::~FAxisProfile
+// The original calls it at every site; noinline stands for the callers this link does not have.
 __declspec(noinline) FAxisProfile::~FAxisProfile()
 {
     Points.DeleteAll();
@@ -173,5 +173,5 @@ void FArray::Remove(INT Index, INT Count, INT ElementSize)
     }
 }
 
-// Keeps FArray::Remove an ordinary __thiscall function, as retail has it.
+// Keeps FArray::Remove an ordinary __thiscall function, as the original has it.
 void (FArray::*GArrayRemove)(INT, INT, INT) = &FArray::Remove;

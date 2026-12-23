@@ -1,7 +1,7 @@
-// actor_draw_scale_link.cpp -- link context for the callers of AActor::SetDrawScale3D. The
-// function itself is recorded from actor/actor_set_b0.cpp, which also takes the actor out of the
-// collision hash and puts it back. This body leaves that out: the link then passes the actor in eax,
-// as in retail.
+// actor_draw_scale_link.cpp -- AActor::SetDrawScale3D, linked in as context
+//
+// The function itself is recorded from actor/actor_set_b0.cpp. It also takes the actor out of the
+// collision hash and puts it back, which this body leaves out.
 #include "../game/objects/actor_layout.h"
 
 // AActor::SetDrawScale3D (retail 0x904a0)

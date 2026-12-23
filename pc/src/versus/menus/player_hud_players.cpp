@@ -7,6 +7,7 @@
 
 const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package);
 
+// LocalizeMgm
 inline const TCHAR *LocalizeMgm(FName Name)
 {
     return Localize(GMgmLocalizationSection, *Name, GMgmLocalizationPackage);

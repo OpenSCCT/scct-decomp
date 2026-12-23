@@ -3,7 +3,7 @@
 #include "../object/object_records.h"
 #include "../object/object_tables.h"
 
-/* The stock AActor base initializer. The compiler hands the object over in EAX and leaves it there. */
+/* The constructor of AActor itself. */
 static __declspec(noinline) struct actor_header *initialize_actor(struct actor_header *actor)
 {
     struct actor_pair *pair = actor->pairs;

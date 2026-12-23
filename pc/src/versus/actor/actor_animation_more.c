@@ -1,3 +1,5 @@
+/* actor_animation_more.c -- script natives that ask about and change an actor's animation
+   channels */
 #include "../script/vm_argument.h"
 
 struct UnrealClass {
@@ -61,7 +63,7 @@ static __inline struct MeshInstance *get_instance(struct Actor *self) {
     return versus_mesh_instance(self->mesh,arg);
 }
 
-void __fastcall versus_anim_tweening(struct Actor *self, unsigned reserved_edx,
+void __fastcall AActor_execIsTweening(struct Actor *self, unsigned reserved_edx,
                                      struct ScriptFrame *frame, int *result) {
     struct IntArg channel;
     channel.value = 0;
@@ -74,7 +76,7 @@ void __fastcall versus_anim_tweening(struct Actor *self, unsigned reserved_edx,
     }
 }
 
-void __fastcall versus_anim_backward(struct Actor *self, unsigned reserved_edx,
+void __fastcall AActor_execIsAnimBackward(struct Actor *self, unsigned reserved_edx,
                                      struct ScriptFrame *frame, int *result) {
     struct IntArg channel;
     channel.value = 0;
@@ -95,7 +97,7 @@ static __inline int animating(struct Actor *actor, struct IntArg channel) {
     return 0;
 }
 
-void __fastcall versus_is_animating(struct Actor *self, unsigned reserved_edx,
+void __fastcall AActor_execIsAnimating(struct Actor *self, unsigned reserved_edx,
                                     struct ScriptFrame *frame, int *result) {
     int channel = 0;
     struct IntArg arg;
@@ -105,7 +107,7 @@ void __fastcall versus_is_animating(struct Actor *self, unsigned reserved_edx,
     *result = animating(self, arg);
 }
 
-void __fastcall versus_freeze_anim_at(struct Actor *self, unsigned reserved_edx,
+void __fastcall AActor_execFreezeAnimAt(struct Actor *self, unsigned reserved_edx,
                                       struct ScriptFrame *frame, void *result) {
     struct FloatArg time;
     struct IntArg channel;
@@ -120,7 +122,7 @@ void __fastcall versus_freeze_anim_at(struct Actor *self, unsigned reserved_edx,
     }
 }
 
-void __fastcall versus_set_anim_frame(struct Actor *self, unsigned reserved_edx,
+void __fastcall AActor_execSetAnimFrame(struct Actor *self, unsigned reserved_edx,
                                       struct ScriptFrame *frame, void *result) {
     struct FloatArg time;
     struct IntArg channel, unit_flag;
@@ -149,7 +151,7 @@ static __inline int is_skeletal(struct Mesh *mesh) {
     return 0;
 }
 
-void __fastcall versus_refresh_bones(struct Actor *self, unsigned reserved_edx,
+void __fastcall AActor_execBoneRefresh(struct Actor *self, unsigned reserved_edx,
                                      struct ScriptFrame *frame, void *result) {
     struct MeshInstance *inst;
     ++frame->code;
@@ -159,7 +161,7 @@ void __fastcall versus_refresh_bones(struct Actor *self, unsigned reserved_edx,
     }
 }
 
-void __fastcall versus_notify_channel(struct Actor *self, unsigned reserved_edx,
+void __fastcall AActor_execGetNotifyChannel(struct Actor *self, unsigned reserved_edx,
                                       struct ScriptFrame *frame, int *result) {
     ++frame->code;
     if (is_skeletal(self->mesh)) {
@@ -169,7 +171,7 @@ void __fastcall versus_notify_channel(struct Actor *self, unsigned reserved_edx,
     }
 }
 extern void __stdcall versus_lock_root(struct MeshInstance *, int locked);
-void __fastcall versus_root_motion_lock(struct Actor *self, unsigned reserved_edx,
+void __fastcall AActor_execLockRootMotion(struct Actor *self, unsigned reserved_edx,
                                         struct ScriptFrame *frame, void *result) {
     int locked = 1;
     read_argument(frame, &locked);
@@ -180,7 +182,7 @@ void __fastcall versus_root_motion_lock(struct Actor *self, unsigned reserved_ed
     }
 }
 extern void __fastcall versus_blend_channel(int, struct MeshInstance *, float, float);
-void __fastcall versus_blend_to_alpha(struct Actor *self, unsigned reserved_edx,
+void __fastcall AActor_execAnimBlendToAlpha(struct Actor *self, unsigned reserved_edx,
                                       struct ScriptFrame *frame, void *result) {
     int stage = 0;
     float alpha, time;
@@ -196,7 +198,7 @@ void __fastcall versus_blend_to_alpha(struct Actor *self, unsigned reserved_edx,
     }
 }
 
-void __fastcall versus_link_mesh(struct Actor *self, unsigned reserved_edx,
+void __fastcall AActor_execLinkMesh(struct Actor *self, unsigned reserved_edx,
                                  struct ScriptFrame *frame, void *result) {
     struct MeshArg replacement;
     int keep_animation;

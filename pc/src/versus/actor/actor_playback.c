@@ -1,6 +1,7 @@
+/* actor_playback.c -- script natives that play and loop an animation */
 #include "../script/vm_argument.h"
 
-/* Retail places the dispatch table in EDX before these x86 member calls. */
+/* The table of virtual functions travels in the second register of these calls. */
 struct Actor;
 struct ActorMethods {
     void *before_play[73];
@@ -14,7 +15,7 @@ struct Actor {
     const struct ActorMethods *methods;
 };
 
-void __fastcall versus_play_animation(struct Actor *self, unsigned reserved_edx,
+void __fastcall AActor_execPlayAnim(struct Actor *self, unsigned reserved_edx,
                                       struct ScriptFrame *frame, void *result) {
     int sequence = 0;
     float rate;
@@ -38,7 +39,7 @@ void __fastcall versus_play_animation(struct Actor *self, unsigned reserved_edx,
                               0, backwards, continue_playing, 0);
 }
 
-void __fastcall versus_loop_animation(struct Actor *self, unsigned reserved_edx,
+void __fastcall AActor_execLoopAnim(struct Actor *self, unsigned reserved_edx,
                                       struct ScriptFrame *frame, void *result) {
     int sequence = 0;
     float rate;

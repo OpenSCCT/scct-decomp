@@ -3,7 +3,6 @@
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR *Src);
 
-
 // USPlayerProfile::HasPlayedMap: a map's number is the last two characters of its name. A map without a
 // number counts as played.
 bool USPlayerProfile::HasPlayedMap(FString Map)

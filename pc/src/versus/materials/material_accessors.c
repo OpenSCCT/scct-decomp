@@ -1,3 +1,5 @@
+/* material_accessors.c -- small questions about a material and its textures */
+
 struct material;
 struct texture_interface;
 
@@ -46,37 +48,37 @@ struct constant_color {
     unsigned int color;
 };
 
-int __fastcall material_get_validated(const struct material_fields *self)
+int __fastcall UMaterial_GetValidated(const struct material_fields *self)
 {
     return self->validated;
 }
 
-void __fastcall material_set_validated(struct material_fields *self, void *unused, int validated)
+void __fastcall UMaterial_SetValidated(struct material_fields *self, void *unused, int validated)
 {
     self->validated = validated;
 }
 
-int __fastcall material_has_fallback(const struct material_fields *self)
+int __fastcall UMaterial_HasFallback(const struct material_fields *self)
 {
     return self->fallback != 0;
 }
 
-int __fastcall bitmap_material_width(const struct bitmap_material *self)
+int __fastcall UBitmapMaterial_MaterialUSize(const struct bitmap_material *self)
 {
     return self->width;
 }
 
-int __fastcall bitmap_material_height(const struct bitmap_material *self)
+int __fastcall UBitmapMaterial_MaterialVSize(const struct bitmap_material *self)
 {
     return self->height;
 }
 
-void __fastcall texture_mark_realtime_changed(struct texture *self)
+void __fastcall UTexture_MarkRealtimeChanged(struct texture *self)
 {
     self->realtime_changed = 1;
 }
 
-int __fastcall texture_has_alpha(const struct texture *self)
+int __fastcall UTexture_HasAlpha(const struct texture *self)
 {
     return self->alpha_texture;
 }
@@ -86,12 +88,12 @@ struct texture_interface *__fastcall texture_render_interface(const struct textu
     return self->render_interface;
 }
 
-struct texture_interface *__fastcall proxy_bitmap_render_interface(const struct proxy_bitmap_material *self)
+struct texture_interface *__fastcall UProxyBitmapMaterial_GetRenderInterface(const struct proxy_bitmap_material *self)
 {
     return self->render_interface;
 }
 
-unsigned int *__fastcall constant_material_get_color(const struct constant_color *self, void *unused,
+unsigned int *__fastcall UConstantMaterial_GetColor(const struct constant_color *self, void *unused,
                                                      unsigned int *result, float time_seconds)
 {
     *result = self->color;

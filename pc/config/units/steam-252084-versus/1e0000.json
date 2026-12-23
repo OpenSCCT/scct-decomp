@@ -4176,7 +4176,7 @@
     },
     "match": {
       "bytes_sha256": "d0640817dadc0e96442aefa5b509f2eda9be6f780d2c2c9790042cad9b8281ea",
-      "inputs_sha256": "16d01594578094457c1bf1037320b347823f78bc7c1e936da9af91f3371b825f"
+      "inputs_sha256": "dd98d6029da2941dcc2a0ef2e710678ec4e7a61c12ade8a715e942bdb7e12e36"
     }
   },
   {
@@ -4334,7 +4334,7 @@
     },
     "match": {
       "bytes_sha256": "44889e306bf527ce19a537cc13c5c42dcc425cddfb40fabaf7073a6f9515bdff",
-      "inputs_sha256": "fcb2877d1113e801459caefcca6f89437e6baed9623b6ac2312cb34a1baafa3a"
+      "inputs_sha256": "a1bac1f74ef37789847cee8f5a47bc73d7b2197cbe72da9a6f76c9fd41e1432d"
     }
   },
   {
@@ -7393,7 +7393,7 @@
     },
     "match": {
       "bytes_sha256": "68ef67dc3cc56e9dab2dac875507328c855c8196393c35cff546c081e34e9c4d",
-      "inputs_sha256": "3e08eb9b2d3c2666a7116693d07714b0de0e4efc5e9a37be78ec15a8426c9bc2"
+      "inputs_sha256": "4d8911e5abf43673765df0c02ab29a7a83c905071748f7b74d41a4bf3a5cf744"
     }
   },
   {
@@ -7656,7 +7656,7 @@
     },
     "match": {
       "bytes_sha256": "6c9bb28092bb4079213c7afffd79487a9baf17a203251427d553f3166b518f71",
-      "inputs_sha256": "d887deac622c57f712166d5e7f60a500b4e72d90b9f4411fba8a6b2cc0d483f8"
+      "inputs_sha256": "3a476f6a11d6a3346a74ebabd970b671a297ebccce935539a4d3489240699396"
     }
   },
   {
@@ -14875,7 +14875,7 @@
     "identification": "Retail registration at RVA 0x186af1 assigns GNatives[1317] to RVA 0x1e8af0. The class and function name SObjectiveTrigger.GetTriggerTime agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "87f97c4b01682135ca70d855d7186267573e62ef159d471e518cd265fdc72cef",
-      "inputs_sha256": "58e4baf8a02983026d4a149d0185377383d00e576beb2702485b92b464670e55"
+      "inputs_sha256": "a20870e88e78c5debd8769520f40ea88d12346ed08b8d1190d7d68da14152b4d"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -14887,7 +14887,8 @@
       ]
     },
     "inputs": [
-      "src/versus/game/mission/objective_natives.cpp",
+      "src/versus/game/mission/objectives.cpp",
+      "src/versus/game/objects/script_events.h",
       "src/versus/game/objects/actor_layout.h",
       "src/versus/build.h",
       "src/unreal_types.h",
@@ -14906,10 +14907,13 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_insert.h",
       "src/versus/core/array_remove.h",
-      "src/versus/actor/actor_types.h"
+      "src/versus/actor/actor_types.h",
+      "src/versus/game/objects/array_owner.h",
+      "src/versus/game/objects/object_lookup.h",
+      "src/versus/core/core_globals.h"
     ],
     "rebuilt_symbol": "?execGetTriggerTime@ASObjectiveTrigger@@QAEXAAUFFrame@@QAX@Z",
-    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/objective_natives_70lgx.obj src/versus/game/mission/objective_natives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/objectives_70lgx.obj src/versus/game/mission/objectives.cpp",
     "link_bindings": {
       "__real@00000000": {
         "va": 281086456,
@@ -14921,10 +14925,20 @@
         "?execGetTriggerTime@ASObjectiveTrigger@@QAEXAAUFFrame@@QAX@Z"
       ],
       "stubs": [
+        "?CanUse@ASInteractObject@@UAEKPAVASPlayerController@@@Z",
+        "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z",
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
+        "?GIsScriptable@@3KA",
+        "?GMalloc@@3PAVFMalloc@@A",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?Insert@FArray@@QAEXHHH@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z",
+        "___CxxFrameHandler",
+        "__except_list",
         "__fltused",
-        "__ftol2"
+        "__ftol2",
+        "__imp__rand"
       ],
       "rebuilt_offset": 1024,
       "rebuilt_address": 268439552,
@@ -14951,7 +14965,7 @@
     "identification": "Retail registration at RVA 0x186aba assigns GNatives[1318] to RVA 0x1e8b30. The class and function name SObjectiveTrigger.IsActive agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "238239e02f16fb280d8d2205f4a72bf0a9950564e7cc025c9da6c6803275a351",
-      "inputs_sha256": "c4f8b7566584f4b9371281e9489c3bbdfb3f848618659c73e33508d9586da02e"
+      "inputs_sha256": "ea96a7d99d3e214ca4cc6489a73cfb4049a5bfe3d9ec39535debc001cadef74b"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -14963,7 +14977,8 @@
       ]
     },
     "inputs": [
-      "src/versus/game/mission/objective_natives.cpp",
+      "src/versus/game/mission/objectives.cpp",
+      "src/versus/game/objects/script_events.h",
       "src/versus/game/objects/actor_layout.h",
       "src/versus/build.h",
       "src/unreal_types.h",
@@ -14982,20 +14997,33 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_insert.h",
       "src/versus/core/array_remove.h",
-      "src/versus/actor/actor_types.h"
+      "src/versus/actor/actor_types.h",
+      "src/versus/game/objects/array_owner.h",
+      "src/versus/game/objects/object_lookup.h",
+      "src/versus/core/core_globals.h"
     ],
     "rebuilt_symbol": "?execIsActive@ASObjectiveTrigger@@QAEXAAUFFrame@@QAX@Z",
-    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/objective_natives_70lgx.obj src/versus/game/mission/objective_natives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/objectives_70lgx.obj src/versus/game/mission/objectives.cpp",
     "link_bindings": {},
     "ltcg_link": {
       "roots": [
         "?execIsActive@ASObjectiveTrigger@@QAEXAAUFFrame@@QAX@Z"
       ],
       "stubs": [
+        "?CanUse@ASInteractObject@@UAEKPAVASPlayerController@@@Z",
+        "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z",
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
+        "?GIsScriptable@@3KA",
+        "?GMalloc@@3PAVFMalloc@@A",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?Insert@FArray@@QAEXHHH@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z",
+        "___CxxFrameHandler",
+        "__except_list",
         "__fltused",
-        "__ftol2"
+        "__ftol2",
+        "__imp__rand"
       ],
       "rebuilt_offset": 1024,
       "rebuilt_address": 268439552,
@@ -15300,7 +15328,7 @@
     "offset": 2002576,
     "size": 286,
     "inputs": [
-      "src/versus/game/replication/replistc_cam_network.cpp",
+      "src/versus/game/replication/cam_network_replication.cpp",
       "src/versus/build.h",
       "src/versus/game/replication/replistc_cam_network.h",
       "src/versus/actor/player_replication_info.h",
@@ -15324,7 +15352,7 @@
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASCamNetwork@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/replistc_cam_network.obj src/versus/game/replication/replistc_cam_network.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/cam_network_replication.obj src/versus/game/replication/cam_network_replication.cpp",
     "identification": "Complete 286-byte function at RVA 0x1e8e90 of the GetOptimizedRepList shape. Each of its two property lookups passes the registered SCamNetwork class object (retail 0x10c99328) as Outer, so the function is identified as that class's GetOptimizedRepList override; the class name is the one other units already bind to that object, and the vtable slot was not read. It first calls the function at RVA 0x1bfae0 directly; that function passes the registered SStickyCam class object to its own lookup, so it is ASStickyCam::GetOptimizedRepList, the unit versus-sticky-cam-get-optimized-rep-list, and ASStickyCam is written as the base. Member names are the hardcoded property FNames the lookups pass; offsets and widths are the ones the function compares. aUsedByPawn is typed by its plain 32-bit compare. Role gates the list. All two lookups are inlined, so the body does not by itself show link-time code generation; the unit uses the /GL link recipe that APlayerReplicationInfo::GetOptimizedRepList needs, because the members of this function family that call the out-of-line FindObjectFast<UProperty> use its link-time calling convention. The static cache and guard names are the compiler's names for the reconstructed source's function-local statics.",
     "link_bindings": {
       "__ehhandler$?GetOptimizedRepList@ASCamNetwork@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
@@ -15478,7 +15506,7 @@
     },
     "match": {
       "bytes_sha256": "150473380f32aea5df4680182e3d4cbf1da450fc05ff6c09e84b3e710872686d",
-      "inputs_sha256": "7df90605a506f17f8f3ea806e5d2d2ec36f23542b8e8c0cb1da6f96e762bfe3f"
+      "inputs_sha256": "2ef2119851263d555f06cb0a145a4fe779c5fa667525e867f18a9d0086253673"
     }
   },
   {
@@ -16762,7 +16790,7 @@
     "identification": "Retail registration at RVA 0x186a83 assigns GNatives[1319] to RVA 0x1e9c60. The class and function name SObjectiveTrigger.Desactivate agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "bdd775ac8bd16174d84276b52b61ee4c45551698ba06fb6bddb1bad715f0595f",
-      "inputs_sha256": "d3eb384bde45453076a99ca16e24c83ea72f5cf4d1f516ef2f97bf1c8e89fed3"
+      "inputs_sha256": "72e9e82d54eb2181298a8acd81d12164dfe9f5770a01d62158ae8b059518a3dc"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -16774,7 +16802,8 @@
       ]
     },
     "inputs": [
-      "src/versus/game/mission/objective_natives.cpp",
+      "src/versus/game/mission/objectives.cpp",
+      "src/versus/game/objects/script_events.h",
       "src/versus/game/objects/actor_layout.h",
       "src/versus/build.h",
       "src/unreal_types.h",
@@ -16793,20 +16822,33 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_insert.h",
       "src/versus/core/array_remove.h",
-      "src/versus/actor/actor_types.h"
+      "src/versus/actor/actor_types.h",
+      "src/versus/game/objects/array_owner.h",
+      "src/versus/game/objects/object_lookup.h",
+      "src/versus/core/core_globals.h"
     ],
     "rebuilt_symbol": "?execDesactivate@ASObjectiveTrigger@@QAEXAAUFFrame@@QAX@Z",
-    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/objective_natives_70lgx.obj src/versus/game/mission/objective_natives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/objectives_70lgx.obj src/versus/game/mission/objectives.cpp",
     "link_bindings": {},
     "ltcg_link": {
       "roots": [
         "?execDesactivate@ASObjectiveTrigger@@QAEXAAUFFrame@@QAX@Z"
       ],
       "stubs": [
+        "?CanUse@ASInteractObject@@UAEKPAVASPlayerController@@@Z",
+        "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z",
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
+        "?GIsScriptable@@3KA",
+        "?GMalloc@@3PAVFMalloc@@A",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?Insert@FArray@@QAEXHHH@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z",
+        "___CxxFrameHandler",
+        "__except_list",
         "__fltused",
-        "__ftol2"
+        "__ftol2",
+        "__imp__rand"
       ],
       "rebuilt_offset": 1024,
       "rebuilt_address": 268439552,
@@ -19610,7 +19652,7 @@
     },
     "match": {
       "bytes_sha256": "6bcc5f115bbae9f4a7a4e2c9adc5de54fb33fe4146f3af443bcc6d89558264d4",
-      "inputs_sha256": "a2df2654ba793b666ae459b1b177810139b02b8981089b0bf985f24e18d314ee"
+      "inputs_sha256": "5d70a43c216668a3f1ff1d4a42e2baf6dc4882d731c9418a7aa3670acba9fa51"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20052,7 +20094,7 @@
     },
     "match": {
       "bytes_sha256": "e37bba2f6b679d4ecc7b97d1767dc1836ba78224ca30fc0576439f040f3b5efd",
-      "inputs_sha256": "8ea1cf8175a491e22860d73eb87b7a911805d139664a4d433ece7b6bd6e0ebc2"
+      "inputs_sha256": "88611b50bf2a1d1d22d96c826bacd05e67603b04f6e5d48da45f8779d750e0da"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20700,7 +20742,7 @@
     },
     "match": {
       "bytes_sha256": "a1f8afef2c09571169f3d0781a96cec2d357648c1309db7142053d5d429d67c5",
-      "inputs_sha256": "09e7666a8f6711f029bc08b67bfd5a9f8fde76fe4f3452b20a9de04fb7e28aa2"
+      "inputs_sha256": "322fd18476548cd77bccd37d7842c0e2044d8ee0141551ffffa733c81e78b0e0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20942,7 +20984,7 @@
     },
     "match": {
       "bytes_sha256": "16ea003a30927f926dafeab09ed3b765c0bfc55d69ac4cfe5cb0433d69a08921",
-      "inputs_sha256": "d4fdd4277a595da2a9f84a0958e44f39356c4fedd3aa0a2e3396290b9630f6d7"
+      "inputs_sha256": "a4eadb086320ab2dae319c3b04c8404a896c42e1f8988b741720710e18c41489"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21184,7 +21226,7 @@
     },
     "match": {
       "bytes_sha256": "173e64e590b3c0224e58b3189de154afbd9fb97de820c47ab7dd545a588a2437",
-      "inputs_sha256": "c76a0bcfea052d9b13fd5bd340f65df531c1ba1fcea4d767b8582fee27421dbb"
+      "inputs_sha256": "4777d7ea8a20d1e339d9b2c2a19f9e6cde63c69202ca953c4c330bf29d8e804d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21348,7 +21390,7 @@
     },
     "match": {
       "bytes_sha256": "113668429c33f625903c03f3cb56718c968ba0c3c0450fb27db6a03d5efb865d",
-      "inputs_sha256": "96d349b5f09a6fdb8b7c19252060d533425dcffe052ad0d494f5334e0cadd559"
+      "inputs_sha256": "e52e1451539eabdd8feafe6f821304f24ee1e4711367e992068b71114d03fece"
     }
   },
   {
@@ -21660,7 +21702,7 @@
     },
     "match": {
       "bytes_sha256": "43acae33ba4e86c2ff2750c10f1ff84dc611357b9a07be8cd9368c5646c4bcdc",
-      "inputs_sha256": "6d7991013ceea609de0097ae263033945d5cce91efd470003a8e4a3bacbf795f"
+      "inputs_sha256": "4b12d78143b0d9ea5718723f2662b1f711ed706d8000942a6823c9a144c5a468"
     }
   },
   {
@@ -22094,7 +22136,7 @@
     },
     "match": {
       "bytes_sha256": "c75aae58b4ad5ee3a081b192ff29b056939364c7854d6ab891513636355d50a8",
-      "inputs_sha256": "889cdeb6a7c621f3dc01a552c66c7d3acca22dad8f5c6ca35de1fdab84201cc0"
+      "inputs_sha256": "cad6947b04d82ae89e63ffaf2c83a17d3b312085086e8ce32d434d7b63006560"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -22336,7 +22378,7 @@
     },
     "match": {
       "bytes_sha256": "5cfe247e6a1c54e60f1cd7d81f197d7552873aad7844fcf28d829b6a70445285",
-      "inputs_sha256": "5a2fc71954255cc669ef15d643c1a461552bf40deb403fb139f5d87ff9fa66f4"
+      "inputs_sha256": "ee803ad87ecd1a3fb1278a0c876ad09febdb7696df661d0e960964038a761c86"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -22578,7 +22620,7 @@
     },
     "match": {
       "bytes_sha256": "64885322a6d09e7e0505c7fbde005a00916d5e38957073d44236dabfcca84af9",
-      "inputs_sha256": "23940904d2f1069a29e27c27a930f10e0a6c1b74d47621f97c90519fa6b4bf6c"
+      "inputs_sha256": "26122b66368c231b158e04eb858a9d2b7e627a55b7930d1454a8b19a90b71171"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -22810,7 +22852,7 @@
     },
     "match": {
       "bytes_sha256": "8de793a7caf07b3e460ac2fbeaa6ae4e863f6d7d8439cd41e7659a9488276054",
-      "inputs_sha256": "52146f831c5ccd9d6e682f000634bd552b619da2385901a12ea6d1ade35acfc0"
+      "inputs_sha256": "95ca10510583279f4cbf0c375949c322943f9dd3b102a00d00212451c3f262af"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -23154,7 +23196,7 @@
     },
     "match": {
       "bytes_sha256": "ce3cc80a5638df3ce669e28c4e21372a5aee3d06fea059ec496db82f73536477",
-      "inputs_sha256": "b61aa720b37b98f852ad5651de8a69138606741977e223984fce5f57688700ef"
+      "inputs_sha256": "038f1ce74cb8dfc79409262a3fd839fb21358e9300bf7aa991ab24684dbc479e"
     },
     "inputs": [
       "src/versus/geometric/spark_data_array.cpp",
@@ -23392,7 +23434,7 @@
     },
     "match": {
       "bytes_sha256": "a01e3eab9f8bdd872c9d4034e083c8256aaea0aa959688d81e1059c1bf6a8303",
-      "inputs_sha256": "d2c897bc55bf5e31b5302d57711cb21b47154d4ae42ffbac4d3051bafa45b158"
+      "inputs_sha256": "69ee6657578bdab5c52fa9aa6eddbec1c7ce567c859ba0b017b9317543166a28"
     }
   },
   {
@@ -23495,7 +23537,7 @@
     },
     "match": {
       "bytes_sha256": "c2f6557449f33da89d1dad1963e4f699a8503d79adcf50f1fab8601348572c53",
-      "inputs_sha256": "7c8594f17058ad153ae4173aa077f93169cffbb63a9d48b57b3d8426dfaa52eb"
+      "inputs_sha256": "7eee929aaded62f2a6a8cf74823009364383ef0ba0f46135b3ea034e78d9f3a1"
     }
   },
   {
@@ -23623,7 +23665,7 @@
     },
     "match": {
       "bytes_sha256": "3c66a700dd38157eb938a15625591df1c93d7f8eb7bbacca5b64430340f391eb",
-      "inputs_sha256": "bab372dc4b7960401c5bc344998c83677b999f2079f966b6ca6aeaadfc4858fc"
+      "inputs_sha256": "40f8cc14cfb86fdbeed54984075d278672564328a647e5171dae68443f0dbc65"
     }
   },
   {
@@ -23763,7 +23805,7 @@
     },
     "match": {
       "bytes_sha256": "ce938f417c13d805ad69cc31db879fe265d1796b2c3adab7495585d5666f9045",
-      "inputs_sha256": "7eb818e894ed226b4dad4595bf0970ebc18d876038b4e07c0f0a0bd24b11a0d0"
+      "inputs_sha256": "92eba52e3b5022fdf0c74ef019004e4df67425db5f1569d91d19510fddb19c5c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -24138,7 +24180,7 @@
     },
     "match": {
       "bytes_sha256": "65d730ee01c776974e78e1efaf587948e420a05017f652f44d55b123e2e1b564",
-      "inputs_sha256": "c234201afe8f34e7373896ab8173d738c1c425cd10e74fc122c88515961eaa1a"
+      "inputs_sha256": "08163ba855d8351a506e2fcb42c323e02140c16389395a9947d07e3690adfd54"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25038,7 +25080,7 @@
     },
     "match": {
       "bytes_sha256": "ec25d0ada3ba50a9449c57c51eca7d20aa50666d3a87f5a5ee39ecf68c1f5c05",
-      "inputs_sha256": "cbdc4de73b130e5552648ff228c3c73183d67e2c2c1a43d2fbf2eae6f96dea0d"
+      "inputs_sha256": "b513dcf821277c1f8cd89d7a50e3cb96129a3fa8d9fb8034eb2a01c5647a4015"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25987,7 +26029,7 @@
     },
     "match": {
       "bytes_sha256": "c587f455ecefd9d78b7d137f73a878f793261964ecceea84657862f49738586a",
-      "inputs_sha256": "8165fa18bfab844c13ba9eb4bfc035e1c00f8797535415368a58530139a2a735"
+      "inputs_sha256": "5e32d03e4404ad87093dd305dff5e7decac3547d67eaedec7d223228dc1df278"
     }
   },
   {
@@ -26015,7 +26057,7 @@
     },
     "match": {
       "bytes_sha256": "52132c6764add5865dd3b76f2f8cada0bf76c6d0bbc780c843e7bfbae3c00e66",
-      "inputs_sha256": "19b74f431ce9c379ea2b908b3552ba9e27f2fee5b5693293017887d9345f76c8"
+      "inputs_sha256": "ffc0269e40e0d2b5c8199456353db852812643b4778b87d6c376eab8d4af62d6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26257,7 +26299,7 @@
     },
     "match": {
       "bytes_sha256": "966ef6284ea8687fa610e7597805fd33467c46aad2a55c44e8ad79334beac38c",
-      "inputs_sha256": "734586e7ac5c71d8e6201c06d2fb58b2abdd207bd48b37c98dd1f7bbf45a4e3d"
+      "inputs_sha256": "30f08386251e6f8088d3fed3bf00ba0f3fa4081d997e3caf1e3eb510369dc52f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26421,7 +26463,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "5847019f764261eaf43b8fbc70b7a8bc09fe231acef815d2503fcd537fa8a7d3"
+      "inputs_sha256": "53ec1a61e963b5daee2b06a35b3272d321e3c5bf9e57a267b38a3c385ad77ad9"
     }
   },
   {
@@ -26619,7 +26661,7 @@
     },
     "match": {
       "bytes_sha256": "1fa50b8e644dbbae160f25b6453595cbe68f91c5dafade1ef0d6535732041330",
-      "inputs_sha256": "7a8d56a58975e94a111251aba4a8dca66139825dc7561149b1d60c169c6e2d0e"
+      "inputs_sha256": "012e7b79a2da985e7e91c2d5260f02b2f84396acbfe5a0e9d6860a962b05ddab"
     }
   },
   {
@@ -26904,7 +26946,7 @@
     },
     "match": {
       "bytes_sha256": "eef90389cee4ef8988fb50f3abae463f671889da163e8f02d45b74bf12fda6ee",
-      "inputs_sha256": "9811453704494059a8830ecb267176c7216ba45069447d14c7f633a6a00b8592"
+      "inputs_sha256": "3d961556a2e30194c732badcf04bc82dc7466968f2f8974b37dab5208421ede0"
     },
     "inputs": [
       "src/versus/game/actor_lifetime.cpp",
@@ -27050,7 +27092,7 @@
     },
     "match": {
       "bytes_sha256": "b1f8cc6f46ed137b4e9bda5d182eebe78892283c8d5867e6f0a006e358634002",
-      "inputs_sha256": "d955c8fddbc38ee9de35785add1589cf1c9b06501edff7eb0d6449bb3755bc16"
+      "inputs_sha256": "f5c5fd28ab362b8b8f26782e3abdad030d87be37b9921ac0d44afde601b8b60e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -27721,7 +27763,7 @@
     },
     "match": {
       "bytes_sha256": "85fd03d403c073209e1ecbad9bba32ad99fe22c26eeacdd0b72a70e943ae7216",
-      "inputs_sha256": "806fc468e08cd7fdf6630abe95136a8995531123cb7fc0968ac8a4d29a9f9dde"
+      "inputs_sha256": "fd2238bb99f150d50fd36d1fbc49a3de85e3293dd154adb48e21f7c435876eec"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -27963,7 +28005,7 @@
     },
     "match": {
       "bytes_sha256": "d84fa18b2fc7102e5105971322e9035be650e97b20ec36aa61796586b9b2fed1",
-      "inputs_sha256": "89b554997eb4b177a8566d2116095d430ff6cdc03b6ea7fc0835ae6cf4310c27"
+      "inputs_sha256": "8ca022b4b3abaead2cd76a817f359bb91e033869f9b8e052a9e5df4679d07775"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -28145,7 +28187,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "8250e403ec9f181e56d7e4fd4e4b2306caf2fea2ed07192c480245a6945e9a37"
+      "inputs_sha256": "ef4b8a12efad3900265a132d662af9cd2ece1cff101af89fd2cbbfe2e7e6f3ba"
     }
   },
   {
@@ -28386,7 +28428,7 @@
     },
     "match": {
       "bytes_sha256": "c2aeee39d2afc4cda50f2273d8f12bfd77891ecbd30f5425cc696f24fe005feb",
-      "inputs_sha256": "29d3003394c4242d7e26035404c0c3364ec9bc02b8f10099d6712ae24bb96358"
+      "inputs_sha256": "cee100cd6217227a0f6b9d74b7f9b2b3692ce59c8c200cde0189e55d0772a022"
     }
   },
   {
@@ -28410,7 +28452,7 @@
     },
     "match": {
       "bytes_sha256": "787584d2904c0a769685363b4d9ef7063b9bac2755cf2c2946cbe5a75c96b95c",
-      "inputs_sha256": "4d3ce7d6a6a6062c7630b14ed70cbca5088747cc2bf538c1f0d0af0e5ba0d0b3"
+      "inputs_sha256": "ee5044a6b4162d8c1e47b4cd79c88969e278bc5b4610ee6e538723dcee29f5a6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -28574,7 +28616,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "2599e67ace0adc71774842939a9dc85e1e5ebcc9b69707f791ac7068fc89bc79"
+      "inputs_sha256": "c698b4d930a5e526e678437f3b9262f1499002e71e76d498897c8c73e1afd4c3"
     }
   },
   {
@@ -28777,7 +28819,7 @@
     },
     "match": {
       "bytes_sha256": "89d36d66dea9730f25b2f4cc7674f33f22704b000b2234531d3b6b9f3501b9d6",
-      "inputs_sha256": "0d2b113e64969ebae50d58a8c11dc9f126fc1f285cb6b477c0136f937c1e4ffd"
+      "inputs_sha256": "1b743d41e9e940228f82093aa7f86aed2d9d68ba6d10c668e0e2e89c595167e4"
     }
   },
   {
@@ -28798,7 +28840,7 @@
     },
     "match": {
       "bytes_sha256": "7e4b5e53a65216ce9e7ac2e1f958ed33d63a17ccd8abd2aaf9e60398cfb46f00",
-      "inputs_sha256": "4f4020536fb68365983caff2a44e7dd487a289c7494d0bdcbb238c8487f2b6ea"
+      "inputs_sha256": "7672bcec86e180b65eee3ebffd4f55738ec7b64b34b222c0702d25ec8ef86748"
     },
     "inputs": [
       "src/versus/game/actor_lifetime.cpp",
@@ -28940,7 +28982,7 @@
     },
     "match": {
       "bytes_sha256": "e4286b2c9c82c2b8c2c97b0562f0e3f1568f5c6997c8fc0bba99f84a1e66bacd",
-      "inputs_sha256": "13087e601710c5cfc6d4af5ebdecd9c13eaf9f3dc00c7308f5815a20c39534a8"
+      "inputs_sha256": "5fc118354be2b06fdbc480a4d09db5c696b6e90e0698f27657c6371744f426e9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -29186,7 +29228,7 @@
     },
     "match": {
       "bytes_sha256": "00aaa116342fea9f918d0131f6ed71ad54b176f5bedcc47345078fc12cc82dba",
-      "inputs_sha256": "3a141794659e5c09fa7fe1a93dd47059d7d8d0053a696870c3649e25ede0d1af"
+      "inputs_sha256": "3df23f41022dcec3a7610a7b59ed32c36b842aca7fee378a6c7ffba90b20550b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -29634,7 +29676,7 @@
     },
     "match": {
       "bytes_sha256": "aef012144c771dc771ee2688d5ff2d344567ec41795ab8ae8d7ac64e0e6fb892",
-      "inputs_sha256": "cf7d81f53c15312777c519000cdb1889dab00bde2c4ae4c5e9873764e4b30b5a"
+      "inputs_sha256": "855ae3c9ec65eb29c6c06760e87c45814786eb133ea09874a8c399110a33de97"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -29876,7 +29918,7 @@
     },
     "match": {
       "bytes_sha256": "47077559191abb7e3341c1ae402e8f140314f51b6397a587e0e825bd0a231584",
-      "inputs_sha256": "e1f1da48c69b8df16d95f569f2f0e7ecd870095e95b0c484be72f84c42d434e1"
+      "inputs_sha256": "62e789930a39826fbcbb3e59da46b439033716b35361775b6ee4343080a27103"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -29912,7 +29954,7 @@
     },
     "match": {
       "bytes_sha256": "494dabea6a746f3d2270e7d47b87458f64edb048662b8a852a0e693eb3d40b9e",
-      "inputs_sha256": "5897f1584c090c2e352cd39d19ec7238143afb8ace003be9f825677565cca205"
+      "inputs_sha256": "c4a85e0429259fdd698c4802696afbb7f5badcee015b3f7c5a8d391b20e03da7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -30154,7 +30196,7 @@
     },
     "match": {
       "bytes_sha256": "637a2b6009448103b2f6a7ad0082f5d656813fd5e6d970b9aa72ee0354fd5575",
-      "inputs_sha256": "c290719e759ee883aca8f4979f80b728222ed62c183fc5200f109c182b3ac815"
+      "inputs_sha256": "20f89d30851ffdd48e697af3a81efb03f07ad86aec175cc4c4cf91f16e319a6c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -30318,7 +30360,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "d3ca71fa385bd85007d7f71cb1c04f811d00474e784da8bbc59b25faf8f0adcd"
+      "inputs_sha256": "caf3b126354b827d9f8b337c5580083b7a414f9f491db3e1053650174a3d3c2c"
     }
   },
   {
@@ -30506,7 +30548,7 @@
     },
     "match": {
       "bytes_sha256": "04c703f8fc9105887759328407c4b837b5e5f4d935ccaf56594f18ebb22fdc05",
-      "inputs_sha256": "9b8b0ea315967a07b41369db30f65ffcaefa4f2f58416010a2626b3cd4a54690"
+      "inputs_sha256": "5cf226d5fed434139252ab9f02b61dfc97d8cb5185276bb1eed426792003f541"
     }
   },
   {
@@ -30534,7 +30576,7 @@
     },
     "match": {
       "bytes_sha256": "2261348b41c3df6cd4ed12167ee84beccbe1e3d593c8977a3a1e4ff8c83b7086",
-      "inputs_sha256": "1f6b0876b62620b5a5d0fcad65e5ffc2bed5687dbbbdb7b8376868ee46dc9603"
+      "inputs_sha256": "318b766fb7ca2b753e097da6f30f28063bda4bebbc198419d6124e66eb628b62"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -30698,7 +30740,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "d141636a85f2f5ef3c413d751772b491fd5dfabd696b11d7a53a3c763ca47844"
+      "inputs_sha256": "d1c04b0e11a154a4f0882a2fa0b06e176aa7ceaaea5624f9086881bbe778a63a"
     }
   },
   {
@@ -30886,7 +30928,7 @@
     },
     "match": {
       "bytes_sha256": "a16a7f0d40931fa4068afa4edbe45f134cb2fa5ffe6622cbed125e67f11aaefb",
-      "inputs_sha256": "ba0a1fcb11394079d2394a05834280632dead3266ff3f45f678042cb7aaf7394"
+      "inputs_sha256": "8ed83f2fd8558dd4bc044a1e8c52a2d36ee61e08f895ee4edaf10121163f5bce"
     }
   },
   {
@@ -30914,7 +30956,7 @@
     },
     "match": {
       "bytes_sha256": "b0fb5d163ddc1043cf2654c5cae440557d32448d3bbe08b8c573fae4b72341d0",
-      "inputs_sha256": "23c325626ae5e87df5e2f986b42a9a43a13bf9ca977b264293777354a7e5f519"
+      "inputs_sha256": "95081cfdcd603aef9ea190ef6a62bfa5cb347d0fb603e544ab2e77a909b636d5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -31156,7 +31198,7 @@
     },
     "match": {
       "bytes_sha256": "1c88b1553eca2efe36d294d43ad92da86fbf69fd5c6f9141e6cdd9394ea4dc22",
-      "inputs_sha256": "0bce6b2522c307841829e65776a755dbe1caf0d1bc3d728c28fb9be94b183530"
+      "inputs_sha256": "9eb8b10bf27a60608558c729249d2ed0496e8de1d09733336b568e8bca7e8b53"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -31398,7 +31440,7 @@
     },
     "match": {
       "bytes_sha256": "f5263b168dd0e0dd94877f1f5e93d2e7ce97d5c4c6a65a454467a3d3565fb210",
-      "inputs_sha256": "63f8d0cdc7230a3dea16d5c59a04af12f31776c47f1f3df15f46d3cac643ea61"
+      "inputs_sha256": "71d397e6ef5e080eca844d1786ac2c00bc076af8cd3a8d9ff741c30968b89165"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -31840,7 +31882,7 @@
     },
     "match": {
       "bytes_sha256": "2769f00c78fe21cb41a6b5327f4f0682bf5d6ccc52e204a8b885fc9954ef7f68",
-      "inputs_sha256": "f1e58aa6b592a6d22c565578cf854c045660cae92d46793fe42d19ac6b065c84"
+      "inputs_sha256": "c39c36b1b64a26e4371beaeaa501e40b17c06497d660817d48e146b7f10cc564"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -32082,7 +32124,7 @@
     },
     "match": {
       "bytes_sha256": "f2aa22de8484e435256e9f8e554a8d839d17510295eae6fa93486e8f8a3dbae0",
-      "inputs_sha256": "9cd43099aaea4bda852baf3aae1be5ed1e1a7e948df7a6db600ad772e144ecad"
+      "inputs_sha256": "3ded0aed7bf4b9e78e642705502ee2eedefff52b84995805d6161b9d1c0bdae0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -32324,7 +32366,7 @@
     },
     "match": {
       "bytes_sha256": "a977fdff883f02a4a7b3212adefc98742c744fbbbddc2daa30ee07af80d4a2bd",
-      "inputs_sha256": "c4e0c665538c4e364da70d91b1cd8989bddb983d6a5ea11fcdb56c9d69629886"
+      "inputs_sha256": "284143ac7bd931963b014db8c3570d3ca873763b04ddd88ea34cab5845ca33d1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

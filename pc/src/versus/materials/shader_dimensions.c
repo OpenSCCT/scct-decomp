@@ -1,3 +1,4 @@
+/* shader_dimensions.c -- a shader's size */
 #include "material_methods.h"
 
 int __fastcall versus_shader_u_size(struct Shader *self) {

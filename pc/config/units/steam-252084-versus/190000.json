@@ -2733,7 +2733,7 @@
     },
     "match": {
       "bytes_sha256": "3a80ae83bb65cbb83a3438e7315232bed502a639c8890bd449896d53130033a6",
-      "inputs_sha256": "6caa08be6e886d7213da431311add4804a1a24c3ac5238223f4509634c5a7325"
+      "inputs_sha256": "c5ddd8947d6cc9be88955e3736983d80215253ea0cb113bdd187b80a26d33ebb"
     }
   },
   {
@@ -3409,7 +3409,7 @@
     },
     "match": {
       "bytes_sha256": "c861efe3c7fcd70e51fd19a8b2da4bb0f214369e97fbe4d339b7c2f8a3a72a41",
-      "inputs_sha256": "d706fcf49331300e479f0a6225184769201b61c2dc313a4526d87f634f14b3a0"
+      "inputs_sha256": "b478b7d6fa1c24e84687df604b944541b40be4a31343530820eeea34fb594984"
     }
   },
   {
@@ -4591,7 +4591,7 @@
     "offset": 1651120,
     "size": 374,
     "inputs": [
-      "src/versus/game/replication/replist_steam_info.cpp",
+      "src/versus/game/replication/s_team_info_replication.cpp",
       "src/versus/build.h",
       "src/versus/game/replication/replist_steam_info.h",
       "src/versus/actor/team_replication_info.h",
@@ -4616,7 +4616,7 @@
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASTeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/replist_steam_info.obj src/versus/game/replication/replist_steam_info.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/s_team_info_replication.obj src/versus/game/replication/s_team_info_replication.cpp",
     "identification": "Complete 374-byte function at RVA 0x1931b0 of the GetOptimizedRepList shape. Each of its three property lookups passes the registered STeamInfo class object (retail 0x10ca18a0) as Outer, so the function is identified as that class's GetOptimizedRepList override; the class name is the one other units already bind to that object, and the vtable slot was not read. It first calls ATeamInfo::GetOptimizedRepList at RVA 0x8e2d0 directly, so that class is written as the base. Member names are the hardcoded property FNames the lookups pass; offsets and widths are the ones the function compares. Role gates the list. All three lookups are inlined, so the body does not by itself show link-time code generation; the unit uses the /GL link recipe that APlayerReplicationInfo::GetOptimizedRepList needs, because the members of this function family that call the out-of-line FindObjectFast<UProperty> use its link-time calling convention. The static cache and guard names are the compiler's names for the reconstructed source's function-local statics.",
     "link_bindings": {
       "__ehhandler$?GetOptimizedRepList@ASTeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
@@ -4810,7 +4810,7 @@
     },
     "match": {
       "bytes_sha256": "171b184b086649cd7ee2db2f388bbbb28386690f121a5bbf3bf42142fb6a6a8b",
-      "inputs_sha256": "8a8c41b2f093cb9a4bc30bdc03dd7c9a293bc631f845eb5317baa90b047032f0"
+      "inputs_sha256": "c1ff77e130c223a9224d0a6bdfbf297b352de70828714717fa7bdf786a21612f"
     }
   },
   {
@@ -9370,7 +9370,7 @@
     },
     "match": {
       "bytes_sha256": "5e4d8d866cd0f16cf45741e55cf585cff353bd6675099024a040756ef28304cc",
-      "inputs_sha256": "10845dff5d0e6fd60b5bed0443cfa3021a03216482285959c8a22af61338f612"
+      "inputs_sha256": "83102d5b5c932fba8f7def5e736ba797012ccc560c489f6b2edaa5e0dd818010"
     }
   },
   {
@@ -10561,7 +10561,7 @@
     },
     "match": {
       "bytes_sha256": "667ec02015f095bfdf18b65d893ca34c41fe87ab2b9758cb977cdb99e2b3ffe7",
-      "inputs_sha256": "a28946b114d6bb0e7e4173421e006230be3ff9e73ea97a0a4b65f6061586093b"
+      "inputs_sha256": "728379d14703dbe1076135bd2178454087657a98a3f99a3f3f633768493eb91c"
     }
   },
   {
@@ -10858,7 +10858,7 @@
     },
     "match": {
       "bytes_sha256": "61623937b8ae02fcdeaa5951848fe074f05f1e4a3b03492355108fd1da04fa27",
-      "inputs_sha256": "e124d2353aa26e7b33af90786e092e513491d93753e913fa6785e885e5141bfd"
+      "inputs_sha256": "8a93d41c5aeef950407ca4b718bb13f25e4bdcce9daedc1d8e9d2120f4e053dc"
     }
   },
   {
@@ -13433,7 +13433,10 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_insert.h",
       "src/versus/core/array_remove.h",
-      "src/versus/actor/actor_types.h"
+      "src/versus/actor/actor_types.h",
+      "src/versus/game/objects/array_owner.h",
+      "src/versus/game/objects/object_lookup.h",
+      "src/versus/core/core_globals.h"
     ],
     "rebuilt_symbol": "?Desactivate@ASBombTargetObjectiveTrigger@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13456,7 +13459,7 @@
     },
     "match": {
       "bytes_sha256": "4c8967c597ec1b87014e85a5b498d4d5f262b3e3c41f41ae85383f5ca1bd97b5",
-      "inputs_sha256": "827ffe559fd255c719de57f1677c0e7fe3dfbe7adf36438c1f4eae33825d6b92"
+      "inputs_sha256": "83c0fc85260c72760e2e48259b5b1008e06dc6e208af6b4fbd063eaadee87f67"
     }
   },
   {
@@ -13484,7 +13487,10 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_insert.h",
       "src/versus/core/array_remove.h",
-      "src/versus/actor/actor_types.h"
+      "src/versus/actor/actor_types.h",
+      "src/versus/game/objects/array_owner.h",
+      "src/versus/game/objects/object_lookup.h",
+      "src/versus/core/core_globals.h"
     ],
     "rebuilt_symbol": "?GetProgress@ASBombTargetObjectiveTrigger@@UAEHXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13514,7 +13520,7 @@
     },
     "match": {
       "bytes_sha256": "0d858792b1128eb4aa9fe8ac94279ffe7a0dfa98a8639d921fd883247b5067b0",
-      "inputs_sha256": "75b7c72c753ea248ee29d786c495be32b77e1d8db324e91daffdaf9d6171d954"
+      "inputs_sha256": "1914e7ec0668c3a22f31a9009bf4366f2fa3e64503a7f90b0a5ae69ffeb920dd"
     }
   },
   {
@@ -13542,7 +13548,10 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_insert.h",
       "src/versus/core/array_remove.h",
-      "src/versus/actor/actor_types.h"
+      "src/versus/actor/actor_types.h",
+      "src/versus/game/objects/array_owner.h",
+      "src/versus/game/objects/object_lookup.h",
+      "src/versus/core/core_globals.h"
     ],
     "rebuilt_symbol": "?Tick@ASBombTargetObjectiveTrigger@@UAEKMW4ELevelTick@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13565,7 +13574,7 @@
     },
     "match": {
       "bytes_sha256": "a6b8c48a8619fcd10e2affc932314154fae46092463639bd9b314b563d3b639a",
-      "inputs_sha256": "bec2ce5ed4258a3535d4f9f20c0425144c60d1beb0f2c9f2fbeb2fc7f9218ed7"
+      "inputs_sha256": "e3d6afe976a9b8a345f6b8d6d0921fcb2a3cd7c3d633333460e10d948d4d674e"
     }
   },
   {
@@ -14363,7 +14372,7 @@
     },
     "match": {
       "bytes_sha256": "7c1a5a361d86124df391cdf0050c30969b92a70a9c432aa0d24593471d9ac0cf",
-      "inputs_sha256": "ad94e6f0755df7145e43235f5fcd021e0d4e7892210116bb06fbecd04bdf5664"
+      "inputs_sha256": "dcc97476df9427a9511002a9797980ab10149c07165bf33b2989219ed60d4d0d"
     }
   },
   {
@@ -15100,7 +15109,7 @@
     },
     "match": {
       "bytes_sha256": "9a84d8ff92ef8d8d3f6304b8b422710a8e90b34c54c6b9a20724349112dba661",
-      "inputs_sha256": "71914c506be8f4133866d978d14d27cc8b275a458c7468cbe675665b41e1339d"
+      "inputs_sha256": "a69c2a773a99d9ec09cbe615d1cc40fc4069a36409a04648b2bcb2619e2d3b31"
     }
   },
   {
@@ -15994,7 +16003,7 @@
     },
     "match": {
       "bytes_sha256": "bc03c3d7f5a838602e71c0a8a16b19b5af019fc220b4cc24f8b0755f38fd7f21",
-      "inputs_sha256": "923d752a9935fc87de8b9a5c0a1eb6dd96cb20b3797fc64cef526b040d1d10c9"
+      "inputs_sha256": "085cf08ffa1f184ba08d9b5b99785dd38ab482606ab254b432322ccc2011de76"
     }
   },
   {
@@ -16526,7 +16535,10 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_insert.h",
       "src/versus/core/array_remove.h",
-      "src/versus/actor/actor_types.h"
+      "src/versus/actor/actor_types.h",
+      "src/versus/game/objects/array_owner.h",
+      "src/versus/game/objects/object_lookup.h",
+      "src/versus/core/core_globals.h"
     ],
     "rebuilt_symbol": "?CanUse@ASComputerInteraction@@UAEKPAVASPlayerController@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -16557,7 +16569,7 @@
     },
     "match": {
       "bytes_sha256": "e3a20211fcd881686354515e8ce70104c6c07148b5ead2be5a6cc6c4551782f6",
-      "inputs_sha256": "f04303454c28a95bf733195d5f92bd0e67498432e44a235be16b22a85d32edf1"
+      "inputs_sha256": "36f364f4c9d2189a29cc3ba9b4d4efd8c78a9e0504dbd9ceacdbc7a71a471b4e"
     }
   },
   {
@@ -34077,7 +34089,7 @@
     "offset": 1700096,
     "size": 380,
     "inputs": [
-      "src/versus/game/replication/replist_objective.cpp",
+      "src/versus/game/replication/objective_replication.cpp",
       "src/versus/build.h",
       "src/versus/game/replication/replist_objective.h",
       "src/versus/actor/player_replication_info.h",
@@ -34101,7 +34113,7 @@
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASObjective@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/replist_objective.obj src/versus/game/replication/replist_objective.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/objective_replication.obj src/versus/game/replication/objective_replication.cpp",
     "identification": "Complete 380-byte function at RVA 0x19f100 of the GetOptimizedRepList shape. Each of its three property lookups passes the registered SObjective class object (retail 0x10c9db60) as Outer, so the function is identified as that class's GetOptimizedRepList override; the class name is the one other units already bind to that object, and the vtable slot was not read. It calls no base implementation, so the base class is not established and AActor stands for it. Member names are the hardcoded property FNames the lookups pass; offsets and widths are the ones the function compares. Role gates the list. All three lookups are inlined, so the body does not by itself show link-time code generation; the unit uses the /GL link recipe that APlayerReplicationInfo::GetOptimizedRepList needs, because the members of this function family that call the out-of-line FindObjectFast<UProperty> use its link-time calling convention. The static cache and guard names are the compiler's names for the reconstructed source's function-local statics.",
     "link_bindings": {
       "__ehhandler$?GetOptimizedRepList@ASObjective@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
@@ -34284,7 +34296,7 @@
     },
     "match": {
       "bytes_sha256": "44cfa732620822deeda30732b3ad22021dc637697b67ba1cfad36ddbf47ad31a",
-      "inputs_sha256": "8f3341c4ff0883af6408a5a38cf82dc7e0667c6a445cf8f4622c3a3281a09ef4"
+      "inputs_sha256": "2587abfd2d3ff8b8a825d901abf9b0ac8991edfc14d40e4e2089cf9172571f93"
     }
   },
   {
@@ -34295,7 +34307,7 @@
     "identification": "Retail registration at RVA 0x18bb4b assigns GNatives[1416] to RVA 0x19f280. The class and function name SObjective.ScheduleReset agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "a6a9e04e70d7983dc7ed42cf83a45c26701a9605eb0589715834236eb95f563a",
-      "inputs_sha256": "e6a2a5de421b33dc416e2bdb65669f84cdbfa2b9be71c4409b75f43a5e1a93cc"
+      "inputs_sha256": "afd499ec442f6bbb31506a001e38276c08af95218aaff00fb57689a76651a655"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -34307,7 +34319,8 @@
       ]
     },
     "inputs": [
-      "src/versus/game/mission/objective_natives.cpp",
+      "src/versus/game/mission/objectives.cpp",
+      "src/versus/game/objects/script_events.h",
       "src/versus/game/objects/actor_layout.h",
       "src/versus/build.h",
       "src/unreal_types.h",
@@ -34326,10 +34339,13 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_insert.h",
       "src/versus/core/array_remove.h",
-      "src/versus/actor/actor_types.h"
+      "src/versus/actor/actor_types.h",
+      "src/versus/game/objects/array_owner.h",
+      "src/versus/game/objects/object_lookup.h",
+      "src/versus/core/core_globals.h"
     ],
     "rebuilt_symbol": "?execScheduleReset@ASObjective@@QAEXAAUFFrame@@QAX@Z",
-    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/objective_natives_70lgx.obj src/versus/game/mission/objective_natives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/objectives_70lgx.obj src/versus/game/mission/objectives.cpp",
     "link_bindings": {
       "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
         "va": 281549272,
@@ -34341,10 +34357,20 @@
         "?execScheduleReset@ASObjective@@QAEXAAUFFrame@@QAX@Z"
       ],
       "stubs": [
+        "?CanUse@ASInteractObject@@UAEKPAVASPlayerController@@@Z",
+        "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z",
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
+        "?GIsScriptable@@3KA",
+        "?GMalloc@@3PAVFMalloc@@A",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?Insert@FArray@@QAEXHHH@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z",
+        "___CxxFrameHandler",
+        "__except_list",
         "__fltused",
-        "__ftol2"
+        "__ftol2",
+        "__imp__rand"
       ],
       "rebuilt_offset": 1024,
       "rebuilt_address": 268439552,
@@ -34356,7 +34382,7 @@
         ]
       ],
       "symbols": {
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268439649
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268439653
       }
     }
   },
@@ -34437,7 +34463,7 @@
     "offset": 1700608,
     "size": 676,
     "inputs": [
-      "src/versus/game/mission/objective_reset.cpp",
+      "src/versus/game/mission/objectives.cpp",
       "src/versus/game/objects/array_owner.h",
       "src/versus/game/objects/actor_layout.h",
       "src/versus/build.h",
@@ -34464,7 +34490,7 @@
     ],
     "rebuilt_symbol": "?Reset@ASObjective@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/objective_reset_70lgx.obj src/versus/game/mission/objective_reset.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/objectives_70lgx.obj src/versus/game/mission/objectives.cpp",
     "identification": "The function the script native SObjective.Reset calls (native registration table): it schedules or performs the reset, using SObjective's own members, and desactivates random triggers",
     "link_bindings": {
       "__ehhandler$?Reset@ASObjective@@QAEXXZ": {
@@ -34511,17 +34537,21 @@
         "??1UnnamedClass30D6A0@@UAE@XZ",
         "??3@YAXPAX@Z",
         "?AddRef@FUnknown@@UAGKXZ",
+        "?CanUse@ASInteractObject@@UAEKPAVASPlayerController@@@Z",
         "?CleanUp@UBeamEmitter@@UAEXXZ",
         "?CleanUp@UParticleEmitter@@UAEXXZ",
         "?Destroy@UObject@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
-        "?GMalloc@@3PAVFMalloc@@A",
+        "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
         "?GIsScriptable@@3KA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
         "?Release@FUnknown@@UAGKXZ",
         "?Remove@FArray@@QAEXHHH@Z",
+        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z",
         "?VirtualSlot10@UObject@@UAEXXZ",
         "?VirtualSlot11@UObject@@UAEXXZ",
         "?VirtualSlot12@UObject@@UAEXXZ",
@@ -34559,6 +34589,7 @@
         "?VirtualSlot8@UObject@@UAEXXZ",
         "___CxxFrameHandler",
         "__except_list",
+        "__ftol2",
         "__imp__memmove",
         "__imp__rand"
       ],
@@ -34634,12 +34665,12 @@
       "symbols": {
         "__ehhandler$?Reset@ASObjective@@QAEXXZ": 268441762,
         "??1?$TArray@PAVAActor@@@@QAE@XZ": 268440320,
-        "?GIsScriptable@@3KA": 268441545,
+        "?GIsScriptable@@3KA": 268441546,
         "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z": 268440432,
         "?Insert@FArray@@QAEXHHH@Z": 268440704,
-        "__imp__rand": 268441569,
-        "?Remove@FArray@@QAEXHHH@Z": 268441550,
-        "?GMalloc@@3PAVFMalloc@@A": 268441544
+        "__imp__rand": 268441574,
+        "?Remove@FArray@@QAEXHHH@Z": 268441553,
+        "?GMalloc@@3PAVFMalloc@@A": 268441547
       }
     },
     "ltcg_callees": [
@@ -34658,7 +34689,7 @@
     },
     "match": {
       "bytes_sha256": "81caf37fef2d36cc5302d289d462215df494dd74020e94afc65f5364c7194451",
-      "inputs_sha256": "581461a83dd94284be8b37b134fc29b72f5e5e2fe233dc65aecbb58632d15ee3"
+      "inputs_sha256": "06be2406bdd43d8809e1caff2a585756480796c8bfda52757866376c736c764b"
     }
   },
   {
@@ -34666,8 +34697,8 @@
     "offset": 1701296,
     "size": 219,
     "inputs": [
-      "src/versus/game/mission/objective.cpp",
-      "src/versus/game/objects/object_lookup.h",
+      "src/versus/game/mission/objectives.cpp",
+      "src/versus/game/objects/script_events.h",
       "src/versus/game/objects/actor_layout.h",
       "src/versus/build.h",
       "src/unreal_types.h",
@@ -34687,12 +34718,13 @@
       "src/versus/core/array_insert.h",
       "src/versus/core/array_remove.h",
       "src/versus/actor/actor_types.h",
-      "src/versus/core/core_globals.h",
-      "src/versus/game/objects/script_events.h"
+      "src/versus/game/objects/array_owner.h",
+      "src/versus/game/objects/object_lookup.h",
+      "src/versus/core/core_globals.h"
     ],
     "rebuilt_symbol": "?Desactivate@ASObjective@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/objective_70lgx.obj src/versus/game/mission/objective.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/objectives_70lgx.obj src/versus/game/mission/objectives.cpp",
     "identification": "SObjective vtable slot 78, the slot the script native SObjective.Desactivate calls; ends the objective and desactivates its triggers",
     "link_bindings": {
       "?GIsScriptable@@3KA": {
@@ -34712,9 +34744,15 @@
         "??1Member30@UnnamedClass30CE60@@QAE@XZ",
         "??1UnnamedClass30D6A0@@UAE@XZ",
         "??3@YAXPAX@Z",
+        "?CanUse@ASInteractObject@@UAEKPAVASPlayerController@@@Z",
         "?Destroy@UObject@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
+        "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
         "?GIsScriptable@@3KA",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?Insert@FArray@@QAEXHHH@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z",
         "?VirtualSlot1@UObject@@UAEXXZ",
         "?VirtualSlot2@UObject@@UAEXXZ",
         "?VirtualSlot3@UObject@@UAEXXZ",
@@ -34722,7 +34760,11 @@
         "?VirtualSlot5@UObject@@UAEXXZ",
         "?VirtualSlot6@UObject@@UAEXXZ",
         "?VirtualSlot7@UObject@@UAEXXZ",
-        "?VirtualSlot8@UObject@@UAEXXZ"
+        "?VirtualSlot8@UObject@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__ftol2",
+        "__imp__rand"
       ],
       "rebuilt_offset": 1024,
       "rebuilt_address": 268439552,
@@ -34744,7 +34786,7 @@
         ]
       ],
       "symbols": {
-        "?GIsScriptable@@3KA": 268440052,
+        "?GIsScriptable@@3KA": 268440054,
         "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z": 268439776
       }
     },
@@ -34762,7 +34804,7 @@
     },
     "match": {
       "bytes_sha256": "a3df3440bd3f63f470fca5b29a38950be6f51affa8db2fb3dd319f6e45bdf51a",
-      "inputs_sha256": "c9a171d0f0aa96942c46b154d499571c3c23f89d255a17d39c63b9d0b771185f"
+      "inputs_sha256": "937a3587f18d89df5dfd8c95973ca5f56e11f2474e96e92208b413bbfdb470a9"
     }
   },
   {
@@ -34770,7 +34812,8 @@
     "offset": 1701520,
     "size": 259,
     "inputs": [
-      "src/versus/game/mission/objective_natives.cpp",
+      "src/versus/game/mission/objectives.cpp",
+      "src/versus/game/objects/script_events.h",
       "src/versus/game/objects/actor_layout.h",
       "src/versus/build.h",
       "src/unreal_types.h",
@@ -34790,11 +34833,14 @@
       "src/versus/core/array_insert.h",
       "src/versus/core/array_remove.h",
       "src/versus/actor/actor_types.h",
+      "src/versus/game/objects/array_owner.h",
+      "src/versus/game/objects/object_lookup.h",
+      "src/versus/core/core_globals.h",
       "src/versus/level/level_local_player.cpp"
     ],
     "rebuilt_symbol": "?execNotifyTriggering@ASObjective@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/objective_natives_70lgx.obj src/versus/game/mission/objective_natives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/objectives_70lgx.obj src/versus/game/mission/objectives.cpp",
     "identification": "SObjective.NotifyTriggering script native; name from the native registration table",
     "link_bindings": {
       "__real@00000000": {
@@ -34815,9 +34861,19 @@
         "?execNotifyTriggering@ASObjective@@QAEXAAUFFrame@@QAX@Z"
       ],
       "stubs": [
+        "?CanUse@ASInteractObject@@UAEKPAVASPlayerController@@@Z",
+        "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z",
+        "?GIsScriptable@@3KA",
+        "?GMalloc@@3PAVFMalloc@@A",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?Insert@FArray@@QAEXHHH@Z",
         "?PrivateStaticClass@UViewport@@2VUClass@@A",
-        "__ftol2"
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__ftol2",
+        "__imp__rand"
       ],
       "rebuilt_offset": 1024,
       "rebuilt_address": 268439552,
@@ -34851,7 +34907,7 @@
       "symbols": {
         "__real@00000000": 268443648,
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ": 268439824,
-        "__ftol2": 268439954
+        "__ftol2": 268439963
       },
       "constants": {
         "__real@00000000": 4
@@ -34896,7 +34952,7 @@
     },
     "match": {
       "bytes_sha256": "4ad1bcb2781206d4b0d5ac40e92ba7ee17a333749bda2b019d5557725b4a759c",
-      "inputs_sha256": "2600ff56a74c40453ce8448361d73f608c145a20859c387bc35ca25855df2657"
+      "inputs_sha256": "a7715f54ecd2be5e368d83e6f0f1b9e803815d6da40774d700b8541bc7376ae0"
     }
   },
   {

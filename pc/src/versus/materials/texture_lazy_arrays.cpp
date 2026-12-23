@@ -1,8 +1,5 @@
-// Work item 0254 (w3): Versus RVA 0xf47a0-0xf49d7.
-// Built with VC7.0 /GL and linked with /LTCG: the TArray helpers take the
-// array in ESI, the FColor array serializer takes the archive in EAX.
-// Neutral names (UnnamedClass_47a0 etc.): no vtable label or string names
-// the class with vtable 0x10c04020 yet.
+// texture_lazy_arrays.cpp -- mip data that is loaded when it is needed: unloading, and a
+// texture's construction and end
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -24,8 +21,7 @@ inline FArchive &operator<<(FArchive &Ar, FColor &Color)
     return Ar << Color.R << Color.G << Color.B << Color.A;
 }
 
-// RVA 0x1ea40 (published in object/enum_and_commandlet.cpp): defined here so the
-// LTCG link gives it its retail convention (archive in ESI, index in EDI).
+// Recorded from another file. This copy is here for the link.
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.IsSaving()) {
@@ -67,7 +63,7 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-// RVA 0xf48e0: TArray<FColor> serializer (archive in EAX, array on the stack).
+// How an array of colours is saved.
 FArchive &operator<<(FArchive &Ar, TArray<FColor> &A)
 {
     A.CountBytes(Ar);
@@ -85,30 +81,27 @@ FArchive &operator<<(FArchive &Ar, TArray<FColor> &A)
     return Ar;
 }
 
-// 0x28-byte element with an out-of-line destructor (RVA 0xf49e0).
-struct UnnamedElement_49e0
+// 0x28-byte element with an out-of-line destructor.
+struct FElement28
 {
-    ~UnnamedElement_49e0();
+    ~FElement28();
     INT Fields[10];
 };
 
-// RVA 0xf48a0: TArray<UnnamedElement_49e0>::Empty (array in ESI).
-class UnnamedElementArray_48a0 : public TArray<UnnamedElement_49e0>
+class FElement28Array : public TArray<FElement28>
 {
 public:
-    // Retail callers live in other objects; noinline stands in for them.
+    // The callers are in other files; noinline stands for them.
     __declspec(noinline) void Empty(INT Slack);
 };
-void UnnamedElementArray_48a0::Empty(INT Slack)
+void FElement28Array::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
-        (&(*this)(i))->~UnnamedElement_49e0();
-    FArray::Empty(sizeof(UnnamedElement_49e0), Slack);
+        (&(*this)(i))->~FElement28();
+    FArray::Empty(sizeof(FElement28), Slack);
 }
 
-// RVA 0xf4860: TLazyArray::Unload (array in ESI). SavedPos < 0 marks a
-// loaded lazy array; unloading empties it and flips the sign back.
-// Retail callers live in other objects; noinline stands in for them.
+// The callers are in other files; noinline stands for them.
 template <class T> __declspec(noinline) void TLazyArray<T>::Unload()
     {
         if (SavedPos < 0) {
@@ -123,16 +116,13 @@ template <class T> __declspec(noinline) void TLazyArray<T>::Unload()
 }
 template void TLazyArray<BYTE>::Unload();
 
-// ---- RVA 0xf47a0 (constructor) and 0xf4820 (Destroy) of the class with
-// vtable 0x10c04020. Super::Destroy() is UObject::Destroy (RVA 0x15ce0).
+// The texture class below is not identified. Its Destroy calls UObject::Destroy.
 
-// 0x14-byte helper with vtable 0x10c040d8; constructor at RVA 0xf4460
-// (object in ESI, owner in EAX). Defined here only so the LTCG link gives
-// its callers the retail convention; it is published with work item 0253.
+// Recorded from another file. This copy is here for the link.
 #pragma pack(push, 4)
-struct UnnamedHelper_4460
+struct FStaticCubemap
 {
-    __declspec(noinline) UnnamedHelper_4460(void *InOwner)
+    __declspec(noinline) FStaticCubemap(void *InOwner)
         : Owner(InOwner), Id(GCacheIdCounter++ * 0x100 + 0xe0), Active(1) {}
     virtual void Slot0();
     void *Owner;
@@ -141,46 +131,44 @@ struct UnnamedHelper_4460
 };
 #pragma pack(pop)
 
-// Base class; constructor at RVA 0xf26e0 (work item 0245), declared here
-// with a stand-in body so the link gives it the retail convention
-// (this on the stack, ret 4). Its field at +0x6c holds another helper.
-class UnnamedBase_26e0 : public UObject
+// Recorded from another file. This copy is here for the link.
+class UTexture : public UObject
 {
 public:
-    __declspec(noinline) UnnamedBase_26e0();
+    __declspec(noinline) UTexture();
     BYTE unk_28[0x6c - 0x28];
-    UnnamedHelper_4460 *Helper6c;            // +0x6c
+    FStaticCubemap *RenderInterface;            // +0x6c
     BYTE BaseData2[0xd8 - 0x70];
 };
 
-class UnnamedClass_47a0 : public UnnamedBase_26e0
+class UCubemap : public UTexture
 {
 public:
-    __declspec(noinline) UnnamedClass_47a0();
+    __declspec(noinline) UCubemap();
     void Destroy();
-    UnnamedHelper_4460 *HelperD8;            // +0xd8
+    FStaticCubemap *RenderCubemap;            // +0xd8
 };
 
-// RVA 0xf47a0.
-UnnamedClass_47a0::UnnamedClass_47a0()
+// UCubemap::UCubemap
+UCubemap::UCubemap()
 {
-    HelperD8 = new(L"new") UnnamedHelper_4460(this);
+    RenderCubemap = new(L"new") FStaticCubemap(this);
 }
 
-// RVA 0xf4820.
-void UnnamedClass_47a0::Destroy()
+// UCubemap::Destroy
+void UCubemap::Destroy()
 {
-    GMalloc->Free(HelperD8);
-    HelperD8 = 0;
-    GMalloc->Free(Helper6c);
-    Helper6c = 0;
+    GMalloc->Free(RenderCubemap);
+    RenderCubemap = 0;
+    GMalloc->Free(RenderInterface);
+    RenderInterface = 0;
     UObject::Destroy();
 }
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
 void Driver_48e0(FArchive *Ar, TArray<FColor> *A) { Escape(&GMalloc); *Ar << *A; }
-void Driver_48a0(UnnamedElementArray_48a0 *A, UnnamedElementArray_48a0 *B, INT Slack)
+void Driver_48a0(FElement28Array *A, FElement28Array *B, INT Slack)
 {
     Escape(&GMalloc);
     A->Empty(Slack); Escape(A); B->Empty(Slack); Escape(B); A->Empty(0); Escape(A); B->Empty(0);
@@ -191,16 +179,16 @@ void Driver_4860(TLazyArray<BYTE> *A, TLazyArray<BYTE> *B, TLazyArray<BYTE> *C, 
     A->Unload(); Escape(A); B->Unload(); Escape(B); C->Unload(); Escape(C); D->Unload(); Escape(D);
     A->Unload(); B->Unload(); C->Unload(); D->Unload();
 }
-UnnamedBase_26e0::UnnamedBase_26e0()
+UTexture::UTexture()
 {
-    Helper6c = new(L"new") UnnamedHelper_4460(this);
+    RenderInterface = new(L"new") FStaticCubemap(this);
 }
 void Driver_47a0(void *Mem, void *Mem2)
 {
     Escape(&GMalloc); Escape(&GCacheIdCounter);
-    UnnamedClass_47a0 *A = new(Mem) UnnamedClass_47a0;
+    UCubemap *A = new(Mem) UCubemap;
     Escape(A);
-    UnnamedClass_47a0 *B = new(Mem2) UnnamedClass_47a0;
+    UCubemap *B = new(Mem2) UCubemap;
     Escape(B);
     A->Destroy();
 }

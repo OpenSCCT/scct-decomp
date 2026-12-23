@@ -55,7 +55,7 @@ void UTexture::Serialize(FArchive &Ar)
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_f2970(UTexture *A, UTexture *B, FArchive *Ar)
+void Driver_UTexture_Serialize(UTexture *A, UTexture *B, FArchive *Ar)
 {
     Escape(&GMalloc);
     Escape(&GLazyLoad);

@@ -1,6 +1,6 @@
-// replistc_sticky_cam.cpp -- ASStickyCam::GetOptimizedRepList
+// sticky_cam_replication.cpp -- ASStickyCam::GetOptimizedRepList
 #include "../../build.h"
-#include "replistc_cam_network.h"
+#include "cam_network_replication.h"
 
 // ASStickyCam::GetOptimizedRepList
 INT *ASStickyCam::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,

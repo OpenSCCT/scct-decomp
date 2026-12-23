@@ -1,3 +1,4 @@
+/* material_modes.c -- sizes and queries of shaders, sequences and modifiers */
 #include "material_methods.h"
 
 struct TextureOscillator {

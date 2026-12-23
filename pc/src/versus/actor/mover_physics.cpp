@@ -1,4 +1,4 @@
-// mover_physics.cpp -- AMover::physMover (Versus)
+// mover_physics.cpp -- AMover::physMover: moves a mover between its key positions
 #include "mover_physics.h"
 
 // AMover::physMover: carries the mover from its old position towards the current key frame,

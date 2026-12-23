@@ -7,6 +7,10 @@
 #include "../magma/page_visitor.h"
 #include "mgm_hud_context.h"
 #include "../magma/files.h"
+#include "../core/ansi_fstring.h"
+#include "mgm_hud_pages.h"
+
+void SelectDefaultWidget(MgmArea *Page);
 
 // GetMgmScreen
 MgmScreen *GetMgmScreen(INT Index)
@@ -123,4 +127,35 @@ bool MgmScreen::ScreenEvent10(INT, INT, INT)
 void MgmScreen::InitResources()
 {
     PushPageHandler(this);
+}
+
+// MgmGameScreen::MgmGameScreen
+MgmGameScreen::MgmGameScreen(const FString &PackageName, const FString &PageName)
+    : MgmScreen(PackageName, PageName)
+{
+}
+
+// MgmHudPage::InitResources
+void MgmHudPage::InitResources()
+{
+    MgmGameScreen::InitResources();
+    SelectDefaultWidget(Page);
+}
+
+// MgmHudPage::OnActivate
+bool MgmHudPage::OnActivate(MgmPage *Shown)
+{
+    return true;
+}
+
+// MgmHudPage::MgmHudPage
+MgmHudPage::MgmHudPage(const FString &PackageName, const FString &PageName)
+    : MgmGameScreen(PackageName, PageName)
+{
+}
+
+// MgmInteractionPage::MgmInteractionPage
+MgmInteractionPage::MgmInteractionPage(const FString &PackageName, const FString &PageName)
+    : MgmHudPage(PackageName, PageName)
+{
 }

@@ -9,7 +9,7 @@ inline FCheckResult::FCheckResult(FLOAT InTime, FCheckResult *InNext)
 {
 }
 
-// 0x12eec0
+// AVolume::Encompasses
 UBOOL AVolume::Encompasses(FVector Point)
 {
     if (!Brush)

@@ -1,3 +1,4 @@
+// texture_clear.cpp -- UTexture::Clear and UTexture::ClearColor
 #include "../build.h"
 #include "../core/registration_arrays.h"
 #include "../canvas/canvas_materials.h"

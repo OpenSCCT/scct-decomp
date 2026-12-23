@@ -41,7 +41,7 @@ void FOctreeNode::ActorOverlapCheck(FCollisionOctree *Octree, const FOctreeNodeB
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_1196f0(FOctreeNode *Node, FCollisionOctree *Octree, const FOctreeNodeBounds *Bounds)
+void Driver_FOctreeNode_ActorOverlapCheck(FOctreeNode *Node, FCollisionOctree *Octree, const FOctreeNodeBounds *Bounds)
 {
     Node[0].ActorOverlapCheck(Octree, Bounds);
     Node[1].ActorOverlapCheck(Octree, Bounds + 1);

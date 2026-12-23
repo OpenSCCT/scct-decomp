@@ -1,3 +1,5 @@
+// palette.cpp -- UPalette's placement constructor and how a palette is saved
+
 // UPalette construction and versioned colour serialization.
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -7,7 +9,7 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 
- // 0x1ea40, defined in the scaffolding
+ // Scaffolding for the link, not part of the unit.
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 inline FArchive &operator<<(FArchive &Ar, FColor &C)
@@ -17,7 +19,7 @@ inline FArchive &operator<<(FArchive &Ar, FColor &C)
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-// TArray<FColor> serializer (0xf48e0).
+// TArray<FColor> serializer.
 FArchive &operator<<(FArchive &Ar, FArray &A)
 {
     Ar.CountBytes(A.ArrayNum * sizeof(FColor), A.ArrayMax * sizeof(FColor));
@@ -45,7 +47,7 @@ public:
     void Serialize(FArchive &Ar);
 };
 
-UPalette::UPalette() // 0xf2ee0
+UPalette::UPalette()
     : Field34(0), Field38(0)
 {
 }
@@ -62,10 +64,9 @@ void UPalette::Serialize(FArchive &Ar)
         Ar.Serialize(&Field38, 4);
 }
 
-// LTCG context for the placement constructor.
 void Escape(void *);
 void *AllocateObject(INT Kind);
-UPalette *Driver_f2ee0(INT Kind)
+UPalette *Driver_UPalette_ctor(INT Kind)
 {
     void *Mem = AllocateObject(Kind);
     UPalette *P = Mem ? new(Mem) UPalette : 0;
@@ -73,7 +74,7 @@ UPalette *Driver_f2ee0(INT Kind)
     Mem = AllocateObject(Kind + 1);
     return Mem ? new(Mem) UPalette : 0;
 }
-// Compact index serializer (0x1ea40, another unit), so the link gives it its retail registers.
+// Recorded from another file. This copy is here for the link.
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.IsSaving()) {

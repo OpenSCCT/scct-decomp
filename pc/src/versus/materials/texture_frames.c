@@ -1,3 +1,5 @@
+/* texture_frames.c -- how an animated texture steps through its frames */
+
 union UpdateTime { double seconds; unsigned words[2]; };
 struct Texture;
 /* FAKEMATCH: the original members in this range are not recovered; these padding members are not

@@ -1,4 +1,4 @@
-// replist_steam_info.cpp -- ASTeamInfo::GetOptimizedRepList
+// s_team_info_replication.cpp -- ASTeamInfo::GetOptimizedRepList
 #include "../../build.h"
 #include "replist_steam_info.h"
 

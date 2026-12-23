@@ -25,7 +25,7 @@ INT *ASVolumetricSensor::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *
             if (DrawType == DT_Mesh) {
                 DOREP_OBJECT(AActor, Mesh);
             } else if (DrawType == DT_StaticMesh && DrawType != DT_Mesh) {
-                // The second test never fails here. Retail calls the comparison below instead of
+                // The second test never fails here. The original calls the comparison below instead of
                 // having it in line, which takes one more condition around it than the mesh has.
                 DOREP_OBJECT(AActor, StaticMesh);
             }

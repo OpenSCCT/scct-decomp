@@ -1,4 +1,4 @@
-// sbase_font_link.cpp -- FCharacterMap::Find (retail 0x103fd0), kept a call, as context for
+// sbase_font_link.cpp -- FCharacterMap::Find, kept a call, as context for
 // UFont::GetCharSize
 #include "../game/hud/hud_layout.h"
 

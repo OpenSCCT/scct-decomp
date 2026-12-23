@@ -1,7 +1,7 @@
 // replication_compare_link.cpp -- the rotator comparison and the property lookup of the
-// replication lists as link context: retail keeps one copy of each out of line, with its arguments
+// replication lists as link context: the original keeps one copy of each out of line, with its arguments
 // in registers
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // the original calls the copy out of line
 #include "../pawn/sbase_pawn_moves.h"
 
 class UPackageMap;

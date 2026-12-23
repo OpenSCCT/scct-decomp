@@ -1,8 +1,11 @@
+// merc_hud_mine.cpp -- the mercenary's HUD page: his mines
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
 #include "../game/sbase_classes.h"
 
+// MercHud::UpdateMineChoices
 void MercHud::UpdateMineChoices()
 {
     ASGadMultiMinesLauncher *Mines = static_cast<ASGadMultiMinesLauncher *>(Controller->SBPawn->SelectedGadget);

@@ -7,7 +7,6 @@
 
 #define FIRE_COMMAND L"AltFire | GadgetQuickChoice 1 | HoldBreath"
 
-
 // MercBinocularHudPage::RefreshKeyBindings
 void MercBinocularHudPage::RefreshKeyBindings()
 {

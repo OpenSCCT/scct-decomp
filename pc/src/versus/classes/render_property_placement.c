@@ -1,3 +1,6 @@
+/* render_property_placement.c -- constructors the class objects of properties and render
+   resources call */
+
 /* Placement callbacks for reflected property records and offline rendering objects. */
 
 #include "../core/global_context.h"

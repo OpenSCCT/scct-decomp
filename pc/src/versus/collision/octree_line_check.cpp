@@ -186,7 +186,7 @@ FCheckResult *FCollisionOctree::ActorLineCheck(FMemStack &Mem, const FVector &En
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_119aa0(FCollisionOctree *Octree, FMemStack *Mem, FVector *V, DWORD *D, AActor *A)
+void Driver_FCollisionOctree_ActorLineCheck(FCollisionOctree *Octree, FMemStack *Mem, FVector *V, DWORD *D, AActor *A)
 {
     Escape(Octree->ActorLineCheck(*Mem, V[0], V[1], V[2], D[0], D[1], A));
     Escape(Octree->ActorLineCheck(*Mem, V[3], V[4], V[5], D[2], D[3], A));

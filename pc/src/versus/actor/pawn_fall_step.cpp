@@ -1,11 +1,10 @@
-// pawn_fall_step.cpp -- APawn::physFalling (0x12d2e0): drops a pawn under gravity, letting
-// it steer a little, sliding it along walls or landing it on a floor.
+// pawn_fall_step.cpp -- APawn::physFalling: a pawn in the air
 #include "../game/pawn/pawn_fall_step.h"
 
 #define MINFLOORZ 0.7f                  // names invented
 #define TERMINALSPEED 2500.f
 
-// APawn::physFalling, 0x12d2e0
+// APawn::physFalling
 void APawn::physFalling(FLOAT DeltaTime, INT Iterations)
 {
     FLOAT BoundSpeed = 0.f;             // name invented
@@ -142,7 +141,7 @@ void APawn::physFalling(FLOAT DeltaTime, INT Iterations)
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_12d2e0(APawn *Pawn, FLOAT DeltaTime)
+void Driver_APawn_physFalling(APawn *Pawn, FLOAT DeltaTime)
 {
     Pawn->APawn::physFalling(DeltaTime, 0);
     Pawn->APawn::physFalling(DeltaTime, 1);

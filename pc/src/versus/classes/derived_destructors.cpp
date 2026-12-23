@@ -1,170 +1,132 @@
 // derived_destructors.cpp -- vtable install followed by the base destructor
 //
-// guess: each function is the destructor of a class derived from one whose destructor is out of
-// line; only the shape says so. Class names are placeholders, named by the function's address.
+// Each function is the destructor of a class derived from one whose destructor is out of line. The
+// classes take their names from the vtables that the destructors install. CLadderRequestData is a
+// guess: the part of CLadderRequest whose destructor calls Clear.
 
 #include "../ubi/allocation.h"
 #include "../core/memory_operators.h"
 
-class UnkBaseType_10ba4220
+class MgmContent
 {
 public:
-    virtual ~UnkBaseType_10ba4220();
+    virtual ~MgmContent();
 };
 
-class UnkType_10a545f0 : public UnkBaseType_10ba4220
+class FMagmaImageItem : public MgmContent
 {
 public:
-    virtual ~UnkType_10a545f0();
+    virtual ~FMagmaImageItem();
 };
 
-// UnkType_10a545f0::~UnkType_10a545f0
-UnkType_10a545f0::~UnkType_10a545f0()
+// FMagmaImageItem::~FMagmaImageItem
+FMagmaImageItem::~FMagmaImageItem()
 {
 }
 
-class UnkBaseType_10a7e670
+class clSimpleMessage : public ExtAlloc::OverrideAllocOperators
 {
 public:
-    virtual ~UnkBaseType_10a7e670();
+    virtual ~clSimpleMessage();
 };
 
-class UnkType_10a7d930 : public UnkBaseType_10a7e670
+class clCDKeyMessage : public clSimpleMessage
 {
 public:
-    virtual ~UnkType_10a7d930();
+    virtual ~clCDKeyMessage();
 };
 
-// UnkType_10a7d930::~UnkType_10a7d930
-UnkType_10a7d930::~UnkType_10a7d930()
+// clCDKeyMessage::~clCDKeyMessage
+clCDKeyMessage::~clCDKeyMessage()
 {
 }
 
-class UnkType_10a7d970 : public UnkBaseType_10a7e670
+class CLadderRequestData : public ExtAlloc::OverrideAllocOperators
 {
 public:
-    virtual ~UnkType_10a7d970();
+    virtual ~CLadderRequestData();
 };
 
-// UnkType_10a7d970::~UnkType_10a7d970
-UnkType_10a7d970::~UnkType_10a7d970()
+class CLadderRequest : public CLadderRequestData
+{
+public:
+    virtual ~CLadderRequest();
+};
+
+// CLadderRequest::~CLadderRequest
+CLadderRequest::~CLadderRequest()
 {
 }
 
-class UnkType_10a7d9b0 : public UnkBaseType_10a7e670
+class logic_error
 {
 public:
-    virtual ~UnkType_10a7d9b0();
+    virtual ~logic_error();
 };
 
-// UnkType_10a7d9b0::~UnkType_10a7d9b0
-UnkType_10a7d9b0::~UnkType_10a7d9b0()
+class length_error : public logic_error
+{
+public:
+    virtual ~length_error();
+};
+
+// length_error::~length_error
+length_error::~length_error()
 {
 }
 
-class UnkBaseType_10b5cbb0 : public ExtAlloc::OverrideAllocOperators
+class out_of_range : public logic_error
 {
 public:
-    virtual ~UnkBaseType_10b5cbb0();
+    virtual ~out_of_range();
 };
 
-class UnkType_10b3c780 : public UnkBaseType_10b5cbb0
-{
-public:
-    virtual ~UnkType_10b3c780();
-};
-
-// UnkType_10b3c780::~UnkType_10b3c780
-UnkType_10b3c780::~UnkType_10b3c780()
+// out_of_range::~out_of_range
+out_of_range::~out_of_range()
 {
 }
 
-class UnkBaseType_10b5a560 : public ExtAlloc::OverrideAllocOperators
+class MgmText : public MgmContent
 {
 public:
-    virtual ~UnkBaseType_10b5a560();
+    virtual ~MgmText();
 };
 
-class UnkType_10b5a280 : public UnkBaseType_10b5a560
-{
-public:
-    virtual ~UnkType_10b5a280();
-};
-
-// UnkType_10b5a280::~UnkType_10b5a280
-UnkType_10b5a280::~UnkType_10b5a280()
+// MgmText::~MgmText
+MgmText::~MgmText()
 {
 }
 
-class UnkBaseType_10b9eea0
+class clSRPGSConnect : public ExtAlloc::OverrideAllocOperators
 {
 public:
-    virtual ~UnkBaseType_10b9eea0();
+    virtual ~clSRPGSConnect();
 };
 
-class UnkType_10b9ef50 : public UnkBaseType_10b9eea0
+class clSRPGSClient : public clSRPGSConnect
 {
 public:
-    virtual ~UnkType_10b9ef50();
+    virtual ~clSRPGSClient();
 };
 
-// UnkType_10b9ef50::~UnkType_10b9ef50
-UnkType_10b9ef50::~UnkType_10b9ef50()
+// clSRPGSClient::~clSRPGSClient
+clSRPGSClient::~clSRPGSClient()
 {
 }
 
-class UnkType_10b9fe20 : public UnkBaseType_10b9eea0
+class SRProtocol : public ExtAlloc::OverrideAllocOperators
 {
 public:
-    virtual ~UnkType_10b9fe20();
+    virtual ~SRProtocol();
 };
 
-// UnkType_10b9fe20::~UnkType_10b9fe20
-UnkType_10b9fe20::~UnkType_10b9fe20()
-{
-}
-
-class UnkType_10bb5d40 : public UnkBaseType_10ba4220
+class clSRPClient : public SRProtocol
 {
 public:
-    virtual ~UnkType_10bb5d40();
+    virtual ~clSRPClient();
 };
 
-// UnkType_10bb5d40::~UnkType_10bb5d40
-UnkType_10bb5d40::~UnkType_10bb5d40()
-{
-}
-
-class UnkBaseType_10bba930 : public ExtAlloc::OverrideAllocOperators
-{
-public:
-    virtual ~UnkBaseType_10bba930();
-};
-
-class UnkType_10bbada0 : public UnkBaseType_10bba930
-{
-public:
-    virtual ~UnkType_10bbada0();
-};
-
-// UnkType_10bbada0::~UnkType_10bbada0
-UnkType_10bbada0::~UnkType_10bbada0()
-{
-}
-
-class UnkBaseType_10bbe380 : public ExtAlloc::OverrideAllocOperators
-{
-public:
-    virtual ~UnkBaseType_10bbe380();
-};
-
-class UnkType_10bbae40 : public UnkBaseType_10bbe380
-{
-public:
-    virtual ~UnkType_10bbae40();
-};
-
-// UnkType_10bbae40::~UnkType_10bbae40
-UnkType_10bbae40::~UnkType_10bbae40()
+// clSRPClient::~clSRPClient
+clSRPClient::~clSRPClient()
 {
 }

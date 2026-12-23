@@ -1,8 +1,7 @@
 // build_node_destroy.cpp -- frees a node of the tree builder's working tree
 //
-// The class names and the member names are invented. The offsets come from the retail code at
-// 0x17e750-0x17ed80. geometric/build_node.h declares the same classes for the functions in
-// which every delete is inlined.
+// The names are invented. geometric/build_node.h declares the same classes for the functions in which
+// every delete is inlined.
 #include "../build.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"

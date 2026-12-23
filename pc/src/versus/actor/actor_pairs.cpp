@@ -18,13 +18,12 @@
 #include "../core/containers.h"
 #include "../core/array_clear.h"
 #include "../core/array_count.h"
+#include "../object/object_records.h"
 
-class UObject;
 class UClass;
 
 // ---------------------------------------------------------------------------
 // Core declarations (layouts follow Unreal Engine 2).
-
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 template<class T> inline FArchive &operator<<(FArchive &Ar, TArray<T> &A)
@@ -56,7 +55,6 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
 // RVA 0x92200: a table of four key/value pairs at 0x10c, cleared first when
 // the flag bit at 0x2e8 is set. Updates the pair holding Key, else fills the
 // first empty slot.
-
 struct FPair
 {
     INT Key;
@@ -73,6 +71,106 @@ public:
 
     void SetPair(INT Key, INT Value);
 };
+
+// ---------------------------------------------------------------------------
+// RVA 0x92280: typed wrapper around the object finder at 0x17720 (it treats
+// its second argument as a package, -1 meaning any package). The three
+// name-like arguments are small objects passed by value (retail callers
+// build them in place).
+class UObjectFinder
+{
+public:
+    static UObject *StaticFindObjectFast(UClass *ObjectClass, UObject *ObjectPackage,
+                                         FName A, FName B, FName C, DWORD Flags);   // 0x17720
+};
+
+class UUnnamedClass_92280
+{
+public:
+    static UClass PrivateStaticClass;    // retail 0x10cc8610
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+};
+
+template <class T> T *FindObjectFast(UObject *Outer, FName A, FName B, FName C, DWORD Flags)
+{
+    return (T *)UObjectFinder::StaticFindObjectFast(T::StaticClass(), Outer, A, B, C, Flags);
+}
+
+// ---------------------------------------------------------------------------
+// RVA 0x92300: Exchange (UnTemplate.h) for a 12-byte vector.
+template <class T> void Exchange(T &A, T &B)
+{
+    T Temp;
+    Temp = A;
+    A = B;
+    B = Temp;
+}
+
+// ---------------------------------------------------------------------------
+// RVA 0x92360 / 0x92420: TArray serialisation for two record-pointer arrays.
+struct FRecordA
+{
+    BYTE unk_0[0x18];
+    UObject *ObjA;      // 0x18
+    UObject *ObjB;      // 0x1c
+    friend FArchive &operator<<(FArchive &Ar, FRecordA *R) { return Ar << R->ObjA << R->ObjB; }
+};
+
+struct FRecordB
+{
+    FRecordA *Record;   // 0x00
+    UObject *Obj;       // 0x04
+    friend FArchive &operator<<(FArchive &Ar, FRecordB *R) { return Ar << R->Record << R->Obj; }
+};
+
+// Retail caller of SetPair (0xe0910): this = [obj+0x5c], Key = [obj+0x28], Value = obj.
+struct Caller_92200
+{
+    BYTE unk_0[0x28];
+    INT Key;                          // 0x28
+    BYTE unk_2c[0x5c - 0x2c];
+    UnnamedClass_92200 *Target;       // 0x5c
+};
+
+extern UObject *GFindOuter;
+
+// Retail caller (0x90b00) chains both arrays: Ar << A << B.
+struct Holder_92360
+{
+    TArray<FRecordA *> A;
+    TArray<FRecordB *> B;
+};
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void *);
+
+unsigned int actor_header::FindPairValue(unsigned int key)
+{
+    if (flags & 1)
+        return 0;
+    for (int i = 0; i < 4; i++) {
+        if (pairs[i].key == key)
+            return pairs[i].value;
+    }
+    return 0;
+}
+
+void actor_header::ClearPair(unsigned int key)
+{
+    if (flags & 1)
+        return;
+    for (int i = 0; i < 4; i++) {
+        if (pairs[i].key == key) {
+            pairs[i].key = 0;
+            pairs[i].value = 0;
+            return;
+        }
+    }
+}
+
+unsigned int Driver_actor_header_FindPairValue(actor_header *a, unsigned int k) { return a->FindPairValue(k); }
+
+void Driver_actor_header_ClearPair(actor_header *a, unsigned int k) { a->ClearPair(k); }
 
 void UnnamedClass_92200::SetPair(INT Key, INT Value)
 {
@@ -98,60 +196,6 @@ void UnnamedClass_92200::SetPair(INT Key, INT Value)
         }
     }
 }
-
-// ---------------------------------------------------------------------------
-// RVA 0x92280: typed wrapper around the object finder at 0x17720 (it treats
-// its second argument as a package, -1 meaning any package). The three
-// name-like arguments are small objects passed by value (retail callers
-// build them in place).
-
-class UObjectFinder
-{
-public:
-    static UObject *StaticFindObjectFast(UClass *ObjectClass, UObject *ObjectPackage,
-                                         FName A, FName B, FName C, DWORD Flags);   // 0x17720
-};
-
-class UUnnamedClass_92280
-{
-public:
-    static UClass PrivateStaticClass;    // retail 0x10cc8610
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-template <class T> T *FindObjectFast(UObject *Outer, FName A, FName B, FName C, DWORD Flags)
-{
-    return (T *)UObjectFinder::StaticFindObjectFast(T::StaticClass(), Outer, A, B, C, Flags);
-}
-
-// ---------------------------------------------------------------------------
-// RVA 0x92300: Exchange (UnTemplate.h) for a 12-byte vector.
-
-template <class T> void Exchange(T &A, T &B)
-{
-    T Temp;
-    Temp = A;
-    A = B;
-    B = Temp;
-}
-
-// ---------------------------------------------------------------------------
-// RVA 0x92360 / 0x92420: TArray serialisation for two record-pointer arrays.
-
-struct FRecordA
-{
-    BYTE unk_0[0x18];
-    UObject *ObjA;      // 0x18
-    UObject *ObjB;      // 0x1c
-    friend FArchive &operator<<(FArchive &Ar, FRecordA *R) { return Ar << R->ObjA << R->ObjB; }
-};
-
-struct FRecordB
-{
-    FRecordA *Record;   // 0x00
-    UObject *Obj;       // 0x04
-    friend FArchive &operator<<(FArchive &Ar, FRecordB *R) { return Ar << R->Record << R->Obj; }
-};
 
 // ---------------------------------------------------------------------------
 // Scaffolding for the link, not part of the unit.
@@ -200,38 +244,23 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-// Retail caller of SetPair (0xe0910): this = [obj+0x5c], Key = [obj+0x28], Value = obj.
-struct Caller_92200
-{
-    BYTE unk_0[0x28];
-    INT Key;                          // 0x28
-    BYTE unk_2c[0x5c - 0x2c];
-    UnnamedClass_92200 *Target;       // 0x5c
-};
-void Driver_92200(Caller_92200 *C, INT K)
+void Driver_UnnamedClass_92200_SetPair(Caller_92200 *C, INT K)
 {
     C->Target->SetPair(C->Key, (INT)C);
     C->Target->SetPair(K, (INT)C->Target);
 }
 
-extern UObject *GFindOuter;
 void Driver_92280(INT N, UUnnamedClass_92280 **Out)
 {
     Out[0] = FindObjectFast<UUnnamedClass_92280>(GFindOuter, FName(NAME_None), FName(NAME_None), FName(N), 0);
     Out[1] = FindObjectFast<UUnnamedClass_92280>(GFindOuter, FName(NAME_ByteProperty), FName(NAME_None), FName(N), 0);
 }
 
-void Driver_92300(FVector *A, FVector *B)
+void Driver_Exchange(FVector *A, FVector *B)
 {
     Exchange(*A, *B);
 }
 
-// Retail caller (0x90b00) chains both arrays: Ar << A << B.
-struct Holder_92360
-{
-    TArray<FRecordA *> A;
-    TArray<FRecordB *> B;
-};
 void Driver_92360(FArchive *Ar, Holder_92360 *H, Holder_92360 *H2)
 {
     *Ar << H->A << H->B;

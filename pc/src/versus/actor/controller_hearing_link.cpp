@@ -1,7 +1,7 @@
 // controller_hearing_link.cpp -- callees of AController::CanHearSound, linked in as context
 //
-// ULevel::CheckSoundOcclusion (0xf8240) and UModel::PointRegion (0x143370) have the recorded units'
-// bodies. UModel::FastLineCheck (0x141ef0) is written from its bytes.
+// ULevel::CheckSoundOcclusion and UModel::PointRegion have the recorded units'
+// bodies. UModel::FastLineCheck is written from its bytes.
 extern "C" double __cdecl pow(double Base, double Power);
 #include "controller_hearing.h"
 #include "../math/core_math.h"

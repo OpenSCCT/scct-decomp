@@ -1,3 +1,6 @@
+/* actor_presentation.c -- small questions about an actor: whether it is being deleted, how its
+   mesh collides, a mover's base */
+
 struct vector3 { float x, y, z; };
 struct rotator { int pitch, yaw, roll; };
 
@@ -30,18 +33,18 @@ struct static_mesh;
 
 /* Stock Steam 252084 pooled floats. */
 
-int __fastcall actor_pending_delete(const struct actor_fields *self)
+int __fastcall AActor_IsDeleted(const struct actor_fields *self)
 {
     return (self->flags >> 15) & 1u;
 }
 
-int __fastcall static_mesh_uses_collision_cylinder(const struct static_mesh *self, void *unused,
+int __fastcall UStaticMesh_UsesCollisionCylinder(const struct static_mesh *self, void *unused,
                                                    const struct actor_fields *owner)
 {
     return (owner->collision_flags >> 21) & 1u;
 }
 
-void __fastcall mover_set_base_transform(struct mover_fields *self)
+void __fastcall AMover_SetBaseTransform(struct mover_fields *self)
 {
     self->base_position = self->actor.location;
     self->base_rotation = self->actor.rotation;

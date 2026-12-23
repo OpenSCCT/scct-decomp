@@ -4,14 +4,14 @@
 #include "scripted_texture.h"
 #include "../object/cache_ids.h"
 
-// FScriptedTextureTarget::FScriptedTextureTarget, 0xe62f0
+// FScriptedTextureTarget::FScriptedTextureTarget
 __declspec(noinline) FScriptedTextureTarget::FScriptedTextureTarget(UScriptedTexture *InTexture)
     : Texture(InTexture)
 {
     CacheId = GCacheIdCounter++ * 0x100 + 0xe0;
 }
 
-// AScriptedTextureClient::eventRenderTexture, 0xe7030
+// AScriptedTextureClient::eventRenderTexture
 __declspec(noinline) void AScriptedTextureClient::eventRenderTexture(UScriptedTexture *Texture)
 {
     struct {
@@ -21,7 +21,7 @@ __declspec(noinline) void AScriptedTextureClient::eventRenderTexture(UScriptedTe
     ProcessEvent(FindFunctionChecked(NAME_RenderTexture, 0), &Parms, 0);
 }
 
-// FCanvasUtil::DrawString, 0x112420: a character after an ampersand is drawn, then underlined
+// FCanvasUtil::DrawString: a character after an ampersand is drawn, then underlined
 __declspec(noinline) INT FCanvasUtil::DrawString(INT StartX, INT StartY, const TCHAR *Text,
                                                  UFont *Font, FColor Color)
 {

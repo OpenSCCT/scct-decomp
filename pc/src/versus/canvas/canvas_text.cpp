@@ -1,3 +1,5 @@
+// canvas_text.cpp -- UCanvas: measuring, wrapping and drawing text
+
 #include "../build.h"
 #include "canvas_constants.h"
 #include "canvas_font.h"
@@ -14,6 +16,7 @@ extern "C" __declspec(dllimport) INT __cdecl _vsnwprintf(TCHAR *Dest, unsigned i
     _vsnwprintf(Buffer, sizeof(Buffer) / sizeof(Buffer[0]), Format, Args); \
     va_end(Args)
 
+// UCanvas::WrappedStrLenf
 void UCanvas::WrappedStrLenf(UFont *InFont, INT &XL, INT &YL, const TCHAR *Format, ...)
 {
     TCHAR Text[4096];
@@ -21,6 +24,7 @@ void UCanvas::WrappedStrLenf(UFont *InFont, INT &XL, INT &YL, const TCHAR *Forma
     WrappedPrint(0, XL, YL, InFont, 1.f, 1.f, 0, Text);
 }
 
+// UCanvas::WrappedPrintf
 void UCanvas::WrappedPrintf(UFont *InFont, DWORD Centered, const TCHAR *Format, ...)
 {
     TCHAR Text[4096];
@@ -29,6 +33,7 @@ void UCanvas::WrappedPrintf(UFont *InFont, DWORD Centered, const TCHAR *Format, 
     WrappedPrint(1, XL, YL, InFont, 1.f, 1.f, Centered, Text);
 }
 
+// UCanvas::WrappedPrintf
 void UCanvas::WrappedPrintf(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, DWORD Centered, const TCHAR *Format, ...)
 {
     TCHAR Text[4096];
@@ -37,6 +42,7 @@ void UCanvas::WrappedPrintf(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, DWORD Cen
     WrappedPrint(1, XL, YL, InFont, ScaleX, ScaleY, Centered, Text);
 }
 
+// UCanvas::WrappedPrint
 void UCanvas::WrappedPrint(UBOOL Draw, INT &XL, INT &YL, UFont *InFont, FLOAT ScaleX,
     FLOAT ScaleY, UBOOL Centered, TCHAR *Text)
 {
@@ -89,16 +95,19 @@ void UCanvas::WrappedPrint(UBOOL Draw, INT &XL, INT &YL, UFont *InFont, FLOAT Sc
 
 extern "C" __declspec(dllimport) DOUBLE __cdecl floor(DOUBLE Value);
 
+// RoundCanvasPixel
 static INT RoundCanvasPixel(FLOAT Value)
 {
     return (INT)floor(Value + 0.5f);
 }
 
+// RoundCanvasExtent
 static FLOAT RoundCanvasExtent(FLOAT Value)
 {
     return (FLOAT)floor(Value + 0.5f);
 }
 
+// DrawGlyphTile
 static inline void DrawGlyphTile(UCanvas *Canvas, UMaterial *Texture, FLOAT X, FLOAT Y,
                                          FLOAT ScreenWidth, FLOAT ScreenHeight, FLOAT U, FLOAT V,
                                          FLOAT TextureWidth, FLOAT TextureHeight)
@@ -167,6 +176,7 @@ INT UCanvas::DrawGlyphLine(UFont *Font, FLOAT ScaleX, FLOAT ScaleY,
     return LineWidth;
 }
 
+// UCanvas::ClippedPrint
 void UCanvas::ClippedPrint(UFont *Font, FLOAT ScaleX, FLOAT ScaleY, UBOOL Center, const TCHAR *Text)
 {
     DrawGlyphLine(Font, ScaleX, ScaleY, (INT)CurX, (INT)CurY, Text, 1);

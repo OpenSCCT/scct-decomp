@@ -1,11 +1,11 @@
 // font_class_link.cpp -- context for the UFont functions
 //
-// Never a unit of its own. The bodies are the recorded ones.
+// The bodies are the recorded ones.
 #include "font_class.h"
 #include "../core/array_add.h"
 #include <string.h>
 
-// FArray::Empty (versus-vd-4550)
+// FArray::Empty
 void FArray::Empty(INT ElementSize, INT Slack)
 {
     ArrayNum = 0;
@@ -43,7 +43,7 @@ void FArray::Remove(INT Index, INT Count, INT ElementSize)
     }
 }
 
-// 0x1ea40: a compact index
+// a compact index
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.IsSaving()) {
@@ -84,7 +84,6 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     }
     return Ar;
 }
-
 
 // Objects outside the link-time group call these three, which fixes their convention.
 INT (FArray::*GFontLinkAdd)(INT, INT) = &FArray::Add;

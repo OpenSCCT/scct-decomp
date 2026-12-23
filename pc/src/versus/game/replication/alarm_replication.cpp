@@ -1,4 +1,4 @@
-// replist_alarm.cpp -- ASAlarm::GetOptimizedRepList
+// alarm_replication.cpp -- ASAlarm::GetOptimizedRepList
 #include "../../build.h"
 #include "replist_alarm.h"
 

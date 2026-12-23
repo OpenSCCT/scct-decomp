@@ -1,3 +1,4 @@
+/* player_disconnect.c -- the script native that takes a player off the server */
 #include "../script/c_script_frame.h"
 
 struct Engine;
@@ -16,7 +17,7 @@ struct Player {
     unsigned char before_level[0x1a4];
     struct Level *level;
 };
-void __fastcall versus_player_disconnect(struct Player *self, unsigned reserved_edx,
+void __fastcall APlayerController_execDisconnect(struct Player *self, unsigned reserved_edx,
                                          struct ScriptFrame *frame, void *result) {
     struct Engine *engine;
     ++frame->code;

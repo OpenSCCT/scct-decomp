@@ -1,6 +1,6 @@
 // texture_destructor.cpp -- the texture's destructor
 //
-// UTexture is the class whose vtable is at 0x10c03f10; materials/texture_layout.h lists its
+// UTexture is the class whose vtable is; materials/texture_layout.h lists its
 // members.
 #include "../build.h"
 #include "../object/object_unmerged.h"

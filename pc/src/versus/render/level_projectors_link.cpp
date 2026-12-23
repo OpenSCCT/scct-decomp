@@ -1,6 +1,6 @@
-// level_projectors_link.cpp -- link context for render/level_render_list.cpp (Versus)
+// level_projectors_link.cpp -- link context for render/level_render_list.cpp
 //
-// FDynamicActor::UpdateLightFade, 0x137060, from its recorded source. That source declares the
+// FDynamicActor::UpdateLightFade, from its recorded source. That source declares the
 // scene node as a structure, so it is named as a class first to give both files one symbol.
 class FLevelSceneNode;
 

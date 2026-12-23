@@ -4,7 +4,7 @@
 // body.
 #include "texture_layout.h"
 
-// Engine.Shader, from its vtable at 0x10c07b50.
+// Engine.Shader, from its vtable.
 class UShader : public URenderedMaterial {
 public:
     virtual UBOOL IsTransparent();

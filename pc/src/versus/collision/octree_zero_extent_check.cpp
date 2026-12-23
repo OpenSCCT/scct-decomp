@@ -130,7 +130,7 @@ void FOctreeNode::ActorZeroExtentLineCheck(FCollisionOctree *Octree, FLOAT Enter
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_1188c0(FOctreeNode *Node, FCollisionOctree *Octree, const FLOAT *T,
+void Driver_FOctreeNode_ActorZeroExtentLineCheck(FOctreeNode *Node, FCollisionOctree *Octree, const FLOAT *T,
                    const FOctreeNodeBounds *Bounds, DWORD TraceFlags)
 {
     Node->ActorZeroExtentLineCheck(Octree, T[0], T[1], T[2], T[3], T[4], T[5], Bounds, TraceFlags);

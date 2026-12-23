@@ -1,3 +1,5 @@
+/* material_composition.c -- sizes, states and queries a material passes on to the materials it is
+   made of */
 #include "material_methods.h"
 
 enum FrameBufferBlending {

@@ -1,5 +1,5 @@
 // lan_client_events_link.cpp -- link context, not recorded: the script event an
-// SLANClientLink raises, kept out of line as in retail
+// SLANClientLink raises, kept out of line as in the original
 #include "lan_links.h"
 
 // ASLANClientLink::eventEventSLANClientLink

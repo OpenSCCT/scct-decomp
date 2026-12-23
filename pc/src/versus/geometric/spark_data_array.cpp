@@ -1,3 +1,4 @@
+// spark_data_array.cpp -- how the spark and beam emitters give up their particles
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"

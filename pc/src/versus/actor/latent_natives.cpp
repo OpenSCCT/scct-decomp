@@ -1,7 +1,6 @@
 // latent_natives.cpp -- latent natives, the timer and small virtual functions of actors
 #include "../game/objects/actor_layout.h"
 
-
 enum { PHYS_Falling = 2 };
 
 enum { EPOLL_Sleep = 384, EPOLL_WaitForLanding = 528 };

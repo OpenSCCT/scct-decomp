@@ -1,4 +1,4 @@
-// replication_actor_replication.cpp -- AActor::GetOptimizedRepList
+// actor_replication.cpp -- AActor::GetOptimizedRepList
 #include "../../net/replication_helpers.h"
 #include "../../actor/actor_types.h"
 

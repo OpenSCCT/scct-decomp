@@ -14,8 +14,7 @@ public:
     virtual void VirtualSlot0() = 0;
 };
 
-// An object class that is not identified: its vtables are at 0x10c0d198 and 0x10c0d18c and
-// its destructor destroys a string at 0x34.
+// An object class with one string. It is not identified.
 class UObject_c0d198 : public UObject, public FObjectBase_c0d18c {
 public:
     virtual ~UObject_c0d198();
@@ -25,7 +24,7 @@ public:
     FString unk_34;
 };
 
-// The parent of the class below: an object class of 0x28 bytes whose destructor is at 0x10edc0.
+// The parent of the class below. It is not identified.
 class UObject_10edc0 : public UObject {
 public:
     virtual ~UObject_10edc0();
@@ -42,8 +41,7 @@ public:
     virtual void VirtualSlot0() = 0;
 };
 
-// An object class that is not identified: its vtables are at 0x10bff3c8, 0x10bff3bc and
-// 0x10bff3b8.
+// An object class with three bases. It is not identified.
 class UObject_bff3c8 : public UObject_10edc0, public FObjectBase_bff3bc,
                        public FObjectBase_bff3b8 {
 public:

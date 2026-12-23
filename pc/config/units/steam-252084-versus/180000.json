@@ -964,7 +964,7 @@
     },
     "match": {
       "bytes_sha256": "7d31a1c1e9c6ce9f5aacf8e7917e3e52066e00e933daa47329902e6df5b4449d",
-      "inputs_sha256": "277f635ddf31f8ddd5a38dfafded1c332b06f5042214d2729db105457becc7c0"
+      "inputs_sha256": "e89752e164302a55365edfbba3f3654585d7b906849a53da7928680c3675b6d9"
     }
   },
   {
@@ -1012,7 +1012,7 @@
     },
     "match": {
       "bytes_sha256": "fa8cbaf21ed652b38789f7831d0975f729efbdec62184fb4325991fe7637a751",
-      "inputs_sha256": "eeedb0cfd56e79b95457a6ee9e0f5b0deb8493a0d119081271f22096c2b6f817"
+      "inputs_sha256": "8d08158bee4065e622f13e3b5d2c274fe31dd7b66084344877ba22810b540e5c"
     }
   },
   {
@@ -16307,7 +16307,7 @@
     },
     "match": {
       "bytes_sha256": "c19de72f3b541439fb489dcd970d616b2a828b0f5d773a2a5507ac3bb90b2fa3",
-      "inputs_sha256": "51b3351d08595fb9db2148ced6b2e24c8c7fc81ff94c86b587c9ab6bc04d1c16"
+      "inputs_sha256": "31abdac81419bbda55cdedaa3f892e70969e2d3f855a6437d1814e26302c15f2"
     }
   },
   {
@@ -16533,7 +16533,7 @@
     },
     "match": {
       "bytes_sha256": "6bdaa31558a5f26dbf13bd8b16e9b843640cd7e34c8b145a10b766b2cf0bdf1a",
-      "inputs_sha256": "c9940930f19f0b77e4dda45e9e7b37475aad5db391ef649f18199acf525d09fb"
+      "inputs_sha256": "85c1a79e4c9cdc64cba714437ec2abc392e329975becc71b115162b0562b8bc8"
     }
   },
   {
@@ -27630,7 +27630,8 @@
     "offset": 1598864,
     "size": 617,
     "inputs": [
-      "src/versus/game/mission/profile_directory.cpp",
+      "src/versus/game/mission/player_profile.cpp",
+      "src/versus/game/mission/player_profile_natives.h",
       "src/versus/script/core_natives.h",
       "src/versus/build.h",
       "src/unreal_types.h",
@@ -27652,7 +27653,11 @@
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
       "src/versus/game/mission/profile_directory.h",
+      "src/versus/core/file_manager.h",
+      "src/versus/game/mission/player_profile_class.h",
       "src/versus/ubi/ubi_globals.h",
+      "src/versus/game/mission/player_profile_files.h",
+      "src/versus/core/array_destroy.h",
       "src/versus/core/vm_link.cpp",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
@@ -27663,7 +27668,7 @@
     ],
     "rebuilt_symbol": "?MakeProfileDirectory@@YAXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /GF- /c /Folocal/profile_directory_70lob1gf.obj src/versus/game/mission/profile_directory.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /GF- /c /Folocal/player_profile_70lob1gf.obj src/versus/game/mission/player_profile.cpp",
     "identification": "creates the common application data folders Ubisoft, game, Saved Games and Versus that the profile natives write to; name invented",
     "link_bindings": {
       "__imp__SHGetFolderPathA@20": {
@@ -27725,19 +27730,32 @@
       ],
       "stubs": [
         "??1?$TArray@G@@QAE@XZ",
+        "??1?$TArray@VFString@@@@QAE@XZ",
         "??1FArray@@QAE@XZ",
+        "?Empty@?$TArray@VFString@@@@QAEXH@Z",
         "?Escape@@YAXPAX@Z",
         "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
         "?GCmdLine@@3PAGA",
+        "?GFileManager@@3PAVFFileManager@@A",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GNamesInitialized@@3KA",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GProfileDirectory@@3PAGA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
         "?GToAnsiAddress@@3PAXA",
         "?GUbiAccountsDir@@3PAGA",
+        "?HasPlayedMap@USPlayerProfile@@QAE_NVFString@@@Z",
         "?Initialized@FName@@2KA",
+        "?LoadConfig@USPlayerProfile@@QAEXKPAVUClass@@PBG@Z",
+        "?LoadKeyboard@USPlayerProfile@@QAEXPBGE@Z",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?Remove@?$TArray@G@@QAEXHH@Z",
+        "?SaveConfig@UObject@@QAEXKPBGK@Z",
+        "?SaveKeyboard@USPlayerProfile@@QAEXPBGE@Z",
         "?Text_CR@@3QBGB",
         "?Text_Colon_1@@3QBGB",
         "?Text_Colon_2@@3QBGB",
@@ -27752,8 +27770,11 @@
         "?Text_Tab@@3QBGB",
         "?UnnamedIntToString_11f50_Buffer@@3PAGA",
         "?appMemcpy@@YAXPAXPBXH@Z",
+        "?appSprintf@@YAHPAGPBGZZ",
+        "__CIpow",
         "__alloca_probe",
         "__chkstk",
+        "__ftol2",
         "__imp__SHGetFolderPathA@20",
         "__imp__WideCharToMultiByte@32",
         "__imp___itow",
@@ -27763,6 +27784,7 @@
         "__imp___wcsnicmp",
         "__imp__memmove",
         "__imp__wcscat",
+        "__imp__wcscmp",
         "__imp__wcscpy",
         "__imp__wcslen",
         "__imp__wcsncpy",
@@ -27973,19 +27995,19 @@
         ]
       ],
       "symbols": {
-        "__imp__SHGetFolderPathA@20": 268440592,
-        "?GProfileDirectory@@3PAGA": 268440581,
-        "?appFromAnsi@@YAPAGPBDPAG@Z": 268440192,
-        "__imp__wcscat": 268440600,
-        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x4": 268443888,
-        "__imp__WideCharToMultiByte@32": 268440593,
-        "__alloca_probe": 268440590,
-        "__imp___mkdir": 268440595,
-        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x1c": 268443912,
-        "?GUbiAccountsDir@@3PAGA": 268440585,
-        "__imp__wcscpy": 268440601,
-        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x70": 268443996,
-        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x8c": 268444024
+        "__imp__SHGetFolderPathA@20": 268442878,
+        "?GProfileDirectory@@3PAGA": 268442855,
+        "?appFromAnsi@@YAPAGPBDPAG@Z": 268442224,
+        "__imp__wcscat": 268442886,
+        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x4": 268448020,
+        "__imp__WideCharToMultiByte@32": 268442879,
+        "__alloca_probe": 268442875,
+        "__imp___mkdir": 268442881,
+        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x1c": 268448040,
+        "?GUbiAccountsDir@@3PAGA": 268442862,
+        "__imp__wcscpy": 268442888,
+        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x70": 268448124,
+        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x8c": 268448152
       }
     },
     "ltcg_context": [
@@ -28072,7 +28094,7 @@
     },
     "match": {
       "bytes_sha256": "aee85afc971e37db73af6e2207588691df3d3b00118e0ab753c674ebaa652b19",
-      "inputs_sha256": "250571cf039fc43aab9edeb2c742d4dcb450503406b5942024d821a8dbe8769a"
+      "inputs_sha256": "1f0153a9e16670f9d1472ad1b4e81c12332bc437a1f7d2108ef2d76e9e557130"
     }
   },
   {
@@ -30321,6 +30343,9 @@
       "src/versus/game/mission/profile_directory.h",
       "src/versus/core/file_manager.h",
       "src/versus/game/mission/player_profile_class.h",
+      "src/versus/ubi/ubi_globals.h",
+      "src/versus/game/mission/player_profile_files.h",
+      "src/versus/core/array_destroy.h",
       "src/versus/core/vm_link.cpp",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
@@ -30377,6 +30402,10 @@
       ],
       "stubs": [
         "??1?$TArray@G@@QAE@XZ",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??_L@YGXPAXIHP6EX0@Z1@Z",
+        "??_M@YGXPAXIHP6EX0@Z@Z",
+        "?Empty@?$TArray@VFString@@@@QAEXH@Z",
         "?Escape@@YAXPAX@Z",
         "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
         "?GCmdLine@@3PAGA",
@@ -30387,6 +30416,9 @@
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GObjObjects@@3V?$TArray@PAVUObject@@@@A",
         "?GProfileDirectory@@3PAGA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
         "?GToAnsiAddress@@3PAXA",
@@ -30395,6 +30427,7 @@
         "?LoadConfig@USPlayerProfile@@QAEXKPAVUClass@@PBG@Z",
         "?MapNumberText@@YA?AVFString@@ABV1@H@Z",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?Remove@?$TArray@G@@QAEXHH@Z",
         "?SaveConfig@UObject@@QAGXKPBGK@Z",
         "?Text_CR@@3QBGB",
         "?Text_Colon_1@@3QBGB",
@@ -30418,12 +30451,16 @@
         "__except_list",
         "__ftol2",
         "__imp__MultiByteToWideChar@24",
+        "__imp__SHGetFolderPathA@20",
+        "__imp__WideCharToMultiByte@32",
         "__imp___itow",
+        "__imp___mkdir",
         "__imp___vsnwprintf",
         "__imp___wcsicmp",
         "__imp___wcsnicmp",
         "__imp__memmove",
         "__imp__wcscat",
+        "__imp__wcscmp",
         "__imp__wcscpy",
         "__imp__wcslen",
         "__imp__wcsncpy",
@@ -30474,14 +30511,14 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?execSaveProfile@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": 268444635,
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268444438,
-        "??_C@_11LOCGONAA@?$AA?$AA@": 268452804,
-        "?GProfileDirectory@@3PAGA": 268444439,
-        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x4": 268452668,
-        "?appSprintf@@YAHPAGPBGZZ": 268444450,
-        "?SaveConfig@UObject@@QAGXKPBGK@Z": 268441008,
-        "??1FString@@QAE@XZ": 268443136
+        "__ehhandler$?execSaveProfile@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": 268445819,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268445609,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268453072,
+        "?GProfileDirectory@@3PAGA": 268445610,
+        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x4": 268452856,
+        "?appSprintf@@YAHPAGPBGZZ": 268445625,
+        "?SaveConfig@UObject@@QAGXKPBGK@Z": 268442032,
+        "??1FString@@QAE@XZ": 268444304
       }
     },
     "ltcg_context": [
@@ -30633,7 +30670,7 @@
     },
     "match": {
       "bytes_sha256": "a9b4285d4eb5a0ae74d2e64ed96fdcb9a6b3f85b089124c49c5522c500cafbf0",
-      "inputs_sha256": "e8719d1b157ada57235c5e55f644f90f75655b76a893173b0cfc52e43fec775e"
+      "inputs_sha256": "f03055c4e1ae9c14ca436c7b86b91eaded667c491949ec384d701e64c3ad0fe2"
     },
     "ltcg_callees": [
       "versus-vd-17010"
@@ -30669,6 +30706,9 @@
       "src/versus/game/mission/profile_directory.h",
       "src/versus/core/file_manager.h",
       "src/versus/game/mission/player_profile_class.h",
+      "src/versus/ubi/ubi_globals.h",
+      "src/versus/game/mission/player_profile_files.h",
+      "src/versus/core/array_destroy.h",
       "src/versus/core/vm_link.cpp",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
@@ -30729,6 +30769,10 @@
       ],
       "stubs": [
         "??1?$TArray@G@@QAE@XZ",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??_L@YGXPAXIHP6EX0@Z1@Z",
+        "??_M@YGXPAXIHP6EX0@Z@Z",
+        "?Empty@?$TArray@VFString@@@@QAEXH@Z",
         "?Escape@@YAXPAX@Z",
         "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
         "?GCmdLine@@3PAGA",
@@ -30739,14 +30783,19 @@
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GProfileDirectory@@3PAGA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
         "?GToAnsiAddress@@3PAXA",
+        "?GUbiAccountsDir@@3PAGA",
         "?Initialized@FName@@2KA",
         "?KeyboardPart@@YAXPAVUObject@@PBG@Z",
         "?LoadConfig@USPlayerProfile@@QAEXKPAVUClass@@PBG@Z",
         "?MapNumberText@@YA?AVFString@@ABV1@H@Z",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?Remove@?$TArray@G@@QAEXHH@Z",
         "?SaveConfig@UObject@@QAEXKPBGK@Z",
         "?Text_CR@@3QBGB",
         "?Text_Colon_1@@3QBGB",
@@ -30770,12 +30819,16 @@
         "__except_list",
         "__ftol2",
         "__imp__MultiByteToWideChar@24",
+        "__imp__SHGetFolderPathA@20",
+        "__imp__WideCharToMultiByte@32",
         "__imp___itow",
+        "__imp___mkdir",
         "__imp___vsnwprintf",
         "__imp___wcsicmp",
         "__imp___wcsnicmp",
         "__imp__memmove",
         "__imp__wcscat",
+        "__imp__wcscmp",
         "__imp__wcscpy",
         "__imp__wcslen",
         "__imp__wcsncpy",
@@ -30836,15 +30889,15 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?execLoadProfile@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": 268442875,
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268442694,
-        "??_C@_11LOCGONAA@?$AA?$AA@": 268448628,
-        "?GProfileDirectory@@3PAGA": 268442696,
-        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x18": 268448520,
-        "?appSprintf@@YAHPAGPBGZZ": 268442708,
-        "?LoadConfig@USPlayerProfile@@QAEXKPAVUClass@@PBG@Z": 268442702,
-        "?LoadKeyboard@USPlayerProfile@@QAEXPBGE@Z": 268441776,
-        "??1FString@@QAE@XZ": 268441392
+        "__ehhandler$?execLoadProfile@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": 268444107,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268443865,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268452992,
+        "?GProfileDirectory@@3PAGA": 268443867,
+        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x18": 268452804,
+        "?appSprintf@@YAHPAGPBGZZ": 268443884,
+        "?LoadConfig@USPlayerProfile@@QAEXKPAVUClass@@PBG@Z": 268443877,
+        "?LoadKeyboard@USPlayerProfile@@QAEXPBGE@Z": 268442944,
+        "??1FString@@QAE@XZ": 268442560
       }
     },
     "ltcg_context": [
@@ -30996,7 +31049,7 @@
     },
     "match": {
       "bytes_sha256": "2bcd5f6c456d6f43cb0d99fc73410bfbf21ba56495f3b29db623f32f6b447c47",
-      "inputs_sha256": "05d358b7060ec33a1ee7e7944bbbf38d8456bfc9d68aadd1ad5ca96da9d71fda"
+      "inputs_sha256": "bc16934345f0e213c0249b55251dad90a07fb7d774bbf9a1b6fefe2a8b50d132"
     }
   },
   {
@@ -31029,6 +31082,9 @@
       "src/versus/game/mission/profile_directory.h",
       "src/versus/core/file_manager.h",
       "src/versus/game/mission/player_profile_class.h",
+      "src/versus/ubi/ubi_globals.h",
+      "src/versus/game/mission/player_profile_files.h",
+      "src/versus/core/array_destroy.h",
       "src/versus/core/vm_link.cpp",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
@@ -31085,6 +31141,10 @@
       ],
       "stubs": [
         "??1?$TArray@G@@QAE@XZ",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??_L@YGXPAXIHP6EX0@Z1@Z",
+        "??_M@YGXPAXIHP6EX0@Z@Z",
+        "?Empty@?$TArray@VFString@@@@QAEXH@Z",
         "?Escape@@YAXPAX@Z",
         "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
         "?GCmdLine@@3PAGA",
@@ -31095,14 +31155,19 @@
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GProfileDirectory@@3PAGA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
         "?GToAnsiAddress@@3PAXA",
+        "?GUbiAccountsDir@@3PAGA",
         "?Initialized@FName@@2KA",
         "?KeyboardPart@@YAXPAVUObject@@PBG@Z",
         "?LoadConfig@USPlayerProfile@@QAEXKPAVUClass@@PBG@Z",
         "?MapNumberText@@YA?AVFString@@ABV1@H@Z",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?Remove@?$TArray@G@@QAEXHH@Z",
         "?SaveConfig@UObject@@QAEXKPBGK@Z",
         "?Text_CR@@3QBGB",
         "?Text_Colon_1@@3QBGB",
@@ -31126,12 +31191,16 @@
         "__except_list",
         "__ftol2",
         "__imp__MultiByteToWideChar@24",
+        "__imp__SHGetFolderPathA@20",
+        "__imp__WideCharToMultiByte@32",
         "__imp___itow",
+        "__imp___mkdir",
         "__imp___vsnwprintf",
         "__imp___wcsicmp",
         "__imp___wcsnicmp",
         "__imp__memmove",
         "__imp__wcscat",
+        "__imp__wcscmp",
         "__imp__wcscpy",
         "__imp__wcslen",
         "__imp__wcsncpy",
@@ -31192,14 +31261,14 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?execLoadKeyboardConfig@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": 268442843,
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268442694,
-        "??_C@_11LOCGONAA@?$AA?$AA@": 268448628,
-        "?GProfileDirectory@@3PAGA": 268442696,
-        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x2c": 268448540,
-        "?appSprintf@@YAHPAGPBGZZ": 268442708,
-        "?LoadKeyboard@USPlayerProfile@@QAEXPBGE@Z": 268441776,
-        "??1FString@@QAE@XZ": 268441392
+        "__ehhandler$?execLoadKeyboardConfig@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": 268444075,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268443865,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268452992,
+        "?GProfileDirectory@@3PAGA": 268443867,
+        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x2c": 268452824,
+        "?appSprintf@@YAHPAGPBGZZ": 268443884,
+        "?LoadKeyboard@USPlayerProfile@@QAEXPBGE@Z": 268442944,
+        "??1FString@@QAE@XZ": 268442560
       }
     },
     "ltcg_context": [
@@ -31351,7 +31420,7 @@
     },
     "match": {
       "bytes_sha256": "8dd537cefd5850e342e91cb29b66238a2c6e13a2882b8e4921f5dc12aceed75c",
-      "inputs_sha256": "5c8b8af224d8873e04b95ae4701bfbfb04c44b9c8d85f9c28e20dab573a8e1a2"
+      "inputs_sha256": "0c4ac98d308a18d42e6773924cce7993ecdefdd97f23bfd084a4931ef371e819"
     }
   },
   {
@@ -32782,6 +32851,9 @@
       "src/versus/game/mission/profile_directory.h",
       "src/versus/core/file_manager.h",
       "src/versus/game/mission/player_profile_class.h",
+      "src/versus/ubi/ubi_globals.h",
+      "src/versus/game/mission/player_profile_files.h",
+      "src/versus/core/array_destroy.h",
       "src/versus/core/vm_link.cpp",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
@@ -32826,6 +32898,10 @@
       ],
       "stubs": [
         "??1?$TArray@G@@QAE@XZ",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??_L@YGXPAXIHP6EX0@Z1@Z",
+        "??_M@YGXPAXIHP6EX0@Z@Z",
+        "?Empty@?$TArray@VFString@@@@QAEXH@Z",
         "?Escape@@YAXPAX@Z",
         "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
         "?GCmdLine@@3PAGA",
@@ -32836,14 +32912,19 @@
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GProfileDirectory@@3PAGA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
         "?GToAnsiAddress@@3PAXA",
+        "?GUbiAccountsDir@@3PAGA",
         "?Initialized@FName@@2KA",
         "?KeyboardPart@@YAXPAVUObject@@PBG@Z",
         "?LoadConfig@USPlayerProfile@@QAEXKPAVUClass@@PBG@Z",
         "?MapNumberText@@YA?AVFString@@ABV1@H@Z",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?Remove@?$TArray@G@@QAEXHH@Z",
         "?SaveConfig@UObject@@QAEXKPBGK@Z",
         "?Text_CR@@3QBGB",
         "?Text_Colon_1@@3QBGB",
@@ -32867,12 +32948,16 @@
         "__except_list",
         "__ftol2",
         "__imp__MultiByteToWideChar@24",
+        "__imp__SHGetFolderPathA@20",
+        "__imp__WideCharToMultiByte@32",
         "__imp___itow",
+        "__imp___mkdir",
         "__imp___vsnwprintf",
         "__imp___wcsicmp",
         "__imp___wcsnicmp",
         "__imp__memmove",
         "__imp__wcscat",
+        "__imp__wcscmp",
         "__imp__wcscpy",
         "__imp__wcslen",
         "__imp__wcsncpy",
@@ -32913,11 +32998,11 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?execSaveKeyboardConfig@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": 268442808,
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268442694,
-        "??_C@_11LOCGONAA@?$AA?$AA@": 268448628,
-        "?SaveKeyboard@USPlayerProfile@@QAEXPBGE@Z": 268442592,
-        "??1FString@@QAE@XZ": 268441392
+        "__ehhandler$?execSaveKeyboardConfig@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": 268444040,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268443865,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268452992,
+        "?SaveKeyboard@USPlayerProfile@@QAEXPBGE@Z": 268443760,
+        "??1FString@@QAE@XZ": 268442560
       }
     },
     "ltcg_context": [
@@ -33069,7 +33154,7 @@
     },
     "match": {
       "bytes_sha256": "287f6060dd4ae16343325fde6d8ccf477c66b656dc0c9ea89fb6c379c9ab3db9",
-      "inputs_sha256": "90c9988cd94ee6769f471435662a6548d581d00df26b566347bf99909524c61f"
+      "inputs_sha256": "4c65f4dbde5deafa17626159039be1b9b8613ea756db3a100e9f661da9f3c193"
     }
   },
   {
@@ -33372,8 +33457,8 @@
     "offset": 1629712,
     "size": 454,
     "inputs": [
-      "src/versus/game/mission/player_profile_files.cpp",
-      "src/versus/game/mission/player_profile_files.h",
+      "src/versus/game/mission/player_profile.cpp",
+      "src/versus/game/mission/player_profile_natives.h",
       "src/versus/script/core_natives.h",
       "src/versus/build.h",
       "src/unreal_types.h",
@@ -33397,6 +33482,8 @@
       "src/versus/game/mission/profile_directory.h",
       "src/versus/core/file_manager.h",
       "src/versus/game/mission/player_profile_class.h",
+      "src/versus/ubi/ubi_globals.h",
+      "src/versus/game/mission/player_profile_files.h",
       "src/versus/core/array_destroy.h",
       "src/versus/core/vm_link.cpp",
       "src/versus/core/app_memzero.h",
@@ -33409,7 +33496,7 @@
     ],
     "rebuilt_symbol": "?execDeleteProfile@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /GF- /c /Folocal/player_profile_files_70lxob1gf.obj src/versus/game/mission/player_profile_files.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /GF- /c /Folocal/player_profile_70lxob1gf.obj src/versus/game/mission/player_profile.cpp",
     "identification": "script natives of SBase.SPlayerProfile from the retail native table; parameter names from the retail script class",
     "link_bindings": {
       "__ehhandler$?execDeleteProfile@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": {
@@ -33498,9 +33585,15 @@
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
         "?GToAnsiAddress@@3PAXA",
+        "?GUbiAccountsDir@@3PAGA",
+        "?HasPlayedMap@USPlayerProfile@@QAE_NVFString@@@Z",
         "?Initialized@FName@@2KA",
+        "?LoadConfig@USPlayerProfile@@QAEXKPAVUClass@@PBG@Z",
+        "?LoadKeyboard@USPlayerProfile@@QAEXPBGE@Z",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
         "?Remove@?$TArray@G@@QAEXHH@Z",
+        "?SaveConfig@UObject@@QAEXKPBGK@Z",
+        "?SaveKeyboard@USPlayerProfile@@QAEXPBGE@Z",
         "?Text_CR@@3QBGB",
         "?Text_Colon_1@@3QBGB",
         "?Text_Colon_2@@3QBGB",
@@ -33516,10 +33609,16 @@
         "?UnnamedIntToString_11f50_Buffer@@3PAGA",
         "?appMemcpy@@YAXPAXPBXH@Z",
         "?appSprintf@@YAHPAGPBGZZ",
+        "__CIpow",
         "___CxxFrameHandler",
+        "__alloca_probe",
         "__chkstk",
         "__except_list",
+        "__ftol2",
+        "__imp__SHGetFolderPathA@20",
+        "__imp__WideCharToMultiByte@32",
         "__imp___itow",
+        "__imp___mkdir",
         "__imp___vsnwprintf",
         "__imp___wcsicmp",
         "__imp___wcsnicmp",
@@ -33531,8 +33630,8 @@
         "__imp__wcsncpy",
         "__imp__wcsstr"
       ],
-      "rebuilt_offset": 1024,
-      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1904,
+      "rebuilt_address": 268440432,
       "fields": [
         [
           9,
@@ -33626,21 +33725,21 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?execDeleteProfile@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": 268441302,
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268441209,
-        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x4": 268447984,
-        "?appSprintf@@YAHPAGPBGZZ": 268441222,
-        "?GProfileDirectory@@3PAGA": 268441210,
-        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x10": 268447996,
-        "?GProfileFileNatives@@3PAP8USPlayerProfile@@AEXAAUFFrame@@QAX@ZA+0x8": 268448140,
-        "__imp__wcscat": 268441231,
-        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x2c": 268448024,
-        "?GFileManager@@3PAVFFileManager@@A": 268441207,
-        "??_C@_11LOCGONAA@?$AA?$AA@": 268448148,
-        "__imp__wcscmp": 268441232,
-        "__imp__wcsstr": 268441236,
-        "??1?$TArray@VFString@@@@QAE@XZ": 268441200,
-        "??1FString@@QAE@XZ": 268441024
+        "__ehhandler$?execDeleteProfile@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": 268442854,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268442745,
+        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x4": 268448220,
+        "?appSprintf@@YAHPAGPBGZZ": 268442764,
+        "?GProfileDirectory@@3PAGA": 268442746,
+        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x10": 268448232,
+        "?GProfileFileNatives@@3PAP8USPlayerProfile@@AEXAAUFFrame@@QAX@ZA+0x8": 268448368,
+        "__imp__wcscat": 268442779,
+        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x2c": 268448260,
+        "?GFileManager@@3PAVFFileManager@@A": 268442743,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268448376,
+        "__imp__wcscmp": 268442780,
+        "__imp__wcsstr": 268442784,
+        "??1?$TArray@VFString@@@@QAE@XZ": 268442736,
+        "??1FString@@QAE@XZ": 268442560
       }
     },
     "ltcg_context": [
@@ -33759,7 +33858,7 @@
     },
     "match": {
       "bytes_sha256": "ea4beddb38d096bb29d6aa30e1d7639668d545a2f1715cbcace76a032877d71d",
-      "inputs_sha256": "68d89b9254bddee9950412bd70bae820e5a1ca39c57a4f837b28921642fbef1c"
+      "inputs_sha256": "83e0109c23207438e0d02bf0bed12bc94cb380d184ea4892318bd50b0735b74f"
     }
   },
   {
@@ -33767,8 +33866,8 @@
     "offset": 1630176,
     "size": 522,
     "inputs": [
-      "src/versus/game/mission/player_profile_files.cpp",
-      "src/versus/game/mission/player_profile_files.h",
+      "src/versus/game/mission/player_profile.cpp",
+      "src/versus/game/mission/player_profile_natives.h",
       "src/versus/script/core_natives.h",
       "src/versus/build.h",
       "src/unreal_types.h",
@@ -33792,6 +33891,8 @@
       "src/versus/game/mission/profile_directory.h",
       "src/versus/core/file_manager.h",
       "src/versus/game/mission/player_profile_class.h",
+      "src/versus/ubi/ubi_globals.h",
+      "src/versus/game/mission/player_profile_files.h",
       "src/versus/core/array_destroy.h",
       "src/versus/core/vm_link.cpp",
       "src/versus/core/app_memzero.h",
@@ -33804,7 +33905,7 @@
     ],
     "rebuilt_symbol": "?execGetProfileList@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /GF- /c /Folocal/player_profile_files_70lxob1gf.obj src/versus/game/mission/player_profile_files.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /GF- /c /Folocal/player_profile_70lxob1gf.obj src/versus/game/mission/player_profile.cpp",
     "identification": "script natives of SBase.SPlayerProfile from the retail native table; parameter names from the retail script class",
     "link_bindings": {
       "__ehhandler$?execGetProfileList@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": {
@@ -33933,9 +34034,15 @@
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
         "?GToAnsiAddress@@3PAXA",
+        "?GUbiAccountsDir@@3PAGA",
+        "?HasPlayedMap@USPlayerProfile@@QAE_NVFString@@@Z",
         "?Initialized@FName@@2KA",
+        "?LoadConfig@USPlayerProfile@@QAEXKPAVUClass@@PBG@Z",
+        "?LoadKeyboard@USPlayerProfile@@QAEXPBGE@Z",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
         "?Remove@?$TArray@G@@QAEXHH@Z",
+        "?SaveConfig@UObject@@QAEXKPBGK@Z",
+        "?SaveKeyboard@USPlayerProfile@@QAEXPBGE@Z",
         "?Text_CR@@3QBGB",
         "?Text_Colon_1@@3QBGB",
         "?Text_Colon_2@@3QBGB",
@@ -33951,10 +34058,16 @@
         "?UnnamedIntToString_11f50_Buffer@@3PAGA",
         "?appMemcpy@@YAXPAXPBXH@Z",
         "?appSprintf@@YAHPAGPBGZZ",
+        "__CIpow",
         "___CxxFrameHandler",
+        "__alloca_probe",
         "__chkstk",
         "__except_list",
+        "__ftol2",
+        "__imp__SHGetFolderPathA@20",
+        "__imp__WideCharToMultiByte@32",
         "__imp___itow",
+        "__imp___mkdir",
         "__imp___vsnwprintf",
         "__imp___wcsicmp",
         "__imp___wcsnicmp",
@@ -33966,8 +34079,8 @@
         "__imp__wcsncpy",
         "__imp__wcsstr"
       ],
-      "rebuilt_offset": 1488,
-      "rebuilt_address": 268440016,
+      "rebuilt_offset": 2368,
+      "rebuilt_address": 268440896,
       "fields": [
         [
           9,
@@ -34111,31 +34224,31 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?execGetProfileList@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": 268441348,
-        "__chkstk": 268441224,
-        "??1?$TArray@VFString@@@@QAE@XZ": 268441200,
-        "??0?$TArray@VFString@@@@QAE@XZ": 268440560,
-        "??_L@YGXPAXIHP6EX0@Z1@Z": 268441202,
-        "?GPropAddr@@3PAEA": 268441211,
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268441209,
-        "?GPropObject@@3PAVUObject@@A": 268441212,
-        "?GProperty@@3PAVUProperty@@A": 268441213,
-        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x30": 268448028,
-        "?appSprintf@@YAHPAGPBGZZ": 268441222,
-        "?Empty@?$TArray@VFString@@@@QAEXH@Z": 268441136,
-        "?GProfileFileNatives@@3PAP8USPlayerProfile@@AEXAAUFFrame@@QAX@ZA+0xc": 268448144,
-        "__imp__wcscat": 268441231,
-        "?GProfileDirectory@@3PAGA": 268441210,
-        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x3c": 268448040,
-        "?GFileManager@@3PAVFFileManager@@A": 268441207,
-        "__imp__wcsstr": 268441236,
-        "??_C@_11LOCGONAA@?$AA?$AA@": 268448148,
-        "__imp__wcscpy": 268441233,
-        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x40": 268448044,
-        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x54": 268448064,
-        "?Add@FArray@@QAEHHH@Z": 268440592,
-        "??0FString@@QAE@PBG@Z": 268440880,
-        "??_M@YGXPAXIHP6EX0@Z@Z": 268441203
+        "__ehhandler$?execGetProfileList@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": 268442996,
+        "__chkstk": 268442768,
+        "??1?$TArray@VFString@@@@QAE@XZ": 268442736,
+        "??0?$TArray@VFString@@@@QAE@XZ": 268441968,
+        "??_L@YGXPAXIHP6EX0@Z1@Z": 268442738,
+        "?GPropAddr@@3PAEA": 268442747,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268442745,
+        "?GPropObject@@3PAVUObject@@A": 268442748,
+        "?GProperty@@3PAVUProperty@@A": 268442749,
+        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x30": 268448264,
+        "?appSprintf@@YAHPAGPBGZZ": 268442764,
+        "?Empty@?$TArray@VFString@@@@QAEXH@Z": 268442672,
+        "?GProfileFileNatives@@3PAP8USPlayerProfile@@AEXAAUFFrame@@QAX@ZA+0xc": 268448372,
+        "__imp__wcscat": 268442779,
+        "?GProfileDirectory@@3PAGA": 268442746,
+        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x3c": 268448276,
+        "?GFileManager@@3PAVFFileManager@@A": 268442743,
+        "__imp__wcsstr": 268442784,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268448376,
+        "__imp__wcscpy": 268442781,
+        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x40": 268448280,
+        "?GVmLinkRemove@@3P8FArray@@AEXHHH@ZQ1@+0x54": 268448300,
+        "?Add@FArray@@QAEHHH@Z": 268442000,
+        "??0FString@@QAE@PBG@Z": 268442416,
+        "??_M@YGXPAXIHP6EX0@Z@Z": 268442739
       }
     },
     "ltcg_context": [
@@ -34254,7 +34367,7 @@
     },
     "match": {
       "bytes_sha256": "142ce28f9b25dbc38a67d7bd9a3459cea97599e9d0a06fd476793108ada447f6",
-      "inputs_sha256": "193e7a93fc2873599263e8736bacb06d4473848cc7eac2877facb818911ce827"
+      "inputs_sha256": "8d64d2c6766fa33fa7323a84b520ae8e00df218b7457b9070ffb52b686e3caba"
     }
   },
   {
@@ -34287,6 +34400,9 @@
       "src/versus/game/mission/profile_directory.h",
       "src/versus/core/file_manager.h",
       "src/versus/game/mission/player_profile_class.h",
+      "src/versus/ubi/ubi_globals.h",
+      "src/versus/game/mission/player_profile_files.h",
+      "src/versus/core/array_destroy.h",
       "src/versus/core/vm_link.cpp",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
@@ -34327,6 +34443,10 @@
       ],
       "stubs": [
         "??1?$TArray@G@@QAE@XZ",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??_L@YGXPAXIHP6EX0@Z1@Z",
+        "??_M@YGXPAXIHP6EX0@Z@Z",
+        "?Empty@?$TArray@VFString@@@@QAEXH@Z",
         "?Escape@@YAXPAX@Z",
         "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
         "?GCmdLine@@3PAGA",
@@ -34337,14 +34457,19 @@
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GProfileDirectory@@3PAGA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
         "?GToAnsiAddress@@3PAXA",
+        "?GUbiAccountsDir@@3PAGA",
         "?Initialized@FName@@2KA",
         "?KeyboardPart@@YAXPAVUObject@@PBG@Z",
         "?LoadConfig@USPlayerProfile@@QAEXKPAVUClass@@PBG@Z",
         "?MapNumberText@@YA?AVFString@@ABV1@H@Z",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?Remove@?$TArray@G@@QAEXHH@Z",
         "?SaveConfig@UObject@@QAEXKPBGK@Z",
         "?Text_CR@@3QBGB",
         "?Text_Colon_1@@3QBGB",
@@ -34368,19 +34493,23 @@
         "__except_list",
         "__ftol2",
         "__imp__MultiByteToWideChar@24",
+        "__imp__SHGetFolderPathA@20",
+        "__imp__WideCharToMultiByte@32",
         "__imp___itow",
+        "__imp___mkdir",
         "__imp___vsnwprintf",
         "__imp___wcsicmp",
         "__imp___wcsnicmp",
         "__imp__memmove",
         "__imp__wcscat",
+        "__imp__wcscmp",
         "__imp__wcscpy",
         "__imp__wcslen",
         "__imp__wcsncpy",
         "__imp__wcsstr"
       ],
-      "rebuilt_offset": 1904,
-      "rebuilt_address": 268440432,
+      "rebuilt_offset": 2896,
+      "rebuilt_address": 268441424,
       "fields": [
         [
           36,
@@ -34419,10 +34548,10 @@
         ]
       ],
       "symbols": {
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268442694,
-        "__real@4000000000000000": 268443648,
-        "__CIpow": 268442709,
-        "__ftol2": 268442714
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268443865,
+        "__real@4000000000000000": 268447744,
+        "__CIpow": 268443885,
+        "__ftol2": 268443890
       },
       "constants": {
         "__real@4000000000000000": 8
@@ -34577,7 +34706,7 @@
     },
     "match": {
       "bytes_sha256": "0c12f8348ee7d566c1044c653a3c3d54cda6f6ce4321e7342384394cfe4bc090",
-      "inputs_sha256": "8edb6d0f7da7ae4c5847295da4413fabe9097f8431e1281af71ebf06663033e7"
+      "inputs_sha256": "3c87b8414e47018166138f7981728739884b72493ede40492aaa428bd8ccaeef"
     }
   },
   {
@@ -34610,6 +34739,9 @@
       "src/versus/game/mission/profile_directory.h",
       "src/versus/core/file_manager.h",
       "src/versus/game/mission/player_profile_class.h",
+      "src/versus/ubi/ubi_globals.h",
+      "src/versus/game/mission/player_profile_files.h",
+      "src/versus/core/array_destroy.h",
       "src/versus/core/vm_link.cpp",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
@@ -34642,6 +34774,10 @@
       ],
       "stubs": [
         "??1?$TArray@G@@QAE@XZ",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??_L@YGXPAXIHP6EX0@Z1@Z",
+        "??_M@YGXPAXIHP6EX0@Z@Z",
+        "?Empty@?$TArray@VFString@@@@QAEXH@Z",
         "?Escape@@YAXPAX@Z",
         "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
         "?GCmdLine@@3PAGA",
@@ -34652,14 +34788,19 @@
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GProfileDirectory@@3PAGA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
         "?GToAnsiAddress@@3PAXA",
+        "?GUbiAccountsDir@@3PAGA",
         "?Initialized@FName@@2KA",
         "?KeyboardPart@@YAXPAVUObject@@PBG@Z",
         "?LoadConfig@USPlayerProfile@@QAEXKPAVUClass@@PBG@Z",
         "?MapNumberText@@YA?AVFString@@ABV1@H@Z",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?Remove@?$TArray@G@@QAEXHH@Z",
         "?SaveConfig@UObject@@QAEXKPBGK@Z",
         "?Text_CR@@3QBGB",
         "?Text_Colon_1@@3QBGB",
@@ -34683,19 +34824,23 @@
         "__except_list",
         "__ftol2",
         "__imp__MultiByteToWideChar@24",
+        "__imp__SHGetFolderPathA@20",
+        "__imp__WideCharToMultiByte@32",
         "__imp___itow",
+        "__imp___mkdir",
         "__imp___vsnwprintf",
         "__imp___wcsicmp",
         "__imp___wcsnicmp",
         "__imp__memmove",
         "__imp__wcscat",
+        "__imp__wcscmp",
         "__imp__wcscpy",
         "__imp__wcslen",
         "__imp__wcsncpy",
         "__imp__wcsstr"
       ],
-      "rebuilt_offset": 2080,
-      "rebuilt_address": 268440608,
+      "rebuilt_offset": 3072,
+      "rebuilt_address": 268441600,
       "fields": [
         [
           36,
@@ -34714,8 +34859,8 @@
         ]
       ],
       "symbols": {
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268442694,
-        "?IsTutorialDone@USPlayerProfile@@QAE_NEE@Z": 268440720
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268443865,
+        "?IsTutorialDone@USPlayerProfile@@QAE_NEE@Z": 268441712
       }
     },
     "ltcg_context": [
@@ -34867,7 +35012,7 @@
     },
     "match": {
       "bytes_sha256": "8f861cb9d1b672af13b58bdfb473cd6340a4eab94b250742beab1dfcd1054469",
-      "inputs_sha256": "56b242b69b5631589138cb501a649669012e8fe6ecf73ef82f5f6ee8ad018357"
+      "inputs_sha256": "5a7f36fb1e6fbc025d3ee6787ba83019f91fdf793aff925aea37b212c48e514f"
     }
   },
   {
@@ -34900,6 +35045,9 @@
       "src/versus/game/mission/profile_directory.h",
       "src/versus/core/file_manager.h",
       "src/versus/game/mission/player_profile_class.h",
+      "src/versus/ubi/ubi_globals.h",
+      "src/versus/game/mission/player_profile_files.h",
+      "src/versus/core/array_destroy.h",
       "src/versus/core/vm_link.cpp",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
@@ -34936,6 +35084,10 @@
       ],
       "stubs": [
         "??1?$TArray@G@@QAE@XZ",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??_L@YGXPAXIHP6EX0@Z1@Z",
+        "??_M@YGXPAXIHP6EX0@Z@Z",
+        "?Empty@?$TArray@VFString@@@@QAEXH@Z",
         "?Escape@@YAXPAX@Z",
         "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
         "?GCmdLine@@3PAGA",
@@ -34946,14 +35098,19 @@
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GProfileDirectory@@3PAGA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
         "?GToAnsiAddress@@3PAXA",
+        "?GUbiAccountsDir@@3PAGA",
         "?Initialized@FName@@2KA",
         "?KeyboardPart@@YAXPAVUObject@@PBG@Z",
         "?LoadConfig@USPlayerProfile@@QAEXKPAVUClass@@PBG@Z",
         "?MapNumberText@@YA?AVFString@@ABV1@H@Z",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?Remove@?$TArray@G@@QAEXHH@Z",
         "?SaveConfig@UObject@@QAEXKPBGK@Z",
         "?Text_CR@@3QBGB",
         "?Text_Colon_1@@3QBGB",
@@ -34977,19 +35134,23 @@
         "__except_list",
         "__ftol2",
         "__imp__MultiByteToWideChar@24",
+        "__imp__SHGetFolderPathA@20",
+        "__imp__WideCharToMultiByte@32",
         "__imp___itow",
+        "__imp___mkdir",
         "__imp___vsnwprintf",
         "__imp___wcsicmp",
         "__imp___wcsnicmp",
         "__imp__memmove",
         "__imp__wcscat",
+        "__imp__wcscmp",
         "__imp__wcscpy",
         "__imp__wcslen",
         "__imp__wcsncpy",
         "__imp__wcsstr"
       ],
-      "rebuilt_offset": 2192,
-      "rebuilt_address": 268440720,
+      "rebuilt_offset": 3184,
+      "rebuilt_address": 268441712,
       "fields": [
         [
           3,
@@ -35018,9 +35179,9 @@
         ]
       ],
       "symbols": {
-        "__real@4000000000000000": 268443648,
-        "__CIpow": 268442709,
-        "__ftol2": 268442714
+        "__real@4000000000000000": 268447744,
+        "__CIpow": 268443885,
+        "__ftol2": 268443890
       },
       "constants": {
         "__real@4000000000000000": 8
@@ -35175,7 +35336,7 @@
     },
     "match": {
       "bytes_sha256": "e140540c306bdcc3f049cb922ea8957596292d04af9d648b9a859e46423b790a",
-      "inputs_sha256": "339ced6ca1273397902bf7df0f608ad14866a56d90e7684d16062b414dd2ffda"
+      "inputs_sha256": "687b72430bfe39b44f35236b323c0926a98eddf410d2eecaab0a7e2435954cb4"
     }
   },
   {
@@ -35208,6 +35369,9 @@
       "src/versus/game/mission/profile_directory.h",
       "src/versus/core/file_manager.h",
       "src/versus/game/mission/player_profile_class.h",
+      "src/versus/ubi/ubi_globals.h",
+      "src/versus/game/mission/player_profile_files.h",
+      "src/versus/core/array_destroy.h",
       "src/versus/core/vm_link.cpp",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
@@ -35252,6 +35416,10 @@
       ],
       "stubs": [
         "??1?$TArray@G@@QAE@XZ",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??_L@YGXPAXIHP6EX0@Z1@Z",
+        "??_M@YGXPAXIHP6EX0@Z@Z",
+        "?Empty@?$TArray@VFString@@@@QAEXH@Z",
         "?Escape@@YAXPAX@Z",
         "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
         "?GCmdLine@@3PAGA",
@@ -35262,14 +35430,19 @@
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GProfileDirectory@@3PAGA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
         "?GToAnsiAddress@@3PAXA",
+        "?GUbiAccountsDir@@3PAGA",
         "?Initialized@FName@@2KA",
         "?KeyboardPart@@YAXPAVUObject@@PBG@Z",
         "?LoadConfig@USPlayerProfile@@QAEXKPAVUClass@@PBG@Z",
         "?MapNumberText@@YA?AVFString@@ABV1@H@Z",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?Remove@?$TArray@G@@QAEXHH@Z",
         "?SaveConfig@UObject@@QAEXKPBGK@Z",
         "?Text_CR@@3QBGB",
         "?Text_Colon_1@@3QBGB",
@@ -35293,19 +35466,23 @@
         "__except_list",
         "__ftol2",
         "__imp__MultiByteToWideChar@24",
+        "__imp__SHGetFolderPathA@20",
+        "__imp__WideCharToMultiByte@32",
         "__imp___itow",
+        "__imp___mkdir",
         "__imp___vsnwprintf",
         "__imp___wcsicmp",
         "__imp___wcsnicmp",
         "__imp__memmove",
         "__imp__wcscat",
+        "__imp__wcscmp",
         "__imp__wcscpy",
         "__imp__wcslen",
         "__imp__wcsncpy",
         "__imp__wcsstr"
       ],
-      "rebuilt_offset": 2272,
-      "rebuilt_address": 268440800,
+      "rebuilt_offset": 3264,
+      "rebuilt_address": 268441792,
       "fields": [
         [
           3,
@@ -35334,11 +35511,11 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?execisMapAlreadyPlayed@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": 268442808,
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268442694,
-        "??0FString@@QAE@ABV0@@Z": 268441264,
-        "?HasPlayedMap@USPlayerProfile@@QAE_NVFString@@@Z": 268441504,
-        "??1FString@@QAE@XZ": 268441392
+        "__ehhandler$?execisMapAlreadyPlayed@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z": 268444040,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268443865,
+        "??0FString@@QAE@ABV0@@Z": 268442288,
+        "?HasPlayedMap@USPlayerProfile@@QAE_NVFString@@@Z": 268442672,
+        "??1FString@@QAE@XZ": 268442560
       }
     },
     "ltcg_context": [
@@ -35490,7 +35667,7 @@
     },
     "match": {
       "bytes_sha256": "cb5a3388d9b201526a440abc10867ec43469d166a6dbdf1ec78bfeda07029e01",
-      "inputs_sha256": "196f489cfa95154d85d6c5220fc7c3cf6f6fc6ff8a5027afd81a2638a91feda5"
+      "inputs_sha256": "da93a54a6240612b36a70c986b876104a32b8a86451dff1c652a4541365318ff"
     }
   },
   {
@@ -35632,7 +35809,7 @@
     },
     "match": {
       "bytes_sha256": "fbf8eb8891e8e60ac401436439e7b5634164b8c62fdb9c2b75174761b4cefac8",
-      "inputs_sha256": "217315e295c20aecb3b879a3169905a86f64cceba77b56a66d155d37f0904fe0"
+      "inputs_sha256": "3e9312de45ca3ef28822735eef3e1a0cf62a27e9f9814a9706a624aa9188efeb"
     }
   },
   {
@@ -35764,7 +35941,7 @@
     },
     "match": {
       "bytes_sha256": "da7aeeabe779e9fbbc193435a1a15b4bff71a352f6499ced4cd9b8c36bfe6a5a",
-      "inputs_sha256": "a1869eb38981ad2af7fb715525b7d8fb7baa6f644a30e8d7362a3d84b0f6b760"
+      "inputs_sha256": "4aaa71cddcfc9d2b76bc8a0e568fab451664f65190450eb9c42aed696f5fb4ae"
     }
   },
   {
@@ -35921,7 +36098,7 @@
     },
     "match": {
       "bytes_sha256": "2b6788b317d4b6eebafc150d73a135371e5e7f9c62318e4307aec7f221cb36d6",
-      "inputs_sha256": "29e5c3c7ec80791d627d01ef9f91a338a6e5f6e3820901ecf7b9036fee0c88d6"
+      "inputs_sha256": "49f86b593479f381b8a301a362ebe1fec22313eb5dc4c584d10a31f2e598818f"
     }
   },
   {
@@ -36623,7 +36800,7 @@
     "offset": 1632912,
     "size": 502,
     "inputs": [
-      "src/versus/game/replication/replist_alarm.cpp",
+      "src/versus/game/replication/alarm_replication.cpp",
       "src/versus/build.h",
       "src/versus/game/replication/replist_alarm.h",
       "src/versus/actor/player_replication_info.h",
@@ -36647,7 +36824,7 @@
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASAlarm@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/replist_alarm.obj src/versus/game/replication/replist_alarm.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/alarm_replication.obj src/versus/game/replication/alarm_replication.cpp",
     "identification": "Complete 502-byte function at RVA 0x18ea90 of the GetOptimizedRepList shape. Each of its four property lookups passes the registered SAlarm class object (retail 0x10ca03d8) as Outer, so the function is identified as that class's GetOptimizedRepList override; the class name is the one other units already bind to that object, and the vtable slot was not read. It calls no base implementation, so the base class is not established and AActor stands for it. Member names are the hardcoded property FNames the lookups pass; offsets and widths are the ones the function compares. Duration and StartTime are typed by their 32-bit integer compares. Role gates the list. bNetInitial gates Duration and MessagePriority. All four lookups are inlined, so the body does not by itself show link-time code generation; the unit uses the /GL link recipe that APlayerReplicationInfo::GetOptimizedRepList needs, because the members of this function family that call the out-of-line FindObjectFast<UProperty> use its link-time calling convention. The static cache and guard names are the compiler's names for the reconstructed source's function-local statics.",
     "link_bindings": {
       "__ehhandler$?GetOptimizedRepList@ASAlarm@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
@@ -36870,7 +37047,7 @@
     },
     "match": {
       "bytes_sha256": "a91a11e733cd245df498a5b165facfcfd2e3a9498e317bd63f5ffe5f33b49c9d",
-      "inputs_sha256": "83a833a7e7d99cc4d692aca26fa0b62d26dc87787b9556f2c9d73734b83e4f9d"
+      "inputs_sha256": "a4e55a94fdd4304ccdda05e23650b25bca1fa433601d64500c612e16e7c48561"
     }
   },
   {
@@ -37628,7 +37805,7 @@
     },
     "match": {
       "bytes_sha256": "0eac2cf86620100287870843c92011d325627f592340d3d888a1064b3d2d2290",
-      "inputs_sha256": "57fac2e4e939df32f5bac9109d85dec3f951e3d7fab21a31d343b12c1f6c5bdf"
+      "inputs_sha256": "473d7b193567a483c1d03619e71294745283998fd286c385fd4b1d81b246c9f8"
     }
   },
   {

@@ -853,16 +853,11 @@
     "size": 100,
     "offset": 17632,
     "inputs": [
-      "src/versus/menus/player_hud_resources.cpp",
+      "src/versus/menus/player_hud.cpp",
       "src/versus/build.h",
-      "src/versus/core/arrays.h",
-      "src/unreal_types.h",
       "src/versus/core/containers.h",
+      "src/unreal_types.h",
       "src/versus/core/memory_allocator.h",
-      "src/versus/core/array_add_item.h",
-      "src/versus/core/array_remove.h",
-      "src/versus/core/array_clear.h",
-      "src/versus/core/array_add_unique.h",
       "src/versus/menus/player_hud_classes.h",
       "src/versus/menus/mgm_hud_pages.h",
       "src/versus/menus/mgm_screen_types.h",
@@ -879,6 +874,11 @@
       "src/versus/magma/key_states.h",
       "src/versus/magma/interpolator.h",
       "src/versus/magma/contents.h",
+      "src/versus/core/arrays.h",
+      "src/versus/core/array_add_item.h",
+      "src/versus/core/array_remove.h",
+      "src/versus/core/array_clear.h",
+      "src/versus/core/array_add_unique.h",
       "src/versus/menus/mgm_bindings.h",
       "src/versus/menus/mgm_hud_context.h",
       "src/versus/menus/mgm_menu_system.h",
@@ -897,11 +897,17 @@
       "src/versus/core/array_no_init.h",
       "src/versus/actor/info.h",
       "src/versus/core/registration_arrays.h",
-      "src/versus/core/array_growth.inl"
+      "src/versus/core/array_growth.inl",
+      "src/versus/render/scene_level_types.h",
+      "src/versus/net/network_notify.h",
+      "src/versus/game/hud/hud_objective_types.h",
+      "src/versus/game/objects/objects_interaction_types.h",
+      "src/versus/game/hud/hud_types.h",
+      "src/versus/ubi/stacked_message.h"
     ],
     "rebuilt_symbol": "?Add@FArray@@QAEHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /G6 /Gy /c /Folocal/versus_array_growth.obj src/versus/menus/player_hud_resources.cpp",
+    "build_command": "cl /nologo /O2 /G6 /Gy /c /Folocal/versus_array_growth.obj src/versus/menus/player_hud.cpp",
     "identification": "FArray::Add(INT Count, INT ElementSize). The function returns the old count and grows the array with the FArray slack formula. It uses the shared FArray fields and the Malloc and Realloc virtual slots on GMalloc. Stock GetFrame calls it eleven times, including the 16-byte FQuat allocation at 0xba70d and 12-byte FVector allocation at 0xba725.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
@@ -924,6 +930,19 @@
       "?FArrayTag@@3QBGB": {
         "utf16": 14
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/G6"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "258157ba0fa642b4e75877e7101ae42f8a29336414fffa72746f964e04d08131",
+      "inputs_sha256": "844241912f05f742da9c9478b8d43094723414879ca218db6a5642420ecb683d"
     },
     "system_headers": {
       "cerrno": "f31d56309ca456cc5c784446186e553c63249643871f5e9676263493038609d0",
@@ -975,19 +994,6 @@
       "xtree": "d25e3437c21108a5edfc5212386ab10e333b5f118c6550d46108dd4d3b6e2073",
       "xutility": "9d09818488b177bc21962c8f0838ad34a28e1d4989eb28a71039c92ade160bd8",
       "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "flags": [
-        "/O2",
-        "/G6"
-      ],
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
-    },
-    "match": {
-      "bytes_sha256": "258157ba0fa642b4e75877e7101ae42f8a29336414fffa72746f964e04d08131",
-      "inputs_sha256": "97556c142a0ad58e08eb4bee09a09407ef0fd69197dc7a8cd86bb8b6928a6b35"
     }
   },
   {

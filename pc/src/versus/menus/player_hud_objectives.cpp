@@ -3,6 +3,7 @@
 #include "player_hud_classes.h"
 #include "../math/min_max.h"
 
+// UObject::IsA
 inline UBOOL UObject::IsA(UClass *Base) const
 {
     for (const UField *Field = Class; Field; Field = Field->SuperField)
@@ -11,6 +12,7 @@ inline UBOOL UObject::IsA(UClass *Base) const
     return 0;
 }
 
+// FString
 inline FString::~FString()
 {
     ArrayNum = 0;
@@ -21,6 +23,7 @@ inline FString::~FString()
     }
 }
 
+// IsShown
 static inline BYTE IsShown(const MgmArea *Area)
 {
     return Area->Visible;

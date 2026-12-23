@@ -1,3 +1,4 @@
+/* controller_list.c -- script natives that add a controller to the level's list and take it out */
 #include "../script/c_script_frame.h"
 
 struct Level {
@@ -12,7 +13,7 @@ struct Controller {
     struct Controller *next_controller;
 };
 
-void __fastcall versus_add_controller(struct Controller *self, unsigned reserved_edx,
+void __fastcall AController_execAddController(struct Controller *self, unsigned reserved_edx,
                                       struct ScriptFrame *stack, void *result) {
     struct Level *level;
     ++stack->code;
@@ -21,7 +22,7 @@ void __fastcall versus_add_controller(struct Controller *self, unsigned reserved
     level->first_controller = self;
 }
 
-void __fastcall versus_remove_controller(struct Controller *self, unsigned reserved_edx,
+void __fastcall AController_execRemoveController(struct Controller *self, unsigned reserved_edx,
                                          struct ScriptFrame *stack, void *result) {
     struct Controller *node;
     struct Level *level;

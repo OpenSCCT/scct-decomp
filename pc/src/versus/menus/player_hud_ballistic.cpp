@@ -2,6 +2,7 @@
 #include "hud_page_actors.h"
 #include "player_hud_classes.h"
 
+// MgmArea::SetFrame
 inline void MgmArea::SetFrame(INT Frame, bool bUpdate)
 {
     SetTime(Frame * MillisecondsPerFrame * 0.001f, bUpdate);

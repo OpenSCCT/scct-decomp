@@ -5,11 +5,13 @@
 #include "../magma/children.h"
 #include "../magma/contents.h"
 
+// FString::operator!=
 inline UBOOL FString::operator!=(const FString &Other) const
 {
     return appStricmp(**this, *Other) != 0;
 }
 
+// SetMessage
 static inline void SetMessage(FStackedMessage &Message, const FString &Text)
 {
     Message.Message = Text;

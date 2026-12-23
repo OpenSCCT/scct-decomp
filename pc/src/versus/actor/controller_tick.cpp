@@ -3,7 +3,7 @@
 
 FLOAT appFrand();
 
-// AController::Tick, 0x12ff30
+// AController::Tick
 UBOOL AController::Tick(FLOAT DeltaTime, ELevelTick TickType)
 {
     // Nothing to do for a controller at rest, or for one whose pawn is at rest and was not drawn
@@ -55,7 +55,7 @@ UBOOL AController::Tick(FLOAT DeltaTime, ELevelTick TickType)
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_12ff30(AController *Controller, FLOAT DeltaTime, ELevelTick TickType)
+void Driver_AController_Tick(AController *Controller, FLOAT DeltaTime, ELevelTick TickType)
 {
     Controller->AController::Tick(DeltaTime, TickType);
 }

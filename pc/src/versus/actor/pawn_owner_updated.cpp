@@ -1,5 +1,5 @@
-// pawn_owner_updated.cpp -- APawn::CheckOwnerUpdated (0x12f870): postpones the tick of a pawn
-// whose owner or controller has not ticked yet.
+// pawn_owner_updated.cpp -- APawn::CheckOwnerUpdated: has the pawn's controller ticked before the
+// pawn does
 #include "../level/level_tick_layout.h"
 #include "../core/mem_stack_includes.h"
 
@@ -7,7 +7,7 @@
 // calls the ordinary copy (0x9e4d0) for the second.
 void *operator new(unsigned int Size, FMemStack &Mem, INT Count, INT Align);
 
-// APawn::CheckOwnerUpdated, 0x12f870 (name invented)
+// APawn::CheckOwnerUpdated (name invented)
 UBOOL APawn::CheckOwnerUpdated()
 {
     if (Owner && (INT)Owner->bTicked != GetLevel()->Ticked) {

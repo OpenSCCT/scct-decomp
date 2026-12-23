@@ -2,7 +2,7 @@
 #include "texture_layout.h"
 #include "../core/app_memzero.h"
 
-BYTE appCeilLogTwo(DWORD N);    // 0x12050
+BYTE appCeilLogTwo(DWORD N);
 
 // UTexture::Init: texture sizes are powers of two; the mipmap holds zeroes.
 void UTexture::Init(INT InUSize, INT InVSize)
@@ -23,7 +23,7 @@ void UTexture::Init(INT InUSize, INT InVSize)
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_f2d00(UTexture *A, UTexture *B)
+void Driver_UTexture_Init(UTexture *A, UTexture *B)
 {
     Escape(&GMalloc);
     A->UTexture::Init(256, 128);

@@ -4,6 +4,6 @@
 // /GL, so the link keeps the ordinary member calling convention for their destructors.
 #include "../core/member_array_types.h"
 
-// Scaffolding for the link, not part of any unit.
+// Scaffolding for the link, not part of the unit.
 void UseIntegerArray(TArray<INT> *Array) { Array->~TArray(); }
 void UseStringArray(TArray<FString> *Array) { Array->~TArray(); }

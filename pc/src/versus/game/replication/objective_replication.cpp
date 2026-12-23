@@ -1,4 +1,4 @@
-// replist_objective.cpp -- ASObjective::GetOptimizedRepList
+// objective_replication.cpp -- ASObjective::GetOptimizedRepList
 #include "../../build.h"
 #include "replist_objective.h"
 

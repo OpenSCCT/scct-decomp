@@ -1,10 +1,12 @@
-// controller_hearing.cpp -- AController::CanHearSound (Versus)
+// controller_hearing.cpp -- AController::CanHearSound: how loud a sound still is where the
+// controller stands
+
 extern "C" double __cdecl pow(double Base, double Power);
 #pragma intrinsic(pow)
 
 #include "controller_hearing.h"
 
-extern FLOAT GSoundRadiusScale;             // 0x10c71afc
+extern FLOAT GSoundRadiusScale;
 
 // AController::CanHearSound: whether a sound made by SoundMaker reaches HearSource. Without a clear
 // line the radius shrinks with the number of zones between the two.

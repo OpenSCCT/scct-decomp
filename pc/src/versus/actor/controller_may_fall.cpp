@@ -1,14 +1,14 @@
 // controller_may_fall.cpp -- the script event that warns a controller of a ledge
 #include "actor_tick_layout.h"
 
-// AController::eventMayFall, 0x12f620
+// AController::eventMayFall
 void AController::eventMayFall()
 {
     if (IsProbing(NAME_MayFall))
         ProcessEvent(FindFunctionChecked(NAME_MayFall, 0), 0, 0);
 }
 
-// Scaffolding for the link, not part of the unit: two callers that keep the call.
+// Scaffolding for the link, not part of the unit.
 #pragma inline_depth(0)
 void Driver_MayFall(APawn *A, APawn *B)
 {

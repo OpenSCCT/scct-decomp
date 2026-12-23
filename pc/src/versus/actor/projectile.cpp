@@ -1,7 +1,7 @@
 // projectile.cpp -- a projectile's speed limit and its answer to a touch
 #include "actor_tick_layout.h"
 
-// AProjectile::BoundProjectileVelocity, 0x12f370
+// AProjectile::BoundProjectileVelocity
 void AProjectile::BoundProjectileVelocity()
 {
     if (Velocity.SizeSquared() > MaxSpeed * MaxSpeed) {
@@ -10,8 +10,8 @@ void AProjectile::BoundProjectileVelocity()
     }
 }
 
-// AProjectile::ShrinkHitActor, 0x12d180: gives up the projectile's own cylinder when it is what
-// keeps the projectile from passing HitActor.
+// AProjectile::ShrinkHitActor: gives up the projectile's own cylinder when it is what keeps the
+// projectile from passing HitActor.
 UBOOL AProjectile::ShrinkHitActor(AActor *HitActor)
 {
     if (bSwitchToZeroCollision && (CollisionHeight != 0.f || CollisionRadius != 0.f)) {
@@ -26,7 +26,7 @@ UBOOL AProjectile::ShrinkHitActor(AActor *HitActor)
     return 0;
 }
 
-// AProjectile::ProcessTouch, 0x131f80: anything but the pawn that fired it sets the projectile off.
+// AProjectile::ProcessTouch: anything but the pawn that fired it sets the projectile off.
 void AProjectile::ProcessTouch(AActor *Other, const FVector &HitLocation, const FVector &HitNormal)
 {
     if (Other != Instigator)

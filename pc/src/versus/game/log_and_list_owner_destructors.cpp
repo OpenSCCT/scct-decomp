@@ -30,7 +30,7 @@ UGUIList::~UGUIList()
     ConditionalDestroy();
 }
 
-// Scaffolding for the link, not part of the units.
+// Scaffolding for the link, not part of the unit.
 void Driver_ScriptArrayOwners(AZoneInfo *Zone, ADecorationList *Decoration, ASLogManager *Log,
                               UGUIList *List)
 {
