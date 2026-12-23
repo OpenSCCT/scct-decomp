@@ -10,6 +10,7 @@ local/bin/rules                         # both numbers, and the findings per rul
 local/bin/rules --findings              # one line per finding: path:line: rule tier message
 local/bin/rules --explain <unit id>     # the [match] findings that hold one unit back
 local/bin/rules --units local/units.tsv # every unit with its status and rules
+local/bin/rules --helpers               # every unit that reaches an original assembly helper (R18)
 local/bin/rules --json reports/rules.json
 local/bin/rules --check                 # fail when reports/rules.json is stale (CI)
 sh tools/rules/test_rules.sh            # synthetic fixtures against a reviewed expectation
@@ -75,7 +76,7 @@ counts both.
 | R4 | a constant offset added to a `(char *)`/`(BYTE *)` cast, then a dereference cast; `this` cast to a byte pointer |
 | R13 | a virtual named `pad…` or `dummy…` |
 | R17 | `volatile` on a local, a parameter or a cast, or on a member or global, without a `// volatile: <evidence>` note; a local declared and never used; empty `if`/`else`; a bare `;` statement; `do { } while ( 0 )` outside a macro; self-assignment; the literals `+ 0` and `* 1`; padding members (`pad`, `_pad`, `padding…`) not marked as named by the SDK or file format |
-| R18 | `__asm`, `_asm`, `__emit`, `naked`, `INCLUDE_ASM` |
+| R18 | `__asm`, `_asm`, `__emit`, `_emit`, `naked`, `INCLUDE_ASM`, outside the listed helpers (next section) |
 
 Advisory findings never change a count: placeholder and address-like names (R7), `__fastcall`
 functions with an unread second parameter (R12), tokens outside the dialect (R22), prototypes in
@@ -87,6 +88,34 @@ The report also counts `one_function_several_addresses`: source functions that a
 of more than one unit of a target. Retail keeps one function per address, so such a source
 function stands for several original ones (R34). The count is informational until the
 maintainers rule on it.
+
+## Original assembly helpers
+
+R18 allows an inline-assembly helper that the original had, inside an otherwise-C function.
+`config/asm_helpers.tsv` in the edition folder (`pc/`) names those helpers. A row holds four fields
+separated by tabs: the file, the helper's name, the proof in one line, and the evidence sites. A site
+is `program:address`, where the program is the last word of a target's id (`versus`, `campaign`). The
+proof in full belongs in an evidence note.
+
+A row allows the `__asm` tokens of that helper, and nothing else:
+
+- The helper is an inline function of the named file. Its assembly is an `__asm` block or statement.
+  Emitted bytes and `naked` are never allowed. A row that fits no such function allows nothing, and
+  the checker says so on the error stream.
+- The row holds only for the programs its sites name. Proof from Versus excuses nothing in Campaign.
+- The same name in another file is not listed. When the named file holds two functions of that name,
+  the row allows neither.
+- The unit's own function must not be the helper. It must also hold more than the helper. Calls of
+  it (also through a function, a method or a macro that only passes its arguments on), casts,
+  declarations, copies into locals and the return of a name are nothing more. The same goes for an
+  empty function around an object whose constructor or destructor only calls the helper.
+- A function that the checker cannot find, or whose body a macro or the compiler writes, stays blocked.
+- Other findings on the helper still count, a `FAKEMATCH` mark above all.
+
+Each function that reaches a listed helper is counted, and listed by `--helpers`, in the last column of
+`--units`, by `--explain`, and under `reaches_original_assembly_helper` in `reports/rules.json`. "Reaches"
+follows the same names as every other finding. The list therefore also holds functions that only name
+a class with a method that calls the helper.
 
 ## Rows not implemented yet
 

@@ -11,7 +11,7 @@
  *
  * Build:  cc -std=c99 -O2 -Wall -Wextra -o rules tools/rules/rules.c
  * Usage:  rules [--root DIR] [--findings] [--units FILE] [--explain UNIT]
- *               [--json FILE] [--check] [--markdown]
+ *               [--json FILE] [--check] [--markdown] [--helpers]
  */
 
 #include <ctype.h>
@@ -80,6 +80,14 @@ static const char *const dialectTokens[] = {
 static const char *const asmTokens[] = {
 	"__asm", "_asm", "__emit", "_emit", "naked", "INCLUDE_ASM", NULL
 };
+
+/* The only ones an original helper may hold: instructions in a block, not emitted bytes. */
+static const char *const asmBlockTokens[] = {
+	"__asm", "_asm", NULL
+};
+
+/* The original assembly helpers of an edition, below its folder (R18). */
+#define ASM_HELPER_LIST "config/asm_helpers.tsv"
 
 /*
 ===============================================================================
@@ -397,6 +405,9 @@ typedef struct {
 	unsigned matchMask;		/* [match] rules this node itself breaks */
 	unsigned r1Targets;		/* executables in which another declaration conflicts with this type */
 	unsigned r2Targets;		/* the same, for a global */
+	int asmBlocks;			/* functions: `__asm` tokens */
+	int asmOther;			/* ... and assembly tokens no original helper has */
+	unsigned asmHelperTargets;	/* executables for which the list names it as an original helper (R18) */
 	int nextSameName;
 	int stamp;				/* closure visit marker */
 	int numParams;			/* functions: the length of the parameter list, or -1 */
@@ -1185,6 +1196,10 @@ static void ScanCode( int fileIndex, const token_t *tokens, const int *mates, in
 			}
 			if ( InList( text, asmTokens ) ) {
 				Report( fileIndex, token->line, RULE_R18, node, Format( "assembly token `%s`", text ) );
+				if ( node >= 0 ) {
+					nodes[node].asmBlocks += InList( text, asmBlockTokens );
+					nodes[node].asmOther += !InList( text, asmBlockTokens );
+				}
 			} else if ( InList( text, dialectTokens ) ) {
 				Report( fileIndex, token->line, RULE_R22, node,
 					Format( "`%s` is not in the profile compiler's dialect", text ) );
@@ -3418,7 +3433,16 @@ typedef struct {
 	int pendingFunctions[NUM_MATCH_RULES], pendingBytes[NUM_MATCH_RULES];
 	int byFunction, byClass, byFile;		/* how each unit's source was found */
 	int sharedFunctions, sharedUnits, sharedBytes;	/* one source function, several addresses */
+	int helperFunctions, helperBytes;		/* units whose source reaches an original assembly helper */
 } targetTotals_t;
+
+/* A unit whose source reaches an original assembly helper (R18): counted, and listed. */
+typedef struct {
+	int target;
+	const char *unit;
+	const char *helpers;	/* "src/file.h:Name", more than one separated by a space */
+	int bytes, isPending;
+} helperUse_t;
 
 /* A source function that several units of one target are rebuilt from. */
 typedef struct {
@@ -3431,6 +3455,10 @@ static targetTotals_t *targets;
 static int numTargets, targetCapacity;
 static sharedSource_t *sharedSources;
 static int numSharedSources, sharedSourceCapacity;
+static helperUse_t *helperUses;
+static int numHelperUses, helperUseCapacity;
+static int *helpersReached;		/* nodes: the listed helpers the closure being collected came to */
+static int numHelpersReached, helpersReachedCapacity;
 static int closureStamp;
 static FILE *unitsOut;
 static const char *explainUnit;
@@ -4062,8 +4090,391 @@ static void PushMember( int node, const unsigned char *visible, int **stack, int
 	( *stack )[( *depth )++] = node;
 }
 
-/* Collects the [match] rules a node breaks, with those of everything it names. */
-static unsigned Closure( int start, const unsigned char *visible, int explain, unsigned targetBit ) {
+/* The executables a row's evidence sites name, as target bits. A site is "program:address", and
+   the program is a target's id or the last word of it ("versus" for "steam-252084-versus"). */
+static unsigned SiteTargets( const char *sites, json_t *const *configs, int numConfigs, const char *path, int row ) {
+	unsigned mask = 0;
+
+	while ( *sites ) {
+		int length = (int)strcspn( sites, " " );
+		const char *colon = memchr( sites, ':', (size_t)length );
+		int word = colon ? (int)( colon - sites ) : 0;
+		int i, known = 0;
+
+		if ( length ) {
+			if ( !word || word + 1 == length ) {
+				Fatal( "%s:%d: evidence site `%.*s` is not `program:address`", path, row, length, sites );
+			}
+			for ( i = 0; i < numConfigs; i++ ) {
+				const json_t *id = JsonMember( configs[i], "id" );
+				int rest = id && id->kind == J_STRING ? (int)strlen( id->string ) - word : -1;
+
+				if ( rest >= 0 && !memcmp( id->string + rest, sites, (size_t)word ) && ( !rest || id->string[rest - 1] == '-' ) ) {
+					mask |= 1u << ( i & 31 );
+					known = 1;
+				}
+			}
+			if ( !known ) {
+				Fatal( "%s:%d: evidence site `%.*s` names no program of this edition", path, row, length, sites );
+			}
+		}
+		sites += length;
+		sites += *sites == ' ';
+	}
+	return mask;
+}
+
+/* Reads the edition's list of original assembly helpers and marks their functions. A row is a
+   file, a helper's name, the proof and the evidence sites, separated by tabs. It holds only for
+   the executables its sites name, and only for one inline function of that file whose assembly
+   is an `__asm` block. */
+static void MarkAsmHelpers( const char *editionDir, int firstNode, json_t *const *configs, int numConfigs ) {
+	char *path = Format( "%s/%s", editionDir, ASM_HELPER_LIST );
+	int length = 0, row = 0;
+	char *line = ReadFile( path, &length );
+
+	while ( line && *line ) {
+		char *next = strchr( line, '\n' );
+		char *fields[4];
+		int numFields = 0, fileIndex, node, found = -1, sameName = 0;
+		unsigned targetMask;
+		char *at = line;
+
+		if ( next ) {
+			*next++ = 0;
+		}
+		line = next;
+		row++;
+		if ( strchr( at, '\r' ) ) {
+			*strchr( at, '\r' ) = 0;
+		}
+		if ( !*at || *at == '#' ) {
+			continue;
+		}
+		while ( at && numFields < 4 ) {
+			fields[numFields++] = at;
+			at = strchr( at, '\t' );
+			if ( at ) {
+				*at++ = 0;
+			}
+		}
+		if ( at || numFields < 4 || !*fields[0] || !*fields[1] || !*fields[2] || !*fields[3] ) {
+			Fatal( "%s:%d: a row needs a file, a helper, a proof and its evidence sites", path, row );
+		}
+		targetMask = SiteTargets( fields[3], configs, numConfigs, path, row );
+		fileIndex = FindFile( fields[0] );
+		for ( node = firstNode; fileIndex >= 0 && node < numNodes; node++ ) {
+			if ( nodes[node].kind != N_FUNCTION || nodes[node].file != fileIndex
+				|| strcmp( symbolText[nodes[node].name], fields[1] ) ) {
+				continue;
+			}
+			sameName++;
+			if ( ( nodes[node].flags & NF_INLINE ) && !( nodes[node].flags & ( NF_IN_MACRO | NF_GENERATED ) )
+				&& nodes[node].asmBlocks && !nodes[node].asmOther ) {
+				found = node;
+			}
+		}
+		if ( found < 0 ) {
+			fprintf( stderr, "rules: %s:%d: %s has no inline function `%s` with an __asm block; the row allows nothing\n",
+				path, row, fields[0], fields[1] );
+		} else if ( sameName > 1 ) {
+			/* the proof is for one body, and a name alone does not say which */
+			fprintf( stderr, "rules: %s:%d: %s has %d functions `%s`; the row allows nothing\n",
+				path, row, fields[0], sameName, fields[1] );
+		} else {
+			nodes[found].asmHelperTargets |= targetMask;
+		}
+	}
+}
+
+/* What the body of a unit's function holds, for R18. */
+enum {
+	BODY_UNSEEN,			/* a macro or the compiler writes it */
+	BODY_EMPTY,				/* no statement that does anything */
+	BODY_OBJECTS,			/* the same, but it declares locals, whose classes may do something */
+	BODY_PASSES,			/* nothing but assembly, or a call of an original assembly helper */
+	BODY_OWN_CODE
+};
+
+/* What the judgement of one unit's body needs to know. */
+typedef struct {
+	const unsigned char *visible;	/* the files compiled with the function */
+	unsigned targetBit;
+	int depth;						/* functions followed so far */
+} bodyView_t;
+
+static int FunctionBody( int index, bodyView_t view );
+static int MethodBody( int index, const char *name, bodyView_t view );
+
+/* True when a function or method called `name` is an original assembly helper, or only passes
+   its arguments on to one. Methods are sought in the classes the unit's closure reached. */
+static int CallsAsmHelper( int name, bodyView_t view ) {
+	int node;
+
+	if ( ++view.depth > 8 ) {
+		return 0;
+	}
+	for ( node = symbolFirstNode[name]; node >= 0; node = nodes[node].nextSameName ) {
+		if ( nodes[node].kind == N_FUNCTION && view.visible[nodes[node].file]
+			&& ( ( nodes[node].asmHelperTargets & view.targetBit ) || FunctionBody( node, view ) == BODY_PASSES ) ) {
+			return 1;
+		}
+	}
+	for ( node = 0; node < numNodes; node++ ) {
+		const char *text = symbolText[nodes[node].name];
+		const char *last = NULL, *p;
+
+		if ( nodes[node].stamp != closureStamp || !view.visible[nodes[node].file] ) {
+			continue;
+		}
+		if ( nodes[node].kind == N_TYPE && MethodBody( node, symbolText[name], view ) == BODY_PASSES ) {
+			return 1;
+		}
+		for ( p = nodes[node].kind == N_FUNCTION ? strstr( text, "::" ) : NULL; p; p = strstr( p + 2, "::" ) ) {
+			last = p + 2;
+		}
+		if ( last && !strcmp( last, symbolText[name] ) && FunctionBody( node, view ) == BODY_PASSES ) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+/* True when the text of the macro `name` calls an original assembly helper. */
+static int MacroCallsAsmHelper( int name, bodyView_t view ) {
+	int node, i;
+
+	if ( ++view.depth > 8 ) {
+		return 0;
+	}
+	for ( node = symbolFirstNode[name]; node >= 0; node = nodes[node].nextSameName ) {
+		const token_t *tokens = files[nodes[node].file].macroTokens;
+
+		if ( nodes[node].kind != N_MACRO || !view.visible[nodes[node].file] ) {
+			continue;
+		}
+		for ( i = nodes[node].begin; i < nodes[node].end; i++ ) {
+			if ( tokens[i].kind == T_ID && tokens[i].symbol != name && ( MacroCallsAsmHelper( tokens[i].symbol, view )
+				|| ( i + 1 < nodes[node].end && tokens[i + 1].symbol == sLParen && CallsAsmHelper( tokens[i].symbol, view ) ) ) ) {
+				return 1;
+			}
+		}
+	}
+	return 0;
+}
+
+/* True for a name that a `(` turns into a cast or a constructor, not into a call. */
+static int IsTypeWord( const token_t *token ) {
+	return IsTypeKeyword( token ) || token->symbol == sConst;
+}
+
+/* True when the `=` at `pos` sets a local of the body that opens at `open`. */
+static int SetsLocal( const token_t *tokens, int open, int pos ) {
+	int start = pos, i;
+
+	while ( start > open + 1 && tokens[start - 1].symbol != sSemi && tokens[start - 1].symbol != sLBrace
+		&& tokens[start - 1].symbol != sRBrace ) {
+		start--;
+	}
+	if ( pos - start > 1 ) {
+		/* "Type Name =", "Type *Name =" and "Type One, Two =", but not "*Name =" or "Object.Name =" */
+		for ( i = start; i < pos; i++ ) {
+			if ( tokens[i].kind != T_ID && tokens[i].symbol != sStar && tokens[i].symbol != sAmp && tokens[i].symbol != sScope
+				&& tokens[i].symbol != sComma && tokens[i].symbol != sLess && tokens[i].symbol != sGreater ) {
+				return 0;
+			}
+		}
+		return tokens[start].kind == T_ID;
+	}
+	for ( i = open + 2; pos > start && i < start; i++ ) {
+		if ( tokens[i].symbol == tokens[start].symbol && ( tokens[i - 1].kind == T_ID || tokens[i - 1].symbol == sStar )
+			&& tokens[i - 1].symbol != sReturn ) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+/* Judges a body between its braces. Assembly, a call of an original assembly helper (also behind
+   a macro, a cast or parentheses), declarations, copies into locals and the return of a name are
+   not code of its own: a function with nothing else is the helper under another name, and stays
+   verbatim (R18). */
+static int BodyKind( const token_t *tokens, const int *mates, int open, bodyView_t view ) {
+	static const char *const statements[] = {
+		"if", "else", "for", "while", "do", "switch", "goto", "new", "delete", "throw", "try", "catch", NULL
+	};
+	int close = mates[open];
+	int kind = BODY_EMPTY;
+	int angles = 0;
+	int i;
+
+	for ( i = open + 1; i < close; i++ ) {
+		const token_t *token = &tokens[i], *before = &tokens[i - 1];
+		int hasParen = tokens[i + 1].symbol == sLParen && mates[i + 1] > i;
+		const char *text = Text( token );
+
+		if ( token->kind == T_ID && InList( text, asmTokens ) ) {
+			kind = BODY_PASSES;
+			if ( tokens[i + 1].symbol == sLBrace && mates[i + 1] > i ) {
+				i = mates[i + 1];
+			} else {
+				while ( i + 1 < close && tokens[i + 1].line == token->line && tokens[i + 1].symbol != sSemi
+					&& tokens[i + 1].symbol != sRBrace ) {
+					i++;
+				}
+			}
+		} else if ( token->kind == T_ID && token->symbol != sReturn ) {
+			if ( InList( text, statements ) ) {
+				return BODY_OWN_CODE;
+			}
+			if ( MacroCallsAsmHelper( token->symbol, view ) || ( hasParen && CallsAsmHelper( token->symbol, view ) ) ) {
+				kind = BODY_PASSES;
+				i = hasParen ? mates[i + 1] : i;
+			} else if ( hasParen && !strcmp( text, "sizeof" ) ) {
+				i = mates[i + 1];
+			} else if ( hasParen && !IsTypeWord( token ) ) {
+				return BODY_OWN_CODE;		/* another call */
+			} else if ( kind == BODY_EMPTY && IsTypeWord( token ) ) {
+				kind = BODY_OBJECTS;
+			}
+		} else if ( token->symbol == sAssign ) {
+			if ( !SetsLocal( tokens, open, i ) ) {
+				return BODY_OWN_CODE;
+			}
+		} else if ( token->symbol == sStar || token->symbol == sAmp ) {
+			/* a declarator or an address, not a product: "Type *Name", "(Type *)", "&Name" */
+			int statement = i - 2 >= open && ( tokens[i - 2].symbol == sSemi || tokens[i - 2].symbol == sLBrace
+				|| tokens[i - 2].symbol == sRBrace );
+
+			if ( ( before->kind == T_ID && before->symbol != sReturn && !IsTypeWord( before ) && !statement )
+				|| before->kind == T_NUM || before->symbol == sRBracket ) {
+				return BODY_OWN_CODE;
+			}
+		} else if ( token->symbol == sLess ) {
+			if ( before->kind != T_ID || !IsTypeWord( before ) ) {
+				return BODY_OWN_CODE;
+			}
+			angles++;
+		} else if ( token->symbol == sGreater ) {
+			if ( angles-- <= 0 ) {
+				return BODY_OWN_CODE;
+			}
+		} else if ( token->kind == T_PUNCT && token->symbol != sSemi && token->symbol != sComma && token->symbol != sScope
+			&& token->symbol != sLBrace && token->symbol != sRBrace && token->symbol != sLParen && token->symbol != sRParen
+			&& token->symbol != sLBracket && token->symbol != sRBracket && token->symbol != sArrow && strcmp( text, "." ) ) {
+			return BODY_OWN_CODE;			/* an operator */
+		}
+	}
+	return kind;
+}
+
+/* Finds the body behind a parameter list and judges it. Constructor initialisers are code. */
+static int BodyBehind( const token_t *tokens, const int *mates, int paren, int end, bodyView_t view ) {
+	int i;
+
+	for ( i = mates[paren] + 1; i < end && tokens[i].symbol != sSemi; i++ ) {
+		if ( tokens[i].symbol == sColon ) {
+			return BODY_OWN_CODE;
+		}
+		if ( tokens[i].symbol == sLBrace ) {
+			return mates[i] > i ? BodyKind( tokens, mates, i, view ) : BODY_UNSEEN;
+		}
+	}
+	return BODY_UNSEEN;
+}
+
+/* The same for a function of the source. */
+static int FunctionBody( int index, bodyView_t view ) {
+	const node_t *node = &nodes[index];
+	const file_t *file = &files[node->file];
+	int i;
+
+	if ( node->kind != N_FUNCTION || ( node->flags & ( NF_IN_MACRO | NF_GENERATED ) ) ) {
+		return BODY_UNSEEN;
+	}
+	i = DeclaratorParen( file->tokens, file->mates, node->begin, node->end );
+	return i >= 0 && file->mates[i] > i ? BodyBehind( file->tokens, file->mates, i, node->end, view ) : BODY_UNSEEN;
+}
+
+/* The same for a method defined inside its class. Of several with one name, one that only
+   passes on decides, for the symbol does not say here which of them the unit is. */
+static int MethodBody( int index, const char *name, bodyView_t view ) {
+	const node_t *node = &nodes[index];
+	const file_t *file = &files[node->file];
+	const token_t *tokens = file->tokens;
+	const char *last = name;
+	int kind = BODY_UNSEEN, isDestructor;
+	int i;
+
+	if ( node->kind != N_TYPE || ( node->flags & NF_IN_MACRO ) ) {
+		return BODY_UNSEEN;
+	}
+	while ( strstr( last, "::" ) ) {
+		last = strstr( last, "::" ) + 2;
+	}
+	isDestructor = *last == '~';
+	last += isDestructor;
+	for ( i = node->begin; i < node->end && tokens[i].symbol != sLBrace; i++ ) {
+	}
+	for ( i++; i + 1 < node->end; i++ ) {
+		if ( tokens[i].kind == T_ID && tokens[i + 1].symbol == sLParen && file->mates[i + 1] > i
+			&& !strcmp( Text( &tokens[i] ), last ) && ( tokens[i - 1].symbol == sTilde ) == isDestructor ) {
+			int body = BodyBehind( tokens, file->mates, i + 1, node->end, view );
+
+			if ( body == BODY_PASSES ) {
+				return BODY_PASSES;
+			}
+			kind = body > kind ? body : kind;
+		}
+		if ( tokens[i].symbol == sLBrace && file->mates[i] > i ) {
+			i = file->mates[i];
+		}
+	}
+	return kind;
+}
+
+/* True for the name of a constructor or destructor: "Class::Class", "Class::~Class". */
+static int IsStructor( const char *name ) {
+	const char *member = NULL, *owner = name, *p;
+
+	for ( p = strstr( name, "::" ); p; p = strstr( p + 2, "::" ) ) {
+		owner = member ? member : name;
+		member = p + 2;
+	}
+	return member && ( *member == '~' || ( strlen( member ) == (size_t)( member - 2 - owner )
+		&& !strncmp( owner, member, strlen( member ) ) ) );
+}
+
+/* True when an object is all that a function without code of its own can hold, and its
+   constructor or destructor only passes on to an original assembly helper: one of the classes
+   the closure reached has such a member, and none has a constructor or destructor with code. */
+static int ObjectsAreAsmHelper( bodyView_t view ) {
+	int node, passes = 0;
+
+	for ( node = 0; node < numNodes; node++ ) {
+		const char *name = symbolText[nodes[node].name];
+		int body[2] = { BODY_UNSEEN, BODY_UNSEEN };
+
+		if ( nodes[node].stamp != closureStamp ) {
+			continue;
+		}
+		if ( nodes[node].kind == N_TYPE ) {
+			body[0] = MethodBody( node, name, view );
+			body[1] = MethodBody( node, Format( "~%s", name ), view );
+		} else if ( nodes[node].kind == N_FUNCTION && IsStructor( name ) ) {
+			body[0] = FunctionBody( node, view );
+		}
+		if ( body[0] == BODY_OWN_CODE || body[1] == BODY_OWN_CODE ) {
+			return 0;
+		}
+		passes |= body[0] == BODY_PASSES || body[1] == BODY_PASSES;
+	}
+	return passes;
+}
+
+/* Collects the [match] rules a node breaks, with those of everything it names. The assembly of
+   an original helper is no finding where `allowHelpers` is set: see MayUseAsmHelpers. */
+static unsigned Closure( int start, const unsigned char *visible, int explain, unsigned targetBit, int allowHelpers ) {
 	int *stack = NULL;
 	int capacity = 0, depth = 0;
 	unsigned mask = 0;
@@ -4081,6 +4492,11 @@ static unsigned Closure( int start, const unsigned char *visible, int explain, u
 		unsigned own = node->matchMask | ( ( node->r1Targets & targetBit ) ? 1u << RULE_R1 : 0 )
 			| ( ( node->r2Targets & targetBit ) ? 1u << RULE_R2 : 0 );
 
+		if ( allowHelpers && ( node->asmHelperTargets & targetBit ) ) {
+			own &= ~( 1u << RULE_R18 );
+			helpersReached = Grow( helpersReached, &helpersReachedCapacity, numHelpersReached + 1, sizeof( int ) );
+			helpersReached[numHelpersReached++] = (int)( node - nodes );
+		}
 		mask |= own;
 		if ( explain && own ) {
 			for ( i = 0; i < numFindings; i++ ) {
@@ -4294,6 +4710,79 @@ static unsigned char *TranslationUnit( const json_t *inputs, int fileIndex, cons
 	return seen;
 }
 
+/* R18 allows an original helper inside an otherwise-C function. The unit's own function must be
+   known, must not be the helper, and must hold more than the helper. Call it behind a closure
+   that allowed the helpers: it looks at what that closure reached. */
+static int MayUseAsmHelpers( const int *roots, int numRoots, int isMethod, const char *name, const json_t *inputs,
+	const unsigned char *visible, unsigned targetBit ) {
+	unsigned char *seen = NULL;
+	int i, allowed = numRoots > 0;
+
+	for ( i = 0; allowed && i < numRoots; i++ ) {
+		if ( nodes[roots[i]].kind == N_FUNCTION || ( !i && isMethod ) ) {
+			bodyView_t view;
+			int body;
+
+			seen = TranslationUnit( inputs, nodes[roots[i]].file, visible, seen );
+			view.visible = seen;
+			view.targetBit = targetBit;
+			view.depth = 0;
+			body = !i && isMethod ? MethodBody( roots[i], name, view ) : FunctionBody( roots[i], view );
+			if ( body == BODY_EMPTY && IsStructor( !i && isMethod ? name : symbolText[nodes[roots[i]].name] ) ) {
+				body = BODY_OBJECTS;		/* the bases and members of the class */
+			}
+			allowed = !( nodes[roots[i]].asmHelperTargets & targetBit ) && ( body == BODY_OWN_CODE || body == BODY_EMPTY
+				|| ( body == BODY_OBJECTS && !ObjectsAreAsmHelper( view ) ) );
+		}
+	}
+	free( seen );
+	return allowed;
+}
+
+/* Collects the rules a unit's roots break into `mask`, each root in its own translation unit. */
+static unsigned char *CloseRoots( const int *roots, int numRoots, const json_t *inputs, const unsigned char *visible,
+	unsigned char *seen, int explain, unsigned targetBit, int allowHelpers, unsigned *mask ) {
+	int i;
+
+	for ( i = 0; i < numRoots; i++ ) {
+		if ( nodes[roots[i]].kind == N_FUNCTION || !i ) {
+			seen = TranslationUnit( inputs, nodes[roots[i]].file, visible, seen );
+		}
+		if ( nodes[roots[i]].stamp != closureStamp && seen[nodes[roots[i]].file] ) {
+			*mask |= Closure( roots[i], seen, explain, targetBit, allowHelpers );
+		}
+	}
+	return seen;
+}
+
+/* Lists a unit under the original assembly helpers its closure came to. */
+static void CountHelperUse( targetTotals_t *totals, const char *unit, int bytes, int isPending, int explain ) {
+	helperUse_t *use;
+	const char *names = "";
+	int i;
+
+	if ( !numHelpersReached ) {
+		return;
+	}
+	for ( i = 0; i < numHelpersReached; i++ ) {
+		const node_t *helper = &nodes[helpersReached[i]];
+
+		names = Format( "%s%s%s:%s", names, i ? " " : "", files[helper->file].path, symbolText[helper->name] );
+	}
+	helperUses = Grow( helperUses, &helperUseCapacity, numHelperUses + 1, sizeof( *helperUses ) );
+	use = &helperUses[numHelperUses++];
+	use->target = (int)( totals - targets );
+	use->unit = unit;
+	use->helpers = names;
+	use->bytes = bytes;
+	use->isPending = isPending;
+	totals->helperFunctions++;
+	totals->helperBytes += bytes;
+	if ( explain ) {
+		printf( "  reaches an original assembly helper: %s\n", names );
+	}
+}
+
 /* Judges one unit: finds its function in its inputs and totals its rule status. */
 static void JudgeUnit( targetTotals_t *totals, const json_t *unit, unsigned targetBit ) {
 	const json_t *id = JsonMember( unit, "id" );
@@ -4305,10 +4794,10 @@ static void JudgeUnit( targetTotals_t *totals, const json_t *unit, unsigned targ
 	unsigned mask = 0;
 	sourceName_t source;
 	const char *how = "file";
-	int bytes, verified, i, node, found = -1;
+	int bytes, verified, i, node;
 	int roots[64], numRoots = 0;
 	unsigned char *seen = NULL;		/* the files compiled together with the function */
-	int explain;
+	int explain, allowHelpers;
 
 	if ( !id || !size || !inputs || !JsonMember( unit, "match" ) ) {
 		return;
@@ -4330,21 +4819,22 @@ static void JudgeUnit( targetTotals_t *totals, const json_t *unit, unsigned targ
 	closureStamp++;
 	if ( symbol && symbol->kind == J_STRING && SourceName( symbol->string, &source ) ) {
 		numRoots = FindSource( &source, inputs, visible, roots, 64, &how );
-		found = numRoots ? roots[0] : -1;
 	}
 	if ( explain ) {
 		printf( "%s: %s, %d bytes, source found by %s\n", id->string, verified ? "verified" : "candidate", bytes, how );
 	}
-	if ( found >= 0 ) {
-		for ( i = 0; i < numRoots; i++ ) {
-			if ( nodes[roots[i]].kind == N_FUNCTION || !i ) {
-				seen = TranslationUnit( inputs, nodes[roots[i]].file, visible, seen );
-			}
-			if ( nodes[roots[i]].stamp != closureStamp && seen[nodes[roots[i]].file] ) {
-				mask |= Closure( roots[i], seen, explain, targetBit );
-			}
-		}
-	} else {
+	/* a first closure finds the helpers; where R18 does not allow them, the second one counts */
+	numHelpersReached = 0;
+	seen = CloseRoots( roots, numRoots, inputs, visible, seen, 0, targetBit, 1, &mask );
+	allowHelpers = !numHelpersReached || MayUseAsmHelpers( roots, numRoots, !strcmp( how, "class" ), source.name, inputs,
+		visible, targetBit );
+	if ( explain || !allowHelpers ) {
+		numHelpersReached = 0;
+		mask = 0;
+		closureStamp++;
+		seen = CloseRoots( roots, numRoots, inputs, visible, seen, explain, targetBit, allowHelpers, &mask );
+	}
+	if ( !numRoots ) {
 		/* the function was not found by name: charge everything its source files hold */
 		for ( input = inputs->child; input; input = input->next ) {
 			int fileIndex = input->kind == J_STRING ? FindFile( input->string ) : -1;
@@ -4354,7 +4844,7 @@ static void JudgeUnit( targetTotals_t *totals, const json_t *unit, unsigned targ
 			}
 			for ( node = 0; node < numNodes; node++ ) {
 				if ( nodes[node].file == fileIndex && nodes[node].stamp != closureStamp ) {
-					mask |= Closure( node, visible, explain, targetBit );
+					mask |= Closure( node, visible, explain, targetBit, 0 );
 				}
 			}
 		}
@@ -4389,6 +4879,7 @@ static void JudgeUnit( targetTotals_t *totals, const json_t *unit, unsigned targ
 			totals->pendingBytes[i] += bytes;
 		}
 	}
+	CountHelperUse( totals, id->string, bytes, mask != 0, explain );
 	if ( explain ) {
 		printf( "  status: %s\n", mask ? "MATCH-PENDING" : "matched under the rules" );
 	}
@@ -4400,7 +4891,7 @@ static void JudgeUnit( targetTotals_t *totals, const json_t *unit, unsigned targ
 				fprintf( unitsOut, "%s ", ruleNames[i] );
 			}
 		}
-		fprintf( unitsOut, "\n" );
+		fprintf( unitsOut, "\t%s\n", numHelpersReached ? helperUses[numHelperUses - 1].helpers : "" );
 	}
 }
 
@@ -4638,6 +5129,7 @@ static void CheckEdition( const char *root, const char *edition ) {
 	CheckLocalPrototypes( firstNode );
 	CheckMarkers( firstNode );
 	IndexMembers( firstNode );
+	MarkAsmHelpers( editionDir, firstNode, configs, count );
 
 	for ( i = 0; i < count; i++ ) {
 		targetTotals_t *totals;
@@ -4659,10 +5151,11 @@ static void CheckEdition( const char *root, const char *edition ) {
 	}
 }
 
-/* Writes the committed report: totals only, so it changes when a status changes. */
+/* Writes the committed report: totals, and the units R18 wants listed. It changes when a status
+   changes, or when a unit begins or ceases to reach an original assembly helper. */
 static void WriteJson( FILE *out ) {
 	int counts[NUM_RULES];
-	int i, rule;
+	int i, j, rule;
 
 	memset( counts, 0, sizeof( counts ) );
 	for ( i = 0; i < numFindings; i++ ) {
@@ -4698,10 +5191,30 @@ static void WriteJson( FILE *out ) {
 		}
 		fprintf( out, "},\n      \"one_function_several_addresses\": {\"functions\": %d, \"units\": %d, \"bytes\": %d}",
 			t->sharedFunctions, t->sharedUnits, t->sharedBytes );
-		fprintf( out, ",\n      \"source_found_by\": {\"function\": %d, \"class\": %d, \"file\": %d}\n    }%s\n",
-			t->byFunction, t->byClass, t->byFile, i + 1 < numTargets ? "," : "" );
+		fprintf( out, ",\n      \"source_found_by\": {\"function\": %d, \"class\": %d, \"file\": %d},\n",
+			t->byFunction, t->byClass, t->byFile );
+		fprintf( out, "      \"reaches_original_assembly_helper\": {\"functions\": %d, \"bytes\": %d, \"units\": [",
+			t->helperFunctions, t->helperBytes );
+		for ( j = 0, rule = 0; j < numHelperUses; j++ ) {
+			if ( helperUses[j].target == i ) {
+				fprintf( out, "%s\n        {\"id\": \"%s\", \"helpers\": \"%s\"}", rule++ ? "," : "", helperUses[j].unit,
+					helperUses[j].helpers );
+			}
+		}
+		fprintf( out, "%s]}\n    }%s\n", rule ? "\n      " : "", i + 1 < numTargets ? "," : "" );
 	}
 	fprintf( out, "  ]\n}\n" );
+}
+
+/* Prints every unit whose source reaches an original assembly helper (R18). */
+static void WriteHelpers( FILE *out ) {
+	int i;
+
+	for ( i = 0; i < numHelperUses; i++ ) {
+		fprintf( out, "%s: %s, %d bytes, %s, reaches an original assembly helper: %s\n", targets[helperUses[i].target].id,
+			helperUses[i].unit, helperUses[i].bytes, helperUses[i].isPending ? "MATCH-PENDING" : "matched",
+			helperUses[i].helpers );
+	}
 }
 
 /* Prints the status table for the README. */
@@ -4753,6 +5266,10 @@ static void WriteSummary( FILE *out ) {
 			fprintf( out, "  R34 review: %d source functions are each matched at several addresses (%d units, %d bytes)\n",
 				t->sharedFunctions, t->sharedUnits, t->sharedBytes );
 		}
+		if ( t->helperFunctions ) {
+			fprintf( out, "  R18 list: %d functions reach an original assembly helper (%d bytes; --helpers names them)\n",
+				t->helperFunctions, t->helperBytes );
+		}
 	}
 }
 
@@ -4760,7 +5277,7 @@ int main( int argc, char **argv ) {
 	const char *root = ".";
 	const char *jsonPath = NULL;
 	const char *unitsPath = NULL;
-	int listFindings = 0, check = 0, markdown = 0;
+	int listFindings = 0, check = 0, markdown = 0, listHelpers = 0;
 	int i;
 
 	for ( i = 1; i < argc; i++ ) {
@@ -4778,9 +5295,11 @@ int main( int argc, char **argv ) {
 			check = 1;
 		} else if ( !strcmp( argv[i], "--markdown" ) ) {
 			markdown = 1;
+		} else if ( !strcmp( argv[i], "--helpers" ) ) {
+			listHelpers = 1;
 		} else {
 			fprintf( stderr, "usage: rules [--root DIR] [--findings] [--units FILE] [--explain UNIT]\n"
-				"             [--json FILE] [--check] [--markdown]\n" );
+				"             [--json FILE] [--check] [--markdown] [--helpers]\n" );
 			return 2;
 		}
 	}
@@ -4790,7 +5309,7 @@ int main( int argc, char **argv ) {
 		if ( !unitsOut ) {
 			Fatal( "cannot write %s", unitsPath );
 		}
-		fprintf( unitsOut, "target\tunit\tbytes\tevidence\tstatus\tsource_found_by\trules\n" );
+		fprintf( unitsOut, "target\tunit\tbytes\tevidence\tstatus\tsource_found_by\trules\tasm_helpers\n" );
 	}
 	CheckEdition( root, "pc" );
 	CheckEdition( root, "ps2" );
@@ -4802,6 +5321,9 @@ int main( int argc, char **argv ) {
 			printf( "%s:%d: %s %s %s\n", files[findings[i].file].path, findings[i].line, ruleNames[findings[i].rule],
 				findings[i].rule < NUM_MATCH_RULES ? "[match]" : "advisory", findings[i].message );
 		}
+	}
+	if ( listHelpers ) {
+		WriteHelpers( stdout );
 	}
 	if ( markdown ) {
 		WriteMarkdown( stdout );
@@ -4838,7 +5360,7 @@ int main( int argc, char **argv ) {
 			fclose( out );
 		}
 	}
-	if ( !listFindings && !markdown && !explainUnit ) {
+	if ( !listFindings && !listHelpers && !markdown && !explainUnit ) {
 		WriteSummary( stdout );
 	}
 	return 0;

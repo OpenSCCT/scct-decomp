@@ -162,6 +162,7 @@ Set `$game` to the Steam folder and `$cl` to the Toolkit 2003 `cl.exe`
 | `rules`: both numbers | `local/bin/rules` |
 | `rules`: every finding | `local/bin/rules --findings` |
 | `rules`: why one unit is pending | `local/bin/rules --explain <unit id>` |
+| `rules`: functions that reach an original assembly helper | `local/bin/rules --helpers` |
 | regenerate the reports | `python tools/progress.py report` and `local/bin/rules --json reports/rules.json` |
 | tests | `python -m unittest discover -s tools`, `sh tools/rules/test_rules.sh`, `sh tools/evidence/test_symindex.sh`, `sh tools/evidence/test_libsections.sh` |
 
@@ -458,6 +459,18 @@ more time than it costs. The known candidates, most valuable first:
   locals, file-statics and translation units. `symindex` reads only its symbol table.
 - **A vtable-slot table** from the retail images, so the checker can test R13's slot row.
 - **A prefix-copy check** for R1, and an evidence lookup from a unit to its sibling symbols.
+
+## Original assembly helpers
+
+R18 allows an inline-assembly helper that the original had. `pc/config/asm_helpers.tsv` lists those
+helpers by file and name, each with its proof and evidence sites (`program:address`). A row holds only
+for the programs its sites name. Add a row only with positive proof in an evidence note, as in
+`pc/evidence/versus-inline-assembly.md`: the same instructions at several unrelated places, and attempts
+with each period compiler that never give them. When `memset`, another intrinsic or plain C++ gives the
+bytes, the assembly is a trick: replace it or mark it. The helper is one inline function in one shared
+header. A function whose main body is assembly is never listed. It stays verbatim or `ORIGINAL-ASM`.
+This applies R18 as written and changes no rule. The checker lists every function whose source reaches
+a helper (`local/bin/rules --helpers`).
 
 ## Marking a fakematch
 

@@ -2,6 +2,12 @@ src/spelling_a.cpp:47: R37 advisory #if 0 block: no build compiles it
 src/spelling_b.cpp:17: R37 advisory #if 0 block: no build compiles it
 src/hidden.cpp:90: R37 advisory #if 0 block: no build compiles it
 src/generated.c:4: R2 [match] `extern` global declared inside a macro or a function: declare it once, in a header
+src/asm_evasions.h:16: R18 [match] assembly token `naked`
+src/asm_evasions.h:27: R18 [match] assembly token `__asm`
+src/asm_evasions.h:27: R18 [match] assembly token `__emit`
+src/asm_evasions.h:27: R18 [match] assembly token `__asm`
+src/asm_evasions.h:27: R18 [match] assembly token `__emit`
+src/asm_evasions.h:57: R18 [match] assembly token `__asm`
 src/record_b.c:4: R2 [match] `extern` of global `frame_total` in a source file: declare it once, in a header
 src/offsets.c:4: R4 [match] fixed offset +0x58 through a byte-pointer cast, then a dereference cast
 src/offsets.c:9: R4 advisory byte-pointer cast of `object` + 16: a member's address taken by offset
@@ -33,6 +39,23 @@ src/hidden.cpp:60: R17 [match] padding member `pad4`
 src/hidden.h:21: R17 [match] padding member `pad1`
 src/hidden.h:31: R17 [match] padding member `pad2`
 src/hidden_other.cpp:23: R33 advisory function `HiddenBetween` has no header comment
+src/asm_users.cpp:50: R18 [match] assembly token `__asm`
+src/asm_helpers.h:8: R18 [match] assembly token `__asm`
+src/asm_helpers.h:19: R18 [match] assembly token `__asm`
+src/asm_helpers.h:25: R18 [match] assembly token `__asm`
+src/asm_helpers.h:34: R18 [match] assembly token `__asm`
+src/asm_helpers.h:43: R18 [match] assembly token `__asm`
+src/asm_helpers.h:44: R18 [match] assembly token `__emit`
+src/asm_helpers.h:45: R18 [match] assembly token `__emit`
+src/asm_helpers.h:52: R18 [match] assembly token `__asm`
+src/asm_copy.h:6: R18 [match] assembly token `__asm`
+src/asm_evasions.cpp:100: R35 advisory `if` body without braces
+src/asm_evasions.h:8: R18 [match] assembly token `naked`
+src/asm_evasions.h:10: R18 [match] assembly token `__asm`
+src/asm_evasions.h:21: R18 [match] assembly token `__asm`
+src/asm_evasions.h:32: R18 [match] assembly token `__asm`
+src/asm_evasions.h:39: R18 [match] assembly token `__asm`
+src/asm_evasions.h:48: R18 [match] assembly token `__asm`
 src/record_b.c:2: R1 [match] type `Record` has 1 other definitions, 1 with a different body (one in src/record_a.c)
 src/record_a.c:2: R1 [match] type `Record` has 1 other definitions, 1 with a different body (one in src/record_b.c)
 src/namespace_definitions.cpp:12: R1 [match] type `ExtAlloc::Detail::Entry` has 1 other definitions, 1 with a different body (one in src/namespace_types.h)
@@ -51,13 +74,14 @@ src/missed_other.cpp:4: R17 [match] marked as a probe or a fakematch
 src/marked.cpp:24: R17 [match] marked as a probe or a fakematch
 src/variant.h:7: R17 [match] marked as a probe or a fakematch
 src/missed.cpp:17: R17 [match] marked as a probe or a fakematch
-30 source files, 53 findings
+src/asm_helpers.h:49: R17 [match] marked as a probe or a fakematch
+37 source files, 77 findings
   R1   [match]       7
   R2   [match]      11
   R4   [match]       1
   R13  [match]       1
-  R17  [match]      22
-  R18  [match]       1
+  R17  [match]      23
+  R18  [match]      23
   R4   advisory      1
   R7   advisory      2
   R12  advisory      1
@@ -65,67 +89,134 @@ src/missed.cpp:17: R17 [match] marked as a probe or a fakematch
   R25  advisory      1
   R27  advisory      1
   R33  advisory      1
-  R35  advisory      0
+  R35  advisory      1
   R37  advisory      3
 synthetic
-  bytes matched:                50 functions       800 bytes
-  verified:                     48 functions       768 bytes
-  verified under the rules:     21 functions       336 bytes
-  MATCH-PENDING:                28 functions       448 bytes
+  bytes matched:                88 functions      1408 bytes
+  verified:                     86 functions      1376 bytes
+  verified under the rules:     30 functions       480 bytes
+  MATCH-PENDING:                57 functions       912 bytes
     R1        6 functions        96 bytes
     R2        7 functions       112 bytes
     R4        1 functions        16 bytes
     R13       1 functions        16 bytes
-    R17      14 functions       224 bytes
+    R17      16 functions       256 bytes
+    R18      29 functions       464 bytes
+  R18 list: 14 functions reach an original assembly helper (224 bytes; --helpers names them)
+synthetic-other
+  bytes matched:                 2 functions        32 bytes
+  verified:                      2 functions        32 bytes
+  verified under the rules:      1 functions        16 bytes
+  MATCH-PENDING:                 1 functions        16 bytes
     R18       1 functions        16 bytes
-target	unit	bytes	evidence	status	source_found_by	rules
-synthetic	widget-count	16	verified	matched	function	
-synthetic	widget-hide	16	verified	matched	function	
-synthetic	idiom-copy	16	verified	matched	function	
-synthetic	idiom-sum	16	verified	matched	function	
-synthetic	record-count	16	verified	MATCH-PENDING	function	R1 
-synthetic	record-add	16	verified	MATCH-PENDING	function	R1 R2 
-synthetic	record-seven	16	verified	matched	function	
-synthetic	object-radius	16	verified	MATCH-PENDING	function	R4 
-synthetic	object-child	16	candidate	matched	function	
-synthetic	fake-steering	16	verified	MATCH-PENDING	function	R17 
-synthetic	fake-method	16	verified	MATCH-PENDING	function	R17 
-synthetic	fake-asm	16	verified	MATCH-PENDING	function	R18 
-synthetic	shape-destructor	16	verified	MATCH-PENDING	function	R13 
-synthetic	get-red	16	verified	MATCH-PENDING	function	R2 
-synthetic	get-placeholder	16	candidate	MATCH-PENDING	function	R2 
-synthetic	property-address	16	verified	matched	function	
-synthetic	marked-stand-in	16	verified	MATCH-PENDING	function	R17 
-synthetic	variant-a-first	16	verified	matched	function	
-synthetic	variant-b-first	16	verified	MATCH-PENDING	function	R17 
-synthetic	member-typedef-handler	16	verified	matched	file	
-synthetic	system-includes-count	16	verified	matched	function	
-synthetic	namespace-distinct	16	verified	matched	function	
-synthetic	namespace-reopened	16	verified	MATCH-PENDING	function	R1 
-synthetic	namespace-forward	16	verified	MATCH-PENDING	function	R1 
-synthetic	namespace-global	16	verified	matched	function	
-synthetic	spelling-operator	16	verified	matched	function	
-synthetic	spelling-conversion	16	verified	matched	function	
-synthetic	spelling-member-names	16	verified	matched	function	
-synthetic	spelling-locals	16	verified	matched	function	
-synthetic	spelling-table	16	verified	matched	function	
-synthetic	missed-inline-member	16	verified	MATCH-PENDING	function	R17 
-synthetic	missed-other-member	16	verified	matched	function	
-synthetic	missed-template-mark	16	verified	MATCH-PENDING	function	R17 
-synthetic	missed-template-parameter	16	verified	MATCH-PENDING	function	R17 
-synthetic	missed-switch	16	verified	MATCH-PENDING	function	R2 R17 
-synthetic	missed-pair	16	verified	matched	function	
-synthetic	hidden-extern-macro	16	verified	MATCH-PENDING	function	R2 
-synthetic	hidden-keyword	16	verified	MATCH-PENDING	function	R2 
-synthetic	hidden-expression	16	verified	MATCH-PENDING	function	R17 
-synthetic	hidden-macro-local	16	verified	MATCH-PENDING	function	R17 
-synthetic	hidden-local-type	16	verified	MATCH-PENDING	function	R17 
-synthetic	hidden-stray-text	16	verified	MATCH-PENDING	function	R17 
-synthetic	hidden-attribute-macro	16	verified	MATCH-PENDING	function	R17 
-synthetic	hidden-cplusplus	16	verified	MATCH-PENDING	function	R17 
-synthetic	hidden-compiler	16	verified	MATCH-PENDING	function	R1 
-synthetic	hidden-dead-string	16	verified	matched	function	
-synthetic	hidden-other-compiler	16	verified	MATCH-PENDING	function	R1 
-synthetic	hidden-branches	16	verified	matched	function	
-synthetic	hidden-short-symbol	16	verified	matched	function	
-synthetic	hidden-table-bound	16	verified	MATCH-PENDING	function	R2 
+  R18 list: 1 functions reach an original assembly helper (16 bytes; --helpers names them)
+target	unit	bytes	evidence	status	source_found_by	rules	asm_helpers
+synthetic	widget-count	16	verified	matched	function		
+synthetic	widget-hide	16	verified	matched	function		
+synthetic	idiom-copy	16	verified	matched	function		
+synthetic	idiom-sum	16	verified	matched	function		
+synthetic	record-count	16	verified	MATCH-PENDING	function	R1 	
+synthetic	record-add	16	verified	MATCH-PENDING	function	R1 R2 	
+synthetic	record-seven	16	verified	matched	function		
+synthetic	object-radius	16	verified	MATCH-PENDING	function	R4 	
+synthetic	object-child	16	candidate	matched	function		
+synthetic	fake-steering	16	verified	MATCH-PENDING	function	R17 	
+synthetic	fake-method	16	verified	MATCH-PENDING	function	R17 	
+synthetic	fake-asm	16	verified	MATCH-PENDING	function	R18 	
+synthetic	shape-destructor	16	verified	MATCH-PENDING	function	R13 	
+synthetic	get-red	16	verified	MATCH-PENDING	function	R2 	
+synthetic	get-placeholder	16	candidate	MATCH-PENDING	function	R2 	
+synthetic	property-address	16	verified	matched	function		
+synthetic	marked-stand-in	16	verified	MATCH-PENDING	function	R17 	
+synthetic	variant-a-first	16	verified	matched	function		
+synthetic	variant-b-first	16	verified	MATCH-PENDING	function	R17 	
+synthetic	member-typedef-handler	16	verified	matched	file		
+synthetic	system-includes-count	16	verified	matched	function		
+synthetic	namespace-distinct	16	verified	matched	function		
+synthetic	namespace-reopened	16	verified	MATCH-PENDING	function	R1 	
+synthetic	namespace-forward	16	verified	MATCH-PENDING	function	R1 	
+synthetic	namespace-global	16	verified	matched	function		
+synthetic	spelling-operator	16	verified	matched	function		
+synthetic	spelling-conversion	16	verified	matched	function		
+synthetic	spelling-member-names	16	verified	matched	function		
+synthetic	spelling-locals	16	verified	matched	function		
+synthetic	spelling-table	16	verified	matched	function		
+synthetic	missed-inline-member	16	verified	MATCH-PENDING	function	R17 	
+synthetic	missed-other-member	16	verified	matched	function		
+synthetic	missed-template-mark	16	verified	MATCH-PENDING	function	R17 	
+synthetic	missed-template-parameter	16	verified	MATCH-PENDING	function	R17 	
+synthetic	missed-switch	16	verified	MATCH-PENDING	function	R2 R17 	
+synthetic	missed-pair	16	verified	matched	function		
+synthetic	hidden-extern-macro	16	verified	MATCH-PENDING	function	R2 	
+synthetic	hidden-keyword	16	verified	MATCH-PENDING	function	R2 	
+synthetic	hidden-expression	16	verified	MATCH-PENDING	function	R17 	
+synthetic	hidden-macro-local	16	verified	MATCH-PENDING	function	R17 	
+synthetic	hidden-local-type	16	verified	MATCH-PENDING	function	R17 	
+synthetic	hidden-stray-text	16	verified	MATCH-PENDING	function	R17 	
+synthetic	hidden-attribute-macro	16	verified	MATCH-PENDING	function	R17 	
+synthetic	hidden-cplusplus	16	verified	MATCH-PENDING	function	R17 	
+synthetic	hidden-compiler	16	verified	MATCH-PENDING	function	R1 	
+synthetic	hidden-dead-string	16	verified	matched	function		
+synthetic	hidden-other-compiler	16	verified	MATCH-PENDING	function	R1 	
+synthetic	hidden-branches	16	verified	matched	function		
+synthetic	hidden-short-symbol	16	verified	matched	function		
+synthetic	hidden-table-bound	16	verified	MATCH-PENDING	function	R2 	
+synthetic	asm-own-code	16	verified	matched	function		src/asm_helpers.h:AsmFill
+synthetic	asm-two-helpers	16	verified	matched	function		src/asm_helpers.h:AsmClock src/asm_helpers.h:AsmFill
+synthetic	asm-only-calls	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-only-returns	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-only-forwards	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-beside-assembly	16	verified	MATCH-PENDING	function	R18 	src/asm_helpers.h:AsmFill
+synthetic	asm-unlisted	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-out-of-line	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-emitted	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-marked	16	verified	MATCH-PENDING	function	R17 	src/asm_helpers.h:AsmMarked
+synthetic	asm-helper-itself	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-not-found	16	verified	MATCH-PENDING	file	R17 R18 	
+synthetic	asm-copied-helper	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-class-initialiser	16	verified	matched	class		src/asm_helpers.h:AsmFill
+synthetic	asm-class-destructor	16	verified	matched	class		src/asm_helpers.h:AsmFill
+synthetic	asm-class-only-calls	16	verified	MATCH-PENDING	class	R18 	
+synthetic	asm-class-own-code	16	verified	matched	class		src/asm_helpers.h:AsmFill
+synthetic	asm-class-generated	16	verified	MATCH-PENDING	class	R18 	
+synthetic	asm-names-the-class	16	verified	matched	function		src/asm_helpers.h:AsmFill
+synthetic	asm-naked	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-bare	16	verified	MATCH-PENDING	function	R18 	src/asm_evasions.h:AsmBare
+synthetic	asm-hidden-bytes	16	verified	MATCH-PENDING	function	R18 	src/asm_evasions.h:AsmHiddenBytes
+synthetic	asm-twice	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-hidden-block	16	verified	MATCH-PENDING	function	R18 	src/asm_helpers.h:AsmFill
+synthetic	asm-only-macro	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-only-bare-macro	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-only-cast	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-only-parentheses	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-only-local	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-only-assigned	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-only-two-calls	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-only-object	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-only-method	16	verified	MATCH-PENDING	function	R18 	
+synthetic	asm-only-member-object	16	verified	MATCH-PENDING	class	R18 	
+synthetic	asm-overloaded-method	16	verified	MATCH-PENDING	class	R18 	
+synthetic	asm-behind-condition	16	verified	matched	function		src/asm_helpers.h:AsmFill
+synthetic	asm-member-store	16	verified	matched	function		src/asm_helpers.h:AsmClock src/asm_helpers.h:AsmFill
+synthetic	asm-with-product	16	verified	matched	function		src/asm_helpers.h:AsmFill
+synthetic-other	other-fill	16	verified	MATCH-PENDING	function	R18 	
+synthetic-other	other-clock	16	verified	matched	function		src/asm_helpers.h:AsmClock
+rules: tools/rules/tests/pc/config/asm_helpers.tsv:4: src/asm_helpers.h has no inline function `AsmOutOfLine` with an __asm block; the row allows nothing
+rules: tools/rules/tests/pc/config/asm_helpers.tsv:5: src/asm_helpers.h has no inline function `AsmEmitted` with an __asm block; the row allows nothing
+rules: tools/rules/tests/pc/config/asm_helpers.tsv:7: src/asm_evasions.h has no inline function `AsmNaked` with an __asm block; the row allows nothing
+rules: tools/rules/tests/pc/config/asm_helpers.tsv:10: src/asm_evasions.h has 2 functions `AsmTwice`; the row allows nothing
+synthetic: asm-own-code, 16 bytes, matched, reaches an original assembly helper: src/asm_helpers.h:AsmFill
+synthetic: asm-two-helpers, 16 bytes, matched, reaches an original assembly helper: src/asm_helpers.h:AsmClock src/asm_helpers.h:AsmFill
+synthetic: asm-beside-assembly, 16 bytes, MATCH-PENDING, reaches an original assembly helper: src/asm_helpers.h:AsmFill
+synthetic: asm-marked, 16 bytes, MATCH-PENDING, reaches an original assembly helper: src/asm_helpers.h:AsmMarked
+synthetic: asm-class-initialiser, 16 bytes, matched, reaches an original assembly helper: src/asm_helpers.h:AsmFill
+synthetic: asm-class-destructor, 16 bytes, matched, reaches an original assembly helper: src/asm_helpers.h:AsmFill
+synthetic: asm-class-own-code, 16 bytes, matched, reaches an original assembly helper: src/asm_helpers.h:AsmFill
+synthetic: asm-names-the-class, 16 bytes, matched, reaches an original assembly helper: src/asm_helpers.h:AsmFill
+synthetic: asm-bare, 16 bytes, MATCH-PENDING, reaches an original assembly helper: src/asm_evasions.h:AsmBare
+synthetic: asm-hidden-bytes, 16 bytes, MATCH-PENDING, reaches an original assembly helper: src/asm_evasions.h:AsmHiddenBytes
+synthetic: asm-hidden-block, 16 bytes, MATCH-PENDING, reaches an original assembly helper: src/asm_helpers.h:AsmFill
+synthetic: asm-behind-condition, 16 bytes, matched, reaches an original assembly helper: src/asm_helpers.h:AsmFill
+synthetic: asm-member-store, 16 bytes, matched, reaches an original assembly helper: src/asm_helpers.h:AsmClock src/asm_helpers.h:AsmFill
+synthetic: asm-with-product, 16 bytes, matched, reaches an original assembly helper: src/asm_helpers.h:AsmFill
+synthetic-other: other-clock, 16 bytes, matched, reaches an original assembly helper: src/asm_helpers.h:AsmClock

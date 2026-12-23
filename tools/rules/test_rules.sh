@@ -10,9 +10,10 @@ trap 'rm -rf "$out"' EXIT
 "${CC:-cc}" -std=c99 -O2 -Wall -Wextra -Werror -o "$out/rules" tools/rules/rules.c
 
 {
-	"$out/rules" --root tools/rules/tests --findings
-	"$out/rules" --root tools/rules/tests --units "$out/units.tsv"
+	"$out/rules" --root tools/rules/tests --findings 2>/dev/null
+	"$out/rules" --root tools/rules/tests --units "$out/units.tsv" 2>/dev/null
 	cat "$out/units.tsv"
+	"$out/rules" --root tools/rules/tests --helpers 2>&1
 } | tr -d '\r' > "$out/actual.txt"
 
 if ! diff -u tools/rules/tests/expected.txt "$out/actual.txt"; then
