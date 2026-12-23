@@ -7,7 +7,6 @@
 #include "versus_core_globals.h"
 #include "versus_core_field_iterator.h"
 
-
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 
 class FArray
@@ -30,8 +29,6 @@ inline INT appStrlen(const TCHAR *String) { return (INT)wcslen(String); }
 
 enum EInputKey { IK_None = 0, IK_MAX = 255 };
 
-extern TCHAR GEmptyTCHAR[];              // 0x10c10928, the empty string ""
-
 class FString : public TArray<TCHAR>
 {
 public:
@@ -40,7 +37,7 @@ public:
     ~FString();                                  // 0x109048b0
     FString &operator=(const TCHAR *Other);      // 0x10904750 (this in ESI, Other in EDI)
     FString &operator=(const FString &Other);    // 0x10904800
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : GEmptyTCHAR; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
     TCHAR &operator[](INT i) { return ((TCHAR *)Data)[i]; }
     __declspec(noinline) FString Caps() const;   // 0x10940370 (this in ESI)
     void Empty()

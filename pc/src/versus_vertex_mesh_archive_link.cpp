@@ -7,8 +7,6 @@
 #include "versus_compact_index.inl"
 #include "versus_cache_ids.h"
 
-extern const TCHAR ArrayArchiveTag[];
-
 inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 inline FArchive &operator<<(FArchive &Ar, FMeshVert &V) { return Ar << V.Packed; }
 
@@ -84,7 +82,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<_WORD> &Array)
         if (!Array.Data) {
             if (!Array.ArrayMax)
                 return Ar;
-            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(_WORD), ArrayArchiveTag);
+            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(_WORD), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
             Array.Realloc(sizeof(_WORD));
         } else {

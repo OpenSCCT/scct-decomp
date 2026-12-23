@@ -4,7 +4,6 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 
-
 class UClass;
 class UnnamedClass_f5250;
 
@@ -96,7 +95,6 @@ INT TArray<AActor *>::FindItemIndex(AActor * const &Item) const
     return -1;
 }
 #pragma auto_inline(on)
-
 
 // Owner of nine object lists at +0x5c..+0xe4 with a dirty mask at +0x138.
 // The class is not identified; neutral name.
@@ -309,8 +307,6 @@ inline FActorObjectIterator_f56d0::~FActorObjectIterator_f56d0()
 {
 }
 
-extern const TCHAR FArray_Add_Tag[];   // L"FArray::Add"
-
 // Array of AActor pointers at ULevel +0x4a68; AddUniqueItem is retail
 // 0x109c9bb0 (this in ESI, item in EBX).
 class FUnnamedActorList_f56d0 : public TArray<AActor_f5660 *>
@@ -329,7 +325,7 @@ public:
                 Data = GMalloc->Realloc(Data, ArrayMax * sizeof(AActor_f5660 *), L"FArray");
             else
             {
-                Data = GMalloc->Malloc(ArrayMax * sizeof(AActor_f5660 *), FArray_Add_Tag);
+                Data = GMalloc->Malloc(ArrayMax * sizeof(AActor_f5660 *), L"FArray::Add");
                 (*this)(Index) = Item;
                 return Index;
             }

@@ -8,8 +8,6 @@
 #define NAME_AddInteraction ((EName)0x13f4)
 #define NAME_Process_Message ((EName)0x1404)
 
-extern const TCHAR ArrayTag[];
-
 // UInteractionMaster::eventAddInteraction (0xee1c0)
 __declspec(noinline) UInteraction *UInteractionMaster::eventAddInteraction(FName PackageName, FName InteractionName,
                                                       UPlayer *AttachTo)
@@ -31,7 +29,7 @@ __declspec(noinline) UInteraction *UInteractionMaster::eventAddInteraction(FName
 
 // 0x10ff00
 template <> __declspec(noinline) TArray<UInteraction *>::TArray(const TArray &Other)
-    : FArray(Other.ArrayNum, sizeof(UInteraction *), ArrayTag)
+    : FArray(Other.ArrayNum, sizeof(UInteraction *), L"operator<<(TArray)")
 {
     ArrayNum = 0;
     for (INT i = 0; i < Other.ArrayNum; i++)
@@ -91,5 +89,5 @@ template <> __declspec(noinline) TArray<FViewportRecord>::~TArray()
 // FViewportRecords::FViewportRecords (0x10bda0)
 __declspec(noinline) FViewportRecords::FViewportRecords() : TArray<FViewportRecord>(4)
 {
-    Data = GMalloc->Malloc(ArrayMax * sizeof(FViewportRecord), ArrayTag);
+    Data = GMalloc->Malloc(ArrayMax * sizeof(FViewportRecord), L"operator<<(TArray)");
 }

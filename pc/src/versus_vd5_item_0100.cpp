@@ -16,7 +16,6 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 
-
 #pragma pack(push, 4)
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
@@ -60,7 +59,6 @@ public:
     void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
     void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
 };
-
 
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
@@ -232,9 +230,6 @@ FArchive &operator<<(FArchive &Ar, FUnnamedRecord_af440 &R)
 
 // RVA 0xaf390: the TArray<FUnnamedRecord_af440> instance of the serializer above.
 
-
-extern const TCHAR OperatorShlTArray_Word_Tag[];   // tag at 0x10c748fc
-
 // RVA 0x99710 (not part of this item): bulk serializer for word arrays,
 // restated so the LTCG link gives it its EAX/EBX form.
 template <> FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
@@ -245,7 +240,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
         A.ArrayMax = A.ArrayNum;
         if (A.Data == 0) {
             if (A.ArrayNum)
-                A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(_WORD), OperatorShlTArray_Word_Tag);
+                A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(_WORD), L"operator<<(TArray)");
             else
                 return Ar;
         } else {

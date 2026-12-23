@@ -8,7 +8,6 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *Object);
 
 // The original wrote L"". The literal has an address of its own in the executable and no name the
 // link tool could use, so it is declared by address here.
-extern TCHAR EmptyMap[];                                // RVA 0x391d28
 
 // The sound object, as far as this function reads it.
 class USound : public UObject {
@@ -62,7 +61,7 @@ enum { SOUND_Streamed = 4 };
 // UUNIAudioSubsystem::LoadMapSounds
 void UUNIAudioSubsystem::LoadMapSounds(FString Map)
 {
-    if (_wcsicmp(*Map, EmptyMap) == 0) {
+    if (_wcsicmp(*Map, L"") == 0) {
         GSoundPackageFiles.Close();
     } else {
         if (Map.InStr(L".") != -1)

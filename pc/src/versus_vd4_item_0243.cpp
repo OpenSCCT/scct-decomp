@@ -2,7 +2,6 @@
 #include "versus_build.h"
 #include "versus_malloc.h"
 
-
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 
 class FArray
@@ -251,7 +250,6 @@ __declspec(noinline) UnnamedMember_5a210::UnnamedMember_5a210() { FScaffoldPart 
 // Stand-ins for FUN_1095aae0, FUN_1095ad70 and FUN_1095aca0 (UE2 TArray copy
 // and TMap::Rehash), written after retail so the LTCG link gives them their
 // retail register conventions.
-extern const TCHAR HashMapHash_Tag[];   // L"HashMapHash"
 inline void *operator new(unsigned int Size, FArray &A, INT ElementSize)
 {
     INT Index = A.Add(1, ElementSize);
@@ -285,7 +283,7 @@ __declspec(noinline) FPairArray_5a260 &FPairArray_5a260::operator=(const FPairAr
 }
 __declspec(noinline) void FMap_5a260::Rehash()
 {
-    INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), HashMapHash_Tag);
+    INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), L"HashMapHash");
     INT i;
     for (i = 0; i < HashCount; i++)
         NewHash[i] = -1;

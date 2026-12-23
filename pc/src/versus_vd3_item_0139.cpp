@@ -32,7 +32,6 @@ public:
 
 #include "versus_core_name_table.h"
 
-
 class UObject
 {
 public:
@@ -464,8 +463,6 @@ inline DWORD GetTypeHash(UObject *A)
     return A ? A->GetIndex() : 0;
 }
 
-extern const TCHAR HashMapHash_Tag[]; // L"HashMapHash"
-
 template <class TK, class TI> class TMapBase
 {
 public:
@@ -484,7 +481,7 @@ public:
 
     void Rehash()
     {
-        INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), HashMapHash_Tag);
+        INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), L"HashMapHash");
         for (INT i = 0; i < HashCount; i++)
             NewHash[i] = -1;
         for (INT i = 0; i < Pairs.Num(); i++)

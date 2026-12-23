@@ -2,12 +2,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 
-extern TCHAR GLineFeedText[];
-
 // LineFormat: the converted copy stays valid until the next call.
 const TCHAR *LineFormat(const TCHAR *Source)
 {
-    TCHAR *Result = GLineFeedText;
+    TCHAR *Result = L"";
     while (*Source) {
         TCHAR Char = *Source++;
         if (Char == '\\') {
@@ -22,7 +20,7 @@ const TCHAR *LineFormat(const TCHAR *Source)
         *Result++ = Char;
     }
     *Result = 0;
-    return GLineFeedText;
+    return L"";
 }
 
 // Scaffolding for the link, not part of the unit. Every caller passes a text it just looked up.

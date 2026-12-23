@@ -51,14 +51,13 @@ public:
 
 void *appMalloc(DWORD Count, const unsigned short *Tag);
 void appFree(void *Ptr);
-extern const unsigned short HashMapHash_Tag[];
 
 struct FMapPair { void *Key; INT Value; INT HashNext; };
 
 // Out of line in retail at 0x5aca0 (called with this in ESI).
 __declspec(noinline) void TMapBase::Rehash()
 {
-    INT *NewHash = (INT *)appMalloc(HashCount * sizeof(INT), HashMapHash_Tag);
+    INT *NewHash = (INT *)appMalloc(HashCount * sizeof(INT), L"HashMapHash");
     INT i;
     for (i = 0; i < HashCount; i++)
         NewHash[i] = -1;

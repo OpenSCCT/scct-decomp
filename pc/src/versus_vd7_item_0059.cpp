@@ -33,9 +33,6 @@ inline UBOOL appIsAlnum(TCHAR c)
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
 }
 
-extern const TCHAR Text_FStringTag[];   // L"FString::="
-extern const TCHAR Text_NullString[];   // L""
-
 class FArray
 {
 public:
@@ -81,7 +78,7 @@ public:
     FString(const FString &Other);
     FString(const TCHAR *In);
     ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : Text_NullString; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
     __declspec(noinline) UBOOL operator==(const FString &Other) const
     {
         return appStricmp(**this, *Other) == 0;
@@ -105,7 +102,7 @@ public:
                 if (Data == 0)
                 {
                     ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
-                    Data = (TCHAR *)GMalloc->Malloc(ArrayMax * sizeof(TCHAR), Text_FStringTag);
+                    Data = (TCHAR *)GMalloc->Malloc(ArrayMax * sizeof(TCHAR), L"FString::=");
                 }
                 else
                 {

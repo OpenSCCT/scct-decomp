@@ -100,7 +100,6 @@ FArchive &operator<<(FArchive &Ar, TArray<FMeshAnimNotify> &A);     // RVA 0xdf6
 
 // Scaffolding for the link, not part of the unit. These bodies are units of other files; they are
 // repeated so that the link gives them the conventions they have in retail.
-extern const TCHAR ArrayTag[];
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.ArIsSaving)
@@ -155,7 +154,7 @@ FArchive &operator<<(FArchive &Ar, TArray<_WORD> &S)
     {
         S.ArrayMax = S.ArrayNum;
         if (S.Data == 0 && S.ArrayNum)
-            S.Data = GMalloc->Malloc(S.ArrayNum * sizeof(TCHAR), ArrayTag);
+            S.Data = GMalloc->Malloc(S.ArrayNum * sizeof(TCHAR), L"operator<<(TArray)");
     }
     Ar.Serialize(S.Data, S.ArrayNum * sizeof(TCHAR));
     return Ar;

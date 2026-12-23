@@ -194,7 +194,6 @@ FUnnamedContext_135a10::FUnnamedContext_135a10(FUnnamedOwner_135a10 *InOwner, IN
 }
 
 // ---- Scaffolding for LTCG link, not part of the unit ----
-extern const TCHAR HashMapHash_Tag[];
 TCHAR appToUpper(TCHAR c);
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
@@ -211,7 +210,7 @@ DWORD appStrihash(const TCHAR *Data)
 
 void FStringIntMap::Rehash()
 {
-    INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), HashMapHash_Tag);
+    INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), L"HashMapHash");
     INT i;
     for (i = 0; i < HashCount; i++)
         NewHash[i] = -1;

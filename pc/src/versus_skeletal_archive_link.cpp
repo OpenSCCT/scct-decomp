@@ -8,7 +8,6 @@
 #include "versus_compact_index.inl"
 
 // Plain element arrays are serialized as one block, allocated under this label.
-extern const TCHAR ArrayArchiveTag[];
 
 inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
@@ -123,7 +122,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<FVector> &Array)
         if (!Array.Data) {
             if (!Array.ArrayMax)
                 return Ar;
-            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FVector), ArrayArchiveTag);
+            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FVector), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
             Array.Realloc(sizeof(FVector));
         } else {
@@ -147,7 +146,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<DWORD> &Array)
         if (!Array.Data) {
             if (!Array.ArrayMax)
                 return Ar;
-            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(DWORD), ArrayArchiveTag);
+            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(DWORD), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
             Array.Realloc(sizeof(DWORD));
         } else {
@@ -171,7 +170,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<FCoords> &Array)
         if (!Array.Data) {
             if (!Array.ArrayMax)
                 return Ar;
-            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FCoords), ArrayArchiveTag);
+            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FCoords), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
             Array.Realloc(sizeof(FCoords));
         } else {

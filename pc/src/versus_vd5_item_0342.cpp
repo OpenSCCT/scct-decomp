@@ -16,8 +16,6 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 
-
-extern const TCHAR TEXT_ProtectedCstor[];          // L"Farray::protectedcstor"
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 
 class FArray
@@ -42,7 +40,7 @@ protected:
     FArray(INT InNum, INT ElementSize)
         : ArrayNum(InNum), ArrayMax(InNum)
     {
-        Data = ArrayMax ? GMalloc->Malloc(ArrayMax * ElementSize, TEXT_ProtectedCstor) : 0;
+        Data = ArrayMax ? GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor") : 0;
     }
 };
 
@@ -172,7 +170,6 @@ public:
     DWORD Field28;
     TArray<UViewport*> Viewports;                  // 0x2c
 };
-
 
 // Strings live in writable .data in retail.
 

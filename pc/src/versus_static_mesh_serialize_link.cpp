@@ -8,7 +8,6 @@
 #include "versus_compact_index.inl"
 
 // Plain element arrays are serialized as one block, allocated under this label.
-extern const TCHAR ArrayArchiveTag[];
 
 inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 inline FArchive &operator<<(FArchive &Ar, FPlane &P) { return Ar << P.X << P.Y << P.Z << P.W; }
@@ -307,7 +306,7 @@ template <class T> __forceinline FArchive &SerializeBlock(FArchive &Ar, TArray<T
         if (!Array.Data) {
             if (!Array.ArrayMax)
                 return Ar;
-            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(T), ArrayArchiveTag);
+            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(T), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
             Array.Realloc(sizeof(T));
         } else {
@@ -349,7 +348,7 @@ template <class T> FArchive &operator<<(FArchive &Ar, TSArray<T> &Array)
     if (Array.ArrayNum > 0) {
         if (Ar.IsLoading()) {
             if (!Array.Data)
-                Array.Data = GMalloc->Malloc(Array.ArrayNum * sizeof(T), ArrayArchiveTag);
+                Array.Data = GMalloc->Malloc(Array.ArrayNum * sizeof(T), L"operator<<(TArray)");
             else
                 Array.Realloc(sizeof(T));
         }

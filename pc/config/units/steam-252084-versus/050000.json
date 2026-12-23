@@ -3823,7 +3823,7 @@
     },
     "match": {
       "bytes_sha256": "239fe36da2742e19df06ac64730b8978e52057e0188febcdc8a9e08ddfc72025",
-      "inputs_sha256": "342dc5d3c291ad43c1baa7556317cfa4d3098c462a811f4ad21ba41e0184e49c"
+      "inputs_sha256": "927950f93a4ef7ef841e2a998244927cd471e5f8fadd78179ece24b312ec5846"
     }
   },
   {
@@ -4322,7 +4322,7 @@
     },
     "match": {
       "bytes_sha256": "329f264ebaf98cafa315a55b09bcf03212155760701945bde5ef0323a6f42aea",
-      "inputs_sha256": "18488df0b4ccc2bb91c6e1184e0e3b328de41e9a5cc9849d594bd555c8b2deca"
+      "inputs_sha256": "f9bec87313ec58c74fe326664334d45a98cee7f9a9fc1fc16d225f65022c9822"
     }
   },
   {
@@ -4353,7 +4353,7 @@
     },
     "match": {
       "bytes_sha256": "9741be098bc4f6e1e2a75bd402e7a5fe401fd4375ad3c7981936fe62088fd5b3",
-      "inputs_sha256": "9b2df859416500b76513d236367d3174aba49c9c1d08eded7d551ed7fac0a03c"
+      "inputs_sha256": "33f9c430ef582cf581bfec496c5ec43d56c5f4d1ede0462c8cfb3ec8b33a3c95"
     }
   },
   {
@@ -4486,13 +4486,27 @@
     },
     "match": {
       "bytes_sha256": "76cececfc331a305fa3cddc146b6927a101ec3d4e65bf0b9f1d2391f923af9c9",
-      "inputs_sha256": "5e6224681dd49cd67b26e64014698916f814295effcc39885b87b811b5f46101"
+      "inputs_sha256": "481bef3e0ee7d9a0b1ed2d1ec66afae9a0c2f5e59037b980e48497b04a35582e"
     }
   },
   {
     "id": "versus-vd-544d0",
     "offset": 345296,
     "size": 137,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Complete Versus function at RVA 0x544d0. No direct call reaches it; its address is stored in the retail .rdata section at RVA 0x30c9c8 (a virtual method or function table).",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "1716857eb47740702e3a8e35eec350f6eed4d296ced32097e7bc764d342ce354",
+      "inputs_sha256": "18b9b7f9cec44a15944034a2547ce41428dca79fe1cd22d240c7745fcc0e5a90"
+    },
     "inputs": [
       "src/versus_vd3_item_0217.cpp",
       "src/versus_build.h",
@@ -4504,16 +4518,13 @@
       "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "?ExportTextItem@UByteProperty@@QBEXPAGPAE1H@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_vd3_item_0217_70gf.obj src/versus_vd3_item_0217.cpp",
-    "identification": "Complete Versus function at RVA 0x544d0. No direct call reaches it; its address is stored in the retail .rdata section at RVA 0x30c9c8 (a virtual method or function table).",
-    "coff_alignment": 16,
     "link_bindings": {
       "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": {
         "va": 281845340,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?Text_EnumExportFmt@@3QBGB": {
+      "$SG4551": {
         "va": 281351992,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -4521,11 +4532,11 @@
         "va": 277935344,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "$SG4554": {
+      "$SG4553": {
         "va": 281352008,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?Text_EnumBadFmt@@3QBGB": {
+      "$SG4554": {
         "va": 281352028,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -4535,25 +4546,20 @@
       }
     },
     "coff_private_strings": {
-      "$SG4554": {
+      "$SG4551": {
+        "utf16": 16
+      },
+      "$SG4553": {
         "utf16": 20
+      },
+      "$SG4554": {
+        "utf16": 16
       },
       "$SG4556": {
         "utf16": 6
       }
     },
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GF-"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "1716857eb47740702e3a8e35eec350f6eed4d296ced32097e7bc764d342ce354",
-      "inputs_sha256": "738cb0c641495801f1e3b1652c2849ea322d83ea049dfd4ad2842c7c25c20ec1"
-    }
+    "coff_alignment": 16
   },
   {
     "id": "versus-vd-54560",
@@ -4663,7 +4669,7 @@
         "?ExtractNumberMarker_11960@@YAHPAG@Z": 268441136,
         "??0FName@@QAE@PBGW4EFindName@@@Z": 268440608,
         "?FindItem@?$TArray@VFName@@@@QBEKABVFName@@AAH@Z": 268440384,
-        "__imp___wtoi": 268441282
+        "__imp___wtoi": 268441280
       }
     },
     "ltcg_callees": [
@@ -4680,7 +4686,7 @@
     },
     "match": {
       "bytes_sha256": "9cdd64035433753b5f0f2072dfec142146e2b8cdda42fa792a4b55ffc8847dd7",
-      "inputs_sha256": "1a6f4b75b31219615357777463bdc67373ee04fa60f971473e4b9e99167ad328"
+      "inputs_sha256": "1e9684c9c36e87099613678ff28c2e3c8b7328156c3956346759d9e75d3124da"
     }
   },
   {
@@ -6732,11 +6738,11 @@
         ]
       ],
       "symbols": {
-        "__chkstk": 268442940,
+        "__chkstk": 268442939,
         "?ReadToken@@YAPBGPBGPAGHK@Z": 268440224,
         "?ExtractNumberMarker_11960@@YAHPAG@Z": 268440576,
         "?NoFlushParameter@@3PAGA+0x10": 268447796,
-        "__imp___wcsicmp": 268442942,
+        "__imp___wcsicmp": 268442941,
         "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@PBGK@Z": 268442176,
         "?GetFullName@UObject@@QBEPBGPAG@Z": 268441008,
         "?NoFlushParameter@@3PAGA+0x1c": 268447808,
@@ -6773,7 +6779,7 @@
     },
     "match": {
       "bytes_sha256": "a4e538fcb651d195c0b3078cee3037a330d53ba386fa5451e7de04ea3b3c1a07",
-      "inputs_sha256": "5e64d8e6ad3ec3201a1c0fdd5ec2160f69251fe338e206dd2575af2bbe333bb8"
+      "inputs_sha256": "c3cc392e88c57d85f91b6063b8adf8d6359aeab822a6d405321fe5e8d2828d94"
     }
   },
   {
@@ -6810,7 +6816,7 @@
     },
     "match": {
       "bytes_sha256": "9bd9e8406cd16df26886ae251a97aef98c676c4fa69144d4f344da205ab26461",
-      "inputs_sha256": "f02a624d7b7982e10913656a0212c10fcdf566d98b50b60af07954b386f9b618"
+      "inputs_sha256": "7dcabca9b0c27bf362c9cae755c528c083f5c3bab57e556318f072bc92b3ba12"
     }
   },
   {
@@ -6851,7 +6857,7 @@
     },
     "match": {
       "bytes_sha256": "9e6f8e78cc60d14c81fee076277967859882303ce65ea52563114c4e29b76194",
-      "inputs_sha256": "0749653c4402f030f734cdd2070ad260981bceca6716779de0110c2eba721505"
+      "inputs_sha256": "4fa8891ac892a7daed9ccf0bf7acacb65fab7fa0d69957bc1280b8641267c293"
     }
   },
   {
@@ -6881,7 +6887,7 @@
     },
     "match": {
       "bytes_sha256": "15a293bcf75a0e71e9e25bd75d5bd652cceb1120e953cf61d64710789bd1accd",
-      "inputs_sha256": "fb2dc38c56e8ac833d1eec0d72a1265184cd411790f7097e70a691d5f2fb9b04"
+      "inputs_sha256": "1774ce2313723d705306bb0935c78aa8bbb47f28b75e7adae0ca9964155d3035"
     }
   },
   {
@@ -6928,6 +6934,20 @@
     "id": "versus-vd-55620",
     "offset": 349728,
     "size": 129,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Complete Versus function at RVA 0x55620. No direct call reaches it; its address is stored in the retail .rdata section at RVA 0x30c748 (a virtual method or function table).",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5ec816f9cbe239d3f892aa993c1df1bb22cedddfb97f561f613614c28ce4994b",
+      "inputs_sha256": "28e001eddf4930413e3efa283528b26da9f3df176a690c101c7751464e35d2a6"
+    },
     "inputs": [
       "src/versus_vd3_item_0223.cpp",
       "src/versus_build.h",
@@ -6939,10 +6959,7 @@
       "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "?ExportTextItem@UNameProperty@@QBEXPAGPAE1H@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_vd3_item_0223_70gf.obj src/versus_vd3_item_0223.cpp",
-    "identification": "Complete Versus function at RVA 0x55620. No direct call reaches it; its address is stored in the retail .rdata section at RVA 0x30c748 (a virtual method or function table).",
-    "coff_alignment": 16,
     "link_bindings": {
       "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": {
         "va": 281845340,
@@ -6952,7 +6969,7 @@
         "va": 280884124,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "$SG4537": {
+      "$SG4536": {
         "va": 281352500,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -6960,7 +6977,7 @@
         "va": 277935344,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?UNameProperty_NumberFmt@@3QBGB": {
+      "$SG4538": {
         "va": 281352512,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -6970,22 +6987,14 @@
       }
     },
     "coff_private_strings": {
-      "$SG4537": {
+      "$SG4536": {
         "utf16": 10
+      },
+      "$SG4538": {
+        "utf16": 12
       }
     },
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GF-"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "5ec816f9cbe239d3f892aa993c1df1bb22cedddfb97f561f613614c28ce4994b",
-      "inputs_sha256": "8d50794f2379ef07439a04b72248aa71425e70d2369af9ee5e0299452ad76f48"
-    }
+    "coff_alignment": 16
   },
   {
     "id": "versus-vd-556b0",
@@ -7105,7 +7114,7 @@
     },
     "match": {
       "bytes_sha256": "8cca5835dd9b1cf753b47e9c93ad64aedfa8f416a06e57f9c1353e4ed5836289",
-      "inputs_sha256": "4dcef959b646387a6da8bc67331879b2b4b340893cb3421763c6ceebef6c69d3"
+      "inputs_sha256": "b21bb7ede5b7fd3acd824511a8d53ce9a601f4b25d9b39c995a36cb73fb6af6b"
     }
   },
   {
@@ -7136,7 +7145,7 @@
     },
     "match": {
       "bytes_sha256": "aa828c96cede9818e24007b5343a3bdd3c0bed2d44ef5a6c707c20f600745f7c",
-      "inputs_sha256": "ad3a516ff09daf5f892b71fd5ab35562bc6581c02a0f193644357e6254cfdae2"
+      "inputs_sha256": "1522176bcbd6e1ab1b85637aaf9941dcbe07183b478df5f6bbab94e8a1d698c3"
     }
   },
   {
@@ -7501,7 +7510,7 @@
         ]
       ],
       "symbols": {
-        "__chkstk": 268441045,
+        "__chkstk": 268441044,
         "?ReadToken@@YAPBGPBGPAGHK@Z": 268440384,
         "??4FString@@QAEAAV0@PBG@Z": 268440032
       }
@@ -7541,7 +7550,7 @@
     },
     "match": {
       "bytes_sha256": "6d50ceccac9d086bb3f09867edce297c5c7e819f1552b1b64bf8ab2d5f65b166",
-      "inputs_sha256": "a21ee489454cbf2ac0fe26efa6946a3978a1424b0794126702d3a32aeedb14fd"
+      "inputs_sha256": "b1b52b46c6cec590ae109f578ea9a5700b9892be727b58b283af63a603a50227"
     }
   },
   {
@@ -9404,7 +9413,7 @@
     },
     "match": {
       "bytes_sha256": "d87f5a869731be414fe20ccf6daf183871f4f4f3f6181b7c519728fe9cb34412",
-      "inputs_sha256": "5aecd03ffe4ab5d041d7bafd7ef13afd8e7d4bb236cf601aa63032b130f69fd5"
+      "inputs_sha256": "8f9835076166036ee8913173fd03a92f22710ca07c55eecbe5559fbbc77ee646"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9591,16 +9600,16 @@
         "__chkstk": 268440238,
         "?IterateToNext@?$TFieldIterator@VUProperty@@@@QAEXXZ": 268440096,
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268440199,
-        "?ExportTextItem_NameFmt@@3QBGB": 268440197,
+        "?ExportTextItem_NameFmt@@3QBGB": 268443828,
         "?appSprintf@@YAHPAGPBGZZ": 268440237,
-        "?ExportTextItem_NameIndexFmt@@3QBGB": 268440198,
+        "?ExportTextItem_NameIndexFmt@@3QBGB": 268443804,
         "__imp__wcscat": 268440239,
         "__imp__wcslen": 268440240
       }
     },
     "match": {
       "bytes_sha256": "93c6e6b47055ceb7a1403fc81b2bcaa4f21caac777b16812365518b5a55e9d09",
-      "inputs_sha256": "67cc52729860eb7fae8085fd02ed6458794281bad681bda1c1042c42135f6005"
+      "inputs_sha256": "30062082deae5209b6b56e4b91ff0576370a82964c8c400b275194909385b558"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9899,7 +9908,7 @@
         ]
       ],
       "symbols": {
-        "__imp___wtoi": 268442083,
+        "__imp___wtoi": 268442082,
         "?ExtractNumberMarker_11960@@YAHPAG@Z": 268440960,
         "??0FName@@QAE@PBGW4EFindName@@@Z": 268441440,
         "?IterateToNext@?$TFieldIterator@VUProperty@@$0IAAA@@@QAEXXZ": 268440864,
@@ -9947,7 +9956,7 @@
     },
     "match": {
       "bytes_sha256": "a21cdd64de5d5ef9bbb98899724d3bef9afb08d1e8e31e922ff044cce37f5188",
-      "inputs_sha256": "2ddb19e9d9a09b92c824da94487e26214b925a5165aced9652e528ba6d4c9a3d"
+      "inputs_sha256": "4be2f4ffbd1f3c4d2975f4f2e8b73f6d1eb8c607f193e8c22faa28956c20a4ed"
     }
   },
   {
@@ -11633,7 +11642,7 @@
       ],
       "symbols": {
         "__ehhandler$?GetImportFullName@ULinker@@QAE?AVFString@@H@Z": 268440503,
-        "?LinkerEmptyText@@3PAGA": 268440378,
+        "?LinkerEmptyText@@3PAGA": 268443656,
         "??0FString@@QAE@PBG@Z": 268440368,
         "??_C@_13JOFGPIOO@?$AA?4?$AA?$AA@": 268443652,
         "??HFString@@QBE?AV0@PBG@Z": 268440372,
@@ -11659,7 +11668,7 @@
     },
     "match": {
       "bytes_sha256": "94bd433abb0f29c29607bdf4a2c1dbf513aafa72dd6a1338cac48077830f2cb5",
-      "inputs_sha256": "4cdf8308236733726cb3aa52aa7ba3a0ebcfc61487994ad43496b2424d20b56f"
+      "inputs_sha256": "dbdd1ce5f043ad43c85e8a92a73a11ca3a79cd6a23079448ede36cbf11fd9aee"
     }
   },
   {
@@ -12483,21 +12492,21 @@
         "?GFileManager@@3PAVFFileManager@@A": 268448421,
         "?GError@@3PAVFOutputDevice@@A": 268448420,
         "??_C@_1CG@JLOBAFJA@?$AAE?$AAr?$AAr?$AAo?$AAr?$AA?5?$AAo?$AAp?$AAe?$AAn?$AAi?$AAn?$AAg?$AA?5?$AAf?$AAi?$AAl?$AAe?$AA?$AA@": 268453232,
-        "?appThrowf@@YAXPBGZZ": 268448490,
+        "?appThrowf@@YAXPBGZZ": 268448488,
         "?GObjLoaders@UObject@@2V?$TArray@PAVULinkerLoad@@@@A+0x4": 268448431,
         "?GObjLoaders@UObject@@2V?$TArray@PAVULinkerLoad@@@@A": 268448427,
-        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": 268448438,
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": 268448437,
         "??_C@_1DO@BEMINOHD@?$AAL?$AAi?$AAn?$AAk?$AAe?$AAr?$AA?5?$AAf?$AAo?$AAr?$AA?5?$AA?8?$AA?$CF?$AAs?$AA?8?$AA?5?$AAa?$AAl?$AAr?$AAe@": 268453168,
         "??_C@_11LOCGONAA@?$AA?$AA@": 268453272,
         "?GWarn@@3PAVFFeedbackContext@@A": 268448429,
         "??_C@_1CG@KMKLBLOE@?$AAL?$AAo?$AAa?$AAd?$AAi?$AAn?$AAg?$AA?5?$AAf?$AAi?$AAl?$AAe?$AA?5?$AA?$CF?$AAs?$AA?4?$AA?4?$AA?4?$AA?$AA@": 268453128,
         "??6@YAAAVFArchive@@AAV0@AAUFPackageFileSummary@@@Z": 268445584,
-        "?PrivateStaticClass@UPackage@@2VUClass@@A": 268448444,
+        "?PrivateStaticClass@UPackage@@2VUClass@@A": 268448443,
         "??_C@_1FG@CNHNAFKP@?$AAT?$AAh?$AAe?$AA?5?$AAf?$AAi?$AAl?$AAe?$AA?5?$AA?8?$AA?$CF?$AAs?$AA?8?$AA?5?$AAc?$AAo?$AAn?$AAt?$AAa?$AAi@": 268453040,
         "?Logf@FOutputDevice@@QAAXPBGZZ": 268442560,
         "__TI2PAG": 268453280,
         "??_C@_1BA@JCPMFPEO@?$AAA?$AAb?$AAo?$AAr?$AAt?$AAe?$AAd?$AA?$AA@": 268453020,
-        "__CxxThrowException@8": 268448492,
+        "__CxxThrowException@8": 268448490,
         "??_C@_1BFK@DPDAAPBH@?$AAT?$AAh?$AAe?$AA?5?$AAf?$AAi?$AAl?$AAe?$AA?5?$AA?$CF?$AAs?$AA?5?$AAw?$AAa?$AAs?$AA?5?$AAs?$AAa?$AAv?$AAe@": 268452672,
         "?OldVersionAborted@@3PAGA": 268453020,
         "?Empty@FArray@@QAEXHH@Z": 268448413,
@@ -12511,7 +12520,7 @@
         "??6@YAAAVFArchive@@AAV0@AAUFObjectExport@@@Z": 268446448,
         "?GObjLoaders@UObject@@2V?$TArray@PAVULinkerLoad@@@@A+0x8": 268448435,
         "?Verify@ULinkerLoad@@QAEXXZ": 268446752,
-        "?Remove@FArray@@QAEXHHH@Z": 268448449
+        "?Remove@FArray@@QAEXHHH@Z": 268448448
       },
       "constants": {
         "??_C@_11LOCGONAA@?$AA?$AA@": 2,
@@ -12776,7 +12785,7 @@
     },
     "match": {
       "bytes_sha256": "925683e80f484d1c1d9d1add623f7cdaf03c6af424400bd2c060649c8017f298",
-      "inputs_sha256": "099c506c1ab2e880f96d31a22f0e2db31ff30d30152a8103bfe0e8c7af5ace4e"
+      "inputs_sha256": "dfbe3d3b54822761eaa9e562e97009a005e4805c65469bba491c32a3829578bf"
     }
   },
   {
@@ -12909,7 +12918,7 @@
         "?VerifyImport@ULinkerLoad@@QAEXH@Z": 268440382,
         "?GObjLoaders@UObject@@2V?$TArray@PAVULinkerLoad@@@@A": 268440377,
         "?RemoveItem@?$TArray@PAVULinkerLoad@@@@QAEHABQAVULinkerLoad@@@Z": 268440304,
-        "__TI2PAG": 268443656,
+        "__TI2PAG": 268443664,
         "__CxxThrowException@8": 268440383
       }
     },
@@ -12924,7 +12933,7 @@
     },
     "match": {
       "bytes_sha256": "7bce004e6310eefb341661427d44e28be740f243b51acfcc7a11613753fc7b09",
-      "inputs_sha256": "266dcb1b5b75699bee6c2027043e0e0a3ad231b2ab8581f4a06fb15cd65f1189"
+      "inputs_sha256": "cf27c9895331730c0247eaa62b0e4059b0a4f32cc9093e415928451d75c18674"
     }
   },
   {
@@ -13225,9 +13234,9 @@
       "symbols": {
         "__ehhandler$?VerifyImport@ULinkerLoad@@QAEXH@Z": 268441424,
         "?CreatePackage@UObject@@SAPAV1@PAV1@VFName@@11@Z": 268441270,
-        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": 268441278,
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": 268441277,
         "?GetPackageLinker@UObject@@SAPAVULinkerLoad@@PAV1@PBGKPAVUPackageMap@@PAUFGuid@@PAK1@Z": 268441275,
-        "?appThrowf@@YAXPBGZZ": 268441283,
+        "?appThrowf@@YAXPBGZZ": 268441282,
         "$resume_0": 268439818,
         "?IsSameOrDerivedClassName@@YAKVFName@@0@Z": 268441276,
         "?GetImportFullName@ULinker@@QAE?AVFString@@H@Z": 268440800,
@@ -13235,11 +13244,11 @@
         "??_C@_1EE@GKPBBGBJ@?$AAC?$AAa?$AAn?$AA?8?$AAt?$AA?5?$AAi?$AAm?$AAp?$AAo?$AAr?$AAt?$AA?5?$AAp?$AAr?$AAi?$AAv?$AAa?$AAt?$AAe@": 268443728,
         "??1FString@@QAE@XZ": 268441265,
         "??_C@_19JMBOBFMF@?$AAM?$AAe?$AAs?$AAh?$AA?$AA@": 268443712,
-        "__imp___wcsicmp": 268441287,
+        "__imp___wcsicmp": 268441286,
         "?Cast@?$@VUPackage@@@@YAPAVUPackage@@PAVUObject@@@Z": 268439552,
-        "?PrivateStaticClass@UPackage@@2VUClass@@A": 268441280,
-        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268441282,
-        "?PrivateStaticClass@UClass@@2V1@A": 268441279,
+        "?PrivateStaticClass@UPackage@@2VUClass@@A": 268441279,
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268441281,
+        "?PrivateStaticClass@UClass@@2V1@A": 268441278,
         "?GImportCount@@3HA": 268441272,
         "??_C@_1DG@DFGDJOMD@?$AAC?$AAa?$AAn?$AA?8?$AAt?$AA?5?$AAf?$AAi?$AAn?$AAd?$AA?5?$AA?$CF?$AAs?$AA?5?$AAi?$AAn?$AA?5?$AAf?$AAi?$AAl@": 268443656
       },
@@ -13292,7 +13301,7 @@
     },
     "match": {
       "bytes_sha256": "ca602aed121b6306a47499ceda89286194f05ec16ec0f027861616acfbe24fab",
-      "inputs_sha256": "594b7032e8ab908c63bfff0bc33242bf0b6e1526cdb4c2847039306e0848802a"
+      "inputs_sha256": "10016857f14cdce17fb1f8e3f1cee1162cd3d622f0040619a8cb5f57d0821b3c"
     }
   },
   {
@@ -18096,7 +18105,7 @@
     },
     "match": {
       "bytes_sha256": "a5a5d2e94776c5c032ce5b600050a23748a70a8df3cb9ae39a5272492d4b9ab2",
-      "inputs_sha256": "ff8b862cc8fab4272ecaf2bd498266169cf9449963ca100efc8043b18846b1e1"
+      "inputs_sha256": "3dacced72c47162be557bc990d0800ca6c8ad3ebd0cc7ba935bfa0ee58f32f19"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -18262,7 +18271,7 @@
     },
     "match": {
       "bytes_sha256": "1f25718d4e559aa3ab3bc41b56b2639f2331d28b193e8018c15b78c1691f4c25",
-      "inputs_sha256": "bf0c058a339bae0cd12d42839cabfe98f517966ffcd0f4f7e1afe65d8a716cd6"
+      "inputs_sha256": "1400445aaabd04b94dc14f4675db7fd88ab2ee9d1ad415ec9d61221f1e6fd133"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -18379,7 +18388,7 @@
     },
     "match": {
       "bytes_sha256": "999a6eb361928c1b79853ff5efddb11fe6cd80f73331539ce7567f0129affc5a",
-      "inputs_sha256": "ef87ec8d124ff56258bedba73f1560fca68891a37d3aea8f4af7997060033a38"
+      "inputs_sha256": "00a004377fc584735787cccbdc5c69928b5b6eb7455b078900636eb41db1dbbe"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",

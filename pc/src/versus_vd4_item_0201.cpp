@@ -6,7 +6,6 @@
 #include "versus_core_archive.h"
 #include "versus_core_math.h"
 
-
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
@@ -41,8 +40,6 @@ public:
 };
 inline DWORD GetTypeHash(const UObject *A) { return A ? A->GetIndex() : 0; }
 
-extern const TCHAR HashMapHash_Tag[]; // L"HashMapHash"
-
 // TMap keyed by an object pointer with a 4-byte value (UnTemplate.h TMapBase).
 template<class TK, class TI> class TMapBase
 {
@@ -59,7 +56,7 @@ protected:
     INT HashCount;
     void Rehash()
     {
-        INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), HashMapHash_Tag);
+        INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), L"HashMapHash");
         {for (INT i = 0; i < HashCount; i++)
             NewHash[i] = INDEX_NONE;}
         {for (INT i = 0; i < Pairs.Num(); i++)

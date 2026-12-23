@@ -2,7 +2,6 @@
 #include "versus_sbase_hud_drawing_scene.h"
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-extern TCHAR unk_10c91d34[];    // an empty string in the writable data
 
 // ASHud::DrawObjectiveText (name invented): the distance and the percentage take turns every two
 // seconds above the mark of the objective, its text is below
@@ -21,7 +20,7 @@ void ASHud::DrawObjectiveText(UCanvas *Canvas, FLOAT X, FLOAT Y, INT Percent, IN
     else if (Percent >= 0)
         appSprintf(Value, L"%i%%", Percent);
     else
-        appSprintf(Value, unk_10c91d34);
+        appSprintf(Value, L"");
 
     INT XL, YL;
     UFont *Font = Canvas->Font;

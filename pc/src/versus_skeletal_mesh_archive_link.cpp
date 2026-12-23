@@ -9,7 +9,6 @@
 #include "versus_skeletal_mesh_archive_types.h"
 
 // Plain element arrays are serialized as one block, allocated under this label.
-extern const TCHAR ArrayArchiveTag[];
 template <> FArchive &operator<<(FArchive &Ar, TArray<FElement_8> &Array);
 
 #include "versus_element_array_archive.inl"
@@ -154,7 +153,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<_WORD> &Array)
         if (!Array.Data) {
             if (!Array.ArrayMax)
                 return Ar;
-            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(_WORD), ArrayArchiveTag);
+            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(_WORD), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
             Array.Realloc(sizeof(_WORD));
         } else {
@@ -178,7 +177,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<FElement_8> &Array)
         if (!Array.Data) {
             if (!Array.ArrayMax)
                 return Ar;
-            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FElement_8), ArrayArchiveTag);
+            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FElement_8), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
             Array.Realloc(sizeof(FElement_8));
         } else {
@@ -203,7 +202,7 @@ template FArchive &operator<<(FArchive &Ar, TLazyArray<_WORD> &Array);
 // 0x11a70
 __declspec(noinline) void FSimpleArray::Realloc(INT ElementSize)
 {
-    Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, ArrayArchiveTag);
+    Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"operator<<(TArray)");
 }
 
 // 0xc1de0
@@ -214,7 +213,7 @@ FArchive &operator<<(FArchive &Ar, TSimpleArray<FCoords> &Array)
     if (Array.ArrayNum > 0) {
         if (Ar.IsLoading()) {
             if (!Array.Data)
-                Array.Data = GMalloc->Malloc(Array.ArrayNum * sizeof(FCoords), ArrayArchiveTag);
+                Array.Data = GMalloc->Malloc(Array.ArrayNum * sizeof(FCoords), L"operator<<(TArray)");
             else
                 Array.Realloc(sizeof(FCoords));
         }

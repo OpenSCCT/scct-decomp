@@ -1,8 +1,6 @@
 // versus_linker_verify.cpp -- resolving the imports of a package against the packages it names
 #include "versus_linker_tables.h"
 
-extern TCHAR LinkerEmptyText[];
-
 // ULinker::GetImportFullName: the class of an import, and its path through the package's own
 // table.
 FString ULinker::GetImportFullName(INT Index)
@@ -10,7 +8,7 @@ FString ULinker::GetImportFullName(INT Index)
     FString Result;
     for (INT Linker = -Index - 1; Linker != 0; Linker = ImportMap(-Linker - 1).PackageIndex) {
         if (Linker != -Index - 1)
-            Result = FString(LinkerEmptyText) + L"." + Result;
+            Result = FString(L"") + L"." + Result;
         Result = FString(*ImportMap(-Linker - 1).ObjectName) + Result;
     }
     return FString(*ImportMap(Index).ClassName) + L" " + Result;

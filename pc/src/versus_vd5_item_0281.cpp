@@ -12,7 +12,6 @@
 #include "versus_object_globals.h"
 #include "versus_input_globals.h"
 
-
 class FArray
 {
 public:
@@ -167,7 +166,6 @@ public:
         }
     }
 };
-extern TCHAR TagTArray[];               // 0x10c10974, TEXT("TArray") in writable data
 template<class T> class TShrinkArray : public TArray<T>
 {
 public:
@@ -175,7 +173,7 @@ public:
     {
         if (this->ArrayMax != this->ArrayNum) {
             this->ArrayMax = this->ArrayNum;
-            this->Data = GMalloc->Realloc(this->Data, this->ArrayMax * sizeof(T), TagTArray);
+            this->Data = GMalloc->Realloc(this->Data, this->ArrayMax * sizeof(T), L"FArray");
         }
     }
 };
@@ -338,9 +336,9 @@ void AddKeyMapEntry(FUnnamedNode_fd0c0 *Node);    // stands in for retail 0x109f
 __declspec(noinline) void UInput::BuildKeyMaps()
 {
     if (!GUnnamedMap_c92400)
-        GUnnamedMap_c92400 = (TMap<FName, INT> *)GMalloc->Malloc(sizeof(TMap<FName, INT>), TagTArray);
+        GUnnamedMap_c92400 = (TMap<FName, INT> *)GMalloc->Malloc(sizeof(TMap<FName, INT>), L"FArray");
     if (!GUnnamedMap_c92404)
-        GUnnamedMap_c92404 = (TMap<FName, INT> *)GMalloc->Malloc(sizeof(TMap<FName, INT>), TagTArray);
+        GUnnamedMap_c92404 = (TMap<FName, INT> *)GMalloc->Malloc(sizeof(TMap<FName, INT>), L"FArray");
     for (FUnnamedNode_fd0c0 *Node = Viewport->Actor->FirstNode; Node; Node = Node->Next)
         if (Node->Flags & 4)
             AddKeyMapEntry(Node);

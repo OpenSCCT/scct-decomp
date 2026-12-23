@@ -6,7 +6,6 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 
-
 enum { CPF_Native = 0x1000, CPF_NeedCtorLink = 0x400000 };
 enum { RF_TagExp = 0x20000000 };  // neutral: retail sets name flag 0x20000000 on export/import
 enum { PPF_Delimited = 2 };
@@ -146,8 +145,6 @@ UBOOL UNameProperty::Identical(const void *A, const void *B) const
     return *(const FName *)A == (B ? *(const FName *)B : FName(NAME_None));
 }
 
-extern const TCHAR UNameProperty_NumberFmt[];  // 0x10c51940
-
 void UNameProperty::ExportTextItem(TCHAR *ValueStr, BYTE *PropertyValue, BYTE *DefaultValue, INT PortFlags) const
 {
     FName Temp = *(FName *)PropertyValue;
@@ -157,7 +154,7 @@ void UNameProperty::ExportTextItem(TCHAR *ValueStr, BYTE *PropertyValue, BYTE *D
     else
         appSprintf(ValueStr, L"\"%s\"", *Temp);
     TCHAR Num[32];
-    appSprintf(Num, UNameProperty_NumberFmt, Temp.Index);
+    appSprintf(Num, L"\xa7(%i)", Temp.Index);
     wcscat(ValueStr, Num);
 }
 

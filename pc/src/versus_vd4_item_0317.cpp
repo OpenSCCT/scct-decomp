@@ -202,7 +202,6 @@ FArchive &operator<<(FArchive &Ar, UnnamedRecord_869e0 &R)
 // here only so the linker gives them register conventions like retail's.
 void Escape(void *);
 void appErrorf(const TCHAR *Fmt, ...);
-extern const TCHAR CompactIndexMismatch[];
 inline __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.ArIsSaving)
@@ -257,7 +256,7 @@ FArchive &operator<<(FArchive &Ar, FString &S)
     {
         S.ArrayMax = S.ArrayNum;
         if (S.Data == 0 && S.ArrayNum)
-            S.Data = GMalloc->Malloc(S.ArrayNum * sizeof(TCHAR), CompactIndexMismatch);
+            S.Data = GMalloc->Malloc(S.ArrayNum * sizeof(TCHAR), L"operator<<(TArray)");
     }
     Ar.Serialize(S.Data, S.ArrayNum * sizeof(TCHAR));
     return Ar;

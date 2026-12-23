@@ -72,8 +72,6 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
 };
 
-extern const TCHAR Text_FArray[];
-
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 inline void operator delete(void *, void *) {}
 
@@ -87,7 +85,7 @@ public:
     FArray(INT InNum, INT ElementSize)
         : ArrayNum(InNum), ArrayMax(InNum)
     {
-        Data = ArrayNum ? GMalloc->Malloc(ArrayNum * ElementSize, Text_FArray) : 0;
+        Data = ArrayNum ? GMalloc->Malloc(ArrayNum * ElementSize, L"FArray") : 0;
     }
     ~FArray();
     INT Add(INT Count, INT ElementSize);
@@ -628,7 +626,7 @@ __declspec(noinline) FString &FString::operator=(const TCHAR *Other)
             else
             {
                 ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
-                Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), Text_FArray);
+                Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), L"FArray");
             }
             appMemcpy(Data, Other, ArrayNum * sizeof(TCHAR));
         }

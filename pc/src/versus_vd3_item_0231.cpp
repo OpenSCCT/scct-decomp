@@ -38,8 +38,6 @@ public:
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscat( TCHAR* D, const TCHAR* S );
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen( const TCHAR* S );
 INT appSprintf( TCHAR* Dest, const TCHAR* Fmt, ... );
-extern const TCHAR ExportTextItem_NameFmt[];      // L"%s\xa7(%i)="
-extern const TCHAR ExportTextItem_NameIndexFmt[]; // L"\xa7(%i)[%i]="
 
 class UObject
 {
@@ -178,12 +176,12 @@ void UStructProperty::ExportTextItem( TCHAR* ValueStr, BYTE* PropertyValue, BYTE
 					// Versus writes the member as an FName reference and tags the name.
 					if( It->ArrayDim == 1 )
 					{
-						ValueStr += appSprintf( ValueStr, ExportTextItem_NameFmt, *It->GetFName(), It->GetFName().GetIndex() );
+						ValueStr += appSprintf( ValueStr, L"%s\xa7(%i)=", *It->GetFName(), It->GetFName().GetIndex() );
 						It->GetFName().SetFlags( NAME_TagExport );
 					}
 					else
 					{
-						ValueStr += appSprintf( ValueStr, ExportTextItem_NameIndexFmt, It->GetFName().GetIndex(), Index );
+						ValueStr += appSprintf( ValueStr, L"\xa7(%i)[%i]=", It->GetFName().GetIndex(), Index );
 						It->GetFName().SetFlags( NAME_TagExport );
 					}
 					wcscat( ValueStr, Value );

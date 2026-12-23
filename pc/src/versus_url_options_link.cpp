@@ -42,14 +42,12 @@ __declspec(noinline) FStringArray &FStringArray::operator=(const FStringArray &O
     return *this;
 }
 
-extern const TCHAR Text_FArray[];
-
 // The function of the unit at 0xc550.
 __declspec(noinline) FStringArray::FStringArray(const FStringArray &Other)
 {
     ArrayNum = ArrayMax = Other.ArrayNum;
     if (ArrayMax)
-        Data = GMalloc->Malloc(ArrayMax * sizeof(FString), Text_FArray);
+        Data = GMalloc->Malloc(ArrayMax * sizeof(FString), L"FArray");
     ArrayNum = 0;
     for (INT i = 0; i < Other.ArrayNum; i++) {
         INT Index = FArray::Add(1, sizeof(FString));

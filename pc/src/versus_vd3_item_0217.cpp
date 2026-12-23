@@ -5,7 +5,6 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 
-
 #define CPF_Net 0x00000080
 
 TCHAR* __cdecl appSprintf( TCHAR* Dest, const TCHAR* Fmt, ... );
@@ -99,9 +98,6 @@ BYTE appCeilLogTwo( DWORD Arg );                       // RVA 0x12050
 INT ExtractNumberMarker_11960( TCHAR* Str );           // RVA 0x11960
 const TCHAR* ReadToken( const TCHAR* Buffer, TCHAR* String, INT MaxLen, UBOOL DottedNames ); // RVA 0x53ec0
 
-extern const TCHAR Text_EnumExportFmt[];     // 0x10c51738
-extern const TCHAR Text_EnumBadFmt[];        // 0x10c5175c
-
 // RVA 0x543b0
 INT UByteProperty::Link( FArchive& Ar, UProperty* Prev )
 {
@@ -145,11 +141,11 @@ void UByteProperty::ExportTextItem( TCHAR* ValueStr, BYTE* PropertyValue, BYTE* 
 		if( *PropertyValue < Enum->Names.Num() )
 		{
 			FName N = Enum->Names( *PropertyValue );
-			appSprintf( ValueStr, Text_EnumExportFmt, *N, N.GetIndex() );
+			appSprintf( ValueStr, L"%s\xa7(%i)", *N, N.GetIndex() );
 			N.SetFlags( 0x20000000 );
 		}
 		else
-			appSprintf( ValueStr, Text_EnumBadFmt, L"(INVALID)", 0 );
+			appSprintf( ValueStr, L"%s\xa7(%i)", L"(INVALID)", 0 );
 	}
 	else
 		appSprintf( ValueStr, L"%i", *PropertyValue );

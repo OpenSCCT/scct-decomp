@@ -13,7 +13,6 @@
 #include "versus_core_archive.h"
 #include "versus_core_math.h"
 
-
 class UObject;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
@@ -181,7 +180,6 @@ __declspec(noinline) FUnnamedStruct_cc620 &FUnnamedStruct_cc620::operator=(const
     return *this;
 }
 
-
 // RVA 0xcc710 / 0xcc820: instantiated below.
 template FArchive &operator<<(FArchive &Ar, TArray<FUnnamedElem_cd1b0> &A);
 template FArchive &operator<<(FArchive &Ar, TArray<FUnnamedElem_a4770> &A);
@@ -194,7 +192,6 @@ __declspec(noinline) FUnnamedElem_a4780::~FUnnamedElem_a4780() { External_Scaffo
 __declspec(noinline) FUnnamedElem_a4770::FUnnamedElem_a4770() {}
 struct FScaffoldPart { FScaffoldPart(); ~FScaffoldPart(); };
 extern INT *GScaffoldMode;
-extern const TCHAR ScaffoldTag[];
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A)
 {
     A.CountBytes(Ar);
@@ -203,7 +200,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A)
         A.ArrayMax = A.ArrayNum;
         if (A.Data == 0) {
             if (A.ArrayNum)
-                A.Data = GMalloc->Malloc(A.ArrayNum, ScaffoldTag);
+                A.Data = GMalloc->Malloc(A.ArrayNum, L"operator<<(TArray)");
             else
                 return Ar;
         } else {
@@ -268,7 +265,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
         A.ArrayMax = A.ArrayNum;
         if (A.Data == 0) {
             if (A.ArrayNum)
-                A.Data = GMalloc->Malloc(A.ArrayNum * 2, ScaffoldTag);
+                A.Data = GMalloc->Malloc(A.ArrayNum * 2, L"operator<<(TArray)");
             else
                 return Ar;
         } else {

@@ -10,7 +10,6 @@
 extern "C" __declspec(dllimport) double floor(double);
 
 // Plain element arrays are serialized as one block, allocated under this label.
-extern const TCHAR ArrayArchiveTag[];
 
 inline FArchive &operator<<(FArchive &Ar, FQuat &Quat)
 {
@@ -31,7 +30,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<FVector> &Array)
         if (!Array.Data) {
             if (!Array.ArrayMax)
                 return Ar;
-            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FVector), ArrayArchiveTag);
+            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FVector), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
             Array.Realloc(sizeof(FVector));
         } else {
@@ -57,7 +56,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<FCompressedQuatKey> &Array
             if (!Array.ArrayMax)
                 return Ar;
             Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FCompressedQuatKey),
-                                         ArrayArchiveTag);
+                                         L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
             Array.Realloc(sizeof(FCompressedQuatKey));
         } else {
@@ -83,7 +82,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<FCompressedVectorKey> &Arr
             if (!Array.ArrayMax)
                 return Ar;
             Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FCompressedVectorKey),
-                                         ArrayArchiveTag);
+                                         L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
             Array.Realloc(sizeof(FCompressedVectorKey));
         } else {
@@ -107,7 +106,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<short> &Array)
         if (!Array.Data) {
             if (!Array.ArrayMax)
                 return Ar;
-            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(short), ArrayArchiveTag);
+            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(short), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
             Array.Realloc(sizeof(short));
         } else {

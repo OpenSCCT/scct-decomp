@@ -21,8 +21,6 @@ inline INT appStricmp(const TCHAR* String1, const TCHAR* String2)
     return _wcsicmp(String1, String2);
 }
 
-extern TCHAR GEmptyTCHAR[]; // 0x10c10928, L""
-
 class FArray
 {
 public:
@@ -48,7 +46,7 @@ public:
     FString(const FString& Other);          // 0x4640
     ~FString();                             // 0x48b0
     FString Right(INT Count) const;         // 0x40310
-    const TCHAR* operator*() const { return Num() ? &(*this)(0) : GEmptyTCHAR; }
+    const TCHAR* operator*() const { return Num() ? &(*this)(0) : L""; }
 };
 
 class UObject;
@@ -187,7 +185,7 @@ void ALevelInfo::FindLocalPlayerController()
 void Driver_0399()
 {
     Escape(GNatives);
-    Escape(GEmptyTCHAR);
+    Escape(L"");
     Native p1 = (Native)&ALevelInfo::execGetLevelLoading;
     Native p2 = (Native)&ALevelInfo::execGetLevelSettings;
     Native p3 = (Native)&ALevelInfo::execGetLocalPlayerController;

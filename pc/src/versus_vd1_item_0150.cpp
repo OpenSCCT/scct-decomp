@@ -7,8 +7,6 @@
 #pragma pack(push, 4)
 typedef unsigned __int64 QWORD;
 
-extern TCHAR GEmptyTCHAR[]; // 0x10c10928, the empty string ""
-
 class FArray
 {
 public:
@@ -29,7 +27,7 @@ public:
 	~FString();
 	const TCHAR* operator*() const
 	{
-		return ArrayNum ? (const TCHAR*)Data : GEmptyTCHAR;
+		return ArrayNum ? (const TCHAR*)Data : L"";
 	}
 	INT Len() const
 	{
@@ -43,7 +41,6 @@ FString FString::Right(INT Count) const
 {
 	return FString(**this + Len() - Clamp(Count, 0, Len()));
 }
-
 
 struct FStateFrame
 {

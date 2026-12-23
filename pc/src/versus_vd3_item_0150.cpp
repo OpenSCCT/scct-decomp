@@ -15,8 +15,6 @@
 #pragma pack(push, 4)
 typedef unsigned __int64 QWORD;
 
-extern TCHAR GEmptyTCHAR[]; // 0x10c10928, the empty string ""
-
 extern "C" __declspec(dllimport) void* __cdecl memmove(void* Dest, const void* Src, unsigned int Count);
 
 inline void appMemzero(void* Dest, INT Count)
@@ -78,7 +76,7 @@ public:
     ~FString();
     const TCHAR* operator*() const
     {
-        return ArrayNum ? (const TCHAR*)Data : GEmptyTCHAR;
+        return ArrayNum ? (const TCHAR*)Data : L"";
     }
     TCHAR& operator[](INT i) { return ((TCHAR*)Data)[i]; }
     INT Len() const
@@ -103,7 +101,6 @@ FString FString::Caps() const
         New[i] = appToUpper(New[i]);
     return New;
 }
-
 
 struct FStateFrame
 {
@@ -187,7 +184,6 @@ public:
     BYTE unk_34[0x88 - 0x34];
     DWORD ClassFlags;       // +0x88
 };
-
 
 // RVA 0x1f850, reproduced here only so the link passes the iterator in ESI
 // (it belongs to another item).

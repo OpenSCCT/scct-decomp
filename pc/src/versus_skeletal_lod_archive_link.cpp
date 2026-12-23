@@ -8,7 +8,6 @@
 #include "versus_compact_index.inl"
 
 // Plain element arrays are serialized as one block, allocated under this label.
-extern const TCHAR ArrayArchiveTag[];
 
 template <class T> __forceinline FArchive &SerializeBlock(FArchive &Ar, TArray<T> &Array)
 {
@@ -19,7 +18,7 @@ template <class T> __forceinline FArchive &SerializeBlock(FArchive &Ar, TArray<T
         if (!Array.Data) {
             if (!Array.ArrayMax)
                 return Ar;
-            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(T), ArrayArchiveTag);
+            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(T), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
             Array.Realloc(sizeof(T));
         } else {

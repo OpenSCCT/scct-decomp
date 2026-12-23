@@ -23,7 +23,6 @@ inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : c + 'A' - '
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
 extern const TCHAR Text_FStringAssign[]; // L"FString::="
-extern const TCHAR Text_FArray[];        // L"FArray"
 
 class FArray
 {
@@ -65,7 +64,7 @@ FString &FString::operator=(const TCHAR *Other)
                 Data = (TCHAR *)GMalloc->Malloc(ArrayMax * sizeof(TCHAR), Text_FStringAssign);
             } else {
                 ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
-                Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), Text_FArray);
+                Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), L"FArray");
             }
             appMemcpy(Data, Other, ArrayNum * sizeof(TCHAR));
         }

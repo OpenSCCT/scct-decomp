@@ -20,8 +20,6 @@ ANSICHAR *appToAnsi(const TCHAR *Str, ANSICHAR *ACh);
 inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
 
-extern const ANSICHAR NameLineFormat[]; // "%s \xa7 %i \xa7 %i\r\n", at 0x10c6f800
-
 enum { NAME_SIZE = 64, NAME_SEPARATOR = 0xa7 };
 
 // AllocateNameEntry, inline here in retail
@@ -89,7 +87,7 @@ void SaveNamesToFile()
             ANSICHAR Line[128];
             ANSICHAR AnsiName[128];
             const ANSICHAR *Text = appToAnsi(Entry->Name, AnsiName);
-            sprintf(Line, NameLineFormat, Text, i, Flags & ~NAMEFILE_Omitted);
+            sprintf(Line, "%s \xa7 %i \xa7 %i\r\n", Text, i, Flags & ~NAMEFILE_Omitted);
             for (ANSICHAR *Char = Line; *Char; Char++)
                 Ar->Serialize(Char, 1);
         }

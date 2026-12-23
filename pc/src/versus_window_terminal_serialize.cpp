@@ -44,7 +44,6 @@ inline void appStrncat(TCHAR *Dest, const TCHAR *Source, INT MaxLen)
 }
 
 // Retail keeps each use of these texts in its own writable copy.
-extern TCHAR EmptySelection[];          // L""
 
 // WTerminal::Serialize: adds a line above the one being typed and drops the oldest lines.
 void WTerminal::Serialize(const TCHAR *Text, EName Event)
@@ -60,7 +59,7 @@ void WTerminal::Serialize(const TCHAR *Text, EName Event)
             INT NewLineCount = Max(LineCount - SlackLines, 0);
             INT Index = SendMessageX(Display, EM_LINEINDEX, LineCount - NewLineCount, 0);
             SendMessageX(Display, EM_SETSEL, 0, Index);
-            Display.ReplaceSelection(EmptySelection);
+            Display.ReplaceSelection(L"");
             INT Length = Display.GetLength();
             SendMessageX(Display, EM_SETSEL, Length, Length);
             SendMessageX(Display, EM_SCROLLCARET, 0, 0);

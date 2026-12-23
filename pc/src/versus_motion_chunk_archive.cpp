@@ -26,7 +26,6 @@ FArchive &operator<<(FArchive &Ar, MotionChunk &Move)
 }
 
 // Allocation label used by the bulk bone-index serializer.
-extern const TCHAR ArrayArchiveTag[];
 
 FArchive &operator<<(FArchive &Ar, TArray<DWORD> &Array)
 {
@@ -37,7 +36,7 @@ FArchive &operator<<(FArchive &Ar, TArray<DWORD> &Array)
         if (!Array.Data) {
             if (!Array.ArrayNum)
                 return Ar;
-            Array.Data = GMalloc->Malloc(Array.ArrayNum * sizeof(DWORD), ArrayArchiveTag);
+            Array.Data = GMalloc->Malloc(Array.ArrayNum * sizeof(DWORD), L"operator<<(TArray)");
         } else if (Array.ArrayNum) {
             Array.Realloc(sizeof(DWORD));
         } else {
