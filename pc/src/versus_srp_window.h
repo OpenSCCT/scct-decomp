@@ -6,7 +6,7 @@
 #include "versus_srp_packet.h"
 
 // The parts of STLport's vector that elements with a constructor and a destructor use. The
-// class is kept apart from the vector of versus_stlport_vector.h, whose elements move whole.
+// class is kept apart from the vector of versus_srp_vector.h, whose elements move whole.
 namespace _STL {
     template <class T>
     inline T* value_pointer( T* )

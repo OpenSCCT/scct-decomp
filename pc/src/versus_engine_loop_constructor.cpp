@@ -9,13 +9,9 @@
 #include "versus_core_globals.h"
 #include "versus_timing.h"
 #include "versus_window_globals.h"
+#include "versus_windows_system_types.h"
 
 typedef void *HANDLE;
-
-struct LARGE_INTEGER {
-    DWORD LowPart;
-    INT HighPart;
-};
 
 extern "C" __declspec(dllimport) DWORD __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) HANDLE __stdcall GetCurrentThread();

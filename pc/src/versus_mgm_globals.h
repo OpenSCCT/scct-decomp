@@ -10,7 +10,7 @@
 // Plays the sounds of the menus. Vtable at VA 0x10c032f8.
 class MgmSoundPlayer {
 public:
-    virtual ~MgmSoundPlayer();
+    virtual ~MgmSoundPlayer() {}
     virtual void PlayerSlot1(INT, INT);
     virtual void PlaySound(INT Sound);
 };
@@ -29,6 +29,7 @@ void SetMgmMenuSystem(FMagmaManager *MenuSystem);
 void SetMgmSoundPlayer(MgmSoundPlayer *Player);
 void SetMgmHost(MgmHost *Host);
 
+void CreateMgmInterpolator();
 void CreateMgmTimings();
 void CreateMgmRenderState();
 void DestroyMgmRenderState();

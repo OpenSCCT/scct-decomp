@@ -1,5 +1,5 @@
 // Work item 0037 (LTCG retry): Versus RVA 0x9550-0x9775.
-// FFileManagerWindows::IsDrive and the FArchiveFileReader buffered reader
+// FFileManagerGeneric::IsDrive and the FArchiveFileReader buffered reader
 // (UE2 FFileManagerWindows.h). These objects were built with /GL and linked
 // with /LTCG, which gave them custom register conventions.
 
@@ -10,6 +10,8 @@
 #include "versus_memory_operators.h"
 #include "versus_core_archive.h"
 #include "versus_core_output_device.h"
+#include "versus_file_archives.h"
+#include "versus_windows_file_manager.h"
 
 typedef void *HANDLE;
 typedef unsigned int size_t;
@@ -38,7 +40,7 @@ INT appGetVarArgs(TCHAR *Dest, INT Count, const TCHAR *&Fmt, va_list ArgPtr);
 extern TCHAR appGetSystemErrorMessage_Msg[1024]; // local static in appGetSystemErrorMessage
 
 #pragma auto_inline(off)
-const TCHAR *appGetSystemErrorMessage(INT Error = 0)
+const TCHAR *appGetSystemErrorMessage(INT Error)
 {
     *appGetSystemErrorMessage_Msg = 0;
     if (Error == 0)
@@ -94,14 +96,8 @@ void FOutputDevice::Logf(const TCHAR *Fmt, ...)
 }
 #pragma auto_inline(on)
 
-class FFileManagerWindows
-{
-public:
-    UBOOL IsDrive(const TCHAR *Path);
-};
-
 // 0x9550
-UBOOL FFileManagerWindows::IsDrive(const TCHAR *Path)
+UBOOL FFileManagerGeneric::IsDrive(const TCHAR *Path)
 {
     if (appStricmp(Path, L"") == 0)
         return 1;
@@ -118,23 +114,6 @@ UBOOL FFileManagerWindows::IsDrive(const TCHAR *Path)
     else
         return 0;
 }
-
-class FArchiveFileReader : public FArchive
-{
-public:
-    FArchiveFileReader(HANDLE InHandle, FOutputDevice *InError, INT InSize);
-    ~FArchiveFileReader();
-    virtual void Precache(INT HintCount);
-    UBOOL Close();
-
-    HANDLE Handle;          // 0x40
-    FOutputDevice *Error;   // 0x44
-    INT Size;               // 0x48
-    INT Pos;                // 0x4c
-    INT BufferBase;         // 0x50
-    INT BufferCount;        // 0x54
-    unsigned char *Buffer;  // 0x58
-};
 
 // 0x9640
 FArchiveFileReader::FArchiveFileReader(HANDLE InHandle, FOutputDevice *InError, INT InSize)
@@ -176,7 +155,7 @@ void FArchiveFileReader::Precache(INT HintCount)
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-UBOOL Driver_9550(FFileManagerWindows *F, const TCHAR *P) { return F->IsDrive(P); }
+UBOOL Driver_9550(FFileManagerGeneric *F, const TCHAR *P) { return F->IsDrive(P); }
 void Driver_9640(void *Mem, HANDLE H, FOutputDevice *E, INT S) { new(Mem) FArchiveFileReader(H, E, S); }
 void Driver_96c0(FArchiveFileReader *R, FArchiveFileReader *R2) { R->FArchiveFileReader::~FArchiveFileReader(); R2->FArchiveFileReader::~FArchiveFileReader(); }
 void Driver_96f0(FArchiveFileReader *R, INT N) { R->FArchiveFileReader::Precache(N); }

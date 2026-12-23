@@ -2,6 +2,27 @@
 
 #include "versus_ubi_lobby_servers.h"
 
+typedef _STL::map<int, UbiAddress, _STL::less<int>, ExtAlloc::Allocator<UbiAddressMap::value_type> >
+    UbiAddressMapBase;
+typedef _STL::_Rb_tree_node<UbiAddressMap::value_type>* UbiAddressNode;
+
+namespace _STL {
+    // FAKEMATCH: the original is map::find itself. In RemoveServer the program has it expanded one
+    // step further than the compiler goes with the header's member.
+    template <>
+    inline UbiAddressMapBase::iterator UbiAddressMapBase::find( const int& Key )
+    {
+        return iterator( (UbiAddressNode)_M_t._M_find( Key ) );
+    }
+
+    // FAKEMATCH: the original is map::end itself, for the same reason.
+    template <>
+    inline UbiAddressMapBase::iterator UbiAddressMapBase::end()
+    {
+        return iterator( _M_t._M_header._M_data );
+    }
+}
+
 // SendToAllServers: sends a lobby message to every connected server. Its unit is recorded
 // elsewhere; it is repeated here because the compiler treats the first function that destroys a
 // list of data differently from those that follow it.
@@ -29,7 +50,7 @@ bool CLobbySrvConnectionList::RemoveServer( int ServerId )
 
     ExtAlloc::list<int>::iterator User;
 
-    for ( User = ( *Found ).second.Users.begin(); User != ( *Found ).second.Users.end(); ++User ) {
+    for ( User = ( *Found ).second.Users.begin(); User != ( *Found ).second.Users.end(); User++ ) {
         Values.Add( *User );
         Values.Add( ServerId );
         Message.Add( 0x37 );

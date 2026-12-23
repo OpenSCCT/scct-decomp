@@ -12,33 +12,9 @@
 #include "versus_malloc.h"
 #include "versus_memory_operators.h"
 #include "versus_core_archive.h"
+#include "versus_file_archives.h"
 
 extern "C" int uncompress( BYTE* Dest, DWORD* DestLen, const BYTE* Source, DWORD SourceLen );
-
-class FArchiveCompressedReader_9be0 : public FArchive
-{
-public:
-	FArchiveCompressedReader_9be0( FArchive* InInner );
-	~FArchiveCompressedReader_9be0();
-	void CloseInner()
-	{
-		if( Inner )
-		{
-			Inner->Close();
-			delete Inner;
-			Inner = 0;
-		}
-	}
-	UBOOL Close();
-
-	FArchive* Inner;
-	INT Pos;
-	INT BufferBase;
-	INT Size;
-	INT Total;
-	BYTE* Buffer;
-	BYTE* CompressedBuffer;
-};
 
 // RVA 0x9be0
 FArchiveCompressedReader_9be0::FArchiveCompressedReader_9be0( FArchive* InInner )

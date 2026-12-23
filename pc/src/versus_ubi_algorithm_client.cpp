@@ -4,35 +4,25 @@
 #include "versus_ubi_algorithm_client.h"
 #include <string.h>
 
+// ConstructCall: a call copied into a node of the queue.
+inline void ConstructCall( AlgorithmCall* Where, const AlgorithmCall& Value )
+{
+    new ( Where ) AlgorithmCall( Value );
+}
+
+namespace _STL {
+    // FAKEMATCH: the original is _Construct itself. The program calls the copy constructor of the
+    // shared pointer here; with one step less the compiler expands it.
+    template <>
+    inline void _Construct( AlgorithmCall* Where, const AlgorithmCall& Value )
+    {
+        ConstructCall( Where, Value );
+    }
+}
+
 extern "C" long __cdecl time( long* Out );
 extern "C" double __cdecl difftime( long End, long Start );
 extern "C" char* __cdecl strncpy( char* Target, const char* Source, size_t Size );
-
-namespace _STL {
-    // Rb_global::increment: the next node in order.
-    template <class Dummy>
-    Rb_tree_node_base* __cdecl Rb_global<Dummy>::increment( Rb_tree_node_base* Node )
-    {
-        if ( Node->Right != 0 ) {
-            Node = Node->Right;
-            while ( Node->Left != 0 ) {
-                Node = Node->Left;
-            }
-        } else {
-            Rb_tree_node_base* Parent = Node->Parent;
-
-            while ( Node == Parent->Right ) {
-                Node = Parent;
-                Parent = Parent->Parent;
-            }
-            // A one-node tree whose root is the leftmost node has already come to the header.
-            if ( Node->Right != Parent ) {
-                Node = Parent;
-            }
-        }
-        return Node;
-    }
-}
 
 // AlgorithmClient::Open: takes the name of the set of algorithms to call.
 int AlgorithmClient::Open( const char* InName )

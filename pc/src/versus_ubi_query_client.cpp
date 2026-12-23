@@ -1,14 +1,14 @@
 // versus_ubi_query_client.cpp -- the ubi.com query client's requests and replies
 
 #include "versus_ubi_empty_text.h"
-#include "versus_ubi_service_clients.h"
+#include "versus_ubi_query_client.h"
 
 extern "C" int __cdecl strcmp( const char* First, const char* Second );
 #pragma intrinsic( strcmp )
 
-// UbiQueryClient::ReadResult: reads the result of a reply to a request; a refusal carries an
+// QueryClient::ReadResult: reads the result of a reply to a request; a refusal carries an
 // error number
-bool UbiQueryClient::ReadResult( unsigned char Type, unsigned char* Result, int* Error )
+bool QueryClient::ReadResult( unsigned char Type, unsigned char* Result, int* Error )
 {
     unsigned char Echo;
 
@@ -33,8 +33,8 @@ bool UbiQueryClient::ReadResult( unsigned char Type, unsigned char* Result, int*
     return false;
 }
 
-// UbiQueryClient::ReadReply98: a reply with three texts. No request of this client has its type
-bool UbiQueryClient::ReadReply98( unsigned char* Result, int* Error, char* First, char* Second,
+// QueryClient::ReadReply98: a reply with three texts. No request of this client has its type
+bool QueryClient::ReadReply98( unsigned char* Result, int* Error, char* First, char* Second,
     char* Third )
 {
     TakeMessage( 0x98 );
@@ -60,8 +60,8 @@ bool UbiQueryClient::ReadReply98( unsigned char* Result, int* Error, char* First
     return true;
 }
 
-// UbiQueryClient::SendRequest4f
-int UbiQueryClient::SendRequest4f( const char* Text )
+// QueryClient::SendRequest4f
+int QueryClient::SendRequest4f( const char* Text )
 {
     if ( !Connection ) {
         return 0x82256000;
@@ -76,8 +76,8 @@ int UbiQueryClient::SendRequest4f( const char* Text )
     return 0x82256223;
 }
 
-// UbiQueryClient::SendRequest50
-int UbiQueryClient::SendRequest50( const char* Text )
+// QueryClient::SendRequest50
+int QueryClient::SendRequest50( const char* Text )
 {
     if ( !Connection ) {
         return 0x82256000;
@@ -92,8 +92,8 @@ int UbiQueryClient::SendRequest50( const char* Text )
     return 0x82256223;
 }
 
-// UbiQueryClient::SendRequest54
-int UbiQueryClient::SendRequest54()
+// QueryClient::SendRequest54
+int QueryClient::SendRequest54()
 {
     if ( !Connection ) {
         return 0x82256000;
@@ -104,8 +104,8 @@ int UbiQueryClient::SendRequest54()
     return 0x2250000;
 }
 
-// UbiQueryClient::ReadReply4f: a refusal carries the text one list deeper
-bool UbiQueryClient::ReadReply4f( int* Status, char* Text )
+// QueryClient::ReadReply4f: a refusal carries the text one list deeper
+bool QueryClient::ReadReply4f( int* Status, char* Text )
 {
     unsigned char Result;
     int Code;
@@ -146,8 +146,8 @@ bool UbiQueryClient::ReadReply4f( int* Status, char* Text )
     return true;
 }
 
-// UbiQueryClient::ReadReply50: a refusal carries the text one list deeper
-bool UbiQueryClient::ReadReply50( int* Status, char* Text )
+// QueryClient::ReadReply50: a refusal carries the text one list deeper
+bool QueryClient::ReadReply50( int* Status, char* Text )
 {
     unsigned char Result;
     int Code;
@@ -178,8 +178,8 @@ bool UbiQueryClient::ReadReply50( int* Status, char* Text )
     return true;
 }
 
-// UbiQueryClient::ReadReply54
-bool UbiQueryClient::ReadReply54( int* Status )
+// QueryClient::ReadReply54
+bool QueryClient::ReadReply54( int* Status )
 {
     unsigned char Result;
     int Code;
@@ -196,8 +196,8 @@ bool UbiQueryClient::ReadReply54( int* Status )
     return true;
 }
 
-// UbiQueryClient::ReadReply55: a text of at most 16 characters
-bool UbiQueryClient::ReadReply55( char* Text )
+// QueryClient::ReadReply55: a text of at most 16 characters
+bool QueryClient::ReadReply55( char* Text )
 {
     TakeMessage( 0x55 );
     if ( !Message ) {

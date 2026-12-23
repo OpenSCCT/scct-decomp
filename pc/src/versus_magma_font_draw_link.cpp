@@ -3,13 +3,13 @@
 
 template <class T> inline T Min(const T A, const T B) { return (A < B) ? A : B; }
 
-// FAKEMATCH: the original is UnnamedViewport_152560::ComputeAspectScale, 0x152560, which reads
+// FAKEMATCH: the original is FMagmaManager::ComputeAspectScale, 0x152560, which reads
 // both sizes from the object. The two locals only make the caller give up edx over the call.
 // The scale that fits a 4:3 page into the screen
-__declspec(noinline) FLOAT UnnamedViewport_152560::ComputeAspectScale(INT Width, INT Height)
+__declspec(noinline) FLOAT FMagmaManager::ComputeAspectScale(INT Width, INT Height)
 {
-    INT ScreenX = SizeX;
-    INT ScreenY = SizeY;
+    INT ScreenX = CanvasWidth;
+    INT ScreenY = CanvasHeight;
     if ((FLOAT)ScreenX > (FLOAT)ScreenY * (4.0f / 3.0f))
         return (1.0f / (FLOAT)Width) * (FLOAT)ScreenY * (4.0f / 3.0f);
     return (1.0f / (FLOAT)Height) * (FLOAT)ScreenX * (3.0f / 4.0f);

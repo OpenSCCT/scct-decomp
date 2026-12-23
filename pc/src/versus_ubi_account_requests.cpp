@@ -1,13 +1,13 @@
 // versus_ubi_account_requests.cpp -- account requests to a ubi.com server and their replies
 
 #include "versus_ubi_empty_text.h"
-#include "versus_ubi_service_clients.h"
+#include "versus_ubi_account_client.h"
 
 extern "C" char* __cdecl strcpy( char* Target, const char* Source );
 #pragma intrinsic( strcpy )
 
-// UbiAccountClient::TakeMessage: replaces the held message by the next one of a type
-void UbiAccountClient::TakeMessage( unsigned short Type )
+// AccountClient::TakeMessage: replaces the held message by the next one of a type
+void AccountClient::TakeMessage( unsigned short Type )
 {
     if ( Message ) {
         delete Message;
@@ -16,15 +16,15 @@ void UbiAccountClient::TakeMessage( unsigned short Type )
     Message = Messages->Take( Type );
 }
 
-// UbiAccountClient::CopyText
-void UbiAccountClient::CopyText( char* Target, const char* Source )
+// AccountClient::CopyText
+void AccountClient::CopyText( char* Target, const char* Source )
 {
     strcpy( Target, Source );
 }
 
-// UbiAccountClient::ReadResult: reads the result of a reply to a request; a refusal carries an
+// AccountClient::ReadResult: reads the result of a reply to a request; a refusal carries an
 // error number
-bool UbiAccountClient::ReadResult( unsigned char Type, unsigned char* Result, int* Error )
+bool AccountClient::ReadResult( unsigned char Type, unsigned char* Result, int* Error )
 {
     unsigned char Echo;
 
@@ -49,8 +49,8 @@ bool UbiAccountClient::ReadResult( unsigned char Type, unsigned char* Result, in
     return false;
 }
 
-// UbiAccountClient::Open: connects and starts the secure transmission
-bool UbiAccountClient::Open( const char* Address, unsigned short Port )
+// AccountClient::Open: connects and starts the secure transmission
+bool AccountClient::Open( const char* Address, unsigned short Port )
 {
     if ( Connection && Connection->Connect( Address, Port, 1, 30, 0, 0 ) ) {
         return Connection->InitializeSecureTransmission();
@@ -58,8 +58,8 @@ bool UbiAccountClient::Open( const char* Address, unsigned short Port )
     return false;
 }
 
-// UbiAccountClient::SendRequest66
-bool UbiAccountClient::SendRequest66( const char* First, const char* Second, const char* Third,
+// AccountClient::SendRequest66
+bool AccountClient::SendRequest66( const char* First, const char* Second, const char* Third,
     bool bFourth )
 {
     if ( !Connection ) {
@@ -76,8 +76,8 @@ bool UbiAccountClient::SendRequest66( const char* First, const char* Second, con
     return true;
 }
 
-// UbiAccountClient::SendRequest4d
-bool UbiAccountClient::SendRequest4d( const char* Text )
+// AccountClient::SendRequest4d
+bool AccountClient::SendRequest4d( const char* Text )
 {
     if ( !Connection ) {
         return false;
@@ -89,8 +89,8 @@ bool UbiAccountClient::SendRequest4d( const char* Text )
     return true;
 }
 
-// UbiAccountClient::SendRequest5d
-bool UbiAccountClient::SendRequest5d()
+// AccountClient::SendRequest5d
+bool AccountClient::SendRequest5d()
 {
     if ( !Connection ) {
         return false;
@@ -101,8 +101,8 @@ bool UbiAccountClient::SendRequest5d()
     return true;
 }
 
-// UbiAccountClient::SendRequest13
-bool UbiAccountClient::SendRequest13( const char* Text )
+// AccountClient::SendRequest13
+bool AccountClient::SendRequest13( const char* Text )
 {
     if ( !Connection ) {
         return false;
@@ -114,8 +114,8 @@ bool UbiAccountClient::SendRequest13( const char* Text )
     return true;
 }
 
-// UbiAccountClient::SendRequest62
-bool UbiAccountClient::SendRequest62( const char* First, const char* Second, const char* Third,
+// AccountClient::SendRequest62
+bool AccountClient::SendRequest62( const char* First, const char* Second, const char* Third,
     const char* Fourth, const char* Fifth )
 {
     if ( !Connection ) {
@@ -133,8 +133,8 @@ bool UbiAccountClient::SendRequest62( const char* First, const char* Second, con
     return true;
 }
 
-// UbiAccountClient::SendRequest01
-bool UbiAccountClient::SendRequest01( const char* First, const char* Second, const char* Third,
+// AccountClient::SendRequest01
+bool AccountClient::SendRequest01( const char* First, const char* Second, const char* Third,
     const char* Fourth, const char* Fifth, const char* Sixth, const char* Seventh )
 {
     if ( !Connection ) {
@@ -153,8 +153,8 @@ bool UbiAccountClient::SendRequest01( const char* First, const char* Second, con
     return true;
 }
 
-// UbiAccountClient::SendRequestde
-bool UbiAccountClient::SendRequestde( const char* Text )
+// AccountClient::SendRequestde
+bool AccountClient::SendRequestde( const char* Text )
 {
     if ( !Connection ) {
         return false;
@@ -166,10 +166,10 @@ bool UbiAccountClient::SendRequestde( const char* Text )
     return true;
 }
 
-// UbiAccountClient::ReadReply13: the answer to SendRequest13, seven texts about an account.
+// AccountClient::ReadReply13: the answer to SendRequest13, seven texts about an account.
 // guess: the first of them is the name that was asked for. The binary value is never used; the
 // program constructs and destroys it all the same.
-bool UbiAccountClient::ReadReply13( unsigned char* Result, char* First, char* Second, char* Third,
+bool AccountClient::ReadReply13( unsigned char* Result, char* First, char* Second, char* Third,
     char* Fourth, char* Fifth, char* Name, char* Last, int* Error )
 {
     clDataList Details;
@@ -209,8 +209,8 @@ bool UbiAccountClient::ReadReply13( unsigned char* Result, char* First, char* Se
     return true;
 }
 
-// UbiAccountClient::ReadReply5d: a text and a number
-bool UbiAccountClient::ReadReply5d( unsigned char* Result, char* Text, int* Number, int* Error )
+// AccountClient::ReadReply5d: a text and a number
+bool AccountClient::ReadReply5d( unsigned char* Result, char* Text, int* Number, int* Error )
 {
     clDataStr* String;
     clDataList Details;
@@ -235,8 +235,8 @@ bool UbiAccountClient::ReadReply5d( unsigned char* Result, char* Text, int* Numb
     return true;
 }
 
-// UbiAccountClient::ReadMessageb5: a number and a text
-bool UbiAccountClient::ReadMessageb5( int* Number, char* Text )
+// AccountClient::ReadMessageb5: a number and a text
+bool AccountClient::ReadMessageb5( int* Number, char* Text )
 {
     clDataStr* String;
 
@@ -257,8 +257,8 @@ bool UbiAccountClient::ReadMessageb5( int* Number, char* Text )
     return true;
 }
 
-// UbiAccountClient::ReadReplyde: two texts
-bool UbiAccountClient::ReadReplyde( unsigned char* Result, char* First, char* Second, int* Error )
+// AccountClient::ReadReplyde: two texts
+bool AccountClient::ReadReplyde( unsigned char* Result, char* First, char* Second, int* Error )
 {
     clDataList Details;
 

@@ -3,7 +3,7 @@
 #ifndef VERSUS_UBI_LADDER_REQUEST_H
 #define VERSUS_UBI_LADDER_REQUEST_H
 
-#include "versus_ubi_stl.h"
+#include "versus_ubi_allocation.h"
 
 extern "C" char* __cdecl strncpy( char* Target, const char* Source, size_t Size );
 

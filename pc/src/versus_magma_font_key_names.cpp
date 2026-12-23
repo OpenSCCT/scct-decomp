@@ -3,12 +3,10 @@
 // Class and member names of the Magma library are invented; they follow their roles.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_magma_font.h"
+#include "versus_mgm_menu_system.h"
+#include <wchar.h>
 
-
-extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
-extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
-extern "C" __declspec(dllimport) int __cdecl _wcsnicmp(const TCHAR *A, const TCHAR *B,
-    unsigned int Count);
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
 class FString {
@@ -42,39 +40,6 @@ class UViewport {
 public:
     BYTE unk_00[0x30];
     APlayerController *Actor;                   // 0x30
-};
-
-struct MgmMenuSystem {
-    BYTE unk_00[0x38];
-    UViewport *Viewport;                        // 0x38
-};
-extern MgmMenuSystem *GMgmMenuSystem;
-
-struct MgmTextStyle;
-
-// A font whose glyphs were drawn into texture pages.
-class MgmFont {
-public:
-    virtual ~MgmFont();
-    virtual void VirtualSlot1();
-    virtual void DrawText(const TCHAR *Text, INT X, INT Y, const MgmTextStyle &Style,
-                          FLOAT SpaceWidth, INT Length, bool bShadow);
-    virtual void Prepare(TCHAR *Text);
-    virtual INT GetCharacterWidth(TCHAR Character);
-    virtual INT GetLineWidth(const TCHAR *Text);
-    virtual bool IsScalable();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual bool CreateTextures();
-    virtual bool LoadPages(const char *Folder, INT Set);
-};
-
-// The program's font: a backslash in a text names an icon or a key.
-class FMagmaFont : public MgmFont {
-public:
-    virtual void Prepare(TCHAR *Text);
-    virtual UBOOL FindIcon(TCHAR Code, INT &U, INT &V, FLOAT &XL, FLOAT &YL);
-    virtual INT FindKeyForBinding(const TCHAR *Binding, APlayerController *PC);
 };
 
 // Scaffolding for the link, not part of the unit. Its text comes first in the file's data, as the

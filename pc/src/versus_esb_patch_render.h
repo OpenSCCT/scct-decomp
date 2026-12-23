@@ -10,16 +10,10 @@
 #include "versus_malloc.h"
 #include "versus_scene_list.h"
 #include "versus_timing.h"
+#include "versus_windows_system_types.h"
 
 typedef unsigned __int64 QWORD;
 
-union LARGE_INTEGER {
-    struct {
-        DWORD LowPart;
-        INT HighPart;
-    };
-    __int64 QuadPart;
-};
 extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
 
 // The processor's cycle counter, or the system's counter where that is in use.

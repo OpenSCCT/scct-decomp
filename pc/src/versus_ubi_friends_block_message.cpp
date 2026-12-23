@@ -1,26 +1,8 @@
 // versus_ubi_friends_block_message.cpp -- the friends service's message with a block of bytes
 //
-// The client has no type information: its name and its members' are invented, and a reader
-// carries the number of its message type. The rest of the client is in
-// versus_ubi_friends_client.cpp; the class here declares what this message needs.
+// The rest of the client is in versus_ubi_friends_client.cpp.
 
-#include "versus_ubi_connection.h"
-
-// FriendsClient: sends the requests of the friends service and reads its messages.
-class FriendsClient {
-public:
-    bool SendRequest5c();
-    bool ReadMessage5a( char* Text, char** Block, int* BlockSize );
-
-private:
-    // TakeMessage: replaces the held message by the next one of a type.
-    void TakeMessage( unsigned char Type );
-    void CopyText( char* Target, const char* Source );
-
-    int unk_00;
-    CCurMessage* Message;
-    CConnection* Connection;
-};
+#include "versus_ubi_query_client.h"
 
 // ReadBlock: allocates a block and fills it from a piece of a list. The name is invented; the
 // image shows it only expanded.
@@ -31,10 +13,10 @@ inline bool ReadBlock( const clDataList& List, char** Block, const int* BlockSiz
     return List.GetBytes( *Block, *BlockSize, Index );
 }
 
-// FriendsClient::SendRequest5c: recorded from versus_ubi_friends_client.cpp. It stands before
+// QueryClient::SendRequest5c: recorded from versus_ubi_friends_client.cpp. It stands before
 // ReadMessage5a in the image too, whose bytes show that the compiler had seen a function with a
 // clDataList before it.
-bool FriendsClient::SendRequest5c()
+bool QueryClient::SendRequest5c()
 {
     if ( !Connection ) {
         return false;
@@ -46,8 +28,8 @@ bool FriendsClient::SendRequest5c()
     return true;
 }
 
-// FriendsClient::ReadMessage5a: a text and a block of bytes, which the caller frees.
-bool FriendsClient::ReadMessage5a( char* Text, char** Block, int* BlockSize )
+// QueryClient::ReadMessage5a: a text and a block of bytes, which the caller frees.
+bool QueryClient::ReadMessage5a( char* Text, char** Block, int* BlockSize )
 {
     clDataList Content;
     clDataStr* String;

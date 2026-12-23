@@ -5,6 +5,7 @@
 #include "unreal_types.h"
 #include "versus_message_box.h"
 #include "versus_core_globals.h"
+#include "versus_progress_window.h"
 
 typedef struct HWND__ *HWND;
 enum { SW_HIDE = 0, WM_COMMAND = 0x111, IDYES = 6 };
@@ -18,28 +19,6 @@ __declspec(dllimport) INT __cdecl _vsnwprintf(TCHAR *Dest, unsigned int Count,
 }
 __declspec(dllimport) long __stdcall SendMessageX(struct HWND__ *Window, unsigned int Message,
                                                   unsigned int wParam, long lParam);
-
-class FProgressWindow {
-public:
-    virtual void Serialize(const TCHAR *Text, INT Event);
-    virtual void Flush();
-    virtual UBOOL __cdecl YesNof(const TCHAR *Format, ...);
-    virtual void BeginSlowTask(const TCHAR *Task, UBOOL StatusWindow);
-    virtual void EndSlowTask();
-    virtual UBOOL __cdecl StatusUpdatef(INT Numerator, INT Denominator, const TCHAR *Format, ...);
-    virtual void Virtual6();
-    virtual void SendCommand8015();
-    virtual void SendCommand8016();
-    virtual void SendCommand8036();
-    virtual void SendCommand8017();
-
-    INT unk_4[2];
-    INT SlowTaskCount;
-    HWND hWndProgressBar;
-    HWND hWndProgressText;
-    HWND hWndProgressDlg;
-    struct HWND__ *hWndCommands;
-};
 
 // FProgressWindow::Serialize: shows a prompt of the client in a message box
 void FProgressWindow::Serialize(const TCHAR *Text, INT Event)

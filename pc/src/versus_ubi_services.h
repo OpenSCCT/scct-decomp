@@ -9,6 +9,7 @@
 
 #include "versus_ubi_callbacks.h"
 #include "versus_ubi_group_data.h"
+#include "versus_ubi_ladder_request.h"
 
 extern "C" void* __cdecl memset( void* Memory, int Value, size_t Count );
 #pragma intrinsic( memset )
@@ -102,11 +103,6 @@ public:
     SharedPointer<clDataList> Message;
     AlgorithmCallback Callback;
     int UserData;
-};
-
-class CLadderRequest : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    virtual ~CLadderRequest();
 };
 
 class CLadderResults : public virtual ExtAlloc::OverrideAllocOperators {

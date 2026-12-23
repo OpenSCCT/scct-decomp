@@ -135,11 +135,9 @@ bool UbiGroupManager::GetOwnName( unsigned short Group, char* Name )
 }
 
 // UbiGroupManager::AddGroup: adds a group, not connected yet, and keeps the numbers in order.
-// guess: the first search asks the map's tree; through map::find this compiler expands one
-// destructor less than the program has.
 bool UbiGroupManager::AddGroup( unsigned short Group, const char* Name, unsigned short Port )
 {
-    if ( Groups.Tree.find( Group ) != Groups.end() ) {
+    if ( Groups.find( Group ) != Groups.end() ) {
         return true;
     }
 
@@ -147,7 +145,7 @@ bool UbiGroupManager::AddGroup( unsigned short Group, const char* Name, unsigned
 
     Position = Groups.begin();
     while ( Position != Groups.end() && ( *Position ).first <= Group ) {
-        ++Position;
+        Position++;
     }
 
     UbiGroup Added;
@@ -192,12 +190,14 @@ bool UbiGroupManager::RemoveAllGroups()
 }
 
 // UbiGroupManager::AddMember: gives a new member the next number; false when it is known
+// FAKEMATCH: the original compares with Groups.end(), without the cast. With it the compiler
+// expands one step more of the insertion, as the program has it.
 bool UbiGroupManager::AddMember( unsigned short Group, const char* Name, int, unsigned short A,
     unsigned short B )
 {
     UbiGroupMap::iterator Found = Groups.find( Group );
 
-    if ( Found == Groups.end() ) {
+    if ( Found == ( (const UbiGroupMap&)Groups ).end() ) {
         return false;
     }
     if ( FindMember( Group, Name, A, B ) != 0 ) {

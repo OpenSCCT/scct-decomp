@@ -3,7 +3,7 @@
 #ifndef VERSUS_STLPORT_HASHTABLE_H
 #define VERSUS_STLPORT_HASHTABLE_H
 
-#include "versus_stlport_vector.h"
+#include "versus_srp_vector.h"
 
 namespace _STL {
     template <class T1, class T2>

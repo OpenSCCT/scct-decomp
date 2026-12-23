@@ -6,6 +6,8 @@
 
 #include "versus_mgm_areas.h"
 
+class FArchive;
+class UGameEngine;
 class UViewport;
 
 struct MgmPageStackEntry {
@@ -59,8 +61,14 @@ public:
     FMagmaManager();
     virtual ~FMagmaManager();
 
-    INT unk_34;
-    UViewport *Viewport;
+    // The scale that fits a 4:3 page of a size into the canvas.
+    FLOAT ComputeAspectScale(INT Width, INT Height);
+
+    // Keeps what the menus show from being collected.
+    void Serialize(FArchive &Ar);
+
+    UGameEngine *Engine;                        // 0x34
+    UViewport *Viewport;                        // 0x38
 };
 
 extern FMagmaManager *GMgmMenuSystem;

@@ -4,32 +4,6 @@
 
 extern "C" char* __cdecl strncpy( char* Target, const char* Source, size_t Size );
 
-namespace _STL {
-    // Rb_global::increment: the next node in order.
-    template <class Dummy>
-    Rb_tree_node_base* __cdecl Rb_global<Dummy>::increment( Rb_tree_node_base* Node )
-    {
-        if ( Node->Right != 0 ) {
-            Node = Node->Right;
-            while ( Node->Left != 0 ) {
-                Node = Node->Left;
-            }
-        } else {
-            Rb_tree_node_base* Parent = Node->Parent;
-
-            while ( Node == Parent->Right ) {
-                Node = Parent;
-                Parent = Parent->Parent;
-            }
-            // A one-node tree whose root is the leftmost node has already come to the header.
-            if ( Node->Right != Parent ) {
-                Node = Parent;
-            }
-        }
-        return Node;
-    }
-}
-
 // SendToAllServers: sends a lobby message to every connected server. Its unit is recorded
 // elsewhere; it is repeated here because the compiler treats the first function that destroys a
 // list of data differently from those that follow it.
@@ -53,7 +27,7 @@ void CLobbySrvConnectionList::FailMessages( int ServerId, int Error )
     UbiAddressMap::iterator Found;
 
     Found = Addresses.find( ServerId );
-    if ( Found == Addresses.Tree.end() ) {
+    if ( Found == Addresses.end() ) {
         return;
     }
     ( *Found ).second.unk_84 = ServerUnknown;
@@ -119,7 +93,7 @@ bool CLobbySrvConnectionList::Connect( int ServerId, const char* InAddress,
         SetAddress( ServerId, InAddress, InPort );
     }
 
-    UbiAddressMap::iterator Found = Addresses.Tree.find( ServerId );
+    UbiAddressMap::iterator Found = Addresses.find( ServerId );
 
     if ( Found == Addresses.end() || FindConnection( ServerId ) != 0
         || ( *Found ).second.unk_84 != ServerAsked ) {
@@ -155,7 +129,7 @@ bool CLobbySrvConnectionList::Connect( int ServerId, const char* InAddress,
 // AskAddress: asks the router for a server's address.
 bool CLobbySrvConnectionList::AskAddress( int ServerId )
 {
-    UbiAddressMap::iterator Found = Addresses.Tree.find( ServerId );
+    UbiAddressMap::iterator Found = Addresses.find( ServerId );
 
     if ( Found == Addresses.end() ) {
         return false;

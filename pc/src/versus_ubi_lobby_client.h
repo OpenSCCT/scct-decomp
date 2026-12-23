@@ -12,87 +12,6 @@
 #include "versus_ubi_connection.h"
 #include "versus_ubi_lobby_servers.h"
 
-namespace _STL {
-    // Identity: what a set takes its keys with.
-    template <class T>
-    struct Identity {
-        const T& operator()( const T& Value ) const
-        {
-            return Value;
-        }
-    };
-
-    template <class K, class Compare, class A>
-    class set {
-    public:
-        typedef Rb_tree<K, K, Identity<K>, Compare, A> Tree_type;
-
-        set()
-            : Tree( Compare(), A() )
-        {
-        }
-
-        void clear()
-        {
-            Tree.clear();
-        }
-
-        Tree_type Tree;
-    };
-}
-
-namespace ExtAlloc {
-    template <class K, class Compare>
-    class set : public _STL::set<K, Compare, Allocator<K> >, public virtual OverrideAllocOperators {
-    public:
-        set()
-        {
-        }
-    };
-}
-
-namespace _STL {
-    // The tree of a set of strings. Two of its members differ from the general ones in
-    // versus_ubi_stl.h in how many calls they are made of, which the inliner counts: the
-    // storage converts its allocator with a cast, and erase_branch destroys a node in place.
-    template <>
-    class Rb_tree_base<string, ExtAlloc::Allocator<string> > {
-    public:
-        typedef Rb_tree_node<string> Node;
-        typedef ExtAlloc::Allocator<Node> Node_allocator;
-
-        Rb_tree_base( const ExtAlloc::Allocator<string>& InAllocator )
-            : Header( (const Node_allocator&)InAllocator, (Node*)0 )
-        {
-            Header.Data = Header.allocate( 1 );
-        }
-
-        ~Rb_tree_base()
-        {
-            Header.deallocate( Header.Data, 1 );
-        }
-
-        alloc_proxy<Node*, Node, Node_allocator> Header;
-    };
-
-    typedef Rb_tree<string, string, Identity<string>, less<string>,
-        ExtAlloc::Allocator<string> > String_tree;
-
-    template <>
-    inline void String_tree::erase_branch( Rb_tree_node<string>* Branch )
-    {
-        while ( Branch != 0 ) {
-            erase_branch( right( Branch ) );
-
-            Rb_tree_node<string>* Next = left( Branch );
-
-            destroy( &Branch->Value );
-            Header.deallocate( Branch, 1 );
-            Branch = Next;
-        }
-    }
-}
-
 // The lobby client: one connection to the lobby server a game is played through.
 class LobbyClient : public virtual ExtAlloc::OverrideAllocOperators {
 public:
@@ -177,6 +96,7 @@ public:
     {
         bConnected = bInConnected;
     }
+    bool ReadAnswer15( unsigned char* Result, int* Error );
     bool ReadAnswer17( unsigned char* Result, int* Error, char* Text, int* Number, int* ServerId );
     bool ReadAnswer18( unsigned char* Result, int* Error, char* Text, int* Number, int* ServerId );
     bool ReadLeave();

@@ -3,7 +3,7 @@
 #ifndef VERSUS_UBI_POINTER_LIST_H
 #define VERSUS_UBI_POINTER_LIST_H
 
-#include "versus_ubi_stl.h"
+#include "versus_stlport_list.h"
 
 // clPointerList: a list that owns the objects its elements point at. The class name comes from
 // the type information; the names of its members are invented.

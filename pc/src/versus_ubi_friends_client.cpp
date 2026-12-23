@@ -3,10 +3,10 @@
 #include <string.h>
 
 #include "versus_ubi_empty_text.h"
-#include "versus_ubi_friends_client.h"
+#include "versus_ubi_query_client.h"
 
-// FriendsClient::SetCallbacks: the game's callbacks replace the ones the library made.
-void FriendsClient::SetCallbacks( clFriendsCB* InCallbacks )
+// QueryClient::SetCallbacks: the game's callbacks replace the ones the library made.
+void QueryClient::SetCallbacks( clFriendsCB* InCallbacks )
 {
     if ( !bUserCallbacks ) {
         delete Callbacks;
@@ -15,9 +15,9 @@ void FriendsClient::SetCallbacks( clFriendsCB* InCallbacks )
     Callbacks = InCallbacks;
 }
 
-// FriendsClient::ReadResult: reads the result of a reply to a request; a refusal carries an error
+// QueryClient::ReadResult: reads the result of a reply to a request; a refusal carries an error
 // number.
-bool FriendsClient::ReadResult( unsigned char Type, unsigned char* Result, int* Error )
+bool QueryClient::ReadResult( unsigned char Type, unsigned char* Result, int* Error )
 {
     unsigned char Echo;
 
@@ -42,8 +42,8 @@ bool FriendsClient::ReadResult( unsigned char Type, unsigned char* Result, int* 
     return false;
 }
 
-// FriendsClient::SendRequest5c
-bool FriendsClient::SendRequest5c()
+// QueryClient::SendRequest5c
+bool QueryClient::SendRequest5c()
 {
     if ( !Connection ) {
         return false;
@@ -55,8 +55,8 @@ bool FriendsClient::SendRequest5c()
     return true;
 }
 
-// FriendsClient::SendRequest4e
-bool FriendsClient::SendRequest4e( int First, int Second )
+// QueryClient::SendRequest4e
+bool QueryClient::SendRequest4e( int First, int Second )
 {
     if ( !Connection ) {
         return false;
@@ -70,8 +70,8 @@ bool FriendsClient::SendRequest4e( int First, int Second )
     return true;
 }
 
-// FriendsClient::SendRequest4b
-bool FriendsClient::SendRequest4b( const char* First, const char* Second, int Number )
+// QueryClient::SendRequest4b
+bool QueryClient::SendRequest4b( const char* First, const char* Second, int Number )
 {
     if ( !Connection ) {
         return false;
@@ -86,8 +86,8 @@ bool FriendsClient::SendRequest4b( const char* First, const char* Second, int Nu
     return true;
 }
 
-// FriendsClient::SendRequest4c
-bool FriendsClient::SendRequest4c( const char* Text )
+// QueryClient::SendRequest4c
+bool QueryClient::SendRequest4c( const char* Text )
 {
     if ( !Connection ) {
         return false;
@@ -100,8 +100,8 @@ bool FriendsClient::SendRequest4c( const char* Text )
     return true;
 }
 
-// FriendsClient::SendRequest5b: sends a text and a block with its size.
-bool FriendsClient::SendRequest5b( const char* Text, const void* Block, int BlockSize )
+// QueryClient::SendRequest5b: sends a text and a block with its size.
+bool QueryClient::SendRequest5b( const char* Text, const void* Block, int BlockSize )
 {
     if ( !Connection ) {
         return false;
@@ -118,8 +118,8 @@ bool FriendsClient::SendRequest5b( const char* Text, const void* Block, int Bloc
     return true;
 }
 
-// FriendsClient::ReadReply4b
-bool FriendsClient::ReadReply4b( unsigned char* Result, int* Error, char* Text )
+// QueryClient::ReadReply4b
+bool QueryClient::ReadReply4b( unsigned char* Result, int* Error, char* Text )
 {
     clDataStr* String;
 
@@ -136,8 +136,8 @@ bool FriendsClient::ReadReply4b( unsigned char* Result, int* Error, char* Text )
     return true;
 }
 
-// FriendsClient::ReadReply4c
-bool FriendsClient::ReadReply4c( unsigned char* Result, int* Error, char* Text )
+// QueryClient::ReadReply4c
+bool QueryClient::ReadReply4c( unsigned char* Result, int* Error, char* Text )
 {
     clDataStr* String;
 
@@ -154,8 +154,8 @@ bool FriendsClient::ReadReply4c( unsigned char* Result, int* Error, char* Text )
     return true;
 }
 
-// FriendsClient::ReadMessage65: three texts.
-bool FriendsClient::ReadMessage65( char* First, char* Second, char* Third )
+// QueryClient::ReadMessage65: three texts.
+bool QueryClient::ReadMessage65( char* First, char* Second, char* Third )
 {
     TakeMessage( 0x65 );
     if ( !Message ) {
@@ -184,8 +184,8 @@ bool FriendsClient::ReadMessage65( char* First, char* Second, char* Third )
     return true;
 }
 
-// FriendsClient::ReadReply58: a refusal repeats the text in its details.
-bool FriendsClient::ReadReply58( unsigned char* Result, int* Error, char* Text )
+// QueryClient::ReadReply58: a refusal repeats the text in its details.
+bool QueryClient::ReadReply58( unsigned char* Result, int* Error, char* Text )
 {
     clDataList Details;
     clDataStr* String;
@@ -211,8 +211,8 @@ bool FriendsClient::ReadReply58( unsigned char* Result, int* Error, char* Text )
     return true;
 }
 
-// FriendsClient::ReadReply5b: a refusal repeats the text in its details.
-bool FriendsClient::ReadReply5b( unsigned char* Result, int* Error, char* Text )
+// QueryClient::ReadReply5b: a refusal repeats the text in its details.
+bool QueryClient::ReadReply5b( unsigned char* Result, int* Error, char* Text )
 {
     clDataList Details;
     clDataStr* String;
@@ -238,8 +238,8 @@ bool FriendsClient::ReadReply5b( unsigned char* Result, int* Error, char* Text )
     return true;
 }
 
-// FriendsClient::ReadMessage4a: three texts and three numbers; the last text may be missing.
-bool FriendsClient::ReadMessage4a( char* First, int* Number, char* Second, int* SecondNumber,
+// QueryClient::ReadMessage4a: three texts and three numbers; the last text may be missing.
+bool QueryClient::ReadMessage4a( char* First, int* Number, char* Second, int* SecondNumber,
     int* ThirdNumber, char* Third )
 {
     TakeMessage( 0x4a );
@@ -279,8 +279,8 @@ bool FriendsClient::ReadMessage4a( char* First, int* Number, char* Second, int* 
     return true;
 }
 
-// FriendsClient::ReadReply08: two texts and a number; the second text may be missing.
-bool FriendsClient::ReadReply08( unsigned char* Result, int* Error, char* First, int* Number,
+// QueryClient::ReadReply08: two texts and a number; the second text may be missing.
+bool QueryClient::ReadReply08( unsigned char* Result, int* Error, char* First, int* Number,
     char* Second )
 {
     TakeMessage( 8 );

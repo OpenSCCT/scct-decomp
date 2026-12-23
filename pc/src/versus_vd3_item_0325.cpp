@@ -33,7 +33,7 @@ public:
 };
 class APlayerReplicationInfo;
 struct APlayerController_ { BYTE unk_0[0x388]; APlayerReplicationInfo *PlayerReplicationInfo; };
-struct UViewport { BYTE unk_0[0x30]; APlayerController_ *Actor; };
+class UViewport { public: BYTE unk_0[0x30]; APlayerController_ *Actor; };
 struct UClient { BYTE unk_0[0x2c]; TArray<UViewport *> Viewports; };
 struct UEngine { BYTE unk_0[0x30]; UClient *Client; };
 struct UNetConnection { BYTE unk_0[0x230]; double Latency; };  // field name guessed

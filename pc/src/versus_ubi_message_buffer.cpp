@@ -27,7 +27,7 @@ bool CMessageBuffer::SendAll()
             return false;
         }
     }
-    for ( _STL::_List_iterator<UbiDatagram*> Current = Outgoing.begin(); Current != Outgoing.end();
+    for ( ExtAlloc::list<UbiDatagram*>::iterator Current = Outgoing.begin(); Current != Outgoing.end();
           ++Current ) {
         Socket->SendTo( ( *Current )->Data, ( *Current )->Size, ( *Current )->Host,
             ( *Current )->Port );
@@ -114,7 +114,7 @@ void CMessageBuffer::Clear()
 // CMessageBuffer::ClearIncoming: drops the datagrams that came in.
 void CMessageBuffer::ClearIncoming()
 {
-    for ( _STL::_List_iterator<UbiDatagram*> Current = Incoming.begin(); Current != Incoming.end();
+    for ( ExtAlloc::list<UbiDatagram*>::iterator Current = Incoming.begin(); Current != Incoming.end();
           ++Current ) {
         UbiRelease( ( *Current )->Data );
         UbiRelease( *Current );
@@ -125,7 +125,7 @@ void CMessageBuffer::ClearIncoming()
 // CMessageBuffer::ClearOutgoing: drops the datagrams that wait to be sent.
 void CMessageBuffer::ClearOutgoing()
 {
-    for ( _STL::_List_iterator<UbiDatagram*> Current = Outgoing.begin(); Current != Outgoing.end();
+    for ( ExtAlloc::list<UbiDatagram*>::iterator Current = Outgoing.begin(); Current != Outgoing.end();
           ++Current ) {
         UbiRelease( ( *Current )->Data );
         UbiRelease( *Current );

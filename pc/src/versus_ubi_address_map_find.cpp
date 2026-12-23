@@ -5,10 +5,10 @@
 
 typedef _STL::pair<const int, UbiAddress> UbiAddressEntry;
 
-template class _STL::Rb_tree<int, UbiAddressEntry, _STL::Select1st<UbiAddressEntry, int>,
+template class _STL::_Rb_tree<int, UbiAddressEntry, _STL::_Select1st<UbiAddressEntry>,
     _STL::less<int>, ExtAlloc::Allocator<UbiAddressEntry> >;
 template class ExtAlloc::list<int>;
 
 // distance: counts the elements between two positions of a list.
-typedef _STL::List_iterator<int, _STL::Nonconst_traits<int> > UbiNumberIterator;
-template int _STL::distance( const UbiNumberIterator& First, const UbiNumberIterator& Last );
+typedef _STL::_List_iterator<int, _STL::_Nonconst_traits<int> > UbiNumberIterator;
+template int __cdecl _STL::distance( const UbiNumberIterator& First, const UbiNumberIterator& Last );

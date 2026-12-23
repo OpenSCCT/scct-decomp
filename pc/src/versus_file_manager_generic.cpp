@@ -1,6 +1,8 @@
 // versus_file_manager_generic.cpp -- making a directory path
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_base.h"
+#include "versus_windows_file_manager.h"
 
 #define TEXT(s) L##s
 
@@ -12,24 +14,6 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 inline const TCHAR *appStrchr(const TCHAR *Text, INT Character) { return wcschr(Text, Character); }
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : c + 'A' - 'a'; }
 inline TCHAR appToLower(TCHAR c) { return (c < 'A' || c > 'Z') ? c : c + 'a' - 'A'; }
-
-class FFileManagerGeneric {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual UBOOL Delete(const TCHAR *Filename, UBOOL RequireExists, UBOOL EvenReadOnly);
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual UBOOL MakeDirectory(const TCHAR *Path, UBOOL Tree);
-    virtual UBOOL DeleteDirectory(const TCHAR *Path, UBOOL RequireExists, UBOOL Tree);
-
-    UBOOL IsDrive(const TCHAR *Path);
-};
 
 extern const TCHAR BackslashText[];         // "\\"
 extern const TCHAR NetworkRootText[];       // "\\\\"
@@ -77,11 +61,12 @@ __declspec(noinline) UBOOL FFileManagerGeneric::IsDrive(const TCHAR *Path)
 }
 
 // Scaffolding for the link, not part of the unit.
+#include "versus_file_manager_scaffold.h"
 inline void *operator new(unsigned int, void *Memory) { return Memory; }
 void Escape(void *);
 FFileManagerGeneric *Driver_9160(void *Memory)
 {
-    FFileManagerGeneric *Manager = new (Memory) FFileManagerGeneric;
+    FFileManagerGeneric *Manager = new (Memory) FScaffoldFileManager;
     Escape(Manager);
     return Manager;
 }

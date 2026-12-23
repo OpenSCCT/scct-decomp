@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 #include "versus_core_archive.h"
 #include "versus_core_output_device.h"
+#include "versus_windows_file_manager.h"
 
 typedef unsigned long uLong;
 
@@ -51,22 +52,6 @@ enum
     COPY_CompFail = 4,
     COPY_DecompFail = 5,
     COPY_Canceled = 6,
-};
-
-class FFileManagerGeneric
-{
-public:
-    virtual void Vtbl00();
-    virtual void Vtbl04();
-    virtual FArchive *CreateFileReader(const TCHAR *Filename, DWORD Flags = 0,
-        FOutputDevice *Error = GNull, UBOOL Compressed = 0);
-    virtual FArchive *CreateFileWriter(const TCHAR *Filename, DWORD Flags = 0,
-        FOutputDevice *Error = GNull, UBOOL Compressed = 0);
-    virtual INT FileSize(const TCHAR *Filename);
-    virtual UBOOL Delete(const TCHAR *Filename, UBOOL RequireExists, UBOOL EvenReadOnly);
-    virtual DWORD Copy(const TCHAR *Dest, const TCHAR *Src, UBOOL Replace = 1,
-        UBOOL EvenIfReadOnly = 0, UBOOL Attributes = 0, UBOOL Unknown = 0,
-        FCopyProgress *Progress = 0);
 };
 
 // 0x8bd0

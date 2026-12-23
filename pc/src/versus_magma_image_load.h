@@ -4,9 +4,8 @@
 #ifndef VERSUS_MAGMA_IMAGE_LOAD_H
 #define VERSUS_MAGMA_IMAGE_LOAD_H
 
-#include "unreal_types.h"
+#include "versus_magma_image.h"
 
-class MagmaPage;
 class UClass;
 class UPackageMap;
 
@@ -77,25 +76,6 @@ class UTexture : public UMaterial {
 public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-// The part of the image that the library uses.
-struct MagmaRegion {
-    MagmaRegion(_WORD Width, _WORD Height) : Left(0), Right(Width), Top(0), Bottom(Height) {}
-
-    _WORD Left, Right, Top, Bottom;
-};
-
-// The engine's image; its vtable is at 0x10c032e4.
-class FMagmaImage {
-public:
-    virtual void Load(MagmaPage *Page, INT unk_04, const char *Path);
-
-    void SetMaterial(UMaterial *InMaterial);
-
-    BYTE unk_04[0x20];
-    MagmaRegion Region;         // 0x24
-    UMaterial *Material;        // 0x2c
 };
 
 #endif

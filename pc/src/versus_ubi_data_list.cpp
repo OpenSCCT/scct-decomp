@@ -1,43 +1,13 @@
 // versus_ubi_data_list.cpp -- clDataList, the list of data every ubi.com message is made of
 #include "versus_ubi_data_list.h"
 #include "versus_ubi_data_serialize.h"
+#include "versus_stlport_vector_members.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-// clDataList::clDataList: copies every piece of data of another list.
-clDataList::clDataList( const clDataList& Other )
-    : clData( List )
-{
-    clData* Item = 0;
-
-    for ( const_iterator Position = Other.begin(); Position != Other.end(); Position++ ) {
-        switch ( ( *Position )->GetKind() ) {
-        case String:
-            Item = new clDataStr( *(const clDataStr*)*Position );
-            break;
-        case Binary:
-            Item = new clDataBin( *(const clDataBin*)*Position );
-            break;
-        case List:
-            Item = new clDataList( *(const clDataList*)*Position );
-            break;
-        case Long:
-            Item = new clDataLong( *(const clDataLong*)*Position );
-            break;
-        case StringReference:
-            Item = new clDataStrRef( *(const clDataStrRef*)*Position );
-            break;
-        case Reference:
-            Item = new clDataRef( *(const clDataRef*)*Position );
-            break;
-        }
-        if ( Item ) {
-            push_back( Item );
-        }
-    }
-}
-
-// clDataList::Assign: the same, in place of what the list held.
+// clDataList::Assign: copies every piece of data of another list, in place of what the list held.
+// It stands before the constructor because the compiler lays out more exception states in the
+// first function of a file that makes a clDataStr, and the image has them here.
 void clDataList::Assign( const clDataList& Other )
 {
     clData* Item = 0;
@@ -69,6 +39,39 @@ void clDataList::Assign( const clDataList& Other )
             if ( Item ) {
                 push_back( Item );
             }
+        }
+    }
+}
+
+// clDataList::clDataList: a copy of another list, piece by piece.
+clDataList::clDataList( const clDataList& Other )
+    : clData( List )
+{
+    clData* Item = 0;
+
+    for ( const_iterator Position = Other.begin(); Position != Other.end(); Position++ ) {
+        switch ( ( *Position )->GetKind() ) {
+        case String:
+            Item = new clDataStr( *(const clDataStr*)*Position );
+            break;
+        case Binary:
+            Item = new clDataBin( *(const clDataBin*)*Position );
+            break;
+        case List:
+            Item = new clDataList( *(const clDataList*)*Position );
+            break;
+        case Long:
+            Item = new clDataLong( *(const clDataLong*)*Position );
+            break;
+        case StringReference:
+            Item = new clDataStrRef( *(const clDataStrRef*)*Position );
+            break;
+        case Reference:
+            Item = new clDataRef( *(const clDataRef*)*Position );
+            break;
+        }
+        if ( Item ) {
+            push_back( Item );
         }
     }
 }
@@ -407,7 +410,7 @@ bool clDataList::GetBytes( void* Value, unsigned Size, unsigned Index ) const
     if ( bFound ) {
         bFound &= Size == Block.size();
         if ( bFound ) {
-            _STL::copy_trivial( Block.begin(), Block.end(), Value );
+            _STL::__copy_trivial( Block.begin(), Block.end(), Value );
         }
     }
     return bFound;

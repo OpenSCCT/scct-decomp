@@ -2,11 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_timing.h"
-
-struct LARGE_INTEGER {
-    DWORD LowPart;
-    INT HighPart;
-};
+#include "versus_windows_system_types.h"
 
 extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
 

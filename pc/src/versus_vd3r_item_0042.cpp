@@ -3,6 +3,8 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_file_archives.h"
+#include "versus_windows_file_manager.h"
 
 // Work item 0042 (LTCG retry): FFileManagerWindows::CreateFileReader (RVA 0xa170)
 // and CreateFileWriter (RVA 0xa230), UE2 FFileManagerWindows.h with the SCCT
@@ -62,13 +64,6 @@ class FOutputDevice;
 
 #pragma auto_inline(off)
 
-// RVA 0x9640
-class FArchiveFileReader : public FArchive
-{
-public:
-    FArchiveFileReader(HANDLE InHandle, FOutputDevice *InError, INT InSize);
-    HANDLE Handle; FOutputDevice *Error; INT Size, Pos, BufferBase, BufferCount; BYTE *Buffer;
-};
 FArchiveFileReader::FArchiveFileReader(HANDLE InHandle, FOutputDevice *InError, INT InSize)
 :   Handle(InHandle), Error(InError), Size(InSize), Pos(0), BufferBase(0), BufferCount(0)
 {
@@ -76,26 +71,12 @@ FArchiveFileReader::FArchiveFileReader(HANDLE InHandle, FOutputDevice *InError, 
     Buffer = Handle ? (BYTE *)VirtualAlloc(0, Size, 0x1000, 4) : 0;
 }
 
-// RVA 0x9970
-class FArchiveFileWriter : public FArchive
-{
-public:
-    FArchiveFileWriter(HANDLE InHandle, FOutputDevice *InError, INT InPos);
-    HANDLE Handle; FOutputDevice *Error; INT Pos, BufferCount; BYTE Buffer[4096];
-};
 FArchiveFileWriter::FArchiveFileWriter(HANDLE InHandle, FOutputDevice *InError, INT InPos)
 :   Handle(InHandle), Error(InError), Pos(InPos), BufferCount(0)
 {
     ArIsSaving = ArIsPersistent = 1;
 }
 
-// RVA 0x9be0 (neutral name; see item 0040)
-class FArchiveCompressedReader_9be0 : public FArchive
-{
-public:
-    FArchiveCompressedReader_9be0(FArchive *InInner);
-    FArchive *Inner; INT Pos, BufferBase, Size, Total; BYTE *Buffer, *CompressedBuffer;
-};
 FArchiveCompressedReader_9be0::FArchiveCompressedReader_9be0(FArchive *InInner)
 :   Inner(InInner), Pos(0), BufferBase(0), Size(0)
 {
@@ -109,15 +90,6 @@ FArchiveCompressedReader_9be0::FArchiveCompressedReader_9be0(FArchive *InInner)
     GMalloc->Free(CompressedBuffer);
 }
 
-// RVA 0x9ee0 (neutral name; see item 0041)
-class FArchiveCompressedWriter_9ee0 : public FArchive
-{
-public:
-    FArchiveCompressedWriter_9ee0(FArchive *InInner);
-    FArchive *Inner; INT TotalWritten, Count, Extra;
-    BYTE Buffer[0xf00000]; INT BlockHeader[2]; BYTE Compressed[0xf00ff8];
-    INT TotalUncompressed, TotalCompressed;
-};
 FArchiveCompressedWriter_9ee0::FArchiveCompressedWriter_9ee0(FArchive *InInner)
 :   Inner(InInner), TotalWritten(0), Count(0), Extra(0), TotalUncompressed(0), TotalCompressed(0)
 {
@@ -126,24 +98,7 @@ FArchiveCompressedWriter_9ee0::FArchiveCompressedWriter_9ee0(FArchive *InInner)
 
 #pragma auto_inline(on)
 
-class FFileManager
-{
-public:
-    virtual void Init(UBOOL Startup);
-    virtual FArchive *CreateFileReader(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error, UBOOL Compressed);
-    virtual FArchive *CreateFileWriter(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error, UBOOL Compressed);
-    virtual void Unknown0C();
-    virtual INT FileSize(const TCHAR *Filename);
-};
 extern FFileManager *GFileManager;
-
-class FFileManagerWindows : public FFileManager
-{
-public:
-    FFileManagerWindows() {}
-    FArchive *CreateFileReader(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error, UBOOL Compressed);
-    FArchive *CreateFileWriter(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error, UBOOL Compressed);
-};
 
 // RVA 0xa170
 FArchive *FFileManagerWindows::CreateFileReader(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error, UBOOL Compressed)

@@ -2,15 +2,7 @@
 //
 // Names are ours, except those of the Windows calls.
 #include "versus_wide_string.h"
-
-struct OSVERSIONINFOW {
-    UINT dwOSVersionInfoSize;
-    UINT dwMajorVersion;
-    UINT dwMinorVersion;
-    UINT dwBuildNumber;
-    UINT dwPlatformId;
-    TCHAR szCSDVersion[128];
-};
+#include "versus_windows_system_types.h"
 
 #define VER_PLATFORM_WIN32_NT 2
 #define CP_THREAD_ACP 3

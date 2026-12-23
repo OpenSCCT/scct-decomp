@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_fast_math_tables.h"
+#include "versus_wave_mod_info.h"
 
 
 /* 0xe4750: three-way double clamp (name unknown, UnnamedClamp_e4750). */
@@ -145,36 +146,6 @@ public:
 };
 extern UAudioSubsystem *GAudio;
 
-class FWaveModInfo
-{
-public:
-	DWORD *pFormatTag;       // 0x00 (name guessed)
-	DWORD *pSamplesPerSec;   // 0x04
-	DWORD *pAvgBytesPerSec;  // 0x08
-	_WORD *pBlockAlign;      // 0x0c
-	_WORD *pBitsPerSample;   // 0x10
-	_WORD *pChannels;        // 0x14
-	DWORD OldBitsPerSample;  // 0x18
-	DWORD *pWaveDataSize;    // 0x1c
-	DWORD *pMasterSize;      // 0x20
-	BYTE *SampleDataStart;   // 0x24
-	BYTE *SampleDataEnd;     // 0x28
-	DWORD SampleDataSize;    // 0x2c
-	BYTE *WaveDataEnd;       // 0x30
-	INT SampleLoopsNum;      // 0x34
-	void *pSampleLoop;       // 0x38
-	DWORD NewDataSize;       // 0x3c
-	UBOOL NoiseGate;         // 0x40
-	DWORD Unknown44;         // 0x44
-
-	FWaveModInfo();
-	UBOOL ReadWaveInfo(TArray<BYTE> &WavData);
-	UBOOL UpdateWaveData(TArray<BYTE> &WavData);
-	void Reduce16to8();
-	void HalveData();
-	void HalveReduce16to8();
-};
-
 class FSoundData : public TLazyArray<BYTE>
 {
 public:
@@ -182,11 +153,6 @@ public:
 	void Load();
 	FLOAT GetPeriod();
 };
-
-// The engine headers' inline members were optimised; this unit was not.
-#pragma optimize("gt", on)
-inline FWaveModInfo::FWaveModInfo() { NoiseGate = 0; SampleLoopsNum = 0; }
-#pragma optimize("", on)
 
 // RVA 0xe47e0: UE2 FSoundData::Load.
 void FSoundData::Load()
@@ -216,8 +182,8 @@ void FSoundData::Load()
 				else if (Convert8 && !Halve)
 					WavData.Reduce16to8();
 				else if (Halve)
-					WavData.HalveData();
-				WavData.UpdateWaveData(*this);
+					WavData.HalveRate();
+				WavData.UpdateWave(*this);
 			}
 		}
 		Owner->OriginalSize = Num();

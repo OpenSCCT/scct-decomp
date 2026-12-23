@@ -4303,7 +4303,9 @@
       "src/versus_app_memzero.h",
       "src/versus_malloc.h",
       "src/versus_core_config_cache.h",
-      "src/versus_core_globals.h"
+      "src/versus_core_globals.h",
+      "src/versus_windows_system_types.h",
+      "src/windows_dispatch_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_system_exec_70lx.obj src/versus_system_exec.cpp",
@@ -4433,7 +4435,7 @@
     },
     "match": {
       "bytes_sha256": "e50ad7efcc55d62d49638fa10ca81d64da08c85520f275771b92f2838c8abf94",
-      "inputs_sha256": "1f434da734a449dbc7f38e82dca60ecc5d580cb2fdc6b034006768fd7a8c95a1"
+      "inputs_sha256": "0c8639cadd868c743ac6543762f44f175928817b48fb645570acb647da6ee9e6"
     }
   },
   {
@@ -4614,7 +4616,8 @@
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
       "src/versus_windows_gdi_types.h",
-      "src/windows_dispatch_types.h"
+      "src/windows_dispatch_types.h",
+      "src/versus_windows_system_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_engine_main_loop_70lx.obj src/versus_engine_main_loop.cpp",
@@ -4710,7 +4713,7 @@
     },
     "match": {
       "bytes_sha256": "f2431d8058b56f61fda11ec99c4df072d3dd05c0826d11bc8e7df240854c639c",
-      "inputs_sha256": "413a8ac91390b8b405a858690e96c2e809819f38e5499a5d0ede58b886d3008f"
+      "inputs_sha256": "28aa8e618965ecd486a12ce94c813dec129b475967804d2a26ceb7db69a94dd4"
     }
   },
   {
@@ -6191,6 +6194,7 @@
       "src/versus_app_memzero.h",
       "src/versus_directsound_guids.h",
       "src/versus_engine_globals.h",
+      "src/versus_wave_mod_info.h",
       "src/versus_uniaudio_source_buffer_users.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6320,7 +6324,7 @@
     },
     "match": {
       "bytes_sha256": "edd501252673e576f4a24430413ab32873f65c60a1a555d78fffee9d732e344d",
-      "inputs_sha256": "bebae2f38ab74a782c3e11ff79b92f1fdc21fac9b090d9434747c8ea8aa2b761"
+      "inputs_sha256": "c4ba5cf649b725899407253d4130a672f9bc002737f31491be44357d7aa45bf8"
     }
   },
   {
@@ -22564,6 +22568,12 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_malloc.h",
+      "src/versus_windows_file_manager.h",
+      "src/versus_core_file_manager.h",
+      "src/versus_core_output_device.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_file_manager_scaffold.h",
       "src/versus_package_file_search_users.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -22627,6 +22637,7 @@
         "??_M@YGXPAXIHP6EX0@Z@Z",
         "?Add@FArray@@QAEHHH@Z",
         "?AllFilesText@@3QBGB",
+        "?Copy@FFileManagerGeneric@@UAEKPBG0KKKKPAVFCopyProgress@@@Z",
         "?Delete@FFileManagerGeneric@@UAEKPBGKK@Z",
         "?Empty@FArray@@QAEXHH@Z",
         "?Escape@@YAXPAX@Z",
@@ -22648,16 +22659,17 @@
         "?VirtualSlot9@FFileManagerGeneric@@UAEXXZ",
         "___CxxFrameHandler",
         "__except_list",
-        "__imp__wcslen"
+        "__imp__wcslen",
+        "__purecall"
       ],
-      "rebuilt_offset": 3008,
-      "rebuilt_address": 268441536,
+      "rebuilt_offset": 3184,
+      "rebuilt_address": 268441712,
       "symbols": {
-        "??1FString@@QAE@XZ": 268441363,
-        "??1?$TArray@VFString@@@@QAE@XZ": 268441008,
+        "??1FString@@QAE@XZ": 268441539,
+        "??1?$TArray@VFString@@@@QAE@XZ": 268441184,
         "??1FArray@@QAE@XZ": 268439552,
-        "__ehfuncinfo$?DeleteDirectory@FFileManagerGeneric@@UAEKPBGKK@Z": 268443940,
-        "___CxxFrameHandler": 268441388
+        "__ehfuncinfo$?DeleteDirectory@FFileManagerGeneric@@UAEKPBGKK@Z": 268443948,
+        "___CxxFrameHandler": 268441554
       },
       "fields": [
         [
@@ -22724,7 +22736,7 @@
     },
     "match": {
       "bytes_sha256": "ed1093f09eebe33c5978cbb7910c30b86db5924eca5fd443b8524f605ed9755e",
-      "inputs_sha256": "e1312c5133e232fe0590634fd32ad6d5c5643b5a18d0ff2a23caeebe393f6639"
+      "inputs_sha256": "9e54b36697ddc93ed2b2205866e1263f5fbb138ff67df828148b3ee070ac86d3"
     }
   },
   {
@@ -38841,7 +38853,7 @@
     "identification": "Unwind section of versus-app-platform-init: the frame handler stub that function installs, at VA 0x10bd5430, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
     "match": {
       "bytes_sha256": "f47f37106a589498f01d983a9fb7b371cc5f222ade08cf7c1adc518222bb3f3e",
-      "inputs_sha256": "bdec9cfa4d609153723184a7d3f90be52062a9114004e34ea9c67ff88f3c6c54"
+      "inputs_sha256": "99de0c06ed8a5cec8a2284383cc0873c8925b44ff090a5d619d54ef81fd11554"
     },
     "inputs": [
       "src/versus_app_platform_init.cpp",
@@ -38854,6 +38866,8 @@
       "src/versus_machine_info.h",
       "src/versus_timing.h",
       "src/versus_object_globals.h",
+      "src/versus_windows_system_types.h",
+      "src/windows_dispatch_types.h",
       "src/versus_app_platform_init_link.cpp",
       "src/versus_app_platform_init_users.cpp",
       "src/versus_link_data_base.cpp",
@@ -43384,6 +43398,7 @@
       "src/versus_to_ansi_link.cpp",
       "src/versus_net_connection_link.cpp",
       "src/versus_resolve_info.cpp",
+      "src/versus_critical_lock.h",
       "src/versus_windows_critical_section.h",
       "src/versus_tcpip_connection_new.cpp",
       "src/versus_menu_manager_pages_users.cpp"
@@ -43496,6 +43511,7 @@
           "src/versus_core_output_device.h",
           "src/versus_windows_sockets.h",
           "src/versus_malloc.h",
+          "src/versus_critical_lock.h",
           "src/versus_windows_critical_section.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /GF- /c /Folocal/versus_resolve_info_ctx.obj src/versus_resolve_info.cpp"
@@ -43571,7 +43587,7 @@
         "?GMalloc@@3PAVFMalloc@@A",
         "?GNamesInitialized@@3KA",
         "?GObjTransientPkg@@3PAVUObject@@A",
-        "?GResolveLock@@3PAUFResolveLock@@A",
+        "?GResolveLock@@3PAVFCriticalLock@@A",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
         "?GToAnsiAddress@@3PAXA",
@@ -43654,7 +43670,7 @@
     },
     "match": {
       "bytes_sha256": "9b9ee528ef38cb68f60515466f88b4afd42d56ea08d28907ff53a7f51e277f96",
-      "inputs_sha256": "9eeb21f36fc18d78d008c0dd3f1d2c010ac1b5e997d2b587ee59099a8055f75d"
+      "inputs_sha256": "189e46e25038d5bb04f25e9477824c2ad69b736d76206644355a03ff9e0dbbb2"
     }
   },
   {
@@ -45854,6 +45870,8 @@
       "src/versus_malloc.h",
       "src/versus_timing.h",
       "src/versus_app_memzero.h",
+      "src/versus_windows_system_types.h",
+      "src/windows_dispatch_types.h",
       "src/versus_skeletal_frame_link.cpp",
       "src/versus_skeletal_frame_users.cpp",
       "src/versus_skeletal_root_math_link.cpp",
@@ -46140,7 +46158,7 @@
     },
     "match": {
       "bytes_sha256": "a7d2633d23b3f6cbad55c95a083b5fa1ce37f7ac9a657e3c61fcb3880271c6a5",
-      "inputs_sha256": "8d53ebf47bf86487c1a1654c60cd9a56e1befea8df17f04c3aa13d5f761390f3"
+      "inputs_sha256": "a530e4959f92a7c55a12ab0f0d61fad1b178854541101d98946c279b2d689c8c"
     }
   },
   {
@@ -52815,7 +52833,7 @@
         "??1?$TArray@G@@QAE@XZ": 268441456,
         "??1FArray@@QAE@XZ": 268439552,
         "__ehfuncinfo$?TickDispatch@UTcpNetDriver@@QAEXM@Z": 268453360,
-        "___CxxFrameHandler": 268449057
+        "___CxxFrameHandler": 268449056
       },
       "fields": [
         [
@@ -52852,7 +52870,7 @@
     },
     "match": {
       "bytes_sha256": "e902e6ad01e16af6043c06cb3ed9bb590e3e0ebb514c69326ad7f77b5f80f09c",
-      "inputs_sha256": "dc5068e64b97855193deb89f7b9345219d1dd9bc6d1dd9cbdfa577eaf77399fd"
+      "inputs_sha256": "e1f88f914c847577bf5ec805cbcbb7d5410f8e21b75a5001924bad2fc990a6e2"
     }
   },
   {
@@ -53845,6 +53863,8 @@
       "src/versus_malloc.h",
       "src/versus_scene_list.h",
       "src/versus_timing.h",
+      "src/versus_windows_system_types.h",
+      "src/windows_dispatch_types.h",
       "src/versus_esb_patch_render_link.cpp",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
@@ -53873,6 +53893,8 @@
           "src/versus_malloc.h",
           "src/versus_scene_list.h",
           "src/versus_timing.h",
+          "src/versus_windows_system_types.h",
+          "src/windows_dispatch_types.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_cache_ids.h",
@@ -54021,7 +54043,7 @@
     },
     "match": {
       "bytes_sha256": "8c5a3cefa99696be3ca9666893eb36832899c8133101c503c43766af132b486a",
-      "inputs_sha256": "42a86ae4a44fae3ac58e5d4bd5d298f61b229d1e7390afb8f3fc55a0b2685ed0"
+      "inputs_sha256": "c5aa66101df34e448d9560b0a443e3eca36d4a2678179392c222743fb788dd5e"
     }
   },
   {
@@ -55462,15 +55484,30 @@
     "id": "versus-magma-image-item-render-unwind",
     "offset": 2977616,
     "size": 18,
-    "rebuilt_symbol": "__ehhandler$?Render@FMagmaImageItem@@UAEXXZ",
+    "rebuilt_symbol": "__ehhandler$?Draw@FMagmaImageItem@@UAEXXZ",
     "inputs": [
       "src/versus_magma_image_draw.cpp",
       "src/versus_magma_image_draw.h",
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_magma_blending.h",
-      "src/versus_mgm_interpolator.h",
+      "src/versus_magma_image.h",
+      "src/versus_mgm_contents.h",
+      "src/versus_mgm_children.h",
+      "src/versus_mgm_areas.h",
+      "src/versus_mgm_handlers.h",
+      "src/versus_mgm_visitor.h",
       "src/versus_mgm_geometry.h",
+      "src/versus_mgm_counted.h",
+      "src/versus_magma_allocator.h",
+      "src/versus_mgm_key_states.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_mgm_memory.h",
+      "src/versus_mgm_files.h",
+      "src/versus_mgm_fonts.h",
+      "src/versus_mgm_draw_state.h",
+      "src/versus_magma_color.h",
+      "src/versus_mgm_menu_system.h",
       "src/versus_magma_image_draw_link.cpp",
       "src/versus_magma_blending.cpp",
       "src/versus_vector_iterator_link.cpp",
@@ -55500,10 +55537,76 @@
           "src/versus_build.h",
           "src/unreal_types.h",
           "src/versus_magma_blending.h",
+          "src/versus_magma_image.h",
+          "src/versus_mgm_contents.h",
+          "src/versus_mgm_children.h",
+          "src/versus_mgm_areas.h",
+          "src/versus_mgm_handlers.h",
+          "src/versus_mgm_visitor.h",
+          "src/versus_mgm_geometry.h",
+          "src/versus_mgm_counted.h",
+          "src/versus_magma_allocator.h",
+          "src/versus_mgm_key_states.h",
           "src/versus_mgm_interpolator.h",
-          "src/versus_mgm_geometry.h"
+          "src/versus_mgm_memory.h",
+          "src/versus_mgm_files.h",
+          "src/versus_mgm_fonts.h",
+          "src/versus_mgm_draw_state.h",
+          "src/versus_magma_color.h",
+          "src/versus_mgm_menu_system.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_magma_image_draw_link_ctx.obj src/versus_magma_image_draw_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_magma_image_draw_link_ctx.obj src/versus_magma_image_draw_link.cpp",
+        "system_headers": {
+          "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+          "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+          "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+          "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+          "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+          "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+          "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+          "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+          "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+          "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+          "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+          "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+          "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+          "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+          "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+          "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+          "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+          "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
+          "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+          "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+          "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+          "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+          "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+          "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+          "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+          "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+          "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+          "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+          "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+          "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+          "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+          "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+          "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+          "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+          "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+          "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+          "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+          "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+          "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+          "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+          "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+          "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+          "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+          "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+          "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+          "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+          "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+          "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+          "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+        }
       },
       {
         "id": "ctx-versus-magma-blending",
@@ -55532,7 +55635,13 @@
       {
         "id": "ctx-versus-magma-image-draw-users",
         "inputs": [
-          "src/versus_magma_image_draw_users.cpp"
+          "src/versus_magma_image_draw_users.cpp",
+          "src/versus_mgm_key_states.h",
+          "src/versus_mgm_interpolator.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_mgm_visitor.h",
+          "src/versus_mgm_geometry.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_magma_image_draw_users_ctx.obj src/versus_magma_image_draw_users.cpp"
       }
@@ -55543,7 +55652,7 @@
         "va": 279251520,
         "basis": "Retail operand of the complete unwind section."
       },
-      "__ehfuncinfo$?Render@FMagmaImageItem@@UAEXXZ": {
+      "__ehfuncinfo$?Draw@FMagmaImageItem@@UAEXXZ": {
         "va": 281213704,
         "basis": "Retail operand of the complete unwind section."
       },
@@ -55554,17 +55663,19 @@
     },
     "ltcg_link": {
       "roots": [
-        "?Render@FMagmaImageItem@@UAEXXZ"
+        "?Draw@FMagmaImageItem@@UAEXXZ"
       ],
       "stubs": [
         "??0Element@@QAE@XZ",
         "??0FMagmaColor@@QAE@K@Z",
         "??0MgmImage@@QAE@XZ",
+        "??0MgmImageKeyframe@@QAE@XZ",
         "??3@YAXPAX@Z",
         "??BFMagmaColor@@QBEKXZ",
         "?Accept@MgmKeyframe@@UAEXAAVMgmKeyframeVisitor@@@Z",
         "?Apply@MgmRenderState@@QAEXAAVMgmKeyframe@@ABV2@@Z",
         "?BlendMaterial@@3PAVUFinalBlend@@A",
+        "?Combine@MgmRenderState@@QAEXAAVMgmKeyframe@@ABV2@@Z",
         "?CopyFrom@MgmKeyframe@@UAEXABV1@@Z",
         "?Escape@@YAXPAX@Z",
         "?GCacheCounter@@3_KA",
@@ -55573,16 +55684,16 @@
         "?GIdentityMatrix@@3UFMatrix@@A",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GMath_Zero@@3ABUFVector@@B",
-        "?GMgmMenuSystem@@3PAUMgmMenuSystem@@A",
+        "?GMgmMenuSystem@@3PAVFMagmaManager@@A",
         "?GMgmRenderState@@3PAVMgmRenderState@@A",
         "?GObjTransientPkg@@3PAVUObject@@A",
         "?GetCacheId@FTexture@@UAE_KXZ",
-        "?GetHeightScale@FMagmaStreamBase@@QAEMXZ",
-        "?GetLeftScale@FMagmaStreamBase@@QAEMXZ",
+        "?GetHeightScale@MgmMaterial@@QAEMXZ",
+        "?GetLeftScale@MgmMaterial@@QAEMXZ",
         "?GetPosition@MgmKeyframe@@UBEXAAUMgmPoint@@@Z",
         "?GetRotation@MgmKeyframe@@UBEMXZ",
-        "?GetTopScale@FMagmaStreamBase@@QAEMXZ",
-        "?GetWidthScale@FMagmaStreamBase@@QAEMXZ",
+        "?GetTopScale@MgmMaterial@@QAEMXZ",
+        "?GetWidthScale@MgmMaterial@@QAEMXZ",
         "?GreyLineMaterial@@3PAVUFinalBlend@@A",
         "?GreyMaterial@@3PAVUProxyBitmapMaterial@@A",
         "?Interpolate@MgmKeyframe@@UAEXABUMgmKeyInterpolation@@@Z",
@@ -55601,14 +55712,15 @@
         "__allmul",
         "__except_list",
         "__ftol2",
-        "__imp__memmove"
+        "__imp__memmove",
+        "__purecall"
       ],
       "rebuilt_offset": 6176,
       "rebuilt_address": 268444704,
       "symbols": {
         "??1MgmImage@@UAE@XZ": 268440816,
-        "__ehfuncinfo$?Render@FMagmaImageItem@@UAEXXZ": 268447880,
-        "___CxxFrameHandler": 268444695
+        "__ehfuncinfo$?Draw@FMagmaImageItem@@UAEXXZ": 268447852,
+        "___CxxFrameHandler": 268444687
       },
       "fields": [
         [
@@ -55619,7 +55731,7 @@
         [
           9,
           "abs",
-          "__ehfuncinfo$?Render@FMagmaImageItem@@UAEXXZ"
+          "__ehfuncinfo$?Draw@FMagmaImageItem@@UAEXXZ"
         ],
         [
           14,
@@ -55630,7 +55742,58 @@
     },
     "match": {
       "bytes_sha256": "2f892589c5d722b2005be8343870a01a2d46dca4d6db493b0325bd083a63035c",
-      "inputs_sha256": "fdb58bda33869f6d56d8efd631c57e2704e6c1af1a7269a922166e8b2d524478"
+      "inputs_sha256": "6e77afe9fba30fcb55d8d37be059510dab2354c1b2b9cf93afea0b392575e150"
+    },
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
     }
   },
   {
@@ -59720,7 +59883,7 @@
     "identification": "Unwind section of versus-magma-font-load-textures: the frame handler stub that function installs, at VA 0x10bd7c73, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
     "match": {
       "bytes_sha256": "573c698e453f47aa4f43e074c8e5771ea9c8a80a434f122f293482006d8ee6a9",
-      "inputs_sha256": "829a8deec97524e575217eb7a4d59c31d8cf8de376c89fb948590798d22f6b2d"
+      "inputs_sha256": "04d609cbc20de4144cb698b2a18937a77fba051e11a0796a4370edd97cac4b49"
     },
     "inputs": [
       "src/versus_magma_font_page_textures.cpp",
@@ -59730,9 +59893,18 @@
       "src/versus_magma_text.h",
       "src/versus_malloc.h",
       "src/versus_magma_allocator.h",
+      "src/versus_magma_font.h",
+      "src/versus_mgm_fonts.h",
+      "src/versus_mgm_counted.h",
+      "src/versus_mgm_visitor.h",
+      "src/versus_mgm_geometry.h",
+      "src/versus_mgm_files.h",
+      "src/versus_mgm_areas.h",
+      "src/versus_mgm_handlers.h",
+      "src/versus_mgm_memory.h",
       "src/versus_magma_stream_users.cpp"
     ],
-    "rebuilt_symbol": "__ehhandler$?LoadTextures@FMagmaFont@@UAE_NPBDPAVMgmPackage@@@Z",
+    "rebuilt_symbol": "__ehhandler$?LoadPages@FMagmaFont@@UAE_NPBDPAVMgmPackage@@@Z",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /MD /c /Folocal/versus_magma_font_page_textures_70lgxmd.obj src/versus_magma_font_page_textures.cpp",
     "link_bindings": {
       "??_D?$basic_ostringstream@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@std@@QAEXXZ": {
@@ -59755,7 +59927,7 @@
         "va": 280883796,
         "basis": "Retail operand of the complete unwind section."
       },
-      "__ehfuncinfo$?LoadTextures@FMagmaFont@@UAE_NPBDPAVMgmPackage@@@Z": {
+      "__ehfuncinfo$?LoadPages@FMagmaFont@@UAE_NPBDPAVMgmPackage@@@Z": {
         "va": 281216648,
         "basis": "Retail operand of the complete unwind section."
       },
@@ -59830,7 +60002,7 @@
         "??0?$basic_string@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@std@@QAE@PBD@Z",
         "?str@?$basic_stringbuf@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@2@XZ",
         "?str@?$basic_ostringstream@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@2@XZ",
-        "?LoadTextures@FMagmaFont@@UAE_NPBDPAVMgmPackage@@@Z"
+        "?LoadPages@FMagmaFont@@UAE_NPBDPAVMgmPackage@@@Z"
       ],
       "stubs": [
         "?GMagmaAllocTag@@3QBGB",
@@ -59923,7 +60095,7 @@
         "__imp_??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ": 268446803,
         "__imp_??1?$basic_ostream@DU?$char_traits@D@std@@@std@@UAE@XZ": 268446804,
         "__imp_??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAE@XZ": 268446805,
-        "__ehfuncinfo$?LoadTextures@FMagmaFont@@UAE_NPBDPAVMgmPackage@@@Z": 268448456,
+        "__ehfuncinfo$?LoadPages@FMagmaFont@@UAE_NPBDPAVMgmPackage@@@Z": 268448456,
         "___CxxFrameHandler": 268446798
       },
       "fields": [
@@ -59990,7 +60162,7 @@
         [
           164,
           "abs",
-          "__ehfuncinfo$?LoadTextures@FMagmaFont@@UAE_NPBDPAVMgmPackage@@@Z"
+          "__ehfuncinfo$?LoadPages@FMagmaFont@@UAE_NPBDPAVMgmPackage@@@Z"
         ],
         [
           169,
@@ -60011,11 +60183,16 @@
       "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
       "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
       "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
       "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
       "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
       "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
       "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
       "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
       "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
       "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
       "sstream": "690faab432e65ba22b71787e5848915564adaba3f61eaaf27bc35b4d47988f1c",
@@ -60031,6 +60208,7 @@
       "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
       "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
       "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
       "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
       "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
       "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
@@ -60041,6 +60219,7 @@
       "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
       "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
       "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
       "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
       "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
     },
@@ -60122,21 +60301,34 @@
     "identification": "Unwind section of versus-magma-image-load: the frame handler stub that function installs, at VA 0x10bd7cd8, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
     "match": {
       "bytes_sha256": "5c7c8105dcb3b641c424014bbfdd06c703c90ace15a16fc84f4d58bd95c6c904",
-      "inputs_sha256": "ab2e1ba077691bc8e7ede05ec4317860df83ceda8f6fa191cdb45ed7a3da2e21"
+      "inputs_sha256": "6a4484b145d82460386ce53f76e87a7cbfabb64d128c652c82ad2643708d2950"
     },
     "inputs": [
       "src/versus_magma_image_load.cpp",
       "src/versus_build.h",
-      "src/versus_magma_image_load.h",
-      "src/unreal_types.h",
       "src/versus_magma_text.h",
       "src/versus_malloc.h",
+      "src/unreal_types.h",
       "src/versus_magma_allocator.h",
+      "src/versus_magma_image_load.h",
+      "src/versus_magma_image.h",
+      "src/versus_mgm_contents.h",
+      "src/versus_mgm_children.h",
+      "src/versus_mgm_areas.h",
+      "src/versus_mgm_handlers.h",
+      "src/versus_mgm_visitor.h",
+      "src/versus_mgm_geometry.h",
+      "src/versus_mgm_counted.h",
+      "src/versus_mgm_key_states.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_mgm_memory.h",
+      "src/versus_mgm_files.h",
+      "src/versus_mgm_fonts.h",
       "src/versus_magma_stream_users.cpp",
       "src/versus_from_ansi_link.cpp",
       "src/versus_magma_image_load_link.cpp"
     ],
-    "rebuilt_symbol": "__ehhandler$?Load@FMagmaImage@@UAEXPAVMagmaPage@@HPBD@Z",
+    "rebuilt_symbol": "__ehhandler$?Load@FMagmaImage@@UAEXPAVMgmPackage@@PBD1@Z",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /MD /c /Folocal/versus_magma_image_load_70lgxmd.obj src/versus_magma_image_load.cpp",
     "link_bindings": {
       "??_D?$basic_ostringstream@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@std@@QAEXXZ": {
@@ -60147,7 +60339,7 @@
         "va": 279253584,
         "basis": "Retail operand of the complete unwind section."
       },
-      "__ehfuncinfo$?Load@FMagmaImage@@UAEXPAVMagmaPage@@HPBD@Z": {
+      "__ehfuncinfo$?Load@FMagmaImage@@UAEXPAVMgmPackage@@PBD1@Z": {
         "va": 281216744,
         "basis": "Retail operand of the complete unwind section."
       },
@@ -60158,7 +60350,7 @@
     },
     "ltcg_link": {
       "roots": [
-        "?Load@FMagmaImage@@UAEXPAVMagmaPage@@HPBD@Z"
+        "?Load@FMagmaImage@@UAEXPAVMgmPackage@@PBD1@Z"
       ],
       "stubs": [
         "?GMagmaAllocTag@@3QBGB",
@@ -60225,7 +60417,7 @@
       "symbols": {
         "??_D?$basic_ostringstream@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@std@@QAEXXZ": 268440704,
         "??1?$basic_string@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@std@@QAE@XZ": 268440736,
-        "__ehfuncinfo$?Load@FMagmaImage@@UAEXPAVMagmaPage@@HPBD@Z": 268448472,
+        "__ehfuncinfo$?Load@FMagmaImage@@UAEXPAVMgmPackage@@PBD1@Z": 268448472,
         "___CxxFrameHandler": 268445662
       },
       "fields": [
@@ -60272,7 +60464,7 @@
         [
           89,
           "abs",
-          "__ehfuncinfo$?Load@FMagmaImage@@UAEXPAVMagmaPage@@HPBD@Z"
+          "__ehfuncinfo$?Load@FMagmaImage@@UAEXPAVMgmPackage@@PBD1@Z"
         ],
         [
           94,
@@ -60293,11 +60485,16 @@
       "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
       "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
       "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
       "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
       "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
       "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
       "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
       "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
       "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
       "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
       "sstream": "690faab432e65ba22b71787e5848915564adaba3f61eaaf27bc35b4d47988f1c",
@@ -60313,6 +60510,7 @@
       "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
       "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
       "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
       "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
       "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
       "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
@@ -60323,6 +60521,7 @@
       "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
       "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
       "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
       "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
       "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
     },
@@ -60396,9 +60595,75 @@
         "inputs": [
           "src/versus_magma_image_load_link.cpp",
           "src/versus_magma_image_load.h",
-          "src/unreal_types.h"
+          "src/versus_magma_image.h",
+          "src/versus_mgm_contents.h",
+          "src/versus_mgm_children.h",
+          "src/versus_mgm_areas.h",
+          "src/versus_mgm_handlers.h",
+          "src/versus_mgm_visitor.h",
+          "src/versus_mgm_geometry.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_mgm_counted.h",
+          "src/versus_magma_allocator.h",
+          "src/versus_mgm_key_states.h",
+          "src/versus_mgm_interpolator.h",
+          "src/versus_mgm_memory.h",
+          "src/versus_mgm_files.h",
+          "src/versus_mgm_fonts.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /GX /MD /c /Folocal/versus_magma_image_load_link_ctx.obj src/versus_magma_image_load_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /MD /c /Folocal/versus_magma_image_load_link_ctx.obj src/versus_magma_image_load_link.cpp",
+        "system_headers": {
+          "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+          "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+          "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+          "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+          "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+          "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+          "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+          "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+          "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+          "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+          "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+          "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+          "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+          "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+          "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+          "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+          "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+          "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
+          "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+          "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+          "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+          "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+          "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+          "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+          "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+          "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+          "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+          "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+          "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+          "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+          "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+          "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+          "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+          "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+          "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+          "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+          "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+          "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+          "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+          "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+          "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+          "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+          "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+          "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+          "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+          "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+          "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+          "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+          "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+        }
       }
     ]
   },
@@ -60709,7 +60974,7 @@
     },
     "match": {
       "bytes_sha256": "a629c55b16a676c10cc780b58e746cea519dafae3dd54bda5635ba731edf9f07",
-      "inputs_sha256": "5bfc72cfd06abd93457ebda17daa66e7bfe28f09cda948dd193dd7b122336186"
+      "inputs_sha256": "341bdf379d850a75bd0e00b98986cf7b0239e3772c6eac6bd434b2ec6a989844"
     }
   },
   {
@@ -63155,6 +63420,7 @@
       "src/versus_tcpip_connection_new.cpp",
       "src/versus_net_connection_link.cpp",
       "src/versus_resolve_info.cpp",
+      "src/versus_critical_lock.h",
       "src/versus_windows_critical_section.h",
       "src/versus_vd3r_item_0072.cpp"
     ],
@@ -63407,6 +63673,7 @@
           "src/versus_core_output_device.h",
           "src/versus_windows_sockets.h",
           "src/versus_malloc.h",
+          "src/versus_critical_lock.h",
           "src/versus_windows_critical_section.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /GF- /c /Folocal/versus_resolve_info_ctx.obj src/versus_resolve_info.cpp"
@@ -63462,7 +63729,7 @@
         "?GMalloc@@3PAVFMalloc@@A",
         "?GNamesInitialized@@3KA",
         "?GObjTransientPkg@@3PAVUObject@@A",
-        "?GResolveLock@@3PAUFResolveLock@@A",
+        "?GResolveLock@@3PAVFCriticalLock@@A",
         "?GSpareSockets@@3PAIA",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
@@ -63604,7 +63871,7 @@
     },
     "match": {
       "bytes_sha256": "b6c241cb1603198f4826265fa0568e12d7251b03dc0113dcf9ee6a5e94bc05e4",
-      "inputs_sha256": "771d0d0b75a4efadfa29f630e0c2cd27dbca407320f04c81b75be3c59026bb02"
+      "inputs_sha256": "602cb7cda345f77886aaadec9045e22a8a1b96121090dce2d1558372baddd245"
     }
   },
   {
@@ -64762,6 +65029,8 @@
       "src/versus_core_field_iterator.h",
       "src/versus_core_class_flags.h",
       "src/versus_render_globals.h",
+      "src/versus_windows_system_types.h",
+      "src/windows_dispatch_types.h",
       "src/versus_core_name_table.h",
       "src/versus_core_output_device.h",
       "src/versus_script_members_actor.inl",
@@ -64847,6 +65116,8 @@
           "src/versus_core_field_iterator.h",
           "src/versus_core_class_flags.h",
           "src/versus_render_globals.h",
+          "src/versus_windows_system_types.h",
+          "src/windows_dispatch_types.h",
           "src/versus_core_name_table.h",
           "src/versus_core_output_device.h",
           "src/versus_script_members_actor.inl",
@@ -64955,6 +65226,8 @@
           "src/versus_core_field_iterator.h",
           "src/versus_core_class_flags.h",
           "src/versus_render_globals.h",
+          "src/versus_windows_system_types.h",
+          "src/windows_dispatch_types.h",
           "src/versus_core_name_table.h",
           "src/versus_core_output_device.h",
           "src/versus_script_members_actor.inl",
@@ -65144,6 +65417,8 @@
           "src/versus_core_field_iterator.h",
           "src/versus_core_class_flags.h",
           "src/versus_render_globals.h",
+          "src/versus_windows_system_types.h",
+          "src/windows_dispatch_types.h",
           "src/versus_core_name_table.h",
           "src/versus_core_output_device.h",
           "src/versus_script_members_actor.inl",
@@ -65598,7 +65873,7 @@
     },
     "match": {
       "bytes_sha256": "51cff039050b00e77cc74c98de520033ec5fcc43e0a5be581195d67af898d714",
-      "inputs_sha256": "2845529a7e42b271ca4d4e9d71d6e08215ce379b050a14be8e12daedc9f222d6"
+      "inputs_sha256": "08ecd8adc6282fd7bc3db57e90b1ec217dd42ca7c1ca9cd03a3b66a20cfb2dca"
     }
   },
   {
@@ -67279,7 +67554,7 @@
     },
     "match": {
       "bytes_sha256": "cd41c7b04f1b86e4479b0f33d8610206d5c494ca2884ca54702a5929c7e6a13a",
-      "inputs_sha256": "3994ecaa1c642fb2f27d0fb9f5b24060744bbceef027691bbe397973df9284b9"
+      "inputs_sha256": "263eec47933f660d4fe2e47e551bb2b9335689521f9e73680f69fa12342d9282"
     }
   },
   {
@@ -68245,7 +68520,7 @@
     },
     "match": {
       "bytes_sha256": "f54b3883b00a3b8b7f31c55739ad2548180838efb42a9baf3d4043b0bb4d93cc",
-      "inputs_sha256": "8746cc43718ec1ce8b99086020f12060aca6050f1faaeba1c5688f43765f0cfb"
+      "inputs_sha256": "324f6d86e1c363666060ae5e7c773c83e5a7065b6a9d05a3d300fb59adb86cb1"
     }
   },
   {
@@ -69907,7 +70182,7 @@
     },
     "match": {
       "bytes_sha256": "58e3ecccbf935c5ccf949b117f573679bc3e675e7ca38a90f2f2c1cdb27f3091",
-      "inputs_sha256": "632d679066decead2e39b7bce47eba3d8e994191a72c94ace1e8866384f00b9b"
+      "inputs_sha256": "2b5e6831f7252037ad55e3e2ac42db9004a63ee7c97bd107f7e4c7c224863ba8"
     }
   },
   {
@@ -70629,6 +70904,7 @@
       "src/versus_uniaudio_start_scene.h",
       "src/versus_uniaudio_start_math.h",
       "src/versus_uniaudio_source_buffer.cpp",
+      "src/versus_wave_mod_info.h",
       "src/versus_camera_scene_node_viewpoint.cpp",
       "src/versus_game_engine_draw_layout.h",
       "src/versus_core_memory.h",
@@ -70949,7 +71225,8 @@
           "src/versus_core_exec.h",
           "src/versus_app_memzero.h",
           "src/versus_directsound_guids.h",
-          "src/versus_engine_globals.h"
+          "src/versus_engine_globals.h",
+          "src/versus_wave_mod_info.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /Oi /c /Folocal/versus_uniaudio_source_buffer_ctx.obj src/versus_uniaudio_source_buffer.cpp"
       },
@@ -71199,7 +71476,7 @@
     },
     "match": {
       "bytes_sha256": "9ab3e50aa6e8a7ed6429616d8173e86a64b2610c053c0301318c6106a213ccea",
-      "inputs_sha256": "eeb8fcbf7c5f3e06c0094c46f32324c6707e4d6efc48f161fbcc88622445ef37"
+      "inputs_sha256": "43471fd2b5307c054b7df25567f1a97242fa0e6ccbde4722383ef4562fb6e6c3"
     }
   },
   {

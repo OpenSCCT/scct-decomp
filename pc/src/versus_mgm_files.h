@@ -13,17 +13,16 @@
 class MgmMaterial : public MgmInterface {
 public:
     MgmMaterial();
-    virtual ~MgmMaterial();
     virtual void Accept(MgmVisitor &Visitor);
-    virtual bool Load(MgmPackage *Package, const char *Directory, const char *FileName) = 0;
+    virtual void Load(MgmPackage *Package, const char *Directory, const char *FileName) = 0;
 
     // Told when the package's default material changes.
     virtual void ChangeDefaultMaterial(MgmMaterial *NewDefault, MgmMaterial *OldDefault) = 0;
     virtual MgmPoint GetSize() = 0;
 
-    bool LoadFile(MgmPackage *Package, const char *Directory, const char *FileName)
+    void LoadFile(MgmPackage *Package, const char *Directory, const char *FileName)
     {
-        return Load(Package, Directory, FileName);
+        Load(Package, Directory, FileName);
     }
     MgmId GetId() const;
     void SetName(const char *InName);
@@ -112,6 +111,8 @@ public:
     MgmFontReference Load(const char *Name, INT Kind, MgmPackage *Package);
     MgmFontReference Get(const char *Name, INT Kind, MgmPackage *Package);
     void RemoveUnused();
+    INT GetCount() const { return Fonts.size(); }
+    MgmFontReference GetFont(INT Index) { return Fonts[Index]; }
 
 private:
     MgmFontVector Fonts;

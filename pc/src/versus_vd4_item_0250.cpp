@@ -49,7 +49,7 @@ struct IUnknownLike {
     virtual DWORD __stdcall Release() = 0;
 };
 
-struct UViewport;
+class UViewport;
 
 struct UD3DRenderDevice {
     // Vtable slots as recovered from the reflected vtable at 0x30c1f0.

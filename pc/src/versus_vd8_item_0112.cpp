@@ -1,13 +1,10 @@
-// Work item 0112: Versus RVA 0x153050
-// Virtual method (vtable 0x10c03268 slot 12) that looks up the key code (0..254)
-// bound to a given action string by querying KEYNAME %i and KEYBINDING %s on
-// PC->Player. Class name is neutral (no RTTI/export identifies vtable 0x10c03268).
-
+// versus_vd8_item_0112.cpp -- the key that a control of the game is bound to
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_magma_font.h"
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
@@ -63,12 +60,6 @@ public:
     UPlayer *Player;
 };
 
-class UnnamedClass_153050
-{
-public:
-    virtual INT FindKeyForBinding(const TCHAR *Binding, APlayerController *PC);
-};
-
 // Retail keeps these literals in writable .data/.bss (unpooled VC7.0 literals).
 extern const TCHAR KeyNameInitEmpty[];     // 0x10c92284, L""
 extern const TCHAR KeyNameCmpEmpty[];      // 0x10c92288, L""
@@ -76,8 +67,9 @@ extern const TCHAR KeyBindingInitEmpty[];  // 0x10c9228c, L""
 extern const TCHAR KeyNameFmt[];           // 0x10c46ddc, L"KEYNAME %i"
 extern const TCHAR KeyBindingFmt[];        // 0x10c46df4, L"KEYBINDING %s"
 
-// RVA 0x153050: UnnamedClass_153050::FindKeyForBinding
-INT UnnamedClass_153050::FindKeyForBinding(const TCHAR *Binding, APlayerController *PC)
+// FMagmaFont::FindKeyForBinding: the number of the key, or -1. It asks the console for the name of each
+// key and for what that name is bound to.
+INT FMagmaFont::FindKeyForBinding(const TCHAR *Binding, APlayerController *PC)
 {
     INT Result = -1;
     TCHAR Command[256];

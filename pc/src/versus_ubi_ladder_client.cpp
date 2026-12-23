@@ -4,40 +4,6 @@
 
 extern "C" long __cdecl time( long* Out );
 
-namespace _STL {
-    template <class T1, class T2>
-    inline pair<T1, T2> make_pair( const T1& First, const T2& Second )
-    {
-        return pair<T1, T2>( First, Second );
-    }
-}
-
-namespace _STL {
-    // Rb_global::increment: the next node in order.
-    template <class Dummy>
-    Rb_tree_node_base* __cdecl Rb_global<Dummy>::increment( Rb_tree_node_base* Node )
-    {
-        if ( Node->Right != 0 ) {
-            Node = Node->Right;
-            while ( Node->Left != 0 ) {
-                Node = Node->Left;
-            }
-        } else {
-            Rb_tree_node_base* Parent = Node->Parent;
-
-            while ( Node == Parent->Right ) {
-                Node = Parent;
-                Parent = Parent->Parent;
-            }
-            // A one-node tree whose root is the leftmost node has already come to the header.
-            if ( Node->Right != Parent ) {
-                Node = Parent;
-            }
-        }
-        return Node;
-    }
-}
-
 // LadderClient::AskService: asks the router for the ladder service unless it is already connected.
 bool LadderClient::AskService()
 {
@@ -245,7 +211,7 @@ bool LadderClient::ReadAnswer( unsigned char* Result, int* Error, int* RequestId
     ExtAlloc::map<unsigned int, unsigned int, _STL::less<unsigned int> >::iterator Found =
         Sent.find( Id );
 
-    if ( Sent.Tree.end() == Found ) {
+    if ( Sent.end() == Found ) {
         return false;
     }
     *RequestId = ( *Found ).second;
@@ -258,7 +224,7 @@ bool LadderClient::ReadAnswer( unsigned char* Result, int* Error, int* RequestId
             _STL::pair<unsigned int, CLadderResults*> Entry =
                 _STL::make_pair( (unsigned int)Created->GetId(), Created );
 
-            Results.Tree.insert_unique(
+            Results.insert(
                 _STL::pair<const unsigned int, CLadderResults*>( Entry.first, Entry.second ) );
             *RequestId = Created->GetId();
         }
@@ -396,7 +362,7 @@ bool LadderClient::GetNumber( unsigned int RequestId, const char* Name, int* Val
 // LadderClient::GetText: a text of the current entry of an answer, by its name.
 bool LadderClient::GetText( unsigned int RequestId, const char* Name, char* Value )
 {
-    clPointerMap<unsigned int, CLadderResults*>::iterator Found = Results.Tree.find( RequestId );
+    clPointerMap<unsigned int, CLadderResults*>::iterator Found = Results.find( RequestId );
 
     if ( Results.end() == Found ) {
         return false;

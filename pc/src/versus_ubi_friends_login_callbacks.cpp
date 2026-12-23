@@ -41,18 +41,18 @@ void clFriendsCB::OnFriends01( unsigned char Result, int Error, const char* Name
 }
 
 // clFriendsCB::OnFriends03: slot 3.
-void clFriendsCB::OnFriends03( int First, int Second )
+void clFriendsCB::OnFriends03( int Number, const char* Text )
 {
     if ( Friends03 != 0 ) {
-        Friends03( First, Second );
+        Friends03( Number, Text );
     }
 }
 
 // clFriendsCB::OnFriends04: slot 4.
-void clFriendsCB::OnFriends04( int First, int Second )
+void clFriendsCB::OnFriends04( int Number, const char* Text )
 {
     if ( Friends04 != 0 ) {
-        Friends04( First, Second );
+        Friends04( Number, Text );
     }
 }
 
@@ -65,15 +65,15 @@ void clFriendsCB::OnFriends05( int First )
 }
 
 // clFriendsCB::OnFriends06: slot 6.
-void clFriendsCB::OnFriends06( int First )
+void clFriendsCB::OnFriends06( const char* Text )
 {
     if ( Friends06 != 0 ) {
-        Friends06( First );
+        Friends06( Text );
     }
 }
 
 // clFriendsCB::OnFriends07: slot 7.
-void clFriendsCB::OnFriends07( int First, int Second, int Third )
+void clFriendsCB::OnFriends07( const char* First, const char* Second, const char* Third )
 {
     if ( Friends07 != 0 ) {
         Friends07( First, Second, Third );
@@ -121,19 +121,20 @@ void clFriendsCB::OnFriends12( unsigned char Result, int Error )
 }
 
 // clFriendsCB::OnFriends13: slot 13.
-void clFriendsCB::OnFriends13( int First, int Second, int Third, int Fourth, int Fifth, int Sixth )
+void clFriendsCB::OnFriends13( const char* FirstText, int First, const char* SecondText, int Second,
+    int Third, const char* ThirdText )
 {
     if ( Friends13 != 0 ) {
-        Friends13( First, Second, Third, Fourth, Fifth, Sixth );
+        Friends13( FirstText, First, SecondText, Second, Third, ThirdText );
     }
 }
 
 // clFriendsCB::OnFriends14: slot 14.
-void clFriendsCB::OnFriends14( unsigned char Result, int Error, const char* First,
-    const char* Second, const char* Third )
+void clFriendsCB::OnFriends14( unsigned char Result, int Error, const char* FirstText, int Number,
+    const char* SecondText )
 {
     if ( Friends14 != 0 ) {
-        Friends14( Result, Error, First, Second, Third );
+        Friends14( Result, Error, FirstText, Number, SecondText );
     }
 }
 
@@ -175,10 +176,10 @@ void clLoginCB::OnLogin00( unsigned char Result, int Error, int First, int Secon
 }
 
 // clLoginCB::OnLogin01: slot 1.
-void clLoginCB::OnLogin01( unsigned char Result, int Error, unsigned char Flag, int Value )
+void clLoginCB::OnLogin01( unsigned char Result, const char* Text, unsigned char Flag, int Error )
 {
     if ( Login01 != 0 ) {
-        Login01( Result, Error, Flag, Value );
+        Login01( Result, Text, Flag, Error );
     }
 }
 
@@ -223,9 +224,9 @@ void clLoginCB::OnLogin07( unsigned char Result, int Error )
 }
 
 // clLoginCB::OnLogin08: slot 8.
-void clLoginCB::OnLogin08( unsigned char Result, int Error, int First, int Second )
+void clLoginCB::OnLogin08( unsigned char Result, const char* First, const char* Second, int Error )
 {
     if ( Login08 != 0 ) {
-        Login08( Result, Error, First, Second );
+        Login08( Result, First, Second, Error );
     }
 }

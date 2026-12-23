@@ -1,35 +1,7 @@
 // versus_uniaudio_samples.cpp -- loading and unloading the samples of the sound device
 #include "versus_uniaudio_subsystem.h"
 #include "versus_app_memzero.h"
-
-// The parts of a wave file. ReadWaveInfo, RVA 0xe5230, is in versus_vd5_item_0200.cpp.
-class FWaveModInfo {
-public:
-    _WORD *pFormatTag;
-    DWORD *pSamplesPerSec;              // +0x4
-    DWORD *pAvgBytesPerSec;
-    _WORD *pBlockAlign;                 // +0xc
-    _WORD *pBitsPerSample;
-    _WORD *pChannels;                   // +0x14
-    DWORD  OldBitsPerSample;
-    DWORD *pWaveDataSize;
-    DWORD *pMasterSize;
-    BYTE  *SampleDataStart;             // +0x24
-    BYTE  *SampleDataEnd;
-    DWORD  SampleDataSize;              // +0x2c
-    BYTE  *WaveDataEnd;
-    INT    SampleLoopsNum;              // +0x34
-    void  *pSampleLoop;
-    DWORD  NewDataSize;
-    UBOOL  NoiseGate;                   // +0x40
-
-    FWaveModInfo()
-    {
-        NoiseGate = 0;
-        SampleLoopsNum = 0;
-    }
-    UBOOL ReadWaveInfo(TArray<BYTE> &WavData);
-};
+#include "versus_wave_mod_info.h"
 
 // FSArray::Add and FSArray::AddZeroed, which the link inlined into LoadSound.
 __forceinline INT FSArray::Add(INT Count, INT ElementSize)

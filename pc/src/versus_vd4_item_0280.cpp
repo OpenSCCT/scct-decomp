@@ -1,5 +1,8 @@
 // Work item 0280: Versus RVA 0x6ab90 (LTCG, `this` in ESI).
 // Names are neutral: the owning classes are not identified.
+
+#include "versus_d3d_shader_lists.h"
+
 typedef int INT;
 typedef unsigned long DWORD;
 
@@ -35,18 +38,6 @@ struct UnnamedOwner_6ab90
     UnnamedNode_6ab90 *Head;                // +0x40b8
     char unk_40bc[0x2fb58 - 0x40bc];
     UnnamedState_6ab90 State;               // +0x2fb58
-};
-
-class UnnamedNode_6ab90
-{
-public:
-    void *Vtbl;                             // +0x00
-    DWORD Handle;                           // +0x04
-    DWORD unk_8;                            // +0x08
-    UnnamedOwner_6ab90 *Owner;              // +0x0c
-    UnnamedNode_6ab90 *Next;                // +0x10
-
-    void Unlink();
 };
 
 void UnnamedNode_6ab90::Unlink()

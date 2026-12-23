@@ -10,6 +10,7 @@
 #include "versus_d3d8_device.h"
 #include "versus_malloc.h"
 #include "versus_arrays.h"
+#include "versus_d3d_shader_lists.h"
 
 struct _D3DGAMMARAMP {
     WORD red[256];
@@ -120,22 +121,6 @@ public:
 class FD3DResource {
 public:
     virtual ~FD3DResource();
-};
-
-// A vertex shader of the device. The names are those of the recorded destructor.
-struct UnnamedRecord_6a790 {
-    ~UnnamedRecord_6a790();
-};
-
-// A pixel shader of the device; its destructor only takes it off the device's list.
-class UnnamedNode_6ab90 {
-public:
-    ~UnnamedNode_6ab90()
-    {
-        Unlink();
-    }
-
-    void Unlink();
 };
 
 class FD3DDynamicStream;

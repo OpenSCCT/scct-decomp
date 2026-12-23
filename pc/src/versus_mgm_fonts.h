@@ -10,7 +10,7 @@
 // A file the host of the library opens.
 class MgmStream {
 public:
-    virtual ~MgmStream();
+    virtual ~MgmStream() {}
     virtual bool Open(const char *Path);
     virtual void Close();
     virtual void Read(void *Buffer, INT Bytes);
@@ -20,7 +20,7 @@ public:
 // What the program around the library supplies.
 class MgmHost {
 public:
-    virtual ~MgmHost();
+    virtual ~MgmHost() {}
     virtual MgmStream *CreateStream();
 };
 

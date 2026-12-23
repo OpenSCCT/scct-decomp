@@ -1,11 +1,11 @@
 // versus_mgm_interface_sounds.cpp -- the sounds that the Magma menus ask for by number
 //
-// The handler's class name is a placeholder: it is known by its vtable and by the constructor of
-// the Magma menu system, which registers it. The engine members carry their script names.
+// The constructor of the menu system registers the player. The engine members carry their script
+// names.
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
-
+#include "versus_magma_system.h"
 
 #define NULL 0
 
@@ -134,12 +134,6 @@ public:
     UPersistentData *GPersistentData; // 0x184
 };
 
-struct MgmMenuSystem {
-    BYTE unk_0[0x34];
-    UGameEngine *Engine; // 0x34
-};
-extern MgmMenuSystem *GMgmMenuSystem;
-
 // The number a menu hands over for each sound.
 enum EMgmSound {
     MGMSND_Navigation = 0,
@@ -151,16 +145,8 @@ enum EMgmSound {
     MGMSND_Scan = 6
 };
 
-// Vtable slot 2 of the handler that the menu system registers last.
-class FMagmaHandlerF_14c100 {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void PlaySound(INT Sound);
-};
-
-// FMagmaHandlerF_14c100::PlaySound
-void FMagmaHandlerF_14c100::PlaySound(INT Sound)
+// FMagmaSoundPlayer::PlaySound
+void FMagmaSoundPlayer::PlaySound(INT Sound)
 {
     UGameEngine *Engine = GMgmMenuSystem->Engine;
     UAudioSubsystem *Audio = Engine->GLevel->Engine->Audio;

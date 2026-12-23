@@ -1,26 +1,8 @@
 #include "d3dx_settings.h"
 #include <mmintrin.h>
+#include "versus_windows_system_types.h"
 
 /* Win32's 32-bit processor and address-space information. */
-struct SYSTEM_INFO {
-    union {
-        DWORD dwOemId;
-        struct {
-            WORD wProcessorArchitecture;
-            WORD wReserved;
-        };
-    };
-    DWORD dwPageSize;
-    LPVOID lpMinimumApplicationAddress;
-    LPVOID lpMaximumApplicationAddress;
-    DWORD dwActiveProcessorMask;
-    DWORD dwNumberOfProcessors;
-    DWORD dwProcessorType;
-    DWORD dwAllocationGranularity;
-    WORD wProcessorLevel;
-    WORD wProcessorRevision;
-};
-
 extern "C" {
 __declspec(dllimport) void __stdcall GetSystemInfo(SYSTEM_INFO *info);
 __declspec(dllimport) LONG __stdcall RegOpenKeyA(HKEY key, LPCSTR subkey, PHKEY result);

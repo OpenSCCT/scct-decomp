@@ -10,38 +10,10 @@
 #include "versus_machine_info.h"
 #include "versus_timing.h"
 #include "versus_object_globals.h"
+#include "versus_windows_system_types.h"
 
 #define NULL 0
 typedef void *HANDLE;
-
-struct SYSTEM_INFO {
-    DWORD dwOemId;
-    DWORD dwPageSize;
-    void *lpMinimumApplicationAddress;
-    void *lpMaximumApplicationAddress;
-    DWORD dwActiveProcessorMask;
-    DWORD dwNumberOfProcessors;
-    DWORD dwProcessorType;
-    DWORD dwAllocationGranularity;
-    unsigned short wProcessorLevel;
-    unsigned short wProcessorRevision;
-};
-
-struct LARGE_INTEGER {
-    DWORD LowPart;
-    INT HighPart;
-};
-
-struct MEMORYSTATUS {
-    DWORD dwLength;
-    DWORD dwMemoryLoad;
-    DWORD dwTotalPhys;
-    DWORD dwAvailPhys;
-    DWORD dwTotalPageFile;
-    DWORD dwAvailPageFile;
-    DWORD dwTotalVirtual;
-    DWORD dwAvailVirtual;
-};
 
 extern "C" {
 __declspec(dllimport) INT __stdcall SetConsoleCtrlHandler(INT(__stdcall *Handler)(DWORD), INT Add);
@@ -284,7 +256,7 @@ void appPlatformInit()
             LARGE_INTEGER Frequency;
             if (GSys->UsePerformanceCounter) {
                 if (QueryPerformanceFrequency(&Frequency)) {
-                    GSecondsPerCycle = 1.f / *(__int64 *)&Frequency;
+                    GSecondsPerCycle = 1.f / Frequency.QuadPart;
                     GTimestamp = 1;
                 } else {
                     GTimestamp = 0;

@@ -3,7 +3,7 @@
 #ifndef VERSUS_STLPORT_DEQUE_H
 #define VERSUS_STLPORT_DEQUE_H
 
-#include "versus_stlport_memory.h"
+#include "versus_srp_memory.h"
 
 namespace _STL {
     // deque_iterator_base: a position in a deque, which keeps its elements in blocks of

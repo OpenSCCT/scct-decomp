@@ -9,14 +9,6 @@
 extern "C" void* __cdecl memset( void* Target, int Value, unsigned int Size );
 #pragma intrinsic( memset )
 
-namespace _STL {
-    // copy: moves bytes and gives back the end of the copy.
-    inline char* copy( const char* First, const char* Last, char* Result )
-    {
-        return (char*)copy_trivial( First, Last, Result );
-    }
-}
-
 // LobbyClient::ReadBlockSize: the size of the block of message 0x38.
 bool LobbyClient::ReadBlockSize( int* Size )
 {

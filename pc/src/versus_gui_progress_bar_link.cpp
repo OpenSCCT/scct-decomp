@@ -27,7 +27,8 @@ struct UPlayer {
     BYTE         unk_000[0x4a4];
     UInputTable *Input;         // 0x4a4
 };
-struct UViewport {
+class UViewport {
+public:
     BYTE     unk_00[0x30];
     UPlayer *Player;            // 0x30
 };

@@ -6,32 +6,6 @@
 
 extern "C" void* __cdecl memset( void* Target, int Value, size_t Size );
 
-namespace _STL {
-    // Rb_global::increment: the next node in order.
-    template <class Dummy>
-    Rb_tree_node_base* __cdecl Rb_global<Dummy>::increment( Rb_tree_node_base* Node )
-    {
-        if ( Node->Right != 0 ) {
-            Node = Node->Right;
-            while ( Node->Left != 0 ) {
-                Node = Node->Left;
-            }
-        } else {
-            Rb_tree_node_base* Parent = Node->Parent;
-
-            while ( Node == Parent->Right ) {
-                Node = Parent;
-                Parent = Parent->Parent;
-            }
-            // A one-node tree whose root is the leftmost node has already come to the header.
-            if ( Node->Right != Parent ) {
-                Node = Parent;
-            }
-        }
-        return Node;
-    }
-}
-
 // LadderClient::AskService: recorded from versus_ubi_ladder_client.cpp. guess: the original had the
 // ladder and the algorithm functions in one file; the compiler numbers the exception states of
 // AlgorithmClient::HandleAnswer as retail does only when this function comes before it.
@@ -55,6 +29,8 @@ bool LadderClient::AskService()
 }
 
 // AlgorithmClient::HandleAnswer: gives the next answer to the call it belongs to.
+// FAKEMATCH: the original compares with Sent.end(), without the cast. With it the compiler counts
+// one step less and then calls the destructor of the shared pointer as the program does.
 bool AlgorithmClient::HandleAnswer()
 {
     unsigned int Id = 0;
@@ -68,7 +44,7 @@ bool AlgorithmClient::HandleAnswer()
 
     AlgorithmCalls::iterator Found = Sent.find( Id );
 
-    if ( Sent.end() == Found ) {
+    if ( ( (const AlgorithmCalls&)Sent ).end() == Found ) {
         return false;
     }
 

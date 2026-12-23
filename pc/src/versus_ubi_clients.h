@@ -6,88 +6,14 @@
 #ifndef VERSUS_UBI_CLIENTS_H
 #define VERSUS_UBI_CLIENTS_H
 
+#include "versus_ubi_account_client.h"
 #include "versus_ubi_lobby_client.h"
+#include "versus_ubi_query_client.h"
 
 // GetElapsedTime: the milliseconds since the last call.
 unsigned int GetElapsedTime();
 
 bool __stdcall UnkFunc_10b6eae0( char* unk_a0, char* unk_a1, int unk_a2, int unk_a3 );
-
-// AccountClient: logging on, and the player's account.
-class AccountClient : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    AccountClient()
-    {
-        Message = 0;
-        Connection = 0;
-        Messages = 0;
-        Callbacks = new clLoginCB;
-        bUserCallbacks = false;
-    }
-
-    ~AccountClient();
-    bool SetConnection( CConnection* InConnection, CMsgQueue* InMessages );
-    bool ClearConnection();
-    bool Open( const char* Address, unsigned short Port );
-    bool OnRouterLost();
-    bool SendRequest4d( const char* Text );
-    bool OnMessage01();
-    bool OnMessage13();
-    bool OnMessage4d();
-    bool OnMessage5d();
-    bool OnMessage62();
-    bool OnMessage66();
-    bool OnMessageb5();
-    bool OnMessagede();
-
-private:
-    CCurMessage* Message;
-    CConnection* Connection;
-    CMsgQueue* Messages;
-    clLoginCB* Callbacks;
-    bool bUserCallbacks;
-};
-
-// QueryClient: questions about other players.
-class QueryClient : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    QueryClient()
-    {
-        Message = 0;
-        Connection = 0;
-        Callbacks = new clFriendsCB;
-        bUserCallbacks = false;
-    }
-
-    ~QueryClient();
-    bool SetConnection( CConnection* InConnection, CMsgQueue* InMessages );
-    bool ClearConnection();
-    bool SendRequest08( const char* Name, int Flag );
-    int SendRequest54();
-    bool OnMessage08();
-    bool OnMessage4a();
-    bool OnMessage4b();
-    bool OnMessage4c();
-    bool OnMessage4e();
-    bool OnMessage4f();
-    bool OnMessage50();
-    bool OnMessage51();
-    bool OnMessage54();
-    bool OnMessage55();
-    bool OnMessage58();
-    bool OnMessage5a();
-    bool OnMessage5b();
-    bool OnMessage65();
-    bool OnMessage85();
-    bool OnMessage98();
-
-private:
-    CCurMessage* Message;
-    CConnection* Connection;
-    CMsgQueue* Messages;
-    clFriendsCB* Callbacks;
-    bool bUserCallbacks;
-};
 
 // CProxyHandler: hears of the services behind the router, and passes what it hears on as a
 // message for ServiceClient.

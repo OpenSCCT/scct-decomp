@@ -3,99 +3,35 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "versus_malloc.h"
+#include "versus_magma_color.h"
+#include "versus_magma_image.h"
+#include "versus_magma_system.h"
+#include "versus_magma_text.h"
+#include <wchar.h>
 
-extern "C" __declspec(dllimport) const TCHAR *__cdecl wcsstr(const TCHAR *Str, const TCHAR *SubStr);
 extern const TCHAR *__cdecl Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package);
 
-// Magma allocation base (custom operator new/delete using GMalloc with tag L"Magma").
-class FMagmaAllocBase {
-public:
-    static void *operator new(unsigned int Size)
-    {
-        return GMalloc->Malloc(Size, L"Magma");
-    }
-    static void operator delete(void *Ptr);
-};
-
-// Base class for 0x10-byte Magma object constructed at 0x154140 (unnamed in retail).
-class FMagmaResourceBase : public FMagmaAllocBase {
-public:
-    FMagmaResourceBase();
-    virtual ~FMagmaResourceBase();
-
-    BYTE unk_04[0x0c];
-};
-
-// Derived 0x10-byte Magma object created at 0x154140 (vtable 0x10c03218).
-class FMagmaResource_154140 : public FMagmaResourceBase {
-public:
-    FMagmaResource_154140() {}
-    virtual ~FMagmaResource_154140();
-};
-
-// Base class for 0x30-byte Magma object constructed at 0x1541a0 (unnamed in retail).
-class FMagmaStreamBase : public FMagmaAllocBase {
-public:
-    FMagmaStreamBase();
-    virtual ~FMagmaStreamBase();
-
-    BYTE unk_04[0x28];
-};
-
-// Derived 0x30-byte Magma object created at 0x1541a0 (vtable 0x10c032dc).
-class FMagmaStream_1541a0 : public FMagmaStreamBase {
-public:
-    FMagmaStream_1541a0() : unk_2c(0) {}
-    virtual ~FMagmaStream_1541a0();
-
-    void *unk_2c;
-};
-
-// Magma host interface whose vtable (0x10c03480+) holds 0x154140, 0x1541a0, and 0x154220.
-class FMagmaInterface {
-public:
-    virtual FMagmaResourceBase *CreateResource_154140();
-    virtual FMagmaStreamBase *CreateStream_1541a0();
-    virtual const TCHAR *LocalizeText(const TCHAR *Section, const TCHAR *Key);
-};
-
-// Four-channel floating-point color (packed byte order: B, G, R, A).
-class FMagmaColor {
-public:
-    FLOAT B;
-    FLOAT G;
-    FLOAT R;
-    FLOAT A;
-
-    FMagmaColor() {}
-    FMagmaColor(FLOAT InB, FLOAT InG, FLOAT InR, FLOAT InA) : B(InB), G(InG), R(InR), A(InA) {}
-    FMagmaColor(DWORD Color);
-    operator DWORD() const;
-    FMagmaColor operator*(const FMagmaColor &Other) const;
-};
-
-// RVA 0x154140
-FMagmaResourceBase *FMagmaInterface::CreateResource_154140()
+// FMagmaContentFactory::CreateImage
+MgmContent *FMagmaContentFactory::CreateImage()
 {
-    return new FMagmaResource_154140();
+    return new FMagmaImageItem;
 }
 
-// RVA 0x1541a0
-FMagmaStreamBase *FMagmaInterface::CreateStream_1541a0()
+// FMagmaContentFactory::CreateMaterial
+MgmMaterial *FMagmaContentFactory::CreateMaterial()
 {
-    return new FMagmaStream_1541a0();
+    return new FMagmaImage;
 }
 
-// RVA 0x154220
-const TCHAR *FMagmaInterface::LocalizeText(const TCHAR *Section, const TCHAR *Key)
+// FMagmaContentFactory::LocalizeText
+const TCHAR *FMagmaContentFactory::LocalizeText(const TCHAR *Section, const TCHAR *Key)
 {
     if (wcsstr(Key, L"CMN_") == Key)
         return Localize(L"CommonTags", Key, L"Magma");
     return Localize(Section, Key, L"Magma");
 }
 
-// RVA 0x154290
+// FMagmaColor::FMagmaColor
 FMagmaColor::FMagmaColor(DWORD Color)
 {
     const FLOAT Scale = 1.0f / 255.0f;
@@ -105,7 +41,7 @@ FMagmaColor::FMagmaColor(DWORD Color)
     A = (FLOAT)(Color >> 24) * Scale;
 }
 
-// RVA 0x154330
+// FMagmaColor::operator DWORD
 FMagmaColor::operator DWORD() const
 {
     DWORD dwA = A >= 1.0f ? 0xff : A <= 0.0f ? 0x00 : (DWORD)(A * 255.0f + 0.5f);
@@ -115,7 +51,7 @@ FMagmaColor::operator DWORD() const
     return (((dwA << 8) | dwR) << 8 | dwG) << 8 | dwB;
 }
 
-// RVA 0x154450
+// FMagmaColor::operator*
 FMagmaColor FMagmaColor::operator*(const FMagmaColor &Other) const
 {
     return FMagmaColor(B * Other.B, G * Other.G, R * Other.R, A * Other.A);

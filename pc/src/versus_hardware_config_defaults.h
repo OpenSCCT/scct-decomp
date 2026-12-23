@@ -6,6 +6,7 @@
 #include "campaign_import_GUID.h"
 #include "versus_core_config_cache.h"
 #include "versus_timing.h"
+#include "versus_windows_system_types.h"
 
 typedef long HRESULT;
 
@@ -21,22 +22,6 @@ template <class T> inline T Min(const T A, const T B)
 {
     return (A <= B) ? A : B;
 }
-
-struct LARGE_INTEGER {
-    DWORD LowPart;
-    long HighPart;
-};
-
-struct MEMORYSTATUS {
-    DWORD dwLength;
-    DWORD dwMemoryLoad;
-    DWORD dwTotalPhys;
-    DWORD dwAvailPhys;
-    DWORD dwTotalPageFile;
-    DWORD dwAvailPageFile;
-    DWORD dwTotalVirtual;
-    DWORD dwAvailVirtual;
-};
 
 extern "C" __declspec(dllimport) void __stdcall GlobalMemoryStatus(MEMORYSTATUS *lpBuffer);
 
@@ -170,7 +155,8 @@ struct D3DCAPS8 {
 struct D3DADAPTER_IDENTIFIER8 {
     char Driver[512];
     char Description[512];
-    LARGE_INTEGER DriverVersion;
+    DWORD DriverVersionLowPart;
+    DWORD DriverVersionHighPart;
     DWORD VendorId;
     DWORD DeviceId;
     DWORD SubSysId;

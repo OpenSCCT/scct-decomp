@@ -2,6 +2,7 @@
 #include "versus_skeletal_frame_types.h"
 #include "versus_app_memzero.h"
 #include "versus_timing.h"
+#include "versus_windows_system_types.h"
 
 FQuat RotatorToQuat(const FRotator &Rotation);              // 0x52df0
 FQuat FMatrixToQuat(const FMatrix &Matrix);                 // 0x530c0
@@ -14,10 +15,6 @@ void ComposeBonePose(USkeletalMesh *Mesh, FCoords *OutCoords, INT BoneIndex,
                      TArray<FQuat> *Orientations, TArray<FVector> &Positions, MotionChunk *Chunk,
                      MeshAnimLinkup *Linkup, FLOAT Time, USkeletalMeshInstance *Instance);
 
-struct LARGE_INTEGER {
-    DWORD LowPart;
-    INT HighPart;
-};
 extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
 
 extern DWORD GFrameCycles;

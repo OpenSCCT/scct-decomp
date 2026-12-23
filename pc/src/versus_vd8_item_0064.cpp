@@ -180,8 +180,9 @@ struct FRenderInterface
     virtual void SetCullMode(UBOOL bInvert);// +0x1c
 };
 
-struct UViewport
+class UViewport
 {
+public:
     BYTE Pad00[0x130];
     DOUBLE CurrentTime;     // +0x130
     BYTE Pad138[0x14c - 0x138];

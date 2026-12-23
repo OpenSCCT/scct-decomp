@@ -13,6 +13,7 @@
 
 #include "versus_ubi_callbacks.h"
 #include "versus_ubi_cd_key_data.h"
+#include "versus_ubi_ladder_request.h"
 
 // clPointerMap: a map from a key to an object it deletes.
 template <class K, class T>
@@ -96,11 +97,6 @@ public:
     SharedPointer<clDataList> Message;
     AlgorithmCallback Callback;
     int UserData;
-};
-
-class CLadderRequest : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    virtual ~CLadderRequest();
 };
 
 class CLadderResults : public virtual ExtAlloc::OverrideAllocOperators {

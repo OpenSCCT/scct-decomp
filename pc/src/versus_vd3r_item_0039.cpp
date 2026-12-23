@@ -9,6 +9,7 @@
 #include "versus_memory_operators.h"
 #include "versus_core_archive.h"
 #include "versus_core_output_device.h"
+#include "versus_file_archives.h"
 
 typedef void* HANDLE;
 typedef long LONG;
@@ -25,26 +26,11 @@ typedef char* va_list;
 #define va_start(ap, v) (ap = (va_list)&v + sizeof(v))
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR*, unsigned int, const TCHAR*, va_list);
 
-class FArchiveFileWriter : public FArchive
+FArchiveFileWriter::FArchiveFileWriter(HANDLE InHandle, FOutputDevice* InError, INT InPos)
+    : Handle(InHandle), Error(InError), Pos(InPos), BufferCount(0)
 {
-public:
-    FArchiveFileWriter(HANDLE InHandle, FOutputDevice* InError, INT InPos)
-    :   Handle(InHandle), Error(InError), Pos(InPos), BufferCount(0)
-    {
-        ArIsSaving = ArIsPersistent = 1;
-    }
-    ~FArchiveFileWriter();
-    void Seek(INT InPos);
-    UBOOL Close();
-    void Serialize(void* V, INT Length);
-    void Flush();
-
-    HANDLE         Handle;      // 0x40
-    FOutputDevice* Error;       // 0x44
-    INT            Pos;         // 0x48
-    INT            BufferCount; // 0x4c
-    BYTE           Buffer[4096];// 0x50
-};
+    ArIsSaving = ArIsPersistent = 1;
+}
 
 FArchiveFileWriter::~FArchiveFileWriter()
 {

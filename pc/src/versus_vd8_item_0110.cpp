@@ -111,24 +111,6 @@ inline T Min(const T A, const T B)
     return (A < B) ? A : B;
 }
 
-/* Neutral class name for 0x152560 (viewport-like object with SizeX/SizeY at +0x2c/+0x30). */
-class UnnamedViewport_152560 {
-public:
-    BYTE unk_00[0x2c];
-    INT SizeX;
-    INT SizeY;
-
-    FLOAT ComputeAspectScale(INT Width, INT Height);
-};
-
-/* UnnamedViewport_152560::ComputeAspectScale (0x152560) -- 4:3 aspect-fitted scale factor */
-FLOAT UnnamedViewport_152560::ComputeAspectScale(INT Width, INT Height)
-{
-    if ((FLOAT)SizeX > (FLOAT)SizeY * (4.0f / 3.0f))
-        return (1.0f / (FLOAT)Width) * (FLOAT)SizeY * (4.0f / 3.0f);
-    return (1.0f / (FLOAT)Height) * (FLOAT)SizeX * (3.0f / 4.0f);
-}
-
 /* ScalePackedColor (0x1525b0) -- neutral name; scales RGB of a packed ABGR DWORD into FColor */
 FColor ScalePackedColor(DWORD Color, FLOAT Scale)
 {
@@ -140,15 +122,6 @@ FColor ScalePackedColor(DWORD Color, FLOAT Scale)
 }
 
 // Scaffolding for LTCG linking, not part of the units.
-extern UnnamedViewport_152560 *GetViewport_152560();
-
-#pragma inline_depth(0)
-FLOAT Driver_152560(INT W, INT H)
-{
-    return GetViewport_152560()->ComputeAspectScale(W, H);
-}
-#pragma inline_depth()
-
 FColor Driver_1525b0(DWORD Color, FLOAT Scale)
 {
     return ScalePackedColor(Color, Scale);

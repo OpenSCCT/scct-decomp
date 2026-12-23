@@ -5,33 +5,9 @@
 
 #include "versus_ubi_empty_text.h"
 #include "versus_ubi_lobby_client.h"
+#include "versus_stlport_vector_members.h"
 
 extern "C" char* __cdecl strcpy( char* To, const char* From );
-
-namespace _STL {
-    // copy_aux: moves bytes. The tag says that nothing has to be constructed.
-    char* __stdcall copy_aux( const char* First, const char* Last, char* Result,
-        const true_type& );
-
-    // IsPlainData: the tag that says whether a type may be copied as memory.
-    inline true_type IsPlainData( const char* )
-    {
-        return true_type();
-    }
-
-    // copy: copies a range of bytes and gives the end of the copy.
-    inline char* copy( const char* First, const char* Last, char* Result )
-    {
-        return copy_aux( First, Last, Result, IsPlainData( Result ) );
-    }
-}
-
-namespace _STL {
-    template <class T, class A>
-    inline vector<T, A>::~vector()
-    {
-    }
-}
 
 // LobbyClient::CheckReply. The original at 0x241e70 is outside this file's run of units: the
 // compiler lays out the exception states of a clDataList differently in the first function of a

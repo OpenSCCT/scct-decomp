@@ -3,10 +3,9 @@
 // Never a unit of its own. The body follows retail 0x180480: it fills the record and starts the
 // thread that looks the host name up.
 #include "versus_ipdrv_links.h"
-#include "versus_windows_critical_section.h"
+#include "versus_critical_lock.h"
 
 extern "C" {
-__declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION *Section);
 __declspec(dllimport) void *__stdcall CreateThread(void *Attributes, DWORD StackSize,
                                                    DWORD (__stdcall *Start)(void *), void *Arg,
                                                    DWORD Flags, DWORD *ThreadId);
@@ -17,22 +16,12 @@ __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 void appMemcpy(void *Dest, const void *Src, INT Count);
 DWORD __stdcall ResolveThreadEntry(void *Arg);
 
-struct FResolveLock {
-    CRITICAL_SECTION *Section;
-
-    FResolveLock()
-    {
-        Section = new CRITICAL_SECTION;
-        InitializeCriticalSection(Section);
-    }
-};
-
-extern FResolveLock *GResolveLock;
+extern FCriticalLock *GResolveLock;
 
 __declspec(noinline) FResolveInfo::FResolveInfo(const TCHAR *InHostName)
 {
     if (!GResolveLock)
-        GResolveLock = new FResolveLock;
+        GResolveLock = new FCriticalLock;
     appMemcpy(HostName, appToAnsi(InHostName), wcslen(InHostName) + 1);
     *Error = 0;
     bWorking = 1;

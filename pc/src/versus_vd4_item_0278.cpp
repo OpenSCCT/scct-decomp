@@ -6,6 +6,9 @@
 // Neutral names: no vtable label or string identifies these classes. A
 // record links itself into a singly linked list headed at +0x40b4 of its
 // owner and keeps a TArray-like buffer at +0x448.
+
+#include "versus_d3d_shader_lists.h"
+
 typedef unsigned long DWORD;
 typedef int INT;
 
@@ -75,36 +78,6 @@ struct UnnamedOwner_6a790
 void __stdcall UnnamedArray_Release(void *Array);
 // Retail RVA 0x6ac30: initialises the block at +4, `this` on the stack.
 void __stdcall UnnamedBlock_Init(void *Block);
-
-// Block at +4 of the record; its constructor is retail RVA 0x6ac30.
-struct UnnamedBlock_6ac30
-{
-    char Data[0x444];
-    UnnamedBlock_6ac30() { UnnamedBlock_Init(this); }
-};
-
-struct UnnamedArray_6a790
-{
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    UnnamedArray_6a790() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~UnnamedArray_6a790() { UnnamedArray_Release(this); }
-};
-
-struct UnnamedRecord_6a790
-{
-    UnnamedRecord_6a790(UnnamedOwner_6a790 *InOwner, INT InHandle);
-    UnnamedRecord_6a790(UnnamedOwner_6a790 *InOwner, const UnnamedBlock_6ac30 &Src);  // RVA 0x6a2f0
-    ~UnnamedRecord_6a790();
-
-    DWORD Active;                       // +0x000
-    UnnamedBlock_6ac30 Block;           // +0x004
-    UnnamedArray_6a790 Buffer;          // +0x448
-    INT Handle;                         // +0x454
-    UnnamedOwner_6a790 *Owner;          // +0x458
-    UnnamedRecord_6a790 *Next;          // +0x45c
-};
 
 // Retail RVA 0x6a790.
 UnnamedRecord_6a790::UnnamedRecord_6a790(UnnamedOwner_6a790 *InOwner, INT InHandle)

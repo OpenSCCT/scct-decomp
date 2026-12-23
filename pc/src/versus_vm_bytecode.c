@@ -1,24 +1,9 @@
 /* The x86 native handler ABI passes the receiver in ecx, followed by
    the script frame and result pointer on the stack. */
 #include "versus_native_registration.h"
+#include "versus_vm_condition.h"
 typedef struct Vector { float x, y, z; } Vector;
 typedef struct Rotator { int pitch, yaw, roll; } Rotator;
-#define HANDLER(name, result_type) \
-    void __fastcall name(struct ScriptObject *self, void *unused_edx, struct ScriptFrame *frame, result_type *result)
-#define DISPATCH ((VmHandler * const *)0x10c819d8u)
-
-static __forceinline void step(struct ScriptFrame *frame, void *result)
-{
-    struct ScriptObject *receiver = frame->object;
-    unsigned int opcode = *frame->code++;
-    DISPATCH[opcode](receiver, opcode, frame, result);
-}
-
-
-typedef struct ScriptNode {
-    unsigned char opaque[0x3c];
-    unsigned char *script;
-} ScriptNode;
 static __forceinline int read_int(struct ScriptFrame *frame)
 {
     int value = *(const int *)frame->code;

@@ -119,7 +119,7 @@ clLobbyCB::~clLobbyCB()
 }
 
 // clLobbyCB::OnLobby00: slot 0.
-void clLobbyCB::OnLobby00( unsigned short Result, int Error )
+void clLobbyCB::OnLobby00( unsigned char Result, int Error )
 {
     if ( Lobby00 != 0 ) {
         Lobby00( Result, Error );
@@ -127,15 +127,16 @@ void clLobbyCB::OnLobby00( unsigned short Result, int Error )
 }
 
 // clLobbyCB::OnLobby03: slot 3.
-void clLobbyCB::OnLobby03( unsigned short Result, int Error, int First, int Second, int Third )
+void clLobbyCB::OnLobby03( unsigned char Result, int Error, const char* Text, int First,
+    int Second )
 {
     if ( Lobby03 != 0 ) {
-        Lobby03( Result, Error, First, Second, Third );
+        Lobby03( Result, Error, Text, First, Second );
     }
 }
 
 // clLobbyCB::OnLobby04: slot 4.
-void clLobbyCB::OnLobby04( unsigned short Result, int Error, int First, int Second, int Third )
+void clLobbyCB::OnLobby04( unsigned char Result, int Error, int First, int Second, int Third )
 {
     if ( Lobby04 != 0 ) {
         Lobby04( Result, Error, First, Second, Third );
@@ -143,7 +144,7 @@ void clLobbyCB::OnLobby04( unsigned short Result, int Error, int First, int Seco
 }
 
 // clLobbyCB::OnLobby05: slot 5.
-void clLobbyCB::OnLobby05( unsigned short Result, int Error, int First, int Second, int Third )
+void clLobbyCB::OnLobby05( unsigned char Result, int Error, int First, int Second, int Third )
 {
     if ( Lobby05 != 0 ) {
         Lobby05( Result, Error, First, Second, Third );
@@ -217,7 +218,7 @@ void clLobbyCB::OnRoom( unsigned short Kind, const char* Name, int RoomId, int S
 }
 
 // clLobbyCB::OnLobby10: slot 10.
-void clLobbyCB::OnLobby10( unsigned short Result, int Error, int First )
+void clLobbyCB::OnLobby10( unsigned char Result, int Error, int First )
 {
     if ( Lobby10 != 0 ) {
         Lobby10( Result, Error, First );
@@ -252,7 +253,7 @@ void clLobbyCB::OnLobby11( int First, int Second )
 }
 
 // clLobbyCB::OnLobby14: slot 14.
-void clLobbyCB::OnLobby14( unsigned short Result, int Error, int First, int Second )
+void clLobbyCB::OnLobby14( unsigned char Result, int Error, int First, int Second )
 {
     if ( Lobby14 != 0 ) {
         Lobby14( Result, Error, First, Second );
@@ -268,10 +269,11 @@ void clLobbyCB::OnLobby16( int First, int Second, int Third, int Fourth, int Fif
 }
 
 // clLobbyCB::OnLobby15: slot 15.
-void clLobbyCB::OnLobby15( unsigned short Result, int Error, int First, int Second, int Third )
+void clLobbyCB::OnLobby15( unsigned char Result, int Error, const char* Text, int First,
+    int Second )
 {
     if ( Lobby15 != 0 ) {
-        Lobby15( Result, Error, First, Second, Third );
+        Lobby15( Result, Error, Text, First, Second );
     }
 }
 
@@ -284,23 +286,24 @@ void clLobbyCB::OnAnswer2d( unsigned short Result, int First, int Second, int Se
 }
 
 // clLobbyCB::OnLobby19: slot 19.
-void clLobbyCB::OnLobby19( unsigned short Result, int Error, int First, int Second, int Third )
+void clLobbyCB::OnLobby19( unsigned char Result, int Error, const char* Text, int First,
+    int Second )
 {
     if ( Lobby19 != 0 ) {
-        Lobby19( Result, Error, First, Second, Third );
+        Lobby19( Result, Error, Text, First, Second );
     }
 }
 
 // clLobbyCB::OnLobby18: slot 18.
-void clLobbyCB::OnLobby18( int First, int Second, int Third )
+void clLobbyCB::OnLobby18( int First, int Second, const char* Text )
 {
     if ( Lobby18 != 0 ) {
-        Lobby18( First, Second, Third );
+        Lobby18( First, Second, Text );
     }
 }
 
 // clLobbyCB::OnLobby20: slot 20.
-void clLobbyCB::OnLobby20( unsigned short Result, int Error, int First, int Second, int Third )
+void clLobbyCB::OnLobby20( unsigned char Result, int Error, int First, int Second, int Third )
 {
     if ( Lobby20 != 0 ) {
         Lobby20( Result, Error, First, Second, Third );
@@ -317,7 +320,7 @@ void clLobbyCB::OnAnswer2e( unsigned short Result, int First, char* Block, int B
 }
 
 // clLobbyCB::OnLobby22: slot 22.
-void clLobbyCB::OnLobby22( unsigned short Result, int Error, int First, int Second )
+void clLobbyCB::OnLobby22( unsigned char Result, int Error, int First, int Second )
 {
     if ( Lobby22 != 0 ) {
         Lobby22( Result, Error, First, Second );
@@ -341,7 +344,7 @@ void clLobbyCB::OnLobby24( int First, int Second, int Third )
 }
 
 // clLobbyCB::OnLobby25: slot 25.
-void clLobbyCB::OnLobby25( unsigned short Result, int Error, int First, int Second )
+void clLobbyCB::OnLobby25( unsigned char Result, int Error, int First, int Second )
 {
     if ( Lobby25 != 0 ) {
         Lobby25( Result, Error, First, Second );
@@ -349,7 +352,7 @@ void clLobbyCB::OnLobby25( unsigned short Result, int Error, int First, int Seco
 }
 
 // clLobbyCB::OnLobby26: slot 26.
-void clLobbyCB::OnLobby26( unsigned short Result, int Error, int First )
+void clLobbyCB::OnLobby26( unsigned char Result, int Error, int First )
 {
     if ( Lobby26 != 0 ) {
         Lobby26( Result, Error, First );
@@ -366,7 +369,7 @@ void clLobbyCB::OnPeerAddress( int RoomId, int ServerId, const char* Address,
 }
 
 // clLobbyCB::OnLobby28: slot 28.
-void clLobbyCB::OnLobby28( unsigned short Result, int Error, int First, int Second )
+void clLobbyCB::OnLobby28( unsigned char Result, int Error, int First, int Second )
 {
     if ( Lobby28 != 0 ) {
         Lobby28( Result, Error, First, Second );
@@ -374,7 +377,7 @@ void clLobbyCB::OnLobby28( unsigned short Result, int Error, int First, int Seco
 }
 
 // clLobbyCB::OnLobby29: slot 29.
-void clLobbyCB::OnLobby29( unsigned short Result, int Error, int First, int Second )
+void clLobbyCB::OnLobby29( unsigned char Result, int Error, int First, int Second )
 {
     if ( Lobby29 != 0 ) {
         Lobby29( Result, Error, First, Second );
@@ -399,7 +402,7 @@ void clLobbyCB::OnMemberFlag( int RoomId, int ServerId, const char* Name, bool b
 }
 
 // clLobbyCB::OnLobby32: slot 32.
-void clLobbyCB::OnLobby32( unsigned short Result, int Error, int First, int Second )
+void clLobbyCB::OnLobby32( unsigned char Result, int Error, int First, int Second )
 {
     if ( Lobby32 != 0 ) {
         Lobby32( Result, Error, First, Second );
@@ -407,18 +410,20 @@ void clLobbyCB::OnLobby32( unsigned short Result, int Error, int First, int Seco
 }
 
 // clLobbyCB::OnLobby33: slot 33.
-void clLobbyCB::OnLobby33( unsigned short Result, int Error, int First, int Second, int Third )
+void clLobbyCB::OnLobby33( unsigned char Result, int Error, int First, int Second,
+    const char* Text )
 {
     if ( Lobby33 != 0 ) {
-        Lobby33( Result, Error, First, Second, Third );
+        Lobby33( Result, Error, First, Second, Text );
     }
 }
 
 // clLobbyCB::OnLobby34: slot 34.
-void clLobbyCB::OnLobby34( unsigned short Result, int Error, int First, int Second, int Third )
+void clLobbyCB::OnLobby34( unsigned char Result, int Error, int First, int Second,
+    const char* Text )
 {
     if ( Lobby34 != 0 ) {
-        Lobby34( Result, Error, First, Second, Third );
+        Lobby34( Result, Error, First, Second, Text );
     }
 }
 
@@ -455,7 +460,7 @@ void clLobbyCB::OnLobby38( int First )
 }
 
 // clLobbyCB::OnLobby39: slot 39.
-void clLobbyCB::OnLobby39( unsigned short Result, int Error )
+void clLobbyCB::OnLobby39( unsigned char Result, int Error )
 {
     if ( Lobby39 != 0 ) {
         Lobby39( Result, Error );

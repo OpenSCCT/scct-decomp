@@ -14,11 +14,8 @@
 #include "versus_core_output_device.h"
 #include "versus_engine_globals.h"
 #include "versus_object_globals.h"
+#include "versus_windows_system_types.h"
 
-struct LARGE_INTEGER {
-    DWORD LowPart;
-    INT HighPart;
-};
 extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
 extern "C" __declspec(dllimport) void __cdecl srand(unsigned int Seed);
 

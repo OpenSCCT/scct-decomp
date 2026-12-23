@@ -3,11 +3,9 @@
 // The function and lock names are invented; versus_resolve_info.cpp starts the thread.
 #include "versus_ipdrv_links.h"
 #include "versus_app_from_ansi.h"
-#include "versus_windows_critical_section.h"
+#include "versus_critical_lock.h"
 
 extern "C" {
-__declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION *Section);
-__declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION *Section);
 __declspec(dllimport) void __stdcall Sleep(DWORD Milliseconds);
 }
 
@@ -16,15 +14,7 @@ INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 enum { WSAHOST_NOT_FOUND = 11001, WSANO_DATA = 11004 };
 enum { RESOLVE_TRIES = 3, RESOLVE_RETRY_DELAY = 1000 };
 
-// The lock the lookup threads take turns with.
-struct FResolveLock {
-    CRITICAL_SECTION *Section;
-
-    void Lock() { EnterCriticalSection(Section); }
-    void Unlock() { LeaveCriticalSection(Section); }
-};
-
-extern FResolveLock *GResolveLock;
+extern FCriticalLock *GResolveLock;
 
 // ResolveThreadEntry: fills in the address, or the reason why there is none.
 DWORD __stdcall ResolveThreadEntry(void *Arg)

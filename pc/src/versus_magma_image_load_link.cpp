@@ -9,7 +9,7 @@ __declspec(noinline) void FMagmaImage::SetMaterial(UMaterial *InMaterial)
 {
     Material = InMaterial;
     if (InMaterial)
-        Region = MagmaRegion(Material->MaterialUSize(), Material->MaterialVSize());
+        Region = MgmImageRegion(0, Material->MaterialUSize(), 0, Material->MaterialVSize());
     else
-        Region = MagmaRegion(0, 0);
+        Region = MgmImageRegion(0, 0, 0, 0);
 }

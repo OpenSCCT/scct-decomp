@@ -8,31 +8,6 @@
 extern "C" void* __cdecl memset( void* Target, int Value, unsigned int Size );
 #pragma intrinsic( memset )
 
-namespace _STL {
-    // copy: moves bytes and gives back the end of the copy.
-    inline char* copy( const char* First, const char* Last, char* Result )
-    {
-        return (char*)copy_trivial( First, Last, Result );
-    }
-
-    // PlainData: the tag that says a type may be copied as memory. The name is invented.
-    template <class T>
-    struct PlainData {
-        static true_type Tag()
-        {
-            return true_type();
-        }
-    };
-
-    char* __stdcall uninitialized_copy( char* First, char* Last, char* Result,
-        const true_type& );
-
-    inline char* uninitialized_copy( char* First, char* Last, char* Result )
-    {
-        return uninitialized_copy( First, Last, Result, PlainData<char>::Tag() );
-    }
-}
-
 // FAKEMATCH: the originals are earlier functions of the lobby client that own clDataLists and
 // clDataBins. The compiler keeps more exception states until it has compiled the constructors and
 // destructors they call. These empty ones take that place, with enough objects that the calls are

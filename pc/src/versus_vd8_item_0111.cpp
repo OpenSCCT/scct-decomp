@@ -1,54 +1,29 @@
-// Work item 0111: Versus RVA 0x1526c0-0x152734, 2 functions, 103 bytes.
-// Neutral class and member names (original class not yet identified in retail).
-
-#include "versus_build.h"
-#include "unreal_types.h"
-#include "versus_malloc.h"
+// versus_vd8_item_0111.cpp -- the textures of the engine's Magma font: their end and their archive
 #include "versus_core_archive.h"
+#include "versus_magma_font.h"
+#include "versus_malloc.h"
 
-class UObject;
-class FName;
-
-class UBaseObject
+// FMagmaFont::~FMagmaFont
+FMagmaFont::~FMagmaFont()
 {
-public:
-    virtual ~UBaseObject();
-};
-
-class UObjectTable : public UBaseObject
-{
-public:
-    BYTE unk_4[0x470 - 4];
-    BYTE ItemCount;         // 0x470
-    BYTE unk_471[0x478 - 0x471];
-    UObject** Items;        // 0x478
-
-    virtual ~UObjectTable();
-    void SerializeItems(FArchive& Ar);
-};
-
-// RVA 0x1526c0
-UObjectTable::~UObjectTable()
-{
-    GMalloc->Free(Items);
+    GMalloc->Free(Textures);
 }
 
-// RVA 0x1526f0
-void UObjectTable::SerializeItems(FArchive& Ar)
+// FMagmaFont::SerializeTextures
+void FMagmaFont::SerializeTextures(FArchive &Ar)
 {
-    for (INT i = 0; i < ItemCount; i++)
-    {
-        if (!Ar.IsLoading() && !Ar.IsSaving() && Items[i])
-            Ar << Items[i];
+    for (INT i = 0; i < PageCount; i++) {
+        if (!Ar.IsLoading() && !Ar.IsSaving() && Textures[i])
+            Ar << *(UObject **)&Textures[i];
     }
 }
 
 // Scaffolding for the link, not part of the unit.
-extern void ExternalBarrier(UObjectTable* Obj, FArchive* Ar);
-void Driver_1526f0(UObjectTable* Obj, FArchive* Ar)
+extern void ExternalBarrier(FMagmaFont *Font, FArchive *Ar);
+void Driver_1526f0(FMagmaFont *Font, FArchive *Ar)
 {
-    ExternalBarrier(Obj, Ar);
-    Obj->SerializeItems(*Ar);
-    ExternalBarrier(Obj, Ar);
-    Obj->SerializeItems(*Ar);
+    ExternalBarrier(Font, Ar);
+    Font->SerializeTextures(*Ar);
+    ExternalBarrier(Font, Ar);
+    Font->SerializeTextures(*Ar);
 }

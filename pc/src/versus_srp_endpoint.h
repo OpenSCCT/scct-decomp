@@ -5,26 +5,8 @@
 
 #include "versus_stlport_hashtable.h"
 #include "versus_srp_packet.h"
-#include "versus_stlport_list.h"
-
-// A UDP socket of the library. The names are descriptive and invented.
-class UbiUdpSocket : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    UbiUdpSocket();
-    ~UbiUdpSocket();
-    bool Create();
-    bool SetNonBlocking( int bEnable );
-    bool Bind( unsigned int Address, unsigned short Port );
-    int GetError();
-    bool Close();
-    int SendTo( const unsigned char* Data, int Size, unsigned int Address, unsigned short Port );
-    int ReceiveFrom( unsigned char* Data, int Size, unsigned int* Address, unsigned short* Port,
-        bool bPeek );
-
-    int Handle;
-    int Error;
-    bool bBound;
-};
+#include "versus_srp_list.h"
+#include "versus_ubi_socket.h"
 
 class SrpEndpoint;
 
@@ -128,7 +110,7 @@ public:
     static EndpointMap* Endpoints;
 
     unsigned short Port;
-    UbiUdpSocket Socket;
+    UbiSocket Socket;
     int Error;
     unsigned int BufferSize;
     ConnectionMap Connections;

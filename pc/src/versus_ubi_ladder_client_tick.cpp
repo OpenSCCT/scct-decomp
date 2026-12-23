@@ -5,38 +5,6 @@
 extern "C" long __cdecl time( long* Out );
 extern "C" double __cdecl difftime( long End, long Start );
 
-namespace _STL {
-    template <class T1, class T2>
-    inline pair<T1, T2> make_pair( const T1& First, const T2& Second )
-    {
-        return pair<T1, T2>( First, Second );
-    }
-
-    // Rb_global::increment: the next node in order.
-    template <class Dummy>
-    Rb_tree_node_base* __cdecl Rb_global<Dummy>::increment( Rb_tree_node_base* Node )
-    {
-        if ( Node->Right != 0 ) {
-            Node = Node->Right;
-            while ( Node->Left != 0 ) {
-                Node = Node->Left;
-            }
-        } else {
-            Rb_tree_node_base* Parent = Node->Parent;
-
-            while ( Node == Parent->Right ) {
-                Node = Parent;
-                Parent = Parent->Parent;
-            }
-            // A one-node tree whose root is the leftmost node has already come to the header.
-            if ( Node->Right != Parent ) {
-                Node = Parent;
-            }
-        }
-        return Node;
-    }
-}
-
 // LadderClient::Tick: sends up to 24 of the requests that wait, or connects again two minutes
 // after the last one; then handles the service's messages.
 bool LadderClient::Tick( int Argument )

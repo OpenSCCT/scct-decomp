@@ -7,21 +7,21 @@ inline void SetScaledColor(FColor &Vertex, FMagmaColor Color, FLOAT Scale)
     Vertex = ScalePackedColor(Color, Scale);
 }
 
-// FMagmaImageItem::Render
-void FMagmaImageItem::Render()
+// FMagmaImageItem::Draw
+void FMagmaImageItem::Draw()
 {
     UViewport *Viewport = GMgmMenuSystem->Viewport;
     if (!Viewport->RI)
         return;
 
-    FMagmaImage *DrawnImage = GMgmRenderState->GetImage();
+    FMagmaImage *DrawnImage = static_cast<FMagmaImage *>(GMgmRenderState->GetMaterial());
     if (!DrawnImage)
-        DrawnImage = Image;
+        DrawnImage = GetImage();
     if (!DrawnImage || !DrawnImage->Material)
         return;
 
-    MgmImage Frame;
-    GMgmRenderState->Apply(Frame, *Keyframe);
+    MgmImageKeyframe Frame;
+    GMgmRenderState->Combine(Frame, *GetKeyframe());
     FLOAT U = DrawnImage->MapLeft(Frame.Offset.X);
     FLOAT V = DrawnImage->MapTop(Frame.Offset.Y);
     FLOAT UL = DrawnImage->MapWidth(Frame.Tiling.X);
@@ -31,7 +31,7 @@ void FMagmaImageItem::Render()
 
     INT Blending;
     FLOAT ColorScale;
-    GetMagmaBlending(BlendMode, Blending, ColorScale);
+    GetMagmaBlending(this->Blending, Blending, ColorScale);
     FColor Colors[4];
     MgmRenderState *State = GMgmRenderState;
     for (INT i = 0; i < 4; i++) {

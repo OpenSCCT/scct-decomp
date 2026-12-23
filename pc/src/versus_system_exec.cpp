@@ -5,20 +5,10 @@
 #include "versus_malloc.h"
 #include "versus_core_config_cache.h"
 #include "versus_core_globals.h"
+#include "versus_windows_system_types.h"
 
 typedef struct HINSTANCE__ *HINSTANCE;
 typedef struct HWND__ *HWND;
-
-struct MEMORYSTATUS {
-    DWORD dwLength;
-    DWORD dwMemoryLoad;
-    DWORD dwTotalPhys;
-    DWORD dwAvailPhys;
-    DWORD dwTotalPageFile;
-    DWORD dwAvailPageFile;
-    DWORD dwTotalVirtual;
-    DWORD dwAvailVirtual;
-};
 
 extern "C" {
 void *__cdecl _alloca(unsigned int Size);

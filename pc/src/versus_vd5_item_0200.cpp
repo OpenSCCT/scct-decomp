@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_wave_mod_info.h"
 
 extern "C" void *appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -72,35 +73,6 @@ struct FSampleLoop
     DWORD dwEnd;
     DWORD dwFraction;
     DWORD dwPlayCount;
-};
-
-class FWaveModInfo
-{
-public:
-    _WORD *pFormatTag;
-    DWORD *pSamplesPerSec;
-    DWORD *pAvgBytesPerSec;
-    _WORD *pBlockAlign;
-    _WORD *pBitsPerSample;
-    _WORD *pChannels;
-    DWORD OldBitsPerSample;
-    DWORD *pWaveDataSize;
-    DWORD *pMasterSize;
-    BYTE *SampleDataStart;
-    BYTE *SampleDataEnd;
-    DWORD SampleDataSize;
-    BYTE *WaveDataEnd;
-    INT SampleLoopsNum;
-    FSampleLoop *pSampleLoop;
-    DWORD NewDataSize;
-    UBOOL NoiseGate;
-
-    DWORD Pad16Bit(DWORD InDW) { return ((InDW + 1) & ~1); }
-
-    UBOOL ReadWaveInfo(TArray<BYTE> &WavData);
-    UBOOL UpdateWave(TArray<BYTE> &WavData);
-    void HalveReduce16to8();
-    void Reduce16to8();
 };
 
 #pragma optimize("", off)

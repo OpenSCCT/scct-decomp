@@ -3,32 +3,22 @@
 #include "unreal_types.h"
 #include "versus_core_archive.h"
 #include "versus_core_file_manager.h"
+#include "versus_magma_system.h"
 
 class FOutputDevice;
 
 TCHAR *appFromAnsi(const ANSICHAR *Str, TCHAR *UCh = 0);
 
-// Invented name: the reader whose vtable the destructor unit at 0x150910 installs.
-class MagmaFileReader {
-public:
-    virtual ~MagmaFileReader();
-    virtual bool Open(const char *Filename);
-    virtual void Close();
-    virtual void Read(void *Data, INT Count);
-
-    FArchive *Archive;
-};
-
-// MagmaFileReader::Open
-bool MagmaFileReader::Open(const char *Filename)
+// FMagmaStream::Open
+bool FMagmaStream::Open(const char *Path)
 {
-    Archive = GFileManager->CreateFileReader(appFromAnsi(Filename), 0, GNull, 0);
+    Archive = GFileManager->CreateFileReader(appFromAnsi(Path), 0, GNull, 0);
     return Archive ? true : false;
 }
 
-// MagmaFileReader::Read
-void MagmaFileReader::Read(void *Data, INT Count)
+// FMagmaStream::Read
+void FMagmaStream::Read(void *Buffer, INT Bytes)
 {
-    if (Archive && Count)
-        Archive->Serialize(Data, Count);
+    if (Archive && Bytes)
+        Archive->Serialize(Buffer, Bytes);
 }

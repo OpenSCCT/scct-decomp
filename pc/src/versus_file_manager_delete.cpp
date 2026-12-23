@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_windows_file_manager.h"
 
 #define TEXT(s) L##s
 
@@ -111,23 +112,6 @@ FString FString::operator*(const FString &Text) const
     return operator*(*Text);
 }
 
-class FFileManagerGeneric {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual UBOOL Delete(const TCHAR *Filename, UBOOL RequireExists, UBOOL EvenReadOnly);
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual UBOOL MakeDirectory(const TCHAR *Path, UBOOL Tree);
-    virtual UBOOL DeleteDirectory(const TCHAR *Path, UBOOL RequireExists, UBOOL Tree);
-    virtual TArray<FString> FindFiles(const TCHAR *Filename, UBOOL Files, UBOOL Directories);
-};
-
 // FFileManagerGeneric::DeleteDirectory: deletes a directory's files and directories, then itself.
 // FAKEMATCH: the original's reason for these expansions is not known. The checks here emit nothing,
 // their tests are invented, and they stand where they make the link expand the calls retail does.
@@ -150,6 +134,7 @@ UBOOL FFileManagerGeneric::DeleteDirectory(const TCHAR *Path, UBOOL RequireExist
 }
 
 // Scaffolding for the link, not part of the unit.
+#include "versus_file_manager_scaffold.h"
 inline void *operator new(unsigned int, void *Memory) { return Memory; }
 void Escape(void *);
 void MayThrow(void *);
@@ -158,7 +143,7 @@ FFileManagerGeneric *Driver_9210(void *Memory, TArray<FString> &Dest, FString *O
                                  const FString &A, const FString &B)
 {
     Escape(&GMalloc);
-    FFileManagerGeneric *Manager = new (Memory) FFileManagerGeneric;
+    FFileManagerGeneric *Manager = new (Memory) FScaffoldFileManager;
     Escape(Manager);
     Dest = MakeList();
     TArray<FString> Lists[2];

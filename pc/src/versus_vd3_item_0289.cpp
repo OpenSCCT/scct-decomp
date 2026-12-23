@@ -93,8 +93,9 @@ struct FUnnamedBlock_84                     // 0x84 bytes passed by value, unuse
     DWORD Data[0x21];
 };
 
-struct UViewport
+class UViewport
 {
+public:
     BYTE unk_0[0x130];
     INT Time0;                              // +0x130
     INT Time1;                              // +0x134

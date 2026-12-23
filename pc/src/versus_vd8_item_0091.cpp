@@ -1,280 +1,80 @@
-// w4_item_0091.cpp -- Versus RVA 0x14c280-0x14c4c8 (Magma subsystem destructors, init, archive serialization)
-
-#include "versus_build.h"
-#include "unreal_types.h"
-#include "versus_malloc.h"
+// versus_vd8_item_0091.cpp -- the engine's menu system: its end, and the objects its menus show
 #include "versus_core_archive.h"
+#include "versus_magma_font.h"
+#include "versus_magma_image.h"
+#include "versus_magma_system.h"
+#include "versus_magma_text.h"
 
-typedef unsigned int UINT;
-
-extern const TCHAR GMagmaAllocTag[];
-
-inline void *operator new(unsigned int Size)
-{
-    return GMalloc->Malloc(Size, GMagmaAllocTag);
-}
-
-inline void operator delete(void *Ptr)
-{
-    GMalloc->Free(Ptr);
-}
-
-// ---------------------------------------------------------------------------
-// RVA 0x14c280 -- scalar deleting destructor for Magma helper class (vtable 0x303480)
-// ---------------------------------------------------------------------------
-
-class FMagmaFactoryBase {
-public:
-    virtual ~FMagmaFactoryBase() {}
-    virtual void VirtualSlot1() = 0;
-};
-
-class FMagmaFactory : public FMagmaFactoryBase {
-public:
-    virtual void VirtualSlot1();
-};
-
-// ---------------------------------------------------------------------------
-// RVA 0x14c2c0 & 0x14c460 -- Magma pool init and Magma manager destructor
-// ---------------------------------------------------------------------------
-
-class FMagmaPool {
-public:
-    FMagmaPool();
-    ~FMagmaPool();
-
-    BYTE unk_00[0x20];
-};
-
-extern FMagmaPool *GMagmaPool;
-
-void MagmaShutdownA();
-void MagmaShutdownB();
-void MagmaShutdownC();
-void MagmaShutdownD();
-
-class FMagmaManagerBase {
-public:
-    virtual ~FMagmaManagerBase();
-};
-
-class FMagmaManager : public FMagmaManagerBase {
-public:
-    virtual ~FMagmaManager();
-};
-
+// FMagmaManager::~FMagmaManager
 FMagmaManager::~FMagmaManager()
 {
-    delete GMagmaPool;
-    GMagmaPool = 0;
+    delete GMgmInterpolator;
+    GMgmInterpolator = 0;
     MagmaShutdownA();
     MagmaShutdownB();
     MagmaShutdownC();
     MagmaShutdownD();
 }
 
-void InitMagmaPool()
+// CreateMgmInterpolator
+void CreateMgmInterpolator()
 {
-    GMagmaPool = new FMagmaPool();
+    GMgmInterpolator = new MgmInterpolator;
 }
 
-// ---------------------------------------------------------------------------
-// RVA 0x14c350 -- Magma archive serialization
-// ---------------------------------------------------------------------------
-
-class UObject;
-
-// Minimal VC7.0 std::vector<T*> layout (_Ptrit-style iterator)
-template<class T>
-struct FPtrIt {
-    T *Current;
-    FPtrIt() : Current(0) {}
-    FPtrIt(T *P) : Current(P) {}
-    T *Base() const { return Current; }
-    T &operator*() const { return *Current; }
-    FPtrIt &operator++() { ++Current; return *this; }
-    FPtrIt operator++(int) { FPtrIt Tmp = *this; ++Current; return Tmp; }
-};
-
-template<class T>
-inline bool operator==(const FPtrIt<T> &Left, const FPtrIt<T> &Right)
+// FMagmaImage::Serialize
+inline void FMagmaImage::Serialize(FArchive &Ar)
 {
-    return Left.Base() == Right.Base();
+    if (!Ar.IsLoading() && !Ar.IsSaving()) {
+        if (Material)
+            Ar << *(UObject **)&Material;
+    }
 }
 
-template<class T>
-inline bool operator!=(const FPtrIt<T> &Left, const FPtrIt<T> &Right)
+// FMagmaFont::SerializeTextures
+void FMagmaFont::SerializeTextures(FArchive &Ar)
 {
-    return !(Left == Right);
-}
-
-template<class T>
-struct FStdVector {
-    typedef FPtrIt<T> Iterator;
-
-    INT AllocPad;
-    T  *First;
-    T  *Last;
-    T  *End;
-
-    Iterator Begin() { return Iterator(First); }
-    Iterator EndPtr() { return Iterator(Last); }
-    INT Size() const { return First == 0 ? 0 : (INT)(Last - First); }
-};
-
-struct FMagmaSceneEntry {
-    BYTE     unk_00[0x2c];
-    UObject *Object;
-
-    void Serialize(FArchive &Ar)
-    {
+    for (INT i = 0; i < PageCount; i++) {
         if (!Ar.IsLoading() && !Ar.IsSaving()) {
-            if (Object != 0) {
-                Ar << Object;
-            }
-        }
-    }
-};
-
-struct FMagmaGroup {
-    BYTE                           unk_00[0x14];
-    FStdVector<FMagmaSceneEntry *> Entries;
-};
-
-struct FMagmaGroupNode {
-    FMagmaGroupNode *Next;
-    FMagmaGroupNode *Prev;
-    FMagmaGroup     *Value;
-};
-
-struct FMagmaGroupList {
-    struct Iterator {
-        FMagmaGroupNode *Ptr;
-        Iterator() : Ptr(0) {}
-        Iterator(FMagmaGroupNode *P) : Ptr(P) {}
-        FMagmaGroup *&operator*() const { return Ptr->Value; }
-        Iterator &operator++() { Ptr = Ptr->Next; return *this; }
-        bool operator==(const Iterator &Other) const { return Ptr == Other.Ptr; }
-        bool operator!=(const Iterator &Other) const { return !(*this == Other); }
-    };
-
-    INT              AllocPad;
-    FMagmaGroupNode *Head;
-    UINT             Size;
-
-    Iterator Begin() const { return Iterator(Head == 0 ? 0 : Head->Next); }
-    Iterator End() const { return Iterator(Head); }
-};
-
-struct FMagmaContext {
-    void           *Vtable;
-    FMagmaGroupList Groups;
-
-    void Serialize(FArchive &Ar);
-};
-
-class FMagmaRefObject {
-public:
-    virtual ~FMagmaRefObject();
-    DWORD RefCount;
-    BYTE  unk_08[0x468];
-    BYTE  NumRefs;
-    BYTE  unk_471[0x7];
-    UObject **Refs;
-
-    void SerializeRefs(FArchive &Ar);
-};
-
-void FMagmaRefObject::SerializeRefs(FArchive &Ar)
-{
-    for (INT i = 0; i < (INT)NumRefs; i++) {
-        if (!Ar.IsLoading() && !Ar.IsSaving()) {
-            if (Refs[i] != 0) {
-                Ar << Refs[i];
-            }
+            if (Textures[i])
+                Ar << *(UObject **)&Textures[i];
         }
     }
 }
 
-template<class T>
-class FMagmaSmartPtr {
-public:
-    T *Ptr;
-
-    FMagmaSmartPtr(T *InPtr) : Ptr(InPtr)
-    {
-        if (Ptr != 0) {
-            Ptr->RefCount++;
-        }
-    }
-
-    ~FMagmaSmartPtr()
-    {
-        if (Ptr != 0) {
-            if (Ptr->RefCount <= 1) {
-                delete Ptr;
-            } else {
-                Ptr->RefCount--;
-            }
-        }
-    }
-
-    T *operator->() const { return Ptr; }
-};
-
-class FMagmaResourceManager {
-public:
-    FStdVector<FMagmaRefObject *> Resources;
-
-    INT GetCount() const { return Resources.Size(); }
-    FMagmaSmartPtr<FMagmaRefObject> GetResource(INT Index);
-};
-
-FMagmaSmartPtr<FMagmaRefObject> FMagmaResourceManager::GetResource(INT Index)
+// FMagmaManager::Serialize
+void FMagmaManager::Serialize(FArchive &Ar)
 {
-    return FMagmaSmartPtr<FMagmaRefObject>(Resources.First[Index]);
-}
-
-FMagmaResourceManager *GetMagmaResourceManager();
-
-void FMagmaContext::Serialize(FArchive &Ar)
-{
-    if (Ar.IsLoading() || Ar.IsSaving()) {
+    if (Ar.IsLoading() || Ar.IsSaving())
         return;
-    }
 
-    for (FMagmaGroupList::Iterator It = Groups.Begin(); It != Groups.End(); ++It) {
-        for (FStdVector<FMagmaSceneEntry *>::Iterator EntryIt = (*It)->Entries.Begin(); ; ++EntryIt) {
-            FStdVector<FMagmaSceneEntry *>::Iterator EndIt = (*It)->Entries.EndPtr();
-            if (EntryIt == EndIt) {
+    for (MgmPackageList::iterator It = Packages.begin(); It != Packages.end(); ++It) {
+        for (MgmMaterialVector::iterator Image = (*It)->Materials.begin();; ++Image) {
+            MgmMaterialVector::iterator End = (*It)->Materials.end();
+            if (Image == End)
                 break;
-            }
-            (*EntryIt)->Serialize(Ar);
+            static_cast<FMagmaImage *>(*Image)->Serialize(Ar);
         }
     }
 
-    for (INT i = 0; i < GetMagmaResourceManager()->GetCount(); i++) {
-        GetMagmaResourceManager()->GetResource(i)->SerializeRefs(Ar);
-    }
+    for (INT i = 0; i < GetMgmFontCache()->GetCount(); i++)
+        static_cast<FMagmaFont *>(GetMgmFontCache()->GetFont(i).operator->())->SerializeTextures(Ar);
 }
 
-// ---------------------------------------------------------------------------
 // Scaffolding for LTCG links, not part of the units.
-// ---------------------------------------------------------------------------
 void Escape(void *);
-extern FMagmaContext *GMagmaContext;
 void SuperSerialize(FArchive &Ar);
 
 void Driver_14c280()
 {
     Escape(&GMalloc);
-    Escape(new FMagmaFactory());
+    Escape(new FMagmaHost);
 }
 
 void Driver_14c350(FArchive &Ar)
 {
     Escape(&GMalloc);
-    Escape(&GMagmaContext);
+    Escape(&GMgmMenuSystem);
     SuperSerialize(Ar);
-    GMagmaContext->Serialize(Ar);
+    GMgmMenuSystem->Serialize(Ar);
 }

@@ -3,6 +3,7 @@
 #include "versus_app_memzero.h"
 #include "versus_directsound_guids.h"
 #include "versus_engine_globals.h"
+#include "versus_wave_mod_info.h"
 
 extern "C" void *memset(void *Dest, INT Value, size_t Count);
 
@@ -65,35 +66,6 @@ struct DS3DBUFFER {
 
 void ReportSoundError(HRESULT Result);                  // RVA 0x20d170, invented name
 bool FillSoundBuffer(IDirectSoundBuffer *Buffer, DWORD Offset, const BYTE *Data, DWORD Bytes);
-
-// Points at the parts of a wave file in memory. versus_vd5_item_0200.cpp has its functions.
-class FWaveModInfo {
-public:
-    FWaveModInfo()
-    {
-        NoiseGate = 0;
-        SampleLoopsNum = 0;
-    }
-    UBOOL ReadWaveInfo(TArray<BYTE> &WavData);          // RVA 0xe5230
-
-    _WORD *pFormatTag;
-    DWORD *pSamplesPerSec;
-    DWORD *pAvgBytesPerSec;
-    _WORD *pBlockAlign;
-    _WORD *pBitsPerSample;
-    _WORD *pChannels;
-    DWORD  OldBitsPerSample;
-    DWORD *pWaveDataSize;
-    DWORD *pMasterSize;
-    BYTE  *SampleDataStart;
-    BYTE  *SampleDataEnd;
-    DWORD  SampleDataSize;
-    BYTE  *WaveDataEnd;
-    INT    SampleLoopsNum;
-    void  *pSampleLoop;
-    DWORD  NewDataSize;
-    UBOOL  NoiseGate;
-};
 
 // The files that hold the streamed sounds of each package, as versus_sound_package_files.h has
 // them.

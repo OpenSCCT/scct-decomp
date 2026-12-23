@@ -4,17 +4,8 @@
 #include "versus_core_globals.h"
 #include "versus_core_file_manager.h"
 #include "versus_object_globals.h"
+#include "versus_windows_system_types.h"
 
-struct SYSTEMTIME {
-    _WORD wYear;
-    _WORD wMonth;
-    _WORD wDayOfWeek;
-    _WORD wDay;
-    _WORD wHour;
-    _WORD wMinute;
-    _WORD wSecond;
-    _WORD wMilliseconds;
-};
 extern "C" {
 __declspec(dllimport) void __stdcall GetLocalTime(SYSTEMTIME *SystemTime);
 __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Source);

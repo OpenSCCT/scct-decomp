@@ -16,6 +16,7 @@
 #include "versus_core_names.h"
 #include "versus_core_field_iterator.h"
 #include "versus_render_globals.h"
+#include "versus_windows_system_types.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -1009,15 +1010,12 @@ public:
     }
 };
 
-struct _SYSTEMTIME {
-    _WORD wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds;
-};
-extern "C" __declspec(dllimport) void __stdcall GetLocalTime(_SYSTEMTIME *SystemTime);
+extern "C" __declspec(dllimport) void __stdcall GetLocalTime(SYSTEMTIME *SystemTime);
 
 inline void appSystemTime(INT &Year, INT &Month, INT &DayOfWeek, INT &Day, INT &Hour, INT &Min,
                           INT &Sec, INT &MSec)
 {
-    _SYSTEMTIME st;
+    SYSTEMTIME st;
     GetLocalTime(&st);
     Year = st.wYear;
     Month = st.wMonth;

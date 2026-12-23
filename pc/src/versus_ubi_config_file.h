@@ -43,7 +43,7 @@ void clPointerMap<K, T>::RemoveAll()
 
 // clPointerMap::Erase: deletes one object, unlinks its element and gives the one behind it.
 template <class K, class T>
-_STL::_Rb_tree_iterator<_STL::pair<const K, T> > clPointerMap<K, T>::Erase( iterator Position )
+clPointerMap<K, T>::iterator clPointerMap<K, T>::Erase( iterator Position )
 {
     if ( Position != end() ) {
         delete ( *Position ).second;

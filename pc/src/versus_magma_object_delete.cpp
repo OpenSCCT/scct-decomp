@@ -1,26 +1,11 @@
-// versus_magma_object_delete.cpp -- how the objects of the Magma system give back their memory
-
-#include "versus_build.h"
-#include "versus_malloc.h"
-
-typedef unsigned int UINT;
-
-// The base of the Magma system's objects, named as in versus_vd8_item_0090.cpp.
-class FMagmaAllocBase_14c100 {
-public:
-    static void *operator new(UINT Size) { return GMalloc->Malloc(Size, L"Magma"); }
-    static void operator delete(void *Ptr);
-};
-
-// 0x14c0f0: FMagmaAllocBase_14c100::operator delete
-void FMagmaAllocBase_14c100::operator delete(void *Ptr)
-{
-    GMalloc->Free(Ptr);
-}
+// versus_magma_object_delete.cpp -- how the engine's Magma sources give back their memory
+//
+// The unit is operator delete of versus_magma_text.h. Only exception clean-up calls it out of line.
+#include "versus_magma_text.h"
 
 // Scaffolding for the link, not part of the unit.
 // The delete runs when the constructor of a new object throws.
-class FMagmaThrowing : public FMagmaAllocBase_14c100 {
+class FMagmaThrowing {
 public:
     FMagmaThrowing(int InValue);
     int Value;

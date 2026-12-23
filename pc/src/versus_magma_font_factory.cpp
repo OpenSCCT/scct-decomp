@@ -1,52 +1,22 @@
 // versus_magma_font_factory.cpp -- the factory that makes the Magma menu library's fonts
 //
-// Class names are invented and follow versus_magma_objects.cpp. A Magma object takes its memory
-// from the game's allocator through the operators of its base class.
-#include "versus_build.h"
-#include "versus_malloc.h"
+// Linked for the unwind section, whose delete takes the pointer in edx. versus_magma_objects.cpp
+// holds the function's own unit.
+#include "versus_magma_font.h"
+#include "versus_magma_system.h"
+#include "versus_magma_text.h"
 
-class MagmaObject {
-public:
-    static void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"Magma"); }
-    static void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
-};
-
-// The library's font. Its constructor is at 0x2a3140.
-class MagmaFontBase : public MagmaObject {
-public:
-    MagmaFontBase();
-    virtual ~MagmaFontBase();
-
-    BYTE unk_04[0x474];
-};
-
-class UMaterial;
-
-// The engine's font: the library's, with a texture for each page of pictures.
-class MagmaFont : public MagmaFontBase {
-public:
-    MagmaFont() : Textures(0) {}
-    virtual ~MagmaFont();
-
-    UMaterial **Textures;
-};
-
-class MagmaFontFactory {
-public:
-    virtual MagmaFontBase *CreateFont(void *Source);
-};
-
-// MagmaFontFactory::CreateFont
-// Makes an empty font; one that is to be made from a source is refused.
-MagmaFontBase *MagmaFontFactory::CreateFont(void *Source)
+// FMagmaFontFactory::Create
+// Makes an empty font. The engine has only the one kind.
+MgmFontBase *FMagmaFontFactory::Create(INT Kind)
 {
-    if (Source)
+    if (Kind)
         return 0;
-    return new MagmaFont;
+    return new FMagmaFont;
 }
 
 // Scaffolding for the link, not part of the unit.
-MagmaFontBase *Driver_CreateFont(MagmaFontFactory *Factory)
+MgmFontBase *Driver_CreateFont(FMagmaFontFactory *Factory)
 {
-    return Factory->CreateFont(0);
+    return Factory->Create(0);
 }

@@ -4,6 +4,8 @@
 #include "versus_build.h"
 #include "versus_app_from_ansi.h"
 #include "versus_magma_text.h"
+#include "versus_magma_font.h"
+#include "versus_mgm_files.h"
 
 inline void *operator new[](unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 
@@ -52,39 +54,11 @@ T *Cast(UObject *Object)
     return Object && Object->IsA(T::StaticClass()) ? (T *)Object : 0;
 }
 
-// The package a font is read from.
-class MgmPackage {
-public:
-    BYTE unk_00[0x40];
-    MagmaString Name;                           // 0x40
-};
-
-// A font whose glyphs were drawn into texture pages.
-class MgmFont {
-public:
-    virtual ~MgmFont();
-    virtual bool LoadTextures(const char *Folder, MgmPackage *Package);
-
-    BYTE unk_04[4];
-    char Name[0x40];                            // 0x08
-    BYTE unk_48[0x428];
-    BYTE PageCount;                             // 0x470
-    BYTE **PageData;                            // 0x474
-};
-
-// The program's font: its pages are engine textures.
-class FMagmaFont : public MgmFont {
-public:
-    virtual bool LoadTextures(const char *Folder, MgmPackage *Package);
-
-    UTexture **Textures;                        // 0x478
-};
-
-// FMagmaFont::LoadTextures
+// FMagmaFont::LoadPages
 // The pages are the textures <package>_mgm.Fonts.<font>_<page>.
 // FAKEMATCH: the original is this body without the constant condition (guess). It only lowers the
 // weight of the first stream's constructor, which retail calls and this build otherwise expands.
-bool FMagmaFont::LoadTextures(const char *Folder, MgmPackage *Package)
+bool FMagmaFont::LoadPages(const char *Folder, MgmPackage *Package)
 {
     if (1) {
         MagmaStringStream PackageName;

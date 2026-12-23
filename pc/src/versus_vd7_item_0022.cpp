@@ -76,7 +76,8 @@ struct FFrame {
     }
 };
 
-struct UGameEngine {
+class UGameEngine {
+public:
     BYTE unk_0[0x184];
     UObject *PersistentData;
 };

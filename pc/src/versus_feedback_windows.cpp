@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 #include "versus_core_globals.h"
 #include "versus_windows_gdi_types.h"
+#include "versus_progress_window.h"
 
 typedef struct HWND__ *HWND;
 enum { SW_SHOW = 5, PM_REMOVE = 1, WM_SETTEXT = 0xc, PBM_SETRANGE = 0x401, PBM_SETPOS = 0x402 };
@@ -37,18 +38,6 @@ inline INT SendMessageLX(HWND Window, DWORD Message, DWORD wParam, const TCHAR *
     return TCHAR_CALL_OS(SendMessageW(Window, Message, wParam, (INT)lParam),
                          SendMessageA(Window, Message, wParam, (INT)TCHAR_TO_ANSI(lParam)));
 }
-
-class FProgressWindow {
-public:
-    virtual void BeginSlowTask(const TCHAR *Task, UBOOL StatusWindow);
-    virtual UBOOL __cdecl StatusUpdatef(INT Numerator, INT Denominator, const TCHAR *Format, ...);
-
-    INT unk_4[2];
-    INT SlowTaskCount;
-    HWND hWndProgressBar;
-    HWND hWndProgressText;
-    HWND hWndProgressDlg;
-};
 
 // FProgressWindow::BeginSlowTask: shows the window and the name of the task.
 void FProgressWindow::BeginSlowTask(const TCHAR *Task, UBOOL StatusWindow)

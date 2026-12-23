@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_windows_file_manager.h"
 
 // Work item 0043 (LTCG retry): Versus RVA 0xa4f0-0xa725.
 // FFileManagerWindows directory helpers (UE2 FFileManagerWindows.h):
@@ -172,34 +173,6 @@ FString &FString::operator=(const TCHAR *Other)
 }
 
 FString appFromAnsi(const ANSICHAR *In);
-
-class FFileManager
-{
-public:
-    virtual UBOOL MakeDirectory(const TCHAR *Path, UBOOL Tree = 0);
-    virtual UBOOL DeleteDirectory(const TCHAR *Path, UBOOL RequireExists = 0, UBOOL Tree = 0);
-    virtual TArray<FString> FindFiles(const TCHAR *Filename, UBOOL Files, UBOOL Directories);
-    virtual UBOOL SetDefaultDirectory(const TCHAR *Filename);
-    virtual FString &GetDefaultDirectory(FString &Result);
-};
-
-class FFileManagerGeneric : public FFileManager
-{
-public:
-    UBOOL MakeDirectory(const TCHAR *Path, UBOOL Tree = 0);                           // RVA 0x9160
-    UBOOL DeleteDirectory(const TCHAR *Path, UBOOL RequireExists = 0, UBOOL Tree = 0); // RVA 0x9210
-};
-
-class FFileManagerWindows : public FFileManagerGeneric
-{
-public:
-    FFileManagerWindows() {}
-    UBOOL MakeDirectory(const TCHAR *Path, UBOOL Tree = 0);
-    UBOOL DeleteDirectory(const TCHAR *Path, UBOOL RequireExists = 0, UBOOL Tree = 0);
-    TArray<FString> FindFiles(const TCHAR *Filename, UBOOL Files, UBOOL Directories);
-    UBOOL SetDefaultDirectory(const TCHAR *Filename);
-    FString &GetDefaultDirectory(FString &Result);
-};
 
 // RVA 0xa4f0
 UBOOL FFileManagerWindows::MakeDirectory(const TCHAR *Path, UBOOL Tree)

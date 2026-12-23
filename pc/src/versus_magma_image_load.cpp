@@ -2,8 +2,8 @@
 //
 // Class and member names of the Magma library are invented; they follow their roles.
 #include "versus_build.h"
-#include "versus_magma_image_load.h"
 #include "versus_magma_text.h"
+#include "versus_magma_image_load.h"
 
 // FAKEMATCH: the original is the class template of <sstream> itself. Retail calls the constructor
 // (0x1512a0) where this build expands it; members without bodies here keep the calls.
@@ -21,22 +21,15 @@ private:
 
 TCHAR *appFromAnsi(const ANSICHAR *Str, TCHAR *UCh = 0);
 
-// The library's page, as far as an image needs it.
-class MagmaPage {
-public:
-    BYTE unk_00[0x40];
-    MagmaString Name;           // 0x40
-};
-
 // FMagmaImage::Load
 // The texture is in the package "<page>_mgm"; its group is made from the folders of the path and
 // its name from the file name.
-void FMagmaImage::Load(MagmaPage *Page, INT unk_04, const char *Path)
+void FMagmaImage::Load(MgmPackage *Page, const char *Directory, const char *FileName)
 {
     MagmaStringStream Package;
     Package << Page->Name << "_mgm";
 
-    MagmaString Text(Path);
+    MagmaString Text(FileName);
     INT i = Text.size() - 1;
     while (i > 0 && Text[i] != '\\') {
         if (Text[i] == '.')

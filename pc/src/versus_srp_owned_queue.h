@@ -4,27 +4,7 @@
 #define VERSUS_SRP_OWNED_QUEUE_H
 
 #include "versus_stlport_deque.h"
-
-namespace ExtAlloc {
-    // OverrideAllocOperators: sends new and delete to the library's allocator.
-    class OverrideAllocOperators {
-    public:
-        static void* operator new( size_t Size ) throw()
-        {
-            return UbiAllocate( Size );
-        }
-
-        static void operator delete( void* Memory )
-        {
-            UbiRelease( Memory );
-        }
-
-    protected:
-        ~OverrideAllocOperators()
-        {
-        }
-    };
-}
+#include "versus_ubi_allocation.h"
 
 // The deque with the library's allocation operators. The run-time type information names
 // this layer ExtAlloc::deque; the name here is invented.

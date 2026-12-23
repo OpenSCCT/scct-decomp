@@ -4,6 +4,7 @@
 #include "versus_core_globals.h"
 #include "versus_fast_math_tables.h"
 #include "versus_object_globals.h"
+#include "versus_shared_table.h"
 
 // The parts of the core this start-up brings up in turn.
 class FFileManager {
@@ -25,11 +26,6 @@ public:
 };
 
 FConfigCache *CreateConfigCache();
-
-class FSharedTable {
-public:
-    static FSharedTable *Create(INT Count);
-};
 
 // FName::StaticInit. The shared header declares FName without it.
 class FNameInit {

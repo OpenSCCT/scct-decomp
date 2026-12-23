@@ -7,21 +7,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_message_box.h"
+#include "versus_windows_system_types.h"
 
 typedef unsigned short WORD;
 typedef char* va_list;
-
-struct SYSTEMTIME
-{
-	WORD wYear;
-	WORD wMonth;
-	WORD wDayOfWeek;
-	WORD wDay;
-	WORD wHour;
-	WORD wMinute;
-	WORD wSecond;
-	WORD wMilliseconds;
-};
 
 extern "C" __declspec(dllimport) void __stdcall GetLocalTime(SYSTEMTIME* lpSystemTime);
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR* Dest, unsigned int Count, const TCHAR* Fmt, va_list Args);

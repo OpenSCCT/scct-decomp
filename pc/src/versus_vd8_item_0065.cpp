@@ -27,8 +27,9 @@ struct FSphere : public FVector
     FLOAT W;
 };
 
-struct UViewport
+class UViewport
 {
+public:
     BYTE unk_00[0x14c];
     INT Flag_14c;
 };

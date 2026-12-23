@@ -2,15 +2,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_machine_info.h"
+#include "versus_windows_system_types.h"
 
-struct OSVERSIONINFOW {
-    DWORD dwOSVersionInfoSize;
-    DWORD dwMajorVersion;
-    DWORD dwMinorVersion;
-    DWORD dwBuildNumber;
-    DWORD dwPlatformId;
-    TCHAR szCSDVersion[128];
-};
 enum { VER_PLATFORM_WIN32_WINDOWS = 1, VER_PLATFORM_WIN32_NT = 2 };
 
 extern "C" __declspec(dllimport) INT __stdcall GetVersionExW(OSVERSIONINFOW *VersionInformation);

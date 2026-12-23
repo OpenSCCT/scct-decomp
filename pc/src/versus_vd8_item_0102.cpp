@@ -1,30 +1,10 @@
-/* w4_item_0102.cpp -- Versus work item 0102 (RVA 0x150910) */
+// versus_vd8_item_0102.cpp -- the end of a menu file's stream
+#include "versus_core_archive.h"
+#include "versus_magma_system.h"
 
-// Neutral names: class identities for vtables 0x303320 and 0x30330c are not yet recovered.
-
-class OwnedObject_150910
+// FMagmaStream::~FMagmaStream
+FMagmaStream::~FMagmaStream()
 {
-public:
-    virtual ~OwnedObject_150910();
-};
-
-class BaseClass_150910
-{
-public:
-    virtual ~BaseClass_150910() {}
-};
-
-class UnnamedClass_150910 : public BaseClass_150910
-{
-public:
-    OwnedObject_150910 *Child;
-
-    virtual ~UnnamedClass_150910();
-};
-
-/* UnnamedClass_150910::~UnnamedClass_150910 (RVA 0x150910) */
-UnnamedClass_150910::~UnnamedClass_150910()
-{
-    delete Child;
-    Child = 0;
+    delete Archive;
+    Archive = 0;
 }

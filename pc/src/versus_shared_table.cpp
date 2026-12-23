@@ -5,8 +5,6 @@
 #include "versus_app_memzero.h"
 
 extern "C" {
-__declspec(dllimport) void __stdcall InitializeCriticalSection(void *Section);
-__declspec(dllimport) void __stdcall DeleteCriticalSection(void *Section);
 __declspec(dllimport) void __stdcall Sleep(DWORD Milliseconds);
 }
 
@@ -15,41 +13,7 @@ inline void *operator new[](unsigned int Size) { return GMalloc->Malloc(Size, L"
 inline void operator delete(void *Original) { GMalloc->Free(Original); }
 inline void operator delete[](void *Original) { GMalloc->Free(Original); }
 
-struct FCriticalSectionData {
-    BYTE unk_0[24];
-};
-
-class FCriticalLock {
-public:
-    FCriticalLock()
-    {
-        Section = new FCriticalSectionData;
-        InitializeCriticalSection(Section);
-    }
-    ~FCriticalLock()
-    {
-        DeleteCriticalSection(Section);
-        delete Section;
-    }
-
-    FCriticalSectionData *Section;
-};
-
-struct FSharedItem {
-    BYTE unk_0[36];
-};
-
-class FSharedTable {
-public:
-    static FSharedTable *Create(INT Count);
-    static void Exit();
-
-    static FSharedTable *Instance;
-    static FSharedItem *Items;
-    static INT ItemCount;
-    static INT ExitState;
-    static FCriticalLock *Lock;
-};
+#include "versus_shared_table.h"
 
 // FSharedTable::Create
 __declspec(noinline) FSharedTable *FSharedTable::Create(INT Count)

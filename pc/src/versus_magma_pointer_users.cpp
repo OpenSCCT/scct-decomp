@@ -1,16 +1,9 @@
-// versus_magma_pointer_users.cpp -- an ordinary caller of a counted pointer's destructor
+// versus_magma_pointer_users.cpp -- the library's own copy of a font reference, as context
 //
-// Compiled without /GL, as context. The Magma library itself releases counted pointers through
-// this destructor (0x2a6d40), which keeps the pointer in ecx where the exception clean-up of
-// FMagmaContext::Serialize passes it.
-class FMagmaRefObject;
+// Compiled without /GL. The Magma library itself releases counted pointers through this
+// destructor (0x2a6d40), which keeps the pointer in ecx where the exception clean-up of
+// FMagmaManager::Serialize passes it.
+#include "versus_mgm_allocator.h"
+#include "versus_mgm_fonts.h"
 
-template<class T> class FMagmaSmartPtr {
-public:
-    ~FMagmaSmartPtr();
-};
-
-void ReleasePointer(FMagmaSmartPtr<FMagmaRefObject> *Pointer)
-{
-    Pointer->~FMagmaSmartPtr();
-}
+template class MgmReference<MgmFontBase>;

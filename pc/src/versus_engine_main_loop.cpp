@@ -15,11 +15,11 @@
 #include "versus_timing.h"
 #include "versus_core_output_device.h"
 #include "versus_windows_gdi_types.h"
+#include "versus_windows_system_types.h"
 
 #pragma pack(push, 4)
 typedef void *HANDLE;
 
-struct LARGE_INTEGER { DWORD LowPart; INT HighPart; };
 extern "C" __declspec(dllimport) DWORD __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) HANDLE __stdcall GetCurrentThread();
 extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *);

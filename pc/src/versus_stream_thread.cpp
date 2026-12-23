@@ -5,14 +5,13 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_object_globals.h"
+#include "versus_shared_table.h"
 
 typedef void *HANDLE;
 
 struct OggVorbis_File;
 
 extern "C" {
-__declspec(dllimport) void __stdcall EnterCriticalSection(void *Section);
-__declspec(dllimport) void __stdcall LeaveCriticalSection(void *Section);
 __declspec(dllimport) void __stdcall Sleep(DWORD Milliseconds);
 __declspec(dllimport) INT __stdcall CloseHandle(HANDLE Object);
 __declspec(dllimport) INT __stdcall ReadFile(HANDLE File, void *Buffer, DWORD Size, DWORD *Read,
@@ -24,49 +23,6 @@ INT __cdecl ov_time_seek(OggVorbis_File *File, double Seconds);
 long __cdecl ov_read(OggVorbis_File *File, char *Buffer, INT Length, INT BigEndian, INT WordSize,
                      INT Signed, INT *BitStream);
 }
-
-struct FCriticalSectionData;
-
-class FCriticalLock {
-public:
-    void Lock() { EnterCriticalSection(Section); }
-    void Unlock() { LeaveCriticalSection(Section); }
-
-    FCriticalSectionData *Section;
-};
-
-class FScopeLock {
-public:
-    FScopeLock(FCriticalLock *InObject) : Object(InObject) { Object->Lock(); }
-    ~FScopeLock() { Object->Unlock(); }
-
-    FCriticalLock *Object;
-};
-
-enum EStreamType { STREAM_File, STREAM_Vorbis, STREAM_VorbisLooping };
-
-struct FSharedItem {
-    BYTE *Buffer;                       // where the next block goes
-    HANDLE File;
-    OggVorbis_File *Vorbis;
-    INT BitStream;
-    INT BlockSize;
-    INT Requests;                       // blocks still to be read
-    UBOOL bActive;
-    UBOOL bEnded;
-    INT Type;                           // EStreamType
-};
-
-class FSharedTable {
-public:
-    UBOOL Read(INT Index, INT Size);
-    static void Close(INT Index);
-
-    static FSharedItem *Items;
-    static INT ItemCount;
-    static INT ExitState;
-    static FCriticalLock *Lock;
-};
 
 inline void FSharedTable::Close(INT Index)
 {

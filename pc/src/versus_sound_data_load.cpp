@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_wave_mod_info.h"
 
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
@@ -71,40 +72,6 @@ public:
 };
 #undef SLOT
 extern UAudioSubsystem *GAudio;
-
-// Pointers into a RIFF wave file held in memory.
-class FWaveModInfo {
-public:
-    FWaveModInfo()
-    {
-        NoiseGate = 0;
-        SampleLoopsNum = 0;
-    }
-    UBOOL ReadWaveInfo(TArray<BYTE> &WavData);
-    UBOOL UpdateWave(TArray<BYTE> &WavData);
-    void Reduce16to8();
-    void HalveRate();
-    void HalveReduce16to8();
-
-    _WORD *pFormatTag;
-    DWORD *pSamplesPerSec;
-    DWORD *pAvgBytesPerSec;
-    _WORD *pBlockAlign;
-    _WORD *pBitsPerSample;
-    _WORD *pChannels;
-    DWORD  OldBitsPerSample;
-    DWORD *pWaveDataSize;
-    DWORD *pMasterSize;
-    BYTE  *SampleDataStart;
-    BYTE  *SampleDataEnd;
-    DWORD  SampleDataSize;
-    BYTE  *WaveDataEnd;
-    INT    SampleLoopsNum;
-    void  *pSampleLoop;
-    DWORD  NewDataSize;
-    UBOOL  NoiseGate;
-    DWORD  unk_44;
-};
 
 class FSoundData : public TLazyArray<BYTE> {
 public:

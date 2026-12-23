@@ -2,13 +2,7 @@
 //
 // The names of the functions and of the globals are invented after what they do.
 
-union LARGE_INTEGER {
-    struct {
-        unsigned long LowPart;
-        long HighPart;
-    };
-    __int64 QuadPart;
-};
+#include "versus_windows_system_types.h"
 
 extern "C" __declspec( dllimport ) int __stdcall QueryPerformanceCounter( LARGE_INTEGER* Count );
 extern "C" __declspec( dllimport ) int __stdcall QueryPerformanceFrequency(

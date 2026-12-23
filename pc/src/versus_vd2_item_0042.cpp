@@ -1,6 +1,7 @@
 #include "versus_unicows_thunks.h"
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_windows_file_manager.h"
 
 // Work item 0042: FFileManagerWindows (UnFile / FFileManagerWindows.h), RVA 0xa170-0xa4a9.
 // Bodies follow the Unreal Engine 2 FFileManagerWindows; the Win32 wide calls go through
@@ -39,26 +40,6 @@ ANSICHAR *winToANSI(ANSICHAR *ACh, const TCHAR *InUCh, INT Count);
 
 class FOutputDevice;
 class FCopyProgress;
-
-class FFileManagerGeneric
-{
-public:
-    virtual void *CreateFileReader(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error, UBOOL Buffered);
-    virtual void *CreateFileWriter(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error, UBOOL Buffered);
-    virtual INT FileSize(const TCHAR *Filename);
-    virtual DWORD Copy(const TCHAR *Dest, const TCHAR *Src, UBOOL Replace, UBOOL EvenIfReadOnly, UBOOL Attributes, UBOOL Unknown, FCopyProgress *Progress);
-    virtual UBOOL Unknown10(const TCHAR *Filename);
-    virtual UBOOL Delete(const TCHAR *Filename, UBOOL RequireExists, UBOOL EvenReadOnly);
-};
-
-class FFileManagerWindows : public FFileManagerGeneric
-{
-public:
-    INT FileSize(const TCHAR *Filename);
-    DWORD Copy(const TCHAR *Dest, const TCHAR *Src, UBOOL Replace, UBOOL EvenIfReadOnly, UBOOL Attributes, UBOOL Unknown, FCopyProgress *Progress);
-    UBOOL Delete(const TCHAR *Filename, UBOOL RequireExists, UBOOL EvenReadOnly);
-    UBOOL Move(const TCHAR *Dest, const TCHAR *Src, UBOOL Replace, UBOOL EvenReadOnly, UBOOL Attributes);
-};
 
 // RVA 0xa320
 INT FFileManagerWindows::FileSize(const TCHAR *Filename)
