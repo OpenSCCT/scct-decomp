@@ -5,7 +5,7 @@
 #include "versus_ubi_client.h"
 
 // The CD key library.
-int __stdcall UnkFunc_10b357b0(void *Client, void *Game, const FAuthId *AuthId,
+int __stdcall UbiCdKeyValidate(void *Client, void *Game, const FAuthId *AuthId,
                                const ANSICHAR *Name, INT Version);
 int __stdcall UnkFunc_10b357c0(void *Client, void *Game, const FAuthId *AuthId);
 int __stdcall UnkFunc_10b357d0(void *Client, void *Game, const FAuthId *AuthId, INT State);
@@ -97,7 +97,7 @@ void FUbiClient::SetAuthId(const FAuthId *InAuthId)
     AuthId = *InAuthId;
     if (bAuthIdPending) {
         DisconnectedPlayers &= ~1;
-        UnkFunc_10b357b0(CDKeyClient, &CDKeyServer, InAuthId, UBI_CD_KEY_GAME_NAME, 3);
+        UbiCdKeyValidate(CDKeyClient, &CDKeyServer, InAuthId, UBI_CD_KEY_GAME_NAME, 3);
         bAuthIdPending = 0;
     }
 }

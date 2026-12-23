@@ -8,7 +8,7 @@
 enum { AUTH_Checked = 1, AUTH_Waiting = 2 };       // FUbiPlayer::AuthState
 
 // The CD key library: names a player whose key is to be checked.
-int __stdcall UnkFunc_10b357b0(void *Client, void *Game, const FAuthId *AuthId,
+int __stdcall UbiCdKeyValidate(void *Client, void *Game, const FAuthId *AuthId,
                                const ANSICHAR *Name, INT Version);
 
 // FUbiClient::PlayerJoined
@@ -51,7 +51,7 @@ void FUbiClient::PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, I
             } else {
                 Players(Index).AuthState = AUTH_Checked;
                 DisconnectedPlayers &= ~(1 << Index);
-                UnkFunc_10b357b0(CDKeyClient, &CDKeyServer, &Players(Index).AuthId,
+                UbiCdKeyValidate(CDKeyClient, &CDKeyServer, &Players(Index).AuthId,
                                  UBI_CD_KEY_GAME_NAME, 3);
             }
             Owner->VirtualSlot94();

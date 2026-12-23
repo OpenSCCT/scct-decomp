@@ -35,10 +35,10 @@ template<> void TArray<FGameServiceRequest>::Remove(INT Index, INT Count)
     FArray::Remove(Index, Count, sizeof(FGameServiceRequest));
 }
 
-// UnkFunc_10a70340: the callback SendGroup leaves with the service. The answer to the ladder group
+// OnGroupAnswer: the callback SendGroup leaves with the service. The answer to the ladder group
 // is the number of the session. The answer to the empty group is the version the service asks for;
 // a program older than that is logged out.
-void __stdcall UnkFunc_10a70340(UGameServiceSubsystem *Service, INT Id, INT Result,
+void __stdcall OnGroupAnswer(UGameServiceSubsystem *Service, INT Id, INT Result,
                                 const FUbiGroupItem *Items, INT Count)
 {
     INT i;
@@ -75,5 +75,5 @@ typedef void (__stdcall *FGroupAnswer)(UGameServiceSubsystem *, INT, INT, const 
                                        INT);
 FGroupAnswer Driver_GroupAnswer()
 {
-    return &UnkFunc_10a70340;
+    return &OnGroupAnswer;
 }

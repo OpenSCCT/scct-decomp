@@ -658,7 +658,7 @@ public:
     INT UnkFunc_10b3cca0(const ANSICHAR *Game, INT B, INT Ladder);
     INT UnkFunc_10b3ccc0(const ANSICHAR **Names, INT Count);
     INT UnkFunc_10b3cd20(const ANSICHAR **Columns, INT Count);
-    INT UnkFunc_10b3cd70(INT Query, const ANSICHAR *Column, INT *Value);
+    INT ReadQueryInt(INT Query, const ANSICHAR *Column, INT *Value);
     INT UnkFunc_10b3cd80(INT Query, const ANSICHAR *Column, ANSICHAR *Value);
     INT UnkFunc_10b3cdc0(INT A, INT B);
     bool UnkFunc_10b3c910(const ANSICHAR *Address, _WORD Port);

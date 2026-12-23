@@ -20,31 +20,31 @@ void FUbiClient::ReadLadderRow(const FUbiLadderAnswer *Answer, INT Row)
         Entry.Name = Name;
     }
     if (Answer->Role == 0) {
-        UnkFunc_10b3cd70(Query, "QUERY_RANK", &Entry.Spy.Rank);
-        UnkFunc_10b3cd70(Query, "SPY_LEVEL", &Entry.Spy.Level);
-        UnkFunc_10b3cd70(Query, "SPY_SCORE", &Entry.Spy.Score);
-        UnkFunc_10b3cd70(Query, "SPY_GAMES", &Entry.Spy.NumGames);
-        UnkFunc_10b3cd70(Query, "SPY_WON", &Entry.Spy.NumWon);
-        UnkFunc_10b3cd70(Query, "SPY_WINRATIO", &Entry.Spy.WinRatio);
-        UnkFunc_10b3cd70(Query, "SPY_TIME", &Entry.Spy.Time);
+        ReadQueryInt(Query, "QUERY_RANK", &Entry.Spy.Rank);
+        ReadQueryInt(Query, "SPY_LEVEL", &Entry.Spy.Level);
+        ReadQueryInt(Query, "SPY_SCORE", &Entry.Spy.Score);
+        ReadQueryInt(Query, "SPY_GAMES", &Entry.Spy.NumGames);
+        ReadQueryInt(Query, "SPY_WON", &Entry.Spy.NumWon);
+        ReadQueryInt(Query, "SPY_WINRATIO", &Entry.Spy.WinRatio);
+        ReadQueryInt(Query, "SPY_TIME", &Entry.Spy.Time);
     } else if (Answer->Role == 1) {
-        UnkFunc_10b3cd70(Query, "QUERY_RANK", &Entry.Mercenary.Rank);
-        UnkFunc_10b3cd70(Query, "SEN_LEVEL", &Entry.Mercenary.Level);
-        UnkFunc_10b3cd70(Query, "SEN_SCORE", &Entry.Mercenary.Score);
-        UnkFunc_10b3cd70(Query, "SEN_GAMES", &Entry.Mercenary.NumGames);
-        UnkFunc_10b3cd70(Query, "SEN_WON", &Entry.Mercenary.NumWon);
-        UnkFunc_10b3cd70(Query, "SEN_WINRATIO", &Entry.Mercenary.WinRatio);
-        UnkFunc_10b3cd70(Query, "SEN_TIME", &Entry.Mercenary.Time);
+        ReadQueryInt(Query, "QUERY_RANK", &Entry.Mercenary.Rank);
+        ReadQueryInt(Query, "SEN_LEVEL", &Entry.Mercenary.Level);
+        ReadQueryInt(Query, "SEN_SCORE", &Entry.Mercenary.Score);
+        ReadQueryInt(Query, "SEN_GAMES", &Entry.Mercenary.NumGames);
+        ReadQueryInt(Query, "SEN_WON", &Entry.Mercenary.NumWon);
+        ReadQueryInt(Query, "SEN_WINRATIO", &Entry.Mercenary.WinRatio);
+        ReadQueryInt(Query, "SEN_TIME", &Entry.Mercenary.Time);
     } else {
-        UnkFunc_10b3cd70(Query, "GLOBAL_RANK", &Entry.Total.Rank);
-        UnkFunc_10b3cd70(Query, "GEN_LEVEL", &Entry.Total.Level);
-        UnkFunc_10b3cd70(Query, "GEN_SCORE", &Entry.Total.Score);
-        UnkFunc_10b3cd70(Query, "GEN_GAMES", &Entry.Total.NumGames);
-        UnkFunc_10b3cd70(Query, "GEN_WON", &Entry.Total.NumWon);
-        UnkFunc_10b3cd70(Query, "GEN_WINRATIO", &Entry.Total.WinRatio);
-        UnkFunc_10b3cd70(Query, "GEN_TIME", &Entry.Total.Time);
-        UnkFunc_10b3cd70(Query, "SPY_TIME", &Entry.Spy.Time);
-        UnkFunc_10b3cd70(Query, "SEN_TIME", &Entry.Mercenary.Time);
+        ReadQueryInt(Query, "GLOBAL_RANK", &Entry.Total.Rank);
+        ReadQueryInt(Query, "GEN_LEVEL", &Entry.Total.Level);
+        ReadQueryInt(Query, "GEN_SCORE", &Entry.Total.Score);
+        ReadQueryInt(Query, "GEN_GAMES", &Entry.Total.NumGames);
+        ReadQueryInt(Query, "GEN_WON", &Entry.Total.NumWon);
+        ReadQueryInt(Query, "GEN_WINRATIO", &Entry.Total.WinRatio);
+        ReadQueryInt(Query, "GEN_TIME", &Entry.Total.Time);
+        ReadQueryInt(Query, "SPY_TIME", &Entry.Spy.Time);
+        ReadQueryInt(Query, "SEN_TIME", &Entry.Mercenary.Time);
     }
 }
 

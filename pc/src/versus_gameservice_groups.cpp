@@ -6,7 +6,7 @@ struct FUbiGroupItem {
     INT unk_0;
     INT Value;
 };
-void __cdecl UnkFunc_10a70340();
+void __cdecl OnGroupAnswer();
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
 inline INT appAtoi(const TCHAR *Text) { return _wtoi(Text); }
 inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }
@@ -37,7 +37,7 @@ INT UGameServiceSubsystem::SendGroup(const INT *Values, INT Count, INT Kind)
         Items[i].unk_0 = 0;
     }
     Id = 0;
-    if (Client->UnkFunc_10b3cdd0(Kind, Items, Count, &UnkFunc_10a70340, this, &Id) < 0)
+    if (Client->UnkFunc_10b3cdd0(Kind, Items, Count, &OnGroupAnswer, this, &Id) < 0)
         Id = 0;
     if (Items)
         GMalloc->Free(Items);

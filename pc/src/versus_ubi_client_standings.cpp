@@ -9,12 +9,12 @@ void FUbiClient::ReadStanding(const FUbiStandingAnswer *Answer)
 {
     INT Query = Answer->Query;
     FUbiStanding *Standing = &Standings[Answer->Ladder];
-    UnkFunc_10b3cd70(Query, "GEN_GAMES", &Standing->NumGames);
-    UnkFunc_10b3cd70(Query, "NB_DISC", &Standing->NumDisconnections);
-    UnkFunc_10b3cd70(Query, "GEN_SCORE", &Standing->Score);
-    UnkFunc_10b3cd70(Query, "GEN_LEVEL", &Standing->Level);
-    UnkFunc_10b3cd70(Query, "SPY_SCORE", &Standing->SpyScore);
-    UnkFunc_10b3cd70(Query, "SEN_SCORE", &Standing->MercenaryScore);
+    ReadQueryInt(Query, "GEN_GAMES", &Standing->NumGames);
+    ReadQueryInt(Query, "NB_DISC", &Standing->NumDisconnections);
+    ReadQueryInt(Query, "GEN_SCORE", &Standing->Score);
+    ReadQueryInt(Query, "GEN_LEVEL", &Standing->Level);
+    ReadQueryInt(Query, "SPY_SCORE", &Standing->SpyScore);
+    ReadQueryInt(Query, "SEN_SCORE", &Standing->MercenaryScore);
 }
 
 // FUbiClient::AddMatchResult: adds a finished match to a standing that is known.
