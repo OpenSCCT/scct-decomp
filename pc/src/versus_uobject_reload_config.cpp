@@ -43,10 +43,7 @@ __declspec(noinline) void ResetConfig(UClass *Class)
         return;
 
     TCHAR Buffer[32000];
-    // FAKEMATCH: an ordinary GetPathName() call. Passing the null text through a variable keeps
-    // the link from inlining this call, which retail does not inline either.
-    TCHAR *NoText = 0;
-    if (GConfigStore->GetSection(Class->GetPathName(0, NoText), 0, Buffer, 32000, DefaultConfigFile)) {
+    if (GConfigStore->GetSection(Class->GetPathName(), 0, Buffer, 32000, DefaultConfigFile)) {
         TCHAR *Next;
         for (TCHAR *Key = Buffer; *Key; Key = Next) {
             Next = Key + wcslen(Key) + 1;

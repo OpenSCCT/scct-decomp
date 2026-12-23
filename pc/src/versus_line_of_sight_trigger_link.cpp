@@ -1,7 +1,6 @@
 // versus_line_of_sight_trigger_link.cpp -- the event the line-of-sight trigger sends
 //
 // Linked beside versus_line_of_sight_trigger.cpp. The body is retail's.
-#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_actor_tick_layout.h"
 
 struct ALineOfSightTrigger_eventPlayerSeesMe_Parms {

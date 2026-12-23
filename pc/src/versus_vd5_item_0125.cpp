@@ -5,8 +5,6 @@
 // coordinate frame (0xc0) and a 64-bit frame stamp (0x5c) compared with a
 // global frame counter. Method and field names other than the UE2 math types
 // are neutral guesses.
-#define VERSUS_COORDS_COPY_CALLED   // retail calls the copy out of line
-#define VERSUS_SQRT_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_timing.h"

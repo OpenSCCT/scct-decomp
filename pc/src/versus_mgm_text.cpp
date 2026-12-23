@@ -273,3 +273,10 @@ MgmImageRegion &MgmText::GetBounds(MgmImageRegion &Bounds)
     }
     return Bounds;
 }
+
+// MgmText::ClearText
+void MgmText::ClearText()
+{
+    if (Text && !bNamedText)
+        Text = 0;
+}

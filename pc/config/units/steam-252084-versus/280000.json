@@ -5417,7 +5417,7 @@
     },
     "match": {
       "bytes_sha256": "d6641fb3355cca707e611d3b8a561fd4ef18bc076db0f9cc6055616bc4975268",
-      "inputs_sha256": "c07d180eec9fdec162b9658c0479dfd0a01540d337214f6a466ddd63db81afdb"
+      "inputs_sha256": "e6278e28c3c193409d454412bee42038881308fe1ab4aa9bc05b2780df9a37e9"
     }
   },
   {
@@ -5514,7 +5514,7 @@
     },
     "match": {
       "bytes_sha256": "3d2c65646e146bd56f02413b11fdc90c29393d4f93aba075debd69939aac0655",
-      "inputs_sha256": "2a8a95afe1fa543a5189d314ca8155709be1d79b9f9d0a2d88536e0bbac2746d"
+      "inputs_sha256": "f99e4118c98fe82d21e4252b54fccd6eed4968a99e7a391b463c1d67c8291a02"
     }
   },
   {
@@ -5599,32 +5599,32 @@
     },
     "match": {
       "bytes_sha256": "3b60badbcc7afadc0506be7298421ce2ecdb1c9d566d3a9f76ad2e21d8884900",
-      "inputs_sha256": "8cfcb44f38ea6bdef13de56889c48b2d50e46a50130dbddd31f6f31a462cd0dd"
+      "inputs_sha256": "2e675fe39f173e17bafb527440570118b0258016da890a49281bcde6e9f095da"
     }
   },
   {
     "id": "versus-leaf-283d2a",
     "offset": 2637098,
     "size": 3,
-    "rebuilt_symbol": "?ReturnZero@UnkType_10b83d2a@@QAEHXZ",
-    "inputs": [
-      "src/versus_leaf_283d2a.cpp"
-    ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_leaf_283d2a.obj src/versus_leaf_283d2a.cpp",
-    "identification": "Complete Versus function at file offset 0x283d2a (VA 0x10b83d2a): a one-line member access or constant result (see the header comment). The class, method and element struct names are invented placeholders; the offsets, the element stride and the argument sizes are the binary's.",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "_matherr of the C runtime: returns zero. The linker folded _setargv here, which the program's start-up code calls at the same address.",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
-      ],
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+        "/O1"
+      ]
     },
     "match": {
       "bytes_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
-      "inputs_sha256": "add419f7d17d4d15c4cfd1342044b6ac1d2ce0c1312b473d9bcadc049bd64628"
-    }
+      "inputs_sha256": "8f0b524fbc6ac7428b3d8d06f0c5c609a268e6e0461d7553ad5109b93da15f67"
+    },
+    "inputs": [
+      "src/crt_versus_initializers.c",
+      "src/crt_versus_private.h"
+    ],
+    "rebuilt_symbol": "__matherr",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/crt_versus_initializers_70s.obj src/crt_versus_initializers.c"
   },
   {
     "id": "versus-import-terminate",
@@ -9879,7 +9879,7 @@
     "size": 10638,
     "offset": 2639898,
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "identification": "Indexed Versus routine at RVA 0x28481a (Ghidra range 28481a-286b04), __stdcall, one long argument. A switch with 599 case codes and a default; each arm returns the address of its own wide-string constant in .rdata. The unit includes the compiler switch tables that follow the code (14 jump tables and 5 byte maps, 1,700 bytes, ending at RVA 0x2871a8), so the unit is 10,638 bytes. Invented names: UnkType_10b8481a (class), Unk_10b8481a (static method), Code (parameter), and the 600 extern wide-string objects UnkStr_<VA> declared in versus_large_28481a.h, one for each link_bindings key (the key is the same name with a leading underscore). Each object is named for the retail .rdata VA it is bound to. Compiled with Toolkit 2003 13.10.3052 /O1 /Gy, which reproduces the retail bytes. Microsoft C/C++ 13.00.9466 /O1 /Gy also reproduces them, but its switch labels are storage class 6, outside the link_x86 contract, so it is not the recorded recipe.",
+    "identification": "DXGetErrorString8W of dxerr8.lib: the name of a DirectX error code. DXTraceW of the same library calls it.",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -9890,14 +9890,13 @@
     },
     "match": {
       "bytes_sha256": "66a9a9367384a2f143c3cf6087093e2168641cc44b77629dc2073253f2de33dd",
-      "inputs_sha256": "aff2d667ed82852eeadaf1b221134e7617da6baec1fc3f58cf9c0df84a2d7c81"
+      "inputs_sha256": "848016869a60d8ed1cb8f9b5b5fec84f2f19fbdf978388c069e9cd1bbe3c45d2"
     },
     "inputs": [
-      "src/versus_large_28481a.cpp",
-      "src/versus_large_28481a.h"
+      "src/versus_dx_error_string.cpp"
     ],
-    "rebuilt_symbol": "?Unk_10b8481a@UnkType_10b8481a@@SGPBGJ@Z",
-    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_large_28481a_71s.obj src/versus_large_28481a.cpp",
+    "rebuilt_symbol": "_DXGetErrorString8W@4",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_dx_error_string_71s.obj src/versus_dx_error_string.cpp",
     "link_bindings": {
       "??_C@_1BE@JBDJAMLA@?$AAE?$AA_?$AAP?$AAO?$AAI?$AAN?$AAT?$AAE?$AAR?$AA?$AA@": {
         "va": 280935608,

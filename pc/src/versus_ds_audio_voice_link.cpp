@@ -107,13 +107,13 @@ DWORD __stdcall VoiceCaptureThread(void *Parameter)
                 VoiceChat->Capture();
             break;
         case 0x102:
-            UnnamedDebugHook_2087a0(0);
+            VoiceDebugReport(0);
             break;
         case 0xffffffff:
-            UnnamedDebugHook_2087a0(0);
+            VoiceDebugReport(0);
             break;
         default:
-            UnnamedDebugHook_2087a0(0);
+            VoiceDebugReport(0);
             break;
         }
     }
@@ -129,7 +129,7 @@ INT FVoiceChat::OpenChannel(_WORD ChatterId)
     INT Length;
 
     if (!IsStarted()) {
-        UnnamedDebugHook_2087a0(0);
+        VoiceDebugReport(0);
         return -1;
     }
     for (i = 0; i < VOICE_CHANNELS; i++) {
@@ -158,7 +158,7 @@ INT FVoiceChat::CloseChannel(_WORD ChatterId)
     FVoiceChannel *Slot;
 
     if (!IsStarted()) {
-        UnnamedDebugHook_2087a0(0);
+        VoiceDebugReport(0);
         return -1;
     }
     Index = FindChannel(ChatterId);

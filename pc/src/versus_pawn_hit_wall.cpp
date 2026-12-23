@@ -1,8 +1,5 @@
 // versus_pawn_hit_wall.cpp -- APawn::processHitWall (0x12ced0): lets the pawn's controller and script
 // react to a wall, unless the pawn can get past it by crouching.
-#define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_PLUS_CALLED   // retail calls the copy out of line
 #include "versus_actor_physics_layout.h"
 
 #define MAXSTEPHEIGHT 34.f      // the script constant Engine.Actor.MAXSTEPHEIGHT

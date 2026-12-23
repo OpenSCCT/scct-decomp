@@ -15,6 +15,19 @@ bool CMarkup::TokenPos::Match(const char *szDoc, const char *szName, bool bPrefi
         && (szName[nLen] == '\0' || strchr(" =/[", szName[nLen]));
 }
 
+// CMarkup::ResetPos: goes back to the start of the document.
+void CMarkup::ResetPos()
+{
+    m_nLevel = m_iPosChild = m_iPos = 0;
+}
+
+// CMarkup::ReleasePos: gives the last element slot back.
+unsigned int CMarkup::ReleasePos()
+{
+    --m_iPosFree;
+    return 0;
+}
+
 // CMarkup::GetFreePos: takes the next free element slot, growing the array by half when full.
 unsigned int CMarkup::GetFreePos()
 {

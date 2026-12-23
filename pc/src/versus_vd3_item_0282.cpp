@@ -8,20 +8,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
-struct FPlane
-{
-    FLOAT X, Y, Z, W;
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
-};
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    FMatrix() {}
-    __declspec(noinline) FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);   // retail 0x4fbc0
-    __declspec(noinline) void operator*=(const FMatrix &Other);    // retail 0x4fc30
-};
 extern FMatrix FMatrix_Identity;    // retail 0x10cc9560
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
@@ -228,16 +216,8 @@ void UnnamedTransform_6cdd0::Scale(FLOAT S)
     Matrix *= FMatrix(FPlane(S, 0, 0, 0), FPlane(0, S, 0, 0), FPlane(0, 0, 1, 0), FPlane(0, 0, 0, 1));
 }
 
-// Out-of-line FMatrix members from another unit (retail 0x4fbc0 and 0x4fc30),
-// defined here so the link gives them their retail register conventions.
-FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
-{
-    M[0][0] = InX.X; M[0][1] = InX.Y; M[0][2] = InX.Z; M[0][3] = InX.W;
-    M[1][0] = InY.X; M[1][1] = InY.Y; M[1][2] = InY.Z; M[1][3] = InY.W;
-    M[2][0] = InZ.X; M[2][1] = InZ.Y; M[2][2] = InZ.Z; M[2][3] = InZ.W;
-    M[3][0] = InW.X; M[3][1] = InW.Y; M[3][2] = InW.Z; M[3][3] = InW.W;
-}
-
+// FMatrix::operator*= (0x4fc30), recorded elsewhere. It is here so that the link gives the call its
+// retail register convention.
 void FMatrix::operator*=(const FMatrix &Other)
 {
     FMatrix Result;

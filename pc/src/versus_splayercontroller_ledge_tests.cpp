@@ -1,5 +1,4 @@
 // versus_splayercontroller_ledge_tests.cpp -- can the player leave a ledge or grab one with the arms
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_splayer_moves.h"
 
 // The distance of a point to a line, and the nearest point of the line.

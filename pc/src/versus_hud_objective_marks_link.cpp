@@ -1,6 +1,5 @@
 // versus_hud_objective_marks_link.cpp -- link context of versus_hud_objective_marks.cpp: the scene
 // and matrix functions that it calls
-#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_core_math.h"
 
 #include "versus_hud_objective_marks_layout.h"
@@ -60,11 +59,6 @@ FPlane FSceneNode::Project(const FVector &Point)
     return FPlane(Result.X * RHW, Result.Y * RHW, Result.Z * RHW, Result.W);
 }
 
-// FMatrix::TransformFVector (0x4ff40)
-FVector FMatrix::TransformFVector(const FVector &V) const
-{
-    return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.0f));
-}
 
 struct ASFlag_eventCheckDropZone_Parms {
     ASFlagDropZone *Zone;

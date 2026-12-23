@@ -2,7 +2,6 @@
 // that have no pixel shaders. The class is the one whose vtable is at 0x10c0bec8. Its name is not
 // known and its method carries the name of the pixel shader version's.
 
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_stages.h"
 
 class UnnamedMaterialSetup_10c0bec8 {

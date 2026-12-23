@@ -1,5 +1,4 @@
 // Work item 0370: Versus RVA 0x117ca0-0x117f77.
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_perspective_matrix.h"
@@ -96,16 +95,6 @@ __declspec(noinline) UnnamedResource_117f30::UnnamedResource_117f30()
 {
 }
 
-// Scaffolding for the link, not part of the unit.
-// The FMatrix constructor lives in another unit (0x14fbc0); a body here lets
-// the linker give it the register convention retail uses.
-__declspec(noinline) FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
-{
-    M[0][0] = InX.X; M[0][1] = InX.Y; M[0][2] = InX.Z; M[0][3] = InX.W;
-    M[1][0] = InY.X; M[1][1] = InY.Y; M[1][2] = InY.Z; M[1][3] = InY.W;
-    M[2][0] = InZ.X; M[2][1] = InZ.Y; M[2][2] = InZ.Z; M[2][3] = InZ.W;
-    M[3][0] = InW.X; M[3][1] = InW.Y; M[3][2] = InW.Z; M[3][3] = InW.W;
-}
 void Escape(void *);
 UBOOL Driver_117ca0(UnnamedFrustum_117ca0 *F, const FSphere *S) { return F->SphereCheck(*S); }
 FPerspectiveMatrix Driver_117cf0(FLOAT a, FLOAT b, FLOAT c, FLOAT d, FLOAT e, FLOAT f) { return FPerspectiveMatrix(a, b, c, d, e, f); }

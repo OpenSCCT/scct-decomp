@@ -16,6 +16,12 @@ MgmFontCache::~MgmFontCache()
     delete Factory;
 }
 
+// MgmFontCache::Create
+MgmFontBase *MgmFontCache::Create(INT Kind)
+{
+    return Factory->Create(Kind);
+}
+
 // MgmFontCache::Find: the font with this name, or none.
 MgmFontReference MgmFontCache::Find(const char *Name)
 {

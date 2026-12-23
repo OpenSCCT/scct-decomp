@@ -124,11 +124,12 @@ enum {
     VOICE_MESSAGE_BYTES = 0x3f,
     VOICE_QUEUE_BYTES = 36 * VOICE_MESSAGE_BYTES,
     VOICE_CHANNELS = 4,
-    VOICE_NOTIFICATIONS = 5
+    VOICE_NOTIFICATIONS = 5,
+    VOICE_OUTPUT_FRAMES = 20
 };
 
-// The function at RVA 0x2087a0 has an empty body: a debug report compiled out.
-void UnnamedDebugHook_2087a0(INT Unknown);
+// Has an empty body: a debug report compiled out.
+void VoiceDebugReport(INT Unknown);
 
 // The function at RVA 0x42a0 clears a block of memory.
 void UnkFunc_109042a0(void *Dest, INT Count);
@@ -170,7 +171,7 @@ public:
     DWORD               NextOffset;
     INT                 unk_10;
     DWORD               NotifyBytes;
-    FVoiceFrame         Frames[20];
+    FVoiceFrame         Frames[VOICE_OUTPUT_FRAMES];
     FVoiceFrame        *WriteFrame;     // +0x1a08
     FVoiceFrame        *ReadFrame;
     INT                 FrameCount;

@@ -1,8 +1,4 @@
 // versus_splayercontroller_client_move.cpp -- the client moves the player, then tells the server
-#define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_DIVIDE_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_PLUS_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_TIMES_CALLED   // retail calls the copy out of line
 #include "versus_client_move_layout.h"
 
 // SBase.SPlayerController.MyReplicateMove: moves the pawn at once. What the server has to know of

@@ -1,7 +1,16 @@
-// versus_mgm_image_region.cpp -- a named rectangle of a texture and its texture coordinates
+// versus_mgm_image_region.cpp -- a rectangle, and a named one of a texture with its texture coordinates
 
 #include "versus_magma_library.h"
 #include "versus_mgm_files.h"
+
+// MgmImageRegion::Translate
+void MgmImageRegion::Translate(INT DeltaX, INT DeltaY)
+{
+    Left += DeltaX;
+    Right += DeltaX;
+    Top += DeltaY;
+    Bottom += DeltaY;
+}
 
 // MgmMaterial::MgmMaterial
 MgmMaterial::MgmMaterial()

@@ -3,33 +3,12 @@
 // an inverse rotation matrix built from a rotator, and the projection
 // range of four points onto an axis.
 
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_core_math.h"
 
 // FGlobalMath at 0x10ccac00; its sine/cosine helper is RVA 0x40950.
 
 // Constant vectors reached through references (0x10ccacb8..0x10ccacc4).
 
-// RVA 0x4fbc0 (item 0202).
-__declspec(noinline) FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
-{
-    M[0][0] = InX.X;
-    M[0][1] = InX.Y;
-    M[0][2] = InX.Z;
-    M[0][3] = InX.W;
-    M[1][0] = InY.X;
-    M[1][1] = InY.Y;
-    M[1][2] = InY.Z;
-    M[1][3] = InY.W;
-    M[2][0] = InZ.X;
-    M[2][1] = InZ.Y;
-    M[2][2] = InZ.Z;
-    M[2][3] = InZ.W;
-    M[3][0] = InW.X;
-    M[3][1] = InW.Y;
-    M[3][2] = InW.Z;
-    M[3][3] = InW.W;
-}
 
 // RVA 0x4fc30 (item 0202, copied so LTCG gives it its retail convention).
 __declspec(noinline) void FMatrix::operator*=(const FMatrix &Other)

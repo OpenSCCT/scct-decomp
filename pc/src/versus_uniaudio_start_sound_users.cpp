@@ -2,7 +2,6 @@
 //
 // Scaffolding for the link, not part of a unit: an object compiled without /GL calls these
 // functions, as others do in the executable, so the link keeps their declared conventions.
-#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
 #include "versus_uniaudio_start_scene.h"
 
 UBOOL CallIsA(UObject *Object, UClass *Class) { return Object->IsA(Class); }

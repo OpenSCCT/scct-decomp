@@ -6,13 +6,6 @@ extern "C" void *__cdecl _alloca(unsigned int Size);
 
 #define appAlloca(Size) ((Size) == 0 ? 0 : _alloca(((Size) + 7) & ~7))
 
-// FAKEMATCH: UObject::IsA. This call goes to a copy of it that retail compiled on its own, which
-// the inline member in versus_core_class.h cannot stand for.
-class FClassMember : public UObject {
-public:
-    UBOOL IsA(const UClass *Base) const;
-};
-
 // FindFieldByName: in the object's state, else in its class. Name invented from its role.
 __forceinline UObject *FindFieldByName(UObject *Object, FName Name)
 {
@@ -59,7 +52,7 @@ void FFunctionCommand::Execute(UInput *Input)
         if (ParmCount == 0 && Executor) {
             UObjectProperty *Property = Cast<UObjectProperty>(*It);
             if (Property
-                && static_cast<FClassMember *>(Executor)->IsA(Property->PropertyClass)) {
+                && Executor->IsA(Property->PropertyClass)) {
                 *reinterpret_cast<UObject **>(Parms + It->Offset) = Executor;
                 continue;
             }

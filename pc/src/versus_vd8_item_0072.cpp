@@ -4,8 +4,6 @@
 //   0x141070 UModel::GetRenderBoundingBox(const AActor *)
 //   0x1410d0 UnnamedModelContext constructor (neutral name; no vtable/string evidence)
 
-#define VERSUS_MATRIX_TRANSFORM_NORMAL_CALLED   // retail calls the copy out of line
-#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"
@@ -121,15 +119,7 @@ FPlane FPlane::TransformByUsingAdjointT(const FMatrix &M, const FMatrix &TA) con
     return FPlane(M.TransformFVector(*this * W), newNorm);
 }
 
-FVector FMatrix::TransformFVector(const FVector &V) const
-{
-    return TransformFPlane(FPlane(V, 1.f));
-}
 
-FPlane FMatrix::TransformNormal(const FVector &V) const
-{
-    return TransformFPlane(FPlane(V, 0.f));
-}
 
 // ---------------------------------------------------------------------------
 // RVA 0x141070: UModel::GetRenderBoundingBox

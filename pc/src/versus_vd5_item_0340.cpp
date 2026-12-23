@@ -1,7 +1,5 @@
 // UPrimitive::PointCheck (retail 0x10f150): cylinder point check against the
 // owner's collision cylinder. Slot 22 of the UPrimitive vtable.
-#define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"

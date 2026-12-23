@@ -16242,7 +16242,7 @@
     "identification": "Virtual entry at RVA 0x15b00. The registered placement callback RVA 0x3f500 from class registration RVA 0x3f995 identifies the UTextBufferFactory table stored at RVA 0x3f525. Slot 23 in that table (RVA 0x30d128) contains the entry address. Returns zero in EAX.",
     "match": {
       "bytes_sha256": "da7ebd12e9ab7d16927dce56ffa7104307477925d4350ce4d29d5f0b23399cb9",
-      "inputs_sha256": "4fe3566e9552daa505015efcb488826f85be417700b978db3ff9d7f2ff1f299d"
+      "inputs_sha256": "a84061f88e3e851fe3e7124354d85af15b3bac1a32845ab6df3610de42ac7bf2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16266,7 +16266,7 @@
     "identification": "Virtual entry at RVA 0x15b10. The registered placement callback RVA 0x3f500 from class registration RVA 0x3f995 identifies the UTextBufferFactory table stored at RVA 0x3f525. Slot 24 in that table (RVA 0x30d128) contains the entry address. Returns zero in EAX.",
     "match": {
       "bytes_sha256": "6fe8ecb84220ebaa231802dfcd815b40c70f020bf4a33ae758816b6b6b7156dd",
-      "inputs_sha256": "fed9dd5908f2afa1dcd90d9a99cbab04bcf6eef3e1e00df57d610680c4106d74"
+      "inputs_sha256": "4721183d031e68ad20537edc2c45b9a24a7cb7b9b9fceb7874bba7aab84b1a57"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -17979,7 +17979,8 @@
       "src/versus_core_field_hash.h",
       "src/versus_app_memzero.h",
       "src/versus_call_function_link.cpp",
-      "src/versus_field_iterator_link.cpp"
+      "src/versus_field_iterator_link.cpp",
+      "src/versus_core_object_users.cpp"
     ],
     "rebuilt_symbol": "?CallFunctionByName@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -18109,8 +18110,8 @@
         "__imp__wcsstr",
         "__imp__wcstoul"
       ],
-      "rebuilt_offset": 1024,
-      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
       "fields": [
         [
           10,
@@ -18199,20 +18200,20 @@
         ]
       ],
       "symbols": {
-        "?GIsScriptable@@3KA": 268443391,
-        "?ParseToken@@YAKAAPBGPAGHK@Z": 268441712,
-        "??0FName@@QAE@PBGW4EFindName@@@Z": 268442576,
-        "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z": 268443200,
-        "__alloca_probe": 268443410,
-        "?appMemzeroCall@@YAXPAXH@Z": 268443409,
-        "??0?$TFieldIterator@VUProperty@@@@QAE@PAVUStruct@@@Z": 268440304,
-        "?Cast@?$@VUObjectProperty@@@@YAPAVUObjectProperty@@PAVUObject@@@Z": 268440928,
-        "?IsA@FClassMember@@QBEKPBVUClass@@@Z": 268443393,
-        "?ParseNext@@YAXPAPBG@Z": 268443152,
-        "?IterateToNext@?$TFieldIterator@VUProperty@@@@QAEXXZ": 268443280,
-        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268443395,
-        "?BadPropertyText@@3PAGA": 268447744,
-        "?Logf@FOutputDevice@@QAAXPBGZZ": 268442208
+        "?GIsScriptable@@3KA": 268443439,
+        "?ParseToken@@YAKAAPBGPAGHK@Z": 268441760,
+        "??0FName@@QAE@PBGW4EFindName@@@Z": 268442624,
+        "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z": 268443248,
+        "__alloca_probe": 268443457,
+        "?appMemzeroCall@@YAXPAXH@Z": 268443456,
+        "??0?$TFieldIterator@VUProperty@@@@QAE@PAVUStruct@@@Z": 268440352,
+        "?Cast@?$@VUObjectProperty@@@@YAPAVUObjectProperty@@PAVUObject@@@Z": 268440976,
+        "?IsA@FClassMember@@QBEKPBVUClass@@@Z": 268439552,
+        "?ParseNext@@YAXPAPBG@Z": 268443200,
+        "?IterateToNext@?$TFieldIterator@VUProperty@@@@QAEXXZ": 268443328,
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268443442,
+        "?BadPropertyText@@3PAGA": 268447752,
+        "?Logf@FOutputDevice@@QAAXPBGZZ": 268442256
       }
     },
     "ltcg_callees": [
@@ -18262,6 +18263,26 @@
           "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_field_iterator_link_ctx.obj src/versus_field_iterator_link.cpp"
+      },
+      {
+        "id": "ctx-versus-core-object-users",
+        "inputs": [
+          "src/versus_core_object_users.cpp",
+          "src/versus_core_class.h",
+          "src/versus_core_base.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_malloc.h",
+          "src/versus_core_config_cache.h",
+          "src/versus_core_globals.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_name_table.h",
+          "src/versus_core_output_device.h",
+          "src/versus_core_field_iterator.h",
+          "src/versus_core_class_flags.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_core_object_users_ctx.obj src/versus_core_object_users.cpp"
       }
     ],
     "recipe_evidence": {
@@ -18274,7 +18295,7 @@
     },
     "match": {
       "bytes_sha256": "973fd5a0178d3d08c28e2962e24f2f5bb43e69ec3c1efa69582e20e350058f5d",
-      "inputs_sha256": "977affa78377c245b72f2dd88d681ad9e62395cb42df24566051edab73ace2bb"
+      "inputs_sha256": "fc48a9f81dc5066d3316e4b87c09c14a19339b77e2bdc24107d2cb42d1d63283"
     }
   },
   {
@@ -19668,7 +19689,8 @@
       "src/versus_core_output_device.h",
       "src/versus_core_field_iterator.h",
       "src/versus_core_class_flags.h",
-      "src/versus_iterator_call_link.cpp"
+      "src/versus_iterator_call_link.cpp",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "?ResetConfig@@YAXPAVUClass@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -19765,6 +19787,7 @@
         "?GetLocalizedPackageName@@YAPBGVFName@@@Z",
         "?IteratorDestroyed@@YAXH@Z",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?OtherWork@@YAXXZ",
         "?PathResult@@3PAGA",
         "?PrivateStaticClass@UArrayProperty@@2VUClass@@A",
         "?PrivateStaticClass@UClass@@2V1@A",
@@ -19779,7 +19802,7 @@
         "__imp__wcslen",
         "__imp__wcsstr"
       ],
-      "rebuilt_offset": 1024,
+      "rebuilt_offset": 4096,
       "rebuilt_address": 268439552,
       "fields": [
         [
@@ -19914,20 +19937,20 @@
         ]
       ],
       "symbols": {
-        "__chkstk": 268442618,
+        "__chkstk": 268442619,
         "?GConfigStore@@3PAVFConfigStore@@A": 268442602,
         "?DefaultConfigFile@@3PAGA": 268447832,
         "?GetPathName@UObject@@QBEPBGPAV1@PAG@Z": 268442464,
-        "__imp__wcscat": 268442621,
-        "__imp__wcslen": 268442622,
+        "__imp__wcscat": 268442622,
+        "__imp__wcslen": 268442623,
         "?KeyValueSeparator@@3PAGA": 268447856,
-        "__imp__wcsstr": 268442623,
-        "?PathResult@@3PAGA": 268442611,
+        "__imp__wcsstr": 268442624,
+        "?PathResult@@3PAGA": 268442612,
         "?PathSeparator@@3PAGA": 268447744,
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268442610,
         "??0?$TObjectIterator@VUClass@@@@QAE@XZ": 268440272,
         "?LoadConfig@UObject@@QAEXKPAVUClass@@PBG@Z": 268440368,
-        "?PrivateStaticClass@UClass@@2V1@A": 268442613,
+        "?PrivateStaticClass@UClass@@2V1@A": 268442614,
         "??0FObjectIterator@@QAE@XZ": 268442288,
         "??1FObjectIterator@@QAE@XZ": 268442336
       }
@@ -19957,6 +19980,13 @@
           "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_iterator_call_link_ctx.obj src/versus_iterator_call_link.cpp"
+      },
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -19969,7 +19999,7 @@
     },
     "match": {
       "bytes_sha256": "f7c6d74474f879c1d4392935ab2e52204e3cd897418134ef06c2e541c52e9cc1",
-      "inputs_sha256": "e2a52c2f45b8550c0efce57db3d8c1c93142df8ff08a47a7dd1d6ee8e317e1de"
+      "inputs_sha256": "bbf7ae135e4f1a144a96934f77c5608357d25552b2da7a9cdd33884cf9c33993"
     }
   },
   {

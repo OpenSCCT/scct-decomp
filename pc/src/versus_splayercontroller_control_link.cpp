@@ -2,8 +2,6 @@
 //
 // Never a unit of its own. The bodies tell the link which registers these engine functions take
 // their arguments in.
-#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_ADD_TO_CALLED   // retail calls the copy out of line
 #include "versus_core_math.h"
 
 #include "versus_splayercontroller_control_layout.h"
@@ -73,15 +71,6 @@ __declspec(noinline) FPlane FSceneNode::Project(const FVector &Point)
     FPlane Result = WorldToScreen.TransformFPlane(FPlane(Point, 1.0f));
     FLOAT RHW = 1.0f / Result.W;
     return FPlane(Result.X * RHW, Result.Y * RHW, Result.Z * RHW, Result.W);
-}
-
-// FVector::operator+= (retail 0x40680)
-FVector FVector::operator+=(const FVector &V)
-{
-    X += V.X;
-    Y += V.Y;
-    Z += V.Z;
-    return *this;
 }
 
 // FMatrix::TransformFPlane (retail 0x4fe60), inline assembly in the original too

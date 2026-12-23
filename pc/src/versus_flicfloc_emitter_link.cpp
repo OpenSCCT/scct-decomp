@@ -2,7 +2,6 @@
 //
 // Link context: these bodies give the calls their register conventions. Each one is recorded in a
 // unit of its own at the RVA given above it.
-#define VERSUS_VECTOR_SCALE_BY_CALLED   // retail calls the copy out of line
 #include "versus_flicfloc_emitter_types.h"
 #include "versus_random.h"
 

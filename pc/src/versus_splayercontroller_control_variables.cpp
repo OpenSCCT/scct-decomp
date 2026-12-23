@@ -1,6 +1,4 @@
 // versus_splayercontroller_control_variables.cpp -- where the player wants to go, as script flags
-#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_ADD_TO_CALLED   // retail calls the copy out of line
 #include "versus_splayercontroller_control_layout.h"
 
 extern "C" int __cdecl abs(int);

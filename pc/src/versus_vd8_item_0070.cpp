@@ -1,7 +1,6 @@
 // Work item 0070: Versus RVA 0x13c200 and 0x13c2c0 (VC7.0 /GL, linked /LTCG).
 // Projection/camera Z-bias helper functions taking FSceneNode*.
 
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_clipping_planes.h"

@@ -5,21 +5,6 @@
    steers that stack slot. */
 struct stack_word { unsigned int value; };
 
-unsigned int __fastcall UState_slot_38_r00c8f0(void *self, struct stack_word arg1)
-{
-    return ~0u;
-}
-
-unsigned int __fastcall UState_slot_40_r00c900(void *self, struct stack_word arg1, struct stack_word arg2, struct stack_word arg3, struct stack_word arg4, struct stack_word arg5, struct stack_word arg6, struct stack_word arg7)
-{
-    return 1;
-}
-
-unsigned int __fastcall UState_slot_41_r00c910(void *self, struct stack_word arg1, struct stack_word arg2, struct stack_word arg3, struct stack_word arg4, struct stack_word arg5)
-{
-    return 0;
-}
-
 unsigned int __fastcall UState_slot_26_r00cda0(void *self)
 {
     return *(const unsigned int *)((const unsigned char *)self + 0x34);

@@ -5,11 +5,19 @@
 // versus_ds_audio_voice_link.cpp.
 #include "versus_ds_audio_voice.h"
 #include "versus_core_globals.h"
+#include "versus_directsound_guids.h"
+
+enum { DSBCAPS_LOCSOFTWARE = 0x8, DSBCAPS_CTRLVOLUME = 0x80 };
 
 // The bytes AddCaptured has already put into the frame it is filling.
 static INT GPartialBytes;
 
 // Where the capture and read positions were at the previous notification.
+
+// VoiceDebugReport
+void VoiceDebugReport(INT)
+{
+}
 
 // EnumVoiceDevice
 // The callback of DirectSoundCaptureEnumerateW: keeps the identifiers of up to 20 devices.
@@ -149,7 +157,7 @@ INT FVoiceChat::Capture()
     GLastCapture = CaptureOffset;
     GLastRead = SafePosition;
     if (CaptureBuffer->Lock(NextOffset, Ready, &Head, &HeadLength, &Upper, &Size2, 0) < 0) {
-        UnnamedDebugHook_2087a0(0);
+        VoiceDebugReport(0);
         return -1;
     }
     if ((INT)(HeadLength + Size2) <= VOICE_CAPTURE_BYTES) {
@@ -272,11 +280,11 @@ INT FVoiceChat::CreateCaptureBuffer()
         dscbd.dwBufferBytes = CaptureBytes;
         dscbd.lpwfxFormat = &Format;
         if (CaptureDevice->CreateCaptureBuffer(&dscbd, &CaptureBuffer, 0) < 0) {
-            UnnamedDebugHook_2087a0(0);
+            VoiceDebugReport(0);
             return -1;
         }
         if (CaptureBuffer->QueryInterface(IID_IDirectSoundNotify, (void **)&Notify) < 0) {
-            UnnamedDebugHook_2087a0(0);
+            VoiceDebugReport(0);
             return -1;
         }
         for (i = 0; i < VOICE_NOTIFICATIONS; i++) {
@@ -284,7 +292,7 @@ INT FVoiceChat::CreateCaptureBuffer()
             Positions[i].hEventNotify = CaptureEvent;
         }
         if (Notify->SetNotificationPositions(VOICE_NOTIFICATIONS, Positions) < 0) {
-            UnnamedDebugHook_2087a0(0);
+            VoiceDebugReport(0);
             return -1;
         }
     }
@@ -340,6 +348,11 @@ FVoiceBuffer::FVoiceBuffer(FVoiceChat *InChat)
     Chat = InChat;
 }
 
+// FVoiceBuffer::~FVoiceBuffer
+FVoiceBuffer::~FVoiceBuffer()
+{
+}
+
 // FVoiceBuffer::Open
 // Creates the capture and playback buffers and starts them.
 INT FVoiceBuffer::Open()
@@ -347,16 +360,16 @@ INT FVoiceBuffer::Open()
     INT i;
 
     if (Chat->CreateCaptureBuffer()) {
-        UnnamedDebugHook_2087a0(0);
+        VoiceDebugReport(0);
         return -1;
     }
     if (Chat->StartCapture()) {
-        UnnamedDebugHook_2087a0(0);
+        VoiceDebugReport(0);
         return -1;
     }
     for (i = 0; i < VOICE_CHANNELS; i++) {
         if (Chat->Outputs[i].Reset()) {
-            UnnamedDebugHook_2087a0(0);
+            VoiceDebugReport(0);
             return -1;
         }
     }
@@ -387,6 +400,31 @@ BYTE *FVoiceBuffer::GetFrame()
     return Frame;
 }
 
+// FVoiceBuffer::Fill
+// Reads as many captured bytes as fit before the read position or the end of the ring.
+void FVoiceBuffer::Fill()
+{
+    BYTE *End = Ring + VOICE_RING_BYTES;
+    INT Free;
+
+    if (Count == VOICE_RING_BYTES)
+        return;
+    if (Write >= Read)
+        Free = End - Write;
+    else
+        Free = Read - Write;
+    if (Chat->GetSamples(Write, &Free)) {
+        VoiceDebugReport(0);
+        return;
+    }
+    if (Free == 0)
+        return;
+    Write += Free;
+    Count += Free;
+    if (Write == End)
+        Write = Ring;
+}
+
 // FVoiceBuffer::DetectVoice
 // Passes a frame that has a loud sample, and up to five quiet frames behind it.
 BYTE *FVoiceBuffer::DetectVoice(BYTE *Frame)
@@ -405,6 +443,32 @@ BYTE *FVoiceBuffer::DetectVoice(BYTE *Frame)
         return Frame;
     }
     return 0;
+}
+
+// FVoiceOutput::FVoiceOutput
+// Links the frames into a ring.
+FVoiceOutput::FVoiceOutput()
+{
+    for (INT i = 0; i < VOICE_OUTPUT_FRAMES; i++) {
+        Frames[i].Index = i;
+        Frames[i].bFilled = 0;
+        Frames[i].Next = &Frames[i + 1];
+        memset(Frames[i].Samples, 0, VOICE_FRAME_SAMPLES);
+    }
+    Frames[i - 1].Next = &Frames[0];
+    WriteFrame = &Frames[0];
+    ReadFrame = &Frames[0];
+    unk_10 = 0;
+    Buffer = 0;
+    NextOffset = 0;
+    FrameCount = 0;
+    NotifyBytes = 0;
+    bReceived = 0;
+    bPlaying = 0;
+    LastPlay = 0;
+    LastWrite = 0;
+    Remainder = 0;
+    DeviceVolume = 0;
 }
 
 // FVoiceOutput::~FVoiceOutput
@@ -454,7 +518,7 @@ INT FVoiceOutput::Update()
         NextOffset %= BufferBytes;
         return 0;
     }
-    UnnamedDebugHook_2087a0(0);
+    VoiceDebugReport(0);
     return -1;
 }
 
@@ -515,6 +579,40 @@ INT FVoiceOutput::GetSamples(BYTE *Dest, INT Count)
     return 0;
 }
 
+// FVoiceOutput::CreateBuffer
+// Makes the sound buffer anew: 8 kHz mono, five notifications long. Returns -1 when
+// DirectSound refuses.
+INT FVoiceOutput::CreateBuffer()
+{
+    WAVEFORMATEX Format;
+    DSBUFFERDESC Desc;
+
+    if (Buffer)
+        Buffer->Release();
+    Buffer = 0;
+    Format.wFormatTag = 1;
+    Format.nChannels = 1;
+    Format.nSamplesPerSec = 8000;
+    Format.wBitsPerSample = 16;
+    Format.nBlockAlign = Format.wBitsPerSample / 8 * Format.nChannels;
+    Format.nAvgBytesPerSec = Format.nBlockAlign * Format.nSamplesPerSec;
+    Format.cbSize = 0;
+    NotifyBytes = VOICE_FRAME_BYTES;
+    NotifyBytes -= NotifyBytes % Format.nBlockAlign;
+    BufferBytes = NotifyBytes * VOICE_NOTIFICATIONS;
+    memset(&Desc, 0, sizeof(Desc));
+    Desc.dwSize = sizeof(Desc);
+    Desc.dwFlags = DSBCAPS_CTRLVOLUME | DSBCAPS_LOCSOFTWARE;
+    Desc.dwBufferBytes = BufferBytes;
+    Desc.guid3DAlgorithm = GUID_NULL;
+    Desc.lpwfxFormat = &Format;
+    if (((IDirectSound *)Subsystem->DirectSound)->CreateSoundBuffer(&Desc, &Buffer, 0) < 0) {
+        VoiceDebugReport(0);
+        return -1;
+    }
+    return 0;
+}
+
 // FVoiceOutput::Reset
 // Silences the sound buffer and applies the subsystem's volume.
 INT FVoiceOutput::Reset()
@@ -525,14 +623,14 @@ INT FVoiceOutput::Reset()
 
     hr = RestoreBuffer(Buffer, 0);
     if (hr < 0) {
-        UnnamedDebugHook_2087a0(0);
+        VoiceDebugReport(0);
         return -1;
     }
     Buffer->SetCurrentPosition(0);
     unk_10 = 0;
     hr = Buffer->Lock(0, BufferBytes, &pDSLockedBuffer, &dwDSLockedBufferSize, 0, 0, 0);
     if (hr < 0) {
-        UnnamedDebugHook_2087a0(0);
+        VoiceDebugReport(0);
         return -1;
     }
     memset(pDSLockedBuffer, 0, dwDSLockedBufferSize);

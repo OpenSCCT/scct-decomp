@@ -12,12 +12,12 @@ UBOOL ASDamageVolume::Tick(FLOAT DeltaTime, INT TickType)
         for (; i < Touching.Num(); i++) {
             AActor *Victim = Touching(i);
             if (Victim && Victim->IsA(DamagedClass)) {
-                if (Victim->IsACalled(APawn::StaticClass())) {
+                if (Victim->IsA(APawn::StaticClass())) {
                     AController *Controller = ((APawn *)Victim)->Controller;
                     if (Controller && Controller->eventbIsDamageVolumeSensitive())
                         ((APawn *)Victim)->Controller->eventPawnTakeDamage(
                             HitPoints, 0, Victim->Location,
-                            *(FVectorCalled *)&Victim->Location - Location,
+                            Victim->Location - Location,
                             DamageType, 0, 0);
                 } else {
                     Victim->eventTakeDamage(HitPoints, 0, Victim->Location,

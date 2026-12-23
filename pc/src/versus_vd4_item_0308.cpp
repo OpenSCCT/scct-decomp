@@ -1,7 +1,5 @@
-// Work item 0308: RVA 0x81b40 and 0x81b80.
-// Both functions come from a /GL object linked with /LTCG: the output pointer
-// arrives in EAX (and `this` in ECX for 0x81b80).
-#define VERSUS_BOX_CENTER_CALLED   // retail calls the copy out of line
+// Work item 0308: RVA 0x81b40. It comes from a /GL object linked with /LTCG: the output pointer
+// arrives in EAX.
 #include "versus_core_math.h"
 
 
@@ -20,11 +18,6 @@ void GetUnnamedVectors_81b40(FVector *Out)
     Out[1] = *GUnnamedVectorB_81b40;
 }
 
-// RVA 0x81b80.
-FVector FBox::GetCenter() const
-{
-    return FVector((Min + Max) * 0.5f);
-}
 
 #pragma auto_inline(on)
 

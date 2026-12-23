@@ -1,5 +1,4 @@
 // versus_splayercontroller_views.cpp -- where the player of an ASPlayerController looks from
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_splayer_moves.h"
 
 // SBase.SProjoFixe

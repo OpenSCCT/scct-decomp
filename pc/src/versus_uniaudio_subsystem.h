@@ -345,6 +345,11 @@ struct FSoundSource {
     FSoundSequence      *Sequence;      // +0x64
 };
 
+enum EMuteState {
+    MUTE_FadingIn = 1,                  // from silence back to the target volumes
+    MUTE_FadingOut = 2
+};
+
 enum ESourceState {
     SOURCESTATE_Stopped = 0,
     SOURCESTATE_Playing = 2,
@@ -505,12 +510,12 @@ public:
     virtual void UnregisterSound(USound *Sound);                    // slot 27, invented name
     virtual void VirtualSlot28();
     virtual void StopSound(AActor *Actor, USound *Sound);
-    virtual void VirtualSlot30();
+    virtual void SetSwitch(BYTE Surface);                           // slot 30
     virtual INT PlayMusic(USound *Song, FLOAT FadeInTime);          // slot 31, invented name
     virtual void StopMusic(USound *Song, INT SongHandle, FLOAT FadeOutTime);
     virtual void VirtualSlot33();
     virtual USound *GetCurrentMusic();
-    virtual void VirtualSlot35();
+    virtual void SetVoiceChatterId(BYTE Id);
     virtual void ChangeVoiceChatter(BYTE Id, UBOOL bAdd);
     virtual void EnterVoiceChat();
     virtual void LeaveVoiceChat();
@@ -522,7 +527,7 @@ public:
     virtual void VirtualSlot44();
     virtual UBOOL IsVoiceToSpeakers();
     virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
+    virtual UBOOL IsLowQualitySound();                              // slot 47, invented name
     virtual void VirtualSlot48();
     virtual void VirtualSlot49();
     virtual void VirtualSlot50();
@@ -553,17 +558,27 @@ public:
     virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
     virtual void RegisterSound(USound *Sound);
     virtual void UnregisterSound(USound *Sound);
+    virtual void SetSwitch(BYTE Surface);
     virtual INT PlayMusic(USound *Song, FLOAT FadeInTime);
+    virtual USound *GetCurrentMusic();
+    virtual void SetVoiceChatterId(BYTE Id);
     virtual void ChangeVoiceChatter(BYTE Id, UBOOL bAdd);
     virtual void EnterVoiceChat();
     virtual void MuteVoiceChatter(BYTE Id, UBOOL bMute);
     virtual UBOOL IsVoiceChatter(BYTE Id);
     virtual void OpenOwnVoice(UBOOL bOpen);
+    virtual UBOOL IsLowQualitySound();
     virtual void GetAllPlayingSounds(TArray<FVector> *SoundLocation, TArray<INT> *SoundIntensity);
+    virtual FLOAT GetSoundVolume();
     virtual void SetSoundVolume(FLOAT Volume);
+    virtual FLOAT GetMusicVolume();
     virtual void SetMusicVolume(FLOAT Volume);
+    virtual FLOAT GetAmbientVolume();
     virtual void SetAmbientVolume(FLOAT Volume);
+    virtual FLOAT GetVoiceVolume();
+    virtual UBOOL IsEAXEnabled();
     virtual void Mute();
+    virtual void FadeOut();
     FLOAT GetPriority(UViewport *Listener, FVector Location, FLOAT Volume, FLOAT Radius,
                       DWORD Flags);
     USound *ChooseAtRandom(USound *Sound);
@@ -591,7 +606,7 @@ public:
     FSurfaceSound    Surfaces[11];      // +0x74, guess: one for each surface type
     BYTE             unk_f8[0x8];
     FSoundDevice     Device;            // +0x100
-    INT              MuteState;         // +0x160, 1 muted, 2 fading in
+    INT              MuteState;         // +0x160, EMuteState
     FLOAT            TargetSoundVolume; // +0x164, what unmuting fades back to
     FLOAT            TargetMusicVolume; // +0x168
     FLOAT            DopplerFactor;

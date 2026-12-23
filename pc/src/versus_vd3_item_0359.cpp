@@ -1,8 +1,6 @@
 // ESB (soft-body) particle helpers and FVector/FBox inlines that were emitted
 // out of line in the ESB unit (0x9dee0-0x9e1e3). The particle layout matches
 // FESBParticle from item_0354; member names past Location are neutral guesses.
-#define VERSUS_BOX_EXTENT_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_EQUAL_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_archive.h"
@@ -49,10 +47,6 @@ FArchive &operator<<(FArchive &Ar, FESBParticle &P)
               << P.Accel << P.InvMass << P.Damping;
 }
 
-UBOOL FVector::operator==(const FVector &V) const
-{
-    return X == V.X && Y == V.Y && Z == V.Z;
-}
 
 FVector &FVector::Normalize(FLOAT Scale)
 {
@@ -77,10 +71,6 @@ FESBParticle::FESBParticle(DWORD InFlags, const FVector &InLocation, FLOAT InInv
     Force = GMath_Zero;
 }
 
-FVector FBox::GetExtent() const
-{
-    return (Max - Min) * 0.5f;
-}
 
 FVector FVector::BoundToCube(FLOAT Radius) const
 {

@@ -1,7 +1,6 @@
 // versus_d3d_material_stages.cpp -- the texture stages of one material of the Direct3D render
 // interface: a texture, the vertex color, a constant color or a combiner of two materials.
 
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_stages.h"
 
 // How a combiner mixes the colors of its materials. The names are UnrealScript's.

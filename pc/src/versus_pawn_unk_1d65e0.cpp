@@ -1,6 +1,5 @@
 // versus_pawn_unk_1d65e0.cpp -- the pawn's pending move and turn at RVA 0x1d65e0
 
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"

@@ -6,7 +6,6 @@
 //   0xc9d30 FPlane::FPlane(Base,Normal)      (LTCG: this eax, Normal ecx, Base edx)
 //   0xc9d60 BoxPushOut(Normal,Size)          (LTCG: ecx, eax)
 // The object was compiled with VC7.0 /GL and linked with /LTCG.
-#define VERSUS_PLANE_POINT_NORMAL_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
@@ -256,10 +255,6 @@ FPlane::FPlane(const FVector &A, const FVector &B, const FVector &C)
 {
 }
 
-__declspec(noinline) FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
-    : FVector(InNormal), W(InBase | InNormal)
-{
-}
 
 __declspec(noinline) FLOAT BoxPushOut(const FVector &Normal, const FVector &Size)
 {

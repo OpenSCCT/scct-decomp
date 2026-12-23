@@ -3,8 +3,6 @@
 //
 // Never a unit of its own. Compiled without /GL, so the link keeps these functions on the calling
 // conventions their declarations give, as in retail.
-#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_camera_level.h"
 
 void UseRotatorVector(FRotator *Rotations, FVector *Directions)

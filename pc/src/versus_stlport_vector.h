@@ -149,6 +149,8 @@ namespace _STL {
         template <class I>
         void _M_range_insert( T* Position, I First, I Last, const forward_iterator_tag& )
         {
+            typedef typename __type_traits<T>::is_POD_type _Trivial_copy;
+
             if ( First != Last ) {
                 size_t Count = 0;
 
@@ -158,16 +160,18 @@ namespace _STL {
                     T* OldFinish = _M_finish;
 
                     if ( After > Count ) {
-                        uninitialized_copy( _M_finish - Count, _M_finish, _M_finish );
+                        __uninitialized_copy(
+                            _M_finish - Count, _M_finish, _M_finish, _Trivial_copy() );
                         _M_finish += Count;
-                        copy_backward( Position, OldFinish - Count, OldFinish );
+                        __copy_backward_ptrs( Position, OldFinish - Count, OldFinish,
+                            _OKToMemCpy( value_type( Position ), value_type( OldFinish ) )._Ret() );
                         copy( First, Last, Position );
                     } else {
                         I Middle = First + After;
 
-                        uninitialized_copy( Middle, Last, _M_finish );
+                        __uninitialized_copy( Middle, Last, _M_finish, _Trivial_copy() );
                         _M_finish += Count - After;
-                        uninitialized_copy( Position, OldFinish, _M_finish );
+                        __uninitialized_copy( Position, OldFinish, _M_finish, _Trivial_copy() );
                         _M_finish += After;
                         copy( First, Middle, Position );
                     }
@@ -178,9 +182,11 @@ namespace _STL {
                     T* NewFinish = NewStart;
 
                     try {
-                        NewFinish = uninitialized_copy( _M_start, Position, NewStart );
-                        NewFinish = uninitialized_copy( First, Last, NewFinish );
-                        NewFinish = uninitialized_copy( Position, _M_finish, NewFinish );
+                        NewFinish
+                            = __uninitialized_copy( _M_start, Position, NewStart, _Trivial_copy() );
+                        NewFinish = __uninitialized_copy( First, Last, NewFinish, _Trivial_copy() );
+                        NewFinish
+                            = __uninitialized_copy( Position, _M_finish, NewFinish, _Trivial_copy() );
                     } catch ( ... ) {
                         _Destroy( NewStart, NewFinish );
                         _M_end_of_storage.deallocate( NewStart, Length );

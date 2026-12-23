@@ -1,5 +1,4 @@
 // versus_flicfloc_emitter_spawn.cpp -- a new drop of the rain that drips off a character
-#define VERSUS_VECTOR_SCALE_BY_CALLED   // retail calls the copy out of line
 #include "versus_flicfloc_emitter_types.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);

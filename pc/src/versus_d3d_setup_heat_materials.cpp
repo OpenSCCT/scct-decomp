@@ -2,7 +2,6 @@
 //
 // Class and member names are invented unless a comment says otherwise.
 
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_vision_modifiers.h"
 
 // The script's names, from ParticleEmitter: the emitter's DrawStyle ends up in the material's

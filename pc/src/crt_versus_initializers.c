@@ -1,4 +1,4 @@
-/* crt_versus_initializers.c -- run-time type initializers, terminators and floating-point set-up */
+/* crt_versus_initializers.c -- run-time type initializers, terminators and default handlers */
 #include "crt_versus_private.h"
 
 extern unsigned int __cdecl _controlfp(unsigned int value, unsigned int mask);
@@ -34,4 +34,9 @@ void __cdecl _RTC_Terminate(void) {
 /* _setdefaultprecision: selects 53-bit floating-point precision. */
 void __cdecl _setdefaultprecision(void) {
     _controlfp(0x10000, 0x30000);
+}
+
+/* _matherr: no handler of the program's own. The linker folded _setargv here, which returns zero too. */
+int __cdecl _matherr(void *exception) {
+    return 0;
 }

@@ -10,7 +10,8 @@
       "src/unreal_types.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_core_math_users.cpp"
     ],
     "rebuilt_symbol": "?TestCanSeeMe@@YAKPAVAController@@PAVAActor@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -43,12 +44,14 @@
         "?Driver_TestCanSeeMe@@YAXPAPAVAController@@PAVAActor@@PAH@Z"
       ],
       "stubs": [
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
         "?CheckLine@@YAKPAVAController@@PAVAActor@@1PAUFVector@@@Z",
+        "?GMath@@3UFGlobalMath@@A",
         "?Vector@FRotator@@QAE?AUFVector@@XZ",
         "__fltused"
       ],
-      "rebuilt_offset": 1024,
-      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1136,
+      "rebuilt_address": 268439664,
       "fields": [
         [
           112,
@@ -79,9 +82,9 @@
       "symbols": {
         "__real@400ccccccccccccd": 268443664,
         "__real@40f86a0000000000": 268443656,
-        "?Vector@FRotator@@QAE?AUFVector@@XZ": 268440017,
-        "__real@3e800000": 268443648,
-        "?LineOfSightTo@AController@@QAEKPAVAActor@@H@Z": 268439840
+        "?Vector@FRotator@@QAE?AUFVector@@XZ": 268439600,
+        "__real@3e800000": 268443652,
+        "?LineOfSightTo@AController@@QAEKPAVAActor@@H@Z": 268439952
       },
       "constants": {
         "__real@400ccccccccccccd": 8,
@@ -100,8 +103,20 @@
     },
     "match": {
       "bytes_sha256": "8169bc9484d01bca16faeec55f6a5f1663142edbdc34cdb4035b7e18ae291b33",
-      "inputs_sha256": "73a42aa8d0232721927abe4d0aa01f4ecb58545d12e72171c4ffd655bba8f485"
-    }
+      "inputs_sha256": "f79c90c8e43b3ab078e299448e10c657d6ab6e91314b5a5d53da2eb0a1a4ddf3"
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-core-math-users",
+        "inputs": [
+          "src/versus_core_math_users.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_core_math_users_ctx.obj src/versus_core_math_users.cpp"
+      }
+    ]
   },
   {
     "id": "vm-force-crouch",
@@ -1374,7 +1389,7 @@
     },
     "match": {
       "bytes_sha256": "b8b563d13c81d8a911140b01da1031a7d99d710ac1943fb1bdf9c4edef69e24d",
-      "inputs_sha256": "b8b2941cef357921e43d46f3aabfeccc71ba59f44c4ba2709073832f9c9d2881"
+      "inputs_sha256": "8dd0ceda17595f24cdc7fca24ec434bc7698cc15efc10f6d481d745b4b4d20bb"
     }
   },
   {
@@ -9192,7 +9207,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "90c45ffff097cef094b2be73c9ca1f7b70922f9b4178cc54ae082d6201e200f8",
-      "inputs_sha256": "887879a89be2271d464dcb69c90a861a112500b227bf907de041fc1c8b74deb9"
+      "inputs_sha256": "35675445a96b3c0fe1a8390df60ac01f97325312bd7c75c5a7d6ad3fe7469587"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9434,7 +9449,6 @@
         "?Driver_b7c50@@YAXPAVUSkeletalMeshInstance@@PAUFRotator@@K@Z"
       ],
       "stubs": [
-        "??0FCoords@@QAE@ABU0@@Z",
         "??DFCoords@@QBE?AU0@ABUFRotator@@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?Escape@@YAXPAX@Z",
@@ -9447,7 +9461,6 @@
         "?UnnamedFindInstance@@YAPAVUSkeletalMeshInstance@@XZ",
         "?appAtan2@@YAMMM@Z",
         "?appRound@@YAHM@Z",
-        "?appSqrt@@YAMM@Z",
         "__fltused"
       ],
       "rebuilt_offset": 1024,
@@ -9480,16 +9493,16 @@
         ]
       ],
       "symbols": {
-        "?UnnamedFindInstance@@YAPAVUSkeletalMeshInstance@@XZ": 268440248,
-        "?GFrameCounter@@3_JA": 268440244,
+        "?UnnamedFindInstance@@YAPAVUSkeletalMeshInstance@@XZ": 268440375,
+        "?GFrameCounter@@3_JA": 268440371,
         "?Transpose@FCoords@@QBE?AU1@XZ": 268439776,
         "??DFCoords@@QBE?AU0@ABU0@@Z": 268439968,
-        "?OrthoRotation@FCoords@@QBE?AUFRotator@@XZ": 268440032
+        "?OrthoRotation@FCoords@@QBE?AUFRotator@@XZ": 268440160
       }
     },
     "match": {
       "bytes_sha256": "083ad367be5b3e47b238d945081c67f4b8320ce907a1ee7c68e48904ecae003d",
-      "inputs_sha256": "4b21853c3d1f74c2c25e7445f1d8df4c2eff7e52672279aaf370f5789ca5af48"
+      "inputs_sha256": "6c13c1a56ee10787eb63fb2942c32d182b1c941034d8e00603c66767087d6f9a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9521,7 +9534,6 @@
         "?Driver_b7d30@@YAXPAVUSkeletalMeshInstance@@PAUFVector@@@Z"
       ],
       "stubs": [
-        "??0FCoords@@QAE@ABU0@@Z",
         "??DFCoords@@QBE?AU0@ABUFRotator@@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?Escape@@YAXPAX@Z",
@@ -9534,7 +9546,6 @@
         "?UnnamedFindInstance@@YAPAVUSkeletalMeshInstance@@XZ",
         "?appAtan2@@YAMMM@Z",
         "?appRound@@YAHM@Z",
-        "?appSqrt@@YAMM@Z",
         "__fltused"
       ],
       "rebuilt_offset": 1024,
@@ -9544,7 +9555,7 @@
     },
     "match": {
       "bytes_sha256": "31c9e68ef07db6c84906fadb21c0abf139b0b53426264a17eef72334ab066ff4",
-      "inputs_sha256": "184582cd07456f6a8dcc534d11e462e3a3c61ab2e016168ee2e082f46bde6e60"
+      "inputs_sha256": "f45189558132e7c58e8b724330d65671c0d307fb8438d1df9b444a0561d5b452"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9576,7 +9587,6 @@
         "?Driver_b7d80@@YAXPAUFRotator@@@Z"
       ],
       "stubs": [
-        "??0FCoords@@QAE@ABU0@@Z",
         "??DFCoords@@QBE?AU0@ABUFRotator@@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?Escape@@YAXPAX@Z",
@@ -9589,7 +9599,6 @@
         "?UnnamedFindInstance@@YAPAVUSkeletalMeshInstance@@XZ",
         "?appAtan2@@YAMMM@Z",
         "?appRound@@YAHM@Z",
-        "?appSqrt@@YAMM@Z",
         "__fltused"
       ],
       "rebuilt_offset": 1024,
@@ -9599,7 +9608,7 @@
     },
     "match": {
       "bytes_sha256": "8de6237a7d0fba9d0fba89270d8bdcb767f67f8378d003e3c0114f436aea38e2",
-      "inputs_sha256": "c2ce7c3f99b6de83b7fc0c4acd3c5d91d896077ac2d1512167437b893f0928d4"
+      "inputs_sha256": "341c88b3bfd921ab2543fe120b3a5274275c7e01fe45602fa65537d2a44b758b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9656,7 +9665,6 @@
         "?Driver_b7dd0@@YAXPAVUSkeletalMeshInstance@@PAUFVector@@@Z"
       ],
       "stubs": [
-        "??0FCoords@@QAE@ABU0@@Z",
         "??DFCoords@@QBE?AU0@ABUFRotator@@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?Escape@@YAXPAX@Z",
@@ -9669,7 +9677,6 @@
         "?UnnamedFindInstance@@YAPAVUSkeletalMeshInstance@@XZ",
         "?appAtan2@@YAMMM@Z",
         "?appRound@@YAHM@Z",
-        "?appSqrt@@YAMM@Z",
         "__fltused"
       ],
       "rebuilt_offset": 1024,
@@ -9717,17 +9724,17 @@
         ]
       ],
       "symbols": {
-        "?OrthoRotation@FCoords@@QBE?AUFRotator@@XZ": 268439968,
-        "?GMath@@3UFGlobalMath@@A": 268440197,
-        "??DFCoords@@QBE?AU0@ABUFRotator@@@Z": 268440193,
+        "?OrthoRotation@FCoords@@QBE?AUFRotator@@XZ": 268440096,
+        "?GMath@@3UFGlobalMath@@A": 268440324,
+        "??DFCoords@@QBE?AU0@ABUFRotator@@@Z": 268440320,
         "??DFCoords@@QBE?AU0@ABU0@@Z": 268439904,
-        "?GZeroVector_acc0@@3ABUFVector@@B": 268440198,
-        "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z": 268440194
+        "?GZeroVector_acc0@@3ABUFVector@@B": 268440325,
+        "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z": 268440321
       }
     },
     "match": {
       "bytes_sha256": "92f4469b528fabee5fcf075b9bd31601495903c2611dc6d0e2fb3a990c58fa5f",
-      "inputs_sha256": "0f47f6555c01cfe226dd4ccd4076e984c96d058f53cc0860b37f5c02ac819c18"
+      "inputs_sha256": "6cb11b8c7181f9d403653303f8271bf10b01f1acfa53023902ec295612e8a908"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11297,7 +11304,7 @@
     },
     "match": {
       "bytes_sha256": "81e684df02722488005e6adcfe2c9aba815fba5f4abb1809b25162b87acb60bc",
-      "inputs_sha256": "b40933186abf9cfb1b6e2bf8c5967502c6b22fb4aad007cef87f2b761d5d9773"
+      "inputs_sha256": "b99479de2e4405535ea7e98947d6105fd15d46dc0012dea6615fbe296f6015c7"
     }
   },
   {

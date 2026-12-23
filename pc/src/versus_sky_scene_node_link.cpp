@@ -1,6 +1,5 @@
 // versus_sky_scene_node_link.cpp -- link context for versus_sky_scene_node.cpp: the two
 // matrices it builds, with the bodies recorded at 0x819b0 and 0x50ed0
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_core_math.h"
 
 

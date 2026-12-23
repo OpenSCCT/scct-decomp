@@ -3,7 +3,6 @@
 // Never a unit of its own and not a reconstruction. The bodies tell the link
 // what the callers may assume: the actor and the hit result change, and no address passed in is
 // kept. The traces come from versus_actor_trace_link.cpp.
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_level.h"
 
 void AnyMemory(FCheckResult Hit);

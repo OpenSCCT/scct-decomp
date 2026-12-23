@@ -64,10 +64,13 @@ INT USpriteEmitter::RenderParticles(FDynamicActor *DynamicActor, FSceneNode *Sce
         FSpriteParticleVertexStream VertexStream(this, NumVisible, SceneNode);
         FSpriteParticleIndexBuffer IndexBuffer(NumVisible);
 
-        if (CoordinateSystem == PTCS_Relative)
-            RI->SetTransform(0, Owner->ParticleToWorld());
-        else
+        if (CoordinateSystem == PTCS_Relative) {
+            FMatrix ParticleToWorld =
+                FRotationMatrix(Owner->Rotation) * FTranslationMatrix(Owner->Location);
+            RI->SetTransform(0, ParticleToWorld);
+        } else {
             RI->SetTransform(0, GIdentityMatrix);
+        }
 
         Owner->ParticleMaterial->ParticleBlending = DrawStyle;
         Owner->ParticleMaterial->BitmapMaterial = Texture;

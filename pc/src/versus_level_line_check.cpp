@@ -2,9 +2,6 @@
 //
 // MultiLineCheck gathers what a line hits in the level's geometry and among its actors, nearest
 // first. SingleLineCheck finds the first hit that stops the line.
-#define VERSUS_ROTATOR_ADD_TO_CALLED   // retail calls the copy out of line
-#define VERSUS_ROTATOR_EQUAL_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_SUBTRACT_FROM_CALLED   // retail calls the copy out of line
 #include "versus_level_collision_layout.h"
 
 extern "C" __declspec(dllimport) void __cdecl qsort(

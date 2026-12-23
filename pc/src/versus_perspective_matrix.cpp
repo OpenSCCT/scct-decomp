@@ -1,5 +1,4 @@
 // versus_perspective_matrix.cpp -- the perspective projection matrix (Versus)
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_perspective_matrix.h"
 
 // FPerspectiveMatrix::FPerspectiveMatrix

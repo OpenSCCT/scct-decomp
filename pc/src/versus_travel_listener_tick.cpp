@@ -20,11 +20,8 @@ void FTravelListener::Tick()
                 } else {
                     Requests.Remove(i);
                     GTravelNotifyObject->eventTravelError(TRAVELNOTICE_RequestExpired);
-                    // FAKEMATCH: a plain eventTravelInfo(TRAVELNOTICE_NoneLeft), as below. Retail left
-                    // this one call out of line; the local keeps the link from inlining it.
-                    BYTE Notice = TRAVELNOTICE_NoneLeft;
                     if (Requests.Num() == 0)
-                        GTravelNotifyObject->eventTravelInfo(Notice);
+                        GTravelNotifyObject->eventTravelInfo(TRAVELNOTICE_NoneLeft);
                     continue;
                 }
             }

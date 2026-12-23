@@ -1,5 +1,4 @@
 // versus_sbase_pawn_animate_hang.cpp -- the animation blend of a pawn that hangs from its hands
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_core_math.h"
 
 #include "versus_sbase_pawn_animation.h"

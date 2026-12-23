@@ -2,8 +2,6 @@
 //
 // Link context, not a unit: versus_splayercontroller_control_math_users.cpp holds both functions to
 // their ordinary conventions.
-#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_ADD_TO_CALLED   // retail calls the copy out of line
 #include "versus_core_math.h"
 
 #include "versus_splayercontroller_control_layout.h"
@@ -22,8 +20,3 @@ __declspec(noinline) UBOOL FVector::Normalize()
     return 0;
 }
 
-// FRotator::Vector (retail 0x41330)
-__declspec(noinline) FVector FRotator::Vector()
-{
-    return (GMath.UnitCoords / *this).XAxis;
-}

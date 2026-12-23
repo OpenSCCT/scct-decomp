@@ -1,7 +1,5 @@
 // versus_splayercontroller_player_view.cpp -- picks the view of the player from the state of its
 // controller
-#define VERSUS_VECTOR_CALL __declspec(noinline)   // retail calls FVector::operator- here
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_splayer_moves.h"
 
 // SBase.SWeaponAttaque, as far as the views use it

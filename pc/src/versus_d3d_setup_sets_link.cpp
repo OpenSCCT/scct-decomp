@@ -2,7 +2,6 @@
 //
 // Linked as context of versus_d3d_setup_sets.cpp. The recorded copies are elsewhere.
 
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_setup_classes.h"
 
 void Escape(const void *Pointer);

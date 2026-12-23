@@ -2,7 +2,6 @@
 //
 // Function names are invented unless a comment says otherwise.
 
-#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
 #include "versus_d3d_set_light.h"
 
 #define MAX_LIGHTS 8

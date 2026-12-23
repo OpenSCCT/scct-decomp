@@ -606,7 +606,6 @@
         "?UnnamedUse@@YAXPAVAActor@@H@Z",
         "?appAtan2@@YAMMM@Z",
         "?appRound@@YAHM@Z",
-        "?appSqrt@@YAMM@Z",
         "__fltused"
       ],
       "rebuilt_offset": 1024,
@@ -636,7 +635,7 @@
     },
     "match": {
       "bytes_sha256": "99cb7a0ced328379613d419468030fa54b44d526fad382a65ccb394a86ce715a",
-      "inputs_sha256": "f8d30cc18c6ac0c86f9feec68c2f20408e8a9b93fa594da8ade6f25d0ed296ee"
+      "inputs_sha256": "4c057314e3a4d8722a1992d0d8b2fdfaa66147ca816859904910d744964dacaf"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -689,7 +688,6 @@
         "?UnnamedUse@@YAXPAVAActor@@H@Z",
         "?appAtan2@@YAMMM@Z",
         "?appRound@@YAHM@Z",
-        "?appSqrt@@YAMM@Z",
         "__fltused"
       ],
       "rebuilt_offset": 1024,
@@ -713,7 +711,7 @@
     },
     "match": {
       "bytes_sha256": "7e0bbf963f1a44767a88a5e9745405ac7b9ac21d85e8bd66f03aa4d5fd1d869c",
-      "inputs_sha256": "7be8aacb63ce8bd7e2f5750129e42c8e8615485befd4af66563ae040c0ca2d9e"
+      "inputs_sha256": "0dc6ac62c1e3b7dd9a8f80d3762ececa18c5c41fb01cf869dab1520dda71687d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -766,7 +764,6 @@
         "?UnnamedUse@@YAXPAVAActor@@H@Z",
         "?appAtan2@@YAMMM@Z",
         "?appRound@@YAHM@Z",
-        "?appSqrt@@YAMM@Z",
         "__fltused"
       ],
       "rebuilt_offset": 1024,
@@ -790,7 +787,7 @@
     },
     "match": {
       "bytes_sha256": "7397a4d91d02d964a5612ab05367432d08f786f63bf4be2c136d3f9abe835ce8",
-      "inputs_sha256": "9b175d4872197d77778f4b04c5a3269581de6d75595f585b5eaaf250b914eb09"
+      "inputs_sha256": "44552ba6dfe60ede8e918bed80297b5a379d0f078659191d6447575fcef0f98f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3098,7 +3095,7 @@
     },
     "match": {
       "bytes_sha256": "1d8155ff0f9f1706b7e8bd7a9e7174e003e3dfbd486823adf97b690017b170cd",
-      "inputs_sha256": "7745d126f7ec58b175da03d3f5d53093fc54d5a260eb1f5fffbc42b521e233ec"
+      "inputs_sha256": "3d972ab052073fae433bfb67315e12be85cdfa59e64c79388e48e797d9c6beac"
     }
   },
   {
@@ -5410,7 +5407,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "28a5e02068a604fca8ea3fa6086033b695641e6742f58b129f94a11f93c86d06",
-      "inputs_sha256": "5d874dedf303532edd181a8879b02325e6104a75c79f7016c1f7920f1d0390dd"
+      "inputs_sha256": "1543123f21e490e2a40e689959255ca0dc36e228633f5836f7a8b5b0f4b77fe1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11286,7 +11283,8 @@
       "src/versus_tex_panner_matrix.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "?GetMatrix@UTexPanner@@UAEPAUFMatrix@@M@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11322,11 +11320,12 @@
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
         "?Escape@@YAXPAX@Z",
         "?GMath@@3UFGlobalMath@@A",
+        "?OtherWork@@YAXXZ",
         "__fltused",
         "__ftol2",
         "__imp__floor"
       ],
-      "rebuilt_offset": 1136,
+      "rebuilt_offset": 4208,
       "rebuilt_address": 268439664,
       "fields": [
         [
@@ -11368,8 +11367,8 @@
       "symbols": {
         "?GMath@@3UFGlobalMath@@A": 268440002,
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268440000,
-        "__imp__floor": 268440005,
-        "__ftol2": 268440004,
+        "__imp__floor": 268440006,
+        "__ftol2": 268440005,
         "??0FMatrix@@QAE@ABUFPlane@@000@Z": 268439552
       }
     },
@@ -11383,8 +11382,17 @@
     },
     "match": {
       "bytes_sha256": "dbdb816bb98ce13a9eec30cd60491280adb438fee4e737a8b1b8a1fb901b2119",
-      "inputs_sha256": "f8867f78bb73aef47e1dbe15ddbd494ebac009ea684c16c858655ee97466f214"
-    }
+      "inputs_sha256": "bfb379c8c47f80c3ea4947637f81e20e4a304ddb65ea5ddba8942f3800bdbd95"
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+      }
+    ]
   },
   {
     "id": "versus-vd-97fe0",
@@ -11394,7 +11402,8 @@
       "src/versus_vd3_item_0347.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "?GetMatrix@UTexFriendlyPanner@@UAEPAUFMatrix@@M@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11422,11 +11431,12 @@
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
         "?Escape@@YAXPAX@Z",
         "?GMath@@3UFGlobalMath@@A",
+        "?OtherWork@@YAXXZ",
         "__fltused",
         "__ftol2",
         "__imp__floor"
       ],
-      "rebuilt_offset": 1136,
+      "rebuilt_offset": 4208,
       "rebuilt_address": 268439664,
       "fields": [
         [
@@ -11456,14 +11466,14 @@
         ]
       ],
       "symbols": {
-        "__imp__floor": 268439957,
-        "__ftol2": 268439956,
+        "__imp__floor": 268439958,
+        "__ftol2": 268439957,
         "??0FMatrix@@QAE@ABUFPlane@@000@Z": 268439552
       }
     },
     "match": {
       "bytes_sha256": "ce9f2683811e820452b4a800567cf704ae4e5f005e3b7f8c594fa327dc1ca427",
-      "inputs_sha256": "9afc24dee760a1a33cc4a3eca5c6d2a6637b5ee336ae8318b8315bcef057da30"
+      "inputs_sha256": "e2c28974ac836067287edd7372d167d2c375b79658c20bf84e384d421edb780e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11472,7 +11482,16 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
-    }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+      }
+    ]
   },
   {
     "id": "versus-vd-980f0",
@@ -11482,7 +11501,8 @@
       "src/versus_vd3_item_0347.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "?GetMatrix@UTexScaler@@UAEPAUFMatrix@@M@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11506,11 +11526,12 @@
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
         "?Escape@@YAXPAX@Z",
         "?GMath@@3UFGlobalMath@@A",
+        "?OtherWork@@YAXXZ",
         "__fltused",
         "__ftol2",
         "__imp__floor"
       ],
-      "rebuilt_offset": 1136,
+      "rebuilt_offset": 4208,
       "rebuilt_address": 268439664,
       "fields": [
         [
@@ -11536,7 +11557,7 @@
     },
     "match": {
       "bytes_sha256": "0a0a934586a66af35ba2bab4ef71b8e77dcad88dc381edecf36aca3eac442166",
-      "inputs_sha256": "c7aaf2eb4f993a7ed3239d75233e8b736d5b01bf61fe0b1c4c0269a60569f5a1"
+      "inputs_sha256": "39e8b99a9409da77fd4ac12c3d27af2b0ba889a60863faf9b974f23b87771cfd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11545,7 +11566,16 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
-    }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+      }
+    ]
   },
   {
     "id": "versus-vd-981f0",
@@ -11555,7 +11585,8 @@
       "src/versus_vd5_item_0059.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "?GetMatrix@UTexRotator@@UAEPAUFMatrix@@M@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11602,12 +11633,13 @@
       "stubs": [
         "?Escape@@YAXPAX@Z",
         "?GMath@@3UFGlobalMath@@A",
+        "?OtherWork@@YAXXZ",
         "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
         "__fltused",
         "__ftol2",
         "__imp__floor"
       ],
-      "rebuilt_offset": 1952,
+      "rebuilt_offset": 5024,
       "rebuilt_address": 268440480,
       "fields": [
         [
@@ -11738,8 +11770,8 @@
       ],
       "symbols": {
         "__real@37800080": 268443656,
-        "__imp__floor": 268441477,
-        "__ftol2": 268441476,
+        "__imp__floor": 268441478,
+        "__ftol2": 268441477,
         "__real@40c90fdb": 268443652,
         "??0FRotationMatrix@@QAE@ABUFRotator@@@Z": 268440224,
         "__real@00000000": 268443648,
@@ -11749,7 +11781,7 @@
     },
     "match": {
       "bytes_sha256": "e384866ead7f5c6ad759d772696b105e56790f0e3db75cfa794ce29ba45c85d4",
-      "inputs_sha256": "699ad8b0afdafd0df7a4d783fdf35a1450c3c7ada5a98824c02b1bd8351ea5f2"
+      "inputs_sha256": "79793a4bbab4057486d33ec30792df913bc68a58812a6cec686b376919f7b596"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11758,7 +11790,16 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
-    }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+      }
+    ]
   },
   {
     "id": "versus-tex-oscillator-triggered-get-matrix",
@@ -15820,7 +15861,7 @@
     },
     "match": {
       "bytes_sha256": "5503840b534e9d412705e4831edfc00ecba7505d886e3b706612e06fffb17cb2",
-      "inputs_sha256": "91de75552413347ae5e33571eb7a1fc8635cc3d2507304712121afdf608a11dc"
+      "inputs_sha256": "f5825bfb7d7502b0e125208cf3431a9c8862f9e8e79689a5a7405b7551cf7a39"
     }
   },
   {
@@ -17540,7 +17581,7 @@
     },
     "match": {
       "bytes_sha256": "d66af555f6562124ad3b5f3b1458322c34868e47c8b836b27cadc2257aa77d3a",
-      "inputs_sha256": "6b57411476f6e61db82ce3cc27721785a7adfa78cb6657072970a09644802164"
+      "inputs_sha256": "7202d27625755363469306d891bbf6ff7b37b541aa4eb8a1379a8ac07d1f658e"
     }
   },
   {
@@ -19491,7 +19532,7 @@
     },
     "match": {
       "bytes_sha256": "4a0e024ff3d23ecc0ce755aaa189063037e934129c856496ea8570e79399325c",
-      "inputs_sha256": "b0838c4d2271139ca235c94fd3a10d81ad3cc010ebbe591681423b74a7270f74"
+      "inputs_sha256": "67dcb93380df8fb13e84c30762ccf8679457750a602ded0f5661519cae52186d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -19506,48 +19547,158 @@
     "id": "versus-vd-9dfd0",
     "offset": 647120,
     "size": 46,
-    "inputs": [
-      "src/versus_vd3_item_0359.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h",
-      "src/versus_core_archive.h",
-      "src/versus_core_math.h"
-    ],
-    "rebuilt_symbol": "??8FVector@@QBEKABU0@@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /Ob1 /GL /c /Folocal/versus_vd3_item_0359_vc70_ltcg_o2gyob1gl.obj src/versus_vd3_item_0359.cpp",
     "identification": "Complete Versus function at RVA 0x9dfd0. Direct call at RVA 0x1ca894 in the retail function at RVA 0x1c9400.",
-    "link_bindings": {},
-    "ltcg_link": {
-      "roots": [
-        "?Driver_9dfd0@@YAHPAUFVector@@0@Z"
-      ],
-      "stubs": [
-        "?Escape@@YAXPAX@Z",
-        "?GMath_Zero@@3UFConstantVector@@A",
-        "?GZeroVector@@3PAUFVector@@A",
-        "?One_Value@@3MB",
-        "?SMALL_NUMBER_Value@@3MB",
-        "__fltused"
-      ],
-      "rebuilt_offset": 1024,
-      "rebuilt_address": 268439552,
-      "fields": [],
-      "symbols": {}
+    "match": {
+      "bytes_sha256": "3ff63f7e48c725e3cc601a9432ae7a0460355ef10dbf0f41b70170ed0bdda050",
+      "inputs_sha256": "e131aba1476e96af1276715729cd534e3556eb77ec3d66c3016fe090706db15f"
     },
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/Ob1",
         "/GL"
       ]
     },
-    "match": {
-      "bytes_sha256": "3ff63f7e48c725e3cc601a9432ae7a0460355ef10dbf0f41b70170ed0bdda050",
-      "inputs_sha256": "d666d2e5eb1ecc0f9f5410ce51aa18f4ef34c7baa94e3c2caea4ae26f68798ba"
-    }
+    "inputs": [
+      "src/versus_pawn_hand_pipe_physics.cpp",
+      "src/versus_pawn_hand_pipe_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_field_hash.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_geometric_base.h",
+      "src/versus_geometric_ledge.h",
+      "src/versus_pawn_hand_pipe_level_link.cpp",
+      "src/versus_pawn_hand_pipe_level_users.cpp",
+      "src/versus_pawn_hand_pipe_link.cpp",
+      "src/versus_pawn_hand_pipe_math_link.cpp",
+      "src/versus_pawn_hand_pipe_math_users.cpp",
+      "src/versus_program_size_link.cpp"
+    ],
+    "rebuilt_symbol": "??8FVector@@QBEKABU0@@Z",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_hand_pipe_physics_70l.obj src/versus_pawn_hand_pipe_physics.cpp",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_PhysOnPipeH@@YAXPAVASBasePawn@@M@Z"
+      ],
+      "stubs": [
+        "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
+        "?ActorTouched@@YAXPBXPBUFVector@@1@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMath_Zero@@3UFConstantVector@@A",
+        "?GetElements@ULevel@@QAEAAV?$TArray@PAVFGeometricElement@@@@ABUFVector@@0M@Z",
+        "?OtherWork@@YAXXZ",
+        "__alloca_probe",
+        "__allshl",
+        "__ftol2"
+      ],
+      "rebuilt_offset": 4096,
+      "rebuilt_address": 268439552,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-pawn-hand-pipe-level-link",
+        "inputs": [
+          "src/versus_pawn_hand_pipe_level_link.cpp",
+          "src/versus_pawn_hand_pipe_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_geometric_base.h",
+          "src/versus_geometric_ledge.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_hand_pipe_level_link_ctx.obj src/versus_pawn_hand_pipe_level_link.cpp"
+      },
+      {
+        "id": "ctx-versus-pawn-hand-pipe-level-users",
+        "inputs": [
+          "src/versus_pawn_hand_pipe_level_users.cpp",
+          "src/versus_pawn_hand_pipe_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_geometric_base.h",
+          "src/versus_geometric_ledge.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_pawn_hand_pipe_level_users_ctx.obj src/versus_pawn_hand_pipe_level_users.cpp"
+      },
+      {
+        "id": "ctx-versus-pawn-hand-pipe-link",
+        "inputs": [
+          "src/versus_pawn_hand_pipe_link.cpp",
+          "src/versus_pawn_hand_pipe_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_geometric_base.h",
+          "src/versus_geometric_ledge.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_hand_pipe_link_ctx.obj src/versus_pawn_hand_pipe_link.cpp"
+      },
+      {
+        "id": "ctx-versus-pawn-hand-pipe-math-link",
+        "inputs": [
+          "src/versus_pawn_hand_pipe_math_link.cpp",
+          "src/versus_pawn_hand_pipe_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_geometric_base.h",
+          "src/versus_geometric_ledge.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_hand_pipe_math_link_ctx.obj src/versus_pawn_hand_pipe_math_link.cpp"
+      },
+      {
+        "id": "ctx-versus-pawn-hand-pipe-math-users",
+        "inputs": [
+          "src/versus_pawn_hand_pipe_math_users.cpp",
+          "src/versus_pawn_hand_pipe_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_geometric_base.h",
+          "src/versus_geometric_ledge.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_pawn_hand_pipe_math_users_ctx.obj src/versus_pawn_hand_pipe_math_users.cpp"
+      },
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+      }
+    ]
   },
   {
     "id": "versus-vd-9e000",
@@ -19577,7 +19728,7 @@
     },
     "match": {
       "bytes_sha256": "f74df4b86dddcd9008ab0e429ab750fb4fe36ba733039fa9046e956bf64dedb4",
-      "inputs_sha256": "83e84907d51987e2852ebe84e9b42026b3be93f7e277357126140483205a6036"
+      "inputs_sha256": "7d27ec2ae3ff966d68e8fe23188d65e841cce9044f90b4d7cd4ebfc1f881c003"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -19645,7 +19796,7 @@
     },
     "match": {
       "bytes_sha256": "b3adceb642045e85b3810a33fbb0cbe18dc52eafa61a8873b0f5fa5c7bedaedd",
-      "inputs_sha256": "5979705ca948962e78c48df4e46cc4ecfe94c7345fe42182c28554b204e4e04a"
+      "inputs_sha256": "1ab198cb9e08bc5e729b62d520da7559493625b4f3790fd773799e835a937b32"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -19660,34 +19811,72 @@
     "id": "versus-vd-9e0f0",
     "offset": 647408,
     "size": 60,
+    "identification": "Complete Versus function at RVA 0x9e0f0. Direct call at RVA 0xf7542 in the retail function at RVA 0xf74a0.",
+    "match": {
+      "bytes_sha256": "e17a5dc1da561e840d8ae7793301b48d6577f8c13a345c4d0666c974efa18372",
+      "inputs_sha256": "f89b6d75bea37b60546a0c486812d982ca6c54cab6828826f896d9bf239a894c"
+    },
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
     "inputs": [
-      "src/versus_vd3_item_0359.cpp",
+      "src/versus_level_drop_to_floor.cpp",
+      "src/versus_level_drop_to_floor.h",
+      "src/versus_array_storage.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_core_archive.h",
-      "src/versus_core_math.h"
+      "src/versus_malloc.h",
+      "src/versus_core_math.h",
+      "src/versus_level_drop_to_floor_link.cpp",
+      "src/versus_check_result_call_users.cpp",
+      "src/versus_pawn_physics_layout.h",
+      "src/versus_core_field_hash.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_geometric_base.h",
+      "src/versus_geometric_ledge.h",
+      "src/versus_vd6_item_0386.cpp",
+      "src/versus_level_trace_vector.h",
+      "src/versus_level_trace_types.h",
+      "src/versus_mem_mark.h",
+      "src/versus_core_memory.h"
     ],
     "rebuilt_symbol": "?GetExtent@FBox@@QBE?AUFVector@@XZ",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /Ob1 /GL /c /Folocal/versus_vd3_item_0359_vc70_ltcg_o2gyob1gl.obj src/versus_vd3_item_0359.cpp",
-    "identification": "Complete Versus function at RVA 0x9e0f0. Direct call at RVA 0xf7542 in the retail function at RVA 0xf74a0.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_drop_to_floor_70l.obj src/versus_level_drop_to_floor.cpp",
     "link_bindings": {
       "__real@3f000000": {
         "va": 281086480,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
     "ltcg_link": {
       "roots": [
-        "?Driver_9e0f0@@YAXPAUFBox@@PAUFVector@@@Z"
+        "?Driver_f74a0@@YAXPAVULevel@@PAVAActor@@H1@Z"
       ],
       "stubs": [
+        "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z",
         "?Escape@@YAXPAX@Z",
+        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@K@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
         "?GMath_Zero@@3UFConstantVector@@A",
-        "?GZeroVector@@3PAUFVector@@A",
-        "?One_Value@@3MB",
-        "?SMALL_NUMBER_Value@@3MB",
-        "__fltused"
+        "?GMem@@3VFMemStack@@A",
+        "?GZeroVector_10ccacc0@@3PAUFVector@@A",
+        "?HashConst_10c73c9c@@3KA",
+        "?HashQuery_19360@@YAXPAX00@Z",
+        "?MakeBox_81ad0@@YA?AUFBox@@ABUFVector@@0@Z",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "?appFailAssert@@YAXPBD0H@Z",
+        "__ftol2",
+        "__imp_?GDownVector@@3UFVector@@B"
       ],
       "rebuilt_offset": 1024,
       "rebuilt_address": 268439552,
@@ -19709,22 +19898,61 @@
         ]
       ],
       "symbols": {
-        "__real@3f000000": 268443648
+        "__real@3f000000": 268443664
+      },
+      "constants": {
+        "__real@3f000000": 4
       }
     },
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/Ob1",
-        "/GL"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "e17a5dc1da561e840d8ae7793301b48d6577f8c13a345c4d0666c974efa18372",
-      "inputs_sha256": "47c9eb4ee0ca407c9500c340a81ebcfb01b6b2d2c9138dc5ee0711af46216998"
-    }
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-level-drop-to-floor-link",
+        "inputs": [
+          "src/versus_level_drop_to_floor_link.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_level_drop_to_floor.h",
+          "src/versus_array_storage.h",
+          "src/versus_malloc.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_drop_to_floor_link_ctx.obj src/versus_level_drop_to_floor_link.cpp"
+      },
+      {
+        "id": "ctx-versus-check-result-call-users",
+        "inputs": [
+          "src/versus_check_result_call_users.cpp",
+          "src/versus_pawn_physics_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h",
+          "src/versus_geometric_base.h",
+          "src/versus_geometric_ledge.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_check_result_call_users_ctx.obj src/versus_check_result_call_users.cpp"
+      },
+      {
+        "id": "ctx-versus-vd6-item-0386",
+        "inputs": [
+          "src/versus_vd6_item_0386.cpp",
+          "src/versus_level_trace_vector.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_level_trace_types.h",
+          "src/versus_malloc.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_mem_mark.h",
+          "src/versus_core_memory.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd6_item_0386_ctx.obj src/versus_vd6_item_0386.cpp"
+      }
+    ]
   },
   {
     "id": "versus-vd-9e130",
@@ -19761,7 +19989,7 @@
     },
     "match": {
       "bytes_sha256": "1bb2007114befa3cff93b1d5326698567c4ee8831c45259f52bd8bf5eefaf00a",
-      "inputs_sha256": "0e112ca274d43e3112c131da8eb9562552452711626f8e0ee5cc9c27baf1766a"
+      "inputs_sha256": "d94f20737f62ab5a67d315f6e0817469b8e75b387a7a15ecef96744c1159b034"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -19880,7 +20108,7 @@
     },
     "match": {
       "bytes_sha256": "1805d2c2a7e74206e5397ebfcb6edea3c106f6dd06cf2ecbf6de8943ca736af2",
-      "inputs_sha256": "b3a26ffd8b294cc497decbdb6428a18bf933e71545931c596b59098494336430"
+      "inputs_sha256": "1f8dd58d5e41ebe279f9bba636b2259410a045e7e7421ddf6e95dab8c91a951b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -19895,47 +20123,60 @@
     "id": "versus-vd-9e330",
     "offset": 647984,
     "size": 54,
+    "identification": "Complete Versus function at RVA 0x9e330. Direct call at RVA 0x9a978 in the retail function at RVA 0x9a850.",
+    "match": {
+      "bytes_sha256": "ed54f2a32cd300693dc54886e6bc5be0252cc0a7730c32faec6355361fe5e903",
+      "inputs_sha256": "280925a7dcac978e38aba526e4033e0dbd6f31adfa251fb71808b73010ecddcf"
+    },
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
     "inputs": [
-      "src/versus_vd4_item_0360.cpp",
+      "src/versus_vd8_item_0077.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h",
-      "src/versus_perlin_noise.h",
-      "src/versus_core_math.h",
-      "src/versus_core_memory.h"
+      "src/versus_integer_types.h",
+      "src/versus_render_globals.h",
+      "src/versus_core_math.h"
     ],
     "rebuilt_symbol": "?TransformNormal@FMatrix@@QBE?AUFPlane@@ABUFVector@@@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd4_item_0360_vc70_ltcg_o2gygl.obj src/versus_vd4_item_0360.cpp",
-    "identification": "Complete Versus function at RVA 0x9e330. Direct call at RVA 0x9a978 in the retail function at RVA 0x9a850.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd8_item_0077_70l.obj src/versus_vd8_item_0077.cpp",
     "link_bindings": {
       "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": {
         "va": 278199904,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
     "ltcg_link": {
       "roots": [
-        "?Driver_9e330@@YAXPAUFVector@@PBUFMatrix@@PBU1@@Z"
+        "?Driver_143370@@YAXPBVUModel@@PAVAZoneInfo@@PBUFVector@@@Z",
+        "?Driver_142f30@@YAXPAXPAVUModel@@PAUFCheckResult@@PAVAActor@@PBUFVector@@44KK@Z"
       ],
       "stubs": [
+        "?Clamp_4f040@@YAMMMM@Z",
         "?Escape@@YAXPAX@Z",
-        "?GMalloc@@3PAVFMalloc@@A",
+        "?FastLineCheck_141f40@@YAKPAUFCheckResult@@PAVUModel@@PAUFMatrix@@HHABUFVector@@U4@KK@Z",
+        "?Filter@FLineCheckFilter@@QAEXHHHK@Z",
         "?GMath@@3UFGlobalMath@@A",
+        "?GMath_One@@3UFConstantVector@@A",
         "?GMath_UnitX@@3UFConstantVector@@A",
-        "?GMath_UnitY@@3UFConstantVector@@A",
-        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3UFConstantVector@@A",
-        "?GUnnamed_c9245c@@3PAUFUnnamed_9e510_Global@@A",
-        "?MemChunk_Tag@@3QBGB",
+        "?GMatrixIdentity@@3UFMatrix@@A",
+        "?GModelLineCheckHit@@3KA",
+        "?Normalize@FVector@@QAEKXZ",
         "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
         "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
-        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
-        "__fltused",
-        "__ftol2"
+        "?UseMatrix@@YAXABUFMatrix@@@Z",
+        "__fltused"
       ],
-      "rebuilt_offset": 1024,
-      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
       "fields": [
         [
           42,
@@ -19944,20 +20185,8 @@
         ]
       ],
       "symbols": {
-        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": 268439738
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": 268443164
       }
-    },
-    "match": {
-      "bytes_sha256": "ed54f2a32cd300693dc54886e6bc5be0252cc0a7730c32faec6355361fe5e903",
-      "inputs_sha256": "dbfd6fe5fb47dc1efe4c02582dd49a0473be2f48453b0b0e1a3463a90d6f9ea1"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GL"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -20005,7 +20234,7 @@
     },
     "match": {
       "bytes_sha256": "d4e9148bb903348e36e9cf10d0e81089098a849aa3d3273f8197e5d8a05ce166",
-      "inputs_sha256": "509608e50fb276374636ab461733e8bb4118393e8f6cc62699b812f0a34ae4ed"
+      "inputs_sha256": "44959289b1d745913440c1a7409ee9252b3335d2df9fbff024e484bee9c974e3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -20212,7 +20441,7 @@
     },
     "match": {
       "bytes_sha256": "d3f42277ef442789919bbe0bdee80e87e46aca270177a18e8b9a389d996d2106",
-      "inputs_sha256": "7840a61f2cc9a43d4c4fad03afd70501233e2ed464d6da8723fc28d1ce507f6b"
+      "inputs_sha256": "6dd2216f6d599aafc272fbd6e293e0658f6e90655b3e2f60d3df315b5881fc66"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -20913,7 +21142,7 @@
     "identification": "Virtual entry at RVA 0x9e980. The registered placement callback RVA 0xa7b50 from class registration RVA 0xa1583 identifies the UPrimitive table stored at RVA 0xa7b5a. Slot 27 in that table (RVA 0x30bae8) contains the entry address. Returns the constant 1 in EAX.",
     "match": {
       "bytes_sha256": "0313bfd0cef5226e9622da4eb89d7f2953dbe8898785549f15943417f539bac8",
-      "inputs_sha256": "dbf1cf079fdd0f6e8b2da08b011102d86fdd09697e9988f1cdae852df04a9f9b"
+      "inputs_sha256": "63e580a9141284e3edbd1aedb7014ce4320f96b5c30077c0c089a3f6f9b9dc5d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20937,7 +21166,7 @@
     "identification": "Virtual entry at RVA 0x9e990. The registered placement callback RVA 0x1679b0 from class registration RVA 0x165932 identifies the UGUIHorzList table stored at RVA 0x1679b8. Slot 44 in that table (RVA 0x301ce0) contains the entry address. Returns directly without changing the receiver or writing a result.",
     "match": {
       "bytes_sha256": "b5dd4b847a3a12ae2a47c84da9c67f38af8f9dc65851c43265c69b327a498e8e",
-      "inputs_sha256": "d4a7714bbccd6e7942292ef5e22ea6083323c5688d368def7fe5cde1b38db30a"
+      "inputs_sha256": "1e353dc0e5a7d749e0a4c1194cdbdb5108e25a1d00d7555e47c2d848c5eb69c3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20961,7 +21190,7 @@
     "identification": "Virtual entry at RVA 0x9e9a0. The registered placement callback RVA 0xa2790 from class registration RVA 0xa272f identifies the UPersistentData table stored at RVA 0xa2798. Slot 42 in that table (RVA 0x30b6c0) contains the entry address. Returns directly without changing the receiver or writing a result.",
     "match": {
       "bytes_sha256": "b6fc3a9ea0896e5943662c03c0846f778e629404ddd60b3a1fd544e439b4c626",
-      "inputs_sha256": "5246071ab7d73aa5d3f7b90b0ed971534cfc23a982c899984c74e4b5860fc8a5"
+      "inputs_sha256": "9f168e7506933d656f39d5e9c3773633f9b05dd2b0a2579e1a6f89f768105ef6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20985,7 +21214,7 @@
     "identification": "Virtual entry at RVA 0x9e9b0. The registered placement callback RVA 0xa2790 from class registration RVA 0xa272f identifies the UPersistentData table stored at RVA 0xa2798. Slot 47 in that table (RVA 0x30b6c0) contains the entry address. Returns directly without changing the receiver or writing a result.",
     "match": {
       "bytes_sha256": "596494f50350462943d59d32bfc675a2c3e2e9a6aa0d0606422e3cbbffd86c6b",
-      "inputs_sha256": "70b427d1cdfaea2d121312e28d43667f1f82178d964318070ddfaf49fd85c37c"
+      "inputs_sha256": "e158ca0657a934b638e5578657390f3bbba1b8414d599bf04bf306df6d4765ba"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

@@ -2,9 +2,6 @@
 //
 // Their own units match elsewhere. Here they give the link the register conventions and the clobbered
 // registers retail's callers rely on.
-#define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_PLUS_CALLED   // retail calls the copy out of line
 #include "versus_actor_physics_layout.h"
 
 // 0x50d30

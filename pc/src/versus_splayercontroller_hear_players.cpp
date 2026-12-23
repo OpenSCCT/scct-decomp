@@ -1,5 +1,4 @@
 // versus_splayercontroller_hear_players.cpp -- whom a player lying on the ground can hear
-#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_core_math.h"
 
 #include "versus_splayercontroller_tick_layout.h"

@@ -1,5 +1,4 @@
 // versus_uniaudio_start_sound.cpp -- starting a sound of the UNIAudio subsystem
-#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
 #include "versus_uniaudio_start_scene.h"
 #include "versus_sound_globals.h"
 

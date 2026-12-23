@@ -2,7 +2,6 @@
 //
 // Linked beside versus_controller_tick.cpp and versus_player_controller_tick.cpp, whose code
 // depends on where these functions take their arguments. A body that is not retail's is marked.
-#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_actor_tick_layout.h"
 
 FLOAT appFrand();

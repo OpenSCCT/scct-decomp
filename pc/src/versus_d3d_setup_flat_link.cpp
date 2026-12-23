@@ -2,7 +2,6 @@
 //
 // Linked as context of versus_d3d_setup_flat_materials.cpp. The recorded copy is elsewhere.
 
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_setup_classes.h"
 #include "versus_d3d_shadow_globals.h"
 

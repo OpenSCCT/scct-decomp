@@ -2,8 +2,6 @@
 // Code compiled with /GL and linked with /LTCG, so retail uses register
 // conventions only whole-program optimisation produces.
 
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
-#define VERSUS_MATRIX_TRANSFORM_NORMAL_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
@@ -65,12 +63,6 @@ __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     return Top;
 }
 
-// RVA 0x9e330 (UE2 FMatrix::TransformNormal; LTCG: result in ESI, V in EAX,
-// this on the stack, ret 4).
-__declspec(noinline) FPlane FMatrix::TransformNormal(const FVector &V) const
-{
-    return TransformFPlane(FPlane(V.X, V.Y, V.Z, 0.f));
-}
 
 // Ken Perlin's reference gradient noise (with one setup temporary per axis), held in an object (neutral name):
 // permutation table at +0x04 and 1-, 2- and 3-D gradient tables after it.
@@ -149,27 +141,6 @@ __declspec(noinline) FMatrix AActor::WorldToLocal() const
         * FTranslationMatrix(PrePivot);
 }
 
-// The out-of-line UnMath helpers WorldToLocal calls, copied from items 0202,
-// 0207, 0299 and 0307 so LTCG gives them their retail conventions.
-__declspec(noinline) FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
-{
-    M[0][0] = InX.X;
-    M[0][1] = InX.Y;
-    M[0][2] = InX.Z;
-    M[0][3] = InX.W;
-    M[1][0] = InY.X;
-    M[1][1] = InY.Y;
-    M[1][2] = InY.Z;
-    M[1][3] = InY.W;
-    M[2][0] = InZ.X;
-    M[2][1] = InZ.Y;
-    M[2][2] = InZ.Z;
-    M[2][3] = InZ.W;
-    M[3][0] = InW.X;
-    M[3][1] = InW.Y;
-    M[3][2] = InW.Z;
-    M[3][3] = InW.W;
-}
 
 __declspec(noinline) FMatrix FMatrix::operator*(const FMatrix &Other) const
 {

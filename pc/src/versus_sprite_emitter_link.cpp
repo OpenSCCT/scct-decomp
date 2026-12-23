@@ -2,7 +2,6 @@
 //
 // Context for the link, never a unit of its own. Each body is the one recorded, byte for byte, at
 // the address its comment gives.
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_core_math.h"
 
 

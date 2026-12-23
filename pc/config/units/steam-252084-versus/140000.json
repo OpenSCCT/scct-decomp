@@ -56,7 +56,7 @@
     },
     "match": {
       "bytes_sha256": "bbfd10c5d459ff37750ea1fea04f433530f1d843797e821f27614b0c65d2a571",
-      "inputs_sha256": "7ed488dafa4fc584e7c02e4d1bd83a097594e58f3a954564d3bfaec67c7ae764"
+      "inputs_sha256": "583f1b0f07017e32ca6a43483de79034f5291b0789318d2acb006bccf93e8612"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -603,7 +603,8 @@
       "src/versus_core_perspective_matrix.h",
       "src/versus_core_math.h",
       "src/versus_build.h",
-      "src/unreal_types.h"
+      "src/unreal_types.h",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "??0FPerspectiveMatrix@@QAE@MMMMM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -625,9 +626,10 @@
       ],
       "stubs": [
         "?Escape@@YAXPAX@Z",
+        "?OtherWork@@YAXXZ",
         "__fltused"
       ],
-      "rebuilt_offset": 1136,
+      "rebuilt_offset": 4208,
       "rebuilt_address": 268439664,
       "fields": [
         [
@@ -659,8 +661,17 @@
     },
     "match": {
       "bytes_sha256": "67a6a0b681db9d537f5e9686398588857159c71cf2c72e14a5206433ca6fe37e",
-      "inputs_sha256": "bed014f53f573b69a8d978b7969c04736cc3685fc6e2168cf7c57f51795e2758"
-    }
+      "inputs_sha256": "bd9f5b5a96c4ced608e54205d35fc086ecca67a3b905d21e7cde6d427cd9bc20"
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+      }
+    ]
   },
   {
     "id": "versus-vd-140e00",
@@ -739,7 +750,7 @@
     },
     "match": {
       "bytes_sha256": "af04f419b00d199f52d63a0abf8d7490ef1617c4ef06386dfd2d114727a483a8",
-      "inputs_sha256": "3817f46aadf539de1829bcb309523d38d793f5edbd3ed3e5375b9f22d1cf05b1"
+      "inputs_sha256": "dee096940a58315b8d6eaedf78cbe2fd9c8a926c4d4e83981dc693f14763afd7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -815,7 +826,7 @@
     },
     "match": {
       "bytes_sha256": "27daeac0364974276c56bb28e4cc1fd8d40334227135946bb1c81f8c68f98f1b",
-      "inputs_sha256": "31062aa990bf9284be51e1689ff05ebeca860736fe7aa718286d8f7e84cf849d"
+      "inputs_sha256": "8a8312a999c2ae7b308fb4e78e95b0187be091732882bf2fbb54243a2da5e146"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1033,7 +1044,7 @@
     },
     "match": {
       "bytes_sha256": "62a385b0fb4226cd0eedbb876851310373e75946f1f897fb97ebceccd94f1e2d",
-      "inputs_sha256": "be9bbfa2b19bdf3dd56603eb23b5824c51793ee34e52b4a3fb1e4c43f4353a44"
+      "inputs_sha256": "269804a492f1471e08042de941f68bf1d6cae30acdebc8fa066f36fc6506e661"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2838,8 +2849,8 @@
         "?UseMatrix@@YAXABUFMatrix@@@Z",
         "__fltused"
       ],
-      "rebuilt_offset": 1024,
-      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1136,
+      "rebuilt_address": 268439664,
       "fields": [
         [
           34,
@@ -2973,29 +2984,29 @@
         ]
       ],
       "symbols": {
-        "?GMath_Zero@@3UFConstantVector@@A": 268442631,
-        "?GModelLineCheckHit@@3KA": 268442633,
+        "?GMath_Zero@@3UFConstantVector@@A": 268442743,
+        "?GModelLineCheckHit@@3KA": 268442745,
         "?LocalToWorld@AActor@@QBEAAUFMatrix@@AAU2@@Z": 268440752,
-        "?FastLineCheck_141f40@@YAKPAUFCheckResult@@PAVUModel@@PAUFMatrix@@HHABUFVector@@U4@KK@Z": 268442626,
+        "?FastLineCheck_141f40@@YAKPAUFCheckResult@@PAVUModel@@PAUFMatrix@@HHABUFVector@@U4@KK@Z": 268442738,
         "__real@3f000000": 268443668,
         "__real@00000000": 268443652,
         "__real@3f800000": 268443664,
         "?FindHitNode_142da0@@YAHPAVUModel@@ABUFVector@@H@Z": 268441936,
         "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": 268441520,
-        "?TransformNormal@FMatrix@@QBE?AUFPlane@@ABUFVector@@@Z": 268440688,
-        "?GMath_One@@3UFConstantVector@@A": 268442629,
-        "??9FVector@@QBEKABU0@@Z": 268440640,
-        "?Normalize@FVector@@QAEKXZ": 268442634,
+        "?TransformNormal@FMatrix@@QBE?AUFPlane@@ABUFVector@@@Z": 268439600,
+        "?GMath_One@@3UFConstantVector@@A": 268442741,
+        "??9FVector@@QBEKABU0@@Z": 268439552,
+        "?Normalize@FVector@@QAEKXZ": 268442746,
         "??0FLineCheckFilter@@QAE@AAUFCheckResult@@PAVUModel@@PAVAActor@@ABUFVector@@33K@Z": 268441760,
-        "?Filter@FLineCheckFilter@@QAEXHHHK@Z": 268442627,
+        "?Filter@FLineCheckFilter@@QAEXHHHK@Z": 268442739,
         "__real@3dcccccd": 268443660,
         "__real@3c23d70a": 268443656,
-        "?Clamp_4f040@@YAMMMM@Z": 268442624
+        "?Clamp_4f040@@YAMMMM@Z": 268442736
       }
     },
     "match": {
       "bytes_sha256": "6aa34323b50b9ee63dc1c791a1b7f779c3b512130ea8684b51405abb09826bce",
-      "inputs_sha256": "53d137214d2ed1b0e93797038d3122bc3544e7f5a1b7f1f76986949039c0fbb2"
+      "inputs_sha256": "6f50256c7be0b57d9d41ecc34c7954d3ee283488d31df85d99e5a0c6cd3f1fa0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3064,7 +3075,7 @@
     },
     "match": {
       "bytes_sha256": "a0e4fb5c6a7fb3fbc9d778aaa0905b23aeabccd6328c1a8f93726a52caa56e4c",
-      "inputs_sha256": "a17a18e81556f08c2463a4a6f9d24898aacc92ec6a50b5060372c27ef0ad2466"
+      "inputs_sha256": "28171ff33e395a548f496704c784b54f3dafb5aff64e31ec7062689fdcfdf818"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6275,7 +6286,7 @@
     "identification": "The real FCameraSceneNode::Render and published Canvas.DrawPortal call this vertex pool aging pass. It unbinds streams, unlinks expired pool objects, flushes their cache IDs through the viewport render device and releases the objects. The GetVertexPool allocator and its VertexPool allocation tag identify the linked structure. Size optimization and ordinary COFF differ; VC7.1 also emits this short body with LTCG.",
     "match": {
       "bytes_sha256": "db48c802b39c77bb7ba4087a2406d874dda8518996d4347ea548f7817aba01e2",
-      "inputs_sha256": "54f9940dd84b93fee27d6f41424ef4e6df328692f62645e887cba9357840942a"
+      "inputs_sha256": "81b19bf1da0c9b6735cca9266a3d649cf3f3170e74c379105102f1a42c2cce0a"
     }
   },
   {

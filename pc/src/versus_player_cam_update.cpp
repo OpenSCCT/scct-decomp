@@ -1,5 +1,4 @@
 // versus_player_cam_update.cpp -- ASPlayerCam::UpdateView and its native
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_level.h"
 
 // ASPlayerCam::UpdateView: turns the controller to Rot with the camera's hit roll, shake and tilt

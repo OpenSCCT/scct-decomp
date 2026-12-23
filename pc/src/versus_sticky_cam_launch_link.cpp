@@ -3,7 +3,6 @@
 // Never a unit of its own: the launcher takes the register conventions the link gives it from
 // these bodies. They follow the units at 0x40ff0, 0x411a0, 0x41330, 0x500c0, 0x1a2bc0, 0x1a2dc0
 // and 0x1a30c0.
-#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_sticky_cam_launch.h"
 #include "versus_core_math.h"
 
@@ -52,11 +51,6 @@ __declspec(noinline) FCoords &FCoords::operator/=(const FRotator &Rot)
 __declspec(noinline) FCoords FCoords::operator/(const FRotator &Rot) const
 {
     return FCoords(*this) /= Rot;
-}
-
-__declspec(noinline) FVector FRotator::Vector()
-{
-    return (GMath.UnitCoords / *this).XAxis;
 }
 
 __declspec(noinline) FRotator FVector::Rotation()

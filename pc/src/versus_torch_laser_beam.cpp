@@ -1,5 +1,4 @@
 // versus_torch_laser_beam.cpp -- ASGadTorcheLaser::ReplaceLaserLocal and its native
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_level.h"
 #include "versus_core_math.h"
 

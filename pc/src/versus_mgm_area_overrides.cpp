@@ -10,3 +10,10 @@ void MgmAreaContent::ClearOverrides()
     GMgmRenderState->TextOverride = 0;
     GMgmRenderState->MaterialOverride = 0;
 }
+
+// MgmAreaContent::ClearDefaultText
+void MgmAreaContent::ClearDefaultText()
+{
+    if (DefaultText && !bNamedText)
+        DefaultText = 0;
+}

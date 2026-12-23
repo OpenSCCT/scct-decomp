@@ -2,7 +2,6 @@
 // Core math: FCoords::operator/=(FRotator), FCoords::operator/, VRand,
 // FRotator::Vector and FQuat helpers (UnMath.h / UnMath.cpp).
 
-#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
@@ -46,11 +45,7 @@ FCoords FCoords::operator/(const FRotator &Rot) const
     return FCoords(*this) /= Rot;
 }
 
-// RVA 0x41330
-FVector FRotator::Vector()
-{
-    return (GMath.UnitCoords / *this).XAxis;
-}
+// RVA 0x41330 is the copy that the program keeps of the inline FRotator::Vector.
 
 extern const FLOAT InvRandMax_41260; // 0x10c10a88, 1/RAND_MAX
 
@@ -101,3 +96,6 @@ void Driver_413f0(FVector *Out, const FQuat *Q, FVector *V)
     Out[0] = Q->RotateVector(V[0]);
     Out[1] = Q[1].RotateVector(V[1]);
 }
+#pragma inline_depth(0)         // a caller that needs the copy
+void Driver_41330(FVector *Out, FRotator *R) { *Out = R->Vector(); }
+#pragma inline_depth()

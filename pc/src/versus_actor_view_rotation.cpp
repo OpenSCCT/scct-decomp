@@ -1,5 +1,4 @@
 // versus_actor_view_rotation.cpp -- AActor::GetViewRotation
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_sbase_actor_layout.h"
 
 // Whether Object is of a class or of one made from it. A class's product of

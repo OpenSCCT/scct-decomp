@@ -52,14 +52,6 @@ template<class T> inline T Clamp(const T X, const T Low, const T High)
     return X < Low ? Low : X < High ? X : High;
 }
 
-__declspec(noinline) inline FVector FVector::operator*=(FLOAT Scale)
-{
-    X *= Scale;
-    Y *= Scale;
-    Z *= Scale;
-    return *this;
-}
-
 // Constants the engine reaches through pointers.
 extern const FVector &GHSVWhite;                            // one, one, one
 

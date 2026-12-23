@@ -653,7 +653,7 @@
     },
     "match": {
       "bytes_sha256": "8aad0c0a9a21b67a2f979047a2a249f2e904bc64c9b406493db70c28be4d6095",
-      "inputs_sha256": "74620fe5647678061d34196e70238c24d3fd023f31dedb5ab4fffc92c3cee4bc"
+      "inputs_sha256": "3a444ad65d1fb3f0635e994bb2840d466579368c6c763f0bc125fca8b48ccae2"
     }
   },
   {
@@ -1237,7 +1237,8 @@
       "src/versus_vd3_item_0207.cpp",
       "src/versus_core_math.h",
       "src/versus_build.h",
-      "src/unreal_types.h"
+      "src/unreal_types.h",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "??0FInverseRotationMatrix@@QAE@ABUFRotator@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1288,10 +1289,11 @@
         "?GMath_UnitY@@3UFConstantVector@@A",
         "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3UFConstantVector@@A",
+        "?OtherWork@@YAXXZ",
         "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
         "__fltused"
       ],
-      "rebuilt_offset": 1696,
+      "rebuilt_offset": 4768,
       "rebuilt_address": 268440224,
       "fields": [
         [
@@ -1372,7 +1374,7 @@
       ],
       "symbols": {
         "?GMath@@3UFGlobalMath@@A": 268440817,
-        "?SinCos@FGlobalMath@@QAEXHPAM0@Z": 268440822,
+        "?SinCos@FGlobalMath@@QAEXHPAM0@Z": 268440823,
         "?GMath_Zero@@3UFConstantVector@@A": 268440821,
         "?GMath_UnitZ@@3UFConstantVector@@A": 268440820,
         "??0FMatrix@@QAE@ABUFPlane@@000@Z": 268439552,
@@ -1383,7 +1385,7 @@
     },
     "match": {
       "bytes_sha256": "8d5d19f09046badbe88049c35829d57269bb7dd76aeffff8a3a6ce9ded53f95a",
-      "inputs_sha256": "12bd4af628dc9f2b54f19f3385ab7a25ab4b6d95277188b50d68bd53af58c280"
+      "inputs_sha256": "b6195d657f1f1d8943eb27ceca10556e012fdf507096318b3d8bbeb974373f14"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1392,7 +1394,16 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
-    }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+      }
+    ]
   },
   {
     "id": "versus-vd-510f0",
@@ -1430,7 +1441,7 @@
     },
     "match": {
       "bytes_sha256": "f3ca3945eee571dff4ce42c5ecdeb615522b051bf3f2517ff9398ca78f21d906",
-      "inputs_sha256": "5d02eb5b0f94a385be0d0b6bdb0e0445ed0acb0729320e4d526de62922733a4d"
+      "inputs_sha256": "fd613589ad75e05bf1362b21ed9bd2c2fa70006f350a9a183c31a56d1c8d8f88"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -4171,7 +4182,7 @@
     "identification": "Virtual entry at RVA 0x543a0. The registered placement callback RVA 0x3ebc0 from class registration RVA 0x40025 identifies the UState table stored at RVA 0x3ebd0. Slot 44 in that table (RVA 0x30d8c0) contains the entry address. Returns zero in EAX.",
     "match": {
       "bytes_sha256": "3df6af1ec778d46a61b8d7160523ba89fe1af814222acb1175be5a7b1748e06b",
-      "inputs_sha256": "3bb5ff562e029ea5575ae55b049675500c653e90c39a7cc393cf47ec79138b9c"
+      "inputs_sha256": "0cfac555f1e8e38ecc6f078f3c086825eedb6d7047a9fdd47261546bc6c0a474"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -7811,7 +7822,7 @@
     "identification": "Virtual entry at RVA 0x55aa0. The registered placement callback RVA 0x3f130 from class registration RVA 0x3fe13 identifies the UArrayProperty table stored at RVA 0x3f146. Slot 31 in that table (RVA 0x30d380) contains the entry address. Returns the constant 1 in EAX.",
     "match": {
       "bytes_sha256": "a6bd7b63e4c12708d7f7a7e7d4ba72c1eb5381f5e270fdd13f4a86ae356bac84",
-      "inputs_sha256": "f2906cd316702a15dad8c42be2cccdeb2bd243afa9a712ec26f6924424850ecd"
+      "inputs_sha256": "1648bd61ecc28cdcc66547d2d2ebd679f033e1f7364dedd743ef96f853b326d9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -8578,7 +8589,7 @@
     "identification": "Virtual entry at RVA 0x562c0. The registered placement callback RVA 0x3f130 from class registration RVA 0x3fe13 identifies the UArrayProperty table stored at RVA 0x3f146. Slot 22 in that table (RVA 0x30d380) contains the entry address. Stores the first argument at receiver offset 0x58.",
     "match": {
       "bytes_sha256": "f87302fd3333696d3a1a0f1e643f5bcb1b736f0882df0334509eb54f32c13c3d",
-      "inputs_sha256": "b269e6e53101dfef6b3c5a8c938f45acdd1de500b43548639da17bebf9f1b06a"
+      "inputs_sha256": "5c46578791b15a6cb0587c6757ee9392ad7dc3addc30621de911c67387454eec"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -8812,7 +8823,7 @@
     "identification": "Virtual entry at RVA 0x56580. The registered placement callback RVA 0x3f1c0 from class registration RVA 0x3fe6c identifies the UMapProperty table stored at RVA 0x3f1d6. Slot 29 in that table (RVA 0x30cb48) contains the entry address. Returns the constant 1 in EAX.",
     "match": {
       "bytes_sha256": "a37f20f22731fa44d5fe0925ce76fbfb5bf2c8a56f260e67aa2f887a08d7f326",
-      "inputs_sha256": "f12949af51c26bbec09ffac4b201e4f2c328e6aa615adbd5af280a7c8662a764"
+      "inputs_sha256": "71e9b5e9fb64ad60cafa514fff2aa19e1854554b5375eea2bb08540a4c88434f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -8836,7 +8847,7 @@
     "identification": "Virtual entry at RVA 0x56590. The registered placement callback RVA 0x3f1c0 from class registration RVA 0x3fe6c identifies the UMapProperty table stored at RVA 0x3f1d6. Slot 30 in that table (RVA 0x30cb48) contains the entry address. Returns directly without changing the receiver or writing a result.",
     "match": {
       "bytes_sha256": "dbd1a662565b07272069f88faadf4327acaf51b7d14f236c84c0a9679d07cef3",
-      "inputs_sha256": "30e67d0774c4d3c130b37d799e999fac6dc54175668b7240c7aaab660ca8fd92"
+      "inputs_sha256": "f0ef08931f90b0df3aa40ff3a3d9f59985688cfa2c973e8c142ced66c9fd1855"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -8910,7 +8921,7 @@
     "identification": "Virtual entry at RVA 0x565d0. The registered placement callback RVA 0xadc20 from class registration RVA 0x9ef31 identifies the ACamera table stored at RVA 0xadc51. Slot 83 in that table (RVA 0x3052a8) contains the entry address. Returns directly without changing the receiver or writing a result.",
     "match": {
       "bytes_sha256": "3ad36c6eeda528589a7a06f48684d3318576059d93d51f445ab60d280620edc7",
-      "inputs_sha256": "249d86e3a86e731a084c52af9e4c2881020beebfaaa1b6dc2a0c66bdf90f2262"
+      "inputs_sha256": "5bcf06731c1e317fddb009916af2eeea5204526f4f747148a08c88cd80deafc2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

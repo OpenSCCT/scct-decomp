@@ -1,6 +1,5 @@
 // Item 0300: RVA 0x7bde0. A Direct3D render-interface helper.
 // Names are neutral guesses (UnnamedRenderInterface etc.), following item 0295.
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"
@@ -44,13 +43,6 @@ __declspec(noinline) FMatrix FCoords::Matrix() const
     R.M[3][2] = -(Origin.X * ZAxis.X + Origin.Y * ZAxis.Y + Origin.Z * ZAxis.Z);
     R.M[3][3] = 1.f;
     return R;
-}
-__declspec(noinline) FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
-{
-    M[0][0] = InX.X; M[0][1] = InX.Y; M[0][2] = InX.Z; M[0][3] = InX.W;
-    M[1][0] = InY.X; M[1][1] = InY.Y; M[1][2] = InY.Z; M[1][3] = InY.W;
-    M[2][0] = InZ.X; M[2][1] = InZ.Y; M[2][2] = InZ.Z; M[2][3] = InZ.W;
-    M[3][0] = InW.X; M[3][1] = InW.Y; M[3][2] = InW.Z; M[3][3] = InW.W;
 }
 __declspec(noinline) FMatrix FMatrix::operator*(const FMatrix &Other) const
 {

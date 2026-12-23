@@ -53,6 +53,25 @@ MgmTimedKey *MgmObjectFactory::CreateTimedKey(INT Kind)
     return new MgmTimedKey(CreateKeyframe(Kind));
 }
 
+// MgmObjectFactory::CreateMaterial
+MgmMaterial *MgmObjectFactory::CreateMaterial()
+{
+    return Contents->CreateMaterial();
+}
+
+// MgmObjectFactory::CreateReader
+MgmPackageReader *MgmObjectFactory::CreateReader(MgmPackage *Package, const char *Directory,
+    MgmPackageList &Packages)
+{
+    return Readers->CreateReader(Package, Directory, Packages);
+}
+
+// MgmObjectFactory::CreateAction
+MgmAction *MgmObjectFactory::CreateAction(INT Kind)
+{
+    return Actions->CreateAction(Kind);
+}
+
 // MgmObjectFactory::CreateHandler
 MgmActionHandler *MgmObjectFactory::CreateHandler(INT Kind)
 {
@@ -61,6 +80,12 @@ MgmActionHandler *MgmObjectFactory::CreateHandler(INT Kind)
         return new MgmActionHandler(true);
     }
     return 0;
+}
+
+// MgmObjectFactory::CreateText: the localized text of a key.
+const TCHAR *MgmObjectFactory::CreateText(const TCHAR *Section, const TCHAR *Key)
+{
+    return Contents->LocalizeText(Section, Key);
 }
 
 // CreateMgmObjectFactory

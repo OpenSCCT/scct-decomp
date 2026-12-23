@@ -19,12 +19,6 @@ public:
 
 class APawn;
 
-// FAKEMATCH: FVector::operator-, which retail calls at one site and expands at the next.
-class FVectorCalled : public FVector {
-public:
-    FVector operator-(const FVector &V) const;
-};
-
 class AActor : public UObject {
 public:
     BYTE             unk_28[0x58];
@@ -43,8 +37,6 @@ public:
             return 1;
         return ((UPrimeClass *)Class)->PrimeProduct % ((UPrimeClass *)SomeBase)->Prime == 0;
     }
-    // FAKEMATCH: IsA again, for the site where retail calls it; the link expands the other one.
-    UBOOL IsACalled(const UClass *SomeBase) const;
     UFunction *FindFunctionChecked(FName InName, UBOOL bGlobal);
     void eventTakeDamage(INT Damage, APawn *EventInstigator, FVector HitLocation,
                          FVector Momentum, BYTE DamageType, INT PillTag);

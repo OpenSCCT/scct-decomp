@@ -22,7 +22,6 @@ inline FLOAT appAbs(DOUBLE Value)
     return Result;
 }
 
-__declspec(noinline) inline FVector FBox::GetCenter() const { return FVector((Min + Max) * 0.5f); }
 
 class FArray {
 public:

@@ -1,5 +1,4 @@
 // versus_level_drop_to_floor.cpp -- drops an actor to the ground below it
-#define VERSUS_BOX_EXTENT_CALLED   // retail calls the copy out of line
 #include "versus_level_drop_to_floor.h"
 #include "versus_core_math.h"
 

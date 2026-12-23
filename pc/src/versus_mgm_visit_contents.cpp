@@ -15,7 +15,7 @@ void MgmDefaultVisitor::VisitChild(MgmChild &Child)
 // MgmPageVisitor::VisitAreaContent
 void MgmPageVisitor::VisitAreaContent(MgmAreaContent &Content)
 {
-    Content.ClearOverrides();
+    Content.ClearDefaultText();
     MgmArea *Area = Content.Link.Area;
     if (Area) {
         for (INT i = 0; i < (INT)Area->Children.size(); i++)

@@ -4218,34 +4218,115 @@
     "id": "table-scalar-delete-233340",
     "size": 30,
     "offset": 2306880,
-    "inputs": [
-      "src/table_scalar_delete.c"
-    ],
-    "rebuilt_symbol": "@delete_object@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/table_scalar_delete.obj src/table_scalar_delete.c",
-    "link_bindings": {
-      "@destroy_object@4": {
-        "va": 280151904,
-        "basis": "Indexed retail object destructor or storage release called directly by this method-table entry."
-      },
-      "_release_storage": {
-        "va": 279251072,
-        "basis": "Indexed retail object destructor or storage release called directly by this method-table entry."
-      }
-    },
-    "identification": "Method table references RVA 0x233340, which calls the destructor at RVA 0x22c760 and, when deletion flag 1 is set, releases the same pointer through RVA 0x150880.",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "The scalar deleting destructor the compiler writes for MgmPlayerHud: its method table names this address, and it calls the recorded destructor and the library's release function.",
     "match": {
       "bytes_sha256": "4f5c8c24f959399d8fde0b676c8be25476e19d058c7e28a1154d4b8619f81b50",
-      "inputs_sha256": "bcba2d8366781c5b3a23ccc8db0cc4ef7758926091c8772eac9bf88e98ee4a2a"
+      "inputs_sha256": "167d7d948f7c7ac7d4400d38a22c66b1e7ac7dd50d9f46ea82b89d47044798f8"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "inputs": [
+      "src/versus_player_hud_constructor.cpp",
+      "src/versus_hud_page_actors.h",
+      "src/versus_build.h",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/versus_core_exec.h",
+      "src/versus_core_unknown.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_output_device.h",
+      "src/versus_stacked_message.h",
+      "src/versus_player_profile_class.h",
+      "src/versus_player_hud_classes.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_mgm_screen_types.h",
+      "src/versus_mgm_areas.h",
+      "src/versus_mgm_handlers.h",
+      "src/versus_mgm_visitor.h",
+      "src/versus_mgm_geometry.h",
+      "src/versus_mgm_counted.h",
+      "src/versus_magma_allocator.h",
+      "src/versus_mgm_files.h",
+      "src/versus_mgm_fonts.h",
+      "src/versus_mgm_memory.h",
+      "src/versus_mgm_children.h",
+      "src/versus_mgm_key_states.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_mgm_contents.h"
+    ],
+    "rebuilt_symbol": "??_GMgmPlayerHud@@UAEPAXI@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_player_hud_constructor_70gxgf.obj src/versus_player_hud_constructor.cpp",
+    "link_bindings": {
+      "??1MgmPlayerHud@@UAE@XZ": {
+        "va": 280151904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??3@YAXPAX@Z": {
+        "va": 279251072,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16,
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
     }
   },
   {
@@ -11169,7 +11250,7 @@
     },
     "match": {
       "bytes_sha256": "b28c2dc5b88d935fdc0260a89af78204e02376d80048e8d02373b5b3171f3e97",
-      "inputs_sha256": "5c67187c5e85ceb2f05ae8acec7cc9a575f323752177a1891361a3e28f968c04"
+      "inputs_sha256": "0c15fc0a249d91c18e4fa3c8eec3ad0bd0b1b8e1783c998f4a8d41fb292ed9cd"
     }
   },
   {
@@ -11316,7 +11397,7 @@
     },
     "match": {
       "bytes_sha256": "745c84d9d30da90f0518499470bf7cd631c53289e3d322bc1cb2d68dd25f95d9",
-      "inputs_sha256": "c6d049af3dda6cc185ecf28b82f1c94689183da26e6044344a54d703f82bb621"
+      "inputs_sha256": "2e0c574f5e807c6d271e43160714db7b51d51a77d5669acce072fb755f97c8ec"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-cd-key-forwards.md",
@@ -11491,7 +11572,7 @@
     },
     "match": {
       "bytes_sha256": "ae62de3e72959aefa5b1c33186655d0f7f20287a98996560776f297fccbcbb79",
-      "inputs_sha256": "44ca6713e440244c9c4a52566a78921a3965740bfa2d460d96d98457e9f819bc"
+      "inputs_sha256": "06136e23ca25b44b8a1e08a9f956f189449dfa870bcd85b7534fabea51ead295"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-cd-key-forwards.md",
@@ -11560,7 +11641,7 @@
     },
     "match": {
       "bytes_sha256": "96210b35e8cc650af7fd384ada566b3b28f2841f70ef859a92429b8f68a59dc1",
-      "inputs_sha256": "5b2b53209720204f380a3def31513613bacec943c42e2cda6438a935c11a60f2"
+      "inputs_sha256": "d80a1ffce0732467e1fedb6370b94d338ecc59d5fc10820488c927d928b5d9f5"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-cd-key-forwards.md",
@@ -11835,7 +11916,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L9698": {
+      "$L9744": {
         "va": 280772758,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -11887,7 +11968,7 @@
     },
     "match": {
       "bytes_sha256": "fb6ff5d36e2c911b66eaae227a2a70f8923d8fface16d7e6e5dd76ec0837480a",
-      "inputs_sha256": "228e32fc5f03453de0bd082b65a22701448c6c1347a7351cb457678f0839bb10"
+      "inputs_sha256": "5407d1525d1da1bc2712957d0a01efa066c4c0fbc53c55d1733ab420987ad3b4"
     }
   },
   {
@@ -11957,7 +12038,7 @@
     },
     "match": {
       "bytes_sha256": "5e7487251d5bccca20c6995226061136ddd41ea1c9d5f1cfe1c30a2555942103",
-      "inputs_sha256": "f42a401c39beefcbebd2872995eb7258c93e9392b80813d28465f34b7cf9e135"
+      "inputs_sha256": "3feff572f8f49c2c0061520a99c67ed81ec09ef0249d28811c7266f52e4edb3a"
     }
   },
   {
@@ -12027,7 +12108,7 @@
     },
     "match": {
       "bytes_sha256": "68a0f40bea86e8c4912e0e550805bbf8ecc4600e00b4b781f27b1dc001123264",
-      "inputs_sha256": "8df76c47c1c106b0655224b7b55306ef646c7e029bb6f4e51bbf64a940edd216"
+      "inputs_sha256": "56e3110b6037ee67c237f8b0675acb7440483ac5fffb0f67c4e50cd26c226b7a"
     }
   },
   {
@@ -12068,7 +12149,7 @@
     "identification": "UbiHasCdKeySocket: whether the socket of a CCDKeyProcess is open. The name is invented; UbiStartCdKeyProcess calls it.",
     "match": {
       "bytes_sha256": "c71ae9e40620b1b4d553a2a990dedd94954b92eef2fa98c5c820f144d118779a",
-      "inputs_sha256": "377242a7e65fc42af72064a462a2ef7924249c25bfc3dd5eb11dd23fa70af1e8"
+      "inputs_sha256": "b50948010cc9ca1cdc287e08396d7983cee8344294466b080739786d65d8cc02"
     },
     "coff_alignment": 16,
     "recipe_evidence": {
@@ -12189,7 +12270,7 @@
     },
     "match": {
       "bytes_sha256": "79859866db4e9a2a9e162202e7ced23631e6b365636d6fb82c2381a995c43f4a",
-      "inputs_sha256": "7e49e81fffa1b6baab28f4bbda119c8787e7f526cfb3356c038413a7efd10f1f"
+      "inputs_sha256": "891578dcb09138f11c9a662f8b740e41d960ea09966350fc2bae1634482027a9"
     }
   },
   {
@@ -12257,7 +12338,7 @@
     },
     "match": {
       "bytes_sha256": "62dd8a8dbe8c1aeae89a338f92d5e99a4f46cc8f8c7650adfa2491dbc1e748dc",
-      "inputs_sha256": "fb91dcb2d613bb141f46c8bd10d3dad1c60e25409cc25b7986b66927ef5937ec"
+      "inputs_sha256": "2258a5038ee06d5eb94cac9456ba2e0450685f28de04df2b3682b1c3d0129b32"
     }
   },
   {
@@ -12378,7 +12459,7 @@
     },
     "match": {
       "bytes_sha256": "518ddd46b1d0b31196bcd9fa4c13bd291d8d7e8ba7a1d3484177da24654c1581",
-      "inputs_sha256": "66a9154b95bf0ef46d4f9fd9692cf6312ed44ed90a8750c10d12ed7e39695418"
+      "inputs_sha256": "427d731431c140bf8177ffd373ec291d0674707bd78d9f71ba1add756a9524ac"
     }
   },
   {
@@ -12602,7 +12683,7 @@
     },
     "match": {
       "bytes_sha256": "b980bf12563827eef85ee7ab9ff94667544e3e6f5304d4190e9122ca27a7ed04",
-      "inputs_sha256": "018034c2340c6d5ce3a3e46a794af331fdcfbb86d6a5220b2273b0cbf786da2d"
+      "inputs_sha256": "c457d8aeb2e082882772f3a7e028514eac5a9077bb5df62062dd261205ef8e03"
     }
   },
   {
@@ -12656,7 +12737,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L9398": {
+      "$L9444": {
         "va": 280772815,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -12692,7 +12773,7 @@
     },
     "match": {
       "bytes_sha256": "fa4eaec33b118297736b3bd123403cdffe613151ac44850d2395d3ccad5ef015",
-      "inputs_sha256": "eccb7ccc09244a31c0bf1dbb6ad6d55247bcdc1a0bdd59fa32581ae65eca87f6"
+      "inputs_sha256": "c16959c8409e4d71c4dd2b04df5af19664d3a5de042147ea3440ce94aceda9cf"
     }
   },
   {
@@ -12809,7 +12890,7 @@
     },
     "match": {
       "bytes_sha256": "8b921734458dec4484ef84fde5badae49fa1ad2456b7899f494edfee324b78b1",
-      "inputs_sha256": "ce16ee3d7b740299cae1b7add0820e691770713f884610a1fd7862aa63c496a9"
+      "inputs_sha256": "7b1ba0c837d0557ed3cdaf5d4744830194b62a8b242ed202c15e382a02b18b07"
     }
   },
   {
@@ -12899,7 +12980,7 @@
     },
     "match": {
       "bytes_sha256": "503427b43caf56af0b45a8f2747f15a365f13cda15889922ce9fc99c4b625eb4",
-      "inputs_sha256": "cb1beca617ae36ccc17543d4ec8f89392797fadfaca78b18cfcec11a782c2848"
+      "inputs_sha256": "071743682dcd6db5efc18432fa32b4aa632262cbf7297f9fca45b6d7e39aa360"
     }
   },
   {
@@ -12978,7 +13059,7 @@
     },
     "match": {
       "bytes_sha256": "0fb5d965086e7a3a39603d8a0510fc815c9e34148c6de33224b72a8c3b57dcdb",
-      "inputs_sha256": "c6fcd9e5f36ee0e15182a499eaf9f2d14171672d7f5168d62c8a992afd738aff"
+      "inputs_sha256": "f4b5c6d7903c800bff01a5149dd4dfea919b96fb47b5035cca8eebd508fe65b1"
     }
   },
   {
@@ -13072,7 +13153,7 @@
     },
     "match": {
       "bytes_sha256": "03e7f03adca9f3a9cf9763476d682868099996a7e9b14b90609b9b38ccd9d01f",
-      "inputs_sha256": "092d40ab73e7d453a9c4807b2c4b7510b54d654ead69ab28c54b56aa7c7e7f9f"
+      "inputs_sha256": "ea0c53b1c67591a78f8b25c0aa766b7931e09401559d94ebbd66da786001dcfb"
     }
   },
   {
@@ -13146,7 +13227,7 @@
     },
     "match": {
       "bytes_sha256": "415456722b87e24af3b23b7e8811014fb25dce6bf07234ef411546503aba5a24",
-      "inputs_sha256": "986ee7c24c96606c9a37700f721437241bbec14b7ed7b4f6f0bfee050ea2cc7f"
+      "inputs_sha256": "5f166098ef71356b523e30279b7c913dbc312942e3b7dc6eab6e5cb72ace6af3"
     }
   },
   {
@@ -13240,7 +13321,7 @@
     },
     "match": {
       "bytes_sha256": "1564d9b72eaac9586cd5305e426045277dcd17b7430946e0f78b3fd8b990b67f",
-      "inputs_sha256": "06fae19bef971ee2b00bc846b6aaee18753e274b03c98566c033c9bf0bd465e7"
+      "inputs_sha256": "68cf02062cd820270f5caf18101e4dcae80ac8f22464fa51399fad1f542397c6"
     }
   },
   {
@@ -13308,7 +13389,7 @@
     },
     "match": {
       "bytes_sha256": "6693ff6edf1bd104020b2f6c5e0664111038266454e033bcfa086519d9aff564",
-      "inputs_sha256": "ccb57e1652901552a3c9639f485389cd9934230f5f9550c0271a967e6fd6f2f6"
+      "inputs_sha256": "ef5f54b58fd7c3235cc75851bfd64bed8ae9ee623c85fee9abf2511204bbe80d"
     }
   },
   {
@@ -13377,7 +13458,7 @@
     },
     "match": {
       "bytes_sha256": "3847d0a852af51871e9ce645ece5c4ad42611cf5acb39fa13417392d3c38cef9",
-      "inputs_sha256": "107c8198bbc547adaec1c1467676ae5b0f5dda65c2823962070a92bb5016de5f"
+      "inputs_sha256": "e1f6c49c31130a87ad30878646715183dc577db410c10e48238d1a9e875ce246"
     }
   },
   {
@@ -13446,7 +13527,7 @@
     },
     "match": {
       "bytes_sha256": "8c1918232fb93425bd207c422b0c11d2baf542ef802d4edfbdbd9f7d7eb99658",
-      "inputs_sha256": "e35b36ce03a8c98ddba0d14c32054b7004051b2a13fe2858e0b4c143b50f07d1"
+      "inputs_sha256": "3ed755035a396f371a1406940b6d0611cb6038e3590c5d7706738ae1dca9783f"
     }
   },
   {
@@ -13500,7 +13581,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L9613": {
+      "$L9659": {
         "va": 280773128,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -13588,7 +13669,7 @@
     },
     "match": {
       "bytes_sha256": "9bc25a5a3789392338c58c5a42a4a85be6f3a8b1ff806d1d96ed0e15b76be85d",
-      "inputs_sha256": "682a11de1f22da3f2c8bc8c7defcf1b04b9523dbb3f28b826155393451209f3d"
+      "inputs_sha256": "5429af53daf6fe94d2b046ab212e6225decde1aba4cb5f0c57e7a4d0acaf0fd1"
     }
   },
   {
@@ -13662,7 +13743,7 @@
     },
     "match": {
       "bytes_sha256": "f55152f34e90c194c49070ead0ca89274ebd7517fb8c2ed35847963bc8f706ca",
-      "inputs_sha256": "973c44ab70373b4a30171fa791f5144efcef585b785a6ee13caad8493ee4a309"
+      "inputs_sha256": "1c21018dcd0897b0bad400b06f101a1ff4e2e6eb66dd1139e8ee65b7f4e02830"
     }
   },
   {
@@ -13732,7 +13813,7 @@
     },
     "match": {
       "bytes_sha256": "2731dd3df014a99ca8f00f3bc5eb49eb984c568a580bb264f2e68943fbdffad7",
-      "inputs_sha256": "554114454e5552f44b54a5e461ceccd08e14fe4a3e6eceb4d0300193c0f6bb31"
+      "inputs_sha256": "55e2c0780aa9cefb3b1292276c57a119460579221c05b2e28e0a38cf047a24ad"
     }
   },
   {
@@ -13802,7 +13883,7 @@
     },
     "match": {
       "bytes_sha256": "d9ea952053b90525e26a6834b95261b59fa5c02e8fa58dd6d9e8680da5592f24",
-      "inputs_sha256": "7b439e1057de94779b5d7d23ee44600b586abb96fcc87aa52a71abd3084654d5"
+      "inputs_sha256": "13771edc761d3cfe3fd4a49225ee7942d614d17f1462e32b5e700ee7af869d87"
     }
   },
   {
@@ -13872,7 +13953,7 @@
     },
     "match": {
       "bytes_sha256": "a9f7989b321b8bcd4f97aea16f0111867f971a7878551275161f0dcb8d4d046f",
-      "inputs_sha256": "df8dfbd5b16afeddce5deda215f78521ef9791532a7fb37e84e6533d68031984"
+      "inputs_sha256": "eae4cf732fddf457f804fe4fc6e74c11aa9f9431edd077d42281afc04c274a42"
     }
   },
   {
@@ -13942,7 +14023,7 @@
     },
     "match": {
       "bytes_sha256": "b70ae58e6cccf3e8062f298d68273c1495912668b2dd8c960cabbe12d999e9eb",
-      "inputs_sha256": "d4ea6fe7bb3f1776c99fc6e5561d3668b5fd9404ffbf36a49744e37cf3182b29"
+      "inputs_sha256": "59fbf664df46420e3e953da3397f8f440db66e83a6cd10fc3d64efa24440507a"
     }
   },
   {
@@ -14012,7 +14093,7 @@
     },
     "match": {
       "bytes_sha256": "916dffd9d6ca1db0032faae0e68f799f341eaf2fc84205422e4ba4e4c33e54e8",
-      "inputs_sha256": "2d9b9403f799e90ce659b5de2d2e585116f7b06ffe10c54584edda9978221b06"
+      "inputs_sha256": "aa09138c332fdf40869c7e97efab418c823926316361ef55703b0a615565a89f"
     }
   },
   {
@@ -14066,7 +14147,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L9900": {
+      "$L9946": {
         "va": 280773160,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14098,7 +14179,7 @@
     },
     "match": {
       "bytes_sha256": "a43eca30b339c01c76988945770c48653211be49113c53f24915f05282da6ebe",
-      "inputs_sha256": "108f8abaef39aae9d26beb9f08d63b70bfa03a425ef567fd0c73c7e940f795eb"
+      "inputs_sha256": "935273243924093190d95fb65f3ef02bb9f064e585c65506a509af968aa1b7fc"
     }
   },
   {
@@ -14320,7 +14401,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L10780": {
+      "$L10826": {
         "va": 280773160,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14352,7 +14433,7 @@
     },
     "match": {
       "bytes_sha256": "930e97fe3753cdcc8d5d27b72514ef3be6eda2bed5bc55f1da8fc3662bfe4eaa",
-      "inputs_sha256": "dea3fcc7eba579a7602824a18e144ede72b1db92a4ce0cb2fae22cd138bd9c5e"
+      "inputs_sha256": "364a26500fb32c44bc6111160eacf77939bd0c4b2246599fd77f321a2c179e3d"
     }
   },
   {
@@ -14406,7 +14487,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L11193": {
+      "$L11239": {
         "va": 280773287,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14494,7 +14575,7 @@
     },
     "match": {
       "bytes_sha256": "fbed650509bd37f492aaed78184601ae353f85131e7e921e2a1cb4e22dea6efe",
-      "inputs_sha256": "dcbda737212a692ce86d946754e164b15d73dee4950ac556f6aaafa0644efaf2"
+      "inputs_sha256": "fbea17dcaa0ff7db41578b9c89455b1233906a44c0663400e4a0d8a22e545b56"
     }
   },
   {
@@ -14514,7 +14595,7 @@
     },
     "match": {
       "bytes_sha256": "283815bcc4b6c27e94503590faed2db5db760436f43857546af687b668b4db67",
-      "inputs_sha256": "838bab2e064456bf4775df98f1fe53fb96efe92f1460f2b637e38f0b8ff47046"
+      "inputs_sha256": "ded91c8a7c5653da7f35d05ad1e30a478dfc03a058288af94f53bdbf8881a37c"
     },
     "inputs": [
       "src/versus_ubi_cd_key_requests.cpp",
@@ -14547,7 +14628,7 @@
     "rebuilt_symbol": "?Tick@CCDKeyProcess@@QAE_NK@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_requests_6gxgz.obj src/versus_ubi_cd_key_requests.cpp",
     "link_bindings": {
-      "$L11426": {
+      "$L11472": {
         "va": 280773421,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14690,7 +14771,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L11917": {
+      "$L11963": {
         "va": 280773527,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14782,7 +14863,7 @@
     },
     "match": {
       "bytes_sha256": "aa626a661f09837ba4fe767dc968ae507142dcb4f1b2daaaefbc6e169aab4c2d",
-      "inputs_sha256": "5452e47661e7516c0cde195612e41662a4cfcf6680f3f07bbcc38fd69fd88757"
+      "inputs_sha256": "328d2fc7f081c43c7a232e79c2f84b8a6d870bed4cc8f9ca0148d07688d9669b"
     }
   },
   {
@@ -14836,7 +14917,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L12121": {
+      "$L12167": {
         "va": 280773527,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14916,7 +14997,7 @@
     },
     "match": {
       "bytes_sha256": "f2e87a01d0592929d554c5a1975fa49d9733a160c03eb97fb1bee1f099deee54",
-      "inputs_sha256": "d21200fc9c44a14d6200b018763199113fc9830b6c77a5e2a6a0e3a58d4e9c1c"
+      "inputs_sha256": "c2ad811b1d049c595eb54d382ad6c5a8893b51845ec0db90e48dc09ddda27f7d"
     }
   },
   {
@@ -14970,7 +15051,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L12309": {
+      "$L12355": {
         "va": 280775368,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -15034,7 +15115,7 @@
     },
     "match": {
       "bytes_sha256": "7f0b5cbb3e722e1097394c914061b3715be408011f4833223d0b58792100363b",
-      "inputs_sha256": "48af00bb4b77a8dc91163f2ece32e5e35403c420131ac70e9d98a131c9467246"
+      "inputs_sha256": "84d157b02097114e8c45dfbd831be93e5ac276d8127a072539129137c973d2d2"
     }
   },
   {
@@ -15117,7 +15198,7 @@
     },
     "match": {
       "bytes_sha256": "920ac869bdb7cca7ce378a4c3560b4dacf7fead8c2408d6fdf6d1dd42d6c2a9b",
-      "inputs_sha256": "bfef15dc2b744b4052a89b53f193f05453c819604c950da278e714e9e729cc46"
+      "inputs_sha256": "53c41b56c89df2bfd5c84cf123a9890db84683988324f90257d36e46bd5e4d9d"
     }
   },
   {
@@ -15200,7 +15281,7 @@
     },
     "match": {
       "bytes_sha256": "b0d8d17d869447e6de96b3e29cd3597e140502ef73c49818be91fb6332932b83",
-      "inputs_sha256": "f6e554b85220e4cf63bb8c138b68c6e1b2af5f6685965e787deea49e1075352c"
+      "inputs_sha256": "340f28927fe3a2c659ffc5b50d05e968a5e2b684c804dc3ccefd747a32ada877"
     }
   },
   {
@@ -15220,7 +15301,7 @@
     },
     "match": {
       "bytes_sha256": "f255b11098e2f6630490f6b2055b484307638a582c235ccd84cf43f43c79a342",
-      "inputs_sha256": "9996b0d7d9cf8901155d1253b1dc608980462d19c0d509bb519e259598a0492f"
+      "inputs_sha256": "5c1741e06c74ee67eebd64bd643bb74148bed9bdb3613c3216e3c6a171de82c7"
     },
     "inputs": [
       "src/versus_ubi_cd_key_process.cpp",
@@ -15255,7 +15336,7 @@
     "rebuilt_symbol": "?HandleMessage@CCDKeyProcess@@QAE_NPBDGAAVclDataList@@@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
     "link_bindings": {
-      "$L11751": {
+      "$L11797": {
         "va": 280773780,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -15383,7 +15464,7 @@
     },
     "match": {
       "bytes_sha256": "42be57a9f27ac1796e2e6ea4cee7dd89ceba9d853f29f16d8f318fcc837410ba",
-      "inputs_sha256": "0df1d7bd52e13a5df747a26f5278b0710b74e83380699902b33edfdc57efdb80"
+      "inputs_sha256": "802a43c08358a619a5d85c49de4a270a74d919fb48828e52b3674bdf7045fbbc"
     },
     "inputs": [
       "src/versus_ubi_cd_key_challenge_answer.cpp",
@@ -15414,7 +15495,7 @@
     "rebuilt_symbol": "?HandleChallenge@CCDKeyProcess@@QAEXHPBUUbiAddress@@AAVclDataList@@@Z",
     "build_command": "cl /nologo /O2 /Gy /GX //Gz /c /Folocal/versus_ubi_cd_key_challenge_answer_6gxgz.obj src/versus_ubi_cd_key_challenge_answer.cpp",
     "link_bindings": {
-      "$L9172": {
+      "$L9218": {
         "va": 280774058,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -15551,7 +15632,7 @@
     },
     "match": {
       "bytes_sha256": "8c18247ce58c06743c4dd80dc1e9a1c2b0c9917bc1fd5c8d1ad1b5d351940795",
-      "inputs_sha256": "1f8e3cd0118cca6a40b77aebfbc07d358c8c84f63a046f29bf1858b78579b5fb"
+      "inputs_sha256": "5eefb2dee126a045cb3c5f073a425769c0b1342b91f9ef9c6d83cd5a64b16145"
     },
     "inputs": [
       "src/versus_ubi_cd_key_process.cpp",
@@ -15586,7 +15667,7 @@
     "rebuilt_symbol": "?HandleActivation@CCDKeyProcess@@QAEXHPBUUbiAddress@@AAVclDataList@@@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
     "link_bindings": {
-      "$L12023": {
+      "$L12069": {
         "va": 280774237,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -15683,7 +15764,7 @@
     },
     "match": {
       "bytes_sha256": "34b5209e840bbb093eb5ff0fc25e2b4e928199ca08ec97b904f208500dd5d023",
-      "inputs_sha256": "69aeb50ed985fc92a0e72297792800f4a2779029a911b3bdb0fa1823a299b96f"
+      "inputs_sha256": "4bb9bf7e7307738142287cc0e9be2bb9470c6166e32096a6e50658892183c126"
     },
     "inputs": [
       "src/versus_ubi_cd_key_process.cpp",
@@ -15718,7 +15799,7 @@
     "rebuilt_symbol": "?HandleAuthorization@CCDKeyProcess@@QAEXHPBUUbiAddress@@AAVclDataList@@@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
     "link_bindings": {
-      "$L12295": {
+      "$L12341": {
         "va": 280774413,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -15815,7 +15896,7 @@
     },
     "match": {
       "bytes_sha256": "9b25e6cf9eb94095304128603f99a76ec336914587b00064e254ecbcf769a8a1",
-      "inputs_sha256": "d8ddb51ff0b8638890ae74520275a5aa866bd7c003ea030d3b3229ba3a932727"
+      "inputs_sha256": "0fe0478ad546d7a70c58a44a30d091536771e82d4d1d45a629a4ad2cdcdb17e2"
     },
     "inputs": [
       "src/versus_ubi_cd_key_process.cpp",
@@ -15850,7 +15931,7 @@
     "rebuilt_symbol": "?HandleValidation@CCDKeyProcess@@QAEXHPBUUbiAddress@@AAVclDataList@@@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
     "link_bindings": {
-      "$L12529": {
+      "$L12575": {
         "va": 280774552,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -16015,7 +16096,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L12848": {
+      "$L12894": {
         "va": 280774694,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -16087,7 +16168,7 @@
     },
     "match": {
       "bytes_sha256": "195cf1cc59e27faf6bc7329dbbd1c0ad3e5fcb401c805491708b6af10ca9817f",
-      "inputs_sha256": "786f510c9df03b93015e080ebb530c474d45752e93299aa1887289e7582efe5a"
+      "inputs_sha256": "d16421b3eafca3154988be8d0eace4619533e6fa5b9c5239628cb0fd480cb186"
     }
   },
   {
@@ -16107,7 +16188,7 @@
     },
     "match": {
       "bytes_sha256": "0698f764eedc5131ab7bf0243f265962710139f9d0121e419ea442140c8b97d2",
-      "inputs_sha256": "ab153095f26f4875b36c0eb36cbee6016106c62219faa4c402445e76bce6cde8"
+      "inputs_sha256": "83ffa3a56d31f1a0f81fda5384e592d21ec5dcc267525bf820ab55cb2402b972"
     },
     "inputs": [
       "src/versus_ubi_cd_key_process.cpp",
@@ -16142,7 +16223,7 @@
     "rebuilt_symbol": "?SendChallenge@CCDKeyProcess@@QAEXHPBUUbiAddress@@GG@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
     "link_bindings": {
-      "$L13052": {
+      "$L13098": {
         "va": 280774791,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -16239,7 +16320,7 @@
     },
     "match": {
       "bytes_sha256": "affbbd498136e1d6c1ea44514c65399127e6eac81552bced6a9a5d1ab519a189",
-      "inputs_sha256": "29ea344aaefe78ee060d695e09b417f62976d1d7517b80a18d85c0a65f01401d"
+      "inputs_sha256": "2135b583dde2fb7c8ef9337bf7480ee6a53446e9890e5622ea0c96a04be14fa8"
     },
     "inputs": [
       "src/versus_ubi_cd_key_process.cpp",
@@ -16274,7 +16355,7 @@
     "rebuilt_symbol": "?SendActivation@CCDKeyProcess@@QAEXHPBUUbiAddress@@PBE1@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
     "link_bindings": {
-      "$L13255": {
+      "$L13301": {
         "va": 280774903,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -16374,7 +16455,7 @@
     },
     "match": {
       "bytes_sha256": "c75fdd700b98cd1e7ddba3d4487b8166812692a8b9bb4e321eb6a9278e38eaf8",
-      "inputs_sha256": "1614021ed212a353a10d1d470f12808724fdcf391a642702b8df3fc73b1b10df"
+      "inputs_sha256": "b31b00d362c8afdb701202826f94594177410ae9f08e3e4c7ed37df10c49df0c"
     },
     "inputs": [
       "src/versus_ubi_cd_key_process.cpp",
@@ -16409,7 +16490,7 @@
     "rebuilt_symbol": "?SendAuthorization@CCDKeyProcess@@QAEXHPBUUbiAddress@@PBE1@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
     "link_bindings": {
-      "$L13458": {
+      "$L13504": {
         "va": 280774903,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -16546,7 +16627,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L13763": {
+      "$L13809": {
         "va": 280774985,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -16598,7 +16679,7 @@
     },
     "match": {
       "bytes_sha256": "0b56b2e3d2cd7aa6844a3abe0221595a901d860112920f504a118116c04c7479",
-      "inputs_sha256": "abd816dbdc739dafcce6cdb5b9ee652cbbd38de4d2d0a0c7f93b1a8ae79829e7"
+      "inputs_sha256": "63db32b0cb12941426c2cdadf83b240aac7a4f94c24093d002bc008cbd8cd955"
     }
   },
   {
@@ -16654,7 +16735,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L13970": {
+      "$L14016": {
         "va": 280775019,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -16694,7 +16775,7 @@
     },
     "match": {
       "bytes_sha256": "8aa4bed1b6eb778c3928ab61d655d3efc8c62a43704e243a221bc79f259ceef0",
-      "inputs_sha256": "4b346741c2fa1cc7ab059a478679975d850f48a2e37d5213504ad37e1320636d"
+      "inputs_sha256": "fc374e0d0600a5a1e077e43620e273dd20a3981b754e98e4eb65235f3b263ed7"
     }
   },
   {
@@ -16778,7 +16859,7 @@
     },
     "match": {
       "bytes_sha256": "cb58751075a332c182253c9ad9fa05283e4c74b513fdb9cd5af1f367a80ebd66",
-      "inputs_sha256": "00a39b0bc7efdd19094823b61af3ff8058f90f295da982a14cba2942a2491009"
+      "inputs_sha256": "fe4352f4846b47ded5b24ac55767df3c1f30d6dca4b5b5e628be5ec464b779f2"
     }
   },
   {
@@ -16821,7 +16902,7 @@
     "identification": "_STL_mutex_base::_M_release_lock of STLport.",
     "match": {
       "bytes_sha256": "92eb3b367d6ee91190fb0a8be2e0959e6ee590dca281c332dfc805ffe6f846d2",
-      "inputs_sha256": "da24ddf37e5e27f8df63924663185603efbbe7f7505c5b2cdb4927c814246f9e"
+      "inputs_sha256": "469394d067df7dce639f61580affdda529839fbc9e5cd2f62dbf008f25d8cc98"
     },
     "coff_alignment": 16,
     "recipe_evidence": {
@@ -16864,7 +16945,7 @@
     },
     "match": {
       "bytes_sha256": "828777fc22b36821b6aaa7ac54483556020e7bf5440d870c6cf5bb5a22c06f2e",
-      "inputs_sha256": "e48db307d6327fe3cf688ca103dcba266567f1e318d2126050c4003239e00f67"
+      "inputs_sha256": "855ccb1f70303df66b3ec2ba97dc3fac6c6cae55d8df276aac7435c667447571"
     },
     "inputs": [
       "src/versus_ubi_cd_key_process.cpp",
@@ -16899,7 +16980,7 @@
     "rebuilt_symbol": "??1?$pair@HUCdKeyRequest@@@_STL@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
     "link_bindings": {
-      "$L14202": {
+      "$L14248": {
         "va": 280775019,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -17044,7 +17125,7 @@
     },
     "match": {
       "bytes_sha256": "b04e37ef00372d3db6681d58f36c9d08cb3788ba7d83c14c2be2fb283e796daa",
-      "inputs_sha256": "cad3ddb8445acc44a6f6c28112b87fb3205c060e858a786f3e74fd61ff5f3d16"
+      "inputs_sha256": "0de0dd554e8d5f474f38f41fdd2e36a4196540a35c2ea9ed3fd05a3886e2763e"
     }
   },
   {
@@ -17064,7 +17145,7 @@
     },
     "match": {
       "bytes_sha256": "f8c71fbb12d2f2566066a1064908ff70f449389e693d5bf32df9e2f815c32a51",
-      "inputs_sha256": "b8b53b371f11a8f077a7bcb12da616dda320c598b07adcbd183ac77b44b45a7a"
+      "inputs_sha256": "e75be6e477a0f95ea428ec59034803e74e9d218740e7d856992a99e834488973"
     },
     "inputs": [
       "src/versus_ubi_cd_key_process.cpp",
@@ -17099,7 +17180,7 @@
     "rebuilt_symbol": "?CheckTimeouts@CCDKeyProcess@@QAEXXZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
     "link_bindings": {
-      "$L15481": {
+      "$L15527": {
         "va": 280775160,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -17219,7 +17300,7 @@
     },
     "match": {
       "bytes_sha256": "579be832f10990b4520eb6e87807364bef20802ee6d8ead1deff7ef380715cc4",
-      "inputs_sha256": "ed908f43fa91cac582098857a5871cf98a551f9173652ccb718f604a352d3d16"
+      "inputs_sha256": "d6a97009a543f480b0cb3772327436eaa67e8287059578a1b3f3d54d7a40e7ad"
     },
     "inputs": [
       "src/versus_ubi_cd_key_process.cpp",
@@ -17254,7 +17335,7 @@
     "rebuilt_symbol": "?SendKeepAlives@CCDKeyProcess@@QAEXXZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
     "link_bindings": {
-      "$L15807": {
+      "$L15853": {
         "va": 280775271,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -17415,7 +17496,7 @@
     },
     "match": {
       "bytes_sha256": "59ae15f5acead9c25f1eb95c772eb257fb376fcd3ac0745ba53dbba0e2dbeceb",
-      "inputs_sha256": "df01c9207b306426c69751db25a557eab7f62c870e50b887c5e2e31226fb6419"
+      "inputs_sha256": "05b3659ad2af026de25e36bd85164674046e6c38706c03a28e4408ed990fef11"
     }
   },
   {
@@ -17499,7 +17580,7 @@
     },
     "match": {
       "bytes_sha256": "ff1450fe7c425586b27815009da5f44afb76f45f7bc0ed16c41522ada486f9c2",
-      "inputs_sha256": "ac1e746a434c27f46a7a0ddf3c5d2624f20655f96787b69e3f4f5a2e39538a36"
+      "inputs_sha256": "b0e96533b0f8fee84552867dd502b6f5b889186619436014e1762f38f2c4021f"
     }
   },
   {
@@ -17579,7 +17660,7 @@
     },
     "match": {
       "bytes_sha256": "eea083ed414238d3ae9e9b41080deb8b503b99282d29996af62e626cb0d4105a",
-      "inputs_sha256": "43bcf22de2a2bc3e04eea9368c7305b5740c0dc4637451b88ba44ac0ee6b12bf"
+      "inputs_sha256": "4886a17998054a94f57fd51db7570d79017c32e6fc0b7e8acf0bb74b9acd958e"
     }
   },
   {
@@ -17671,7 +17752,7 @@
     },
     "match": {
       "bytes_sha256": "14099dfc3aa167ad66aae373b352f0bafce0c9473f02c0b976717d7b5d5ce9dc",
-      "inputs_sha256": "67489e6169118abc674e2212bf3a7968fc894ef0c8df39dd14394f1856876568"
+      "inputs_sha256": "e4dd814de0ec0993e63548908c9b0f7f30179ef0fdfc92378a806944f0369d8d"
     }
   },
   {
@@ -17754,7 +17835,7 @@
     },
     "match": {
       "bytes_sha256": "bfee01dfc26e976ea532cac44639f026c645d26c173957503851fedf6866e776",
-      "inputs_sha256": "3d06da00d9f5ac1fba8b60d37c5d26bc7031ca7bf87517afb9a0f6da6338ef53"
+      "inputs_sha256": "2faccddb1e46618d87d1e923e7613b178076530a3dccb35e6d16a840ae3fbc45"
     }
   },
   {
@@ -17845,7 +17926,7 @@
     },
     "match": {
       "bytes_sha256": "6f10b657bfe701fcdb88b047293744e3b3578255b190e75c36ec592cdad716b5",
-      "inputs_sha256": "d06dc916c15e63b0d7edae97849bb8694b9c36726fab0e86cef0293017ee9f89"
+      "inputs_sha256": "d9feb8cce87051194e85091f3739e5dfea9fc06ff79f6d0ec1e16ce433f0583b"
     }
   },
   {
@@ -17865,7 +17946,7 @@
     },
     "match": {
       "bytes_sha256": "1f4c310d561c03bad902e85f38cc589a215fdaca34c1ea5d43cd949a88a8eccf",
-      "inputs_sha256": "436c87fe41fb0adba131985f40371b962c23d88bb5f8e8d1838911c2beff99df"
+      "inputs_sha256": "c7501402e8a7838cbde216c5e2917910e0dfd3ba3c125c6ab1ee841d5b29de67"
     },
     "inputs": [
       "src/versus_ubi_cd_key_process.cpp",
@@ -17900,7 +17981,7 @@
     "rebuilt_symbol": "?SendFailure@CCDKeyProcess@@QAEXPBUUbiAddress@@HGG@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
     "link_bindings": {
-      "$L18077": {
+      "$L18123": {
         "va": 280775368,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -18049,7 +18130,7 @@
     },
     "match": {
       "bytes_sha256": "4993b14920b166aef362d9b99c5deb8e800ac844bec5502067b29dd0e3a192d0",
-      "inputs_sha256": "7ac4741fced875439dbd194ed46062da1d797da8a16d1156e33fff16f2790482"
+      "inputs_sha256": "b0669d7b7ed967be8d07376b107a00b243d5f99b78ab22c77e9e59779b369eb8"
     }
   },
   {
@@ -18198,7 +18279,7 @@
     },
     "match": {
       "bytes_sha256": "96b8e7df22311978a2d74ada46696bddbd53ba770d35e942ceee8a7d5ac8167a",
-      "inputs_sha256": "6b81022a87053fa6f8a7ab5b4bf1f70818374c9128d31f31bd9eff22a2fcfcd6"
+      "inputs_sha256": "2ca8eb70a11e906fdecd9a1b20a9752c1a38f3c578d530962f66f7eb1c8649b0"
     },
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -18264,7 +18345,7 @@
     },
     "match": {
       "bytes_sha256": "5fece10d3f4ad9561a88b98173d9f9acfd78d4ceb49b366d4b5fe334da503fab",
-      "inputs_sha256": "95272bafa742b62f6a66a41078d7f0d0b8ee47afe15b44588917a0a5d7126b6c"
+      "inputs_sha256": "3e0e01b5ca3d8b7d11817dfca5e3626f527912466161c7fd94e8069faecc564f"
     },
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -18330,7 +18411,7 @@
     },
     "match": {
       "bytes_sha256": "30f163a33743b88827db4ec584c8dc4cfadb1ac280a96491971393d99b8685d3",
-      "inputs_sha256": "5db5fbc2452b1e9c5c0b7dc945e539377129f688f04d2a783356274693852725"
+      "inputs_sha256": "649fc40b7493382bbd49667d5b84d2c21b9d3f98355f4726880257ed153a0253"
     },
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -18396,7 +18477,7 @@
     },
     "match": {
       "bytes_sha256": "6631dc043f2aa90e70d168d5c609ffe0464f0977ceb523398dd4e3ceeae0d016",
-      "inputs_sha256": "163870c8ccd87f3ec41401af5cd5c544f2fd15a09ff7e8979dcbc32e0fb034b6"
+      "inputs_sha256": "c3e57ac988176e3268c3b44bf94254cee2ad2a9b044b73bd7f8723406425d568"
     },
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -18463,7 +18544,7 @@
     },
     "match": {
       "bytes_sha256": "299f29218851568b75764978f4ae26d744235ea2698207d8a15ce0563c98e6aa",
-      "inputs_sha256": "f89886b3edfb353c7138d1d4335c129f2a276318b2bb5624d90656adb3a9a1d1"
+      "inputs_sha256": "14630097a6d6b720273d23bc131efe62553d5c413a25389093f010afb179595a"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -18647,7 +18728,7 @@
     },
     "match": {
       "bytes_sha256": "88cfc8746bf9fe323083356121c9e9ca685d6305465ceaa51ed3054d774f2a10",
-      "inputs_sha256": "5ba0e9efdc13a11fdbb77af06ced8d48807eb992215bfb08483b027387be176c"
+      "inputs_sha256": "6e35955accdebc114f4c34bc0870b148e7e46aec2fae00e46732c58cbf076886"
     }
   },
   {
@@ -18719,7 +18800,7 @@
     },
     "match": {
       "bytes_sha256": "fad269c0348c864f7bc3b86546dfc347a166484ddab5ff78537e5f22df3561e0",
-      "inputs_sha256": "d061db0e6565a16a2e70d3eef533087d1eeee68598ff2ed1d7cbdcb472012d0c"
+      "inputs_sha256": "79adcf7ea9c2b5b444f89207687b73c2465f255ac31fd034c547e9bc061893d5"
     }
   },
   {
@@ -18795,7 +18876,7 @@
     },
     "match": {
       "bytes_sha256": "ab3f4139e650541b204ab0de6457f1c303cc3302fd77897445d06d41bb7f0e3c",
-      "inputs_sha256": "757c1fb7f879eb71b0f3016872d03bafdab5953191d334b184a96c0eb1d85ce1"
+      "inputs_sha256": "948c7e340b5cdca305b10d9db59b395e397570907751428240447cfd33c0b789"
     }
   },
   {
@@ -18871,7 +18952,7 @@
     },
     "match": {
       "bytes_sha256": "400280e8ef1890d8c5b5a4ff46b61c8e9c09f862e2e1a03b5ecdd85ee37613f5",
-      "inputs_sha256": "5e78d36c2af7526c5964925e441e53e940d828613a595f75c5783e75344cfb7b"
+      "inputs_sha256": "273e7f850351bd3564c6cf4f93afd8688a83f94b56fd21f0cb551eb15fc687fa"
     }
   },
   {
@@ -18978,7 +19059,7 @@
     },
     "match": {
       "bytes_sha256": "12ee254b932afdc23216ddebd801eeaa2fd147598778ad93c3d0fa69507194e0",
-      "inputs_sha256": "94bcf68d569dfd03adcd541fde0a96b2cbaeda154dd66bd0feafb7930b39e29b"
+      "inputs_sha256": "c2e95d0f17451251974bfabbf4cebc0740ce05923f7f6222f80b922bd31b37c5"
     }
   },
   {
@@ -19021,7 +19102,7 @@
     "identification": "list<clData*>::begin of STLport, an out-of-line copy of the template member.",
     "match": {
       "bytes_sha256": "7b76df83d6b4adff8c2d0ca0afd8e82b22b13a524e73b46f69abacf5e806d58c",
-      "inputs_sha256": "07f6a2ca00df1f90ac84872ece904118366f7301064f748c9a97ce4ba7eb8f9a"
+      "inputs_sha256": "e94889f115ecb45ae4b42c6f05ff5ed2569825ed9b32fbdbbb6d903641c7ee00"
     },
     "coff_alignment": 16,
     "recipe_evidence": {
@@ -19194,7 +19275,7 @@
     },
     "match": {
       "bytes_sha256": "966a8c0d4c0d36c2b426a96d5802eacfbfd4f454735e8252267acb65c459bfa6",
-      "inputs_sha256": "bdb263150222d3f987993146f72ede9a9e1187ed547cfa406189cd6e62faf949"
+      "inputs_sha256": "db52dbb6a650912487b996ff0f8d300b42fd0f41b8dc6c88c893e2a36b1eecc2"
     }
   },
   {
@@ -19250,7 +19331,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L11403": {
+      "$L11449": {
         "va": 280775503,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -19294,7 +19375,7 @@
     },
     "match": {
       "bytes_sha256": "08823a02aec86dcf8f4888e4e75d109ff035fe195dd776fe4dcdb9075f56dd95",
-      "inputs_sha256": "9c72313c2b77414982798fa29267892cb34c30bfbc8dd83cdb6c9f86d9fa4234"
+      "inputs_sha256": "c2e91e905869afc9da50b0bc01d712ce3cc047b9fb2ad7efa410f0de2f0a10ef"
     }
   },
   {
@@ -19374,7 +19455,7 @@
     },
     "match": {
       "bytes_sha256": "b1a807338ad436ef919422c74f067a4bb9adb7a8602be363710966b119a9d25d",
-      "inputs_sha256": "8b191d9e7dda6630a23b65494c26211515af8ce86303ffe0a03cacdafafed92c"
+      "inputs_sha256": "436279582dfbb98944ab9d4c4987214ed99c03cd898cfc1dc6bf227259fe3bfa"
     }
   },
   {
@@ -19446,42 +19527,83 @@
     },
     "match": {
       "bytes_sha256": "93ebcf39841c9d0138f238540df73573dcd227bac1d74f5c3d20df4515d5d0b5",
-      "inputs_sha256": "da971d0e25fc8866a53c8cbf1652ae4c705fa82613d7da036f070d8973e2f0c2"
+      "inputs_sha256": "34622fc5d269e6844157187ed1f42042a9062e00aa461b423042b7cba699fecd"
     }
   },
   {
     "id": "delete-record-239ec0",
     "offset": 2334400,
     "size": 27,
-    "inputs": [
-      "src/versus_record_deletion.c",
-      "src/record_deletion.h"
-    ],
-    "rebuilt_symbol": "@delete_record_239ec0@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_record_deletion.obj src/versus_record_deletion.c",
-    "link_bindings": {
-      "@destroy_239a60@4": {
-        "va": 280205920,
-        "basis": "Unconditional cleanup of the receiver before testing the deletion flag."
-      },
-      "_release_record@4": {
-        "va": 279385360,
-        "basis": "Stock deallocation wrapper dispatching to the heap release operation."
-      }
-    },
-    "identification": "The read-only pointer at RVA 0x2e125c resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "The scalar deleting destructor the compiler writes for clPointerList<clData*>: its method table names this address, and it calls the recorded destructor and the library's release function.",
     "match": {
       "bytes_sha256": "f00f521f918940bfeedd9e8e81f46be3442f63d24c0fe5ee3469d40af0a8bab5",
-      "inputs_sha256": "67b1622d21708474337b25c013a0a22d983b7d794bf93910e546478f8096dd03"
+      "inputs_sha256": "29f5a7f0ea51979eedfced7d94641923032b67d19fe9f96c759980176402686d"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_datagram_socket.h",
+      "src/versus_ubi_socket.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_windows_sockets.h",
+      "src/versus_ubi_simple_message.h",
+      "src/versus_ubi_crypto.h",
+      "src/versus_cl_extalloc.h",
+      "src/versus_md5.h",
+      "src/versus_secure_hash_algorithm_1.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_stlport_list.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_statics.h",
+      "src/unreal_types.h",
+      "src/versus_windows_system_types.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "??_G?$clPointerList@PAVclData@@@@UAEPAXI@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
+    "link_bindings": {
+      "??1?$clPointerList@PAVclData@@@@UAE@XZ": {
+        "va": 280205920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16,
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -19633,7 +19755,7 @@
     "identification": "_List_iterator::operator-- of STLport, an out-of-line copy of the template member.",
     "match": {
       "bytes_sha256": "4483ea1181b33e62f0236212958fb2b95290151c37f143ab23235d42073c270a",
-      "inputs_sha256": "e0151625136e4b8bbd661f4b7de19787b1ebbe8ee857224752ef217332b13dc8"
+      "inputs_sha256": "c1f6ed685a9685f0c66fc03c00402961a17c43ea8da1c81a7ffc8ae3f9ef1e53"
     },
     "coff_alignment": 16,
     "recipe_evidence": {
@@ -19726,7 +19848,7 @@
     },
     "match": {
       "bytes_sha256": "556d845b77d6ee2b049107a6e0bd3f5a22726705dd86ad9147f85d4aebb7ccd0",
-      "inputs_sha256": "a6351778cf43d70276645210ed1351eb1f23b5d53278f6a2549e27b619a2d437"
+      "inputs_sha256": "6ec258a83bb4d75e2f3b453498173055f459f6e3eb1dc516e2b83afd4fe5016e"
     }
   },
   {
@@ -19828,7 +19950,7 @@
     "identification": "_STLP_alloc_proxy constructor of STLport, an out-of-line copy of the template member.",
     "match": {
       "bytes_sha256": "3fa318550366b41a29ef33e6da57566a7a0c4da3c67bbdc6af35b122a798fca6",
-      "inputs_sha256": "1dd1487bfeac490d5c6cc902efe7122d546e5ea208d8e9cdcf633a738eaec90e"
+      "inputs_sha256": "188075955b6ca074455a03337c2b959c15dc5efb78fb98278eb707689e43485f"
     },
     "coff_alignment": 16,
     "recipe_evidence": {
@@ -19927,7 +20049,7 @@
     },
     "match": {
       "bytes_sha256": "75dee5a5e6f1f0e58df28d1bc283162668f02c545671f7720ae76cff207d7c3d",
-      "inputs_sha256": "6a58d843c6fdeb9806a260d9812b29ed23939590a737a5ce750c42a2aceb475c"
+      "inputs_sha256": "5fbe8f60822356ae5942e16b3e0203358386d4bbb724ac12fbf479d3c72cc350"
     }
   },
   {
@@ -19993,7 +20115,7 @@
     },
     "match": {
       "bytes_sha256": "e3c24b0f60fb26bebeb89b43845529637d78db54ba7caa0943c3fef951b576ee",
-      "inputs_sha256": "81e1e237884e2a2a4dc3d0b2288b6bc352282e01f1070b8264c181ef308ddf17"
+      "inputs_sha256": "4e5ea74d6e9a73291367c2b07cdff32feaf2685b7ae0f1f58482db1f32fd41a4"
     }
   },
   {
@@ -20059,7 +20181,7 @@
     },
     "match": {
       "bytes_sha256": "18f554a45f4d202a2bedd9e66dd5e12b07fa6382495042f5d9230502f5687039",
-      "inputs_sha256": "96fc27a34034f3a32e155c61b16b1e751f3f152fab2a4783d86bcdffe6ae5d35"
+      "inputs_sha256": "deba1bc3c434d836010ab4e52cd7698ba59151558ddc27b85d2414cb8e47809b"
     }
   },
   {
@@ -20115,7 +20237,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L18360": {
+      "$L18406": {
         "va": 280775536,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -20151,7 +20273,7 @@
     },
     "match": {
       "bytes_sha256": "b375af9bf500265775c79d1b6b4f9cd002cd27792f81c551887d32000e4133db",
-      "inputs_sha256": "29ad6830196dafe8337466e246535c3c0ab8ac7dc197774e789ed9ef13c4cbf7"
+      "inputs_sha256": "305e0dc8e8e7d42692ab63f87983f810fd0fe4b612ddbeac93e9764df4024728"
     }
   },
   {
@@ -20304,7 +20426,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L20719": {
+      "$L20765": {
         "va": 280775596,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -20361,7 +20483,7 @@
     },
     "match": {
       "bytes_sha256": "47e3e79927276e70b6b2132a0a4164dba595cf4376bfeb97276a984326466311",
-      "inputs_sha256": "92e00e6273966dfcfbb202bc50e1495eaacf702ef0e8c965d92b796972db4e4f"
+      "inputs_sha256": "d8b113938ed590baacde8e53aaf0854f0f3c3249613b67c6e7f10bc6abae9966"
     }
   },
   {
@@ -20445,7 +20567,7 @@
     },
     "match": {
       "bytes_sha256": "567cdb27ee1c6e423dc007f625431e45cbe8a385bdd442cbac54c0c0867d26f3",
-      "inputs_sha256": "cff2808eed1784cea42cb9938cbb5ba14feaa67697459f94eade2aee1254bc61"
+      "inputs_sha256": "969dcca8c37f3f75ae92c57443c26fa1d94f9115e876d72fe1643202c937eaf5"
     }
   },
   {
@@ -20476,34 +20598,76 @@
     "id": "table-scalar-delete-23a440",
     "size": 30,
     "offset": 2335808,
-    "inputs": [
-      "src/table_scalar_delete.c"
-    ],
-    "rebuilt_symbol": "@delete_object@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/table_scalar_delete.obj src/table_scalar_delete.c",
-    "link_bindings": {
-      "@destroy_object@4": {
-        "va": 280208576,
-        "basis": "Indexed retail object destructor or storage release called directly by this method-table entry."
-      },
-      "_release_storage": {
-        "va": 279251072,
-        "basis": "Indexed retail object destructor or storage release called directly by this method-table entry."
-      }
-    },
-    "identification": "Method table references RVA 0x23a440, which calls the destructor at RVA 0x23a4c0 and, when deletion flag 1 is set, releases the same pointer through RVA 0x150880.",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "The scalar deleting destructor the compiler writes for _STL::logic_error, shared by __Named_exception and length_error: its method table names this address, and it calls the recorded destructor and the library's release function.",
     "match": {
       "bytes_sha256": "639a4dbaed52981412fcbd685cdd5a74b6f93fca4771c6a547f1f7383cd6f32f",
-      "inputs_sha256": "5abcf12b57b3fede15e8459b053470da3dbc5dc6c609459735375fee2d12fc9e"
+      "inputs_sha256": "963f4a7fbf9f4198570e81007a7c21f63ad93e7ddd5faeeb9de406d51400efec"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_datagram_socket.h",
+      "src/versus_ubi_socket.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_windows_sockets.h",
+      "src/versus_ubi_simple_message.h",
+      "src/versus_ubi_crypto.h",
+      "src/versus_cl_extalloc.h",
+      "src/versus_md5.h",
+      "src/versus_secure_hash_algorithm_1.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_stlport_list.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_statics.h",
+      "src/unreal_types.h",
+      "src/versus_windows_system_types.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "??_Glogic_error@_STL@@UAEPAXI@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
+    "link_bindings": {
+      "??1logic_error@_STL@@UAE@XZ": {
+        "va": 280208576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??3@YAXPAX@Z": {
+        "va": 279251072,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16,
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -20579,7 +20743,7 @@
     },
     "match": {
       "bytes_sha256": "3830074c7c6cc8f50a74bfcac20ce1a7a26b85af1ee5e17a958e3e2f09aedffa",
-      "inputs_sha256": "f0e1aeaf8bfc756dc64dbaa636295b73214ba77fba19b396f644c14b214b79d5"
+      "inputs_sha256": "778353caa0492f5e8b701ead7ad2ce0f8476a6a79ccb5cfe1d0b90c98d1515fe"
     }
   },
   {
@@ -20655,7 +20819,7 @@
     },
     "match": {
       "bytes_sha256": "2ab22db1adba1e7d9e5f2c9eecbe44504a9981b19b4401c4225ba6f5e0e893a7",
-      "inputs_sha256": "25f9a5f478f7154703d6ee30451b941f7fb98c55fe887c581aa2a133f9ac5347"
+      "inputs_sha256": "0cc3360c6bd3609d1e7504ca04d3ba55458ef1b8f3be1d252d12a9ef5dd297f6"
     }
   },
   {
@@ -20784,7 +20948,7 @@
     },
     "match": {
       "bytes_sha256": "f51d66cc785bb7807b1db2969002f460012db2585e4f4f739a9b4b9f25330ba8",
-      "inputs_sha256": "056f7b1982dae0d4858349bc17a2ee4b29c609cee790dd801dcebeabd1142cfd"
+      "inputs_sha256": "ab047d2962976baa5477c27ba2d90a0c895fb175a2d6a05bdb955d8b932e6495"
     }
   },
   {
@@ -20923,7 +21087,7 @@
     },
     "match": {
       "bytes_sha256": "3c9a30627e41ffc5f24d18bd11acd683138a61315ff2d68bb72c1c15d06898c4",
-      "inputs_sha256": "b3428dfa5562a75d6a3b7bb6e1983d8af7ab6ffbdeb5c6aff2f878e874a0bfb8"
+      "inputs_sha256": "3ac40591bb3a177019d74627ed55f35f94ac32ea5beb01bec6bc4961dd411f75"
     }
   },
   {
@@ -21036,7 +21200,7 @@
     },
     "match": {
       "bytes_sha256": "b954ca05e4596fc21704488916ff23f4863ddf36b3214b4feb57cffac4bc1f72",
-      "inputs_sha256": "0325962c28f62b58ad61a164698976155a0cedf6922c283cc89a1123bb989f00"
+      "inputs_sha256": "9f9ae8582cc597215ba2ad8d584e6cc462402964365daf23cc939b505e15ad3f"
     }
   },
   {
@@ -21110,7 +21274,7 @@
     },
     "match": {
       "bytes_sha256": "a9eede3643e4876a15354f7306064d902d1bad2e867cbdd58311383fe1ab17ee",
-      "inputs_sha256": "53fcd680a460c044c2b71300151084f50a39c85c7577698dbc10672cd49c3fd6"
+      "inputs_sha256": "1c8c6f193d4a3a3502d0a1df818e303d3600d8a7615506b3a791630429f757b6"
     }
   },
   {
@@ -21184,7 +21348,7 @@
     },
     "match": {
       "bytes_sha256": "262cc895dad944da6c85f9006f432bc3bb49949bc027bba6242c50648ae247e0",
-      "inputs_sha256": "60a206fd4261fa163ef0ba198fc0718df9f567f47000bb03badaef34107ae9ac"
+      "inputs_sha256": "c17bff8df7dd6ba5c8075199716229ff526ab62ef0b7d5c5171c5b78c9634ce6"
     }
   },
   {
@@ -21262,7 +21426,7 @@
     },
     "match": {
       "bytes_sha256": "ca01c8be7ffdfb4bd3675aff9ae7b31754529bcf8ea3d616f6d6c6906d8a0bd9",
-      "inputs_sha256": "b92778c8a629d8a403fe53bb058d2e2f1444ef0d3d4e2ef2804c5729f1447b34"
+      "inputs_sha256": "0eb7ef2e5865b7a8428a2a180a1c14e3c7f4cac5ad9c162b16931e82ef04c553"
     }
   },
   {
@@ -21350,7 +21514,7 @@
     },
     "match": {
       "bytes_sha256": "335fb6596e67f1c4c9845a5b5d4ce6f0e82ef72bfe1b13119c57abf228b478e6",
-      "inputs_sha256": "15177ead2d19bde0621d7913021bddabe9f065b93c36da5f7b5eb70b66645fcd"
+      "inputs_sha256": "9f1bc78a17a54aee186f796e537b531bef0c3326fa85991c924acc9a43183778"
     }
   },
   {
@@ -21406,7 +21570,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L22343": {
+      "$L22389": {
         "va": 280775638,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -21475,7 +21639,7 @@
     },
     "match": {
       "bytes_sha256": "e2c221f659b301ffbbb1bc265eaa68bb20b2dd4b90bfbfc7d61fd98d31c1e12b",
-      "inputs_sha256": "a9ec1cff3136a8e8a1675247701300cb022270e765f40feb2f2e98e3b7c3c674"
+      "inputs_sha256": "31f6878a5f25aca4bd2e461c9a7ac2f945b34188d89e84cda37ad25b190014e7"
     }
   },
   {
@@ -21551,7 +21715,7 @@
     },
     "match": {
       "bytes_sha256": "b10cb252bea251d20368ae517ce163fccec18a59659d66f6666e5e02ee66325d",
-      "inputs_sha256": "18d34ce7642a615daa63339af4d0c6fd5f39011585059937c7ef0de1d7d13321"
+      "inputs_sha256": "3bd61f2bd446fb21dfb852cfd0170a703061edfc3753f17b8402af22bbb3d719"
     }
   },
   {
@@ -21607,7 +21771,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L22720": {
+      "$L22766": {
         "va": 280775678,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -21676,7 +21840,7 @@
     },
     "match": {
       "bytes_sha256": "5b36a2431fb5faaba7d952dc0b38e3cbcf8fd226267784228b6d794389aca0a4",
-      "inputs_sha256": "fa5726c9e035e8fb7aeb0230e4829737660dc529d68f6e4fda0b45946d05507d"
+      "inputs_sha256": "2d2b51635fc3b509fb2431803be6769861bafcb94ce8b6eb9a47eb4ba9b7b009"
     }
   },
   {
@@ -21870,7 +22034,7 @@
     },
     "match": {
       "bytes_sha256": "964a5fc7d45906b53fa89dbcbe36d22d714a9bda33ac1c1b9bf3576c8c0b9cf5",
-      "inputs_sha256": "f8aed6c0c2a4e3b2ae99a45aa00369d2f52cfd65b6d181f46294eedb26cc7fd3"
+      "inputs_sha256": "972a38c36ee54f710222c40e04af1d69c4a904d9402031123e4c50ab43597740"
     }
   },
   {
@@ -21913,7 +22077,7 @@
     "identification": "basic_string::get_allocator of STLport, an out-of-line copy of the template member. The linker folded equal functions here, so it may serve others too.",
     "match": {
       "bytes_sha256": "b3691bef5c4a1c9dbae25e37dc10d6a275438baf4351260630eb84e03afa23b4",
-      "inputs_sha256": "8efd406dc6613f5e522f48915e150ee2b7b7265fa213bbaad929515790e456e0"
+      "inputs_sha256": "7aa57eef3bd8a94dd81d8baabe5fb40673f852428a6ae245c1a1badb78cd7c9c"
     },
     "coff_alignment": 16,
     "recipe_evidence": {
@@ -22074,7 +22238,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L23987": {
+      "$L24033": {
         "va": 280775761,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -22135,7 +22299,7 @@
     },
     "match": {
       "bytes_sha256": "1098714adbe4912c674ff357a064c32060e46d447207f36ef1fb0906be81dff9",
-      "inputs_sha256": "f6837d73f3e64743e91d1dbb9a38da5fccab861b3c17de0566de957da9f4f45b"
+      "inputs_sha256": "9e7301125dce0ee1779430f0e526234927f3eda99eef36f485bc051289b116d0"
     }
   },
   {
@@ -22223,7 +22387,7 @@
     },
     "match": {
       "bytes_sha256": "bce6c4d30b7d13dcfce7bf94c0b371bf584fb0bbcdc0c289b5588d3944bf9dde",
-      "inputs_sha256": "3486ced55946e804be14abd2f6da4d0b413c115ef7e74e579e4f2c0a60dc4e9a"
+      "inputs_sha256": "c8264d721f51c104d179a5daaad965c2a9da5226d4d0a8f863f5a2aba3e742fe"
     }
   },
   {
@@ -22279,7 +22443,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L23054": {
+      "$L23100": {
         "va": 280775798,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -22336,7 +22500,7 @@
     },
     "match": {
       "bytes_sha256": "49dcfe048947558d518a7297ab5efc6e838610d30ced6d6311f176eea7a37b43",
-      "inputs_sha256": "27d4afbeb29a5d20769f609454b54cc5f16a9953b8508e24e7da292727f27717"
+      "inputs_sha256": "739890ef7ce2fad4c272d3765ee0598f213138291856a6d61b7145d380236250"
     }
   },
   {
@@ -22412,7 +22576,7 @@
     },
     "match": {
       "bytes_sha256": "a60913ee2b4e6e9564ff796b0cfdbe62daaf0bde3e23e0d2538c8566d48fafba",
-      "inputs_sha256": "01eb9959b263a5f9d7fd85779e7df612d012b46ac3ea723d2c74b1e431fe45b6"
+      "inputs_sha256": "f6dc6a44d74923ac6b02a1196620b394d37da963a5412667ea47d048d160017f"
     }
   },
   {
@@ -22488,7 +22652,7 @@
     },
     "match": {
       "bytes_sha256": "95009872a6e6bf0b8facdd0e1b4d00fa05a2bfdde45a8106c068e0cb81a053bd",
-      "inputs_sha256": "61a1a983b8b334d710e8e6509bcf32029218b441183e93e26f24e503001c8e16"
+      "inputs_sha256": "6fe5fc17b7d4f165d14195af27d690f353ca524398ebecf81625a333cd5f8e17"
     }
   },
   {
@@ -22554,7 +22718,7 @@
     },
     "match": {
       "bytes_sha256": "982c66ca2af9f1d5d1ed93451f8138edf0355bb9e90f52ab3973f2d8ef3036b0",
-      "inputs_sha256": "830316abd9bc69e31b478d45bca763117a7677548635e654d57707d719706747"
+      "inputs_sha256": "d08e121ecb72bd26bc7c6d4b910c50ed8afa946b1f8ad0441708731251b0b9e3"
     }
   },
   {
@@ -22673,7 +22837,7 @@
     },
     "match": {
       "bytes_sha256": "49fd051f9eccb54ca394d12521dd7f20c65a68dfe35e1b668682686708622095",
-      "inputs_sha256": "84d8c1a9db785ee0a2ff53b44d2d2c423e9cb78bf95188539d8c5fe305f1828a"
+      "inputs_sha256": "440f7fc476cd96824d73c2574359b51b6dad903f109c3c2665a7f4eb1178e2ca"
     }
   },
   {
@@ -22753,7 +22917,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L24673": {
+      "$L24719": {
         "va": 280775833,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -22797,7 +22961,7 @@
     },
     "match": {
       "bytes_sha256": "43fb7a0a79264649056579f21f25ee948259f7abd300dcdf0f5802edb6f2cb15",
-      "inputs_sha256": "f7003d121a0eace259b8ad73241ef7ec7bf493e2a74d5460c26b7f09353419f9"
+      "inputs_sha256": "44dec77989725b340cafb48bdcfd5021b08d6c123ca8f599f7d14a4d3c1e60f4"
     }
   },
   {
@@ -22884,7 +23048,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L25040": {
+      "$L25086": {
         "va": 280775881,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -22924,7 +23088,7 @@
     },
     "match": {
       "bytes_sha256": "115e49651aec7c1419ba817088c911c7aa090c0d6a2f5e8f6a7c7f6621ed1a13",
-      "inputs_sha256": "acf8b170795ce4e9fbac643d036efaeb6e9cc2c1080fb9818e3418c6802169a1"
+      "inputs_sha256": "68505c5b777627407a65c5037c49ca81d90e77c0ef2c1dcf984e98155adacb24"
     }
   },
   {
@@ -23021,7 +23185,7 @@
     },
     "match": {
       "bytes_sha256": "289462baf292d038cf01bcd4928f1c36f13248340901a83539f6ea64f9a87535",
-      "inputs_sha256": "b047454b69a19c038a7fbd0a53549b3a3194572de177bf1711d77d709b6c9a15"
+      "inputs_sha256": "ea44b8152f98ec03182d9e3b924c81c4157c4e49dabe2a65f56f841401d42d91"
     }
   },
   {
@@ -23117,7 +23281,7 @@
     },
     "match": {
       "bytes_sha256": "16293879d60510ed6cd131e694f55cd067590c4eae2f084632e765f0ab416c2a",
-      "inputs_sha256": "edbd1ca8bec11410c77aff528670a2c4e276e1ced68ba61f7f5bb3c97bea34ac"
+      "inputs_sha256": "7f539f00b6b9c2f15a1facfff86e356c675d507af7850108cf65f4e9069e9889"
     }
   },
   {
@@ -23193,7 +23357,7 @@
     },
     "match": {
       "bytes_sha256": "d3fcd8fba2d04a43e24f12e6de653c563f301a32636515851408644845ebe52f",
-      "inputs_sha256": "15a2e2b33970a916ce3625c95e0ee5eddcdd4efbb8b2b024355d9bf91e1e01ed"
+      "inputs_sha256": "2e778742a0826100a0d35035bd3cb928a14464281c80686a6ce95b6e3c704993"
     }
   },
   {
@@ -23326,7 +23490,7 @@
     },
     "match": {
       "bytes_sha256": "83d8d843aa9fbf552f72e2fd6b0bc263d289992b9676b1beadbbbfbccf1c1d81",
-      "inputs_sha256": "b7084e37fb8c52fa2a108906db3ff76a087685220a4c1fd1d7ac86c245dd69bf"
+      "inputs_sha256": "324908a72df32346572cca125bca4dfe5ce55adadb988bb6b4f30da6764de44f"
     }
   },
   {
@@ -23483,7 +23647,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6881": {
+      "$L6927": {
         "va": 280776038,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -23535,7 +23699,7 @@
     },
     "match": {
       "bytes_sha256": "765446d9458f35d1d5227dda21688980fdaf10141171cce9b343260cb1cf923e",
-      "inputs_sha256": "50ca5fd30d94205dc474901b93836fbd3e6744fbaa6aa9e6285b3961d062aa55"
+      "inputs_sha256": "5e5617f57c804837051647e5944f7f67080abecff35a994858c57091f10cab5c"
     }
   },
   {
@@ -23605,7 +23769,7 @@
     },
     "match": {
       "bytes_sha256": "a7a1b38b8b273ff334c0a7b528467b52341927cb6899a33c6f702e9d928c8397",
-      "inputs_sha256": "8a5c831987bcc9ae30084a87c6e5e73c939fd001cbed01994b8e38dd3b176eb8"
+      "inputs_sha256": "cfa3facf78d7380f0ed4779a5dbd1ea6cb926ce7eacdca554a4aefc082adb4ab"
     }
   },
   {
@@ -23677,7 +23841,7 @@
     },
     "match": {
       "bytes_sha256": "2bd6993b4e78b83d677bfe25ee34cec5e977a090f54217f28ce451349787689c",
-      "inputs_sha256": "416652f1ce9a1ad424fc97abdedda1063b08c28f4022ff215a02f469714e86b4"
+      "inputs_sha256": "633bb42875c6da370f90b0745db8874990bd4aeed28c593f41b074afee1ab611"
     }
   },
   {
@@ -23727,7 +23891,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L7272": {
+      "$L7318": {
         "va": 280776094,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -23771,7 +23935,7 @@
     },
     "match": {
       "bytes_sha256": "2ebb059c9776468461c281f01d3a4b7cfacd6af1d0f1137829a426cce4a35c1e",
-      "inputs_sha256": "841ffe76881906e0e66dcff6707de1d6916135cd568b15593f75e90260198dbb"
+      "inputs_sha256": "6b0038efa777ab2b39a2a733d5d63493cbdc983b2589f51d8466d5ad2e0c34a0"
     }
   },
   {
@@ -23845,7 +24009,7 @@
     },
     "match": {
       "bytes_sha256": "5afa19e5f81a8f60ccfb1c4dac9f012dbe442c4478ea6a6a4089b724031949a2",
-      "inputs_sha256": "9213a484a1dbef73b1ab70dd8671d6eee5d2c7a2532046968d6530f5877b44fb"
+      "inputs_sha256": "943e30460a908ddd53c47fcebd1e5646975a943735e79e5b74e6915dc96a6dc3"
     }
   },
   {
@@ -23898,7 +24062,7 @@
         "va": 0,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "$L7428": {
+      "$L7474": {
         "va": 280776136,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -23958,7 +24122,7 @@
     },
     "match": {
       "bytes_sha256": "8761b85057098564c217f40578efc8161c4ec9c609befed9fff56395f0c4ba07",
-      "inputs_sha256": "3a0a3d504bf991519a69e2aedafedb67bdeeb702cd9a6f95370bfdda7d2d6640"
+      "inputs_sha256": "e8de0337d7a9b1bbe02298bd3bf855c97951c1de0d421ecfb5917f89e48cffe4"
     }
   },
   {
@@ -24008,7 +24172,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L7525": {
+      "$L7571": {
         "va": 280776171,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -24064,7 +24228,7 @@
     },
     "match": {
       "bytes_sha256": "efba87436d77d439c6a766050b159cfce8190392e2dfcfc466fb2018db6fd00c",
-      "inputs_sha256": "16af9990e73fb02167f770d09b3cfaf461018337c1dd5f434fd2d6bbac7ef9a2"
+      "inputs_sha256": "9eac3650b01d5fae6fc17e573ee824299ee7e523b2d90cc610f05d3791ae796e"
     }
   },
   {
@@ -24164,7 +24328,7 @@
     },
     "match": {
       "bytes_sha256": "f8357e52e1ad1ec6c3c7dbe88962aab7d1e56df611b7ec957f9be3a7533118a4",
-      "inputs_sha256": "cedb71264930357e2ca802cbef052a11373a220c5ae67fda9decf3add727324e"
+      "inputs_sha256": "59d623bcd76976847e9901f84f31b5a944db9514e6c381b4a2ced8ec83eaed32"
     }
   },
   {
@@ -24230,7 +24394,7 @@
     },
     "match": {
       "bytes_sha256": "487af822ca47f92334c9205be9934daa4caf6a9dcd2d5d350ffe5382050e4723",
-      "inputs_sha256": "cb658f6f65321ba3a271072a9d9b6faa5cf4ecdb436690c9723241ad6b83a1f7"
+      "inputs_sha256": "a60b116560aa8bc7813bc14b659c63c036daa3c05300ef76bc77e5ba36ae164e"
     }
   },
   {
@@ -24271,7 +24435,7 @@
     },
     "match": {
       "bytes_sha256": "696c7d1fbeff775ca43902f84223dc52054eca0e99697a88e8af33624a95dafa",
-      "inputs_sha256": "2a177b14c5963988595c365c664bb2a4a12810059ec3cf88531daa23f844f53b"
+      "inputs_sha256": "c3d8984799ecfdc3038af245b3fc2159e1a626abc4b921f53eacf66d3bc91ce5"
     },
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -24350,42 +24514,77 @@
     },
     "match": {
       "bytes_sha256": "b3c0ebf74efaaddd86af9d144b3a44233f5768bba98a8668a3773686a9f4ff19",
-      "inputs_sha256": "b78fd63657e95c34a0a72afd8778f443989bef36a3f61e51d10cd13f6dff5c43"
+      "inputs_sha256": "90cafa96a984ddc055e2c02c1901f7aad6f192ed0f7e184dffff058e4204f6b0"
     }
   },
   {
     "id": "delete-record-23c760",
     "offset": 2344800,
     "size": 27,
-    "inputs": [
-      "src/versus_record_deletion.c",
-      "src/record_deletion.h"
-    ],
-    "rebuilt_symbol": "@delete_record_23c760@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_record_deletion.obj src/versus_record_deletion.c",
-    "link_bindings": {
-      "@destroy_23c780@4": {
-        "va": 280217472,
-        "basis": "Unconditional cleanup of the receiver before testing the deletion flag."
-      },
-      "_release_record@4": {
-        "va": 279385360,
-        "basis": "Stock deallocation wrapper dispatching to the heap release operation."
-      }
-    },
-    "identification": "The read-only pointer at RVA 0x2e1340 resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "The scalar deleting destructor the compiler writes for clCDKeyMessage: its method table names this address, and it calls the recorded destructor and the library's release function.",
     "match": {
       "bytes_sha256": "d678000c07b09a78244e12eae68439c92bb0804e819a842c9d851d15821fba8f",
-      "inputs_sha256": "cb3eaa01c68284f552dfd4254133a1b3cd67182cb7fa97855bc8cefd11fb25d5"
+      "inputs_sha256": "cee7d4679e4f4728dd4ee7f81c2e6654f6364caa8a9c8f3babb0ab39a70fb072"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "inputs": [
+      "src/versus_ubi_message_buffer.cpp",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_datagram_socket.h",
+      "src/versus_ubi_socket.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_windows_sockets.h",
+      "src/versus_ubi_simple_message.h",
+      "src/versus_ubi_crypto.h",
+      "src/versus_cl_extalloc.h",
+      "src/versus_md5.h",
+      "src/versus_secure_hash_algorithm_1.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_stlport_list.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h"
+    ],
+    "rebuilt_symbol": "??_GclCDKeyMessage@@UAEPAXI@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_message_buffer_6gxgz.obj src/versus_ubi_message_buffer.cpp",
+    "link_bindings": {
+      "??1clCDKeyMessage@@UAE@XZ": {
+        "va": 280217472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16,
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -24489,7 +24688,7 @@
     },
     "match": {
       "bytes_sha256": "ae2b9c64587f92098803a093d047e66faaeea202f146e863635f9331d1eddfee",
-      "inputs_sha256": "05d430582c4526ea2f7ae60b97ebd244207671f2d8cc8505a94826d73a1d1a4d"
+      "inputs_sha256": "6ac590f840aad5bad787d32ca459cd8d68c13e1d984d732313d20d7a5adac77d"
     }
   },
   {
@@ -24509,7 +24708,7 @@
     },
     "match": {
       "bytes_sha256": "8b28fcf0180d892e954970b2a0aec01439b182b44ad8da378832d33509e70bd2",
-      "inputs_sha256": "bfb81b63f06bd8d16f65ab8b61f8ce011ec5b5fc8a4255ccc0c364ddce8093a3"
+      "inputs_sha256": "f24a341c18ca3ab19e6ecb794c076ca49bb69fb1fcfb27deba4b3b023e3d8241"
     },
     "inputs": [
       "src/versus_ubi_gl_client.cpp",
@@ -24566,7 +24765,7 @@
     "rebuilt_symbol": "??0clGLClient@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_gl_client_6gxgz.obj src/versus_ubi_gl_client.cpp",
     "link_bindings": {
-      "$L18884": {
+      "$L18930": {
         "va": 280776202,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -24753,7 +24952,7 @@
     },
     "match": {
       "bytes_sha256": "1edf28ed9a7be836e1d84fd0eee9a5b9005aeec7dcddabde50428e78b5bb33a5",
-      "inputs_sha256": "ed54d740e491db5bf21a53c7bb90ecd68717a93603a3cc2396afe795afec5971"
+      "inputs_sha256": "f3bb6e68e9f7ad58b38b8e696318ba476b01ade4ae546e20502cdf8f06988df3"
     }
   },
   {
@@ -24773,7 +24972,7 @@
     },
     "match": {
       "bytes_sha256": "d41c6906025b7d14d6bf6a842e8b3d25728de48aca48c22e1acacef1cce619fb",
-      "inputs_sha256": "d14b8a6d57b9597fc6ec5d5024b61e08ce308f6eff3c53cd3b65cedf08b1582e"
+      "inputs_sha256": "f43e51476d7e0654476e5a57fcb4a77aed55032c685d01ab6b6413a17f90b11e"
     },
     "inputs": [
       "src/versus_ubi_gl_client.cpp",
@@ -24927,7 +25126,7 @@
     },
     "match": {
       "bytes_sha256": "f52ab582b0b85794a0361c63e8a01cb7d33b019d41a8065a033b2c86e94ac952",
-      "inputs_sha256": "ab251a2cdb5ab6b22647fc3cc7c8cf9314e2d345044c1ad5916097e240e16da3"
+      "inputs_sha256": "1eafbba078d0550605da3f14891dd8174377ea77f2cbe17ba0c74daf9953100c"
     },
     "inputs": [
       "src/versus_ubi_gl_client.cpp",
@@ -25126,7 +25325,7 @@
     },
     "match": {
       "bytes_sha256": "0631ec5d81304d4e57ad342b2d56a766ddbe0f7e25d916ce502f516d78e8b2ee",
-      "inputs_sha256": "cba81ca1a5592d6997507f4d3fbf13be52946b7b781accbfe0873d76e58a9539"
+      "inputs_sha256": "d810ebd83c67568b84004aaa0c2c6b9d32df994a85e9c8608d6cbbab2089cae4"
     }
   },
   {
@@ -25498,7 +25697,7 @@
     },
     "match": {
       "bytes_sha256": "13508e75675b2a4d33be6eb6e9a3c662c80b5b642c5e26d4cb8a1d57b6859fe7",
-      "inputs_sha256": "2941990f12d7c39bd74c1b6bcf2b0da37664eec192bdc77605a207f47aa020fe"
+      "inputs_sha256": "6b2ab7addb36a108dd406c442bee44a2cfa8839d3e57106ec33d0e89016f3142"
     },
     "inputs": [
       "src/versus_ubi_gl_client.cpp",
@@ -25592,7 +25791,7 @@
     },
     "match": {
       "bytes_sha256": "13508e75675b2a4d33be6eb6e9a3c662c80b5b642c5e26d4cb8a1d57b6859fe7",
-      "inputs_sha256": "1f41d148cb2215df144162a89fb6bd2b7f2e93e0b66e82bf0cba76d0f188ab2f"
+      "inputs_sha256": "b10bff6a8fe9c1636cc57da6fb78f229c122510be97593c5c598e0e86bb3a364"
     },
     "inputs": [
       "src/versus_ubi_gl_client.cpp",
@@ -25760,7 +25959,7 @@
     },
     "match": {
       "bytes_sha256": "8ec6bc52f86d68ab32f0c5a0cb39eb7b0917ba23feb03212ffcce0834f02948a",
-      "inputs_sha256": "ca4889e38488f438e801c2f48006934f83e1a38a2e92232372fdfaa310b86968"
+      "inputs_sha256": "04b75d58e2c509bcd730a39ec4653a9b9bb98b7be660ca97af208a3cbede695b"
     }
   },
   {
@@ -25918,7 +26117,7 @@
     },
     "match": {
       "bytes_sha256": "5787d8665cdd5e51889072d755d79594849b68a1170cb36ee07ee5a5a867e4f6",
-      "inputs_sha256": "dbf2d43b41f3d6b32761813c96cdded87e881cdbf71a038df2f7e3dc1e5879dd"
+      "inputs_sha256": "6ad4dbe12b922c410413893c14fe738ef8b219ea96b8ff5fdca1e5b3a7c48f58"
     }
   },
   {
@@ -26075,7 +26274,7 @@
     },
     "match": {
       "bytes_sha256": "c3bed71369c407347e872f9c6ba2f0cc655ed011e15a5ca3ad816e506e6ca630",
-      "inputs_sha256": "2148a5cb6a7fb60dd5e2809acb13d26f6efc22e3bfbf773cb34e9a86a8fa39d0"
+      "inputs_sha256": "b4f003152bae5bf7f740e1cd1bb6b68365bfffec9972bf124b2aac6ed161e7e5"
     }
   },
   {
@@ -26200,7 +26399,7 @@
     },
     "match": {
       "bytes_sha256": "f26404771a10975dbb1a48557ebc0b56388a2e5846922c5b33aeb55fa78a83ba",
-      "inputs_sha256": "c41416f7144379f3df290eb6fbfd63a971ccb2179622042f6245f3e0950731d0"
+      "inputs_sha256": "8372a8b47c6b88d216a80441d903a22e24e14f23debe4b8d190fd86b3fb24b14"
     }
   },
   {
@@ -26613,7 +26812,7 @@
     },
     "match": {
       "bytes_sha256": "2efcf2980c4815521c25dc98efad5630de8fda405031e1c0707c66439ecedd93",
-      "inputs_sha256": "6cfc27d0abfd515230263fcb3e21cb7ccc34869a8e5920d21a780844afce8a5f"
+      "inputs_sha256": "cbd1ea7581ee2b7d12fed57537e6c2facab7e076faaf01557db88dac14decf97"
     }
   },
   {
@@ -26738,7 +26937,7 @@
     },
     "match": {
       "bytes_sha256": "5d8209b3f08ea980052ed1619a1a517a24c41d688f85e4abe068678a8405396f",
-      "inputs_sha256": "54916b87574c9dfc53d3086aad249d803d48234772040d3cb7721d08446f5720"
+      "inputs_sha256": "1404ccf2fb6b4605b71112777910dd4149c4ce4a26d6b24869de06a4984e4da6"
     }
   },
   {
@@ -27206,7 +27405,7 @@
     },
     "match": {
       "bytes_sha256": "40fee137a1a3e5650a3e25f8c6977d0ec1498b91535f566fc089c6f33b3c3a94",
-      "inputs_sha256": "fab3869b4484d44902d2a19e69cb43dadf16d50ceb998a25d51f781d15f88c4e"
+      "inputs_sha256": "78bf0ebbae9edb7683e7a25ce4b1310e05e0528622fa841a2645ba3af9eb9980"
     },
     "inputs": [
       "src/versus_ubi_gl_client.cpp",
@@ -27300,7 +27499,7 @@
     },
     "match": {
       "bytes_sha256": "b883b0823d2fbc6357f90188faf7090a6c03a4eb37caa2ae9721d17e117fa865",
-      "inputs_sha256": "ae68b2208d1c29444ea8723967d548d08c2c4531322792c3d2cda07f0fb18254"
+      "inputs_sha256": "f166cf02633d5633ea5346282c450f5dd6f130f198034edb88d95bb6bd471a83"
     },
     "inputs": [
       "src/versus_ubi_gl_client.cpp",
@@ -27499,7 +27698,7 @@
     },
     "match": {
       "bytes_sha256": "8b3508bee4dda0bc118ef90f35a23dfdebd6144f068a5bd889868281579f1995",
-      "inputs_sha256": "612116253ff5fbe2ba52d9b68a898ef82569c17f142ebcd691a9f1cbf12b8d45"
+      "inputs_sha256": "a00f7c28b71845d088567ffd9747e74769b76371e538721feba3b845a6896e15"
     }
   },
   {
@@ -27960,7 +28159,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L19357": {
+      "$L19403": {
         "va": 280776417,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -28032,7 +28231,7 @@
     },
     "match": {
       "bytes_sha256": "1b615edade3cbc61cfb9b25393f62aa32627ae8216a218b093a8a00a121ac22f",
-      "inputs_sha256": "e57428bed30cb30a4a825d1c470adbc92616c2880b7f75d981c6012176a38ff7"
+      "inputs_sha256": "36973fd72566d8f9adbf53462bcbd5c78c831e28266042101cdccd6a65c05cfc"
     }
   },
   {
@@ -28125,7 +28324,7 @@
     },
     "match": {
       "bytes_sha256": "d89f14701833ac0c77970ea21a083246b6f2cb17d15a05c6dc77da02b4479aff",
-      "inputs_sha256": "391e596c574a77ee1015c502fe9e212982a4b426572e120a3fa094e29aebae14"
+      "inputs_sha256": "e6dfe0be68ab8fdabc67435440ffe6468637ba493f1e9ff5c240a9dfb487ee65"
     }
   },
   {
@@ -28201,7 +28400,7 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "link_bindings": {
-      "$L19589": {
+      "$L19635": {
         "va": 280776474,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -28249,7 +28448,7 @@
     },
     "match": {
       "bytes_sha256": "c38e98f087728b09903040b075b97bb9c0627bba57e8ffe874b31d36597ac79f",
-      "inputs_sha256": "4c9c7232da6fc51ddebe53c892b611a15d15b4f1f9564b0310f40b444fe7ac98"
+      "inputs_sha256": "b5ee181a5be5a6b2af3dce3f19f747d78e43a36e9ff2972bd123c69dacae4db3"
     }
   },
   {
@@ -28326,7 +28525,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L19776": {
+      "$L19822": {
         "va": 280776578,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -28414,7 +28613,7 @@
     },
     "match": {
       "bytes_sha256": "79096a12267e7c8bc8dfc8ad4b4a2237338f71f475f17cf0a4290024e9f2cdfe",
-      "inputs_sha256": "1791680adef490871dc758092c724660db6758215a559f31a5a9c7804b7a62cf"
+      "inputs_sha256": "67ead9f6aed290917fecab6ab3e6b89ebf2896c2fabe82309c203588d8b7192c"
     }
   },
   {
@@ -28491,7 +28690,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L18880": {
+      "$L18926": {
         "va": 280776674,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -28571,7 +28770,7 @@
     },
     "match": {
       "bytes_sha256": "25c61cad740022e8f776efd5d13992b10d83cccd528390bb6c9dcfcf550f4de9",
-      "inputs_sha256": "4d49e46191039ae6a12f0971f7c27e0e96214c3807f17a7c16a2b5c33b8ed088"
+      "inputs_sha256": "6502909b270fdd5a73f2e487d95000dbdaa90d659104210c49689aab09862cb2"
     }
   },
   {
@@ -28648,7 +28847,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L18880": {
+      "$L18926": {
         "va": 280776674,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -28728,7 +28927,7 @@
     },
     "match": {
       "bytes_sha256": "e206d8494d3ad57c981da18c324fe369c16946eef1df59d5b8faa15ad0a153a0",
-      "inputs_sha256": "a6a80b9ae07f0eea04ce18d02172e97f20f2d8305897a79f408d22ecc48e4beb"
+      "inputs_sha256": "65f54af280d91abf19a0a2d5b13fd77f84cef9b223dccaeebb25c99bd4aa9357"
     }
   },
   {
@@ -28805,7 +29004,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L18880": {
+      "$L18926": {
         "va": 280776674,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -28885,7 +29084,7 @@
     },
     "match": {
       "bytes_sha256": "3f0c1602147ab3799b4fc51e8472d9e4d0f4a7438c81b447c9d770f07bc11f35",
-      "inputs_sha256": "bdb3a9af76472941781d255713b1dc60c95299a1321d50fa92a408453ae8c4db"
+      "inputs_sha256": "f5576f5d5d173ce5d68eddbdec53cbcbfbb7ebd230ce0703eb061637f3a0daea"
     }
   },
   {
@@ -28978,7 +29177,7 @@
     },
     "match": {
       "bytes_sha256": "76ee184750d86d16a3e1ab1b92a7b06bd79a3f82c942b3946179d10f1bcf5941",
-      "inputs_sha256": "6332efb9e82655863786f6c617be117a412d28633cd95cfe254105e10e23ded2"
+      "inputs_sha256": "ef9a9442bf9fd45972bfcb58f791382188585c71ae5e90591d174aa7011af5df"
     }
   },
   {
@@ -29055,7 +29254,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L20302": {
+      "$L20348": {
         "va": 280776767,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -29123,7 +29322,7 @@
     },
     "match": {
       "bytes_sha256": "0633147dbdc99b88ee01336ced0974aad3a0ac1946a68940415754440382441d",
-      "inputs_sha256": "4e37079b2613c6080e51cf45f2455001a5cfc21d2b6d5cd4a3acf8a48b72ea38"
+      "inputs_sha256": "ada1fef18ed126e0caa7775722dc71819f140410d37a5ea56a171637a1375f6b"
     }
   },
   {
@@ -29252,7 +29451,7 @@
     },
     "match": {
       "bytes_sha256": "50ea0abee9b7076f20604eded651951ef91bc8a641bf4160323ce405091e3c45",
-      "inputs_sha256": "0c61b44439613223a43852eff44647175ca2a71f578adf7a7066e9f1a558f968"
+      "inputs_sha256": "8b4070328ca723c183d4c41ce486cca7ca82877e0f1c58e014043fef67a285c6"
     }
   },
   {
@@ -29369,7 +29568,7 @@
     },
     "match": {
       "bytes_sha256": "ea6bae13f2a78f735af33f2513167380bac35e72b1d98fb11b4db42a13e87e25",
-      "inputs_sha256": "d4353ee5fdc3d8f26a19b9b5d171f5620617827ea3855517992fdd83e7af88a5"
+      "inputs_sha256": "f9800900f4f5dad06e2288b14ed87041ccf945032b453e84580b4e29be9a42f0"
     }
   },
   {
@@ -29493,7 +29692,7 @@
     },
     "match": {
       "bytes_sha256": "7ff98569ada77a2dde9ad9194a3433ef49b6babc4f04198e2a2eb91850477bab",
-      "inputs_sha256": "fc878399b931748fd0bb2e0db36ee94f3cfb483fb0cbe46b12a4ddc126782775"
+      "inputs_sha256": "54304af8e4265318c46b0fc76221f5fa32dc18f1e1ef1e541b320d1eca98bbc6"
     }
   },
   {
@@ -29594,7 +29793,7 @@
     },
     "match": {
       "bytes_sha256": "e07ac7c52fb1e8cce0be0fd30754f96900fe97b49db1660fd7867a717f44f5cf",
-      "inputs_sha256": "c4773fa70d01646128da5d7f6d13456f54cead54420fe215c09c33623f3db5fa"
+      "inputs_sha256": "8968b17210c91ee9a6af930d6a79a25ddda77db263ea920ba2278ed6688dee47"
     }
   },
   {
@@ -29691,7 +29890,7 @@
     },
     "match": {
       "bytes_sha256": "368a3bc48f70b3123ec70bcd6306f27b500f797241a75199ea3af92a2c9cb0cd",
-      "inputs_sha256": "7b3ef22aab9f628d4bfd28b6bc7cb772ef7adb81770e502e6fe793064451368e"
+      "inputs_sha256": "83625f6732e1f20b52b537f1067477ec493b0174c4bc938594c0e81f1ed4cc45"
     }
   },
   {
@@ -29869,7 +30068,7 @@
     },
     "match": {
       "bytes_sha256": "4792b8cd2d994761a2875e5606df506c110ace84524f59d5c0d05c26c437472e",
-      "inputs_sha256": "dcbd81799a92b9503c4a3d0d2cdc2916a6adf790e17f2b9f29527164f79b5af0"
+      "inputs_sha256": "bf97815e860d07caedd13feecc90ccada22cd466919debaf93e790e30bfe0256"
     }
   },
   {
@@ -29946,7 +30145,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L20443": {
+      "$L20489": {
         "va": 280776794,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -29994,7 +30193,7 @@
     },
     "match": {
       "bytes_sha256": "64b83c539a4b3061e1813e7bacf2bc3ee6f095cf95a4cc7aae161d6b5b32528b",
-      "inputs_sha256": "b049ee17682ebd9130d91af40ce7b87d84b939c354173db36be65c19842d1610"
+      "inputs_sha256": "819082cd1e7be03d5308e94ecf01c9f7d5e68d244231fec4107b2aeaac8c036a"
     }
   },
   {
@@ -30155,7 +30354,7 @@
     },
     "match": {
       "bytes_sha256": "99376775b0d5b76453dc67985d3ecfd4d57793bf4875aba0cadb6f201da0ab39",
-      "inputs_sha256": "6a6ef61ea8124782c6ab474cb8c0d5000525eb58ea0d71b3d9e4e1c31318eb68"
+      "inputs_sha256": "7c026681d0f5afab4fe9929e7c3af85b6694482efdfc4478ce16a53d1c425751"
     }
   },
   {
@@ -30525,7 +30724,7 @@
     },
     "match": {
       "bytes_sha256": "8d7acc97861970544f155d36f7a644bed64608a36ded919a07d5578398a7bed4",
-      "inputs_sha256": "3d212f5427eab410f4baea46ba62f696485a6c93d18926239f768f114c48c235"
+      "inputs_sha256": "a1db9c26babb121859e1a92b21f2158e96539d5eb2d91e8732e4283dd165cab6"
     }
   },
   {
@@ -30626,7 +30825,7 @@
     },
     "match": {
       "bytes_sha256": "0355c25be6ab3ca29cc3e96e2dc6a166bab1ad2891a4c4772509f037a2d764e4",
-      "inputs_sha256": "42cc551804e3256ce871fb76c327119d9637ec562d115e50dce88c5a129591d4"
+      "inputs_sha256": "9c26b219476d3f440498a49391437af98305e05db4ad6cd36e8f01f5bb92762a"
     }
   },
   {
@@ -30875,7 +31074,7 @@
     },
     "match": {
       "bytes_sha256": "90434790e29947e210702097c0e7615483e7742fa7d5282c4f4e59d723d248cb",
-      "inputs_sha256": "23c7bcca1b51a52aa7c91b58187f70398319dfb363a961d9da2784f05df564b9"
+      "inputs_sha256": "5ef67dba42c6e0b513462848213de8f11eac03b0aa142849d55db749020b6c00"
     }
   },
   {
@@ -31225,7 +31424,7 @@
     },
     "match": {
       "bytes_sha256": "111df305f686db227faa978009d02800997ac28a1e811fb04d320abf63d4e478",
-      "inputs_sha256": "b28e99ff8de5298343a6a42191ac96aae2428cdd4acc0668e21abe5a3d245135"
+      "inputs_sha256": "0546b72d3250d39c6e5b27790bdfde2dd475549e2ee45d7519035d13e1047fac"
     }
   },
   {
@@ -31330,7 +31529,7 @@
     },
     "match": {
       "bytes_sha256": "18c76833a9943c81239b76f24d57104deb9001a40f7faafe69100caac1eaa4ea",
-      "inputs_sha256": "a6ba7c2a0f352f83a95bf31fbf209e48b2650b34c54937d5d802afa39426d0d4"
+      "inputs_sha256": "8eceb2bde1310371f5ccaca246a1fa420ce51d9f64446ff8349e4e8b43581be9"
     }
   },
   {
@@ -31519,7 +31718,7 @@
     },
     "match": {
       "bytes_sha256": "9a65a53593f698d58922dbf99a1d975ad8a2e955755fe287b0ebf5d0db39853e",
-      "inputs_sha256": "a60762593a214efa0dd8e98e3915430c878397cd0f884ef14523ecd84ef6ebd4"
+      "inputs_sha256": "04bf17a30c5aa4efdc57ab13f91572366918ddad63d94e4b79ef16b6e25152b1"
     }
   },
   {
@@ -31644,7 +31843,7 @@
     },
     "match": {
       "bytes_sha256": "5652891eabd4ba1f8181f327d6ff22d1214873821795fe1b733dbf20b440518a",
-      "inputs_sha256": "8276c9a96cc21f905268e8a58da46a66b0fbea2210c9cbc10f207636daf2a536"
+      "inputs_sha256": "e8ffecfa83e577a4834ff4ab98d5bcb2b1067b1e38970813d0be3c7cccf5a842"
     }
   },
   {
@@ -31897,7 +32096,7 @@
     },
     "match": {
       "bytes_sha256": "2abadf254a95fe02f9733c66423f822b0d7c04d4e90a369289c937146478e7f0",
-      "inputs_sha256": "0b907d1d678dd983b722f3873cbfba43f5321a8b970b288a1b032883299e1119"
+      "inputs_sha256": "7e5c2f6ae59f441a4035e24ce19e1982c8e7dc0b7d121a96067a52e7469e4f26"
     }
   },
   {
@@ -31917,7 +32116,7 @@
     },
     "match": {
       "bytes_sha256": "66087375ded6c9f5f07b5db4c4231a270176a6ff8e570f77fe806f38e81f9053",
-      "inputs_sha256": "9d9416829557d26783a90285e33a3b31918cc57fef7d4352521ec15b2cd14486"
+      "inputs_sha256": "e03477081ba93eccf7f4c54005b874fdb70e963ae2741545ce344698822804cb"
     },
     "inputs": [
       "src/versus_ubi_clients.cpp",
@@ -32095,7 +32294,7 @@
     },
     "match": {
       "bytes_sha256": "5620e422d1e6298b2fa80bab3bbdcfeee6d3b5cc247f020d80805675eeb0885d",
-      "inputs_sha256": "65511b975dcf8559fe94f752507196e1756984d46f963e72ca53a08902c94391"
+      "inputs_sha256": "f8e1a789c89cf5ef6945e625bd9e6e1ba2ddab9d5742c2946f8ebf57d1f475cb"
     }
   },
   {
@@ -32115,7 +32314,7 @@
     },
     "match": {
       "bytes_sha256": "4db4894f44de48e69d912bbc21c50293b65c09cabab8825d738c987aa6189f08",
-      "inputs_sha256": "51c0f24956a3abd9515b548c342e0fd89ee5b8adcaeb851fe4a1a0f117effb24"
+      "inputs_sha256": "7d4ebe26fa2e097187780e486b3ef9cac301a8f6339fd2337bbaa65fe8aacb45"
     },
     "inputs": [
       "src/versus_ubi_clients.cpp",
@@ -32321,7 +32520,7 @@
     },
     "match": {
       "bytes_sha256": "6bb2a324eadb53d561fbe84c901d87484fad22d9278f4223e70619b1abd14664",
-      "inputs_sha256": "c774a62479fb908ac159aa3ed03e40fd4c500d32c30fc863853fce11dfe44f1b"
+      "inputs_sha256": "2a7fd6c04d8103c0e42925b81b1dcbaf1da622eb46f34e557ab1ffc4600a1d72"
     }
   },
   {
@@ -32414,7 +32613,7 @@
     },
     "match": {
       "bytes_sha256": "c5805fc9b31ca16156d34afec1a71a63e26804162b1ac2dbed9e5c97b26ce53e",
-      "inputs_sha256": "5790f241797a9db99b1ea3315f531fc2a95ca13b5d19c4568018f6ef88bc1767"
+      "inputs_sha256": "76107b2b83827de3cb6270bccd9b27301f6b4f86d4890df15de888c2ae464132"
     }
   },
   {
@@ -32834,7 +33033,7 @@
     },
     "match": {
       "bytes_sha256": "549f4955353747a7376a8fe3533a6f6c1b6be958232a23431b99544564cc7279",
-      "inputs_sha256": "04b849929909eb8f419054de4394e46ab02f71c7063c5b3901a21cbbdf0e908d"
+      "inputs_sha256": "b65c737c93017be27709f8466f1ea003518b6e753bae934f35050f00a3cb1c81"
     }
   },
   {
@@ -32997,7 +33196,7 @@
     },
     "match": {
       "bytes_sha256": "5158e50deddc9d066bf3b6d62a64927e4b17940864260b5dc70adc4a29af3279",
-      "inputs_sha256": "d1c23f8bc02c7d41d205bbcd56bcf409eec59dfa6c2ca97255b085e2157d9fcf"
+      "inputs_sha256": "95accf34595cc0316ba4cb4c94926c36f50073865d411cbd5455e547ce7c2e98"
     }
   },
   {
@@ -33094,7 +33293,7 @@
     },
     "match": {
       "bytes_sha256": "fcaf1d977375e7b27a3f6a5f0d86e7d0c9667039793dc0e1c001796d80bd7825",
-      "inputs_sha256": "7307494e9a7def5f2411155d568b320970cc6127b089aa056e033f57686c4eea"
+      "inputs_sha256": "c5910d888b937d534ea999fd17b9999bef748efbaebcbfe1fdd3c5162edc4311"
     }
   },
   {
@@ -33223,7 +33422,7 @@
     },
     "match": {
       "bytes_sha256": "a8cccb2ae7f7bc0921a546ecf8a0afab6b38121ac92a16fc0af8f1ec20706af8",
-      "inputs_sha256": "4c615610ffcf54b4057d7702499b18e2c8c3d455f4d05cffadcbfa6c00360b79"
+      "inputs_sha256": "1c758343fafd8083e33e01373a3bcc912775c94a05614f5969f54277b67656a8"
     }
   },
   {
@@ -33275,7 +33474,7 @@
     },
     "match": {
       "bytes_sha256": "b360c6b93bd99f768cdb5423942b4ce35fe607f17ad33ecb0875837dc59da5ca",
-      "inputs_sha256": "8c00be14ac48bdfa395a902a9ef62dd0600f9a11f61622dfb0b13ceaa8508b30"
+      "inputs_sha256": "88dff81ec3ab6819af2446297b6bae522ab3fbce448352e8a517b8a853e4cd8c"
     },
     "inputs": [
       "src/versus_ubi_clients.cpp",
@@ -33400,7 +33599,7 @@
     },
     "match": {
       "bytes_sha256": "dcaf47de391dad20c9bb85cb3062cb97145e4a0478644eae2bcfb9429180c963",
-      "inputs_sha256": "3f238c8390f5277e670cce195935b757d9459bd6d23aa5aac8d4c3e1535102f5"
+      "inputs_sha256": "74fa78d95197da3174c8b638033856e8db9f985d2e765d73fed959ae58b3f5c9"
     },
     "inputs": [
       "src/versus_ubi_clients.cpp",
@@ -33894,7 +34093,7 @@
     },
     "match": {
       "bytes_sha256": "495b45658b82f7732eb452110b3cae1f3576ca1b487e2afd4d57b59dddf0a711",
-      "inputs_sha256": "b0d12972c3dd773a71894bf3ca8b54b6cc908eccd95aead3b4d6da10a338c4eb"
+      "inputs_sha256": "ada955766fcf30eb689b6737be728c649239f12172ed12b346f6ab0a560a4620"
     }
   },
   {
@@ -33991,7 +34190,7 @@
     },
     "match": {
       "bytes_sha256": "2cd89574e2f2b88e054aeeeb292f3a2331c6f667d6fa56cf4083b0ac3a77d8e0",
-      "inputs_sha256": "7df5b496ce2d33cc6c31b083d31ee79fa43bbfd1b50c29e75d061271b7491c66"
+      "inputs_sha256": "ca398685e5f2d6721828a76596c7d353a43836fe167c25c68a8e274365f68588"
     }
   },
   {
@@ -34088,7 +34287,7 @@
     },
     "match": {
       "bytes_sha256": "2a090b108613b5b62271241e67c34cebfb8a78cb8f57df405ddcaea9fca14d18",
-      "inputs_sha256": "e06289ae79b6887ff3133542fe6baff1170eccfbfc16415821a44209b777fdde"
+      "inputs_sha256": "1b3953c9128871e93922532fb330e2f54bf68219a4a49beb852c8dddd400b468"
     }
   },
   {
@@ -34172,7 +34371,7 @@
     },
     "match": {
       "bytes_sha256": "20e9b07b15ece0ffbd46bad698261ad672249bf2a6f5600fd5671a0d94a749a3",
-      "inputs_sha256": "fe412c4ee0e3ea5c8c2ab08d187f68f8a587f464f6ab4c1bae3585c953935f1a"
+      "inputs_sha256": "47ce597dc560d7c02cfb14c3af0ccc09cdccaeca7c927dbd2abb79823ac6fcf0"
     },
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -34205,7 +34404,7 @@
     },
     "match": {
       "bytes_sha256": "33e012fdd0ab0a2547c8a0b83e12ba36fa1ce6bb126647292a8d08ae6b7d0298",
-      "inputs_sha256": "880ae404b1a100dfde9b2882f8ac94d3917aac2ab87e5335e1fab7f3066c6129"
+      "inputs_sha256": "742c768a89e628f8ac85302b04a2d2bf56bd6e9803316d3eca9f6c57f6ad7566"
     },
     "inputs": [
       "src/versus_ubi_clients.cpp",
@@ -34261,7 +34460,7 @@
     "rebuilt_symbol": "??1clMatchResults@@UAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_clients_6gxgz.obj src/versus_ubi_clients.cpp",
     "link_bindings": {
-      "$L21029": {
+      "$L21075": {
         "va": 280776824,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -34309,35 +34508,97 @@
     "id": "delete-record-23f720",
     "offset": 2357024,
     "size": 27,
-    "inputs": [
-      "src/versus_record_deletion.c",
-      "src/record_deletion.h"
-    ],
-    "rebuilt_symbol": "@delete_record_23f720@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_record_deletion.obj src/versus_record_deletion.c",
-    "link_bindings": {
-      "@destroy_23f740@4": {
-        "va": 280229696,
-        "basis": "Unconditional cleanup of the receiver before testing the deletion flag."
-      },
-      "_release_record@4": {
-        "va": 279385360,
-        "basis": "Stock deallocation wrapper dispatching to the heap release operation."
-      }
-    },
-    "identification": "The read-only pointer at RVA 0x2e15a8 resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "The scalar deleting destructor the compiler writes for CProxyHandler: its method table names this address, and it calls the recorded destructor and the library's release function.",
     "match": {
       "bytes_sha256": "a2f6911ee250fef8b861b4fef3cd4decf26c7bcf2860a294d1cacaa58f415561",
-      "inputs_sha256": "28d9976eda7b4703c1a3464760ddb828193f58f03c3f074d7fad34dc7cd34ad0"
+      "inputs_sha256": "085297b73497528eafbec551694cab9291c112a5048b1953c1e81a3d5cb94db0"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "inputs": [
+      "src/versus_ubi_clients.cpp",
+      "src/versus_ubi_clients.h",
+      "src/versus_ubi_account_client.h",
+      "src/versus_ubi_callbacks.h",
+      "src/versus_cl_extalloc.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_connection.h",
+      "src/versus_ubi_connect_elem.h",
+      "src/versus_cl_message_queue.h",
+      "src/versus_cl_message.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_stlport_list.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_data_serialize.h",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_datagram_socket.h",
+      "src/versus_ubi_socket.h",
+      "src/versus_windows_sockets.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_tcp_protocol.h",
+      "src/versus_ubi_fifo.h",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_lobby_client.h",
+      "src/versus_ubi_lobby_servers.h",
+      "src/versus_ubi_server_stl.h",
+      "src/versus_ubi_address_map.h",
+      "src/versus_ubi_query_client.h",
+      "src/versus_ubi_match_players.h",
+      "src/versus_ubi_player_results.h",
+      "src/versus_ubi_services.h",
+      "src/versus_ubi_pointer_map.h",
+      "src/versus_ubi_ladder_request.h",
+      "src/versus_ubi_ladder_results.h",
+      "src/versus_ubi_text_stl.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_ubi_service_proxy.h",
+      "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_shared_pointer.h"
+    ],
+    "rebuilt_symbol": "??_GCProxyHandler@@UAEPAXI@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_clients_6gxgz.obj src/versus_ubi_clients.cpp",
+    "link_bindings": {
+      "??1CProxyHandler@@UAE@XZ": {
+        "va": 280229696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16,
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -34475,7 +34736,7 @@
     },
     "match": {
       "bytes_sha256": "c91e26f0afcd6748acbd2080eb84c1764a10ef9cf489a8ebd4e075227c613b31",
-      "inputs_sha256": "d23aa6b6845c6916f661439337c797ea94b72f4935c1d21157650c73858463f1"
+      "inputs_sha256": "bcd6288924663a831ce4eee481dbb55091c42c4c79dbb1def7c0ec854a26904d"
     },
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -34589,7 +34850,7 @@
     },
     "match": {
       "bytes_sha256": "8ab31ae851fe21c26a0589a2c9c27811c208d031ba9710fa1564a5ed7ec6e53b",
-      "inputs_sha256": "e0452897e5ac8b0cad2068a63b2ac9862334a7057a43763caa4823064545a96b"
+      "inputs_sha256": "fbe54c254599423de51d80f4cb86838b73512d4eba16034fe0f3224339505f99"
     }
   },
   {
@@ -34686,7 +34947,7 @@
     },
     "match": {
       "bytes_sha256": "5191c5c9dac55142749fa7baa68b4944b97c762b1f72760164d69cc2f192ba13",
-      "inputs_sha256": "b858855c31d07f73cc6964682a9fde222c1ec00cc1adeac410df392eb6880a30"
+      "inputs_sha256": "90d5dfdaca2aefd7eeef3454b5a9e469c7eba01fd5ba54b680d677c37aaad1f6"
     }
   },
   {
@@ -34706,7 +34967,7 @@
     },
     "match": {
       "bytes_sha256": "08c4fd48b9af4b23c2ef1ada8d9a11ef890681c300db6b6a8e927f4f78c75306",
-      "inputs_sha256": "8206733492256e6da97277b70e510b9df5c7a4397ad743fc1140168a32d7d18f"
+      "inputs_sha256": "ee63452d907b0121bdaf2872960e7cfab5e3b5abd238c5eb94ba14ecc0196b4c"
     },
     "inputs": [
       "src/versus_ubi_clients.cpp",
@@ -34762,7 +35023,7 @@
     "rebuilt_symbol": "??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@VclPlayerResults@@@_STL@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_clients_6gxgz.obj src/versus_ubi_clients.cpp",
     "link_bindings": {
-      "$L22817": {
+      "$L22863": {
         "va": 280776864,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -34883,7 +35144,7 @@
     },
     "match": {
       "bytes_sha256": "06924d45c7d23863b9d327e6f8816e46d55a76e11bc22eaa5b0c0fc126fa66f4",
-      "inputs_sha256": "8823b51dc5ffb2c6a54a0ee58588278f97fc3e5f18a28caaf57a251be414c452"
+      "inputs_sha256": "d2580a5b8708dcc4884d737f23e6af50d8fd545f6209a9908bf7bd43e3d4dafc"
     },
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -34916,7 +35177,7 @@
     },
     "match": {
       "bytes_sha256": "14982b9f049ee84f78d5a90d4242b93950572ca6e870476a369658fd07bd52b7",
-      "inputs_sha256": "05dba4b5477b19f38393503cbb6a30980725547af18b74732bc7bb924b7ea735"
+      "inputs_sha256": "b39e6c90f494aa14b6d709f357d3b6e5ac5b12487f8c78cb195f66cd65147f7a"
     },
     "inputs": [
       "src/versus_ubi_clients.cpp",
@@ -34972,7 +35233,7 @@
     "rebuilt_symbol": "??1clPlayerResults@@UAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_clients_6gxgz.obj src/versus_ubi_clients.cpp",
     "link_bindings": {
-      "$L23105": {
+      "$L23151": {
         "va": 280776824,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -35106,7 +35367,7 @@
     },
     "match": {
       "bytes_sha256": "5d6fbd63166db354e21734b6c53f85e860dee38e6eb014d17ac74313d9e5f416",
-      "inputs_sha256": "5bc5ecc2824ebbcfc251d542f9389e0d55de6f73ebb8b520be2501efddb2a20c"
+      "inputs_sha256": "df47b71b8a709f364fdf97ca89879fc57c12aa8c9ada55f45a5c9184fd8e8292"
     }
   },
   {
@@ -35126,7 +35387,7 @@
     },
     "match": {
       "bytes_sha256": "c0a6dabcc6c1026dbbc7935bb15cc2e90edf31ba43f2b9c1ae4e3365c839c1ea",
-      "inputs_sha256": "67bb6daeeccd31f4c4f1742681176bf91c45e51aa887b7e934f5d6a97f5ad387"
+      "inputs_sha256": "3a5cd1ec52e413c4ff1949595cbf269ca197e9c00dc52c3577c18df9eaa6a28f"
     },
     "inputs": [
       "src/versus_ubi_services.cpp",
@@ -35173,7 +35434,7 @@
     "rebuilt_symbol": "??0ServiceClient@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_services_6gxgz.obj src/versus_ubi_services.cpp",
     "link_bindings": {
-      "$L16591": {
+      "$L16637": {
         "va": 280777146,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -35343,7 +35604,7 @@
     },
     "match": {
       "bytes_sha256": "4ac2b7fc08c20b865dc799990a0b68cf8faea25e0a5a2f47dbcd74b1fccc7aa7",
-      "inputs_sha256": "561b93b3922f1ec0060f6aa5a25b6b678083fb35b14af8ab5927177774873673"
+      "inputs_sha256": "2cd32a114fe9cfc33f6773a30b442ba4e7c494b3a145c9e676d8236947c26756"
     }
   },
   {
@@ -35428,7 +35689,7 @@
     },
     "match": {
       "bytes_sha256": "91d5089fc5831ec9080777c7c7e29871ec3f70f0e817b984ef12b204925fcbed",
-      "inputs_sha256": "8b8bf67aac16e49d811c3a931a8640ecf73ed2d50c4a952a076da605b4410b1f"
+      "inputs_sha256": "64f8973c4021af709912c2e5e0fb110e5d0a5c964cf7994f3e3053086be72c55"
     }
   },
   {
@@ -35512,7 +35773,7 @@
     },
     "match": {
       "bytes_sha256": "79c507f5dc01271dd9e93d5633aabf0169a830914b9428fa3da7182a50f6f260",
-      "inputs_sha256": "07207dc5149eb8045d4c22cbb4658be9eb3ae9b1d6425786656fef1be2adb956"
+      "inputs_sha256": "364f07e72ae14794f1938a186ae0e5a3a724c8a9d51a9c072f752cbbaf0d4c89"
     }
   },
   {
@@ -35532,7 +35793,7 @@
     },
     "match": {
       "bytes_sha256": "d9ea952053b90525e26a6834b95261b59fa5c02e8fa58dd6d9e8680da5592f24",
-      "inputs_sha256": "644cdabbb1da4dc2b42bcf4d6a864deb5b07136785fcaf7ff75e9010878c30fc"
+      "inputs_sha256": "a6b4b684db081337f31e2b1df3a6f3131038ce0bb00ce3a77a45296f234fffc5"
     },
     "inputs": [
       "src/versus_ubi_services.cpp",
@@ -35616,7 +35877,7 @@
     },
     "match": {
       "bytes_sha256": "05e3d945330541d07bd20c0fdddaf195365e4256141be9ef00e97070fd092876",
-      "inputs_sha256": "5a5b4cd1f4a3fca6e8405578dbe7c7a6e84f0ae965fcb53417923093c470306f"
+      "inputs_sha256": "9b68e0303c104acb7472ec8519f4740dbb0dfef4238d09f3beea280dfddbf254"
     },
     "inputs": [
       "src/versus_ubi_services.cpp",
@@ -35769,7 +36030,7 @@
     },
     "match": {
       "bytes_sha256": "88fb9ae854bcf3661bd2b0d47ca185dc1133daa5c89dab84808c1bfd3fab96ba",
-      "inputs_sha256": "f7c54595c74a7f9cd4ba43a7282623fd0b6162f2700672f04e611323253c2c85"
+      "inputs_sha256": "9cdb1da0c7de61fc5d50c15861ea803115a24a3c9683c206c3cbbd67b3717cfc"
     }
   },
   {
@@ -35858,7 +36119,7 @@
     },
     "match": {
       "bytes_sha256": "03e6d48c60f095e30fd8a66378cdadc5de280afe5dfe2734230d75d6cf6e78ae",
-      "inputs_sha256": "07f8d242798ec6abf354a6e0cb82c1c3d27f6c67db36fc500bcb772101d0bbe9"
+      "inputs_sha256": "94c9f6b6581ab8a101b4fd2171aa8fb32e8f108d6bc0e5235309ce41cf7f9840"
     }
   },
   {
@@ -35921,7 +36182,7 @@
     },
     "match": {
       "bytes_sha256": "7138aace524b6f56d3d8ee21482e3d6c259b1985208be4c5c18b714b1854d6ee",
-      "inputs_sha256": "ff5a2c180bcc216c40a55691de61fba3d4cd679f66c7502f9c790565b9d14c27"
+      "inputs_sha256": "03ee084be5e51f751a8e7c5b6ca0f985de557c5457d714ec774bd142ee19aa95"
     },
     "inputs": [
       "src/versus_ubi_services.cpp",
@@ -35968,7 +36229,7 @@
     "rebuilt_symbol": "??1?$list@VAlgorithmCall@@@ExtAlloc@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_services_6gxgz.obj src/versus_ubi_services.cpp",
     "link_bindings": {
-      "$L17038": {
+      "$L17084": {
         "va": 280777208,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -36017,7 +36278,7 @@
     },
     "match": {
       "bytes_sha256": "8e4022529448ba6fc574a0077b3dd76e9045064bc6849672405e58aac3e7ab27",
-      "inputs_sha256": "d57d10f2623b8c8a41ed8e4486ef801bb8b1841e9f5c795d1af33be7da7b28ae"
+      "inputs_sha256": "31e7e01ab6197c3623d0c05f63d94abcedbfeb47e9ca5fe95f0a70ed05a25e00"
     },
     "inputs": [
       "src/versus_ubi_services.cpp",
@@ -36064,7 +36325,7 @@
     "rebuilt_symbol": "??1?$map@IVAlgorithmCall@@U?$less@I@_STL@@@ExtAlloc@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_services_6gxgz.obj src/versus_ubi_services.cpp",
     "link_bindings": {
-      "$L17263": {
+      "$L17309": {
         "va": 280777176,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -36117,7 +36378,7 @@
     },
     "match": {
       "bytes_sha256": "6b649d37775e93a1aeef4061df58a8bdcd30028f5e12b11df5e9caa13b0d8235",
-      "inputs_sha256": "d12e80767fdfaf006c18c3419d8fb3639dbac871b29a46e1af8b89d9a2fad436"
+      "inputs_sha256": "242bd71cea5cd85b27b782620f0d1354fa758f8584c02d3d62bcf07aabf4ed28"
     },
     "inputs": [
       "src/versus_ubi_service_client_destructor.cpp",
@@ -36164,7 +36425,7 @@
     "rebuilt_symbol": "??1ServiceClient@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_service_client_destructor_6gxgz.obj src/versus_ubi_service_client_destructor.cpp",
     "link_bindings": {
-      "$L16378": {
+      "$L16424": {
         "va": 280777395,
         "basis": "Retail operand at the same position of the complete function."
       },

@@ -1,5 +1,4 @@
 // versus_level_scene_node_render.cpp -- drawing a level through one scene node (Versus)
-#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #include "versus_level_scene_node.h"
 #include "versus_clipping_planes.h"
 #include "versus_render_proxy_materials.h"

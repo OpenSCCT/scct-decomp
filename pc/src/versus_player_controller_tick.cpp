@@ -1,5 +1,4 @@
 // versus_player_controller_tick.cpp -- the per-frame work of a player controller
-#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_actor_tick_layout.h"
 
 // APlayerController::Tick, 0x130240

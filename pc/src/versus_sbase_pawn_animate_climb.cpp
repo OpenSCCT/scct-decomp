@@ -1,5 +1,4 @@
 // versus_sbase_pawn_animate_climb.cpp -- the animation of a pawn that climbs up or down
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_sbase_pawn_animation.h"
 
 #define INSTANT_BLEND_STEP 100000.0f        // name invented

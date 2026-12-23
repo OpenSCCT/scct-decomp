@@ -1,5 +1,4 @@
 // versus_line_of_sight_trigger.cpp -- the trigger that fires when a player looks at an actor
-#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_actor_tick_layout.h"
 
 #define TRACE_Sight 0x286       // name invented

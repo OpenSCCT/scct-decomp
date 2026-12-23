@@ -1,5 +1,4 @@
 // versus_splayercontroller_approach_view.cpp -- the view while the camera flies to a sticky camera
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_splayer_moves.h"
 
 // The angle of a direction, in radians. Name invented.

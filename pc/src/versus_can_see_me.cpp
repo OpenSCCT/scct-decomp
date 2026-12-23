@@ -1,5 +1,4 @@
 // versus_can_see_me.cpp -- whether a player can see an actor
-#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "versus_unreal_object.h"
 #include "versus_core_math.h"

@@ -2,7 +2,6 @@
 //
 // The bodies follow the retail functions at the given offsets. Never a unit. noinline stands for
 // the callers this link does not have.
-#define VERSUS_BOX_EXTENT_CALLED   // retail calls the copy out of line
 #include "versus_core_math.h"
 
 #include "versus_level_drop_to_floor.h"
@@ -11,11 +10,6 @@ extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
 #pragma intrinsic(sqrt, atan2)
 
-// 0x9e0f0
-__declspec(noinline) FVector FBox::GetExtent() const
-{
-    return (Max - Min) * 0.5f;
-}
 
 // 0x500c0
 __declspec(noinline) FRotator FVector::Rotation()

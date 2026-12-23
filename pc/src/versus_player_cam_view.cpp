@@ -1,5 +1,4 @@
 // versus_player_cam_view.cpp -- where the player camera is and where it looks
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_level.h"
 
 extern "C" int __cdecl abs(int Value);

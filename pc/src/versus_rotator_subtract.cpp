@@ -1,18 +1,14 @@
-// versus_rotator_subtract.cpp -- FRotator::operator-
-#define VERSUS_ROTATOR_SUBTRACT_CALLED   // retail calls the copy out of line
+// versus_rotator_subtract.cpp -- the copy that the program keeps of FRotator::operator-, 0x408e0
+//
+// The body is the inline one of versus_core_math.h.
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"
 
-// FRotator::operator-: kept as a function of its own at this address
-__declspec(noinline) FRotator FRotator::operator-(const FRotator &R) const
-{
-    return FRotator(Pitch - R.Pitch, Yaw - R.Yaw, Roll - R.Roll);
-}
-
-// Scaffolding for the link, not part of the unit.
-void Escape(void *);
+// Scaffolding, not part of the unit: a caller that needs the copy.
+#pragma inline_depth(0)
 void Driver_FRotator_Subtract(FRotator *A, FRotator *B, FRotator *Out)
 {
     *Out = *A - *B;
 }
+#pragma inline_depth()

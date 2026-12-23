@@ -53,3 +53,12 @@ UBOOL AController::eventbIsDamageVolumeSensitive()
     ProcessEvent(FindFunctionChecked((EName)NAME_bIsDamageVolumeSensitive, 0), &Parms, 0);
     return Parms.ReturnValue;
 }
+
+// Retail also reaches the class test and the difference of two vectors from callers that the link
+// cannot change, so both copies keep the convention of their class. Their addresses stand for
+// those callers.
+typedef UBOOL (AActor::*FClassTest)(const UClass *) const;
+typedef FVector (FVector::*FCombineVectors)(const FVector &) const;
+
+FClassTest ClassTest = &AActor::IsA;
+FCombineVectors SubtractVectors = &FVector::operator-;

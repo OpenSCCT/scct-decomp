@@ -1,5 +1,4 @@
 // versus_mines_launcher_use.cpp -- ASGadMultiMinesLauncher::execUseMine
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_level.h"
 
 extern "C" double __cdecl fabs(double Value);

@@ -6,11 +6,10 @@
 #define HIWORD(Value) ((_WORD)((DWORD)(Value) >> 16))
 #define LOWORD(Value) ((_WORD)(Value))
 
-// FAKEMATCH: the original is WListBox::ItemFromPoint (0x2135e0), which the link calls in one place
-// and expands in the two functions below; this copy stands for the expanded one.
-inline INT ItemUnderPoint(WListBox &List, FPoint Point)
+// WListBox::ItemFromPoint (0x2135e0). The link expands it in both functions below.
+inline INT WListBox::ItemFromPoint(FPoint Point)
 {
-    LONG Result = SendMessageX(List, LB_ITEMFROMPOINT, 0, MAKELONG(Point.X, Point.Y));
+    LONG Result = SendMessageX(*this, LB_ITEMFROMPOINT, 0, MAKELONG(Point.X, Point.Y));
     return HIWORD(Result) ? -1 : LOWORD(Result);
 }
 
@@ -18,7 +17,7 @@ inline INT ItemUnderPoint(WListBox &List, FPoint Point)
 void WPropertiesBase::SnoopLeftMouseDown(WWindow *Window, FPoint Location)
 {
     if (Window == &List) {
-        INT Index = ItemUnderPoint(List, Location);
+        INT Index = List.ItemFromPoint(Location);
         if (Index >= 0) {
             List.SetCurrent(Index, 0);
             FTreeItem *Item = List.GetItem(Index);
@@ -31,7 +30,7 @@ void WPropertiesBase::SnoopLeftMouseDown(WWindow *Window, FPoint Location)
 void WPropertiesBase::SnoopRightMouseDown(WWindow *Window, FPoint Location)
 {
     if (Window == &List) {
-        INT Index = ItemUnderPoint(List, Location);
+        INT Index = List.ItemFromPoint(Location);
         if (Index >= 0) {
             List.SetCurrent(Index, 0);
             FTreeItem *Item = List.GetItem(Index);

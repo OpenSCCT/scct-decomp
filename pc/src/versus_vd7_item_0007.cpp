@@ -1,6 +1,4 @@
 // Work item w4 0007: Versus RVA 0x123f30-0x1241b7 (AActor skeletal bone/root exec natives).
-#define VERSUS_COORDS_COPY_CALLED   // retail calls the copy out of line
-#define VERSUS_SQRT_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"

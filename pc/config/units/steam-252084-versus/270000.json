@@ -3,35 +3,46 @@
     "id": "delete-record-270040",
     "offset": 2555968,
     "size": 27,
-    "inputs": [
-      "src/versus_record_deletion.c",
-      "src/record_deletion.h"
-    ],
-    "rebuilt_symbol": "@delete_record_270040@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_record_deletion.obj src/versus_record_deletion.c",
-    "link_bindings": {
-      "@destroy_2702d0@4": {
-        "va": 280429264,
-        "basis": "Unconditional cleanup of the receiver before testing the deletion flag."
-      },
-      "_release_record@4": {
-        "va": 279385360,
-        "basis": "Stock deallocation wrapper dispatching to the heap release operation."
-      }
-    },
-    "identification": "The read-only pointer at RVA 0x2e1e7c resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "The scalar deleting destructor the compiler writes for clFifo: its method table names this address, and it calls the recorded destructor and the library's release function.",
     "match": {
       "bytes_sha256": "b5f43c9d8b67d68605ba83297c58ba9cb1c2175772acaf68210477b24b707d9a",
-      "inputs_sha256": "7eeb0f5007ec72e2775b90437f395f3696818c4e9fb6c53bfe9ead3c505a0b9a"
+      "inputs_sha256": "250a3d54bc54abfc8665175154f0848c9b69cd682f346357bf9e28632cf41b59"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+        "/O2",
+        "/GX"
+      ]
+    },
+    "inputs": [
+      "src/versus_ubi_fifo.cpp",
+      "src/versus_ubi_fifo.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_stlport_list.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h"
+    ],
+    "rebuilt_symbol": "??_GclFifo@@UAEPAXI@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_ubi_fifo_6gx.obj src/versus_ubi_fifo.cpp",
+    "link_bindings": {
+      "??1clFifo@@UAE@XZ": {
+        "va": 280429264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16,
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -657,7 +668,7 @@
     },
     "match": {
       "bytes_sha256": "703fc62044175a89bdfa81a1f9a4bb01d2721bf13d529900eac9c8ce8c13a72f",
-      "inputs_sha256": "6110b657b742028b40d28dc2627663a16adce8e16820bc71450962406fdcea15"
+      "inputs_sha256": "9de7a266f921d469fea895c7f907fa92d9da37caa00249199ba659f42dd145bc"
     },
     "inputs": [
       "src/versus_ubi_data_list.cpp",
@@ -678,7 +689,7 @@
     "rebuilt_symbol": "??0clDataList@@QAE@ABV0@@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
     "link_bindings": {
-      "$L6556": {
+      "$L6602": {
         "va": 280794989,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -828,7 +839,7 @@
     },
     "match": {
       "bytes_sha256": "d937252a82a7b17a090110c9d325eeb959b6fe7593fd5991754b3ceb708e6c7f",
-      "inputs_sha256": "06a456e14806ca60ebfd50a7e688ef69ddf0aea4fb2401e104114b475e3b66b8"
+      "inputs_sha256": "e138383d5205f2d386726dfa093756d558bf41bc47296dbc2e267d484071c277"
     },
     "inputs": [
       "src/versus_ubi_data_list.cpp",
@@ -849,7 +860,7 @@
     "rebuilt_symbol": "?Assign@clDataList@@QAEXABV1@@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
     "link_bindings": {
-      "$L6237": {
+      "$L6283": {
         "va": 280795200,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -991,7 +1002,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6986": {
+      "$L7032": {
         "va": 280795240,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1041,7 +1052,7 @@
     },
     "match": {
       "bytes_sha256": "67faacdef48d998a6c529c8d8917cfd028a15e2512ae02948d9131dd7396be4a",
-      "inputs_sha256": "3202aa93e8589eead97ff5d3c6dd83f8a67529bac352dec0215d6a40263ad8d1"
+      "inputs_sha256": "2077df297049ca9bca20af2437905f752d41c7dddaa589ed9f63cd122e7ff318"
     }
   },
   {
@@ -1083,7 +1094,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L7389": {
+      "$L7435": {
         "va": 280795240,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1137,7 +1148,7 @@
     },
     "match": {
       "bytes_sha256": "2e6fc912f7cb8f4c967b1fc3ddd20c305dc692f6d20cfb6b2e505137bab5f02c",
-      "inputs_sha256": "7821e33f7e9e882cb4b7c419c8d9be4185c607dada92c77950a4d8447656b4bc"
+      "inputs_sha256": "c97c0dc9b6ef5764b3a7f3c1b5f199fffaa2ac7c12124fb5f6d566544403c316"
     }
   },
   {
@@ -1197,7 +1208,7 @@
     },
     "match": {
       "bytes_sha256": "34cb6fc55f7651d383a7b11120c714780005198312b1056251c688f86ab2cfe6",
-      "inputs_sha256": "17acb9ee8e75dfa2d7a35cd21657dc0a728c013dd256470b5201e9b7b825f27b"
+      "inputs_sha256": "f7d791ed4f54f892197e0884cc78a42a43e0d0f114575108d6816d00aab4b1d1"
     }
   },
   {
@@ -1265,7 +1276,7 @@
     },
     "match": {
       "bytes_sha256": "4d3ce9ad42c5e32eedfee3dc5758d981153942ac25555e3e831ede76f5d9f490",
-      "inputs_sha256": "4d57d40b20e52b2e47bddd9698dfadbb6dfa070750e9fb805995f43f56c425c4"
+      "inputs_sha256": "7217a0bdc9673797ef8cd1d49a44f6d762c510e1d66966cf847ca4a8852db9f5"
     }
   },
   {
@@ -1319,7 +1330,7 @@
     },
     "match": {
       "bytes_sha256": "4a26addb00fb8348a9078bf0f52ad6a27c6147362e6faa5664676b4d327c1fcd",
-      "inputs_sha256": "80403d6688d63aa1b430af3eddf54691240eeecdf8a17817510877851b9b7a86"
+      "inputs_sha256": "faa6e37deaeb8c4aa64c4a9e5930dbd6e8369d0f3935007297e94f24a83357ef"
     }
   },
   {
@@ -1373,7 +1384,7 @@
     },
     "match": {
       "bytes_sha256": "c3814273d864cdb29123bdf22f39e34d0c3bf57c148c9531416d19afd480c78a",
-      "inputs_sha256": "008441ed14cfff2ef145e863e45a697eb2f441804d5cc47d8042eb988a63db21"
+      "inputs_sha256": "4a6b89deaa3c8128457e008af8d71f0387698422ff67702b49c8bcfc24a0e03f"
     }
   },
   {
@@ -1415,7 +1426,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L7907": {
+      "$L7953": {
         "va": 280795298,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1469,7 +1480,7 @@
     },
     "match": {
       "bytes_sha256": "1c45d69095d69c711e1c196b9b6b8a1fc837716db4a2ad6c882a8da0db1eb73c",
-      "inputs_sha256": "4f86c84237c7b7ea95a4a2fe0eb6ec9dd96ff6724f19623b84f2f2b2b1ca80e3"
+      "inputs_sha256": "354a3f7566f6c687cac9d7cb28c224cca2cfe736c7c348971ead534a54a9036e"
     }
   },
   {
@@ -1491,7 +1502,7 @@
     },
     "match": {
       "bytes_sha256": "d25fd9cae6f82cbdf64ab070c1b3750d4fd1a3b14234a6509b325935770e8f16",
-      "inputs_sha256": "65f0bcde7087de4e675db32fee631f88d479a94dc81bd9863c28f9337d6e7f0f"
+      "inputs_sha256": "267716602e09faa6624c4633fec0c18d8a3160d575475998550e3e2579b716be"
     },
     "inputs": [
       "src/versus_ubi_data_list.cpp",
@@ -1512,7 +1523,7 @@
     "rebuilt_symbol": "?Add@clDataList@@QAEXABV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
     "link_bindings": {
-      "$L8176": {
+      "$L8222": {
         "va": 280795338,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1611,7 +1622,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L8313": {
+      "$L8359": {
         "va": 280795386,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1665,7 +1676,7 @@
     },
     "match": {
       "bytes_sha256": "4526ccfea7b03042bf6d8e5e15ab030ebe272b3c580a1743393e272d26e5c0a5",
-      "inputs_sha256": "3aa4a0877e8a54d53feec66fac0cbcda164baca7f15cc058822a2c9b424ed4d6"
+      "inputs_sha256": "1873b3f55a55a1fe4afbe42e7b42435d495b91266a274f0faa2461aa2f36a15d"
     }
   },
   {
@@ -1707,7 +1718,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L8446": {
+      "$L8492": {
         "va": 280795386,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1765,7 +1776,7 @@
     },
     "match": {
       "bytes_sha256": "6f4310d1a1064fdcaa02fbdfe70c236462e817952f2a3618167ebba9cc73fae6",
-      "inputs_sha256": "64efcb6768a6575360c92dcb1101b326e6a49bc41447631cfe6a6f7d2f52e31b"
+      "inputs_sha256": "5d44e87dd781ad6e721235307f73a3240c327bfe64ddb49e6089df0cc8bd0d06"
     }
   },
   {
@@ -1807,7 +1818,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L8600": {
+      "$L8646": {
         "va": 280795386,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1873,7 +1884,7 @@
     },
     "match": {
       "bytes_sha256": "50590dece2bcc09423dd4f54d36fe6853ac8aa7a77589cbee19ac47aaa7514a5",
-      "inputs_sha256": "c056f9d7c39394b250c8ed16ebea31e6759d7ce73a5a018cba88037c71f3d036"
+      "inputs_sha256": "da7dff5a20b21abffb8dc2d179c9d2cf59afafddbc54df682ed1849927a23dad"
     }
   },
   {
@@ -1941,7 +1952,7 @@
     },
     "match": {
       "bytes_sha256": "b72c96bb62e84f5dc172367cacd32c93c1cba1fb17aec6606342313332263735",
-      "inputs_sha256": "435849aa952b42ed5293b8196c0d1f421a43f30442b1ab4e005aacbd222901fa"
+      "inputs_sha256": "92ec3df4c311434cefba6f03d200999f9a87014c06208006854621a77da40246"
     }
   },
   {
@@ -1963,7 +1974,7 @@
     },
     "match": {
       "bytes_sha256": "b5bdea273fbf77dc779c5d2834be3b31c4991e307ed07edd2f728da415ebafd7",
-      "inputs_sha256": "8733719b5a0ab3d7ebe258815c4e63699716a9cd3f1c7446ba9077af6138a3a9"
+      "inputs_sha256": "777186fac35138977478d7316f960540302542c8b37cc601ea0f978c46534c8c"
     },
     "inputs": [
       "src/versus_ubi_data_list.cpp",
@@ -2065,7 +2076,7 @@
     },
     "match": {
       "bytes_sha256": "dba5c8fdb1e2192b31ae562d61f335f3f92914a7bb482b924a562e8314aec31c",
-      "inputs_sha256": "292640761027b0ce1ddfe12a2cc08872fcf461397f1e9b7beb65fc38ff63d41b"
+      "inputs_sha256": "868df34b80c3020cdb8ff03aee31e48127c22953a165e629fd2579434fae90b6"
     }
   },
   {
@@ -2119,7 +2130,7 @@
     },
     "match": {
       "bytes_sha256": "393d04b0009d787afbcb7e131a84f44a2b4922e172e97bfb49894cdc1c219615",
-      "inputs_sha256": "d057eb74eaaaaf1528e6cf2ef16cd6cfa87616e657d01efdd34359514559fd96"
+      "inputs_sha256": "5f08e66b604fc9222ae96e926007f9b106509d846fa21504a419a764cc6418f3"
     }
   },
   {
@@ -2178,7 +2189,7 @@
     },
     "match": {
       "bytes_sha256": "ab036d014c8619a88798ce7a001720eae6a19c8abf5115c59bb3387296a3696c",
-      "inputs_sha256": "2c1df5e291f5a050632a31f98c3bcc2e9443f9f71c41b4ba8a33b79eba39816f"
+      "inputs_sha256": "1916e07f802d1b921efb616c0bc60e2510c6c9b752548c8d2ec0527dbc260ede"
     }
   },
   {
@@ -2232,7 +2243,7 @@
     },
     "match": {
       "bytes_sha256": "d67ea1dce09abbf0150eedac3f4ec8a409955847c02f8288d79c1598d54f0cab",
-      "inputs_sha256": "ebab9f270df62c84f2b9c31bb5e9815809b154b2df3d54b11401fc3310afb6ec"
+      "inputs_sha256": "a215a0c8c394a5a3bbbde2cbfdc16d9500e8a2dafa509bf9a22240a5244657e7"
     }
   },
   {
@@ -2286,7 +2297,7 @@
     },
     "match": {
       "bytes_sha256": "8ba7f0c7b22b3dab1f37130cf8bbc7fc2edc55361b2eb25eff0b2d6a68305808",
-      "inputs_sha256": "58082721883297a3f75992ca749a9091adc45417df988642bc6d6434f876038b"
+      "inputs_sha256": "6158db5be8e6506680e3a4864a5ce50307bc9e01b8fd3756044c9fd53d119f95"
     }
   },
   {
@@ -2328,7 +2339,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L9804": {
+      "$L9850": {
         "va": 280795451,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2378,7 +2389,7 @@
     },
     "match": {
       "bytes_sha256": "f91e571a69b3ef4d442d84aa0512efe8d97b6980e4a1fc61ffaebc26da727f66",
-      "inputs_sha256": "39de5c2d0e3346e0bb1e41b008adfe5583056414216bd85e27fe61ad00aab7f2"
+      "inputs_sha256": "7e166e530899b7e4c23b9e0d8162a7a7e84b8d9e296e6fccf9ec9ef3a5b2c997"
     }
   },
   {
@@ -2420,7 +2431,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L10243": {
+      "$L10289": {
         "va": 280795515,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2474,7 +2485,7 @@
     },
     "match": {
       "bytes_sha256": "3484e89ebdb0234f5e43ba05f8be6cdab40a0173c91c02e3c8fe8d09a7425433",
-      "inputs_sha256": "641858b3cc6350f3de0347ee568564a4434e08ca2d7d091eaebf6d3871be9f9e"
+      "inputs_sha256": "b98de665e5e1b73ff2fb403415c046e30d9c323ec6badccc119d45788392357c"
     }
   },
   {
@@ -2515,7 +2526,7 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "link_bindings": {
-      "$L10454": {
+      "$L10500": {
         "va": 280795451,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2569,7 +2580,7 @@
     },
     "match": {
       "bytes_sha256": "ec3b89feceb6c4a5b60888d326d8ebcd47f00e5d8788e27cb4d9838acbad03c1",
-      "inputs_sha256": "976090f73415e872ce3d6bb4cd1f2fcc8bfac4a598ad939d376c3df79737e233"
+      "inputs_sha256": "4ccadfc1d55c9ac736453df4e82d033bae012584900225429e71887b9f7b6d46"
     }
   },
   {
@@ -2611,7 +2622,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L10665": {
+      "$L10711": {
         "va": 280795451,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2665,7 +2676,7 @@
     },
     "match": {
       "bytes_sha256": "a95cb2ef8f1b2eecd335f10094a3d8355a9d556b4b63a04938c53768a305988b",
-      "inputs_sha256": "2f76c580ab8d3a5def345ebdc18d0d30aeed31b6333fd2722be2c913fbb22074"
+      "inputs_sha256": "301ac4493a17d152c8a701481ce3d6db5a7aed623a5bb128984167d1ad1b433e"
     }
   },
   {
@@ -2706,7 +2717,7 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "link_bindings": {
-      "$L10896": {
+      "$L10942": {
         "va": 280795451,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2760,7 +2771,7 @@
     },
     "match": {
       "bytes_sha256": "5e2b7bc839119f06ffb0defc97af8d317af1f5b24e32fc03c773c3e3025024ad",
-      "inputs_sha256": "61c94b981415137e4a2fe26ede83b5d983dee07e43860cf750da0dcf49876da1"
+      "inputs_sha256": "05ce066fc6d86108af2128771a7fd14630174ea2a0feaa0cf588113827c41538"
     }
   },
   {
@@ -2802,7 +2813,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L11199": {
+      "$L11245": {
         "va": 280795571,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2856,7 +2867,7 @@
     },
     "match": {
       "bytes_sha256": "755cb9e7d9cdc8912bc02e5e1f8ff686540b70001269ce73c6622cf8ba94787c",
-      "inputs_sha256": "9d480fc08a4311e36af5fd047d842f664cd4e74b1a138ed84064f3feddaa52f6"
+      "inputs_sha256": "cbf12ab02e4dd9b1318f48781631f55188899252c586e875ed119f113ebb681d"
     }
   },
   {
@@ -2910,7 +2921,7 @@
     },
     "match": {
       "bytes_sha256": "bc9faf7309a1d3fd6e04da455d0c322500a00f627852d7a8f8e7793fcf5e54d4",
-      "inputs_sha256": "0ae35b6bf78d4b1d9806882293c71f6f4fbf9edf3be9264cab9003d823e48af3"
+      "inputs_sha256": "c71096033f5108f3fec1f6e50534f2080cc68a4c50b585b1ca24a4d9d711def1"
     }
   },
   {
@@ -2970,7 +2981,7 @@
     },
     "match": {
       "bytes_sha256": "e298a54dc2bb793c28c37d9c45b06d766642a301b83c9d319da5cdca198e4b7f",
-      "inputs_sha256": "83aa92ef40dbebcf76ae044860e366c120e39b9389340a621f55dfb8516958e9"
+      "inputs_sha256": "c2d58c2546c1bf930c88edd5ba676bda21e8a50ff9eaec6d00d89566b270a5aa"
     }
   },
   {
@@ -3012,7 +3023,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L11432": {
+      "$L11478": {
         "va": 280795640,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -3074,7 +3085,7 @@
     },
     "match": {
       "bytes_sha256": "4a20ad1b70811486012d4940e1f37a0c734992133c81a285a1c47114dac848a3",
-      "inputs_sha256": "7e345510e9811fa80dd2ef72e8fca3c2bbb1839e4fba160bb08d9e89afeb5f82"
+      "inputs_sha256": "4090f4302e092dc27bf270ebe6f5b05ffe5ff500880327111a51ea840059624f"
     }
   },
   {
@@ -3096,7 +3107,7 @@
     },
     "match": {
       "bytes_sha256": "5faae76a9ac6c5369be0f2b28a7e94e2ff7382e6a328286222da1039c60a41de",
-      "inputs_sha256": "cdc537deec59a4ce760dac3c991ba118306cec81b9e5869445af7069ac724487"
+      "inputs_sha256": "95ccd5ffa493b64254c79f68c43abb7a879aeb9e2903e6a0f1e6b3cc97d0c9f3"
     },
     "inputs": [
       "src/versus_ubi_data_list.cpp",
@@ -3117,7 +3128,7 @@
     "rebuilt_symbol": "?Deserialize@clDataList@@QAE_NPBDI@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
     "link_bindings": {
-      "$L11609": {
+      "$L11655": {
         "va": 280795704,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -3220,7 +3231,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L12675": {
+      "$L12721": {
         "va": 280795775,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -3283,7 +3294,7 @@
     },
     "match": {
       "bytes_sha256": "b56c237759c79a774a12f48fd43189876be5f9179b1dbb27e0ac2e5c5de14254",
-      "inputs_sha256": "401e371691e7e2d350cfaa122c2e51144c31da070d163000df3a533fe312fc97"
+      "inputs_sha256": "feaafbaca17faab19652f93efb30006af5bf2405a0031f24538229a0ead4d488"
     }
   },
   {
@@ -3405,7 +3416,7 @@
     },
     "match": {
       "bytes_sha256": "5f45b28c2377a3707b3f111ae8b6f62635c13b2913104dfdc8462eddb2db5f12",
-      "inputs_sha256": "adbcf53c8398d580444f7512ffb64578a84300dcbe1f79535facf8f52ecb9546"
+      "inputs_sha256": "35495bec5960cbc00dfbeca608bf9b9597deeafc4813e4889b9e04c6603d0c11"
     }
   },
   {
@@ -3464,7 +3475,7 @@
     },
     "match": {
       "bytes_sha256": "db75e11128e6a2a1a0cabc8c8052ab5b26218dff43d8187d713ae2f02253577c",
-      "inputs_sha256": "22df7e7bf26ff2fb7d29cb172547389123f3ffc37cc62d07abf9bbec4ece3bdf"
+      "inputs_sha256": "b245a61d038fb10f7891d15bf8f98834f2cce67cbe000747c54e1fb5ffd297a2"
     }
   },
   {
@@ -3510,7 +3521,7 @@
         "va": 0,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "$L13625": {
+      "$L13671": {
         "va": 280795803,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -3561,7 +3572,7 @@
     },
     "match": {
       "bytes_sha256": "130c3462ce2cd69c3ae1827fe8fb420d0aecc32c3049ce9c869536f3e1c0460a",
-      "inputs_sha256": "655dc63bc0bc52136080644e9df9dde99a66525bbd8b2a761a26dee0e16fd6dd"
+      "inputs_sha256": "191383eca89a329f467dc4b67ec9f78fa5e72770a64d10ee5558192c494c71e9"
     }
   },
   {
@@ -3628,7 +3639,7 @@
     },
     "match": {
       "bytes_sha256": "35be38925336f04c9bd67fb93a4fbf8aee8dd96135b489e38771b8ac4cc17980",
-      "inputs_sha256": "9df0e1e813979a183875b322c9e4ea418a5c8b60677b585db5a873acaa3df90c"
+      "inputs_sha256": "c52331764d37010cb6f77a7929362375bd097f71e3c0a24efebd229d3ae3f428"
     }
   },
   {
@@ -3692,7 +3703,7 @@
     },
     "match": {
       "bytes_sha256": "802ed563b0da291f9c64c4b12859e51ec84b20453ee7555efc34a3b310e81c1b",
-      "inputs_sha256": "1c9bbfa0420e118a97f32b08b644e6915f5dd80849bbd8aea8b1ed5ae0709121"
+      "inputs_sha256": "1da71ab8af085854c4b42e0abb3aed08e48269603ee955bb59af2acecb3f92bd"
     }
   },
   {
@@ -3760,7 +3771,7 @@
     },
     "match": {
       "bytes_sha256": "dae1b9bccfd857f866bf6f55e1998cd12e36cd7e0f833031e1f5c0a0625e0ad3",
-      "inputs_sha256": "b066fc394cf3908a11c3f5c9fbe822ec0559d337743b8acc57323429cff55b12"
+      "inputs_sha256": "c7af2b6eb16ba60e5edb260ea57d259c0d8d0ea027c6e71abb163be77f02f05d"
     }
   },
   {
@@ -3818,7 +3829,7 @@
     },
     "match": {
       "bytes_sha256": "1112e6f999beb333c0875ac9d54ad149a6691db37eba764d560e1c928d058b1a",
-      "inputs_sha256": "edb3a287c9a6e0521ecb666d1de7e3cb1b0c142321845da15daff2b9efbfbbec"
+      "inputs_sha256": "6b14b6402aecbddc610672733accf9be8b0bf511024dabf2b70f802702a8be22"
     }
   },
   {
@@ -3869,7 +3880,7 @@
     },
     "match": {
       "bytes_sha256": "4c9028315fb53f8183767519262f41e90baf3e3cf72aace4e9f355ad7c8ed5f2",
-      "inputs_sha256": "3163a70fc5d5ec91a368f3356dc9bad7734b168f9f8509758a962c3f216f37d2"
+      "inputs_sha256": "43e9a3bf40f4cad5adbd1f2fb28846db7f3c976df5f6fb2f8ca362966888dcc5"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -3939,7 +3950,7 @@
     },
     "match": {
       "bytes_sha256": "c74d76d4b02e1e828413819f1e7f86fa08b61f4c633b3cbcc4cb4d4d76d6c79d",
-      "inputs_sha256": "f7bfc21ac9d66bc48bd567bf09993f1d4a7a79a063e1e00915745787e47c143f"
+      "inputs_sha256": "cbab5ccb1b3a48828c01709c80110a70033170f2d0d48b4c1ca65e6569c36562"
     }
   },
   {
@@ -3980,7 +3991,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "9d58dd642b7679aca6e9989f4d6e182e5f6eaeee2aebaa90d8e76e3cfd3482e0",
-      "inputs_sha256": "16ef8784b37ea97a1a840494627099bf147b233a5de66e984e4a671a40340314"
+      "inputs_sha256": "0b555a2ddd507b89015b3ac78ff6dcf67ab94b592ec14c1230a9cb054448dfff"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -4070,7 +4081,7 @@
     },
     "match": {
       "bytes_sha256": "887ac958d40611af9f97ac158bca718cf9687874f5505cab0313cadca4157c56",
-      "inputs_sha256": "746041c90738ae44c7dbed8a8da829dd244db2089eb514150c0d219b480ae5b1"
+      "inputs_sha256": "008fab23a6dbbf5c167c2d8c1d5ff61b1b9547734432ac6a846532cf59a612c5"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -4148,7 +4159,7 @@
     },
     "match": {
       "bytes_sha256": "357c95ea6e8646541c92fe1d3d0fc1a9b33a6b6a9825cf32bc737d5634c62b04",
-      "inputs_sha256": "20c6c18af3b0fe52b109b2b87a1da56e6da2ecef847448eb770cb9d92120d6f8"
+      "inputs_sha256": "da3a43d4ddf75e4c01dc46ce66b1e6502f32e74d46ef6ba806471e9e2b57e5ac"
     }
   },
   {
@@ -4189,7 +4200,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "acadc52a356731528e5c9fceb4d8243a12f150ef38eef8b7a36652024135016b",
-      "inputs_sha256": "bb4cd7765e00ec7b462bf74425f607567a168484c0d789b7cf6e62c0ac76f571"
+      "inputs_sha256": "e2f3e8675966400c9ba396f531e6774c81e1187d4fd5662a5a4e264725b6e612"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -4237,7 +4248,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "060658c2207826b496746ba61ad0db12fbc8a6c57638d4c07e588e8b02eb6a2f",
-      "inputs_sha256": "4923755404cc42a47ca848eacbd52a9fae3da28f33564a636b433a21fd56a462"
+      "inputs_sha256": "cee04ecd81646e0001c64fdc5b985660ef7962b7038356bc497a9bc38c1586df"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -4285,7 +4296,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "e639bfe3efc2c2df70c29f307a39ca87fae71ec4f006386f99938a584ff67c93",
-      "inputs_sha256": "ef34e270020381407c9ed8e4f7c2b71293a961668b0eb6bf48e128c5066a4c9e"
+      "inputs_sha256": "1cd2547a6ae874b68ca83c09300241401a287495449267ef6b79b61cdb4874d7"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -4333,7 +4344,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "b7bd9eccad64400217c35647d73def30cb590070fdf477ff01b2d56b7eb0ccf4",
-      "inputs_sha256": "c8a4ab592af50e4b42a9e6bda3f9f34d53b8f8142bb626e5f9af827bdfd92467"
+      "inputs_sha256": "712900c54f631cdc4363104d5d41b5c70b3cd53e3d9048a5524a2a18945ebc09"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -4381,7 +4392,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "2489889fca96580805e19d932c314c14265ad031950f0dd3d83e382ff598a6ae",
-      "inputs_sha256": "b51b8d20ad584296061379a638165ec2ca23a88946febe38425495056e7423a4"
+      "inputs_sha256": "68f5719f635a10b3e8c166ed08cf6b947f5e0d19494a48cddc03e4f5a8cb4335"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -4395,35 +4406,62 @@
     "id": "delete-record-272860",
     "offset": 2566240,
     "size": 27,
-    "inputs": [
-      "src/versus_record_deletion.c",
-      "src/record_deletion.h"
-    ],
-    "rebuilt_symbol": "@delete_record_272860@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_record_deletion.obj src/versus_record_deletion.c",
-    "link_bindings": {
-      "@destroy_272720@4": {
-        "va": 280438560,
-        "basis": "Unconditional cleanup of the receiver before testing the deletion flag."
-      },
-      "_release_record@4": {
-        "va": 279385360,
-        "basis": "Stock deallocation wrapper dispatching to the heap release operation."
-      }
-    },
-    "identification": "The read-only pointer at RVA 0x2e1ec4 resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "The scalar deleting destructor the compiler writes for clDataRef, shared by clDataStrRef and clDataLong: its method table names this address, and it calls the recorded destructor and the library's release function.",
     "match": {
       "bytes_sha256": "92a4a4343d1109ed19aaa2fc2d8b3c109de2a5916904e108c4027a2fda49bbb7",
-      "inputs_sha256": "7fa38bc002c03c4f837f4f8a8a83f3267c8d6de072f6f2268b8ee3a451a50efa"
+      "inputs_sha256": "4a0df95c4f2aefb79d501fe82c33a2e4da6dfc5ce1d6f174883701150e948c64"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "inputs": [
+      "src/versus_ubi_data_list.cpp",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_stlport_list.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_data_serialize.h",
+      "src/versus_stlport_vector_members.h"
+    ],
+    "rebuilt_symbol": "??_GclDataRef@@UAEPAXI@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_data_list_6gxgz.obj src/versus_ubi_data_list.cpp",
+    "link_bindings": {
+      "??1clDataRef@@UAE@XZ": {
+        "va": 280438560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16,
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -4483,7 +4521,7 @@
     },
     "match": {
       "bytes_sha256": "5909c9d2cc73ab0ef5a0f5e6eb60cff2d4993e5687d3db207564d149fe586945",
-      "inputs_sha256": "6fdd61c6924e741ec809eb29917037d04d1ccc26c1b8942199085e72de4f0d72"
+      "inputs_sha256": "71b1083b14d642699c0eedf7afdb2fa1969d5ea85ab100d5fc2dd7f48b31c31e"
     }
   },
   {
@@ -4551,7 +4589,7 @@
     },
     "match": {
       "bytes_sha256": "650c9014cbfee97bf7686808a1a96326c59893252164c16f205819f236bad858",
-      "inputs_sha256": "c794b571548b1f65fc01827a7dfbdc317812c7a94362f74b2ab05aa924fabda9"
+      "inputs_sha256": "63cd77921500c5ff30b014c94dc49ab7ec54f3a212c9a3635f3852468d3838a7"
     }
   },
   {
@@ -4571,10 +4609,10 @@
     },
     "match": {
       "bytes_sha256": "beea4119658296ef25fda53c81bddfde6238d1124e43c179bffd12d0aead208f",
-      "inputs_sha256": "e8645e6340d0f016a73a72768aff811dc297bc7c2d30f68d4aec7f0e4353825a"
+      "inputs_sha256": "df30f467951a6477f8e192662b3008882bd074786a3a5c769497780fe956e872"
     },
     "inputs": [
-      "src/versus_ubi_data_serialize_binary.cpp",
+      "src/versus_ubi_data_list.cpp",
       "src/versus_ubi_data_list.h",
       "src/versus_ubi_data_text.h",
       "src/versus_stlport_list.h",
@@ -4586,21 +4624,14 @@
       "src/versus_stlport_vector.h",
       "src/versus_ubi_pointer_list.h",
       "src/versus_ubi_data_classes.h",
-      "src/versus_ubi_data_serialize.h"
+      "src/versus_ubi_data_serialize.h",
+      "src/versus_stlport_vector_members.h"
     ],
-    "rebuilt_symbol": "?RangeInsert@ByteVectorInsert@@QAEXPADPBD1ABUforward_iterator_tag@_STL@@@Z",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_data_serialize_binary_6gxgz.obj src/versus_ubi_data_serialize_binary.cpp",
+    "rebuilt_symbol": "?_M_range_insert@?$vector@DV?$Allocator@D@ExtAlloc@@@_STL@@QAEXPADPBD1ABUforward_iterator_tag@2@@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_data_list_6gxgz.obj src/versus_ubi_data_list.cpp",
     "link_bindings": {
-      "?CopyTagged@@YGPADPAD00ABU__true_type@_STL@@@Z": {
-        "va": 280440944,
-        "basis": "Retail operand at the same position of the complete function."
-      },
       "_memmove": {
         "va": 280508658,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?MoveBytes@@YGPAXPBX0PAX@Z": {
-        "va": 280214352,
         "basis": "Retail operand at the same position of the complete function."
       },
       "?UbiAllocate@@YGPAXI@Z": {
@@ -4610,6 +4641,14 @@
       "?UbiRelease@@YGXPAX@Z": {
         "va": 279385360,
         "basis": "Retail operand at the same position of the complete function."
+      },
+      "?__copy_aux@_STL@@YGPADPAD00ABU__true_type@1@@Z": {
+        "va": 280440944,
+        "basis": "The address that every other unit records for this symbol."
+      },
+      "?__copy_trivial@_STL@@YGPAXPBX0PAX@Z": {
+        "va": 280214352,
+        "basis": "The address that every other unit records for this symbol."
       }
     },
     "coff_alignment": 16,
@@ -4619,6 +4658,8 @@
       "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
       "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
       "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
       "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
       "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
       "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
@@ -4676,7 +4717,7 @@
     },
     "match": {
       "bytes_sha256": "4df753655dcba2d7f32179d7768a39e3025bcd2168299b7059bf61284ec1a597",
-      "inputs_sha256": "7487137b9ca602432308224ec28784f06df016acd1b767f73606393dcfcaaa47"
+      "inputs_sha256": "27d77c35fdd8f238b647c78ff48b174bed3fbf175e6b42f4343126139e23400f"
     }
   },
   {
@@ -4739,7 +4780,7 @@
     },
     "match": {
       "bytes_sha256": "2fd27f8c265551b06bb7cece0897489cb1b82efd3bc305a1196f311935acedfc",
-      "inputs_sha256": "812c3d086bad43c8f3389914b66a25cf793a61b8776fd08afe39a0af6828c5c8"
+      "inputs_sha256": "f349fb34e1609d9c660e5faf1f06435835336eebec0685ad7b41563866eb313b"
     }
   },
   {
@@ -4834,7 +4875,7 @@
     },
     "match": {
       "bytes_sha256": "ca47acf7383e904224fae36355d540385b6253bda99692bd5afe4b5305fd9374",
-      "inputs_sha256": "442e44a697149a24552b7e4196f50140b55c2062434fbaab020308076829b9a7"
+      "inputs_sha256": "03374192b45df307e167ad317da3c97015239af93f196f3ecc78ec66918e8019"
     }
   },
   {
@@ -4901,7 +4942,7 @@
     },
     "match": {
       "bytes_sha256": "eb58665396acae6fb3ac642128c6a7d501ba1755c84ac19bd0cc25cedc0e20d9",
-      "inputs_sha256": "d231c223a0cdfb4fc342f2eccedb31b8cd85b3234a110d072faa07d16ed30543"
+      "inputs_sha256": "b42384774425cfc903ddc0205146a11b71796f4799c03e5d6c4caf01aff7322b"
     }
   },
   {
@@ -4964,7 +5005,7 @@
     },
     "match": {
       "bytes_sha256": "42c79f8026df81e7ea324d5879aefbf9d2c2954c86f0c7a57a19b62ade0df909",
-      "inputs_sha256": "662dd893332440d0b879cc8ef5cb7bc6f842958757a2b1aff97d542c4a6dd2f0"
+      "inputs_sha256": "c0ade4d5a1c08ae6e97743c58133bd0779d024b50e4375b193195c8de7756811"
     }
   },
   {
@@ -5013,7 +5054,7 @@
     },
     "match": {
       "bytes_sha256": "c1e018c3d83bde1116fe2fbc771d6101dc686b09918de27ab6367b2ae6012412",
-      "inputs_sha256": "d25e736b332d589dab1d537a3f824428cfe2efb8206b78c055294af476437cf2"
+      "inputs_sha256": "16eeee190ecea294a52f444823e968936946276f604a8caf5924f078a1197850"
     }
   },
   {
@@ -5072,7 +5113,7 @@
     },
     "match": {
       "bytes_sha256": "a2641a5727dd337ad01491a61ed2d83afa47d69d57a11b4f39bd0a4baa8553cc",
-      "inputs_sha256": "c5c89d8883534bd313a9f9cf420b9e8505f1328a5c599d45db65caa433cfed67"
+      "inputs_sha256": "9b9742c3af9c5ef1e8d3f749277f4865f02afead311d269066a9f2b1bf84dd76"
     }
   },
   {
@@ -5127,7 +5168,7 @@
     },
     "match": {
       "bytes_sha256": "c4a4eeecb3c470f71043bd46752396fd07b5d8dfe2ddcd67302df286baeedbc8",
-      "inputs_sha256": "718a811688d0ceaac646c424d53a30c19dcf47595b79ab7bdd6796c4074b6264"
+      "inputs_sha256": "ff3b6e9a4d7a6afeff3ee628e9597e5ddd1ab87e021f39701c7ba5b210232bf4"
     }
   },
   {
@@ -5178,7 +5219,7 @@
     },
     "match": {
       "bytes_sha256": "7d9335f3cebbe0f552dc58819b23c66792339504fb553d6e5d6a47829a2b15a5",
-      "inputs_sha256": "fbb37dd09b35e97fd95115b5f8da56762aef9dad53c2b55f4b7a9593ea57df60"
+      "inputs_sha256": "ab85f729fbbc8858a6926384e9d840e9f7f537b8046f0baa4dbf193d39403d1b"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -5192,35 +5233,58 @@
     "id": "delete-record-2730d0",
     "offset": 2568400,
     "size": 27,
-    "inputs": [
-      "src/versus_record_deletion.c",
-      "src/record_deletion.h"
-    ],
-    "rebuilt_symbol": "@delete_record_2730d0@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_record_deletion.obj src/versus_record_deletion.c",
-    "link_bindings": {
-      "@destroy_2730f0@4": {
-        "va": 280441072,
-        "basis": "Unconditional cleanup of the receiver before testing the deletion flag."
-      },
-      "_release_record@4": {
-        "va": 279385360,
-        "basis": "Stock deallocation wrapper dispatching to the heap release operation."
-      }
-    },
-    "identification": "The read-only pointer at RVA 0x2e1f64 resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "The scalar deleting destructor the compiler writes for clDataSerialize: its method table names this address, and it calls the recorded destructor and the library's release function.",
     "match": {
       "bytes_sha256": "268c80863b2e1add203f442db558c89b5c81a54cc1516b9269e950ae5c035e0e",
-      "inputs_sha256": "583648624534ce27a588041d7379daa1af5348f4be8a8ca2838207918724d2b6"
+      "inputs_sha256": "42328bc171abb40305cbcd0f87eab221ab5f4569985569e4bea8a0c7bfd2f905"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
         "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      ]
+    },
+    "inputs": [
+      "src/versus_cldata.cpp",
+      "src/versus_ubi_data_serialize.h",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_stlport_list.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h"
+    ],
+    "rebuilt_symbol": "??_GclDataSerialize@@UAEPAXI@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_cldata_6.obj src/versus_cldata.cpp",
+    "link_bindings": {
+      "??1clDataSerialize@@UAE@XZ": {
+        "va": 280441072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16,
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -5320,7 +5384,7 @@
     },
     "match": {
       "bytes_sha256": "827431864ea9ff9ea38880b260e31768c6f49840301a32826af3e5eeb521bcbe",
-      "inputs_sha256": "e855d431997abf0d9f95608a702f993918a97befb40f65b65bc6fefdbe7d7646"
+      "inputs_sha256": "fe1c91e6c0a6cacb0ccc922e71b1dd4e82d7f7ac772b0304926e8ffa0a266433"
     }
   },
   {
@@ -5358,7 +5422,7 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "link_bindings": {
-      "$L5145": {
+      "$L5191": {
         "va": 280795876,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -5436,7 +5500,7 @@
     },
     "match": {
       "bytes_sha256": "2d39e3bc11ed504a606041454d5912635c3cf655817f431403ffc380c6c65691",
-      "inputs_sha256": "33f16585b1f5e3549b85f9e18a3d09bb99dc2de7961995e306689d5dbf3849d4"
+      "inputs_sha256": "76abea9e5388e040b033fc9ae56b48df349c86c49c924ce04ab7445085e17060"
     }
   },
   {
@@ -5475,7 +5539,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L5014": {
+      "$L5060": {
         "va": 280795940,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -5527,7 +5591,7 @@
     },
     "match": {
       "bytes_sha256": "cfbf763cd7272e62a45df4de264133f13bb2d3c11efea57ff05651ef5e4c3bed",
-      "inputs_sha256": "d58f40638f065316aeade3f096b28594ec54eb5561517a3061273e1c6b16db57"
+      "inputs_sha256": "8c953abefbbfcf14d18b8b5203262512e2ef6f3e32f5407f845a933dc00df26b"
     }
   },
   {
@@ -5604,7 +5668,7 @@
     },
     "match": {
       "bytes_sha256": "aed60ae5cbcdc452c576e4be9b070796d7eb9bc5e23a9c88eadaad186e5d7eac",
-      "inputs_sha256": "52c1ebfab88bf9b73ba0161204c726cd75d14fcca9c65ba232c1458bcbfc7b0c"
+      "inputs_sha256": "8c6200810cd587fad199bd89b9a2e3d1bf321eb08618b6cc54d55659d18bc248"
     }
   },
   {
@@ -5643,7 +5707,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L5643": {
+      "$L4949": {
         "va": 280796004,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -5703,7 +5767,7 @@
     },
     "match": {
       "bytes_sha256": "49f477abe335cb974d88797bf9dcc858509250e7617a8bea9108bb900bd5ad50",
-      "inputs_sha256": "56d47a1351a286d1edda320f9a8801f6a8dc44c28058f1a4682967b8fea840c6"
+      "inputs_sha256": "241ca7de7098cff6f2987572b4f2d9591a765ff2b68bf5e22b4ade197273124e"
     }
   },
   {
@@ -5764,7 +5828,7 @@
     },
     "match": {
       "bytes_sha256": "182eae518fda10745c7ac24a0cee3b631749feb120fa72d8a28940c3676f6992",
-      "inputs_sha256": "edfe67efae9b1d4e7ccbd67d56da7941cf071cb5bcbcfd99833fa708171dee70"
+      "inputs_sha256": "bc0e483a7253835decdf707336e044af0db90d262e061c8829deaccc11790fa0"
     }
   },
   {
@@ -5850,7 +5914,7 @@
     },
     "match": {
       "bytes_sha256": "eb41e842933bc0aed7c151cf71ec97a498c6c406a1cf09d9ef476382d1cb349a",
-      "inputs_sha256": "9ac320bf76794dc5d8e7f0a1c2ca74fb43b3bb322b12007eab4ffcf01eadca95"
+      "inputs_sha256": "0decf9e06e3a1f80a7b9b55fef9f92b5cf4dd98dbfff2e99b6d272b81ea4e418"
     }
   },
   {
@@ -5927,7 +5991,7 @@
     },
     "match": {
       "bytes_sha256": "127d0946b961d50028b6b5467c676ab4ad003012d63fa00136bbf887ea17d546",
-      "inputs_sha256": "aa74c76c67158b8553824ac3108de7cf99d54ad5b357b88a0163c09a40df7622"
+      "inputs_sha256": "cbdb037d31de60406138ce48cdb577db75159f5e621f9f880966a13baa957da8"
     }
   },
   {
@@ -6000,7 +6064,7 @@
     },
     "match": {
       "bytes_sha256": "35b24f9f5022a65afcf60cfe6067558252910fe6772e49eec817b2450287254a",
-      "inputs_sha256": "55f64e8e6f57d99707af420d1c6208e45e94727298b9a307491bf1557aa5e5b5"
+      "inputs_sha256": "1609f57054f156e474005d387d8f50c8c8326bb53968b61c5076948ed481e55f"
     }
   },
   {
@@ -6081,7 +6145,7 @@
     },
     "match": {
       "bytes_sha256": "8cb9dea0f7297075487d2ac0adee569bba75364d9a3feb9986d01900f18b3dcb",
-      "inputs_sha256": "0875cca49cfab8d62a4a2dbdb8fd59af8d0fd1b572027263f97ab318fac35129"
+      "inputs_sha256": "9fc345281ae46f408dc56b6dffb13bee400b61db06413ab3d604e201558ec2e0"
     }
   },
   {
@@ -6150,7 +6214,7 @@
     },
     "match": {
       "bytes_sha256": "c6361110f0195879b482e5d9723f6d7d3f048e8f677b68befa4f502847771457",
-      "inputs_sha256": "58b34eff6f024eaa5485bee6d7aae7a4f587d34032f236f4fe6ca8cfd18bd841"
+      "inputs_sha256": "1085481bcd7d47838c99d82d7542335230145da948a62cc3cfa037162ea2be21"
     }
   },
   {
@@ -6254,7 +6318,7 @@
     },
     "match": {
       "bytes_sha256": "1b1442b4e6a0c1b613ff08692ee493d44bf762ae672cec39d4615e76889085b3",
-      "inputs_sha256": "8d12d03861e38b0277e788fd4100ccb8c00878cfa48f6ad1ac12e6078fe04aea"
+      "inputs_sha256": "32418cef1c661c0550bb3afe59f6a1d7e380a5e0c4a968acc0c8bdd235e0dfa8"
     }
   },
   {
@@ -6318,7 +6382,7 @@
     },
     "match": {
       "bytes_sha256": "055a0c2feb9e8a52263dc3534fe4c64b3b39669a5193f7963d125cbfe6e15062",
-      "inputs_sha256": "64705b62bb43869efeb49a70b4e54041ff98454d95275647de99d1e3032361c9"
+      "inputs_sha256": "f25ae1747d433c77fc3ea2a65402bd0b5da29a6b1e180084e558c7188693ab7d"
     }
   },
   {
@@ -6346,7 +6410,7 @@
     "identification": "vector<char>::_M_set of STLport, an out-of-line copy of the template member.",
     "match": {
       "bytes_sha256": "52af66aa3019e79ddf6a585457016cf7600d6b5d88ca709a6dd3ba80eaa28bd8",
-      "inputs_sha256": "5ae02132c0c71aa3cfc8a844bc03675f27a9e75b4704c3a3c55458c514b159ea"
+      "inputs_sha256": "b8f21a1969928cb4b696ccd796480a4e803802a77a068ff96d131947b08b1640"
     },
     "coff_alignment": 16,
     "recipe_evidence": {
@@ -8862,7 +8926,7 @@
     },
     "match": {
       "bytes_sha256": "2a2346f299cfdaca96e31da5f73acb5a0a76d8d5642b5ca7b4253a1b5e967ca8",
-      "inputs_sha256": "56dff21f5d78940420dbcd5ca9c6d19fbef2d8073030d0e0321ce81220c099ad"
+      "inputs_sha256": "c07448bb80a4f4386ae9f64de2db1b0759bd7234457c2ea0c1c2c11e43acfd74"
     }
   },
   {
@@ -9152,7 +9216,7 @@
     },
     "match": {
       "bytes_sha256": "da9f985697bcac4bcdcfc00770a900b7e9d5857410a30f348b2b31f161f0b9b2",
-      "inputs_sha256": "d4faf83a4f0af699896b9b4b1a761e0d7ea4866fa03143be5b812ca89d41f4f0"
+      "inputs_sha256": "36520d4940122fc6eaa73c72c229965c768304bb1b81828f27f637d7427e5097"
     },
     "inputs": [
       "src/versus_ubi_data_format.cpp",
@@ -9171,7 +9235,7 @@
     "rebuilt_symbol": "?Format@clDataStr@@UBEXAAV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@I@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_data_format_6gxgz.obj src/versus_ubi_data_format.cpp",
     "link_bindings": {
-      "$L5370": {
+      "$L5416": {
         "va": 280796752,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -9282,7 +9346,7 @@
     },
     "match": {
       "bytes_sha256": "5cd13bf39e4ffa65844e4708c95ae8d42d83f4e6735ec6c5e548a14516362b34",
-      "inputs_sha256": "473aacce2f50a618295d08e4f5d36859dd67d10faaed19e171d909d32b70a88b"
+      "inputs_sha256": "9acecbbfad55dea2c2c823b398747e287ccebc4c1e7c4d1b8651f94a537b59b2"
     }
   },
   {
@@ -9321,7 +9385,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L5761": {
+      "$L5807": {
         "va": 280796752,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -9373,7 +9437,7 @@
     },
     "match": {
       "bytes_sha256": "a1a1a12504b09885b6a27530cd58ad4c019e520bdcdea123531ff56a12ae737c",
-      "inputs_sha256": "949c98d1f5fa1a0149422f0d6ab2f6ee9044ca2ca9da2391ec76ac1951fdfb9d"
+      "inputs_sha256": "5b67b308e09e74e908333529e533633be994bf0eae4599afe4cb486b51da99ca"
     }
   },
   {
@@ -9412,7 +9476,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6102": {
+      "$L6148": {
         "va": 280796800,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -9472,7 +9536,7 @@
     },
     "match": {
       "bytes_sha256": "0addc171037642b6f881e73641aeff2538fadd61c903c5187de127c99b5937de",
-      "inputs_sha256": "7f3a2680efff9e700412acfceabf5fb97936cc22e4a7007523503a1daab61d88"
+      "inputs_sha256": "f7c74b0796deeb99e33b14eb394d2a39bec33ad01fec615293803fdea3411ce5"
     }
   },
   {
@@ -9580,7 +9644,7 @@
     },
     "match": {
       "bytes_sha256": "a7f8bdf8d13e67ea619cb59a6e390e72318ea8392ee7041d5910de4d36fec6e9",
-      "inputs_sha256": "c2a4ea791f48a5c73e7c417bbf75e267b5a3d6a249a64e58dd31f7b6c2b503b9"
+      "inputs_sha256": "f74260d6a66ae7516f8848b06abd6b9b51fc8e387369d03e75ec13fd886c9bac"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",

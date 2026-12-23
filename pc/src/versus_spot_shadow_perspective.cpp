@@ -1,6 +1,5 @@
 // versus_spot_shadow_perspective.cpp -- the matrix of a spot light's perspective shadow map, in the
 // space of the viewer's own projection (Versus)
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_core_perspective_matrix.h"
 
 #include "versus_spot_shadow_setup.h"

@@ -1,5 +1,4 @@
 // versus_sbase_mine_prox_tick.cpp -- what a proximity mine does each frame
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_sbase_mine_types.h"
 
 // ASMineProx::Tick: looks for spies when its timer is due, explodes some time after one set it off

@@ -1,5 +1,4 @@
 // versus_sbase_damage_hud_native.cpp -- the script shows a player how he is hurt
-#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_splayer_moves.h"
 
 // FAKEMATCH: the original is ASPlayerController itself. versus_sbase_damage_hud.h declares the

@@ -1,7 +1,6 @@
 // versus_d3d_lit_specular_material.cpp -- the Direct3D render interface's setup of a lit material
 // with a specular map.
 
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_stages.h"
 
 /*

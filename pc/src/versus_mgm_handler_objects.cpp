@@ -10,3 +10,9 @@ MgmTimingTable::MgmTimingTable()
     Timings[MGMTIMING_Independent] = new MgmIndependentTiming;
     Timings[MGMTIMING_Synchronized] = new MgmSynchronizedTiming;
 }
+
+// MgmTimingTable::GetTiming
+MgmTiming *MgmTimingTable::GetTiming(INT Index)
+{
+    return Timings[Index];
+}

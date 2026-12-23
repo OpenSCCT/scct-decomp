@@ -27,3 +27,10 @@ void MgmFontBase::SetName(const char *InName)
 {
     strcpy(Name, InName);
 }
+
+// MgmFontBase::SetSize: the height of a line is the size with the margins above and below.
+void MgmFontBase::SetSize(BYTE Size, const MgmGlyphMargins &InMargins)
+{
+    LineHeight = InMargins.Bottom + InMargins.Top + Size;
+    Margins = InMargins;
+}

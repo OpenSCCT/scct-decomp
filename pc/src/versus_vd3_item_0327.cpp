@@ -4,7 +4,6 @@
 // Field names follow UE2 where the evidence supports it (XLevel, Hash,
 // bCollideActors, Base, BaseBone, Rotation); otherwise neutral offsets.
 
-#define VERSUS_SQRT_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"

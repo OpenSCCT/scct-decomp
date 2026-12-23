@@ -307,12 +307,6 @@ public:
     virtual void VirtualSlot37();
     virtual UMaterial *GetSkin(INT Index);
 
-    // The emitter's rotation and position, without its scale.
-    FMatrix ParticleToWorld() const
-    {
-        return FRotationMatrix(Rotation) * FTranslationMatrix(Location);
-    }
-
     BYTE unk_4[0x80 - 0x4];
     FVector Location;
     BYTE unk_8c[0xbc - 0x8c];

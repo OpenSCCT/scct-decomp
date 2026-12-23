@@ -1,7 +1,5 @@
 // Work item 0077: Versus RVA 0x142f30-0x143487 (UModel::LineCheck, UModel::PointRegion).
 
-#define VERSUS_MATRIX_TRANSFORM_NORMAL_CALLED   // retail calls the copy out of line
-#define VERSUS_VECTOR_NOT_EQUAL_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
@@ -326,17 +324,7 @@ __declspec(noinline) FPointRegion UModel::PointRegion(AZoneInfo *Zone, const FVe
 
 // ---- Out-of-line LTCG callees of UModel::LineCheck (so the linker assigns their retail conventions) ----
 
-// RVA 0x92e40 (from versus_vd3_item_0339.cpp): LTCG this in EDX, V in ECX.
-__declspec(noinline) UBOOL FVector::operator!=(const FVector &V) const
-{
-    return X != V.X || Y != V.Y || Z != V.Z;
-}
 
-// RVA 0x9e330 (UE2 FMatrix::TransformNormal): LTCG result in ESI, V in EAX, this on stack.
-__declspec(noinline) FPlane FMatrix::TransformNormal(const FVector &V) const
-{
-    return TransformFPlane(FPlane(V.X, V.Y, V.Z, 0.f));
-}
 
 // RVA 0x9e5b0 (from versus_vd4_item_0361.cpp): LTCG this in EDI, Out in ESI.
 __declspec(noinline) FMatrix &AActor::LocalToWorld(FMatrix &Out) const
