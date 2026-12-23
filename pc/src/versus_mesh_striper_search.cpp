@@ -1,10 +1,6 @@
 // versus_mesh_striper_search.cpp -- finds the strips of the mesh striper by trial
 
-#include "versus_mesh_striper.h"
-
-// The object that owns the set defines the tree's shared empty node.
-extern template class std::_Tree<MeshFace *, MeshFace *, std::set<MeshFace *>::_Kfn,
-                                 std::less<MeshFace *>, std::allocator<MeshFace *> >;
+#include "versus_mesh_face_set.h"
 
 // MeshStriper::FindAllStrips
 void MeshStriper::FindAllStrips(MeshStripList &Strips, MeshFaceList &Faces, MeshEdgeList &Edges,
@@ -17,7 +13,7 @@ void MeshStriper::FindAllStrips(MeshStripList &Strips, MeshFaceList &Faces, Mesh
     while (!bDone) {
         MeshStripList *Trials = new MeshStripList[SampleCount * 6];
         int NextTrial = 0;
-        std::set<MeshFace *> StartFaces;
+        MeshFaceSet StartFaces;
 
         int i;
         for (i = 0; i < SampleCount; i++) {

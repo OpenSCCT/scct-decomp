@@ -1,6 +1,6 @@
 // versus_mesh_strip_build.cpp -- grows one strip of the mesh striper from its first face
 
-#include "versus_mesh_strip_checks.h"
+#include "versus_mesh_striper.h"
 
 extern "C" int __cdecl printf(const char *Format, ...);
 
@@ -35,7 +35,7 @@ MeshFace *MeshStriper::GetOtherFace(MeshEdgeList &Edges, int V0, int V1, const M
 }
 
 // MeshStrip::HasNewVertex: whether Face has a vertex that no face in Faces has.
-bool MeshStripChecks::HasNewVertex(MeshFaceList &Faces, MeshFace *Face)
+bool MeshStrip::HasNewVertex(MeshFaceList &Faces, MeshFace *Face)
 {
     bool bV2 = false;
     bool bV1 = false;
@@ -161,7 +161,7 @@ void MeshStrip::Build(MeshEdgeList &Edges, MeshFaceList &)
     Last0 = V1;
     Last1 = V0;
     Next = MeshStriper::GetOtherFace(Edges, Last0, Last1, Start.Face);
-    while (Next && !IsMarked(*this, Next) && static_cast<MeshStripChecks *>(this)->HasNewVertex(AllFaces, Next)) {
+    while (Next && !IsMarked(*this, Next) && HasNewVertex(AllFaces, Next)) {
         int New0 = Last1;
         int New1 = GetNextIndex(Vertices, Next);
         MeshFace *After = MeshStriper::GetOtherFace(Edges, New0, New1, Next);

@@ -108,4 +108,18 @@ private:
 
 extern CShaderAssembler *GShaderAssembler;
 
+/* The parser's tables and variables, defined in versus_d3dx_shader_parser_data.cpp. */
+#define YYSTACKSIZE 500
+extern short yylhs[], yylen[], yydefred[], yydgoto[], yysindex[];
+extern short yyrindex[], yygindex[], yytable[], yycheck[];
+extern int yynerrs;
+extern int yyerrflag;
+extern int yychar;
+extern short *yyssp;
+extern int *yyvsp;
+extern int yyval;
+extern int yylval;
+extern short yyss[YYSTACKSIZE];
+extern int yyvs[YYSTACKSIZE];
+
 #endif

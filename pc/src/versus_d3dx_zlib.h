@@ -152,6 +152,10 @@ extern const uInt cplens[31];
 extern const uInt cplext[31];
 extern const uInt cpdist[30];
 extern const uInt cpdext[30];
+extern const uInt border[19];     // order of the bit length code lengths
+extern const char *z_errmsg[10];
+extern inflate_huft fixed_tl[];   // the fixed tables of inffixed.h
+extern inflate_huft fixed_td[];
 
 } // namespace D3DX
 

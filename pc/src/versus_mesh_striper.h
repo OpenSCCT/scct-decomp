@@ -23,6 +23,17 @@ struct MeshFace {
 };
 
 struct MeshEdge {
+    MeshEdge(int InV0, int InV1)
+    {
+        V0 = InV0;
+        V1 = InV1;
+        Face0 = 0;
+        Face1 = 0;
+        NextV0 = 0;
+        NextV1 = 0;
+        References = 2;
+    }
+
     void Release()
     {
         if (--References == 0)
@@ -118,6 +129,7 @@ public:
     }
 
     bool SharesEdge(const MeshFace *Face, MeshEdgeList &Edges);
+    bool HasNewVertex(MeshFaceList &Faces, MeshFace *Face);
     void Build(MeshEdgeList &Edges, MeshFaceList &Faces);
     void Combine(const MeshFaceList &Forward, const MeshFaceList &Backward);
 
@@ -133,6 +145,8 @@ typedef std::vector<MeshStrip *> MeshStripList;
 
 class MeshStriper {
 public:
+    MeshStriper();
+    ~MeshStriper();
     void Stripify(const MeshIndexList &InIndices, int InCacheSize, int InMinStripLength,
                   unsigned short MaxIndex, MeshStripList &OutStrips, MeshFaceList &OutFaces);
     void CreateStrips(const MeshStripList &Strips, MeshVertexList &OutVertices, bool bJoinStrips,
@@ -148,6 +162,8 @@ private:
     void BuildFaces(MeshFaceList &Faces, MeshEdgeList &Edges, unsigned short MaxIndex);
     void FindAllStrips(MeshStripList &Strips, MeshFaceList &Faces, MeshEdgeList &Edges,
                        int SampleCount);
+    bool IsRepeatedTriangle(unsigned short V0, unsigned short V1, unsigned short V2);
+    bool HasFace(MeshFace *Face, MeshFaceList &Faces);
     MeshFace *FindStartFace(MeshFaceList &Faces, MeshEdgeList &Edges);
     bool FindTraversal(MeshFaceList &Faces, MeshEdgeList &Edges, MeshStrip *Strip,
                        MeshStripStart &Start);

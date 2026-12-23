@@ -1,13 +1,13 @@
 // versus_mesh_striper_construct.cpp -- creates and destroys the mesh striper
 
-#include "versus_mesh_striper_constructed.h"
+#include "versus_mesh_striper.h"
 
-// ConstructedMeshStriper::ConstructedMeshStriper
-ConstructedMeshStriper::ConstructedMeshStriper()
+// MeshStriper::MeshStriper
+MeshStriper::MeshStriper()
 {
 }
 
-// ConstructedMeshStriper::~ConstructedMeshStriper
-ConstructedMeshStriper::~ConstructedMeshStriper()
+// MeshStriper::~MeshStriper
+MeshStriper::~MeshStriper()
 {
 }

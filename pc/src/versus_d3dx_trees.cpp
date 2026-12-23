@@ -51,25 +51,6 @@ namespace D3DX {
 #define Dad dl.dad
 #define Len dl.len
 
-struct static_tree_desc_s {
-    const ct_data *static_tree;  /* static tree or NULL */
-    const int *extra_bits;       /* extra bits for each code or NULL */
-    int     extra_base;          /* base index for extra_bits */
-    int     elems;               /* max number of elements in the tree */
-    int     max_length;          /* max bit length for the codes */
-};
-
-// The constant tables of trees.c. They are data outside this file's functions.
-extern const int extra_lbits[LENGTH_CODES];
-extern const int extra_dbits[D_CODES];
-extern const uch bl_order[BL_CODES];
-extern const ct_data static_dtree[D_CODES];
-extern const int base_length[LENGTH_CODES];
-extern const int base_dist[D_CODES];
-extern static_tree_desc static_l_desc;
-extern static_tree_desc static_d_desc;
-extern static_tree_desc static_bl_desc;
-
 /* The static literal tree of trees.h. */
 extern const ct_data static_ltree[L_CODES+2] = {
 {{ 12},{  8}}, {{140},{  8}}, {{ 76},{  8}}, {{204},{  8}}, {{ 44},{  8}},

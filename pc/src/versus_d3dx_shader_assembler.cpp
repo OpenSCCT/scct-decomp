@@ -586,21 +586,7 @@ void CShaderAssembler::Production(DWORD rule)
 /* The parser below is what Berkeley yacc generates: its tables, its variables and its driver. */
 #define YYERRCODE 256
 #define YYFINAL 3
-#define YYSTACKSIZE 500
 #define YYTABLESIZE 263
-
-/* Defined in versus_d3dx_shader_parser_data.cpp. */
-extern short yylhs[], yylen[], yydefred[], yydgoto[], yysindex[];
-extern short yyrindex[], yygindex[], yytable[], yycheck[];
-extern int yynerrs;
-extern int yyerrflag;
-extern int yychar;
-extern short *yyssp;
-extern int *yyvsp;
-extern int yyval;
-extern int yylval;
-extern short yyss[YYSTACKSIZE];
-extern int yyvs[YYSTACKSIZE];
 
 inline int yylex()
 {

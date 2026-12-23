@@ -1,6 +1,7 @@
 // versus_mesh_striper_entry.cpp -- the function a program calls to turn a triangle list into strips
 
-#include "versus_mesh_striper_constructed.h"
+#include "versus_mesh_striper.h"
+#include "versus_mesh_striper_settings.h"
 
 enum MeshPrimitiveType { MESH_TriangleList, MESH_TriangleStrip };
 
@@ -19,11 +20,6 @@ struct MeshPrimitiveGroup {
     unsigned short *Indices;
 };
 
-extern int GMeshCacheSize;
-extern bool GbMeshJoinStrips;
-extern int GMeshMinStripLength;
-extern bool GbMeshListsOnly;
-
 // GenerateMeshStrips: strips, then one list of the faces that joined no strip.
 void GenerateMeshStrips(const unsigned short *InIndices, unsigned int IndexCount,
                         MeshPrimitiveGroup **OutGroups, unsigned short *OutGroupCount)
@@ -40,7 +36,7 @@ void GenerateMeshStrips(const unsigned short *InIndices, unsigned int IndexCount
 
     MeshStripList Strips;
     MeshFaceList Faces;
-    ConstructedMeshStriper Striper;
+    MeshStriper Striper;
     Striper.Stripify(Indices, GMeshCacheSize, GMeshMinStripLength, MaxIndex, Strips, Faces);
 
     MeshVertexList Vertices;

@@ -1,9 +1,9 @@
 // versus_mesh_strip_new_vertex.cpp -- the test that ends a strip of the mesh striper
 
-#include "versus_mesh_strip_checks.h"
+#include "versus_mesh_striper.h"
 
 // MeshStrip::HasNewVertex: whether Face has a vertex that no face in Faces has.
-bool MeshStripChecks::HasNewVertex(MeshFaceList &Faces, MeshFace *Face)
+bool MeshStrip::HasNewVertex(MeshFaceList &Faces, MeshFace *Face)
 {
     bool bV2 = false;
     bool bV1 = false;

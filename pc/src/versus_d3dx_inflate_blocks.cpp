@@ -43,9 +43,6 @@ typedef enum {
     BAD       /* got a data error--stuck here */
 } inflate_block_mode;
 
-/* Order of the bit length code lengths */
-extern const uInt border[19];
-
 /* inflate_blocks_new: allocate the block state, its tables and its window. */
 inflate_blocks_statef *inflate_blocks_new(z_streamp z, check_func c, uInt w)
 {

@@ -30,10 +30,6 @@
 
 namespace D3DX {
 
-// The fixed tables of inffixed.h.
-extern inflate_huft fixed_tl[];
-extern inflate_huft fixed_td[];
-
 /* inflate_trees_fixed: return the tables of the fixed codes. */
 int inflate_trees_fixed(uIntf *bl, uIntf *bd, inflate_huft **tl, inflate_huft **td, z_streamp z)
 {

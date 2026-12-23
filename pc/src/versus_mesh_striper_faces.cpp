@@ -4,28 +4,6 @@
 
 extern "C" int __cdecl printf(const char *Format, ...);
 
-// FAKEMATCH: the original declares these two methods in MeshStriper itself;
-// versus_mesh_striper.h does not have them.
-class MeshStriperChecks : public MeshStriper {
-public:
-    bool IsRepeatedTriangle(unsigned short V0, unsigned short V1, unsigned short V2);
-    bool HasFace(MeshFace *Face, MeshFaceList &Faces);
-};
-
-// FAKEMATCH: the original gives MeshEdge this constructor; versus_mesh_striper.h does not have it.
-struct NewMeshEdge : public MeshEdge {
-    NewMeshEdge(int InV0, int InV1)
-    {
-        V0 = InV0;
-        V1 = InV1;
-        Face0 = 0;
-        Face1 = 0;
-        NextV0 = 0;
-        NextV1 = 0;
-        References = 2;
-    }
-};
-
 // The three functions before BuildFaces are recorded from other files. The original defined them
 // ahead of it in one file: the compiler then knows that calls to them change no memory.
 
@@ -57,7 +35,7 @@ MeshFace *MeshStriper::GetOtherFace(MeshEdgeList &Edges, int V0, int V1, const M
 }
 
 // MeshStriper::HasFace: whether Faces has a face with the same vertices in the same order.
-bool MeshStriperChecks::HasFace(MeshFace *Face, MeshFaceList &Faces)
+bool MeshStriper::HasFace(MeshFace *Face, MeshFaceList &Faces)
 {
     for (unsigned int i = 0; i < Faces.size(); i++) {
         if (Faces[i]->V0 == Face->V0 && Faces[i]->V1 == Face->V1 && Faces[i]->V2 == Face->V2)
@@ -70,7 +48,6 @@ bool MeshStriperChecks::HasFace(MeshFace *Face, MeshFaceList &Faces)
 // two vertices. A triangle that repeats an earlier one is dropped again.
 void MeshStriper::BuildFaces(MeshFaceList &Faces, MeshEdgeList &Edges, unsigned short MaxIndex)
 {
-    MeshStriperChecks *Checks = static_cast<MeshStriperChecks *>(this);
     int TriangleCount = (int)Indices.size() / 3;
     Faces.reserve(TriangleCount);
 
@@ -90,7 +67,7 @@ void MeshStriper::BuildFaces(MeshFaceList &Faces, MeshEdgeList &Edges, unsigned 
         int V0 = Indices[Index++];
         int V1 = Indices[Index++];
         int V2 = Indices[Index++];
-        if (Checks->IsRepeatedTriangle(V0, V1, V2))
+        if (IsRepeatedTriangle(V0, V1, V2))
             continue;
 
         MeshFace *Face = new MeshFace(V0, V1, V2);
@@ -98,7 +75,7 @@ void MeshStriper::BuildFaces(MeshFaceList &Faces, MeshEdgeList &Edges, unsigned 
         MeshEdge *Edge01 = FindEdge(Edges, V0, V1);
         if (!Edge01) {
             bMayExist = false;
-            Edge01 = new NewMeshEdge(V0, V1);
+            Edge01 = new MeshEdge(V0, V1);
             Edge01->NextV0 = Edges[V0];
             Edge01->NextV1 = Edges[V1];
             Edges[V0] = Edge01;
@@ -116,7 +93,7 @@ void MeshStriper::BuildFaces(MeshFaceList &Faces, MeshEdgeList &Edges, unsigned 
         MeshEdge *Edge12 = FindEdge(Edges, V1, V2);
         if (!Edge12) {
             bMayExist = false;
-            Edge12 = new NewMeshEdge(V1, V2);
+            Edge12 = new MeshEdge(V1, V2);
             Edge12->NextV0 = Edges[V1];
             Edge12->NextV1 = Edges[V2];
             Edges[V1] = Edge12;
@@ -134,7 +111,7 @@ void MeshStriper::BuildFaces(MeshFaceList &Faces, MeshEdgeList &Edges, unsigned 
         MeshEdge *Edge20 = FindEdge(Edges, V2, V0);
         if (!Edge20) {
             bMayExist = false;
-            Edge20 = new NewMeshEdge(V2, V0);
+            Edge20 = new MeshEdge(V2, V0);
             Edge20->NextV0 = Edges[V2];
             Edge20->NextV1 = Edges[V0];
             Edges[V2] = Edge20;
@@ -150,7 +127,7 @@ void MeshStriper::BuildFaces(MeshFaceList &Faces, MeshEdgeList &Edges, unsigned 
         }
 
         if (bMayExist) {
-            if (!Checks->HasFace(Face, Faces)) {
+            if (!HasFace(Face, Faces)) {
                 Faces.push_back(Face);
             } else {
                 delete Face;

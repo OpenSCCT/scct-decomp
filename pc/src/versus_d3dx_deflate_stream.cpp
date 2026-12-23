@@ -53,7 +53,6 @@ namespace D3DX {
 #undef ZLIB_VERSION
 #define ZLIB_VERSION "1.1.3"
 
-extern const char *z_errmsg[10];
 #define ERR_MSG(err) z_errmsg[Z_NEED_DICT-(err)]
 #define ERR_RETURN(strm, err) return (strm->msg = (char *)ERR_MSG(err), (err))
 #define TRY_FREE(s, p) { if (p) ZFREE(s, p); }
@@ -61,19 +60,6 @@ extern const char *z_errmsg[10];
 #define CLEAR_HASH(s) \
     s->head[s->hash_size-1] = NIL; \
     memset((Bytef *)s->head, 0, (unsigned)(s->hash_size-1)*sizeof(*s->head));
-
-typedef block_state (*compress_func)(deflate_state *s, int flush);
-
-/* Values for max_lazy_match, good_match and max_chain_length, depending on the pack level. */
-typedef struct config_s {
-    ush good_length;  /* reduce lazy search above this match length */
-    ush max_lazy;     /* do not perform lazy search above this match length */
-    ush nice_length;  /* quit search above this match length */
-    ush max_chain;
-    compress_func func;
-} config;
-
-extern const config configuration_table[10];
 
 void _tr_init(deflate_state *s);
 void _tr_align(deflate_state *s);
