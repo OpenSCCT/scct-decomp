@@ -148,7 +148,7 @@ void __fastcall versus_voice_to_speakers(struct AudioActor *self, unsigned reser
 }
 
 void __fastcall versus_eax_enabled(struct AudioActor *self, unsigned reserved_edx,
-                                   struct ScriptFrame *frame, volatile int *result) {
+                                   struct ScriptFrame *frame, int *result) {
     struct AudioDevice *device;
     ++frame->code;
     device = self->level->engine->audio;

@@ -1,6 +1,7 @@
 // versus_d3dx_x3d_helpers.cpp -- D3DX 3DNow! math helper routines
 
 #include "d3dx_math_cpu_implementations.h"
+#include "versus_d3dx_x3d_inline_helpers.h"
 
 // Constants of the D3DX 3DNow! math routines. Their names are not recovered.
 extern "C" unsigned __int64 unk_10bec2f0;
@@ -24,16 +25,13 @@ extern "C" unsigned __int64 unk_10c3e8f4;
 extern "C" unsigned __int64 unk_10c3e8f8;
 
 // Helpers of the D3DX 3DNow! math routines. Their names and signatures are not recovered.
-extern "C" void sub_10b920c5();
-extern "C" void sub_10b9525f();
-extern "C" void sub_10b959a0();
 extern "C" void sub_10b97ac0();
 extern "C" void sub_10b97bc0();
 
-// sub_10b920c5 (name not recovered)
+// x3d_D3DXMatrixIdentity
 // ORIGINAL-ASM: hand-scheduled 3DNow! code, kept as the instructions of a naked function.
 // Labels are named by their offset from the function start.
-extern "C" __declspec(naked) void sub_10b920c5()
+__declspec(naked) D3DXMATRIX *x3d_D3DXMatrixIdentity(D3DXMATRIX *out)
 {
     __asm {
         movd mm1, dword ptr [unk_10bec2f0]
@@ -55,10 +53,11 @@ extern "C" __declspec(naked) void sub_10b920c5()
     }
 }
 
-// sub_10b9525f (name not recovered)
+// x3d_D3DXMatrixInverse_inline
 // ORIGINAL-ASM: hand-scheduled 3DNow! code, kept as the instructions of a naked function.
 // Labels are named by their offset from the function start.
-extern "C" __declspec(naked) void sub_10b9525f()
+__declspec(naked) D3DXMATRIX *__stdcall x3d_D3DXMatrixInverse_inline(D3DXMATRIX *out,
+    FLOAT *determinant, const D3DXMATRIX *matrix)
 {
     __asm {
         push ebp
@@ -296,12 +295,12 @@ extern "C" __declspec(naked) void sub_10b9525f()
     }
 }
 
-// sub_10b95915 (name not recovered): transforms a vector with w = 1 and divides it by the new w.
-// Its signature is that of x3d_D3DXVec3TransformCoord, which passes its own arguments on to it.
+// x3d_D3DXVec3TransformCoord_inline
+// Transforms a vector with w = 1 and divides it by the new w.
 // ORIGINAL-ASM: hand-scheduled 3DNow! code, kept as the instructions of a naked function.
 // Labels are named by their offset from the function start.
-__declspec(naked) D3DXVECTOR3 *__stdcall sub_10b95915(D3DXVECTOR3 *out, const D3DXVECTOR3 *vector,
-    const D3DXMATRIX *matrix)
+__declspec(naked) D3DXVECTOR3 *__stdcall x3d_D3DXVec3TransformCoord_inline(D3DXVECTOR3 *out,
+    const D3DXVECTOR3 *vector, const D3DXMATRIX *matrix)
 {
     __asm {
         femms
@@ -344,10 +343,11 @@ __declspec(naked) D3DXVECTOR3 *__stdcall sub_10b95915(D3DXVECTOR3 *out, const D3
     }
 }
 
-// sub_10b959a0 (name not recovered)
+// x3d_D3DXMatrixMultiply_inline
 // ORIGINAL-ASM: hand-scheduled 3DNow! code, kept as the instructions of a naked function.
 // Labels are named by their offset from the function start.
-extern "C" __declspec(naked) void sub_10b959a0()
+__declspec(naked) D3DXMATRIX *__stdcall x3d_D3DXMatrixMultiply_inline(D3DXMATRIX *out,
+    const D3DXMATRIX *left, const D3DXMATRIX *right)
 {
     __asm {
         mov ecx, dword ptr [esp + 8]

@@ -2,14 +2,6 @@
 #define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_level.h"
 
-// FAKEMATCH: the original is FInterpConstantTo (0x532c0). This copy stands at the calls that the
-// link expands.
-inline FLOAT InterpConstantTo(FLOAT Current, FLOAT Target, FLOAT Speed, FLOAT DeltaTime)
-{
-    FLOAT Step = Speed * DeltaTime;
-    return Clamp(Target - Current, -Step, Step) + Current;
-}
-
 // ASPlayerCam::UpdateView: turns the controller to Rot with the camera's hit roll, shake and tilt
 // added. The hit roll fades out; a shake or tilt that has reached its target swings back to the
 // other side by less.
@@ -17,20 +9,20 @@ void ASPlayerCam::UpdateView(FRotator Rot)
 {
     if (m_hitRoll) {
         Rot.Roll = m_hitRoll;
-        m_hitRoll = (INT)InterpConstantTo(m_hitRoll, 0, m_hitFadeOut, Level->m_dT);
+        m_hitRoll = (INT)FInterpConstantTo(m_hitRoll, 0, m_hitFadeOut, Level->m_dT);
     }
     if (m_shakeRoll || m_shakeTargetRoll) {
         Rot.Roll = m_shakeRoll;
         if (m_shakeRoll == m_shakeTargetRoll)
             m_shakeTargetRoll = (INT)-FInterpConstantTo(m_shakeTargetRoll, 0, m_shakeFadeOut, Level->m_dT);
-        m_shakeRoll = (INT)InterpConstantTo(m_shakeRoll, m_shakeTargetRoll, m_shakeSpeed,
+        m_shakeRoll = (INT)FInterpConstantTo(m_shakeRoll, m_shakeTargetRoll, m_shakeSpeed,
                                              Level->m_dT);
     }
     if (m_tiltPitch || m_tiltTargetPitch) {
         Rot.Pitch += m_tiltPitch;
         if (m_tiltPitch == m_tiltTargetPitch)
             m_tiltTargetPitch = (INT)-FInterpConstantTo(m_tiltTargetPitch, 0, m_tiltFadeOut, Level->m_dT);
-        m_tiltPitch = (INT)InterpConstantTo(m_tiltPitch, m_tiltTargetPitch, m_tiltSpeed,
+        m_tiltPitch = (INT)FInterpConstantTo(m_tiltPitch, m_tiltTargetPitch, m_tiltSpeed,
                                              Level->m_dT);
     }
     FCheckResult Hit(1.0f);

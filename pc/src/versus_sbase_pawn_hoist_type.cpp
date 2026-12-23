@@ -30,7 +30,7 @@ INT ASBasePawn::GetHoistType(FGeometricElement *Ledge, FVector Start, FRotator F
     INT Type = 0;
     FVector From, To;
     From = Start;
-    From.Z -= ((AActor *)Class->Defaults)->CollisionHeight - CrouchHeight;
+    From.Z -= ((AActor *)Class->GetDefaultObject())->CollisionHeight - CrouchHeight;
     To = From;
     To.Z += 206.1f;
     GetLevel()->SingleLineCheck(Hit, this, To, From, TraceFlags, Extent);
@@ -60,7 +60,7 @@ INT ASBasePawn::GetHoistType(FGeometricElement *Ledge, FVector Start, FRotator F
         FGeometricElement *Next = 0;
         FVector ArmsZone = m_CurrentArmsZone;
         m_CurrentArmsZone = FVector(0.0f, 0.0f,
-                                    512.0f - ((AActor *)Class->Defaults)->CollisionHeight + 96.0f);
+                                    512.0f - ((AActor *)Class->GetDefaultObject())->CollisionHeight + 96.0f);
         FindClimbables(Current, Next);
         m_CurrentArmsZone = ArmsZone;
 

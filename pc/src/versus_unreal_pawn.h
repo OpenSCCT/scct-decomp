@@ -5,7 +5,7 @@
 #include "versus_unreal_actor.h"
 #include "unreal_containers.h"
 
-#include "versus_ltcg.h"
+#include "versus_array_no_init.h"
 class APawn;
 
 // Engine.Controller: 0x3c4 bytes, 83 virtual functions
@@ -52,7 +52,7 @@ public:
     virtual void VirtualSlot83();
 
     BYTE              unk_2f8[0x150];
-    TArray<UnkType_4> unk_448;
+    TArrayNoInit<INT> BoneMirrors;
     FString           unk_454;
     BYTE              unk_460[0x30];
     FString           unk_490;

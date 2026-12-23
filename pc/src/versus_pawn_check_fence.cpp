@@ -140,14 +140,14 @@ INT ASBasePawn::CheckFence(FVector &Normal, AActor **Wall, const FVector &Positi
     if (GPropObject) \
         GPropObject->NetDirty(GProperty); \
     Type *Var = GPropAddr ? (Type *)GPropAddr : &Var##T
+#define P_GET_STRUCT_REF(Type, Var) Type Var##T; P_GET_REF(Type, Var)
+#define P_GET_ACTOR_REF(Var) AActor *Var##T = 0; P_GET_REF(AActor *, Var)
 
 // ASBasePawn::execCheckFence
 void ASBasePawn::execCheckFence(FFrame &Stack, RESULT_DECL)
 {
-    FVector NormalT;
-    P_GET_REF(FVector, Normal);
-    AActor *WallT = 0;
-    P_GET_REF(AActor *, Wall);
+    P_GET_STRUCT_REF(FVector, Normal);
+    P_GET_ACTOR_REF(Wall);
     P_GET_VECTOR(Position);
     P_FINISH;
     FVector HitLocation;

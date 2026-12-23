@@ -5,10 +5,6 @@
 
 extern "C" __declspec(dllimport) BOOL __stdcall DeleteObject(HGDIOBJ Object);
 
-class WManagedWindow;
-extern TArray<WManagedWindow *> GWindowsToDelete;
-extern TArray<WManagedWindow *> GUnnamedWindows;
-
 // UWindowManager::Destroy
 void UWindowManager::Destroy()
 {
@@ -29,7 +25,7 @@ void UWindowManager::Destroy()
     GWindowManager = 0;
     if (!GIsCriticalError)
         Tick(0.0f);
-    GManagedWindows.Empty();
+    GWindows.Empty();
     GWindowsToDelete.Empty();
-    GUnnamedWindows.Empty();
+    PropertyWindows.Empty();
 }

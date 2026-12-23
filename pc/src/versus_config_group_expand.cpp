@@ -17,6 +17,23 @@ inline FString::~FString()
     }
 }
 
+// FAKEMATCH: the original is FString. The link calls its destructor for the members below and
+// expands it for a temporary; this class stands for the strings whose destructor is called.
+class FCalledString : public FString {
+public:
+    FCalledString(const FString &Other) : FString(Other) {}
+    ~FCalledString();
+};
+
+// FAKEMATCH: the original is FPreferencesInfo, for the same reason.
+struct FCalledPreferencesInfo {
+    FCalledString Caption;
+    FCalledString ParentCaption;
+    FCalledString Class;
+    FName Category;
+    UBOOL Immediate;
+};
+
 // FAKEMATCH: the original is TArray::AddItem with FArray::Add expanded by the link.
 inline void AddChild(TArray<FTreeItem *> &A, FTreeItem *Item)
 {
@@ -33,7 +50,7 @@ inline void AddChild(TArray<FTreeItem *> &A, FTreeItem *Item)
 
 // FAKEMATCH: the original is the plain template. The link expands this destructor;
 // __forceinline stands for that choice.
-template <> __forceinline TArray<FPreferencesInfo>::~TArray()
+template <> __forceinline TArray<FCalledPreferencesInfo>::~TArray()
 {
     Remove(0, ArrayNum);
 }
@@ -42,8 +59,8 @@ template <> __forceinline TArray<FPreferencesInfo>::~TArray()
 // unless a line of that caption is there already.
 void FConfigItem::Expand()
 {
-    TArray<FPreferencesInfo> NewPrefs;
-    GetPreferences(NewPrefs, *Prefs.Caption, 0);
+    TArray<FCalledPreferencesInfo> NewPrefs;
+    GetPreferences((TArray<FPreferencesInfo> &)NewPrefs, *Prefs.Caption, 0);
     for (INT i = 0; i < NewPrefs.Num(); i++) {
         INT j;
         for (j = 0; j < Children.Num(); j++)
@@ -55,8 +72,8 @@ void FConfigItem::Expand()
                     this, *NewPrefs(i).Caption, *NewPrefs(i).Class, NewPrefs(i).Immediate,
                     NewPrefs(i).Category));
             else
-                AddChild(Children, new(L"FConfigItem") FConfigItem(NewPrefs(i), OwnerProperties,
-                    this));
+                AddChild(Children, new(L"FConfigItem") FConfigItem(
+                    (const FPreferencesInfo &)NewPrefs(i), OwnerProperties, this));
         }
     }
     FTreeItem::Expand();

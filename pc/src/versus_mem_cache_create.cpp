@@ -5,9 +5,10 @@
 // FMemCache::CreateNewFreeSpace: noinline because retail calls it from Create
 __declspec(noinline) inline void FMemCache::CreateNewFreeSpace(BYTE *Start, BYTE *End, FCacheItem *Prev, FCacheItem *Next, INT Segment)
 {
+    // The free space before the block grows by itself.
     if (Prev && Prev->Id == 0 && Prev->Segment == Segment)
-        ;
-    else if (Next && Next->Id == 0 && Next->Segment == Segment)
+        return;
+    if (Next && Next->Id == 0 && Next->Segment == Segment)
         Next->Data = Start;
     else {
         FCacheItem *Item = UnusedItems;

@@ -41,27 +41,6 @@ inline void Button_SetCheck(WButton &Button, INT Check)
     SendMessageX(Button, BM_SETCHECK, Check, 0);
 }
 
-// The page that chooses which safe options the game starts with.
-class WConfigPageSafeOptions : public WWizardPage
-{
-public:
-    WWindow *Wizard;
-    WButton NoSoundButton;
-    WButton DefaultResButton;
-    WButton ResetConfigButton;
-    WButton NoProcessorButton;
-    WButton NoJoyButton;
-    void OnInitDialog();
-};
-
-// The page shown after a failed start.
-class WConfigPageSafeMode : public WWizardPage
-{
-public:
-    WWindow *Wizard;
-    void OnWebButton();
-};
-
 // WConfigPageSafeOptions::OnInitDialog: every option except the configuration reset starts checked.
 void WConfigPageSafeOptions::OnInitDialog()
 {

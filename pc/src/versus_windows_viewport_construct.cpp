@@ -5,6 +5,7 @@
 #include "versus_windows_viewport.h"
 #include "versus_input_globals.h"
 #include "versus_dinput8_formats.h"
+#include "versus_windows_viewport_window.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 
@@ -45,15 +46,6 @@ struct FInputCapabilities {
 };
 #define INPUT_PROPERTY_BUFFERSIZE (*(const FGuid *)1)
 #define INPUT_PROPERTY_AXISMODE (*(const FGuid *)2)
-
-// The window that shows a viewport.
-class WWindowsViewportWindow : public WWindow {
-public:
-    WWindowsViewportWindow(UWindowsViewport *InViewport) : Viewport(InViewport) {}
-    virtual ~WWindowsViewportWindow();
-
-    UWindowsViewport *Viewport;
-};
 
 // Reports a failed DirectInput call; only the text's construction is left in this build.
 inline void DirectInputError(FString Text, LONG Result)

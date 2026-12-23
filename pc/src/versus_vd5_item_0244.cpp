@@ -76,8 +76,9 @@ void UTexture::Tick(FLOAT DeltaSeconds)
     FLOAT MaxTime = 1.f / Clamp(MinFrameRate, 0.1f, 100.f);
     Accumulator += DeltaSeconds;
     if (Accumulator < MinTime) {
-        // Not yet time for the next frame.
-    } else if (Accumulator < MaxTime) {
+        return;
+    }
+    if (Accumulator < MaxTime) {
         ConstantTimeTick();
         Accumulator = 0.f;
     } else {

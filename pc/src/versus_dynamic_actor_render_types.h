@@ -246,7 +246,7 @@ public:
     BYTE unk_210[0x228 - 0x210];
     UObject *Texture;                                   // 0x228
     BYTE unk_22c[0x238 - 0x22c];
-    UObject *Brush;                                     // 0x238
+    class UModel *Brush;                                // 0x238
     BYTE unk_23c[0x250 - 0x23c];
     INT unk_250;                                        // 0x250
     BYTE unk_254[0x2b8 - 0x254];
@@ -288,6 +288,20 @@ class APlayerController : public AActor {
 public:
     BYTE unk_2f8[0x4fc - 0x2f8];
     INT RendMap;                                        // 0x4fc
+};
+
+struct FLeafRef {
+    unsigned short Index;
+    unsigned short unk_2;
+};
+
+class UModel : public UObject {
+public:
+    BYTE unk_28[0xbc - 0x28];
+    FLeafRef *Leaves;                                   // 0xbc
+
+    // Draws the outline of a brush. Only the editor has a body for it.
+    void Render(FDynamicActor *DynamicActor, FLevelSceneNode *SceneNode, FRenderInterface *RI) {}
 };
 
 class ABrush : public AActor {

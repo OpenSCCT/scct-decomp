@@ -12,7 +12,7 @@
 #include "versus_core_classes.h"
 #include "versus_canvas.h"
 #include "versus_projector_material.h"
-#include "versus_ltcg.h"
+#include "versus_array_no_init.h"
 
 #include "versus_scene_level_types.h"
 
@@ -165,7 +165,7 @@ class AMotionTrackingVision : public AActor {
 public:
     virtual ~AMotionTrackingVision();
 
-    TArrayLtcg<UnkType_28> unk_2f8;
+    TArrayNoInit<struct FLockedObject> LockedObjects;
     BYTE                   unk_304[0x4];
     FString                unk_308;
     BYTE                   unk_314[0x14];
@@ -237,6 +237,13 @@ public:
     BYTE unk_2f8[0x14];
 };
 
+// USound's member at 0x28: an object with the vtable at RVA 0x308b00 that owns a byte array.
+class UnkType_308B00 {
+public:
+    ~UnkType_308B00();
+    BYTE unk_0[0x18];
+};
+
 // Engine.Sound: 0x84 bytes, 23 virtual functions
 class USound : public UObject {
 public:
@@ -247,8 +254,8 @@ public:
     BYTE                  unk_40[0x8];
     FString               unk_48;
     BYTE                  unk_54[0x18];
-    TArrayLtcg<UnkType_4> unk_6c;
-    TArray<UnkType_4>     unk_78;
+    TArray<class USound *> SubSounds;
+    TArray<INT> unk_78;
 };
 
 // Engine.I3DL2Listener: 0x9c bytes, 22 virtual functions
@@ -275,21 +282,21 @@ public:
     virtual void VirtualSlot31();
 
     BYTE                          unk_28[0xf8];
-    TArrayLtcg<UnkType_8>         unk_120;
+    TArrayNoInit<struct FParticleColorScale> ColorScale;
     BYTE                          unk_12c[0x30];
     FString                       unk_15c;
     BYTE                          unk_168[0xbc];
-    TArrayLtcg<UnkType_10>        unk_224;
+    TArrayNoInit<struct FParticleRevolutionScale> RevolutionScale;
     BYTE                          unk_230[0x58];
-    TArrayLtcg<UnkType_8_911AA0>  unk_288;
+    BYTE unk_288[0xc]; // SizeScale, an array of the kind at RVA 0x11aa0, which has no capacity
     BYTE                          unk_294[0x18];
-    TArrayLtcg<UnkType_28>        unk_2ac;
+    TArrayNoInit<struct FParticleSound> Sounds;
     BYTE                          unk_2b8[0x34];
-    TArrayLtcg<UnkType_4>         unk_2ec;
+    TArrayNoInit<FLOAT> SubdivisionScale;
     BYTE                          unk_2f8[0x8c];
-    TArrayLtcg<UnkType_10>        unk_384;
+    TArrayNoInit<struct FParticleVelocityScale> VelocityScale;
     BYTE                          unk_390[0x14];
-    TArrayLtcg<UnkType_C8_911AA0> unk_3a4;
+    BYTE unk_3a4[0xc]; // Particles, an array of the kind at RVA 0x11aa0, which has no capacity
     BYTE                          unk_3b0[0x38];
 };
 
@@ -300,14 +307,14 @@ public:
     virtual void VirtualSlot32();
 
     BYTE                   unk_3e8[0x8];
-    TArrayLtcg<UnkType_20> unk_3f0;
+    TArrayNoInit<struct FParticleBeamEndPoint> BeamEndPoints;
     BYTE                   unk_3fc[0x4c];
-    TArrayLtcg<UnkType_10> unk_448;
-    TArrayLtcg<UnkType_10> unk_454;
+    TArrayNoInit<struct FParticleBeamScale> LFScaleFactors;
+    TArrayNoInit<struct FParticleBeamScale> HFScaleFactors;
     BYTE                   unk_460[0x6c];
-    TArrayLtcg<UnkType_10> unk_4cc;
-    TArray<UnkType_C>      unk_4d8;
-    TArrayLtcg<UnkType_4>  unk_4e4;
+    TArrayNoInit<struct FParticleBeamData> HFPoints;
+    TArrayNoInit<FVector> LFPoints;
+    TArrayNoInit<class AActor *> HitActors;
     BYTE                   unk_4f0[0x4];
 };
 
@@ -332,7 +339,7 @@ class UPolys : public UObject {
 public:
     virtual ~UPolys();
 
-    TArrayLtcg<UnkType_E4> unk_28;
+    TArray<class FPoly> Element;
     BYTE                   unk_34[0x4];
 };
 
@@ -341,7 +348,7 @@ public:
     virtual ~UInteractionMaster();
 
     BYTE                  unk_28[0xc];
-    TArrayLtcg<UnkType_4> unk_34;
+    TArrayNoInit<class UInteraction *> GlobalInteractions;
     BYTE                  unk_40[0x4];
 };
 
@@ -554,7 +561,7 @@ public:
     virtual ~UMaterialSwitch();
 
     BYTE                  unk_50[0x4];
-    TArrayLtcg<UnkType_4> unk_54;
+    TArrayNoInit<class UMaterial *> Materials;
 };
 
 // Engine.MaterialSequence: 0x70 bytes, 35 virtual functions
@@ -562,7 +569,7 @@ class UMaterialSequence : public UModifier {
 public:
     virtual ~UMaterialSequence();
 
-    TArrayLtcg<UnkType_C> unk_50;
+    TArrayNoInit<struct FMaterialSequenceItem> SequenceItems;
     BYTE                  unk_5c[0x14];
 };
 
@@ -599,9 +606,9 @@ public:
     virtual void VirtualSlot79();
 
     BYTE                   unk_2f8[0x140];
-    TArrayLtcg<UnkType_1C> unk_438;
+    TArrayNoInit<struct FSpecialBehavior> SpecialBehaviors;
     BYTE                   unk_444[0x64];
-    TArrayLtcg<UnkType_4>  unk_4a8;
+    TArrayNoInit<class AAntiPortalActor *> AntiPortals;
     BYTE                   unk_4b4[0x34];
 };
 
@@ -629,7 +636,7 @@ public:
     virtual void VirtualSlot79();
     virtual void VirtualSlot80();
 
-    TArrayLtcg<UnkType_4> unk_2f8;
+    TArrayNoInit<class UParticleEmitter *> Emitters;
     BYTE                  unk_304[0x60];
 };
 
@@ -772,7 +779,7 @@ public:
     virtual ~USparkEmitter();
 
     BYTE                   unk_3e8[0x18];
-    TArrayLtcg<UnkType_20> unk_400;
+    TArrayNoInit<struct FParticleSparkData> SparkData;
     BYTE                   unk_40c[0x18];
 };
 
@@ -798,7 +805,7 @@ class UPalette : public UObject {
 public:
     virtual ~UPalette();
 
-    TArrayLtcg<UnkType_4> unk_28;
+    TArray<FColor> Colors;
     BYTE                  unk_34[0x8];
 };
 
@@ -810,8 +817,8 @@ public:
     virtual ~UTrailEmitter();
 
     BYTE                   unk_3e8[0x10];
-    TArrayLtcg<UnkType_1C> unk_3f8;
-    TArrayLtcg<UnkType_14> unk_404;
+    TArrayNoInit<struct FParticleTrailData> TrailData;
+    TArrayNoInit<struct FParticleTrailInfo> TrailInfo;
     BYTE                   unk_410[0x14];
 };
 
@@ -820,7 +827,7 @@ class ADecorationList : public AKeypoint {
 public:
     virtual ~ADecorationList();
 
-    TArrayLtcg<UnkType_24> unk_2f8;
+    TArrayNoInit<struct FDecorationType> Decorations;
 };
 
 // Engine.DecoVolumeObject: 0x2f8 bytes, 78 virtual functions
@@ -837,10 +844,10 @@ public:
     virtual void VirtualSlot79();
 
     BYTE                   unk_2f8[0x4];
-    TArrayLtcg<UnkType_10> unk_2fc;
-    TArrayLtcg<UnkType_10> unk_308;
-    TArrayLtcg<UnkType_18> unk_314;
-    TArrayLtcg<UnkType_10> unk_320;
+    TArrayNoInit<struct FSBAttachment> Attach;
+    TArrayNoInit<FPlane> collPlanes;
+    TArrayNoInit<struct FRangeVector> collBoxes;
+    TArrayNoInit<FPlane> collSpheres;
     BYTE                   unk_32c[0x68];
 };
 
@@ -854,11 +861,11 @@ public:
     FString                    unk_2f8;
     FString                    unk_304;
     BYTE                       unk_310[0x8];
-    TArrayLtcg<UnkType_9A3370> unk_318;
-    TArray<UnkType_4>          unk_324;
-    TArrayLtcg<UnkType_4>      unk_330;
+    TArrayNoInit<struct FLogVar> LogValues;
+    TArrayNoInit<INT> intValues;
+    TArrayNoInit<FLOAT> floatValues;
     TArray<FString>            unk_33c;
-    TArrayLtcg<UnkType_8>      unk_348;
+    TArrayNoInit<struct FLogTimer> TimerValues;
 };
 
 // Engine.Inventory: 0x338 bytes, 78 virtual functions

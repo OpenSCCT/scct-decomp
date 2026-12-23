@@ -12,7 +12,6 @@
 #include "versus_memory_operators.h"
 #include "versus_core_globals.h"
 
-
 // FArray from Unreal Engine 2; Add is the published add_array (RVA 0x44e0),
 // Remove is retail 0x109119c0.
 class FArray
@@ -170,7 +169,7 @@ public:
 };
 
 // Every object of the class is kept in this list (retail 0x10c97784).
-extern FArray GUnnamedWindows;
+#include "versus_window_globals.h"
 
 class UnnamedClass_5c20 : public UnnamedBase_5c20
 {
@@ -213,7 +212,7 @@ UnnamedClass_5c20::UnnamedClass_5c20(DWORD InName, UnnamedRoot_5c20* InOuter)
         GConfig->GetValue(L"WindowPositions", 0,
                           *(FString(FName::Names(Name)->Name) + L".Split"),
                           SplitPosition, 0);
-    ((UnnamedClass_5c20**)GUnnamedWindows.Data)[GUnnamedWindows.Add(1, sizeof(UnnamedClass_5c20*))] = this;
+    ((UnnamedClass_5c20**)PropertyWindows.Data)[PropertyWindows.Add(1, sizeof(UnnamedClass_5c20*))] = this;
     Member44.Callbacks[0].Bind(this, static_cast<UnnamedCallback>(&UnnamedClass_5c20::OnCallback0));
     Member44.Callbacks[1].Bind(this, static_cast<UnnamedCallback>(&UnnamedClass_5c20::OnCallback1));
     FieldF8 = 1;
@@ -237,7 +236,7 @@ void Driver_5ca0(void* MemA, void* MemB, DWORD InName, UnnamedRoot_5c20* InOuter
 {
     Escape(&GConfig);
     Escape(&FName::Names);
-    Escape(&GUnnamedWindows);
+    Escape(&PropertyWindows);
     new (MemA) UnnamedClass_5c20(InName, InOuter);
     new (MemB) UnnamedClass_5c20(InName, 0);
 }

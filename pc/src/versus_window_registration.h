@@ -65,15 +65,8 @@ ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);
 #define TCHAR_TO_ANSI(str) winToANSI((ANSICHAR *)_alloca(winGetSizeANSI(str)), str, winGetSizeANSI(str))
 #define TCHAR_CALL_OS(funcW, funcA) (GUnicodeOS ? (funcW) : (funcA))
 
-class WWindow : public FCommandTarget {
-public:
-    static LRESULT __stdcall StaticProc(HWND Window, UINT Msg, WPARAM WParam, LPARAM LParam);
-    static WNDPROC RegisterWindowClass(const TCHAR *Name, UINT Style);
-};
-class WControl : public WWindow {
-public:
-    static WNDPROC RegisterWindowClass(const TCHAR *Name, const TCHAR *BaseClass);
-};
+#include "versus_window_terminals.h"
+
 extern UObject *GTransientPackage;
 class UWindowManager : public USubsystem {
 public:
@@ -108,28 +101,19 @@ extern HBRUSH BrushGrayB4;
 extern HBRUSH BrushGrayC5;
 extern HBRUSH BrushCyanC8;
 extern HBRUSH BrushCyan8C;
-class WListBox : public WControl { public: static WNDPROC SuperProc; };
-class WItemBox : public WListBox {};
 class WCheckListBox : public WControl { public: static WNDPROC SuperProc; };
 class WBitmapButton : public WControl { public: static WNDPROC SuperProc; };
 class WColorButton : public WControl { public: static WNDPROC SuperProc; };
 class WTabControl : public WControl { public: static WNDPROC SuperProc; };
-class WLabel : public WControl { public: static WNDPROC SuperProc; };
 class WGroupBox : public WControl { public: static WNDPROC SuperProc; };
 class WCustomLabel : public WControl { public: static WNDPROC SuperProc; };
 class WListView : public WControl { public: static WNDPROC SuperProc; };
-class WEdit : public WControl { public: static WNDPROC SuperProc; };
 class WRichEdit : public WControl { public: static WNDPROC SuperProc; };
-class WComboBox : public WControl { public: static WNDPROC SuperProc; };
-class WEditTerminal : public WEdit {};
-class WButton : public WControl { public: static WNDPROC SuperProc; };
 class WPropertySheet : public WControl { public: static WNDPROC SuperProc; };
 class WToolTip : public WControl { public: static WNDPROC SuperProc; };
-class WCoolButton : public WControl { public: static WNDPROC SuperProc; };
 class WUrlButton : public WControl { public: static WNDPROC SuperProc; };
 class WCheckBox : public WButton { public: static WNDPROC SuperProc; };
 class WScrollBar : public WControl { public: static WNDPROC SuperProc; };
 class WTreeView : public WControl { public: static WNDPROC SuperProc; };
-class WTrackBar : public WControl { public: static WNDPROC SuperProc; };
 class WProgressBar : public WControl { public: static WNDPROC SuperProc; };
 #endif

@@ -11,32 +11,17 @@
 #define CB_SETCURSEL 0x014e
 #define CB_FINDSTRINGEXACT 0x0158
 
-// The combo box; its own virtual functions follow WWindow's 57.
-class WComboBox : public WControl {
-public:
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void AddString(const TCHAR *Text);
-    virtual FString GetString(INT Index);
-    virtual void VirtualSlot61();
-    virtual void SetCurrent(const TCHAR *Text);
-    virtual void VirtualSlot63();
-    virtual void VirtualSlot64();
-    virtual INT FindString(const TCHAR *Text);
-    virtual INT FindStringExact(const TCHAR *Text);
-};
-
 // WComboBox::AddString: appends one entry.
-void WComboBox::AddString(const TCHAR *Text)
+INT WComboBox::AddString(const TCHAR *Text)
 {
-    TCHAR_CALL_OS(SendMessageX(hWnd, CB_ADDSTRING, 0, (LONG)Text),
+    return TCHAR_CALL_OS(SendMessageX(hWnd, CB_ADDSTRING, 0, (LONG)Text),
         SendMessageX(hWnd, CB_ADDSTRING, 0, (LONG)TCHAR_TO_ANSI(Text)));
 }
 
-// WComboBox::SetCurrent: selects the entry that starts with the text.
-void WComboBox::SetCurrent(const TCHAR *Text)
+// WComboBox::SelectText: selects the entry equal to the text.
+void WComboBox::SelectText(const TCHAR *Text)
 {
-    INT Index = FindString(Text);
+    INT Index = FindStringExact(Text);
     SendMessageX(hWnd, CB_SETCURSEL, Index, 0);
 }
 

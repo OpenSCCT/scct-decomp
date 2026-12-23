@@ -47,8 +47,6 @@ inline INT DispatchMessageX(const MSG *Msg)
     return TCHAR_CALL_OS(DispatchMessageW(Msg), DispatchMessageA(Msg));
 }
 
-class FOutputDevice;
-
 class FArray
 {
 public:
@@ -185,13 +183,8 @@ public:
     FLOAT CurrentTickRate;                            // +0xa8
 };
 
-// Log window; +0x9c is its exec target.
-class WLog
-{
-public:
-    char unk_0[0x9c];
-    FExec *Exec;
-};
+#include "versus_window_terminals.h"
+
 extern WLog *GLogWindow;                              // 0x10c91c88
 extern UEngine *GWindowManager;                     // 0x10c966d8 (UE2 MainLoop ticks it too)
 

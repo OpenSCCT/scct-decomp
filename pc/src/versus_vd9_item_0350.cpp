@@ -52,7 +52,7 @@ public:
     virtual void EnableLighting(INT A, INT B);                     // +0x5c
     virtual void Slot60();
     virtual void DrawPrimitive(INT Type, INT FirstIndex, INT NumPrimitives, INT MinIndex, INT MaxIndex); // +0x64
-    BYTE Pad04[0x14 - 0x04];
+    BYTE unk_4[0x14 - 0x04];
     FRenderState *State;                                           // +0x14
     void SetLight(INT Index, INT A, INT B, INT C, FPlane Color) { State->SetLight(this, Index, A, B, C, Color); }
     void SetTransform(INT Type, const FMatrix *Matrix) { State->SetTransform(this, Type, Matrix); }
@@ -74,13 +74,13 @@ class UObject;
 class UClass
 {
 public:
-    BYTE Pad00[0x104];
+    BYTE unk_0[0x104];
     void (*ClassConstructor)(void *);                              // +0x104
 };
 class UObject
 {
 public:
-    BYTE Pad00[0x2c];
+    BYTE unk_0[0x2c];
 };
 class UMaterial : public UObject {};
 
@@ -147,7 +147,7 @@ public:
 class UnnamedRefHolder_1a50
 {
 public:
-    BYTE Pad[0x28];
+    BYTE unk_0[0x28];
     FArray Refs;                                                   // +0x28
     void AddRef(void *Ref)
     {
@@ -195,11 +195,11 @@ BYTE FLogTwo(DWORD Value);                                         // 0x12050
 class UProxyBitmapMaterial : public UMaterial
 {
 public:
-    BYTE Pad2c[0x4c - 0x2c];
+    BYTE unk_2c[0x4c - 0x2c];
     INT UClamp, VClamp;                                            // +0x4c
     INT USize, VSize;                                              // +0x54
     BYTE Format, UClampMode, VClampMode, UBits, VBits;             // +0x5c
-    BYTE Pad61[3];
+    BYTE unk_61[3];
     FTexture *TextureInterface;                                    // +0x64
     static UClass PrivateStaticClass;                              // 0x10cc2a30
     void SetTextureInterface(FTexture *InTextureInterface);       // 0xe4780
@@ -208,7 +208,7 @@ public:
 class UFinalBlend : public UMaterial
 {
 public:
-    BYTE Pad2c[0x4c - 0x2c];
+    BYTE unk_2c[0x4c - 0x2c];
     UMaterial *Material;                                           // +0x4c
     static UClass PrivateStaticClass;                              // 0x10cc4470
 };

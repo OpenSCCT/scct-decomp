@@ -14,7 +14,7 @@
 void FBspProjectorDrawList::Render(FLevelSceneNode *SceneNode, FRenderInterface *RI)
 {
     static UnnamedLightMap_10c03348 PointLightMap;
-    static UnnamedLightMap_10c033e0 SpotLightMap;
+    static UnnamedLightMap_10c033e0 SpotLightMap;   // NOTE: original never uses it
 
     if (NumTriangles > 0 &&
         (Light->Actor->LightEffect == LE_None ||

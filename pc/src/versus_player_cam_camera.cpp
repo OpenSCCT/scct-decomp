@@ -88,10 +88,6 @@ void ASPlayerCam::UpdateCamera()
             SamLocation.Z += m_sam->CollisionHeight - m_collisionHeight;
         } else {
             FCoords Bone;
-            // FAKEMATCH: the original is an early exit that compiles to nothing, perhaps from an
-            // inline helper; the link inlines less after it
-            if (0)
-                return;
             Bone = ((USkeletalMeshInstance *)m_sam->MeshInstance)->GetBoneCoords(0, 1);
             SamLocation = Bone.Origin;
             SamLocation.Z += 30.0f;

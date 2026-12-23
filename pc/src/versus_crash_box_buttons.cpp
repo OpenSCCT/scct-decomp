@@ -17,23 +17,8 @@ const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Packa
 // What the report begins with. The program writes over the texts at its start; the names are ours,
 // except GWindowsName's, which versus_app_os_version.cpp gives.
 
-// The dialog that reports a critical error: the text, three buttons and the two strings to show.
-class WCrashBoxDialog : public WDialog {
-public:
-    WEdit Display;
-    WCoolButton CopyButton;
-    WCoolButton OkButton;
-    WCoolButton CancelButton;
-    FString Caption;
-    FString Message;
-
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot37();
-    void EndDialogFalse();
-};
-
-// WCrashBoxDialog::VirtualSlot37: puts the version, the machine and the error in the text.
-void WCrashBoxDialog::VirtualSlot37()
+// WCrashBoxDialog::OnInitDialog: puts the version, the machine and the error in the text.
+void WCrashBoxDialog::OnInitDialog()
 {
     WDialog::OnInitDialog();
     ReleaseDC(hWnd, GetDC(hWnd));
@@ -87,7 +72,7 @@ void Driver_CrashBox(WCrashBoxDialog *Dialog, const TCHAR *Text, FString *Error)
     TDelegate Button = (TDelegate)&WCrashBoxDialog::EndDialogFalse;
     Escape(&Button);
     Dialog->WCrashBoxDialog::VirtualSlot25();
-    Dialog->WCrashBoxDialog::VirtualSlot37();
+    Dialog->WCrashBoxDialog::OnInitDialog();
     appClipboardCopy(Text);
     appLaunchURL(Text, Text + 1, Error);
     Localize(Text, Text + 1, Text + 2);

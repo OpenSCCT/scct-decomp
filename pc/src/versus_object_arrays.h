@@ -30,17 +30,8 @@ public:
     }
 };
 
-struct FPreferencesInfo {
-    FString A, B, C;
-    INT unk_24[2];
-
-    ~FPreferencesInfo();
-};
-struct UnnamedRecord_1f720 {
-    FString A, B, C, D, E;
-
-    ~UnnamedRecord_1f720();
-};
+#include "versus_core_preferences_info.h"
+#include "versus_core_registry_object_info.h"
 
 class TObjectArrays {
 public:
@@ -52,7 +43,7 @@ public:
     static TObjectArray<UObject *> Loaders;
     static TObjectArray<UObject *> Root;
     static TObjectArray<FPreferencesInfo> Preferences;
-    static TObjectArray<UnnamedRecord_1f720> Registry;
+    static TObjectArray<FRegistryObjectInfo> Registry;
     static UBOOL bInitialized;
 };
 

@@ -119,6 +119,7 @@ public:
     bool ReadPersistentData( unsigned char* Result, int* Error, int* RequestId, char* Data,
         int* Size );
     bool SetPersistentCallbacks( clPersistentCB* InCallbacks );
+    bool HandlePersistentStored();
     bool HandlePersistentRead();
 
     bool AskLadderService();
@@ -128,6 +129,7 @@ public:
     bool CloseLadders();
     bool TickLadders( int Milliseconds );
     int SendLadderRequest();
+    bool HandleLadderAnswer();
     bool ReadLadderAnswer( unsigned char* Result, int* Error, int* RequestId );
     bool AskLadder( const char* Name, int In2c, int In30 );
     bool AskLadderPlayer( const char* PlayerName, int Count );

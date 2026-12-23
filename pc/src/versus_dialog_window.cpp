@@ -35,7 +35,7 @@ void WDialog::LocalizeText(const TCHAR *Section, const TCHAR *Package)
 // WDialog::Show
 void WDialog::Show(UBOOL bShow)
 {
-    unk_2c[0] = bShow;
+    bShown = bShow;
     ShowWindow(hWnd, bShow ? IsIconic(hWnd) ? SW_RESTORE : SW_SHOW : SW_HIDE);
     if (bShow)
         SetForegroundWindow(hWnd);
@@ -44,8 +44,8 @@ void WDialog::Show(UBOOL bShow)
 // WProperties::Show
 void WProperties::Show(UBOOL bShow)
 {
-    unk_2c[0] = bShow;
+    bShown = bShow;
     ShowWindow(hWnd, bShow ? IsIconic(hWnd) ? SW_RESTORE : SW_SHOW : SW_HIDE);
-    if (unk_2c[0])
+    if (bShown)
         SetForegroundWindow(hWnd);
 }

@@ -3,21 +3,13 @@
 // The C runtime reaches the initializer of each array through its table at RVA 0x334770. An
 // initializer constructs one array and registers the array's destructor. The names of the arrays
 // are those the recorded functions that use them declare.
-#include "versus_static_mesh_arrays.h"
+#include "versus_core_names.h"
+#include "versus_stats_arrays.h"
 
 class ULinkerLoad;
 
-// Three strings and two words describe one page of preferences.
-struct FPreferencesInfo {
-    BYTE unk_0[0x2c];
-    ~FPreferencesInfo();                                // RVA 0x6200
-};
-
-// Five strings describe one class that a package registers.
-struct FRegistryObjectInfo {
-    BYTE unk_0[0x3c];
-    ~FRegistryObjectInfo();                             // RVA 0x1f720
-};
+#include "versus_core_preferences_info.h"
+#include "versus_core_registry_object_info.h"
 
 class UObject {
 public:

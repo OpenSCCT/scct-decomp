@@ -145,7 +145,7 @@ class UField
 {
 public:
     virtual void V00();
-    BYTE Pad04[0x24];
+    BYTE unk_4[0x24];
     UField *SuperField; // 0x28
 };
 
@@ -163,7 +163,7 @@ public:
     virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
     virtual void V20(); virtual void V21();
 
-    BYTE Pad04[0x20];
+    BYTE unk_4[0x20];
     UClass *Class; // 0x24
 
     UBOOL IsA(UClass *SomeBase) const
@@ -258,14 +258,14 @@ public:
 class ALevelInfo
 {
 public:
-    BYTE Pad0[0x3b0];
+    BYTE unk_0[0x3b0];
     FLOAT TimeSeconds;      // 0x3b0
 };
 
 class ULevel
 {
 public:
-    BYTE Pad0[0x4ac8];
+    BYTE unk_0[0x4ac8];
     TArray<TArray<FProjectorRenderInfo *> *> ActorProjectors; // 0x4ac8
 };
 
@@ -276,7 +276,7 @@ class UPlayer : public UObject
 class UViewport : public UPlayer
 {
 public:
-    BYTE Pad28[0x140 - 0x28];
+    BYTE unk_28[0x140 - 0x28];
     FRenderInterface *RI;   // 0x140
 
     static UClass PrivateStaticClass;
@@ -337,29 +337,29 @@ public:
     virtual void A73(); virtual void A74();
     virtual AActor *Slot75(); // slot 75 (0x12c)
 
-    BYTE Pad28[0x80 - 0x28];
+    BYTE unk_28[0x80 - 0x28];
     FVector Location;       // 0x80
-    BYTE Pad8C[0xb0 - 0x8c];
+    BYTE unk_8c[0xb0 - 0x8c];
     FVector DrawScale3D;    // 0xb0
     FVector PrePivot;       // 0xbc
-    BYTE PadC8[0xe0 - 0xc8];
+    BYTE unk_c8[0xe0 - 0xc8];
     FRotator Rotation;      // 0xe0
-    BYTE PadEC[0x108 - 0xec];
+    BYTE unk_ec[0x108 - 0xec];
     AActor *Base;           // 0x108
-    BYTE Pad10C[0x1a0 - 0x10c];
+    BYTE unk_10c[0x1a0 - 0x10c];
     ALevelInfo *Level;      // 0x1a0
     ULevel *XLevel;         // 0x1a4
-    BYTE Pad1A8[0x1bc - 0x1a8];
+    BYTE unk_1a8[0x1bc - 0x1a8];
     UMesh *Mesh;            // 0x1bc
-    BYTE Pad1C0[0x210 - 0x1c0];
+    BYTE unk_1c0[0x210 - 0x1c0];
     TArray<FProjectorRenderInfo *> Projectors; // 0x210
-    BYTE Pad21C[0x23c - 0x21c];
+    BYTE unk_21c[0x23c - 0x21c];
     FLOAT DrawScale;        // 0x23c
-    BYTE Pad240[0x2d2 - 0x240];
+    BYTE unk_240[0x2d2 - 0x240];
     BYTE LightType;         // 0x2d2
-    BYTE Pad2D3[0x2d9 - 0x2d3];
+    BYTE unk_2d3[0x2d9 - 0x2d3];
     BYTE DrawType;          // 0x2d9
-    BYTE Pad2DA[0x2e8 - 0x2da];
+    BYTE unk_2da[0x2e8 - 0x2da];
     DWORD Pad2E8Bits : 25;
     DWORD bFlag2E8_25 : 1;  // 0x2e8 bit 25 (0x02000000)
     DWORD Pad2E8Rest : 6;
@@ -397,14 +397,14 @@ public:
 class APlayerController : public AActor
 {
 public:
-    BYTE Pad2F8[0x4a4 - 0x2f8];
+    BYTE unk_2f8[0x4a4 - 0x2f8];
     UPlayer *Player;        // 0x4a4
 };
 
 class AHUD : public AActor
 {
 public:
-    BYTE Pad2F8[0x3e0 - 0x2f8];
+    BYTE unk_2f8[0x3e0 - 0x2f8];
     APlayerController *PlayerOwner; // 0x3e0
 
     void execDraw3DLine(FFrame &Stack, RESULT_DECL);
@@ -413,7 +413,7 @@ public:
 class AProjector : public AActor
 {
 public:
-    BYTE Pad2F8[0x464 - 0x2f8];
+    BYTE unk_2f8[0x464 - 0x2f8];
     FProjectorRenderInfo *RenderInfo; // 0x464
 };
 

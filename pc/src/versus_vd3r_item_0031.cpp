@@ -2,13 +2,12 @@
 // (constructor) and 0x6f50 (OK handler) of the launcher options dialog
 // (vtable 0x10c0e400) that toggles " -nosound", " -defaultres", the .ini
 // reset, " -nommx -nokni -nok6" and " -nojoy", then ShellExecutes the game.
-// Class names are neutral. Base and member classes follow work items 0017,
-// 0028 and 0032 (dialog base: ctor 0x6530 / dtor 0x64d0; check box base:
-// ctor 0x4ed0 / dtor 0x4e70). All three units were link-time optimised.
+// Its base is the page with the constructor 0x6530 and the destructor 0x64d0.
+// All three units were link-time optimised.
 // Status (try_ltcg.py, /O2 /Gy /GX, roots Driver_6ce0 Driver_6d90
 // Driver_6f50 Driver_6530 Driver_64d0): 0x6d90 and 0x6f50 MATCH. 0x6ce0
 // links byte-identical to retail, but the tool flags the devirtualised
-// `call [vtable+0x14]` (ConditionalDestroy) because it compares our vtable
+// `call [vtable+0x14]` (MaybeDestroy) because it compares our vtable
 // slot contents with retail's, so it never prints MATCH.
 // 0x6f50 keeps an EBP frame and ends with `lea esp,[ebp-0x3c]` because the
 // ShellExecute call is UE2's TCHAR_CALL_OS with a TCHAR_TO_ANSI (alloca)
@@ -21,7 +20,6 @@
 #include "versus_app_instance.h"
 #include "versus_core_file_manager.h"
 
-typedef unsigned short WORD;
 typedef struct HWND__ *HWND;
 typedef unsigned int UINT, WPARAM;
 typedef long LONG, LPARAM, LRESULT;
@@ -37,7 +35,6 @@ extern "C" __declspec(dllimport) LRESULT __stdcall SendMessageX(HWND, unsigned i
 extern "C" __declspec(dllimport) HINSTANCE __stdcall ShellExecuteX(HWND, const TCHAR *, const TCHAR *, const TCHAR *, const TCHAR *, INT);
 extern "C" __declspec(dllimport) int __stdcall EndDialog(HWND, INT);
 
-
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }
 
@@ -51,172 +48,16 @@ public:
     INT Add(INT Count, INT ElementSize);
 };
 
-class UnnamedObject;
-// TArray<UnnamedObject*>::RemoveItem (RVA 0x10bd60).
-class UnnamedObjectArray : public FArray
+template <class T> class TArray : public FArray
 {
 public:
-    INT RemoveItem(UnnamedObject *const &Item);
-};
-
-// Root object type with vtable 0x10c0f458; destructor 0x10b146b0.
-class UnnamedObject
-{
-public:
-    virtual void Slot0();
-    virtual ~UnnamedObject();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Destroy();
-
-    DWORD Field4;
-    DWORD Field8;
-    WORD Index;
-    WORD NextIndex;
-    DWORD Flags;
-    UnnamedObject *Owner;
-    DWORD Field18;
-    DWORD Field1C;
-    UnnamedObjectArray Children;
-    DWORD Field2C[3];
-    DWORD Field38;
-
-    UnnamedObject() {}
-    UnnamedObject(UnnamedObject *InOwner, DWORD InField8, WORD InIndex)
-        : Field4(0), Field8(InField8), Index(InIndex), NextIndex(0x2000), Flags(Flags & ~3), Owner(InOwner),
-          Field18(0), Field1C(0), Field38(0)
+    INT AddItem(const T &Item)
     {
+        INT Index = Add(1, sizeof(T));
+        ((T *)Data)[Index] = Item;
+        return Index;
     }
-    void ConditionalDestroy()
-    {
-        if (!(Flags & 1))
-        {
-            Flags |= 1;
-            Destroy();
-        }
-    }
-};
-
-// Callback object with vtable 0x10c0f060 (Execute at 0x4c70).
-class UnnamedDelegate
-{
-public:
-    UnnamedObject *Object;
-    void (UnnamedObject::*Function)();
-    UnnamedDelegate() : Object(0), Function(0) {}
-    UnnamedDelegate(UnnamedObject *InObject, void (UnnamedObject::*InFunction)())
-        : Object(InObject), Function(InFunction) {}
-    virtual void Execute()
-    {
-        if (Object)
-            (Object->*Function)();
-    }
-};
-
-// vtable 0x10c0f280: constructor 0x4cd0, destructor 0x10b15970.
-class UnnamedBase_15970 : public UnnamedObject
-{
-public:
-    DWORD Name;
-    UnnamedBase_15970(UnnamedObject *InOwner, INT InIndex, DWORD InName);
-    ~UnnamedBase_15970();
-};
-
-UnnamedBase_15970::UnnamedBase_15970(UnnamedObject *InOwner, INT InIndex, DWORD InName)
-    : UnnamedObject(InOwner, 0, 0), Name(InName)
-{
-    Index = (WORD)(InIndex ? InIndex : InOwner->NextIndex++);
-    FArray &Array = Owner->Children;
-    ((UnnamedObject **)Array.Data)[Array.Add(1, 4)] = this;
-}
-
-extern DWORD GName_c91644;  // default name for 0x4ed0
-
-// vtable 0x10c0f368: constructor 0x4ed0, destructor 0x4e70.
-class UnnamedBase_4e70 : public UnnamedBase_15970
-{
-public:
-    UnnamedDelegate Delegate40;
-    UnnamedDelegate Delegate4C;
-    UnnamedDelegate Delegate58;
-    UnnamedDelegate Delegate64;
-    UnnamedDelegate Delegate70;
-    UnnamedDelegate Delegate7C;
-    DWORD Field88;
-    DWORD Field8C;
-    DWORD Field90;
-    UnnamedBase_4e70(UnnamedObject *InOwner, INT InIndex, UnnamedDelegate InDelegate, DWORD InName = 0);
-    ~UnnamedBase_4e70();
-    HWND GetHwnd() { return (HWND)Field4; }
-    UBOOL IsChecked() { return SendMessageX(GetHwnd(), BM_GETCHECK, 0, 0) == BST_CHECKED; }
-};
-
-UnnamedBase_4e70::UnnamedBase_4e70(UnnamedObject *InOwner, INT InIndex, UnnamedDelegate InDelegate, DWORD InName)
-    : UnnamedBase_15970(InOwner, InIndex, InName ? InName : GName_c91644), Delegate40(InDelegate), Field8C(0)
-{
-}
-
-// RVA 0x215970
-UnnamedBase_15970::~UnnamedBase_15970()
-{
-    if (Owner)
-        Owner->Children.RemoveItem(this);
-}
-
-// RVA 0x4e70
-UnnamedBase_4e70::~UnnamedBase_4e70()
-{
-    ConditionalDestroy();
-}
-
-// vtable 0x10c0e828, destructor 0x4f90 (size 0x9c).
-class UnnamedButton_4f90 : public UnnamedBase_4e70
-{
-public:
-    DWORD Field90;
-    DWORD Field94;
-    DWORD Field98;
-    UnnamedButton_4f90(UnnamedObject *InOwner, INT InIndex, UnnamedDelegate InDelegate)
-        : UnnamedBase_4e70(InOwner, InIndex, InDelegate), Field94(0), Field98(5) {}
-    ~UnnamedButton_4f90();
-};
-
-UnnamedButton_4f90::~UnnamedButton_4f90()
-{
-    ConditionalDestroy();
-}
-
-// Dialog base: vtable 0x10c0f068, constructor 0x6530, destructor 0x64d0.
-class UnnamedDialogBase_64d0 : public UnnamedObject
-{
-public:
-    UnnamedObject *OwnerWindow3C;
-    UnnamedDialogBase_64d0(const TCHAR *InName, UnnamedObject *InOwner, WORD InIndex);
-    ~UnnamedDialogBase_64d0();
-};
-
-__declspec(noinline) UnnamedDialogBase_64d0::UnnamedDialogBase_64d0(const TCHAR *InName, UnnamedObject *InOwner, WORD InIndex)
-    : UnnamedObject(InOwner, FName(InName, FNAME_Add).Index, InIndex), OwnerWindow3C(InOwner)
-{
-}
-
-UnnamedDialogBase_64d0::~UnnamedDialogBase_64d0()
-{
-    ConditionalDestroy();
-}
-
-#define SLOTS10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); \
-    virtual void p##8(); virtual void p##9();
-
-// The window that owns the dialog; slot 60 (vtable +0xf0) takes the next dialog.
-class UnnamedOwnerWindow : public UnnamedObject
-{
-public:
-    SLOTS10(SlotA) SLOTS10(SlotB) SLOTS10(SlotC) SLOTS10(SlotD) SLOTS10(SlotE)
-    virtual void SlotF0(); virtual void SlotF1(); virtual void SlotF2(); virtual void SlotF3();
-    virtual void SetDialog(UnnamedObject *Dialog);   // slot 60
+    INT RemoveItem(const T &Item);
 };
 
 class FString : public FArray
@@ -229,6 +70,47 @@ public:
     FString operator+(const TCHAR *Str) const;      // RVA 0x4990
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
+
+#include "versus_window_dialogs.h"
+
+// The constructor at 0x4cd0 and the button's at 0x4ed0.
+WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)
+    : WWindow(FName(NAME_None), InOwnerWindow), WindowDefWndProc(InSuperProc)
+{
+    ControlId = InId ? InId : InOwnerWindow->NextControlId++;
+    OwnerWindow->Controls.AddItem(this);
+}
+
+WButton::WButton(WWindow *InOwner, INT InId, FDelegate InClicked, WNDPROC InSuperProc)
+    : WControl(InOwner, InId, InSuperProc ? InSuperProc : SuperProc), ClickDelegate(InClicked),
+      bDown(0)
+{
+}
+
+// RVA 0x215970
+WControl::~WControl()
+{
+    if (OwnerWindow)
+        OwnerWindow->Controls.RemoveItem(this);
+}
+
+// RVA 0x4e70
+WButton::~WButton()
+{
+    MaybeDestroy();
+}
+
+// The page at 0x6530 and 0x64d0.
+__declspec(noinline) WWizardPage::WWizardPage(const TCHAR *InText, INT InControlId,
+    WWindow *InOwner)
+    : WDialog(FName(InText, FNAME_Add), InControlId, InOwner), Owner(InOwner)
+{
+}
+
+WWizardPage::~WWizardPage()
+{
+    MaybeDestroy();
+}
 
 const TCHAR *appPackage();          // RVA 0xe6d0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameX(void *, TCHAR *, unsigned long);  // 0x10c74b98
@@ -251,43 +133,25 @@ __declspec(noinline) const TCHAR *appBaseDir()
     return appBaseDir_Result;
 }
 
-// Check box control: the 0x4ed0/0x4e70 class used directly (size 0x94).
-typedef UnnamedBase_4e70 UnnamedCheckBox;
-
-// Dialog with vtable 0x10c0e400, size 0x328.
-class UnnamedDialog_6d90 : public UnnamedDialogBase_64d0
+// Whether a button of the page is checked.
+inline UBOOL IsChecked(WButton &Button)
 {
-public:
-    UnnamedObject *OwnerWindow;     // +0x40
-    UnnamedCheckBox NoSoundCheck;   // +0x44
-    UnnamedCheckBox DefaultResCheck;// +0xd8
-    UnnamedCheckBox IniCheck;       // +0x16c
-    UnnamedCheckBox NoMMXCheck;     // +0x200
-    UnnamedCheckBox NoJoyCheck;     // +0x294
-    UnnamedDialog_6d90(UnnamedObject *InOwner);
-    ~UnnamedDialog_6d90();
-    // Virtual slots 6..61 (vtable 0x10c0e400); only OnInitDialog (slot 37,
-    // RVA 0x6ed0) and OnOk (slot 61, RVA 0x6f50) are identified.
-    SLOTS10(SlotA) SLOTS10(SlotB) SLOTS10(SlotC) virtual void SlotD0();   // slots 6..36
-    virtual void OnInitDialog();                                        // slot 37
-    SLOTS10(SlotE) SLOTS10(SlotF) virtual void SlotG0(); virtual void SlotG1();
-    virtual void SlotG2();                                              // slots 38..60
-    virtual INT OnOk();
-};
+    return SendMessageX(Button, BM_GETCHECK, 0, 0) == BST_CHECKED;
+}
 
 // RVA 0x6d90
-UnnamedDialog_6d90::UnnamedDialog_6d90(UnnamedObject *InOwner)
-    : UnnamedDialogBase_64d0(L"ConfigPageSafeOptions", InOwner, 0x7e5), OwnerWindow(InOwner),
-      NoSoundCheck(this, 0x454, UnnamedDelegate()), DefaultResCheck(this, 0x457, UnnamedDelegate()),
-      IniCheck(this, 0x459, UnnamedDelegate()), NoMMXCheck(this, 0x45a, UnnamedDelegate()),
-      NoJoyCheck(this, 0x45b, UnnamedDelegate())
+WConfigPageSafeOptions::WConfigPageSafeOptions(WWizardDialog *InWizard)
+    : WWizardPage(L"ConfigPageSafeOptions", 0x7e5, InWizard), Wizard(InWizard),
+      NoSoundButton(this, 0x454, FDelegate()), DefaultResButton(this, 0x457, FDelegate()),
+      ResetConfigButton(this, 0x459, FDelegate()), NoProcessorButton(this, 0x45a, FDelegate()),
+      NoJoyButton(this, 0x45b, FDelegate())
 {
 }
 
 // RVA 0x6ce0
-UnnamedDialog_6d90::~UnnamedDialog_6d90()
+WConfigPageSafeOptions::~WConfigPageSafeOptions()
 {
-    ConditionalDestroy();
+    MaybeDestroy();
 }
 
 extern "C" void *__cdecl _alloca(unsigned int);
@@ -299,71 +163,71 @@ ANSICHAR *winToANSI(ANSICHAR *ACh, const TCHAR *InUCh, INT Count);
 #define TCHAR_CALL_OS(funcW, funcA) (GUnicodeOS ? (funcW) : (funcA))
 extern "C" __declspec(dllimport) HINSTANCE __stdcall ShellExecuteA(HWND, const ANSICHAR *, const ANSICHAR *, const ANSICHAR *, const ANSICHAR *, INT);
 // RVA 0x6f50
-INT UnnamedDialog_6d90::OnOk()
+WWizardPage *WConfigPageSafeOptions::GetNext()
 {
     FString Params;
-    if (NoSoundCheck.IsChecked())
+    if (IsChecked(NoSoundButton))
         Params += L" -nosound";
-    if (DefaultResCheck.IsChecked())
+    if (IsChecked(DefaultResButton))
         Params += L" -defaultres";
-    if (IniCheck.IsChecked())
+    if (IsChecked(ResetConfigButton))
         GFileManager->Delete(*(FString(appPackage()) + L".ini"), 0, 0);
-    if (NoMMXCheck.IsChecked())
+    if (IsChecked(NoProcessorButton))
         Params += L" -nommx -nokni -nok6";
-    if (NoJoyCheck.IsChecked())
+    if (IsChecked(NoJoyButton))
         Params += L" -nojoy";
     TCHAR_CALL_OS(ShellExecuteX(0, L"open", L"", *Params, appBaseDir(), SW_SHOWNORMAL),
                   ShellExecuteA(0, "open", TCHAR_TO_ANSI(L""), TCHAR_TO_ANSI(*Params),
                       TCHAR_TO_ANSI(appBaseDir()), SW_SHOWNORMAL));
-    UnnamedObject *Owner = OwnerWindow;
-    EndDialog((HWND)Owner->Field4, 0);
+    WWindow *Dialog = Wizard;
+    EndDialog(Dialog->hWnd, 0);
     return 0;
 }
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
 inline void *operator new(unsigned int, void *Memory) { return Memory; }
-void Driver_6ce0(UnnamedDialog_6d90 *Object)
+void Driver_6ce0(WConfigPageSafeOptions *Object)
 {
-    Object->UnnamedDialog_6d90::~UnnamedDialog_6d90();
+    Object->WConfigPageSafeOptions::~WConfigPageSafeOptions();
 }
-UnnamedDialog_6d90 *Driver_6d90(void *Memory, UnnamedObject *Owner)
+WConfigPageSafeOptions *Driver_6d90(void *Memory, WWizardDialog *Owner)
 {
-    Escape(&GName_c91644);
+    Escape(&WButton::SuperProc);
     Escape(&GMalloc);
-    return new (Memory) UnnamedDialog_6d90(Owner);
+    return new (Memory) WConfigPageSafeOptions(Owner);
 }
-INT Driver_6f50(UnnamedDialog_6d90 *Object)
+INT Driver_6f50(WConfigPageSafeOptions *Object)
 {
     Escape(&GFileManager);
-    return Object->OnOk();
+    return (INT)Object->WConfigPageSafeOptions::GetNext();
 }
 // Stand-ins for the many retail dialogs built on the 0x6530 base.
-void Driver_6530(void **Memory, const TCHAR *Name, UnnamedObject *Owner)
+void Driver_6530(void **Memory, const TCHAR *Name, WWindow *Owner)
 {
-    new (Memory[0]) UnnamedDialogBase_64d0(Name, Owner, 1);
-    new (Memory[1]) UnnamedDialogBase_64d0(Name, Owner, 2);
-    new (Memory[2]) UnnamedDialogBase_64d0(Name, Owner, 3);
-    new (Memory[3]) UnnamedDialogBase_64d0(Name, Owner, 4);
-    new (Memory[4]) UnnamedDialogBase_64d0(Name, Owner, 5);
-    new (Memory[5]) UnnamedDialogBase_64d0(Name, Owner, 6);
+    new (Memory[0]) WWizardPage(Name, 1, Owner);
+    new (Memory[1]) WWizardPage(Name, 2, Owner);
+    new (Memory[2]) WWizardPage(Name, 3, Owner);
+    new (Memory[3]) WWizardPage(Name, 4, Owner);
+    new (Memory[4]) WWizardPage(Name, 5, Owner);
+    new (Memory[5]) WWizardPage(Name, 6, Owner);
 }
 // Stand-ins for the other retail dialogs destroyed through the 0x64d0 base.
-class Driver_DialogA : public UnnamedDialogBase_64d0
+class Driver_DialogA : public WWizardPage
 {
 public:
-    Driver_DialogA(UnnamedObject *InOwner) : UnnamedDialogBase_64d0(L"ConfigPageSafeOptions",
-        InOwner, 0x7e4) {}
-    ~Driver_DialogA() { ConditionalDestroy(); }
+    Driver_DialogA(WWindow *InOwner) : WWizardPage(L"ConfigPageSafeOptions",
+        0x7e4, InOwner) {}
+    ~Driver_DialogA() { MaybeDestroy(); }
 };
-class Driver_DialogB : public UnnamedDialogBase_64d0
+class Driver_DialogB : public WWizardPage
 {
 public:
-    Driver_DialogB(UnnamedObject *InOwner) : UnnamedDialogBase_64d0(L"ConfigPageSafeOptions",
-        InOwner, 0x7e3) {}
-    ~Driver_DialogB() { ConditionalDestroy(); }
+    Driver_DialogB(WWindow *InOwner) : WWizardPage(L"ConfigPageSafeOptions",
+        0x7e3, InOwner) {}
+    ~Driver_DialogB() { MaybeDestroy(); }
 };
-void Driver_64d0(void **Memory, UnnamedObject *Owner)
+void Driver_64d0(void **Memory, WWindow *Owner)
 {
     new (Memory[0]) Driver_DialogA(Owner);
     new (Memory[1]) Driver_DialogB(Owner);

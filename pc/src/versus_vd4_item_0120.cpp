@@ -12,7 +12,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_object_globals.h"
-
+#include "versus_core_names.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR __cdecl towupper(TCHAR);
@@ -157,31 +157,24 @@ template <class TK, class TI> class TMap : public TMapBase<TK, TI>
 
 typedef TMap<FString, DWORD> FUnnamedMap_1f5d0;
 
-// 0x2c record whose destructor is out of line at 0x10906200 (outside this
-// item; defined so the link gives it its retail convention, this on stack).
-struct UnnamedRecord_6200
-{
-    FString A, B, C;
-    DWORD D, E;
-    __declspec(noinline) ~UnnamedRecord_6200() {}
-};
+#include "versus_core_preferences_info.h"
+#include "versus_core_registry_object_info.h"
 
-// RVA 0x1f720: 0x3c record of five strings (compiler-generated destructor).
-struct UnnamedRecord_1f720
-{
-    FString A, B, C, D, E;
-    __declspec(noinline) ~UnnamedRecord_1f720() {}
-};
+// RVA 0x6200, outside this item; defined so the link gives it its retail convention, this on stack.
+__declspec(noinline) inline FPreferencesInfo::~FPreferencesInfo() {}
+
+// RVA 0x1f720
+__declspec(noinline) FRegistryObjectInfo::~FRegistryObjectInfo() {}
 
 // Explicit instantiations of the template members retail emits out of line.
-template void TArray<UnnamedRecord_6200>::Remove(INT, INT);
-template void TArray<UnnamedRecord_1f720>::Remove(INT, INT);
+template void TArray<FPreferencesInfo>::Remove(INT, INT);
+template void TArray<FRegistryObjectInfo>::Remove(INT, INT);
 
 // ---- Scaffolding for the link, not part of the unit ----
 void Escape(void *);
 FUnnamedMap_1f5d0 *Driver_1f5d0(void *Mem) { Escape(&GMalloc); return new (Mem) FUnnamedMap_1f5d0; }
 void Driver_1f620(FUnnamedMap_1f5d0 *M, FString &K, DWORD V) { Escape(&GMalloc); M->Set(*K, V); Escape(&V); }
 DWORD *Driver_1f690(FUnnamedMap_1f5d0 *M, const FString &K) { return M->Find(K); }
-void Driver_1f720(UnnamedRecord_1f720 *R) { R->~UnnamedRecord_1f720(); }
-void Driver_1f7b0(TArray<UnnamedRecord_6200> *A, INT I, INT N) { A->Remove(I, N); }
-void Driver_1f800(TArray<UnnamedRecord_1f720> *A, INT I, INT N) { A->Remove(I, N); }
+void Driver_1f720(FRegistryObjectInfo *R) { R->~FRegistryObjectInfo(); }
+void Driver_1f7b0(TArray<FPreferencesInfo> *A, INT I, INT N) { A->Remove(I, N); }
+void Driver_1f800(TArray<FRegistryObjectInfo> *A, INT I, INT N) { A->Remove(I, N); }

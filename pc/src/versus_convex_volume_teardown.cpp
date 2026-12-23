@@ -8,6 +8,7 @@
 #include "versus_core_math.h"
 #include "versus_static_mesh_arrays.h"
 #include "versus_core_convex_volume_face.h"
+#include "versus_memory_operators.h"
 
 // Lists its size, not its members.
 class UPrimitive : public UObject {

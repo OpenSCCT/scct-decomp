@@ -1,5 +1,6 @@
 // versus_window_message_dispatch.cpp -- WWindow's window procedure
 #include "versus_window_message_dispatch.h"
+#include "versus_window_dialogs.h"
 
 // guess: tells the client when the focus arrives from a window of another process
 void WindowGainedFocus(HWND Other)
@@ -44,17 +45,17 @@ LONG WWindow::WndProc(UINT Message, UINT wParam, LONG lParam)
 
         if (Snoop) {
             if (Message == WM_CHAR)
-                Snoop->VirtualSlot0(this, wParam);
+                Snoop->SnoopChar(this, wParam);
             else if (Message == WM_KEYDOWN)
-                Snoop->VirtualSlot1(this, wParam);
+                Snoop->SnoopKeyDown(this, wParam);
             else if (Message == WM_LBUTTONDOWN)
-                Snoop->VirtualSlot2(this, FPoint(LOWORD(lParam), HIWORD(lParam)));
+                Snoop->SnoopLeftMouseDown(this, FPoint(LOWORD(lParam), HIWORD(lParam)));
             else if (Message == WM_RBUTTONDOWN)
-                Snoop->VirtualSlot3(this, FPoint(LOWORD(lParam), HIWORD(lParam)));
+                Snoop->SnoopRightMouseDown(this, FPoint(LOWORD(lParam), HIWORD(lParam)));
         }
 
         // Activating the application activates every top-level window's caption with it.
-        if (!bMdiChild && !ModalCount) {
+        if (!MdiChild && !ModalCount) {
             static UBOOL AppActive = 0;
             if (Message == WM_ACTIVATEAPP) {
                 AppActive = wParam;
@@ -65,12 +66,12 @@ LONG WWindow::WndProc(UINT Message, UINT wParam, LONG lParam)
         }
 
         if (Message == WM_DESTROY) {
-            VirtualSlot56();
+            OnDestroy();
         } else if (Message == WM_DRAWITEM) {
             DRAWITEMSTRUCT *Info = (DRAWITEMSTRUCT *)lParam;
             for (INT i = 0; i < Controls.Num(); i++)
                 if (Controls(i)->hWnd == Info->hwndItem) {
-                    Controls(i)->VirtualSlot35(Info);
+                    Controls(i)->DrawItem(Info);
                     break;
                 }
             return 1;
@@ -96,7 +97,7 @@ LONG WWindow::WndProc(UINT Message, UINT wParam, LONG lParam)
         } else if (Message == WM_TIMER) {
             VirtualSlot42();
         } else if (Message == WM_INITDIALOG) {
-            VirtualSlot37();
+            OnInitDialog();
         } else if (Message == WM_ENTERIDLE) {
             VirtualSlot38();
         } else if (Message == WM_SETFOCUS) {
@@ -135,7 +136,7 @@ LONG WWindow::WndProc(UINT Message, UINT wParam, LONG lParam)
         } else if (Message == WM_RBUTTONDBLCLK) {
             VirtualSlot49();
         } else if (Message == WM_RBUTTONDOWN) {
-            VirtualSlot50();
+            OnRightButtonDown();
         } else if (Message == WM_LBUTTONUP) {
             VirtualSlot51();
         } else if (Message == WM_RBUTTONUP) {
@@ -176,7 +177,7 @@ LONG WWindow::WndProc(UINT Message, UINT wParam, LONG lParam)
         } else if (Message == 0x8034) {
             return unk_38;
         }
-        return VirtualSlot8(Message, wParam, lParam);
+        return CallDefaultProc(Message, wParam, lParam);
     } catch (const TCHAR *) {
         return 0;
     }
@@ -185,7 +186,7 @@ LONG WWindow::WndProc(UINT Message, UINT wParam, LONG lParam)
 // WWindow::GetText (the name is ours): the window's text, read through a buffer on the stack.
 FString WWindow::GetText()
 {
-    INT Length = VirtualSlot12();
+    INT Length = GetLength();
     TCHAR *Text = (TCHAR *)appAlloca((Length + 1) * sizeof(TCHAR));
     SendMessageX(hWnd, WM_GETTEXT, Length + 1, (LONG)Text);
     return FString(Text);
@@ -203,7 +204,7 @@ void WWindow::SetText(const TCHAR *Text)
 // window destroys its handle.
 UBOOL WWindow::CloseWindow()
 {
-    if (bMdiChild) {
+    if (MdiChild) {
         SendMessageX(OwnerWindow->hWnd, WM_MDIDESTROY, (UINT)hWnd, 0);
     } else if (hWnd) {
         DestroyWindow(hWnd);
@@ -214,7 +215,7 @@ UBOOL WWindow::CloseWindow()
 
 // WControl's default procedure, virtual function 8: the original procedure of the control's
 // window class, while the window exists.
-LONG WControl::VirtualSlot8(UINT Message, UINT wParam, LONG lParam)
+LONG WControl::CallDefaultProc(UINT Message, UINT wParam, LONG lParam)
 {
     if (IsWindow(hWnd))
         return CallWindowProcX(WindowDefWndProc, hWnd, Message, wParam, lParam);
@@ -228,7 +229,7 @@ void WDragInterceptor::VirtualSlot45(DWORD Flags, FPoint Location)
 {
     VirtualSlot59(0);
     for (INT i = 0; i < 2; i++)
-        if (DragIndices(i) != -1)
+        if (unk_44(i) != -1)
             DragPos(i) = Clamp(DragPos(i) + Location(i) - OldMouseLocation(i), DragClamp.Min(i),
                 DragClamp.Max(i));
     VirtualSlot59(0);
@@ -251,10 +252,10 @@ INT WDialog::VirtualSlot58(HINSTANCE Instance)
 // of virtual function 61.
 void WProperties::VirtualSlot16(DWORD Flags, INT Width, INT Height)
 {
-    if (ListWindow) {
-        VirtualSlot61(0);
-        InvalidateRect(ListWindow, 0, 0);
-        VirtualSlot60();
-        VirtualSlot61(1);
+    if (List.hWnd) {
+        SetItemFocus(0);
+        InvalidateRect(List.hWnd, 0, 0);
+        ResizeList();
+        SetItemFocus(1);
     }
 }

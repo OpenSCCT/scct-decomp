@@ -6,12 +6,6 @@
 #define EM_SCROLLCARET 0x00b7
 #define EM_REPLACESEL 0x00c2
 
-class WEdit : public WControl {
-public:
-    void ScrollCaret();
-    void ReplaceSelection(const TCHAR *Text);
-};
-
 // WEdit::ScrollCaret: brings the caret into view.
 void WEdit::ScrollCaret()
 {

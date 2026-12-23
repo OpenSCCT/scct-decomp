@@ -1,10 +1,8 @@
-// Work item 0392: Versus RVA 0x11e460-0x11e8bb.
-// FDynamicLight::SampleIntensity (0x11e4f0) and its radial attenuation helper (0x11e460),
-// plus fast table-driven inverse-sqrt (0x11e860) and sqrt (0x11e890) helpers.
+// versus_vd6_item_0392.cpp -- FDynamicLight::SampleIntensity (0x11e4f0) and its radial attenuation
+// helper (0x11e460)
 
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "versus_fast_math_tables.h"
 #include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
@@ -135,24 +133,6 @@ FLOAT FDynamicLight::SampleIntensity(FVector InPosition, FVector InNormal)
         return RadialAttenuation(
             LightDirection, InNormal, appSqrt(LightDirection.SizeSquared()), Radius);
     }
-}
-
-// Fast math lookup tables (BSS, initialized by FUN_10a1e8c0 / FUN_10a1e9f0).
-
-// RVA 0x11e860: fast table-based inverse square root.
-// Original used inline __asm with ebx and an fstp/fld parameter-slot round-trip.
-FLOAT FastInvSqrt(FLOAT Value)
-{
-    DWORD Bits = *(DWORD *)&Value;
-    return GFastInvSqrtMantTable[(Bits >> 13) & 0x3ff] * GFastInvSqrtExpTable[Bits >> 23];
-}
-
-// RVA 0x11e890: fast table-based square root (original used inline __asm with ebx).
-FLOAT FastSqrt(FLOAT Value)
-{
-    DWORD Bits = *(DWORD *)&Value;
-    DWORD ResultBits = GFastSqrtTable[(Bits >> 13) & 0x7ff] + ((Bits & 0x7f000000) >> 1);
-    return *(FLOAT *)&ResultBits;
 }
 
 // Scaffolding for the LTCG link, not part of the unit.

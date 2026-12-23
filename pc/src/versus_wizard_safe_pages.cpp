@@ -5,21 +5,6 @@
 
 extern "C" __declspec(dllimport) INT __stdcall EndDialog(HWND Window, INT Result);
 
-// The page that chooses which safe options the game starts with.
-class WConfigPageSafeOptions : public WWizardPage {
-public:
-    virtual const TCHAR *GetNextText();
-};
-
-// The page that offers the ways to go on.
-class WConfigPageSafeMode : public WWizardPage {
-public:
-    WWindow *Wizard;
-
-    virtual const TCHAR *GetPackageName();
-    void OnRunButton();
-};
-
 // WConfigPageSafeOptions::GetNextText: the page is the last one.
 const TCHAR *WConfigPageSafeOptions::GetNextText()
 {

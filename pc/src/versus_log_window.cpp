@@ -4,6 +4,7 @@
 #include "versus_object_globals.h"
 #include "versus_window_globals.h"
 #include "versus_notify_icon.h"
+#include "versus_window_terminals.h"
 
 #define WS_EX_MDICHILD 0x0040
 #define WS_LOG_WINDOW 0x00cc0000    // caption, system menu, sizing border
@@ -35,24 +36,6 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
 // The icon in the notification area, whether it is there, and what takes it away at the end. The
 // names are ours.
 void __cdecl RemoveNotifyIcon();
-
-// A window whose last line takes commands. The names of the members are ours.
-class WTerminal : public WWindow, public FOutputDevice {
-public:
-    WEdit Display;
-    INT unk_98[4];
-    TCHAR Typing[256];
-    UBOOL Shown;
-};
-
-// The log window.
-class WLog : public WTerminal {
-public:
-    UINT NotifyMessage;
-
-    virtual void SetText(const TCHAR *Text);
-    void OpenWindow(UBOOL bShow, UBOOL bMdi);
-};
 
 // WLog::SetText: the notification icon's tip follows the window's title.
 void WLog::SetText(const TCHAR *Text)

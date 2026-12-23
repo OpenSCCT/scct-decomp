@@ -77,7 +77,7 @@ public:
     INT                   ServerRegion;
 #ifdef VERSUS_LTCG_H
     // The legacy destructor receipt models the private stack-this calling convention.
-    TArrayLtcg<UnkType_4> PRIArray;
+    TArrayNoInit<class APlayerReplicationInfo *> PRIArray;
 #else
     TArray<APlayerReplicationInfo *> PRIArray;
 #endif

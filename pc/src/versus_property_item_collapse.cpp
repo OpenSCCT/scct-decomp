@@ -9,9 +9,13 @@ void FPropertyItem::Collapse()
 }
 
 // Scaffolding for the link, not part of the unit: the function is reached through the vtable only.
+class FDriverItem : public FPropertyItem {
+public:
+    FDriverItem() : FPropertyItem(0, 0, 0, NAME_None, 0, 0, 0) {}
+};
 void Escape(void *);
 void Driver_PropertyItemCollapse()
 {
-    FPropertyItem Item;
+    FDriverItem Item;
     Escape(&Item);
 }

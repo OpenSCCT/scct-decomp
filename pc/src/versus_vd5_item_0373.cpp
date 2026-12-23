@@ -1,4 +1,4 @@
-// Work item 0373: octree node of the collision hash (RVA 0x1183c0-0x11852e).
+// Work item 0373: octree node of the collision hash (RVA 0x118440-0x11852e).
 // Names are neutral (FOctreeNode_1183c0 etc.); no vtable or string names the type.
 // The node is 16 bytes: a TArray of actor pointers and a pointer to an array of
 // eight children (new[]-allocated, so the count sits at Children[-4]).
@@ -33,10 +33,7 @@ protected:
     INT ArrayMax;
 };
 
-// TArray<AActor*>. Its out-of-line destructor (RVA 0x17bf30) was rewritten by
-// LTCG to take the array on the stack, so it is declared __stdcall here.
-class FActorList;
-void __stdcall ActorList_Destroy_17bf30(FActorList *List);
+// TArray<AActor*>.
 class FActorList : public FArray {
 public:
     AActor *&operator()(INT i) { return ((AActor **)Data)[i]; }
@@ -47,7 +44,6 @@ public:
             if ((*this)(i) == Item)
                 Remove(i--, 1, sizeof(AActor *));
     }
-    ~FActorList() { ActorList_Destroy_17bf30(this); }
 };
 
 // RVA 0x118170 (item 0372; defined here for its LTCG convention).
@@ -76,20 +72,10 @@ class FOctreeNode_1183c0 {
 public:
     FActorList Actors;                  // 0x00
     FOctreeNode_1183c0 *Children;       // 0x0c, eight of them
-    ~FOctreeNode_1183c0();
     void RemoveAll(FCollisionHash *Hash);
     void AddActor(AActor *Actor, FCollisionHash *Hash, const FCube *Cube);
     void StoreActor(AActor *Actor, FCollisionHash *Hash, const FCube *Cube); // RVA 0x118630
 };
-
-// RVA 0x1183c0
-FOctreeNode_1183c0::~FOctreeNode_1183c0()
-{
-    if (Children) {
-        delete[] Children;
-        Children = 0;
-    }
-}
 
 // RVA 0x118440
 void FOctreeNode_1183c0::RemoveAll(FCollisionHash *Hash)
@@ -122,6 +108,5 @@ void FOctreeNode_1183c0::AddActor(AActor *Actor, FCollisionHash *Hash, const FCu
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_1183c0(FOctreeNode_1183c0 *N) { Escape(&GMalloc); N->~FOctreeNode_1183c0(); delete[] N; }
 void Driver_118440(FOctreeNode_1183c0 *N, FCollisionHash *H) { N->RemoveAll(H); }
 void Driver_1184c0(FOctreeNode_1183c0 *N, AActor *A, FCollisionHash *H, const FCube *C) { Escape(&OctreeChildScale_118170); N->AddActor(A, H, C); }

@@ -11,9 +11,8 @@
 #include "versus_timing.h"
 #include "versus_windows_gdi_types.h"
 #include "versus_notify_icon.h"
-
-typedef unsigned int UINT;
-typedef struct HWND__ *HWND;
+#include "versus_stats_arrays.h"
+#include "versus_window_terminals.h"
 
 extern "C" __declspec(dllimport) INT __stdcall UpdateWindow(HWND Window);
 
@@ -99,58 +98,22 @@ void MainLoop(UEngine *Engine)
         Loop.Tick();
 }
 
-typedef struct HINSTANCE__ *HINSTANCE;
-typedef struct HMENU__ *HMENU;
-
 __declspec(dllimport) HICON __stdcall LoadIconX(HINSTANCE Instance, const TCHAR *Name);
 extern "C" int __cdecl atexit(void (__cdecl *Function)());
-void __cdecl RemoveIcon();
+void __cdecl RemoveNotifyIcon();
 
-extern NOTIFYICONDATAW NID;
-extern UBOOL GNotify;
-
-class FLogDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, INT Event);
-};
-extern FLogDevice *GLogHook;
-
-class WWindow {
-public:
-    virtual void Unused();
-    virtual ~WWindow();
-    virtual void Show(UBOOL bShow);
-    HWND hWnd;
-    INT PersistentName;
-    INT ControlIds;
-    DWORD Destroyed : 1;
-    DWORD MdiChild : 1;
-    WWindow *OwnerWindow;
-    void PerformCreateWindowEx(DWORD ExStyle, const TCHAR *Name, DWORD Style, INT X, INT Y,
-        INT Width, INT Height, HWND Parent, HMENU Menu, HINSTANCE Instance);
-};
-class WLogBase : public WWindow {
-public:
-    BYTE unk_18[0x3c - 0x18];
-};
-class WLog : public WLogBase, public FLogDevice {
-public:
-    BYTE unk_40[0x2ac - 0x40];
-    UINT NidMessage;
-    void OpenWindow(UBOOL bShow, UBOOL bMdi);
-};
+extern FOutputDevice *GLogHook;
 
 extern "C" __declspec(dllimport) HWND __stdcall CreateWindowExW(DWORD ExStyle, const TCHAR *Class,
     const TCHAR *Name, DWORD Style, INT X, INT Y, INT Width, INT Height, HWND Parent, HMENU Menu,
     HINSTANCE Instance, void *Param);
-void VerifyPosition(WWindow *Window);
 
 // FAKEMATCH: the original is WWindow::PerformCreateWindowEx, which this only outlines.
 __declspec(noinline) void WWindow::PerformCreateWindowEx(DWORD ExStyle, const TCHAR *Name,
     DWORD Style, INT X, INT Y, INT Width, INT Height, HWND Parent, HMENU Menu, HINSTANCE Instance)
 {
-    if (PersistentName)
-        VerifyPosition(this);
+    if (PersistentName != NAME_None)
+        VerifyPosition();
     hWnd = CreateWindowExW(ExStyle, L"", Name, Style, X, Y, Width, Height, Parent, Menu, Instance,
         this);
 }
@@ -166,15 +129,15 @@ __declspec(noinline) void WLog::OpenWindow(UBOOL bShow, UBOOL bMdi)
     UpdateWindow(hWnd);
     GLogHook = this;
     if (!GIsClient) {
-        NID.cbSize = sizeof(NID);
-        NID.hWnd = hWnd;
-        NID.uID = 0;
-        NID.uFlags = 7;
-        NID.uCallbackMessage = NidMessage;
-        NID.hIcon = LoadIconX(hInstanceWindow, (const TCHAR *)128);
-        NID.szTip[0] = 0;
-        ShellNotifyIconW(0, &NID);
-        GNotify = 1;
-        atexit(RemoveIcon);
+        NotifyIcon.cbSize = sizeof(NotifyIcon);
+        NotifyIcon.hWnd = hWnd;
+        NotifyIcon.uID = 0;
+        NotifyIcon.uFlags = 7;
+        NotifyIcon.uCallbackMessage = NotifyMessage;
+        NotifyIcon.hIcon = LoadIconX(hInstanceWindow, (const TCHAR *)128);
+        NotifyIcon.szTip[0] = 0;
+        ShellNotifyIconW(0, &NotifyIcon);
+        bNotifyIconShown = 1;
+        atexit(RemoveNotifyIcon);
     }
 }

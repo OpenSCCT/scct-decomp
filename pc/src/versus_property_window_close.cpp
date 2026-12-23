@@ -4,9 +4,6 @@
 
 extern "C" __declspec(dllimport) INT __stdcall IsWindow(HWND Window);
 
-// Every property window, and every window.
-extern TArray<WWindow *> GWindows;
-
 // WWindow::DoDestroy, a unit of versus_window_release.cpp. The compiler expands it here.
 inline void WWindow::DoDestroy()
 {

@@ -144,7 +144,7 @@ void FSpriteParticleIndexBuffer::GetContents(void *Dest)
 {
     _WORD *Indices = (_WORD *)Dest;
     for (INT i = 0; i < NumParticles; i++) {
-        *Indices++ = i * 4 + 0;
+        *Indices++ = i * 4;
         *Indices++ = i * 4 + 1;
         *Indices++ = i * 4 + 2;
         *Indices++ = i * 4 + 2;

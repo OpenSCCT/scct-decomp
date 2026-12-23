@@ -70,7 +70,7 @@ __declspec(noinline) void FCollisionOctree::AddActor(AActor *Actor)
 }
 
 // 0x57830 (versus_scene_render_memory.cpp)
-__declspec(noinline) void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
+void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 {
     while (TopChunk != NewTopChunk) {
         FTaggedMemory *RemoveChunk = TopChunk;

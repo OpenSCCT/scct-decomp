@@ -18,7 +18,7 @@ void UWindowsViewport::Destroy()
     }
     if (BlitFlags & BLIT_Temporary)
         GMalloc->Free(ScreenPointer);
-    Window->ConditionalDestroy();
+    Window->MaybeDestroy();
     delete Window;
     Window = 0;
 }

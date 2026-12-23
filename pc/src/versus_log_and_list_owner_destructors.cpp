@@ -3,6 +3,7 @@
 // Each destructor runs UObject::ConditionalDestroy before the members and the parent class are
 // destroyed. The unwind code reaches the array destructors through link-time conventions.
 #include "versus_log_and_list_owners.h"
+#include "versus_memory_operators.h"
 
 // AZoneInfo::~AZoneInfo
 AZoneInfo::~AZoneInfo()

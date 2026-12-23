@@ -330,7 +330,7 @@ void UnnamedBspPointLightStream_14fae0::GetStreamData(void *Dest)
         FBspDynamicLightVertex *PrevVertex = &DestVertex[1];
         for (INT TriIndex = 1; TriIndex < Node.NumVertices - 2; TriIndex++)
         {
-            appMemcpy(&DestVertex[TriIndex * 3 + 0], &DestVertex[0],
+            appMemcpy(&DestVertex[TriIndex * 3], &DestVertex[0],
                       sizeof(FBspDynamicLightVertex));
             appMemcpy(&DestVertex[TriIndex * 3 + 2], PrevVertex,
                       sizeof(FBspDynamicLightVertex));
@@ -378,7 +378,7 @@ void UnnamedBspSpotlightStream_14ff00::GetStreamData(void *Dest)
         FBspSpotlightVertex *PrevVertex = &DestVertex[1];
         for (INT TriIndex = 1; TriIndex < Node->NumVertices - 2; TriIndex++)
         {
-            appMemcpy(&DestVertex[TriIndex * 3 + 0], &DestVertex[0],
+            appMemcpy(&DestVertex[TriIndex * 3], &DestVertex[0],
                       sizeof(FBspSpotlightVertex));
             appMemcpy(&DestVertex[TriIndex * 3 + 2], PrevVertex,
                       sizeof(FBspSpotlightVertex));

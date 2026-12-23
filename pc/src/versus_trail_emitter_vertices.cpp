@@ -40,8 +40,11 @@ void FTrailVertexStream::GetStreamData(void *Dest)
 {
     FVector CameraPosition = SceneNode->ViewOrigin;
     FVector ScreenOrigin = SceneNode->Deproject(FPlane(0, 0, 0, 1));
-    FVector ScreenUp = SceneNode->Deproject(FPlane(0, -1000, 0, 1)) - ScreenOrigin;
-    FVector ScreenRight = SceneNode->Deproject(FPlane(1000, 0, 0, 1)) - ScreenOrigin;
+    // The two directions of the screen are left over: nothing below uses them.
+    FVector ScreenUp =              // NOTE: original computes this and never uses it
+        SceneNode->Deproject(FPlane(0, -1000, 0, 1)) - ScreenOrigin;
+    FVector ScreenRight =           // NOTE: original computes this and never uses it
+        SceneNode->Deproject(FPlane(1000, 0, 0, 1)) - ScreenOrigin;
 
     FTrailVertex *Vertex = (FTrailVertex *)Dest;
     INT TrailIndex = 0;

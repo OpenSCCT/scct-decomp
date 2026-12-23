@@ -17,6 +17,7 @@
 #include "versus_windows_gdi_types.h"
 #include "versus_window_geometry.h"
 #include "versus_engine_globals.h"
+#include "versus_window_globals.h"
 
 #define WM_CREATE 0x0001
 #define WM_DESTROY 0x0002
@@ -113,146 +114,9 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
 
 class WWindow;
 
-// The object a window forwards its key and button messages to before handling them.
-class FWindowSnoop {
-public:
-    virtual void VirtualSlot0(WWindow *Window, INT Char);
-    virtual void VirtualSlot1(WWindow *Window, INT Key);
-    virtual void VirtualSlot2(WWindow *Window, FPoint Location);
-    virtual void VirtualSlot3(WWindow *Window, FPoint Location);
-};
-
-class WWindow {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void Show(UBOOL bShow);
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual LONG WndProc(UINT Message, UINT wParam, LONG lParam);
-    virtual LONG VirtualSlot8(UINT Message, UINT wParam, LONG lParam);
-    virtual UBOOL VirtualSlot9(UINT Message, UINT wParam, LONG lParam);
-    virtual FString GetText();
-    virtual void SetText(const TCHAR *Text);
-    virtual INT VirtualSlot12();
-    virtual void VirtualSlot13(HWND Sender, COPYDATASTRUCT *Data);
-    virtual void VirtualSlot14(HWND Other);
-    virtual void VirtualSlot15(HWND Other);
-    virtual void VirtualSlot16(DWORD Flags, INT Width, INT Height);
-    virtual void VirtualSlot17(INT *X, INT *Y, INT *Width, INT *Height);
-    virtual void VirtualSlot18(INT X, INT Y);
-    virtual void VirtualSlot19(INT Command);
-    virtual UBOOL VirtualSlot20(INT Command);
-    virtual void VirtualSlot21(UBOOL bActive);
-    virtual void VirtualSlot22(TCHAR Char);
-    virtual void VirtualSlot23(TCHAR Key);
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27(UBOOL bShow);
-    virtual void VirtualSlot28();
-    virtual UBOOL VirtualSlot29();
-    virtual void VirtualSlot30(UINT wParam, LONG lParam);
-    virtual void VirtualSlot31(UINT wParam, LONG lParam);
-    virtual void VirtualSlot32(UINT wParam, LONG lParam);
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35(DRAWITEMSTRUCT *Info);
-    virtual void VirtualSlot36(MEASUREITEMSTRUCT *Info);
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44(UBOOL bActive);
-    virtual void VirtualSlot45(DWORD Flags, FPoint Location);
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual UBOOL VirtualSlot54();
-    virtual UBOOL CloseWindow();
-    virtual void VirtualSlot56();
-
-    HWND hWnd;
-    DWORD unk_8;
-    _WORD ControlId;
-    _WORD unk_e;
-    BITFIELD unk_10 : 1;
-    BITFIELD bMdiChild : 1;        // guess: such a window leaves application activation alone
-    WWindow *OwnerWindow;
-    DWORD unk_18;
-    FWindowSnoop *Snoop;
-    TArray<WWindow *> Controls;
-    UBOOL bShown;
-    UINT LastwParam;
-    LONG LastlParam;
-    LONG unk_38;
-
-    static INT ModalCount;
-    static LRESULT __stdcall StaticProc(HWND Window, UINT Msg, WPARAM WParam, LPARAM LParam);
-};
-
-// A window of a system window class: unhandled messages end in that class's own procedure.
-class WControl : public WWindow {
-public:
-    virtual LONG VirtualSlot8(UINT Message, UINT wParam, LONG lParam);
-
-    WNDPROC WindowDefWndProc;
-};
-
-// guess: WDragInterceptor, the window that tracks the mouse while a splitter or column edge is
-// dragged; it is one of the classes versus_window_registration.cpp registers, and nothing in the
-// image names this vtable.
-class WDragInterceptor : public WWindow {
-public:
-    virtual void VirtualSlot45(DWORD Flags, FPoint Location);
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void VirtualSlot59(HANDLE unk);
-
-    FPoint OldMouseLocation;
-    FPoint DragIndices;
-    FPoint DragPos;
-    FPoint unk_54;
-    FPoint unk_5c;
-    FRect DragClamp;
-};
+#include "versus_window_types.h"
 
 // Every window that exists; the name is ours.
-extern TArray<WWindow *> GWindows;
-
-// guess: WDialog, a window made from a dialog template of the module's resources.
-class WDialog : public WWindow {
-public:
-    virtual void VirtualSlot57();
-    virtual INT VirtualSlot58(HINSTANCE Instance);
-};
-
-// guess: WProperties, the property list window, one of the classes
-// versus_window_registration.cpp registers. Only the window handle at offset 0x48 is known.
-class WProperties : public WWindow {
-public:
-    virtual void VirtualSlot16(DWORD Flags, INT Width, INT Height);
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
-    virtual void VirtualSlot61(UBOOL unk);
-
-    DWORD unk_3c;
-    DWORD unk_40;
-    DWORD unk_44;
-    HWND ListWindow;
-};
 
 // Only the two notifications the focus helpers send are used here.
 class UClient {

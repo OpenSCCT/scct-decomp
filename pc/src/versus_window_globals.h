@@ -18,14 +18,13 @@ class FString;
 extern FString GLastNewObjectClass;
 
 template<class T> class TArray;
-class WManagedWindow;
-class WPropertiesBase;
+class WWindow;
 class WProperties;
 
 extern unsigned long CustomColors[16];
 extern ANSICHAR NotifyIconTipAnsi[64];
-extern TArray<WManagedWindow *> GManagedWindows;
-extern TArray<WPropertiesBase *> DeletedPropertyWindows;
-extern TArray<WProperties *> PropertyWindows;
+extern TArray<WWindow *> GWindows;              // every window, 0x10c9776c
+extern TArray<WWindow *> GWindowsToDelete;      // 0x10c97778
+extern TArray<WProperties *> PropertyWindows;   // 0x10c97784; the name is ours
 
 #endif

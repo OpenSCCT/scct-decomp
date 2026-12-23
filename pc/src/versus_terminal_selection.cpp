@@ -1,16 +1,6 @@
 // versus_terminal_selection.cpp -- the end of a terminal's text
 #include "versus_property_items.h"
-
-// A window whose last line takes commands. The names of the members are ours.
-class WTerminal : public WWindow {
-public:
-    void *OutputDeviceTable;
-    WEdit Display;
-    INT unk_98[4];
-    TCHAR Typing[256];
-
-    void SelectTyping();
-};
+#include "versus_window_terminals.h"
 
 // WTerminal::SelectTyping: selects what has been typed since the last line. The name is ours;
 // noinline stands for the callers this link does not have.

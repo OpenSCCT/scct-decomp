@@ -18,9 +18,9 @@ public:
 
     BYTE                   unk_344[0x14];
 #ifdef VERSUS_LTCG_H
-    TArrayLtcg<UnkType_18> unk_358;
-    TArrayLtcg<UnkType_18> unk_364;
-    TArrayLtcg<UnkType_4>  unk_370;
+    TArrayNoInit<struct FSpawnInfo> SpawnableObjects;
+    TArrayNoInit<struct FDamagedMesh> DamagedMeshes;
+    TArrayNoInit<class ASTriggerLight *> ObjectLights;
 #else
     TArray<struct FSpawnInfo> SpawnableObjects;
     TArray<struct FDamagedMesh> DamagedMeshes;
@@ -29,7 +29,7 @@ public:
     BYTE                   unk_37c[0x4];
     TArray<BYTE>           unk_380;
 #ifdef VERSUS_LTCG_H
-    TArrayLtcg<UnkType_4>  unk_38c;
+    TArrayNoInit<class AActor *> DestroyOnEventFrom;
 #else
     TArray<AActor *> DestroyOnEventFrom;
 #endif
@@ -96,9 +96,9 @@ public:
 
 #ifdef VERSUS_LTCG_H
     // The legacy destructor receipts model the private calling convention of the two owning arrays.
-    TArray<UnkType_4>     Events;
-    TArrayLtcg<UnkType_4> ObjectiveTriggersToLock;
-    TArrayLtcg<UnkType_8> MoversToLock;
+    TArrayNoInit<FName> Events;
+    TArrayNoInit<class ASObjectiveTrigger *> ObjectiveTriggersToLock;
+    TArrayNoInit<struct FMoverLockInfo> MoversToLock;
 #else
     TArray<FName> Events;
     TArray<class ASObjectiveTrigger *> ObjectiveTriggersToLock;

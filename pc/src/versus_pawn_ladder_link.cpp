@@ -3,10 +3,9 @@
 // The check result's constructor follows the recorded unit at 0x927b0, held out of line. The script
 // events follow the recorded units of those events (versus_vd7_item_0049.cpp and
 // versus_pawn_script_events.cpp), which declare their own classes. Never a unit.
-#define PAWN_ZERO_THROUGH_POINTER
 #include "versus_pawn_ladder_layout.h"
 
-__declspec(noinline) FCheckResult::FCheckResult(FLOAT InTime, FCheckResult *InNext)
+FCheckResult::FCheckResult(FLOAT InTime, FCheckResult *InNext)
     : Next(InNext), Actor(0), Location(GMath_Zero), Normal(GMath_Zero), Primitive(0), Time(InTime),
       Item(-1), Material(0), bNonBlocking(0)
 {

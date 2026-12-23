@@ -39,13 +39,13 @@ public:
 class UnnamedOwner_90c90;
 
 // Neutral names: an element of the 4-byte array at Model+0xbc.
-struct UnnamedCellRef { unsigned short Index; unsigned short Pad; };
-struct UnnamedModel_13c { char Pad[0xbc]; UnnamedCellRef *Cells; };
+struct UnnamedCellRef { unsigned short Index; unsigned short unk_2; };
+struct UnnamedModel_13c { char unk_0[0xbc]; UnnamedCellRef *Cells; };
 struct UnnamedLevel_1a4
 {
-    char Pad0[0x13c];
+    char unk_0[0x13c];
     UnnamedModel_13c *Model;                        // +0x13c
-    char Pad140[0x4a8c - 0x140];
+    char unk_140[0x4a8c - 0x140];
     TArray<UnnamedOwner_90c90 *> *CellLists;        // +0x4a8c (data of a TArray<TArray<>>)
 };
 
@@ -61,15 +61,15 @@ class UnnamedCache_12c
 public:
     UnnamedOwner_90c90 *Owner;          // +0x00
     INT Revision;                       // +0x04
-    INT Pad08;
+    INT unk_8;
     INT Field0c;                        // +0x0c
-    char Pad10[0x90 - 0x10];
+    char unk_10[0x90 - 0x10];
     FVector A0, A1;                     // +0x90
-    char PadA8[0xc0 - 0xa8];
+    char unk_a8[0xc0 - 0xa8];
     INT Fieldc0, Fieldc4;               // +0xc0
-    INT Padc8;
+    INT unk_c8;
     FVector B0, B1;                     // +0xcc
-    INT Pade4;
+    INT unk_e4;
     INT Fielde8, Fieldec, Fieldf0, Fieldf4;  // +0xe8
     __declspec(noinline) UnnamedCache_12c(UnnamedOwner_90c90 *InOwner);
 };
@@ -77,19 +77,19 @@ public:
 class UnnamedOwner_90c90
 {
 public:
-    char Pad0[0x12c];
+    char unk_0[0x12c];
     UnnamedCache_12c *Cache;            // +0x12c
     class UnnamedRender_130 *Cache130;  // +0x130
     INT Revision;                       // +0x134
-    char Pad138[0x1a4 - 0x138];
+    char unk_138[0x1a4 - 0x138];
     UnnamedLevel_1a4 *Level;            // +0x1a4
-    char Pad1a8[0x1c4 - 0x1a8];
+    char unk_1a8[0x1c4 - 0x1a8];
     TArray<INT> Cells;                  // +0x1c4
-    char Pad1d0[0x250 - 0x1d0];
+    char unk_1d0[0x250 - 0x1d0];
     INT InCells;                        // +0x250
-    char Pad254[0x2d2 - 0x254];
+    char unk_254[0x2d2 - 0x254];
     BYTE Kind2d2;                       // +0x2d2 (0x16 selects the large variant)
-    BYTE Pad2d3[0x2e8 - 0x2d3];
+    BYTE unk_2d3[0x2e8 - 0x2d3];
     DWORD Flags2e8;                     // +0x2e8
 
     __declspec(noinline) UnnamedCache_12c *GetCache();
@@ -104,9 +104,9 @@ class UnnamedRender_130
 public:
     UnnamedOwner_90c90 *Owner;          // +0x00
     INT Revision;                       // +0x04
-    char Pad08[0x34 - 0x08];
+    char unk_8[0x34 - 0x08];
     DWORD Flags;                        // +0x34
-    INT Pad38;
+    INT unk_38;
     FLOAT Scale;                        // +0x3c
 
     UnnamedRender_130(UnnamedOwner_90c90 *InOwner)
@@ -127,7 +127,7 @@ extern const TCHAR NewTag_92980[];   // retail 0x10c10944
 class UnnamedRenderLarge_130 : public UnnamedRender_130
 {
 public:
-    char Pad40[0x280 - 0x40];
+    char unk_40[0x280 - 0x40];
     FArray A;                           // +0x280
     FArray B;                           // +0x28c
     void *CData;                        // +0x298
@@ -206,7 +206,7 @@ void UnnamedRender_130::Update()
     UnnamedOwner_90c90 *O = Owner;
     if (!O) return;
     Sink(O->Kind2d2, 2, 3, 4, 5, (INT)Local);
-    Sink(O->Pad2d3[0], 2, 3, 4, 5, (INT)Local);
+    Sink(O->unk_2d3[0], 2, 3, 4, 5, (INT)Local);
     Revision = O->Revision;
 }
 void Driver_90c90(UnnamedOwner_90c90 *O) { Escape(&GMalloc); Escape(O->GetCache()); Escape(O->GetCache()); Escape(O); Escape(O->GetCache()); Escape(O->GetRender()); Escape(O); Escape(O->GetRender()); O->Invalidate(); Escape(O); O->Invalidate(); }

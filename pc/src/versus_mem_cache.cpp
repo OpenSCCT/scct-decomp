@@ -88,9 +88,10 @@ void FMemCache::CheckState()
 // FMemCache::CreateNewFreeSpace: retail's own copy comes from versus_mem_cache_create.cpp
 inline void FMemCache::CreateNewFreeSpace(BYTE *Start, BYTE *End, FCacheItem *Prev, FCacheItem *Next, INT Segment)
 {
+    // The free space before the block grows by itself.
     if (Prev && Prev->Id == 0 && Prev->Segment == Segment)
-        ;
-    else if (Next && Next->Id == 0 && Next->Segment == Segment)
+        return;
+    if (Next && Next->Id == 0 && Next->Segment == Segment)
         Next->Data = Start;
     else {
         FCacheItem *Item = UnusedItems;

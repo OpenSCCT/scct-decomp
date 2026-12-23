@@ -4,6 +4,6 @@
 // WListBox::OnRightButtonDown: selects the entry under the mouse, then calls the delegate.
 void WListBox::OnRightButtonDown()
 {
-    SetCurrent(FindItemAt(GetCursorPos()), 1);
+    SetCurrent(ItemFromPoint(GetCursorPos()), 1);
     RightClickDelegate();
 }

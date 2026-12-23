@@ -1,8 +1,7 @@
 // versus_model_member_arrays.cpp -- the UModel constructor, with its members' element types
 //
-// The function of versus_model_constructor.cpp. The clean-up code destroys unk_74 and unk_84 as
-// arrays of FVector, and unk_b0 and unk_f8 as arrays of integers. The other record and element
-// types are not identified; each is named after its size.
+// The clean-up code destroys unk_74 and unk_84 as arrays of FVector, and unk_b0 and unk_f8 as arrays
+// of integers. The other record and element types are not identified; each is named after its size.
 #include "versus_object_construction.h"
 
 // One corner of a primitive's bounds.

@@ -4,7 +4,7 @@
 #define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_level.h"
 
-__declspec(noinline) FLOAT FInterpConstantTo(FLOAT Current, FLOAT Target, FLOAT DeltaTime,
+FLOAT FInterpConstantTo(FLOAT Current, FLOAT Target, FLOAT DeltaTime,
                                              FLOAT Speed)
 {
     FLOAT MaxStep = DeltaTime * Speed;

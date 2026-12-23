@@ -376,7 +376,9 @@ public:
     class FUbiClient *Client;              // 0x30
     FUbiAccounts Accounts;                 // 0x34
     INT CurrentAccount;                    // 0x40
-    volatile INT unk_44;                   // 0x44: the connection thread sets it
+    // -1 nothing new, 0 connected, 1 no server answered. The image reads it anew for each test in Tick.
+    // volatile: FUbiClient::Run sets it on the client's own thread while UGameServiceSubsystem::Tick polls it
+    volatile INT unk_44;                   // 0x44
     TArray<FRoomInfo> Rooms;               // 0x48
     class UPlayer *Player;                 // 0x54
     FString TravelOptions;                 // 0x58

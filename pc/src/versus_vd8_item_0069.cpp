@@ -41,40 +41,40 @@ class FRenderInterface;
 
 struct FPlayerController_13bc40
 {
-    BYTE Pad00[0x4fc];
+    BYTE unk_0[0x4fc];
     INT VisionMode;                               // 0x4fc
 };
 
 struct UViewport_13bc40
 {
-    BYTE Pad00[0x30];
+    BYTE unk_0[0x30];
     FPlayerController_13bc40 *Actor;              // 0x30
-    BYTE Pad34[0x120];
+    BYTE unk_34[0x120];
     INT Field154;                                 // 0x154
 };
 
 struct FSceneNode
 {
-    BYTE Pad00[0x04];
+    BYTE unk_0[0x04];
     UViewport_13bc40 *Viewport;                   // 0x04
-    BYTE Pad08[0x04];
+    BYTE unk_8[0x04];
     INT Field0C;                                  // 0x0c
-    BYTE Pad10[0x184];
+    BYTE unk_10[0x184];
     BYTE Field194[0x24];                          // 0x194
     FLOAT Determinant;                            // 0x1b8
 };
 
 struct FRenderResource_13bff0
 {
-    BYTE Pad00[0x34];
+    BYTE unk_0[0x34];
     DWORD Flags;                                  // 0x34
 };
 
 struct AActor_13bc40
 {
-    BYTE Pad00[0x130];
+    BYTE unk_0[0x130];
     FRenderResource_13bff0 *Resource;             // 0x130
-    BYTE Pad134[0x1b3];
+    BYTE unk_134[0x1b3];
     BYTE Field2E7;                                // 0x2e7
 };
 
@@ -83,13 +83,13 @@ struct FDynamicActor
     AActor_13bc40 *Actor;                         // 0x00
     INT Field04;                                  // 0x04
     FLOAT Determinant;                            // 0x08
-    BYTE Pad0C[0x9c];
+    BYTE unk_c[0x9c];
     INT FieldA8;                                  // 0xa8
-    BYTE PadAC[0x18];
+    BYTE unk_ac[0x18];
     INT FieldC4;                                  // 0xc4
-    BYTE PadC8[0x20];
+    BYTE unk_c8[0x20];
     void *FieldE8;                                // 0xe8
-    BYTE PadEC[0x08];
+    BYTE unk_ec[0x08];
     void *FieldF4;                                // 0xf4
 
     void UpdateLights_137060(FSceneNode *SceneNode);
@@ -119,14 +119,14 @@ struct FTranslucentListNode
 
 struct FBspNode_13bc40
 {
-    BYTE Pad00[0x50];
+    BYTE unk_0[0x50];
     SWORD iSection;                               // 0x50
-    BYTE Pad52[0x0a];                             // total size 0x5c
+    BYTE unk_52[0x0a];                             // total size 0x5c
 };
 
 struct UModel_13bc40
 {
-    BYTE Pad00[0x54];
+    BYTE unk_0[0x54];
     FBspNode_13bc40 *NodesData;                   // 0x54
 };
 
@@ -172,7 +172,7 @@ struct FProjectorListNode
 
 struct FBatchState_13bc40
 {
-    BYTE Pad00[0x10];
+    BYTE unk_0[0x10];
     INT Count;                                    // 0x10 (offset 0x27c in FLevelRenderList)
 };
 
@@ -221,7 +221,7 @@ public:
     virtual void Slot74() = 0;                    // 0x74
     virtual void Slot78() = 0;                    // 0x78
 
-    BYTE Pad04[0x0c];
+    BYTE unk_4[0x0c];
     INT CurrentPass;                              // 0x10
     INT Unk14;                                    // 0x14
     FRenderResource_13bff0 *ActiveResource;       // 0x18
@@ -264,10 +264,10 @@ struct FLevelRenderList
     FRenderInterface *RI;                         // 0x04
     INT Field08;                                  // 0x08
     UModel_13bc40 *Model;                         // 0x0c
-    BYTE Pad10[0x244];
+    BYTE unk_10[0x244];
     FTranslucentListNode *TranslucentList;        // 0x254
     FActorListNode *PostActors;                   // 0x258
-    BYTE Pad25C[0x0c];
+    BYTE unk_25c[0x0c];
     FActorListNode *SpecialActors;                // 0x268
     FBatchState_13bc40 Batch;                     // 0x26c
 

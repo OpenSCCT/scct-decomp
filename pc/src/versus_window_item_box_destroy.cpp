@@ -3,20 +3,6 @@
 // Each closes its window. The part that every control shares goes last.
 #include "versus_window_objects.h"
 
-class WListBox : public WControl {
-public:
-    ~WListBox();
-
-    // six delegates and one flag
-    BYTE unk_40[0x8c - 0x40];
-};
-
-// A list of tree items.
-class WItemBox : public WListBox {
-public:
-    ~WItemBox();
-};
-
 // WListBox::~WListBox
 WListBox::~WListBox()
 {

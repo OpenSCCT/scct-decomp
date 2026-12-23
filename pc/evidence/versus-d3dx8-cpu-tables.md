@@ -34,8 +34,9 @@ matrix X and Y rotation in the SSE table, and quaternion inverse and
 spherical linear interpolation in the SSE2 table. The named release
 implementations corroborate these four slot identities. In particular,
 `sse2_QuaternionSlerp` is the name present in the release member. The
-two installer receipts are candidates because the 8.1 release installer
-sections differ from these retail versions.
+two installer receipts were first kept as candidates, because the 8.1
+release installer sections differ from these retail versions. The recorded
+compiler builds both retail versions exactly. They count.
 
 Both Intel shadow functions take and return a Direct3D matrix pointer.
 The public table slot takes and returns a D3DX matrix pointer. The source

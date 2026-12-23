@@ -5,17 +5,7 @@
 
 #include "versus_property_items.h"
 
-// A class that a package registers. The member names are guesses from the keys of the .int files.
-struct FRegistryObjectInfo {
-    FString Object;
-    FString Class;
-    FString MetaClass;
-    FString Description;
-    FString Autodetect;
-
-    FRegistryObjectInfo(const FRegistryObjectInfo &Other);
-    ~FRegistryObjectInfo();
-};
+#include "versus_core_registry_object_info.h"
 
 // FAKEMATCH: the original is TArray<T>. This copy only declares its destructor and Remove, so that
 // they stay out of line as in retail. The name is that of versus_object_registry.h.

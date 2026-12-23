@@ -1,6 +1,6 @@
 // versus_sbase_mine_interaction.cpp -- taking back a proximity mine or a sticky camera
 #include "versus_sbase_items_helpers.h"
-#include "versus_sbase_default_object.h"
+#include "versus_sbase_items_layout.h"
 
 enum { TRACE_InteractionBlocks = 0x286 };   // name invented
 
@@ -111,7 +111,7 @@ UBOOL ASMineProxInteraction::CanUse(ASPlayerController *TheController)
             Gadget = FindGadget(Pawn, ASGadStickyCam::StaticClass());
             if (!Gadget)
                 return 0;
-            if (Gadget->Charge == ((ASGadget *)GetDefaultObject(Gadget->GetClass()))->Charge)
+            if (Gadget->Charge == ((ASGadget *)Gadget->GetClass()->GetDefaultObject())->Charge)
                 return 0;
         }
     } else {
@@ -122,7 +122,7 @@ UBOOL ASMineProxInteraction::CanUse(ASPlayerController *TheController)
         }
         if (!Gadget)
             return 0;
-        if (Gadget->Charge == ((ASGadget *)GetDefaultObject(Gadget->GetClass()))->Charge)
+        if (Gadget->Charge == ((ASGadget *)Gadget->GetClass()->GetDefaultObject())->Charge)
             return 0;
     }
 

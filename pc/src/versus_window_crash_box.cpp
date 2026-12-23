@@ -6,16 +6,20 @@
 __declspec(noinline) WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)
     : WWindow(FName(NAME_None), InOwnerWindow), WindowDefWndProc(InSuperProc)
 {
-    ControlId = InId ? InId : InOwnerWindow->TopControlId++;
+    ControlId = InId ? InId : InOwnerWindow->NextControlId++;
     OwnerWindow->Controls.AddItem(this);
 }
 
 WButton::WButton(WWindow *InOwner, INT InId, FDelegate InClicked, WNDPROC InSuperProc)
     : WControl(InOwner, InId, InSuperProc ? InSuperProc : SuperProc), ClickDelegate(InClicked),
-      Unknown8c(0)
+      bDown(0)
 {}
 
-WCheckBox::~WCheckBox() { MaybeDestroy(); }
+inline WCoolButton::WCoolButton(WWindow *InOwner, INT InId, FDelegate InClicked, DWORD InFrameFlags)
+    : WButton(InOwner, InId, InClicked), unk_94(0), FrameFlags(InFrameFlags)
+{}
+
+WCoolButton::~WCoolButton() { MaybeDestroy(); }
 WEdit::~WEdit() { MaybeDestroy(); }
 
 // WCrashBoxDialog::WCrashBoxDialog

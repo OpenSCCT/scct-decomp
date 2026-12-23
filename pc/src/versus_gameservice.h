@@ -1008,7 +1008,9 @@ public:
     FGameServiceClient          *Client;
     TArray<FGameServiceAccount>  Accounts;
     INT                          CurrentAccount;
-    volatile INT                 unk_44;    // the connection thread sets it
+    // -1 nothing new, 0 connected, 1 no server answered. The image reads it anew for each test in Tick.
+    // volatile: FUbiClient::Run sets it on the client's own thread while Tick polls it
+    volatile INT                 unk_44;
     TArray<FGameServiceMatch>    Matches;
     INT                          unk_54;
     FString                      unk_58;

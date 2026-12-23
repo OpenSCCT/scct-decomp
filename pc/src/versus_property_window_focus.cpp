@@ -2,8 +2,6 @@
 #include "versus_property_items.h"
 #include "versus_window_globals.h"
 
-// The property windows waiting to be deleted; the name is ours.
-
 // WPropertiesBase::SetItemFocus: moves the focus to the current line of the list, or drops it.
 void WPropertiesBase::SetItemFocus(UBOOL bFocus)
 {
@@ -20,5 +18,5 @@ void WPropertiesBase::SetItemFocus(UBOOL bFocus)
 void WPropertiesBase::OnDestroy()
 {
     WWindow::OnDestroy();
-    DeletedPropertyWindows.AddItem(this);
+    GWindowsToDelete.AddItem(this);
 }

@@ -21,7 +21,7 @@ enum {
 DWORD IsIntelSSEProcessor()
 {
     DWORD cpu = 0;
-    char intelId[] = "GenuineIntel";
+    char intelId[] = "GenuineIntel";    // NOTE: original fills this and never compares it
     DWORD ident[3];
     DWORD dwEax;
     DWORD edxValue;

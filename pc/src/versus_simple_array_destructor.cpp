@@ -1,8 +1,8 @@
 // versus_simple_array_destructor.cpp -- the destructor of an array of eight-byte items that keeps
 // no capacity
 //
-// versus_vd3_item_0364.cpp has the same destructor under TArray's name. The storage it frees when
-// an exception passes is that of the two-field array, whose destructor is at 0xca50.
+// The storage it frees when an exception passes is that of the two-field array, whose destructor is
+// at 0xca50.
 #include "versus_malloc.h"
 
 // An array without a capacity field.

@@ -14,6 +14,8 @@ template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 extern TArray<FPreferencesInfo> GObjPreferences;
 void CacheDrivers(UBOOL bForceRefresh);
 
+inline FPreferencesInfo::~FPreferencesInfo() {}
+
 // FPreferencesInfo::FPreferencesInfo
 __declspec(noinline) FPreferencesInfo::FPreferencesInfo(const FPreferencesInfo &Other)
     : Caption(Other.Caption), ParentCaption(Other.ParentCaption), Class(Other.Class),

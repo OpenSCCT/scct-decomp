@@ -2030,24 +2030,6 @@ public:
 void ASMTransformPoint(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
-// FAKEMATCH: the originals of the next two are FVector::TransformPointBy (0x40b20) and
-// TransformVectorBy (0x40b60), which the link expands. They are free functions here because the
-// link also sees the out-of-line members.
-inline FVector TransformPoint(const FVector &V, const FCoords &Coords)
-{
-    FVector Temp;
-    ASMTransformPoint(Coords, V, Temp);
-    return Temp;
-}
-
-// FAKEMATCH: the original is FVector::TransformVectorBy (0x40b60).
-inline FVector TransformVector(const FVector &V, const FCoords &Coords)
-{
-    FVector Temp;
-    ASMTransformVector(Coords, V, Temp);
-    return Temp;
-}
-
 // The class sizes the packages record.
 typedef char SizeOfAActor[sizeof(AActor) == 0x2f8 ? 1 : -1];
 typedef char SizeOfAPawn[sizeof(APawn) == 0x4b0 ? 1 : -1];

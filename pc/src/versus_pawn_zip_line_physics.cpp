@@ -22,7 +22,7 @@ void ASBasePawn::physLinear(FLOAT DeltaTime, INT Iterations)
         if (bIsZipSpeed)
             ArmsZone.Z -= ((ASBasePawn *)GetClass()->Defaults.Data)->CollisionHeight - ZipHeight;
         FCoords World = ToWorld();
-        FVector Arms = TransformPoint(ArmsZone, World);
+        FVector Arms = ArmsZone.TransformPointBy(World);
         FVector Nearest;
         PointDistToLine(Nearest, Arms, ZipP1, ZipP2);
 
@@ -31,7 +31,7 @@ void ASBasePawn::physLinear(FLOAT DeltaTime, INT Iterations)
         Line.Z = 0.f;
         if (Line.Size2D() > 0.f) {
             Line.Normalize();
-            FCoords Coords = GMath.UnitCoords / Rotation;
+            FCoords Coords = GMath.UnitCoords / Rotation;   // NOTE: original never uses it
             FVector Facing(Line.X, Line.Y, 0.f);
             Facing.Normalize();
             INT Yaw = Facing.Rotation().Yaw & 0xfffc;

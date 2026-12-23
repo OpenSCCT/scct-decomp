@@ -95,7 +95,6 @@ void InitLauncherPaths()
 		appStrcpy(GModuleFile + appStrlen(GModuleFile) - 4, L".EXE");
 }
 
-// Minimal Unreal Window.h shapes (statically linked into this module).
 class FString
 {
 public:
@@ -108,62 +107,21 @@ public:
 	}
 };
 
-class WWindow : public FCommandTarget
+template <class T> class TArray
 {
 public:
-	HWND hWnd;
-	BYTE unk_8[0x38];                                            // WWindow is 0x40 bytes here
-	virtual ~WWindow();
-	virtual void V02(); virtual void V03(); virtual void V04(); virtual void V05();
-	virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-	virtual void V10();
-	virtual void SetText(const TCHAR* Text);                     // slot 11 (+0x2c)
-	operator HWND() const { return hWnd; }
+	T* Data;
+	INT ArrayNum;
+	INT ArrayMax;
 };
 
-class WLabel : public WWindow
-{
-};
+#include "versus_window_dialogs.h"
 
-class WWizardDialog : public WWindow
-{
-public:
-	BYTE PadWizard[0x2FC - 0x40];
-	void OnInitDialog();                                         // RVA 0x216a80
-};
-
-// Setup wizard window (vtable 0x10c0ea18). The class name is a guess from
-// Unreal's Setup.cpp (WFilerWizard); members follow the constructor at RVA 0x6b20.
-class WFilerWizard : public WWizardDialog
-{
-public:
-	WLabel LogoStatic;                                           // +0x2fc
-	FWindowsBitmap LogoBitmap;                                   // +0x33c
-	void* Manager;                                               // +0x34c
-	FString Title;                                               // +0x350
-
-	virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-	virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-	virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-	virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
-	virtual void V28(); virtual void V29(); virtual void V30(); virtual void V31();
-	virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
-	virtual void V36();
-	virtual void OnInitDialog();                                 // slot 37 (RVA 0x6bc0)
-	virtual void V38(); virtual void V39(); virtual void V40(); virtual void V41();
-	virtual void V42(); virtual void V43(); virtual void V44(); virtual void V45();
-	virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
-	virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53();
-	virtual void V54(); virtual void V55(); virtual void V56(); virtual void V57();
-	virtual void V58(); virtual void V59(); virtual void V60();
-	virtual void RefreshPage();                                  // slot 61 (+0xf4), name unknown
-};
-
-// RVA 0x6a80 (WFilerWizard destructor) and RVA 0x6b20 (constructor) take `this` on the
+// RVA 0x6a80 (WConfigWizard destructor) and RVA 0x6b20 (constructor) take `this` on the
 // stack, end in ret 4 and omit EH state stores: link-time-optimised code, not attempted.
 
 // RVA 0x6bc0
-void WFilerWizard::OnInitDialog()
+void WConfigWizard::OnInitDialog()
 {
 	WWizardDialog::OnInitDialog();
 	SendMessageX(hWnd, WM_SETICON, ICON_BIG, (WPARAM)LoadIconX(hInstance, MAKEINTRESOURCEW(IDICON_Setup)));

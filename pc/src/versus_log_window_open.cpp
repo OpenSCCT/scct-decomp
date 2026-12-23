@@ -1,9 +1,9 @@
 // versus_log_window_open.cpp -- the log window shows the end of the log file when it opens
 //
-// The code is that of versus_log_window_show.cpp, which has the function's own record. Here the
-// arrays are one template with real destructors, which the exception clean-up calls.
+// The arrays are one template with real destructors, which the exception clean-up calls.
 #include "versus_property_items.h"
 #include "versus_core_file_manager.h"
+#include "versus_window_terminals.h"
 
 #define EM_SCROLLCARET 0x00b7
 #define FILEWRITE_Append 0x08
@@ -61,28 +61,6 @@ template<> __declspec(noinline) TCountedArray<BYTE>::~TCountedArray()
 {
     Remove(0, ArrayNum, sizeof(BYTE));
 }
-
-// A window whose last line takes commands. The names of the members are ours.
-class WTerminal : public WWindow, public FOutputDevice {
-public:
-    WEdit Display;
-    INT unk_98;
-    void *Exec;
-    INT MaxLines;
-    INT SlackLines;
-    TCHAR Typing[256];
-    UBOOL Shown;
-};
-
-// The log window.
-class WLog : public WTerminal {
-public:
-    UINT NotifyMessage;
-    FArchive *&LogAr;
-    FString LogFilename;
-
-    virtual void VirtualSlot27(UBOOL bShow);
-};
 
 // WLog::VirtualSlot27: closes the log file, puts its last lines in the window and opens it again to
 // write on.

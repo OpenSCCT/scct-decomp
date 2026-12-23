@@ -85,6 +85,7 @@ class UGUIController : public UObject
 {
 public:
     void execIsProfileOnMC(FFrame &Stack, RESULT_DECL);
+    void execGetProfileCount(FFrame &Stack, RESULT_DECL);
 };
 
 // RVA 0x155660: UGUIController::execIsProfileOnMC
@@ -120,4 +121,16 @@ void Driver_155660(UGUIController *C, FFrame *Stack, void *Result,
     Escape(&Exec);
     (C->*Exec)(*Stack, Result);
     M->HasItem(*S);
+}
+
+// RVA 0x155710: UGUIController::execGetProfileCount
+// Returns the number of profiles on the memory card.
+void UGUIController::execGetProfileCount(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+    if (GObjectView_10c924e8_0117) {
+        *(INT *)Result = GObjectView_10c924e8_0117->Items.Num();
+    } else {
+        *(INT *)Result = 0;
+    }
 }

@@ -164,7 +164,7 @@ void UStruct::Link(FArchive &Ar, UBOOL bLinkProperties)
 {
     if (bLinkProperties) {
         // Give every property its place, after those of the structure this one extends.
-        UBOOL bIsClass = IsA(UClass::StaticClass());    // retail tests it and drops the result
+        UBOOL bIsClass = IsA(UClass::StaticClass());   // NOTE: original never uses it
         PropertiesSize = 0;
         if (GetInheritanceSuper()) {
             Ar.Preload(GetInheritanceSuper());

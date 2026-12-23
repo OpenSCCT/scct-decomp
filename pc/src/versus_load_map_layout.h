@@ -132,6 +132,7 @@ public:
 
 #include "versus_core_name_table.h"
 #include "versus_core_output_device.h"
+#include "versus_debug_log.h"
 #include "versus_core_math.h"
 
 class FString : public TArray<TCHAR> {
@@ -283,6 +284,8 @@ enum {
 
 #define ANY_PACKAGE ((UObject *)-1)
 
+#define MEMBER_OFFSET(Class, Member) ((INT)&((Class *)0)->Member)
+
 #pragma pack(push, 4)
 struct FStateFrame {
     BYTE  unk_0[0x1c];
@@ -405,6 +408,9 @@ public:
 };
 
 class UProperty : public UField {
+public:
+    BYTE unk_30[0x3c - 0x30];
+    INT  Offset;                    // +0x3c: of the member in an object
 };
 
 class UPackage : public UObject {
@@ -548,6 +554,9 @@ class APawn : public AActor {
 public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BYTE unk_2f8[0x40c - 0x2f8];
+    INT  Health;                    // +0x40c
 };
 
 class AGameInfo : public AActor {

@@ -70,9 +70,7 @@ public:
     }
     INT Add(INT Count, INT ElementSize);
     INT AddZeroed(INT Count, INT ElementSize);
-    // FAKEMATCH: the original is FArray::Insert, 0x4450; one instruction stands in another place.
-    // Retail does not expand it at any call here.
-    __declspec(noinline) void Insert(INT Index, INT Count, INT ElementSize)
+    void Insert(INT Index, INT Count, INT ElementSize)
     {
         INT OldNum = ArrayNum;
         if ((ArrayNum += Count) > ArrayMax) {

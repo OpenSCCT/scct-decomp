@@ -1,5 +1,4 @@
 // versus_pawn_ledge_physics.cpp -- moves a pawn along the ledge it hangs from or stands on
-#define PAWN_ZERO_THROUGH_POINTER
 #include "versus_pawn_ledge_layout.h"
 
 FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point, const FVector &Origin,
@@ -368,6 +367,6 @@ void Escape(void *);
 
 void Driver_PhysLedge(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
-    Escape(&GMath_ZeroPtr);
+    Escape(&GMath_Zero);
     Pawn->physLedge(DeltaTime, 0);
 }

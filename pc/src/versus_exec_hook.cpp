@@ -9,12 +9,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
-#include "versus_core_exec.h"
-#include "versus_core_notify_hook.h"
+#include "versus_launch_exec_hook.h"
 #include "versus_core_names.h"
 #include "versus_window_globals.h"
 
-typedef struct HWND__ *HWND;
+#include "versus_windows_gdi_types.h"
 
 extern "C" {
 __declspec(dllimport) HWND __stdcall SetFocus(HWND Window);
@@ -42,7 +41,6 @@ public:
 #include "versus_core_name_table.h"
 #include "versus_core_math.h"
 
-
 FLOAT FDist(const FVector &V1, const FVector &V2);
 
 class FString {
@@ -54,16 +52,13 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
 };
 
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, INT Event);
-    void Logf(const TCHAR *Format, ...);
-};
-extern FOutputDevice *GLog;
+#include "versus_window_property_windows.h"
+#include "versus_window_terminals.h"
 
 class FStringOutputDevice : public FString, public FOutputDevice {
 public:
     FStringOutputDevice(const TCHAR *InStr = L"");
+    virtual void Serialize(const TCHAR *Text, EName Event);
 };
 
 class UClass;
@@ -204,159 +199,6 @@ public:
         const TCHAR *FileType, INT Indent);
 };
 
-class WWindow {
-public:
-    virtual void VirtualSlot0();
-    virtual ~WWindow();
-    virtual void Show(UBOOL bShow);
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    HWND hWnd;
-    FName PersistentName;
-    BYTE unk_c[0x18 - 0xc];
-    FNotifyHook *NotifyHook;
-    BYTE unk_1c[0x3c - 0x1c];
-    operator HWND() const { return hWnd; }
-};
-
-class WControl : public WWindow {
-public:
-    void *WindowDefWndProc;
-};
-class WEdit : public WControl {
-public:
-    void ScrollCaret();
-};
-
-class WLog : public WWindow {
-public:
-    BYTE unk_3c[0x40 - 0x3c];
-    WEdit Display;
-};
-
-class WProperties : public WWindow {
-public:
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
-    virtual void VirtualSlot61();
-    virtual void ForceRefresh();
-    BYTE unk_3c[0x104 - 0x3c];
-    void OpenWindow(HWND ParentWindow);
-};
-
-// The item that heads a set of objects.
-class FObjectsItem {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void SetObjects(UObject **InObjects, INT Count);
-    BYTE unk_4[0x168 - 0x108];
-};
-
-class UStruct;
-class WObjectProperties : public WProperties {
-public:
-    FObjectsItem Root;
-    WObjectProperties(FName InPersistentName, UStruct *InBaseClass, const TCHAR *InCaption,
-        WWindow *InOwnerWindow, UBOOL InByCategory);
-};
-
-class WConfigProperties : public WProperties {
-public:
-    BYTE unk_104[0x16c - 0x104];
-    WConfigProperties(FName InPersistentName, const TCHAR *InTitle);
-};
-
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FName &Name);
 UBOOL ParseObject(const TCHAR *Stream, const TCHAR *Match, UClass *Class, UObject *&DestRes,
@@ -364,13 +206,6 @@ UBOOL ParseObject(const TCHAR *Stream, const TCHAR *Match, UClass *Class, UObjec
 void appClipboardCopy(const TCHAR *Str);
 
 #define ANY_PACKAGE ((UObject *)-1)
-
-// The launcher's handler: it owns the preferences window.
-class FExecHook : public FExec, public FNotifyHook {
-public:
-    WConfigProperties *Preferences;
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-};
 
 // FExecHook::Exec
 UBOOL FExecHook::Exec(const TCHAR *Cmd, FOutputDevice &Ar)

@@ -82,7 +82,7 @@ void FPropertyItem::OnItemSetFocus()
                     ComboControl->AddString(*Cast<UByteProperty>(Property)->Enum->Names(i));
             } else if (Property->IsA(UNameProperty::StaticClass()) && Name == NAME_InitialState) {
                 TArray<FName> States;
-                GetCategories(States);
+                GetStates(States);
                 ComboControl->AddString(*FName(NAME_None));
                 for (INT i = 0; i < States.Num(); i++)
                     ComboControl->AddString(*States(i));

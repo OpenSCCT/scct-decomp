@@ -84,17 +84,17 @@ inline QWORD MakeCacheID(BYTE Base, UObject *Obj)
 class AActor : public UObject
 {
 public:
-    BYTE Pad08[0x12c - 0x08];
+    BYTE unk_8[0x12c - 0x08];
     FDynamicActor *ActorRenderData;         // +0x12c
     FDynamicLight *LightRenderData;         // +0x130
     INT Revision;                           // +0x134
-    BYTE Pad138[0x25c - 0x138];
+    BYTE unk_138[0x25c - 0x138];
     TArray<AActor *> ExcludedLights;        // +0x25c
-    BYTE Pad268[0x2d2 - 0x268];
+    BYTE unk_268[0x2d2 - 0x268];
     BYTE LightType;                         // +0x2d2
-    BYTE Pad2d3[0x2e1 - 0x2d3];
+    BYTE unk_2d3[0x2e1 - 0x2d3];
     BYTE MaxLights;                         // +0x2e1
-    BYTE Pad2e2[0x2e7 - 0x2e2];
+    BYTE unk_2e2[0x2e7 - 0x2e2];
     BYTE bUnlit2e7;                         // +0x2e7
     // +0x2e8 bitfield
     DWORD Bits2e8_0_4 : 5;
@@ -146,19 +146,19 @@ struct FRenderInterface
 class UViewport
 {
 public:
-    BYTE Pad00[0x130];
+    BYTE unk_0[0x130];
     DOUBLE CurrentTime;     // +0x130
-    BYTE Pad138[0x14c - 0x138];
+    BYTE unk_138[0x14c - 0x138];
     INT bField14c;          // +0x14c
 };
 
 struct FLevelSceneNode
 {
-    BYTE Pad00[0x04];
+    BYTE unk_0[0x04];
     UViewport *Viewport;    // +0x04
-    BYTE Pad08[0x1b8 - 0x08];
+    BYTE unk_8[0x1b8 - 0x08];
     FLOAT Determinant;      // +0x1b8
-    BYTE Pad1bc[0x1c8 - 0x1bc];
+    BYTE unk_1bc[0x1c8 - 0x1bc];
     INT bField1c8;          // +0x1c8
 };
 
@@ -174,11 +174,11 @@ struct FLevelRenderContext
 {
     FLevelSceneNode *SceneNode;     // +0x00
     FRenderInterface *RI;           // +0x04
-    BYTE Pad08[0x20 - 0x08];
+    BYTE unk_8[0x20 - 0x08];
     FDynamicLightList *LightList;   // +0x20
     FZoneVisibility Zones[64];      // +0x24 .. +0x223
     FVisibleZoneNode *VisibleZones; // +0x224
-    BYTE Pad228[0x258 - 0x228];
+    BYTE unk_228[0x258 - 0x228];
     BYTE Field258[4];               // +0x258
 };
 
@@ -190,9 +190,9 @@ public:
     AActor *Actor;              // +0x00
     INT Revision;               // +0x04
     FLOAT Determinant;          // +0x08
-    BYTE Pad0c[0xe8 - 0x0c];
+    BYTE unk_c[0xe8 - 0x0c];
     FDynamicLightList *Lights;  // +0xe8
-    INT PadEc[2];
+    INT unk_ec[2];
     void *Projectors;           // +0xf4
 
     void UpdateLightFade(FLevelSceneNode *SceneNode);

@@ -6,6 +6,7 @@
 #include "versus_member_array_types.h"
 #include "versus_unreal_subsystem.h"
 #include "versus_core_exec.h"
+#include "versus_memory_operators.h"
 
 struct FGameServiceAccount {
     FString Name;

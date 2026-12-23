@@ -2,7 +2,7 @@
 #define VERSUS_SCENE_LEVEL_TYPES_H
 
 #if !defined(VERSUS_ARRAYS_H) && !defined(VERSUS_STATS_ARRAYS_H)
-#include "versus_ltcg.h"
+#include "versus_array_no_init.h"
 #endif
 
 struct FCheckResult;
@@ -70,7 +70,7 @@ public:
     FLOAT                 DistanceFogEnd;
     BYTE                  unk_328[0x0c];
 #ifdef VERSUS_LTCG_H
-    TArrayLtcg<UnkType_4> ManualExcludes;
+    TArrayNoInit<class AZoneInfo *> ManualExcludes;
 #else
     TArray<AZoneInfo *> ManualExcludes;
 #endif
@@ -92,7 +92,7 @@ public:
     class UTexture       *pThermalTexture_A;
     BYTE                  unk_348[0x394 - 0x348];
 #ifdef VERSUS_LTCG_H
-    TArrayLtcg<UnkType_8> MapFloors;
+    TArrayNoInit<struct FSnapCameraFloorStruct> MapFloors;
 #else
     TArray<FSnapCameraFloorStruct> MapFloors;
 #endif
@@ -114,7 +114,7 @@ public:
     FString               unk_4d0;
     BYTE                  unk_4dc[0x1c];
 #ifdef VERSUS_LTCG_H
-    TArray<UnkType_4>     ActionPoints;
+    TArrayNoInit<INT> ActionPoints;
 #else
     TArray<INT> ActionPoints;
 #endif
@@ -122,8 +122,8 @@ public:
     FString               unk_518;
     BYTE                  unk_524[0x10];
 #ifdef VERSUS_LTCG_H
-    TArrayLtcg<UnkType_4> PrecacheMaterials;
-    TArrayLtcg<UnkType_4> PrecacheStaticMeshes;
+    TArrayNoInit<class UMaterial *> PrecacheMaterials;
+    TArrayNoInit<class UStaticMesh *> PrecacheStaticMeshes;
 #else
     TArray<class UMaterial *> PrecacheMaterials;
     TArray<class UStaticMesh *> PrecacheStaticMeshes;

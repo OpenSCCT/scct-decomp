@@ -208,7 +208,7 @@ public:
 // UESBPatch::ResolveCollisions
 void UESBPatch::ResolveCollisions()
 {
-    FMatrix WorldToPatch = Owner->WorldToLocal();
+    FMatrix WorldToPatch = Owner->WorldToLocal();   // NOTE: original never uses it
 
     for (INT i = 0; i < Colliders.Num(); i++) {
         AActor *Actor = Colliders(i).Actor;

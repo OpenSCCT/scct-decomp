@@ -2,12 +2,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-class WWindow {
-public:
-    virtual void VirtualSlot21(UBOOL bActive);
-    void VerifyPosition();              // 0x2157c0
-};
+#include "versus_stats_arrays.h"
+#include "versus_window_types.h"
 
 // 0x2154a0: WWindow::VirtualSlot21
 void WWindow::VirtualSlot21(UBOOL bActive)

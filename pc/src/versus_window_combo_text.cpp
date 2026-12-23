@@ -10,21 +10,6 @@
 #define CB_GETLBTEXT 0x0148
 #define CB_GETLBTEXTLEN 0x0149
 
-// The combo box; its own virtual functions follow WWindow's 57.
-class WComboBox : public WControl {
-public:
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void AddString(const TCHAR *Text);
-    virtual FString GetString(INT Index);
-    virtual void VirtualSlot61();
-    virtual void SetCurrent(const TCHAR *Text);
-    virtual void VirtualSlot63();
-    virtual void VirtualSlot64();
-    virtual INT FindString(const TCHAR *Text);
-    virtual INT FindStringExact(const TCHAR *Text);
-};
-
 // WComboBox::GetString: the text of one entry, empty when there is no such entry.
 FString WComboBox::GetString(INT Index)
 {

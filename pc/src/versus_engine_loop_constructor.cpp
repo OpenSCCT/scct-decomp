@@ -85,12 +85,7 @@ public:
 class UEngine : public UEngineObject, public FExec {
 };
 
-// The log window; its command target is at 0x9c.
-class WLog {
-public:
-    BYTE unk_0[0x9c];
-    FExec *Exec;
-};
+#include "versus_window_terminals.h"
 
 DOUBLE appSeconds();
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);

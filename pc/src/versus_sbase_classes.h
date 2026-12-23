@@ -9,7 +9,7 @@
 #include "versus_unreal_pawn.h"
 #include "versus_engine_classes.h"
 #include "versus_ipdrv_classes.h"
-#include "versus_ltcg.h"
+#include "versus_array_no_init.h"
 
 // Native registration gives SBase.SPlayerController a size of 0xc70.
 class ASPlayerController : public APlayerController {
@@ -450,7 +450,7 @@ public:
     virtual ~ASBasePawn();
 
     BYTE                  unk_4b0[0x214];
-    TArrayLtcg<UnkType_4> unk_6c4;
+    TArrayNoInit<class ASDisk *> Disks;
     BYTE                  unk_6d0[0x720 - 0x6d0];
     INT                   sAction; // script field correlated with the helper store at +0x720
     INT                   AllActions[6]; // helper copies six unpacked dwords beginning at +0x724
@@ -716,8 +716,8 @@ public:
     virtual ~ASObjective();
     virtual void VirtualSlot78();
 
-    TArrayLtcg<UnkType_4> unk_2f8;
-    TArrayLtcg<UnkType_4> unk_304;
+    TArrayNoInit<class ASObjectiveTrigger *> Triggers;
+    TArrayNoInit<class AZoneInfo *> TriggersERVisibilityZones;
     BYTE                  unk_310[0x4];
     FString               unk_314;
     FString               unk_320;
@@ -730,7 +730,7 @@ class ASMission : public ASObjective {
 public:
     virtual ~ASMission();
 
-    TArrayLtcg<UnkType_4> unk_35c;
+    TArrayNoInit<class ASObjective *> Objectives;
     BYTE                  unk_368[0x20];
 };
 
@@ -853,7 +853,7 @@ public:
     virtual ~ASProjMarqueurSpy();
 
     BYTE                  unk_344[0x8];
-    TArrayLtcg<UnkType_4> unk_34c;
+    TArrayNoInit<class ASPAWNDEFENSE *> DetectedActor;
 };
 
 // SBase.SProjPhospho: 0x368 bytes, 81 virtual functions
@@ -925,7 +925,7 @@ class ASTriggerLight : public ALight {
 public:
     virtual ~ASTriggerLight();
 
-    TArrayLtcg<UnkType_4> unk_30c;
+    TArrayNoInit<class AActor *> AssociatedShadowActors;
     BYTE                  unk_318[0x14];
 };
 
@@ -934,7 +934,7 @@ class ASVolumetricSensor : public ASBasicGamePlayObject {
 public:
     virtual ~ASVolumetricSensor();
 
-    TArrayLtcg<UnkType_4> unk_344;
+    TArrayNoInit<class AVolume *> Volumes;
     BYTE                  unk_350[0x2c];
 };
 
@@ -956,7 +956,7 @@ public:
     BYTE                       unk_28[0x1c];
     FString                    unk_44;
     FString                    unk_50;
-    TArrayLtcg<UnkType_179000> unk_5c;
+    TArrayNoInit<struct FGsLadderInfo> LadderInfos;
     BYTE                       unk_68[0x50];
 
     DECLARE_NATIVE(execGetUserName)
@@ -1009,13 +1009,13 @@ class ASTeamInfo : public ATeamInfo {
 public:
     virtual ~ASTeamInfo();
 
-    TArray<UnkType_4>     unk_324;
+    TArrayNoInit<FName> PawnList;
     TArray<FString>       unk_330;
-    TArrayLtcg<UnkType_4> unk_33c;
+    TArrayNoInit<class UMaterial *> MaterialOfMesh;
     TArray<FString>       unk_348;
-    TArrayLtcg<UClass *>  ClassInventory;
+    TArrayNoInit<class UClass *> ClassInventory;
     BYTE                  unk_360[0x4];
-    TArrayLtcg<UnkType_4> unk_364;
+    TArrayNoInit<class UClass *> ClassWeapon;
     INT                   iNBGadgets;
     BYTE                  unk_374[4];
 };
@@ -1041,8 +1041,8 @@ class ASLift : public AMover {
 public:
     virtual ~ASLift();
 
-    TArrayLtcg<UnkType_4>      unk_4e8;
-    TArrayLtcg<UnkType_1EEFB0> unk_4f4;
+    TArrayNoInit<class ASLiftDoor *> LiftDoors;
+    TArrayNoInit<struct FDoorsAndSwitchesForOneKey> DoorsAndSwitches;
     BYTE                       unk_500[0x10];
 };
 
@@ -1057,8 +1057,8 @@ class ASMagicEvent : public AActor {
 public:
     virtual ~ASMagicEvent();
 
-    TArrayLtcg<UnkType_1EECB0> unk_2f8;
-    TArrayLtcg<UnkType_18>     unk_304;
+    TArrayNoInit<struct FEventGroup> Groups;
+    TArrayNoInit<struct FWaitingEvent> EventQueue;
     BYTE                       unk_310[0x8];
 };
 
@@ -1076,9 +1076,9 @@ public:
     virtual ~ASAnimatedMesh();
 
     BYTE                  unk_2f8[0xc];
-    TArray<UnkType_4>     unk_304;
-    TArray<UnkType_4>     unk_310;
-    TArrayLtcg<UnkType_8> unk_31c;
+    TArrayNoInit<FName> Animations;
+    TArrayNoInit<INT> LoopStatus_0forInfinite;
+    TArrayNoInit<struct FAttachActor> ActorsToAttach;
     BYTE                  unk_328[0x4];
 };
 
@@ -1093,8 +1093,8 @@ public:
     FString                    unk_4c;
     FString                    unk_58;
     BYTE                       unk_64[0x4];
-    TArrayLtcg<UnkType_20>     unk_68;
-    TArrayLtcg<UnkType_1EE640> unk_74;
+    TArrayNoInit<struct FGameModeInfo> Modes;
+    TArrayNoInit<struct FGameModeInfoStrings> ModesStrings;
 };
 
 // SBase.SBombTargetInteraction: 0x374 bytes, 80 virtual functions

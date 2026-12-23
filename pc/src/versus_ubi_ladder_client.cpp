@@ -243,6 +243,20 @@ int ServiceClient::SendLadderRequest()
     return LastRequestId;
 }
 
+// ServiceClient::HandleLadderAnswer: takes an answer and passes it to the callbacks.
+bool ServiceClient::HandleLadderAnswer()
+{
+    int RequestId = 0;
+    int Error = 0;
+    unsigned char Result = ResultFailed;
+
+    if ( ReadLadderAnswer( &Result, &Error, &RequestId ) ) {
+        LadderCallbacks->OnAnswer( Result, Error, RequestId );
+        return true;
+    }
+    return false;
+}
+
 // ServiceClient::ReadLadderAnswer: takes the next answer and keeps its entries under the number of the
 // request, which it gives back with the result.
 bool ServiceClient::ReadLadderAnswer( unsigned char* Result, int* Error, int* RequestId )

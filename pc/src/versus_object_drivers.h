@@ -121,7 +121,6 @@ public:
         UBOOL bRight = 0) const;
 };
 
-
 enum { RF_4000000 = 0x4000000 };
 
 class UObject {
@@ -147,25 +146,23 @@ private:
     static UClass PrivateStaticClass;
 };
 
-// A preference page. The member names are guesses from the keys of the .int files.
-struct FPreferencesInfo {
-    FString Caption;
-    FString ParentCaption;
-    FString Class;
-    FName Category;
-    UBOOL Immediate;
+#include "versus_core_preferences_info.h"
+#include "versus_core_registry_object_info.h"
 
-    FPreferencesInfo() : Category(NAME_None), Immediate(0) {}
-};
-
-// A class that a package registers. The member names are guesses, as above.
-struct FRegistryObjectInfo {
-    FString Object;
-    FString Class;
-    FString MetaClass;
-    FString Description;
-    FString Autodetect;
-};
+inline FPreferencesInfo::FPreferencesInfo() : Category(NAME_None), Immediate(0) {}
+inline FPreferencesInfo::FPreferencesInfo(const FPreferencesInfo &Other)
+    : Caption(Other.Caption), ParentCaption(Other.ParentCaption), Class(Other.Class),
+      Category(Other.Category), Immediate(Other.Immediate)
+{
+}
+inline FPreferencesInfo::~FPreferencesInfo() {}
+inline FRegistryObjectInfo::FRegistryObjectInfo() {}
+inline FRegistryObjectInfo::FRegistryObjectInfo(const FRegistryObjectInfo &Other)
+    : Object(Other.Object), Class(Other.Class), MetaClass(Other.MetaClass),
+      Description(Other.Description), Autodetect(Other.Autodetect)
+{
+}
+inline FRegistryObjectInfo::~FRegistryObjectInfo() {}
 
 extern TArray<FPreferencesInfo> GObjPreferences;    // 0x10cc9eb0
 extern TArray<FRegistryObjectInfo> GObjDrivers;     // 0x10cc9ebc

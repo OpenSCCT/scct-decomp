@@ -23,7 +23,6 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
         Ar.Serialize(&I.Value, sizeof(I.Value));
         return Ar;
     }
-    INT Original = I.Value;
     DWORD V = Abs(I.Value);
     BYTE B0 = ((I.Value >= 0) ? 0 : 0x80) + ((V < 0x40) ? V : ((V & 0x3f) + 0x40));
     I.Value = 0;

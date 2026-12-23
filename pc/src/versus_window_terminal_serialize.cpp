@@ -8,23 +8,7 @@
 #define EM_GETLINECOUNT 0x00ba
 #define EM_LINEINDEX 0x00bb
 
-class WEdit : public WControl {
-public:
-    BYTE unk_40[0x20];
-
-    void ReplaceSelection(const TCHAR *Text);
-};
-
-class WTerminal : public WWindow, public FOutputDevice {
-public:
-    WEdit Display;
-    INT MaxLines, SlackLines;
-    TCHAR Typing[256];
-    UBOOL Shown;
-
-    virtual void Serialize(const TCHAR *Text, EName Event);
-    void SelectTyping();
-};
+#include "versus_window_terminals.h"
 
 inline INT Max(INT A, INT B)
 {

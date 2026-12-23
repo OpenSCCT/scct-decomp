@@ -2,8 +2,7 @@
 //
 // 0x6a80 / 0x6b20 are the destructor and constructor of the setup-wizard dialog
 // whose vtable is at 0x10c0ea18. It derives from the dialog of item 0029
-// (UnnamedDialog_66b0, ctor 0x66b0 / dtor 0x65e0), whose declarations are copied
-// here. The class name is not recovered: UnnamedDialog_6b20.
+// (WWizardDialog, ctor 0x66b0 / dtor 0x65e0).
 // 0x68b0 is Unreal's InitSplash. All three were checked with try_ltcg.py, /O2 /Gy /GX.
 // The wrappers GetWindowsDirectoryX etc. must be extern "C": under /GX the compiler
 // then treats InitLauncherPaths as non-throwing and drops the last EH state store
@@ -18,7 +17,6 @@
 #include "versus_windows_bitmap.h"
 
 typedef int BOOL, INT, INT_PTR;
-typedef unsigned short WORD;
 typedef struct HWND__ *HWND;
 typedef unsigned int UINT, WPARAM;
 typedef long LONG, LPARAM, LRESULT;
@@ -51,144 +49,6 @@ public:
     }
 };
 
-typedef void (FCommandTarget::*TDelegate)();
-
-class WControl;
-class WWindow : public FCommandTarget
-{
-public:
-    HWND hWnd;
-    FName PersistentName;
-    WORD ControlId, TopControlId;
-    BITFIELD Destroyed : 1;
-    BITFIELD MdiChild : 1;
-    WWindow *OwnerWindow;
-    void *NotifyHook;
-    void *Snoop;
-    TArray<WControl *> Controls;
-    INT Unknown2c[3];
-    INT Unknown38;
-
-    WWindow(FName InPersistentName = FName(NAME_None), WWindow *InOwnerWindow = 0)
-        : hWnd(0), PersistentName(InPersistentName), ControlId(0), TopControlId(0x2000),
-          Destroyed(0), MdiChild(0), OwnerWindow(InOwnerWindow), NotifyHook(0), Snoop(0),
-          Unknown38(0)
-    {}
-    virtual ~WWindow();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void DoDestroy();
-    void MaybeDestroy()
-    {
-        if (!Destroyed) {
-            Destroyed = 1;
-            DoDestroy();
-        }
-    }
-};
-
-class WDialog : public WWindow
-{
-public:
-    WDialog(FName InPersistentName, INT InDialogId, WWindow *InOwnerWindow = 0)
-        : WWindow(InPersistentName, InOwnerWindow)
-    {
-        ControlId = InDialogId;
-    }
-};
-
-class WControl : public WWindow
-{
-public:
-    WNDPROC WindowDefWndProc;
-    WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc);
-};
-
-class WButton : public WControl
-{
-public:
-    FDelegate ClickDelegate;
-    FDelegate DoubleClickDelegate;
-    FDelegate PushDelegate;
-    FDelegate UnPushDelegate;
-    FDelegate SetFocusDelegate;
-    FDelegate KillFocusDelegate;
-    void *Unknown88;
-    INT Unknown8c;
-    INT Unknown90;
-    static WNDPROC SuperProc;
-    WButton(WWindow *InOwner, INT InId = 0, FDelegate InClicked = FDelegate(), WNDPROC InSuperProc = 0);
-    ~WButton();
-};
-
-class WCheckBox : public WButton
-{
-public:
-    UBOOL bChecked;
-    INT Style;
-    WCheckBox(WWindow *InOwner, INT InId = 0, FDelegate InClicked = FDelegate())
-        : WButton(InOwner, InId, InClicked), bChecked(0), Style(5) {}
-    ~WCheckBox();
-};
-
-class WLabel : public WControl
-{
-public:
-    static WNDPROC SuperProc;
-    WLabel(WWindow *InOwner, INT InId = 0) : WControl(InOwner, InId, SuperProc) {}
-    ~WLabel();
-};
-
-class UnnamedDialog_66b0 : public WDialog
-{
-public:
-    WCheckBox Check3;
-    WCheckBox Check1004;
-    WCheckBox Check1005;
-    WCheckBox Check2;
-    WLabel Label;
-    TArray<INT> Items;
-    INT Unknown2f8;
-
-    __declspec(noinline) UnnamedDialog_66b0()
-        : WDialog(FName(NAME_WizardDialog), 0x68),
-          Check3(this, 3, FDelegate(this, (TDelegate)&UnnamedDialog_66b0::OnCheck3)),
-          Check1004(this, 1004, FDelegate(this, (TDelegate)&UnnamedDialog_66b0::OnCheck1004)),
-          Check1005(this, 1005, FDelegate(this, (TDelegate)&UnnamedDialog_66b0::OnCheck1005)),
-          Check2(this, 2, FDelegate(this, (TDelegate)&UnnamedDialog_66b0::OnCheck2)),
-          Label(this, 1061),
-          Unknown2f8(0)
-    {}
-    __declspec(noinline) ~UnnamedDialog_66b0()
-    {
-        MaybeDestroy();
-    }
-    void OnCheck3();
-    void OnCheck1004();
-    void OnCheck1005();
-    void OnCheck2();
-};
-
-// Out-of-line callees, defined here so the link gives them their LTCG conventions.
-__declspec(noinline) WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)
-    : WWindow(FName(NAME_None), InOwnerWindow), WindowDefWndProc(InSuperProc)
-{
-    ControlId = InId ? InId : InOwnerWindow->TopControlId++;
-    OwnerWindow->Controls.AddItem(this);
-}
-
-WButton::WButton(WWindow *InOwner, INT InId, FDelegate InClicked, WNDPROC InSuperProc)
-    : WControl(InOwner, InId, InSuperProc ? InSuperProc : SuperProc), ClickDelegate(InClicked),
-      Unknown8c(0)
-{}
-
-WCheckBox::~WCheckBox() { MaybeDestroy(); }
-__declspec(noinline) WLabel::~WLabel() { MaybeDestroy(); }
-
-
-typedef struct HINSTANCE__ *HINSTANCE;
-
 class FString
 {
 public:
@@ -198,6 +58,47 @@ public:
     FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
     ~FString();                                                  // RVA 0x48b0
 };
+
+#include "versus_window_dialogs.h"
+
+inline WCoolButton::WCoolButton(WWindow *InOwner, INT InId, FDelegate InClicked,
+    DWORD InFrameFlags)
+    : WButton(InOwner, InId, InClicked), unk_94(0), FrameFlags(InFrameFlags)
+{
+}
+
+__declspec(noinline) WWizardDialog::WWizardDialog()
+    : WDialog(FName(NAME_WizardDialog), 0x68),
+      BackButton(this, 3, FDelegate(this, (TDelegate)&WWizardDialog::OnBack)),
+      NextButton(this, 1004, FDelegate(this, (TDelegate)&WWizardDialog::OnNext)),
+      FinishButton(this, 1005, FDelegate(this, (TDelegate)&WWizardDialog::VirtualSlot64)),
+      CancelButton(this, 2, FDelegate(this, (TDelegate)&WWizardDialog::OnCancel)),
+      PageHolder(this, 1061), unk_2f8(0)
+{
+}
+
+__declspec(noinline) WWizardDialog::~WWizardDialog()
+{
+    MaybeDestroy();
+}
+
+// Out-of-line callees, defined here so the link gives them their LTCG conventions.
+__declspec(noinline) inline WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)
+    : WWindow(FName(NAME_None), InOwnerWindow), WindowDefWndProc(InSuperProc)
+{
+    ControlId = InId ? InId : InOwnerWindow->NextControlId++;
+    OwnerWindow->Controls.AddItem(this);
+}
+
+inline WButton::WButton(WWindow *InOwner, INT InId, FDelegate InClicked, WNDPROC InSuperProc)
+    : WControl(InOwner, InId, InSuperProc ? InSuperProc : SuperProc), ClickDelegate(InClicked),
+      bDown(0)
+{}
+
+inline WCoolButton::~WCoolButton() { MaybeDestroy(); }
+__declspec(noinline) inline WLabel::~WLabel() { MaybeDestroy(); }
+
+typedef struct HINSTANCE__ *HINSTANCE;
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
@@ -223,28 +124,20 @@ void InitLauncherPaths()
 
 #define IDC_Logo 1024
 
-class UnnamedDialog_6b20 : public UnnamedDialog_66b0
+// RVA 0x6b20
+WConfigWizard::WConfigWizard()
+    : LogoStatic(this, IDC_Logo), unk_34c(0)
 {
-public:
-    WLabel LogoStatic;                                           // +0x2fc
-    FWindowsBitmap LogoBitmap;                                   // +0x33c
-    void *Unknown34c;                                            // +0x34c
-    FString Title;                                               // +0x350
+    InitLauncherPaths();
+}
 
-    // RVA 0x6b20
-    UnnamedDialog_6b20()
-        : LogoStatic(this, IDC_Logo), Unknown34c(0)
-    {
-        InitLauncherPaths();
-    }
-    // RVA 0x6a80. Byte-identical after binding, but try_ltcg.py flags the operand of the
-    // inlined MaybeDestroy's `call [vtable+0x14]` as a constant that differs: it compares
-    // the vtable contents (stub pointers) with retail, as for item 0029's 0x65e0.
-    ~UnnamedDialog_6b20()
-    {
-        MaybeDestroy();
-    }
-};
+// RVA 0x6a80. Byte-identical after binding, but try_ltcg.py flags the operand of the
+// inlined MaybeDestroy's `call [vtable+0x14]` as a constant that differs: it compares
+// the vtable contents (stub pointers) with retail, as for item 0029's 0x65e0.
+WConfigWizard::~WConfigWizard()
+{
+    MaybeDestroy();
+}
 
 extern "C" __declspec(dllimport) HWND __stdcall GetDlgItem(HWND hDlg, INT nIDDlgItem);
 extern "C" __declspec(dllimport) INT __stdcall GetSystemMetrics(INT nIndex);
@@ -295,6 +188,6 @@ void InitSplash(const TCHAR *Filename)
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_6b20(void *Mem) { new (Mem) UnnamedDialog_6b20; }
-void Driver_6a80(UnnamedDialog_6b20 *D) { D->UnnamedDialog_6b20::~UnnamedDialog_6b20(); }
+void Driver_6b20(void *Mem) { new (Mem) WConfigWizard; }
+void Driver_6a80(WConfigWizard *D) { D->WConfigWizard::~WConfigWizard(); }
 void Driver_68b0(const TCHAR *F) { InitSplash(F); }

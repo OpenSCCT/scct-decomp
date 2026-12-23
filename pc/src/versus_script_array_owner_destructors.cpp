@@ -3,6 +3,7 @@
 // Each destructor runs UObject::ConditionalDestroy before the members and the parent class are
 // destroyed. Their unwind code reaches each array through the member type's own destructor.
 #include "versus_script_array_owners.h"
+#include "versus_memory_operators.h"
 
 // AEmitter::~AEmitter
 AEmitter::~AEmitter()

@@ -5,6 +5,7 @@
 #include "versus_d3d_shadow_globals.h"
 #include "versus_core_globals.h"
 #include "versus_machine_info.h"
+#include "versus_debug_log.h"
 
 extern "C" __declspec(dllimport) HWND __stdcall GetDesktopWindow();
 extern "C" __declspec(dllimport) HDC __stdcall GetDC(HWND Window);
@@ -13,7 +14,9 @@ extern "C" __declspec(dllimport) INT __stdcall GetDeviceCaps(HDC DeviceContext, 
 const INT BITSPIXEL = 12;
 
 const DWORD VENDOR_ATI = 0x1002;
+const DWORD VENDOR_Trident = 0x1023;
 const DWORD VENDOR_Matrox = 0x102b;
+const DWORD VENDOR_SiS = 0x1039;
 const DWORD VENDOR_Nvidia = 0x10de;
 const DWORD VENDOR_3dfx = 0x121a;
 const DWORD VENDOR_Intel = 0x8086;
@@ -142,16 +145,21 @@ UBOOL UD3DRenderDevice::Init()
     unk_4100 = 0;
     if (!ParseParam(GCmdLine, L"nodeviceid")) {
         if (Identifier.VendorId == VENDOR_ATI) {
+            DebugLogf(NAME_Init, L"D3D Detected: ATI video card");
             if (Caps.MaxSimultaneousTextures == 3)
                 Caps.MaxSimultaneousTextures = 2;
         } else if (Identifier.VendorId == VENDOR_3dfx) {
+            DebugErrorf(NAME_FriendlyError, L"3dfx video cards aren't supported. Please consult the FAQ");
+            DebugLogf(NAME_Init, L"D3D Detected: 3dfx video card");
             unk_6c = 1;
             if (Identifier.DeviceId < 9) {
                 unk_68 = 1;
                 Use16bitTextures = 1;
             }
         } else if (Identifier.VendorId == VENDOR_Intel) {
+            DebugLogf(NAME_Init, L"D3D Detected: Intel video card");
         } else if (Identifier.DeviceId == 0x10) {
+            DebugLogf(NAME_Init, L"D3D Detected: Kyro video card");
             unk_40fc = 1;
         } else if (Identifier.VendorId == VENDOR_Nvidia) {
             if (Caps.MaxSimultaneousTextures == 2) {
@@ -159,21 +167,37 @@ UBOOL UD3DRenderDevice::Init()
                 unk_4100 = 1;
             }
             unk_4658 = 1;
-            if (Identifier.DeviceId == 0x150)
+            DebugLogf(NAME_Init, L"D3D Detected: NVidia video card");
+            if (Identifier.DeviceId == 0x150) {
+                DebugLogf(NAME_Init, L"D3D Detected: GeForce2 GTS");
                 SupportsMipCubeMap = 0;
-            if (Identifier.DeviceId == 0x151)
+            }
+            if (Identifier.DeviceId == 0x151) {
+                DebugLogf(NAME_Init, L"D3D Detected: GeForce2 GTS");
                 SupportsMipCubeMap = 0;
-            if (Identifier.DeviceId == 0x152)
+            }
+            if (Identifier.DeviceId == 0x152) {
+                DebugLogf(NAME_Init, L"D3D Detected: GeForce2 Ultra");
                 SupportsMipCubeMap = 0;
-            if (Identifier.DeviceId == 0x153)
+            }
+            if (Identifier.DeviceId == 0x153) {
+                DebugLogf(NAME_Init, L"D3D Detected: Quadro2 Pro");
                 SupportsMipCubeMap = 0;
+            }
         } else if (Identifier.VendorId == VENDOR_Matrox) {
+            DebugLogf(NAME_Init, L"D3D Detected: Matrox video card");
             if (Identifier.DeviceId == 0x521)
                 unk_6c = 1;
             if (Identifier.DeviceId == 0x525 || Identifier.DeviceId == 0x2527) {
                 unk_6c = 1;
                 Caps.MaxSimultaneousTextures = 2;
             }
+        } else if (Identifier.VendorId == VENDOR_Trident) {
+            DebugLogf(NAME_Init, L"D3D Detected: Trident video card");
+        } else if (Identifier.VendorId == VENDOR_SiS) {
+            DebugLogf(NAME_Init, L"D3D Detected: SiS video card");
+        } else {
+            DebugLogf(NAME_Init, L"D3D Detected: Generic 3D accelerator");
         }
     }
 

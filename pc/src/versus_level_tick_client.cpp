@@ -24,7 +24,7 @@ INT ULevel::ServerTickClient(UNetConnection *Connection, FLOAT DeltaTime)
         InViewer->CalcPlayerView(Viewer, Location, Rotation, 0);
 
         INT NumActors = NetActors.Num();
-        FCoords Coords = GMath.UnitCoords / InViewer->Rotation;
+        FCoords Coords = GMath.UnitCoords / InViewer->Rotation;   // NOTE: original never uses it
         DOUBLE Now = Connection->Driver->Time;
         FLOAT SinceLastRep = Now - Connection->LastRepTime;
         FLOAT MaxTickRate = Engine->GetMaxTickRate();

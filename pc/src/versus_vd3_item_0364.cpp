@@ -1,7 +1,6 @@
-// Work item 0364: Versus RVA 0xa28e0 / 0xa2960.
-// Two out-of-line TArray<T> destructors compiled /GL (this on the stack,
-// ret 4): element size 8 (RVA 0xa28e0) and element size 200 (RVA 0xa2960).
-// Element types are unknown; neutral names are used.
+// Work item 0364: Versus RVA 0xa2960.
+// An out-of-line TArray<T> destructor compiled /GL (this on the stack, ret 4)
+// for an element of 200 bytes. The element type is unknown; its name is neutral.
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
@@ -36,14 +35,11 @@ public:
 	}
 };
 
-// Plain-data elements (no destructor), sizes 8 and 200.
-struct UnnamedElement_a28e0 { INT A, B; };
+// A plain-data element (no destructor).
 struct UnnamedElement_a2960 { char Bytes[200]; };
 
-template class TArray<UnnamedElement_a28e0>;
 template class TArray<UnnamedElement_a2960>;
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_a28e0(TArray<UnnamedElement_a28e0> *A) { Escape(&GMalloc); A->~TArray(); }
 void Driver_a2960(TArray<UnnamedElement_a2960> *A) { Escape(&GMalloc); A->~TArray(); }

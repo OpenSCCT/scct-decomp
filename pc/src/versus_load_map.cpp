@@ -15,7 +15,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
 {
     // The body has a scope of its own inside the guard: the unwind section shows it by the slot of
     // the guard.
-    FCacheTickGuard CacheGuard;
+    FCacheTickGuard CacheGuard;     // NOTE: only its constructor and destructor do something
     {
         INT Result = 0;
 
@@ -161,35 +161,43 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
             }
         }
 
-        // Search the script classes for four of their members. Nothing is done with what is found.
+        // Compare the place of four members in the script with their place here.
         {
             for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(FindObject<UClass>(AActor::StaticClass()->GetOuter(),
                                                                  NAME_None, NAME_None, NAME_Actor));
                  It; ++It)
-                if (appStricmp(It->GetName(), L"Owner") == 0)
-                    ;
+                if (appStricmp(It->GetName(), L"Owner") == 0
+                    && It->Offset != MEMBER_OFFSET(AActor, Owner))
+                    DebugErrorf(L"Class %s Member %s problem: Script=%i C++=%i", L"Actor", L"Owner",
+                                It->Offset, MEMBER_OFFSET(AActor, Owner));
         }
         {
             for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(FindObject<UClass>(AActor::StaticClass()->GetOuter(),
                                                                  NAME_None, NAME_None, NAME_Actor));
                  It; ++It)
-                if (appStricmp(It->GetName(), L"TimerCounter") == 0)
-                    ;
+                if (appStricmp(It->GetName(), L"TimerCounter") == 0
+                    && It->Offset != MEMBER_OFFSET(AActor, TimerCounter))
+                    DebugErrorf(L"Class %s Member %s problem: Script=%i C++=%i", L"Actor", L"TimerCounter",
+                                It->Offset, MEMBER_OFFSET(AActor, TimerCounter));
         }
         {
             for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(
                      FindObject<UClass>(APlayerController::StaticClass()->GetOuter(), NAME_None,
                                         NAME_None, NAME_PlayerController));
                  It; ++It)
-                if (appStricmp(It->GetName(), L"Player") == 0)
-                    ;
+                if (appStricmp(It->GetName(), L"Player") == 0
+                    && It->Offset != MEMBER_OFFSET(APlayerController, Player))
+                    DebugErrorf(L"Class %s Member %s problem: Script=%i C++=%i", L"PlayerController",
+                                L"Player", It->Offset, MEMBER_OFFSET(APlayerController, Player));
         }
         {
             for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(FindObject<UClass>(APawn::StaticClass()->GetOuter(),
                                                                  NAME_None, NAME_None, NAME_Pawn));
                  It; ++It)
-                if (appStricmp(It->GetName(), L"Health") == 0)
-                    ;
+                if (appStricmp(It->GetName(), L"Health") == 0
+                    && It->Offset != MEMBER_OFFSET(APawn, Health))
+                    DebugErrorf(L"Class %s Member %s problem: Script=%i C++=%i", L"Pawn", L"Health",
+                                It->Offset, MEMBER_OFFSET(APawn, Health));
         }
 
         ALevelInfo *Info = GLevel->GetLevelInfo();

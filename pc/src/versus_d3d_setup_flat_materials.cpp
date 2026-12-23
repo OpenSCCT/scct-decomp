@@ -42,7 +42,7 @@ UBOOL __stdcall SetFlatBitmapStage(FD3DSetup50 *Setup, FD3DRenderInterface *RI, 
         StageIndex++;
         return 1;
     }
-    UConstantMaterial *Constant =
+    UConstantMaterial *Constant =   // NOTE: original looks for this and never uses it
         CheckMaterial<UConstantMaterial>(RI, Material, &ModifierInfo, 0);
     return 0;
 }

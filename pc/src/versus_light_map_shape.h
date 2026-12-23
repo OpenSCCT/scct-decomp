@@ -123,8 +123,8 @@ public:
     FVector StepX, StepY;
 };
 
-// The square root of Value from a table. The original is this assembly; it is recorded from
-// versus_vd6_item_0392.cpp at 0x11e890, where the compiler kept a copy out of line.
+// The square root of Value from a table. The original is this assembly. Retail also keeps a copy
+// out of line, at 0x11e890. The name is invented.
 inline FLOAT appFastSqrt(FLOAT Value)
 {
     __asm {
@@ -140,7 +140,8 @@ inline FLOAT appFastSqrt(FLOAT Value)
     }
     return Value;
 }
-// One over the square root of Value from two tables, 0x11e860. The original is this assembly.
+// One over the square root of Value from two tables. The original is this assembly. Versus keeps it
+// out of line only, at 0x11e860. The name is invented.
 inline FLOAT appFastInvSqrt(FLOAT Value)
 {
     __asm {

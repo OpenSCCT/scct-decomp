@@ -57,11 +57,7 @@ struct FVector {
     FLOAT X, Y, Z;
 
     FVector() {}
-// FAKEMATCH: the original has a single FVector. The switch takes the copy constructor away from one
-// unit, versus_pawn_place_on_reposition.cpp.
-#ifndef PAWN_VECTOR_PLAIN_COPY
     FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-#endif
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
     friend FVector operator^(const FVector &A, const FVector &B)
     {
@@ -164,15 +160,14 @@ struct FGlobalMath {
     FCoords UnitCoords;
 };
 extern FGlobalMath GMath;
-// FAKEMATCH: the original has a single const FVector &GMath_Zero (0x10ccacc0), not an import and
-// not a macro. The retail link reads the pointer to it again after a store through another pointer.
-// The import reproduces that in most units, and a source that needs more names the pointer itself.
-#ifdef PAWN_ZERO_THROUGH_POINTER
-extern FVector *GMath_ZeroPtr;
-#define GMath_Zero (*GMath_ZeroPtr)
-#else
-__declspec(dllimport) extern const FVector GMath_Zero;
-#endif
+// A constant vector that is made at startup from one of GMath's
+struct FConstantVector {
+    const FVector *Vector;
+
+    FConstantVector(const FVector &V) : Vector(&V) {}
+    operator const FVector &() const { return *Vector; }
+};
+extern FConstantVector GMath_Zero;
 extern const FVector &GMath_UnitX;
 extern const FVector &GMath_UnitY;
 extern const FVector &GMath_UnitZ;
@@ -2171,24 +2166,6 @@ public:
 
 void ASMTransformPoint(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
-
-// FAKEMATCH: the originals of the next two are FVector::TransformPointBy (0x40b20) and
-// TransformVectorBy (0x40b60), which the link expands. They are free functions here because the
-// link also sees the out-of-line members.
-inline FVector TransformPoint(const FVector &V, const FCoords &Coords)
-{
-    FVector Temp;
-    ASMTransformPoint(Coords, V, Temp);
-    return Temp;
-}
-
-// FAKEMATCH: the original is FVector::TransformVectorBy (0x40b60).
-inline FVector TransformVector(const FVector &V, const FCoords &Coords)
-{
-    FVector Temp;
-    ASMTransformVector(Coords, V, Temp);
-    return Temp;
-}
 
 // The class sizes the packages record.
 typedef char SizeOfAActor[sizeof(AActor) == 0x2f8 ? 1 : -1];

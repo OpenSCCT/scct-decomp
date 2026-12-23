@@ -1,14 +1,12 @@
 // versus_wizard_dialog_pages.cpp -- moving between the pages of a wizard dialog
 #include "versus_wizard_dialog.h"
+#include "versus_window_globals.h"
 
 #define IDC_WizardPage 0x425
 
 extern "C" __declspec(dllimport) HWND __stdcall GetDlgItem(HWND Dialog, INT Id);
 __declspec(dllimport) HWND __stdcall CreateDialogParamX(void *Instance, const TCHAR *Template,
     HWND Parent, WNDPROC Function, LONG Param);
-
-// Every window that exists.
-extern TArray<WWindow *> GWindows;
 
 // The last item of an array, which leaves it. The name is ours.
 template <class T> inline T Pop(TArray<T> &Array)
@@ -72,8 +70,8 @@ void WWizardDialog::OnCancel()
     Pages.Last()->OnCancel();
 }
 
-// WWizardDialog::VirtualSlot55: closing the window is the cancel button.
-UBOOL WWizardDialog::VirtualSlot55()
+// WWizardDialog::CloseWindow: closing the window is the cancel button.
+UBOOL WWizardDialog::CloseWindow()
 {
     Pages.Last()->OnCancel();
     throw L"NoRoute";

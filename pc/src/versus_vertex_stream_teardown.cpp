@@ -7,6 +7,7 @@
 #include "versus_core_untransformed_vertex.h"
 
 #include "versus_core_pos_norm_tex_vertex.h"
+#include "versus_memory_operators.h"
 struct FCoordinatePair { FLOAT U, V; };
 
 // Engine.VertexStreamBase. It lists its size, not its members.

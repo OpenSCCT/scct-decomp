@@ -3,6 +3,7 @@
 // Member names and offsets are those of the script package Engine. The constructor leaves every
 // member to the class object; its unwind code and the destructor release the strings.
 #include "versus_object_construction.h"
+#include "versus_memory_operators.h"
 
 // An array member of a script class. The compiler writes its destructor.
 template<class T> class TArrayNoInit : public TArray<T> {

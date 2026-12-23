@@ -37,7 +37,7 @@ LONG WComboBox::WndProc(UINT Message, UINT wParam, LONG lParam)
 {
     if (Message == WM_KEYDOWN && (wParam == VK_UP || wParam == VK_DOWN)) {
         if (Snoop)
-            Snoop->VirtualSlot1(this, wParam);
+            Snoop->SnoopKeyDown(this, wParam);
         return 1;
     }
     return WWindow::WndProc(Message, wParam, lParam);
@@ -102,10 +102,10 @@ INT WWindow::GetLength()
     return SendMessageX(*this, WM_GETTEXTLENGTH, 0, 0);
 }
 
-// WWindow::VirtualSlot8: the system's own handling of a message.
-LONG WWindow::VirtualSlot8(UINT Message, UINT wParam, LONG lParam)
+// WWindow::CallDefaultProc: the system's own handling of a message.
+LONG WWindow::CallDefaultProc(UINT Message, UINT wParam, LONG lParam)
 {
-    if (bMdiChild)
+    if (MdiChild)
         return DefMDIChildProcW(hWnd, Message, wParam, lParam);
     else
         return DefWindowProcW(hWnd, Message, wParam, lParam);

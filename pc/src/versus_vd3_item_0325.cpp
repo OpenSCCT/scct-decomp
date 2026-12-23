@@ -39,9 +39,7 @@ struct UClient { BYTE unk_0[0x2c]; TArray<UViewport *> Viewports; };
 struct UEngine { BYTE unk_0[0x30]; UClient *Client; };
 struct UNetConnection { BYTE unk_0[0x230]; double Latency; };  // field name guessed
 struct UNetDriver { BYTE unk_0[0x38]; UNetConnection *ServerConnection; };
-// NetDriver is volatile here: retail re-reads it after the viewport test instead
-// of reusing the first load.
-struct ULevel { BYTE unk_0[0xec]; UNetDriver *volatile NetDriver; UEngine *Engine; };
+struct ULevel { BYTE unk_0[0xec]; UNetDriver *NetDriver; UEngine *Engine; };
 struct ALevelInfo { BYTE unk_0[0x4a8]; BYTE NetMode; };
 
 class AActor : public UObject {
@@ -62,6 +60,7 @@ public:
     FString String340;                // 0x340
     BYTE unk_34c[0x3e8 - 0x34c];
     INT Score;                        // 0x3e8 (name guessed)
+    ULevel *GetLevel() const { return XLevel; }
     void UnnamedVirtual36(INT Arg);
     // Inline helper (name guessed): is this the local viewport player's PRI?
     int IsLocalPlayerPRI() { return XLevel->Engine->Client->Viewports(0)->Actor->PlayerReplicationInfo == this; }
@@ -71,8 +70,8 @@ void APlayerReplicationInfo::UnnamedVirtual36(INT Arg)
 {
     AActor::UnnamedVirtual36(Arg);
     if (Level->NetMode == 3) {
-        if (XLevel->NetDriver && IsLocalPlayerPRI())
-            Score += (INT)(-0.5 * (XLevel->NetDriver->ServerConnection->Latency * 1000.0));
+        if (GetLevel()->NetDriver && IsLocalPlayerPRI())
+            Score += (INT)(-0.5 * (GetLevel()->NetDriver->ServerConnection->Latency * 1000.0));
         if (Score < 0)
             Score = 0;
         if (String340 != String310) {

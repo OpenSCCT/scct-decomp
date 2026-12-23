@@ -682,7 +682,7 @@
     },
     "match": {
       "bytes_sha256": "5e944f50bc18f5273c20ae4530c83b734d60bf9cbfd5eb1c5c35de63c17493d6",
-      "inputs_sha256": "42a4f6a84138b14a71e1e0489801dc72f633ec915dacb75431c0cc6547adc477"
+      "inputs_sha256": "9ada50f1a5872b6be9b8b841491765835f43a0cf3c7664f7c563e3434be72b40"
     }
   },
   {
@@ -1066,7 +1066,7 @@
     },
     "match": {
       "bytes_sha256": "fa7bde6589e68605cf8321c419985636a12e206bddde9a54985502aada34cd88",
-      "inputs_sha256": "5c20e99ea3e03ccf5130203db0bfed5391b92e703753f31830b219622dadbe65"
+      "inputs_sha256": "06d8cfae5c60ae8ce70e970957485179f12a1eaba8439f9408d3a61e950864a5"
     }
   },
   {
@@ -12993,7 +12993,7 @@
     },
     "match": {
       "bytes_sha256": "de64113552ff2a0e51ca5eebd5238ca87d1f2cfdc2c12bfa94199c401dc55370",
-      "inputs_sha256": "db5e1c400edabc6a526f41fa520de346b5c86f556af00479fc8f44a171f5f9e1"
+      "inputs_sha256": "2f05e5213fe5b2bc8e9ad3cb128272c3baa2b6bdb9e7999d230cba5bfe8df9e3"
     }
   },
   {
@@ -13423,7 +13423,7 @@
     },
     "match": {
       "bytes_sha256": "9923a97b4e6b40b8df5b0602a2e3330d3b6bfd399ea09148d3e1a418369b96ed",
-      "inputs_sha256": "38f651f021534374a7ecd9d0dea1d89497c7a6adacd69bf53f4b3b70843d4ebc"
+      "inputs_sha256": "b3da57af3e86f565f903f5fd5b51035ec97d44b8d3bf91761a596a337d8fa39c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13439,17 +13439,11 @@
     "id": "versus-gui-profile-count",
     "offset": 1398544,
     "size": 41,
-    "rebuilt_symbol": "@versus_gui_profile_count@16",
-    "inputs": [
-      "src/versus_gui_requests.c",
-      "src/versus_script_frame.h"
-    ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_gui_requests.obj src/versus_gui_requests.c",
     "identification": "Retail registration at RVA 0x169e83 assigns GNatives[1642] to RVA 0x155710. The class and function name GUIController.GetProfileCount agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "fbca66846911c069cfb9553a1e3f7f05aaa8952ba1c6ed933d8702edbe2bb77a",
-      "inputs_sha256": "a59c10ea87dab39873c57739baa8cd59db97954a29dd3a59842d0e816296e168"
+      "inputs_sha256": "e56532c6673cf3edfb9170911fdd1b2bf89d41510e5cfecb4587bc932878cec8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -13458,6 +13452,23 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    },
+    "inputs": [
+      "src/versus_vd8_item_0117.cpp",
+      "src/versus_globals.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_output_device.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?execGetProfileCount@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vd8_item_0117_71.obj src/versus_vd8_item_0117.cpp",
+    "link_bindings": {
+      "?GObject_10c924e8@@3PAXA": {
+        "va": 281617640,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -15452,7 +15463,7 @@
     },
     "match": {
       "bytes_sha256": "07ae5ff44b01bfb7071d437934d415738fecad266d9b9ba5149155ecdc111cae",
-      "inputs_sha256": "2e494a02768fa47e82e0075d516e0c3f42286669bc57c73ee8368205d49a9b57"
+      "inputs_sha256": "54f9c95af0a45b4239a6070b11296eaa02f0fa9d227c105e1a7c0cea348d51d1"
     }
   },
   {
@@ -15470,14 +15481,17 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_unreal_script.h",
       "src/versus_core_property_globals.h",
-      "src/versus_unreal_interaction.h"
+      "src/versus_unreal_interaction.h",
+      "src/versus_hud_globals.h",
+      "src/versus_gui_globals.h",
+      "src/versus_core_globals.h"
     ],
     "rebuilt_symbol": "?execGetVersion@UGUIController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_gui_controller_version.obj src/versus_gui_controller_version.cpp",
     "identification": "UGUIController::execGetVersion at RVA 0x156210 of the Versus executable. It steps the bytecode pointer past the end-of-parameters token, formats the retail string L\"v %.2f\" with the float constant 1.67 through FString::Printf (RVA 0x11b20) and assigns the result to the FString that Result points to (FString::operator= at RVA 0x4800). Name: the GUI native registrar (unit register-gui-natives) installs this address as the handler it records as exec_GUI_GUIController_GetVersion. The local FString named Version is constructed empty and never used; retail builds and destroys it, and its name is invented. The format string lies in writable data, so the unit is built without string pooling (/GF-). 13.00.9466 reproduces these bytes with this command and 13.10.3052 does not (it loads the constant from a __real@ literal instead of pushing its two halves; 68 bytes differ).",
     "link_bindings": {
-      "$L4686": {
+      "$L4833": {
         "va": 280812176,
         "basis": "Retail operand of the complete function."
       },
@@ -15485,7 +15499,7 @@
         "va": 0,
         "basis": "C runtime absolute TIB offset 0"
       },
-      "$SG4623": {
+      "$SG4700": {
         "va": 281305600,
         "basis": "The complete UTF-16 format string at this retail reference, in writable data."
       },
@@ -15504,7 +15518,7 @@
     },
     "coff_alignment": 16,
     "coff_private_strings": {
-      "$SG4623": {
+      "$SG4700": {
         "utf16": 14
       }
     },
@@ -15519,7 +15533,7 @@
     },
     "match": {
       "bytes_sha256": "1c4229ee0b2a28388a36d20ef628d381b6e0daf910f9588c5677b676dd550963",
-      "inputs_sha256": "b167c5c9e04ea611390b501364b38995db369a0206ea35aab7cfa5c6f7730042"
+      "inputs_sha256": "b3353fb652cb23505ab6c33b17da7fdeaf428061bdba98ab492693b758474906"
     }
   },
   {
@@ -15537,14 +15551,17 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_unreal_script.h",
       "src/versus_core_property_globals.h",
-      "src/versus_unreal_interaction.h"
+      "src/versus_unreal_interaction.h",
+      "src/versus_hud_globals.h",
+      "src/versus_gui_globals.h",
+      "src/versus_core_globals.h"
     ],
     "rebuilt_symbol": "?execGetMasterVersion@UGUIController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_gui_controller_version.obj src/versus_gui_controller_version.cpp",
     "identification": "UGUIController::execGetMasterVersion at RVA 0x1562b0 of the Versus executable. It steps the bytecode pointer past the end-of-parameters token, formats the retail string L\"v %.1f\" with the float constant 1.2 through FString::Printf (RVA 0x11b20) and assigns the result to the FString that Result points to (FString::operator= at RVA 0x4800). Name: the GUI native registrar (unit register-gui-natives) installs this address as the handler it records as exec_GUI_GUIController_GetMasterVersion. The local FString named Version is constructed empty and never used; retail builds and destroys it, and its name is invented. The format string lies in writable data, so the unit is built without string pooling (/GF-). 13.00.9466 reproduces these bytes with this command and 13.10.3052 does not (it loads the constant from a __real@ literal instead of pushing its two halves).",
     "link_bindings": {
-      "$L4715": {
+      "$L4862": {
         "va": 280812176,
         "basis": "Retail operand of the complete function."
       },
@@ -15552,7 +15569,7 @@
         "va": 0,
         "basis": "C runtime absolute TIB offset 0"
       },
-      "$SG4633": {
+      "$SG4710": {
         "va": 281305616,
         "basis": "The complete UTF-16 format string at this retail reference, in writable data."
       },
@@ -15571,7 +15588,7 @@
     },
     "coff_alignment": 16,
     "coff_private_strings": {
-      "$SG4633": {
+      "$SG4710": {
         "utf16": 14
       }
     },
@@ -15586,7 +15603,7 @@
     },
     "match": {
       "bytes_sha256": "bf114155fa35973d8e49d953422ac8cb6c6cb3b549bef51eaff6849fa0e76c9d",
-      "inputs_sha256": "b79dc5101fd3131184c73364effdb6efefddb706e916ef1c75767bcd417d0f94"
+      "inputs_sha256": "140761a26dd1e4334900a61d0cd343fb09c6abb818790c2df99d75095e3d5ad8"
     }
   },
   {
@@ -15856,7 +15873,7 @@
     },
     "match": {
       "bytes_sha256": "4bc26ad1fa9c4869c27408d35391e4478d47f6586a02ac08a53c4559a3bec604",
-      "inputs_sha256": "c13a217b05a95814edc1a450f6050cbe96c3fe5465d8b8edf9780305bdaaf497"
+      "inputs_sha256": "a1d34f5bab09245b8d8ee5c106187169256e4ccd2f98f7c28863a037279c5302"
     }
   },
   {
@@ -16451,7 +16468,7 @@
     },
     "match": {
       "bytes_sha256": "14c37a2a9a5b84da800b5da55832b55c02bca9c2b06971c09c00aacba99140e5",
-      "inputs_sha256": "887ad1c5623153372000337d005a21b392f91935a22d5d8a63567f802bbe3390"
+      "inputs_sha256": "c4bfb1e2e75acfcf131ca0855dc68606161b9285f2fbab1babea043a80073b45"
     }
   },
   {
@@ -16708,7 +16725,7 @@
     },
     "match": {
       "bytes_sha256": "75cad59f94fe115bb948965cb95f39a97966bfe9484aeeef56cb2b7950dd8178",
-      "inputs_sha256": "2405c3234084c6f1c956bb25ac8c9109a51f09ade709c53931f10b9214859e07"
+      "inputs_sha256": "a0420f974c114b0f14b839066824240d1a49948621a28f9067212bfb6d2ef93c"
     }
   },
   {
@@ -17302,7 +17319,7 @@
     },
     "match": {
       "bytes_sha256": "1c88eb1e21f708d3c50b5341bb7fa5c47ec0b86bd4bf8bd24bf4534d42aab755",
-      "inputs_sha256": "2e48c945a921c98b2e3a539cf1b7705c8830769e8f9354e8c72d941893319b50"
+      "inputs_sha256": "582beb645fd8fdd79b547e6803e1ccc23f700630e175ce11f567b1053bf37afd"
     }
   },
   {
@@ -17697,7 +17714,7 @@
     },
     "match": {
       "bytes_sha256": "c925e8b06609fd92e5ff7a978d28b7b12fe60a83bb346c2224082db2b14eac64",
-      "inputs_sha256": "5cef3863bde6d94ad09086520eadb659e09a320566f684eb1485252725fa3958"
+      "inputs_sha256": "29603eba297fd8676f41f53d77f890604128f74fd8c085ac9a2ffc02a70c0965"
     }
   },
   {
@@ -18379,7 +18396,7 @@
     },
     "match": {
       "bytes_sha256": "185fe5a3ede75dc0e56dbe3188b85338858c641ec453dbad1c484f5215503863",
-      "inputs_sha256": "73c610ec808edf804ebe990c8e097efc180bb891cf319e110ddb78fc3eae6b98"
+      "inputs_sha256": "0a723c41eb4ddfe881b97a77f41601f54a26bc668a3f155ac8642871562f98de"
     }
   },
   {
@@ -18861,7 +18878,7 @@
     },
     "match": {
       "bytes_sha256": "d9c5df928e9def0835fcdacd3682ad68b4eda91d1b69a9f907a4ba7f39a77d26",
-      "inputs_sha256": "f3a5e76bcb07c9111f20a858771e2818600fcaf42fe1e52df18103afc50443d5"
+      "inputs_sha256": "b947f723c220e60affa63f3e3cdae2e1e4aeeb74afa85bee86b1a05f28c66f7e"
     }
   },
   {
@@ -19433,7 +19450,7 @@
     },
     "match": {
       "bytes_sha256": "a1e23970fbe51d03cdfe6b15b1e3b587043ce14e4e7aa751e0c9043e500474a3",
-      "inputs_sha256": "78d7d2d5d5d84a4df94adf8367cce29300c84db800ca0080b37bfa2435f57067"
+      "inputs_sha256": "a66721135a9431d72de417eeab090fa4f7c8d8a615b9d91e98282e833e400c0e"
     }
   },
   {
@@ -19960,7 +19977,7 @@
     },
     "match": {
       "bytes_sha256": "bb5ad9d5c20331ea3e0d5db1c96ec0a1d7d86771e571c00480ca16e53f83a893",
-      "inputs_sha256": "4c1e8a0dee167308eb867bc48ed7110a9bfa1666f6df2221d8b892bad9242811"
+      "inputs_sha256": "8bdc046fa1d59a697e40aa4c93ab49fbf418d1172c7696d590fa3779b5b223d9"
     }
   },
   {
@@ -19993,101 +20010,189 @@
     "id": "versus-gui-join-ip-requested",
     "offset": 1409664,
     "size": 22,
-    "rebuilt_symbol": "@versus_gui_join_ip_requested@16",
-    "inputs": [
-      "src/versus_gui_requests.c",
-      "src/versus_script_frame.h"
-    ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_gui_requests.obj src/versus_gui_requests.c",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "identification": "Retail registration at RVA 0x16a6ad assigns GNatives[1850] to RVA 0x158280. The class and function name GUIController.IsRequestJoinIp agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "0c10a340ebf0ee936cc40750369dae6ffad0701b7b70a25a7d942edb39a9e159",
-      "inputs_sha256": "88d328387639e43a8b9239f22a7a7c841f15679e3b4327211ff56ddcaba009bc"
+      "inputs_sha256": "655b355f1656680662e80fe1adada35614acd028a3696af19a8e20c0eca61e69"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
-    }
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "inputs": [
+      "src/versus_gui_controller_version.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_unreal_object.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_unreal_script.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_unreal_interaction.h",
+      "src/versus_hud_globals.h",
+      "src/versus_gui_globals.h",
+      "src/versus_core_globals.h"
+    ],
+    "rebuilt_symbol": "?execIsRequestJoinIp@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_gui_controller_version_70gxgf.obj src/versus_gui_controller_version.cpp",
+    "link_bindings": {
+      "?unk_10c92328@@3KA": {
+        "va": 281617192,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16
   },
   {
     "id": "versus-gui-create-server-requested",
     "offset": 1409696,
     "size": 22,
-    "rebuilt_symbol": "@versus_gui_create_server_requested@16",
-    "inputs": [
-      "src/versus_gui_requests.c",
-      "src/versus_script_frame.h"
-    ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_gui_requests.obj src/versus_gui_requests.c",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "identification": "Retail registration at RVA 0x16a676 assigns GNatives[1860] to RVA 0x1582a0. The class and function name GUIController.IsCreateServer agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "a4237a9ed89aa2cf5e8cb3060cf8488294df4bc045967bafb59c398c84f095c5",
-      "inputs_sha256": "23561704b223e44150531da2bc0e5f571a4461876156e6f1114e331ae14afb29"
+      "inputs_sha256": "97aea8c2ac6519dc0a522bb22e2f48a1f6abda71fe64f72783767c066f442f07"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
-    }
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "inputs": [
+      "src/versus_gui_controller_version.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_unreal_object.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_unreal_script.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_unreal_interaction.h",
+      "src/versus_hud_globals.h",
+      "src/versus_gui_globals.h",
+      "src/versus_core_globals.h"
+    ],
+    "rebuilt_symbol": "?execIsCreateServer@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_gui_controller_version_70gxgf.obj src/versus_gui_controller_version.cpp",
+    "link_bindings": {
+      "?unk_10c923b0@@3KA": {
+        "va": 281617328,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16
   },
   {
     "id": "versus-gui-auto-validate",
     "offset": 1409728,
     "size": 50,
-    "rebuilt_symbol": "@versus_gui_auto_validate@16",
-    "inputs": [
-      "src/versus_gui_requests.c",
-      "src/versus_script_frame.h"
-    ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_gui_requests.obj src/versus_gui_requests.c",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "identification": "Retail registration at RVA 0x16a63f assigns GNatives[1851] to RVA 0x1582c0. The class and function name GUIController.IsAutoValidatePage agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "ccbd5bf00e89d84421cd886491c044a9afef6904031b4107941b6c72fa4686e6",
-      "inputs_sha256": "7bb7980196fc847fd7f6d5680fad4b4fe4051337599ddd262be665ea3c009165"
+      "inputs_sha256": "5566a2d5e7ec3d817de3e04935026a400cc612717a57bde55ecbd2072d3aa12e"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
-    }
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "inputs": [
+      "src/versus_gui_controller_version.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_unreal_object.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_unreal_script.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_unreal_interaction.h",
+      "src/versus_hud_globals.h",
+      "src/versus_gui_globals.h",
+      "src/versus_core_globals.h"
+    ],
+    "rebuilt_symbol": "?execIsAutoValidatePage@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_gui_controller_version_70gxgf.obj src/versus_gui_controller_version.cpp",
+    "link_bindings": {
+      "?unk_10c92328@@3KA": {
+        "va": 281617192,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?unk_10c923b0@@3KA": {
+        "va": 281617328,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16
   },
   {
     "id": "versus-gui-clear-auto-validate",
     "offset": 1409792,
     "size": 22,
-    "rebuilt_symbol": "@versus_gui_clear_auto_validate@16",
-    "inputs": [
-      "src/versus_gui_requests.c",
-      "src/versus_script_frame.h"
-    ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_gui_requests.obj src/versus_gui_requests.c",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "identification": "Retail registration at RVA 0x16a608 assigns GNatives[1886] to RVA 0x158300. The class and function name GUIController.ResetAutoValidatePage agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "119770936975742d4cdb0d4663901163c96e14ea5e818349408693ba0ded1248",
-      "inputs_sha256": "ea181c0e593f130c1c94f4ba0d1dc3d047889393fe10e389291011cf69a06843"
+      "inputs_sha256": "6fb0c9f266b2f732b3e7154182b71b6afdc52051dcb3da6aba5f4663ce807935"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
-    }
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "inputs": [
+      "src/versus_gui_controller_version.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_unreal_object.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_unreal_script.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_unreal_interaction.h",
+      "src/versus_hud_globals.h",
+      "src/versus_gui_globals.h",
+      "src/versus_core_globals.h"
+    ],
+    "rebuilt_symbol": "?execResetAutoValidatePage@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_gui_controller_version_70gxgf.obj src/versus_gui_controller_version.cpp",
+    "link_bindings": {
+      "?unk_10c92328@@3KA": {
+        "va": 281617192,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?unk_10c923b0@@3KA": {
+        "va": 281617328,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16
   },
   {
     "id": "versus-vd-158320",
@@ -20280,76 +20385,136 @@
     "id": "versus-gui-clear-join-ip",
     "offset": 1410176,
     "size": 20,
-    "rebuilt_symbol": "@versus_gui_clear_join_ip@16",
-    "inputs": [
-      "src/versus_gui_requests.c",
-      "src/versus_script_frame.h"
-    ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_gui_requests.obj src/versus_gui_requests.c",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "identification": "Retail registration at RVA 0x16a52c assigns GNatives[1855] to RVA 0x158480. The class and function name GUIController.ResetJoinIpRequest agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "64389291c163d698b7e14d1d84a32f47afe97eda90d32a62a63f3602d6717bf9",
-      "inputs_sha256": "8878f4d8acfc9b9ff42d6eee7b1a93517df44045f24438ac77e0c2d8a82bee94"
+      "inputs_sha256": "a1e917e4f8e70dc5092a844046b93321602948bcfd265ceda720c3a6d661959f"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
-    }
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "inputs": [
+      "src/versus_gui_controller_version.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_unreal_object.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_unreal_script.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_unreal_interaction.h",
+      "src/versus_hud_globals.h",
+      "src/versus_gui_globals.h",
+      "src/versus_core_globals.h"
+    ],
+    "rebuilt_symbol": "?execResetJoinIpRequest@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_gui_controller_version_70gxgf.obj src/versus_gui_controller_version.cpp",
+    "link_bindings": {
+      "?unk_10c92328@@3KA": {
+        "va": 281617192,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16
   },
   {
     "id": "versus-gui-clear-create-server",
     "offset": 1410208,
     "size": 20,
-    "rebuilt_symbol": "@versus_gui_clear_create_server@16",
-    "inputs": [
-      "src/versus_gui_requests.c",
-      "src/versus_script_frame.h"
-    ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_gui_requests.obj src/versus_gui_requests.c",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "identification": "Retail registration at RVA 0x16a4f5 assigns GNatives[1861] to RVA 0x1584a0. The class and function name GUIController.ResetCreateServer agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "3314d7869086698fed8136e278093dc0a1935a977697006c54dbdccc9248fe35",
-      "inputs_sha256": "9637d9a6663b1533977c930e8889c3b43d482de1bda909e3016c704d46fec754"
+      "inputs_sha256": "bf1f6af66bc8335992c0bf1d9fb036f38d47f4b8a9df737e26ac6388475586bb"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
-    }
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "inputs": [
+      "src/versus_gui_controller_version.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_unreal_object.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_unreal_script.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_unreal_interaction.h",
+      "src/versus_hud_globals.h",
+      "src/versus_gui_globals.h",
+      "src/versus_core_globals.h"
+    ],
+    "rebuilt_symbol": "?execResetCreateServer@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_gui_controller_version_70gxgf.obj src/versus_gui_controller_version.cpp",
+    "link_bindings": {
+      "?unk_10c923b0@@3KA": {
+        "va": 281617328,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16
   },
   {
     "id": "versus-gui-default-server-port",
     "offset": 1410240,
     "size": 22,
-    "rebuilt_symbol": "@versus_gui_default_server_port@16",
-    "inputs": [
-      "src/versus_gui_requests.c",
-      "src/versus_script_frame.h"
-    ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_gui_requests.obj src/versus_gui_requests.c",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "identification": "Retail registration at RVA 0x16a0e0 assigns GNatives[1858] to RVA 0x1584c0. The class and function name GUIController.GetDefaultServerPort agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "a2cb8f94da9888b8433114c551a58b8d9635721e104109a5bd8fa49388b50fc7",
-      "inputs_sha256": "5d429a54e4f98e35412b84004fe89ddbde4256473ac07d8b81a980368cbdb88e"
+      "inputs_sha256": "1258f3382970d8bf05451a7e7fae28cd9f9b604acf96fb0f1d4277453cc23240"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
-    }
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "inputs": [
+      "src/versus_gui_controller_version.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_unreal_object.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_unreal_script.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_unreal_interaction.h",
+      "src/versus_hud_globals.h",
+      "src/versus_gui_globals.h",
+      "src/versus_core_globals.h"
+    ],
+    "rebuilt_symbol": "?execGetDefaultServerPort@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_gui_controller_version_70gxgf.obj src/versus_gui_controller_version.cpp",
+    "link_bindings": {
+      "?unk_10c922ac@@3HA": {
+        "va": 281617068,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16
   },
   {
     "id": "versus-set-default-port",
@@ -20381,26 +20546,46 @@
     "id": "versus-gui-shutdown",
     "offset": 1410352,
     "size": 20,
-    "rebuilt_symbol": "@versus_gui_shutdown@16",
-    "inputs": [
-      "src/versus_gui_requests.c",
-      "src/versus_script_frame.h"
-    ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_gui_requests.obj src/versus_gui_requests.c",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "identification": "Retail registration at RVA 0x16a4be assigns GNatives[1717] to RVA 0x158530. The class and function name GUIController.Shutdown agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "961bc12a71fef6eff66fc28e6567f2f4b003ac04c2369abd7e38fecf92cdf517",
-      "inputs_sha256": "3bfb5b62ef8fb549aa27acaec345c8904c116b5610b363a99c24ba4495bcb7b7"
+      "inputs_sha256": "986166d48bc9994987aa44f11e04eeb847990995313c20b4f0e32a4da0d3a414"
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
-    }
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "inputs": [
+      "src/versus_gui_controller_version.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_unreal_object.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_unreal_script.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_unreal_interaction.h",
+      "src/versus_hud_globals.h",
+      "src/versus_gui_globals.h",
+      "src/versus_core_globals.h"
+    ],
+    "rebuilt_symbol": "?execShutdown@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_gui_controller_version_70gxgf.obj src/versus_gui_controller_version.cpp",
+    "link_bindings": {
+      "?GIsRequestingExit@@3KA": {
+        "va": 281635096,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16
   },
   {
     "id": "versus-gui-controller-exec-get-dedicated-server-lobby",
@@ -23204,7 +23389,7 @@
     },
     "match": {
       "bytes_sha256": "50b6846409b4d336adfaaeb01233efe8a4a6dfad8b38abd8d561dbef22f2a75d",
-      "inputs_sha256": "2aa6fe6352f5d65321d1767e9ba2596bc9bdd0f5f6dfaacdc7e06190ca35bac9"
+      "inputs_sha256": "4860214eede1bc67311f9746ae9498175611aad79bb2f34f48179628e334baf0"
     }
   },
   {
@@ -23670,7 +23855,7 @@
     },
     "match": {
       "bytes_sha256": "ed421233f1668a7da5ae9a0af7b95e6946ca8af977983399e551d141d9c4645b",
-      "inputs_sha256": "96ba81c2d19502fa5c6b6bb67cb094720b43508f764c1ee6c9c94a6dfb3ea704"
+      "inputs_sha256": "820e2383e38e42d8128ad79d64468ca917e6b45d77c36b0e44144ee744e919d2"
     }
   },
   {
@@ -24022,7 +24207,7 @@
     },
     "match": {
       "bytes_sha256": "d01d12ff7db9ea9adab147e264a0535b41373c335555e835b8e44f04df354a89",
-      "inputs_sha256": "877b8312806eeb4bc92d82e151fa7bd56ae5ce1dd69d2a81ee9a04447a631c5c"
+      "inputs_sha256": "1dbda7e242b9a6879cf81055b41ff42d71aefe55f2f2dddb8f1548f9d95bfac3"
     }
   },
   {
@@ -24372,7 +24557,7 @@
     },
     "match": {
       "bytes_sha256": "5cac2247337223d91f1caf6dfa7aab3647fc64438c438679d55142422b05e061",
-      "inputs_sha256": "45c8aa4ade6307a64fb64e5e8d83a141655cc8da6bd32c6f7fb2797564f8dff0"
+      "inputs_sha256": "f4dc3f62b4bc8c6cc4be49fed4ed2e62023b8b5ee12b5c53ffb52853167f1038"
     }
   },
   {
@@ -24687,7 +24872,7 @@
     },
     "match": {
       "bytes_sha256": "3902ad5a3f1af5eebde171068d918f21f304c4f583ea540d459e97bac3e2c401",
-      "inputs_sha256": "bb887ae8d5a9094c332664d57d1c8526f371745aa5b15545eb31591af302fcf4"
+      "inputs_sha256": "658c7be317a970162cd12560ce7cf37c3730596056e4dbe554c3caf1f0fec2e3"
     }
   },
   {
@@ -25231,7 +25416,7 @@
     },
     "match": {
       "bytes_sha256": "a04e2459af47511c65319e8ce63d71f8b31e96f17b2d6dcbe1834768d5e97740",
-      "inputs_sha256": "a516f02e23cb806d3f4efaf4338ef5737ca8098156eceb638ff2da1814d9d68a"
+      "inputs_sha256": "f0ccfd58046492bde665b7a8642b95e5681f768b8889debd95ab5c117cfe407b"
     }
   },
   {
@@ -26769,7 +26954,7 @@
     },
     "match": {
       "bytes_sha256": "c85c880935a5c9c9bc278df709e8e7d76aa14ccf333f23001e7753deffbca41d",
-      "inputs_sha256": "e4494a61aaa4966e05d8c3384af6eb6c12b40f2d8d4212f216d4043317beb24a"
+      "inputs_sha256": "2d17e63b84f601e64a55c888206d7428970465ac67d08b189532d307ea5e3b1a"
     }
   },
   {
@@ -27152,7 +27337,7 @@
     },
     "match": {
       "bytes_sha256": "0e7ebe2000bbb5050b304b88cd22175acaf77ac9ed78396bfe99e09cad1f8cb5",
-      "inputs_sha256": "7d6fc5164749851818a0f23d1e9d0594da46d1581c9e941671f8af6a5136ebcd"
+      "inputs_sha256": "0ce779c035c39961c14788d8450ed736352f365be2d1e7a402aa209d6c4ea0af"
     }
   },
   {
@@ -27925,7 +28110,7 @@
     },
     "match": {
       "bytes_sha256": "2d0d67ac3ab59c33a73cd34cd01d42e4ce753044c9823c550523ddb751624d01",
-      "inputs_sha256": "73aff8d655d579177dcd8141d0101afe2725ab95cb3d99dd24a60f948090ce86"
+      "inputs_sha256": "e352c2dc8a75d4d22d3b94b7a4c46563ad220f2a77c0f926760755d1eb72e76e"
     }
   },
   {
@@ -28321,7 +28506,7 @@
     },
     "match": {
       "bytes_sha256": "f9e11fd14738a0a8a01b038966625a655c5ac69f752a0d4787d6aa34b9e7f23f",
-      "inputs_sha256": "2ed4f81308bf4cab11e1d913a8c5e37a7a865ebad0e1107ec59d364b7a183aea"
+      "inputs_sha256": "9c7568d1bd0f0cbeda67f8dda0f5b8ccc9e3083962b5f69b8508be6c1332d29b"
     }
   },
   {
@@ -28856,7 +29041,7 @@
     },
     "match": {
       "bytes_sha256": "aae22a3d0bf8a78d51cc747ac930e9bf80249b75b6d0fb97af5ad574557629cf",
-      "inputs_sha256": "d774bb62e42ab2ebce7e8a52004c3cee0d1b3471df50da93f334f950f36bac04"
+      "inputs_sha256": "e40e3e7464973054d1561ec54431b65c77e07bfcff8dc1c7737be48cfddc5ebb"
     }
   },
   {
@@ -29174,7 +29359,7 @@
     },
     "match": {
       "bytes_sha256": "9e0eece0ced6ae04c344aa05a88df9706441fc78745ec4bab45124c0601b8c1f",
-      "inputs_sha256": "3203ad5f5cf186693d2813122a32e86c6efd350d0d89c860ed8ca88dddb5c28f"
+      "inputs_sha256": "c1fb0f630ee74592ed10366070617f2ec4c5d63140c0245259a6a192713de6f9"
     }
   },
   {
@@ -29607,7 +29792,7 @@
     },
     "match": {
       "bytes_sha256": "5e751e100fcfef7aaa90ed616b9339a095de90bf8e5777ef30b8e2b5da61209a",
-      "inputs_sha256": "31184a42226bb495af3142c7b2b362f27cddd5ea2ec18642f950f682b89863dd"
+      "inputs_sha256": "18cbde1738fc955d5f66e4cd3beccda0a285683517fa1355f9ced703d19f0bb9"
     }
   },
   {
@@ -30202,7 +30387,7 @@
     },
     "match": {
       "bytes_sha256": "2b63069c4496dd8c1593b1eac4ec4f9914b6e795493b0e65cd87cf9f749cfa74",
-      "inputs_sha256": "df40e55924917bdd0fb6328d33f898220d8f08b0b9e5a6165ba12f13297dfd26"
+      "inputs_sha256": "57b9d8dcdeec091c310cc8631d64d3ae628d887e6a3b60932cd085fe887422fe"
     }
   },
   {
@@ -30559,7 +30744,7 @@
     },
     "match": {
       "bytes_sha256": "27f4b7ca7e9e2e0d4df9a81813561aaa848c7dac6597d3f233b960b775e3dc22",
-      "inputs_sha256": "f0f400382d637535793cf91bfbd78737292ab122b33442ccc3973902a7057e54"
+      "inputs_sha256": "776089a7c311c1ff1595867cc08955597f23c565357b62d29f9df4b14b3ed4d6"
     }
   },
   {
@@ -30869,7 +31054,7 @@
     },
     "match": {
       "bytes_sha256": "086bfef20173a9aea1296b79a099a698048c194c7c334da52e7a590403febaf9",
-      "inputs_sha256": "197d3d2d5f24a41d4fd7dd5759b785ee97488b79984a8cea06545c9df96fb99c"
+      "inputs_sha256": "7ec5e4f33d7a66fada63354652a011cb063d103a92cfc1c6cef5de8c9a837610"
     }
   },
   {
@@ -31183,7 +31368,7 @@
     },
     "match": {
       "bytes_sha256": "6e5129449422921cadb7d583e0cb33863f68a3e4cb33b463812b2aa3ce1eff40",
-      "inputs_sha256": "f44641c158f995a132f3ffe0f6f938b94dfba6dc22e854a4bf9d5fa2dd854dbd"
+      "inputs_sha256": "45645fcd5c9f2457858f20df6060a9f5024ea3ccbe019c6799517ccdc593da89"
     }
   },
   {
@@ -31414,7 +31599,7 @@
     },
     "match": {
       "bytes_sha256": "ebee7c7f08a1b18901f251d32c68deddb08e807b8b74dc52657fdf1502cb3fe7",
-      "inputs_sha256": "caac2e3535e0de8543708ca77ddb7fc9b438e984218ed6cdc6b75505891616ea"
+      "inputs_sha256": "c779e519d61b6342dd25b177213adb5cbe21ac27160565611d0aad032f715dcc"
     }
   },
   {
@@ -31936,7 +32121,7 @@
     },
     "match": {
       "bytes_sha256": "b43d5a530f248486397a48088e55d6ab4aacec4ae7b09dd718ed8c29b9e5175b",
-      "inputs_sha256": "47f7a33d3335df388fb8e6213caa9c33aeef80d1e09ff778f86f47329a898113"
+      "inputs_sha256": "5479f70015759a262637031569890c272e2bba51cc8cffb7fc61deb79277a22e"
     }
   },
   {
@@ -32239,7 +32424,7 @@
     },
     "match": {
       "bytes_sha256": "f2cd5e8f22aa410ca08a4eb6886903d60dc375f63ca857ce8c46524c954c4dc7",
-      "inputs_sha256": "98a6d494070b613c0cb7a46714106fc7140bb2d74d1db22fb7cc42151541cc01"
+      "inputs_sha256": "61e75f24475154782a00ca432ef50199ac703465f8b09ee095cd095cb752f003"
     }
   },
   {
@@ -32447,7 +32632,7 @@
     },
     "match": {
       "bytes_sha256": "e080c01328b5be592c0f237b8ba957498fab21e2a7dd746dc0efa26c5306d664",
-      "inputs_sha256": "2bb1481a066db64f342c18f4fd17c98d3c55266e26bddfae84902e5044a4c299"
+      "inputs_sha256": "def6374a30f6e8bb6a33f1cb6c7db04d3987a8d941af8226bf9677fb80aebba3"
     }
   },
   {
@@ -32961,7 +33146,7 @@
     },
     "match": {
       "bytes_sha256": "8ee3833e377993f84c9c56e5d9bef99e03b54c4adc71b7a7773f9cb31aebf99a",
-      "inputs_sha256": "d970522312ed03bb03df9e0287d25237cfb17979475bbede68ded44bf3de2ef3"
+      "inputs_sha256": "c48a8eb340e66db53da6bd1ab159286f3fd086801310cbea9527634ff40df1d1"
     }
   },
   {
@@ -33184,7 +33369,7 @@
     },
     "match": {
       "bytes_sha256": "c32d45df211b840be834806195be386f8cce8a2679b832df67ed40af75923af1",
-      "inputs_sha256": "90e7e20c363406afe9a9388b74ca0b92bed54e6564e059811e5f140bcbf79f4c"
+      "inputs_sha256": "78347778aaa931ae9529781f345370cb8515cc1464e9a08c125d4431050d0aab"
     }
   },
   {
@@ -33429,7 +33614,7 @@
     },
     "match": {
       "bytes_sha256": "4497763e5e46f56cc9dfee66c745d1d44569066ac27a1f2bf464cc39d1dbf636",
-      "inputs_sha256": "57b6e73a62c50c08b20111b7692b104d1b453ef168770752af7e58857d9b28d3"
+      "inputs_sha256": "86685cd16919fb8e34da566f977399bf87efcbd8488231808b2b00af9b04dd97"
     }
   },
   {

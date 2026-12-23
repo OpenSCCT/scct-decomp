@@ -87,6 +87,20 @@ bool ServiceClient::SetPersistentCallbacks( clPersistentCB* InCallbacks )
     return true;
 }
 
+// ServiceClient::HandlePersistentStored: takes an answer to a store and passes it to the callbacks.
+bool ServiceClient::HandlePersistentStored()
+{
+    int RequestId = 0;
+    int Error = 0;
+    unsigned char Result = 0;
+
+    if ( ReadPersistentStored( &Result, &Error, &RequestId ) ) {
+        PersistentCallbacks->OnStored( Result, Error, RequestId );
+        return true;
+    }
+    return false;
+}
+
 // ServiceClient::HandlePersistentRead: takes an answer to a read and passes it to the callbacks.
 bool ServiceClient::HandlePersistentRead()
 {

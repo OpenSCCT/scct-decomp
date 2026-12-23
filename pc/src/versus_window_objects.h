@@ -16,7 +16,7 @@
 #include "versus_core_names.h"
 #include "versus_windows_gdi_types.h"
 #include "versus_window_geometry.h"
-
+#include "versus_window_globals.h"
 
 extern "C" {
 __declspec(dllimport) BOOL __stdcall GetWindowRect(HWND Window, RECT *Rect);
@@ -111,7 +111,6 @@ template<class T> INT TArray<T>::RemoveItem(const T &Item)
     return OriginalNum - ArrayNum;
 }
 
-
 class FString : public TArray<TCHAR> {
 public:
     FString() {}
@@ -128,113 +127,8 @@ inline INT appAtoi(const TCHAR *Text) { return _wtoi(Text); }
 class FArchive;
 class WWindow;
 
-class WWindow {
-public:
-    virtual void VirtualSlot0();
-    virtual ~WWindow();
-    virtual void Show(UBOOL bShow);
-    virtual void Serialize(FArchive &Ar);
-    virtual void VirtualSlot4();
-    virtual void DoDestroy();
-    virtual void GetWindowClassName(TCHAR *Result);
-    virtual LONG WndProc(UINT Message, UINT wParam, LONG lParam);
-    virtual LONG VirtualSlot8(UINT Message, UINT wParam, LONG lParam);
-    virtual UBOOL VirtualSlot9(UINT Message, UINT wParam, LONG lParam);
-    virtual FString GetText();
-    virtual void SetText(const TCHAR *Text);
-    virtual INT GetLength();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void OnDestroy();
-
-    HWND hWnd;
-    FName PersistentName;
-    _WORD ControlId, TopControlId;
-    BITFIELD Destroyed : 1;
-    BITFIELD MdiChild : 1;
-    WWindow *OwnerWindow;
-    FNotifyHook *NotifyHook;
-    DWORD unk_1c;
-    TArray<WWindow *> Controls;
-    UBOOL bShown;
-    UINT LastwParam;
-    LONG LastlParam;
-    LONG unk_38;
-
-    operator HWND() const { return hWnd; }
-    // Destroys the window once: marks it, then calls its destroy function.
-    void MaybeDestroy()
-    {
-        if (!Destroyed) {
-            Destroyed = 1;
-            DoDestroy();
-        }
-    }
-    FRect GetWindowRect(UBOOL bConvert = 1);
-    FPoint ScreenToClient(const FPoint &InP);
-    FPoint ClientToScreen(const FPoint &InP);
-    FRect ScreenToClient(const FRect &InR);
-    FRect ClientToScreen(const FRect &InR);
-    FPoint GetCursorPos();
-    void MoveWindow(FRect R, UBOOL bRepaint);
-    void VerifyPosition();
-    void PerformCreateWindowEx(DWORD ExStyle, const TCHAR *WindowName, DWORD Style, INT X, INT Y,
-        INT Width, INT Height, HWND Parent, HMENU Menu, HINSTANCE Instance);
-
-    static LRESULT __stdcall StaticProc(HWND Window, UINT Msg, WPARAM WParam, LPARAM LParam);
-};
-
-class WControl : public WWindow {
-public:
-    ~WControl();
-
-    WNDPROC WindowDefWndProc;
-};
+#include "versus_window_types.h"
 
 // Every window that exists, and those waiting to be deleted by the window manager.
-extern TArray<WWindow *> GWindows;
-extern TArray<WWindow *> GWindowsToDelete;
-extern TArray<WWindow *> GUnnamedWindows;
 
 #endif // VERSUS_WINDOW_OBJECTS_H

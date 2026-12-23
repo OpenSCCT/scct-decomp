@@ -32,10 +32,8 @@ void FPropertyItem::Expand()
     } else if (UObjectProperty *ObjectProperty = Cast<UObjectProperty>(Property)) {
         UObject *Object = *(UObject **)GetReadAddress(this, 0);
         if (Object) {
-            // FAKEMATCH: the flag mask is a number. The constructor's unit, 0x5f20, declares the
-            // parameter as a pointer, and the call must name that function.
             FObjectsItem *Item = new(L"FObjectsItem") FObjectsItem(OwnerProperties, this,
-                Object->GetFullName(), (UStruct *)CPF_Edit, 1, EditInlineNotify);
+                Object->GetFullName(), CPF_Edit, 1, EditInlineNotify);
             Item->SetObjects(&Object, 1);
             Children.AddItem(Item);
         } else {

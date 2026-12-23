@@ -107,37 +107,13 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event);
-    virtual void Flush();
-    void Log(EName Event, const TCHAR *Text);
-};
+#include "versus_window_terminals.h"
 
 // guess: the log file's device. WLog's constructor takes the addresses of both members.
 class FOutputDeviceFile : public FOutputDevice {
 public:
-    const TCHAR *LogAr;
+    FArchive *LogAr;
     TCHAR Filename[1024];
-};
-
-class WWindow {
-public:
-    virtual void Unused();
-    virtual ~WWindow();
-    HWND hWnd;
-    operator HWND() const { return hWnd; }
-};
-class WLogBase : public WWindow {
-public:
-    BYTE unk_8[0x3c - 0x8];
-};
-class WLog : public WLogBase, public FOutputDevice {
-public:
-    BYTE unk_40[0x2c0 - 0x40];
-    WLog(const TCHAR *InLogFilename, const TCHAR *&InLogAr, FName InPersistentName,
-        WWindow *InOwnerWindow = 0);
-    void OpenWindow(UBOOL bShow, UBOOL bMdi);
 };
 
 class FFileManager {
@@ -403,9 +379,8 @@ extern "C" INT __stdcall WinMain(HINSTANCE hInInstance, HINSTANCE hPrevInstance,
     if (GIsClient)
         SetPropX(*GLogWindow, L"IsBrowser", (HANDLE)1);
 
-    // Nothing in this build reads or fills these two.
-    FString Unused1;
-    FString Unused2;
+    FString Unused1;    // NOTE: original constructs this and never uses it
+    FString Unused2;    // NOTE: original constructs this and never uses it
     register_core_natives();
     register_engine_natives();
     register_gui_natives();

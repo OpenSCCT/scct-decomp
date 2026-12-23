@@ -30,6 +30,11 @@ public:
     }
 };
 
+template <class T> class TArray : public FArray {
+public:
+    T &operator()(INT i) { return ((T *)Data)[i]; }
+};
+
 class FVertexStream {
 public:
     virtual void Slot00();
@@ -108,7 +113,7 @@ public:
     char unk_41fc[0x46a4 - 0x41fc];
     IDirect3DDevice8 *Direct3DDevice8;   // +0x46a4
     char unk_46a8[0x2fb4c - 0x46a8];
-    FArray Scratch;                      // +0x2fb4c (neutral)
+    TArray<BYTE> Scratch;                      // +0x2fb4c (neutral)
     FD3DDeferredState DeferredState;     // +0x2fb58
 };
 
@@ -178,7 +183,7 @@ INT FD3DDynamicVertexStream::AddVertices(FVertexStream *Stream)
             RenDev->Scratch.Empty();
             RenDev->Scratch.Add(Max(Size, 0xffff) * 2, 1);
         }
-        *(DWORD *)((BYTE *)RenDev->Scratch.Data + Size + 1) = 0x3221977;
+        *(DWORD *)&RenDev->Scratch(Size + 1) = 0x3221977;
         Dest = (BYTE *)RenDev->Scratch.Data;
     }
     Stream->GetStreamData(Dest);

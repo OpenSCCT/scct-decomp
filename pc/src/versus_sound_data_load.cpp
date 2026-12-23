@@ -3,6 +3,7 @@
 // Both functions were compiled without optimisation. The inline members they call were not.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 #include "versus_core_names.h"
 #include "versus_wave_mod_info.h"
 
@@ -23,7 +24,6 @@ public:
     __forceinline T &operator()(INT i) { return ((T *)Data)[i]; }
 };
 
-class FArchive;
 
 class FLazyLoader {
 public:
@@ -38,15 +38,21 @@ template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {
 public:
     void Load();
     void Unload();
-
-    // FAKEMATCH: the original is an inline step around Load with one local that this build never
-    // uses. The stack frames of both callers hold its slot; its name and purpose are unknown.
-    __forceinline void LoadNow()
-    {
-        INT Unused;
-        TLazyArray<T>::Load();
-    }
 };
+
+template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &Array);
+
+// TLazyArray<T>::Load, 0xa8e50 for bytes. Its local keeps a slot in the frame of each caller here.
+template <class T> inline void TLazyArray<T>::Load()
+{
+    if (SavedPos > 0) {
+        INT PushedPos = SavedAr->Tell();
+        SavedAr->Seek(SavedPos);
+        *SavedAr << (TArray<T> &)*this;
+        SavedPos *= -1;
+        SavedAr->Seek(PushedPos);
+    }
+}
 
 class USound {
 public:
@@ -87,7 +93,7 @@ public:
 void FSoundData::Load()
 {
     UBOOL bLoaded = SavedPos > 0;
-    LoadNow();
+    TLazyArray<BYTE>::Load();
     if (bLoaded && Owner->FileType != FName(NAME_PS2)) {
         Owner->Duration = GetPeriod();
         INT Force8Bit = 0;
@@ -127,7 +133,7 @@ FLOAT FSoundData::GetPeriod()
 {
     FLOAT Period = 0.f;
     if (Owner->FileType != FName(NAME_PS2)) {
-        LoadNow();
+        TLazyArray<BYTE>::Load();
         FWaveModInfo WaveInfo;
         if (WaveInfo.ReadWaveInfo(*this)) {
             INT BitsPerSec =
@@ -137,7 +143,7 @@ FLOAT FSoundData::GetPeriod()
         }
         return Period;
     } else {
-        LoadNow();
+        TLazyArray<BYTE>::Load();
         appMemcpy(&Period, &(*this)(4), 4);
         return Period;
     }
@@ -148,7 +154,9 @@ FLOAT FSoundData::GetPeriod()
 void Escape(void *);
 void Driver_SoundData(FSoundData *Data)
 {
+    TLazyArray<BYTE> Bytes; // its table makes Load keep the ordinary convention
     Escape(&GAudio);
+    Escape(&Bytes);
     Data->FSoundData::Load();
     Data->GetPeriod();
 }

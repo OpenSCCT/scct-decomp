@@ -860,7 +860,7 @@
     "identification": "MgmPlayerHud::UpdateClock. Entry 18 of the table at 0x2e0fa0 updates Hud.mgm A_Chrono using the reflected GameReplicationInfo.TimeLimit and ElapsedTime. The final-minute transition selects animation frame 70 and starts playback. The text buffer is read by MgmTextContent.",
     "match": {
       "bytes_sha256": "8626949466a57e712d95f01b824b2b327112f3431389bdb1cf153f52427a602b",
-      "inputs_sha256": "1128ef96531c91c1df5ed5074e1fc618c9bb8cc3d219615b3f5e74ac79e6cf21"
+      "inputs_sha256": "8a8250ee12475eaa6297155dcc1252fe427492dc2eb55c0f51d78a6f360b8585"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -900,7 +900,6 @@
       "src/versus_game_replication_info.h",
       "src/versus_unreal_actor.h",
       "src/versus_unreal_object.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_hud_objective_types.h",
       "src/versus_sbase_interaction_types.h",
@@ -910,7 +909,8 @@
       "src/versus_native_class_types.h",
       "src/versus_registration_arrays.h",
       "src/versus_malloc.h",
-      "src/versus_min_max.h"
+      "src/versus_min_max.h",
+      "src/versus_array_no_init.h"
     ],
     "rebuilt_symbol": "?UpdateClock@MgmPlayerHud@@UAEXXZ",
     "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_player_hud_timers_70gf.obj src/versus_player_hud_timers.cpp",
@@ -1002,7 +1002,7 @@
     "identification": "MgmPlayerHud::UpdateHackTimer. Slot 19 of the MgmPlayerHud vtable at 0x2e0fa0. The native scans SBase.SHud.ActorToDraw for an STriggerInteraction with nonzero MinTriggerTime. It formats remaining time against GameReplicationInfo.ElapsedTime, sets the A_ChronoHack text and starts its animation or hides the area when no timer qualifies. SBase.u declares the Actor element type and the float field, and Hud.mgm supplies the named area and text.",
     "match": {
       "bytes_sha256": "047f85bc8013fa844106c7a079441966c717cad95c0dafcb4c1b08a2c4020be6",
-      "inputs_sha256": "dbc3cc16cdfb15a5e3359df73349c113e28e2e1dd5a005b28e624568f21f1952"
+      "inputs_sha256": "0db0f51d670621fc1acbbd7d31fb7157c61e9e60d8e9d40e3f1ebd5ae474c4bf"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1042,7 +1042,6 @@
       "src/versus_game_replication_info.h",
       "src/versus_unreal_actor.h",
       "src/versus_unreal_object.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_hud_objective_types.h",
       "src/versus_sbase_interaction_types.h",
@@ -1052,7 +1051,8 @@
       "src/versus_native_class_types.h",
       "src/versus_registration_arrays.h",
       "src/versus_malloc.h",
-      "src/versus_min_max.h"
+      "src/versus_min_max.h",
+      "src/versus_array_no_init.h"
     ],
     "rebuilt_symbol": "?UpdateHackTimer@MgmPlayerHud@@UAEXXZ",
     "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_player_hud_timers_70gf.obj src/versus_player_hud_timers.cpp",
@@ -1160,7 +1160,7 @@
     "identification": "MgmPlayerHud::UpdateAlarmTimer. Slot 20 of the MgmPlayerHud vtable at 0x2e0fa0. The native uses the selected SBase.SAlarm in SBase.SHud.AlarmsList, adds its StartTime and Duration and subtracts GameReplicationInfo.ElapsedTime. When the time is positive it updates the Hud.mgm A_ChronoAlarme text and animation; otherwise it hides the area.",
     "match": {
       "bytes_sha256": "055537001ce8b48c624cb44908c7504be3b6fdbbd799d563d3ecd03848f3dc00",
-      "inputs_sha256": "11050ac03dbb1ef30cce01de5e751d3b6237967e36c5d9071d6d42169543f2f1"
+      "inputs_sha256": "50215ec91d3635a1fa4813d0cab8620d1e8b496e9339fbc114de0b71934a08d4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1200,7 +1200,6 @@
       "src/versus_game_replication_info.h",
       "src/versus_unreal_actor.h",
       "src/versus_unreal_object.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_hud_objective_types.h",
       "src/versus_sbase_interaction_types.h",
@@ -1210,7 +1209,8 @@
       "src/versus_native_class_types.h",
       "src/versus_registration_arrays.h",
       "src/versus_malloc.h",
-      "src/versus_min_max.h"
+      "src/versus_min_max.h",
+      "src/versus_array_no_init.h"
     ],
     "rebuilt_symbol": "?UpdateAlarmTimer@MgmPlayerHud@@UAEXXZ",
     "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_player_hud_timers_70gf.obj src/versus_player_hud_timers.cpp",
@@ -1774,7 +1774,7 @@
     "identification": "MgmPlayerHud::UpdateObjective. Slot 22 of the player HUD vtable at 0x2e0fa0 updates the A_Objectif or A_deathmatch area selected by InitResources. Engine.u identifies Engine.Controller.PlayerReplicationInfo and GameReplicationInfo.TotalTeamLives, NumDisks, NumDisksToWin and GameMode. The DeathMatch path formats each team’s lives; DiskHunt and other objectives dispatch SBase.SPlayerController.GetObjectivesLeft. The infinity text uses the retail hardcoded name Inifite_Short (20093).",
     "match": {
       "bytes_sha256": "e4abe5ee99370733acd94fb71068524debc8356eac3fe8fcccb96ff5eca807f8",
-      "inputs_sha256": "44197c53ec8b62e1370618c00ae8083b546c681504f17ccc8d302fdeae4869e8"
+      "inputs_sha256": "d2f81f7e7edaa3503389d9a1b914992f21524298c8ae71d2242ca79685342034"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1814,9 +1814,9 @@
       "src/versus_game_replication_info.h",
       "src/versus_unreal_actor.h",
       "src/versus_unreal_object.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
-      "src/versus_mgm_localize.h"
+      "src/versus_mgm_localize.h",
+      "src/versus_array_no_init.h"
     ],
     "rebuilt_symbol": "?UpdateObjective@MgmPlayerHud@@UAEXXZ",
     "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_player_hud_objective_70gf.obj src/versus_player_hud_objective.cpp",
@@ -1951,7 +1951,7 @@
     "identification": "MgmPlayerHud::UpdateTutorialMessage. Slot 28 is shared by the base, spy and mercenary HUD vtables at 0x2e0fa0, 0x2e0d48 and 0x2e0e00. SBase.u SHud.sTutoMap is a StrProperty at +0x5b8. For text of at least four characters in a standalone level, the function formats the tutorial message into its 1024-TCHAR buffer at +0x1af0 and starts the tutorial area animation. Engine.u LevelInfo.NetMode immediately precedes ComputerName at +0x4ac. The cdecl variadic format call passes the three-word FString by value, with its TCHAR pointer in the first word.",
     "match": {
       "bytes_sha256": "ce9b412dda18e1b0552456afe94e5a41a237a83229b3d9a3543482e4c94e4f53",
-      "inputs_sha256": "4cc673a168d45b1849885b23180f654d3a51fc3eb72030d6c1b7b10fb72e5671"
+      "inputs_sha256": "76f688f4d3ee50c1d6ca678fd052f2b2c588ae693744e90f302eeedf2df98924"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1989,14 +1989,14 @@
       "src/unreal_math.h",
       "src/unreal_containers.h",
       "src/versus_scene_level_types.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_hud_objective_types.h",
       "src/versus_sbase_interaction_types.h",
       "src/versus_hud_types.h",
       "src/versus_stacked_message.h",
       "src/versus_mgm_hud_context.h",
-      "src/versus_mgm_menu_system.h"
+      "src/versus_mgm_menu_system.h",
+      "src/versus_array_no_init.h"
     ],
     "rebuilt_symbol": "?UpdateTutorialMessage@MgmPlayerHud@@UAEXXZ",
     "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_player_hud_tutorial_70gf.obj src/versus_player_hud_tutorial.cpp",
@@ -2591,11 +2591,11 @@
       "src/versus_game_replication_info.h",
       "src/versus_unreal_actor.h",
       "src/versus_unreal_object.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_registration_arrays.h",
       "src/versus_malloc.h",
-      "src/versus_array_growth.inl"
+      "src/versus_array_growth.inl",
+      "src/versus_array_no_init.h"
     ],
     "rebuilt_symbol": "?InitResources@MgmPlayerHud@@UAEXXZ",
     "offset": 2300128,
@@ -3285,7 +3285,7 @@
     },
     "match": {
       "bytes_sha256": "9d8fa8c69926c015a505d3bf3acf6430373b87c1cffb78d2db435a2f18e83e95",
-      "inputs_sha256": "e0e753929772f33c619912f2277169e534be633e4bcd7716d6bfadc85eb69c43"
+      "inputs_sha256": "9b306835299a8e6d35e64ca217cbdd6a7d60889fd09284c401082f53e28d0b7a"
     },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -3690,8 +3690,8 @@
       "src/versus_game_replication_info.h",
       "src/versus_unreal_actor.h",
       "src/versus_unreal_object.h",
-      "src/versus_ltcg.h",
-      "src/versus_info.h"
+      "src/versus_info.h",
+      "src/versus_array_no_init.h"
     ],
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -3763,7 +3763,7 @@
     },
     "match": {
       "bytes_sha256": "27ed399cfc7167603e6dca99a88d7a2cc8a69753aeb420bb2019edad183acfc8",
-      "inputs_sha256": "e20625711406adf2e2594af88220165408c043a4cff396a5d78836477eb01cad"
+      "inputs_sha256": "12e686b07bfd64dd1da409609f093266afd4932e0a4c2af0f258d44057561278"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -12937,7 +12937,7 @@
     },
     "match": {
       "bytes_sha256": "0fb5d965086e7a3a39603d8a0510fc815c9e34148c6de33224b72a8c3b57dcdb",
-      "inputs_sha256": "3b9cda98392f730ec8c48f7242e2b8348aa513b1398e1ca160a8c4e6dc04f3f8"
+      "inputs_sha256": "c6fcd9e5f36ee0e15182a499eaf9f2d14171672d7f5168d62c8a992afd738aff"
     }
   },
   {
@@ -24090,7 +24090,7 @@
     },
     "match": {
       "bytes_sha256": "8b28fcf0180d892e954970b2a0aec01439b182b44ad8da378832d33509e70bd2",
-      "inputs_sha256": "86365b73013341fe436cafa3ecb16cf3634fe86ae5c7643db93805fc66bd50e0"
+      "inputs_sha256": "bfb81b63f06bd8d16f65ab8b61f8ce011ec5b5fc8a4255ccc0c364ddce8093a3"
     },
     "inputs": [
       "src/versus_ubi_gl_client.cpp",
@@ -24147,7 +24147,7 @@
     "rebuilt_symbol": "??0clGLClient@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_gl_client_6gxgz.obj src/versus_ubi_gl_client.cpp",
     "link_bindings": {
-      "$L18882": {
+      "$L18884": {
         "va": 280776202,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -24334,7 +24334,7 @@
     },
     "match": {
       "bytes_sha256": "1edf28ed9a7be836e1d84fd0eee9a5b9005aeec7dcddabde50428e78b5bb33a5",
-      "inputs_sha256": "cc104ea7f8ccd83db62f8473bb514550da11a655d682b9a774d264d61bddaa29"
+      "inputs_sha256": "ed54d740e491db5bf21a53c7bb90ecd68717a93603a3cc2396afe795afec5971"
     }
   },
   {
@@ -24354,7 +24354,7 @@
     },
     "match": {
       "bytes_sha256": "d41c6906025b7d14d6bf6a842e8b3d25728de48aca48c22e1acacef1cce619fb",
-      "inputs_sha256": "9181d4a347b9be8180651c80bfd3886adbfe5948b8815cf68432766af8927c38"
+      "inputs_sha256": "d14b8a6d57b9597fc6ec5d5024b61e08ce308f6eff3c53cd3b65cedf08b1582e"
     },
     "inputs": [
       "src/versus_ubi_gl_client.cpp",
@@ -24508,7 +24508,7 @@
     },
     "match": {
       "bytes_sha256": "f52ab582b0b85794a0361c63e8a01cb7d33b019d41a8065a033b2c86e94ac952",
-      "inputs_sha256": "d70a529c3e9dfc70c2a71a52df791ea7a9dba61de331dae86a303336a136ca6f"
+      "inputs_sha256": "ab251a2cdb5ab6b22647fc3cc7c8cf9314e2d345044c1ad5916097e240e16da3"
     },
     "inputs": [
       "src/versus_ubi_gl_client.cpp",
@@ -24707,7 +24707,7 @@
     },
     "match": {
       "bytes_sha256": "0631ec5d81304d4e57ad342b2d56a766ddbe0f7e25d916ce502f516d78e8b2ee",
-      "inputs_sha256": "a9480a3693a59b641af811706732090af984321e93fd59f209ed4e78c75bd3f5"
+      "inputs_sha256": "cba81ca1a5592d6997507f4d3fbf13be52946b7b781accbfe0873d76e58a9539"
     }
   },
   {
@@ -25079,7 +25079,7 @@
     },
     "match": {
       "bytes_sha256": "13508e75675b2a4d33be6eb6e9a3c662c80b5b642c5e26d4cb8a1d57b6859fe7",
-      "inputs_sha256": "fc6ea5dec9ad985d838f56e6cee4c5bd7dc41cbd8d7561dffbd7464ffa91c028"
+      "inputs_sha256": "2941990f12d7c39bd74c1b6bcf2b0da37664eec192bdc77605a207f47aa020fe"
     },
     "inputs": [
       "src/versus_ubi_gl_client.cpp",
@@ -25173,7 +25173,7 @@
     },
     "match": {
       "bytes_sha256": "13508e75675b2a4d33be6eb6e9a3c662c80b5b642c5e26d4cb8a1d57b6859fe7",
-      "inputs_sha256": "837c63e4db2aa8bdf5852b4821654f5d8f351d2bda5e5ba2e671715076d3d69e"
+      "inputs_sha256": "1f41d148cb2215df144162a89fb6bd2b7f2e93e0b66e82bf0cba76d0f188ab2f"
     },
     "inputs": [
       "src/versus_ubi_gl_client.cpp",
@@ -25341,7 +25341,7 @@
     },
     "match": {
       "bytes_sha256": "8ec6bc52f86d68ab32f0c5a0cb39eb7b0917ba23feb03212ffcce0834f02948a",
-      "inputs_sha256": "dc918240478bd4b5041cf57fb052c366bfe2d260d684a21a05bdfad401d17511"
+      "inputs_sha256": "ca4889e38488f438e801c2f48006934f83e1a38a2e92232372fdfaa310b86968"
     }
   },
   {
@@ -25499,7 +25499,7 @@
     },
     "match": {
       "bytes_sha256": "5787d8665cdd5e51889072d755d79594849b68a1170cb36ee07ee5a5a867e4f6",
-      "inputs_sha256": "74da5824ab8b32fdc75f69196cdb0427de3527427579ec5c9c1b43289fa2cc60"
+      "inputs_sha256": "dbf2d43b41f3d6b32761813c96cdded87e881cdbf71a038df2f7e3dc1e5879dd"
     }
   },
   {
@@ -25656,7 +25656,7 @@
     },
     "match": {
       "bytes_sha256": "c3bed71369c407347e872f9c6ba2f0cc655ed011e15a5ca3ad816e506e6ca630",
-      "inputs_sha256": "6e5d0ff642d2711497987e7bd7608b62a2ac337c68a7f2d636a086b79cdfd3ca"
+      "inputs_sha256": "2148a5cb6a7fb60dd5e2809acb13d26f6efc22e3bfbf773cb34e9a86a8fa39d0"
     }
   },
   {
@@ -25781,7 +25781,7 @@
     },
     "match": {
       "bytes_sha256": "f26404771a10975dbb1a48557ebc0b56388a2e5846922c5b33aeb55fa78a83ba",
-      "inputs_sha256": "0d011d9f066314b4a93442f314b6a663544ffdcdc8ce480f1d4af76ecbadd3ff"
+      "inputs_sha256": "c41416f7144379f3df290eb6fbfd63a971ccb2179622042f6245f3e0950731d0"
     }
   },
   {
@@ -26194,7 +26194,7 @@
     },
     "match": {
       "bytes_sha256": "2efcf2980c4815521c25dc98efad5630de8fda405031e1c0707c66439ecedd93",
-      "inputs_sha256": "6fe1fb91ad2a45bb28f96258b764cd20272936d285a4b873d2c65504223aefa5"
+      "inputs_sha256": "6cfc27d0abfd515230263fcb3e21cb7ccc34869a8e5920d21a780844afce8a5f"
     }
   },
   {
@@ -26319,7 +26319,7 @@
     },
     "match": {
       "bytes_sha256": "5d8209b3f08ea980052ed1619a1a517a24c41d688f85e4abe068678a8405396f",
-      "inputs_sha256": "42cbf352c94fc6c8717e9cc6f1eca55bed7310eb37885703262def51cc7a02a1"
+      "inputs_sha256": "54916b87574c9dfc53d3086aad249d803d48234772040d3cb7721d08446f5720"
     }
   },
   {
@@ -26787,7 +26787,7 @@
     },
     "match": {
       "bytes_sha256": "40fee137a1a3e5650a3e25f8c6977d0ec1498b91535f566fc089c6f33b3c3a94",
-      "inputs_sha256": "c80b6ff38d84a573a8da821e43f696ab3a473ea2e9b022774bfe5cf417f1cb7e"
+      "inputs_sha256": "fab3869b4484d44902d2a19e69cb43dadf16d50ceb998a25d51f781d15f88c4e"
     },
     "inputs": [
       "src/versus_ubi_gl_client.cpp",
@@ -26881,7 +26881,7 @@
     },
     "match": {
       "bytes_sha256": "b883b0823d2fbc6357f90188faf7090a6c03a4eb37caa2ae9721d17e117fa865",
-      "inputs_sha256": "282584c23d1ce598f3d66a1608091edddea14c2720d11f41d706012828060939"
+      "inputs_sha256": "ae68b2208d1c29444ea8723967d548d08c2c4531322792c3d2cda07f0fb18254"
     },
     "inputs": [
       "src/versus_ubi_gl_client.cpp",
@@ -27080,7 +27080,7 @@
     },
     "match": {
       "bytes_sha256": "8b3508bee4dda0bc118ef90f35a23dfdebd6144f068a5bd889868281579f1995",
-      "inputs_sha256": "a541f5015936c34656f28c0fa1ed1e243fe406d74670d9ff586c0dc06827f849"
+      "inputs_sha256": "612116253ff5fbe2ba52d9b68a898ef82569c17f142ebcd691a9f1cbf12b8d45"
     }
   },
   {
@@ -27541,7 +27541,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L19355": {
+      "$L19357": {
         "va": 280776417,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -27613,7 +27613,7 @@
     },
     "match": {
       "bytes_sha256": "1b615edade3cbc61cfb9b25393f62aa32627ae8216a218b093a8a00a121ac22f",
-      "inputs_sha256": "5516ea6b1c1a1658898fe2d6f06f1eeb57494fe58ef4b6c37176056145caebc0"
+      "inputs_sha256": "e57428bed30cb30a4a825d1c470adbc92616c2880b7f75d981c6012176a38ff7"
     }
   },
   {
@@ -27706,7 +27706,7 @@
     },
     "match": {
       "bytes_sha256": "d89f14701833ac0c77970ea21a083246b6f2cb17d15a05c6dc77da02b4479aff",
-      "inputs_sha256": "9d2f7c26324a109101123a423db3255649298bad4d1438fd4a76d656b9dacebc"
+      "inputs_sha256": "391e596c574a77ee1015c502fe9e212982a4b426572e120a3fa094e29aebae14"
     }
   },
   {
@@ -27782,7 +27782,7 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "link_bindings": {
-      "$L19587": {
+      "$L19589": {
         "va": 280776474,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -27830,7 +27830,7 @@
     },
     "match": {
       "bytes_sha256": "c38e98f087728b09903040b075b97bb9c0627bba57e8ffe874b31d36597ac79f",
-      "inputs_sha256": "de72ff84b2d01a1aaa39adbbcad2e4cd52982a445d3d2813ecd3f95155027f3b"
+      "inputs_sha256": "4c9c7232da6fc51ddebe53c892b611a15d15b4f1f9564b0310f40b444fe7ac98"
     }
   },
   {
@@ -27907,7 +27907,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L19774": {
+      "$L19776": {
         "va": 280776578,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -27995,7 +27995,7 @@
     },
     "match": {
       "bytes_sha256": "79096a12267e7c8bc8dfc8ad4b4a2237338f71f475f17cf0a4290024e9f2cdfe",
-      "inputs_sha256": "89668c4d59eaee2cc586226534f31075f74de51293c98f47dd5a41f642a7b117"
+      "inputs_sha256": "1791680adef490871dc758092c724660db6758215a559f31a5a9c7804b7a62cf"
     }
   },
   {
@@ -28072,7 +28072,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L18878": {
+      "$L18880": {
         "va": 280776674,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -28152,7 +28152,7 @@
     },
     "match": {
       "bytes_sha256": "25c61cad740022e8f776efd5d13992b10d83cccd528390bb6c9dcfcf550f4de9",
-      "inputs_sha256": "25334952c065780f5fdcf96575eb21302086fede3514c851f3fdaaebd1309768"
+      "inputs_sha256": "4d49e46191039ae6a12f0971f7c27e0e96214c3807f17a7c16a2b5c33b8ed088"
     }
   },
   {
@@ -28229,7 +28229,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L18878": {
+      "$L18880": {
         "va": 280776674,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -28309,7 +28309,7 @@
     },
     "match": {
       "bytes_sha256": "e206d8494d3ad57c981da18c324fe369c16946eef1df59d5b8faa15ad0a153a0",
-      "inputs_sha256": "90e6b72fdae9c274371e681b4e4bb51743e760924ea3b3949850860df2a0a8f9"
+      "inputs_sha256": "a6a80b9ae07f0eea04ce18d02172e97f20f2d8305897a79f408d22ecc48e4beb"
     }
   },
   {
@@ -28386,7 +28386,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L18878": {
+      "$L18880": {
         "va": 280776674,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -28466,7 +28466,7 @@
     },
     "match": {
       "bytes_sha256": "3f0c1602147ab3799b4fc51e8472d9e4d0f4a7438c81b447c9d770f07bc11f35",
-      "inputs_sha256": "57c8c5749a10524a6556b504ba4be8f986d8d9225816256e533c74e68f79fc53"
+      "inputs_sha256": "bdb3a9af76472941781d255713b1dc60c95299a1321d50fa92a408453ae8c4db"
     }
   },
   {
@@ -28559,7 +28559,7 @@
     },
     "match": {
       "bytes_sha256": "76ee184750d86d16a3e1ab1b92a7b06bd79a3f82c942b3946179d10f1bcf5941",
-      "inputs_sha256": "0d77798625c24471fe291c0233348ccedebeaf411c922820eb9ec8519c79ebc6"
+      "inputs_sha256": "6332efb9e82655863786f6c617be117a412d28633cd95cfe254105e10e23ded2"
     }
   },
   {
@@ -28636,7 +28636,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L20300": {
+      "$L20302": {
         "va": 280776767,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -28704,7 +28704,7 @@
     },
     "match": {
       "bytes_sha256": "0633147dbdc99b88ee01336ced0974aad3a0ac1946a68940415754440382441d",
-      "inputs_sha256": "2c1685d20088dfa5d10e2b65416d7a5617bd2f2ac2bb7a540fbf46114c000c6a"
+      "inputs_sha256": "4e37079b2613c6080e51cf45f2455001a5cfc21d2b6d5cd4a3acf8a48b72ea38"
     }
   },
   {
@@ -28833,7 +28833,7 @@
     },
     "match": {
       "bytes_sha256": "50ea0abee9b7076f20604eded651951ef91bc8a641bf4160323ce405091e3c45",
-      "inputs_sha256": "289595d4264e3eca41ec94ef9550b817cb3c282b373ff3b7412febca4365d381"
+      "inputs_sha256": "0c61b44439613223a43852eff44647175ca2a71f578adf7a7066e9f1a558f968"
     }
   },
   {
@@ -28950,7 +28950,7 @@
     },
     "match": {
       "bytes_sha256": "ea6bae13f2a78f735af33f2513167380bac35e72b1d98fb11b4db42a13e87e25",
-      "inputs_sha256": "39a05a64bca84119dc3c5067fea38f2f48115b7a596833b7ab2edc2c00219cdd"
+      "inputs_sha256": "d4353ee5fdc3d8f26a19b9b5d171f5620617827ea3855517992fdd83e7af88a5"
     }
   },
   {
@@ -29074,7 +29074,7 @@
     },
     "match": {
       "bytes_sha256": "7ff98569ada77a2dde9ad9194a3433ef49b6babc4f04198e2a2eb91850477bab",
-      "inputs_sha256": "384adeab43dbbdb1db64f34a4143804cea4255db075d0d044f203d2c4e859926"
+      "inputs_sha256": "fc878399b931748fd0bb2e0db36ee94f3cfb483fb0cbe46b12a4ddc126782775"
     }
   },
   {
@@ -29175,7 +29175,7 @@
     },
     "match": {
       "bytes_sha256": "e07ac7c52fb1e8cce0be0fd30754f96900fe97b49db1660fd7867a717f44f5cf",
-      "inputs_sha256": "b38fc628caff8cdcd857f1a037217f57f90775fee9f2ee659d167c626957cf5f"
+      "inputs_sha256": "c4773fa70d01646128da5d7f6d13456f54cead54420fe215c09c33623f3db5fa"
     }
   },
   {
@@ -29272,7 +29272,7 @@
     },
     "match": {
       "bytes_sha256": "368a3bc48f70b3123ec70bcd6306f27b500f797241a75199ea3af92a2c9cb0cd",
-      "inputs_sha256": "daf35cd3be29a64bafef75e0e7c1b4f6454ede56ecaad378872fbc82b0e64707"
+      "inputs_sha256": "7b3ef22aab9f628d4bfd28b6bc7cb772ef7adb81770e502e6fe793064451368e"
     }
   },
   {
@@ -29450,7 +29450,7 @@
     },
     "match": {
       "bytes_sha256": "4792b8cd2d994761a2875e5606df506c110ace84524f59d5c0d05c26c437472e",
-      "inputs_sha256": "e7406f41c2c82895732f42d7cde399dcd16f1d00f38884df4acdfe908d18dded"
+      "inputs_sha256": "dcbd81799a92b9503c4a3d0d2cdc2916a6adf790e17f2b9f29527164f79b5af0"
     }
   },
   {
@@ -29527,7 +29527,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L20441": {
+      "$L20443": {
         "va": 280776794,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -29575,7 +29575,7 @@
     },
     "match": {
       "bytes_sha256": "64b83c539a4b3061e1813e7bacf2bc3ee6f095cf95a4cc7aae161d6b5b32528b",
-      "inputs_sha256": "7c5c6e088253da105c40215826b86b41aa0054b0769a3a6fef7c11e58038cfd8"
+      "inputs_sha256": "b049ee17682ebd9130d91af40ce7b87d84b939c354173db36be65c19842d1610"
     }
   },
   {
@@ -29736,7 +29736,7 @@
     },
     "match": {
       "bytes_sha256": "99376775b0d5b76453dc67985d3ecfd4d57793bf4875aba0cadb6f201da0ab39",
-      "inputs_sha256": "5f8fa17a6219faf3fef7dd383648ab5ba33978657e7368f4c20d7989787ff91b"
+      "inputs_sha256": "6a6ef61ea8124782c6ab474cb8c0d5000525eb58ea0d71b3d9e4e1c31318eb68"
     }
   },
   {
@@ -30106,7 +30106,7 @@
     },
     "match": {
       "bytes_sha256": "8d7acc97861970544f155d36f7a644bed64608a36ded919a07d5578398a7bed4",
-      "inputs_sha256": "f57cb8f690272d92a3593026d4c1f963e18ade47544a3587c58cba323304f400"
+      "inputs_sha256": "3d212f5427eab410f4baea46ba62f696485a6c93d18926239f768f114c48c235"
     }
   },
   {
@@ -30207,7 +30207,7 @@
     },
     "match": {
       "bytes_sha256": "0355c25be6ab3ca29cc3e96e2dc6a166bab1ad2891a4c4772509f037a2d764e4",
-      "inputs_sha256": "c3843597a9d30e3ab331597c45b55e643a9f70239f98264ce8cc42c21ccce379"
+      "inputs_sha256": "42cc551804e3256ce871fb76c327119d9637ec562d115e50dce88c5a129591d4"
     }
   },
   {
@@ -30456,7 +30456,7 @@
     },
     "match": {
       "bytes_sha256": "90434790e29947e210702097c0e7615483e7742fa7d5282c4f4e59d723d248cb",
-      "inputs_sha256": "63b8ecf04b4a096332b73ba22d415a9b19e8f80331fec2adf9a15585dec61912"
+      "inputs_sha256": "23c7bcca1b51a52aa7c91b58187f70398319dfb363a961d9da2784f05df564b9"
     }
   },
   {
@@ -30806,7 +30806,7 @@
     },
     "match": {
       "bytes_sha256": "111df305f686db227faa978009d02800997ac28a1e811fb04d320abf63d4e478",
-      "inputs_sha256": "abee88c1cfc9dd8c066d83fce1012f2ba7934b794a3810f8942edea885af1b53"
+      "inputs_sha256": "b28e99ff8de5298343a6a42191ac96aae2428cdd4acc0668e21abe5a3d245135"
     }
   },
   {
@@ -30911,7 +30911,7 @@
     },
     "match": {
       "bytes_sha256": "18c76833a9943c81239b76f24d57104deb9001a40f7faafe69100caac1eaa4ea",
-      "inputs_sha256": "3ff926c13518943aa7c694f2cb8c25bed1d3ef54ccac22cfe9fcd496a579cdc6"
+      "inputs_sha256": "a6ba7c2a0f352f83a95bf31fbf209e48b2650b34c54937d5d802afa39426d0d4"
     }
   },
   {
@@ -31100,7 +31100,7 @@
     },
     "match": {
       "bytes_sha256": "9a65a53593f698d58922dbf99a1d975ad8a2e955755fe287b0ebf5d0db39853e",
-      "inputs_sha256": "dd1716b4e57c5b485b1fd504a4f3b2087c8877c45540ec68e69ff9f8cbf9d894"
+      "inputs_sha256": "a60762593a214efa0dd8e98e3915430c878397cd0f884ef14523ecd84ef6ebd4"
     }
   },
   {
@@ -31225,7 +31225,7 @@
     },
     "match": {
       "bytes_sha256": "5652891eabd4ba1f8181f327d6ff22d1214873821795fe1b733dbf20b440518a",
-      "inputs_sha256": "dfd27aea5e1db5c58f786500b6164a448d75780c9ac0b4ee0e1c86e9ba1b489b"
+      "inputs_sha256": "8276c9a96cc21f905268e8a58da46a66b0fbea2210c9cbc10f207636daf2a536"
     }
   },
   {
@@ -31478,7 +31478,7 @@
     },
     "match": {
       "bytes_sha256": "2abadf254a95fe02f9733c66423f822b0d7c04d4e90a369289c937146478e7f0",
-      "inputs_sha256": "795d9768dd8379cfba5035c1c5425f458da46d2df72f4ec4bbd8c5430822caa5"
+      "inputs_sha256": "0b907d1d678dd983b722f3873cbfba43f5321a8b970b288a1b032883299e1119"
     }
   },
   {
@@ -31498,7 +31498,7 @@
     },
     "match": {
       "bytes_sha256": "66087375ded6c9f5f07b5db4c4231a270176a6ff8e570f77fe806f38e81f9053",
-      "inputs_sha256": "b37e8ae0b694a1f515182f8ceebeca3ca7049bdd941c295410cd10d6a55f5cbe"
+      "inputs_sha256": "9d9416829557d26783a90285e33a3b31918cc57fef7d4352521ec15b2cd14486"
     },
     "inputs": [
       "src/versus_ubi_clients.cpp",
@@ -31676,7 +31676,7 @@
     },
     "match": {
       "bytes_sha256": "5620e422d1e6298b2fa80bab3bbdcfeee6d3b5cc247f020d80805675eeb0885d",
-      "inputs_sha256": "a8cbfdbc37166dd0b104564a7319ee8cb2d60ec7f97797d7b92160b78e275bd5"
+      "inputs_sha256": "65511b975dcf8559fe94f752507196e1756984d46f963e72ca53a08902c94391"
     }
   },
   {
@@ -31696,7 +31696,7 @@
     },
     "match": {
       "bytes_sha256": "4db4894f44de48e69d912bbc21c50293b65c09cabab8825d738c987aa6189f08",
-      "inputs_sha256": "6262cbfe51bde245754bded08255d620d80e8101d2c201e60a9bfdcdfb65caf1"
+      "inputs_sha256": "51c0f24956a3abd9515b548c342e0fd89ee5b8adcaeb851fe4a1a0f117effb24"
     },
     "inputs": [
       "src/versus_ubi_clients.cpp",
@@ -31902,7 +31902,7 @@
     },
     "match": {
       "bytes_sha256": "6bb2a324eadb53d561fbe84c901d87484fad22d9278f4223e70619b1abd14664",
-      "inputs_sha256": "ab22233e3aae4fc82fac37d8beced9297f0b512fcafefe3cf3aba588887225d2"
+      "inputs_sha256": "c774a62479fb908ac159aa3ed03e40fd4c500d32c30fc863853fce11dfe44f1b"
     }
   },
   {
@@ -31995,7 +31995,7 @@
     },
     "match": {
       "bytes_sha256": "c5805fc9b31ca16156d34afec1a71a63e26804162b1ac2dbed9e5c97b26ce53e",
-      "inputs_sha256": "94a6474ecbd1ba94929021cc13eb01fd036aff18c357d3a92192d5f9cab2cbc5"
+      "inputs_sha256": "5790f241797a9db99b1ea3315f531fc2a95ca13b5d19c4568018f6ef88bc1767"
     }
   },
   {
@@ -32415,7 +32415,7 @@
     },
     "match": {
       "bytes_sha256": "549f4955353747a7376a8fe3533a6f6c1b6be958232a23431b99544564cc7279",
-      "inputs_sha256": "c9b2ceb9f65ac9f5755f9e8f72861038fce6aa6ee75d7928a92daae3a8030c3f"
+      "inputs_sha256": "04b849929909eb8f419054de4394e46ab02f71c7063c5b3901a21cbbdf0e908d"
     }
   },
   {
@@ -32578,7 +32578,7 @@
     },
     "match": {
       "bytes_sha256": "5158e50deddc9d066bf3b6d62a64927e4b17940864260b5dc70adc4a29af3279",
-      "inputs_sha256": "914736a142d539f3e99df26437a29c2102271a822faa973a1f6be3be9d91d63b"
+      "inputs_sha256": "d1c23f8bc02c7d41d205bbcd56bcf409eec59dfa6c2ca97255b085e2157d9fcf"
     }
   },
   {
@@ -32675,7 +32675,7 @@
     },
     "match": {
       "bytes_sha256": "fcaf1d977375e7b27a3f6a5f0d86e7d0c9667039793dc0e1c001796d80bd7825",
-      "inputs_sha256": "4f1f8baf16149f22e107c139efc9498ee8e06b4aedc716a0390b41c49bdd5d4d"
+      "inputs_sha256": "7307494e9a7def5f2411155d568b320970cc6127b089aa056e033f57686c4eea"
     }
   },
   {
@@ -32804,7 +32804,7 @@
     },
     "match": {
       "bytes_sha256": "a8cccb2ae7f7bc0921a546ecf8a0afab6b38121ac92a16fc0af8f1ec20706af8",
-      "inputs_sha256": "1270c0f0334c4bc644823f3d8d634a7566018a46e7f872907249b5c7d4e00396"
+      "inputs_sha256": "4c615610ffcf54b4057d7702499b18e2c8c3d455f4d05cffadcbfa6c00360b79"
     }
   },
   {
@@ -32856,7 +32856,7 @@
     },
     "match": {
       "bytes_sha256": "b360c6b93bd99f768cdb5423942b4ce35fe607f17ad33ecb0875837dc59da5ca",
-      "inputs_sha256": "8c0a1b13a959f931142748512781b2331c4b34d40c0b7cb054e202893f59ca5b"
+      "inputs_sha256": "8c00be14ac48bdfa395a902a9ef62dd0600f9a11f61622dfb0b13ceaa8508b30"
     },
     "inputs": [
       "src/versus_ubi_clients.cpp",
@@ -32981,7 +32981,7 @@
     },
     "match": {
       "bytes_sha256": "dcaf47de391dad20c9bb85cb3062cb97145e4a0478644eae2bcfb9429180c963",
-      "inputs_sha256": "60e10d2d0031d876ae5403a82fe6761bab2d801450874004d64b8db0b7182856"
+      "inputs_sha256": "3f238c8390f5277e670cce195935b757d9459bd6d23aa5aac8d4c3e1535102f5"
     },
     "inputs": [
       "src/versus_ubi_clients.cpp",
@@ -33475,7 +33475,7 @@
     },
     "match": {
       "bytes_sha256": "495b45658b82f7732eb452110b3cae1f3576ca1b487e2afd4d57b59dddf0a711",
-      "inputs_sha256": "3c1637db0d074d323f445415f74ce5286e19366bdcd24713b31820d672b50ec1"
+      "inputs_sha256": "b0d12972c3dd773a71894bf3ca8b54b6cc908eccd95aead3b4d6da10a338c4eb"
     }
   },
   {
@@ -33572,7 +33572,7 @@
     },
     "match": {
       "bytes_sha256": "2cd89574e2f2b88e054aeeeb292f3a2331c6f667d6fa56cf4083b0ac3a77d8e0",
-      "inputs_sha256": "b8fe7d76c98b3c2c4fbc6f81862e8daaa2946a570b07ba78b8726e06a534e13a"
+      "inputs_sha256": "7df5b496ce2d33cc6c31b083d31ee79fa43bbfd1b50c29e75d061271b7491c66"
     }
   },
   {
@@ -33669,7 +33669,7 @@
     },
     "match": {
       "bytes_sha256": "2a090b108613b5b62271241e67c34cebfb8a78cb8f57df405ddcaea9fca14d18",
-      "inputs_sha256": "315e18dd9c2d857d3443677e080fe572e817e82878ada5eedaeea7667eb29ba2"
+      "inputs_sha256": "e06289ae79b6887ff3133542fe6baff1170eccfbfc16415821a44209b777fdde"
     }
   },
   {
@@ -33753,7 +33753,7 @@
     },
     "match": {
       "bytes_sha256": "20e9b07b15ece0ffbd46bad698261ad672249bf2a6f5600fd5671a0d94a749a3",
-      "inputs_sha256": "2eae19cdd88d43de6279e95f6ef45a13c19e7d80655d677cb30ace683f07f840"
+      "inputs_sha256": "fe412c4ee0e3ea5c8c2ab08d187f68f8a587f464f6ab4c1bae3585c953935f1a"
     },
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -33786,7 +33786,7 @@
     },
     "match": {
       "bytes_sha256": "33e012fdd0ab0a2547c8a0b83e12ba36fa1ce6bb126647292a8d08ae6b7d0298",
-      "inputs_sha256": "0bdf62d7cb0aa2dc6e71052115c572d2e9453e64b2f96fd10785e95fe934f3e5"
+      "inputs_sha256": "880ae404b1a100dfde9b2882f8ac94d3917aac2ab87e5335e1fab7f3066c6129"
     },
     "inputs": [
       "src/versus_ubi_clients.cpp",
@@ -33842,7 +33842,7 @@
     "rebuilt_symbol": "??1clMatchResults@@UAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_clients_6gxgz.obj src/versus_ubi_clients.cpp",
     "link_bindings": {
-      "$L21027": {
+      "$L21029": {
         "va": 280776824,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -34170,7 +34170,7 @@
     },
     "match": {
       "bytes_sha256": "8ab31ae851fe21c26a0589a2c9c27811c208d031ba9710fa1564a5ed7ec6e53b",
-      "inputs_sha256": "b7a8e6322eb3446086b001996c520666488a653c4a4c750f045d84ec14eae7bd"
+      "inputs_sha256": "e0452897e5ac8b0cad2068a63b2ac9862334a7057a43763caa4823064545a96b"
     }
   },
   {
@@ -34267,7 +34267,7 @@
     },
     "match": {
       "bytes_sha256": "5191c5c9dac55142749fa7baa68b4944b97c762b1f72760164d69cc2f192ba13",
-      "inputs_sha256": "64339a7d0efaa63760f9129c586ab111e99df773b89f1f56c58afe486356eb67"
+      "inputs_sha256": "b858855c31d07f73cc6964682a9fde222c1ec00cc1adeac410df392eb6880a30"
     }
   },
   {
@@ -34287,7 +34287,7 @@
     },
     "match": {
       "bytes_sha256": "08c4fd48b9af4b23c2ef1ada8d9a11ef890681c300db6b6a8e927f4f78c75306",
-      "inputs_sha256": "d06f4d4f66484671a2b4940962309574a14a82a643af8ade03199bbac3a1fc60"
+      "inputs_sha256": "8206733492256e6da97277b70e510b9df5c7a4397ad743fc1140168a32d7d18f"
     },
     "inputs": [
       "src/versus_ubi_clients.cpp",
@@ -34343,7 +34343,7 @@
     "rebuilt_symbol": "??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@VclPlayerResults@@@_STL@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_clients_6gxgz.obj src/versus_ubi_clients.cpp",
     "link_bindings": {
-      "$L22815": {
+      "$L22817": {
         "va": 280776864,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -34464,7 +34464,7 @@
     },
     "match": {
       "bytes_sha256": "06924d45c7d23863b9d327e6f8816e46d55a76e11bc22eaa5b0c0fc126fa66f4",
-      "inputs_sha256": "f44099f4fb43aaa1dfa51903632dcfc7b1007f588dbba10fb72f9170bc1c2f1b"
+      "inputs_sha256": "8823b51dc5ffb2c6a54a0ee58588278f97fc3e5f18a28caaf57a251be414c452"
     },
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -34497,7 +34497,7 @@
     },
     "match": {
       "bytes_sha256": "14982b9f049ee84f78d5a90d4242b93950572ca6e870476a369658fd07bd52b7",
-      "inputs_sha256": "5e32e7230445bf65e7aee053aa12f50a966d225ec507a35e2c1d8cedfc33d458"
+      "inputs_sha256": "05dba4b5477b19f38393503cbb6a30980725547af18b74732bc7bb924b7ea735"
     },
     "inputs": [
       "src/versus_ubi_clients.cpp",
@@ -34553,7 +34553,7 @@
     "rebuilt_symbol": "??1clPlayerResults@@UAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_clients_6gxgz.obj src/versus_ubi_clients.cpp",
     "link_bindings": {
-      "$L23103": {
+      "$L23105": {
         "va": 280776824,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -34707,7 +34707,7 @@
     },
     "match": {
       "bytes_sha256": "c0a6dabcc6c1026dbbc7935bb15cc2e90edf31ba43f2b9c1ae4e3365c839c1ea",
-      "inputs_sha256": "072324712369af7ec44454bdde2018354ff4919ae78c7acb95fc4bc76bf16cc2"
+      "inputs_sha256": "67bb6daeeccd31f4c4f1742681176bf91c45e51aa887b7e934f5d6a97f5ad387"
     },
     "inputs": [
       "src/versus_ubi_services.cpp",
@@ -34754,7 +34754,7 @@
     "rebuilt_symbol": "??0ServiceClient@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_services_6gxgz.obj src/versus_ubi_services.cpp",
     "link_bindings": {
-      "$L16589": {
+      "$L16591": {
         "va": 280777146,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -34924,7 +34924,7 @@
     },
     "match": {
       "bytes_sha256": "4ac2b7fc08c20b865dc799990a0b68cf8faea25e0a5a2f47dbcd74b1fccc7aa7",
-      "inputs_sha256": "68717503c98f0fb550443b8de9e9d82d46b913ecff33305c86cd9665adf4c23b"
+      "inputs_sha256": "561b93b3922f1ec0060f6aa5a25b6b678083fb35b14af8ab5927177774873673"
     }
   },
   {
@@ -35009,7 +35009,7 @@
     },
     "match": {
       "bytes_sha256": "91d5089fc5831ec9080777c7c7e29871ec3f70f0e817b984ef12b204925fcbed",
-      "inputs_sha256": "efcf3b205fbe8d9721b3468c8540ce0f7c0fe772753e19c8080178c338364a6d"
+      "inputs_sha256": "8b8bf67aac16e49d811c3a931a8640ecf73ed2d50c4a952a076da605b4410b1f"
     }
   },
   {
@@ -35093,7 +35093,7 @@
     },
     "match": {
       "bytes_sha256": "79c507f5dc01271dd9e93d5633aabf0169a830914b9428fa3da7182a50f6f260",
-      "inputs_sha256": "268db5be60a9964e68cbfbde5016b3e37cf2733a96be904aa40eedef4ebe566e"
+      "inputs_sha256": "07207dc5149eb8045d4c22cbb4658be9eb3ae9b1d6425786656fef1be2adb956"
     }
   },
   {
@@ -35113,7 +35113,7 @@
     },
     "match": {
       "bytes_sha256": "d9ea952053b90525e26a6834b95261b59fa5c02e8fa58dd6d9e8680da5592f24",
-      "inputs_sha256": "9c8bec5fc2b0e3e9d8e4194bb42d9b59da4f7f12dceae83e28ffe0323cf60248"
+      "inputs_sha256": "644cdabbb1da4dc2b42bcf4d6a864deb5b07136785fcaf7ff75e9010878c30fc"
     },
     "inputs": [
       "src/versus_ubi_services.cpp",
@@ -35197,7 +35197,7 @@
     },
     "match": {
       "bytes_sha256": "05e3d945330541d07bd20c0fdddaf195365e4256141be9ef00e97070fd092876",
-      "inputs_sha256": "8d7c9e3346d6c6bce5267e7d4dd49b461d2d0355a6b26143899f4442e302b263"
+      "inputs_sha256": "5a5b4cd1f4a3fca6e8405578dbe7c7a6e84f0ae965fcb53417923093c470306f"
     },
     "inputs": [
       "src/versus_ubi_services.cpp",
@@ -35350,7 +35350,7 @@
     },
     "match": {
       "bytes_sha256": "88fb9ae854bcf3661bd2b0d47ca185dc1133daa5c89dab84808c1bfd3fab96ba",
-      "inputs_sha256": "0273300806b2377f63b7eabeb8dc27a9388e22b414add1d81306630465b43c9d"
+      "inputs_sha256": "f7c54595c74a7f9cd4ba43a7282623fd0b6162f2700672f04e611323253c2c85"
     }
   },
   {
@@ -35439,7 +35439,7 @@
     },
     "match": {
       "bytes_sha256": "03e6d48c60f095e30fd8a66378cdadc5de280afe5dfe2734230d75d6cf6e78ae",
-      "inputs_sha256": "6dd4a942c6741e421cffc23987d0fdeb5c947404bb4b65a5805f7bd10eb90c34"
+      "inputs_sha256": "07f8d242798ec6abf354a6e0cb82c1c3d27f6c67db36fc500bcb772101d0bbe9"
     }
   },
   {
@@ -35502,7 +35502,7 @@
     },
     "match": {
       "bytes_sha256": "7138aace524b6f56d3d8ee21482e3d6c259b1985208be4c5c18b714b1854d6ee",
-      "inputs_sha256": "2b16d948a68561e06ef624a0579d2eae172bffcf3867fcd8e7b95e6f5c049271"
+      "inputs_sha256": "ff5a2c180bcc216c40a55691de61fba3d4cd679f66c7502f9c790565b9d14c27"
     },
     "inputs": [
       "src/versus_ubi_services.cpp",
@@ -35549,7 +35549,7 @@
     "rebuilt_symbol": "??1?$list@VAlgorithmCall@@@ExtAlloc@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_services_6gxgz.obj src/versus_ubi_services.cpp",
     "link_bindings": {
-      "$L17036": {
+      "$L17038": {
         "va": 280777208,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -35598,7 +35598,7 @@
     },
     "match": {
       "bytes_sha256": "8e4022529448ba6fc574a0077b3dd76e9045064bc6849672405e58aac3e7ab27",
-      "inputs_sha256": "1940ada9a266d82f226c55f272bd3794e977b336b408294d85fa7249f769b318"
+      "inputs_sha256": "d57d10f2623b8c8a41ed8e4486ef801bb8b1841e9f5c795d1af33be7da7b28ae"
     },
     "inputs": [
       "src/versus_ubi_services.cpp",
@@ -35645,7 +35645,7 @@
     "rebuilt_symbol": "??1?$map@IVAlgorithmCall@@U?$less@I@_STL@@@ExtAlloc@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_services_6gxgz.obj src/versus_ubi_services.cpp",
     "link_bindings": {
-      "$L17261": {
+      "$L17263": {
         "va": 280777176,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -35698,7 +35698,7 @@
     },
     "match": {
       "bytes_sha256": "6b649d37775e93a1aeef4061df58a8bdcd30028f5e12b11df5e9caa13b0d8235",
-      "inputs_sha256": "a963c9e5744fc30835308fe0ec911f69a5205d2692cc61c8be90b15d28aa37e9"
+      "inputs_sha256": "d12e80767fdfaf006c18c3419d8fb3639dbac871b29a46e1af8b89d9a2fad436"
     },
     "inputs": [
       "src/versus_ubi_service_client_destructor.cpp",
@@ -35745,7 +35745,7 @@
     "rebuilt_symbol": "??1ServiceClient@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_service_client_destructor_6gxgz.obj src/versus_ubi_service_client_destructor.cpp",
     "link_bindings": {
-      "$L16376": {
+      "$L16378": {
         "va": 280777395,
         "basis": "Retail operand at the same position of the complete function."
       },

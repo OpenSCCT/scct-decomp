@@ -9,7 +9,6 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 
-
 class FString
 {
 public:
@@ -52,26 +51,8 @@ template<class T> inline void* operator new( unsigned int Size, TArray<T>& Array
 	return &Array(Index);
 }
 
-struct FRegistryObjectInfo
-{
-	FString Object;
-	FString Class;
-	FString MetaClass;
-	FString Description;
-	FString Autodetect;
-	FRegistryObjectInfo( const FRegistryObjectInfo& Other );
-};
-
-struct FPreferencesInfo
-{
-	FString Caption;
-	FString ParentCaption;
-	FString Class;
-	FName Category;
-	UBOOL Immediate;
-	FPreferencesInfo( const FPreferencesInfo& Other );
-	~FPreferencesInfo();
-};
+#include "versus_core_preferences_info.h"
+#include "versus_core_registry_object_info.h"
 
 // RVA 0x1e810: compiler-style member-wise copy (this on the stack, Other in ECX).
 FRegistryObjectInfo::FRegistryObjectInfo( const FRegistryObjectInfo& Other )
@@ -96,7 +77,7 @@ FPreferencesInfo::FPreferencesInfo( const FPreferencesInfo& Other )
 
 // RVA 0x6200 (published elsewhere); defined for its LTCG convention
 // (this on the stack).
-FPreferencesInfo::~FPreferencesInfo()
+__declspec(noinline) inline FPreferencesInfo::~FPreferencesInfo()
 {
 }
 

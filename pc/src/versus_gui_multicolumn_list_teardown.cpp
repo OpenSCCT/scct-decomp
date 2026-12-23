@@ -4,6 +4,7 @@
 // Each destructor runs UObject::ConditionalDestroy before the members and the parent class are
 // destroyed. The unwind code of both reaches the array destructors through link-time conventions.
 #include "versus_gui_multicolumn_list_classes.h"
+#include "versus_memory_operators.h"
 
 // UGUIMultiColumnList::~UGUIMultiColumnList
 UGUIMultiColumnList::~UGUIMultiColumnList()

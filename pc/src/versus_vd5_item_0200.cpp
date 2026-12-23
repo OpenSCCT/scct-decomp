@@ -91,13 +91,13 @@ UBOOL FWaveModInfo::ReadWaveInfo(TArray<BYTE> &WavData)
 
     // Locate the 'fmt ' chunk.
     FRiffChunkOld *RiffChunk = (FRiffChunkOld *)&WavData(3 * 4);
-    while (((BYTE *)RiffChunk + 8) < WaveDataEnd && RiffChunk->ChunkID != mmioFOURCC('f', 'm', 't', ' '))
-        RiffChunk = (FRiffChunkOld *)((BYTE *)RiffChunk + Pad16Bit(RiffChunk->ChunkLen) + 8);
+    while ((BYTE *)(RiffChunk + 1) < WaveDataEnd && RiffChunk->ChunkID != mmioFOURCC('f', 'm', 't', ' '))
+        RiffChunk = (FRiffChunkOld *)((BYTE *)(RiffChunk + 1) + Pad16Bit(RiffChunk->ChunkLen));
 
     if (RiffChunk->ChunkID != mmioFOURCC('f', 'm', 't', ' '))
         return 0;
 
-    FmtChunk = (FFormatChunk *)((BYTE *)RiffChunk + 8);
+    FmtChunk = (FFormatChunk *)(RiffChunk + 1);
     pFormatTag = &FmtChunk->wFormatTag;
     pBitsPerSample = &FmtChunk->wBitsPerSample;
     pSamplesPerSec = &FmtChunk->nSamplesPerSec;
@@ -107,13 +107,13 @@ UBOOL FWaveModInfo::ReadWaveInfo(TArray<BYTE> &WavData)
 
     // Look for the 'data' chunk.
     RiffChunk = (FRiffChunkOld *)&WavData(3 * 4);
-    while (((BYTE *)RiffChunk + 8) < WaveDataEnd && RiffChunk->ChunkID != mmioFOURCC('d', 'a', 't', 'a'))
-        RiffChunk = (FRiffChunkOld *)((BYTE *)RiffChunk + Pad16Bit(RiffChunk->ChunkLen) + 8);
+    while ((BYTE *)(RiffChunk + 1) < WaveDataEnd && RiffChunk->ChunkID != mmioFOURCC('d', 'a', 't', 'a'))
+        RiffChunk = (FRiffChunkOld *)((BYTE *)(RiffChunk + 1) + Pad16Bit(RiffChunk->ChunkLen));
 
     if (RiffChunk->ChunkID != mmioFOURCC('d', 'a', 't', 'a'))
         return 0;
 
-    SampleDataStart = (BYTE *)RiffChunk + 8;
+    SampleDataStart = (BYTE *)(RiffChunk + 1);
     pWaveDataSize = &RiffChunk->ChunkLen;
     SampleDataSize = RiffChunk->ChunkLen;
     OldBitsPerSample = FmtChunk->wBitsPerSample;
@@ -122,15 +122,15 @@ UBOOL FWaveModInfo::ReadWaveInfo(TArray<BYTE> &WavData)
 
     // Look for an optional 'smpl' chunk.
     RiffChunk = (FRiffChunkOld *)&WavData(3 * 4);
-    while (((BYTE *)RiffChunk + 8) < WaveDataEnd && RiffChunk->ChunkID != mmioFOURCC('s', 'm', 'p', 'l'))
-        RiffChunk = (FRiffChunkOld *)((BYTE *)RiffChunk + Pad16Bit(RiffChunk->ChunkLen) + 8);
+    while ((BYTE *)(RiffChunk + 1) < WaveDataEnd && RiffChunk->ChunkID != mmioFOURCC('s', 'm', 'p', 'l'))
+        RiffChunk = (FRiffChunkOld *)((BYTE *)(RiffChunk + 1) + Pad16Bit(RiffChunk->ChunkLen));
 
     if ((INT)RiffChunk + 4 < (INT)WaveDataEnd && RiffChunk->ChunkID == mmioFOURCC('s', 'm', 'p', 'l'))
     {
         FSampleChunk pSampleChunk;
-        appMemcpy(&pSampleChunk, (BYTE *)RiffChunk + 8, sizeof(FSampleChunk));
+        appMemcpy(&pSampleChunk, (BYTE *)(RiffChunk + 1), sizeof(FSampleChunk));
         SampleLoopsNum = pSampleChunk.cSampleLoops;
-        pSampleLoop = (FSampleLoop *)((BYTE *)RiffChunk + 8 + sizeof(FSampleChunk));
+        pSampleLoop = (FSampleLoop *)((BYTE *)(RiffChunk + 1) + sizeof(FSampleChunk));
     }
     return 1;
 }
@@ -158,10 +158,10 @@ UBOOL FWaveModInfo::UpdateWave(TArray<BYTE> &WavData)
         BYTE *NewTail = SampleDataEnd - SizeDiff;
         for (INT i = 0; i < WaveDataEnd - SampleDataEnd; i++)
             NewTail[i] = SampleDataEnd[i];
-        // Remove the excess. NewSize is unused; retail keeps its stack slot.
+        // Remove the excess. The shipped editor's copy keeps the slot of the second local as well.
         {
             INT OldSize = WavData.Num();
-            INT NewSize;
+            INT NewSize;    // NOTE: original declares this and never uses it
             WavData.Remove(OldSize - SizeDiff, SizeDiff);
         }
     }

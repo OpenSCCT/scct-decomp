@@ -23,24 +23,24 @@ ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);
 __declspec(noinline) WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)
     : WWindow(FName(NAME_None), InOwnerWindow), WindowDefWndProc(InSuperProc)
 {
-    ControlId = InId ? InId : InOwnerWindow->TopControlId++;
+    ControlId = InId ? InId : InOwnerWindow->NextControlId++;
     OwnerWindow->Controls.AddItem(this);
 }
 
 // WTerminal::WTerminal: an empty terminal of 256 lines that shows a prompt.
 WTerminal::WTerminal(FName InPersistentName, WWindow *InOwnerWindow)
-    : WTerminalBase(InPersistentName, InOwnerWindow), Display(this), Chars(0), MaxLines(256),
+    : WTerminalBase(InPersistentName, InOwnerWindow), Display(this), Exec(0), MaxLines(256),
       SlackLines(64), Shown(0)
 {
     wcscpy(Typing, L">");
 }
 
 // WLog::WLog: the log window; its icon reports back through a message of its own.
-WLog::WLog(const TCHAR *InLogName, const TCHAR *&InLogFilename, FName InPersistentName,
+WLog::WLog(const TCHAR *InLogFilename, FArchive *&InLogAr, FName InPersistentName,
     WWindow *InOwnerWindow)
     : WTerminal(InPersistentName, InOwnerWindow),
-      NidMessage(RegisterWindowMessageX(L"UnrealNidMessage")), LogFilename(InLogFilename),
-      LogName(InLogName)
+      NotifyMessage(RegisterWindowMessageX(L"UnrealNidMessage")), LogAr(InLogAr),
+      LogFilename(InLogFilename)
 {
 }
 
@@ -52,7 +52,7 @@ void Driver_5330(void **Mem, FName *Names, WWindow *Owner)
     new (Mem[1]) WTerminal(Names[1], Owner);
     new (Mem[2]) WTerminal(Names[2], 0);
 }
-void Driver_54f0(void **Mem, FName *Names, WWindow *Owner, const TCHAR *Text, const TCHAR *&File)
+void Driver_54f0(void **Mem, FName *Names, WWindow *Owner, const TCHAR *Text, FArchive *&File)
 {
     new (Mem[0]) WLog(Text, File, Names[0], Owner);
     new (Mem[1]) WLog(Text, File, Names[1], Owner);

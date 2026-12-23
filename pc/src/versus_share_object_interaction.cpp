@@ -66,7 +66,7 @@ UBOOL ASShareObjectInteraction::CanUse(ASPlayerController *TheController)
                                     NbCharges = Other->aNbChargesGad3;
                                     break;
                                 }
-                                if (NbCharges < ((ASGadget *)Gadget->Class->Defaults)->Charge) {
+                                if (NbCharges < ((ASGadget *)Gadget->Class->GetDefaultObject())->Charge) {
                                     aActorToInteractWith = Other;
                                     return 1;
                                 }

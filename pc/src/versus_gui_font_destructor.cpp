@@ -2,6 +2,7 @@
 //
 // GUI.GUIFont. Its members and their names are the script class's.
 #include "versus_gui_array_owners.h"
+#include "versus_memory_operators.h"
 
 // The base of UGUIFont. Its destructor is at 0x166020.
 class UGUI : public UObject {

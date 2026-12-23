@@ -284,10 +284,13 @@ public:
 
     DWORD ClassCastFlags;
     BYTE  unk_8c[0xac - 0x8c];
-    BYTE *Defaults;             // the default object of the class
-    BYTE  unk_b0[0x10c - 0xb0];
+    TArray<BYTE> Defaults;      // the default object of the class
+    BYTE  unk_b8[0x10c - 0xb8];
     DWORD Prime;                // name invented
     DWORD PrimeProduct;           // name invented
+
+    // Name invented.
+    UObject *GetDefaultObject() { return (UObject *)&Defaults(0); }
 };
 
 class UProperty : public UField {

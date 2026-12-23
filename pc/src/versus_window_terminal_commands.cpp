@@ -41,41 +41,21 @@ inline void appStrncat(TCHAR *Dest, const TCHAR *Source, INT MaxLen)
 
 class WTerminal;
 
-// The edit box of a terminal: what is typed into it goes to the terminal.
-class WEditTerminal : public WEdit {
-public:
-    virtual void VirtualSlot22(TCHAR Char);
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot28();
-    virtual void OnRightButtonDown();
+#include "versus_window_terminals.h"
 
-    // Makes a visible, scrolled, read-only edit box of many lines, to be sized later.
-    void OpenWindow()
-    {
-        PerformCreateWindowEx(WS_EX_CLIENTEDGE, 0, TERMINAL_STYLE, 0, 0, 0, 0, *OwnerWindow,
-            (HMENU)ControlId, (HINSTANCE)hInstance);
-        SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
-    }
-    void SetFont(HGDIOBJ Font) { SendMessageX(*this, WM_SETFONT, (UINT)Font, 0); }
+// WEditTerminal::OpenWindow: makes a visible, scrolled, read-only edit box of many lines, to be
+// sized later.
+inline void WEditTerminal::OpenWindow()
+{
+    PerformCreateWindowEx(WS_EX_CLIENTEDGE, 0, TERMINAL_STYLE, 0, 0, 0, 0, *OwnerWindow,
+        (HMENU)ControlId, (HINSTANCE)hInstance);
+    SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
+}
 
-    WTerminal *OwnerTerminal;
-};
-
-class WTerminal : public WWindow, public FOutputDevice {
-public:
-    virtual void VirtualSlot16(DWORD Flags, INT Width, INT Height);
-    virtual void VirtualSlot34();
-    virtual void TypeChar(TCHAR Char);
-    virtual void Paste();
-
-    WEditTerminal Display;
-    FExec *Exec;
-    INT MaxLines, SlackLines;
-    TCHAR Typing[256];
-    UBOOL Shown;
-
-    void SelectTyping();
-};
+inline void WEditTerminal::SetFont(HGDIOBJ Font)
+{
+    SendMessageX(*this, WM_SETFONT, (UINT)Font, 0);
+}
 
 // WTerminal::SelectTyping: selects what has been typed since the last line.
 void WTerminal::SelectTyping()

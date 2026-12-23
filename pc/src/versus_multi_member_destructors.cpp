@@ -17,44 +17,14 @@ UClass::~UClass()
     ConditionalDestroy();
 }
 
-// AActor::~AActor
-AActor::~AActor()
-{
-    ConditionalDestroy();
-}
-
 // UPersistentData::~UPersistentData
 UPersistentData::~UPersistentData()
 {
     ConditionalDestroy();
 }
 
-// UParticleEmitter::~UParticleEmitter
-UParticleEmitter::~UParticleEmitter()
-{
-    ConditionalDestroy();
-}
-
 // AInventory::~AInventory
 AInventory::~AInventory()
-{
-    ConditionalDestroy();
-}
-
-// ASLogManager::~ASLogManager
-ASLogManager::~ASLogManager()
-{
-    ConditionalDestroy();
-}
-
-// AESoftBodyActor::~AESoftBodyActor
-AESoftBodyActor::~AESoftBodyActor()
-{
-    ConditionalDestroy();
-}
-
-// UTrailEmitter::~UTrailEmitter
-UTrailEmitter::~UTrailEmitter()
 {
     ConditionalDestroy();
 }
@@ -71,56 +41,14 @@ APawn::~APawn()
     ConditionalDestroy();
 }
 
-// AMover::~AMover
-AMover::~AMover()
-{
-    ConditionalDestroy();
-}
-
-// UBeamEmitter::~UBeamEmitter
-UBeamEmitter::~UBeamEmitter()
-{
-    ConditionalDestroy();
-}
-
-// USound::~USound
-USound::~USound()
-{
-    ConditionalDestroy();
-}
-
 // ULevelSummary::~ULevelSummary
 ULevelSummary::~ULevelSummary()
 {
     ConditionalDestroy();
 }
 
-// AGameReplicationInfo::~AGameReplicationInfo
-AGameReplicationInfo::~AGameReplicationInfo()
-{
-    ConditionalDestroy();
-}
-
 // APlayerReplicationInfo::~APlayerReplicationInfo
 APlayerReplicationInfo::~APlayerReplicationInfo()
-{
-    ConditionalDestroy();
-}
-
-// AMotionTrackingVision::~AMotionTrackingVision
-AMotionTrackingVision::~AMotionTrackingVision()
-{
-    ConditionalDestroy();
-}
-
-// AZoneInfo::~AZoneInfo
-AZoneInfo::~AZoneInfo()
-{
-    ConditionalDestroy();
-}
-
-// ALevelInfo::~ALevelInfo
-ALevelInfo::~ALevelInfo()
 {
     ConditionalDestroy();
 }
@@ -133,12 +61,6 @@ UGUIComponent::~UGUIComponent()
 
 // UGUIMenuOption::~UGUIMenuOption
 UGUIMenuOption::~UGUIMenuOption()
-{
-    ConditionalDestroy();
-}
-
-// UGUIPage::~UGUIPage
-UGUIPage::~UGUIPage()
 {
     ConditionalDestroy();
 }
@@ -167,12 +89,6 @@ UGUIScrollText::~UGUIScrollText()
     ConditionalDestroy();
 }
 
-// UGUITabControl::~UGUITabControl
-UGUITabControl::~UGUITabControl()
-{
-    ConditionalDestroy();
-}
-
 // UGUIEditBox::~UGUIEditBox
 UGUIEditBox::~UGUIEditBox()
 {
@@ -181,54 +97,6 @@ UGUIEditBox::~UGUIEditBox()
 
 // UGUILabel::~UGUILabel
 UGUILabel::~UGUILabel()
-{
-    ConditionalDestroy();
-}
-
-// UGUIFont::~UGUIFont
-UGUIFont::~UGUIFont()
-{
-    ConditionalDestroy();
-}
-
-// ASGamePlayObject::~ASGamePlayObject
-ASGamePlayObject::~ASGamePlayObject()
-{
-    ConditionalDestroy();
-}
-
-// USMapSettings::~USMapSettings
-USMapSettings::~USMapSettings()
-{
-    ConditionalDestroy();
-}
-
-// ASAnimatedMesh::~ASAnimatedMesh
-ASAnimatedMesh::~ASAnimatedMesh()
-{
-    ConditionalDestroy();
-}
-
-// ASMagicEvent::~ASMagicEvent
-ASMagicEvent::~ASMagicEvent()
-{
-    ConditionalDestroy();
-}
-
-// ASLift::~ASLift
-ASLift::~ASLift()
-{
-    ConditionalDestroy();
-}
-
-// ASTeamInfo::~ASTeamInfo
-ASTeamInfo::~ASTeamInfo()
-{
-    ConditionalDestroy();
-}
-
-// USXBoxLiveRef::~USXBoxLiveRef
-USXBoxLiveRef::~USXBoxLiveRef()
 {
     ConditionalDestroy();
 }
@@ -245,12 +113,6 @@ ASWeaponDefense::~ASWeaponDefense()
     ConditionalDestroy();
 }
 
-// ASObjective::~ASObjective
-ASObjective::~ASObjective()
-{
-    ConditionalDestroy();
-}
-
 // ASGadTorcheLaser::~ASGadTorcheLaser
 ASGadTorcheLaser::~ASGadTorcheLaser()
 {
@@ -259,12 +121,6 @@ ASGadTorcheLaser::~ASGadTorcheLaser()
 
 // ASGadTorche::~ASGadTorche
 ASGadTorche::~ASGadTorche()
-{
-    ConditionalDestroy();
-}
-
-// ASAlarm::~ASAlarm
-ASAlarm::~ASAlarm()
 {
     ConditionalDestroy();
 }

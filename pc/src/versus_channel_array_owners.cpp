@@ -5,6 +5,7 @@
 // UActorChannel is a script class. The other two are not identified and are named after the
 // address of the destructor. An element type is named after its size.
 #include "versus_member_array_types.h"
+#include "versus_memory_operators.h"
 
 // The base of UActorChannel. Its destructor is at 0xe1de0.
 class UChannel : public UObject {

@@ -5,7 +5,7 @@
 #include "unreal_containers.h"
 #include "versus_unreal_object.h"
 
-#include "versus_ltcg.h"
+#include "versus_array_no_init.h"
 #include "unreal_math.h"
 
 struct FPropertyRetirement;
@@ -81,26 +81,26 @@ public:
     BYTE                  unk_e8[0x104 - 0xe8];
     void                 *unk_104;
     BYTE                  unk_108[0x138 - 0x108];
-    TArrayLtcg<UnkType_8> unk_138;
+    TArrayNoInit<struct FBatchReference> StaticSectionBatches;
     BYTE                  unk_144[0x1a0 - 0x144];
     class ALevelInfo     *Level;
     class ULevel         *XLevel;
     ULevel *GetLevel() const { return XLevel; }
     BYTE                  unk_1a8[0x1c4 - 0x1a8];
-    TArray<UnkType_4>     unk_1c4;
+    TArrayNoInit<INT> Leaves;
     BYTE                  unk_1d0[0x4];
     void                 *unk_1d4;      // observed pointer access; pointee unknown
     BYTE                  unk_1d8[0x4];
-    TArrayLtcg<UnkType_4> unk_1dc;
-    TArray<UnkType_4>     unk_1e8;
+    TArrayNoInit<class AActor *> Touching;
+    TArrayNoInit<INT> OctreeNodes;
     BYTE                  unk_1f4[0x10];
-    TArrayLtcg<UnkType_4> unk_204;
-    TArrayLtcg<UnkType_4> unk_210;
-    TArrayLtcg<UnkType_4> unk_21c;
+    TArrayNoInit<class AActor *> Attached;
+    TArrayNoInit<struct FProjectorRenderInfoPtr> Projectors;
+    TArrayNoInit<struct FStaticMeshProjectorRenderInfoPtr> StaticMeshProjectors;
     BYTE                  unk_228[0x18];
-    TArrayLtcg<UnkType_4> unk_240;
+    TArrayNoInit<class UMaterial *> Skins;
     BYTE                  unk_24c[0x10];
-    TArrayLtcg<UnkType_4> unk_25c;
+    TArrayNoInit<class AActor *> IgnoredEchelonLights;
     BYTE                  unk_268[0x76];
     BYTE                  unk_2de;
     BYTE                  unk_2df[0x11];

@@ -4,7 +4,7 @@
 // from the class registrations, and many member names from the script classes.
 //
 // No evidence is recorded for the other names. CauseInputEvent, TryRenderDevice, SetTopness,
-// ViewportWndProc, UpdateWindowFrame, SetModeCursor, EdGetCursor, PerformCreateWindowEx, HoldCount
+// ViewportWndProc, UpdateWindowFrame, SetModeCursor, EdGetCursor, HoldCount
 // and SavedCaps say more than the code shows. The executable has none of them, and the script
 // packages only have CauseInputEvent, on the GUI controller. Where they came from is an open
 // question: do not cite them as evidence. WindowName and NextControlId are invented.
@@ -32,7 +32,6 @@ class UObject;
 class AActor;
 class UViewport;
 class UWindowsViewport;
-
 
 extern "C" {
 __declspec(dllimport) HWND __stdcall GetForegroundWindow();
@@ -248,54 +247,7 @@ public:
     static UClass PrivateStaticClass;
 };
 
-// A window of the Window package; slots that nothing here calls keep their numbers.
-class WWindow {
-public:
-    virtual void VirtualSlot0();
-    virtual ~WWindow();
-    virtual void Show(UBOOL bShow);
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void SetText(const TCHAR *Text);
-
-    HWND hWnd;
-    FName WindowName;
-    _WORD ControlId, NextControlId;
-    BITFIELD Destroyed : 1;
-    BITFIELD unk_10_1 : 1;
-    WWindow *OwnerWindow;
-    class FNotifyHook *unk_18;
-    DWORD unk_1c;
-    TArray<WWindow *> Controls;
-    UBOOL bShown;
-    UINT unk_30;
-    LONG unk_34;
-    LONG unk_38;
-
-    WWindow(FName InWindowName = NAME_None, WWindow *InOwnerWindow = 0)
-        : hWnd(0), WindowName(InWindowName), ControlId(0), NextControlId(0x2000),
-          Destroyed(0), unk_10_1(0), OwnerWindow(InOwnerWindow), unk_18(0), unk_1c(0),
-          unk_38(0) {}
-    // Destroys the window once: marks it, then calls its destroy function.
-    void ConditionalDestroy()
-    {
-        if (!Destroyed) {
-            Destroyed = 1;
-            VirtualSlot5();
-        }
-    }
-    FRect GetWindowRect(UBOOL bConvert = 1);
-    void MoveWindow(FRect R, UBOOL bRepaint);
-    void PerformCreateWindowEx(DWORD ExStyle, const TCHAR *WindowName, DWORD Style, INT X, INT Y,
-        INT Width, INT Height, HWND Parent, HMENU Menu, HINSTANCE Instance);
-    static WNDPROC RegisterWindowClass(const TCHAR *Name, UINT Style);
-};
+#include "versus_window_types.h"
 
 // Engine.Player: 0x68 bytes
 class UPlayer : public UObject, public FOutputDevice, public FExec {

@@ -4,6 +4,7 @@
 #include "versus_core_globals.h"
 #include "versus_window_globals.h"
 #include "versus_notify_icon.h"
+#include "versus_window_terminals.h"
 
 #define WM_NULL 0x0000
 #define WM_LBUTTONDOWN 0x0201
@@ -42,36 +43,8 @@ __declspec(dllimport) HMENU __stdcall LoadMenuX(void *Instance, const TCHAR *Nam
 __declspec(dllimport) INT __stdcall PostMessageX(HWND Window, UINT Message, UINT wParam,
     LONG lParam);
 
-
 UBOOL ParseToken(const TCHAR *&Stream, TCHAR *Result, INT MaxLen, UBOOL UseEscape);
 void LocalizeSubMenu(HMENU Menu, const TCHAR *Name, const TCHAR *Package);
-
-// A window whose last line takes commands. The names of the members are ours.
-class WTerminal : public WWindow, public FOutputDevice {
-public:
-    WEdit Display;
-    INT unk_98;
-    FExec *Exec;
-    INT MaxLines;
-    INT SlackLines;
-    TCHAR Typing[256];
-    UBOOL Shown;
-
-    virtual void VirtualSlot34();
-};
-
-// The log window.
-class WLog : public WTerminal {
-public:
-    UINT NotifyMessage;
-    FArchive *&LogAr;
-    FString LogFilename;
-
-    virtual LONG WndProc(UINT Message, UINT wParam, LONG lParam);
-    virtual void VirtualSlot13(HWND Sender, COPYDATASTRUCT *Data);
-    virtual void VirtualSlot19(INT Command);
-    virtual UBOOL VirtualSlot55();
-};
 
 // RemoveNotifyIcon: takes the icon out of the notification area. The name is ours.
 void __cdecl RemoveNotifyIcon()
@@ -80,16 +53,24 @@ void __cdecl RemoveNotifyIcon()
         ShellNotifyIconW(NIM_DELETE, &NotifyIcon);
 }
 
-inline void SetFont(WWindow &Window, HANDLE Font)
+// WEditTerminal::OpenWindow: makes an edit box that is to be sized later.
+inline void WEditTerminal::OpenWindow()
 {
-    SendMessageX(Window, WM_SETFONT, (UINT)Font, 0);
+    PerformCreateWindowEx(WS_EX_CLIENTEDGE, 0, WS_TERMINAL_EDIT, 0, 0, 0, 0, *OwnerWindow,
+        (HMENU)ControlId, (HINSTANCE)hInstance);
+    SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
+}
+
+inline void WEditTerminal::SetFont(HGDIOBJ Font)
+{
+    SendMessageX(*this, WM_SETFONT, (UINT)Font, 0);
 }
 
 // WTerminal::VirtualSlot34: opens the edit control that fills the window.
 void WTerminal::VirtualSlot34()
 {
-    Display.OpenWindow(WS_TERMINAL_EDIT);
-    SetFont(Display, GetStockObject(SYSTEM_FIXED_FONT));
+    Display.OpenWindow();
+    Display.SetFont(GetStockObject(SYSTEM_FIXED_FONT));
     Display.SetText(Typing);
 }
 
@@ -104,8 +85,8 @@ void WLog::VirtualSlot13(HWND Sender, COPYDATASTRUCT *Data)
     }
 }
 
-// WLog::VirtualSlot55: the window is only hidden when it is closed.
-UBOOL WLog::VirtualSlot55()
+// WLog::CloseWindow: the window is only hidden when it is closed.
+UBOOL WLog::CloseWindow()
 {
     Show(0);
     throw L"NoRoute";

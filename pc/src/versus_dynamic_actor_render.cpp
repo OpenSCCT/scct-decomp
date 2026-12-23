@@ -89,7 +89,7 @@ __declspec(noinline) void FDynamicActor::Render(FLevelSceneNode *SceneNode,
             SoftBody->Render(this, SceneNode, InLights, InProjectors, RI);
     } else if (Actor->DrawType == DT_Brush && Actor->IsA_92b40(&ABrush::PrivateStaticClass) &&
                Actor->Brush) {
-        // Brushes are not drawn here; retail jumps to the end.
+        Actor->Brush->Render(this, SceneNode, RI);
     } else if (Actor->DrawType == DT_Sprite && Actor->Texture) {
         RenderSprite(Actor, SceneNode, RI);
     } else if (Actor->DrawType == DT_Particle && Actor->IsA_92b40(&AEmitter::PrivateStaticClass)) {

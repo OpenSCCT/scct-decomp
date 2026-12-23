@@ -1,5 +1,6 @@
 // versus_dialog_init.cpp -- how a dialog takes over the controls of its template
 #include "versus_wizard_dialog.h"
+#include "versus_window_globals.h"
 
 #define GWL_WNDPROC (-4)
 
@@ -10,9 +11,6 @@ __declspec(dllimport) LONG __stdcall SetWindowLongW(HWND Window, INT Index, LONG
 }
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-
-// Every window that exists.
-extern TArray<WWindow *> GWindows;
 
 // FAKEMATCH: TArray<WWindow *>::AddItem. The link expands FArray::Add here and calls it in other
 // functions, so this copy has the body of both.
@@ -35,7 +33,7 @@ void WDialog::OnInitDialog()
 {
     SendMessageX(hWnd, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 1);
     for (INT i = 0; i < Controls.Num(); i++) {
-        WControl *Control = Controls(i);
+        WControl *Control = static_cast<WControl *>(Controls(i));
         Control->hWnd = GetDlgItem(*this, Control->ControlId);
         AddWindow(GWindows, Control);
         Control->WindowDefWndProc = (WNDPROC)GetWindowLongW(Control->hWnd, GWL_WNDPROC);

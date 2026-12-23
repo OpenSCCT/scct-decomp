@@ -1,5 +1,4 @@
 // versus_pawn_ladder_physics.cpp -- moves a pawn along the narrow ladder it climbs
-#define PAWN_ZERO_THROUGH_POINTER
 #include "versus_pawn_ladder_layout.h"
 
 FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point, const FVector &Origin,
@@ -45,7 +44,7 @@ void ASBasePawn::physOnLadder(FLOAT DeltaTime)
     // Hang the hands on the ladder and face it.
     FVector ArmsZone = m_NarrowLadderArmsZone;
     FCoords World = ToWorld();
-    FVector Arms = TransformPoint(ArmsZone, World);
+    FVector Arms = ArmsZone.TransformPointBy(World);
     FVector Nearest;
     PointDistToLine(Nearest, Arms, ZipP1, ZipP2);
     if ((Nearest.X - Location.X) * m_geoNormal.X + (Nearest.Y - Location.Y) * m_geoNormal.Y > 0.f)
@@ -64,7 +63,7 @@ void ASBasePawn::physOnLadder(FLOAT DeltaTime)
         else
             Move = Delta;
 
-        FCheckResult Hit(1.f, 0, 0);
+        FCheckResult Hit(1.f);
         FRotator OldRotation = Rotation;
         FRotator Facing = (-Normal.SafeNormal()).Rotation();
         INT Yaw = Facing.Yaw & 0xfffc;
@@ -126,6 +125,6 @@ void Escape(void *);
 
 void Driver_PhysOnLadder(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
-    Escape(&GMath_ZeroPtr);
+    Escape(&GMath_Zero);
     Pawn->physOnLadder(DeltaTime);
 }

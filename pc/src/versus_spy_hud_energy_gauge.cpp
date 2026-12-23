@@ -38,7 +38,7 @@ void SpyHud::UpdateEnergyGauge()
             Energy->SetVisible(1, 1);
 
         MgmPoint Bar, Left, Right;
-        MgmInterpolator Interpolator;
+        MgmInterpolator Interpolator;   // NOTE: original only constructs it
         Pawn = static_cast<ASPawnAttaque *>(Controller->Pawn);
         const FLOAT Current = Pawn->EnergyLevel;
         const FLOAT Maximum = static_cast<FLOAT>(Pawn->EnergyLevelMax);

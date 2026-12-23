@@ -3257,7 +3257,7 @@ public:
                        UBOOL bRemoteOwned, AActor *Owner, APawn *Instigator);
     UBOOL MoveActor(AActor *Actor, const FVector &Delta, const FRotator &NewRotation,
                     FCheckResult &Hit, UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases,
-                    UBOOL bNoFail, UBOOL bUnk8);
+                    UBOOL bNoFail, FVector *Refused);
     UBOOL FarMoveActor(AActor *Actor, const FVector &Destination, UBOOL bTest, UBOOL bNoCheck,
                        UBOOL bUnk5);
     UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,

@@ -5,7 +5,7 @@
 #include "versus_build.h"
 #include "unreal_containers.h"
 #include "versus_unreal_object.h"
-#include "versus_ltcg.h"
+#include "versus_array_no_init.h"
 
 // GUI.GUI: 0x2c bytes, 22 virtual functions
 #include "versus_gui_list_types.h"
@@ -23,7 +23,7 @@ class UGUIMultiComponent : public UGUIComponent {
 public:
     virtual ~UGUIMultiComponent();
 
-    TArrayLtcg<UnkType_4> unk_190;
+    TArrayNoInit<class UGUIComponent *> Controls;
     BYTE                  FocusedControl[0x4];
 };
 
@@ -38,7 +38,7 @@ public:
     FString               ButtonY;
     FString               ButtonX;
     BYTE                  unk_1e8[0x14];
-    TArrayLtcg<UnkType_4> unk_1fc;
+    TArrayNoInit<class UGUIComponent *> Timers;
     BYTE                  unk_208[0x78];
     FString               TitlePage;
     BYTE                  unk_28c[0x54];
@@ -51,8 +51,8 @@ public:
 
     FString               KeyName;
     BYTE                  bFixedSize[0x4];
-    TArray<UnkType_4>     FontArrayNames;
-    TArrayLtcg<UnkType_4> unk_48;
+    TArrayNoInit<FName> FontArrayNames;
+    TArrayNoInit<class UFont *> FontArrayFonts;
     BYTE                  FontPackage[0x4];
 };
 
@@ -242,7 +242,7 @@ public:
     virtual ~UGUIList();
 
     BYTE                       unk_1d0[0x4];
-    TArrayLtcg<UnkType_163C20> unk_1d4;
+    TArrayNoInit<struct FGUIListElem> Elements;
     BYTE                       unk_1e0[0xc];
 };
 
@@ -268,7 +268,7 @@ public:
     virtual ~UGUITabControl();
 
     BYTE                  bDockPanels[0x4];
-    TArrayLtcg<UnkType_4> unk_1a4;
+    TArrayNoInit<class UGUITabButton *> TabStack;
     BYTE                  ActiveTab[0x4];
     FString               BackgroundStyleName;
     BYTE                  unk_1c0[0x10];

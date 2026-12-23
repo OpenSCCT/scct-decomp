@@ -25,7 +25,6 @@
 #define LOWORD(Value) ((_WORD)(Value))
 #define HIWORD(Value) ((_WORD)(((DWORD)(Value) >> 16) & 0xffff))
 
-
 extern "C" {
 __declspec(dllimport) BOOL __stdcall MoveWindow(HWND Window, INT X, INT Y, INT Width, INT Height,
     BOOL bRepaint);
@@ -41,208 +40,34 @@ __declspec(dllimport) LONG __stdcall SendMessageX(HWND Window, UINT Message, UIN
 
 class WWindow;
 
-// The object a window forwards its key and button messages to before handling them.
-class FWindowSnoop {
-public:
-    virtual void VirtualSlot0(WWindow *Window, INT Char);
-    virtual void VirtualSlot1(WWindow *Window, INT Key);
-    virtual void VirtualSlot2(WWindow *Window, FPoint Location);
-    virtual void VirtualSlot3(WWindow *Window, FPoint Location);
-};
+#include "versus_window_types.h"
 
-class WWindow {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void Show(UBOOL bShow);
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual LONG WndProc(UINT Message, UINT wParam, LONG lParam);
-    virtual LONG VirtualSlot8(UINT Message, UINT wParam, LONG lParam);
-    virtual UBOOL VirtualSlot9(UINT Message, UINT wParam, LONG lParam);
-    virtual FString GetText();
-    virtual void SetText(const TCHAR *Text);
-    virtual INT GetLength();
-    virtual void VirtualSlot13(HWND Sender, struct tagCOPYDATASTRUCT *Data);
-    virtual void VirtualSlot14(HWND Other);
-    virtual void VirtualSlot15(HWND Other);
-    virtual void VirtualSlot16(DWORD Flags, INT Width, INT Height);
-    virtual void VirtualSlot17(INT *X, INT *Y, INT *Width, INT *Height);
-    virtual void VirtualSlot18(INT X, INT Y);
-    virtual void VirtualSlot19(INT Command);
-    virtual UBOOL VirtualSlot20(INT Command);
-    virtual void VirtualSlot21(UBOOL bActive);
-    virtual void VirtualSlot22(TCHAR Char);
-    virtual void VirtualSlot23(TCHAR Key);
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27(UBOOL bShow);
-    virtual void VirtualSlot28();
-    virtual UBOOL VirtualSlot29();
-    virtual void VirtualSlot30(UINT wParam, LONG lParam);
-    virtual void VirtualSlot31(UINT wParam, LONG lParam);
-    virtual void VirtualSlot32(UINT wParam, LONG lParam);
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void DrawItem(DRAWITEMSTRUCT *Info);
-    virtual void VirtualSlot36(struct tagMEASUREITEMSTRUCT *Info);
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44(UBOOL bActive);
-    virtual void VirtualSlot45(DWORD Flags, FPoint Location);
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void OnRightButtonDown();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual UBOOL VirtualSlot54();
-    virtual UBOOL CloseWindow();
-    virtual void OnDestroy();
-    virtual void DrawEdges(HDC DC, RECT *Rect, UBOOL bRaised);
+inline FPoint WWindow::ScreenToClient(const FPoint &InP)
+{
+    POINT P;
+    P.x = InP.X;
+    P.y = InP.Y;
+    ::ScreenToClient(hWnd, &P);
+    return FPoint(P.x, P.y);
+}
 
-    HWND hWnd;
-    DWORD unk_8;
-    _WORD ControlId;
-    _WORD unk_e;
-    BITFIELD unk_10 : 1;
-    BITFIELD bMdiChild : 1;
-    WWindow *OwnerWindow;
-    DWORD unk_18;
-    FWindowSnoop *Snoop;
-    TArray<WWindow *> Controls;
-    UBOOL bShown;
-    UINT unk_30;
-    LONG unk_34;
-    LONG unk_38;
+inline FPoint WWindow::GetCursorPos()
+{
+    FPoint Mouse;
+    ::GetCursorPos((POINT *)&Mouse);
+    return ScreenToClient(Mouse);
+}
 
-    operator HWND() const { return hWnd; }
-    FRect GetWindowRect(UBOOL bConvert = 1);
-    void PerformCreateWindowEx(DWORD ExStyle, const TCHAR *WindowName, DWORD Style, INT X, INT Y,
-        INT Width, INT Height, HWND Parent, HMENU Menu, HINSTANCE Instance);
-    FPoint ScreenToClient(const FPoint &InP)
-    {
-        POINT P;
-        P.x = InP.X;
-        P.y = InP.Y;
-        ::ScreenToClient(hWnd, &P);
-        return FPoint(P.x, P.y);
-    }
-    FPoint GetCursorPos()
-    {
-        FPoint Mouse;
-        ::GetCursorPos((POINT *)&Mouse);
-        return ScreenToClient(Mouse);
-    }
-    // Gives the window a new size where it stands.
-    void Resize(INT Width, INT Height, UBOOL bRepaint)
-    {
-        FRect Rect = GetWindowRect();
-        ::MoveWindow(*this, Rect.Min.X, Rect.Min.Y, Width, Height, bRepaint);
-    }
-};
+inline INT WListBox::ItemFromPoint(FPoint Point)
+{
+    LONG Result = SendMessageX(*this, LB_ITEMFROMPOINT, 0, MAKELONG(Point.X, Point.Y));
+    return HIWORD(Result) ? -1 : LOWORD(Result);
+}
 
-// A window of a system window class.
-class WControl : public WWindow {
-public:
-    WNDPROC WindowDefWndProc;
-};
-
-class WButton : public WControl {
-public:
-    virtual UBOOL VirtualSlot9(UINT Message, UINT wParam, LONG lParam);
-    virtual void DrawItem(DRAWITEMSTRUCT *Info);
-    virtual void NotifyClicked();
-
-    FDelegate ClickDelegate;
-    FDelegate DoubleClickDelegate;
-    FDelegate PushDelegate;
-    FDelegate UnPushDelegate;
-    FDelegate SetFocusDelegate;
-    FDelegate KillFocusDelegate;
-    HANDLE Bitmap;
-    UBOOL bDown;
-};
-
-class WCoolButton : public WButton {
-public:
-    virtual void OnDestroy();
-    static WCoolButton *Highlighted;
-};
-
-class WComboBox : public WControl {
-public:
-    virtual LONG WndProc(UINT Message, UINT wParam, LONG lParam);
-    virtual UBOOL VirtualSlot9(UINT Message, UINT wParam, LONG lParam);
-    virtual void AddString(const TCHAR *Text);
-    virtual FString GetString(INT Index);
-    virtual INT GetCount();
-    virtual void SelectText(const TCHAR *Text);
-    virtual void SetCurrent(INT Index);
-    virtual INT GetCurrent();
-
-    FDelegate DoubleClickDelegate;
-    FDelegate DropDownDelegate;
-    FDelegate CloseComboDelegate;
-    FDelegate EditChangeDelegate;
-    FDelegate EditUpdateDelegate;
-    FDelegate SetFocusDelegate;
-    FDelegate KillFocusDelegate;
-    FDelegate SelectionChangeDelegate;
-    FDelegate SelectionEndOkDelegate;
-    FDelegate SelectionEndCancelDelegate;
-};
-
-class WTrackBar : public WControl {
-public:
-    virtual UBOOL VirtualSlot9(UINT Message, UINT wParam, LONG lParam);
-
-    UBOOL ManualTicks;
-    FDelegate ThumbTrackDelegate;
-    FDelegate ThumbPositionDelegate;
-};
-
-class WEdit : public WControl {
-public:
-    virtual UBOOL VirtualSlot9(UINT Message, UINT wParam, LONG lParam);
-
-    void ReplaceSelection(const TCHAR *Text);
-
-    FDelegate ChangeDelegate;
-    FDelegate KillFocusDelegate;
-};
-
-// guess: WListBox and its item box, which share these functions.
-class WListBox : public WControl {
-public:
-    virtual UBOOL VirtualSlot9(UINT Message, UINT wParam, LONG lParam);
-    virtual void OnRightButtonDown();
-
-    INT SetCurrent(INT Index, UBOOL bScrollIntoView);
-    // The entry under a point, or -1.
-    INT FindItemAt(FPoint Point)
-    {
-        DWORD Result = SendMessageX(*this, LB_ITEMFROMPOINT, 0, MAKELONG(Point.X, Point.Y));
-        return HIWORD(Result) ? -1 : LOWORD(Result);
-    }
-
-    FDelegate DoubleClickDelegate;
-    FDelegate SelectionChangeDelegate;
-    FDelegate SelectionCancelDelegate;
-    FDelegate SetFocusDelegate;
-    FDelegate KillFocusDelegate;
-    FDelegate RightClickDelegate;
-    UBOOL bMultiSelect;
-};
+inline void WWindow::Resize(INT Width, INT Height, UBOOL bRepaint)
+{
+    FRect Rect = GetWindowRect();
+    ::MoveWindow(*this, Rect.Min.X, Rect.Min.Y, Width, Height, bRepaint);
+}
 
 #endif // VERSUS_WINDOW_CONTROL_EVENTS_H

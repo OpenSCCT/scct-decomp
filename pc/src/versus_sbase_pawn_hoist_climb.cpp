@@ -1,7 +1,7 @@
 // versus_sbase_pawn_hoist_climb.cpp -- how an SBasePawn could climb a ledge from a place below it
 #define VERSUS_VECTOR_SCALE_CALLED
 #include "versus_sbase_ledge_types.h"
-#include "versus_sbase_default_object.h"
+#include "versus_sbase_items_layout.h"
 
 // ASBasePawn::FindHoistClimbType: 0 when a pawn at Start that faces Direction cannot climb the
 // ledge. 1 and 2 when it has to stay low on it or can stand on it, 3 and 4 the same when the space
@@ -10,9 +10,9 @@
 BYTE ASBasePawn::FindHoistClimbType(FGeometricElement *Ledge, FVector Start, FVector Direction,
                                     UBOOL bThroughPawns, UBOOL bQuickCheck)
 {
-    FVector Extent(((AActor *)GetDefaultObject(GetClass()))->CollisionRadius,
-                   ((AActor *)GetDefaultObject(GetClass()))->CollisionRadius,
-                   ((AActor *)GetDefaultObject(GetClass()))->CollisionHeight);
+    FVector Extent(((AActor *)GetClass()->GetDefaultObject())->CollisionRadius,
+                   ((AActor *)GetClass()->GetDefaultObject())->CollisionRadius,
+                   ((AActor *)GetClass()->GetDefaultObject())->CollisionHeight);
     FCheckResult Hit;
     Hit.Actor = 0;
     Hit.Time = 1.0f;

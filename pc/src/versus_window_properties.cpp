@@ -3,15 +3,13 @@
 #include "versus_core_config_cache.h"
 #include "versus_core_names.h"
 #include "versus_core_name_table.h"
-
-
-extern TArray<WProperties *> PropertiesWindows;
+#include "versus_window_globals.h"
 
 // WControl::WControl: registers the control with its owner, under the next free id when none is given.
 __declspec(noinline) WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)
     : WWindow(FName(NAME_None), InOwnerWindow), WindowDefWndProc(InSuperProc)
 {
-    ControlId = InId ? InId : InOwnerWindow->TopControlId++;
+    ControlId = InId ? InId : InOwnerWindow->NextControlId++;
     OwnerWindow->Controls.AddItem(this);
 }
 
@@ -40,6 +38,14 @@ FTreeItem::~FTreeItem()
     EmptyChildren();
 }
 
+inline FPreferencesInfo::FPreferencesInfo() : Category(NAME_None), Immediate(0) {}
+
+inline FPreferencesInfo::FPreferencesInfo(const FPreferencesInfo &Other)
+    : Caption(Other.Caption), ParentCaption(Other.ParentCaption), Class(Other.Class),
+      Category(Other.Category), Immediate(Other.Immediate)
+{
+}
+
 // FPreferencesInfo::~FPreferencesInfo
 FPreferencesInfo::~FPreferencesInfo()
 {
@@ -47,13 +53,13 @@ FPreferencesInfo::~FPreferencesInfo()
 
 // WProperties::WProperties: reads where the divider was left and joins the list of such windows.
 WProperties::WProperties(FName InPersistentName, WWindow *InOwnerWindow)
-    : WPropertiesBase(InPersistentName, InOwnerWindow), unk_f0(0), DividerWidth(128), unk_fc(0),
+    : WPropertiesBase(InPersistentName, InOwnerWindow), DragInterceptor(0), DividerWidth(128), unk_fc(0),
       unk_100(0)
 {
     if (PersistentName.Index)
         GConfig->GetInt(L"WindowPositions", 0,
             *(FString(FName::Names(PersistentName.Index)->Name) + L".Split"), DividerWidth, 0);
-    PropertiesWindows.AddItem(this);
+    PropertyWindows.AddItem(this);
     List.DoubleClickDelegate = FDelegate(this, (TDelegate)&WProperties::OnDoubleClick);
     List.SelectionChangeDelegate = FDelegate(this, (TDelegate)&WProperties::OnSelectionChange);
     unk_f8 = 1;
@@ -61,16 +67,16 @@ WProperties::WProperties(FName InPersistentName, WWindow *InOwnerWindow)
 
 // FPropertyItemBase::FPropertyItemBase
 FPropertyItemBase::FPropertyItemBase(WPropertiesBase *InOwnerProperties, FTreeItem *InParent,
-    const TCHAR *InCaption, UStruct *InBaseClass)
-    : FTreeItem(InOwnerProperties, InParent), Caption(InCaption), BaseClass(InBaseClass),
-      unk_4c(0)
+    const TCHAR *InCaption, DWORD InFlagMask)
+    : FHeaderItem(InOwnerProperties, InParent), Caption(InCaption), FlagMask(InFlagMask),
+      BaseClass(0)
 {
 }
 
 // FObjectsItem::FObjectsItem
 FObjectsItem::FObjectsItem(WPropertiesBase *InOwnerProperties, FTreeItem *InParent,
-    const TCHAR *InCaption, UStruct *InBaseClass, UBOOL InByCategory, UBOOL InNotifyParent)
-    : FPropertyItemBase(InOwnerProperties, InParent, InCaption, InBaseClass),
+    const TCHAR *InCaption, DWORD InFlagMask, UBOOL InByCategory, UBOOL InNotifyParent)
+    : FPropertyItemBase(InOwnerProperties, InParent, InCaption, InFlagMask),
       ByCategory(InByCategory), NotifyParent(InNotifyParent)
 {
 }
@@ -78,15 +84,15 @@ FObjectsItem::FObjectsItem(WPropertiesBase *InOwnerProperties, FTreeItem *InPare
 // FConfigItem::FConfigItem
 FConfigItem::FConfigItem(const FPreferencesInfo &InPrefs, WPropertiesBase *InOwnerProperties,
     FTreeItem *InParent)
-    : FTreeItem(InOwnerProperties, InParent), Prefs(InPrefs)
+    : FHeaderItem(InOwnerProperties, InParent), Prefs(InPrefs)
 {
 }
 
 // WObjectProperties::WObjectProperties
-WObjectProperties::WObjectProperties(FName InPersistentName, UStruct *InBaseClass,
+WObjectProperties::WObjectProperties(FName InPersistentName, DWORD InFlagMask,
     const TCHAR *InCaption, WWindow *InOwnerWindow, UBOOL InByCategory)
     : WProperties(InPersistentName, InOwnerWindow),
-      Root(this, 0, InCaption, InBaseClass, InByCategory, 0)
+      Root(this, 0, InCaption, InFlagMask, InByCategory, 0)
 {
 }
 
@@ -102,17 +108,17 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_6080(void **Mem, FName *Names, UStruct **Classes, const TCHAR **Text, WWindow *Owner,
     UBOOL Flag)
 {
-    new (Mem[0]) WObjectProperties(Names[0], Classes[0], Text[0], Owner, Flag);
-    new (Mem[1]) WObjectProperties(Names[1], Classes[1], Text[1], Owner, 1);
+    new (Mem[0]) WObjectProperties(Names[0], (DWORD)Classes[0], Text[0], Owner, Flag);
+    new (Mem[1]) WObjectProperties(Names[1], (DWORD)Classes[1], Text[1], Owner, 1);
     new (Mem[2]) WConfigProperties(Names[2], Text[2]);
     new (Mem[3]) WConfigProperties(Names[3], Text[3]);
 }
 void Driver_5f20(void **Mem, WPropertiesBase *Owner, FTreeItem *Parent, const TCHAR **Text,
     UStruct **Classes, UBOOL *Flags)
 {
-    new (Mem[0]) FObjectsItem(Owner, Parent, Text[0], Classes[0], Flags[0], Flags[1]);
-    new (Mem[1]) FObjectsItem(Owner, Parent, Text[1], Classes[1], Flags[2], Flags[3]);
-    new (Mem[2]) FObjectsItem(Owner, 0, Text[1], Classes[1], Flags[2], Flags[3]);
+    new (Mem[0]) FObjectsItem(Owner, Parent, Text[0], (DWORD)Classes[0], Flags[0], Flags[1]);
+    new (Mem[1]) FObjectsItem(Owner, Parent, Text[1], (DWORD)Classes[1], Flags[2], Flags[3]);
+    new (Mem[2]) FObjectsItem(Owner, 0, Text[1], (DWORD)Classes[1], Flags[2], Flags[3]);
 }
 void Driver_5ed0(FPropertyItemBase *A, FPropertyItemBase *B)
 {

@@ -12,28 +12,6 @@ template<> APawn *Cast<APawn>(UObject *Object);
 // Whether A is held by B or by an actor B is joined with (0x91680, name invented)
 UBOOL ActorsRelated_91680(AActor *A, AActor *B);
 
-// FAKEMATCH: FMemMark::Pop with the body of FMemStack::FreeChunks (0x57830). The link expands both at
-// some of a function's exits and only Pop at the others.
-static __forceinline void PopExpanded(FMemMark &Mark)
-{
-    if (Mark.SavedChunk != Mark.Mem->TopChunk) {
-        while (Mark.Mem->TopChunk != Mark.SavedChunk) {
-            FMemStack::FTaggedMemory *RemoveChunk = Mark.Mem->TopChunk;
-            Mark.Mem->TopChunk = Mark.Mem->TopChunk->Next;
-            RemoveChunk->Next = FMemStack::UnusedChunks;
-            FMemStack::UnusedChunks = RemoveChunk;
-        }
-        if (Mark.Mem->TopChunk) {
-            Mark.Mem->Top = Mark.Mem->TopChunk->Data;
-            Mark.Mem->End = Mark.Mem->Top + Mark.Mem->TopChunk->DataSize;
-        } else {
-            Mark.Mem->Top = 0;
-            Mark.Mem->End = 0;
-        }
-    }
-    Mark.Mem->Top = Mark.Top;
-}
-
 // ULevel::MoveActor: moves an actor by Delta and turns it to NewRotation, up to the first thing
 // that blocks it, and takes the actors attached to it along
 UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta, const FRotator &NewRotation,
@@ -254,7 +232,7 @@ UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta, const FRotator &New
         }
     }
     Actor->SetZone(bTest, 0);
-    PopExpanded(Mark);
+    Mark.Pop();
     if (!bTest)
         Actor->ClearRenderData();
     return Hit.Time > 0.f;

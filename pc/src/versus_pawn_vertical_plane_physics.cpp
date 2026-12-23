@@ -17,7 +17,7 @@ void ASBasePawn::physOnVerticalPlane(FLOAT DeltaTime, INT Iterations)
             FLOAT Radius = m_CurrentArmsRadius;
             FVector ArmsZone = m_CurrentArmsZone;
             FCoords World = ToWorld();
-            FVector Arms = TransformPoint(ArmsZone, World);
+            FVector Arms = ArmsZone.TransformPointBy(World);
             if (Current->GetKind() == GEO_Fence2D && Controller
                 && Controller->TryFenceTop(Current, Arms, Next, Radius))
                 Acceleration.Z = 0.f;

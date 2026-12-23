@@ -1,9 +1,7 @@
 // versus_engine_init_cleanup.cpp -- UEngine::Init with the engine's global operator new
 //
-// The code is that of versus_engine_start.cpp, which has the function's own record. There the two
-// new expressions name the allocation tag, so the exception clean-up frees through a tagged delete
-// that the compiler expands. Retail's clean-up calls the global operator delete (0x150880): the new
-// expressions are plain ones.
+// The exception clean-up calls the global operator delete (0x150880), so the two new expressions are
+// plain ones. With an allocation tag it would free through a tagged delete that the compiler expands.
 #include "versus_engine_math.h"
 #include "versus_script_object_types.h"
 #include "versus_malloc.h"

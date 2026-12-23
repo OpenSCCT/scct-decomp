@@ -5,29 +5,8 @@
 
 #include "versus_core_text.h"
 
-// A preference page; 0x2c bytes. The member names are guesses from the keys of the .int files.
-struct FPreferencesInfo {
-    FString Caption;
-    FString ParentCaption;
-    FString Class;
-    FName Category;
-    UBOOL Immediate;
-
-    FPreferencesInfo(const FPreferencesInfo &Other);
-    ~FPreferencesInfo();
-};
-
-// A class that a package registers; 0x3c bytes. The member names are guesses, as above.
-struct FRegistryObjectInfo {
-    FString Object;
-    FString Class;
-    FString MetaClass;
-    FString Description;
-    FString Autodetect;
-
-    FRegistryObjectInfo(const FRegistryObjectInfo &Other);
-    ~FRegistryObjectInfo();
-};
+#include "versus_core_preferences_info.h"
+#include "versus_core_registry_object_info.h"
 
 // An array whose elements have destructors.
 template <class T> class TInfoArray : public FArray {

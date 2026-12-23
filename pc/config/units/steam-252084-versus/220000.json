@@ -147,7 +147,7 @@
     },
     "match": {
       "bytes_sha256": "ca6e7ebfb1925397dcb730f58982a68a12f26a59871af2551608a8113a5f8031",
-      "inputs_sha256": "34baaaeeef02b7bb522aa7f51ae997908a112227fbb8b4fdb589393f3e6147b3"
+      "inputs_sha256": "a8eab64770364133e5e3daf2b9b9fbd80fadbf49f3fc82100bf61cd16e0d79cd"
     }
   },
   {
@@ -259,7 +259,7 @@
     },
     "match": {
       "bytes_sha256": "89c043551c80dc4d74260d916b080bd2af5d6f42d1e31c9d023cbdb12ae7aa11",
-      "inputs_sha256": "4514e996001fa5035fdcf0277eba9cabdc8cb3fc506e8fa91ad8c7b0cecf7910"
+      "inputs_sha256": "9f7b606b36878b8b9a25db4728cc9c1848fd7d44ca1d2bf00480748678a4f6e5"
     }
   },
   {
@@ -449,7 +449,7 @@
     },
     "match": {
       "bytes_sha256": "dbd9c37b73617a8c5d0c2ce96c4c7edc0498f77b84ace22dce51aadae1fd0238",
-      "inputs_sha256": "fe1b5a711146a87be9ff3631fb079b43247a779288a5220105974635a6e3e03c"
+      "inputs_sha256": "c37ae3aeb61f35bfc0c7e328a0ef1b9e7eed3715087131e0b52cf43ce892275b"
     }
   },
   {
@@ -9353,14 +9353,14 @@
       "src/versus_hud_types.h",
       "src/versus_stacked_message.h",
       "src/versus_scene_level_types.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_mgm_audio.h",
       "src/versus_native_subsystem.h",
       "src/versus_native_class_init.h",
       "src/versus_native_class_types.h",
       "src/versus_registration_arrays.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_array_no_init.h"
     ],
     "rebuilt_symbol": "?SetFrame@MgmArea@@QAEXH_N@Z",
     "identification": "MgmArea::SetFrame. Called with frame 70 by MgmPlayerHud::UpdateClock and with frame zero by the alarm clock. It converts the frame index times the area’s milliseconds per frame into seconds before calling SetTime.",
@@ -9377,7 +9377,7 @@
     },
     "match": {
       "bytes_sha256": "d512f4f69aabcadd912771ccb9cea73e5e404ac45c79efb4f06e1067a305623b",
-      "inputs_sha256": "450b1003aace0c7f526f5aaac1a1a74b92a0dd5329d28bf7bbe74133cb2b90bd"
+      "inputs_sha256": "4747667d77f2f38d77834393c0ede01c12e17ae45bbb7e609559a314babcd6df"
     },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -10387,7 +10387,6 @@
       "src/versus_render_resource.h",
       "src/versus_texture_format.h",
       "src/versus_scene_level_types.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_mgm_audio.h",
       "src/versus_native_subsystem.h",
@@ -10405,7 +10404,8 @@
       "src/versus_mgm_counted.h",
       "src/versus_magma_allocator.h",
       "src/versus_mgm_hud_pages.h",
-      "src/versus_mgm_screen_types.h"
+      "src/versus_mgm_screen_types.h",
+      "src/versus_array_no_init.h"
     ],
     "rebuilt_symbol": "?PlaySound@MgmScreen@@QAEXPAVUSound@@@Z",
     "identification": "MgmScreen::PlaySound. Four retail callers pass their screen as the member receiver and supply a game sound, including two selected-gadget audio fields at 0x22d8d1 and 0x22d9e2. It follows the canonical menu viewport, actor, level, engine and audio subsystem chain. The previously matched UGUIController::PlaySound calls the same native PlaySound virtual (+0x70) with the same nonspatial origin, unit volume and pitch, radius 4096 and SF_No3D. The shipped editor identifies UUNIAudioSubsystem::PlaySound by name.",
@@ -10479,7 +10479,7 @@
     },
     "match": {
       "bytes_sha256": "010c8d4d6d803f422479a939e5eb45046c8d967f9badc2ea847c41dfa42d10b1",
-      "inputs_sha256": "12e39b7cd53cef753999f5d6fc5613600d7a1bd3efe9832f275dbe9aa56a9b67"
+      "inputs_sha256": "c9719e2cb5ceaaf57076dbbbd4518a118ae4b4919ef577bc627f5bdee4c45bd8"
     }
   },
   {
@@ -11502,7 +11502,6 @@
       "src/versus_game_replication_info.h",
       "src/versus_unreal_actor.h",
       "src/versus_unreal_object.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_persistent_data.h",
       "src/versus_persistent_data_types.h",
@@ -11521,7 +11520,8 @@
       "src/versus_mgm_memory.h",
       "src/versus_mgm_children.h",
       "src/versus_mgm_key_states.h",
-      "src/versus_mgm_interpolator.h"
+      "src/versus_mgm_interpolator.h",
+      "src/versus_array_no_init.h"
     ],
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_hud_end_game_update.obj src/versus_hud_end_game_update.cpp",
     "link_bindings": {
@@ -11616,7 +11616,7 @@
     },
     "match": {
       "bytes_sha256": "4ec1d2ce3d7d7eacd31b6153886febbc15d62f4fb03ad8694647e26616456ac1",
-      "inputs_sha256": "53c40cd729210f1faf9de0556ddad64b2a63786c1e41138804752128e1a44a01"
+      "inputs_sha256": "b133f819d9822b360988847b029cac18baab4f81c5b778134b6e47f50d73bc9b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11642,7 +11642,6 @@
       "src/versus_unreal_object.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_ltcg.h",
       "src/versus_unreal_pawn.h",
       "src/versus_engine_classes.h",
       "src/versus_commandlet.h",
@@ -11694,7 +11693,8 @@
       "src/versus_mgm_memory.h",
       "src/versus_mgm_children.h",
       "src/versus_mgm_key_states.h",
-      "src/versus_mgm_interpolator.h"
+      "src/versus_mgm_interpolator.h",
+      "src/versus_array_no_init.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /Gf /c /Folocal/versus_hud_end_game_resources.obj src/versus_hud_end_game_resources.cpp",
@@ -11799,7 +11799,7 @@
     },
     "match": {
       "bytes_sha256": "7ab6299566023870c8951b06fb1687fc53690839f1e69fb7d9dac3441bec1aec",
-      "inputs_sha256": "800fad8b003e54c07735cece3cdf0e916470656ad0ee1a7b03103e78d57f660e"
+      "inputs_sha256": "c0f442ba11889d7cc7e2e0ae956cba7f8f4caf800249e1942aaca1537caad7c4"
     }
   },
   {
@@ -12737,7 +12737,6 @@
       "src/versus_unreal_object.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_ltcg.h",
       "src/versus_unreal_pawn.h",
       "src/versus_engine_classes.h",
       "src/versus_commandlet.h",
@@ -12765,7 +12764,8 @@
       "src/versus_sbase_interaction_types.h",
       "src/versus_player_camera.h",
       "src/versus_player_profile.h",
-      "src/versus_player_profile_class.h"
+      "src/versus_player_profile_class.h",
+      "src/versus_array_no_init.h"
     ],
     "rebuilt_symbol": "?UpdateMineChoices@MercHud@@UAEXXZ",
     "identification": "MercHud vtable slot 32 at 0x10be0dc8. The resource initializer populates the five textMine labels of A_InteractionMine and its PC_Button keyframe.",
@@ -12836,7 +12836,7 @@
     },
     "match": {
       "bytes_sha256": "507f70c472d32422c5b4c60b390a2ea21c16ab849391d5bd048c2684a53c97c9",
-      "inputs_sha256": "39cb293fb445530f7f03624ca2cd4520a9ba5bac577c1c1a8e6b0fbfda2deff9"
+      "inputs_sha256": "436c6599752fd457cd6cc64b7352794963598a657574a3acc6da00eb01f9e572"
     }
   },
   {
@@ -12970,12 +12970,12 @@
       "src/unreal_math.h",
       "src/unreal_containers.h",
       "src/versus_scene_level_types.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_hud_objective_types.h",
       "src/versus_sbase_interaction_types.h",
       "src/versus_hud_types.h",
-      "src/versus_stacked_message.h"
+      "src/versus_stacked_message.h",
+      "src/versus_array_no_init.h"
     ],
     "rebuilt_symbol": "?UpdateRadar@MercHud@@UAEXXZ",
     "identification": "MercHud vtable slot 23 at 0x10be0da4 updates the mercenary radar icons.",
@@ -13094,7 +13094,7 @@
     },
     "match": {
       "bytes_sha256": "6a14e591522346f20bfd842a20bde71ed7a3bad1b7e2d40a4ebcdbc56a95615e",
-      "inputs_sha256": "8c5d69da6b57adf5b1cad502f4b93fe55e847bacf562c1bdd7c2193777bf0f60"
+      "inputs_sha256": "6ddb701b243a553eb3370bad5864b2e0fbe495c7c0a9a21f64005dece642328d"
     }
   },
   {
@@ -13384,14 +13384,14 @@
       "src/versus_hud_types.h",
       "src/versus_stacked_message.h",
       "src/versus_scene_level_types.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_mgm_audio.h",
       "src/versus_native_subsystem.h",
       "src/versus_native_class_init.h",
       "src/versus_native_class_types.h",
       "src/versus_registration_arrays.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_array_no_init.h"
     ],
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_merc_hud_effects.obj src/versus_merc_hud_effects.cpp",
     "link_bindings": {
@@ -13466,7 +13466,7 @@
     },
     "match": {
       "bytes_sha256": "8a1b50fd65234cf6e511b292caa52482a2ccc770dfe84f493e5a88cbe606273e",
-      "inputs_sha256": "38ae223e92dbe055a4d8858ba743c2a19c7abc161eb1605b0eb07b5428bb2126"
+      "inputs_sha256": "b3d1462059742eeba5d595db6a953b7a88bdfeca5d7f2541fef0d051202bc8e5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13514,14 +13514,14 @@
       "src/versus_hud_types.h",
       "src/versus_stacked_message.h",
       "src/versus_scene_level_types.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_mgm_audio.h",
       "src/versus_native_subsystem.h",
       "src/versus_native_class_init.h",
       "src/versus_native_class_types.h",
       "src/versus_registration_arrays.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_array_no_init.h"
     ],
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_merc_hud_effects.obj src/versus_merc_hud_effects.cpp",
     "link_bindings": {
@@ -13604,7 +13604,7 @@
     },
     "match": {
       "bytes_sha256": "4b6180fcd82ce2163327d79eb86bd33491b63961dd297d9359332d7fa862a58c",
-      "inputs_sha256": "1bee3f2d2646f63be522d035e3461ca954d64c468dd84bb19bcd50c3da6979f6"
+      "inputs_sha256": "467b70c16a9bb8b099d163fc5a2606e7de3d533d5b4f9d511792500fc7a50bc1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13652,14 +13652,14 @@
       "src/versus_hud_types.h",
       "src/versus_stacked_message.h",
       "src/versus_scene_level_types.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_mgm_audio.h",
       "src/versus_native_subsystem.h",
       "src/versus_native_class_init.h",
       "src/versus_native_class_types.h",
       "src/versus_registration_arrays.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_array_no_init.h"
     ],
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_merc_hud_effects.obj src/versus_merc_hud_effects.cpp",
     "link_bindings": {
@@ -13734,7 +13734,7 @@
     },
     "match": {
       "bytes_sha256": "491bd7fe112cbc532524bf29c41c525f1cc22d3cb91485c6e51982c567cedd1d",
-      "inputs_sha256": "b0015e2cba934e81b7f012ddfa096963b4b5c011c5f9b3bc4fce7f352c2fb893"
+      "inputs_sha256": "55f143660065794c31f0d2bf8309ec18e53b5966a583b35f11ff8b8549591822"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13989,7 +13989,6 @@
       "src/versus_unreal_object.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_ltcg.h",
       "src/versus_unreal_pawn.h",
       "src/versus_engine_classes.h",
       "src/versus_commandlet.h",
@@ -14039,7 +14038,8 @@
       "src/versus_hud_types.h",
       "src/versus_stacked_message.h",
       "src/versus_mgm_inline_lookups.h",
-      "src/versus_stock_class_objects.h"
+      "src/versus_stock_class_objects.h",
+      "src/versus_array_no_init.h"
     ],
     "build_command": "cl /nologo /O2 /Gy /EHs /GL /GF- /c /Folocal/versus_merc_hud_reticule.obj src/versus_merc_hud_reticule.cpp",
     "ltcg_link": {
@@ -14676,28 +14676,13 @@
     },
     "match": {
       "bytes_sha256": "42603ab06f29c49cecc09792fe9f5a899b98e6fd2a440faf80e8e66bb93dd8fe",
-      "inputs_sha256": "103fb13d21c4a90b73fa9d638261ba97b5d2d83e8f9482a64fce27c64377f37c"
+      "inputs_sha256": "2368f4c3890626aaa24dc055db5b00c0149be858d74b6b67bc159be9ede7464e"
     }
   },
   {
     "id": "versus-merc-hud-update-backpack",
     "offset": 2264000,
     "size": 7539,
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "identification": "Descriptive method name for MercHud slot 39 in the P_HudDEF vtable at 0x10BE0D48. The method checks the registered SBackPackInteraction and SGadBackPack classes and updates the self and two teammate panels using their reflected charge and gadget-ID fields.",
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/GF-"
-      ],
-      "basis": "evidence/versus-merc-hud-backpack.md"
-    },
-    "match": {
-      "bytes_sha256": "5e2148c47ba86db094441609be04d26d27c11f7463ac389cc2f26906a3426347",
-      "inputs_sha256": "debaec0519d0f93040e39ef314a0330d25c43f8cfc5b4fdac4cd6df4415b6def"
-    },
     "inputs": [
       "src/versus_merc_hud_backpack.cpp",
       "src/versus_sbase_classes.h",
@@ -14709,7 +14694,7 @@
       "src/versus_unreal_object.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_ltcg.h",
+      "src/versus_array_no_init.h",
       "src/versus_unreal_pawn.h",
       "src/versus_engine_classes.h",
       "src/versus_commandlet.h",
@@ -14763,867 +14748,9 @@
       "src/versus_mgm_inline_lookups.h"
     ],
     "rebuilt_symbol": "?UpdateBackpack@MercHud@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_merc_hud_backpack_70gxgf.obj src/versus_merc_hud_backpack.cpp",
-    "link_bindings": {
-      "__except_list": {
-        "va": 0,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$L41685": {
-        "va": 280770728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?ASBackPackInteraction_PrivateStaticClass@@3VUClass@@A": {
-        "va": 281654544,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?IsA@UObject@@QBEKPAVUClass@@@Z": {
-        "va": 278473536,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?SetVisible@MgmArea@@QAEX_N0@Z": {
-        "va": 280643968,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35127": {
-        "va": 281239588,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?Printf@FString@@SA?AV1@PBGZZ": {
-        "va": 277945120,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??4FString@@QAEAAV0@ABV0@@Z": {
-        "va": 277891072,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??1FString@@QAE@XZ": {
-        "va": 277891248,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35133": {
-        "va": 281239596,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35139": {
-        "va": 281239604,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35145": {
-        "va": 281239612,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35152": {
-        "va": 281239620,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35158": {
-        "va": 281239628,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35164": {
-        "va": 281239636,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35170": {
-        "va": 281239644,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?GEmptyString@@3QBGB": {
-        "va": 281086248,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35173": {
-        "va": 281239652,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?MgmNameId@@YA?AVMgmId@@PBD@Z": {
-        "va": 280651584,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?FindChild@MgmArea@@QAEPAVMgmChild@@VMgmId@@@Z": {
-        "va": 280644464,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35174": {
-        "va": 281239660,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35177": {
-        "va": 281239668,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35178": {
-        "va": 281239676,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35181": {
-        "va": 281239684,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35182": {
-        "va": 281239692,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35184": {
-        "va": 281239700,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35185": {
-        "va": 281239708,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35186": {
-        "va": 281239716,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35187": {
-        "va": 281239724,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35189": {
-        "va": 281239732,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35190": {
-        "va": 281239740,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35191": {
-        "va": 281239748,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35192": {
-        "va": 281239756,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35193": {
-        "va": 281239764,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35194": {
-        "va": 281239772,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35196": {
-        "va": 281239780,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35197": {
-        "va": 281239788,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35198": {
-        "va": 281239796,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35199": {
-        "va": 281239804,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35200": {
-        "va": 281239812,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35201": {
-        "va": 281239820,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35202": {
-        "va": 281239828,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35203": {
-        "va": 281239836,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?ASGadBackPack_PrivateStaticClass@@3VUClass@@A": {
-        "va": 281648384,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?GetMgmGameReplicationInfo@@YAPAVAGameReplicationInfo@@XZ": {
-        "va": 280163824,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?GetUniqueIDByClass@ASGadget@@QAEHXZ": {
-        "va": 279587008,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appToAnsi@@YAPADPBGPAD@Z": {
-        "va": 277954848,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?FindMaterial@MgmPackage@@QAEPAVMgmMaterial@@VMgmId@@@Z": {
-        "va": 280646352,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35252": {
-        "va": 281239844,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35259": {
-        "va": 281239852,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35260": {
-        "va": 281239860,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35263": {
-        "va": 281239868,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35264": {
-        "va": 281239876,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35267": {
-        "va": 281239884,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35268": {
-        "va": 281239892,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35270": {
-        "va": 281239900,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35271": {
-        "va": 281239908,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35272": {
-        "va": 281239916,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35273": {
-        "va": 281239924,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35275": {
-        "va": 281239932,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35276": {
-        "va": 281239940,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35277": {
-        "va": 281239948,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35278": {
-        "va": 281239956,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35279": {
-        "va": 281239964,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35280": {
-        "va": 281239972,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35282": {
-        "va": 281239980,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35283": {
-        "va": 281239988,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35284": {
-        "va": 281239996,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35285": {
-        "va": 281240004,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35286": {
-        "va": 281240012,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35287": {
-        "va": 281240020,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35288": {
-        "va": 281240028,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35289": {
-        "va": 281240036,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35294": {
-        "va": 281240044,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35304": {
-        "va": 281240052,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35314": {
-        "va": 281240060,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35324": {
-        "va": 281240068,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35333": {
-        "va": 281240076,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35334": {
-        "va": 281240084,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35337": {
-        "va": 281240092,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35338": {
-        "va": 281240100,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35341": {
-        "va": 281240108,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35342": {
-        "va": 281240116,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35344": {
-        "va": 281240124,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35345": {
-        "va": 281240132,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35346": {
-        "va": 281240140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35347": {
-        "va": 281240148,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35349": {
-        "va": 281240156,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35350": {
-        "va": 281240164,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35351": {
-        "va": 281240172,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35352": {
-        "va": 281240180,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35353": {
-        "va": 281240188,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35354": {
-        "va": 281240196,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35356": {
-        "va": 281240204,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35357": {
-        "va": 281240212,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35358": {
-        "va": 281240220,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35359": {
-        "va": 281240228,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35360": {
-        "va": 281240236,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35361": {
-        "va": 281240244,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35362": {
-        "va": 281240252,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35363": {
-        "va": 281240260,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35368": {
-        "va": 281240268,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35378": {
-        "va": 281240276,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35388": {
-        "va": 281240284,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35398": {
-        "va": 281240292,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35407": {
-        "va": 281240300,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35408": {
-        "va": 281240308,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35411": {
-        "va": 281240316,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35412": {
-        "va": 281240324,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35415": {
-        "va": 281240332,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35416": {
-        "va": 281240340,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35418": {
-        "va": 281240348,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35419": {
-        "va": 281240356,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35420": {
-        "va": 281240364,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35421": {
-        "va": 281240372,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35423": {
-        "va": 281240380,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35424": {
-        "va": 281240388,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35425": {
-        "va": 281240396,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35426": {
-        "va": 281240404,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35427": {
-        "va": 281240412,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35428": {
-        "va": 281240420,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35430": {
-        "va": 281240428,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35431": {
-        "va": 281240436,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35432": {
-        "va": 281240444,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35433": {
-        "va": 281240452,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35434": {
-        "va": 281240460,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35435": {
-        "va": 281240468,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35436": {
-        "va": 281240476,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "$SG35437": {
-        "va": 281240484,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
-    "coff_private_strings": {
-      "$SG35127": {
-        "utf16": 6
-      },
-      "$SG35133": {
-        "utf16": 6
-      },
-      "$SG35139": {
-        "utf16": 6
-      },
-      "$SG35145": {
-        "utf16": 6
-      },
-      "$SG35152": {
-        "utf16": 6
-      },
-      "$SG35158": {
-        "utf16": 6
-      },
-      "$SG35164": {
-        "utf16": 6
-      },
-      "$SG35170": {
-        "utf16": 6
-      },
-      "$SG35173": {
-        "ascii": 6
-      },
-      "$SG35174": {
-        "ascii": 5
-      },
-      "$SG35177": {
-        "ascii": 6
-      },
-      "$SG35178": {
-        "ascii": 5
-      },
-      "$SG35181": {
-        "ascii": 6
-      },
-      "$SG35182": {
-        "ascii": 5
-      },
-      "$SG35184": {
-        "ascii": 6
-      },
-      "$SG35185": {
-        "ascii": 6
-      },
-      "$SG35186": {
-        "ascii": 5
-      },
-      "$SG35187": {
-        "ascii": 5
-      },
-      "$SG35189": {
-        "ascii": 6
-      },
-      "$SG35190": {
-        "ascii": 6
-      },
-      "$SG35191": {
-        "ascii": 6
-      },
-      "$SG35192": {
-        "ascii": 5
-      },
-      "$SG35193": {
-        "ascii": 5
-      },
-      "$SG35194": {
-        "ascii": 5
-      },
-      "$SG35196": {
-        "ascii": 6
-      },
-      "$SG35197": {
-        "ascii": 6
-      },
-      "$SG35198": {
-        "ascii": 6
-      },
-      "$SG35199": {
-        "ascii": 6
-      },
-      "$SG35200": {
-        "ascii": 5
-      },
-      "$SG35201": {
-        "ascii": 5
-      },
-      "$SG35202": {
-        "ascii": 5
-      },
-      "$SG35203": {
-        "ascii": 5
-      },
-      "$SG35252": {
-        "utf16": 6
-      },
-      "$SG35259": {
-        "ascii": 6
-      },
-      "$SG35260": {
-        "ascii": 5
-      },
-      "$SG35263": {
-        "ascii": 6
-      },
-      "$SG35264": {
-        "ascii": 5
-      },
-      "$SG35267": {
-        "ascii": 6
-      },
-      "$SG35268": {
-        "ascii": 5
-      },
-      "$SG35270": {
-        "ascii": 6
-      },
-      "$SG35271": {
-        "ascii": 6
-      },
-      "$SG35272": {
-        "ascii": 5
-      },
-      "$SG35273": {
-        "ascii": 5
-      },
-      "$SG35275": {
-        "ascii": 6
-      },
-      "$SG35276": {
-        "ascii": 6
-      },
-      "$SG35277": {
-        "ascii": 6
-      },
-      "$SG35278": {
-        "ascii": 5
-      },
-      "$SG35279": {
-        "ascii": 5
-      },
-      "$SG35280": {
-        "ascii": 5
-      },
-      "$SG35282": {
-        "ascii": 6
-      },
-      "$SG35283": {
-        "ascii": 6
-      },
-      "$SG35284": {
-        "ascii": 6
-      },
-      "$SG35285": {
-        "ascii": 6
-      },
-      "$SG35286": {
-        "ascii": 5
-      },
-      "$SG35287": {
-        "ascii": 5
-      },
-      "$SG35288": {
-        "ascii": 5
-      },
-      "$SG35289": {
-        "ascii": 5
-      },
-      "$SG35294": {
-        "utf16": 6
-      },
-      "$SG35304": {
-        "utf16": 6
-      },
-      "$SG35314": {
-        "utf16": 6
-      },
-      "$SG35324": {
-        "utf16": 6
-      },
-      "$SG35333": {
-        "ascii": 8
-      },
-      "$SG35334": {
-        "ascii": 5
-      },
-      "$SG35337": {
-        "ascii": 8
-      },
-      "$SG35338": {
-        "ascii": 5
-      },
-      "$SG35341": {
-        "ascii": 8
-      },
-      "$SG35342": {
-        "ascii": 5
-      },
-      "$SG35344": {
-        "ascii": 8
-      },
-      "$SG35345": {
-        "ascii": 8
-      },
-      "$SG35346": {
-        "ascii": 5
-      },
-      "$SG35347": {
-        "ascii": 5
-      },
-      "$SG35349": {
-        "ascii": 8
-      },
-      "$SG35350": {
-        "ascii": 8
-      },
-      "$SG35351": {
-        "ascii": 8
-      },
-      "$SG35352": {
-        "ascii": 5
-      },
-      "$SG35353": {
-        "ascii": 5
-      },
-      "$SG35354": {
-        "ascii": 5
-      },
-      "$SG35356": {
-        "ascii": 8
-      },
-      "$SG35357": {
-        "ascii": 8
-      },
-      "$SG35358": {
-        "ascii": 8
-      },
-      "$SG35359": {
-        "ascii": 8
-      },
-      "$SG35360": {
-        "ascii": 5
-      },
-      "$SG35361": {
-        "ascii": 5
-      },
-      "$SG35362": {
-        "ascii": 5
-      },
-      "$SG35363": {
-        "ascii": 5
-      },
-      "$SG35368": {
-        "utf16": 6
-      },
-      "$SG35378": {
-        "utf16": 6
-      },
-      "$SG35388": {
-        "utf16": 6
-      },
-      "$SG35398": {
-        "utf16": 6
-      },
-      "$SG35407": {
-        "ascii": 8
-      },
-      "$SG35408": {
-        "ascii": 5
-      },
-      "$SG35411": {
-        "ascii": 8
-      },
-      "$SG35412": {
-        "ascii": 5
-      },
-      "$SG35415": {
-        "ascii": 8
-      },
-      "$SG35416": {
-        "ascii": 5
-      },
-      "$SG35418": {
-        "ascii": 8
-      },
-      "$SG35419": {
-        "ascii": 8
-      },
-      "$SG35420": {
-        "ascii": 5
-      },
-      "$SG35421": {
-        "ascii": 5
-      },
-      "$SG35423": {
-        "ascii": 8
-      },
-      "$SG35424": {
-        "ascii": 8
-      },
-      "$SG35425": {
-        "ascii": 8
-      },
-      "$SG35426": {
-        "ascii": 5
-      },
-      "$SG35427": {
-        "ascii": 5
-      },
-      "$SG35428": {
-        "ascii": 5
-      },
-      "$SG35430": {
-        "ascii": 8
-      },
-      "$SG35431": {
-        "ascii": 8
-      },
-      "$SG35432": {
-        "ascii": 8
-      },
-      "$SG35433": {
-        "ascii": 8
-      },
-      "$SG35434": {
-        "ascii": 5
-      },
-      "$SG35435": {
-        "ascii": 5
-      },
-      "$SG35436": {
-        "ascii": 5
-      },
-      "$SG35437": {
-        "ascii": 5
-      }
-    },
-    "coff_alignment": 16,
+    "identification": "Descriptive method name for MercHud slot 39 in the P_HudDEF vtable at 0x10BE0D48. The method checks the registered SBackPackInteraction and SGadBackPack classes and updates the self and two teammate panels using their reflected charge and gadget-ID fields.",
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
@@ -15674,6 +14801,879 @@
       "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
       "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
       "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$L42534": {
+        "va": 280770728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ASBackPackInteraction_PrivateStaticClass@@3VUClass@@A": {
+        "va": 281654544,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsA@UObject@@QBEKPAVUClass@@@Z": {
+        "va": 278473536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetVisible@MgmArea@@QAEX_N0@Z": {
+        "va": 280643968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG35975": {
+        "va": 281239588,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Printf@FString@@SA?AV1@PBGZZ": {
+        "va": 277945120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4FString@@QAEAAV0@ABV0@@Z": {
+        "va": 277891072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG35981": {
+        "va": 281239596,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG35987": {
+        "va": 281239604,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG35993": {
+        "va": 281239612,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36000": {
+        "va": 281239620,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36006": {
+        "va": 281239628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36012": {
+        "va": 281239636,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36018": {
+        "va": 281239644,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GEmptyString@@3QBGB": {
+        "va": 281086248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36021": {
+        "va": 281239652,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MgmNameId@@YA?AVMgmId@@PBD@Z": {
+        "va": 280651584,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindChild@MgmArea@@QAEPAVMgmChild@@VMgmId@@@Z": {
+        "va": 280644464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36022": {
+        "va": 281239660,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36025": {
+        "va": 281239668,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36026": {
+        "va": 281239676,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36029": {
+        "va": 281239684,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36030": {
+        "va": 281239692,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36032": {
+        "va": 281239700,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36033": {
+        "va": 281239708,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36034": {
+        "va": 281239716,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36035": {
+        "va": 281239724,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36037": {
+        "va": 281239732,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36038": {
+        "va": 281239740,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36039": {
+        "va": 281239748,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36040": {
+        "va": 281239756,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36041": {
+        "va": 281239764,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36042": {
+        "va": 281239772,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36044": {
+        "va": 281239780,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36045": {
+        "va": 281239788,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36046": {
+        "va": 281239796,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36047": {
+        "va": 281239804,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36048": {
+        "va": 281239812,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36049": {
+        "va": 281239820,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36050": {
+        "va": 281239828,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36051": {
+        "va": 281239836,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ASGadBackPack_PrivateStaticClass@@3VUClass@@A": {
+        "va": 281648384,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetMgmGameReplicationInfo@@YAPAVAGameReplicationInfo@@XZ": {
+        "va": 280163824,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetUniqueIDByClass@ASGadget@@QAEHXZ": {
+        "va": 279587008,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appToAnsi@@YAPADPBGPAD@Z": {
+        "va": 277954848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindMaterial@MgmPackage@@QAEPAVMgmMaterial@@VMgmId@@@Z": {
+        "va": 280646352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36100": {
+        "va": 281239844,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36107": {
+        "va": 281239852,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36108": {
+        "va": 281239860,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36111": {
+        "va": 281239868,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36112": {
+        "va": 281239876,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36115": {
+        "va": 281239884,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36116": {
+        "va": 281239892,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36118": {
+        "va": 281239900,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36119": {
+        "va": 281239908,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36120": {
+        "va": 281239916,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36121": {
+        "va": 281239924,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36123": {
+        "va": 281239932,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36124": {
+        "va": 281239940,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36125": {
+        "va": 281239948,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36126": {
+        "va": 281239956,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36127": {
+        "va": 281239964,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36128": {
+        "va": 281239972,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36130": {
+        "va": 281239980,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36131": {
+        "va": 281239988,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36132": {
+        "va": 281239996,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36133": {
+        "va": 281240004,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36134": {
+        "va": 281240012,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36135": {
+        "va": 281240020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36136": {
+        "va": 281240028,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36137": {
+        "va": 281240036,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36142": {
+        "va": 281240044,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36152": {
+        "va": 281240052,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36162": {
+        "va": 281240060,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36172": {
+        "va": 281240068,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36181": {
+        "va": 281240076,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36182": {
+        "va": 281240084,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36185": {
+        "va": 281240092,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36186": {
+        "va": 281240100,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36189": {
+        "va": 281240108,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36190": {
+        "va": 281240116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36192": {
+        "va": 281240124,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36193": {
+        "va": 281240132,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36194": {
+        "va": 281240140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36195": {
+        "va": 281240148,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36197": {
+        "va": 281240156,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36198": {
+        "va": 281240164,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36199": {
+        "va": 281240172,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36200": {
+        "va": 281240180,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36201": {
+        "va": 281240188,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36202": {
+        "va": 281240196,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36204": {
+        "va": 281240204,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36205": {
+        "va": 281240212,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36206": {
+        "va": 281240220,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36207": {
+        "va": 281240228,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36208": {
+        "va": 281240236,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36209": {
+        "va": 281240244,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36210": {
+        "va": 281240252,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36211": {
+        "va": 281240260,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36216": {
+        "va": 281240268,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36226": {
+        "va": 281240276,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36236": {
+        "va": 281240284,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36246": {
+        "va": 281240292,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36255": {
+        "va": 281240300,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36256": {
+        "va": 281240308,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36259": {
+        "va": 281240316,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36260": {
+        "va": 281240324,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36263": {
+        "va": 281240332,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36264": {
+        "va": 281240340,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36266": {
+        "va": 281240348,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36267": {
+        "va": 281240356,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36268": {
+        "va": 281240364,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36269": {
+        "va": 281240372,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36271": {
+        "va": 281240380,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36272": {
+        "va": 281240388,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36273": {
+        "va": 281240396,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36274": {
+        "va": 281240404,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36275": {
+        "va": 281240412,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36276": {
+        "va": 281240420,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36278": {
+        "va": 281240428,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36279": {
+        "va": 281240436,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36280": {
+        "va": 281240444,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36281": {
+        "va": 281240452,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36282": {
+        "va": 281240460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36283": {
+        "va": 281240468,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36284": {
+        "va": 281240476,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG36285": {
+        "va": 281240484,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_private_strings": {
+      "$SG35975": {
+        "utf16": 6
+      },
+      "$SG35981": {
+        "utf16": 6
+      },
+      "$SG35987": {
+        "utf16": 6
+      },
+      "$SG35993": {
+        "utf16": 6
+      },
+      "$SG36000": {
+        "utf16": 6
+      },
+      "$SG36006": {
+        "utf16": 6
+      },
+      "$SG36012": {
+        "utf16": 6
+      },
+      "$SG36018": {
+        "utf16": 6
+      },
+      "$SG36021": {
+        "ascii": 6
+      },
+      "$SG36022": {
+        "ascii": 5
+      },
+      "$SG36025": {
+        "ascii": 6
+      },
+      "$SG36026": {
+        "ascii": 5
+      },
+      "$SG36029": {
+        "ascii": 6
+      },
+      "$SG36030": {
+        "ascii": 5
+      },
+      "$SG36032": {
+        "ascii": 6
+      },
+      "$SG36033": {
+        "ascii": 6
+      },
+      "$SG36034": {
+        "ascii": 5
+      },
+      "$SG36035": {
+        "ascii": 5
+      },
+      "$SG36037": {
+        "ascii": 6
+      },
+      "$SG36038": {
+        "ascii": 6
+      },
+      "$SG36039": {
+        "ascii": 6
+      },
+      "$SG36040": {
+        "ascii": 5
+      },
+      "$SG36041": {
+        "ascii": 5
+      },
+      "$SG36042": {
+        "ascii": 5
+      },
+      "$SG36044": {
+        "ascii": 6
+      },
+      "$SG36045": {
+        "ascii": 6
+      },
+      "$SG36046": {
+        "ascii": 6
+      },
+      "$SG36047": {
+        "ascii": 6
+      },
+      "$SG36048": {
+        "ascii": 5
+      },
+      "$SG36049": {
+        "ascii": 5
+      },
+      "$SG36050": {
+        "ascii": 5
+      },
+      "$SG36051": {
+        "ascii": 5
+      },
+      "$SG36100": {
+        "utf16": 6
+      },
+      "$SG36107": {
+        "ascii": 6
+      },
+      "$SG36108": {
+        "ascii": 5
+      },
+      "$SG36111": {
+        "ascii": 6
+      },
+      "$SG36112": {
+        "ascii": 5
+      },
+      "$SG36115": {
+        "ascii": 6
+      },
+      "$SG36116": {
+        "ascii": 5
+      },
+      "$SG36118": {
+        "ascii": 6
+      },
+      "$SG36119": {
+        "ascii": 6
+      },
+      "$SG36120": {
+        "ascii": 5
+      },
+      "$SG36121": {
+        "ascii": 5
+      },
+      "$SG36123": {
+        "ascii": 6
+      },
+      "$SG36124": {
+        "ascii": 6
+      },
+      "$SG36125": {
+        "ascii": 6
+      },
+      "$SG36126": {
+        "ascii": 5
+      },
+      "$SG36127": {
+        "ascii": 5
+      },
+      "$SG36128": {
+        "ascii": 5
+      },
+      "$SG36130": {
+        "ascii": 6
+      },
+      "$SG36131": {
+        "ascii": 6
+      },
+      "$SG36132": {
+        "ascii": 6
+      },
+      "$SG36133": {
+        "ascii": 6
+      },
+      "$SG36134": {
+        "ascii": 5
+      },
+      "$SG36135": {
+        "ascii": 5
+      },
+      "$SG36136": {
+        "ascii": 5
+      },
+      "$SG36137": {
+        "ascii": 5
+      },
+      "$SG36142": {
+        "utf16": 6
+      },
+      "$SG36152": {
+        "utf16": 6
+      },
+      "$SG36162": {
+        "utf16": 6
+      },
+      "$SG36172": {
+        "utf16": 6
+      },
+      "$SG36181": {
+        "ascii": 8
+      },
+      "$SG36182": {
+        "ascii": 5
+      },
+      "$SG36185": {
+        "ascii": 8
+      },
+      "$SG36186": {
+        "ascii": 5
+      },
+      "$SG36189": {
+        "ascii": 8
+      },
+      "$SG36190": {
+        "ascii": 5
+      },
+      "$SG36192": {
+        "ascii": 8
+      },
+      "$SG36193": {
+        "ascii": 8
+      },
+      "$SG36194": {
+        "ascii": 5
+      },
+      "$SG36195": {
+        "ascii": 5
+      },
+      "$SG36197": {
+        "ascii": 8
+      },
+      "$SG36198": {
+        "ascii": 8
+      },
+      "$SG36199": {
+        "ascii": 8
+      },
+      "$SG36200": {
+        "ascii": 5
+      },
+      "$SG36201": {
+        "ascii": 5
+      },
+      "$SG36202": {
+        "ascii": 5
+      },
+      "$SG36204": {
+        "ascii": 8
+      },
+      "$SG36205": {
+        "ascii": 8
+      },
+      "$SG36206": {
+        "ascii": 8
+      },
+      "$SG36207": {
+        "ascii": 8
+      },
+      "$SG36208": {
+        "ascii": 5
+      },
+      "$SG36209": {
+        "ascii": 5
+      },
+      "$SG36210": {
+        "ascii": 5
+      },
+      "$SG36211": {
+        "ascii": 5
+      },
+      "$SG36216": {
+        "utf16": 6
+      },
+      "$SG36226": {
+        "utf16": 6
+      },
+      "$SG36236": {
+        "utf16": 6
+      },
+      "$SG36246": {
+        "utf16": 6
+      },
+      "$SG36255": {
+        "ascii": 8
+      },
+      "$SG36256": {
+        "ascii": 5
+      },
+      "$SG36259": {
+        "ascii": 8
+      },
+      "$SG36260": {
+        "ascii": 5
+      },
+      "$SG36263": {
+        "ascii": 8
+      },
+      "$SG36264": {
+        "ascii": 5
+      },
+      "$SG36266": {
+        "ascii": 8
+      },
+      "$SG36267": {
+        "ascii": 8
+      },
+      "$SG36268": {
+        "ascii": 5
+      },
+      "$SG36269": {
+        "ascii": 5
+      },
+      "$SG36271": {
+        "ascii": 8
+      },
+      "$SG36272": {
+        "ascii": 8
+      },
+      "$SG36273": {
+        "ascii": 8
+      },
+      "$SG36274": {
+        "ascii": 5
+      },
+      "$SG36275": {
+        "ascii": 5
+      },
+      "$SG36276": {
+        "ascii": 5
+      },
+      "$SG36278": {
+        "ascii": 8
+      },
+      "$SG36279": {
+        "ascii": 8
+      },
+      "$SG36280": {
+        "ascii": 8
+      },
+      "$SG36281": {
+        "ascii": 8
+      },
+      "$SG36282": {
+        "ascii": 5
+      },
+      "$SG36283": {
+        "ascii": 5
+      },
+      "$SG36284": {
+        "ascii": 5
+      },
+      "$SG36285": {
+        "ascii": 5
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5e2148c47ba86db094441609be04d26d27c11f7463ac389cc2f26906a3426347",
+      "inputs_sha256": "b29984b80e7a4c73121ee125516f0248a35cfe3c630e97aa3746639081d846b6"
     }
   },
   {
@@ -18884,7 +18884,7 @@
     },
     "match": {
       "bytes_sha256": "25482c3946f6958e4870f237fc55fd68f0141965312c0df5b2542696216ca947",
-      "inputs_sha256": "ceac0cfeeec0031617dedeb7d422d891b54a6bb97fb7c077dbaa3555ea8f0d9e"
+      "inputs_sha256": "8d8a6f84d9194fa170386468a9392f65ebc717ac959d03e6526b84bd7cf0411b"
     }
   },
   {
@@ -18925,14 +18925,14 @@
       "src/versus_hud_types.h",
       "src/versus_stacked_message.h",
       "src/versus_scene_level_types.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_mgm_audio.h",
       "src/versus_native_subsystem.h",
       "src/versus_native_class_init.h",
       "src/versus_native_class_types.h",
       "src/versus_registration_arrays.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_array_no_init.h"
     ],
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_merc_hud_effects.obj src/versus_merc_hud_effects.cpp",
     "coff_alignment": 16,
@@ -19019,7 +19019,7 @@
     },
     "match": {
       "bytes_sha256": "ef6a7ce020c443f61ccde737fde06088a542260d887f6bf10ad8b75c3e464828",
-      "inputs_sha256": "86fce733ffdc8e990206341ee38295109e7c8027e3f1492f9ffeeecbece4c4e4"
+      "inputs_sha256": "e9b92ccedec673bf12ecf1e4cb6cdd6dd9184c4d26a9c1a468a7d4b89289431d"
     }
   },
   {
@@ -19060,14 +19060,14 @@
       "src/versus_hud_types.h",
       "src/versus_stacked_message.h",
       "src/versus_scene_level_types.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_mgm_audio.h",
       "src/versus_native_subsystem.h",
       "src/versus_native_class_init.h",
       "src/versus_native_class_types.h",
       "src/versus_registration_arrays.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_array_no_init.h"
     ],
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_merc_hud_effects.obj src/versus_merc_hud_effects.cpp",
     "coff_alignment": 16,
@@ -19154,7 +19154,7 @@
     },
     "match": {
       "bytes_sha256": "3d8c9b27d88260f0ad6d3dd3ed2689a9d9fb06ee79c38d3dbbeebeb2c190b6fe",
-      "inputs_sha256": "b8f4f17cbe03c5f3fd9960f68c408cb68f35b1b114219f60a99b519be5bb4e48"
+      "inputs_sha256": "26e6dadd72d66e6854375d87ae9aeb3656945d92cdb9306ffbf0d2748decd142"
     }
   },
   {
@@ -19718,7 +19718,7 @@
     },
     "match": {
       "bytes_sha256": "80beff478e8fa37145e0dd26510f94c228b36fb2b3a49c6521f8b37f8f1213b5",
-      "inputs_sha256": "ca71b1acb2ab02c0e27fbdf3279a01d5add498da58c8098b1d9a6c7a89170155"
+      "inputs_sha256": "211a788cc608dfc59ad46054bedb0881b69b26fb197f61a0bfc751ce09f39da8"
     },
     "inputs": [
       "src/versus_spy_hud_update.cpp",
@@ -19910,7 +19910,7 @@
     },
     "match": {
       "bytes_sha256": "8e21abc69bc88b0819a12b3e088fdd349757ccf4430a88b07a72962e509eb028",
-      "inputs_sha256": "458aae4e72f46f9ce114a9621d9a8396c0140b004aea80bcf18cdaa11a94e74f"
+      "inputs_sha256": "ac2ce34440c295a4ec2ff224f8ba5fd1d8bdd615a87c1553a79fd76ad29fabb3"
     },
     "inputs": [
       "src/versus_spy_hud_energy_gauge.cpp",
@@ -20265,12 +20265,12 @@
       "src/unreal_math.h",
       "src/unreal_containers.h",
       "src/versus_scene_level_types.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_hud_objective_types.h",
       "src/versus_sbase_interaction_types.h",
       "src/versus_hud_types.h",
-      "src/versus_stacked_message.h"
+      "src/versus_stacked_message.h",
+      "src/versus_array_no_init.h"
     ],
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_spy_hud_radar.obj src/versus_spy_hud_radar.cpp",
     "coff_alignment": 16,
@@ -20393,7 +20393,7 @@
     },
     "match": {
       "bytes_sha256": "3241221012b0187163815192fe20e3991089094c8130bccb9b9fe7824c360e21",
-      "inputs_sha256": "fa3382cc2aa48940941e9131df3378927cfa3112a8b67bc071186843d9a3e54d"
+      "inputs_sha256": "d12d831149a6a341de74d4a1209f5b4582edfc5fc2282ceca38f9a48c8e02fb9"
     }
   },
   {
@@ -22283,7 +22283,6 @@
       "src/versus_game_replication_info.h",
       "src/versus_unreal_actor.h",
       "src/versus_unreal_object.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_persistent_data.h",
       "src/versus_persistent_data_types.h",
@@ -22304,7 +22303,8 @@
       "src/versus_mgm_children.h",
       "src/versus_mgm_key_states.h",
       "src/versus_mgm_interpolator.h",
-      "src/versus_mgm_contents.h"
+      "src/versus_mgm_contents.h",
+      "src/versus_array_no_init.h"
     ],
     "coff_alignment": 16,
     "link_bindings": {
@@ -22796,7 +22796,7 @@
     },
     "match": {
       "bytes_sha256": "6a280918e42dedd696588a385d9c84cd0307a2bb9468e94930505798b5fe2580",
-      "inputs_sha256": "359b492799efbd6f3277c974e4d180003ccd928cd10ce7b2a9e3b15a8eb0f6aa"
+      "inputs_sha256": "bbc22ce5dabc5c6c643a0857b5e07f03f0f5837c444c4537b993dd3b52e4aec4"
     }
   },
   {
@@ -22820,7 +22820,6 @@
       "src/versus_game_replication_info.h",
       "src/versus_unreal_actor.h",
       "src/versus_unreal_object.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_mgm_hud_pages.h",
       "src/versus_mgm_screen_types.h",
@@ -22844,7 +22843,8 @@
       "src/versus_mgm_localize.h",
       "src/versus_mgm_localize.cpp",
       "src/versus_name_registry.h",
-      "src/versus_core_name_table.h"
+      "src/versus_core_name_table.h",
+      "src/versus_array_no_init.h"
     ],
     "build_command": "cl /nologo /O2 /Gy /GF /GL /c /Folocal/versus_spectator_hud_players.obj src/versus_spectator_hud_players.cpp",
     "ltcg_context": [
@@ -23105,7 +23105,7 @@
     "identification": "Slot 15 of the SpectatorHudPage table at 0x10be0e98. Reflected SHud::bShowConnectedPlayers gates the A_PCConnectedPlayers area, whose rows are populated from GameReplicationInfo::PRIArray. The two teams show names, lives and objectives or kills. The final player pass filters dedicated-server spectators. See evidence/versus-spectator-hud-players.md for the compiler comparison.",
     "match": {
       "bytes_sha256": "e45db50efd50e8325713d0a7cd8a4b4b95d440148735ff8b7318d5b39741f9b8",
-      "inputs_sha256": "73305b21e521302a1b3107dad55975deca404101fde2018d28f6d338365fa880"
+      "inputs_sha256": "619dc7410bf3b860259f5fcec5fa2d60d4021e71b7021f3422bcfff725c90e3e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -23697,7 +23697,6 @@
       "src/versus_game_replication_info.h",
       "src/versus_unreal_actor.h",
       "src/versus_unreal_object.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_native_class_init.h",
       "src/versus_native_class_types.h",
@@ -23705,7 +23704,8 @@
       "src/versus_malloc.h",
       "src/versus_arrays.h",
       "src/versus_globals.h",
-      "src/versus_stock_class_objects.h"
+      "src/versus_stock_class_objects.h",
+      "src/versus_array_no_init.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_player_settings.obj src/versus_mgm_player_settings.cpp",
@@ -23719,7 +23719,7 @@
     },
     "match": {
       "bytes_sha256": "b5ab848f449ee6246e2bf22e0d3aab3042987f363e5710a7b8b11a84ebc72cc1",
-      "inputs_sha256": "b60b73a00f37374e917104734166c219845b31f561ab63ca68402e242e961788"
+      "inputs_sha256": "e3b04dd5281f5ce0ba7094a41c0fef7ba797f4ce694c00ff01f00c75c2ce460d"
     },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -23809,7 +23809,6 @@
       "src/versus_game_replication_info.h",
       "src/versus_unreal_actor.h",
       "src/versus_unreal_object.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_native_class_init.h",
       "src/versus_native_class_types.h",
@@ -23817,7 +23816,8 @@
       "src/versus_malloc.h",
       "src/versus_arrays.h",
       "src/versus_globals.h",
-      "src/versus_stock_class_objects.h"
+      "src/versus_stock_class_objects.h",
+      "src/versus_array_no_init.h"
     ],
     "rebuilt_symbol": "?GetMgmGameReplicationInfo@@YAPAVAGameReplicationInfo@@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -23832,7 +23832,7 @@
     },
     "match": {
       "bytes_sha256": "9a507724afffb4015102c9e886df38f921210545df5df4825efe1aff43dabff8",
-      "inputs_sha256": "fc0d1085d6d9a747b5d04834d182b0f113c0def8ab6141f196e975bf6de96822"
+      "inputs_sha256": "ea09dada97bc17cc559681b6473b100c35246457c786383d8e3f06bcf9c5c782"
     },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -23963,7 +23963,6 @@
       "src/versus_game_replication_info.h",
       "src/versus_unreal_actor.h",
       "src/versus_unreal_object.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_native_class_init.h",
       "src/versus_native_class_types.h",
@@ -23971,7 +23970,8 @@
       "src/versus_malloc.h",
       "src/versus_arrays.h",
       "src/versus_globals.h",
-      "src/versus_stock_class_objects.h"
+      "src/versus_stock_class_objects.h",
+      "src/versus_array_no_init.h"
     ],
     "rebuilt_symbol": "?ApplyPlayerSettings@MgmGameScreen@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -24050,7 +24050,7 @@
     },
     "match": {
       "bytes_sha256": "4d2c6719edafb51722f3cd70ed79d77791ebb7994280d1f15f570eec547cbcfe",
-      "inputs_sha256": "353e4be4ee58f3aff9fce8fcab905ccfaf370fa043a104cfb99b7612a2d20314"
+      "inputs_sha256": "9c7db87a0f271ba454bfde620951a19897cc83f76931b4394e8f6f1d2ec11579"
     }
   },
   {
@@ -24084,7 +24084,6 @@
       "src/versus_game_replication_info.h",
       "src/versus_unreal_actor.h",
       "src/versus_unreal_object.h",
-      "src/versus_ltcg.h",
       "src/versus_info.h",
       "src/versus_native_class_init.h",
       "src/versus_native_class_types.h",
@@ -24092,7 +24091,8 @@
       "src/versus_malloc.h",
       "src/versus_arrays.h",
       "src/versus_globals.h",
-      "src/versus_stock_class_objects.h"
+      "src/versus_stock_class_objects.h",
+      "src/versus_array_no_init.h"
     ],
     "rebuilt_symbol": "?ReadPlayerSettings@MgmGameScreen@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -24171,7 +24171,7 @@
     },
     "match": {
       "bytes_sha256": "1281858543db9fd69bb20ee806a754b36d84af13eddfaa31509d69df8ca4277c",
-      "inputs_sha256": "d36dff0435e7291cb72d8fcd09faa47c059e65182c8ce47a02bfc7497eb61394"
+      "inputs_sha256": "2e9d8ddcaa66c2bd8a8a45f28910fe37f36d9f14b963ac9fc54ec2e9daefd7cf"
     }
   },
   {

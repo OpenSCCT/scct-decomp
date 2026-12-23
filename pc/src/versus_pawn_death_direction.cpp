@@ -37,7 +37,7 @@ INT ASBasePawn::ChooseDeathDirection(INT Wanted)
         }
         case DEATH_Left: {
             FCoords Coords = GMath.UnitCoords * Rotation;
-            FVector Dir = TransformVector(FVector(0.f, -1.f, 0.f), Coords);
+            FVector Dir = FVector(0.f, -1.f, 0.f).TransformVectorBy(Coords);
             if (!GetLevel()->SinglePointCheck(Hit, Location + Dir * CollisionRadius * 2.f, Extent,
                                               0x97, GetLevel()->GetLevelInfo(), 0))
                 break;
@@ -55,7 +55,8 @@ INT ASBasePawn::ChooseDeathDirection(INT Wanted)
         }
         case DEATH_Right: {
             FCoords Coords = GMath.UnitCoords * Rotation;
-            FVector Dir = TransformVector(GMath_UnitY, Coords);
+            const FVector &Side = GMath_UnitY;
+            FVector Dir = Side.TransformVectorBy(Coords);
             if (!GetLevel()->SinglePointCheck(Hit, Location + Dir * CollisionRadius * 2.f, Extent,
                                               0x97, GetLevel()->GetLevelInfo(), 0))
                 break;
@@ -73,7 +74,7 @@ INT ASBasePawn::ChooseDeathDirection(INT Wanted)
         }
         case DEATH_Back: {
             FCoords Coords = GMath.UnitCoords * Rotation;
-            FVector Dir = TransformVector(FVector(-1.f, 0.f, 0.f), Coords);
+            FVector Dir = FVector(-1.f, 0.f, 0.f).TransformVectorBy(Coords);
             if (!GetLevel()->SinglePointCheck(Hit, Location + Dir * CollisionRadius * 2.f, Extent,
                                               0x97, GetLevel()->GetLevelInfo(), 0))
                 break;

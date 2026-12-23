@@ -9,42 +9,6 @@
 #include "versus_sbase_classes.h"
 #include "versus_memory_operators.h"
 
-// ADecorationList::~ADecorationList
-ADecorationList::~ADecorationList()
-{
-    ConditionalDestroy();
-}
-
-// AEmitter::~AEmitter
-AEmitter::~AEmitter()
-{
-    ConditionalDestroy();
-}
-
-// UMaterialSequence::~UMaterialSequence
-UMaterialSequence::~UMaterialSequence()
-{
-    ConditionalDestroy();
-}
-
-// UMaterialSwitch::~UMaterialSwitch
-UMaterialSwitch::~UMaterialSwitch()
-{
-    ConditionalDestroy();
-}
-
-// UInteractionMaster::~UInteractionMaster
-UInteractionMaster::~UInteractionMaster()
-{
-    ConditionalDestroy();
-}
-
-// UPolys::~UPolys
-UPolys::~UPolys()
-{
-    ConditionalDestroy();
-}
-
 // ATeamInfo::~ATeamInfo
 ATeamInfo::~ATeamInfo()
 {
@@ -87,20 +51,8 @@ UPalette::~UPalette()
     ConditionalDestroy();
 }
 
-// UGUIMultiComponent::~UGUIMultiComponent
-UGUIMultiComponent::~UGUIMultiComponent()
-{
-    ConditionalDestroy();
-}
-
 // UGUIPageWaitLaunch::~UGUIPageWaitLaunch
 UGUIPageWaitLaunch::~UGUIPageWaitLaunch()
-{
-    ConditionalDestroy();
-}
-
-// UGUIList::~UGUIList
-UGUIList::~UGUIList()
 {
     ConditionalDestroy();
 }
@@ -165,38 +117,8 @@ ASBombTargetInteraction::~ASBombTargetInteraction()
     ConditionalDestroy();
 }
 
-// ASVolumetricSensor::~ASVolumetricSensor
-ASVolumetricSensor::~ASVolumetricSensor()
-{
-    ConditionalDestroy();
-}
-
-// ASTriggerLight::~ASTriggerLight
-ASTriggerLight::~ASTriggerLight()
-{
-    ConditionalDestroy();
-}
-
 // ASSpyBulletLauncher::~ASSpyBulletLauncher
 ASSpyBulletLauncher::~ASSpyBulletLauncher()
-{
-    ConditionalDestroy();
-}
-
-// ASProjMarqueurSpy::~ASProjMarqueurSpy
-ASProjMarqueurSpy::~ASProjMarqueurSpy()
-{
-    ConditionalDestroy();
-}
-
-// ASBasePawn::~ASBasePawn
-ASBasePawn::~ASBasePawn()
-{
-    ConditionalDestroy();
-}
-
-// ASMission::~ASMission
-ASMission::~ASMission()
 {
     ConditionalDestroy();
 }

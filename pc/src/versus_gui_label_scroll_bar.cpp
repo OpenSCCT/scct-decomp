@@ -12,7 +12,7 @@ void UGUIVertScrollBarLabel::PreDraw(UCanvas *Canvas)
         Controls(1)->SetPosition(Width, Width, ActualLeft(), ActualTop());
         Controls(2)->SetPosition(Width, Width, ActualLeft(), ActualTop() + Height - Width);
 
-        FLOAT ZoneHeight = Controls(0)->ActualHeight();
+        FLOAT ZoneHeight = Controls(0)->ActualHeight();   // NOTE: original never uses it
         GripHeight = 20.f;
         UGUIComponent *Zone = Controls(0);
         FLOAT Offset = (FLOAT)floor(((Zone->ActualHeight()) - GripHeight) * GripTop);

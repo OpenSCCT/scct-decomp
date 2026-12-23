@@ -8,6 +8,7 @@
 #include "versus_malloc.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_debug_log.h"
 #include "versus_core_math.h"
 
 
@@ -289,8 +290,7 @@ void UGameEngine::UnnamedVirtual26()
     else
     {
         if (!Browse(FURL(&LastURL, L"?failed", TRAVEL_Absolute), 0, Error) && Error != L"")
-        {
-        }
+            DebugLogf(L"Disconnect failed: %s", *Error);
     }
 }
 

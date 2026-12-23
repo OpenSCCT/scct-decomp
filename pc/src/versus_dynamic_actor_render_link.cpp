@@ -30,17 +30,6 @@ template <class T> __declspec(noinline) INT RemoveItem(TArray<T> &Array, const T
     return OriginalNum - Array.Num();
 }
 
-struct FLeafRef {
-    unsigned short Index;
-    unsigned short unk_2;
-};
-
-class UModel {
-public:
-    BYTE unk_00[0xbc];
-    FLeafRef *Leaves;
-};
-
 class ULevel {
 public:
     BYTE unk_00[0x13c];

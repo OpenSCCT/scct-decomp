@@ -1,8 +1,7 @@
 // versus_new_object_item_controls.cpp -- the controls of the line that offers a new object
 //
-// The function of versus_new_object_item_focus.cpp, with the allocation written as the plain new
-// that the clean-up code shows: it releases the control through operator delete(void *) and passes
-// no tag.
+// The allocation is a plain new, as the clean-up code shows: it releases the control through
+// operator delete(void *) and passes no tag.
 #include "versus_property_items.h"
 #include "versus_property_sort.h"
 
@@ -39,7 +38,7 @@ void FNewObjectItem::OnItemSetFocus()
         FDelegate(this, (TDelegate)&FNewObjectItem::OnComboSelectionEndOk);
     ComboControl->SelectionEndCancelDelegate =
         FDelegate(this, (TDelegate)&FNewObjectItem::OnComboSelectionEndCancel);
-    ComboControl->OpenWindow(0);
+    ComboControl->OpenWindow(0, 1);
     ComboControl->MoveWindow(FRect(ComboRect.Min - HolderRect.Min, ComboRect.Max - HolderRect.Min),
         1);
 

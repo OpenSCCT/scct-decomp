@@ -3,9 +3,9 @@
 //
 // Names follow the retail strings, the known symbols of the callees and what each step does.
 #include "versus_core_objects.h"
-#include "versus_core_exec.h"
-#include "versus_core_notify_hook.h"
+#include "versus_launch_exec_hook.h"
 #include "versus_core_globals.h"
+#include "versus_debug_log.h"
 #include "versus_app_instance.h"
 #include "versus_core_file_manager.h"
 #include "versus_object_globals.h"
@@ -79,40 +79,12 @@ public:
 };
 #define GConfig ((FConfigFiles *)GConfig)
 
-class FExecHook : public FExec, public FNotifyHook {
-public:
-    void *Preferences;
-    FExecHook() : Preferences(0) {}
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-    virtual void NotifyDestroy(void *Src);
-};
+#include "versus_window_dialogs.h"
 
-// The wizard dialog, and its page for a failed start.
-class UnnamedOwnerWindow;
-class WWizardPage {
-    BYTE unk_00[0x218];
-};
-class WDialog {
-public:
-    virtual ~WDialog();
-    virtual INT VirtualSlot58(HINSTANCE Instance);
-};
-class WWizardDialog : public WDialog {
-public:
-    virtual void Advance(WWizardPage *Page);
-};
-class UnnamedDialog_6b20 : public WWizardDialog {
-public:
-    BYTE unk_04[0x34c];
-    FString Title;
-    UnnamedDialog_6b20();
-    ~UnnamedDialog_6b20();
-};
-class UnnamedDialog_71d0 : public WWizardPage {
-public:
-    UnnamedDialog_71d0(UnnamedOwnerWindow *InWizard);
-    void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
-};
+inline void *operator new(unsigned int Size)
+{
+    return GMalloc->Malloc(Size, L"new");
+}
 
 class UEngineClass : public UClass {
 public:
@@ -150,7 +122,7 @@ template<class T> inline T *ConstructObject(UClass *Class, UObject *InOuter = GO
 // InitEngine: creates and starts the engine, or returns 0 when the wizard was cancelled.
 UGameEngine *InitEngine()
 {
-    double StartTime = appSeconds();    // nothing left in this build reads it
+    double StartTime = appSeconds();
     static FExecHook GLocalHook;
     GExec = &GLocalHook;
 
@@ -183,10 +155,10 @@ UGameEngine *InitEngine()
     }
 
     if (GIsClient) {
-        UnnamedDialog_6b20 Wizard;
+        WConfigWizard Wizard;
         WWizardPage *Page = 0;
         if (ParseParam(GCmdLine, L"safe") || appStrfind(GCmdLine, L"readini")) {
-            Page = new UnnamedDialog_71d0((UnnamedOwnerWindow *)&Wizard);
+            Page = new WConfigPageSafeMode(&Wizard);
             Wizard.Title = L"Unreal Engine Safe Mode";
         }
         if (Page) {
@@ -209,6 +181,7 @@ UGameEngine *InitEngine()
     CreatePersistentData(Engine);
     MakeProfileDirectory();
     Engine->Init();
+    DebugLogf(L"Startup time: %f seconds", appSeconds() - StartTime);
     return Engine;
 }
 

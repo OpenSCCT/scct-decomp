@@ -2,19 +2,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_input_globals.h"
+#include "versus_stats_arrays.h"
+#include "versus_windows_viewport_window.h"
 
 const TCHAR *appPackage();
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-
-class WWindow {
-public:
-    virtual void GetWindowClassName(TCHAR *Result) = 0;
-};
-
-class WWindowsViewportWindow : public WWindow {
-public:
-    virtual void GetWindowClassName(TCHAR *Result);
-};
 
 // WWindowsViewportWindow::GetWindowClassName
 void WWindowsViewportWindow::GetWindowClassName(TCHAR *Result)

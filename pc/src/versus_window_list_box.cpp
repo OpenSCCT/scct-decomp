@@ -13,18 +13,10 @@
 #define HIWORD(Value) ((_WORD)((DWORD)(Value) >> 16))
 #define LOWORD(Value) ((_WORD)(Value))
 
-class WListBox : public WControl {
-public:
-    void SetCaret(INT Index, UBOOL bScrollIntoView)
-    {
-        SendMessageX(*this, LB_SETCARETINDEX, Index, bScrollIntoView);
-    }
-    INT SetCurrent(INT Index, UBOOL bScrollIntoView);
-    INT ItemFromPoint(FPoint Point);
-
-    BYTE unk_40[0x88 - 0x40];
-    UBOOL bMultiSelect;            // guess: chosen when the box takes several selections
-};
+inline void WListBox::SetCaret(INT Index, UBOOL bScrollIntoView)
+{
+    SendMessageX(*this, LB_SETCARETINDEX, Index, bScrollIntoView);
+}
 
 // WListBox::SetCurrent: selects one entry and moves the caret to it.
 INT WListBox::SetCurrent(INT Index, UBOOL bScrollIntoView)
@@ -41,8 +33,9 @@ INT WListBox::SetCurrent(INT Index, UBOOL bScrollIntoView)
     }
 }
 
-// WListBox::ItemFromPoint: the entry under a point, or -1.
-INT WListBox::ItemFromPoint(FPoint Point)
+// WListBox::ItemFromPoint: the entry under a point, or -1. The link expands it at most of its
+// calls; noinline stands for the one that calls it.
+__declspec(noinline) inline INT WListBox::ItemFromPoint(FPoint Point)
 {
     LONG Result = SendMessageX(*this, LB_ITEMFROMPOINT, 0, MAKELONG(Point.X, Point.Y));
     return HIWORD(Result) ? LB_ERR : LOWORD(Result);

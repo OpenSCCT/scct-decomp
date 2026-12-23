@@ -59,7 +59,7 @@ public:
                        UBOOL bUnknown);
     UBOOL MoveActor(AActor *Actor, const FVector &Delta, const FRotator &NewRotation,
                     FCheckResult &Hit, UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases,
-                    UBOOL bNoFail, UBOOL bUnknown);
+                    UBOOL bNoFail, FVector *Refused);
 };
 
 #endif // VERSUS_PLAYER_CAM_LEVEL_H

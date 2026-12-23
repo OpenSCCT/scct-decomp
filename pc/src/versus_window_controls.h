@@ -21,9 +21,6 @@ typedef struct HWND__ *HWND;
 typedef unsigned int UINT, WPARAM;
 typedef long LONG, LPARAM, LRESULT;
 
-#if defined(WINDOW_PROPERTIES) || defined(WINDOW_WIZARD)
-
-#endif
 class FArray
 {
 public:
@@ -69,189 +66,9 @@ public:
     }
 };
 
-#ifdef WINDOW_WIZARD
-
-#endif
-
-typedef void (FCommandTarget::*TDelegate)();
-
 class WControl;
-class WWindow : public FCommandTarget
-{
-public:
-    HWND hWnd;
-    FName PersistentName;
-    WORD ControlId, TopControlId;
-    BITFIELD Destroyed : 1;
-    BITFIELD MdiChild : 1;
-    WWindow *OwnerWindow;
-    void *NotifyHook;
-    void *Snoop;
-    TArray<WControl *> Controls;
-    INT unk_2c[3];
-    INT unk_38;
-
-    WWindow(FName InPersistentName = FName(NAME_None), WWindow *InOwnerWindow = 0)
-        : hWnd(0), PersistentName(InPersistentName), ControlId(0), TopControlId(0x2000),
-          Destroyed(0), MdiChild(0), OwnerWindow(InOwnerWindow), NotifyHook(0), Snoop(0),
-          unk_38(0)
-    {}
-    virtual ~WWindow();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void DoDestroy();
-#ifdef WINDOW_WIZARD
-    operator HWND() const { return hWnd; }
-#endif
-    void MaybeDestroy()
-    {
-        if (!Destroyed) {
-            Destroyed = 1;
-            DoDestroy();
-        }
-    }
-};
-
-class WDialog : public WWindow
-{
-public:
-    WDialog(FName InPersistentName, INT InDialogId, WWindow *InOwnerWindow = 0)
-        : WWindow(InPersistentName, InOwnerWindow)
-    {
-        ControlId = InDialogId;
-    }
-#ifdef WINDOW_WIZARD
-    void OnInitDialog();
-#endif
-#ifdef WINDOW_ERROR_HANDLER
-    virtual INT VirtualSlot58(struct HINSTANCE__ *Instance);
-#endif
-};
-
-#ifdef WINDOW_WIZARD
-// One page of a wizard dialog.
-class WWizardPage : public WDialog
-{
-public:
-    WWindow *Owner;
-    WWizardPage(const TCHAR *InText, INT InControlId, WWindow *InOwner);
-};
-#endif
-
-class WControl : public WWindow
-{
-public:
-    WNDPROC WindowDefWndProc;
-    WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc);
-};
-
-class WButton : public WControl
-{
-public:
-    FDelegate ClickDelegate;
-    FDelegate DoubleClickDelegate;
-    FDelegate PushDelegate;
-    FDelegate UnPushDelegate;
-    FDelegate SetFocusDelegate;
-    FDelegate KillFocusDelegate;
-    void *Unknown88;
-    INT Unknown8c;
-    INT Unknown90;
-    static WNDPROC SuperProc;
-    WButton(WWindow *InOwner, INT InId = 0, FDelegate InClicked = FDelegate(), WNDPROC InSuperProc = 0);
-    ~WButton();
-};
-
-class WCheckBox : public WButton
-{
-public:
-    UBOOL bChecked;
-    INT Style;
-    WCheckBox(WWindow *InOwner, INT InId = 0, FDelegate InClicked = FDelegate())
-        : WButton(InOwner, InId, InClicked), bChecked(0), Style(5) {}
-    ~WCheckBox();
-};
-
-class WListBox : public WControl
-{
-public:
-    FDelegate DoubleClickDelegate;
-    FDelegate SelectionChangeDelegate;
-    FDelegate SelectionCancelDelegate;
-    FDelegate SetFocusDelegate;
-    FDelegate KillFocusDelegate;
-    FDelegate RightClickDelegate;
-    INT unk_88;
-    static WNDPROC SuperProc;
-    WListBox(WWindow *InOwner, INT InId = 0) : WControl(InOwner, InId, SuperProc), unk_88(0) {}
-    ~WListBox();
-};
-
-class WItemBox : public WListBox
-{
-public:
-    WItemBox(WWindow *InOwner, INT InId = 0);
-    ~WItemBox();
-};
-
-class WEdit : public WControl
-{
-public:
-    FDelegate ChangeDelegate;
-    FDelegate SelectionChangeDelegate;
-    static WNDPROC SuperProc;
-    WEdit(WWindow *InOwner, INT InId = 0, WNDPROC InSuperProc = 0)
-        : WControl(InOwner, InId, InSuperProc ? InSuperProc : SuperProc) {}
-    ~WEdit();
-};
-
-class WLabel : public WControl
-{
-public:
-    static WNDPROC SuperProc;
-    WLabel(WWindow *InOwner, INT InId = 0) : WControl(InOwner, InId, SuperProc) {}
-    ~WLabel();
-};
 
 class WTerminal;
-
-// The edit control a terminal types into.
-class WEditTerminal : public WEdit
-{
-public:
-    WTerminal *OwnerTerminal;
-    WEditTerminal(WTerminal *InOwner, INT InId = 0);
-    ~WEditTerminal();
-};
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *Text, INT Event);
-};
-
-class WTerminalBase : public WWindow
-{
-public:
-    WTerminalBase(FName InPersistentName, WWindow *InOwnerWindow)
-        : WWindow(InPersistentName, InOwnerWindow) {}
-    ~WTerminalBase();
-};
-
-// A scrolling text window that is also an output device.
-class WTerminal : public WTerminalBase, public FOutputDevice
-{
-public:
-    WEditTerminal Display;
-    INT Chars;
-    INT MaxLines;
-    INT SlackLines;
-    TCHAR Typing[256];
-    UBOOL Shown;
-    WTerminal(FName InPersistentName, WWindow *InOwnerWindow);
-    ~WTerminal();
-};
 
 class FString
 {
@@ -272,34 +89,8 @@ public:
 #endif
 };
 
-// The log window: a terminal with an icon in the notification area.
-class WLog : public WTerminal
-{
-public:
-    UINT NidMessage;
-    const TCHAR *&LogFilename;
-    FString LogName;
-    WLog(const TCHAR *InLogName, const TCHAR *&InLogFilename, FName InPersistentName,
-        WWindow *InOwnerWindow = 0);
-    ~WLog();
-};
-
-// The dialog that reports a critical error: the text, three buttons and the two strings to show.
-class WCrashBoxDialog : public WDialog
-{
-public:
-    WEdit Display;
-    WCheckBox CopyButton;
-    WCheckBox OkButton;
-    WCheckBox CancelButton;
-    FString Caption;
-    FString Message;
-    WCrashBoxDialog(const TCHAR *InCaption, const TCHAR *InMessage);
-    ~WCrashBoxDialog();
-    void OnCopy();
-    void EndDialogTrue();
-    void EndDialogFalse();
-};
+#include "versus_window_terminals.h"
+#include "versus_window_dialogs.h"
 
 inline WEditTerminal::WEditTerminal(WTerminal *InOwner, INT InId)
     : WEdit(InOwner, InId), OwnerTerminal(InOwner) {}

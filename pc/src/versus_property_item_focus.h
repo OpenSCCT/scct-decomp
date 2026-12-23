@@ -271,368 +271,58 @@ class FArchive;
 class FTreeItem;
 class WControl;
 
-typedef void (FCommandTarget::*TDelegate)();
+#include "versus_window_tree_items.h"
 
-class WWindow : public FCommandTarget {
-public:
-    HWND hWnd;
-    FName PersistentName;
-    _WORD ControlId, NextControlId;
-    BITFIELD Destroyed : 1;
-    BITFIELD MdiChild : 1;
-    WWindow *OwnerWindow;
-    FNotifyHook *NotifyHook;
-    void *Snoop;
-    TArray<WControl *> Controls;
-    INT unk_2c[3];
-    INT unk_38;
+inline void WWindow::MoveWindow(FRect Rect, UBOOL bRepaint)
+{
+    ::MoveWindow(hWnd, Rect.Min.X, Rect.Min.Y, Rect.Width(), Rect.Height(), bRepaint);
+}
 
-    WWindow(WWindow *InOwnerWindow = 0, FName InPersistentName = NAME_None)
-        : hWnd(0), PersistentName(InPersistentName), ControlId(0), NextControlId(0x2000),
-          Destroyed(0), MdiChild(0), OwnerWindow(InOwnerWindow), NotifyHook(0), Snoop(0), unk_38(0)
-    {
-    }
-    operator HWND() const { return hWnd; }
+inline void WLabel::OpenWindow(UBOOL bVisible)
+{
+    WWindow *Parent = OwnerWindow;
+    PerformCreateWindowEx(WS_EX_CLIENTEDGE, 0, WS_CHILD | (bVisible ? WS_VISIBLE : 0), 0, 0, 0, 0,
+        Parent->hWnd, (HMENU)ControlId, (HINSTANCE)hInstance);
+    SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
+}
 
-    virtual ~WWindow();
-    virtual void Show(UBOOL bShow);
-    virtual void Serialize(FArchive &Ar);
-    virtual const TCHAR *GetPackageName();
-    virtual void DoDestroy();
-    virtual void GetWindowClassName(TCHAR *Result);
-    virtual LONG WndProc(UINT Message, UINT wParam, LONG lParam);
-    virtual LONG CallDefaultProc(UINT Message, UINT wParam, LONG lParam);
-    virtual UBOOL VirtualSlot9(UINT Message, UINT wParam, LONG lParam);
-    virtual FString GetText();
-    virtual void SetText(const TCHAR *Text);
-    virtual INT GetLength();
-    virtual void VirtualSlot13(HWND Sender, COPYDATASTRUCT *Data);
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19(INT Command);
-    virtual UBOOL VirtualSlot20(INT Command);
-    virtual void VirtualSlot21(UBOOL bActive);
-    virtual void VirtualSlot22(TCHAR Char);
-    virtual void VirtualSlot23(TCHAR Key);
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27(UBOOL bShow);
-    virtual void VirtualSlot28();
-    virtual UBOOL VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45(DWORD Flags, FPoint Location);
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual UBOOL VirtualSlot54();
-    virtual UBOOL VirtualSlot55();
-    virtual void OnDestroy();
+inline void WEdit::OpenWindow(UBOOL bVisible, UBOOL bMultiline, UBOOL bReadOnly)
+{
+    WWindow *Parent = OwnerWindow;
+    PerformCreateWindowEx(WS_EX_CLIENTEDGE, 0,
+        WS_CHILD | (bVisible ? WS_VISIBLE : 0) | ES_AUTOHSCROLL | ES_AUTOVSCROLL
+            | (bMultiline ? ES_MULTILINE | WS_VSCROLL : 0) | (bReadOnly ? ES_READONLY : 0),
+        0, 0, 0, 0, Parent->hWnd, (HMENU)ControlId, (HINSTANCE)hInstance);
+    SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
+}
 
-    void PerformCreateWindowEx(DWORD ExStyle, const TCHAR *WindowName, DWORD Style, INT X, INT Y,
-        INT Width, INT Height, HWND Parent, HMENU Menu, HINSTANCE Instance);
-    void MoveWindow(FRect Rect, UBOOL bRepaint)
-    {
-        ::MoveWindow(hWnd, Rect.Min.X, Rect.Min.Y, Rect.Width(), Rect.Height(), bRepaint);
-    }
-    static LONG __stdcall StaticProc(HWND Window, UINT Message, UINT wParam, LONG lParam);
-};
+inline void WTrackBar::OpenWindow(UBOOL bVisible)
+{
+    PerformCreateWindowEx(WS_EX_CLIENTEDGE, 0,
+        WS_CHILD | (bVisible ? WS_VISIBLE : 0) | (ManualTicks ? 0 : TBS_AUTOTICKS), 0, 0, 0, 0,
+        *OwnerWindow, (HMENU)ControlId, (HINSTANCE)hInstance);
+}
 
-class WControl : public WWindow {
-public:
-    WNDPROC WindowDefWndProc;
-    WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc);
-};
+inline void WTrackBar::SetTicFreq(INT Frequency)
+{
+    SendMessageX(*this, TBM_SETTICFREQ, Frequency, 0);
+}
 
-class WLabel : public WControl {
-public:
-    static WNDPROC SuperProc;
-    WLabel(WWindow *InOwner, INT InId = 0, WNDPROC InSuperProc = 0)
-        : WControl(InOwner, InId, InSuperProc ? InSuperProc : SuperProc) {}
-    ~WLabel();
+inline void WTrackBar::SetRange(INT Low, INT High)
+{
+    SendMessageX(*this, TBM_SETRANGE, 1, (_WORD)Low | ((DWORD)(_WORD)High << 16));
+}
 
-    void OpenWindow(UBOOL bVisible)
-    {
-        WWindow *Parent = OwnerWindow;
-        PerformCreateWindowEx(WS_EX_CLIENTEDGE, 0, WS_CHILD | (bVisible ? WS_VISIBLE : 0), 0, 0,
-            0, 0, Parent->hWnd, (HMENU)ControlId, (HINSTANCE)hInstance);
-        SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
-    }
-};
+inline void WComboBox::OpenWindow(UBOOL bVisible, UBOOL bSort)
+{
+    PerformCreateWindowEx(0, 0,
+        WS_CHILD | WS_VSCROLL | CBS_DROPDOWNLIST | (bSort ? CBS_SORT : 0)
+            | (bVisible ? WS_VISIBLE : 0),
+        0, 0, 64, 384, *OwnerWindow, (HMENU)ControlId, (HINSTANCE)hInstance);
+    SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
+}
 
-class WEdit : public WControl {
-public:
-    FDelegate ChangeDelegate;
-    FDelegate SelectionChangeDelegate;
-    static WNDPROC SuperProc;
-    WEdit(WWindow *InOwner, INT InId = 0, WNDPROC InSuperProc = 0)
-        : WControl(InOwner, InId, InSuperProc ? InSuperProc : SuperProc) {}
-
-    void OpenWindow(UBOOL bVisible, UBOOL bMultiline, UBOOL bReadOnly)
-    {
-        WWindow *Parent = OwnerWindow;
-        PerformCreateWindowEx(WS_EX_CLIENTEDGE, 0,
-            WS_CHILD | (bVisible ? WS_VISIBLE : 0) | ES_AUTOHSCROLL | ES_AUTOVSCROLL
-                | (bMultiline ? ES_MULTILINE | WS_VSCROLL : 0) | (bReadOnly ? ES_READONLY : 0),
-            0, 0, 0, 0, Parent->hWnd, (HMENU)ControlId, (HINSTANCE)hInstance);
-        SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
-    }
-};
-
-class WTrackBar : public WControl {
-public:
-    UBOOL ManualTicks;
-    FDelegate ThumbTrackDelegate;
-    FDelegate ThumbPositionDelegate;
-    static WNDPROC SuperProc;
-    WTrackBar(WWindow *InOwner, INT InId = 0, WNDPROC InSuperProc = 0)
-        : WControl(InOwner, InId, InSuperProc ? InSuperProc : SuperProc), ManualTicks(0) {}
-
-    void OpenWindow(UBOOL bVisible)
-    {
-        PerformCreateWindowEx(WS_EX_CLIENTEDGE, 0,
-            WS_CHILD | (bVisible ? WS_VISIBLE : 0) | (ManualTicks ? 0 : TBS_AUTOTICKS), 0, 0, 0,
-            0, *OwnerWindow, (HMENU)ControlId, (HINSTANCE)hInstance);
-    }
-    void SetTicFreq(INT Frequency) { SendMessageX(*this, TBM_SETTICFREQ, Frequency, 0); }
-    void SetRange(INT Low, INT High)
-    {
-        SendMessageX(*this, TBM_SETRANGE, 1, (_WORD)Low | ((DWORD)(_WORD)High << 16));
-    }};
-
-class WComboBox : public WControl {
-public:
-    FDelegate unk_40;
-    FDelegate unk_4c;
-    FDelegate unk_58;
-    FDelegate unk_64;
-    FDelegate unk_70;
-    FDelegate unk_7c;
-    FDelegate unk_88;
-    FDelegate unk_94;
-    FDelegate SelectionEndOkDelegate;
-    FDelegate SelectionEndCancelDelegate;
-    static WNDPROC SuperProc;
-    WComboBox(WWindow *InOwner, INT InId = 0, WNDPROC InSuperProc = 0);
-    ~WComboBox();
-
-    void OpenWindow(UBOOL bVisible, UBOOL bSort)
-    {
-        PerformCreateWindowEx(0, 0,
-            WS_CHILD | WS_VSCROLL | CBS_DROPDOWNLIST | (bSort ? CBS_SORT : 0)
-                | (bVisible ? WS_VISIBLE : 0), 0,
-            0, 64, 384, *OwnerWindow, (HMENU)ControlId, (HINSTANCE)hInstance);
-        SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
-    }
-    virtual void VirtualSlot57();
-    virtual INT AddString(const TCHAR *Text);
-    virtual FString GetString(INT Index);
-    virtual INT GetCount();
-    virtual void VirtualSlot61();
-    virtual void SetCurrent(INT Index);
-    virtual INT GetCurrent();
-    virtual INT FindString(const TCHAR *Text);
-};
-
-// A list box.
-class WListBox : public WControl {
-public:
-    FDelegate unk_40;
-    FDelegate unk_4c;
-    FDelegate unk_58;
-    FDelegate unk_64;
-    FDelegate unk_70;
-    FDelegate unk_7c;
-    UBOOL bMultiSelect;
-};
-
-// A list of tree items: each item's data is the item itself.
-class WItemBox : public WListBox {
-};
-
-// Receives the input of the control it is attached to.
-class FControlSnoop {
-public:
-    virtual void SnoopChar(WWindow *Window, INT Char);
-    virtual void SnoopKeyDown(WWindow *Window, INT Key);
-    virtual void SnoopLeftMouseDown(WWindow *Window, FPoint Location);
-    virtual void SnoopRightMouseDown(WWindow *Window, FPoint Location);
-};
-
-// A window that lists tree items.
-class WPropertiesBase : public WWindow, public FControlSnoop {
-public:
-    UBOOL ShowTreeLines;
-    WItemBox List;
-    FTreeItem *FocusItem;
-
-    virtual void VirtualSlot21(UBOOL bActive);
-    virtual void VirtualSlot33();
-    virtual UBOOL VirtualSlot54();
-    virtual void SnoopChar(WWindow *Window, INT Char);
-    virtual void SnoopKeyDown(WWindow *Window, INT Key);
-    virtual void SnoopLeftMouseDown(WWindow *Window, FPoint Location);
-    virtual void SnoopRightMouseDown(WWindow *Window, FPoint Location);
-    virtual void VirtualSlot57();
-    virtual FTreeItem *GetRoot();
-    virtual INT GetDividerWidth();
-    virtual void ResizeList();
-    virtual void SetItemFocus(UBOOL bFocus);
-    virtual void ForceRefresh();
-    virtual void BeginSplitterDrag();
-    virtual void VirtualSlot64();
-    virtual void SetValue(const TCHAR *Value);
-    virtual void ExpandAll();
-    virtual void OnDestroy();
-};
-
-class FTreeItemBase : public FCommandTarget {
-public:
-    virtual void Draw(HDC DC);
-    virtual INT GetHeight();
-    virtual void SetSelected(UBOOL bSelected);
-    virtual UBOOL IsProperty();
-};
-
-// One line of a property window, with its buttons and its children.
-class FTreeItem : public FTreeItemBase, public FControlSnoop {
-public:
-    WPropertiesBase *OwnerProperties;
-    FTreeItem *Parent;
-    UBOOL Expandable;
-    UBOOL Expanded;
-    UBOOL Sorted;
-    UBOOL Selected;
-    INT ButtonWidth;
-    TArray<WControl *> Buttons;
-    TArray<FTreeItem *> Children;
-
-    virtual void SnoopChar(WWindow *Window, INT Char);
-    virtual void SnoopKeyDown(WWindow *Window, INT Key);
-
-    FTreeItem(WPropertiesBase *InOwnerProperties, FTreeItem *InParent, UBOOL InExpandable = 0)
-        : OwnerProperties(InOwnerProperties), Parent(InParent), Expandable(InExpandable),
-          Expanded(0), Sorted(1), Selected(0), ButtonWidth(0) {}
-    virtual ~FTreeItem();
-    virtual HBRUSH GetBackgroundBrush(UBOOL bSelected);
-    virtual DWORD GetTextColor(UBOOL bSelected);
-    virtual void Serialize(FArchive &Ar);
-    virtual UBOOL SetCursor();
-    virtual FRect GetRect();
-    virtual void Redraw();
-    virtual void OnItemSetFocus();
-    virtual void OnItemKillFocus(UBOOL bAbort);
-    virtual void AddButton(const TCHAR *Text, FDelegate Action);
-    virtual void OnItemLeftMouseDown(FPoint Point);
-    virtual void OnItemRightMouseDown(FPoint Point);
-    virtual INT GetIndentPixels(UBOOL bText);
-    virtual FRect GetExpanderRect();
-    virtual UBOOL GetSelected();
-    virtual void DrawTreeLines(HDC DC, FRect Rect, UBOOL bTop);
-    virtual void Collapse();
-    virtual void Expand();
-    virtual void ToggleExpansion();
-    virtual void OnItemDoubleClick();
-    virtual BYTE *GetBase(BYTE *Base);
-    virtual BYTE *GetContents(BYTE *Base);
-    virtual BYTE *GetReadAddress(FTreeItem *Child, UBOOL bRequireSingle = 0);
-    virtual void NotifyChange();
-    virtual void SetProperty(FTreeItem *Child, const TCHAR *Value);
-    virtual void GetCategories(TArray<FName> &Names);
-    virtual UBOOL AcceptFlags(DWORD Flags);
-    virtual QWORD SortIndex();
-    virtual FString GetCaption();
-    virtual void OnItemHelp();
-    virtual void SetFocusToItem();
-    virtual void SetValue(const TCHAR *Value);
-    virtual UObject *GetParentObject();
-};
-
-// The line of one property.
-class FPropertyItem : public FTreeItem {
-public:
-    UProperty *Property;
-    INT _Offset;
-    INT ArrayIndex;
-    WEdit *EditControl;
-    WTrackBar *TrackControl;
-    WComboBox *ComboControl;
-    WLabel *HolderControl;
-    UBOOL ComboChanged;
-    UBOOL EditInline;
-    UBOOL EditInlineUse;
-    UBOOL EditInlineNotify;
-    UBOOL EdFindable;
-    UBOOL SingleSelect;
-    FName Name;
-    FString Equation;
-
-    virtual void Draw(HDC DC);
-    virtual void Serialize(FArchive &Ar);
-    virtual UBOOL SetCursor();
-    virtual void OnItemSetFocus();
-    virtual void OnItemKillFocus(UBOOL bAbort);
-    virtual void OnItemLeftMouseDown(FPoint Point);
-    virtual void Expand();
-    virtual BYTE *GetBase(BYTE *Base);
-    virtual BYTE *GetContents(BYTE *Base);
-    virtual FString GetCaption();
-    virtual void SetFocusToItem();
-    virtual void SnoopChar(WWindow *Window, INT Char);
-    virtual void Advance();
-    virtual void ReceiveFromControl();
-    virtual void SendToControl();
-
-    void OnTrackBarThumbTrack();
-    void OnTrackBarThumbPosition();
-    void OnArrayAdd();
-    void OnArrayInsert();
-    void OnArrayDelete();
-    void OnBrowse();
-    void OnUseCurrent();
-    void OnArrayEmpty();
-    void OnUseColor();
-    void OnFindActor();
-    void OnClear();
-    void OnChooseColor();
-    void OnComboSelectionEndOk();
-    void OnComboSelectionEndCancel();
-};
-
-// A class that a package registers; 0x3c bytes. The member names are guesses from the keys of the
-// .int files.
-struct FRegistryObjectInfo {
-    FString Object;
-    FString Class;
-    FString MetaClass;
-    FString Description;
-    FString Autodetect;
-
-    FRegistryObjectInfo(const FRegistryObjectInfo &Other);
-    ~FRegistryObjectInfo();
-};
+#include "versus_core_registry_object_info.h"
 
 // Lists the registered classes of one kind.
 void GetRegistryObjects(TArray<FRegistryObjectInfo> &Results, UClass *Class, UClass *MetaClass,

@@ -70,28 +70,28 @@ struct MeshAnimLinkup
 };
 
 
-#define DUMMY(n) virtual void Slot##n();
+#define SLOT(n) virtual void VirtualSlot##n();
 
 class USkeletalMeshInstance
 {
 public:
-    DUMMY(0) DUMMY(1) DUMMY(2) DUMMY(3) DUMMY(4) DUMMY(5) DUMMY(6) DUMMY(7)
-    DUMMY(8) DUMMY(9) DUMMY(10) DUMMY(11) DUMMY(12) DUMMY(13) DUMMY(14) DUMMY(15)
-    DUMMY(16) DUMMY(17) DUMMY(18) DUMMY(19) DUMMY(20) DUMMY(21) DUMMY(22) DUMMY(23)
-    DUMMY(24) DUMMY(25) DUMMY(26) DUMMY(27) DUMMY(28) DUMMY(29) DUMMY(30) DUMMY(31)
+    SLOT(0) SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7)
+    SLOT(8) SLOT(9) SLOT(10) SLOT(11) SLOT(12) SLOT(13) SLOT(14) SLOT(15)
+    SLOT(16) SLOT(17) SLOT(18) SLOT(19) SLOT(20) SLOT(21) SLOT(22) SLOT(23)
+    SLOT(24) SLOT(25) SLOT(26) SLOT(27) SLOT(28) SLOT(29) SLOT(30) SLOT(31)
     virtual USkeletalMesh *GetMesh();                    // slot 32 (0x80)
-    DUMMY(33) DUMMY(34) DUMMY(35) DUMMY(36) DUMMY(37) DUMMY(38)
+    SLOT(33) SLOT(34) SLOT(35) SLOT(36) SLOT(37) SLOT(38)
     virtual INT GetAnimCount();                          // slot 39 (0x9c)
     virtual HMeshAnim GetAnimIndexed(INT InIndex);       // slot 40 (0xa0)
     virtual HMeshAnim GetAnimNamed(FName InName);        // slot 41 (0xa4)
-    DUMMY(42) DUMMY(43) DUMMY(44) DUMMY(45)
+    SLOT(42) SLOT(43) SLOT(44) SLOT(45)
     virtual FLOAT AnimGetRate(HMeshAnim InAnim);         // slot 46 (0xb8)
-    DUMMY(47) DUMMY(48) DUMMY(49) DUMMY(50) DUMMY(51) DUMMY(52) DUMMY(53) DUMMY(54)
-    DUMMY(55) DUMMY(56) DUMMY(57) DUMMY(58) DUMMY(59) DUMMY(60) DUMMY(61) DUMMY(62)
-    DUMMY(63) DUMMY(64) DUMMY(65) DUMMY(66) DUMMY(67) DUMMY(68) DUMMY(69) DUMMY(70)
-    DUMMY(71)
+    SLOT(47) SLOT(48) SLOT(49) SLOT(50) SLOT(51) SLOT(52) SLOT(53) SLOT(54)
+    SLOT(55) SLOT(56) SLOT(57) SLOT(58) SLOT(59) SLOT(60) SLOT(61) SLOT(62)
+    SLOT(63) SLOT(64) SLOT(65) SLOT(66) SLOT(67) SLOT(68) SLOT(69) SLOT(70)
+    SLOT(71)
     virtual void LinkupsChanged();                       // slot 72 (0x120)
-    DUMMY(73) DUMMY(74)
+    SLOT(73) SLOT(74)
     virtual UMeshAnimation *CurrentSkelAnim(INT Slot);   // slot 75 (0x12c)
 
     char unk_4[0xa4];

@@ -1,58 +1,6 @@
-// Work item 0327: Versus RVA 0x10c250-0x10c3e0.
+// Work item 0327: Versus RVA 0x10c310.
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "versus_memory_operators.h"
-
-enum { INDEX_NONE = -1 };
-enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
-
-class UObject {
-public:
-    virtual ~UObject();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void Destroy();
-    int Index;
-    unsigned Reserved[5];
-    unsigned ObjectFlags;
-    int ConditionalDestroy()
-    {
-        if (Index != INDEX_NONE && !(ObjectFlags & RF_Destroyed)) {
-            ObjectFlags = (ObjectFlags & ~(RF_DebugDestroy | RF_Destroyed)) | RF_Destroyed;
-            Destroy();
-            return 1;
-        }
-        return 0;
-    }
-};
-
-class UPrimitive : public UObject {
-public:
-    virtual ~UPrimitive();
-    unsigned char UObjectData[0x50 - 0x20];
-};
-
-// Releases a member's storage (0x10c160 and 0x1fb4d0 in retail).
-void __stdcall ReleaseMember_10c160(void *member);
-void __stdcall ReleaseMember_1fb4d0(void *member);
-
-// Class name unknown: a UPrimitive subclass with two members at 0x50 and 0x5c
-// (vtable 0x10c03940 in retail).
-class UnnamedPrimitive_10c250 : public UPrimitive {
-public:
-    struct Member50 { ~Member50() { ReleaseMember_10c160(this); } unsigned char Data[0xc]; };
-    struct Member5C { ~Member5C() { ReleaseMember_1fb4d0(this); } unsigned char Data[0xc]; };
-    virtual ~UnnamedPrimitive_10c250();
-    Member50 Field50;
-    Member5C Field5C;
-};
-UnnamedPrimitive_10c250::~UnnamedPrimitive_10c250() { ConditionalDestroy(); }
 
 // Maps a key code to an internal code; returns 0 for unmapped keys.
 // Neutral name: the caller and meaning of the output codes are not recovered.
