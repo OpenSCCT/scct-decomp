@@ -114,6 +114,7 @@ D3DXVECTOR3 * __stdcall x3d_D3DXVec3Normalize(D3DXVECTOR3 *out, const D3DXVECTOR
 D3DXVECTOR3 * __stdcall x3d_D3DXVec3Project(D3DXVECTOR3 *out, const D3DXVECTOR3 *vector, const D3DVIEWPORT8 *viewport, const D3DXMATRIX *projection, const D3DXMATRIX *view, const D3DXMATRIX *world);
 D3DXVECTOR4 * __stdcall x3d_D3DXVec3Transform(D3DXVECTOR4 *out, const D3DXVECTOR3 *vector, const D3DXMATRIX *matrix);
 D3DXVECTOR3 * __stdcall x3d_D3DXVec3TransformCoord(D3DXVECTOR3 *out, const D3DXVECTOR3 *vector, const D3DXMATRIX *matrix);
+D3DXVECTOR3 * __stdcall sub_10b95915(D3DXVECTOR3 *out, const D3DXVECTOR3 *vector, const D3DXMATRIX *matrix);
 D3DXVECTOR3 * __stdcall x3d_D3DXVec3TransformNormal(D3DXVECTOR3 *out, const D3DXVECTOR3 *normal, const D3DXMATRIX *matrix);
 D3DXVECTOR3 * __stdcall x3d_D3DXVec3Unproject(D3DXVECTOR3 *out, const D3DXVECTOR3 *vector, const D3DVIEWPORT8 *viewport, const D3DXMATRIX *projection, const D3DXMATRIX *view, const D3DXMATRIX *world);
 D3DXVECTOR3 * __stdcall x3d_D3DXVec3Unproject_K7(D3DXVECTOR3 *out, const D3DXVECTOR3 *vector, const D3DVIEWPORT8 *viewport, const D3DXMATRIX *projection, const D3DXMATRIX *view, const D3DXMATRIX *world);

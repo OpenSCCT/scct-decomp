@@ -13,8 +13,7 @@ void ASProjSmoke::Explode(const FVector &HitLocation, const FVector &HitNormal)
         SmokeLaunchEmitter = 0;
     }
     FLOAT Height = ((AActor *)ASSmokeEmitter::StaticClass()->Defaults)->CollisionHeight + 1.0f;
-    // FAKEMATCH: the original has some test here that generates no code. This one is a guess.
-    if (Role == ROLE_Authority && ASSmokeEmitter::StaticClass()) {
+    if (Role == ROLE_Authority) {
         Smoke = (ASSmokeEmitter *)GetLevel()->SpawnActor(ASSmokeEmitter::StaticClass(), NAME_None,
             FVector(HitLocation.X, HitLocation.Y, HitLocation.Z + Height),
             ((FVector &)HitLocation).Rotation(), 0, 0, 0, Owner, Instigator);

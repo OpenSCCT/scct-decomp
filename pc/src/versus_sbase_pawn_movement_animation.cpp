@@ -48,7 +48,7 @@ void ASBasePawn::UpdateMovementAnimation(FLOAT DeltaTime)
             PlayAnim(0, AWaitSt0, 1.0f, 0.1f, 1);
 
         if (!bInitializeAnimation) {
-            Instance->MakeAnimChannel(24);
+            Instance->ValidateAnimChannel(24);
             bInitializeAnimation = 1;
             PlayAnim(2, AWaitSt0, 1.0f, 0.1f, 1);
             PlayAnim(3, AWaitSt0, 1.0f, 0.1f, 1, 1);
@@ -68,11 +68,11 @@ void ASBasePawn::UpdateMovementAnimation(FLOAT DeltaTime)
             PlayAnim(4, AWaitSt0, 1.0f, 0.1f, 1);
             PlayAnim(9, AWaitSt0, 1.0f, 0.1f, 1);
             for (INT i = 2; i <= 13; i++) {
-                if (Instance->MakeAnimChannel(i))
+                if (Instance->ValidateAnimChannel(i))
                     Instance->Channels(i).unk_48 = 1;
                 Instance->SetBlendAlpha(i, 0.0f);
             }
-            if (Instance->MakeAnimChannel(5))
+            if (Instance->ValidateAnimChannel(5))
                 Instance->Channels(5).unk_48 = 0;
         }
 

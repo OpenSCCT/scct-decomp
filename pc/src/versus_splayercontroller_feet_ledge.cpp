@@ -1,8 +1,4 @@
 // versus_splayercontroller_feet_ledge.cpp -- dropping from the ledge under the player's feet
-
-// FAKEMATCH: plain inline functions. Here the compiler left Vector and TransformVectorBy as calls
-// by its own measure, which this source does not reproduce without asking for it.
-#define GEOMETRY_INLINE __declspec(noinline)
 #include "versus_splayer_geometry.h"
 
 // The feet found a ledge the player falls past. Name invented.

@@ -4,6 +4,7 @@
 // are built and dropped: the function that took them does nothing in this build.
 #include "versus_windows_viewport.h"
 #include "versus_input_globals.h"
+#include "versus_dinput8_formats.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 
@@ -28,7 +29,7 @@ enum {
     IDC_SIZENS = 0x7f85,
     IDC_SIZEALL = 0x7f86
 };
-enum { DI8DEVCLASS_GAMECTRL = 4, DIEDFL_ATTACHEDONLY = 1, DIDFT_AXIS = 3 };
+enum { DI8DEVCLASS_GAMECTRL = 4, DIEDFL_ATTACHEDONLY = 1 };
 
 // A property of an input device that is one number, with its header.
 struct FInputProperty {
@@ -89,7 +90,7 @@ UWindowsViewport::UWindowsViewport() : Status(0)
         Result = DirectInput->CreateDevice(GUID_SysMouse, &Mouse, 0);
         if (FAILED(Result))
             DirectInputError(L"Couldn't create mouse device", Result);
-        Result = Mouse->SetDataFormat(&c_dfDIMouse);
+        Result = Mouse->SetDataFormat(&c_dfDIMouse2);
         if (FAILED(Result))
             DirectInputError(L"Couldn't set mouse data format", Result);
 

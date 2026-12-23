@@ -2343,7 +2343,8 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "?Explode@ASProjSmoke@@UAEXABUFVector@@0@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2370,7 +2371,7 @@
         "va": 281665752,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@UFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z": {
+      "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@VFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z": {
         "va": 279028688,
         "basis": "Retail operand at the same position of the complete function."
       }
@@ -2385,22 +2386,22 @@
         "?CheckEncroachment@ULevel@@QAEKPAVAActor@@UFVector@@UFRotator@@K@Z",
         "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z",
         "?Escape@@YAXPAX@Z",
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@UFName@@H@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?GActorListClassA_Standin@@3PAVUClass@@A",
         "?GActorListClassB_Standin@@3PAVUClass@@A",
         "?GError@@3PAVFOutputDevice@@A",
         "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath_UnitX@@3UFConstantVector@@A",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3UFConstantVector@@A",
         "?GMem@@3VFMemStack@@A",
         "?GZeroVec_Standin@@3PBUFVector@@B",
         "?HitWall@ASProjGrenade@@UAEXABUFVector@@PAVAActor@@@Z",
-        "?MemChunk_Tag@@3QBGB",
+        "?OtherWork@@YAXXZ",
         "?PrivateStaticClass@AActor@@2VUClass@@A",
         "?PrivateStaticClass@ASSmokeEmitter@@2VUClass@@A",
         "?RemoveActor@FCollisionHashBase@@QAGXPAVAActor@@@Z",
-        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@UFName@@K1PAVFOutputDevice@@11@Z",
-        "?UnitX_Ref@@3ABUFVector@@B",
-        "?UnitZ_Ref@@3ABUFVector@@B",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
         "?UnnamedBox@@YAPAUFBox@@PAVAActor@@PAU1@@Z",
         "?UnnamedExpand@@YAPAUFBox@@PAU1@0M@Z",
         "?UnnamedFindBaseHelper@@YAXPAVAActor@@M@Z",
@@ -2408,11 +2409,11 @@
         "?UnnamedSortHelper@@YAXPAVULevel@@PAVAActor@@H@Z",
         "?UnnamedSpotCheck@@YAKPAVULevel@@PAVAActor@@PBUFVector@@PAU3@H@Z",
         "?UnnamedUse@@YAXPAVAActor@@H@Z",
-        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@@A",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
         "__allshl",
         "__ftol2"
       ],
-      "rebuilt_offset": 1024,
+      "rebuilt_offset": 4096,
       "rebuilt_address": 268439552,
       "fields": [
         [
@@ -2443,7 +2444,7 @@
         [
           169,
           "rel32",
-          "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@UFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z"
+          "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@VFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z"
         ],
         [
           298,
@@ -2452,12 +2453,12 @@
         ]
       ],
       "symbols": {
-        "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z": 268443283,
-        "?PrivateStaticClass@ASSmokeEmitter@@2VUClass@@A+0xac": 268443466,
+        "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z": 268443299,
+        "?PrivateStaticClass@ASSmokeEmitter@@2VUClass@@A+0xac": 268443486,
         "__real@3f800000": 268443672,
-        "?Rotation@FVector@@QAE?AUFRotator@@XZ": 268443152,
-        "?PrivateStaticClass@ASSmokeEmitter@@2VUClass@@A": 268443294,
-        "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@UFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z": 268439984
+        "?Rotation@FVector@@QAE?AUFRotator@@XZ": 268443168,
+        "?PrivateStaticClass@ASSmokeEmitter@@2VUClass@@A": 268443314,
+        "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@VFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z": 268440000
       },
       "constants": {
         "__real@3f800000": 4
@@ -2466,6 +2467,15 @@
     "ltcg_callees": [
       "versus-vd-11a3d0",
       "versus-vd-500c0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+      }
     ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -2477,7 +2487,7 @@
     },
     "match": {
       "bytes_sha256": "e5269a14592a8da16c4b27a968061e807d7ff106d0c6fd48cf4452ef514bb73c",
-      "inputs_sha256": "c591e4b189c6230673094d81459d17299536dce0265532f40064761203a0836c"
+      "inputs_sha256": "86a208f2b34f9f0e157741ed8bd8f0b9d8071502608ab7ee90cb88509dba50be"
     }
   },
   {
@@ -2523,7 +2533,7 @@
     },
     "match": {
       "bytes_sha256": "d9c74a097b4c923a1adccfaaa22db61e228729c175289e2536d5582c83652e38",
-      "inputs_sha256": "a82750f66d3933cfcdab71dc696209121a9b2697277f605410cc750d786fbd06"
+      "inputs_sha256": "63db14bba90e057ec2ed255ccb8ae7450878382de4443d2a7407be65be754638"
     }
   },
   {
@@ -4544,6 +4554,661 @@
     }
   },
   {
+    "id": "versus-sbase-pawn-animate-against-wall",
+    "offset": 1848064,
+    "size": 964,
+    "inputs": [
+      "src/versus_sbase_pawn_animate_wall.cpp",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_sbase_pawn_animation.h",
+      "src/versus_sbase_mission_types.h",
+      "src/versus_core_field_hash.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_sbase_pawn_animation_link.cpp",
+      "src/versus_program_size_link.cpp"
+    ],
+    "rebuilt_symbol": "?AnimateAgainstWall@ASBasePawn@@QAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_animate_wall_70l.obj src/versus_sbase_pawn_animate_wall.cpp",
+    "identification": "Animation blend of a pawn with its back to a wall, called by the movement animation of ASBasePawn; the function name is invented",
+    "link_bindings": {
+      "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": {
+        "va": 278787296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A": {
+        "va": 281807760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@40800000": {
+        "va": 281086648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z": {
+        "va": 278594768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z": {
+        "va": 278659360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z": {
+        "va": 278659904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath@@3UFGlobalMath@@A": {
+        "va": 281848832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": {
+        "va": 278139296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@bf800000": {
+        "va": 281086532,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z": {
+        "va": 278659792,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_AnimateAgainstWall@@YAXPAVASBasePawn@@M@Z"
+      ],
+      "stubs": [
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?AddZeroed@FArray@@QAGHHH@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z",
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
+        "?MeshGetInstance@UMesh@@UAEPAVUMeshInstance@@PBVAActor@@@Z",
+        "?OtherWork@@YAXXZ",
+        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A",
+        "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 4096,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          13,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          49,
+          "abs",
+          "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A"
+        ],
+        [
+          103,
+          "abs",
+          "__real@40800000"
+        ],
+        [
+          123,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          139,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          155,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          171,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          187,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          203,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          294,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          325,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          387,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          418,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          530,
+          "rel32",
+          "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z"
+        ],
+        [
+          546,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          597,
+          "rel32",
+          "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z"
+        ],
+        [
+          616,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          633,
+          "abs",
+          "?GMath@@3UFGlobalMath@@A"
+        ],
+        [
+          638,
+          "rel32",
+          "??KFCoords@@QBE?AU0@ABUFRotator@@@Z"
+        ],
+        [
+          685,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          710,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          763,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          779,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          789,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          806,
+          "abs",
+          "__real@00000000"
+        ]
+      ],
+      "symbols": {
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268442150,
+        "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A": 268442154,
+        "__real@40800000": 268443676,
+        "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z": 268440560,
+        "__real@00000000": 268443664,
+        "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z": 268440896,
+        "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z": 268441904,
+        "?GMath@@3UFGlobalMath@@A": 268442147,
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268442144,
+        "__real@3f800000": 268443668,
+        "__real@bf800000": 268443672,
+        "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z": 268442032
+      },
+      "constants": {
+        "__real@40800000": 4,
+        "__real@00000000": 4,
+        "__real@3f800000": 4,
+        "__real@bf800000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-actor-fade-channels",
+      "versus-skeletal-copy-animation"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-sbase-pawn-animation-link",
+        "inputs": [
+          "src/versus_sbase_pawn_animation_link.cpp",
+          "src/versus_sbase_pawn_animation.h",
+          "src/versus_sbase_mission_types.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_animation_link_ctx.obj src/versus_sbase_pawn_animation_link.cpp"
+      },
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a2e5692bd4d865570d7214202f6af79e927f173a5e721e345856ee5e8446b816",
+      "inputs_sha256": "84f022639f8a6a68d7231d788ca4134ba942caae00556b1621d88b1c5b54de9d"
+    }
+  },
+  {
+    "id": "versus-sbase-pawn-animate-climbing",
+    "offset": 1849040,
+    "size": 1112,
+    "inputs": [
+      "src/versus_sbase_pawn_animate_climb.cpp",
+      "src/versus_sbase_pawn_animation.h",
+      "src/versus_sbase_mission_types.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_field_hash.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_core_math.h",
+      "src/versus_sbase_pawn_animation_link.cpp",
+      "src/versus_sbase_pawn_channels_link.cpp",
+      "src/versus_program_size_link.cpp"
+    ],
+    "rebuilt_symbol": "?AnimateClimbing@ASBasePawn@@QAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_animate_climb_70l.obj src/versus_sbase_pawn_animate_climb.cpp",
+    "identification": "Animation of a pawn that climbs, called by the movement animation of ASBasePawn for the climbing physics; the member and local names come from the script class where it has them, the function name is invented",
+    "link_bindings": {
+      "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": {
+        "va": 278787296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A": {
+        "va": 281807760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z": {
+        "va": 278594768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z": {
+        "va": 278659904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@47c35000": {
+        "va": 281088392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetActiveAnimRate@USkeletalMeshInstance@@QAEMH@Z": {
+        "va": 278622016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 281086480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z": {
+        "va": 278659792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3ee66666": {
+        "va": 281088396,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f733333": {
+        "va": 281087308,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3fd0000000000000": {
+        "va": 281087136,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3fe8000000000000": {
+        "va": 281087600,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_AnimateClimbing@@YAXPAVASBasePawn@@M@Z"
+      ],
+      "stubs": [
+        "?AddZeroed@FArray@@QAEHHH@Z",
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
+        "?OtherWork@@YAXXZ",
+        "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A",
+        "?Shrink@FArray@@QAEXH@Z"
+      ],
+      "rebuilt_offset": 4096,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          10,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          40,
+          "abs",
+          "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A"
+        ],
+        [
+          71,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          87,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          107,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          211,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          259,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          271,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          314,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          329,
+          "abs",
+          "__real@47c35000"
+        ],
+        [
+          351,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          370,
+          "abs",
+          "__real@47c35000"
+        ],
+        [
+          378,
+          "abs",
+          "__real@47c35000"
+        ],
+        [
+          414,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          429,
+          "abs",
+          "__real@47c35000"
+        ],
+        [
+          451,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          470,
+          "abs",
+          "__real@47c35000"
+        ],
+        [
+          478,
+          "abs",
+          "__real@47c35000"
+        ],
+        [
+          513,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          583,
+          "rel32",
+          "?GetActiveAnimRate@USkeletalMeshInstance@@QAEMH@Z"
+        ],
+        [
+          625,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          632,
+          "rel32",
+          "?GetActiveAnimRate@USkeletalMeshInstance@@QAEMH@Z"
+        ],
+        [
+          690,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          730,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          746,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          768,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          814,
+          "abs",
+          "__real@3ee66666"
+        ],
+        [
+          836,
+          "abs",
+          "__real@3ee66666"
+        ],
+        [
+          861,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          878,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          895,
+          "abs",
+          "__real@3f733333"
+        ],
+        [
+          920,
+          "abs",
+          "__real@3fd0000000000000"
+        ],
+        [
+          939,
+          "abs",
+          "__real@3fe8000000000000"
+        ],
+        [
+          956,
+          "abs",
+          "__real@3fd0000000000000"
+        ],
+        [
+          973,
+          "abs",
+          "__real@3fe8000000000000"
+        ],
+        [
+          1012,
+          "abs",
+          "__real@3fd0000000000000"
+        ],
+        [
+          1031,
+          "abs",
+          "__real@3fe8000000000000"
+        ],
+        [
+          1048,
+          "abs",
+          "__real@3fd0000000000000"
+        ],
+        [
+          1065,
+          "abs",
+          "__real@3fe8000000000000"
+        ]
+      ],
+      "symbols": {
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268441473,
+        "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A": 268441475,
+        "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z": 268440704,
+        "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z": 268441040,
+        "__real@00000000": 268443648,
+        "__real@47c35000": 268443684,
+        "?GetActiveAnimRate@USkeletalMeshInstance@@QAEMH@Z": 268441376,
+        "__real@3f000000": 268443680,
+        "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z": 268441168,
+        "__real@3ee66666": 268443676,
+        "__real@3f733333": 268443672,
+        "__real@3fd0000000000000": 268443664,
+        "__real@3fe8000000000000": 268443656
+      },
+      "constants": {
+        "__real@00000000": 4,
+        "__real@47c35000": 4,
+        "__real@3f000000": 4,
+        "__real@3ee66666": 4,
+        "__real@3f733333": 4,
+        "__real@3fd0000000000000": 8,
+        "__real@3fe8000000000000": 8
+      }
+    },
+    "ltcg_callees": [
+      "versus-actor-fade-channels"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-sbase-pawn-animation-link",
+        "inputs": [
+          "src/versus_sbase_pawn_animation_link.cpp",
+          "src/versus_sbase_pawn_animation.h",
+          "src/versus_sbase_mission_types.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_animation_link_ctx.obj src/versus_sbase_pawn_animation_link.cpp"
+      },
+      {
+        "id": "ctx-versus-sbase-pawn-channels-link",
+        "inputs": [
+          "src/versus_sbase_pawn_channels_link.cpp",
+          "src/versus_sbase_pawn_animation.h",
+          "src/versus_sbase_mission_types.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_channels_link_ctx.obj src/versus_sbase_pawn_channels_link.cpp"
+      },
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8994ac56cbcbd8fe600e454cf65b9178fcd5cf012b0246815f2012c21a0f27d7",
+      "inputs_sha256": "0387b4a3b73851ec284dba3f5c7ec3d0798450a137b7202fc0084d2fac9dae3e"
+    }
+  },
+  {
     "id": "versus-sbase-pawn-animate-grabbed",
     "offset": 1850160,
     "size": 1739,
@@ -4560,7 +5225,8 @@
       "src/versus_sbase_pawn_movement_link.cpp",
       "src/versus_app_memzero.h",
       "src/versus_malloc.h",
-      "src/versus_sbase_pawn_movement_users.cpp"
+      "src/versus_sbase_pawn_movement_users.cpp",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "?AnimateGrabbed@ASBasePawn@@QAEXM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -4631,13 +5297,14 @@
         "?GMath_Zero@@3ABUFVector@@B",
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
+        "?OtherWork@@YAXXZ",
         "?PrivateStaticClass@APawn@@2VUClass@@A",
         "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A",
         "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
         "?UpdateRootMotion@USkeletalMeshInstance@@QAGXPAVAActor@@E@Z"
       ],
-      "rebuilt_offset": 1024,
+      "rebuilt_offset": 4096,
       "rebuilt_address": 268439552,
       "fields": [
         [
@@ -4852,17 +5519,17 @@
         ]
       ],
       "symbols": {
-        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268444061,
-        "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A": 268444063,
-        "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z": 268442400,
-        "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z": 268442160,
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268444109,
+        "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A": 268444112,
+        "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z": 268442448,
+        "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z": 268442208,
         "__real@00000000": 268447744,
-        "?Vector@FRotator@@QBE?AUFVector@@XZ": 268441984,
-        "?SafeNormal@FVector@@QBE?AU1@XZ": 268442048,
-        "?GMath_UnitZ@@3ABUFVector@@B": 268444058,
+        "?Vector@FRotator@@QBE?AUFVector@@XZ": 268442032,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268442096,
+        "?GMath_UnitZ@@3ABUFVector@@B": 268444106,
         "__real@3ff0000000000000": 268447760,
         "__real@3f800000": 268447748,
-        "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z": 268442288
+        "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z": 268442336
       },
       "constants": {
         "__real@00000000": 4,
@@ -4905,6 +5572,13 @@
           "src/versus_core_property_globals.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_sbase_pawn_movement_users_ctx.obj src/versus_sbase_pawn_movement_users.cpp"
+      },
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -4917,7 +5591,1448 @@
     },
     "match": {
       "bytes_sha256": "0d89e607d8972cc2815cebdc2172d55a531e7a0a60367c1f1c2530077dd95585",
-      "inputs_sha256": "8d1b855eb5e49c6cc715520e633f96a14fb90f66fdcd4c468a371cdd60697727"
+      "inputs_sha256": "ed2f263b3d0d700db040058324fe9b33292afb0729162dea491341e8088d07d1"
+    }
+  },
+  {
+    "id": "versus-sbase-pawn-update-movement-animation",
+    "offset": 1851904,
+    "size": 7082,
+    "inputs": [
+      "src/versus_sbase_pawn_movement_animation.cpp",
+      "src/versus_sbase_pawn_movement_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_field_hash.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_sbase_pawn_movement_link.cpp",
+      "src/versus_app_memzero.h",
+      "src/versus_malloc.h",
+      "src/versus_sbase_pawn_animate_hang.cpp",
+      "src/versus_core_math.h",
+      "src/versus_sbase_pawn_animation.h",
+      "src/versus_sbase_mission_types.h",
+      "src/versus_sbase_pawn_animate_climb.cpp",
+      "src/versus_sbase_pawn_animate_wall.cpp",
+      "src/versus_sbase_pawn_movement_grabbed.cpp",
+      "src/versus_sbase_pawn_movement_users.cpp",
+      "src/versus_program_size_link.cpp"
+    ],
+    "rebuilt_symbol": "?UpdateMovementAnimation@ASBasePawn@@QAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_movement_animation_70l.obj src/versus_sbase_pawn_movement_animation.cpp",
+    "identification": "ASBasePawn override of the animation update that AActor's tick calls at vtable slot 83 when bPhysicsAnimUpdate is set; picks and blends the movement channels from the retail script members ForwardAnim, RightAnim, RunAnim, fDistantTurnRate. The name follows the recorded caller's declaration of that slot; the helpers SignedAngle and GMinWalkRate are invented names. Two FRotator temporaries are marked FAKEMATCH.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": {
+        "va": 278787296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A": {
+        "va": 281807760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z": {
+        "va": 278659792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z": {
+        "va": 278594768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddZeroed@FArray@@QAEHHH@Z": {
+        "va": 277959680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Shrink@?$TArray@UMeshAnimChannel@@@@QAEXXZ": {
+        "va": 278662480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ValidateAnimChannel@USkeletalMeshInstance@@QAEKH@Z": {
+        "va": 278616336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetBlendAlpha@USkeletalMeshInstance@@QAEXHM@Z": {
+        "va": 278659568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A": {
+        "va": 281807480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsA@UObject@@QBEKPAVUClass@@@Z": {
+        "va": 277892032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LockRootMotion@USkeletalMeshInstance@@QAGKK@Z": {
+        "va": 278626992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsZero@FVector@@QBEKXZ": {
+        "va": 278136736,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@38aec33e": {
+        "va": 281088632,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@bf800000": {
+        "va": 281086532,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@38e613b7": {
+        "va": 281088628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AnimateHanging@ASBasePawn@@QAEXMMM@Z": {
+        "va": 279718944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@40a00000": {
+        "va": 281086796,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@40555555": {
+        "va": 281088624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41200000": {
+        "va": 281086708,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3880a8de": {
+        "va": 281088620,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@38d1b717": {
+        "va": 281086728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AnimateGrabbed@ASBasePawn@@QAEXM@Z": {
+        "va": 279722800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AnimateClimbing@ASBasePawn@@QAEXM@Z": {
+        "va": 279721680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@40000000": {
+        "va": 281086668,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@40400000": {
+        "va": 281086516,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@40d55555": {
+        "va": 281088616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3dcccccd": {
+        "va": 281086440,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3e99999a": {
+        "va": 281086444,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@382ec33e": {
+        "va": 281088612,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@459c4000": {
+        "va": 281088604,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@c59c4000": {
+        "va": 281088608,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z": {
+        "va": 278659904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Vector@FRotator@@QBE?AUFVector@@XZ": {
+        "va": 278139696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SafeNormal@FVector@@QBE?AU1@XZ": {
+        "va": 278203696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_UnitZ@@3ABUFVector@@B": {
+        "va": 281849020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??T@YA?AUFVector@@ABU0@0@Z": {
+        "va": 278136128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@42200000": {
+        "va": 281087816,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@42f00000": {
+        "va": 281088376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetActiveAnimRate@USkeletalMeshInstance@@QAEMH@Z": {
+        "va": 278622016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z": {
+        "va": 278659360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetAnimRate@USkeletalMeshInstance@@QAEXHM@Z": {
+        "va": 278659520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMinWalkRate@@3MA": {
+        "va": 281495336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f333333": {
+        "va": 281086864,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f266666": {
+        "va": 281086580,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AnimateAgainstWall@ASBasePawn@@QAEXM@Z": {
+        "va": 279720704,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_UpdateMovementAnimation@@YAP8ASBasePawn@@AEXM@ZXZ"
+      ],
+      "stubs": [
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "??XFCoords@@QAEAAU0@ABU0@@Z",
+        "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FSheerSnap@@YAMM@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3ABUFVector@@B",
+        "?GMath_UnitY@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
+        "?OtherWork@@YAXXZ",
+        "?PrivateStaticClass@APawn@@2VUClass@@A",
+        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A",
+        "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A",
+        "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
+        "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
+        "?UpdateRootMotion@USkeletalMeshInstance@@QAGXPAVAActor@@E@Z",
+        "__ftol2"
+      ],
+      "rebuilt_offset": 4256,
+      "rebuilt_address": 268439712,
+      "fields": [
+        [
+          109,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ],
+        [
+          130,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          161,
+          "abs",
+          "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A"
+        ],
+        [
+          221,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          265,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          277,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          441,
+          "rel32",
+          "?AddZeroed@FArray@@QAEHHH@Z"
+        ],
+        [
+          455,
+          "rel32",
+          "?Shrink@?$TArray@UMeshAnimChannel@@@@QAEXXZ"
+        ],
+        [
+          981,
+          "rel32",
+          "?ValidateAnimChannel@USkeletalMeshInstance@@QAEKH@Z"
+        ],
+        [
+          1010,
+          "rel32",
+          "?SetBlendAlpha@USkeletalMeshInstance@@QAEXHM@Z"
+        ],
+        [
+          1065,
+          "rel32",
+          "?AddZeroed@FArray@@QAEHHH@Z"
+        ],
+        [
+          1078,
+          "rel32",
+          "?Shrink@?$TArray@UMeshAnimChannel@@@@QAEXXZ"
+        ],
+        [
+          1153,
+          "abs",
+          "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A"
+        ],
+        [
+          1160,
+          "rel32",
+          "?IsA@UObject@@QBEKPAVUClass@@@Z"
+        ],
+        [
+          1172,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          1208,
+          "abs",
+          "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A"
+        ],
+        [
+          1215,
+          "rel32",
+          "?IsA@UObject@@QBEKPAVUClass@@@Z"
+        ],
+        [
+          1227,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          1241,
+          "rel32",
+          "?LockRootMotion@USkeletalMeshInstance@@QAGKK@Z"
+        ],
+        [
+          1273,
+          "rel32",
+          "?IsZero@FVector@@QBEKXZ"
+        ],
+        [
+          1293,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          1305,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1328,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          1420,
+          "abs",
+          "__real@38aec33e"
+        ],
+        [
+          1430,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          1457,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1519,
+          "abs",
+          "__real@38e613b7"
+        ],
+        [
+          1529,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          1556,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1593,
+          "rel32",
+          "?AnimateHanging@ASBasePawn@@QAEXMMM@Z"
+        ],
+        [
+          1621,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          1660,
+          "abs",
+          "__real@40a00000"
+        ],
+        [
+          1678,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          1709,
+          "abs",
+          "__real@40555555"
+        ],
+        [
+          1718,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          1740,
+          "abs",
+          "__real@41200000"
+        ],
+        [
+          1753,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          1853,
+          "abs",
+          "__real@38aec33e"
+        ],
+        [
+          1863,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          1890,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1946,
+          "abs",
+          "__real@38e613b7"
+        ],
+        [
+          2034,
+          "abs",
+          "__real@3880a8de"
+        ],
+        [
+          2044,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          2071,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          2127,
+          "abs",
+          "__real@38d1b717"
+        ],
+        [
+          2137,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          2164,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          2201,
+          "rel32",
+          "?AnimateHanging@ASBasePawn@@QAEXMMM@Z"
+        ],
+        [
+          2269,
+          "rel32",
+          "?AnimateGrabbed@ASBasePawn@@QAEXM@Z"
+        ],
+        [
+          2313,
+          "rel32",
+          "?AnimateClimbing@ASBasePawn@@QAEXM@Z"
+        ],
+        [
+          2397,
+          "abs",
+          "__real@40000000"
+        ],
+        [
+          2436,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          2460,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          2551,
+          "abs",
+          "__real@40400000"
+        ],
+        [
+          2635,
+          "abs",
+          "__real@40000000"
+        ],
+        [
+          2659,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          2740,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          2757,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          2779,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          2810,
+          "abs",
+          "__real@40d55555"
+        ],
+        [
+          2843,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          2902,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          2932,
+          "abs",
+          "__real@3dcccccd"
+        ],
+        [
+          2953,
+          "abs",
+          "__real@3e99999a"
+        ],
+        [
+          2997,
+          "abs",
+          "__real@3e99999a"
+        ],
+        [
+          3023,
+          "abs",
+          "__real@40555555"
+        ],
+        [
+          3031,
+          "abs",
+          "__real@3dcccccd"
+        ],
+        [
+          3057,
+          "abs",
+          "__real@41200000"
+        ],
+        [
+          3097,
+          "abs",
+          "__real@382ec33e"
+        ],
+        [
+          3113,
+          "abs",
+          "__real@459c4000"
+        ],
+        [
+          3135,
+          "abs",
+          "__real@c59c4000"
+        ],
+        [
+          3181,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          3203,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          3254,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          3281,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          3299,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          3367,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          3401,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          3445,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          3483,
+          "rel32",
+          "?Vector@FRotator@@QBE?AUFVector@@XZ"
+        ],
+        [
+          3522,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          3559,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          3565,
+          "abs",
+          "?GMath_UnitZ@@3ABUFVector@@B"
+        ],
+        [
+          3578,
+          "rel32",
+          "??T@YA?AUFVector@@ABU0@0@Z"
+        ],
+        [
+          3591,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          3759,
+          "abs",
+          "__real@42200000"
+        ],
+        [
+          3784,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          3811,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          3884,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          3919,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          3946,
+          "abs",
+          "__real@42f00000"
+        ],
+        [
+          3985,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          4010,
+          "abs",
+          "__real@3dcccccd"
+        ],
+        [
+          4027,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          4033,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          4114,
+          "rel32",
+          "?GetActiveAnimRate@USkeletalMeshInstance@@QAEMH@Z"
+        ],
+        [
+          4168,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          4193,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          4237,
+          "rel32",
+          "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z"
+        ],
+        [
+          4256,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          4273,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          4298,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          4342,
+          "rel32",
+          "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z"
+        ],
+        [
+          4361,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          4411,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          4436,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          4480,
+          "rel32",
+          "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z"
+        ],
+        [
+          4499,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          4516,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          4541,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          4585,
+          "rel32",
+          "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z"
+        ],
+        [
+          4604,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          4616,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          4639,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          4651,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          4669,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          4679,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          4702,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          4719,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          4737,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          4760,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          4779,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          4793,
+          "rel32",
+          "?GetActiveAnimRate@USkeletalMeshInstance@@QAEMH@Z"
+        ],
+        [
+          4810,
+          "rel32",
+          "?SetAnimRate@USkeletalMeshInstance@@QAEXHM@Z"
+        ],
+        [
+          4950,
+          "abs",
+          "__real@41200000"
+        ],
+        [
+          4970,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          5008,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          5031,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          5037,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          5105,
+          "rel32",
+          "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z"
+        ],
+        [
+          5156,
+          "rel32",
+          "?SetBlendAlpha@USkeletalMeshInstance@@QAEXHM@Z"
+        ],
+        [
+          5173,
+          "rel32",
+          "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z"
+        ],
+        [
+          5224,
+          "rel32",
+          "?SetBlendAlpha@USkeletalMeshInstance@@QAEXHM@Z"
+        ],
+        [
+          5243,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          5260,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          5324,
+          "rel32",
+          "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z"
+        ],
+        [
+          5375,
+          "rel32",
+          "?SetBlendAlpha@USkeletalMeshInstance@@QAEXHM@Z"
+        ],
+        [
+          5394,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          5411,
+          "rel32",
+          "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z"
+        ],
+        [
+          5462,
+          "rel32",
+          "?SetBlendAlpha@USkeletalMeshInstance@@QAEXHM@Z"
+        ],
+        [
+          5481,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          5540,
+          "rel32",
+          "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z"
+        ],
+        [
+          5591,
+          "rel32",
+          "?SetBlendAlpha@USkeletalMeshInstance@@QAEXHM@Z"
+        ],
+        [
+          5610,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          5707,
+          "rel32",
+          "?SetBlendAlpha@USkeletalMeshInstance@@QAEXHM@Z"
+        ],
+        [
+          5719,
+          "rel32",
+          "?SetBlendAlpha@USkeletalMeshInstance@@QAEXHM@Z"
+        ],
+        [
+          5746,
+          "rel32",
+          "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z"
+        ],
+        [
+          5797,
+          "rel32",
+          "?SetBlendAlpha@USkeletalMeshInstance@@QAEXHM@Z"
+        ],
+        [
+          5816,
+          "rel32",
+          "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z"
+        ],
+        [
+          5854,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          5880,
+          "abs",
+          "?GMinWalkRate@@3MA"
+        ],
+        [
+          5909,
+          "abs",
+          "?GMinWalkRate@@3MA"
+        ],
+        [
+          5915,
+          "abs",
+          "?GMinWalkRate@@3MA"
+        ],
+        [
+          5933,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          5946,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          5964,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          5985,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          6003,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          6029,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          6051,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          6083,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          6105,
+          "abs",
+          "__real@3f333333"
+        ],
+        [
+          6144,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          6185,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          6200,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          6206,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          6214,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          6229,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          6235,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          6253,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          6268,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          6276,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          6291,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          6297,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          6341,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          6395,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          6420,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          6442,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          6465,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          6480,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          6490,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          6520,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          6532,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          6557,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          6574,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          6708,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          6774,
+          "abs",
+          "__real@3f266666"
+        ],
+        [
+          6792,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          6823,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          6846,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          6868,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          6922,
+          "rel32",
+          "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z"
+        ],
+        [
+          6950,
+          "rel32",
+          "?AnimateAgainstWall@ASBasePawn@@QAEXM@Z"
+        ],
+        [
+          6985,
+          "abs",
+          "__real@41200000"
+        ],
+        [
+          7010,
+          "rel32",
+          "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z"
+        ],
+        [
+          7040,
+          "abs",
+          "__real@00000000"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268455766,
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268455774,
+        "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A": 268455778,
+        "__real@00000000": 268455952,
+        "?UpdateBlendAlpha@USkeletalMeshInstance@@QAEXHMM@Z": 268448240,
+        "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z": 268448512,
+        "?AddZeroed@FArray@@QAEHHH@Z": 268447696,
+        "?Shrink@?$TArray@UMeshAnimChannel@@@@QAEXXZ": 268447792,
+        "?ValidateAnimChannel@USkeletalMeshInstance@@QAEKH@Z": 268447840,
+        "?SetBlendAlpha@USkeletalMeshInstance@@QAEXHM@Z": 268447920,
+        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A": 268455777,
+        "?IsA@UObject@@QBEKPAVUClass@@@Z": 268446816,
+        "?LockRootMotion@USkeletalMeshInstance@@QAGKK@Z": 268446864,
+        "?IsZero@FVector@@QBEKXZ": 268439600,
+        "__real@38aec33e": 268456100,
+        "__real@bf800000": 268456000,
+        "__real@3f800000": 268455956,
+        "__real@38e613b7": 268456096,
+        "?AnimateHanging@ASBasePawn@@QAEXMMM@Z": 268448816,
+        "__real@40a00000": 268455992,
+        "__real@40555555": 268456092,
+        "__real@41200000": 268455984,
+        "__real@3880a8de": 268456088,
+        "__real@38d1b717": 268456084,
+        "?AnimateGrabbed@ASBasePawn@@QAEXM@Z": 268452672,
+        "?AnimateClimbing@ASBasePawn@@QAEXM@Z": 268450576,
+        "__real@40000000": 268455960,
+        "__real@40400000": 268456080,
+        "__real@40d55555": 268456076,
+        "__ftol2": 268455782,
+        "__real@3dcccccd": 268456072,
+        "__real@3e99999a": 268456068,
+        "__real@382ec33e": 268456064,
+        "__real@459c4000": 268456060,
+        "__real@c59c4000": 268456056,
+        "?SetAnimSequence@USkeletalMeshInstance@@QAEXHVFName@@@Z": 268448112,
+        "?Vector@FRotator@@QBE?AUFVector@@XZ": 268447520,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268447584,
+        "?GMath_UnitZ@@3ABUFVector@@B": 268455771,
+        "??T@YA?AUFVector@@ABU0@0@Z": 268439552,
+        "__real@42200000": 268456052,
+        "__real@42f00000": 268456048,
+        "?GetActiveAnimRate@USkeletalMeshInstance@@QAEMH@Z": 268448016,
+        "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z": 268448352,
+        "?SetAnimRate@USkeletalMeshInstance@@QAEXHM@Z": 268439664,
+        "?GMinWalkRate@@3MA": 268460032,
+        "__real@3f333333": 268456044,
+        "__real@3f266666": 268456040,
+        "?AnimateAgainstWall@ASBasePawn@@QAEXM@Z": 268451696
+      },
+      "constants": {
+        "__real@00000000": 4,
+        "__real@38aec33e": 4,
+        "__real@bf800000": 4,
+        "__real@3f800000": 4,
+        "__real@38e613b7": 4,
+        "__real@40a00000": 4,
+        "__real@40555555": 4,
+        "__real@41200000": 4,
+        "__real@3880a8de": 4,
+        "__real@38d1b717": 4,
+        "__real@40000000": 4,
+        "__real@40400000": 4,
+        "__real@40d55555": 4,
+        "__real@3dcccccd": 4,
+        "__real@3e99999a": 4,
+        "__real@382ec33e": 4,
+        "__real@459c4000": 4,
+        "__real@c59c4000": 4,
+        "__real@42200000": 4,
+        "__real@42f00000": 4,
+        "__real@3f333333": 4,
+        "__real@3f266666": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-skeletal-lock-root-motion"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-sbase-pawn-movement-link",
+        "inputs": [
+          "src/versus_sbase_pawn_movement_link.cpp",
+          "src/versus_sbase_pawn_movement_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_app_memzero.h",
+          "src/versus_malloc.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_movement_link_ctx.obj src/versus_sbase_pawn_movement_link.cpp"
+      },
+      {
+        "id": "ctx-versus-sbase-pawn-animate-hang",
+        "inputs": [
+          "src/versus_sbase_pawn_animate_hang.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_sbase_pawn_animation.h",
+          "src/versus_sbase_mission_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_animate_hang_ctx.obj src/versus_sbase_pawn_animate_hang.cpp"
+      },
+      {
+        "id": "ctx-versus-sbase-pawn-animate-climb",
+        "inputs": [
+          "src/versus_sbase_pawn_animate_climb.cpp",
+          "src/versus_sbase_pawn_animation.h",
+          "src/versus_sbase_mission_types.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_animate_climb_ctx.obj src/versus_sbase_pawn_animate_climb.cpp"
+      },
+      {
+        "id": "ctx-versus-sbase-pawn-animate-wall",
+        "inputs": [
+          "src/versus_sbase_pawn_animate_wall.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_sbase_pawn_animation.h",
+          "src/versus_sbase_mission_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_animate_wall_ctx.obj src/versus_sbase_pawn_animate_wall.cpp"
+      },
+      {
+        "id": "ctx-versus-sbase-pawn-movement-grabbed",
+        "inputs": [
+          "src/versus_sbase_pawn_movement_grabbed.cpp",
+          "src/versus_sbase_pawn_movement_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_movement_grabbed_ctx.obj src/versus_sbase_pawn_movement_grabbed.cpp"
+      },
+      {
+        "id": "ctx-versus-sbase-pawn-movement-users",
+        "inputs": [
+          "src/versus_sbase_pawn_movement_users.cpp",
+          "src/versus_sbase_pawn_movement_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_sbase_pawn_movement_users_ctx.obj src/versus_sbase_pawn_movement_users.cpp"
+      },
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f7f799565f511135ed9e19263208784a1508e7fd114d73b4234400bf83e3d2f1",
+      "inputs_sha256": "5b6fbce483084c0ddd0d2067a2ce69d005b037a25d8ca37fd13c350bf53b6871"
     }
   },
   {
@@ -5787,7 +7902,7 @@
     },
     "match": {
       "bytes_sha256": "dba179389b3bf7276289fda81f67e3936e54c7f3702a76df4a009e9eda1a327a",
-      "inputs_sha256": "df2e9354c6bed4736b52de04b60d66d210507a32d9cd5507f138cc5a10e8607f"
+      "inputs_sha256": "45f725d9325ebcd02e521662fa997eab09a24111550fb31c4bd7264cd7f5ec64"
     }
   },
   {
@@ -7124,7 +9239,7 @@
     },
     "match": {
       "bytes_sha256": "1a062543250b008d388610d39ea475412f60f228e3233a82b700782f4796ac6c",
-      "inputs_sha256": "f94c21d07a7a18be585d320727b2dbebbed240f6bd64bb2270dbfae2d47b886f"
+      "inputs_sha256": "be443733d0cb90172d994e46e3bb5d20f64a6ca1ddfe094d614fe710a49d3eb1"
     }
   },
   {
@@ -7364,7 +9479,7 @@
     },
     "match": {
       "bytes_sha256": "ac53569ddb76a297f89dd41a6c15121712d57ee598903c10ad968817aae20ce1",
-      "inputs_sha256": "19891f6da4ce35ba00a7edb941d49e75c4c5fbe58c8f29bf54f4bd4f4b52f675"
+      "inputs_sha256": "170fbcdea674293296cb4b039f1178e9c4c1170a6b9aba2357c68ee4d04b6873"
     }
   },
   {
@@ -7444,7 +9559,7 @@
     },
     "match": {
       "bytes_sha256": "3888dbbf72a79b29879e22a4685bfb6f56df17401cb28cdaa3dbb85da34bc946",
-      "inputs_sha256": "a0faa4b7e9d452fa92ea3f0d3dbe23a1fee775010c6633078ff2f8ce642b2347"
+      "inputs_sha256": "33ce8c8d85a080e4d4cc587a9b18bf2de4d770d799a0045c3f6b09060c215102"
     }
   },
   {
@@ -7598,7 +9713,7 @@
     },
     "match": {
       "bytes_sha256": "9fb74989b7447b1a88de8a838b99036c01709cb88fbed2be1f60ac749f2c0f9b",
-      "inputs_sha256": "026f02faecc1905b43764a98674d8f9a448e956fcc38577931a9b0cb75a3ec93"
+      "inputs_sha256": "9c9691df181763b916c5f9523487b3d028a84aaa9791f53f599ebe39205fd73e"
     }
   },
   {
@@ -8894,7 +11009,7 @@
     },
     "match": {
       "bytes_sha256": "11e34c9f2f2adfae4315c15924cf6d12ba6fa28a8d913335788062ca44ceb501",
-      "inputs_sha256": "5f0866da0e7e41dabd2ab9a307ec9f168128b16096f6941384b989aa83099098"
+      "inputs_sha256": "37b8de98e6ca3a2e00f9b48269ccf55115f3eb424a307aab068681116310802c"
     }
   },
   {
@@ -9182,7 +11297,7 @@
     },
     "match": {
       "bytes_sha256": "41e4e1ad232277f947524c3febd11b7adc474e84782c878e2076471b0d1f75ea",
-      "inputs_sha256": "edf34d07f85c458b439e301e6415c5a8baa183beb523328119c837505610c34d"
+      "inputs_sha256": "7715daf817fb0044d3e3911c92780351c18cd2dfe09f47823ed636f053f2bb79"
     }
   },
   {
@@ -9653,7 +11768,7 @@
     },
     "match": {
       "bytes_sha256": "f5411406e3791eab7cecb9fe6b8737ddce3072f68551e323ddd4782cbb6ccb18",
-      "inputs_sha256": "98935f6aa92ac3497dddf2ec9a6a329b6c5534b99a3f3cddf606f23fcb44be78"
+      "inputs_sha256": "d24a951ca12c9f4c76131defdfc558ab0abd18883dbf4d7640b7e914fa5b246e"
     }
   },
   {
@@ -10117,7 +12232,7 @@
     },
     "match": {
       "bytes_sha256": "9ac1158a55f99eb0dbb492d36b3e32692d68a8c9388d8d5e22aeb2db069964e7",
-      "inputs_sha256": "cdde2617ee643effe1260ad17c72b128ea208e43ee015fd293c48131d6eddbfe"
+      "inputs_sha256": "5cfb849db5de6d5b814b7058e4317dcd515f1896c948ca76c2f160bddf231b11"
     }
   },
   {
@@ -10759,7 +12874,7 @@
     },
     "match": {
       "bytes_sha256": "34c131597010dc868302043a8dc440704101462eb8121c716f45bc647e8615f3",
-      "inputs_sha256": "b42c34414b7c51f586d93c138b58fe609ee9ce845e91edefca2dff5a87380c20"
+      "inputs_sha256": "c0975b84ea0a1b64a466748eb7b9371cab028e65734df50cfdb8bcec4adc40a8"
     }
   },
   {
@@ -14945,7 +17060,7 @@
     },
     "match": {
       "bytes_sha256": "af94af1573ea8e76683ecc0f09b2e789d06c9b29a0105bcb29f8c3d3e24367a4",
-      "inputs_sha256": "0646c9701930ace46fd3105b9709662f48ebe295e4025dc1d41bf0a87f722263"
+      "inputs_sha256": "7295752006cb04f17f5fc8579113ab7998469cc31f14cb5624333a7bce997f61"
     }
   },
   {
@@ -15585,7 +17700,8 @@
       "src/versus_pawn_hand_pipe_level_users.cpp",
       "src/versus_pawn_hand_pipe_link.cpp",
       "src/versus_pawn_hand_pipe_math_link.cpp",
-      "src/versus_pawn_hand_pipe_math_users.cpp"
+      "src/versus_pawn_hand_pipe_math_users.cpp",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "?physOnPipeH@ASBasePawn@@QAEXM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15741,12 +17857,13 @@
         "?GMath@@3UFGlobalMath@@A",
         "?GMath_ZeroPtr@@3PAUFVector@@A",
         "?GetElements@ULevel@@QAEAAV?$TArray@PAVFGeometricElement@@@@ABUFVector@@0M@Z",
+        "?OtherWork@@YAXXZ",
         "__alloca_probe",
         "__allshl",
         "__ftol2"
       ],
-      "rebuilt_offset": 1184,
-      "rebuilt_address": 268439712,
+      "rebuilt_offset": 4240,
+      "rebuilt_address": 268439696,
       "fields": [
         [
           108,
@@ -16161,39 +18278,39 @@
       ],
       "symbols": {
         "__real@3f800000": 268447748,
-        "?SafeNormal@FVector@@QBE?AU1@XZ": 268446112,
-        "?GMath@@3UFGlobalMath@@A": 268446644,
-        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268445856,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268446096,
+        "?GMath@@3UFGlobalMath@@A": 268446628,
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268445840,
         "__real@00000000": 268447744,
-        "?PointDistToLine@@YAMAAUFVector@@ABU1@11@Z": 268446224,
+        "?PointDistToLine@@YAMAAUFVector@@ABU1@11@Z": 268446208,
         "__real@43fa0000": 268447804,
         "__real@4622f8e0": 268447756,
-        "__ftol2": 268446649,
+        "__ftol2": 268446634,
         "__real@3dcccccd": 268447800,
-        "?GMath_ZeroPtr@@3PAUFVector@@A": 268446645,
-        "?FixedTurnTo@@YAHHMH@Z": 268446448,
-        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268444208,
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268446643,
+        "?GMath_ZeroPtr@@3PAUFVector@@A": 268446629,
+        "?FixedTurnTo@@YAHHMH@Z": 268446432,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268444192,
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268446627,
         "__real@42f00000": 268447796,
-        "?FindClimbables@ASBasePawn@@QAEXAAPAVFGeometricElement@@0@Z": 268444880,
+        "?FindClimbables@ASBasePawn@@QAEXAAPAVFGeometricElement@@0@Z": 268444864,
         "__real@40400000": 268447792,
-        "?eventZipLine@ASPlayerController@@QAEXUFVector@@UFRotator@@@Z": 268444640,
+        "?eventZipLine@ASPlayerController@@QAEXUFVector@@UFRotator@@@Z": 268444624,
         "??0FCheckResult@@QAE@MPAU0@@Z": 268439600,
         "__real@430c0000": 268447788,
-        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268444368,
-        "?Vector@FRotator@@QAE?AUFVector@@XZ": 268446048,
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268444352,
+        "?Vector@FRotator@@QAE?AUFVector@@XZ": 268446032,
         "__real@428c0000": 268447784,
-        "?eventNotifyHitWall@AController@@QAEKUFVector@@PAVAActor@@@Z": 268444528,
+        "?eventNotifyHitWall@AController@@QAEKUFVector@@PAVAActor@@@Z": 268444512,
         "??8FVector@@QBEKABU0@@Z": 268439552,
         "__real@44704000": 268447780,
-        "??GFVector@@QBE?AU0@ABU0@@Z": 268445744,
-        "?eventOrthoPipeH@ASPlayerController@@QAEXK@Z": 268444832,
-        "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z": 268445792,
+        "??GFVector@@QBE?AU0@ABU0@@Z": 268445728,
+        "?eventOrthoPipeH@ASPlayerController@@QAEXK@Z": 268444816,
+        "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z": 268445776,
         "__real@42080000": 268447776,
         "__real@42400000": 268447772,
         "__real@42acb333": 268447768,
         "__real@434d0000": 268447764,
-        "?eventPipe@ASPlayerController@@QAEXUFVector@@UFRotator@@@Z": 268444736
+        "?eventPipe@ASPlayerController@@QAEXUFVector@@UFRotator@@@Z": 268444720
       },
       "constants": {
         "__real@3f800000": 4,
@@ -16297,6 +18414,13 @@
           "src/versus_geometric_ledge.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_pawn_hand_pipe_math_users_ctx.obj src/versus_pawn_hand_pipe_math_users.cpp"
+      },
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -16309,7 +18433,7 @@
     },
     "match": {
       "bytes_sha256": "6ecd7c429e0514e03b3e097f9eb2b90e97eafae64b973c6662186b44fd66b7df",
-      "inputs_sha256": "3b2ec103d78641f22bc2833287a17cfbc94cd9431b818ab171aeceb4fec5414a"
+      "inputs_sha256": "cc1e2e2b80a9c71da59b262e577792c8562d9d9b7d72df4ece7a8b2811d6cb68"
     }
   }
 ]

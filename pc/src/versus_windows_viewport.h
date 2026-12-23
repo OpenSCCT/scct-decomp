@@ -455,7 +455,7 @@ public:
     virtual LONG __stdcall GetDeviceState(DWORD Size, void *Data);
     virtual LONG __stdcall GetDeviceData(DWORD Size, FDeviceObjectData *Data, DWORD *Count,
         DWORD Flags);
-    virtual LONG __stdcall SetDataFormat(const struct FInputDataFormat *Format);
+    virtual LONG __stdcall SetDataFormat(const struct _DIDATAFORMAT *Format);
     virtual LONG __stdcall VirtualSlot12();
     virtual LONG __stdcall SetCooperativeLevel(HWND Window, DWORD Flags);
     virtual LONG __stdcall VirtualSlot14();

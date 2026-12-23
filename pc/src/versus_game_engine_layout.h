@@ -298,9 +298,8 @@ public:
 
     ALevelInfo *GetLevelInfo() { return (ALevelInfo *)Actors(0); }
     ULevel();
-    // FAKEMATCH: the original is an ordinary member at RVA 0x130cc0, which the link passes `this`
-    // on the stack.
-    void __stdcall Tick(ELevelTick TickType, FLOAT DeltaSeconds);
+    // RVA 0x130cc0
+    void Tick(ELevelTick TickType, FLOAT DeltaSeconds);
     UBOOL IsPaused();
     void CompactLists();            // name invented, RVA 0x11aa80
     void CleanupDestroyed(UBOOL bForce);

@@ -63,7 +63,7 @@ void UInput::CompileCommand(const TCHAR *Text, FInputCommandArray *Commands, UBO
                 FName PropertyName(Token, FNAME_Add);
                 INT Offset = FindButtonOffset(PropertyName);
                 if (Offset)
-                    Commands->AddItemExpanded(::new FButtonCommand(Offset, 0));
+                    Commands->AddItem(new FButtonCommand(Offset, 0));
             }
         } else if (ParseCommand(&Str, L"INVBUTTON")) {
             if (Viewport->Actor && ParseToken(Str, Token, 64, 0)) {
@@ -71,7 +71,7 @@ void UInput::CompileCommand(const TCHAR *Text, FInputCommandArray *Commands, UBO
                 FName PropertyName(Token, FNAME_Add);
                 INT Offset = FindButtonOffset(PropertyName);
                 if (Offset)
-                    Commands->AddItemExpanded(::new FButtonCommand(Offset, 1));
+                    Commands->AddItem(new FButtonCommand(Offset, 1));
             }
         } else if (ParseCommand(&Str, L"PULSE")) {
             if (Viewport->Actor && ParseToken(Str, Token, 64, 0)) {
@@ -79,7 +79,7 @@ void UInput::CompileCommand(const TCHAR *Text, FInputCommandArray *Commands, UBO
                 FName PropertyName(Token, FNAME_Add);
                 INT Offset = FindButtonOffset(PropertyName);
                 if (Offset)
-                    Commands->AddItemExpanded(::new FPulseCommand(Offset));
+                    Commands->AddItem(new FPulseCommand(Offset));
             }
         } else if (ParseCommand(&Str, L"TOGGLE")) {
             if (Viewport->Actor && ParseToken(Str, Token, 64, 0)) {
@@ -87,7 +87,7 @@ void UInput::CompileCommand(const TCHAR *Text, FInputCommandArray *Commands, UBO
                 FName PropertyName(Token, FNAME_Add);
                 INT Offset = FindButtonOffset(PropertyName);
                 if (Offset)
-                    Commands->AddItemExpanded(::new FToggleCommand(Offset, 0));
+                    Commands->AddItem(new FToggleCommand(Offset, 0));
             }
         } else if (ParseCommand(&Str, L"INVTOGGLE")) {
             if (Viewport->Actor && ParseToken(Str, Token, 64, 0)) {

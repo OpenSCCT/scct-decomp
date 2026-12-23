@@ -26,7 +26,6 @@ extern "C" unsigned __int64 unk_10c3e8f8;
 // Helpers of the D3DX 3DNow! math routines. Their names and signatures are not recovered.
 extern "C" void sub_10b920c5();
 extern "C" void sub_10b9525f();
-extern "C" void sub_10b95915();
 extern "C" void sub_10b959a0();
 extern "C" void sub_10b97ac0();
 extern "C" void sub_10b97bc0();
@@ -297,10 +296,12 @@ extern "C" __declspec(naked) void sub_10b9525f()
     }
 }
 
-// sub_10b95915 (name not recovered)
+// sub_10b95915 (name not recovered): transforms a vector with w = 1 and divides it by the new w.
+// Its signature is that of x3d_D3DXVec3TransformCoord, which passes its own arguments on to it.
 // ORIGINAL-ASM: hand-scheduled 3DNow! code, kept as the instructions of a naked function.
 // Labels are named by their offset from the function start.
-extern "C" __declspec(naked) void sub_10b95915()
+__declspec(naked) D3DXVECTOR3 *__stdcall sub_10b95915(D3DXVECTOR3 *out, const D3DXVECTOR3 *vector,
+    const D3DXMATRIX *matrix)
 {
     __asm {
         femms

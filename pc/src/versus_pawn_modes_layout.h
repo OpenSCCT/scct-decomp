@@ -2274,9 +2274,7 @@ public:
     UBOOL LoadCameraParameters(INT Mode);
     FString GetCamModeStringFromEnum(INT Mode);
     void UpdateView(FRotator Rot);
-    // FAKEMATCH: the original is an ordinary member; __stdcall imitates the convention the link
-    // gives it, with `this` on the stack.
-    void __stdcall UpdateCamera();
+    void UpdateCamera();
     INT SmoothAngle(INT Current, INT Target, FLOAT Speed, FLOAT DeltaTime);
     void GetControllerView(FVector &OutLocation, FRotator &OutRotation);
     void GetDebugView(UBOOL bUnused, FVector &OutLocation, FRotator &OutRotation, UBOOL bUpdate);

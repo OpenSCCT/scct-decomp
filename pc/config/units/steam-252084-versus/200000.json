@@ -24810,7 +24810,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_windows_viewport_window_class_70xgf.obj src/versus_windows_viewport_window_class.cpp",
     "identification": "Builds the window class name from the WWindowsViewportWindow string, as the other window classes do.",
     "link_bindings": {
-      "$SG329": {
+      "$SG326": {
         "va": 281495288,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -24828,7 +24828,7 @@
       }
     },
     "coff_private_strings": {
-      "$SG329": {
+      "$SG326": {
         "utf16": 46
       }
     },
@@ -24843,7 +24843,7 @@
     },
     "match": {
       "bytes_sha256": "9a42f9fadb5a94ee8727e9dfd8d6808a82a2523b15919b1e749b04f32cfcbdd1",
-      "inputs_sha256": "cee976f0df092dc457021e01cf4fb04d64b3e186d83d48684584d9143cb0356b"
+      "inputs_sha256": "86f42eab4083f0a6192b78422ec67c3f0bb6cebe663127200fbe86fd1bd94425"
     }
   },
   {
@@ -25073,7 +25073,7 @@
     },
     "match": {
       "bytes_sha256": "ea2aeb69d9f6f1abe587a2321ed73225ec519a1ce63caba0db56f894c76c4517",
-      "inputs_sha256": "57427a3218e5d311cdfb69e28d4b7ceeec45dab6b0d70951cbca00b34202c564"
+      "inputs_sha256": "9a79b7c4296439831a2903f4ce3a6047d3f57ae07779ec582d402fdea0927363"
     }
   },
   {
@@ -25136,6 +25136,8 @@
       "src/versus_engine_globals.h",
       "src/versus_core_math.h",
       "src/versus_input_globals.h",
+      "src/versus_dinput8_formats.h",
+      "src/campaign_import_GUID.h",
       "src/versus_viewport_construct_link.cpp"
     ],
     "rebuilt_symbol": "??0UWindowsViewport@@QAE@XZ",
@@ -25395,7 +25397,9 @@
         "__imp__GetDeviceCaps@8",
         "__imp__LoadCursorW@8",
         "__imp__ReleaseDC@8",
-        "__purecall"
+        "__purecall",
+        "_c_dfDIJoystick2",
+        "_c_dfDIMouse2"
       ],
       "rebuilt_offset": 1088,
       "rebuilt_address": 268439616,
@@ -25684,23 +25688,23 @@
       "symbols": {
         "__ehhandler$??0UWindowsViewport@@QAE@XZ": 268441226,
         "??0UViewport@@QAE@XZ": 268440784,
-        "??_7UWindowsViewport@@6BUObject@@@": 268443880,
-        "??_7UWindowsViewport@@6BFOutputDevice@@@": 268443872,
-        "??_7UWindowsViewport@@6BFExec@@@": 268443868,
+        "??_7UWindowsViewport@@6BUObject@@@": 268443928,
+        "??_7UWindowsViewport@@6BFOutputDevice@@@": 268443920,
+        "??_7UWindowsViewport@@6BFExec@@@": 268443916,
         "?GMalloc@@3PAVFMalloc@@A": 268441059,
         "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 268444664,
-        "__imp__GetDesktopWindow@0": 268441146,
-        "__imp__GetDC@4": 268441145,
-        "__imp__GetDeviceCaps@8": 268441147,
-        "__imp__ReleaseDC@8": 268441149,
-        "__imp__LoadCursorW@8": 268441148,
+        "__imp__GetDesktopWindow@0": 268441144,
+        "__imp__GetDC@4": 268441143,
+        "__imp__GetDeviceCaps@8": 268441145,
+        "__imp__ReleaseDC@8": 268441147,
+        "__imp__LoadCursorW@8": 268441146,
         "?Mouse@UWindowsViewport@@2PAVFInputDevice@@A": 268441070,
         "?DirectInput@UWindowsViewport@@2PAVFInputInterface@@A": 268441053,
         "?GUID_SysMouse@@3UFGuid@@B": 268441060,
         "??_C@_1DK@NMOJCCCL@?$AAC?$AAo?$AAu?$AAl?$AAd?$AAn?$AA?8?$AAt?$AA?5?$AAc?$AAr?$AAe?$AAa?$AAt?$AAe?$AA?5?$AAm?$AAo?$AAu?$AAs@": 268444604,
         "??0FString@@QAE@PBG@Z": 268441040,
         "??1FString@@QAE@XZ": 268441041,
-        "?c_dfDIMouse@@3UFInputDataFormat@@B": 268441142,
+        "?c_dfDIMouse@@3UFInputDataFormat@@B": 268441150,
         "??_C@_1DO@JGJANEPG@?$AAC?$AAo?$AAu?$AAl?$AAd?$AAn?$AA?8?$AAt?$AA?5?$AAs?$AAe?$AAt?$AA?5?$AAm?$AAo?$AAu?$AAs?$AAe?$AA?5?$AAd@": 268444540,
         "??_C@_1DO@JLCPJPFG@?$AAC?$AAo?$AAu?$AAl?$AAd?$AAn?$AA?8?$AAt?$AA?5?$AAs?$AAe?$AAt?$AA?5?$AAm?$AAo?$AAu?$AAs?$AAe?$AA?5?$AAb@": 268444476,
         "??_C@_1FE@HLBEENBK@?$AAC?$AAo?$AAu?$AAl?$AAd?$AAn?$AA?8?$AAt?$AA?5?$AAs?$AAe?$AAt?$AA?5?$AAr?$AAe?$AAl?$AAa?$AAt?$AAi?$AAv@": 268444392,
@@ -25708,7 +25712,7 @@
         "?Joystick@UWindowsViewport@@2PAVFInputDevice@@A": 268441064,
         "?EnumJoysticks@UWindowsViewport@@SGHPBXPAX@Z": 268441055,
         "??_C@_1DG@JNFLGIJK@?$AAC?$AAo?$AAu?$AAl?$AAd?$AAn?$AA?8?$AAt?$AA?5?$AAe?$AAn?$AAu?$AAm?$AAe?$AAr?$AAa?$AAt?$AAe?$AA?5?$AAd@": 268444332,
-        "?c_dfDIJoystick2@@3UFInputDataFormat@@B": 268441141,
+        "?c_dfDIJoystick2@@3UFInputDataFormat@@B": 268441149,
         "??_C@_1EE@NBAPBILM@?$AAC?$AAo?$AAu?$AAl?$AAd?$AAn?$AA?8?$AAt?$AA?5?$AAs?$AAe?$AAt?$AA?5?$AAj?$AAo?$AAy?$AAs?$AAt?$AAi?$AAc@": 268444264,
         "?JoystickCapabilities@UWindowsViewport@@2UFInputCapabilities@@A": 268441065,
         "??_C@_1DG@DFFMLHAO@?$AAC?$AAo?$AAu?$AAl?$AAd?$AAn?$AA?8?$AAt?$AA?5?$AAg?$AAe?$AAt?$AA?5?$AAj?$AAo?$AAy?$AAs?$AAt?$AAi?$AAc@": 268444204,
@@ -25770,7 +25774,7 @@
     },
     "match": {
       "bytes_sha256": "bb51d5f10a341dec4e3f73d2f7449cdd432211b42d1b9c68b4fd82e4a02b6717",
-      "inputs_sha256": "fd8ddcf617fb31d794e13273401e72a365323b1537076d10c87eba4b7be15011"
+      "inputs_sha256": "3fb774b6525350c7cdff61f0350fac45a101cddfd689981de283f841821fcad1"
     }
   },
   {
@@ -25831,7 +25835,7 @@
     },
     "match": {
       "bytes_sha256": "afd9fe37221bccca0c0611c3710c440334f8f73cd384730b6d6aea7f86213dfd",
-      "inputs_sha256": "9575c7cb56a3ce823a4e4b781c455c498f62d9653ac90301614fa96ae96861c9"
+      "inputs_sha256": "8c8ef94ab3198d315018e4a2ba5d5e670592e4842dbd14fe7f5e3a0659a0750e"
     }
   },
   {
@@ -25880,7 +25884,7 @@
     },
     "match": {
       "bytes_sha256": "15fe7fc5e05db860fdbe6e8029d361086db9157d7524fe6beef191bbb7d760c5",
-      "inputs_sha256": "c66c484ede0699fd761e01668943ecb742645ace2aec4c008e3c47eb45db4299"
+      "inputs_sha256": "2585f04001baba32a5441e9d15655fe0097b18fb56e48363d963d40b692b6c21"
     }
   },
   {
@@ -26688,7 +26692,7 @@
     },
     "match": {
       "bytes_sha256": "3df951b6c856ae68c587297f8151dab1cf06afa85ba6b03e039bfe9c468ce6fa",
-      "inputs_sha256": "34c7697982450313ea812b07547d0c763cf993d934bab67d8219de69ceab4c7c"
+      "inputs_sha256": "4ebdaa2589202a3ee896aef1cd3d570666b9b247e6b07506006c5b617131b83f"
     }
   },
   {
@@ -27203,7 +27207,7 @@
     },
     "match": {
       "bytes_sha256": "7c1031b1ab28712e5f041e6b4fbb9583f7dc7944906d9d596c710045f326ebf3",
-      "inputs_sha256": "217d1e013d17062ef6253805b9fb2cf4b2e6c7317dffba0610b4a3d52a515cac"
+      "inputs_sha256": "63843fc28d023a5e93ad09c4848a60f3312a2ac72b1556925de336846829d263"
     }
   }
 ]

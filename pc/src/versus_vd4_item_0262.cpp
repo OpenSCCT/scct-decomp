@@ -120,9 +120,9 @@ public:
 
 INT FD3DRenderInterface::SetDynamicStream(FVertexStream *Stream, INT Stride)
 {
-    // Retail's unwind map has an unused state 0 ahead of the new-expression
-    // (its cleanup runs as state 1): a compiled-out block that also created a
-    // dynamic stream. Reproduced with a constant-false branch.
+    // FAKEMATCH: the original is a discarded block of unknown content. Retail's unwind map has an
+    // unused state 0 ahead of the new-expression, whose cleanup runs as state 1. This dead branch is
+    // invented to have one state.
     if (0)
         RenDev->DynamicVertexStream = new FD3DDynamicVertexStream(RenDev, 1);
     if (!RenDev->DynamicVertexStream)

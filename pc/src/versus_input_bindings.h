@@ -52,26 +52,14 @@ public:
     virtual void Execute(UInput *Input) = 0;
     virtual void SetAxisValue(FLOAT Value) {}
     virtual void Virtual3() = 0;
-
-    // FAKEMATCH: the global operator new. The link expands its first four calls in the binding
-    // parser and keeps the rest as calls; this copy stands for the ones it keeps.
-    static void *operator new(unsigned int Size);
     static void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 };
 
 // The commands of one binding or alias. AddItem is the engine array's own; the core header that
 // this one builds on leaves it out.
-// FAKEMATCH: one AddItem. The link expands the first four calls in the binding parser and keeps
-// the rest as calls; AddItemExpanded is the same body for those four.
 class FInputCommandArray : public TArray<FInputCommand *> {
 public:
-    __declspec(noinline) INT AddItem(FInputCommand *const &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-    INT AddItemExpanded(FInputCommand *const &Item)
+    INT AddItem(FInputCommand *const &Item)
     {
         INT Index = Add();
         (*this)(Index) = Item;

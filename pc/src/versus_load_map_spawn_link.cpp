@@ -8,6 +8,8 @@
 #define eventPostBeginPlay     eventPostBeginPlay_SpawnActor
 #define eventSetInitialState   eventSetInitialState_SpawnActor
 #define eventPostNetBeginPlay  eventPostNetBeginPlay_SpawnActor
+#define eventLostChild         eventLostChild_SpawnActor
+#define ClearRenderData        ClearRenderData_SpawnActor
 #define FindBase               FindBase_SpawnActor
 #define GetCylinderExtent      GetCylinderExtent_SpawnActor
 #include "versus_vd6_item_0380.cpp"

@@ -49,7 +49,7 @@ template<> __declspec(noinline) void TArray<MeshAnimChannel>::Shrink()
 }
 
 // USkeletalMeshInstance::ValidateAnimChannel (0xb5910)
-__declspec(noinline) UBOOL USkeletalMeshInstance::ValidateAnimChannel(INT Channel)
+UBOOL USkeletalMeshInstance::ValidateAnimChannel(INT Channel)
 {
     if (Channel > 256 || Channel < 0)
         return 0;
@@ -98,7 +98,7 @@ __declspec(noinline) void USkeletalMeshInstance::SetAnimSequence(INT Channel, FN
 }
 
 // USkeletalMeshInstance::UpdateBlendAlpha (0xc02d0)
-__declspec(noinline) void USkeletalMeshInstance::UpdateBlendAlpha(INT Channel, FLOAT Target,
+void USkeletalMeshInstance::UpdateBlendAlpha(INT Channel, FLOAT Target,
                                                                    FLOAT Rate)
 {
     if (IsValidChannel(Channel)) {

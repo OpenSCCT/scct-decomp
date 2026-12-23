@@ -1,7 +1,4 @@
 // versus_splayercontroller_go_in_pipe.cpp -- can the player turn from the bar into the pipe
-// FAKEMATCH: the original header has no such mark. The link of the whole program left this
-// constructor as a call here, and with the code recovered so far it would put it in place.
-#define CHECK_RESULT_INLINE __declspec(noinline)
 #include "versus_splayer_geometry.h"
 
 // SBase.SPlayerController.bCanGoInPipe4

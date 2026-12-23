@@ -78,13 +78,13 @@ void ASBasePawn::AnimateGrabbed(FLOAT DeltaTime)
         Instance->SetAnimFrame(6, Frame, 0);
         Instance->SetAnimFrame(0, Leader->GetActiveFrame(0), 0);
     } else {
-        Instance->StepBlendAlpha(1, 0.0f, BlendStep);
-        Instance->StepBlendAlpha(2, 0.0f, BlendStep);
-        Instance->StepBlendAlpha(3, 0.0f, BlendStep);
-        Instance->StepBlendAlpha(5, 0.0f, BlendStep);
-        Instance->StepBlendAlpha(6, 0.0f, BlendStep);
-        Instance->StepBlendAlpha(9, 0.0f, BlendStep);
-        Instance->StepBlendAlpha(8, 0.0f, BlendStep);
+        Instance->UpdateBlendAlpha(1, 0.0f, BlendStep);
+        Instance->UpdateBlendAlpha(2, 0.0f, BlendStep);
+        Instance->UpdateBlendAlpha(3, 0.0f, BlendStep);
+        Instance->UpdateBlendAlpha(5, 0.0f, BlendStep);
+        Instance->UpdateBlendAlpha(6, 0.0f, BlendStep);
+        Instance->UpdateBlendAlpha(9, 0.0f, BlendStep);
+        Instance->UpdateBlendAlpha(8, 0.0f, BlendStep);
     }
 }
 

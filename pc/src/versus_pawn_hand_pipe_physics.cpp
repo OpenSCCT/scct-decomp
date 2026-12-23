@@ -9,16 +9,11 @@ FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point, const FVector &
                       const FVector &LinePoint);
 INT FixedTurnTo(INT Desired, FLOAT Rate, INT Current);
 
-// FAKEMATCH: the original is the check result constructor, 0x927b0, without the statements in the
-// body. They make it too large for the link to expand where the call is conditional, as in retail,
-// and leave nothing behind where the link expands it.
+// The check result constructor, 0x927b0.
 inline FCheckResult::FCheckResult(FLOAT InTime, FCheckResult *InNext)
     : Next(InNext), Actor(0), Location(GMath_Zero), Normal(GMath_Zero), Primitive(0), Time(InTime),
       Item(-1), Material(0), bNonBlocking(0)
 {
-    (this + 1)->Item = 1;
-    (this + 1)->unk_30 = 2;
-    (this + 1)->bNonBlocking = 3;
 }
 
 // AController::eventTopSynchro. The event name is entry 0x20c0 of the name table.

@@ -24,8 +24,8 @@ void ASBasePawn::AnimateClimbing(FLOAT DeltaTime)
         Instance->SetAnimSequence(6, ForwardAnim);
 
     if (Velocity.Z == 0.0f) {
-        Instance->StepBlendAlpha(5, 0.0f, INSTANT_BLEND_STEP);
-        Instance->StepBlendAlpha(6, 0.0f, INSTANT_BLEND_STEP);
+        Instance->UpdateBlendAlpha(5, 0.0f, INSTANT_BLEND_STEP);
+        Instance->UpdateBlendAlpha(6, 0.0f, INSTANT_BLEND_STEP);
         Instance->SetAnimRate(5, 0.0f);
         fOldFrame = -1.0f;
         bIsStopped = 1;

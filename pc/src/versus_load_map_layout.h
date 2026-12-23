@@ -737,9 +737,8 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
     ALevelInfo *GetLevelInfo() { return (ALevelInfo *)Actors(0); }
-    // FAKEMATCH: the original is an ordinary member (0x11a790); the link passes it `this` on the
-    // stack.
-    UBOOL __stdcall DestroyActor(AActor *Actor, UBOOL bNetForce = 0);
+    // RVA 0x11a790
+    UBOOL DestroyActor(AActor *Actor, UBOOL bNetForce = 0);
     AActor *SpawnActor(UClass *Class, FName InName, const FVector &Location,
                        const FRotator &Rotation, AActor *Template, UBOOL bNoCollisionFail,
                        UBOOL bRemoteOwned, AActor *Owner, APawn *Instigator);

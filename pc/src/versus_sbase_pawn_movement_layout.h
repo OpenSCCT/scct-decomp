@@ -1691,24 +1691,7 @@ public:
         return C.AnimFrame;
     }
     void UpdateBlendAlpha(INT Channel, FLOAT Target, FLOAT Rate);
-    // FAKEMATCH: the original calls UpdateBlendAlpha here as well. The link of the whole program
-    // expanded some of its calls and kept others; this twin stands for the expanded ones.
-    void StepBlendAlpha(INT Channel, FLOAT Target, FLOAT Rate);
     UBOOL ValidateAnimChannel(INT Channel);
-    // FAKEMATCH: the original calls ValidateAnimChannel (0xb5910) here as well. The link of the
-    // whole program expanded the calls of UpdateMovementAnimation and kept the others.
-    UBOOL MakeAnimChannel(INT Channel)
-    {
-        if (Channel > 256 || Channel < 0)
-            return 0;
-        if (Channels.Num() <= Channel) {
-            do {
-                Channels.AddZeroed();
-            } while (Channels.Num() <= Channel);
-            Channels.Shrink();
-        }
-        return 1;
-    }
     UBOOL __stdcall LockRootMotion(UBOOL bLock);        // the link passes both on the stack
     void SetBlendAlpha(INT Channel, FLOAT Alpha);
     void SetAnimSequence(INT Channel, FName Sequence);
@@ -1719,20 +1702,6 @@ public:
     BYTE                    unk_28[0x100 - 0x28];
     TArray<MeshAnimChannel> Channels;
 };
-
-// USkeletalMeshInstance::StepBlendAlpha: moves the weight of a channel towards a target.
-inline void USkeletalMeshInstance::StepBlendAlpha(INT Channel, FLOAT Target, FLOAT Rate)
-{
-    if (IsValidChannel(Channel)) {
-        MeshAnimChannel &C = Channels(Channel);
-        if (Abs(C.CurrentAlpha - Target) <= Rate)
-            C.CurrentAlpha = Target;
-        else if (Target > C.CurrentAlpha)
-            C.CurrentAlpha += Rate;
-        else
-            C.CurrentAlpha -= Rate;
-    }
-}
 
 // USkeletalMeshInstance::SetAnimRate: plays a channel at a multiple of its own rate.
 inline void USkeletalMeshInstance::SetAnimRate(INT Channel, FLOAT Rate)

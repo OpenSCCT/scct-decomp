@@ -27,8 +27,8 @@ void ASBasePawn::AnimateAgainstWall(FLOAT DeltaTime)
     UnkFunc_109b04d0(4, 5, ZERO_ANIMATION_BLEND_TIME);
     Instance->SetAnimRate(5, 1.0f);
     Instance->SetAnimRate(8, 1.0f);
-    Instance->StepBlendAlpha(10, 0.0f, BlendStep);
-    Instance->StepBlendAlpha(13, 0.0f, BlendStep);
+    Instance->UpdateBlendAlpha(10, 0.0f, BlendStep);
+    Instance->UpdateBlendAlpha(13, 0.0f, BlendStep);
 
     FLOAT Frame = Instance->GetActiveFrame(5);
     if (RightAnim != Instance->GetActiveSequence(5)) {
