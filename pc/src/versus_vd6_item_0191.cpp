@@ -93,7 +93,7 @@ public:
     UClass *Class;
 
     UBOOL IsA(UClass *SomeBase) const;
-    void __stdcall SaveConfig(DWORD Flags = CPF_Config, const TCHAR *Filename = 0, UBOOL bForce = 1);
+    void SaveConfig(DWORD Flags = CPF_Config, const TCHAR *Filename = 0, UBOOL bForce = 1);
     void *FindFunctionChecked(FName InName, INT Global = 0);
 
     static TArray<UObject *> GObjObjects;

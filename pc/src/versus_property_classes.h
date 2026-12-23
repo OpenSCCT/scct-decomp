@@ -87,9 +87,7 @@ public:
         const TCHAR *Filename, DWORD LoadFlags, UPackageMap *Sandbox);
     static void GlobalSetProperty(const TCHAR *Value, UClass *Class, UProperty *Property,
         INT Offset, UBOOL Immediate);
-    // FAKEMATCH: the original is an ordinary member (0x17010). The link gave it `this` on the
-    // stack, which __stdcall imitates while its body is not linked in.
-    void __stdcall SaveConfig(DWORD Flags = CPF_Config, const TCHAR *Filename = 0, UBOOL bImmediate = 1);
+    void SaveConfig(DWORD Flags = CPF_Config, const TCHAR *Filename = 0, UBOOL bImmediate = 1);
 
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }

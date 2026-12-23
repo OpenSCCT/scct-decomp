@@ -55,19 +55,19 @@ void ASBasePawn::AnimateHanging(FLOAT DeltaTime, FLOAT Horizontal, FLOAT Vertica
 
     if (RunAnim != Instance->GetActiveSequence(5)) {
         Instance->SetAnimSequence(5, RunAnim);
-        Instance->StepBlendAlpha(5, 0.0f, 10.0f);
+        Instance->UpdateBlendAlpha(5, 0.0f, 10.0f);
     }
     if (RightAnim != Instance->GetActiveSequence(8)) {
         Instance->SetAnimSequence(8, RightAnim);
-        Instance->StepBlendAlpha(8, 0.0f, 10.0f);
+        Instance->UpdateBlendAlpha(8, 0.0f, 10.0f);
     }
     if (ForwardAnim != Instance->GetActiveSequence(10)) {
         Instance->SetAnimSequence(10, ForwardAnim);
-        Instance->StepBlendAlpha(10, 0.0f, 10.0f);
+        Instance->UpdateBlendAlpha(10, 0.0f, 10.0f);
     }
     if (LeftAnim != Instance->GetActiveSequence(13)) {
         Instance->SetAnimSequence(13, LeftAnim);
-        Instance->StepBlendAlpha(13, 0.0f, 10.0f);
+        Instance->UpdateBlendAlpha(13, 0.0f, 10.0f);
     }
 
     FLOAT Frame = Instance->GetActiveFrame(5);
@@ -80,17 +80,17 @@ void ASBasePawn::AnimateHanging(FLOAT DeltaTime, FLOAT Horizontal, FLOAT Vertica
     if (-Horizontal <= Vertical) {
         GetDirectionWeights(Horizontal, Vertical, Straight, Diagonal);
         Instance->UpdateBlendAlpha(10, Straight, BlendStep);
-        Instance->StepBlendAlpha(13, 0.0f, BlendStep);
+        Instance->UpdateBlendAlpha(13, 0.0f, BlendStep);
     } else {
         FLOAT Mirrored = Horizontal;
         Horizontal = -Vertical;
         Vertical = -Mirrored;
         GetDirectionWeights(Horizontal, Vertical, Straight, Diagonal);
         Instance->UpdateBlendAlpha(13, Straight, BlendStep);
-        Instance->StepBlendAlpha(10, 0.0f, BlendStep);
+        Instance->UpdateBlendAlpha(10, 0.0f, BlendStep);
     }
-    Instance->StepBlendAlpha(5, 1.0f, BlendStep);
-    Instance->StepBlendAlpha(8, Diagonal, BlendStep);
+    Instance->UpdateBlendAlpha(5, 1.0f, BlendStep);
+    Instance->UpdateBlendAlpha(8, Diagonal, BlendStep);
 }
 
 // Scaffolding for the link, not part of the unit.

@@ -1,23 +1,9 @@
 /* versus_d3dx_quaternion_rotations.cpp -- D3DX8 scalar quaternions made from angles
    (d3dxmath.obj) */
 
-#include "d3dx_math_types.h"
+#include "versus_d3dx_sin_cos.h"
 
 extern "C" D3DXVECTOR3 *__stdcall D3DXVec3Normalize(D3DXVECTOR3 *out, const D3DXVECTOR3 *v);
-
-/* The library's inline helper around the x87 instruction that yields sine and cosine at once. The
-   compiler has no intrinsic for it. */
-static __forceinline void SinCos(FLOAT angle, FLOAT *sine, FLOAT *cosine)
-{
-    __asm {
-        mov eax, sine
-        mov edx, cosine
-        fld angle
-        fsincos
-        fstp dword ptr [edx]
-        fstp dword ptr [eax]
-    }
-}
 
 /* c_D3DXQuaternionRotationAxis */
 D3DXQUATERNION *__stdcall c_D3DXQuaternionRotationAxis(

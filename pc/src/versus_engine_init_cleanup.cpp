@@ -9,15 +9,13 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_memory.h"
-#include "versus_timing.h"
 #include "versus_travel_globals.h"
 #include "versus_core_output_device.h"
 #include "versus_engine_globals.h"
 #include "versus_object_globals.h"
-#include "versus_windows_system_types.h"
+#include "versus_app_cycles.h"
 #include "versus_core_globals.h"
 
-extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
 extern "C" __declspec(dllimport) void __cdecl srand(unsigned int Seed);
 
 extern UObject *GObjTransientPkg;
@@ -32,19 +30,6 @@ extern FObjectArray GObjObjects;
 inline void *operator new(unsigned int Size)
 {
     return GMalloc->Malloc(Size, L"new");
-}
-
-#pragma warning(disable : 4035)
-
-// The processor clock. The retail function reads the time stamp counter itself.
-inline DWORD appCycles()
-{
-    if (GTimestamp) {
-        LARGE_INTEGER Cycles;
-        QueryPerformanceCounter(&Cycles);
-        return Cycles.LowPart;
-    }
-    __asm rdtsc
 }
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const

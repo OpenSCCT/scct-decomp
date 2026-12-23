@@ -137,7 +137,7 @@ public:
         }
         return 0;
     }
-    void __stdcall SaveConfig(DWORD Flags, const TCHAR *Filename, UBOOL unk);
+    void SaveConfig(DWORD Flags, const TCHAR *Filename, UBOOL unk);
 };
 
 // The engine as the viewport calls it.

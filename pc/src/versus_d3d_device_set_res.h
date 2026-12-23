@@ -12,6 +12,10 @@
 #include "versus_malloc.h"
 #include "versus_arrays.h"
 
+// The breakpoint instruction, an intrinsic of this compiler.
+extern "C" void __cdecl __debugbreak(void);
+#pragma intrinsic(__debugbreak)
+
 enum _D3DMULTISAMPLE_TYPE { D3DMULTISAMPLE_NONE = 0 };
 enum _D3DRESOURCETYPE { D3DRTYPE_SURFACE = 1 };
 enum D3DDEVTYPE { D3DDEVTYPE_HAL = 1, D3DDEVTYPE_REF = 2 };
@@ -299,7 +303,7 @@ public:
     {
         if (*Handle == 0xffffffff) {
             if (FAILED(Direct3DDevice8->CreateVertexShader(Declaration, Function, Handle, 0)))
-                __asm int 3
+                __debugbreak();
         }
     }
 

@@ -445,7 +445,7 @@
     },
     "match": {
       "bytes_sha256": "ddb75e6bec373258fa9376bf77e9faf570b5f834ac052cbf915c174545703ff1",
-      "inputs_sha256": "30d055a00348a14ede1ad39278876851a6a0706aa931b15b81a351dd6392f01b"
+      "inputs_sha256": "5ca9e1b45100343375864794aed5c8e9c24e28d6b4fb9cee329fee987af4b744"
     }
   },
   {
@@ -17378,7 +17378,7 @@
     },
     "match": {
       "bytes_sha256": "0c12461194febfb02a9c5ca4d6ce84463646be90e4eead65eca74690f03dc6e9",
-      "inputs_sha256": "fccb554c887912cf8868e2790746b2147ea92fcb597908022d435bdc09e3b62c"
+      "inputs_sha256": "13aff56e739fe8a214987baea3c78d5a24fdfb4e8dc5207e98013211407faf26"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17435,7 +17435,7 @@
     },
     "match": {
       "bytes_sha256": "de786f5dc278a8c37173431367e3674df2c2840a7944dd48dc28511085e83895",
-      "inputs_sha256": "ef4afe41e1d12530c0345db9ae9a1906bf02dfaa51f6ffdd1c15350eb629801a"
+      "inputs_sha256": "bf7b4c89bbd03ae6da17c14d4ff7a8cd93650023acfd1d52449a2aebd593968e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17495,7 +17495,7 @@
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GNull@@3PAVFOutputDevice@@A",
         "?LoadConfig@UObject@@QAEXKPAVUClass@@PBG@Z",
-        "?SaveConfig@UObject@@QAGXKPBGK@Z"
+        "?SaveConfig@UObject@@QAEXKPBGK@Z"
       ],
       "rebuilt_offset": 1376,
       "rebuilt_address": 268439904,
@@ -17526,13 +17526,29 @@
     },
     "match": {
       "bytes_sha256": "31bf8d7c64961c17cd0d1e74bdf37b718c7ac3a2f527f9efb15ef2723cc097d8",
-      "inputs_sha256": "0222cd882405fe41a47b5d8a84966fbf2ca7c2694bb65f5aae4a228a7b372014"
+      "inputs_sha256": "45d44c6ce306222e4300805cbb1ed5682802c72ba182500d1d5fd9e557e19e90"
     }
   },
   {
     "id": "versus-vd-12a570",
     "offset": 1222000,
     "size": 71,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Complete Versus function at RVA 0x12a570. No call or stored address reaches it; its compiled body occurs once in the image.",
+    "match": {
+      "bytes_sha256": "7c2e51a466090b4ed47a55240ef85d5b7e6b74aca79b5ac85bb5e98282b4025f",
+      "inputs_sha256": "767ede2c9cb002b517783fc1236fdb6ad5cd0162ad5cb55654cd1c1b93903e75"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "ltcg_callees": [
+      "versus-vd-17010"
+    ],
     "inputs": [
       "src/versus_vd7_item_0038.cpp",
       "src/versus_build.h",
@@ -17544,30 +17560,78 @@
       "src/versus_core_math.h"
     ],
     "rebuilt_symbol": "?execSaveTagLog@ASLogManager@@QAEXAAUFFrame@@QAX@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vd7_item_0038_vc70_o2gy.obj src/versus_vd7_item_0038.cpp",
-    "identification": "Complete Versus function at RVA 0x12a570. No call or stored address reaches it; its compiled body occurs once in the image.",
-    "coff_alignment": 16,
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd7_item_0038_70l.obj src/versus_vd7_item_0038.cpp",
     "link_bindings": {
-      "?SaveConfig@UObject@@QAGXKPBGK@Z": {
+      "?SaveConfig@UObject@@QAEXKPBGK@Z": {
         "va": 277966864,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_C@_11LOCGONAA@?$AA?$AA@": {
         "va": 281086248,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "match": {
-      "bytes_sha256": "7c2e51a466090b4ed47a55240ef85d5b7e6b74aca79b5ac85bb5e98282b4025f",
-      "inputs_sha256": "cd2a0d58c787374042e134d0846dc58f3c58f35c7a8db1a2634a1e118e22a8f0"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2"
+    "ltcg_link": {
+      "roots": [
+        "?execSaveTagLog@ASLogManager@@QAEXAAUFFrame@@QAX@Z"
       ],
-      "basis": "evidence/versus-vc70-switches.md"
+      "stubs": [
+        "??0TPair@@QAE@PBG0@Z",
+        "??1FString@@QAE@XZ",
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?DestroyIteratorStandIn@@YAXH@Z",
+        "?EmptyString@@3QBGB",
+        "?Escape@@YAXPAX@Z",
+        "?GCRCTable@@3PAKA",
+        "?GConfig@@3PAVFConfigCache@@A",
+        "?GFileManager@@3PAVFFileManager@@A",
+        "?GGlobalId@@3VFString@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GNull@@3PAVFOutputDevice@@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?GObjTransientPkg@UObject@@2PAV1@A",
+        "?GUbiAccountsDir@@3PAGA",
+        "?GetLocalizedPackageName@@YAPBGVFName@@@Z",
+        "?GetPathName@UObject@@QBEPBGPAV1@PAG@Z",
+        "?LoadConfig@UObject@@QAEXKPAVUClass@@PBG@Z",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PrivateStaticClass@UArrayProperty@@2VUClass@@A",
+        "?PrivateStaticClass@UClass@@2V1@A",
+        "?Remove@FConfigSection@@QAGHPBG@Z",
+        "?appSprintf@@YAHPAGPBGZZ",
+        "?appToUpper@@YAGG@Z",
+        "__chkstk",
+        "__imp__wcscpy",
+        "__imp__wcsstr"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          42,
+          "rel32",
+          "?SaveConfig@UObject@@QAEXKPBGK@Z"
+        ],
+        [
+          52,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          64,
+          "rel32",
+          "?SaveConfig@UObject@@QAEXKPBGK@Z"
+        ]
+      ],
+      "symbols": {
+        "?SaveConfig@UObject@@QAEXKPBGK@Z": 268439664,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268443648
+      },
+      "constants": {
+        "??_C@_11LOCGONAA@?$AA?$AA@": 2
+      }
     }
   },
   {
@@ -17601,7 +17665,7 @@
     },
     "match": {
       "bytes_sha256": "307fad717449510940e169434cb0d3b0c4eab2c2da7e99e9dffacdf647279919",
-      "inputs_sha256": "d5fc2ee25097c85894d60e1e2554d4d40aa4e05c3d84287978b5447155ae89eb"
+      "inputs_sha256": "6a012723718788402e1dd426edd0af3f64d643d79bf2946e097add1f814ff9dd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17646,7 +17710,7 @@
     },
     "match": {
       "bytes_sha256": "9d612c298872a351d103102e4d8bd6bfaa1c188074c9d67d9eff0deb6a1858c8",
-      "inputs_sha256": "4d95eaec13598ef02ca99d0b1f33958281a276b537e51c7f392ad6ca2d204cc3"
+      "inputs_sha256": "bb06bb88e02af73dd5adaf31bf89f30d6326ff12d63c7c52a750b8734c994fac"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",

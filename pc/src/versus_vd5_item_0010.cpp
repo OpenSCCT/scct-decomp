@@ -73,7 +73,7 @@ public:
 	const TCHAR* GetPathName( UObject* StopOuter = 0, TCHAR* Str = 0 ) const;
 	// RVA 0x16890
 	void LoadConfig( UBOOL Propagate = 0, UClass* Class = 0, const TCHAR* Filename = 0 );
-	void __stdcall SaveConfig( DWORD Flags = CPF_Config, const TCHAR* Filename = 0, UBOOL Flush = 1 );
+	void SaveConfig( DWORD Flags = CPF_Config, const TCHAR* Filename = 0, UBOOL Flush = 1 );
 
 	static TArray<UObject*> GObjObjects;
 	static UObject* GObjTransientPkg;      // 0x10c925b4
@@ -200,7 +200,7 @@ public:
 // RVA 0x4a550: empty in retail (folded `ret 4`, `this` on the stack). The
 // stand-in body (scaffolding) only keeps the link from discarding the call.
 void DestroyIteratorStandIn( INT );
-__declspec(noinline) __stdcall FObjectIterator::~FObjectIterator()
+__declspec(noinline) inline __stdcall FObjectIterator::~FObjectIterator()
 {
 	DestroyIteratorStandIn( 0 );
 	DestroyIteratorStandIn( Index );
@@ -241,7 +241,7 @@ __declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
 }
 
 // RVA 0x17010
-void __stdcall UObject::SaveConfig( DWORD Flags, const TCHAR* InFilename, UBOOL Flush )
+void UObject::SaveConfig( DWORD Flags, const TCHAR* InFilename, UBOOL Flush )
 {
 	UBOOL PerObject = ((GetClass()->ClassFlags & CLASS_PerObjectConfig) && GetIndex() != INDEX_NONE);
 	const TCHAR* Filename
@@ -315,7 +315,7 @@ void __stdcall UObject::SaveConfig( DWORD Flags, const TCHAR* InFilename, UBOOL 
 // ---- Scaffolding for the link, not part of the unit: callees given bodies so
 // the link gives them their retail conventions (published separately). ----
 TCHAR appToUpper( TCHAR c );
-DWORD appStrihash( const TCHAR* Data )
+__declspec(noinline) inline DWORD appStrihash( const TCHAR* Data )
 {
 	DWORD Hash = 0;
 	while( *Data )

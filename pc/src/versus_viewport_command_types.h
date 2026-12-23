@@ -93,9 +93,7 @@ public:
 
     UClass *GetClass() const { return Class; }
     const TCHAR *GetName() const { return *Name; }
-    // FAKEMATCH: the original is an ordinary member (0x17010); the link passes it `this` on the
-    // stack.
-    void __stdcall SaveConfig(DWORD Flags = CPF_Config, const TCHAR *Filename = 0,
+    void SaveConfig(DWORD Flags = CPF_Config, const TCHAR *Filename = 0,
                               UBOOL bFlush = 1);
 
     BYTE    unk_4[0x20 - 0x4];

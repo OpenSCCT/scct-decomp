@@ -60,18 +60,11 @@ void ASPlayerController::execCheckBTWEyes(FFrame &Stack, RESULT_DECL)
             }
         }
     } else {
-        // FAKEMATCH: the original has neither test. Each constant halves the weight the link gives
-        // the constructor below, which the link of the whole program had lower than this one.
-        if (1) {
-            if (1) {
-                FCheckResult SideHit(1.0f);
-                GetLevel()->SingleLineCheck(SideHit, Pawn, Pawn->Location + Side * 100.0f,
-                                            Pawn->Location, TRACE_AllBlocking,
-                                            FVector(0.0f, 0.0f, 0.0f));
-                if (SideHit.Time != 1.0f) {
-                    Eyes = -1;
-                }
-            }
+        FCheckResult SideHit(1.0f);
+        GetLevel()->SingleLineCheck(SideHit, Pawn, Pawn->Location + Side * 100.0f, Pawn->Location,
+                                    TRACE_AllBlocking, FVector(0.0f, 0.0f, 0.0f));
+        if (SideHit.Time != 1.0f) {
+            Eyes = -1;
         }
     }
     *(INT *)Result = Eyes;

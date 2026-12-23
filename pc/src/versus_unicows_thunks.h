@@ -55,7 +55,7 @@ typedef BOOL (__stdcall *CreateDirectoryWProc)(LPCWSTR, LPSECURITY_ATTRIBUTES);
 extern CreateDirectoryWProc slot_CreateDirectoryW;
 extern UnicowsEntry override_CreateDirectoryW;
 
-HWND __stdcall user32_CreateDialogParamW_Thunk(HINSTANCE hInstance, LPCWSTR lpTemplateName, HWND hWndParent, DLGPROC lpDialogFunc, LPARAM dwInitParam);
+void __stdcall user32_CreateDialogParamW_Thunk(void);
 HWND __stdcall GodotFailCreateDialogParamW(HINSTANCE, LPCWSTR, HWND, DLGPROC, LPARAM);
 extern const char name_CreateDialogParamW[];
 typedef HWND (__stdcall *CreateDialogParamWProc)(HINSTANCE, LPCWSTR, HWND, DLGPROC, LPARAM);
@@ -69,7 +69,7 @@ typedef UINT (__stdcall *GetSystemDirectoryWProc)(LPWSTR, UINT);
 extern GetSystemDirectoryWProc slot_GetSystemDirectoryW;
 extern UnicowsEntry override_GetSystemDirectoryW;
 
-BOOL __stdcall user32_PeekMessageW_Thunk(LPMSG lpMsg, HWND hWnd, UINT wMsgFilterMin, UINT wMsgFilterMax, UINT wRemoveMsg);
+void __stdcall user32_PeekMessageW_Thunk(void);
 BOOL __stdcall GodotFailPeekMessageW(LPMSG, HWND, UINT, UINT, UINT);
 extern const char name_PeekMessageW[];
 typedef BOOL (__stdcall *PeekMessageWProc)(LPMSG, HWND, UINT, UINT, UINT);
@@ -97,7 +97,7 @@ typedef DWORD (__stdcall *GetModuleFileNameWProc)(HMODULE, LPWSTR, DWORD);
 extern GetModuleFileNameWProc slot_GetModuleFileNameW;
 extern UnicowsEntry override_GetModuleFileNameW;
 
-HANDLE __stdcall kernel32_CreateFileW_Thunk(LPCWSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile);
+void __stdcall kernel32_CreateFileW_Thunk(void);
 HANDLE __stdcall GodotFailCreateFileW(LPCWSTR, DWORD, DWORD, LPSECURITY_ATTRIBUTES, DWORD, DWORD, HANDLE);
 extern const char name_CreateFileW[];
 typedef HANDLE (__stdcall *CreateFileWProc)(LPCWSTR, DWORD, DWORD, LPSECURITY_ATTRIBUTES, DWORD, DWORD, HANDLE);
@@ -125,7 +125,7 @@ typedef BOOL (__stdcall *MoveFileWProc)(LPCWSTR, LPCWSTR);
 extern MoveFileWProc slot_MoveFileW;
 extern UnicowsEntry override_MoveFileW;
 
-HINSTANCE __stdcall shell32_ShellExecuteW_Thunk(HWND hwnd, LPCWSTR lpOperation, LPCWSTR lpFile, LPCWSTR lpParameters, LPCWSTR lpDirectory, INT nShowCmd);
+void __stdcall shell32_ShellExecuteW_Thunk(void);
 HINSTANCE __stdcall GodotFailShellExecuteW(HWND, LPCWSTR, LPCWSTR, LPCWSTR, LPCWSTR, INT);
 extern const char name_ShellExecuteW[];
 typedef HINSTANCE (__stdcall *ShellExecuteWProc)(HWND, LPCWSTR, LPCWSTR, LPCWSTR, LPCWSTR, INT);
@@ -195,21 +195,21 @@ typedef BOOL (__stdcall *SetFileAttributesWProc)(LPCWSTR, DWORD);
 extern SetFileAttributesWProc slot_SetFileAttributesW;
 extern UnicowsEntry override_SetFileAttributesW;
 
-int __stdcall kernel32_WideCharToMultiByte_Thunk(UINT CodePage, DWORD dwFlags, LPCWCH lpWideCharStr, int cchWideChar, LPSTR lpMultiByteStr, int cbMultiByte, LPCCH lpDefaultChar, LPBOOL lpUsedDefaultChar);
+void __stdcall kernel32_WideCharToMultiByte_Thunk(void);
 int __stdcall GodotFailWideCharToMultiByte(UINT, DWORD, LPCWCH, int, LPSTR, int, LPCCH, LPBOOL);
 extern const char name_WideCharToMultiByte[];
 typedef int (__stdcall *WideCharToMultiByteProc)(UINT, DWORD, LPCWCH, int, LPSTR, int, LPCCH, LPBOOL);
 extern WideCharToMultiByteProc slot_WideCharToMultiByte;
 extern UnicowsEntry override_WideCharToMultiByte;
 
-int __stdcall kernel32_MultiByteToWideChar_Thunk(UINT CodePage, DWORD dwFlags, LPCCH lpMultiByteStr, int cbMultiByte, LPWSTR lpWideCharStr, int cchWideChar);
+void __stdcall kernel32_MultiByteToWideChar_Thunk(void);
 int __stdcall GodotFailMultiByteToWideChar(UINT, DWORD, LPCCH, int, LPWSTR, int);
 extern const char name_MultiByteToWideChar[];
 typedef int (__stdcall *MultiByteToWideCharProc)(UINT, DWORD, LPCCH, int, LPWSTR, int);
 extern MultiByteToWideCharProc slot_MultiByteToWideChar;
 extern UnicowsEntry override_MultiByteToWideChar;
 
-DWORD __stdcall kernel32_FormatMessageW_Thunk(DWORD dwFlags, LPCVOID lpSource, DWORD dwMessageId, DWORD dwLanguageId, LPWSTR lpBuffer, DWORD nSize, va_list * Arguments);
+void __stdcall kernel32_FormatMessageW_Thunk(void);
 DWORD __stdcall GodotFailFormatMessageW(DWORD, LPCVOID, DWORD, DWORD, LPWSTR, DWORD, va_list *);
 extern const char name_FormatMessageW[];
 typedef DWORD (__stdcall *FormatMessageWProc)(DWORD, LPCVOID, DWORD, DWORD, LPWSTR, DWORD, va_list *);
@@ -237,7 +237,7 @@ typedef FARPROC (__stdcall *GetProcAddressProc)(HMODULE, LPCSTR);
 extern GetProcAddressProc slot_GetProcAddress;
 extern UnicowsEntry override_GetProcAddress;
 
-BOOL __stdcall kernel32_CreateProcessW_Thunk(LPCWSTR lpApplicationName, LPWSTR lpCommandLine, LPSECURITY_ATTRIBUTES lpProcessAttributes, LPSECURITY_ATTRIBUTES lpThreadAttributes, BOOL bInheritHandles, DWORD dwCreationFlags, LPVOID lpEnvironment, LPCWSTR lpCurrentDirectory, LPSTARTUPINFOW lpStartupInfo, LPPROCESS_INFORMATION lpProcessInformation);
+void __stdcall kernel32_CreateProcessW_Thunk(void);
 BOOL __stdcall GodotFailCreateProcessW(LPCWSTR, LPWSTR, LPSECURITY_ATTRIBUTES, LPSECURITY_ATTRIBUTES, BOOL, DWORD, LPVOID, LPCWSTR, LPSTARTUPINFOW, LPPROCESS_INFORMATION);
 extern const char name_CreateProcessW[];
 typedef BOOL (__stdcall *CreateProcessWProc)(LPCWSTR, LPWSTR, LPSECURITY_ATTRIBUTES, LPSECURITY_ATTRIBUTES, BOOL, DWORD, LPVOID, LPCWSTR, LPSTARTUPINFOW, LPPROCESS_INFORMATION);
@@ -349,7 +349,7 @@ typedef BOOL (__stdcall *EnableWindowProc)(HWND, BOOL);
 extern EnableWindowProc slot_EnableWindow;
 extern UnicowsEntry override_EnableWindow;
 
-LRESULT __stdcall user32_CallWindowProcW_Thunk(WNDPROC lpPrevWndFunc, HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam);
+void __stdcall user32_CallWindowProcW_Thunk(void);
 LRESULT __stdcall GodotFailCallWindowProcW(WNDPROC, HWND, UINT, WPARAM, LPARAM);
 extern const char name_CallWindowProcW[];
 typedef LRESULT (__stdcall *CallWindowProcWProc)(WNDPROC, HWND, UINT, WPARAM, LPARAM);
@@ -363,7 +363,7 @@ typedef BOOL (__stdcall *SetMenuItemInfoWProc)(HMENU, UINT, BOOL, LPCMENUITEMINF
 extern SetMenuItemInfoWProc slot_SetMenuItemInfoW;
 extern UnicowsEntry override_SetMenuItemInfoW;
 
-HWND __stdcall user32_CreateWindowExW_Thunk(DWORD dwExStyle, LPCWSTR lpClassName, LPCWSTR lpWindowName, DWORD dwStyle, int X, int Y, int nWidth, int nHeight, HWND hWndParent, HMENU hMenu, HINSTANCE hInstance, LPVOID lpParam);
+void __stdcall user32_CreateWindowExW_Thunk(void);
 HWND __stdcall GodotFailCreateWindowExW(DWORD, LPCWSTR, LPCWSTR, DWORD, int, int, int, int, HWND, HMENU, HINSTANCE, LPVOID);
 extern const char name_CreateWindowExW[];
 typedef HWND (__stdcall *CreateWindowExWProc)(DWORD, LPCWSTR, LPCWSTR, DWORD, int, int, int, int, HWND, HMENU, HINSTANCE, LPVOID);
@@ -419,7 +419,7 @@ typedef BOOL (__stdcall *GetMenuItemInfoWProc)(HMENU, UINT, BOOL, LPMENUITEMINFO
 extern GetMenuItemInfoWProc slot_GetMenuItemInfoW;
 extern UnicowsEntry override_GetMenuItemInfoW;
 
-INT_PTR __stdcall user32_DialogBoxParamW_Thunk(HINSTANCE hInstance, LPCWSTR lpTemplateName, HWND hWndParent, DLGPROC lpDialogFunc, LPARAM dwInitParam);
+void __stdcall user32_DialogBoxParamW_Thunk(void);
 INT_PTR __stdcall GodotFailDialogBoxParamW(HINSTANCE, LPCWSTR, HWND, DLGPROC, LPARAM);
 extern const char name_DialogBoxParamW[];
 typedef INT_PTR (__stdcall *DialogBoxParamWProc)(HINSTANCE, LPCWSTR, HWND, DLGPROC, LPARAM);
@@ -433,14 +433,14 @@ typedef BOOL (__stdcall *GetTextExtentPoint32WProc)(HDC, LPCWSTR, int, LPSIZE);
 extern GetTextExtentPoint32WProc slot_GetTextExtentPoint32W;
 extern UnicowsEntry override_GetTextExtentPoint32W;
 
-int __stdcall user32_DrawTextExW_Thunk(HDC hdc, LPWSTR lpchText, int cchText, LPRECT lprc, UINT format, LPDRAWTEXTPARAMS lpdtp);
+void __stdcall user32_DrawTextExW_Thunk(void);
 int __stdcall GodotFailDrawTextExW(HDC, LPWSTR, int, LPRECT, UINT, LPDRAWTEXTPARAMS);
 extern const char name_DrawTextExW[];
 typedef int (__stdcall *DrawTextExWProc)(HDC, LPWSTR, int, LPRECT, UINT, LPDRAWTEXTPARAMS);
 extern DrawTextExWProc slot_DrawTextExW;
 extern UnicowsEntry override_DrawTextExW;
 
-BOOL __stdcall gdi32_TextOutW_Thunk(HDC hdc, int x, int y, LPCWSTR lpString, int c);
+void __stdcall gdi32_TextOutW_Thunk(void);
 BOOL __stdcall GodotFailTextOutW(HDC, int, int, LPCWSTR, int);
 extern const char name_TextOutW[];
 typedef BOOL (__stdcall *TextOutWProc)(HDC, int, int, LPCWSTR, int);
@@ -475,7 +475,7 @@ typedef BOOL (__stdcall *GetUserNameWProc)(LPWSTR, LPDWORD);
 extern GetUserNameWProc slot_GetUserNameW;
 extern UnicowsEntry override_GetUserNameW;
 
-LONG __stdcall advapi32_RegQueryValueExW_Thunk(HKEY hKey, LPCWSTR lpValueName, LPDWORD lpReserved, LPDWORD lpType, LPBYTE lpData, LPDWORD lpcbData);
+void __stdcall advapi32_RegQueryValueExW_Thunk(void);
 LONG __stdcall GodotFailRegQueryValueExW(HKEY, LPCWSTR, LPDWORD, LPDWORD, LPBYTE, LPDWORD);
 extern const char name_RegQueryValueExW[];
 typedef LONG (__stdcall *RegQueryValueExWProc)(HKEY, LPCWSTR, LPDWORD, LPDWORD, LPBYTE, LPDWORD);
@@ -489,7 +489,7 @@ typedef LONG (__stdcall *RegCreateKeyWProc)(HKEY, LPCWSTR, PHKEY);
 extern RegCreateKeyWProc slot_RegCreateKeyW;
 extern UnicowsEntry override_RegCreateKeyW;
 
-LONG __stdcall advapi32_RegSetValueExW_Thunk(HKEY hKey, LPCWSTR lpValueName, DWORD Reserved, DWORD dwType, const BYTE *lpData, DWORD cbData);
+void __stdcall advapi32_RegSetValueExW_Thunk(void);
 LONG __stdcall GodotFailRegSetValueExW(HKEY, LPCWSTR, DWORD, DWORD, const BYTE *, DWORD);
 extern const char name_RegSetValueExW[];
 typedef LONG (__stdcall *RegSetValueExWProc)(HKEY, LPCWSTR, DWORD, DWORD, const BYTE *, DWORD);
@@ -517,14 +517,14 @@ typedef LONG (__stdcall *GetWindowLongAProc)(HWND, int);
 extern GetWindowLongAProc slot_GetWindowLongA;
 extern UnicowsEntry override_GetWindowLongA;
 
-int __stdcall user32_DrawTextW_Thunk(HDC hdc, LPCWSTR lpchText, int cchText, LPRECT lprc, UINT format);
+void __stdcall user32_DrawTextW_Thunk(void);
 int __stdcall GodotFailDrawTextW(HDC, LPCWSTR, int, LPRECT, UINT);
 extern const char name_DrawTextW[];
 typedef int (__stdcall *DrawTextWProc)(HDC, LPCWSTR, int, LPRECT, UINT);
 extern DrawTextWProc slot_DrawTextW;
 extern UnicowsEntry override_DrawTextW;
 
-LRESULT __stdcall user32_CallWindowProcA_Thunk(WNDPROC lpPrevWndFunc, HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam);
+void __stdcall user32_CallWindowProcA_Thunk(void);
 LRESULT __stdcall GodotFailCallWindowProcA(WNDPROC, HWND, UINT, WPARAM, LPARAM);
 extern const char name_CallWindowProcA[];
 typedef LRESULT (__stdcall *CallWindowProcAProc)(WNDPROC, HWND, UINT, WPARAM, LPARAM);

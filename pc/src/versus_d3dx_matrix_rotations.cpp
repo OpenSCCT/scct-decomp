@@ -1,20 +1,6 @@
 /* versus_d3dx_matrix_rotations.cpp -- D3DX8 scalar rotations about an axis (d3dxmath.obj) */
 
-#include "d3dx_math_types.h"
-
-/* The library's inline helper around the x87 instruction that yields sine and cosine at once. The
-   compiler has no intrinsic for it. */
-static __forceinline void SinCos(FLOAT angle, FLOAT *sine, FLOAT *cosine)
-{
-    __asm {
-        mov eax, sine
-        mov edx, cosine
-        fld angle
-        fsincos
-        fstp dword ptr [edx]
-        fstp dword ptr [eax]
-    }
-}
+#include "versus_d3dx_sin_cos.h"
 
 /* c_D3DXMatrixRotationX */
 D3DXMATRIX *__stdcall c_D3DXMatrixRotationX(D3DXMATRIX *out, FLOAT angle)

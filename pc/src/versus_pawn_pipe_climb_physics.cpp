@@ -7,14 +7,6 @@ FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point, const FVector &
 FLOAT PointLineDist(const FVector &Point, const FVector &Start, const FVector &End);
 INT FixedTurnTo(INT Desired, FLOAT Rate, INT Current);
 
-__declspec(noreturn) void FailAssert(const char *Text);
-// An assertion that this build leaves out.
-#define check(Condition)                                                                           \
-    {                                                                                              \
-        if (0)                                                                                     \
-            FailAssert(#Condition);                                                                \
-    }
-
 // ASBasePawn::physOnPipe. The name is that of the symbol list for this address.
 void ASBasePawn::physOnPipe(FLOAT DeltaTime)
 {
@@ -84,10 +76,6 @@ void ASBasePawn::physOnPipe(FLOAT DeltaTime)
     }
 
     // Climb, or slide down.
-    // FAKEMATCH: the original has something here that leaves no code and makes the link expand less
-    // of what follows, most likely assertions. What they test is not known.
-    check(Controller);
-    check(XLevel);
     FVector OldLocation = Location;
     FVector Accel = Acceleration;
     FLOAT Speed = Acceleration.X;

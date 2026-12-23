@@ -3,9 +3,9 @@
 #include "d3dx_math_cpu_implementations.h"
 
 // x86_D3DXVec2Transform
-// ORIGINAL-ASM: hand-scheduled x87 code in a frameless routine. It reloads the result pointer
-// from the stack while ecx still holds it, which the recorded compilers do not do, so the
-// body is kept as the instructions of a naked function.
+// Verbatim, not a match: the original is a C++ function with one block of hand-scheduled x87 code.
+// The reload of the result pointer at the end is its return statement, which the compiler places
+// after the block although ecx still holds the pointer.
 __declspec(naked) D3DXVECTOR4 *__stdcall x86_D3DXVec2Transform(D3DXVECTOR4 *out,
     const D3DXVECTOR2 *vector, const D3DXMATRIX *matrix)
 {
@@ -53,9 +53,9 @@ __declspec(naked) D3DXVECTOR4 *__stdcall x86_D3DXVec2Transform(D3DXVECTOR4 *out,
 }
 
 // x86_D3DXVec2TransformNormal
-// ORIGINAL-ASM: hand-scheduled x87 code in a frameless routine. It reloads the result pointer
-// from the stack while ecx still holds it, which the recorded compilers do not do, so the
-// body is kept as the instructions of a naked function.
+// Verbatim, not a match: the original is a C++ function with one block of hand-scheduled x87 code.
+// The reload of the result pointer at the end is its return statement, which the compiler places
+// after the block although ecx still holds the pointer.
 __declspec(naked) D3DXVECTOR2 *__stdcall x86_D3DXVec2TransformNormal(D3DXVECTOR2 *out,
     const D3DXVECTOR2 *normal, const D3DXMATRIX *matrix)
 {
@@ -83,9 +83,9 @@ __declspec(naked) D3DXVECTOR2 *__stdcall x86_D3DXVec2TransformNormal(D3DXVECTOR2
 }
 
 // x86_D3DXVec3Transform
-// ORIGINAL-ASM: hand-scheduled x87 code in a frameless routine. It reloads the result pointer
-// from the stack while ecx still holds it, which the recorded compilers do not do, so the
-// body is kept as the instructions of a naked function.
+// Verbatim, not a match: the original is a C++ function with one block of hand-scheduled x87 code.
+// The reload of the result pointer at the end is its return statement, which the compiler places
+// after the block although ecx still holds the pointer.
 __declspec(naked) D3DXVECTOR4 *__stdcall x86_D3DXVec3Transform(D3DXVECTOR4 *out,
     const D3DXVECTOR3 *vector, const D3DXMATRIX *matrix)
 {
@@ -146,9 +146,9 @@ __declspec(naked) D3DXVECTOR4 *__stdcall x86_D3DXVec3Transform(D3DXVECTOR4 *out,
 }
 
 // x86_D3DXVec3TransformNormal
-// ORIGINAL-ASM: hand-scheduled x87 code in a frameless routine. It reloads the result pointer
-// from the stack while ecx still holds it, which the recorded compilers do not do, so the
-// body is kept as the instructions of a naked function.
+// Verbatim, not a match: the original is a C++ function with one block of hand-scheduled x87 code.
+// The reload of the result pointer at the end is its return statement, which the compiler places
+// after the block although ecx still holds the pointer.
 __declspec(naked) D3DXVECTOR3 *__stdcall x86_D3DXVec3TransformNormal(D3DXVECTOR3 *out,
     const D3DXVECTOR3 *normal, const D3DXMATRIX *matrix)
 {
@@ -192,9 +192,9 @@ __declspec(naked) D3DXVECTOR3 *__stdcall x86_D3DXVec3TransformNormal(D3DXVECTOR3
 }
 
 // x86_D3DXVec4Transform
-// ORIGINAL-ASM: hand-scheduled x87 code in a frameless routine. It reloads the result pointer
-// from the stack while ecx still holds it, which the recorded compilers do not do, so the
-// body is kept as the instructions of a naked function.
+// Verbatim, not a match: the original is a C++ function with one block of hand-scheduled x87 code.
+// The reload of the result pointer at the end is its return statement, which the compiler places
+// after the block although ecx still holds the pointer.
 __declspec(naked) D3DXVECTOR4 *__stdcall x86_D3DXVec4Transform(D3DXVECTOR4 *out,
     const D3DXVECTOR4 *vector, const D3DXMATRIX *matrix)
 {

@@ -1,54 +1,7 @@
 // versus_esb_patch_inertia.cpp -- the soft body patch's particles lag behind when its owner moves
 #include "versus_engine_math.h"
 
-// The engine's vector transform is a block of x87 assembly that callers expand; retail also has
-// one copy of it on its own (0x40ab0).
-__forceinline void ASMTransformVector(const FCoords &Coords, const FVector &InVector,
-                                      FVector &OutVector)
-{
-    __asm {
-        mov esi, InVector
-        mov edx, Coords
-        mov edi, OutVector
-        fld dword ptr [esi]
-        fld dword ptr [esi + 4]
-        fxch
-        fld dword ptr [esi + 8]
-        fxch
-        fld st(0)
-        fmul dword ptr [edx + 12]
-        fld st(1)
-        fmul dword ptr [edx + 24]
-        fxch st(2)
-        fmul dword ptr [edx + 36]
-        fxch st(4)
-        fld st(0)
-        fmul dword ptr [edx + 16]
-        fld st(1)
-        fmul dword ptr [edx + 28]
-        fxch st(2)
-        fmul dword ptr [edx + 40]
-        fxch
-        faddp st(3), st(0)
-        faddp st(5), st(0)
-        faddp st(2), st(0)
-        fxch st(2)
-        fld st(0)
-        fmul dword ptr [edx + 20]
-        fld st(1)
-        fmul dword ptr [edx + 32]
-        fxch st(2)
-        fmul dword ptr [edx + 44]
-        fxch
-        faddp st(4), st(0)
-        faddp st(4), st(0)
-        faddp st(1), st(0)
-        fxch
-        fstp dword ptr [edi]
-        fstp dword ptr [edi + 4]
-        fstp dword ptr [edi + 8]
-    }
-}
+#include "versus_asm_transform_vector.h"
 
 struct FESBParticle {            // 0x48 bytes
     BYTE bFixed : 1;             // +0x00

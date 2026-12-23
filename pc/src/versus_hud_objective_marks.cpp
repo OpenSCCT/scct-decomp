@@ -79,11 +79,6 @@ struct FObjectiveDistance {
 // with the state each is in, and then the distance and the progress of the two nearest ones
 void ASHud::UnkFunc_10af8c00(UCanvas *Canvas, UBOOL unk_2)
 {
-    // FAKEMATCH: a condition that was constant in this build. The compiler expands and calls inline
-    // functions here as it does in a body that runs half the time. The text of the test is lost.
-    if (0)
-        return;
-
     GHudMoving = P->Velocity.Size() > 0.f;
     if (GHudMoving != GHudWasMoving) {
         if (Level->TimeSeconds - GHudMoveChangeTime < 0.5f)

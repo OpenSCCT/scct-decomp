@@ -1,5 +1,10 @@
 /* Microsoft Layer for Unicode dispatch thunks. The modifiable slots initially call
-   the thunks themselves. ResolveThunk installs the final target on first use. */
+   the thunks themselves. ResolveThunk installs the final target on first use.
+
+   A thunk of an entry point with five or more arguments is written without them. The compiler
+   would give such a function a frame pointer if it declared and passed them, and retail has
+   none: every thunk has the same instructions, whatever its entry point takes. The arguments
+   stay where the caller put them, and the jump at the end leaves them to the resolved entry. */
 #include "versus_unicows_thunks.h"
 
 LRESULT __stdcall user32_DispatchMessageW_Thunk(const MSG * lpMsg)
@@ -44,11 +49,11 @@ BOOL __stdcall kernel32_CreateDirectoryW_Thunk(LPCWSTR lpPathName, LPSECURITY_AT
     return slot_CreateDirectoryW(lpPathName, lpSecurityAttributes);
 }
 
-HWND __stdcall user32_CreateDialogParamW_Thunk(HINSTANCE hInstance, LPCWSTR lpTemplateName, HWND hWndParent, DLGPROC lpDialogFunc, LPARAM dwInitParam)
+void __stdcall user32_CreateDialogParamW_Thunk(void)
 {
     ResolveThunk(user32_dll, name_CreateDialogParamW, &slot_CreateDialogParamW,
                  override_CreateDialogParamW, (UnicowsEntry)GodotFailCreateDialogParamW);
-    return slot_CreateDialogParamW(hInstance, lpTemplateName, hWndParent, lpDialogFunc, dwInitParam);
+    ((UnicowsEntry)slot_CreateDialogParamW)();
 }
 
 UINT __stdcall kernel32_GetSystemDirectoryW_Thunk(LPWSTR lpBuffer, UINT uSize)
@@ -58,11 +63,11 @@ UINT __stdcall kernel32_GetSystemDirectoryW_Thunk(LPWSTR lpBuffer, UINT uSize)
     return slot_GetSystemDirectoryW(lpBuffer, uSize);
 }
 
-BOOL __stdcall user32_PeekMessageW_Thunk(LPMSG lpMsg, HWND hWnd, UINT wMsgFilterMin, UINT wMsgFilterMax, UINT wRemoveMsg)
+void __stdcall user32_PeekMessageW_Thunk(void)
 {
     ResolveThunk(user32_dll, name_PeekMessageW, &slot_PeekMessageW,
                  override_PeekMessageW, (UnicowsEntry)GodotFailPeekMessageW);
-    return slot_PeekMessageW(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax, wRemoveMsg);
+    ((UnicowsEntry)slot_PeekMessageW)();
 }
 
 BOOL __stdcall kernel32_CopyFileW_Thunk(LPCWSTR lpExistingFileName, LPCWSTR lpNewFileName, BOOL bFailIfExists)
@@ -86,11 +91,11 @@ DWORD __stdcall kernel32_GetModuleFileNameW_Thunk(HMODULE hModule, LPWSTR lpFile
     return slot_GetModuleFileNameW(hModule, lpFilename, nSize);
 }
 
-HANDLE __stdcall kernel32_CreateFileW_Thunk(LPCWSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile)
+void __stdcall kernel32_CreateFileW_Thunk(void)
 {
     ResolveThunk(kernel32_dll, name_CreateFileW, &slot_CreateFileW,
                  override_CreateFileW, (UnicowsEntry)GodotFailCreateFileW);
-    return slot_CreateFileW(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile);
+    ((UnicowsEntry)slot_CreateFileW)();
 }
 
 BOOL __stdcall user32_SetPropW_Thunk(HWND hWnd, LPCWSTR lpString, HANDLE hData)
@@ -114,11 +119,11 @@ BOOL __stdcall kernel32_MoveFileW_Thunk(LPCWSTR lpExistingFileName, LPCWSTR lpNe
     return slot_MoveFileW(lpExistingFileName, lpNewFileName);
 }
 
-HINSTANCE __stdcall shell32_ShellExecuteW_Thunk(HWND hwnd, LPCWSTR lpOperation, LPCWSTR lpFile, LPCWSTR lpParameters, LPCWSTR lpDirectory, INT nShowCmd)
+void __stdcall shell32_ShellExecuteW_Thunk(void)
 {
     ResolveThunk(shell32_dll, name_ShellExecuteW, &slot_ShellExecuteW,
                  override_ShellExecuteW, (UnicowsEntry)GodotFailShellExecuteW);
-    return slot_ShellExecuteW(hwnd, lpOperation, lpFile, lpParameters, lpDirectory, nShowCmd);
+    ((UnicowsEntry)slot_ShellExecuteW)();
 }
 
 BOOL __stdcall kernel32_SetCurrentDirectoryW_Thunk(LPCWSTR lpPathName)
@@ -184,25 +189,25 @@ BOOL __stdcall kernel32_SetFileAttributesW_Thunk(LPCWSTR lpFileName, DWORD dwFil
     return slot_SetFileAttributesW(lpFileName, dwFileAttributes);
 }
 
-int __stdcall kernel32_WideCharToMultiByte_Thunk(UINT CodePage, DWORD dwFlags, LPCWCH lpWideCharStr, int cchWideChar, LPSTR lpMultiByteStr, int cbMultiByte, LPCCH lpDefaultChar, LPBOOL lpUsedDefaultChar)
+void __stdcall kernel32_WideCharToMultiByte_Thunk(void)
 {
     ResolveThunk(kernel32_dll, name_WideCharToMultiByte, &slot_WideCharToMultiByte,
                  override_WideCharToMultiByte, (UnicowsEntry)GodotFailWideCharToMultiByte);
-    return slot_WideCharToMultiByte(CodePage, dwFlags, lpWideCharStr, cchWideChar, lpMultiByteStr, cbMultiByte, lpDefaultChar, lpUsedDefaultChar);
+    ((UnicowsEntry)slot_WideCharToMultiByte)();
 }
 
-int __stdcall kernel32_MultiByteToWideChar_Thunk(UINT CodePage, DWORD dwFlags, LPCCH lpMultiByteStr, int cbMultiByte, LPWSTR lpWideCharStr, int cchWideChar)
+void __stdcall kernel32_MultiByteToWideChar_Thunk(void)
 {
     ResolveThunk(kernel32_dll, name_MultiByteToWideChar, &slot_MultiByteToWideChar,
                  override_MultiByteToWideChar, (UnicowsEntry)GodotFailMultiByteToWideChar);
-    return slot_MultiByteToWideChar(CodePage, dwFlags, lpMultiByteStr, cbMultiByte, lpWideCharStr, cchWideChar);
+    ((UnicowsEntry)slot_MultiByteToWideChar)();
 }
 
-DWORD __stdcall kernel32_FormatMessageW_Thunk(DWORD dwFlags, LPCVOID lpSource, DWORD dwMessageId, DWORD dwLanguageId, LPWSTR lpBuffer, DWORD nSize, va_list * Arguments)
+void __stdcall kernel32_FormatMessageW_Thunk(void)
 {
     ResolveThunk(kernel32_dll, name_FormatMessageW, &slot_FormatMessageW,
                  override_FormatMessageW, (UnicowsEntry)GodotFailFormatMessageW);
-    return slot_FormatMessageW(dwFlags, lpSource, dwMessageId, dwLanguageId, lpBuffer, nSize, Arguments);
+    ((UnicowsEntry)slot_FormatMessageW)();
 }
 
 HANDLE __stdcall user32_GetClipboardData_Thunk(UINT uFormat)
@@ -226,11 +231,11 @@ FARPROC __stdcall kernel32_GetProcAddress_Thunk(HMODULE hModule, LPCSTR lpProcNa
     return slot_GetProcAddress(hModule, lpProcName);
 }
 
-BOOL __stdcall kernel32_CreateProcessW_Thunk(LPCWSTR lpApplicationName, LPWSTR lpCommandLine, LPSECURITY_ATTRIBUTES lpProcessAttributes, LPSECURITY_ATTRIBUTES lpThreadAttributes, BOOL bInheritHandles, DWORD dwCreationFlags, LPVOID lpEnvironment, LPCWSTR lpCurrentDirectory, LPSTARTUPINFOW lpStartupInfo, LPPROCESS_INFORMATION lpProcessInformation)
+void __stdcall kernel32_CreateProcessW_Thunk(void)
 {
     ResolveThunk(kernel32_dll, name_CreateProcessW, &slot_CreateProcessW,
                  override_CreateProcessW, (UnicowsEntry)GodotFailCreateProcessW);
-    return slot_CreateProcessW(lpApplicationName, lpCommandLine, lpProcessAttributes, lpThreadAttributes, bInheritHandles, dwCreationFlags, lpEnvironment, lpCurrentDirectory, lpStartupInfo, lpProcessInformation);
+    ((UnicowsEntry)slot_CreateProcessW)();
 }
 
 BOOL __stdcall kernel32_GetComputerNameW_Thunk(LPWSTR lpBuffer, LPDWORD nSize)
@@ -338,11 +343,11 @@ BOOL __stdcall user32_EnableWindow_Thunk(HWND hWnd, BOOL bEnable)
     return slot_EnableWindow(hWnd, bEnable);
 }
 
-LRESULT __stdcall user32_CallWindowProcW_Thunk(WNDPROC lpPrevWndFunc, HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam)
+void __stdcall user32_CallWindowProcW_Thunk(void)
 {
     ResolveThunk(user32_dll, name_CallWindowProcW, &slot_CallWindowProcW,
                  override_CallWindowProcW, (UnicowsEntry)GodotFailCallWindowProcW);
-    return slot_CallWindowProcW(lpPrevWndFunc, hWnd, Msg, wParam, lParam);
+    ((UnicowsEntry)slot_CallWindowProcW)();
 }
 
 BOOL __stdcall user32_SetMenuItemInfoW_Thunk(HMENU hmenu, UINT item, BOOL fByPositon, LPCMENUITEMINFOW lpmii)
@@ -352,11 +357,11 @@ BOOL __stdcall user32_SetMenuItemInfoW_Thunk(HMENU hmenu, UINT item, BOOL fByPos
     return slot_SetMenuItemInfoW(hmenu, item, fByPositon, lpmii);
 }
 
-HWND __stdcall user32_CreateWindowExW_Thunk(DWORD dwExStyle, LPCWSTR lpClassName, LPCWSTR lpWindowName, DWORD dwStyle, int X, int Y, int nWidth, int nHeight, HWND hWndParent, HMENU hMenu, HINSTANCE hInstance, LPVOID lpParam)
+void __stdcall user32_CreateWindowExW_Thunk(void)
 {
     ResolveThunk(user32_dll, name_CreateWindowExW, &slot_CreateWindowExW,
                  override_CreateWindowExW, (UnicowsEntry)GodotFailCreateWindowExW);
-    return slot_CreateWindowExW(dwExStyle, lpClassName, lpWindowName, dwStyle, X, Y, nWidth, nHeight, hWndParent, hMenu, hInstance, lpParam);
+    ((UnicowsEntry)slot_CreateWindowExW)();
 }
 
 LRESULT __stdcall user32_DefMDIChildProcW_Thunk(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
@@ -408,11 +413,11 @@ BOOL __stdcall user32_GetMenuItemInfoW_Thunk(HMENU hmenu, UINT item, BOOL fByPos
     return slot_GetMenuItemInfoW(hmenu, item, fByPosition, lpmii);
 }
 
-INT_PTR __stdcall user32_DialogBoxParamW_Thunk(HINSTANCE hInstance, LPCWSTR lpTemplateName, HWND hWndParent, DLGPROC lpDialogFunc, LPARAM dwInitParam)
+void __stdcall user32_DialogBoxParamW_Thunk(void)
 {
     ResolveThunk(user32_dll, name_DialogBoxParamW, &slot_DialogBoxParamW,
                  override_DialogBoxParamW, (UnicowsEntry)GodotFailDialogBoxParamW);
-    return slot_DialogBoxParamW(hInstance, lpTemplateName, hWndParent, lpDialogFunc, dwInitParam);
+    ((UnicowsEntry)slot_DialogBoxParamW)();
 }
 
 BOOL __stdcall gdi32_GetTextExtentPoint32W_Thunk(HDC hdc, LPCWSTR lpString, int c, LPSIZE psizl)
@@ -422,18 +427,18 @@ BOOL __stdcall gdi32_GetTextExtentPoint32W_Thunk(HDC hdc, LPCWSTR lpString, int 
     return slot_GetTextExtentPoint32W(hdc, lpString, c, psizl);
 }
 
-int __stdcall user32_DrawTextExW_Thunk(HDC hdc, LPWSTR lpchText, int cchText, LPRECT lprc, UINT format, LPDRAWTEXTPARAMS lpdtp)
+void __stdcall user32_DrawTextExW_Thunk(void)
 {
     ResolveThunk(user32_dll, name_DrawTextExW, &slot_DrawTextExW,
                  override_DrawTextExW, (UnicowsEntry)GodotFailDrawTextExW);
-    return slot_DrawTextExW(hdc, lpchText, cchText, lprc, format, lpdtp);
+    ((UnicowsEntry)slot_DrawTextExW)();
 }
 
-BOOL __stdcall gdi32_TextOutW_Thunk(HDC hdc, int x, int y, LPCWSTR lpString, int c)
+void __stdcall gdi32_TextOutW_Thunk(void)
 {
     ResolveThunk(gdi32_dll, name_TextOutW, &slot_TextOutW,
                  override_TextOutW, (UnicowsEntry)GodotFailTextOutW);
-    return slot_TextOutW(hdc, x, y, lpString, c);
+    ((UnicowsEntry)slot_TextOutW)();
 }
 
 BOOL __stdcall user32_SetPropA_Thunk(HWND hWnd, LPCSTR lpString, HANDLE hData)
@@ -464,11 +469,11 @@ BOOL __stdcall advapi32_GetUserNameW_Thunk(LPWSTR lpBuffer, LPDWORD pcbBuffer)
     return slot_GetUserNameW(lpBuffer, pcbBuffer);
 }
 
-LONG __stdcall advapi32_RegQueryValueExW_Thunk(HKEY hKey, LPCWSTR lpValueName, LPDWORD lpReserved, LPDWORD lpType, LPBYTE lpData, LPDWORD lpcbData)
+void __stdcall advapi32_RegQueryValueExW_Thunk(void)
 {
     ResolveThunk(advapi32_dll, name_RegQueryValueExW, &slot_RegQueryValueExW,
                  override_RegQueryValueExW, (UnicowsEntry)GodotFailRegQueryValueExW);
-    return slot_RegQueryValueExW(hKey, lpValueName, lpReserved, lpType, lpData, lpcbData);
+    ((UnicowsEntry)slot_RegQueryValueExW)();
 }
 
 LONG __stdcall advapi32_RegCreateKeyW_Thunk(HKEY hKey, LPCWSTR lpSubKey, PHKEY phkResult)
@@ -478,11 +483,11 @@ LONG __stdcall advapi32_RegCreateKeyW_Thunk(HKEY hKey, LPCWSTR lpSubKey, PHKEY p
     return slot_RegCreateKeyW(hKey, lpSubKey, phkResult);
 }
 
-LONG __stdcall advapi32_RegSetValueExW_Thunk(HKEY hKey, LPCWSTR lpValueName, DWORD Reserved, DWORD dwType, const BYTE *lpData, DWORD cbData)
+void __stdcall advapi32_RegSetValueExW_Thunk(void)
 {
     ResolveThunk(advapi32_dll, name_RegSetValueExW, &slot_RegSetValueExW,
                  override_RegSetValueExW, (UnicowsEntry)GodotFailRegSetValueExW);
-    return slot_RegSetValueExW(hKey, lpValueName, Reserved, dwType, lpData, cbData);
+    ((UnicowsEntry)slot_RegSetValueExW)();
 }
 
 LONG __stdcall advapi32_RegOpenKeyW_Thunk(HKEY hKey, LPCWSTR lpSubKey, PHKEY phkResult)
@@ -506,16 +511,16 @@ LONG __stdcall user32_GetWindowLongA_Thunk(HWND hWnd, int nIndex)
     return slot_GetWindowLongA(hWnd, nIndex);
 }
 
-int __stdcall user32_DrawTextW_Thunk(HDC hdc, LPCWSTR lpchText, int cchText, LPRECT lprc, UINT format)
+void __stdcall user32_DrawTextW_Thunk(void)
 {
     ResolveThunk(user32_dll, name_DrawTextW, &slot_DrawTextW,
                  override_DrawTextW, (UnicowsEntry)GodotFailDrawTextW);
-    return slot_DrawTextW(hdc, lpchText, cchText, lprc, format);
+    ((UnicowsEntry)slot_DrawTextW)();
 }
 
-LRESULT __stdcall user32_CallWindowProcA_Thunk(WNDPROC lpPrevWndFunc, HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam)
+void __stdcall user32_CallWindowProcA_Thunk(void)
 {
     ResolveThunk(user32_dll, name_CallWindowProcA, &slot_CallWindowProcA,
                  override_CallWindowProcA, (UnicowsEntry)GodotFailCallWindowProcA);
-    return slot_CallWindowProcA(lpPrevWndFunc, hWnd, Msg, wParam, lParam);
+    ((UnicowsEntry)slot_CallWindowProcA)();
 }

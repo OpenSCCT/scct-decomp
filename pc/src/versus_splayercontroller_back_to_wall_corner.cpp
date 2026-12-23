@@ -20,9 +20,7 @@ void ASPlayerController::execCheckBTWCorner(FFrame &Stack, RESULT_DECL)
     GetLevel()->SingleLineCheck(Hit, Pawn, Reach + Center, Center,
                                 bCollideActors ? 0xdf : 0x2df, GMath_Zero);
     WallNormal = Hit.Normal;
-    // FAKEMATCH: the original tests only the actor and its physics. The constant halves the weight
-    // the link gives the calls below, which the link of the whole program had lower than this one.
-    if (1 && Hit.Actor && Hit.Actor->Physics == PHYS_None) {
+    if (Hit.Actor && Hit.Actor->Physics == PHYS_None) {
         if ((Hit.Normal | Reach) > 0.0f) {
             WallNormal = -Hit.Normal;
         }

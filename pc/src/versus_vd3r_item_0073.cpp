@@ -52,7 +52,7 @@ extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCH
 inline TCHAR appToUpper( TCHAR c ) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
 inline INT appStricmp( const TCHAR* A, const TCHAR* B ) { return _wcsicmp( A, B ); }
 // RVA 0xf6b0 (out of line, string in EAX).
-__declspec(noinline) DWORD appStrihash( const TCHAR* Data )
+__declspec(noinline) inline DWORD appStrihash( const TCHAR* Data )
 {
 	DWORD Hash = 0;
 	while( *Data )
@@ -130,10 +130,8 @@ public:
 	const FName GetFName() const { return Name; }
 	UBOOL IsA( UClass* SomeBase ) const;
 	UBOOL IsIn( UObject* SomeOuter ) const;
-	// RVA 0x17010. Its link-time convention takes `this` on the stack and pops
-	// all four words (ret 0x10); declared __stdcall because the body is not
-	// part of this unit.
-	void __stdcall SaveConfig( DWORD Flags, const TCHAR* Filename, UBOOL Unknown );
+	// RVA 0x17010
+	void SaveConfig( DWORD Flags, const TCHAR* Filename, UBOOL Unknown );
 
 	static UObject* StaticFindObject( UClass* ObjectClass, UObject* InObjectPackage, const TCHAR* OrigInName, UBOOL ExactClass );
 	static UObject* StaticFindObject( UClass* ObjectClass, UObject* InObjectPackage, FName A, FName B, FName ObjectName, UBOOL ExactClass );

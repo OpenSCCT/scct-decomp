@@ -12,17 +12,15 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
-#include "versus_timing.h"
 #include "versus_core_output_device.h"
 #include "versus_windows_gdi_types.h"
-#include "versus_windows_system_types.h"
+#include "versus_app_cycles.h"
 
 #pragma pack(push, 4)
 typedef void *HANDLE;
 
 extern "C" __declspec(dllimport) DWORD __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) HANDLE __stdcall GetCurrentThread();
-extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *);
 extern "C" __declspec(dllimport) void __stdcall Sleep(DWORD);
 extern "C" __declspec(dllimport) INT __stdcall TranslateMessage(const MSG *);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -213,16 +211,6 @@ const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);   // 0x11f90
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 inline void appSleep(FLOAT Seconds) { Sleep((DWORD)(Seconds * 1000.0)); }
 inline const TCHAR *appCmdLine() { return GCmdLine; }
-inline DWORD appCycles()
-{
-    if (GTimestamp)
-    {
-        LARGE_INTEGER Cycles;
-        QueryPerformanceCounter(&Cycles);
-        return Cycles.LowPart;
-    }
-    __asm rdtsc
-}
 inline UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, INT &Value)
 {
     const TCHAR *Temp = appStrfind(Stream, Match);

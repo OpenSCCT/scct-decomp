@@ -35,8 +35,8 @@ public:
     virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15();
     virtual void PostEditChange();       // +0x40
     UClass *GetClass() const { return Class; }
-    // RVA 0x17010; the link gives it `this` on the stack, callee cleans.
-    void __stdcall SaveConfig(DWORD Flags = CPF_Config, const TCHAR *Filename = 0, UBOOL Unknown = 1);
+    // RVA 0x17010
+    void SaveConfig(DWORD Flags = CPF_Config, const TCHAR *Filename = 0, UBOOL Unknown = 1);
     static void GlobalSetProperty(const TCHAR *Value, UClass *Class, class UProperty *Property, INT Offset, UBOOL Immediate);
     static TArray<UObject *> GObjObjects;
     INT unk_4[8];
@@ -104,7 +104,7 @@ __declspec(noinline) FObjectIterator::FObjectIterator()
 // stand-in body only keeps the link from discarding the call and the final
 // Index store; the bytes compared are GlobalSetProperty's.
 void DestroyIteratorStandIn(INT);
-__declspec(noinline) __stdcall FObjectIterator::~FObjectIterator()
+__declspec(noinline) inline __stdcall FObjectIterator::~FObjectIterator()
 {
     DestroyIteratorStandIn(0);
     DestroyIteratorStandIn(Index);

@@ -22,7 +22,7 @@ __declspec(noinline) void USkeletalMeshInstance::SetAnimSequence(INT Channel, FN
 }
 
 // USkeletalMeshInstance::UpdateBlendAlpha: moves the weight of a channel towards a target.
-__declspec(noinline) void USkeletalMeshInstance::UpdateBlendAlpha(INT Channel, FLOAT Target, FLOAT Rate)
+void USkeletalMeshInstance::UpdateBlendAlpha(INT Channel, FLOAT Target, FLOAT Rate)
 {
     if (IsValidChannel(Channel)) {
         MeshAnimChannel &C = Channels(Channel);

@@ -185,7 +185,7 @@ UBOOL UD3DRenderDevice::SetRes(UViewport *Viewport, INT NewX, INT NewY, UBOOL Fu
         ReleaseResources();
         ReleaseShaders();
         if (GetDevice()->Release()) {
-            __asm int 3
+            __debugbreak();
             while (GetDevice()->Release())
                 ;
         }

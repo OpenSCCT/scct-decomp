@@ -8,16 +8,14 @@
 #include "versus_engine_stats.h"
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
-#include "versus_timing.h"
 #include "versus_windows_gdi_types.h"
 #include "versus_window_globals.h"
-#include "versus_windows_system_types.h"
+#include "versus_app_cycles.h"
 
 typedef void *HANDLE;
 
 enum { WM_QUIT = 0x12, PM_REMOVE = 1 };
 
-extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
 extern "C" __declspec(dllimport) void __stdcall Sleep(DWORD Milliseconds);
 extern "C" __declspec(dllimport) INT __stdcall TranslateMessage(const MSG *Msg);
 extern "C" __declspec(dllimport) INT __stdcall PeekMessageW(MSG *Msg, HANDLE Window, DWORD First,
@@ -106,19 +104,6 @@ class UWindowManager : public USubsystem {
 extern FOutputDevice *GLog;
 
 DOUBLE appSeconds();
-
-#pragma warning(disable : 4035)
-
-// The low word of the clock.
-inline DWORD appCycles()
-{
-    if (GTimestamp) {
-        LARGE_INTEGER Cycles;
-        QueryPerformanceCounter(&Cycles);
-        return Cycles.LowPart;
-    }
-    __asm rdtsc
-}
 
 inline void appSleep(FLOAT Seconds)
 {

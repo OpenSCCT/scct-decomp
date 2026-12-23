@@ -136,7 +136,7 @@ public:
         }
     }
     void LoadConfig(UBOOL bPropagate, UClass *Class, const TCHAR *Filename);
-    void __stdcall SaveConfig(DWORD Flags, const TCHAR *Filename, UBOOL bSaveDefaults);
+    void SaveConfig(DWORD Flags, const TCHAR *Filename, UBOOL bSaveDefaults);
 
     INT Index;
     INT unk_8[5];

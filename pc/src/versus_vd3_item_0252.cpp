@@ -7,9 +7,8 @@
 #include "d3d8_viewport.h"
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "versus_timing.h"
 #include "versus_windows_gdi_types.h"
-#include "versus_windows_system_types.h"
+#include "versus_app_cycles.h"
 #include "versus_core_math.h"
 #include "versus_render_globals.h"
 
@@ -25,23 +24,10 @@ typedef struct HWND__ *HWND;
 #define D3DFMT_R5G6B5   23
 #define D3DLOCK_READONLY 0x10
 
-extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *);
 extern "C" __declspec(dllimport) INT __stdcall GetClientRect(HWND, RECT *);
 extern "C" __declspec(dllimport) void __stdcall Sleep(DWORD);
 
 DOUBLE appSeconds();
-
-#pragma warning(disable : 4035)
-inline DWORD appCycles()
-{
-    if (GTimestamp)
-    {
-        LARGE_INTEGER Cycles;
-        QueryPerformanceCounter(&Cycles);
-        return Cycles.LowPart;
-    }
-    __asm rdtsc
-}
 
 struct D3DLOCKED_RECT { INT Pitch; void *pBits; };
 struct D3DSURFACE_DESC { INT Format; INT Type; DWORD Usage; INT Pool; UINT Size; INT MultiSampleType; UINT Width; UINT Height; };

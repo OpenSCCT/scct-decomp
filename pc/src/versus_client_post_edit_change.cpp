@@ -30,7 +30,7 @@ public:
     virtual void PostEditChange();
 
     UBOOL IsA(UClass *SomeBase) const;
-    void __stdcall SaveConfig(DWORD Flags, const TCHAR *Filename, UBOOL bFlush);
+    void SaveConfig(DWORD Flags, const TCHAR *Filename, UBOOL bFlush);
 
     static TArray<UObject *> GObjObjects;
 

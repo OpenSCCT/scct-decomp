@@ -117,59 +117,7 @@ struct FGlobalMath {
 };
 extern FGlobalMath GMath;
 
-// Hand-written x87 code in the original: retail also emits it at 0x40a30, with this order and
-// with its three pointers loaded from stack slots in every expanded copy.
-__forceinline void ASMTransformPoint(const FCoords &Coords, const FVector &InVector,
-                                     FVector &OutVector)
-{
-    __asm {
-        mov esi, InVector
-        mov edx, Coords
-        mov edi, OutVector
-        fld dword ptr [esi]
-        fld dword ptr [esi + 4]
-        fld dword ptr [esi + 8]
-        fxch st(2)
-        fsub dword ptr [edx]
-        fxch st(1)
-        fsub dword ptr [edx + 4]
-        fxch st(2)
-        fsub dword ptr [edx + 8]
-        fxch st(1)
-        fld st(0)
-        fmul dword ptr [edx + 12]
-        fld st(1)
-        fmul dword ptr [edx + 24]
-        fxch st(2)
-        fmul dword ptr [edx + 36]
-        fxch st(4)
-        fld st(0)
-        fmul dword ptr [edx + 16]
-        fld st(1)
-        fmul dword ptr [edx + 28]
-        fxch st(2)
-        fmul dword ptr [edx + 40]
-        fxch st(1)
-        faddp st(3), st(0)
-        faddp st(5), st(0)
-        faddp st(2), st(0)
-        fxch st(2)
-        fld st(0)
-        fmul dword ptr [edx + 20]
-        fld st(1)
-        fmul dword ptr [edx + 32]
-        fxch st(2)
-        fmul dword ptr [edx + 44]
-        fxch st(1)
-        faddp st(4), st(0)
-        faddp st(4), st(0)
-        faddp st(1), st(0)
-        fxch st(1)
-        fstp dword ptr [edi]
-        fstp dword ptr [edi + 4]
-        fstp dword ptr [edi + 8]
-    }
-}
+#include "versus_asm_transform_point.h"
 
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 

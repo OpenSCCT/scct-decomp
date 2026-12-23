@@ -51,7 +51,7 @@ public:
 
     UClass *GetClass() const { return Class; }
     void LoadConfig(UBOOL Propagate = 0, UClass *InClass = 0, const TCHAR *Filename = 0);
-    void __stdcall SaveConfig(DWORD Flags = CPF_Config, const TCHAR *Filename = 0, UBOOL Flush = 1);
+    void SaveConfig(DWORD Flags = CPF_Config, const TCHAR *Filename = 0, UBOOL Flush = 1);
 };
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);

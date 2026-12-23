@@ -1,8 +1,7 @@
 // versus_skeletal_frame.cpp -- poses every bone of a skeletal mesh instance
 #include "versus_skeletal_frame_types.h"
 #include "versus_app_memzero.h"
-#include "versus_timing.h"
-#include "versus_windows_system_types.h"
+#include "versus_app_cycles.h"
 #include "versus_render_globals.h"
 
 FQuat RotatorToQuat(const FRotator &Rotation);              // 0x52df0
@@ -15,19 +14,6 @@ void appMemcpy(void *Dest, const void *Src, INT Count);     // 0x40a0
 void ComposeBonePose(USkeletalMesh *Mesh, FCoords *OutCoords, INT BoneIndex,
                      TArray<FQuat> *Orientations, TArray<FVector> &Positions, MotionChunk *Chunk,
                      MeshAnimLinkup *Linkup, FLOAT Time, USkeletalMeshInstance *Instance);
-
-extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
-
-// The processor clock. Its result is left in EAX by rdtsc.
-inline DWORD appCycles()
-{
-    if (GTimestamp) {
-        LARGE_INTEGER Cycles;
-        QueryPerformanceCounter(&Cycles);
-        return Cycles.LowPart;
-    }
-    __asm rdtsc
-}
 
 // FAKEMATCH: the original is a pair of timer macros that leave no code in this build. The shipped
 // editor's copy reads the clock at these places. How this build compiled them out is not

@@ -143,7 +143,7 @@ public:
     UObject *FindObjectField(FName InName, UBOOL bGlobal = 0);
     UFunction *FindFunction(FName InName, UBOOL bGlobal = 0);
     static void CollectGarbage(DWORD KeepFlags);
-    void __stdcall SaveConfig(DWORD Flags, const TCHAR *Filename, UBOOL bUnknown);
+    void SaveConfig(DWORD Flags, const TCHAR *Filename, UBOOL bUnknown);
 
     const TCHAR *GetPathName(UObject *StopOuter = 0, TCHAR *Text = 0) const;
 

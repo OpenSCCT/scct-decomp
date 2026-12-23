@@ -124,7 +124,7 @@ public:
         UBOOL bCreate, UBOOL bThrow);
     static UObject *StaticConstructObject(UClass *Type, UObject *InOuter, FName Name,
         DWORD Flags);
-    void __stdcall SaveConfig(DWORD Flags = 0x4000, const TCHAR *Filename = 0,
+    void SaveConfig(DWORD Flags = 0x4000, const TCHAR *Filename = 0,
         UBOOL bUnknown = 1);
 
     static UObject *GObjHash[4096];

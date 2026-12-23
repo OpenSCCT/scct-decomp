@@ -2532,8 +2532,7 @@ __declspec(naked) D3DXMATRIX *__stdcall x3d_D3DXMatrixMultiplyTranspose(D3DXMATR
 }
 
 // x3d_D3DXMatrixInverse
-// ORIGINAL-ASM: hand-scheduled 3DNow! code, kept as the instructions of a naked function.
-// Labels are named by their offset from the function start.
+// Verbatim, not a match: the original is a C++ call and return between two femms statements.
 __declspec(naked) D3DXMATRIX *__stdcall x3d_D3DXMatrixInverse(D3DXMATRIX *out, FLOAT *determinant,
     const D3DXMATRIX *matrix)
 {
@@ -2842,8 +2841,9 @@ __declspec(naked) D3DXVECTOR3 *__stdcall x3d_D3DXVec3CatmullRom(D3DXVECTOR3 *out
 }
 
 // x3d_D3DXVec3Project
-// ORIGINAL-ASM: hand-scheduled 3DNow! code, kept as the instructions of a naked function.
-// Labels are named by their offset from the function start.
+// Verbatim, not a match: the original is compiled C++ (a switch over the matrices that are given,
+// with its jump table) around one 3DNow! block, the part between the last two femms. Labels are
+// named by their offset from the function start.
 __declspec(naked) D3DXVECTOR3 *__stdcall x3d_D3DXVec3Project(D3DXVECTOR3 *out,
     const D3DXVECTOR3 *vector, const D3DVIEWPORT8 *viewport, const D3DXMATRIX *projection,
     const D3DXMATRIX *view, const D3DXMATRIX *world)
@@ -2992,8 +2992,9 @@ __declspec(naked) D3DXVECTOR3 *__stdcall x3d_D3DXVec3Project(D3DXVECTOR3 *out,
 }
 
 // x3d_D3DXVec3Unproject
-// ORIGINAL-ASM: hand-scheduled 3DNow! code, kept as the instructions of a naked function.
-// Labels are named by their offset from the function start.
+// Verbatim, not a match: the original is compiled C++ (a switch over the matrices that are given,
+// with its jump table) around one 3DNow! block, the part between the last two femms. Labels are
+// named by their offset from the function start.
 __declspec(naked) D3DXVECTOR3 *__stdcall x3d_D3DXVec3Unproject(D3DXVECTOR3 *out,
     const D3DXVECTOR3 *vector, const D3DVIEWPORT8 *viewport, const D3DXMATRIX *projection,
     const D3DXMATRIX *view, const D3DXMATRIX *world)
@@ -3201,8 +3202,9 @@ __declspec(naked) D3DXVECTOR3 *__stdcall x3d_D3DXVec3Unproject(D3DXVECTOR3 *out,
 }
 
 // x3d_D3DXVec3Unproject_K7
-// ORIGINAL-ASM: hand-scheduled 3DNow! code, kept as the instructions of a naked function.
-// Labels are named by their offset from the function start.
+// Verbatim, not a match: the original is compiled C++ (a switch over the matrices that are given,
+// with its jump table) around one 3DNow! block, the part between the last two femms. Labels are
+// named by their offset from the function start.
 __declspec(naked) D3DXVECTOR3 *__stdcall x3d_D3DXVec3Unproject_K7(D3DXVECTOR3 *out,
     const D3DXVECTOR3 *vector, const D3DVIEWPORT8 *viewport, const D3DXMATRIX *projection,
     const D3DXMATRIX *view, const D3DXMATRIX *world)

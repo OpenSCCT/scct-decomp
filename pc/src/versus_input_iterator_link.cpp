@@ -14,7 +14,7 @@ void IteratorDestroyed(INT);
 
 // FAKEMATCH: the original destructor (0x4a550) is empty. This stand-in keeps the call and the
 // caller's store of Index.
-FObjectIterator::~FObjectIterator()
+__declspec(noinline) inline FObjectIterator::~FObjectIterator()
 {
     IteratorDestroyed(0);
     IteratorDestroyed(Index);

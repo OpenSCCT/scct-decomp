@@ -146,42 +146,38 @@ INT *ASBasePawn::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, 
 
                 bCompressedPosition = 1;
                 if (bSendPosition) {
-                    // FAKEMATCH: the original has some condition here that leaves no code; the
-                    // repeated test gives the block the depth at which the linker stops inlining.
-                    if (bSendPosition) {
-                        // FAKEMATCH: the original most likely assigns Rotation and Velocity
-                        // directly; the two references make the compiler take both addresses first.
-                        FRotator &NewRotation = Rotation;
-                        FVector &NewVelocity = Velocity;
-                        PawnPosition.Location = Location * 10.f;
-                        PawnPosition.Rotation = NewRotation;
-                        PawnPosition.Velocity = NewVelocity;
-                        ASPlayerController *Receiver = Channel->Connection->Actor;
-                        if (Level->TimeSeconds - fRepTimeOfLastActionChange < 0.4f) {
-                            INT LowActions, HighActions;
-                            CompressActions(LowActions, HighActions, AllActions[0], AllActions[1],
-                                            AllActions[2], AllActions[3], AllActions[4],
-                                            AllActions[5], iNbActionForDistantClient);
-                            if (((ASBasePawn *)Recent)->fRepTimeOfLastActionChange
-                                < fRepTimeOfLastActionChange)
-                                Receiver->eventReliableSendPawnPositionAndActions(
-                                    this, PawnPosition, LowActions, HighActions,
-                                    fRepTimeOfLastActionChange, ZoneConfigForClient, m_AttackTarget,
-                                    m_AttackedBy, SpecialYaw);
-                            else
-                                Receiver->eventSendPawnPositionAndActions(
-                                    this, PawnPosition, LowActions, HighActions,
-                                    fRepTimeOfLastActionChange, ZoneConfigForClient, m_AttackTarget,
-                                    m_AttackedBy, SpecialYaw);
-                            ((ASBasePawn *)Recent)->fRepTimeOfLastActionChange =
-                                fRepTimeOfLastActionChange;
-                        } else {
-                            Receiver->eventSendPawnPosition(this, PawnPosition);
-                        }
-                        ((ASBasePawn *)Recent)->Location = Location;
-                        ((ASBasePawn *)Recent)->Rotation = Rotation;
-                        ((ASBasePawn *)Recent)->Velocity = Velocity;
+                    // FAKEMATCH: the original most likely assigns Rotation and Velocity
+                    // directly; the two references make the compiler take both addresses first.
+                    FRotator &NewRotation = Rotation;
+                    FVector &NewVelocity = Velocity;
+                    PawnPosition.Location = Location * 10.f;
+                    PawnPosition.Rotation = NewRotation;
+                    PawnPosition.Velocity = NewVelocity;
+                    ASPlayerController *Receiver = Channel->Connection->Actor;
+                    if (Level->TimeSeconds - fRepTimeOfLastActionChange < 0.4f) {
+                        INT LowActions, HighActions;
+                        CompressActions(LowActions, HighActions, AllActions[0], AllActions[1],
+                                        AllActions[2], AllActions[3], AllActions[4],
+                                        AllActions[5], iNbActionForDistantClient);
+                        if (((ASBasePawn *)Recent)->fRepTimeOfLastActionChange
+                            < fRepTimeOfLastActionChange)
+                            Receiver->eventReliableSendPawnPositionAndActions(
+                                this, PawnPosition, LowActions, HighActions,
+                                fRepTimeOfLastActionChange, ZoneConfigForClient, m_AttackTarget,
+                                m_AttackedBy, SpecialYaw);
+                        else
+                            Receiver->eventSendPawnPositionAndActions(
+                                this, PawnPosition, LowActions, HighActions,
+                                fRepTimeOfLastActionChange, ZoneConfigForClient, m_AttackTarget,
+                                m_AttackedBy, SpecialYaw);
+                        ((ASBasePawn *)Recent)->fRepTimeOfLastActionChange =
+                            fRepTimeOfLastActionChange;
+                    } else {
+                        Receiver->eventSendPawnPosition(this, PawnPosition);
                     }
+                    ((ASBasePawn *)Recent)->Location = Location;
+                    ((ASBasePawn *)Recent)->Rotation = Rotation;
+                    ((ASBasePawn *)Recent)->Velocity = Velocity;
                 } else if (Level->TimeSeconds - fRepTimeOfLastActionChange < 0.15f) {
                     INT LowActions, HighActions;
                     CompressActions(LowActions, HighActions, AllActions[0], AllActions[1],

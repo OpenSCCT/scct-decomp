@@ -9,24 +9,10 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_scene_list.h"
-#include "versus_timing.h"
-#include "versus_windows_system_types.h"
+#include "versus_app_cycles.h"
 #include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
-
-extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
-
-// The processor's cycle counter, or the system's counter where that is in use.
-inline DWORD appCycles()
-{
-    if (GTimestamp) {
-        LARGE_INTEGER Cycles;
-        QueryPerformanceCounter(&Cycles);
-        return Cycles.LowPart;
-    }
-    __asm rdtsc
-}
 
 class FArray {
 public:

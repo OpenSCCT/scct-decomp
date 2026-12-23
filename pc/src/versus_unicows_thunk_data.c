@@ -32,7 +32,7 @@ CreateDirectoryWProc slot_CreateDirectoryW = kernel32_CreateDirectoryW_Thunk;
 UnicowsEntry override_CreateDirectoryW;
 
 const char name_CreateDialogParamW[] = "CreateDialogParamW";
-CreateDialogParamWProc slot_CreateDialogParamW = user32_CreateDialogParamW_Thunk;
+CreateDialogParamWProc slot_CreateDialogParamW = (CreateDialogParamWProc)user32_CreateDialogParamW_Thunk;
 UnicowsEntry override_CreateDialogParamW;
 
 const char name_GetSystemDirectoryW[] = "GetSystemDirectoryW";
@@ -40,7 +40,7 @@ GetSystemDirectoryWProc slot_GetSystemDirectoryW = kernel32_GetSystemDirectoryW_
 UnicowsEntry override_GetSystemDirectoryW;
 
 const char name_PeekMessageW[] = "PeekMessageW";
-PeekMessageWProc slot_PeekMessageW = user32_PeekMessageW_Thunk;
+PeekMessageWProc slot_PeekMessageW = (PeekMessageWProc)user32_PeekMessageW_Thunk;
 UnicowsEntry override_PeekMessageW;
 
 const char name_CopyFileW[] = "CopyFileW";
@@ -56,7 +56,7 @@ GetModuleFileNameWProc slot_GetModuleFileNameW = kernel32_GetModuleFileNameW_Thu
 UnicowsEntry override_GetModuleFileNameW;
 
 const char name_CreateFileW[] = "CreateFileW";
-CreateFileWProc slot_CreateFileW = kernel32_CreateFileW_Thunk;
+CreateFileWProc slot_CreateFileW = (CreateFileWProc)kernel32_CreateFileW_Thunk;
 UnicowsEntry override_CreateFileW;
 
 const char name_SetPropW[] = "SetPropW";
@@ -72,7 +72,7 @@ MoveFileWProc slot_MoveFileW = kernel32_MoveFileW_Thunk;
 UnicowsEntry override_MoveFileW;
 
 const char name_ShellExecuteW[] = "ShellExecuteW";
-ShellExecuteWProc slot_ShellExecuteW = shell32_ShellExecuteW_Thunk;
+ShellExecuteWProc slot_ShellExecuteW = (ShellExecuteWProc)shell32_ShellExecuteW_Thunk;
 UnicowsEntry override_ShellExecuteW;
 
 const char name_SetCurrentDirectoryW[] = "SetCurrentDirectoryW";
@@ -112,15 +112,15 @@ SetFileAttributesWProc slot_SetFileAttributesW = kernel32_SetFileAttributesW_Thu
 UnicowsEntry override_SetFileAttributesW;
 
 const char name_WideCharToMultiByte[] = "WideCharToMultiByte";
-WideCharToMultiByteProc slot_WideCharToMultiByte = kernel32_WideCharToMultiByte_Thunk;
+WideCharToMultiByteProc slot_WideCharToMultiByte = (WideCharToMultiByteProc)kernel32_WideCharToMultiByte_Thunk;
 UnicowsEntry override_WideCharToMultiByte;
 
 const char name_MultiByteToWideChar[] = "MultiByteToWideChar";
-MultiByteToWideCharProc slot_MultiByteToWideChar = kernel32_MultiByteToWideChar_Thunk;
+MultiByteToWideCharProc slot_MultiByteToWideChar = (MultiByteToWideCharProc)kernel32_MultiByteToWideChar_Thunk;
 UnicowsEntry override_MultiByteToWideChar;
 
 const char name_FormatMessageW[] = "FormatMessageW";
-FormatMessageWProc slot_FormatMessageW = kernel32_FormatMessageW_Thunk;
+FormatMessageWProc slot_FormatMessageW = (FormatMessageWProc)kernel32_FormatMessageW_Thunk;
 UnicowsEntry override_FormatMessageW;
 
 const char name_GetClipboardData[] = "GetClipboardData";
@@ -136,7 +136,7 @@ GetProcAddressProc slot_GetProcAddress = kernel32_GetProcAddress_Thunk;
 UnicowsEntry override_GetProcAddress;
 
 const char name_CreateProcessW[] = "CreateProcessW";
-CreateProcessWProc slot_CreateProcessW = kernel32_CreateProcessW_Thunk;
+CreateProcessWProc slot_CreateProcessW = (CreateProcessWProc)kernel32_CreateProcessW_Thunk;
 UnicowsEntry override_CreateProcessW;
 
 const char name_GetComputerNameW[] = "GetComputerNameW";
@@ -200,7 +200,7 @@ EnableWindowProc slot_EnableWindow = user32_EnableWindow_Thunk;
 UnicowsEntry override_EnableWindow;
 
 const char name_CallWindowProcW[] = "CallWindowProcW";
-CallWindowProcWProc slot_CallWindowProcW = user32_CallWindowProcW_Thunk;
+CallWindowProcWProc slot_CallWindowProcW = (CallWindowProcWProc)user32_CallWindowProcW_Thunk;
 UnicowsEntry override_CallWindowProcW;
 
 const char name_SetMenuItemInfoW[] = "SetMenuItemInfoW";
@@ -208,7 +208,7 @@ SetMenuItemInfoWProc slot_SetMenuItemInfoW = user32_SetMenuItemInfoW_Thunk;
 UnicowsEntry override_SetMenuItemInfoW;
 
 const char name_CreateWindowExW[] = "CreateWindowExW";
-CreateWindowExWProc slot_CreateWindowExW = user32_CreateWindowExW_Thunk;
+CreateWindowExWProc slot_CreateWindowExW = (CreateWindowExWProc)user32_CreateWindowExW_Thunk;
 UnicowsEntry override_CreateWindowExW;
 
 const char name_DefMDIChildProcW[] = "DefMDIChildProcW";
@@ -240,7 +240,7 @@ GetMenuItemInfoWProc slot_GetMenuItemInfoW = user32_GetMenuItemInfoW_Thunk;
 UnicowsEntry override_GetMenuItemInfoW;
 
 const char name_DialogBoxParamW[] = "DialogBoxParamW";
-DialogBoxParamWProc slot_DialogBoxParamW = user32_DialogBoxParamW_Thunk;
+DialogBoxParamWProc slot_DialogBoxParamW = (DialogBoxParamWProc)user32_DialogBoxParamW_Thunk;
 UnicowsEntry override_DialogBoxParamW;
 
 const char name_GetTextExtentPoint32W[] = "GetTextExtentPoint32W";
@@ -248,11 +248,11 @@ GetTextExtentPoint32WProc slot_GetTextExtentPoint32W = gdi32_GetTextExtentPoint3
 UnicowsEntry override_GetTextExtentPoint32W;
 
 const char name_DrawTextExW[] = "DrawTextExW";
-DrawTextExWProc slot_DrawTextExW = user32_DrawTextExW_Thunk;
+DrawTextExWProc slot_DrawTextExW = (DrawTextExWProc)user32_DrawTextExW_Thunk;
 UnicowsEntry override_DrawTextExW;
 
 const char name_TextOutW[] = "TextOutW";
-TextOutWProc slot_TextOutW = gdi32_TextOutW_Thunk;
+TextOutWProc slot_TextOutW = (TextOutWProc)gdi32_TextOutW_Thunk;
 UnicowsEntry override_TextOutW;
 
 const char name_SetPropA[] = "SetPropA";
@@ -272,7 +272,7 @@ GetUserNameWProc slot_GetUserNameW = advapi32_GetUserNameW_Thunk;
 UnicowsEntry override_GetUserNameW;
 
 const char name_RegQueryValueExW[] = "RegQueryValueExW";
-RegQueryValueExWProc slot_RegQueryValueExW = advapi32_RegQueryValueExW_Thunk;
+RegQueryValueExWProc slot_RegQueryValueExW = (RegQueryValueExWProc)advapi32_RegQueryValueExW_Thunk;
 UnicowsEntry override_RegQueryValueExW;
 
 const char name_RegCreateKeyW[] = "RegCreateKeyW";
@@ -280,7 +280,7 @@ RegCreateKeyWProc slot_RegCreateKeyW = advapi32_RegCreateKeyW_Thunk;
 UnicowsEntry override_RegCreateKeyW;
 
 const char name_RegSetValueExW[] = "RegSetValueExW";
-RegSetValueExWProc slot_RegSetValueExW = advapi32_RegSetValueExW_Thunk;
+RegSetValueExWProc slot_RegSetValueExW = (RegSetValueExWProc)advapi32_RegSetValueExW_Thunk;
 UnicowsEntry override_RegSetValueExW;
 
 const char name_RegOpenKeyW[] = "RegOpenKeyW";
@@ -296,9 +296,9 @@ GetWindowLongAProc slot_GetWindowLongA = user32_GetWindowLongA_Thunk;
 UnicowsEntry override_GetWindowLongA;
 
 const char name_DrawTextW[] = "DrawTextW";
-DrawTextWProc slot_DrawTextW = user32_DrawTextW_Thunk;
+DrawTextWProc slot_DrawTextW = (DrawTextWProc)user32_DrawTextW_Thunk;
 UnicowsEntry override_DrawTextW;
 
 const char name_CallWindowProcA[] = "CallWindowProcA";
-CallWindowProcAProc slot_CallWindowProcA = user32_CallWindowProcA_Thunk;
+CallWindowProcAProc slot_CallWindowProcA = (CallWindowProcAProc)user32_CallWindowProcA_Thunk;
 UnicowsEntry override_CallWindowProcA;

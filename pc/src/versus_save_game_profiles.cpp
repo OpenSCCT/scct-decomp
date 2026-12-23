@@ -108,7 +108,7 @@ void Driver_Finish(USaveGameDevice *A, USaveGameDevice *B, INT Operation)
     B->FinishOperation(Operation);
 }
 
-void *operator new(unsigned int, void *Place) { return Place; }
+inline void *operator new(unsigned int, void *Place) { return Place; }
 void Driver_InternalConstructor(void *Place)
 {
     new (Place) UPCSaveGameDevice;

@@ -7,15 +7,13 @@
 #include "versus_build.h"
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
-#include "versus_timing.h"
 #include "versus_window_globals.h"
-#include "versus_windows_system_types.h"
+#include "versus_app_cycles.h"
 
 typedef void *HANDLE;
 
 extern "C" __declspec(dllimport) DWORD __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) HANDLE __stdcall GetCurrentThread();
-extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 extern "C" __declspec(dllimport) INT __cdecl _wtoi(const TCHAR *Text);
 extern "C" __declspec(dllimport) INT __cdecl _wcsnicmp(const TCHAR *First, const TCHAR *Second,
@@ -100,17 +98,6 @@ const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
 inline const TCHAR *appCmdLine()
 {
     return GCmdLine;
-}
-
-// The low word of the clock.
-inline DWORD appCycles()
-{
-    if (GTimestamp) {
-        LARGE_INTEGER Cycles;
-        QueryPerformanceCounter(&Cycles);
-        return Cycles.LowPart;
-    }
-    __asm rdtsc
 }
 
 inline UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, INT &Value)
