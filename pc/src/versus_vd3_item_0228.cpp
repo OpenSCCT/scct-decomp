@@ -1,19 +1,12 @@
 // Work item 0228: UArrayProperty / UMapProperty virtuals (UE2 UnProp.cpp).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 #define CPF_Native       0x00001000
 #define CPF_NeedCtorLink 0x00400000
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 
 class FArray

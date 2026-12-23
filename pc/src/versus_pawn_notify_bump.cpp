@@ -2,23 +2,10 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
-
-enum EName {
-    NAME_None     = 0,
-    NAME_PROBEMIN = 300,
-    NAME_Bump     = 315,
-    NAME_PROBEMAX = 364
-};
-
-struct FName {
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
-};
 
 struct FGuid;
 class UFunction;
@@ -30,13 +17,6 @@ struct FStateFrame {
     INT   LatentAction;
 };
 #pragma pack(pop)
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 
 class UObject : public FUnknown {
 public:
@@ -52,10 +32,10 @@ public:
 
     UBOOL IsProbing(FName ProbeName)
     {
-        return (ProbeName.GetIndex() < NAME_PROBEMIN ||
-                ProbeName.GetIndex() >= NAME_PROBEMAX ||
+        return (ProbeName.GetIndex() < NAME_ProbeFirst ||
+                ProbeName.GetIndex() >= NAME_ProbeEnd ||
                 !StateFrame ||
-                (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN))));
+                (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst))));
     }
 };
 

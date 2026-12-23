@@ -12,16 +12,8 @@
 // 0xa6330 TArray<UnnamedElement_a63f0>::~TArray (this on the stack).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;                 // 0x10c73bf0
 
 class FLazyLoader;
 

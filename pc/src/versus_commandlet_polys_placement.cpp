@@ -2,21 +2,13 @@
 #include "unreal_object.h"
 #include "unreal_math.h"
 #include "versus_poly.h"
+#include "versus_malloc.h"
 
 enum EInternal { EC_Internal };
 enum ENoInit { E_NoInit };
 
 inline void *operator new(unsigned int, EInternal *Storage) { return Storage; }
 inline void operator delete(void *, EInternal *) {}
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray
 {

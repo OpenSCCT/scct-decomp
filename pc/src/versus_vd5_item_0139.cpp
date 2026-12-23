@@ -9,6 +9,7 @@
 // Element type names are neutral: their meanings are not recovered.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 struct FCompactIndex { INT Value; };
@@ -53,14 +54,6 @@ public:
     UBOOL ArIsSaving;   // +0x14
 };
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;                 // 0x10c73bf0
 // Retail keeps these literals in writable data.
 extern const TCHAR OperatorShlTArray[];  // L"operator<<(TArray)", 0x10c748fc
 extern const TCHAR FSArray_Tag[];        // L"FSArray"

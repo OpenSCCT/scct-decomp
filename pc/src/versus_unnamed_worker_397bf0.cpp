@@ -3,10 +3,7 @@
 // Nothing in the executable names the class of the static object at RVA 0x397bf0. It sits between
 // the UNIAudio subsystem and its voice code. The names are placeholders.
 #include "versus_member_array_types.h"
-
-struct CRITICAL_SECTION {
-    BYTE unk_0[0x18];
-};
+#include "versus_windows_critical_section.h"
 
 extern "C" {
 __declspec(dllimport) int __stdcall CloseHandle(void *Object);

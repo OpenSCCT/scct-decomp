@@ -1,6 +1,7 @@
 // versus_esb_patch_update_geometry.cpp -- the soft body patch rebuilds its vertices and indices
 
 #include "versus_engine_math.h"
+#include "versus_malloc.h"
 
 extern const FVector &GMath_Zero;                           // a member of GMath, 0x10ccacc0
 
@@ -14,14 +15,6 @@ inline FVector FVector::SafeNormal() const
     FLOAT Scale = 1.f / appSqrt(SquareSum);
     return FVector((X * Scale), (Y * Scale), (Z * Scale));
 }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:

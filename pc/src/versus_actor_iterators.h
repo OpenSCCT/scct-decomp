@@ -7,6 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned short WORD;
 
@@ -23,10 +24,6 @@ enum ETraceFlags {
     TRACE_Actors       = 0x9f,      // name invented: what TraceActors looks for
     TRACE_World        = 0x86,
     TRACE_VisibleWorld = 0x286,     // name invented: TRACE_World and bit 0x200
-};
-
-struct FName {
-    INT Index;
 };
 
 struct FVector {

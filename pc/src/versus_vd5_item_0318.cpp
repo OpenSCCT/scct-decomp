@@ -11,6 +11,7 @@
 //   24-byte elements and a 64-bit cache id drawn as counter * 256 + 0xE0).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -23,12 +24,6 @@ struct FCompactIndex
     INT Value;
 };
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FName
-{
-public:
-    INT Index;
-};
 
 class FArchive
 {

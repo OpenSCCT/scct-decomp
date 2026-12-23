@@ -1,5 +1,6 @@
 // versus_sbase_mine_laser_script_call.cpp -- how a laser mine calls script functions by name
 #include "versus_sbase_hud_layout.h"
+#include "versus_core_names.h"
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 
@@ -29,11 +30,6 @@ public:
 };
 extern FOutputDevice *GLog;
 
-// An entry of the name table.
-struct FNameEntry {
-    BYTE  unk_0[0xc];
-    TCHAR Name[64];
-};
 extern TArray<FNameEntry *> FName_Names;
 
 inline const TCHAR *GetNameText(FName Name) { return FName_Names(Name.Index)->Name; }

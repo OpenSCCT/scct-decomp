@@ -17,6 +17,7 @@
 // bind an address inside the vtable.)
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned int UINT;
 
@@ -32,12 +33,6 @@ public:
     INT ArrayMax;
     FString(const TCHAR* In);   // RVA 0x46c0
     ~FString();                 // RVA 0x48b0
-};
-
-class FName
-{
-public:
-    INT Index;
 };
 
 class UnnamedObject

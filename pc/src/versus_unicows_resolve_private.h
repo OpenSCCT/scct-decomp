@@ -71,8 +71,7 @@ extern UnicowsVirtualQuery g_unicowsVirtualQuery;
 extern UnicowsFlushInstructionCache g_unicowsFlushInstructionCache;
 extern UnicowsRegCloseKey g_unicowsRegCloseKey;
 extern UnicowsModuleCache g_unicowsModuleCache[];
-// volatile: retail reloads this shared state after writing its version result.
-extern volatile unsigned long g_unicowsPlatformState;
+extern unsigned long g_unicowsPlatformState;
 extern void *unk_374c84;
 extern UnicowsLoadHook unk_2d1b20;
 extern const char s_windows_current_version[];

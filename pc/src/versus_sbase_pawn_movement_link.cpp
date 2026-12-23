@@ -5,13 +5,7 @@
 // takes the register conventions of the calls from them.
 #include "versus_sbase_pawn_movement_layout.h"
 #include "versus_app_memzero.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

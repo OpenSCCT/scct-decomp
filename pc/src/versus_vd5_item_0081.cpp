@@ -2,15 +2,9 @@
 // TArray of 4-byte items (element type not recovered; FElement_0ab310 is a
 // neutral name, its destructor is at RVA 0xab310 and calls ~TArray at 0x17bf30). LTCG unit: the array arrives on the
 // stack (ret 4); TArray::Remove (RVA 0xab250) takes Index in EDI.
-typedef int INT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-struct FMalloc {
-    virtual void *Malloc(unsigned long Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, unsigned long Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:

@@ -1,15 +1,9 @@
 // Work item 0149: RVA 0xc42e0, an override of UMeshEmitter vtable slot 23
 // (calls the base implementation at 0xf9030), then frees two TArrays.
 // Class name is neutral: UnnamedEmitter_c42e0 derives from UMeshEmitter.
-typedef int INT;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc {
-public:
-    virtual void *Malloc(unsigned long Count, const unsigned short *Tag);
-    virtual void *Realloc(void *Original, unsigned long Count, const unsigned short *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 struct FArray {
     void *Data;

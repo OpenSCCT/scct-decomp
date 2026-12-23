@@ -2,14 +2,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_app_memzero.h"
+#include "versus_malloc.h"
 
 #define TEXT(Text) L##Text
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-};
-extern FMalloc *GMalloc;
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 
 struct FScriptArray {

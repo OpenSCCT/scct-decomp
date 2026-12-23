@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
 
 #define RESULT_DECL void *const Result
 
@@ -66,13 +67,6 @@ class UViewport;
 class __declspec(novtable) FOutputDevice {
 public:
     virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown {

@@ -40,6 +40,8 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT Count)
 }
 
 #include "versus_app_memzero.h"
+#include "versus_malloc.h"
+#include "versus_core_guid.h"
 
 template <class T> inline void Exchange(T &A, T &B)
 {
@@ -50,14 +52,6 @@ template <class T> inline void Exchange(T &A, T &B)
 
 #define PATH_SEPARATOR L"\\"
 #define ARRAY_COUNT(Array) (sizeof(Array) / sizeof((Array)[0]))
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:
@@ -298,11 +292,6 @@ struct FPlatformInfo {
 };
 extern FPlatformInfo *GPlatformInfo;
 
-struct FGuid {
-    DWORD A, B, C, D;
-    FGuid() {}
-    FGuid(DWORD InA, DWORD InB, DWORD InC, DWORD InD) : A(InA), B(InB), C(InC), D(InD) {}
-};
 extern "C" __declspec(dllimport) long __stdcall CoCreateGuid(FGuid *Guid);
 
 // A new identifier.

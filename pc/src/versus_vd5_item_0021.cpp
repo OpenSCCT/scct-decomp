@@ -5,6 +5,7 @@
 // link-time register conventions; their stand-in bodies sit at the end.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 // Event names passed to Logf; the FName indices 0x237 / 0x246 are not
@@ -256,13 +257,6 @@ __declspec(noinline) const TCHAR* UObject::GetFullName( TCHAR* Str ) const
 		wcscpy( Result, Text_FullNameNone );
 	return Result;
 }
-struct FMalloc
-{
-	virtual void* Malloc( DWORD Count, const TCHAR* Tag );
-	virtual void* Realloc( void* Original, DWORD Count, const TCHAR* Tag );
-	virtual void Free( void* Original );
-};
-extern FMalloc* GMalloc;
 struct FArrayStandIn
 {
 	void* Data;

@@ -7,6 +7,7 @@
 #include "unreal_math.h"
 #include "versus_static_mesh_arrays.h"
 #include "versus_archive.h"
+#include "versus_core_unknown.h"
 
 inline FArchive &operator<<(FArchive &Ar, _WORD &Value) { Ar.Serialize(&Value, sizeof(Value)); return Ar; }
 inline FArchive &operator<<(FArchive &Ar, DWORD &Value) { Ar.Serialize(&Value, sizeof(Value)); return Ar; }
@@ -98,12 +99,6 @@ inline FArchive &operator<<(FArchive &Ar, FSectionList &List)
     return Ar << List.unk_0 << List.IndexBuffer << List.Sections;
 }
 
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const struct FGuid &, void **);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 class UObject : public FUnknown {
 public:
     virtual ~UObject();

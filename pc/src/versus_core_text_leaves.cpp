@@ -2,17 +2,10 @@
 // calls with the object in a register
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FString {
 public:

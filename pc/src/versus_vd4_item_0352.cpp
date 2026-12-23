@@ -2,17 +2,10 @@
 // Class names are neutral except UESBPatch (from the reflected vtable label).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 struct FVector { FLOAT X, Y, Z; };
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const unsigned short *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const unsigned short *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 // Unnamed float constants bound from retail.
 extern const FLOAT Const_10c4da04;

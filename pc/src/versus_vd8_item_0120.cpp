@@ -1,6 +1,7 @@
 #include "versus_unicows_thunks.h"
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 // Work item 0120 (vwork4): Versus RVA 0x155e30-0x155f17, 1 function, 231 bytes.
 //   0x155e30 UGUIController::execLaunchURL
@@ -28,15 +29,6 @@ void *__cdecl _alloca(unsigned int);
 extern const TCHAR Text_MyFileHtml1[];   // L"MYFILE.html" (0x10c461ac)
 extern const TCHAR Text_MyFileHtml2[];   // L"MYFILE.html" (0x10c461c4)
 extern const TCHAR Text_MyFileHtml3[];   // L"MYFILE.html" (0x10c461dc)
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new[](unsigned int Size)
 {

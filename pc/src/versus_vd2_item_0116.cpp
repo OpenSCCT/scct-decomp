@@ -9,20 +9,13 @@
 // (HelpParm at 0x58, HelpDesc at 0x118) after four single strings.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 
 #pragma pack(push, 4)
 
 class UObject;
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
@@ -61,13 +54,6 @@ public:
     UBOOL ArIsLoading;
     UBOOL ArIsSaving;
     UBOOL ArIsTrans;
-};
-
-class FName
-{
-public:
-    INT Index;
-    FName() {}
 };
 
 enum ENoInit { E_NoInit = 0 };

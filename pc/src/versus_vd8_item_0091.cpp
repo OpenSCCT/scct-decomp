@@ -2,22 +2,10 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 typedef unsigned int UINT;
 
-// Engine allocator (from unreal_containers.h).
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-};
-
-extern FMalloc *GMalloc;
 extern const TCHAR GMagmaAllocTag[];
 
 inline void *operator new(unsigned int Size)

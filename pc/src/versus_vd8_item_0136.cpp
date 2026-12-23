@@ -2,23 +2,13 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 struct FGuid;
 struct FStateFrame;
 class UClass;
 class UFunction;
-
-enum EName {
-    NAME_None = 0,
-    NAME_GUI_Delegate_ce84 = 0xce84
-};
-
-struct FName {
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-};
 
 class UObject;
 
@@ -49,13 +39,6 @@ public:
     FString(const FString &Other);
     ~FString();
     FString &operator=(const FString &Other);
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown {
@@ -147,7 +130,7 @@ public:
 
     void delegateSlot42()
     {
-        ProcessDelegate(NAME_GUI_Delegate_ce84, &Delegate_128, 0, 0);
+        ProcessDelegate(NAME_OnInvalidate, &Delegate_128, 0, 0);
     }
 };
 

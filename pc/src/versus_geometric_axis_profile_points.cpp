@@ -7,15 +7,8 @@
 // Every class and member name is invented.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *__cdecl operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 inline void __cdecl operator delete(void *Data) { GMalloc->Free(Data); }

@@ -6,18 +6,10 @@
 // Class names are neutral: no vtable label names the class (the constructor
 // reads "<Name>.Split" from the "WindowPositions" config section and adds the
 // object to a global list).
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag) = 0;
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag) = 0;
-    virtual void Free(void* Original) = 0;
-};
-extern FMalloc* GMalloc;
 
 // FArray from Unreal Engine 2; Add is the published add_array (RVA 0x44e0),
 // Remove is retail 0x109119c0.
@@ -51,14 +43,6 @@ public:
     const TCHAR* operator*() const { return ArrayNum ? (const TCHAR*)Data : EmptyString; }
 };
 
-// The global name table (FName::Names); entries keep their text at +0x0c.
-struct FNameEntry
-{
-    DWORD Index;
-    DWORD HashNext;
-    DWORD Flags;
-    TCHAR Name[64];
-};
 struct FNameTable
 {
     FNameEntry** Data;

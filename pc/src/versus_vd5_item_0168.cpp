@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_malloc.h"
 
 class FArray
 {
@@ -26,15 +27,6 @@ public:
         FArray::Empty(sizeof(T), Slack);
     }
 };
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;          // 0x10c73bf0
 
 class FArrayBase
 {

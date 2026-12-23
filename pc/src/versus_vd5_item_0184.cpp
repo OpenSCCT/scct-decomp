@@ -2,17 +2,10 @@
 // `this` on the stack (ret 4), source array in EDI.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 extern const TCHAR FArray_ProtectedCstor[]; // L"Farray::protectedcstor" (writable .data)
 

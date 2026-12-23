@@ -9,18 +9,10 @@
 //  0xcc820 operator<<(FArchive&, TArray<FUnnamedElem_a4770>&), Ar stack, A EBX.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 class UObject;
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 

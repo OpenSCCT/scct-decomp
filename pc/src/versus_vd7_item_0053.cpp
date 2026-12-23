@@ -11,6 +11,7 @@
 
 #include "versus_build.h"
 #include "unreal_containers.h"
+#include "versus_core_unknown.h"
 #pragma pack(push, 4)
 
 typedef unsigned __int64 QWORD;
@@ -52,13 +53,6 @@ struct FFrame : public FOutputDevice {
 struct FStateFrame : public FFrame {
     BYTE unk_14[0x08];       // +0x14
     QWORD ProbeMask;         // +0x1c
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown {

@@ -1,8 +1,7 @@
 // Work item 0079: Versus RVA 0x140e0-0x1433c.
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
+
 
 // Neutral names: subsystem objects reached through globals; only the
 // vtable slots used here are known.
@@ -84,15 +83,6 @@ TCHAR *appFromAnsi(const ANSICHAR *Str, TCHAR *UCh)
     return UCh;
 }
 
-// ---- TMap<FString,FString> ----
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 DWORD appStrihash(const TCHAR *Data);
 

@@ -6,6 +6,7 @@
 // The slot names follow those other render interface units use.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 #define SLOT(n) virtual void VirtualSlot##n();
@@ -39,15 +40,6 @@ struct FColor {
 
     FColor() {}
     FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
-
-enum EName { NAME_None = 0 };
-
-class FName {
-public:
-    INT Index;
-
-    FName(EName N) : Index(N) {}
 };
 
 class FOutputDevice;

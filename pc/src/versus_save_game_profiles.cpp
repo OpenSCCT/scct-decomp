@@ -1,7 +1,6 @@
 // versus_save_game_profiles.cpp -- how the PC save game device uses, writes and removes profiles
 #include "versus_save_game_device.h"
-
-extern TCHAR GProfileDirectory[];       // RVA 0x391d40, invented name
+#include "versus_profile_directory.h"
 
 // UPCSaveGameDevice::UPCSaveGameDevice
 UPCSaveGameDevice::UPCSaveGameDevice()

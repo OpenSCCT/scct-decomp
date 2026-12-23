@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 extern "C" {
 __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -25,14 +26,6 @@ template <class T> inline T Clamp(const T X, const T Low, const T High)
 {
     return X < Low ? Low : X < High ? X : High;
 }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 extern DWORD GCRCTable[256];
 

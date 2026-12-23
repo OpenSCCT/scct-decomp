@@ -22,6 +22,7 @@
 #include "versus_d3d8_format.h"
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 typedef unsigned __int64 QWORD;
 typedef long HRESULT;
@@ -31,15 +32,6 @@ typedef unsigned int UINT;
 #pragma pack(push, 4)
 
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 inline void *operator new(unsigned int, void *Mem) { return Mem; }

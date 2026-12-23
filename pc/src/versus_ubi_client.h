@@ -10,6 +10,7 @@
 #include "versus_ubi_arrays.h"
 #include "versus_game_service_room.h"
 #include "versus_game_service_pinger.h"
+#include "versus_windows_critical_section.h"
 
 extern "C" {
 __declspec(dllimport) char *__cdecl strncpy(char *Dest, const char *Src, unsigned int Count);
@@ -27,9 +28,6 @@ void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 char *__cdecl strcpy(char *Dest, const char *Src);
 unsigned int __cdecl strlen(const char *Text);
 
-struct CRITICAL_SECTION {
-    BYTE unk_0[0x18];
-};
 __declspec(dllimport) void *__stdcall CreateEventW(void *Attributes, int bManualReset,
     int bInitialState, const TCHAR *Name);
 __declspec(dllimport) int __stdcall CloseHandle(void *Object);

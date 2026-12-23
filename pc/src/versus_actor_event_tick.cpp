@@ -1,19 +1,9 @@
 // versus_actor_event_tick.cpp -- AActor::eventTick: sends the script its Tick event
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
-
-enum EName {
-    NAME_PROBEMIN = 0x12c,      // the first of the names that have a bit in the probe mask
-    NAME_Tick     = 0x150
-};
-
-class FName {
-public:
-    FName(EName Name) : Index(Name) {}
-    INT Index;
-};
 
 class UObject;
 class UFunction;
@@ -50,7 +40,7 @@ public:
     UBOOL IsProbing(FName ProbeName)
     {
         return !StateFrame
-               || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.Index - NAME_PROBEMIN)));
+               || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.Index - NAME_ProbeFirst)));
     }
 };
 

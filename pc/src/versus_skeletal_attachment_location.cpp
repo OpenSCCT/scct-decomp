@@ -3,12 +3,7 @@
 // The attachment bone is a tag of the skeletal mesh, which has its own bone and offset, or a bone
 // of the reference skeleton. The function name is inferred from what it does.
 #include "versus_coords_transform.h"
-
-struct FName {
-    INT Index;
-
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-};
+#include "versus_core_names.h"
 
 template <class T> class TArray {
 public:

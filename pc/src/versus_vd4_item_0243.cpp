@@ -1,16 +1,8 @@
 // Work item 0243: Versus RVA 0x5a0a0-0x5a2fa. LTCG object (VC7.0 /GL).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
+
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 
 class FArray

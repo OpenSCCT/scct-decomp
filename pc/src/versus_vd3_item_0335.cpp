@@ -12,6 +12,7 @@
 // gives only their layouts.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 class UObject;
@@ -19,14 +20,6 @@ class UClass;
 
 // ---------------------------------------------------------------------------
 // Core declarations (layouts follow Unreal Engine 2).
-
-class FName
-{
-public:
-    INT Index;
-    FName() {}
-    FName(INT N) : Index(N) {}
-};
 
 class FArray
 {

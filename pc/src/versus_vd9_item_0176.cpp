@@ -14,17 +14,8 @@
 // the TArray<FName> serializer (0x1fd80) its retail Ar-in-EAX, array-in-EBX convention.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
-
-enum EName { NAME_None = 0 };
-class FName
-{
-public:
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    UBOOL operator!=(const FName &O) const { return Index != O.Index; }
-};
 
 class UObject;
 class UClass;

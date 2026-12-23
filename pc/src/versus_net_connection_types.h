@@ -11,6 +11,11 @@
 #include "versus_integer_types.h"
 
 #include "versus_app_memzero.h"
+#include "versus_malloc.h"
+#include "versus_core_guid.h"
+#include "versus_core_unknown.h"
+#include "versus_core_exec.h"
+#include "versus_core_names.h"
 
 enum { INDEX_NONE = -1 };
 enum ENoInit { E_NoInit };
@@ -23,14 +28,6 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 double appSeconds();
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 BYTE appCeilLogTwo(DWORD Arg);
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:
@@ -86,25 +83,7 @@ public:
     FString Mid(INT Start, INT Count = 0x7fffffff) const;
 };
 
-struct FNameEntry {
-    INT         Index;
-    DWORD       Flags;
-    FNameEntry *HashNext;
-    TCHAR       Name[64];
-};
 extern TArray<FNameEntry *> FName_Names;
-
-enum EName { NAME_None = 0 };
-
-class FName {
-public:
-    FName() {}
-    FName(EName N) : Index(N) {}
-    const TCHAR *operator*() const { return FName_Names(Index)->Name; }
-    INT GetIndex() const { return Index; }
-
-    INT Index;
-};
 
 class FOutputDevice {
 public:
@@ -113,10 +92,6 @@ public:
     void __cdecl Logf(const TCHAR *Format, ...);
 };
 extern FOutputDevice *GError;
-
-struct FGuid {
-    DWORD A, B, C, D;
-};
 
 class UObject;
 class UClass;
@@ -146,14 +121,6 @@ public:
     INT   unk_34;
     INT   unk_38;                       // +0x38
     INT   unk_3c;
-};
-
-class FUnknown {
-public:
-    FUnknown() {}
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
 };
 
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
@@ -418,11 +385,6 @@ public:
     void eventUnknown1411(BYTE A);      // name index 0x1411, not recovered
 };
 extern UTravelNotify *GTravelNotifyObject;
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
-};
 
 class AActor : public UObject {
 public:

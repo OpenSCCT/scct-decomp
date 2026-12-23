@@ -2,6 +2,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
 
 struct FGuid;
 
@@ -27,13 +28,6 @@ struct FCheckResult {
     BYTE unk_30[0x8];
 
     FCheckResult(FLOAT InTime = 0.0f, FCheckResult *InNext = 0);
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown {

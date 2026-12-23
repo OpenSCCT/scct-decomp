@@ -7,18 +7,9 @@
 //   0xc6a0 TArray<FString>::operator=               (this in EAX, Other in EDI)
 // 0xc7d0 is TArray<FString>::Remove (Index in EDI); it is defined here so the
 // link gives it the same register convention.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 // Retail 0x10c10944.
 extern const TCHAR FArray_ProtectedCstorTag[]; // L"Farray::protectedcstor"

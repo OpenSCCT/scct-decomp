@@ -1,14 +1,7 @@
 // versus_app_clean_cache.cpp -- clearing old files out of the package cache
 #include "versus_build.h"
 #include "unreal_types.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 // guess: assertions that this build compiles out. They emit nothing, but the link still sees a
 // branch that never returns, and that decides which calls after it are expanded: retail expands

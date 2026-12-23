@@ -2,6 +2,7 @@
 // Unreal Engine 2 builds with 4-byte structure packing (/Zp4).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 #pragma pack(push, 4)
 typedef unsigned __int64 QWORD;
@@ -44,13 +45,6 @@ FString FString::Right(INT Count) const
 }
 
 enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
-
-class FName
-{
-public:
-	INT Index;
-	INT GetIndex() const { return Index; }
-};
 
 struct FStateFrame
 {

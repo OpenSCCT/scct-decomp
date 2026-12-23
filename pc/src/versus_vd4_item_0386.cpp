@@ -1,18 +1,9 @@
 // Work item 0386: Versus RVA 0xa6330, 0xa63a0 and 0xa6400, LTCG template
 // array functions (VC7.0 /GL, linked /LTCG: `this` on the stack, the index
 // in EDI). The skeletal mesh groups vertex indices by bone-influence count.
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag) = 0;
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag) = 0;
-    virtual void Free(void* Original) = 0;
-};
-extern FMalloc* GMalloc;
 
 // FArray from Unreal Engine 2; Remove is retail 0x109119c0 (remove_array).
 class FArray

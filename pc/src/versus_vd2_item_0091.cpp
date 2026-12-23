@@ -3,16 +3,12 @@
 // class destructor with an exception frame.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_field_hash.h"
+#include "versus_core_names.h"
 
 
 enum { INDEX_NONE = -1 };
 
-class FName {
-public:
-    INT Index;
-    INT GetIndex() const { return Index; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-};
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
 
 class UObject {
@@ -47,10 +43,6 @@ public:
 struct FFieldHashEntry {
     UObject *Field;
     INT Next;
-};
-struct FFieldHash {
-    INT HashCount;
-    FFieldHashEntry *Entries;
 };
 
 class UStruct : public UObject {

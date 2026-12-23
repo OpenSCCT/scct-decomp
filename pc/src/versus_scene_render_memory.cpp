@@ -1,14 +1,7 @@
 // FMemStack (Core/UnMem.cpp), Unreal Engine 2.
 #include "versus_mem_stack.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 extern const TCHAR MemChunk_Tag[]; // L"MemChunk"
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }

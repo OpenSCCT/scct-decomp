@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -22,14 +23,6 @@ inline TCHAR *appStrstr(const TCHAR *Text, const TCHAR *Find) { return wcsstr(Te
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
 #define ARRAY_COUNT(Array) (sizeof(Array) / sizeof((Array)[0]))
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:

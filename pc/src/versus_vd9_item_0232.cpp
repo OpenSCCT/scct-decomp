@@ -6,18 +6,12 @@
 // FString::operator= (0x4750) takes this in ESI and the string in EDI.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
 
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 // Empty TEXT("") literals; retail keeps these in writable data, so they are
 // declared rather than written as literals.
@@ -72,11 +66,6 @@ class FStringOutputDevice : public FString, public FOutputDevice {
 public:
     FStringOutputDevice(const TCHAR *InStr = FStringOutputDevice_Empty) : FString(InStr) {}
     void Serialize(const TCHAR *V, INT Event);
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
 };
 
 class UClass;

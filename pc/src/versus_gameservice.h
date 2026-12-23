@@ -9,6 +9,9 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_unknown.h"
+#include "versus_core_exec.h"
 
 extern "C" __declspec(dllimport) char *__cdecl strncpy(char *Dest, const char *Src,
                                                         unsigned int Count);
@@ -35,14 +38,6 @@ class APlayerReplicationInfo;
 class ASObjective;
 class USXBoxLiveRef;
 class UFunction;
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *appMalloc(DWORD Count, const TCHAR *Tag) { return GMalloc->Malloc(Count, Tag); }
 inline void *appRealloc(void *Original, DWORD Count, const TCHAR *Tag)
@@ -171,13 +166,6 @@ public:
     INT Index;
     FName() {}
     FName(INT InIndex) : Index(InIndex) {}
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 // Core.Object: 0x28 bytes, 22 virtual functions
@@ -727,11 +715,6 @@ struct UnkType_3923C0 {
     class ULevel                *unk_138;
 };
 extern UnkType_3923C0 *unk_3923c0;
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, class FOutputDevice &Ar) = 0;
-};
 
 // Core.Subsystem: 0x2c bytes, 23 virtual functions
 class USubsystem : public UObject, public FExec {

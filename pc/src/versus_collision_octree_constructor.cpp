@@ -1,11 +1,6 @@
 // versus_collision_octree_constructor.cpp -- FCollisionOctree::FCollisionOctree
 #include "versus_level_collision_layout.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {

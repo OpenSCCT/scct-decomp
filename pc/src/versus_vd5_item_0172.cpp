@@ -7,19 +7,11 @@
 // destructors they instantiate are the retail LTCG functions listed beside them.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 inline void operator delete(void *, void *) {}
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FArray
 {

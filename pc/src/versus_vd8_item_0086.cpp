@@ -10,6 +10,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_core_names.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -236,11 +237,6 @@ __declspec(noinline) void QuantizeCollisionTree(UStaticMesh *Mesh, INT NodeIndex
 }
 
 // --- FInBunch serialization overrides (0x14a530, 0x14a560) ---
-
-struct FName
-{
-    INT Index;
-};
 
 class UClass;
 class FArchive;

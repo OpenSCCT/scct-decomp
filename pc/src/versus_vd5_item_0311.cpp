@@ -1,21 +1,10 @@
 // Work item 0311: BSP leaf gathering for a box (RVA 0x108320, 0x1085d0).
 // Both functions were compiled with /GL and linked with /LTCG.
 #include "versus_integer_types.h"
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
 #define INDEX_NONE -1
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }

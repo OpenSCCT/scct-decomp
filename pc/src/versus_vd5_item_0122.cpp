@@ -1,17 +1,10 @@
 // Skeletal mesh animation linkups, active-channel lookups and sequence counts.
 #include "versus_build.h"
 #include "versus_mesh_animation_channels.h"
+#include "versus_malloc.h"
 
 typedef void *HMeshAnim;
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 extern const TCHAR FArray_Tag[]; // 0x10c10974, TEXT("FArray")
 
 class FArray

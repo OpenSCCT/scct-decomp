@@ -4,14 +4,7 @@
 
 #include "versus_canvas_font_metrics.h"
 #include "versus_app_memzero.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 class FArray {
 public:

@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "windows_dispatch_types.h"
+#include "versus_message_box.h"
 
 typedef long HRESULT;
 
@@ -10,7 +11,6 @@ extern "C" {
 __declspec(dllimport) void __stdcall OutputDebugStringW(LPCWSTR text);
 const WCHAR *__stdcall DXGetErrorString8W(HRESULT hr);
 }
-extern int (__stdcall *pMessageBox)(HWND, LPCWSTR, LPCWSTR, UINT);
 
 enum { MB_ICONERROR = 0x10 };
 

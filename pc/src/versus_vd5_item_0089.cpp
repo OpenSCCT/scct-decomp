@@ -1,15 +1,8 @@
 // Work item 0089: USound::GetDuration (0xac250) and an LTCG constructor of a
 // small buffer object (0xac280).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-};
-extern FMalloc *GMalloc;
 
 // USound::Data (FSoundData) at +0x28.
 class FSoundData {

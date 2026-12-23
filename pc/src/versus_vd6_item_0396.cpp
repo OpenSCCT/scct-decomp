@@ -9,6 +9,9 @@
 #include "versus_globals.h"
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
+#include "versus_core_unknown.h"
 
 typedef unsigned int UINT;
 typedef unsigned int size_t;
@@ -33,14 +36,6 @@ DOUBLE appSeconds();
 
 inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 inline INT appStricmp(const TCHAR *S1, const TCHAR *S2) { return _wcsicmp(S1, S2); }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(size_t Size)
 {
@@ -126,24 +121,12 @@ public:
     void Serialize(const TCHAR *Data, EName Event);
 };
 
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
-};
-
 struct FGuid;
 struct FFrame;
 class UClass;
 class UFunction;
 
 #define RESULT_DECL void *const Result
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 
 class UObject : public FUnknown {
 public:

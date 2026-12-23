@@ -1,18 +1,9 @@
 // Work item w4 0007: Versus RVA 0x123f30-0x1241b7 (AActor skeletal bone/root exec natives).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef __int64 SQWORD;
-
-enum EName { NAME_None = 0 };
-
-class FName
-{
-public:
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-};
 
 struct FCoords;
 

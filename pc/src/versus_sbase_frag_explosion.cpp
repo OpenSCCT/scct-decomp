@@ -5,6 +5,7 @@ struct FName;
 
 #define VERSUS_ROTATION_ELSEWHERE       // defined below
 #include "versus_sbase_frag_grenade.h"
+#include "versus_malloc.h"
 
 #define ANY_PACKAGE ((UObject *)-1)
 
@@ -26,14 +27,6 @@ enum {                                  // names invented
     TRACE_FragPawnBlocks = 0x286
 };
 enum { SPAWNOFFENSE, SPAWNDEFENSE };
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline FArray::~FArray()
 {

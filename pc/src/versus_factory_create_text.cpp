@@ -1,15 +1,12 @@
 // versus_factory_create_text.cpp -- the factory base class makes nothing from text
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 class ULevel;
 class UObject;
 class UClass;
 class FFeedbackContext;
-
-struct FName {
-    INT Index;
-};
 
 // Core.Factory. Only the function at slot 22 of the vtable 0x10c0ced0 is declared.
 class UFactory {

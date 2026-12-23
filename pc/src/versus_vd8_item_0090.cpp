@@ -3,17 +3,9 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 typedef unsigned int UINT;
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-
-extern FMalloc *GMalloc;
 
 // Ref-counted object held by the smart pointer returned from 0x14c0d0.
 class FMagmaRefCounted_14c0d0 {

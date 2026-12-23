@@ -1,6 +1,7 @@
 #include "versus_unicows_thunks.h"
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 // Work item 0042 (LTCG retry): FFileManagerWindows::CreateFileReader (RVA 0xa170)
 // and CreateFileWriter (RVA 0xa230), UE2 FFileManagerWindows.h with the SCCT
@@ -52,15 +53,6 @@ INT winGetSizeANSI(const TCHAR *Str);
 ANSICHAR *winToANSI(ANSICHAR *ACh, const TCHAR *InUCh, INT Count);
 #define TCHAR_TO_ANSI(str) winToANSI((ANSICHAR *)_alloca(winGetSizeANSI(str)), str, winGetSizeANSI(str))
 #define TCHAR_CALL_OS(funcW, funcA) (GUnicodeOS ? (funcW) : (funcA))
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }

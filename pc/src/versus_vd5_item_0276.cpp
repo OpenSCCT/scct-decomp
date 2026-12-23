@@ -2,17 +2,9 @@
 // (vtable 0x10c03dc0) has an inline destructor that only resets the vtable.
 // The scalar deleting destructor at 0xfc630 calls this one with `this` on the
 // stack (LTCG calling convention) and frees through GMalloc.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FString {
 public:

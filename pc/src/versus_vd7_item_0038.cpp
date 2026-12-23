@@ -2,6 +2,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 enum { CPF_Config = 0x4000 };
 enum EFileWrite { FILEWRITE_EvenIfReadOnly = 0x04, FILEWRITE_Append = 0x10 };
@@ -12,10 +13,6 @@ struct FVector {
     FLOAT X;
     FLOAT Y;
     FLOAT Z;
-};
-
-struct FName {
-    INT Index;
 };
 
 class FArray {

@@ -12,16 +12,9 @@
 // GObjRoot 0x10cc9ea4, FName::Names 0x10cc9e5c, GGarbageRefCount 0x10c925fc.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;                 // 0x10c73bf0
 
 class FArray
 {
@@ -69,15 +62,6 @@ class FOutputDevice;
 class UObject;
 class UClass;
 
-struct FName
-{
-    INT Index;
-};
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-};
 extern TArray<FNameEntry *> FName_Names;   // FName::Names, 0x10cc9e5c
 
 enum EObjectFlags

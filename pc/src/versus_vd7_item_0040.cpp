@@ -9,6 +9,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -23,15 +24,6 @@ inline FLOAT Abs(FLOAT A) { return (FLOAT)fabs(A); }
 
 enum { INDEX_NONE = -1 };
 
-enum EName
-{
-    NAME_None = 0,
-    NAME_PROBEMIN = 0x12c,
-    NAME_PROBEMAX = 0x16c,
-    NAME_HitWall = 0x135,
-    NAME_NotifyHitWall = 0x161,
-};
-
 enum EPhysics
 {
     PHYS_None       = 0,
@@ -44,14 +36,6 @@ enum EPhysics
 enum ETraceFlags
 {
     TRACE_AllBlocking = 0xdf,
-};
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
 };
 
 struct FVector
@@ -196,10 +180,10 @@ public:
 
     UBOOL IsProbing(FName ProbeName)
     {
-        return ProbeName.GetIndex() < NAME_PROBEMIN
-            || ProbeName.GetIndex() >= NAME_PROBEMAX
+        return ProbeName.GetIndex() < NAME_ProbeFirst
+            || ProbeName.GetIndex() >= NAME_ProbeEnd
             || !StateFrame
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
     }
 };
 

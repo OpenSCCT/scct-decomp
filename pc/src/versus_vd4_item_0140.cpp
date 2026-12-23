@@ -4,13 +4,8 @@
 // Same template as 0x1fe20 (item 0124) with a different T.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
-
-class FName
-{
-public:
-    INT Index;
-};
 
 class UClass;
 class UStruct;

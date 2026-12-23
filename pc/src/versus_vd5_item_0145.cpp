@@ -9,17 +9,10 @@
 #include "versus_build.h"
 #include "versus_lazy_archive.h"
 #include "unreal_math.h"
+#include "versus_malloc.h"
 
 extern "C" __declspec(dllimport) double floor(double);   // MSVCR70
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;                 // 0x10c73bf0
 // Retail keeps these literals in writable data.
 extern const TCHAR OperatorShlTArray[];  // L"operator<<(TArray)", 0x10c748fc
 extern const TCHAR FSArray_Tag[];        // L"FSArray"

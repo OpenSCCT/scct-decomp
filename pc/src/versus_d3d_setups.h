@@ -9,6 +9,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -74,14 +76,6 @@ struct FColor {
 
 typedef unsigned __int64 QWORD;
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
-
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);
@@ -119,21 +113,6 @@ struct FSphere : public FPlane {
 };
 
 class UClass;
-
-// Names of the engine's table, by index.
-enum EName {
-    NAME_None = 0,
-    NAME_unk_d4 = 0xd4,
-    NAME_unk_d5 = 0xd5,
-    NAME_unk_180 = 0x180
-};
-
-class FName {
-public:
-    FName(EName Name) : Index(Name) {}
-
-    INT Index;
-};
 
 class UObject {
 public:

@@ -1,10 +1,6 @@
 /* crt_versus_initializers.c -- run-time type initializers, terminators and floating-point set-up */
-typedef void (__cdecl *Initializer)(void);
+#include "crt_versus_private.h"
 
-extern Initializer __xi_rtti_begin[];
-extern Initializer __xi_rtti_end[];
-extern Initializer __xt_rtti_begin[];
-extern Initializer __xt_rtti_end[];
 extern unsigned int __cdecl _controlfp(unsigned int value, unsigned int mask);
 
 /* _RTC_Initialize: runs the initializer table; a routine that raises an exception is skipped. */

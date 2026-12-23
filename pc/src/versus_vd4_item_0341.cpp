@@ -4,17 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-// EName values used here; 0xc0 and 0xcf are SCCT name-table entries whose
-// text was not recovered (neutral names).
-enum EName { NAME_None = 0, NAME_Unknown_C0 = 0xc0, NAME_Unknown_CF = 0xcf };
-
-class FName
-{
-public:
-    FName(EName N) : Index(N) {}
-    INT Index;
-};
+#include "versus_core_names.h"
 
 class FOutputDevice;
 class UClass;
@@ -136,7 +126,7 @@ void UEngine::InitAudio()
 {
     if (UseSound && GIsClient && !ParseParam(appCmdLine(), Text_nosound))
     {
-        UClass *AudioClass = StaticLoadClass(&UAudioSubsystem_PrivateStaticClass, 0, NAME_Unknown_C0, NAME_None, NAME_Unknown_CF, 1, 0, 0);
+        UClass *AudioClass = StaticLoadClass(&UAudioSubsystem_PrivateStaticClass, 0, NAME_UNIAudio, NAME_None, NAME_UNIAudioSubsystem, 1, 0, 0);
         Audio = ConstructObject<UAudioSubsystem>(AudioClass, GTransientPackage);
         if (!Audio->Init())
         {

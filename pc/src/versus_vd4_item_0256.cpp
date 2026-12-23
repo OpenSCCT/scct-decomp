@@ -1,17 +1,10 @@
 // Work item 0256: RVA 0x602a0-0x6039d (LTCG-compiled object).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 enum ECppProperty { EC_CppProperty };
-enum EName { NAME_None };
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-};
 
 class UClass;
 class UProperty;

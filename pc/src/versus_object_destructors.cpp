@@ -12,6 +12,7 @@
 #include "versus_gui_classes.h"
 #include "versus_sbase_classes.h"
 #include "versus_softbody_classes.h"
+#include "versus_memory_operators.h"
 
 // UState::~UState
 UState::~UState()

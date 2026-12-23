@@ -3,14 +3,7 @@
 #define VERSUS_SBASE_ARRAY_OWNER_H
 
 #include "versus_sbase_actor_layout.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 inline FArray::~FArray()
 {

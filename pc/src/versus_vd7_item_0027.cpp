@@ -4,6 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -16,21 +17,6 @@ extern "C" double __cdecl atan2(double, double);
 inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 inline FLOAT Square(FLOAT F) { return F * F; }
-
-enum EName {
-    NAME_None = 0,
-    NAME_PROBEMIN = 300,
-    NAME_GainedChild = 302,
-    NAME_LostChild = 303,
-};
-
-struct FName {
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
 
 struct FCoords;
 
@@ -192,7 +178,7 @@ struct FStateFrame : public FFrame {
 inline INT UObject::IsProbing(FName ProbeName)
 {
     return !StateFrame
-        || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+        || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
 }
 
 #define P_GET_OBJECT(Cls, Var) Cls *Var = 0; Stack.Step(Stack.Object, &Var)

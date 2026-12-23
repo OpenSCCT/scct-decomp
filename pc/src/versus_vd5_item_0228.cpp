@@ -7,6 +7,7 @@
 // 0xef580 / 0xef650: 1000-byte ring buffer read / write.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 template <class T> class TArray {
@@ -16,15 +17,6 @@ public:
     INT ArrayMax;
     INT Num() const { return ArrayNum; }
     T &operator()(INT i) { return Data[i]; }
-};
-
-enum EName { NAME_Unnamed_F27 = 0xf27 }; // event name index; real name not recovered
-
-class FName {
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
 };
 
 class UFunction;
@@ -148,7 +140,7 @@ INT UnnamedNetOwner::NotifySlots(INT A, INT B, UnnamedSource *Source)
         }
     }
     if (P)
-        P->ProcessEvent(P->FindFunctionChecked(FName(NAME_Unnamed_F27)), 0);
+        P->ProcessEvent(P->FindFunctionChecked(FName(NAME_PlayerIsChatting)), 0);
 
     INT Result = 0;
     for (INT j = 0; j < 8; j++) {

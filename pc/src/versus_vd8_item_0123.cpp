@@ -9,13 +9,12 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_exec.h"
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-enum EName {
-    NAME_None = 0
-};
 
 enum EClickSound {
     CS_None  = 0,
@@ -47,18 +46,6 @@ class UGUIPage;
 class __declspec(novtable) FOutputDevice {
 public:
     virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown {

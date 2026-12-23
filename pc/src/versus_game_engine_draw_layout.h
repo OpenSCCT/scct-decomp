@@ -4,6 +4,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 class UClass;
 class UFunction;
@@ -16,28 +18,7 @@ extern DWORD GIsRunning;
 DOUBLE appSeconds();
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 inline void appFree(void *Memory) { GMalloc->Free(Memory); }
-
-// Hardcoded names, by their index in the name table.
-enum EName {
-#define REGISTER_NAME(Symbol, Index, Flags, Text) NAME_##Symbol = Index,
-#include "versus_hardcoded_names.inl"
-#undef REGISTER_NAME
-};
-
-class FName {
-public:
-    INT Index;
-
-    FName(EName N) : Index(N) {}
-};
 
 class FArray {
 public:

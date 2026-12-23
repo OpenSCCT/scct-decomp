@@ -8,6 +8,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_guid.h"
+#include "versus_core_exec.h"
 
 typedef unsigned int UINT;
 
@@ -90,13 +92,6 @@ public:
     INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
 };
 
-struct FGuid {
-    DWORD A, B, C, D;
-
-    FGuid() {}
-    FGuid(DWORD InA, DWORD InB, DWORD InC, DWORD InD) : A(InA), B(InB), C(InC), D(InD) {}
-};
-
 UBOOL GuidsEqual(const FGuid &First, const FGuid &Second);      // name recorded with 0xf8810
 
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
@@ -109,11 +104,6 @@ public:
     virtual void Serialize(const TCHAR *Text, EName Event);
     virtual void Flush();
     void __cdecl Logf(const TCHAR *Format, ...);
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Command, FOutputDevice &Ar);
 };
 
 // The root of the object classes: 0x28 bytes, 22 virtual functions.

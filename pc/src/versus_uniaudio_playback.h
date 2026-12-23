@@ -17,15 +17,10 @@
 #include "unreal_object.h"
 #include "unreal_math.h"
 #include "versus_static_mesh_arrays.h"
+#include "windows_iunknown.h"
+#include "versus_core_exec.h"
 
-typedef long HRESULT;
 typedef long LONG;
-struct GUID {
-    DWORD Data1;
-    _WORD Data2;
-    _WORD Data3;
-    BYTE  Data4[8];
-};
 
 class USound;
 class UModel;
@@ -324,13 +319,6 @@ struct FSoundSequence {
     DOUBLE  EndTime;                    // +0x2c
 };
 #pragma pack(pop)
-
-// COM interfaces, the methods used here only.
-struct IUnknown {
-    virtual HRESULT __stdcall QueryInterface(const GUID &Id, void **Object) = 0;
-    virtual DWORD __stdcall AddRef() = 0;
-    virtual DWORD __stdcall Release() = 0;
-};
 
 struct IDirectSoundBuffer : public IUnknown {
     virtual HRESULT __stdcall GetCaps(void *Caps) = 0;
@@ -659,11 +647,6 @@ class USubsystem : public UObject {
 public:
     virtual ~USubsystem();
     virtual void Tick();
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
 };
 
 // The slots named here are the ones the recorded script functions of the actor call through.

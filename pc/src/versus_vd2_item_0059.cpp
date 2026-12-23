@@ -3,16 +3,8 @@
    Remove is remove_simple_array (0x11aa0) has no recovered name: FSimpleArray is neutral. */
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FArray
 {

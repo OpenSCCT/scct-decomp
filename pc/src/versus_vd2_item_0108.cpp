@@ -5,6 +5,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 #define INDEX_NONE (-1)
 
@@ -108,15 +109,6 @@ struct FLazyLoader
     FArchive *SavedAr;   // 0x04
     INT       SavedPos;  // 0x08
 };
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const unsigned short *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const unsigned short *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class ULinkerLoad : public UObject
 {

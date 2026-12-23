@@ -14,17 +14,11 @@
 // branch; here the remainder is tested directly (5 bytes shorter per test).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 
 class FArchive;
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;                 // 0x10c73bf0
 
 class FArray
 {
@@ -89,7 +83,6 @@ template<class T> inline void TArray<T>::CountBytes(FArchive &Ar)
     Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T));
 }
 
-struct FName { INT Index; };
 class UClass;
 
 class UObject

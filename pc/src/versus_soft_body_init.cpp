@@ -1,14 +1,7 @@
 // versus_soft_body_init.cpp -- setting a soft body up from the actor that owns it
 #include "versus_build.h"
 #include "unreal_object.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 inline FLOAT Clamp(FLOAT Value, FLOAT Low, FLOAT High)
 {

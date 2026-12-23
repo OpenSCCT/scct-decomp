@@ -7,6 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_field_hash.h"
 
 class UObject;
 class UClass;
@@ -14,7 +15,6 @@ class UFunction;
 class UProperty;
 struct FFrame;
 struct FStateFrame;
-struct FFieldHash;
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
@@ -390,12 +390,6 @@ public:
 extern BYTE  GLetScratch[];     // what an assignment through None writes to; name invented
 extern DWORD GRuntimeUCFlags;   // name invented
 enum { RUC_ArrayLengthSet = 1 };    // the variable is the length of a dynamic array
-
-// The names of a struct's fields, hashed.
-struct FFieldHash {
-    struct FFieldHashEntry *Entries;
-    INT                     HashCount;
-};
 
 class UStruct : public UField {
 public:

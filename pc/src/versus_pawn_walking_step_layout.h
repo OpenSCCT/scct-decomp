@@ -9,6 +9,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_field_hash.h"
+#include "versus_core_names.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
@@ -43,24 +45,6 @@ extern Native GNatives[];       // indexed by bytecode token
 extern BYTE      *GPropAddr;
 extern UObject   *GPropObject;
 extern UProperty *GProperty;
-
-// Hardcoded names, by their index in the name table.
-enum EName {
-#define REGISTER_NAME(Symbol, Index, Flags, Text) NAME_##Symbol = Index,
-#include "versus_hardcoded_names.inl"
-#undef REGISTER_NAME
-};
-
-// An index into the global name table.
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
 
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
@@ -301,12 +285,6 @@ public:
 struct FFieldHashEntry {
     UObject *Field;
     INT      Next;
-};
-
-// The fields of one structure by name.
-struct FFieldHash {
-    INT              HashCount;
-    FFieldHashEntry *Entries;
 };
 
 class UStruct : public UField {

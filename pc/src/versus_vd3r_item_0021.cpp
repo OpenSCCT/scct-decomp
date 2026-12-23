@@ -1,16 +1,8 @@
 // Work item 0021 (LTCG retry): Versus RVA 0x5b00.
 // Class names are neutral: no vtable labels or strings identify these types.
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 // Base of the member at +0x44 (destructor at 0x5890).
 class UnnamedBase_5890 {

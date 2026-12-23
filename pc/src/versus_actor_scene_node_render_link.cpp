@@ -2,17 +2,10 @@
 // the functions it calls, so that link-time code generation gives them the register conventions of
 // the executable. Nothing here is counted.
 #include "versus_actor_scene_node_render.h"
+#include "versus_malloc.h"
 
 void Escape(void *);
 INT Sink(INT A, INT B, INT C, INT D);
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 

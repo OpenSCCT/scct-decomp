@@ -2,14 +2,8 @@
 #define VERSUS_OWNING_ARRAYS_H
 
 #include "unreal_types.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
 class FArray {
 public:

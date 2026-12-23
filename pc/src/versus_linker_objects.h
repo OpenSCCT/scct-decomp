@@ -8,6 +8,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_malloc.h"
+#include "versus_core_guid.h"
+#include "versus_core_unknown.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -23,14 +26,6 @@ extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *S);
 
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -171,18 +166,6 @@ public:
 };
 extern FFeedbackContext *GWarn;
 
-struct FGuid {
-    DWORD A, B, C, D;
-
-    FGuid() {}
-    FGuid(DWORD InA, DWORD InB, DWORD InC, DWORD InD) : A(InA), B(InB), C(InC), D(InD) {}
-
-    friend UBOOL operator!=(const FGuid &X, const FGuid &Y)
-    {
-        return X.A != Y.A || X.B != Y.B || X.C != Y.C || X.D != Y.D;
-    }
-};
-
 // The configuration files; slot 3 returns a string, or 0 when the key is missing.
 class FConfigCache {
 public:
@@ -228,15 +211,6 @@ enum ELoadFlags {
     LOAD_NoFile = 0x40,
     LOAD_NoVerify = 0x80,
     LOAD_Forgiving = 0x1000
-};
-
-// The interface under every object.
-class FUnknown {
-public:
-    FUnknown() {}
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
 };
 
 class UObject : public FUnknown {

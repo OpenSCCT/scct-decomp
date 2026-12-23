@@ -2,6 +2,7 @@
 //
 // The names of the members are ours, taken from what the functions do.
 #include "versus_window_control_events.h"
+#include "versus_core_exec.h"
 
 typedef HANDLE HGDIOBJ;
 #define WM_SETFONT 0x0030
@@ -43,11 +44,6 @@ public:
     void Log(const TCHAR *Text);
 };
 extern FOutputDevice *GLog;
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Command, FOutputDevice &Ar);
-};
 
 class WTerminal;
 

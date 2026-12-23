@@ -9,6 +9,8 @@
 // Class 0x24).
 #include "versus_build.h"
 #include "unreal_name.h"
+#include "versus_malloc.h"
+#include "versus_core_unknown.h"
 typedef unsigned __int64 QWORD;
 
 // Core is built with 4-byte packing (FStateFrame::ProbeMask sits at 0x1c).
@@ -16,15 +18,6 @@ typedef unsigned __int64 QWORD;
 
 #define INDEX_NONE -1
 enum { RF_HasStack = 0x02000000, RF_DebugSerialize = 0x40000000 };
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
@@ -135,13 +128,6 @@ struct FStateFrame : public FFrame
 struct FGuid;
 class UFunction;
 class UProperty;
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 
 class UObject : public FUnknown
 {

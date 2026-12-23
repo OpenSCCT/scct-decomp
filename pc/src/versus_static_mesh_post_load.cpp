@@ -1,10 +1,10 @@
 // versus_static_mesh_post_load.cpp -- upgrading a static mesh saved by an older build
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 class FMalloc;
-extern FMalloc *GMalloc;
 
 enum { INDEX_NONE = -1 };
 

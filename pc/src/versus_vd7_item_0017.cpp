@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 #define RESULT_DECL void *const Result
 
@@ -17,15 +18,6 @@ struct FFrame;
 extern BYTE *GPropAddr;
 extern UObject *GPropObject;
 extern UProperty *GProperty;
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 struct FVector
 {

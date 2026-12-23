@@ -4,9 +4,6 @@
 
 #include <string.h>
 
-typedef std::basic_string<wchar_t, std::char_traits<wchar_t>, MagmaAllocator<wchar_t> >
-    MagmaWideString;
-
 // GetLineLength: the number of characters in one line of a text. Every control character ends a
 // line. The name is invented.
 int GetLineLength(const wchar_t *Text, int Line)

@@ -8,28 +8,12 @@
 // Unreal Engine 2 builds with 4-byte structure packing (/Zp4).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 #pragma pack(push, 4)
 
 typedef unsigned __int64 QWORD;
-
-enum EName {
-    NAME_None         = 0,
-    NAME_PROBEMIN     = 300,
-    NAME_ActorEntered = 321,    // 0x141
-    NAME_ActorLeaving = 322,    // 0x142
-    NAME_ZoneChange   = 323,    // 0x143
-    NAME_PROBEMAX     = 364
-};
-
-class FName {
-public:
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-    INT GetIndex() const { return Index; }
-};
 
 struct FStateFrame {
     BYTE  unk_0[0x1c];
@@ -38,13 +22,6 @@ struct FStateFrame {
 
 class UFunction;
 struct FGuid;
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 
 class UObject : public FUnknown {
 public:
@@ -57,10 +34,10 @@ public:
 
     UBOOL IsProbing(FName ProbeName)
     {
-        return ProbeName.GetIndex() < NAME_PROBEMIN
-            || ProbeName.GetIndex() >= NAME_PROBEMAX
+        return ProbeName.GetIndex() < NAME_ProbeFirst
+            || ProbeName.GetIndex() >= NAME_ProbeEnd
             || !StateFrame
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
     }
 
     UFunction *FindFunctionChecked(FName InName, UBOOL Global = 0);

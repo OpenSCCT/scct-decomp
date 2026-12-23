@@ -329,12 +329,7 @@ __declspec(noinline) DWORD appStrihash( const TCHAR* Data )
 	}
 	return Hash;
 }
-class FMallocStandIn
-{
-public:
-	virtual void* Malloc( DWORD Count, const TCHAR* Tag ) = 0;
-};
-extern FMallocStandIn* GMalloc;
+#include "versus_malloc.h"
 extern const TCHAR Text_NameEntry[];
 __declspec(noinline) FNameEntry* AllocateNameEntry( const TCHAR* Name, INT Index, DWORD Flags, FNameEntry* HashNext )
 {

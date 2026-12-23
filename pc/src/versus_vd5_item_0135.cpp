@@ -1,26 +1,11 @@
 // Work item 0135: UAnimNotify_* Notify handlers and a 0x90-element TArray.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_field_hash.h"
+#include "versus_core_names.h"
 
 
-enum EName { NAME_None = 0, ENGINE_Notify = 0x1669 };
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
-    UBOOL operator!=(EName Other) const { return Index != Other; }
-    const TCHAR *operator*() const;
-};
-
-// FName::Names entries carry the text at +0xc.
-struct FNameEntry
-{
-    INT unk_0[3];
-    TCHAR Name[64];
-};
 // FName::Names, a TArray<FNameEntry*> (0x10cc9e5c).
 struct FNameEntryArray
 {
@@ -67,11 +52,6 @@ struct FFieldHashEntry
 {
     UObject *Field;
     INT Next;
-};
-struct FFieldHash
-{
-    INT HashCount;
-    FFieldHashEntry *Entries;
 };
 
 class UField : public UObject
@@ -213,7 +193,7 @@ public:
     {
         struct { AActor *Owner; } Parms;
         Parms.Owner = Owner;
-        ProcessEvent(FindFunctionChecked(ENGINE_Notify), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_Notify), &Parms);
     }
     void Notify(UMeshInstance *Instance, AActor *Owner);
 };
@@ -346,15 +326,6 @@ __declspec(noinline) void UAnimNotify_Script::Notify(UMeshInstance *Instance, AA
 
 // ---------------------------------------------------------------------------
 // Link-time-optimised array helpers (0xc0ce0, 0xc0d50).
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray
 {

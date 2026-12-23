@@ -4,6 +4,7 @@
 // their arguments in registers.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -44,14 +45,6 @@ public:
     friend FArchive& operator<<(FArchive& Ar, FCompactIndex& I);   // 0x1ea40
 };
 #define AR_INDEX(intref) (*(FCompactIndex*)&(intref))
-
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag);
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag);
-};
-extern FMalloc* GMalloc;
 
 class FArray
 {

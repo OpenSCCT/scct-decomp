@@ -1,20 +1,9 @@
 // w4_item_0010.cpp -- Versus RVA 0x124a60-0x124ea0, AActor script natives
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 #define RESULT_DECL void *const Result
-
-enum EName
-{
-    NAME_None = 0,
-};
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-};
 
 struct FVector
 {

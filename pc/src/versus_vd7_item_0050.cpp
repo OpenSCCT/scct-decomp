@@ -6,24 +6,10 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
-
-enum EName
-{
-    NAME_None              = 0,
-    NAME_PROBEMIN          = 0x12c,
-    ENGINE_Tick            = 0x150,
-    ENGINE_UpdateEyeHeight = 0x157,
-    NAME_PROBEMAX          = 0x16c
-};
-
-struct FName
-{
-    INT Index;
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
-};
 
 struct FVector
 {
@@ -81,14 +67,6 @@ class AController;
 class APlayerController;
 class APawn;
 
-class FUnknown
-{
-public:
-    virtual DWORD __stdcall QueryInterface(const void *RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
-
 class UObject : public FUnknown
 {
 public:
@@ -121,10 +99,10 @@ public:
     UFunction *FindFunctionChecked(FName InName, INT Global = 0); // retail 0x16830
     inline UBOOL IsProbing(FName ProbeName)
     {
-        return (ProbeName.GetIndex() < NAME_PROBEMIN
-            || ProbeName.GetIndex() >= NAME_PROBEMAX
+        return (ProbeName.GetIndex() < NAME_ProbeFirst
+            || ProbeName.GetIndex() >= NAME_ProbeEnd
             || !StateFrame
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN))));
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst))));
     }
     inline UBOOL IsA(UClass *SomeBase) const;
 };
@@ -267,10 +245,10 @@ public:
     void eventTick(FLOAT DeltaTime)
     {
         AActor_eventTick_Parms Parms;
-        if (IsProbing(ENGINE_Tick))
+        if (IsProbing(NAME_Tick))
         {
             Parms.DeltaTime = DeltaTime;
-            ProcessEvent(FindFunctionChecked(ENGINE_Tick), &Parms);
+            ProcessEvent(FindFunctionChecked(NAME_Tick), &Parms);
         }
     }
 };
@@ -333,10 +311,10 @@ public:
     void eventUpdateEyeHeight(FLOAT DeltaTime)
     {
         APawn_eventUpdateEyeHeight_Parms Parms;
-        if (IsProbing(ENGINE_UpdateEyeHeight))
+        if (IsProbing(NAME_UpdateEyeHeight))
         {
             Parms.DeltaTime = DeltaTime;
-            ProcessEvent(FindFunctionChecked(ENGINE_UpdateEyeHeight), &Parms);
+            ProcessEvent(FindFunctionChecked(NAME_UpdateEyeHeight), &Parms);
         }
     }
 };

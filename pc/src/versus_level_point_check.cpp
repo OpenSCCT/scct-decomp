@@ -5,6 +5,7 @@
 // The octree query (0x11a0a0) follows its unit in versus_vd6_item_0379.cpp.
 #include "versus_level_trace_vector.h"
 #include "versus_level_trace_types.h"
+#include "versus_malloc.h"
 
 struct FBox
 {
@@ -24,14 +25,6 @@ struct FName
 
 // Memory allocator and stack. The layout follows the retail code of AllocateNewChunk (0x577c0)
 // and FreeChunks (0x57830). No evidence is on file for the names of the types and their members.
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 extern const TCHAR MemChunk_Tag[];
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }

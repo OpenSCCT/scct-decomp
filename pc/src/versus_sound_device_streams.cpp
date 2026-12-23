@@ -1,14 +1,8 @@
 // versus_sound_device_streams.cpp -- closing the streams that no longer play
 #include "versus_sound_package_files.h"
 #include "versus_app_memzero.h"
+#include "windows_iunknown.h"
 
-// The sound device's members this file uses. versus_uniaudio_subsystem.h has the whole class, but
-// its array and object classes cannot be included beside those of the package files.
-struct IUnknown {
-    virtual LONG __stdcall QueryInterface(const void *Id, void **Object) = 0;
-    virtual DWORD __stdcall AddRef() = 0;
-    virtual DWORD __stdcall Release() = 0;
-};
 struct IDirectSound3DListener : public IUnknown {
     virtual void __stdcall VirtualSlot3() = 0;
     virtual void __stdcall VirtualSlot4() = 0;

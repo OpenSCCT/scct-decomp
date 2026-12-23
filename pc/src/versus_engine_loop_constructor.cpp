@@ -4,6 +4,8 @@
 // versus_engine_loop_tick.cpp. SECONDS= on the command line times a run of that many seconds at
 // thirty frames a second.
 #include "versus_malloc.h"
+#include "versus_build.h"
+#include "versus_core_exec.h"
 
 typedef void *HANDLE;
 
@@ -75,12 +77,6 @@ template<class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
     INT Index = Array.AddOne();
     return &Array(Index);
 }
-
-// A console command handler.
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, class FOutputDevice &Ar);
-};
 
 // The engine object; its command handler follows the object's own 0x28 bytes.
 class UEngineObject {

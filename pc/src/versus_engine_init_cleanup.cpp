@@ -6,6 +6,8 @@
 // expressions are plain ones.
 #include "versus_engine_math.h"
 #include "versus_script_object_types.h"
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
 
 struct LARGE_INTEGER {
     DWORD LowPart;
@@ -24,14 +26,6 @@ public:
     UObject *&operator()(INT Index) { return ((UObject **)Data)[Index]; }
 };
 extern FObjectArray GObjObjects;
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int Size)
 {
@@ -231,11 +225,6 @@ extern FTravelListener *GTravelListener;
 extern INT GUnknown_10c8bbf4;
 extern FEngineStats GEngineStats;
 extern FStatGraph *GStatGraph;
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-};
 
 class UEngine : public UObject, public FExec {
 public:

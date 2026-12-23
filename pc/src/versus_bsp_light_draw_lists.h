@@ -4,6 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -65,12 +66,6 @@ public:
 
 class FOutputDevice;
 class UClass;
-
-struct FName {
-    INT Index;
-
-    FName(INT InIndex) : Index(InIndex) {}
-};
 
 class UObject {
 public:

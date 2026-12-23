@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned short WORD;
 
@@ -16,10 +17,6 @@ typedef unsigned short WORD;
 enum EExprToken {
     EX_IteratorPop  = 0x30,
     EX_IteratorNext = 0x31,
-};
-
-struct FName {
-    INT Index;
 };
 
 template <class T> class TArray {

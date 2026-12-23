@@ -3,12 +3,6 @@
 #include "versus_mgm_heap.h"
 #include "unreal_types.h"
 
-// The library's heap.
-inline void *operator new(unsigned int Bytes)
-{
-    return MagmaMalloc(Bytes, 0);
-}
-
 // The keyframe that draws an image.
 class MgmImage {
 public:

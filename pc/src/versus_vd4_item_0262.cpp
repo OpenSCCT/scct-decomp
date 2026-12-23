@@ -7,18 +7,11 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }

@@ -3,6 +3,7 @@
 // nothing identifies them.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 struct FRotator {
@@ -95,14 +96,6 @@ __declspec(dllimport) extern const FVector GBoxStartMin;
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 
 struct FCoords { FVector Origin, XAxis, YAxis, ZAxis; };
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const unsigned short *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const unsigned short *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:

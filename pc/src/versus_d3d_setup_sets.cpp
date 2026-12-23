@@ -187,7 +187,7 @@ void FD3DSetup68::Set(FD3DRenderInterface *RI)
 
     if (!RI->LockedViewport->Actor->Level->unk_354) {
         RI->LockedViewport->Actor->Level->unk_354 = LoadObject<UTexture>(0,
-            NAME_unk_180, NAME_None, NAME_unk_d5, 0, 0x2002, 0);
+            NAME_Echelon, NAME_None, NAME_EMFInvDarkBlue, 0, 0x2002, 0);
     }
     Pass->Stages[1].Texture = RI->CacheTexture(
         RI->LockedViewport->Actor->Level->unk_354->Get(
@@ -238,7 +238,7 @@ void FD3DSetup70::Set(FD3DRenderInterface *RI)
 
     if (!RI->LockedViewport->Actor->Level->unk_354) {
         RI->LockedViewport->Actor->Level->unk_354 = LoadObject<UTexture>(0,
-            NAME_unk_180, NAME_None, NAME_unk_d5, 0, 0x2002, 0);
+            NAME_Echelon, NAME_None, NAME_EMFInvDarkBlue, 0, 0x2002, 0);
     }
     Pass->Stages[1].Texture = RI->CacheTexture(
         RI->LockedViewport->Actor->Level->unk_354->Get(

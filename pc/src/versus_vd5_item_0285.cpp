@@ -7,17 +7,11 @@
 // string, so the names are neutral.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 enum { INDEX_NONE = -1 };
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 extern const TCHAR Text_HashMapHash[]; // TEXT("HashMapHash")
 
 class FArray
@@ -42,12 +36,6 @@ public:
     INT Num() const { return ArrayNum; }
 };
 
-struct FName
-{
-    INT Index;
-    INT GetIndex() const { return Index; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-};
 typedef FName KeyType;
 inline DWORD GetTypeHash(const FName N) { return N.GetIndex(); }
 

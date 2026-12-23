@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_windows_critical_section.h"
 
 typedef void *HANDLE;
 typedef int BOOL;
@@ -17,16 +18,6 @@ typedef unsigned int UINT;
 #define INVALID_HANDLE_VALUE ((HANDLE)-1)
 enum { FILE_BEGIN = 0, OPEN_EXISTING = 3, FILE_SHARE_READ = 1, FILE_ATTRIBUTE_NORMAL = 0x80 };
 #define GENERIC_READ 0x80000000
-
-// The critical section keeps the readers off the file while another one moves its position.
-struct CRITICAL_SECTION {
-    void *DebugInfo;
-    LONG LockCount;
-    LONG RecursionCount;
-    HANDLE OwningThread;
-    HANDLE LockSemaphore;
-    DWORD SpinCount;
-};
 
 extern "C" {
 __declspec(dllimport) BOOL __stdcall CloseHandle(HANDLE Object);

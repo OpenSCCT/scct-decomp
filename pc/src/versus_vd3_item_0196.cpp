@@ -11,6 +11,7 @@
 // 0x20, Class at 0x24, UField::SuperField at 0x28.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 class UObject;
@@ -29,12 +30,6 @@ template <class T> class TArray : public FArray
 {
 public:
     T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-struct FName
-{
-    INT Index;
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
 };
 
 #define RESULT_DECL void *const Result

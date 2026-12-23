@@ -1,5 +1,6 @@
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -283,8 +284,6 @@ void UChannel::Destroy()
 // them link-time conventions like retail's; their bodies are placeholders.
 // ===========================================================================
 void Escape(void*);
-class FMalloc { public: virtual void* Malloc(DWORD, const TCHAR*); virtual void* Realloc(void*, DWORD, const TCHAR*); virtual void Free(void*); };
-extern FMalloc* GMalloc;
 __declspec(noinline) FOutBunch::FOutBunch(UChannel* InChannel, UBOOL InClose)
 {
     Escape(InChannel->Connection);

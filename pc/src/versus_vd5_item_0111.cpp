@@ -9,20 +9,12 @@
 // neutrally (UnnamedMotionBase_3049cc) since no label names it.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-
-class FName { public: INT Index; };
 
 class FArchive {
 public:

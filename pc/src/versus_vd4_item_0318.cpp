@@ -8,15 +8,8 @@
 //   slots 22 and 29 of USpriteEmitter at 0x30b5b8). Layout as in item 0306.
 #include "versus_build.h"
 #include "unreal_object.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 extern const TCHAR TEXT_operator_TArray[];   // L"operator<<(TArray)"
 
 struct FCompactIndex

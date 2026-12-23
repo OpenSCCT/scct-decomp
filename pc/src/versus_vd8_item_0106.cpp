@@ -1,19 +1,10 @@
 // Work item 0106: Versus RVA 0x151990-0x151d48, 6 functions.
 // VC7.0 STL stream/stringbuf template instantiations using FMalloc-backed allocator.
 
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "versus_malloc.h"
+
 typedef unsigned int size_t;
-typedef unsigned long DWORD;
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-
-extern FMalloc *GMalloc; // 0x10c73bf0
 
 template <class T>
 class FStdAllocator

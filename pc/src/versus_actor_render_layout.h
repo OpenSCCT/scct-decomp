@@ -7,9 +7,9 @@
 
 #include "versus_mem_stack.h"
 #include "versus_scene_list.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
-typedef unsigned short _WORD;
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
@@ -26,10 +26,6 @@ template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B;
 template <class T> inline T Square(const T A) { return A * A; }
 inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
-
-struct FName {
-    INT Index;
-};
 
 struct FVector {
     FLOAT X, Y, Z;

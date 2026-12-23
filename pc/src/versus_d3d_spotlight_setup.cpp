@@ -125,7 +125,7 @@ void FD3DSetup4c::Set(FD3DRenderInterface *Interface)
     if (!Source->unk_0->unk_144) {
         if (!RI->LockedViewport->Actor->Level->DefaultEchelonLightMaterial) {
             RI->LockedViewport->Actor->Level->DefaultEchelonLightMaterial =
-                LoadObject<UEchelonLightingMaterial>(0, NAME_unk_180, NAME_None, NAME_unk_d4,
+                LoadObject<UEchelonLightingMaterial>(0, NAME_Echelon, NAME_None, NAME_DefaultEchelonLightingMaterial,
                     0, 0x2002, 0);
         }
         Material = RI->LockedViewport->Actor->Level->DefaultEchelonLightMaterial;

@@ -2,7 +2,7 @@
 // whose register convention the link takes from its body
 
 // ULevel::SpawnActor and eventTriggerEvent were compiled with FName declared a structure.
-struct FName;
+class FName;
 
 #include "versus_sbase_devices_layout.h"
 

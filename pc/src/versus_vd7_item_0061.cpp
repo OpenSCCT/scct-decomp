@@ -7,21 +7,13 @@
 //   0x135d00: FDynamicActor::CheckCullDistance (this in EAX, Viewport in ECX, ViewOrigin on stack)
 
 #include "versus_zone_visibility.h"
+#include "versus_malloc.h"
 
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(tan)
 
 inline FLOAT appTan(FLOAT V) { return (FLOAT)tan(V); }
 template <class T> inline T Square(const T A) { return A * A; }
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FVector
 {

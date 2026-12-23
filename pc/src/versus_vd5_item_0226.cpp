@@ -6,6 +6,7 @@
 // serialized object references at +0x78, +0x7c.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
 
 
 class UObject;
@@ -38,14 +39,6 @@ public:
 };
 
 FArchive &operator<<(FArchive &Ar, TArray<UObject *> &A);   // RVA 0xf85a0
-
-class FUnknown
-{
-public:
-    virtual DWORD QueryInterface(const void *RIID, void **PPInterface);
-    virtual DWORD AddRef();
-    virtual DWORD Release();
-};
 
 class UObject : public FUnknown
 {

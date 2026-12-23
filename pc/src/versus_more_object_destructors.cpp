@@ -12,6 +12,7 @@
 #include "versus_sbase_classes.h"
 #include "versus_softbody_classes.h"
 #include "versus_window_classes.h"
+#include "versus_memory_operators.h"
 
 // USubsystem::~USubsystem
 USubsystem::~USubsystem()

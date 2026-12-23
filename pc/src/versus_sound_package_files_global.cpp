@@ -3,15 +3,12 @@
 // The members are named in versus_sound_package_files.h; the sizes here are those the constructor
 // at RVA 0x2086a0 shows.
 #include "versus_static_mesh_arrays.h"
+#include "versus_windows_critical_section.h"
 
 class FString : public TArray<TCHAR> {
 public:
     FString() {}
     ~FString();                         // RVA 0x48b0
-};
-
-struct CRITICAL_SECTION {
-    BYTE unk_0[0x18];
 };
 
 struct FElement_14 { BYTE unk_0[0x14]; };

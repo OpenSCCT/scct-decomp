@@ -2,17 +2,10 @@
 #define VERSUS_NAME_REGISTRY_H
 
 #include "versus_name.h"
+#include "versus_build.h"
+#include "versus_malloc.h"
 
 #define RF_Native 0x04000000
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;                 // 0x10c73bf0
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) INT __cdecl wcscmp(const TCHAR *, const TCHAR *);

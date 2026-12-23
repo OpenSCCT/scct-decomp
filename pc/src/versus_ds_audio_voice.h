@@ -11,8 +11,8 @@
 #include "versus_malloc.h"
 #include "versus_speex_bits.h"
 #include "versus_integer_types.h"
+#include "windows_iunknown.h"
 
-typedef long HRESULT;
 typedef void *HANDLE;
 
 extern "C" void *memset(void *Dest, int Value, unsigned int Count);
@@ -37,14 +37,6 @@ __declspec(dllimport) void __stdcall Sleep(DWORD Milliseconds);
 // The Unicode layer's pointer to CreateEventW.
 extern "C" HANDLE(__stdcall *slot_CreateEventW)(void *Attributes, int ManualReset,
                                                 int InitialState, const TCHAR *Name);
-
-// The DirectSound declarations this file uses, under the names the DirectX SDK gives them.
-struct GUID {
-    DWORD Data1;
-    _WORD Data2;
-    _WORD Data3;
-    BYTE  Data4[8];
-};
 
 // mmreg.h declares WAVEFORMATEX with one-byte packing: it is 18 bytes.
 #pragma pack(push, 1)
@@ -72,12 +64,6 @@ struct DSCBUFFERDESC {
 struct DSBPOSITIONNOTIFY {
     DWORD  dwOffset;
     HANDLE hEventNotify;
-};
-
-struct IUnknown {
-    virtual HRESULT __stdcall QueryInterface(const GUID &Id, void **Object) = 0;
-    virtual DWORD __stdcall AddRef() = 0;
-    virtual DWORD __stdcall Release() = 0;
 };
 
 struct IDirectSoundBuffer : public IUnknown {

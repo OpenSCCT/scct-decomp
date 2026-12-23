@@ -128,7 +128,7 @@ void UTcpNetDriver::TickDispatch(FLOAT DeltaTime)
                 for (INT i = 0; i < 8; i++) {
                     if (Connection->Listeners[i] && Connection->Listeners[i]->VirtualSlot80()) {
                         UObject *Actor = Connection->Actor;
-                        Actor->ProcessEvent(Actor->FindFunction(NAME_Unnamed_f27), 0);
+                        Actor->ProcessEvent(Actor->FindFunction(NAME_PlayerIsChatting), 0);
                         ((UnnamedNetOwner *)this)->Write(Voice, VoiceSize);
                         break;
                     }

@@ -7,16 +7,8 @@
 // Class names for 0xc3e70/0xc3f50 are neutral: no vtable label or string names them.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count); // RVA 0x40a0
 

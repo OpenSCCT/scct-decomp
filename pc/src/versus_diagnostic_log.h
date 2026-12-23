@@ -117,4 +117,7 @@ public:
     bool bPrint;
 };
 
+// The empty text that stands for "no file".
+extern const char EmptyFileName[];
+
 #endif

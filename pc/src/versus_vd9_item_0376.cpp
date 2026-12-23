@@ -5,15 +5,8 @@
 // neutral (FieldNNN). Node bounds are passed by pointer (FOctreeNodeBounds), as in the
 // published FCollisionOctree callers at 0x11a0a0-0x11a370.
 #include "versus_octree_bounds.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 extern const TCHAR MemChunk_Tag[]; // L"MemChunk"
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }

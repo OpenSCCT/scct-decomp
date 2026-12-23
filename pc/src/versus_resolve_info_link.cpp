@@ -3,10 +3,7 @@
 // Never a unit of its own. The body follows retail 0x180480: it fills the record and starts the
 // thread that looks the host name up.
 #include "versus_ipdrv_links.h"
-
-struct CRITICAL_SECTION {
-    BYTE unk_0[0x18];
-};
+#include "versus_windows_critical_section.h"
 
 extern "C" {
 __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION *Section);

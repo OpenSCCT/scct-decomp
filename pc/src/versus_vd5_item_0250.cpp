@@ -1,7 +1,7 @@
 // Work item 0250: DXT5 block decompression and a small counted-id object.
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "versus_malloc.h"
+
 typedef unsigned __int64 QWORD;
 
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
@@ -42,8 +42,6 @@ UnnamedClass_3c10::UnnamedClass_3c10(INT InOwner)
 // Scaffolding for the link, not part of the unit.
 inline void *operator new(unsigned int, void *P) { return P; }
 void Escape(void *);
-class FMalloc { public: virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0; };
-extern FMalloc *GMalloc;
 extern const TCHAR DXTTag[];
 void Driver_f3820(const DWORD *S, INT W, INT H, DWORD **Out)
 {

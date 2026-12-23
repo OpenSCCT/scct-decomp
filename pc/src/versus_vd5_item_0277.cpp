@@ -4,21 +4,12 @@
 // Neutral names (UnnamedClass_fc8e0 / UnnamedBase_fc8e0): no string or symbol
 // evidence names them. The constructor was built with /GL and linked with
 // /LTCG: this arrives on the stack (ret 4) and the string in EDI.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
+
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 void appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FString
 {

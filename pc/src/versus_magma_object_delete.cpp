@@ -1,16 +1,10 @@
 // versus_magma_object_delete.cpp -- how the objects of the Magma system give back their memory
 
-typedef unsigned short TCHAR;
-typedef unsigned int UINT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
+typedef unsigned int UINT;
+
 extern const TCHAR GMagmaAllocTag[];
 
 // The base of the Magma system's objects, named as in versus_vd8_item_0090.cpp.

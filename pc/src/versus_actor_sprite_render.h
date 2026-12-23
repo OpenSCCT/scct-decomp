@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -49,15 +50,6 @@ struct FColor {
 
     FColor() {}
     FColor(const FPlane &P); // 0xf8870
-};
-
-enum EName { NAME_None = 0 };
-
-class FName {
-public:
-    INT Index;
-
-    FName(EName Name) : Index(Name) {}
 };
 
 class UClass;

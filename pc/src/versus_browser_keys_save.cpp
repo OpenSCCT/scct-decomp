@@ -5,6 +5,8 @@
 // key in the [Engine.Input] section, then the fixed mouse, menu and chat bindings.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_profile_directory.h"
+#include "versus_core_exec.h"
 
 typedef unsigned int UINT;
 
@@ -62,11 +64,6 @@ public:
     void Serialize( const TCHAR* V, INT Event );
 };
 
-class FExec {
-public:
-    virtual INT Exec( const TCHAR* Cmd, FOutputDevice& Ar ) = 0;
-};
-
 class FConfigCache {
 public:
     virtual void unk_vf00();
@@ -84,9 +81,6 @@ public:
     virtual void Flush( INT Read, const TCHAR* Filename );
 };
 extern FConfigCache* GConfig;
-
-// The folder the profile files are written to: the first "%s" of the path format.
-extern TCHAR GProfileDirectory[];
 
 struct FFrame;
 

@@ -13,6 +13,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned short WORD;
 typedef struct HWND__ *HWND;
@@ -46,12 +47,6 @@ public:
         (*this)(Index) = Item;
         return Index;
     }
-};
-
-struct FName
-{
-    INT Index;
-    FName(INT N) : Index(N) {}
 };
 
 class FCommandTarget

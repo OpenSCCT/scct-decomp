@@ -41,9 +41,6 @@ enum EMgmNameTable {
 const char *GetMgmName(INT Table, INT Index);
 INT FindMgmNameIndex(INT Table, const char *Name);
 
-typedef std::basic_string<wchar_t, std::char_traits<wchar_t>, MagmaAllocator<wchar_t> >
-    MagmaWideString;
-
 MagmaWideString MgmWiden(const char *Text);
 
 class MgmFileReader;

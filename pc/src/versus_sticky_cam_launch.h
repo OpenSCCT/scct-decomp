@@ -9,6 +9,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl atan2(double Y, double X);
@@ -29,21 +30,6 @@ struct FRotator;
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];       // indexed by bytecode token
-
-// Hardcoded names, by their index in the name table.
-enum EName {
-#define REGISTER_NAME(Symbol, Index, Flags, Text) NAME_##Symbol = Index,
-#include "versus_hardcoded_names.inl"
-#undef REGISTER_NAME
-};
-
-// An index into the global name table.
-class FName {
-public:
-    INT Index;
-
-    FName(EName N) : Index(N) {}
-};
 
 struct FVector {
     FLOAT X, Y, Z;

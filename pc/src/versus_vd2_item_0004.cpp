@@ -1,17 +1,7 @@
 // FArray::Empty (Unreal Engine 2), RVA 0x4550.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag);
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag);
-    virtual void Free(void* Original);
-};
-
-extern FMalloc* GMalloc;
 
 class FArray
 {

@@ -4,16 +4,9 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "windows_iunknown.h"
 
 extern "C" void *memset(void *Dest, int Value, unsigned int Count);
-
-// The DirectSound declarations this unit uses, under the names the DirectX SDK gives them.
-struct GUID {
-    DWORD Data1;
-    _WORD Data2;
-    _WORD Data3;
-    BYTE  Data4[8];
-};
 
 // mmreg.h declares WAVEFORMATEX with one-byte packing: it is 18 bytes.
 #pragma pack(push, 1)
@@ -35,12 +28,6 @@ struct DSBUFFERDESC {
     DWORD         dwReserved;
     WAVEFORMATEX *lpwfxFormat;
     GUID          guid3DAlgorithm;
-};
-
-struct IUnknown {
-    virtual long __stdcall QueryInterface(const GUID &Id, void **Object) = 0;
-    virtual DWORD __stdcall AddRef() = 0;
-    virtual DWORD __stdcall Release() = 0;
 };
 
 struct IDirectSoundBuffer : public IUnknown {

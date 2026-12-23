@@ -4,18 +4,8 @@
 // ret 4). The element types are not recovered: Unnamed_Elem90/3c/30 are
 // neutral names for trivially destructible records of those sizes.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
 class FArray
 {

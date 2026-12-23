@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "versus_d3dx_shader_assembler.h"
+#include "windows_result_codes.h"
 
 /* CShaderAssembler::CShaderAssembler */
 CShaderAssembler::CShaderAssembler()
@@ -857,7 +858,6 @@ enum {
     ASSEMBLE_SKIP_VALIDATION = 2
 };
 
-static const HRESULT E_OUTOFMEMORY = (HRESULT)0x8007000eL;
 static const HRESULT D3DERR_INVALIDCALL = (HRESULT)0x8876086cL;
 static const HRESULT D3DXERR_INVALIDDATA = (HRESULT)0x88760b59L;
 

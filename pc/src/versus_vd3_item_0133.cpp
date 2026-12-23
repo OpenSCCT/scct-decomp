@@ -7,9 +7,10 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 class UObject;
-struct FName { INT Index; };
 
 class FArchive
 {
@@ -33,15 +34,6 @@ public:
     INT ArLicenseeVer;
     UBOOL ArIsLoading;
 };
-
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag);
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag);
-    virtual void Free(void* Original);
-};
-extern FMalloc* GMalloc;
 
 // Script bytecode buffer at UStruct+0x3c: SCCT's FSArray (data pointer and
 // count, no capacity; allocation tags L"FSArray" and L"FSArray::Add").

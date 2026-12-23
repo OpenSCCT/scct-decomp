@@ -1,5 +1,6 @@
 /* versus_atl_critical_section.cpp -- ATL critical section calls that turn an exception into a result */
 #include "versus_atl_critical_section.h"
+#include "windows_result_codes.h"
 
 extern "C" {
 unsigned long __cdecl _exception_code(void);
@@ -8,8 +9,6 @@ __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION *sect
 }
 
 const unsigned long STATUS_NO_MEMORY = 0xC0000017;
-const long E_OUTOFMEMORY = 0x8007000E;
-const long E_FAIL = 0x80004005;
 
 /* CComCriticalSection::Lock -- entering can raise an exception when memory runs out */
 long CComCriticalSection::Lock()

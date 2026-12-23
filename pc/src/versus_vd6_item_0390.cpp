@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
 
 #pragma pack(push, 4)
 
@@ -54,14 +55,6 @@ struct FStateFrame
 {
     BYTE unk_0[0x1c];
     QWORD ProbeMask;
-};
-
-class FUnknown
-{
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown

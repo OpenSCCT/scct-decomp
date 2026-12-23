@@ -4,13 +4,6 @@
 
 #include <string.h>
 
-// The five entities x_TextFromDoc decodes, kept in the image's data: what each stands for
-// ("<&>'\""), its name without the ampersand ("lt;", "amp;", "gt;", "apos;", "quot;") and the
-// length of that name (3, 4, 3, 5, 5).
-extern const char *szEntityChars;
-extern const char *szEntityNames[5];
-extern int nEntityLengths[5];
-
 // CMarkup::x_TextFromDoc: document text between two positions with its entities decoded.
 MagmaString CMarkup::x_TextFromDoc(unsigned int nLeft, unsigned int nRight)
 {

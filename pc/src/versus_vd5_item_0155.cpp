@@ -9,10 +9,11 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 #define NULL 0
 
-enum EName { NAME_None = 0 };
 enum ENetMode { NM_Standalone = 0, NM_DedicatedServer = 1 };
 
 class FVector
@@ -220,12 +221,6 @@ public:
     FProjectorRenderInfo(AProjector *InProjector, FLOAT InExpires);
 };
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-};
-extern FMalloc *GMalloc;
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 extern const TCHAR FProjectorRenderInfo_Tag[]; // L"FProjectorRenderInfo"
 

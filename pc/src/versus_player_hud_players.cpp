@@ -1,12 +1,6 @@
 // versus_player_hud_players.cpp -- the scoreboard: spies, then mercenaries, then spectators
 #include "versus_hud_page_screens.h"
-
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[64];
-};
+#include "versus_core_names.h"
 
 extern TArray<FNameEntry *> FName_Names;
 extern const TCHAR *GMgmLocalizationPackage;

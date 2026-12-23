@@ -8,6 +8,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -60,14 +62,6 @@ struct FScaleMatrix : public FMatrix {
     FScaleMatrix(const FVector &Scale);
 };
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
-
 class FArray {
 public:
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
@@ -119,12 +113,6 @@ struct FBox {
 
 // The objects and materials, as far as the render functions look into them.
 class UClass;
-
-struct FName {
-    INT Index;
-    FName() : Index(0) {}
-    FName(INT InIndex) : Index(InIndex) {}
-};
 
 class FOutputDevice;
 extern FOutputDevice *GError;

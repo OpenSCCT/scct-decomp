@@ -1,15 +1,10 @@
 // versus_system_construct.cpp -- the allocation and the construction of the USystem object
 #include "versus_build.h"
 #include "unreal_subsystem.h"
+#include "versus_core_exec.h"
 
 class FOutputDevice;
 extern FOutputDevice *GError;
-
-// An object that executes console commands.
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) { return 0; }
-};
 
 // Core.System: 0x84 bytes. The object system clears the memory, so there is nothing to construct
 // but the vtables.

@@ -9,6 +9,7 @@
 // by tail jumps, so they keep a standard stack convention with the render
 // interface as the first argument; the drivers take their addresses for that.
 #include "versus_shader_declaration.h"
+#include "versus_malloc.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -77,14 +78,6 @@ void __stdcall SetWorldViewProjectionConstant(UnnamedRenderInterface *RI)
 // The 0x78390 helper above is the same class's world-view-projection upload.
 
 #pragma pack(push, 4)
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }

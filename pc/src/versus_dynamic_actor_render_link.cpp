@@ -2,6 +2,7 @@
 // recorded bodies under the class names of versus_dynamic_actor_render_types.h. Link-time code
 // generation takes each callee's register convention from them. Nothing here is counted.
 #include "versus_dynamic_actor_render_types.h"
+#include "versus_malloc.h"
 
 // 0x117c60 and 0xc2120
 template <class T> __declspec(noinline) T *Cast(UObject *Src)
@@ -18,11 +19,6 @@ template USkeletalMesh *Cast<USkeletalMesh>(UObject *Src);
 template AEmitter *Cast<AEmitter>(UObject *Src);
 
 // 0x90de0
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-};
-extern FMalloc *GMalloc;
 extern const TCHAR NewTag[];
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }

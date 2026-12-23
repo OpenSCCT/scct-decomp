@@ -8,6 +8,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_malloc.h"
+#include "versus_core_field_hash.h"
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
@@ -29,14 +31,6 @@ struct FFrame;
 
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
 extern Native GNatives[];       // indexed by bytecode token
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FOutputDevice {
 public:
@@ -329,12 +323,6 @@ struct FFrame {
 struct FFieldHashEntry {
     UObject *Field;
     INT      Next;
-};
-
-// The fields of one structure by name.
-struct FFieldHash {
-    INT              HashCount;
-    FFieldHashEntry *Entries;
 };
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);

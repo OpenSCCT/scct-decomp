@@ -7,6 +7,7 @@
 // Element types are not named anywhere in the binary; names are neutral, after an RVA.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 struct FCompactIndex { INT Value; };
@@ -37,15 +38,6 @@ public:
     UBOOL ArIsLoading;  // +0x10
     UBOOL ArIsSaving;   // +0x14
 };
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 

@@ -1,5 +1,6 @@
 // versus_save_game_profile_list.cpp -- the list of profile files the PC save game device finds
 #include "versus_save_game_device.h"
+#include "versus_profile_directory.h"
 
 inline const TCHAR *appStrchr(const TCHAR *Text, INT Find)
 {
@@ -12,8 +13,6 @@ extern TCHAR GPathSeparator[];          // L"\\"
 extern TCHAR GProfileSuffix[];          // L"_prf.ini"
 extern TCHAR GProfileSuffixCut[];       // L"_prf.ini"
 extern TCHAR GProfileNameCharacters[];  // digits, lower and upper case letters, L"_-"
-
-extern TCHAR GProfileDirectory[];       // RVA 0x391d40, invented name
 
 // UPCSaveGameDevice::GetProfileList
 void UPCSaveGameDevice::GetProfileList()

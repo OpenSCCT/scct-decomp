@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_message_box.h"
 
 typedef unsigned short WORD;
 typedef char* va_list;
@@ -24,9 +25,6 @@ struct SYSTEMTIME
 
 extern "C" __declspec(dllimport) void __stdcall GetLocalTime(SYSTEMTIME* lpSystemTime);
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR* Dest, unsigned int Count, const TCHAR* Fmt, va_list Args);
-
-// Unicode/ANSI switching MessageBox pointer (TCHAR_CALL_OS wrapper).
-extern int (__stdcall* pMessageBox)(void* hWnd, const TCHAR* Text, const TCHAR* Caption, unsigned int Type);
 
 #define MB_OK       0x00000000L
 #define MB_OKCANCEL 0x00000001L

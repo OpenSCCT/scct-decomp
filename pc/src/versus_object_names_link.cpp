@@ -8,9 +8,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
-enum EName { NAME_None = 0 };
-enum EFindName { FNAME_Find = 0, FNAME_Add = 1, FNAME_Intrinsic = 2 };
 enum { INDEX_NONE = -1 };
 enum { CPF_Transient = 0x2000, CPF_Config = 0x4000 };
 enum { CLASS_IsAUProperty = 0x8000 };
@@ -47,28 +47,6 @@ public:
 	}
 };
 
-struct FNameEntry
-{
-	INT Index;
-	DWORD Flags;
-	FNameEntry* HashNext;
-	TCHAR Name[1];
-};
-
-struct FName
-{
-	INT Index;
-	FName( EName N ) : Index( N ) {}
-	FName( const TCHAR* Name, EFindName FindType );
-	INT GetIndex() const { return Index; }
-	UBOOL operator==( const FName& Other ) const { return Index == Other.Index; }
-	UBOOL operator!=( const FName& Other ) const { return Index != Other.Index; }
-	static FNameEntry* NameHash[4096];
-	static TArray<FNameEntry*> Names;
-	static TArray<INT> Available;
-};
-
-
 extern DWORD GCRCTable[256];
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCHAR* B );
 inline TCHAR appToUpper( TCHAR c ) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
@@ -87,12 +65,6 @@ __declspec(noinline) DWORD appStrihash( const TCHAR* Data )
 	}
 	return Hash;
 }
-class FMalloc
-{
-public:
-	virtual void* Malloc( DWORD Count, const TCHAR* Tag ) = 0;
-};
-extern FMalloc* GMalloc;
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen( const TCHAR* S );
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscpy( TCHAR* D, const TCHAR* S );
 // RVA 0x3b590 (out of line, name in EDI).

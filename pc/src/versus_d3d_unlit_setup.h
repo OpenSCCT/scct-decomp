@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 struct FPlane {
     FLOAT X, Y, Z, W;
@@ -40,13 +41,6 @@ struct FColor {
     };
 };
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 extern const TCHAR D3DMaterialStateTag[];       // L"D3DMaterialState"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)

@@ -7,19 +7,11 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 typedef unsigned int size_t;
 
 template <class T> inline T Square(const T A) { return A * A; }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-
-extern FMalloc *GMalloc;
 
 // The frame memory stack.
 class FMemStack {

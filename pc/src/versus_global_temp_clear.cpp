@@ -4,14 +4,7 @@
 // when the objects they name go away.
 #include "versus_script_object_types.h"
 #include "versus_archive.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 class FObjectPointerArray : public TArray<UObject **> {
 public:

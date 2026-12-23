@@ -4,26 +4,12 @@
 // Unreal Engine 2 builds with 4-byte structure packing (/Zp4).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 #pragma pack(push, 4)
 typedef unsigned __int64 QWORD;
 
 enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
-enum EName
-{
-	NAME_SeePlayer       = 0x154,
-	NAME_EnemyNotVisible = 0x155,
-	NAME_HearNoise       = 0x156,
-	NAME_SeeMonster      = 0x158,
-};
-
-class FName
-{
-public:
-	INT Index;
-	FName(EName N) : Index(N) {}
-	INT GetIndex() const { return Index; }
-};
 
 struct FVector
 {

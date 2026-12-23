@@ -1,5 +1,6 @@
 // versus_profile_directory.cpp -- where the players' profiles are kept
 #include "versus_core_natives.h"
+#include "versus_profile_directory.h"
 
 typedef unsigned int UINT;
 
@@ -34,7 +35,6 @@ inline ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Text, INT Count)
 #define TCHAR_TO_ANSI(str) \
     winToANSI((ANSICHAR *)appAlloca(winGetSizeANSI(str)), str, winGetSizeANSI(str))
 
-extern TCHAR GProfileDirectory[];       // 0x10c91d40, name invented
 extern TCHAR GUbiAccountsDir[];
 
 // MakeProfileDirectory: creates the folder of the saved games, one level at a time. The name is

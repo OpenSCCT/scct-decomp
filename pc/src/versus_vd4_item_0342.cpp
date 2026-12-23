@@ -12,6 +12,8 @@
 // to the retail functions and their bodies are not part of the unit.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
 
 typedef unsigned __int64 QWORD;
 extern "C" void* memset(void* Dest, int Value, unsigned int Count);
@@ -43,14 +45,6 @@ template<class T> inline FArchive& operator<<(FArchive& Ar, T*& Res)
     return Ar << *(UObject**)&Res;
 }
 
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag);
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag);
-    virtual void Free(void* Original);
-};
-extern FMalloc* GMalloc;                           // retail 0x10c73bf0
 inline void appFree(void* Original) { GMalloc->Free(Original); }
 inline void operator delete(void* Ptr) { appFree(Ptr); }
 
@@ -111,12 +105,6 @@ public:
         if (!ParseParam(GCmdLine, GUnnamedLogParam))
             Flush();
     }
-};
-
-class FExec
-{
-public:
-    virtual UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar);
 };
 
 // RVA 0x125e0 (Stream in ESI, Match in EBX).

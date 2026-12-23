@@ -5,6 +5,7 @@
 //   0xe3950 UnnamedClass_e3950 constructor          (LTCG: this in ESI, owner in ECX)
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 typedef unsigned __int64 QWORD;
 #pragma pack(push, 4)
@@ -20,15 +21,6 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
 }
 
 template<class T> inline T Clamp(T X, T Min, T Max) { return X < Min ? Min : X < Max ? X : Max; }
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 inline void *operator new(unsigned int, void *Mem) { return Mem; }

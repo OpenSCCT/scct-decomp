@@ -3,16 +3,9 @@
 // Never a unit of its own: the body follows the unit versus-vd-1ff70, so that the link gives it
 // the convention it has in retail (this in EBX, the text in EAX).
 #include "versus_player_profile_keyboard.h"
+#include "versus_malloc.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 struct FHashedNameEntry {
     INT               Index;

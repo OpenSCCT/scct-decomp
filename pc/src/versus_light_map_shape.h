@@ -6,6 +6,7 @@
 #define VERSUS_LIGHT_MAP_SHAPE_H
 
 #include "versus_mem_stack.h"
+#include "versus_malloc.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 extern "C" double __cdecl sin(double);
@@ -18,14 +19,6 @@ extern "C" double __cdecl fmod(double, double);
 #define PI (3.1415926535897932f)
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new[](unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 inline void operator delete[](void *Ptr) { GMalloc->Free(Ptr); }

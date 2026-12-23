@@ -5,17 +5,6 @@
 #include "versus_mgm_heap.h"
 #include "unreal_types.h"
 
-// The library's heap.
-inline void *operator new(unsigned int Bytes)
-{
-    return MagmaMalloc(Bytes, 0);
-}
-
-inline void operator delete(void *Pointer)
-{
-    MagmaFree(Pointer);
-}
-
 // The CRC32 of a lowercase name, or zero. Its destructor is why retail calls GetId instead of
 // expanding it in place.
 struct MgmId {

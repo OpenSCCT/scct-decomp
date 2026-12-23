@@ -5,11 +5,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-enum EName
-{
-    NAME_None = 0,
-};
+#include "versus_core_exec.h"
+#include "versus_core_names.h"
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
@@ -50,12 +47,6 @@ public:
     {
     }
     void Serialize(const TCHAR *Data, EName Event);
-};
-
-class FExec
-{
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
 };
 
 class UObject

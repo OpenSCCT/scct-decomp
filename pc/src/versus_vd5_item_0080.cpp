@@ -2,18 +2,9 @@
 // 0x48-byte element type, compiled with VC7.0 /GL and linked with /LTCG
 // (`this` on the stack, ret 4). The element type is unnamed: nothing in the
 // retail code names it (its destructor is retail 0x109ab240).
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag) = 0;
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag) = 0;
-    virtual void Free(void* Original) = 0;
-};
-extern FMalloc* GMalloc;
 
 // FArray from Unreal Engine 2; Remove is retail 0x109119c0.
 class FArray

@@ -2,6 +2,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
 
 struct FGuid;
 
@@ -28,14 +29,6 @@ public:
     FString(const FString &Other);
     FString(const TCHAR *In);
     ~FString();
-};
-
-// Core.Object hierarchy (from unreal_object.h, unreal_subsystem.h, versus_matchmaking.h).
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown {

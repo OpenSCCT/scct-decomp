@@ -3,16 +3,9 @@
 // LTCG: Index in EDI, this and Count on the stack), and the FArray destructor
 // is inlined. The 24-byte element type (destructor RVA 0xa52a0, which
 // neighbours release_sound_cache) is not named, so its name is neutral.
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const unsigned short *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const unsigned short *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:

@@ -3,19 +3,8 @@
 #define VERSUS_MENU_MANAGER_H
 
 #include "versus_mgm_screen_types.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, class FOutputDevice &Ar) = 0;
-};
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
 
 // Core.Object and Core.Subsystem as this package sees them: ConditionalDestroy is a call here, where
 // unreal_object.h has the body Core's own destructors expand.

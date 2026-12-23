@@ -3,17 +3,9 @@
 // versus_core_link.cpp keeps FArray::Add out of line everywhere. Some functions hold one inlined
 // copy beside a call. This copy of the recorded body (0x44e0, versus-array-add) has no noinline,
 // and its address is taken once, so that the linker decides at each call as it did for retail.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:

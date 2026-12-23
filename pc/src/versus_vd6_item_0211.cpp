@@ -5,33 +5,10 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 enum { INDEX_NONE = -1 };
-
-enum EName
-{
-    NAME_None = 0,
-    NAME_Engine = 0x15,
-    NAME_Console = 0x18,
-    NAME_Unknown_B8 = 0xb8,
-    NAME_Unknown_B9 = 0xb9,
-    NAME_Unknown_BF = 0xbf,
-    NAME_Unknown_C0 = 0xc0,
-    NAME_Unknown_C1 = 0xc1,
-    NAME_Unknown_C6 = 0xc6,
-    NAME_Unknown_C8 = 0xc8,
-    NAME_Unknown_CA = 0xca,
-    NAME_Unknown_CF = 0xcf,
-    NAME_Unknown_E7 = 0xe7,
-    NAME_Unknown_252 = 0x252,
-    NAME_Unknown_469 = 0x469,
-    NAME_Unknown_7D2 = 0x7d2,
-    NAME_Unknown_7ED = 0x7ed,
-    NAME_Unknown_C84 = 0xc84,
-    NAME_Initialized = 0x13d8,
-    NAME_AddInteraction = 0x13f4,
-    NAME_Unknown_CC052 = 0xcc052,
-};
 
 enum ETravelType
 {
@@ -73,14 +50,6 @@ template<class T> inline void Exchange(T &A, T &B)
     B = Temp;
 }
 
-class FName
-{
-public:
-    FName() {}
-    FName(EName N) : Index(N) {}
-    INT Index;
-};
-
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 extern const TCHAR Text_FStringEq[];
 
@@ -99,14 +68,6 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
 };
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 extern const TCHAR Text_FArray[];
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
@@ -264,7 +225,7 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
     void eventInitialized()
     {
-        ProcessEvent(FindFunction(NAME_Initialized, 0), 0, 0);
+        ProcessEvent(FindFunction(NAME_InitializeController, 0), 0, 0);
     }
 };
 
@@ -703,7 +664,7 @@ void ULevel::SetDetailMode(BYTE Mode)
     FlushDetailHelper(GDetailGlobal);
     GetLevelInfo()->DetailMode = Mode;
     if (GetLevelInfo()->Field4DC)
-        GetLevelInfo()->Field4DC->ProcessEvent(GetLevelInfo()->Field4DC->FindFunction(NAME_Unknown_C84, 0), 0, 0);
+        GetLevelInfo()->Field4DC->ProcessEvent(GetLevelInfo()->Field4DC->FindFunction(NAME_DetailChange, 0), 0, 0);
     for (INT i = 0; i < ActorsNum; i++)
         if (ActorsData[i])
             ActorsData[i]->Field2DF = 0;
@@ -907,7 +868,7 @@ void UEngine::InitAudio()
 {
     if (UseSound && GIsClient && !ParseParam(appCmdLine(), Text_nosound))
     {
-        UClass *AudioClass = StaticLoadClass(&UAudioSubsystem_PrivateStaticClass, 0, NAME_Unknown_C0, NAME_None, NAME_Unknown_CF, 1, 0, 0);
+        UClass *AudioClass = StaticLoadClass(&UAudioSubsystem_PrivateStaticClass, 0, NAME_UNIAudio, NAME_None, NAME_UNIAudioSubsystem, 1, 0, 0);
         Audio = ConstructObject<UAudioSubsystem>(AudioClass, GTransientPackage);
         if (!Audio->Init())
         {
@@ -942,25 +903,25 @@ void UGameEngine::Init()
 
     if (GIsClient)
     {
-        UClass *ClientClass = StaticLoadClass(&UClient_PrivateStaticClass, 0, NAME_Unknown_C1, NAME_None, NAME_Unknown_C6, 1, 0, 0);
+        UClass *ClientClass = StaticLoadClass(&UClient_PrivateStaticClass, 0, NAME_WinDrv, NAME_None, NAME_WindowsClient, 1, 0, 0);
         Client = ConstructObject<UClient>(ClientClass, GTransientPackage);
         Client->Init(this);
 
-        UClass *RenDevClass = StaticLoadClass(&URenderDevice_PrivateStaticClass, 0, NAME_Unknown_BF, NAME_None, NAME_Unknown_C8, 1, 0, 0);
+        UClass *RenDevClass = StaticLoadClass(&URenderDevice_PrivateStaticClass, 0, NAME_D3DDrv, NAME_None, NAME_D3DRenderDevice, 1, 0, 0);
         GRenDev = ConstructObject<URenderDevice>(RenDevClass, GTransientPackage);
         GRenDev->Init();
     }
 
-    UClass *Class40 = StaticLoadClass(&UObject40_PrivateStaticClass, 0, NAME_Unknown_B8, NAME_None, NAME_Unknown_B9, 1, 0, 0);
+    UClass *Class40 = StaticLoadClass(&UObject40_PrivateStaticClass, 0, NAME_GameService, NAME_None, NAME_GameServiceSubsystem, 1, 0, 0);
     Field40 = ConstructObject<UObject40>(Class40, GTransientPackage);
     Field40->Init(this);
 
-    UClass *Class44 = StaticLoadClass(&UObject44_PrivateStaticClass, 0, NAME_Unknown_7D2, NAME_None, NAME_Unknown_7ED, 0x40, 0, 0);
+    UClass *Class44 = StaticLoadClass(&UObject44_PrivateStaticClass, 0, NAME_Menus, NAME_None, NAME_MenuManager, 0x40, 0, 0);
     Field44 = ConstructObject<UObject44>(Class44, GTransientPackage);
 
     GEngine = this;
 
-    UClass *Class3C = StaticLoadClass(&UObject3C_PrivateStaticClass, 0, NAME_Unknown_C1, NAME_None, NAME_Unknown_CA, 0, 0, 0);
+    UClass *Class3C = StaticLoadClass(&UObject3C_PrivateStaticClass, 0, NAME_WinDrv, NAME_None, NAME_PCSaveGameDevice, 0, 0, 0);
     if (Class3C)
     {
         Field3C = ConstructObject<UObject3C>(Class3C, GTransientPackage);
@@ -999,7 +960,7 @@ void UGameEngine::Init()
     {
         InitInteractionPre();
 
-        UClass *IMClass = StaticLoadClass(&UInteractionMaster_PrivateStaticClass, 0, NAME_Engine, NAME_None, NAME_Unknown_469, 1, 0, 0);
+        UClass *IMClass = StaticLoadClass(&UInteractionMaster_PrivateStaticClass, 0, NAME_Engine, NAME_None, NAME_InteractionMaster, 1, 0, 0);
         Client->InteractionMaster = ConstructObject<UInteractionMaster>(IMClass, GTransientPackage);
         Client->InteractionMaster->Client = Client;
 
@@ -1007,7 +968,7 @@ void UGameEngine::Init()
         SetGViewport(Viewport);
         GManager->Viewport = Viewport;
 
-        GGUIController = Client->InteractionMaster->eventAddInteraction(NAME_Engine, NAME_Unknown_CC052, 0);
+        GGUIController = Client->InteractionMaster->eventAddInteraction(NAME_Engine, NAME_MagmaInteraction, 0);
         if (GGUIController)
         {
             { FString MenuName(Text_OptionsMgm); Field44->LoadMenu(MenuName); }
@@ -1020,14 +981,14 @@ void UGameEngine::Init()
             GGUIController->Bit34_1 = 0;
         }
 
-        UInteraction *Console = Client->InteractionMaster->eventAddInteraction(NAME_Console, NAME_Unknown_E7, 0);
+        UInteraction *Console = Client->InteractionMaster->eventAddInteraction(NAME_GUI, NAME_GUIController, 0);
         if (Console && Console->IsA(UConsole::StaticClass()))
         {
             Cast<UConsole>(Console)->eventInitialized();
             Viewport->Console = Cast<UConsole>(Console);
         }
 
-        UInteraction *BaseConsole = Client->InteractionMaster->eventAddInteraction(NAME_Engine, NAME_Unknown_252, 0);
+        UInteraction *BaseConsole = Client->InteractionMaster->eventAddInteraction(NAME_Engine, NAME_Console, 0);
         if (BaseConsole)
         {
             Client->InteractionMaster->BaseConsole = BaseConsole;

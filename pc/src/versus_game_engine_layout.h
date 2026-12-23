@@ -8,6 +8,7 @@
 #include "versus_core_objects.h"
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_exec.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -86,12 +87,6 @@ struct FURL {
     UBOOL IsLocalInternal() const;
     // The link passes `this` on the stack.
     FString __stdcall String(UBOOL bFullyQualified = 0) const;
-};
-
-// A console command handler: the second base of the engine and the audio subsystem.
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Command, FOutputDevice &Ar);
 };
 
 extern FOutputDevice *GLog;
@@ -466,6 +461,7 @@ public:
     virtual void Tick(FLOAT DeltaSeconds);  // +0x58
     virtual void VirtualSlot23();
     virtual void SendJoin();        // +0x60, name inferred
+    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 
     BYTE    unk_138[0x13c - 0x138];
     UBOOL   bSuccess;               // +0x13c, name inferred

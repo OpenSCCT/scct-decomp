@@ -6,12 +6,12 @@
 
 #include "versus_mem_stack.h"
 #include "versus_integer_types.h"
+#include "versus_malloc.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 
 class FMalloc;
-extern FMalloc *GMalloc;
 
 template <class T> inline T Abs(const T A) { return (A < (T)0) ? -A : A; }
 template <class T> inline T Square(const T A) { return A * A; }

@@ -7,6 +7,9 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_guid.h"
+#include "versus_core_exec.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -33,14 +36,6 @@ template <class T> inline void Exchange(T &A, T &B)
 }
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 
@@ -252,9 +247,6 @@ inline const TCHAR *GetLocalizedPackageName(FName Package)
     return *Package;
 }
 
-struct FGuid {
-    DWORD A, B, C, D;
-};
 extern const TCHAR GuidFormat[];     // 0x10c74ab8: L"%08X%08X%08X%08X"
 
 struct FColor {
@@ -748,11 +740,6 @@ struct FURL {
     TArray<FString> Op;             // +0x28
     FString         Portal;         // +0x34
     INT             Valid;          // +0x40
-};
-
-class FExec {
-public:
-    SLOT(0)
 };
 
 // The owner of a player controller: a viewport or a connection.

@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 #define RESULT_DECL void *const Result
 
@@ -21,12 +22,6 @@ class AERainVolume;
 class UERainPrimitive;
 class ULevel;
 struct FFrame;
-
-struct FName {
-    INT Index;
-    FName() {}
-    FName(INT InIndex) : Index(InIndex) {}
-};
 
 class FVector {
 public:

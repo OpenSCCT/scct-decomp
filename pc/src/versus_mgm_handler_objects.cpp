@@ -2,12 +2,6 @@
 
 #include "versus_mgm_heap.h"
 
-// The library's heap.
-inline void *operator new(unsigned int Bytes)
-{
-    return MagmaMalloc(Bytes, 0);
-}
-
 // Decides how a linked area advances.
 class MgmTiming {
 public:

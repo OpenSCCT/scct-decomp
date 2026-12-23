@@ -8,6 +8,8 @@
 // Class names other than AERainVolume (reflected vtable 0x303c40) are neutral.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_exec.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -131,18 +133,6 @@ struct FRainDrop
     FLOAT Param1;
 };
 
-class FExec
-{
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-};
-
-enum EName { NAME_None = 0 };
-struct FName
-{
-    INT Index;
-    FName(EName N) : Index(N) {}
-};
 extern FOutputDevice *GError;
 
 class UObject

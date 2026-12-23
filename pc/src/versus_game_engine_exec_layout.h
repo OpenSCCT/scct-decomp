@@ -8,6 +8,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_exec.h"
+#include "versus_core_names.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
@@ -60,17 +62,6 @@ public:
     INT Num() const { return ArrayNum; }
     const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
     UBOOL operator!=(const TCHAR *Other) const { return appStricmp(**this, Other) != 0; }
-};
-
-enum EName { NAME_None = 0, NAME_ServerTravel = 0xc90, NAME_Broadcast = 0xd3d };
-
-class FName {
-public:
-    FName() {}
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-
-    INT Index;
 };
 
 class FOutputDevice {
@@ -134,12 +125,6 @@ template<class T> inline T *FindObject(UObject *InOuter, const TCHAR *Name, UBOO
 {
     return (T *)UObject::StaticFindObject(T::StaticClass(), InOuter, Name, ExactClass);
 }
-
-// A console command handler: the second base of the engine and of what it drives.
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-};
 
 class AActor : public UObject {
 public:

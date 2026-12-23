@@ -1,6 +1,6 @@
 // versus_sbase_mine_laser_end_link.cpp -- where the beam of a laser mine ends (retail 0x193930), as
 // context for the functions that call it
-struct FName;
+class FName;
 
 #include "versus_sbase_hud_layout.h"
 

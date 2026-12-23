@@ -1,6 +1,7 @@
 // versus_file_manager_delete.cpp -- deleting a directory with everything below it
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 #define TEXT(s) L##s
 
@@ -12,14 +13,6 @@ inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }
 // the list's destructor at two of its four sites. What each one tests is not known.
 __declspec(noreturn) void FailAssert(const char *Expression);
 #define check(Expression) { if (0) FailAssert(#Expression); }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:

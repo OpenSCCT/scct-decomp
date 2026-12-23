@@ -11,6 +11,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned short WORD;
 
@@ -18,19 +19,10 @@ typedef unsigned short WORD;
 #define RESULT_DECL void *const Result
 #define MAX_SIMPLE_RETURN_VALUE_SIZE 32
 
-enum EName { NAME_None = 0 };
 enum EExprToken
 {
     EX_IteratorPop  = 0x30,
     EX_IteratorNext = 0x31,
-};
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
 };
 
 template <class T> class TArray

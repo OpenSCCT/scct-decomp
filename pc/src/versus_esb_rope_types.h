@@ -7,8 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-typedef unsigned short _WORD;
+#include "versus_malloc.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -126,14 +125,6 @@ __forceinline FVector FVector::TransformPointBy(const FCoords &Coords) const
     ASMTransformPoint(Coords, *this, Temp);
     return Temp;
 }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:

@@ -3,15 +3,7 @@
 // Not a recorded source: the unit is in versus_stock_allocation.c. Retail's copy keeps the
 // ordinary C convention, so its object took no part in link-time code generation.
 #include "versus_build.h"
-
-typedef unsigned short TCHAR;
-typedef unsigned long DWORD;
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 // operator new
 __declspec(noinline) inline void *operator new(unsigned int Size)

@@ -3,6 +3,8 @@
 #ifndef VERSUS_HARDWARE_CONFIG_DEFAULTS_H
 #define VERSUS_HARDWARE_CONFIG_DEFAULTS_H
 
+#include "campaign_import_GUID.h"
+
 typedef long HRESULT;
 
 #ifndef NULL
@@ -17,14 +19,6 @@ template <class T> inline T Min(const T A, const T B)
 {
     return (A <= B) ? A : B;
 }
-
-// Win32
-struct GUID {
-    DWORD Data1;
-    _WORD Data2;
-    _WORD Data3;
-    BYTE Data4[8];
-};
 
 struct LARGE_INTEGER {
     DWORD LowPart;

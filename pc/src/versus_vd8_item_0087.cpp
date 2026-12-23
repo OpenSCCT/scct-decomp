@@ -4,6 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 enum { MAX_BUNCH_OVERHEAD_BITS = 0x51 };
 enum { RELIABLE_BUFFER = 128 };
@@ -19,15 +20,6 @@ inline void appMemzero(void *Dest, INT Count)
 
 extern const TCHAR FArray_ProtectedCstorTag[]; // L"Farray::protectedcstor" (0x10c10944)
 extern const TCHAR Text_Magma[];               // L"Magma" (0x10c47428)
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray
 {

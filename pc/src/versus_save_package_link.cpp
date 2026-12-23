@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 extern "C" {
 __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -13,13 +14,6 @@ __declspec(dllimport) TCHAR __cdecl towupper(TCHAR c);
 __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, unsigned int Count);
 }
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 extern DWORD GCRCTable[256];
 
 class FArray {

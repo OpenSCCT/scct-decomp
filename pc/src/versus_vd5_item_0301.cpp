@@ -1,18 +1,9 @@
 // Work item 0301: RVA 0x104360.
 // Unnamed subclass of UMeshEmitter; calls the parent's virtual (slot 23 of
 // UMeshEmitter's vtable) and then empties a raw array held at +0x400.
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class UMeshEmitter
 {

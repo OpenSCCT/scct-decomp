@@ -4,6 +4,8 @@
 
 #include "versus_array_storage.h"
 #include "versus_app_memzero.h"
+#include "versus_core_guid.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -14,10 +16,6 @@ enum { INDEX_NONE = -1 };
 
 // UObject::ObjectFlags bits that a class of an old package gets.
 enum { ObjectFlags_80004 = 0x80004 };
-
-struct FName {
-    INT Index;
-};
 
 class FArchive {
 public:
@@ -67,17 +65,10 @@ inline FArchive &operator<<(FArchive &Ar, _WORD &Value)
     return Ar;
 }
 
-struct FGuid {
-    DWORD A;
-    DWORD B;
-    DWORD C;
-    DWORD D;
-
-    friend FArchive &operator<<(FArchive &Ar, FGuid &Guid)
-    {
-        return Ar << Guid.A << Guid.B << Guid.C << Guid.D;
-    }
-};
+inline FArchive &operator<<(FArchive &Ar, FGuid &Guid)
+{
+    return Ar << Guid.A << Guid.B << Guid.C << Guid.D;
+}
 
 template<class T> class TArray : public FArray {
 public:

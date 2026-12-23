@@ -8,6 +8,9 @@
 // Retail keeps the command strings in writable .data, so they are externs.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
+#include "versus_core_names.h"
 
 typedef long HRESULT;
 typedef unsigned int size_t;
@@ -29,20 +32,12 @@ inline UBOOL appIsAlnum(TCHAR c)
 }
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
 
-enum EName { NAME_None = 0 };
-
 class FOutputDevice
 {
 public:
     virtual void Serialize(const TCHAR *V, EName Event) = 0;
     virtual void Flush();
     void Logf(const TCHAR *Fmt, ...);              // RVA 0x118d0 (this in EBX)
-};
-
-class FExec
-{
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
 };
 
 class UViewport;
@@ -202,14 +197,6 @@ extern FLogOwner *GLogOwner;
 extern TCHAR GCmdLine[];
 extern const TCHAR Text_LogFlushParam[];
 extern const TCHAR Text_Logf[];
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 typedef char *va_list;
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Dest, size_t Count, const TCHAR *Fmt, va_list Args);
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)

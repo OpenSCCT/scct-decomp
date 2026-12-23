@@ -1,6 +1,8 @@
 // UTexture::PostLoad (0xf2b00) and UTexture::Destroy (0xf2cc0), UTexture vtable slots 8 and 9.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 #pragma pack(push, 4)
 
@@ -10,14 +12,6 @@ struct FOutputDevice;
 
 extern FOutputDevice *GError;
 DOUBLE appSeconds();
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:
@@ -37,12 +31,6 @@ inline void *operator new(unsigned int Size, FArray &Array)
     INT Index = Array.Add(1, sizeof(FColor));
     return (FColor *)Array.Data + Index;
 }
-
-enum EName { NAME_None = 0 };
-struct FName {
-    INT Index;
-    FName(EName N) : Index(N) {}
-};
 
 UObject *UObject_StaticAllocateObject(UClass *Class, UObject *InOuter, FName Name = NAME_None, DWORD SetFlags = 0,
                                       UObject *Template = 0, FOutputDevice *Error = GError, UObject *Ptr = 0,

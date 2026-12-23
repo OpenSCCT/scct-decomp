@@ -2,6 +2,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 
@@ -16,8 +18,6 @@ struct FStateFrame;
 class UObject;
 class UClass;
 class UStruct;
-
-enum EName { NAME_None = 0 };
 
 #define RESULT_DECL void *const Result
 
@@ -47,14 +47,6 @@ public:
 
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : (const TCHAR *)L""; }
     UBOOL operator==(const FString &Other) const { return appStricmp(**this, *Other) == 0; }
-};
-
-class FUnknown
-{
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown

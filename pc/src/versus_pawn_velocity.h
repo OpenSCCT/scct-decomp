@@ -4,6 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -50,14 +51,6 @@ struct FVector {
 
 extern const FVector *GMath_Zero;
 
-enum EName { NAME_PROBEMIN = 0x12c, NAME_ModifyVelocity = 0x152, NAME_PROBEMAX = 0x16c };
-
-struct FName {
-    INT Index;
-
-    FName(EName N) : Index(N) {}
-};
-
 #pragma pack(push, 4)
 struct FStateFrame {
     BYTE unk_0[0x1c];
@@ -82,8 +75,8 @@ public:
     UFunction *FindFunctionChecked(FName InName, UBOOL Global = 0);
     UBOOL IsProbing(FName ProbeName) const
     {
-        return ProbeName.Index < NAME_PROBEMIN || ProbeName.Index >= NAME_PROBEMAX || !StateFrame
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.Index - NAME_PROBEMIN)));
+        return ProbeName.Index < NAME_ProbeFirst || ProbeName.Index >= NAME_ProbeEnd || !StateFrame
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.Index - NAME_ProbeFirst)));
     }
 };
 

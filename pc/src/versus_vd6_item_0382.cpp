@@ -2,6 +2,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned int UINT;
 
@@ -18,25 +20,9 @@ enum ENetRole
     ROLE_Authority = 4,
 };
 
-enum EName
-{
-    ENGINE_TravelPreAccept = 0xa47,
-    ENGINE_TravelPostAccept = 0xa48,
-    ENGINE_Login = 0xd03,
-    ENGINE_PostLogin = 0xd14,
-    ENGINE_InitInputSystem = 0xf2c,
-};
-
 enum ETraceFlags
 {
     TRACE_World = 0x86,
-};
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
 };
 
 struct FVector
@@ -101,15 +87,6 @@ struct FCheckResult
         Time = InTime;
     }
 };
-
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag) = 0;
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag) = 0;
-    virtual void Free(void* Original) = 0;
-};
-extern FMalloc* GMalloc;
 
 class FString
 {
@@ -233,11 +210,11 @@ public:
 
     void eventTravelPreAccept()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_TravelPreAccept), 0);
+        ProcessEvent(FindFunctionChecked(NAME_TravelPreAccept), 0);
     }
     void eventTravelPostAccept()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_TravelPostAccept), 0);
+        ProcessEvent(FindFunctionChecked(NAME_TravelPostAccept), 0);
     }
 };
 
@@ -253,7 +230,7 @@ public:
 
     void eventInitInputSystem()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_InitInputSystem), 0);
+        ProcessEvent(FindFunctionChecked(NAME_InitInputSystem), 0);
     }
 };
 
@@ -278,7 +255,7 @@ public:
     {
         AGameInfo_eventPostLogin_Parms Parms;
         Parms.NewPlayer = NewPlayer;
-        ProcessEvent(FindFunctionChecked(ENGINE_PostLogin), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_PostLogin), &Parms);
     }
 };
 
@@ -458,7 +435,7 @@ APlayerController* AGameInfo::eventLogin(const FString& Portal, const FString& O
     Parms.Options = Options;
     Parms.Error = Error;
     Parms.ReturnValue = 0;
-    ProcessEvent(FindFunctionChecked(ENGINE_Login), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_Login), &Parms);
     Error = Parms.Error;
     return Parms.ReturnValue;
 }

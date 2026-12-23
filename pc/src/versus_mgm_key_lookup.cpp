@@ -1,8 +1,8 @@
 // versus_mgm_key_lookup.cpp -- finding the key a HUD prompt has to show for a command
 #include "versus_build.h"
 #include "unreal_types.h"
-
-enum EName { NAME_None = 0 };
+#include "versus_core_exec.h"
+#include "versus_core_names.h"
 
 class FArray {
 public:
@@ -31,11 +31,6 @@ class FStringOutputDevice : public FString, public FOutputDevice {
 public:
     FStringOutputDevice(const TCHAR *InStr = L"") : FString(InStr) {}
     virtual void Serialize(const TCHAR *Text, EName Event);
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
 };
 
 // Engine.Player and Engine.PlayerController, as far as this function reads them.

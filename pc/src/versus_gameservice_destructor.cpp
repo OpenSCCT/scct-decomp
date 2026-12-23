@@ -5,6 +5,7 @@
 // is known by its offset only. Of the element types only the size and the destructor matter here.
 #include "versus_member_array_types.h"
 #include "unreal_subsystem.h"
+#include "versus_core_exec.h"
 
 struct FGameServiceAccount {
     FString Name;
@@ -13,12 +14,6 @@ struct FGameServiceAccount {
 };
 struct FGameServiceMatch { BYTE unk_0[0x414]; };
 struct FGameServiceResult { BYTE unk_0[0x44]; };
-
-// The second base of the class below, an interface. Its vtable pointer is at 0x28.
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, class FOutputDevice &Ar) = 0;
-};
 
 // The base of UGameServiceSubsystem. Its destructor is at 0x16a9f0. The name is invented.
 class UMatchmakingSubsystem : public USubsystem, public FExec {

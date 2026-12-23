@@ -7,8 +7,9 @@
 
 #include "versus_build.h"
 #include "versus_malloc.h"
+#include "versus_core_field_hash.h"
+#include "versus_core_names.h"
 
-typedef double DOUBLE;
 typedef unsigned int SOCKET;
 
 class UClass;
@@ -90,15 +91,6 @@ public:
     FString &operator=(const FString &Other);
 };
 
-enum EName { NAME_None = 0, NAME_Unnamed_f27 = 0xf27 };
-
-class FName {
-public:
-    INT Index;
-
-    FName(EName N) : Index(N) {}
-};
-
 struct in_addr {
     DWORD s_addr;
 };
@@ -133,11 +125,6 @@ extern INT GSocketState_10c74730;       // cleared when the socket fails; name i
 
 class UStruct;
 class UFunction;
-
-struct FFieldHash {
-    void *Entries;
-    INT   HashCount;
-};
 
 struct FStateFrame {
     BYTE     unk_0[0x18];

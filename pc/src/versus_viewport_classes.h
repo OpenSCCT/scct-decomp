@@ -9,6 +9,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "unreal_name.h"
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
+#include "versus_core_unknown.h"
 
 enum ENoInit { E_NoInit };
 enum { INDEX_NONE = -1 };
@@ -20,14 +23,6 @@ extern const FVector *GMath_Zero;
 
 double appSeconds();
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:
@@ -105,20 +100,7 @@ public:
 extern FOutputDevice *GError;
 extern FOutputDevice *GLog;
 
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
-};
-
 class UClass;
-
-class FUnknown {
-public:
-    FUnknown() {}
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-};
 
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
 

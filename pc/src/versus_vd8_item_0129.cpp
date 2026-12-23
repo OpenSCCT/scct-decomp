@@ -9,6 +9,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 typedef unsigned int UINT;
 typedef char *va_list;
@@ -23,15 +24,6 @@ extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FOutputDevice
 {

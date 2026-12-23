@@ -7,19 +7,13 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
 
 enum { INDEX_NONE = -1 };
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR *Src);
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 template<class T> class TArray {
 public:
@@ -307,11 +301,6 @@ public:
     void Draw(FGeometricCanvas *Canvas, UBOOL bTree, UBOOL bElements);
 
     BYTE unk_0[0x4];
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
 };
 
 class UNetDriver : public UObject, public FExec {

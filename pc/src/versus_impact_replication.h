@@ -6,25 +6,14 @@
 #include "unreal_types.h"
 #include "unreal_math.h"
 #include "unreal_containers.h"
+#include "versus_core_unknown.h"
+#include "versus_core_field_hash.h"
+#include "versus_core_names.h"
 
 // The declarations down to UClass repeat versus_pawn_action_events.h, which this header cannot
 // include: its AActor leaves bit 12 of the flags at +0x2e8 unnamed. Engine.Actor.bHidden is that
 // bit: both replication lists test it and then look the property up by NAME_bHidden.
 #ifndef VERSUS_NAME_H
-enum EName {
-#define REGISTER_NAME(symbol, index, flags, text) NAME_##symbol = index,
-#include "versus_hardcoded_names.inl"
-#undef REGISTER_NAME
-};
-
-class FName {
-public:
-    INT Index;
-    FName() {}
-    INT GetIndex() const { return Index; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    FName(EName Name) : Index(Name) {}
-};
 
 #endif
 
@@ -44,13 +33,6 @@ struct FFrame : public FOutputDevice {
     BYTE *Locals;
 
     void Step(UObject *Context, void *const Result);
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown {
@@ -241,11 +223,6 @@ public:
 struct FFieldHashEntry {
     UObject *Field;
     INT Next;
-};
-
-struct FFieldHash {
-    INT HashCount;
-    FFieldHashEntry *Entries;
 };
 
 class UField : public UObject {

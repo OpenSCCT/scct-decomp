@@ -1,16 +1,9 @@
 // Work item 0377: Versus RVA 0x119860 and 0x1198a0. LTCG (VC7.0 /GL, /LTCG).
 // 0x119860 allocates "FCollisionOctree::RootNode", so the class is taken as
 // Unreal's FCollisionOctree (fields beyond the root node are unnamed).
-typedef unsigned short TCHAR;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef int INT;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {

@@ -7,14 +7,7 @@
 // each of the five on the way out. The original held a block of code that was compiled out.
 #include "versus_build.h"
 #include "unreal_types.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 class FExec;
 

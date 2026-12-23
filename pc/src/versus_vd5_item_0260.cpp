@@ -4,15 +4,9 @@
 // Member names other than Unreal's own are neutral (Field_<offset>).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 
 template <class T> struct TArray {

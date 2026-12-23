@@ -7,6 +7,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -18,14 +20,6 @@ __declspec(dllimport) int __cdecl wcscmp(const TCHAR *A, const TCHAR *B);
 __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 }
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 extern const TCHAR FArrayAddTag[];      // L"FArray::Add"
 extern const TCHAR FArrayTag[];         // L"FArray"
@@ -178,11 +172,6 @@ public:
     virtual void Tick(FLOAT DeltaTime);
 };
 
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Command, void *Ar) = 0;
-};
-
 enum EProfileOperation {
     PROFILE_GetList = 1,
     PROFILE_Write = 2,
@@ -203,7 +192,7 @@ public:
     virtual void Virtual26();
     virtual void Virtual27();
     virtual void StartNextOperation();
-    virtual UBOOL Exec(const TCHAR *Command, void *Ar);
+    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 
     INT CurrentOperation() const { return Depth ? Operations[0] : 0; }
     void FinishOperation(INT Operation);    // RVA 0xe5dc0
@@ -230,7 +219,7 @@ public:
     virtual ~UPCSaveGameDevice();
     virtual void Tick(FLOAT DeltaTime);
     virtual void StartNextOperation();
-    virtual UBOOL Exec(const TCHAR *Command, void *Ar);
+    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 
     void UseProfile();
     void WriteProfile();

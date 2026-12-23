@@ -5,10 +5,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FName {
-    INT Index;
-};
+#include "versus_core_names.h"
 
 struct FVector {
     FLOAT X, Y, Z;

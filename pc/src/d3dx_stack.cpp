@@ -1,29 +1,12 @@
 // D3DX8 cd3dxstack.obj, DWORD and string stack storage.
 
-#include "d3dx_buffer.h"
-#include "windows_dispatch_types.h"
+#include "versus_d3dx_stacks.h"
+#include "windows_result_codes.h"
 
-static const HRESULT E_OUTOFMEMORY = (HRESULT)0x8007000EL;
-static const HRESULT E_FAIL = (HRESULT)0x80004005L;
 static const unsigned int StackGrowth = 16;
 
 extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
-
-class CD3DXDwStack {
-public:
-    CD3DXDwStack();
-    ~CD3DXDwStack();
-    HRESULT Push(DWORD value);
-    HRESULT Pop(DWORD *value);
-    HRESULT GetLastError();
-
-private:
-    DWORD *values;
-    unsigned int count;
-    unsigned int capacity;
-    HRESULT error;
-};
 
 CD3DXDwStack::CD3DXDwStack() : values(0), count(0), capacity(0), error(S_OK) {}
 
@@ -62,22 +45,6 @@ HRESULT CD3DXDwStack::Pop(DWORD *value) {
     }
     return S_OK;
 }
-
-class CD3DXSzStack {
-public:
-    CD3DXSzStack();
-    ~CD3DXSzStack();
-    HRESULT Push(char *value);
-    HRESULT GetLastError();
-    HRESULT GenerateStringBuffer(ID3DXBuffer **buffer);
-
-private:
-    char **values;
-    unsigned int count;
-    unsigned int capacity;
-    HRESULT error;
-    unsigned int totalLength;
-};
 
 CD3DXSzStack::CD3DXSzStack() : values(0), count(0), capacity(0), error(S_OK), totalLength(0) {}
 

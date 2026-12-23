@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_core_unknown.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -60,13 +61,6 @@ struct FPointRegion {
 struct FStateFrame {
     BYTE  unk_00[0x1c];
     QWORD ProbeMask;
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown {

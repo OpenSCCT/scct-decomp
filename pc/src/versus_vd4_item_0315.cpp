@@ -2,6 +2,7 @@
 // FVector/FCoords/FScale math helpers (Core UnMath.h) plus an owner-chain walk.
 
 #include "versus_global_math.h"
+#include "versus_malloc.h"
 
 template <class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
@@ -81,13 +82,6 @@ UnnamedBase_86200 *UnnamedClass_86200::GetTopOwner()
 // a TArray of 32-byte elements at +0x1c (destructor 0x1ee510, built in this
 // LTCG module) and a 2-byte-element array at +0x44 (destructor 0xc4e0, plain
 // thiscall from another module). Class and element names are neutral.
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const unsigned short *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const unsigned short *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:

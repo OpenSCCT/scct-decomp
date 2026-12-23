@@ -1,6 +1,7 @@
 // Work item 0094: UObject core helpers (RVA 0x15cb0-0x15e6c).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 #define RF_Destroyed 0x80000000
@@ -22,12 +23,6 @@ class ULinkerLoad
 public:
     BYTE unk_0[0x84];
     FObjectExport *ExportMap;
-};
-
-struct FNameEntry
-{
-    BYTE unk_0[0xc];
-    TCHAR Name[1];
 };
 
 extern UObject **GObjObjects_Data;   // UObject::GObjObjects.Data

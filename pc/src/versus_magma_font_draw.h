@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -16,21 +17,6 @@ struct FColor {
 
     FColor() {}
     FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
-
-enum EName {
-    NAME_None = 0,
-    NAME_SHudTextures = 0x171,
-    NAME_HUD_optimize = 0x22b,
-    NAME_MN_boutons = 0x438
-};
-
-class FName {
-public:
-    INT Index;
-
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
 };
 
 class UClass;

@@ -3,18 +3,9 @@
 // AActor::execPlayerCanSeeMe with its TestCanSeeMe helper (LTCG).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
-
-enum EName { NAME_None = 0 };
-
-class FName
-{
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-};
 
 // UE2 FStateFrame: probe mask lives at +0x1c.
 #pragma pack(push, 4)

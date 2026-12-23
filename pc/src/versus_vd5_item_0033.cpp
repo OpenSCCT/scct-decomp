@@ -3,14 +3,7 @@
 // It builds a packed code list from a 16-group table of (a,b) pairs and
 // links itself into the owner's list at owner+0x40b4.
 #include "versus_shader_declaration.h"
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 template<class T> class TArray
 {

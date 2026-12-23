@@ -3,18 +3,9 @@
 // Pairs TArray at +0, Hash at +0xc, HashCount at +0x10). LTCG: this on the
 // stack, ret 4. The Pairs array destructor (retail 0x1afb4d0, also LTCG with
 // this on the stack) is called out of line.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void appFree(void *Original) { GMalloc->Free(Original); }
 

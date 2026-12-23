@@ -1,47 +1,6 @@
 // versus_unicows_resolve_thunk.cpp -- Microsoft Layer for Unicode: binding of one thunk
 
-#include "versus_unicows_resolve.h"
-
-// The declarations below repeat versus_unicows_resolve_private.h without its volatile platform state:
-// retail stores the state here and jumps on without reading it back.
-typedef struct UnicowsMemoryBasicInformation {
-    void *BaseAddress;
-    void *AllocationBase;
-    unsigned long AllocationProtect;
-    unsigned long RegionSize;
-    unsigned long State;
-    unsigned long Protect;
-    unsigned long Type;
-} UnicowsMemoryBasicInformation;
-
-typedef struct UnicowsModuleCache {
-    const char *Name;
-    void *Handle;
-} UnicowsModuleCache;
-
-typedef void *(__stdcall *UnicowsLoadLibraryA)(const char *);
-typedef int (__stdcall *UnicowsFreeLibrary)(void *);
-typedef long (__stdcall *UnicowsInterlockedExchange)(long *, long);
-typedef unsigned long (__stdcall *UnicowsGetVersion)(void);
-typedef unsigned long (__stdcall *UnicowsVirtualQuery)(const void *, UnicowsMemoryBasicInformation *,
-                                                       unsigned long);
-typedef int (__stdcall *UnicowsFlushInstructionCache)(void *, const void *, unsigned long);
-
-extern "C" {
-extern UnicowsLoadLibraryA g_unicowsLoadLibraryA;
-extern UnicowsFreeLibrary g_unicowsFreeLibrary;
-extern UnicowsInterlockedExchange g_unicowsInterlockedExchange;
-extern UnicowsGetVersion g_unicowsGetVersion;
-extern UnicowsVirtualQuery g_unicowsVirtualQuery;
-extern UnicowsFlushInstructionCache g_unicowsFlushInstructionCache;
-extern UnicowsModuleCache g_unicowsModuleCache[];
-extern unsigned long g_unicowsPlatformState;
-extern void *unk_374c84;
-
-void *LoadGodot(void);
-int __cdecl strcmp(const char *, const char *);
-}
-#pragma intrinsic(strcmp)
+#include "versus_unicows_resolve_private.h"
 
 /*
 ================

@@ -7,6 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -16,10 +17,6 @@ struct FBox {
     FVector Min, Max;
 
     UBOOL CheckValid() const;
-};
-
-struct FName {
-    INT Index;
 };
 
 class FArray {

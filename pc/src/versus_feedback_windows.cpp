@@ -5,7 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 
-typedef void *HWND;
+typedef struct HWND__ *HWND;
 struct POINT { INT x, y; };
 struct MSG {
     HWND hwnd;

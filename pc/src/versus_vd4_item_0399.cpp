@@ -11,7 +11,9 @@
 // The destructor's call to Destroy() binds to the vtable slot the retail code
 // reads ([vftable + 0x24]); it is written as a qualified call through a
 // dllimport declaration so the verifier binds that address by name.
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
+
 
 class FString
 {
@@ -47,15 +49,6 @@ struct UnnamedRecord_a7d70
 UnnamedRecord_a7d70::~UnnamedRecord_a7d70()
 {
 }
-
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const unsigned short* Tag);
-    virtual void* Realloc(void* Original, DWORD Count, const unsigned short* Tag);
-    virtual void Free(void* Original);
-};
-extern FMalloc* GMalloc;
 
 class FArray
 {

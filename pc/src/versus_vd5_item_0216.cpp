@@ -6,18 +6,9 @@
 // The TArray/FString declarations are copied from the published unit for
 // 0xc4e0-0xc7d0 so the link gives TArray<FString>::operator= (0xc6a0) its
 // retail convention (this in EAX, Other in EDI); it matches 0xc6a0 too.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 // Retail 0x10c10944.
 extern const TCHAR FArray_ProtectedCstorTag[]; // L"Farray::protectedcstor"

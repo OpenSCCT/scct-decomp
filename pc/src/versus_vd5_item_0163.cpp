@@ -11,20 +11,14 @@
 //           at 0xe8/0xf0 and 0x124/0x12c that this layout does not model yet.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef char *va_list;
 typedef unsigned int size_t;
 
 #pragma pack(push, 4) // UE2 packs its classes to 4 bytes
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Dest, size_t Count, const TCHAR *Fmt, va_list Args);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 extern "C" size_t __cdecl wcslen(const TCHAR *S);
@@ -138,16 +132,6 @@ struct UnnamedRecord_ca9b0
     TArray<FString> E;      // 0x28
     FString F;              // 0x34
     INT G;                  // 0x40
-};
-
-// ---------------------------------------------------------------- objects
-enum EName { NAME_Log = 0x24c, NAME_Unnamed_1411 = 0x1411 };
-
-class FName
-{
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
 };
 
 class UFunction;
@@ -299,7 +283,7 @@ void UnnamedObject_cab00::eventUnnamed_1411(BYTE B)
 {
     struct { BYTE B; } Parms;
     Parms.B = B;
-    ProcessEvent(FindFunctionChecked(NAME_Unnamed_1411), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN), &Parms);
 }
 #pragma auto_inline(on)
 

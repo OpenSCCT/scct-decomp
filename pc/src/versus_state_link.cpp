@@ -20,24 +20,25 @@ void UState::Link(FArchive &Ar, UBOOL bLinkProperties)
 
     // The table proper is followed by the entries that collide.
     if (FieldCount > 8)
-        FieldHashCount = RoundUpToPowerOfTwo(FieldCount) / 8;
+        FieldHash.HashCount = RoundUpToPowerOfTwo(FieldCount) / 8;
     else
-        FieldHashCount = 2;
-    FieldHash = (FFieldHash *)GMalloc->Malloc(
-        (FieldHashCount + FieldCount) * sizeof(FFieldHash), L"FieldHash");
-    memset(FieldHash, 0, (FieldHashCount + FieldCount) * sizeof(FFieldHash));
+        FieldHash.HashCount = 2;
+    FieldHash.Entries = (FFieldHashEntry *)GMalloc->Malloc(
+        (FieldHash.HashCount + FieldCount) * sizeof(FFieldHashEntry), L"FieldHash");
+    memset(FieldHash.Entries, 0, (FieldHash.HashCount + FieldCount) * sizeof(FFieldHashEntry));
     for (TFieldIterator<UStruct> It(this); It && It->GetOuter() == this; ++It) {
-        INT i = It->GetFName().Index & (FieldHashCount - 1);
-        for (FFieldHash *Entry = &FieldHash[i]; Entry->Next; Entry = &FieldHash[i])
+        INT i = It->GetFName().Index & (FieldHash.HashCount - 1);
+        for (FFieldHashEntry *Entry = &FieldHash.Entries[i]; Entry->Next;
+             Entry = &FieldHash.Entries[i])
             i = Entry->Next;
-        if (FieldHash[i].Field) {
-            FieldHash[i].Next = FieldHashCount + ChainCount;
-            i = FieldHashCount + ChainCount++;
+        if (FieldHash.Entries[i].Field) {
+            FieldHash.Entries[i].Next = FieldHash.HashCount + ChainCount;
+            i = FieldHash.HashCount + ChainCount++;
         }
-        FieldHash[i].Field = *It;
+        FieldHash.Entries[i].Field = *It;
     }
-    FieldHash = (FFieldHash *)GMalloc->Realloc(
-        FieldHash, (FieldHashCount + ChainCount) * sizeof(FFieldHash), L"FieldHash");
+    FieldHash.Entries = (FFieldHashEntry *)GMalloc->Realloc(
+        FieldHash.Entries, (FieldHash.HashCount + ChainCount) * sizeof(FFieldHashEntry), L"FieldHash");
 }
 
 // Scaffolding for the link, not part of the unit.

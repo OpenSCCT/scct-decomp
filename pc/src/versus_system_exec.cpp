@@ -2,9 +2,10 @@
 #define SYSTEM_OBJECT_COPIES
 #include "versus_system_object.h"
 #include "versus_app_memzero.h"
+#include "versus_malloc.h"
 
-typedef void *HINSTANCE;
-typedef void *HWND;
+typedef struct HINSTANCE__ *HINSTANCE;
+typedef struct HWND__ *HWND;
 
 struct MEMORYSTATUS {
     DWORD dwLength;
@@ -29,13 +30,6 @@ extern DWORD (__stdcall *GetModuleFileNamePtr)(HINSTANCE Module, TCHAR *Filename
 extern HINSTANCE (__stdcall *ShellExecutePtr)(HWND Window, const TCHAR *Operation,
     const TCHAR *File, const TCHAR *Parameters, const TCHAR *Directory, INT ShowCmd);
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 inline void *appMalloc(DWORD Count, const TCHAR *Tag) { return GMalloc->Malloc(Count, Tag); }
 
 class FOutputDevice {

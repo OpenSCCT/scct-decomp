@@ -3,15 +3,10 @@
 // The constructor marks the device's cached states as unknown. Classes and members follow
 // versus_d3d_device_destructor.cpp; an unk_ member is known by its offset only.
 #include "versus_member_array_types.h"
+#include "versus_core_exec.h"
 
 extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 #pragma intrinsic(memset)
-
-// The interface at 0x28 of every subsystem.
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, class FOutputDevice &Ar);
-};
 
 class USubsystem : public UObject, public FExec {
 public:
@@ -21,6 +16,7 @@ public:
 class URenderDevice : public USubsystem {
 public:
     virtual ~URenderDevice();                   // 0x605d0
+    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 
     DWORD unk_2c;
     DWORD unk_30;

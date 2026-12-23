@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_malloc.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -56,15 +57,6 @@ FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const 
 {
 }
 #pragma auto_inline(on)
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc; // 0x10c73bf0
 
 struct FActorListNode;
 struct FDynamicActor;

@@ -6,16 +6,9 @@
 // and neighbouring work).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;                 // 0x10c73bf0
 
 class FArray
 {
@@ -46,24 +39,6 @@ inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 inline void appMemmove(void *D, const void *S, INT C) { memmove(D, S, C); }
 
 // ---- FName (retail 0x1091ff70: this in EBX, Name in EAX, FindType pushed) ----
-enum EFindName { FNAME_Find, FNAME_Add, FNAME_Intrinsic };
-class FName
-{
-public:
-    FName() {}
-    FName(const TCHAR *Name, EFindName FindType);
-    INT GetIndex() const { return Index; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(INT Other) const { return Index != Other; }
-    INT Index;
-};
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[64];
-};
 extern TArray<FNameEntry *> FName_Names;         // 0x10cc9e5c, FName::Names
 extern TArray<INT> FName_Available;              // 0x10cc9e68, FName::Available
 extern FNameEntry *FName_NameHash[4096];         // 0x10c7d4d8, FName::NameHash

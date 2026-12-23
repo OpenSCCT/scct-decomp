@@ -7,16 +7,8 @@
 //           AProjector version, then sets flag 0x40 on the object at +0x464.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const unsigned short *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const unsigned short *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray
 {

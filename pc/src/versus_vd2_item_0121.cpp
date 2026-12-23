@@ -1,18 +1,9 @@
 // Work item 0121: Versus RVA 0x1f8b0-0x1f9b9.
 // TMap<UObject*, V>::Rehash and TMap::Add, where V is an 8-byte value
 // (two dwords; its real type is unknown, so it is named FUnnamedValue_1f940).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class UObject
 {

@@ -2,6 +2,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -24,23 +26,6 @@ struct FRotator {
     UBOOL operator==(const FRotator &R) const;
 };
 
-enum EName {
-    NAME_None            = 0,
-    NAME_PROBEMIN        = 300,
-    NAME_EncroachingOn   = 0x147,
-    NAME_NotifyBump      = 0x15c,
-    NAME_PROBEMAX        = 364,
-    ENGINE_BulletWentTru = 0x9e7
-};
-
-struct FName {
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
-};
-
 struct FGuid;
 class UFunction;
 
@@ -51,13 +36,6 @@ struct FStateFrame {
     INT   LatentAction;
 };
 #pragma pack(pop)
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 
 class UObject : public FUnknown {
 public:
@@ -73,10 +51,10 @@ public:
 
     UBOOL IsProbing(FName ProbeName)
     {
-        return (ProbeName.GetIndex() < NAME_PROBEMIN ||
-                ProbeName.GetIndex() >= NAME_PROBEMAX ||
+        return (ProbeName.GetIndex() < NAME_ProbeFirst ||
+                ProbeName.GetIndex() >= NAME_ProbeEnd ||
                 !StateFrame ||
-                (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN))));
+                (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst))));
     }
 };
 
@@ -112,7 +90,7 @@ void AActor::eventBulletWentTru(AActor *Instigator, FVector HitLocation, FVector
     Parms.HitLocation = HitLocation;
     Parms.HitNormal = HitNormal;
     Parms.Momentum = Momentum;
-    ProcessEvent(FindFunctionChecked(ENGINE_BulletWentTru), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_BulletWentTru), &Parms);
 }
 
 // RVA 0x11dbf0: AController::eventNotifyBump

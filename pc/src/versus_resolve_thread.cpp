@@ -3,10 +3,7 @@
 // The function and lock names are invented; versus_resolve_info.cpp starts the thread.
 #include "versus_ipdrv_links.h"
 #include "versus_app_from_ansi.h"
-
-struct CRITICAL_SECTION {
-    BYTE unk_0[0x18];
-};
+#include "versus_windows_critical_section.h"
 
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION *Section);

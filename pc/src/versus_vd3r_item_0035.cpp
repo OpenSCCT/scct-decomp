@@ -1,6 +1,7 @@
 #include "versus_unicows_thunks.h"
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 // Work item 0035 (LTCG retry): Versus RVA 0x8930.
 // A window helper that packs two values and a string into a parameter block
@@ -11,15 +12,6 @@
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 void appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FString
 {

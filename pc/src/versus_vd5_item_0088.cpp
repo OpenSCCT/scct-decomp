@@ -6,6 +6,7 @@
 // engine's FSoundData (a TLazyArray<BYTE> plus the owning sound).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned int size_t;
 
@@ -63,8 +64,6 @@ public:
     FSoundData(USound* InOwner) : Owner(InOwner) {}
     void Load();
 };
-
-struct FName { INT Index; };
 
 class UObject
 {

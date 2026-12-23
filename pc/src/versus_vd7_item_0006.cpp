@@ -6,15 +6,12 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef void *HMeshAnim;
 
 #define RESULT_DECL void *const Result
-
-struct FName
-{
-    INT Index;
-};
 
 class UClass;
 struct FFrame;
@@ -182,14 +179,6 @@ extern TCHAR GCmdLine[];
 extern const TCHAR Text_LogFlushParam[];
 extern const TCHAR Text_Logf[];
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Dest, size_t Count, const TCHAR *Fmt, va_list Args);
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
 

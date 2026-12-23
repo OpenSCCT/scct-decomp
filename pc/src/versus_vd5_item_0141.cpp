@@ -13,10 +13,9 @@
 // Names are neutral where no strings or vtable labels identify the class.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
-
-class FName { public: INT Index; };
 
 class FArchive
 {

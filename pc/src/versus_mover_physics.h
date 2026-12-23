@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -53,14 +54,6 @@ struct FRotator {
     {
         return FRotator(appTrunc(Pitch * Scale), appTrunc(Yaw * Scale), appTrunc(Roll * Scale));
     }
-};
-
-enum EName { NAME_KeyFrameReached = 0x11b8 };
-
-struct FName {
-    INT Index;
-
-    FName(EName N) : Index(N) {}
 };
 
 class AActor;

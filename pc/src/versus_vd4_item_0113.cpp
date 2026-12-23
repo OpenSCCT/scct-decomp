@@ -8,17 +8,9 @@
 // the LTCG link gives `this` in EAX. operator delete frees through GMalloc.
 // The subclass is unnamed here (FArchive_1da30 is a neutral name): any of
 // the nine produces the same bytes.
-typedef unsigned short TCHAR;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void operator delete(void *Ptr)
 {

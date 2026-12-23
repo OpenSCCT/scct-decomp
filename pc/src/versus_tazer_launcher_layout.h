@@ -9,6 +9,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_field_hash.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl cos(double Value);
@@ -137,12 +138,6 @@ public:
 struct FFieldHashEntry {
     UObject *Field;
     INT      Next;
-};
-
-// The fields of one structure by name.
-struct FFieldHash {
-    INT              HashCount;
-    FFieldHashEntry *Entries;
 };
 
 class UState : public UObject {

@@ -5,6 +5,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef void *HANDLE;
 typedef unsigned int size_t;
@@ -51,16 +53,6 @@ const TCHAR *appGetSystemErrorMessage(INT Error = 0)
     return appGetSystemErrorMessage_Msg;
 }
 
-enum EName { NAME_Log = 0x24c };
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Dest, size_t Count, const TCHAR *Fmt, va_list Args);
 extern const TCHAR Text_Logf[]; // allocation tag
 

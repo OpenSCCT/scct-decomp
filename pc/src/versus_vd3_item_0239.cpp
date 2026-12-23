@@ -2,16 +2,8 @@
 // Class and member names are neutral: no vtable label or string identifies them.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 // Element held by pointer; slot 0 is a reset/cleanup virtual.
 class UnnamedElement_59730

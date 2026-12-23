@@ -8,20 +8,13 @@
 //   0x404a0 UStruct::StructCompare LTCG: this in EAX, B in EBX
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 #pragma pack(push, 4)
 typedef unsigned __int64 QWORD;
 
 extern TCHAR GEmptyTCHAR[]; // 0x10c10928, the empty string ""
 
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag) = 0;
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag) = 0;
-    virtual void Free(void* Original) = 0;
-};
-extern FMalloc* GMalloc;
 extern "C" __declspec(dllimport) void* __cdecl memmove(void* Dest, const void* Src, unsigned int Count);
 
 inline void appMemzero(void* Dest, INT Count)

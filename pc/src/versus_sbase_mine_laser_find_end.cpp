@@ -1,5 +1,5 @@
 // versus_sbase_mine_laser_find_end.cpp -- where the beam of a laser mine ends
-struct FName;
+class FName;
 
 #include "versus_sbase_hud_layout.h"
 

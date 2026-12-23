@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -50,14 +51,6 @@ ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);
     TCHAR_CALL_OS(SetPropW(Window, Name, Data), SetPropA(Window, TCHAR_TO_ANSI(Name), Data))
 #define RemovePropX(Window, Name) \
     TCHAR_CALL_OS(RemovePropW(Window, Name), RemovePropA(Window, TCHAR_TO_ANSI(Name)))
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {

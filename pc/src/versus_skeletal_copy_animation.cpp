@@ -2,11 +2,8 @@
 // The function name is invented from what it does. Channels of the pawns are copied in pairs with it.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
-
-struct FName {
-    INT Index;
-};
 
 struct MeshAnimChannel {                // 0x90 bytes
     BYTE unk_0[4];

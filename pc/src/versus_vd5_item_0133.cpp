@@ -5,12 +5,8 @@
    UpdateBlendAlpha, SetAnimSequence); 0xc0250 is vtable slot 62. */
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
-
-class FName {
-public:
-    INT Index;
-};
 
 class FArray {
 public:

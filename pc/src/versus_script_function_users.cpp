@@ -2,12 +2,8 @@
 //
 // Compiled without /GL, so that the link keeps the ordinary convention the lookup has in retail.
 // Not a unit.
-class FName {
-public:
-    int Index;
+#include "versus_core_names.h"
 
-    FName(int InIndex) : Index(InIndex) {}
-};
 class UFunction;
 class UObject {
 public:

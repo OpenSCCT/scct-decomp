@@ -3,19 +3,7 @@
 // TMap<UObject*, 8-byte value> instantiation, all LTCG (register conventions).
 #include "versus_build.h"
 #include "unreal_object.h"
-
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 class FArray
 {

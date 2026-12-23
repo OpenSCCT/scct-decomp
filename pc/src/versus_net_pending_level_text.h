@@ -8,6 +8,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_guid.h"
+#include "versus_core_names.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -107,24 +109,7 @@ public:
     FString String(UBOOL bFullyQualified = 0) const;
 };
 
-struct FNameEntry {
-    INT         Index;
-    DWORD       Flags;
-    FNameEntry *HashNext;
-    TCHAR       Name[1];
-};
 extern TArray<FNameEntry *> FName_Names;    // the global name table
-
-enum EName { NAME_None = 0, NAME_Log = 588, NAME_TravelError = 0x1411 };
-
-class FName {
-public:
-    INT Index;
-
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
-    const TCHAR *operator*() const { return FName_Names(Index)->Name; }
-};
 
 class FOutputDevice {
 public:
@@ -184,13 +169,6 @@ template <class T> T *Cast(UObject *Src)
 {
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
 }
-
-struct FGuid {
-    DWORD A, B, C, D;
-
-    FGuid() {}
-    FGuid(DWORD InA, DWORD InB, DWORD InC, DWORD InD) : A(InA), B(InB), C(InC), D(InD) {}
-};
 
 class FArchive {
 public:
@@ -329,7 +307,7 @@ public:
     {
         struct { BYTE Reason; } Parms;
         Parms.Reason = Reason;
-        ProcessEvent(FindFunctionChecked(NAME_TravelError), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN), &Parms);
     }
 };
 extern UTravelNotify *GTravelNotifyObject;

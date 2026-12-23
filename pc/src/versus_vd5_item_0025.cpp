@@ -2,10 +2,7 @@
 // Builds a dotted path string for an entry of a parent-linked table.
 // Class identity unknown, hence the neutral name UnnamedClass_58130.
 #include "versus_integer_types.h"
-
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_core_names.h"
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscat(TCHAR* Dest, const TCHAR* Src);
 INT appSprintf(TCHAR* Dest, const TCHAR* Fmt, ...);
@@ -24,12 +21,6 @@ protected:
     INT ArrayMax;
 };
 
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry* HashNext;
-    TCHAR Name[1];
-};
 extern FNameEntry** FName_Names;                     // FName::Names.Data
 
 class UObject {

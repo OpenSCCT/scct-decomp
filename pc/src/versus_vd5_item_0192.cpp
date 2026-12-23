@@ -6,17 +6,10 @@
 //          as 0x60380: LTCG passes this in ESI and InOffset in ECX.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 enum ECppProperty { EC_CppProperty };
-enum EName { NAME_None, NAME_Unnamed_b4d = 0xb4d };
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-};
 
 class FArray
 {
@@ -92,7 +85,7 @@ void UnnamedObject_e2fc0::eventUnnamed_b4d(const FString &S, DWORD D)
     } Parms;
     Parms.S = S;
     Parms.D = D;
-    ProcessEvent(FindFunctionChecked(NAME_Unnamed_b4d), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_ClientMessage), &Parms);
 }
 
 // ---------------------------------------------------------------------------

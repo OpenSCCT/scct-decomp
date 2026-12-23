@@ -5,29 +5,11 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
-
-enum EName
-{
-    NAME_None     = 0,
-    NAME_PROBEMIN = 0x12c,
-    NAME_PROBEMAX = 0x16c,
-    NAME_Probe135 = 0x135, // neutral name (probe bit 9)
-    NAME_Probe145 = 0x145, // neutral name (probe bit 25)
-    NAME_Probe14b = 0x14b, // neutral name (probe bit 31)
-    NAME_Probe161 = 0x161, // neutral name (probe bit 53)
-};
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-    INT GetIndex() const { return Index; }
-};
 
 struct FVector
 {
@@ -36,14 +18,6 @@ struct FVector
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
 };
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 extern const TCHAR MemChunk_Tag[];
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
@@ -128,10 +102,10 @@ public:
 
     UBOOL IsProbing(FName ProbeName)
     {
-        return ProbeName.GetIndex() < NAME_PROBEMIN
-            || ProbeName.GetIndex() >= NAME_PROBEMAX
+        return ProbeName.GetIndex() < NAME_ProbeFirst
+            || ProbeName.GetIndex() >= NAME_ProbeEnd
             || !StateFrame
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
     }
 };
 
@@ -167,18 +141,18 @@ public:
 // RVA 0x12f660 (LTCG: this in ESI).
 void AActor::eventProbe145()
 {
-    if (IsProbing(NAME_Probe145))
-        ProcessEvent(FindFunctionChecked(NAME_Probe145), 0);
+    if (IsProbing(NAME_EndedRotation))
+        ProcessEvent(FindFunctionChecked(NAME_EndedRotation), 0);
 }
 
 // RVA 0x12f6a0 (LTCG: this in ESI, arg on stack, ret 4).
 void AActor::eventProbe14b(INT A)
 {
-    if (IsProbing(NAME_Probe14b))
+    if (IsProbing(NAME_PostTouch))
     {
         struct { INT A; } Parms;
         Parms.A = A;
-        ProcessEvent(FindFunctionChecked(NAME_Probe14b), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_PostTouch), &Parms);
     }
 }
 
@@ -187,11 +161,11 @@ UBOOL AActor::eventProbe161(FVector V, INT A)
 {
     struct AActor_eventProbe161_Parms { FVector V; INT A; UBOOL ReturnValue; } Parms;
     Parms.ReturnValue = 0;
-    if (IsProbing(NAME_Probe161))
+    if (IsProbing(NAME_NotifyHitWall))
     {
         Parms.V = V;
         Parms.A = A;
-        ProcessEvent(FindFunctionChecked(NAME_Probe161), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_NotifyHitWall), &Parms);
     }
     return Parms.ReturnValue;
 }
@@ -199,12 +173,12 @@ UBOOL AActor::eventProbe161(FVector V, INT A)
 // RVA 0x12f760 (LTCG: this in ESI, args on stack, ret 0x10).
 void AActor::eventProbe135(FVector V, INT A)
 {
-    if (IsProbing(NAME_Probe135))
+    if (IsProbing(NAME_HitWall))
     {
         struct AActor_eventProbe135_Parms { FVector V; INT A; } Parms;
         Parms.V = V;
         Parms.A = A;
-        ProcessEvent(FindFunctionChecked(NAME_Probe135), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_HitWall), &Parms);
     }
 }
 

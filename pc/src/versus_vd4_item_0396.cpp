@@ -2,6 +2,9 @@
 // UVertexStreamVECTOR (class size 0x44) derives from UVertexStreamBase, whose
 // destructor is published as UnnamedClass3098A0 at 0xa6df0; its vertex array
 // (TArray<FVector>) lives at offset 0x38.
+#include "versus_build.h"
+#include "versus_malloc.h"
+
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
 
@@ -20,13 +23,6 @@ public:
     int ArIsSaving;
 };
 
-class FMalloc {
-public:
-    virtual void *Malloc(unsigned long Count, const unsigned short *Tag);
-    virtual void *Realloc(void *Original, unsigned long Count, const unsigned short *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 extern const unsigned short TArray_SerializeTag[];
 
 struct FCompactIndex { int Value; };

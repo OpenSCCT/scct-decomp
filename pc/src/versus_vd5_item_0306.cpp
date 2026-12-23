@@ -7,11 +7,7 @@
 //   SpawnParticles(OldLeftover, Rate, DeltaTime) override.
 #include "versus_build.h"
 #include "unreal_object.h"
-
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-typedef float FLOAT;
+#include "versus_malloc.h"
 
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
@@ -21,15 +17,6 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max_) { return 
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FArray
 {

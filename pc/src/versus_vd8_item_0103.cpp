@@ -1,18 +1,10 @@
 // w4_item_0103.cpp -- Versus RVA 0x150c40
 // Neutral class names are used because retail does not expose original names here.
 
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "versus_malloc.h"
+
 typedef unsigned int size_t;
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-
-extern FMalloc *GMalloc;
 
 // Custom STL-style allocator backed by GMalloc (Magma allocator pattern).
 class FEngineAllocator {

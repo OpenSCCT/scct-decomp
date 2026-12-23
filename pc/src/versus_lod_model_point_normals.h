@@ -7,6 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 extern "C" __declspec(dllimport) DOUBLE __cdecl floor(DOUBLE X);
@@ -16,14 +17,6 @@ inline FLOAT appSqrt(FLOAT Value) { return ((FLOAT)sqrt(Value)); }
 inline INT appTrunc(FLOAT Value) { return (INT)Value; }
 inline INT appFloor(FLOAT Value) { return appTrunc(floor(Value)); }
 inline INT appRound(FLOAT Value) { return appFloor(Value + 0.5f); }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:

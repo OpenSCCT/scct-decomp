@@ -2,14 +2,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "unreal_name.h"
+#include "versus_core_guid.h"
 
 enum ENativeConstructor { EC_NativeConstructor };
-
-struct FGuid
-{
-    DWORD A, B, C, D;
-    FGuid(DWORD InA, DWORD InB, DWORD InC, DWORD InD) : A(InA), B(InB), C(InC), D(InD) {}
-};
 
 class UObject;
 typedef void (UObject::*StaticConstructorType)();

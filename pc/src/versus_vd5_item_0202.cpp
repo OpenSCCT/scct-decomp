@@ -6,6 +6,7 @@
 // UnnamedClass_4bc0: neutral name (see versus_vd2_item_0007.cpp).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 class UnnamedClass_4bc0
 {
@@ -112,14 +113,6 @@ public:
     UBOOL ArIsSaving;   // +0x14
 };
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 extern const TCHAR TArrayBYTE_Tag[];
 
 class FArray

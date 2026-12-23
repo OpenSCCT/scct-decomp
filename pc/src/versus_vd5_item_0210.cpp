@@ -1,6 +1,8 @@
 // Work item 0210: UGameEngine helpers around RVA 0xe7670-0xe7af4.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
 
 
 struct FVector {
@@ -41,11 +43,6 @@ public:
     BYTE ObjectPad[0x24];
 };
 
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, void *Ar);
-};
-
 class FString {
 public:
     TCHAR *Data;
@@ -71,14 +68,6 @@ inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 extern "C" __declspec(dllimport) TCHAR *wcsncpy(TCHAR *Dest, const TCHAR *Src, unsigned int Count);
 inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT Max) { wcsncpy(Dest, Src, Max); Dest[Max - 1] = 0; return Dest; }
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:
@@ -235,6 +224,7 @@ class UEngine : public USubsystem {
 public:
     UEngine() {}
     ~UEngine();
+    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
     BYTE EnginePad2C[0x30 - 0x2C];
     UClient *Client;                   // +0x30
 };

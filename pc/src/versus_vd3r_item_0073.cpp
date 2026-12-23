@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_malloc.h"
 
 enum EName { NAME_None = 0 };
 enum EFindName { FNAME_Find = 0, FNAME_Add = 1, FNAME_Intrinsic = 2 };
@@ -87,14 +88,6 @@ __declspec(noinline) DWORD appStrihash( const TCHAR* Data )
 	}
 	return Hash;
 }
-class FMalloc
-{
-public:
-	virtual void* Malloc( DWORD Count, const TCHAR* Tag ) = 0;
-	virtual void* Realloc( void* Original, DWORD Count, const TCHAR* Tag ) = 0;
-	virtual void Free( void* Original ) = 0;
-};
-extern FMalloc* GMalloc;
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen( const TCHAR* S );
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscpy( TCHAR* D, const TCHAR* S );
 // RVA 0x3b590 (out of line, name in EDI).

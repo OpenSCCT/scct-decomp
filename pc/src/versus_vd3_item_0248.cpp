@@ -6,9 +6,10 @@
 // Class names are not recovered; neutral names are used. Name and package are
 // passed as name indices converted implicitly to FName (constructed in place);
 // the config name comes from an inline StaticConfigName() returning FName.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_core_guid.h"
+#include "versus_core_names.h"
+
 typedef unsigned int size_t;
 extern "C" void *memset(void *, int, size_t);
 #pragma intrinsic(memset)
@@ -18,19 +19,6 @@ enum EInternal { EC_Internal };
 
 inline void *operator new(size_t Size, EInternal *Mem) { return (void *)Mem; }
 inline void operator delete(void *Object, EInternal *Mem) {}
-
-struct FGuid
-{
-    DWORD A, B, C, D;
-    FGuid(DWORD InA, DWORD InB, DWORD InC, DWORD InD) : A(InA), B(InB), C(InC), D(InD) {}
-};
-
-// In this build native class and package names are passed as name indices.
-struct FName
-{
-    INT Index;
-    FName(INT InIndex) : Index(InIndex) {}
-};
 
 class UClass;
 

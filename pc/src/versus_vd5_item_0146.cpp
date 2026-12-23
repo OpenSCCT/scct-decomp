@@ -10,20 +10,8 @@
 //   0xc3d80 TArray<FUnnamed6_c3b00>(const TArray&)  (this on stack, Other in EDI)
 // Names are neutral: no vtable labels or strings identify the record.
 
-typedef unsigned short TCHAR;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
 extern const TCHAR FArray_ProtectedCstorTag[]; // L"Farray::protectedcstor" 0x10c10944
 

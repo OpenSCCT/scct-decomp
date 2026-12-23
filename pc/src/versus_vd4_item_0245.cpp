@@ -9,16 +9,8 @@
 // only so the linker gives them retail's conventions.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
-
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag) = 0;
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag) = 0;
-    virtual void Free(void* Original) = 0;
-};
-extern FMalloc* GMalloc;                     // 0x10c73bf0
 
 extern const TCHAR FArrayTag[];              // 0x10c10974, TEXT("FArray")
 extern const TCHAR HashMapHashTag[];         // 0x10c7495c, TEXT("HashMapHash")

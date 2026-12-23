@@ -1,6 +1,8 @@
 /* crt_versus_security_cookie.c -- buffer overrun check of the static C runtime: the cookie and
    what happens when it was overwritten */
 
+#include "crt_versus_private.h"
+
 typedef struct {
     unsigned long LowPart;
     long HighPart;
@@ -19,8 +21,6 @@ __declspec(dllimport) int __stdcall QueryPerformanceCounter(LargeInteger *count)
 __declspec(dllimport) __declspec(noreturn) void __stdcall ExitProcess(unsigned int code);
 
 void __cdecl __security_error_handler(int code, void *data);
-
-extern unsigned long __security_cookie;
 
 /* report_failure: tells the security error handler of the overrun and ends the process. */
 void __cdecl report_failure(void) {

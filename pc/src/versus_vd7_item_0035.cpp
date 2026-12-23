@@ -2,15 +2,13 @@
 
 #include "versus_build.h"
 #include "unreal_containers.h"
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 typedef unsigned __int64 QWORD;
 
 #define NULL 0
 
 #pragma pack(push, 4)
-
-enum EName {
-    NAME_None = 0
-};
 
 enum ENetRole {
     ROLE_None      = 0,
@@ -28,18 +26,6 @@ class UState;
 class UFunction;
 struct FFrame;
 struct FStateFrame;
-
-class FName {
-public:
-    INT Index;
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 
 class UObject : public FUnknown {
 public:

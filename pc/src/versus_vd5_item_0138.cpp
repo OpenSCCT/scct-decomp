@@ -15,18 +15,11 @@
 // this-on-the-stack convention and pushes Ar onto the stack in 0xc1880).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 class UObject;
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 extern const TCHAR TEXT_operator_TArray[];   // L"operator<<(TArray)"
 
 struct FCompactIndex

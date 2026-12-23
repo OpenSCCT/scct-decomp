@@ -9,6 +9,8 @@
 // so the link gives it its retail register convention).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_guid.h"
 
 
 class UObject;
@@ -43,15 +45,6 @@ public:
     friend FArchive &operator<<(FArchive &Ar, _WORD &W) { Ar.Serialize(&W, 2); return Ar; }
     friend FArchive &operator<<(FArchive &Ar, DWORD &D) { Ar.Serialize(&D, 4); return Ar; }
 };
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FString
 {
@@ -243,14 +236,6 @@ inline INT appFloor(FLOAT F) { return (INT)floor(F); }
 inline INT Clamp(INT X, INT Min, INT Max) { return X < Min ? Min : X < Max ? X : Max; }
 
 // RVA 0xf8810: FGuid equality (this in ECX, other in EAX after LTCG).
-struct FGuid
-{
-    DWORD A, B, C, D;
-    friend UBOOL operator==(const FGuid& X, const FGuid& Y)
-    {
-        return X.A == Y.A && X.B == Y.B && X.C == Y.C && X.D == Y.D;
-    }
-};
 __declspec(noinline) UBOOL GuidsEqual(const FGuid& X, const FGuid& Y) { return X == Y; }
 
 // RVA 0xf8840: actor predicate. Neutral names; offsets only.

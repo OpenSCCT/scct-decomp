@@ -3,12 +3,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 class FArray {
 public:

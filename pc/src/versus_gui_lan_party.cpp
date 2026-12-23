@@ -4,6 +4,7 @@
 // last one sends to the address in the configuration.
 #include "versus_core_natives.h"
 #include "versus_malloc.h"
+#include "versus_profile_directory.h"
 
 #define AF_INET 2
 #define SOCK_DGRAM 2
@@ -60,7 +61,6 @@ __declspec(dllimport) int __cdecl fclose(FILE *File);
 }
 
 int __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-extern TCHAR GProfileDirectory[];
 
 inline char *winToANSI(char *Dest, const TCHAR *Src, int Count)
 {

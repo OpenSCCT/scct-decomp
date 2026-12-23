@@ -8,6 +8,9 @@
 // FDist does not. With the recorded FDist linked instead the handler scores 87.6 percent.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
+#include "versus_core_notify_hook.h"
 
 typedef struct HWND__ *HWND;
 
@@ -16,13 +19,6 @@ __declspec(dllimport) HWND __stdcall SetFocus(HWND Window);
 __declspec(dllimport) int __stdcall SetForegroundWindow(HWND Window);
 }
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 void operator delete(void *Mem);
 
 // The link expands this at the second of the three windows, after the loops, and calls it for
@@ -82,11 +78,6 @@ extern FOutputDevice *GLog;
 class FStringOutputDevice : public FString, public FOutputDevice {
 public:
     FStringOutputDevice(const TCHAR *InStr = L"");
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 };
 
 class UClass;
@@ -225,12 +216,6 @@ class UExporter {
 public:
     static void ExportToOutputDevice(UObject *Object, UExporter *InExporter, FOutputDevice &Out,
         const TCHAR *FileType, INT Indent);
-};
-
-// Told about changes a property window makes.
-class FNotifyHook {
-public:
-    virtual void NotifyDestroy(void *Source);
 };
 
 class WWindow {

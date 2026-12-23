@@ -1,6 +1,8 @@
 // Work item w3 0284: Versus RVA 0xfea90-0xfef20 (UInput virtuals and a TMap).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -19,38 +21,12 @@ public:
     INT Num() const { return ArrayNum; }
 };
 
-enum EName { NAME_None = 0 };
-enum EFindName { FNAME_Find = 0, FNAME_Add = 1 };
-class FName
-{
-public:
-    INT Index;
-    FName(const TCHAR *Name, EFindName FindType);   // 0x1091ff70 (this in EBX, Name in EAX)
-    const TCHAR *operator*() const;
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(EName Other) const { return Index != Other; }
-};
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[64];
-};
 inline INT appStrlen(const TCHAR *String) { return (INT)wcslen(String); }
 extern TArray<FNameEntry *> FName_Names;         // 0x10cc9e5c, FName::Names
 inline const TCHAR *FName::operator*() const { return FName_Names(Index)->Name; }
 
 enum EInputKey { IK_None = 0, IK_MAX = 255 };
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;                 // 0x10c73bf0
 extern TCHAR GEmptyTCHAR[];              // 0x10c10928, the empty string ""
 
 class FString : public TArray<TCHAR>
@@ -461,16 +437,10 @@ __declspec(noinline) DWORD appStrihash( const TCHAR* Data )
 	}
 	return Hash;
 }
-class FMallocStandIn
-{
-public:
-	virtual void* Malloc( DWORD Count, const TCHAR* Tag ) = 0;
-};
-extern FMallocStandIn* GMallocStandIn;
 extern const TCHAR Text_NameEntry[];
 __declspec(noinline) FNameEntry* AllocateNameEntry( const TCHAR* Name, INT Index, DWORD Flags, FNameEntry* HashNext )
 {
-	FNameEntry* NameEntry = (FNameEntry*)GMallocStandIn->Malloc( sizeof(FNameEntry) + wcslen( Name ) * sizeof(TCHAR), Text_NameEntry );
+	FNameEntry* NameEntry = (FNameEntry*)GMalloc->Malloc( sizeof(FNameEntry) + wcslen( Name ) * sizeof(TCHAR), Text_NameEntry );
 	NameEntry->Index = Index;
 	NameEntry->Flags = Flags;
 	NameEntry->HashNext = HashNext;

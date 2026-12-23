@@ -10,6 +10,7 @@
 #include "unreal_name.h"
 #include "versus_base_texture.h"
 #include "versus_app_memzero.h"
+#include "versus_core_unknown.h"
 
 extern UBOOL GLazyLoad;
 extern DWORD GUglyHackFlags;
@@ -139,13 +140,6 @@ class UFunction;
 class UProperty;
 class UClass;
 class UViewport;
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 
 #pragma pack(push, 4)
 class UObject : public FUnknown {

@@ -1,10 +1,8 @@
 #include "d3dx_buffer.h"
+#include "windows_result_codes.h"
 
 extern "C" int __cdecl memcmp(const void *, const void *, unsigned int);
 #pragma intrinsic(memcmp)
-
-#define E_NOINTERFACE ((HRESULT)0x80004002L)
-#define E_OUTOFMEMORY ((HRESULT)0x8007000eL)
 
 CD3DXBuffer::CD3DXBuffer()
 {

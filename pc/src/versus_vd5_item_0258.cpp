@@ -1,16 +1,9 @@
 // Work item w3 0258: RVA 0xf5250-0xf582c (LTCG-compiled object).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class UClass;
 class UnnamedClass_f5250;
@@ -223,12 +216,6 @@ void UnnamedClass_f5250::EmptyLists()
 
 // ---------------------------------------------------------------------------
 // ULevel (Engine). Only the members this module touches are laid out.
-enum EName { NAME_None };
-struct FName
-{
-    INT Index;
-    FName(EName N) : Index(N) {}
-};
 class UFunction;
 
 class UEventObject_f5660

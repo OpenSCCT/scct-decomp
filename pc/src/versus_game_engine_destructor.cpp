@@ -1,11 +1,6 @@
 // versus_game_engine_destructor.cpp -- the destructor of the game engine
 #include "versus_member_array_types.h"
-
-// The second base of an engine: the console command handler, without a destructor.
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, class FOutputDevice &Ar);
-};
+#include "versus_core_exec.h"
 
 // Engine.Engine; its destructor is at RVA 0x1835a0.
 class UEngine : public UObject, public FExec {

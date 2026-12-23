@@ -8,6 +8,9 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_field_hash.h"
+#include "versus_core_names.h"
 
 class UObject;
 class UClass;
@@ -29,30 +32,6 @@ extern UProperty *GProperty;
 typedef unsigned int   SOCKET;
 typedef unsigned short USHORT;
 typedef unsigned long  ULONG;
-
-// Script functions the links call, by their index in the global name table.
-enum EName {
-    NAME_EventSLANClientLink = 0x1006c,
-    NAME_refreshInfos        = 0x4b5f5,
-    NAME_getMaxPlayers       = 0x4b5f7,
-    NAME_getNbPlayers        = 0x4b5f8,
-    NAME_getTimeLimit        = 0x4b5f9,
-    NAME_getMatchHasBegun    = 0x4b5fa,
-    NAME_getPlayerName       = 0x4b5fb,
-    NAME_getLevelName        = 0x4b5fc,
-    NAME_getLevelPublicName  = 0x72dc3,
-    NAME_getPBServerSetting  = 0x9fd31,
-    NAME_GetServerPort       = 0x125f16
-};
-
-// An index into the global name table.
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-};
 
 // The untyped storage of every dynamic array.
 class FArray {
@@ -109,12 +88,6 @@ public:
     UObject *FindObjectField(FName InName, UBOOL bGlobal = 0);
     UFunction *FindFunction(FName InName, UBOOL bGlobal = 0);
     UFunction *FindFunctionChecked(FName InName, INT Global = 0);
-};
-
-// The fields of one structure by name.
-struct FFieldHash {
-    INT   HashCount;
-    void *Entries;
 };
 
 class UStruct;
@@ -293,14 +266,6 @@ inline INT appStrncmp(const TCHAR *A, const TCHAR *B, INT Count) { return wcsncm
 inline INT appRand() { return rand(); }
 
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 enum { NONCE_BYTES = 8, LAN_PORT = 7776 };
 enum { LAN_ENGINE_VERSION = 0xa7 };

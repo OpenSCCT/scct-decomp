@@ -16,17 +16,6 @@ public:
     DWORD Value;
 };
 
-// The Magma library's heap: the engine allocator with its default tag.
-inline void *operator new(unsigned int Bytes)
-{
-    return MagmaMalloc(Bytes, 0);
-}
-
-inline void operator delete(void *Pointer)
-{
-    MagmaFree(Pointer);
-}
-
 struct MgmPoint {
     MgmPoint() : X(0), Y(0) {}
     MgmPoint(short InX, short InY) : X(InX), Y(InY) {}
@@ -389,9 +378,6 @@ public:
 };
 
 extern MgmRenderState *GMgmRenderState;
-
-typedef std::basic_string<wchar_t, std::char_traits<wchar_t>, MagmaAllocator<wchar_t> >
-    MagmaWideString;
 
 // What a link shows in place of an element's text or image, by element id.
 typedef std::map<MgmId, MagmaWideString, std::less<MgmId>,

@@ -2,16 +2,10 @@
 // Compiled with VC7.0 /GL and linked with /LTCG.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
-enum EName { NAME_None = 0 };
 enum ENetMode { NM_Standalone = 0, NM_DedicatedServer = 1, NM_ListenServer = 2, NM_Client = 3 };
-
-struct FName
-{
-    INT Index;
-    UBOOL operator==(EName N) const { return Index == (INT)N; }
-};
 
 struct FVector
 {

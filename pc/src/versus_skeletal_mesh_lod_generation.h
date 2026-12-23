@@ -7,6 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template <class T> T Max(const T A, const T B);
@@ -15,14 +16,6 @@ template <class T> inline T Clamp(const T X, const T Low, const T High)
     return X < Low ? Low : X > High ? High : X;
 }
 INT appRound(FLOAT Value);                                  // 0xf4d0
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:

@@ -9,12 +9,9 @@
    register conventions. Virtual slot names are assumed from UE2. */
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
-
-class FName {
-public:
-    INT Index;
-};
 
 class FArray {
 public:
@@ -73,12 +70,6 @@ struct UMesh {
     DWORD DefaultRefs;                            /* 0x1e0 */
 };
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-};
-extern FMalloc *GMalloc;
 extern const TCHAR ChannelArrayTag[];             /* retail 0x10c10974 */
 
 /* TArray<MeshAnimChannel> */

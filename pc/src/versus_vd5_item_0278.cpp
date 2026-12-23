@@ -11,18 +11,13 @@
 // is scheduled differently from retail.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
+#include "versus_core_names.h"
 
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:
@@ -71,18 +66,6 @@ public:
 // Hard-coded name indices; texts follow UE2 UInput::StaticInitInput where
 // the use fits (0x1be "Alias", 0x1bf "Command", 0x1c0 "Aliases", 0x3c2
 // "RawKeys", 0x2be.. the input key names) and are otherwise unknown.
-enum EName {
-    NAME_None = 0, NAME_0xd6 = 0xd6, NAME_Alias = 0x1be, NAME_Command = 0x1bf,
-    NAME_Aliases = 0x1c0, NAME_FirstInputKey = 0x2be, NAME_RawKeys = 0x3c2
-};
-class FName {
-public:
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
 
 class FOutputDevice;
 extern FOutputDevice *GError;
@@ -114,11 +97,6 @@ public:
         , ArIsError(0), ArIsCriticalError(0)
         , Unknown34(3), Unknown38(0), Unknown3c(-1)
     {}
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
 };
 
 class UObject;
@@ -391,10 +369,10 @@ void UInput::StaticInitInput()
     AliasProp->ArrayDim = 20;
 
     // Add the key bindings.
-    UEnum *InputKeys = FindObject<UEnum>(&Object_10cbc180, NAME_None, NAME_None, NAME_0xd6, 0);
+    UEnum *InputKeys = FindObject<UEnum>(&Object_10cbc180, NAME_None, NAME_None, NAME_EInputKey, 0);
     for (INT i = 0; i < 255; i++)
         if (InputKeys->Names(i) != NAME_None)
-            new(StaticClass(), (EName)(NAME_FirstInputKey + i), RF_Public)
+            new(StaticClass(), (EName)(NAME_IK_None + i), RF_Public)
                 UStrProperty(EC_CppProperty, (INT)&((UInput *)0)->Bindings[i], NAME_RawKeys, CPF_Config);
 
     StaticClass()->Link(ArDummy, 0);
@@ -404,7 +382,7 @@ void UInput::StaticInitInput()
 // RVA 0xfce40
 UInput::UInput()
 {
-    InputKeysLoaded = FindObject<UEnum>(&Object_10cbc180, NAME_None, NAME_None, NAME_0xd6, 0);
+    InputKeysLoaded = FindObject<UEnum>(&Object_10cbc180, NAME_None, NAME_None, NAME_EInputKey, 0);
     AliasesBuilt = 0;
     Flag_e6f = 0;
     Flag_e70 = 0;

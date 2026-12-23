@@ -3,17 +3,8 @@
 // UObject::BeginLoad and EndLoad nest through one counter; the outermost EndLoad finishes every
 // object that was queued while loading. Offsets come from the retail code at 0x1b510.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -152,4 +143,3 @@ void UObject::EndLoad()
         }
     }
 }
-

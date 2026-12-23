@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 #pragma intrinsic(sqrt)
@@ -100,13 +101,6 @@ extern const FCoords GMath_UnitCoords;                  // 0x10ccac44
 inline FVector FRotator::Vector() const { return (GMath.UnitCoords / *this).XAxis; }
 
 __declspec(dllimport) extern const FMatrix GMath_Identity; // through the pointer at 0x10ca7060
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-};
-
-extern FMalloc *GMalloc;
 
 inline void *appMalloc(DWORD Count, const TCHAR *Tag) { return GMalloc->Malloc(Count, Tag); }
 

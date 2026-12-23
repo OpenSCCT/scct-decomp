@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_exec.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -115,11 +116,6 @@ public:
     FStringOutputDevice(const TCHAR *InStr = GEmptyText);
     const FString &GetText() const { return *this; }    // name invented
     virtual void Serialize(const TCHAR *Text, EName Event);
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
 };
 
 // Memory given out from the top of a stack of chunks.

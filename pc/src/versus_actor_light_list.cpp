@@ -4,6 +4,7 @@
 // lights. A pawn also points its shadow away from the average of its visible lights.
 // The function names are invented. Member names come from the script packages.
 #include "versus_actor_render_layout.h"
+#include "versus_malloc.h"
 
 enum { CID_ActorLightCache = 0x30 };
 enum { MAX_CACHED_LIGHTS = 12, MAX_ACTOR_LIGHTS = 8 };
@@ -264,7 +265,6 @@ FDynamicLightList *SelectActorLights(FLevelSceneNode *SceneNode, FDynamicActor *
 }
 
 // Scaffolding for the link, not counted: two callers and escaped globals.
-extern class FMalloc *GMalloc;
 extern struct FGlobalMath GMath;
 void Escape(void *);
 void Driver_SelectActorLights(FLevelSceneNode *SceneNode, FDynamicActor *DynamicActor,

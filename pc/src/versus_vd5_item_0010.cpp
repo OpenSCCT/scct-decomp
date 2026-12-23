@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_malloc.h"
 
 enum { INDEX_NONE = -1 };
 enum { CPF_Config = 0x4000, CPF_GlobalConfig = 0x40000 };
@@ -14,15 +15,6 @@ enum { CLASS_Config = 0x4, CLASS_PerObjectConfig = 0x400, CLASS_IsAUProperty = 0
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscpy( TCHAR* D, const TCHAR* S );
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr( const TCHAR* S, const TCHAR* Find );
 INT appSprintf( TCHAR* Dest, const TCHAR* Fmt, ... );
-
-class FMalloc
-{
-public:
-	virtual void* Malloc( DWORD Count, const TCHAR* Tag ) = 0;
-	virtual void* Realloc( void* Original, DWORD Count, const TCHAR* Tag ) = 0;
-	virtual void Free( void* Original ) = 0;
-};
-extern FMalloc* GMalloc;
 
 class FArray
 {

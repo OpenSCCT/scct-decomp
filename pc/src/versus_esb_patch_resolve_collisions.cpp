@@ -1,6 +1,8 @@
 // versus_esb_patch_resolve_collisions.cpp -- moves the soft body patch's particles out of what they hit
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_field_hash.h"
+#include "versus_core_names.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
@@ -74,23 +76,11 @@ public:
 
 class UStruct;
 class UObject;
-struct FFieldHash;
-
-class FName {
-public:
-    INT Index;
-    FName() {}
-    FName(INT InIndex) : Index(InIndex) {}
-};
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 
 // Set while script functions may be looked up. The name is invented.
 extern UBOOL GScriptFunctionLookupEnabled;
-
-struct FFieldHash {
-    INT unk_00;
-};
 
 class UFunction;
 struct FStateFrame;
@@ -118,7 +108,6 @@ class UStruct : public UObject {
 public:
     BYTE unk_28[0x80 - 0x28];
     FFieldHash FieldHash;           // +0x80
-    BYTE unk_84[4];
     DWORD ClassCastFlags;           // +0x88
 };
 

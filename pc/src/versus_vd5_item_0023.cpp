@@ -293,14 +293,7 @@ const TCHAR* UStructProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 // FName::FName (this EBX, Name EAX), 0x11960 (Str EAX), IterateToNext (ESI).
 typedef char* va_list;
 extern "C" int _vsnwprintf( TCHAR*, unsigned int, const TCHAR*, va_list );
-class FMallocStandIn
-{
-public:
-	virtual void* Malloc( DWORD Count, const TCHAR* Tag ) = 0;
-	virtual void* Realloc( void* Original, DWORD Count, const TCHAR* Tag ) = 0;
-	virtual void Free( void* Original ) = 0;
-};
-extern FMallocStandIn* GMalloc;
+#include "versus_malloc.h"
 extern const TCHAR Logf_Tag[];
 extern UBOOL GNamesInitialized;
 extern TCHAR GCmdLine[];

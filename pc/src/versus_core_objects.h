@@ -8,6 +8,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_malloc.h"
+#include "versus_core_guid.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -22,14 +24,6 @@ extern "C" __declspec(dllimport) int __cdecl _wcsnicmp(const TCHAR *A, const TCH
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *S);
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:
@@ -115,15 +109,6 @@ public:
 };
 extern FOutputDevice *GError;
 extern FOutputDevice *GWarn;
-
-struct FGuid {
-    DWORD A, B, C, D;
-
-    friend UBOOL operator!=(const FGuid &X, const FGuid &Y)
-    {
-        return X.A != Y.A || X.B != Y.B || X.C != Y.C || X.D != Y.D;
-    }
-};
 
 // The configuration files; slot 3 returns a string, or 0 when the key is missing.
 class FConfigCache {

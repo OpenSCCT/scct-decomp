@@ -3,6 +3,7 @@
 // Members and natives of SBase.SPlayerProfile come from the retail script class.
 #pragma once
 #include "versus_core_natives.h"
+#include "versus_profile_directory.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR *Src);
@@ -12,8 +13,6 @@ double __cdecl pow(double Base, double Exponent);
 }
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-
-extern TCHAR GProfileDirectory[];       // 0x10c91d40, name invented
 
 class FFileManager {
 public:

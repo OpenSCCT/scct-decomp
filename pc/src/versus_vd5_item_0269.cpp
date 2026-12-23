@@ -2,6 +2,7 @@
 // Field names are guesses from the layout; offsets are retail.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
@@ -20,13 +21,6 @@ struct FVector
 // 0x10ccacc0, read through the import pointer.
 __declspec(dllimport) extern const FVector GZeroVector;
 struct FFrame { BYTE unk_0[0xc]; BYTE *Code; };
-
-struct FMalloc {
-    virtual void *Malloc(DWORD Count, const unsigned short *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const unsigned short *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 // Global particle counters (0x10c92414 / 0x10c92418).
 extern INT GActiveParticleMemory;

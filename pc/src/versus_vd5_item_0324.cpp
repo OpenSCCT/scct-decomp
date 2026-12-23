@@ -4,16 +4,8 @@
 // initial capacity of 4 sixteen-byte elements (neutral name).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 // Allocation tag at 0x10c10984 (kept in writable .data by VC7.0).
 extern const TCHAR UnnamedArray_10bda0_Tag[];

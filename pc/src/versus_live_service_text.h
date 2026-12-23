@@ -6,16 +6,10 @@
 #define VERSUS_LIVE_SERVICE_TEXT_H
 
 #include "unreal_types.h"
+#include "versus_build.h"
+#include "versus_malloc.h"
 
 #define VERSUS_ARRAYS_H
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 // The untyped storage of every dynamic array.
 class FArray {

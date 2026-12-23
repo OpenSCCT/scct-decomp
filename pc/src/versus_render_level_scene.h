@@ -22,6 +22,8 @@ __declspec(noreturn) void FailAssert(const char *Expression, const char *File, I
 
 
 #include "versus_app_memzero.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 extern "C" void __cdecl _mm_prefetch(const char *Address, int Hint);
@@ -43,15 +45,6 @@ inline DWORD GetCycles()
 // compiled them out is not established; the dead statements stand for it, and the bytes need them.
 #define StartTimer(Timer) { if (0) GTimers[Timer] -= GetCycles(); }
 #define StopTimer(Timer) { if (0) GTimers[Timer] += GetCycles() - 12; }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-
-extern FMalloc *GMalloc;
 
 // The frame memory stack.
 inline BYTE *AlignPointer(BYTE *Pointer, INT Alignment)
@@ -889,11 +882,6 @@ extern const FLOAT GUnnamedLimit_114b90;
 
 class FOutputDevice;
 class UObject;
-struct FName {
-    INT Index;
-
-    FName(INT InIndex) : Index(InIndex) {}
-};
 
 class UClass {
 public:

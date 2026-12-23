@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_archive.h"
 #include "versus_static_mesh_arrays.h"
+#include "versus_core_unknown.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -91,13 +92,6 @@ struct FSphere {
 FArchive &operator<<(FArchive &Ar, FBox &Bound);            // 0x860d0
 FArchive &operator<<(FArchive &Ar, FSphere &Sphere);        // 0x86060
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &Array);
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const struct FGuid &, void **);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 
 class UObject : public FUnknown {
 public:

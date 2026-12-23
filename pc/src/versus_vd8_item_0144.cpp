@@ -2,6 +2,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -32,13 +33,6 @@ public:
 
     T &operator()(INT i) { return Data[i]; }
     const T &operator()(INT i) const { return Data[i]; }
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown {

@@ -13,6 +13,7 @@
 // constructor on FName gives the in-place form, and that breaks every other copy).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 enum { INDEX_NONE = -1 };
@@ -299,14 +300,6 @@ const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Packa
     return Optional ? GEmptyLocalized : Key;
 }
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;                 // 0x10c73bf0
 extern DWORD GCRCTable[256];             // 0x10c78cd0
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);

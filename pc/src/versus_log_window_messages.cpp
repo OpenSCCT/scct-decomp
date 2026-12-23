@@ -1,5 +1,6 @@
 // versus_log_window_messages.cpp -- what the log window does with its messages
 #include "versus_property_items.h"
+#include "versus_core_exec.h"
 
 #define WM_NULL 0x0000
 #define WM_LBUTTONDOWN 0x0201
@@ -46,11 +47,6 @@ extern UBOOL GIsRequestingExit;
 
 UBOOL ParseToken(const TCHAR *&Stream, TCHAR *Result, INT MaxLen, UBOOL UseEscape);
 void LocalizeSubMenu(HMENU Menu, const TCHAR *Name, const TCHAR *Package);
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Command, FOutputDevice *Ar) = 0;
-};
 
 // A window whose last line takes commands. The names of the members are ours.
 class WTerminal : public WWindow, public FOutputDevice {
@@ -105,10 +101,10 @@ void WTerminal::VirtualSlot34()
 void WLog::VirtualSlot13(HWND Sender, COPYDATASTRUCT *Data)
 {
     if (Exec) {
-        Exec->Exec(L"TakeFocus", GLogWindow);
+        Exec->Exec(L"TakeFocus", *GLogWindow);
         TCHAR Token[1024];
         if (ParseToken((const TCHAR *&)Data->lpData, Token, 1024, 0) && Token[0] != '-')
-            Exec->Exec(*(FString(L"") + L"Open " + Token), GLogWindow);
+            Exec->Exec(*(FString(L"") + L"Open " + Token), *GLogWindow);
     }
 }
 
@@ -127,7 +123,7 @@ void WLog::VirtualSlot19(INT Command)
         GIsRequestingExit = 1;
     } else if (Command == ID_NotifyPreferences || Command == ID_NotifyPreferences2) {
         if (Exec)
-            Exec->Exec(L"PREFERENCES", GLogWindow);
+            Exec->Exec(L"PREFERENCES", *GLogWindow);
     } else if (Command == ID_NotifyShowLog) {
         ShowWindow(hWnd, SW_SHOWNORMAL);
         SetForegroundWindow(hWnd);

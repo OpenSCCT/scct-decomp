@@ -3,11 +3,7 @@
 // Class names come from the native class registrations, sizes and bases from the constructors.
 #pragma once
 #include "versus_core_natives.h"
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Command, FOutputDevice &Ar);
-};
+#include "versus_core_exec.h"
 
 // Engine.Player, as far as its constructor shows it: an object that is also an output device and
 // that takes console commands.
@@ -15,6 +11,7 @@ class UPlayer : public UObject, public FOutputDevice, public FExec {
 public:
     virtual ~UPlayer();
     virtual void Serialize(const TCHAR *Text, EName Event);
+    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 };
 
 class UNetConnection : public UPlayer {
@@ -38,6 +35,7 @@ class UNetDriver : public USubsystem {
 public:
     UNetDriver();
     virtual ~UNetDriver();
+    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 };
 
 class UTcpNetDriver : public UNetDriver {

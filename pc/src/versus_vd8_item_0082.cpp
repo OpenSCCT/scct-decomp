@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -15,15 +16,6 @@ typedef unsigned __int64 QWORD;
 #define NULL 0
 #define MAXINT 0x7fffffff
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-
-extern FMalloc *GMalloc;
 extern QWORD GNextCacheID;
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)

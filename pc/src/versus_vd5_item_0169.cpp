@@ -7,16 +7,8 @@
 // Class names are neutral; the real names were not recovered.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
-
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag) = 0;
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag) = 0;
-    virtual void Free(void* Original) = 0;
-};
-extern FMalloc* GMalloc;                     // 0x10c73bf0
 
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 

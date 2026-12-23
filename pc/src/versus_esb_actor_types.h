@@ -9,6 +9,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 
@@ -28,14 +29,6 @@ public:
 class UObject;
 
 extern FOutputDevice *GError;
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 

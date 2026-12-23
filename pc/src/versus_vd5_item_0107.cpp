@@ -1,16 +1,7 @@
 // Work item 0107: RVA 0xb0900.
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 template <class T> class TArray
 {

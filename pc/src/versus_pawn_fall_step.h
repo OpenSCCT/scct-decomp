@@ -7,6 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -55,20 +56,6 @@ struct FRotator {
 
 extern const FVector &GMath_Zero;           // the zero vector
 
-enum EName {
-    NAME_PROBEMIN       = 300,
-    NAME_ModifyVelocity = 338,
-    NAME_PROBEMAX       = 364,
-    NAME_NotifyJumpApex = 3654
-};
-
-class FName {
-public:
-    INT Index;
-
-    FName(EName N) : Index(N) {}
-};
-
 #pragma pack(push, 4)
 // The frame of an object that runs state code.
 struct FStateFrame {
@@ -111,8 +98,8 @@ public:
     UFunction *FindFunctionChecked(FName InName, INT Global);
     UBOOL IsProbing(FName ProbeName) const
     {
-        return ProbeName.Index < NAME_PROBEMIN || ProbeName.Index >= NAME_PROBEMAX || !StateFrame
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.Index - NAME_PROBEMIN)));
+        return ProbeName.Index < NAME_ProbeFirst || ProbeName.Index >= NAME_ProbeEnd || !StateFrame
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.Index - NAME_ProbeFirst)));
     }
 };
 

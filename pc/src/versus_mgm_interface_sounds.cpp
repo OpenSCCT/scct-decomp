@@ -4,6 +4,7 @@
 // the Magma menu system, which registers it. The engine members carry their script names.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 #define NULL 0
@@ -12,16 +13,6 @@ struct FVector {
     FLOAT X, Y, Z;
 
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-
-enum EName { NAME_InitSounds = 0xe344e };
-
-class FName {
-public:
-    FName(EName N) : Index(N) {}
-
-private:
-    INT Index;
 };
 
 class UFunction;

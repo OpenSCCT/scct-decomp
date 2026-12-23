@@ -6,6 +6,7 @@
 #include "unreal_object.h"
 #include "unreal_math.h"
 #include "versus_static_mesh_arrays.h"
+#include "versus_core_exec.h"
 
 class FOutputDevice;
 
@@ -49,11 +50,6 @@ public:
 class USubsystem : public UObject {
 public:
     virtual ~USubsystem();
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
 };
 
 class UAudioSubsystem : public USubsystem, public FExec {

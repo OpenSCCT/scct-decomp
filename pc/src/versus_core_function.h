@@ -3,16 +3,11 @@
 #define VERSUS_CORE_FUNCTION_H
 
 #include "versus_core_class.h"
+#include "versus_core_field_hash.h"
 
 struct FFieldHashEntry {
     UField *Field;
     INT Next;
-};
-
-// The fields of one structure by name. Name invented where the retail links left none.
-struct FFieldHash {
-    INT HashCount;
-    FFieldHashEntry *Entries;
 };
 
 enum {

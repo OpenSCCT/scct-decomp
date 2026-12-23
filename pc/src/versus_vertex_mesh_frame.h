@@ -8,6 +8,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -17,14 +19,6 @@ inline INT appFloor(FLOAT Value) { return (INT)floor(Value); }
 
 // The engine packs its structures to four bytes.
 #pragma pack(push, 4)
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:
@@ -50,18 +44,6 @@ public:
             ArrayMax = 0;
         }
     }
-};
-
-enum EName { NAME_None };
-
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
 };
 
 struct FVector {

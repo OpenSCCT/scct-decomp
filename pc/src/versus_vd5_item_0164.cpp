@@ -4,14 +4,7 @@
 // `this` on the stack).
 #include "versus_build.h"
 #include "versus_static_mesh_triangle.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 class FArray {
 public:

@@ -7,6 +7,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_field_hash.h"
+#include "versus_core_names.h"
 
 class UObject;
 class UClass;
@@ -15,7 +17,6 @@ class UProperty;
 class UStruct;
 class FOutputDevice;
 struct FFrame;
-struct FFieldHash;
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
@@ -33,14 +34,6 @@ enum { RUC_ArrayLengthSet = 1 };    // the variable is the length of a dynamic a
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
-
-// One entry of the global name table; each is allocated to fit its text.
-struct FNameEntry {
-    INT   Index;
-    DWORD Flags;
-    BYTE  unk_8[0x4];
-    TCHAR Name[1];
-};
 
 // The untyped storage of every dynamic array.
 class FArray {
@@ -68,24 +61,6 @@ public:
 };
 
 extern TArray<FNameEntry *> FName_Names;    // the global name table
-
-enum EName { NAME_None = 0 };
-
-// An index into the global name table.
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    const TCHAR *operator*() const { return FName_Names(Index)->Name; }
-};
-
-// The names of a struct's fields, hashed.
-struct FFieldHash {
-    struct FFieldHashEntry *Entries;
-    INT                     HashCount;
-};
 
 // The root of the object classes: 0x28 bytes, 22 virtual functions.
 class UObject {

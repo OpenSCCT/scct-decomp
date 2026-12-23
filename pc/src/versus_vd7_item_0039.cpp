@@ -2,6 +2,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -10,22 +12,6 @@ typedef unsigned __int64 QWORD;
 
 struct FVector {
     FLOAT X, Y, Z;
-};
-
-enum EName {
-    NAME_None      = 0,
-    NAME_PROBEMIN  = 300,
-    NAME_Event_15e = 0x15e,
-    NAME_PROBEMAX  = 364,
-    NAME_Event_f25 = 0xf25
-};
-
-struct FName {
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
 };
 
 class FString {
@@ -66,13 +52,6 @@ struct FStateFrame {
 };
 #pragma pack(pop)
 
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
-
 class UObject : public FUnknown {
 public:
     virtual ~UObject();
@@ -104,10 +83,10 @@ public:
 
     UBOOL IsProbing(FName ProbeName)
     {
-        return (ProbeName.GetIndex() < NAME_PROBEMIN ||
-                ProbeName.GetIndex() >= NAME_PROBEMAX ||
+        return (ProbeName.GetIndex() < NAME_ProbeFirst ||
+                ProbeName.GetIndex() >= NAME_ProbeEnd ||
                 !StateFrame ||
-                (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN))));
+                (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst))));
     }
 };
 
@@ -257,7 +236,7 @@ void AActor::eventUnnamed_12a810(INT A, INT B, INT C, FVector V1, FVector V2, IN
     Parms.V2 = V2;
     Parms.D = D;
     Parms.E = E;
-    ProcessEvent(FindFunctionChecked(NAME_Event_f25), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_ClientHearSound), &Parms);
 }
 
 // RVA 0x12a890: Unnamed event wrapper (probe FName 0x15e; owning AActor subclass not recovered)
@@ -273,14 +252,14 @@ struct Event_15e_Parms {
 void AActor::eventUnnamed_12a890(INT A, INT B, INT C, FVector V1, FVector V2, INT D)
 {
     Event_15e_Parms Parms;
-    if (IsProbing(NAME_Event_15e)) {
+    if (IsProbing(NAME_AIHearSound)) {
         Parms.A = A;
         Parms.B = B;
         Parms.C = C;
         Parms.V1 = V1;
         Parms.V2 = V2;
         Parms.D = D;
-        ProcessEvent(FindFunctionChecked(NAME_Event_15e), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_AIHearSound), &Parms);
     }
 }
 

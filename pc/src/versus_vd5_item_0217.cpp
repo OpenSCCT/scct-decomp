@@ -9,12 +9,13 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned int size_t;
 typedef char *va_list;
 #define va_start(ap, v) (ap = (va_list)&v + sizeof(v))
 
-enum EName { NAME_Log = 0x24c };
 enum { RF_Suppress = 0x1000 };
 
 extern "C" __declspec(dllimport) size_t __cdecl wcslen(const TCHAR *);
@@ -40,36 +41,9 @@ const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find)
     return 0;
 }
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
-
 extern TCHAR GCmdLine[];                  // the command line buffer
 extern const TCHAR Text_LogFlushParam[];  // the switch Log tests before flushing
 extern const TCHAR Text_Logf[];           // Logf allocation tag
-
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[1];
-};
-
-class FName
-{
-public:
-    INT Index;
-    const TCHAR *operator*() const { return Names[Index]->Name; }
-    static UBOOL SafeSuppressed(EName N) { return Initialized && (Names[N]->Flags & RF_Suppress) != 0; }
-    static FNameEntry **Names;  // FName::Names.Data
-    static UBOOL Initialized;
-};
 
 class FString
 {

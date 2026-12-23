@@ -10,17 +10,9 @@ enum { RELIABLE_BUFFER = 128 };
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 
 #include "versus_app_memzero.h"
+#include "versus_malloc.h"
 
 extern const TCHAR FArray_ProtectedCstorTag[]; // L"Farray::protectedcstor" (0x10c10944)
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray
 {

@@ -2,6 +2,7 @@
 // the INI text parser of FConfigFile. All link-time optimised (/GL + /LTCG).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr(const TCHAR*, const TCHAR*);
@@ -289,14 +290,6 @@ public:
     virtual void s0(); virtual void s1();
     virtual FArchive* CreateFileReader(const TCHAR* Filename, DWORD Flags, FOutputDevice* Error);
 };
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag);
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag);
-    virtual void Free(void* Original);
-};
-extern FMalloc* GMalloc;
 extern DWORD GCRCTable[256];                  // 0x10c78cd0
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c - ('a' - 'A')); }
 #pragma auto_inline(off)

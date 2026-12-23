@@ -10,6 +10,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 enum { INDEX_NONE = -1 };
 enum { CLASS_IsAUProperty = 0x8000 };
@@ -17,15 +18,6 @@ enum { CLASS_IsAUProperty = 0x8000 };
 extern const TCHAR EmptyString[]; // 0x10c10928, TEXT("")
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 extern DWORD GCRCTable[256];
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);

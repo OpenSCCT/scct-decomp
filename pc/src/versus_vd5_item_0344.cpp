@@ -8,16 +8,9 @@
 // stack. Event names are not recovered: the FName indices are retail values.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FArray
 {
@@ -73,22 +66,6 @@ public:
     FString &operator=(const FString &Other);
 };
 
-enum EName
-{
-    NAME_Unnamed_13ff = 0x13ff,  // names not recovered
-    NAME_Unnamed_1400 = 0x1400,
-    NAME_Unnamed_1401 = 0x1401,
-    NAME_Unnamed_1402 = 0x1402,
-    NAME_Unnamed_1403 = 0x1403,
-};
-
-class FName
-{
-public:
-    FName(EName N) : Index(N) {}
-    INT Index;
-};
-
 class UFunction;
 
 class UObject
@@ -135,7 +112,7 @@ __declspec(noinline) void UnnamedClass_110100::event_1402(TArray<INT> Data, INT 
     FParms_1402 Parms;
     Parms.Data = Data;
     Parms.Value = Value;
-    ProcessEvent(FindFunctionChecked(NAME_Unnamed_1402), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_Process_PostRender), &Parms);
 }
 
 // Retail 0x1101b0.
@@ -144,7 +121,7 @@ __declspec(noinline) void UnnamedClass_110100::event_1401(TArray<INT> Data, INT 
     FParms_1402 Parms;
     Parms.Data = Data;
     Parms.Value = Value;
-    ProcessEvent(FindFunctionChecked(NAME_Unnamed_1401), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_Process_PreRender), &Parms);
 }
 
 // Retail 0x110260.
@@ -153,7 +130,7 @@ __declspec(noinline) void UnnamedClass_110100::event_1403(TArray<INT> Data, INT 
     FParms_1402 Parms;
     Parms.Data = Data;
     Parms.Value = Value;
-    ProcessEvent(FindFunctionChecked(NAME_Unnamed_1403), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_Process_Tick), &Parms);
 }
 
 // Retail 0x110310.
@@ -172,7 +149,7 @@ __declspec(noinline) INT UnnamedClass_110100::event_1400(TArray<INT> Data, BYTE 
     Parms.A = A;
     Parms.B = B;
     Parms.Value = Value;
-    ProcessEvent(FindFunctionChecked(NAME_Unnamed_1400), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_Process_KeyEvent), &Parms);
     A = Parms.A;
     B = Parms.B;
     return Parms.ReturnValue;
@@ -192,7 +169,7 @@ __declspec(noinline) INT UnnamedClass_110100::event_13ff(TArray<INT> Data, BYTE 
     Parms.Data = Data;
     Parms.A = A;
     Parms.S = S;
-    ProcessEvent(FindFunctionChecked(NAME_Unnamed_13ff), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_Process_KeyType), &Parms);
     A = Parms.A;
     return Parms.ReturnValue;
 }

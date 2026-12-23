@@ -5,6 +5,7 @@
 // with try_ltcg.py. Names marked "neutral" are not confirmed by symbols.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
@@ -104,8 +105,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
     return 0;
 }
 
-enum EName { NAME_None = 0 };
-struct FName { INT Index; FName(EName N) : Index(N) {} };
 class FOutputDevice;
 extern FOutputDevice *GError;
 extern UObject *GOuter_10c925b4;      // neutral: outer passed when the helper is created

@@ -1,14 +1,8 @@
 #include "versus_build.h"
 #include "unreal_script.h"
+#include "versus_malloc.h"
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
 // The initial allocator dispatches to the C runtime. Engine initialization can replace it.
-extern FMalloc GDefaultAllocator;
 FMalloc *GMalloc = &GDefaultAllocator;
 
 class FArray {

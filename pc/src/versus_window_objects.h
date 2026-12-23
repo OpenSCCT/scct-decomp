@@ -9,6 +9,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "windows_dispatch_types.h"
+#include "versus_malloc.h"
+#include "versus_core_notify_hook.h"
 
 struct tagRECT {
     LONG left, top, right, bottom;
@@ -56,14 +58,6 @@ ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);
 #define TCHAR_TO_ANSI(str) \
     winToANSI((ANSICHAR *)_alloca(winGetSizeANSI(str)), str, winGetSizeANSI(str))
 #define TCHAR_CALL_OS(funcW, funcA) (GUnicodeOS ? (funcW) : (funcA))
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:
@@ -197,12 +191,6 @@ struct FRect {
 
 class FArchive;
 class WWindow;
-
-// Told when a window it watches is destroyed.
-class FNotifyHook {
-public:
-    virtual void NotifyDestroy(void *Source);
-};
 
 class WWindow {
 public:

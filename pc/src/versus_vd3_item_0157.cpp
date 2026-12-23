@@ -9,22 +9,14 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
 #define NULL 0
 #pragma pack(push, 4)
 #define MAXWORD 0xffff
-
-// Versus name table indices.
-enum EName
-{
-    NAME_None       = 0,
-    NAME_BeginState = 0x13c,
-    NAME_EndState   = 0x13d,
-    NAME_Error      = 0x24d,
-    NAME_Auto       = 0x2b2,
-};
 
 enum EObjectFlags
 {
@@ -40,16 +32,6 @@ enum EGotoState
     GOTOSTATE_NotFound  = 0,
     GOTOSTATE_Success   = 1,
     GOTOSTATE_Preempted = 2,
-};
-
-class FName
-{
-public:
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
 };
 
 template <class T> class TArray
@@ -390,7 +372,7 @@ extern const TCHAR UnknownCodeToken[]; // L"Unknown code token %02X"
 
 void UObject::execUndefined(FFrame &Stack, void *const Result)
 {
-    Stack.Logf(NAME_Error, UnknownCodeToken, Stack.Code[-1]);
+    Stack.Logf(NAME_Critical, UnknownCodeToken, Stack.Code[-1]);
 }
 
 // Scaffolding for the link, not part of the unit: retail reaches GotoState and
@@ -407,16 +389,7 @@ void Driver_41810() { KeepUndefined = &UObject::execUndefined; }
 // give it its register convention (this in EBX, Event in EAX).
 typedef char *va_list;
 extern "C" int _vsnwprintf(TCHAR *, unsigned int, const TCHAR *, va_list);
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 extern const TCHAR Logf_Tag[];
-struct FNameEntry { INT Index; DWORD Flags; };
 extern UBOOL GNamesInitialized;
 extern FNameEntry **GNameTable;
 extern TCHAR GCmdLine[];

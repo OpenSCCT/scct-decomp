@@ -2,16 +2,9 @@
 // Link-time code generation gave these destructors/constructors `this` on the
 // stack with `ret 4`. Class names are neutral (no string names them).
 
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const unsigned short *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const unsigned short *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 // Unreal's global operator delete (appFree through GMalloc).
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 

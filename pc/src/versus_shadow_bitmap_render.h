@@ -11,6 +11,8 @@
 typedef unsigned __int64 QWORD;
 
 #include "versus_texture_format.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 extern "C" double __cdecl tan(double);
 extern "C" double __cdecl pow(double, double);
@@ -25,14 +27,6 @@ inline INT appTrunc(FLOAT Value) { return (INT)Value; }
 DOUBLE Clamp(DOUBLE X, DOUBLE Min, DOUBLE Max);             // 0xe4750, name inferred
 
 inline INT Clamp(INT X, INT Min, INT Max) { return X < Min ? Min : X < Max ? X : Max; }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 struct FRotator {
     INT Pitch, Yaw, Roll;
@@ -127,15 +121,6 @@ public:
                 Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), TEXT("FArray"));
         }
     }
-};
-
-enum EName { NAME_None = 0 };
-
-class FName {
-public:
-    INT Index;
-
-    FName(EName N) : Index(N) {}
 };
 
 class FOutputDevice;

@@ -1,8 +1,5 @@
 // versus_magma_font_page_textures.cpp -- finds the engine textures of a Magma font's pages
 //
-// The function of versus_magma_font_textures.cpp with the loop over the font's name written so that
-// the unwind section comes out as retail's too: a postfix increment and a reference to the letter.
-//
 // Class and member names of the Magma library are invented; they follow their roles.
 #include "versus_build.h"
 #include "versus_app_from_ansi.h"

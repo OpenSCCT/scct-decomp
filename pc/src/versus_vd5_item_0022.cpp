@@ -8,16 +8,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_core_names.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
-enum EName
-{
-    NAME_Vector             = 0x57,
-    NAME_Rotator            = 0x58,
-    NAME_Plane              = 0x5b,
-    NAME_CompressedPosition = 0x5d,
-};
 enum { INDEX_NONE = -1 };
 enum { CLASS_IsAUProperty = 0x8000 };
 

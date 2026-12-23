@@ -8,6 +8,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -20,18 +22,8 @@ extern "C" double __cdecl sqrt(double);
 
 inline void *operator new(size_t, void *Mem) { return Mem; }
 
-enum EName { NAME_None = 0 };
 enum EDrawType { DT_Mesh = 2 };
 enum ELightType { LT_Echelon = 0x16 };
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 extern const TCHAR FArrayAddTag[];
 extern const TCHAR FArrayTag[];

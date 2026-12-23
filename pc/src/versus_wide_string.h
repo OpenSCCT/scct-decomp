@@ -11,7 +11,7 @@
 #include "unreal_types.h"
 
 typedef unsigned int UINT;
-typedef void *HINSTANCE;
+typedef struct HINSTANCE__ *HINSTANCE;
 typedef void *HRSRC;
 typedef void *HGLOBAL;
 

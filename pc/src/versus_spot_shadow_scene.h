@@ -12,15 +12,7 @@
 enum { INDEX_NONE = -1 };
 
 #include "versus_app_memzero.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 // The frame memory stack.
 class FMemStack {

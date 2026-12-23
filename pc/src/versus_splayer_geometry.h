@@ -12,6 +12,9 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_field_hash.h"
+#include "versus_core_names.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
@@ -43,24 +46,6 @@ extern Native GNatives[];       // indexed by bytecode token
 extern BYTE      *GPropAddr;
 extern UObject   *GPropObject;
 extern UProperty *GProperty;
-
-// Hardcoded names, by their index in the name table.
-enum EName {
-#define REGISTER_NAME(Symbol, Index, Flags, Text) NAME_##Symbol = Index,
-#include "versus_hardcoded_names.inl"
-#undef REGISTER_NAME
-};
-
-// An index into the global name table.
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
 
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
@@ -204,14 +189,6 @@ void ClosestPointOnSegment(FVector &OutClosest, const FVector &Point, const FVec
 FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point, const FVector &LinePoint,
                       const FVector &Origin);
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
-
 // The untyped storage of every dynamic array.
 class FArray {
 public:
@@ -317,12 +294,6 @@ public:
 struct FFieldHashEntry {
     UObject *Field;
     INT      Next;
-};
-
-// The fields of one structure by name.
-struct FFieldHash {
-    INT              HashCount;
-    FFieldHashEntry *Entries;
 };
 
 class UStruct : public UField {

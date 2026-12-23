@@ -8,6 +8,8 @@
 #include "versus_build.h"
 #include "versus_archive.h"
 #include "versus_integer_types.h"
+#include "versus_malloc.h"
+#include "versus_core_unknown.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);         // 0x40a0
 
@@ -28,14 +30,6 @@ inline FArchive &operator<<(FArchive &Ar, DWORD &Value)
     Ar.Serialize(&Value, sizeof(Value));
     return Ar;
 }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 extern const TCHAR ArrayConstructorTag[];                       // L"Farray::protectedcstor"
 
@@ -226,13 +220,6 @@ FArchive &operator<<(FArchive &Ar, FCoords &Coords);            // 0xc2d50
 
 class AActor;
 class UMaterial;
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const struct FGuid &, void **);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 
 class UObject : public FUnknown {
 public:

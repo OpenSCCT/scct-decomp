@@ -6,6 +6,7 @@
 // - 0x124f70: AController::CheckHearSound
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 #pragma pack(push, 4)
 
@@ -14,20 +15,9 @@ typedef unsigned __int64 QWORD;
 #define RESULT_DECL void *const Result
 
 enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
-enum EName {
-    NAME_AIHearSound = 0x15e,
-};
 
 enum EDrawType {
     DT_None = 0,
-};
-
-class FName {
-public:
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
 };
 
 struct FVector {

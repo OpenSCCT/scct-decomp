@@ -1,10 +1,9 @@
 // versus_window_error_handler.cpp -- what the program does after a critical error
 #define WINDOW_ERROR_HANDLER
 #include "versus_window_controls.h"
+#include "versus_message_box.h"
 
 struct HINSTANCE__;
-extern int (__stdcall *pMessageBox)(void *Owner, const TCHAR *Text, const TCHAR *Caption,
-    UINT Type);
 
 class UObject {
 public:

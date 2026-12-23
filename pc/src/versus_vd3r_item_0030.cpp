@@ -10,6 +10,7 @@
 // in the constructor, as retail does.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef int BOOL, INT, INT_PTR;
 typedef unsigned short WORD;
@@ -44,12 +45,6 @@ public:
         (*this)(Index) = Item;
         return Index;
     }
-};
-
-struct FName
-{
-    INT Index;
-    FName(INT N) : Index(N) {}
 };
 
 class FCommandTarget
@@ -208,7 +203,7 @@ typedef void *HGDIOBJ;
 typedef void *HBITMAP;
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(HGDIOBJ ho);
 
-typedef void *HINSTANCE;
+typedef struct HINSTANCE__ *HINSTANCE;
 typedef INT_PTR (__stdcall *DLGPROC)(HWND, UINT, WPARAM, LPARAM);
 HBITMAP LoadFileToBitmap(const TCHAR *Filename, INT &SizeX, INT &SizeY);
 

@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_malloc.h"
 
 #define PPF_Delimited 2
 #define CPF_Native    0x00001000
@@ -24,15 +25,6 @@ extern const TCHAR Text_IdenticalEmpty[]; // L"" in UStrProperty::Identical, VA 
 extern const TCHAR Text_QuotedFmt[];      // L"\"%s\"", VA 0x10c5194c
 extern const TCHAR Text_FStringAssign[];  // L"FString::="
 extern const TCHAR Text_FArray[];         // L"FArray"
-
-class FMalloc
-{
-public:
-	virtual void* Malloc( DWORD Count, const TCHAR* Tag );
-	virtual void* Realloc( void* Original, DWORD Count, const TCHAR* Tag );
-	virtual void Free( void* Original );
-};
-extern FMalloc* GMalloc;
 
 class FString
 {

@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -29,14 +30,6 @@ struct FRotator {
 };
 
 inline INT appTrunc(FLOAT Value) { return (INT)Value; }
-
-enum EName { NAME_PROBEMIN = 0x12c, NAME_EndedRotation = 0x145, NAME_PROBEMAX = 0x16c };
-
-struct FName {
-    INT Index;
-
-    FName(EName N) : Index(N) {}
-};
 
 struct FStateFrame {
     BYTE unk_0[0x18];

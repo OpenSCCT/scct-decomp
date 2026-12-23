@@ -2,14 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_app_memzero.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src,
                                                        unsigned int Count);

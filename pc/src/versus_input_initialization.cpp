@@ -2,13 +2,13 @@
 #include "versus_native_properties.h"
 
 #include "versus_archive.h"
+#include "versus_core_exec.h"
 
 inline UNameProperty::UNameProperty(ECppProperty, INT InOffset, FName InCategory, DWORD InFlags)
     : UProperty(EC_CppProperty, InOffset, InCategory, InFlags)
 {}
 
 class USubsystem : public UObject {};
-class FExec { public: virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0; };
 class UInteractions : public UObject { public: static UClass PrivateStaticClass; };
 
 struct FInputAlias {

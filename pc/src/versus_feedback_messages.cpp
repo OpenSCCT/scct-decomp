@@ -3,8 +3,9 @@
 // The other members of the class are units of versus_feedback_windows.cpp.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_message_box.h"
 
-typedef void *HWND;
+typedef struct HWND__ *HWND;
 enum { SW_HIDE = 0, WM_COMMAND = 0x111, IDYES = 6 };
 enum { MB_YESNO = 4, MB_TASKMODAL = 0x2000 };
 static const INT NAME_Event_24b = 0x24b;
@@ -16,8 +17,6 @@ __declspec(dllimport) INT __cdecl _vsnwprintf(TCHAR *Dest, unsigned int Count,
 }
 __declspec(dllimport) long __stdcall SendMessageX(struct HWND__ *Window, unsigned int Message,
                                                   unsigned int wParam, long lParam);
-extern int (__stdcall *pMessageBox)(void *Owner, const TCHAR *Text, const TCHAR *Caption,
-    unsigned int Type);
 extern UBOOL GIsClient;
 extern UBOOL GIsSlowTask;
 

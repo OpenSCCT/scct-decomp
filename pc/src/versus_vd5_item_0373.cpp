@@ -2,17 +2,9 @@
 // Names are neutral (FOctreeNode_1183c0 etc.); no vtable or string names the type.
 // The node is 16 bytes: a TArray of actor pointers and a pointer to an array of
 // eight children (new[]-allocated, so the count sits at Children[-4]).
-typedef int INT;
-typedef float FLOAT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-struct FMalloc {
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 inline void operator delete[](void *Ptr) { GMalloc->Free(Ptr); }
 

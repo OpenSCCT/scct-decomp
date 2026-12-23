@@ -3,16 +3,9 @@
 // pass the object and arguments in registers.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag);
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag);
-    virtual void Free(void* Original);
-};
-extern FMalloc* GMalloc;                      // 0x10c73bf0
 inline void* appMalloc(DWORD Count, const TCHAR* Tag) { return GMalloc->Malloc(Count, Tag); }
 inline void appFree(void* Original) { GMalloc->Free(Original); }
 extern const TCHAR HashMapHashTag[];          // 0x10c7495c, TEXT("HashMapHash")

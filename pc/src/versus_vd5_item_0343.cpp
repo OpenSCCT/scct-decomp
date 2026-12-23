@@ -6,17 +6,9 @@
 // The owning class and its event are unlabelled, so they carry neutral names.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 typedef unsigned int size_t;
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 extern const TCHAR FArray_ProtectedCstorTag[]; // 0x10c10944
 

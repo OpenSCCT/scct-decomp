@@ -5,14 +5,10 @@
 // EAX. Name of the helper is neutral: no symbol survives for it.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 class UClass;
-
-struct FName
-{
-	INT Index;
-};
 
 class UObject
 {

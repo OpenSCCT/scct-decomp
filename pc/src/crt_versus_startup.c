@@ -1,5 +1,7 @@
 /* crt_versus_startup.c -- program entry point: prepares the C runtime and calls WinMain */
 
+#include "crt_versus_private.h"
+
 typedef struct {
     unsigned short e_magic;
     unsigned short unk_2[29];
@@ -64,9 +66,6 @@ typedef struct {
     void *Context;
 } ExceptionPointers;
 
-typedef void (__cdecl *Initializer)(void);
-typedef void (__cdecl *ExitCallback)(void);
-
 extern unsigned long __cdecl _exception_code(void);
 extern void *__cdecl _exception_info(void);
 
@@ -82,8 +81,6 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl exit(int code);
 __declspec(dllimport) __declspec(noreturn) void __cdecl _exit(int code);
 __declspec(dllimport) void __cdecl _cexit(void);
 __declspec(dllimport) void __cdecl _c_exit(void);
-__declspec(dllimport) extern int _adjust_fdiv;
-__declspec(dllimport) extern unsigned char *_acmdln;
 
 extern int __cdecl _XcptFilter(unsigned long code, ExceptionPointers *pointers);
 extern void __cdecl _amsg_exit(int message);
@@ -95,19 +92,6 @@ extern int __cdecl _matherr(void *exception);
 extern int __cdecl _setargv(void);
 extern void __cdecl _setdefaultprecision(void);
 extern int __stdcall WinMain(void *instance, void *previous, char *commandLine, int show);
-
-extern int _fmode;
-extern int _commode;
-extern int _dowildcard;
-extern int _newmode;
-extern int __defaultmatherr;
-extern int _adjust_fdiv_copy;
-extern ExitCallback *__onexitbegin;
-extern ExitCallback *__onexitend;
-extern Initializer __xi_a[];
-extern Initializer __xi_z[];
-extern Initializer __xc_a[];
-extern Initializer __xc_z[];
 
 /* check_managed_app: tells whether the program carries a common language runtime header. */
 static __forceinline int check_managed_app(void) {

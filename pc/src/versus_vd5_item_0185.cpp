@@ -3,13 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
-
-enum EName { NAME_None };
-struct FName
-{
-    INT Index;
-    FName(EName N) : Index(N) {}
-};
+#include "versus_core_names.h"
 
 class UFunction;
 class UClass;

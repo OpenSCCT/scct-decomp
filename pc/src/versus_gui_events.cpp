@@ -5,19 +5,7 @@
 // engine's hard-coded ones, which the packages' name registrations bind to these strings.
 #include "versus_build.h"
 #include "unreal_types.h"
-
-enum EName {
-    NAME_OnClick           = 0xce86,
-    NAME_ChangeHint        = 0xcfb6,
-    NAME_GetMenuFont       = 0xd1db,
-    NAME_OnNeedRawKeyPress = 0xd1fc
-};
-
-class FName {
-public:
-    FName(EName Name) : Index(Name) {}
-    INT Index;
-};
+#include "versus_core_names.h"
 
 class FString {
 public:

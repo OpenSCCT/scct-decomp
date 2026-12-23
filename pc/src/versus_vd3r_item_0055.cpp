@@ -1,6 +1,7 @@
 #include "versus_unicows_thunks.h"
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 // Work item 0055 (LTCG retry): Core Windows platform helpers (UnVcWin32.cpp in UE2).
 // appClipboardCopy (0xdc40), appClipboardPaste (0xdc90), appLaunchURL (0xdf20),
@@ -24,14 +25,6 @@ extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 inline TCHAR *appStrcpy(TCHAR *D, const TCHAR *S) { return wcscpy(D, S); }
 inline TCHAR FromAnsi(ANSICHAR In) { return (BYTE)In; }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 // Literals retail keeps in writable .data.
 extern const TCHAR FArray_ProtectedCstor[];   // "Farray::protectedcstor"

@@ -2,14 +2,7 @@
 //
 // The body follows the retail function at 0x4750. Never a unit of its own.
 #include "versus_level_received_text.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 extern "C" __declspec(dllimport) UINT __cdecl wcslen(const TCHAR *Text);
 void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);

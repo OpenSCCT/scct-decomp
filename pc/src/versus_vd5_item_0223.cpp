@@ -4,27 +4,12 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-enum EName { NAME_None = 0 };
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(INT N) : Index(N) {}
-};
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
+#include "versus_core_names.h"
 
 class FOutputDevice;
 class UClass;
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray
 {
@@ -64,12 +49,6 @@ public:
     static UObject *StaticFindObject(UClass *ObjectClass, UObject *InObjectPackage,
                                      FName A, FName B, FName ObjectName, UBOOL ExactClass); // 0x17720
     static UObject *GObjTransientPkg;    // 0x10c925b4
-};
-
-class FExec
-{
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 };
 
 class USubsystem : public UObject, public FExec

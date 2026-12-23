@@ -4,15 +4,8 @@
 // list. Names are neutral: the owning class is not identified.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-};
-extern FMalloc *GMalloc;
 
 // String constants shared with other array code.
 extern const TCHAR FArrayAdd_Tag[];  // L"FArray::Add"

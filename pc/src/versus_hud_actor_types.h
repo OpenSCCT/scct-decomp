@@ -7,18 +7,9 @@
 #include "versus_build.h"
 #include "unreal_math.h"
 #include "unreal_containers.h"
-
-enum EName {
-#define REGISTER_NAME(symbol, index, flags, text) NAME_##symbol = index,
-#include "versus_hardcoded_names.inl"
-#undef REGISTER_NAME
-};
-
-class FName {
-public:
-    INT Index;
-    FName(EName Name) : Index(Name) {}
-};
+#include "versus_core_exec.h"
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 class UClass;
 class UFunction;
@@ -27,18 +18,6 @@ class USound;
 class FOutputDevice {
 public:
     virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const struct FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown {

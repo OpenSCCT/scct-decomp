@@ -13,6 +13,8 @@
 // 0xc3280, are stand-ins only.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -20,25 +22,11 @@ typedef unsigned __int64 QWORD;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
-
 struct FCompactIndex
 {
     INT Value;
 };
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-struct FName
-{
-    INT Index;
-};
 
 class FArchive
 {

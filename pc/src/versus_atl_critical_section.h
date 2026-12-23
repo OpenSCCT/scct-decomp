@@ -2,21 +2,8 @@
 #ifndef VERSUS_ATL_CRITICAL_SECTION_H
 #define VERSUS_ATL_CRITICAL_SECTION_H
 
-struct CRITICAL_SECTION {
-    void *DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void *OwningThread;
-    void *LockSemaphore;
-    unsigned long SpinCount;
-};
-
-struct GUID {
-    unsigned long Data1;
-    unsigned short Data2;
-    unsigned short Data3;
-    unsigned char Data4[8];
-};
+#include "versus_windows_critical_section.h"
+#include "campaign_import_GUID.h"
 
 extern "C" {
 __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION *section);
@@ -39,6 +26,9 @@ public:
 
     CRITICAL_SECTION Section;
 };
+
+/* The start of the program image, which the linker defines. */
+extern "C" int __ImageBase;
 
 /* Identifies the version of the library in the module structure. */
 extern const GUID GUID_ATLVer70;

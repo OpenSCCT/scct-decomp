@@ -9,20 +9,12 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_malloc.h"
 
 #define CPF_CompactArray 0x80000000
 
 class UObject;
 class UProperty;
-
-class FMalloc
-{
-public:
-	virtual void *Malloc(DWORD Count, const unsigned short *Tag);
-	virtual void *Realloc(void *Original, DWORD Count, const unsigned short *Tag);
-	virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArchive
 {

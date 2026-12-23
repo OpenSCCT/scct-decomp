@@ -1,6 +1,7 @@
 // versus_sbase_weapon_laser_link.cpp -- link context of ASWeaponAttaque::UpdateLaser: the moves of
 // the level and the attachment of a projector. Not recorded.
 #include "versus_sbase_devices_layout.h"
+#include "versus_malloc.h"
 
 UBOOL MoveActorTo(ULevel *Level, AActor *Actor, FLOAT Distance, INT Angles, FCheckResult *Hit,
                   UBOOL bTest);
@@ -57,12 +58,6 @@ FCheckResult::FCheckResult(FLOAT InTime, FCheckResult *InNext)
     GLastTraceTime = InTime * 2.0f;
     GLastTraceItem = Item + 1;
 }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-};
-extern FMalloc *GMalloc;
 
 struct UViewportFrame {                 // the parts of the client the attachment looks at
     BYTE  unk_0[0x58];

@@ -5,24 +5,10 @@
    subsystem pointers at 0x34-0x40 are named neutrally. */
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
-
-class FUnknown
-{
-public:
-    virtual DWORD QueryInterface(const void *RIID, void **Interface);
-    virtual DWORD AddRef();
-    virtual DWORD Release();
-};
 
 class UObject : public FUnknown
 {
@@ -145,12 +131,6 @@ public:
     UnnamedObject_38 *Object38;
 };
 
-enum EName { NAME_UnnamedEvent_b19 = 0xb19, NAME_UnnamedEvent_f86 = 0xf86, NAME_UnnamedEvent_f87 = 0xf87 };
-struct FName
-{
-    FName(EName N) : Index(N) {}
-    INT Index;
-};
 struct FColor
 {
     FColor() {}
@@ -166,7 +146,7 @@ public:
     UFunction *FindFunctionChecked(FName Name, INT Global = 0);
     __declspec(noinline) void eventUnnamed_b19()
     {
-        ProcessEvent(FindFunctionChecked(NAME_UnnamedEvent_b19), 0);
+        ProcessEvent(FindFunctionChecked(NAME_ShowUpgradeMenu), 0);
     }
 };
 
@@ -181,13 +161,13 @@ public:
         Parms.Index = Index;
         Parms.Text = Text;
         Parms.Color = Color;
-        ProcessEvent(FindFunctionChecked(NAME_UnnamedEvent_f86), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_SetProgressMessage), &Parms);
     }
     void eventUnnamed_f87(FLOAT Duration)
     {
         struct { FLOAT Duration; } Parms;
         Parms.Duration = Duration;
-        ProcessEvent(FindFunctionChecked(NAME_UnnamedEvent_f87), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_SetProgressTime), &Parms);
     }
     char unk_2c[0x52c - 0x2c];
     UnnamedHUD *HUD52C;

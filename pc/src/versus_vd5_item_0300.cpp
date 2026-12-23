@@ -2,6 +2,7 @@
 // All three were compiled with VC7.0 /GL and linked with /LTCG.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 class UFont;
@@ -86,13 +87,6 @@ extern UClass UFinalBlend_PrivateStaticClass;       // 0x10cc4470
 class FOutputDevice;
 extern FOutputDevice* GError;                       // 0x10c71aa8
 extern UObject* GTransientPackage;                  // 0x10c925b4 (neutral name)
-enum EName { NAME_None = 0 };
-class FName
-{
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-};
 UObject* StaticConstructObject(UClass* Class, UObject* InOuter, FName Name, DWORD SetFlags,
                                UObject* Template, FOutputDevice* Error, UObject* SubobjectRoot, UObject* Extra);
 // UE2's ConstructObject template (this build's StaticConstructObject takes

@@ -9,6 +9,8 @@
 // its destructor also releases two arrays, at 0x38 and 0x44.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
 
 #pragma pack(push, 4)
 typedef void *HANDLE;
@@ -46,23 +48,8 @@ inline INT DispatchMessageX(const MSG *Msg)
     return TCHAR_CALL_OS(DispatchMessageW(Msg), DispatchMessageA(Msg));
 }
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
-
 class FOutputDevice;
 extern FOutputDevice *GLog;
-
-class FExec
-{
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-};
 
 class FArray
 {

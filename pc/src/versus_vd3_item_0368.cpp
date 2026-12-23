@@ -2,18 +2,9 @@
    FArray::Remove is the published remove_array (0x119c0). The element type has no
    recovered name (Element_a36e0 is neutral). Retail is the LTCG copy of the destructor
    (this on the stack, ret 4). */
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FArray
 {

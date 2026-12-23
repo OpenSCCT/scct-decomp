@@ -3,6 +3,8 @@
 //
 // Names follow the retail strings, the known symbols of the callees and what each step does.
 #include "versus_core_objects.h"
+#include "versus_core_exec.h"
+#include "versus_core_notify_hook.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -96,15 +98,6 @@ public:
 };
 extern FFileManager *GFileManager;
 
-// The launcher's console command handler, which is also told when a property window closes.
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-};
-class FNotifyHook {
-public:
-    virtual void NotifyDestroy(void *Src);
-};
 class FExecHook : public FExec, public FNotifyHook {
 public:
     void *Preferences;

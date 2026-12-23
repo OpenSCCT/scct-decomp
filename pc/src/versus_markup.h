@@ -95,4 +95,11 @@ protected:
     SavedPosMap m_mapSavedPos;
 };
 
+// The five entities x_TextFromDoc decodes, kept in the image's data: what each stands for
+// ("<&>'\""), its name without the ampersand ("lt;", "amp;", "gt;", "apos;", "quot;") and the
+// length of that name (3, 4, 3, 5, 5).
+extern const char *szEntityChars;
+extern const char *szEntityNames[5];
+extern int nEntityLengths[5];
+
 #endif

@@ -4,16 +4,8 @@
 // in ECX). Kept apart from w3_item_0220.cpp because the FName copy here is a
 // plain dword push, which the event thunks' FName (with a copy constructor)
 // cannot produce.
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_core_names.h"
 
-enum EName { NAME_None = 0 };
-
-class FName {
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-};
 
 class UClass;
 class FOutputDevice;

@@ -1,15 +1,11 @@
 // versus_magma_object_factory.cpp -- creating the object that a Magma handler hands out
 // (Versus 0x14c0a0).
 
-typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-};
-extern FMalloc *GMalloc;
+typedef unsigned int UINT;
+
 extern const TCHAR GMagmaAllocTag[];
 
 class OwnedObject_150910;

@@ -2,17 +2,9 @@
 // TMap pair destructors and TArray<TMap<FString,FString>::TPair>::Remove.
 // The object was built with /GL and linked with /LTCG: the destructors take
 // `this` on the stack (ret 4) and Remove takes Index in EDI.
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(unsigned long Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, unsigned long Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray
 {

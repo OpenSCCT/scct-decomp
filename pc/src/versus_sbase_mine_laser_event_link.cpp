@@ -2,7 +2,7 @@
 // kept a call, as context for ASMineLaser::execCheckPresence
 
 // ULevel::SpawnActor was compiled with FName declared a structure, which its caller follows.
-struct FName;
+class FName;
 
 #include "versus_sbase_hud_layout.h"
 

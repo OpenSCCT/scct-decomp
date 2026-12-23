@@ -3,6 +3,8 @@
 // in ECX, Ar in EAX, this on the stack (ret 4).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_exec.h"
 
 
 enum EName { NAME_ExecWarning = 0x238 };
@@ -12,12 +14,6 @@ public:
     virtual void Serialize(const TCHAR* V, EName Event) = 0;
     virtual void Flush() = 0;
     void Logf(EName Event, const TCHAR* Fmt, ...);     // RVA 0x11850 (this in EBX, Event in EAX)
-};
-
-class FExec
-{
-public:
-    virtual UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar) = 0;
 };
 
 class FArray
@@ -121,8 +117,6 @@ void UViewport::ExecMacro(const TCHAR* Filename, FOutputDevice& Ar)
 
 // ---- Stand-in bodies for LTCG callees (so the linker picks retail conventions) ----
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR*, unsigned int, const TCHAR*, char*);
-class FMalloc { public: virtual void* Malloc(DWORD, const TCHAR*) = 0; virtual void* Realloc(void*, DWORD, const TCHAR*) = 0; virtual void Free(void*) = 0; };
-extern FMalloc* GMalloc;
 struct FNameEntry { INT Index; DWORD Flags; };
 extern FNameEntry** FName_Names;
 extern INT FName_Initialized;

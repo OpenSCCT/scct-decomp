@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 extern "C" {
 unsigned int __cdecl strlen(const char *Text);
@@ -22,15 +23,6 @@ __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Count, unsigne
 enum EName { NAME_None = 0, NAME_ExecWarning = 568 };
 enum EFindName { FNAME_Find, FNAME_Add, FNAME_Intrinsic };
 enum { RF_Native = 0x4000000, RF_Marked = 0x8000000 };
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-    virtual void DumpAllocs() = 0;
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:

@@ -3,17 +3,11 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *wcscpy(TCHAR *, const TCHAR *);
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 extern const TCHAR Tag_NameEntry[];   // L"NameEntry"
 extern const TCHAR Tag_FSArray[];     // L"FSArray"
@@ -49,13 +43,6 @@ public:
 FArchive &operator<<(FArchive &Ar, FString &S);
 
 enum { NAME_SIZE = 64 };
-
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[NAME_SIZE];
-};
 
 inline TCHAR FromAnsi(BYTE In) { return (BYTE)In; }
 

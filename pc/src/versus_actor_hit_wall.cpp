@@ -3,6 +3,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -13,18 +14,6 @@ extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 
 inline FLOAT Abs(FLOAT A) { return (FLOAT)fabs(A); }
-
-enum EName
-{
-    ENGINE_HitWall = 0x135,
-};
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(INT InIndex) : Index(InIndex) {}
-};
 
 struct FVector
 {
@@ -220,7 +209,7 @@ __declspec(noinline) void AActor::eventHitWall(FVector HitNormal, AActor *HitWal
     Parms.HitNormal = HitNormal;
     Parms.HitWall = HitWall;
     if (!StateFrame || (StateFrame->ProbeMask & 0x200))
-        ProcessEvent(FindFunctionChecked(ENGINE_HitWall), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_HitWall), &Parms);
 }
 
 // Scaffolding for the link, not part of the unit.

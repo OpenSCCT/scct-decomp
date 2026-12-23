@@ -2,22 +2,11 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(struct FFrame &Stack, RESULT_DECL);
-
-enum EName {
-    NAME_None = 0
-};
-
-struct FName {
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -52,13 +41,6 @@ class AController;
 class __declspec(novtable) FOutputDevice {
 public:
     virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown {

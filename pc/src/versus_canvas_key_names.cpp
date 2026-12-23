@@ -1,5 +1,6 @@
 // versus_canvas_key_names.cpp -- UCanvas: the names of the player's keys in canvas text
 #include "versus_canvas_natives.h"
+#include "versus_core_exec.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
@@ -13,11 +14,6 @@ class FStringOutputDevice : public FString, public FOutputDevice {
 public:
     FStringOutputDevice(const TCHAR *InText) : FString(InText) {}
     void Serialize(const TCHAR *Text, EName Event);
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
 };
 
 // The object at 0x64 of the player's viewport, as far as this file uses it. Names invented.

@@ -3,18 +3,10 @@
    convention only /GL whole-program optimisation produces), Index and Count on
    the stack, ret 8. Written as the UE2 FArray::Insert body; the custom convention
    is reproduced by try_ltcg.py with the driver below. */
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag) = 0;
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag) = 0;
-    virtual void Free(void* Original) = 0;
-};
-extern FMalloc* GMalloc;
+
 extern "C" __declspec(dllimport) void* __cdecl memmove(void* Dest, const void* Src, unsigned int Count);
 
 class FArray

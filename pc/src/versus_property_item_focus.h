@@ -11,6 +11,7 @@
 #include "versus_property_core.h"
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_notify_hook.h"
 
 class UClass;
 class UStruct;
@@ -304,15 +305,6 @@ public:
     FDelegate(FCommandTarget *InTargetObject = 0, TDelegate InTargetInvoke = 0)
         : TargetObject(InTargetObject), TargetInvoke(InTargetInvoke) {}
     virtual void operator()() { if (TargetObject) (TargetObject->*TargetInvoke)(); }
-};
-
-// Told about changes a window makes, and asked to carry out its commands.
-class FNotifyHook {
-public:
-    virtual void NotifyDestroy(void *Source);
-    virtual void NotifyPreChange(void *Source);
-    virtual void NotifyPostChange(void *Source);
-    virtual void NotifyExec(void *Source, const TCHAR *Command);
 };
 
 class WWindow : public FCommandTarget {

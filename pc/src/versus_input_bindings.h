@@ -6,8 +6,7 @@
 #define VERSUS_INPUT_BINDINGS_H
 
 #include "versus_core_function.h"
-
-typedef float FLOAT;
+#include "versus_core_exec.h"
 
 enum EInputKey { IK_None = 0, IK_MAX = 255 };
 enum EInputAction { IST_None = 0, IST_Press = 1, IST_Hold = 2, IST_Release = 3 };
@@ -111,11 +110,6 @@ public:
 struct FInputAlias {
     FName Alias;
     FString Command;
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
 };
 
 // UInput's object base. The UObject of versus_core_class.h declares virtual functions that belong

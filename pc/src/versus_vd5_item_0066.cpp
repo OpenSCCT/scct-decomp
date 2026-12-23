@@ -4,9 +4,8 @@
 // retail) so the linker gives them the same custom conventions.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
-
-class FName { public: INT Index; };
 
 class FArchive
 {

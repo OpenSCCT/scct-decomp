@@ -8,20 +8,14 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
 
 inline void *operator new(size_t, void *Mem) { return Mem; }
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 class FOutputDevice;
 extern FOutputDevice *GError;
 
@@ -195,13 +189,6 @@ struct UClass
 };
 extern UClass UProxyBitmapMaterial_PrivateStaticClass;   // 0x10cc2a30
 extern UClass UFinalBlend_PrivateStaticClass;            // 0x10cc4470
-enum EName { NAME_None = 0 };
-class FName
-{
-public:
-    FName(EName N) : Index(N) {}
-    INT Index;
-};
 UObject *StaticConstructObject(UClass *Class, UObject *Outer, FName Name, DWORD SetFlags,
                                UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot, void *Extra);
 extern UObject *GObjTransientPkg;                        // 0x10c925b4

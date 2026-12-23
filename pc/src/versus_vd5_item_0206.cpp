@@ -9,6 +9,7 @@
 // agree; RenderTarget/Client at +0x64/+0x68 are named from their use.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 #define RESULT_DECL void *const Result
 
@@ -24,13 +25,6 @@ extern BYTE *GPropAddr;
 extern UObject *GPropObject;
 extern UProperty *GProperty;
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 inline void appFree(void *Ptr) { GMalloc->Free(Ptr); }
 
 BYTE appCeilLogTwo(DWORD Arg);                        // RVA 0x12050

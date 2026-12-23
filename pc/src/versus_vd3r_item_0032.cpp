@@ -8,28 +8,11 @@
 // to bytes identical with retail, but the tool flags the devirtualised
 // `call [vtable+0x14]` (ConditionalDestroy) because it compares the contents
 // of our vtable slot with retail's, so it never prints MATCH.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
+
 typedef unsigned short WORD;
-
-enum EFindName { FNAME_Find, FNAME_Add };
-
-class FName
-{
-public:
-    INT Index;
-    FName(const TCHAR *Name, EFindName FindType);   // RVA 0x1ff70
-};
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }

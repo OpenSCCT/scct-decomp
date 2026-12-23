@@ -7,6 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 #define INDEX_NONE -1
 
@@ -14,15 +15,6 @@ extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR
 
 extern const TCHAR EmptyString[]; // 0x10c10928, TEXT("")
 extern DWORD GCRCTable[256];
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 

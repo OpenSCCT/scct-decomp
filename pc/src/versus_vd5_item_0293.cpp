@@ -8,6 +8,7 @@
 // them those conventions; only execDrawPortal is the unit being matched.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 typedef unsigned __int64 QWORD;
 #define RESULT_DECL void *const Result
@@ -17,15 +18,6 @@ class UObject;
 struct FFrame;
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 struct FVector { FLOAT X, Y, Z; };
 struct FPlane { FLOAT X, Y, Z, W; FPlane() {} FPlane(FVector V, FLOAT InW) : X(V.X), Y(V.Y), Z(V.Z), W(InW) {} };

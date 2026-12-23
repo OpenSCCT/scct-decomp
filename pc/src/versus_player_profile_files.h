@@ -4,6 +4,7 @@
 // its own destructor.
 #pragma once
 #include "versus_core_natives.h"
+#include "versus_profile_directory.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR *Src);
@@ -12,8 +13,6 @@ __declspec(dllimport) int __cdecl wcscmp(const TCHAR *A, const TCHAR *B);
 }
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-
-extern TCHAR GProfileDirectory[];       // 0x10c91d40, name invented
 
 // The functions FArray has in retail that versus_core_natives.h does not declare.
 class FStringArrayBase : public FArray {

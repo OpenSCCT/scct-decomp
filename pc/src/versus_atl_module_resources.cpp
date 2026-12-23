@@ -16,7 +16,6 @@ extern "C" {
 void *__cdecl memset(void *destination, int value, unsigned int size);
 void __cdecl free(void *block);
 __declspec(dllimport) int __stdcall GetVersionExA(OSVERSIONINFO *version);
-extern int __ImageBase;
 }
 
 /* Growing array of module handles. */

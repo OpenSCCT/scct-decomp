@@ -1,20 +1,12 @@
 // w4_item_0036.cpp -- Versus work item 0036: AGameInfo script natives (0x129ab0-0x129e5f)
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 #pragma pack(push, 4)
 
 extern "C" __declspec(dllimport) const TCHAR *__cdecl wcsstr(const TCHAR *String, const TCHAR *Find);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsncpy(TCHAR *Dest, const TCHAR *Src, unsigned int Count);
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 inline const TCHAR *appStrstr(const TCHAR *String, const TCHAR *Find)
 {

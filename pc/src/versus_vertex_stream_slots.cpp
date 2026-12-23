@@ -5,16 +5,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_mesh_primitive_group.h"
+#include "versus_malloc.h"
 
 typedef unsigned __int64 QWORD;
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 

@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 extern "C" __declspec(dllimport) double __cdecl atof(const char *);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -51,19 +52,6 @@ public:
     FString &operator=(const FString &Other);
     const TCHAR *operator*() const { return Num() ? &(*this)(0) : L""; }
     static FString __cdecl Printf(const TCHAR *Fmt, ...);
-};
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(INT InIndex) : Index(InIndex) {}
-};
-
-enum EName
-{
-    NAME_None = 0,
-    ENGINE_ClientMessage = 0xb4d,
 };
 
 enum EPropertyFlags
@@ -428,7 +416,7 @@ void APlayerController::eventClientMessage(const FString &S, FName Type)
     APlayerController_eventClientMessage_Parms Parms;
     Parms.S = S;
     Parms.Type = Type;
-    ProcessEvent(FindFunctionChecked(ENGINE_ClientMessage), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_ClientMessage), &Parms);
 }
 
 void Driver_e2f40(void *Mem, UClient *C, FArchive &Ar)

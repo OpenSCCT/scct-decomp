@@ -2,6 +2,7 @@
 // under the class names of versus_esb_chain_render.h, for its register conventions. Nothing here is
 // counted.
 #include "versus_esb_chain_render.h"
+#include "versus_core_names.h"
 
 extern QWORD GCacheId;
 
@@ -51,13 +52,6 @@ public:
 };
 extern UClass UProxyBitmapMaterial_PrivateStaticClass;   // 0x10cc2a30
 extern UClass UFinalBlend_PrivateStaticClass;            // 0x10cc4470
-enum EName { NAME_None = 0 };
-class FName
-{
-public:
-    FName(EName N) : Index(N) {}
-    INT Index;
-};
 UObject *StaticConstructObject(UClass *Class, UObject *Outer, FName Name, DWORD SetFlags,
                                UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot, void *Extra);
 extern UObject *GObjTransientPkg;                        // 0x10c925b4

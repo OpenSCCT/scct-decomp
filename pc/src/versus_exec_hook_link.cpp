@@ -6,6 +6,7 @@
 // differs from its unit; the comment above it says how.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -33,12 +34,6 @@ public:
 };
 extern FOutputDevice *GWarn;
 
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[1];
-};
 extern FNameEntry **NameTable;
 extern TCHAR PathResult[];
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);

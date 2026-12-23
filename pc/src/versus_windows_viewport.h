@@ -16,6 +16,9 @@
 #include "unreal_name.h"
 #include "windows_dispatch_types.h"
 #include "versus_stats_arrays.h"
+#include "versus_core_exec.h"
+#include "versus_core_unknown.h"
+#include "versus_core_notify_hook.h"
 
 struct FGuid;
 class UClass;
@@ -120,19 +123,6 @@ extern FOutputDevice *GError;
 extern TCHAR GCmdLine[];
 extern HINSTANCE hInstanceWindow;
 extern UBOOL GIsRunning;
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-};
-
-// The COM-style head of UObject, then the object itself: 22 virtual functions.
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 
 class UObject : public FUnknown {
 public:
@@ -339,12 +329,6 @@ public:
     static WNDPROC RegisterWindowClass(const TCHAR *Name, UINT Style);
 };
 
-// Told when a property window changes or closes.
-class FNotifyHook {
-public:
-    virtual void NotifyDestroy(void *Source);
-};
-
 // Engine.Player: 0x68 bytes
 class UPlayer : public UObject, public FOutputDevice, public FExec {
 public:
@@ -410,6 +394,7 @@ public:
     virtual void TryRenderDevice(FName PackageName, FName ClassName, INT NewX, INT NewY,
         UBOOL bFullscreen);
     virtual void GetKeyName(INT Key, FString &Out);
+    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 
     UObject *Canvas;
     UInput *Input;

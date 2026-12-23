@@ -5,14 +5,7 @@
 // come from the constructors and destructors.
 
 #include "versus_mem_stack.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 struct FBspSection {
     BYTE unk_0[0x1c];

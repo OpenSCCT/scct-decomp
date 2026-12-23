@@ -6,16 +6,8 @@
 // SavedPos 0x18, TArray<BYTE> Data/ArrayNum/ArrayMax at 0x1c/0x20/0x24).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 // Retail 0x10c10944.
 extern const TCHAR FArray_ProtectedCstorTag[]; // L"Farray::protectedcstor"

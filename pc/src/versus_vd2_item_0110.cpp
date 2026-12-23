@@ -9,15 +9,7 @@
 // 0x1d1a0 is plain __stdcall in retail (callee pops, no LTCG register use).
 #include "versus_build.h"
 #include "versus_name.h"
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;                 // 0x10c73bf0
+#include "versus_malloc.h"
 
 class FArray
 {

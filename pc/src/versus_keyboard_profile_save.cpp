@@ -5,6 +5,7 @@
 // key in the [Engine.Input] section, then the fixed mouse, menu and chat bindings.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_profile_directory.h"
 
 typedef unsigned int UINT;
 
@@ -85,9 +86,6 @@ public:
 };
 extern FConfigCache* GConfig;
 
-// The folder the profile files are written to: the first "%s" of the path format.
-extern TCHAR unk_c91d40[];
-
 struct FFrame;
 
 class UObject {
@@ -161,9 +159,9 @@ void UnnamedKeyboardProfile_161cc0::execSaveKeyboardProfile( FFrame& Stack, void
     TCHAR Path[400];
     TCHAR FileName[256];
     if( Index > 0 )
-        appSprintf( Path, TEXT("%s\\%s_kbd_1"), unk_c91d40, ProfileName );
+        appSprintf( Path, TEXT("%s\\%s_kbd_1"), GProfileDirectory, ProfileName );
     else
-        appSprintf( Path, TEXT("%s\\%s_kbd_0"), unk_c91d40, ProfileName );
+        appSprintf( Path, TEXT("%s\\%s_kbd_0"), GProfileDirectory, ProfileName );
     wcscpy( FileName, Path );
     wcscat( FileName, TEXT(".ini") );
 

@@ -4,6 +4,8 @@
 // FArchive fields 0x34..0x3c are SCCT additions (names unknown).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef void* HANDLE;
 typedef long LONG;
@@ -19,16 +21,6 @@ inline void* operator new(unsigned int, void* Mem) { return Mem; }
 typedef char* va_list;
 #define va_start(ap, v) (ap = (va_list)&v + sizeof(v))
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR*, unsigned int, const TCHAR*, va_list);
-enum EName { NAME_Error = 0x24c };
-
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag);
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag);
-    virtual void Free(void* Original);
-};
-extern FMalloc* GMalloc;
 
 // Retail keeps these literals in writable data.
 extern const TCHAR ErrorSeekingFile[];   // L"Error seeking file"
@@ -175,7 +167,7 @@ void FOutputDevice::Logf(const TCHAR* Fmt, ...)
     va_list Args;
     va_start(Args, Fmt);
     _vsnwprintf(Buffer, 0x8000, Fmt, Args);
-    Serialize(Buffer, NAME_Error);
+    Serialize(Buffer, NAME_Log);
     GMalloc->Free(Buffer);
     if (!ParseParam(GCmdLine, LogfParam))
         Flush();

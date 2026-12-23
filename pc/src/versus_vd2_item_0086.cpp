@@ -12,15 +12,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 DWORD appStrihash(const TCHAR *Data);
 extern const TCHAR EmptyString[];   // L"" shared in retail

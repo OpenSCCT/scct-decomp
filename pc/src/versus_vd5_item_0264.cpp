@@ -3,19 +3,12 @@
    try_ltcg.py and the drivers at the end of the file. */
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 
 extern "C" double pow(double, double);
 #pragma intrinsic(pow)
-
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag) = 0;
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag) = 0;
-    virtual void Free(void* Original) = 0;
-};
-extern FMalloc* GMalloc;
 
 template<class T> class TArray
 {
@@ -197,13 +190,6 @@ public:
     __declspec(noinline) FString& operator=(const TCHAR* Other);
 };
 
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-    FNameEntry* HashNext;
-    TCHAR Name[64];
-};
 extern TArray<FNameEntry*> FName_Names; // FName::Names
 
 class UObjectPL : public UObject

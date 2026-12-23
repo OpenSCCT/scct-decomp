@@ -7,6 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_subsystem.h"
+#include "versus_core_exec.h"
 
 class FString {
 public:
@@ -25,12 +26,6 @@ public:
     INT ArrayNum;
     INT ArrayMax;
     ~TArray();
-};
-
-// An object that executes console commands.
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, class FOutputDevice &Ar) = 0;
 };
 
 class USystem : public USubsystem, public FExec {

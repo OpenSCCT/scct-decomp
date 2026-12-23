@@ -4,18 +4,9 @@
 //           Count on the stack, ret 8)
 // The element type (0x44 bytes, destructor at 0xa79000) has no recovered
 // name: FUnnamedRecord_44 is neutral.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;                 // 0x10c73bf0
 
 class FArray
 {

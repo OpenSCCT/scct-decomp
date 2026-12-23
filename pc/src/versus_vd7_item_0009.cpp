@@ -9,6 +9,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 #define INDEX_NONE -1
 #define RESULT_DECL void *const Result
@@ -22,15 +23,6 @@ class USkeletalMesh;
 class USkeletalMeshInstance;
 class AActor;
 struct FFrame;
-
-class FName
-{
-public:
-    INT Index;
-    FName() {}
-    FName(INT InIndex) : Index(InIndex) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-};
 
 struct FVector
 {

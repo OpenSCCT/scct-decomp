@@ -2,10 +2,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-enum EName {
-    NAME_None = 0
-};
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 struct FGuid;
 struct FFrame;
@@ -18,13 +16,6 @@ class UAudioSubsystem;
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 
 class UObject : public FUnknown {
 public:

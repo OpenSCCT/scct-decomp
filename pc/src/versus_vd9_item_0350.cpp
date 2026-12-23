@@ -5,18 +5,11 @@
 // Layout and names follow the neighbouring units (w3_item_0293, 0300).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 #define NULL 0
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 struct FVector
 {
@@ -120,13 +113,6 @@ class UMaterial : public UObject {};
 class FOutputDevice;
 extern FOutputDevice *GError;                                      // 0x10c71aa8
 extern UObject *GTransientPackage;                                 // 0x10c925b4 (neutral name)
-enum EName { NAME_None = 0 };
-class FName
-{
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-};
 UObject *StaticAllocateObject(UClass *Class, UObject *InOuter, FName Name, DWORD SetFlags,
                               UObject *Template, FOutputDevice *Error, UObject *Ptr, UObject *SubobjectRoot); // 0x1d380
 __forceinline UObject *StaticConstructObject(UClass *Class, UObject *InOuter, FName Name, DWORD SetFlags = 0,

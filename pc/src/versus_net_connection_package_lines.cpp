@@ -1,21 +1,15 @@
 // versus_net_connection_package_lines.cpp -- the lines that tell the other end which packages to use
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_guid_text.h"
 
 typedef unsigned int UINT;
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *Text, const TCHAR *Find);
-INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
+INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
 inline TCHAR *appStrstr(const TCHAR *Text, const TCHAR *Find) { return wcsstr(Text, Find); }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:
@@ -107,16 +101,6 @@ class FOutputDevice {
 public:
     virtual void Serialize(const TCHAR *Text, EName Event) = 0;
     void __cdecl Logf(const TCHAR *Format, ...);
-};
-
-struct FGuid {
-    TCHAR *String(TCHAR *Buffer) const
-    {
-        appSprintf(Buffer, L"%08X%08X%08X%08X", A, B, C, D);
-        return Buffer;
-    }
-
-    DWORD A, B, C, D;
 };
 
 class UObject {

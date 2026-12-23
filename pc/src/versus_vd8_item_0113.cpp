@@ -3,18 +3,10 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 extern "C" __declspec(dllimport) const TCHAR *__cdecl wcsstr(const TCHAR *Str, const TCHAR *SubStr);
 extern const TCHAR *__cdecl Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package);
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-
-extern FMalloc *GMalloc;
 
 // Writable .data string literals in Versus retail.
 extern const TCHAR GMagmaAllocTag[];          // L"Magma"

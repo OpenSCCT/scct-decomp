@@ -3,16 +3,13 @@
 // Nothing in the executable names its class; see versus_unnamed_worker_397bf0.cpp for the
 // destructor. The names are placeholders.
 #include "versus_static_mesh_arrays.h"
+#include "versus_windows_critical_section.h"
 
 class FString : public TArray<TCHAR> {
 public:
     FString() {}
     ~FString();                                 // RVA 0x48b0
     FString &operator=(const TCHAR *Other);     // RVA 0x4750
-};
-
-struct CRITICAL_SECTION {
-    BYTE unk_0[0x18];
 };
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION *);

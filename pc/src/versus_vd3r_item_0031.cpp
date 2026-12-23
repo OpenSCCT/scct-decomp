@@ -15,12 +15,14 @@
 // branch that folds away in this Unicode-only build.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned short WORD;
 typedef struct HWND__ *HWND;
 typedef unsigned int UINT, WPARAM;
 typedef long LONG, LPARAM, LRESULT;
-typedef void *HINSTANCE;
+typedef struct HINSTANCE__ *HINSTANCE;
 #define BM_GETCHECK 0x00F0
 #define BM_SETCHECK 0x00F1
 #define BST_CHECKED 1
@@ -32,24 +34,6 @@ extern "C" __declspec(dllimport) LRESULT __stdcall SendMessageX(HWND, unsigned i
 extern "C" __declspec(dllimport) HINSTANCE __stdcall ShellExecuteX(HWND, const TCHAR *, const TCHAR *, const TCHAR *, const TCHAR *, INT);
 extern "C" __declspec(dllimport) int __stdcall EndDialog(HWND, INT);
 
-
-enum EFindName { FNAME_Find, FNAME_Add };
-
-class FName
-{
-public:
-    INT Index;
-    FName(const TCHAR *Name, EFindName FindType);   // RVA 0x1ff70
-};
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }

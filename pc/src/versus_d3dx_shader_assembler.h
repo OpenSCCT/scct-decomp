@@ -3,42 +3,7 @@
 #ifndef VERSUS_D3DX_SHADER_ASSEMBLER_H
 #define VERSUS_D3DX_SHADER_ASSEMBLER_H
 
-#include "d3dx_buffer.h"
-#include "windows_dispatch_types.h"
-
-/* Growing stack of DWORDs (cd3dxstack.obj). */
-class CD3DXDwStack {
-public:
-    CD3DXDwStack();
-    ~CD3DXDwStack();
-    HRESULT Push(DWORD value);
-    HRESULT Pop(DWORD *value);
-    HRESULT GetLastError();
-
-private:
-    DWORD *values;
-    unsigned int count;
-    unsigned int capacity;
-    HRESULT error;
-};
-
-/* Growing stack of strings it owns (cd3dxstack.obj). */
-class CD3DXSzStack {
-public:
-    CD3DXSzStack();
-    ~CD3DXSzStack();
-    HRESULT Push(char *value);
-    HRESULT Pop(char **value);
-    HRESULT GetLastError();
-    HRESULT GenerateStringBuffer(ID3DXBuffer **buffer);
-
-private:
-    char **values;
-    unsigned int count;
-    unsigned int capacity;
-    HRESULT error;
-    unsigned int totalLength;
-};
+#include "versus_d3dx_stacks.h"
 
 /* Tokens the lexer hands to the parser. The numbers are the generated parser's. */
 enum ShaderToken {

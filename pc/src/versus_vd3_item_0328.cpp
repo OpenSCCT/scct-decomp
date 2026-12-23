@@ -26,27 +26,12 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
 #define INDEX_NONE -1
-
-enum EName
-{
-    NAME_PROBEMIN = 0x12c,
-    NAME_Touch    = 0x139,
-    NAME_UnTouch  = 0x13a,
-    NAME_PROBEMAX = 0x16c,
-};
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class UObject;
 class FArchive
@@ -222,14 +207,6 @@ struct FVector
     FVector operator-() const { return FVector(-X, -Y, -Z); }
 };
 
-class FName
-{
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
-};
-
 #pragma pack(push, 4)
 struct FStateFrame
 {
@@ -259,10 +236,10 @@ public:
     UFunction *FindFunctionChecked(FName InName, INT Global = 0);                     // retail 0x16830
     UBOOL IsProbing(FName ProbeName)
     {
-        return ProbeName.GetIndex() < NAME_PROBEMIN
-            || ProbeName.GetIndex() >= NAME_PROBEMAX
+        return ProbeName.GetIndex() < NAME_ProbeFirst
+            || ProbeName.GetIndex() >= NAME_ProbeEnd
             || !StateFrame
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
     }
 
     INT Index;                      // 0x04

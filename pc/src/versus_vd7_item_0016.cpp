@@ -2,10 +2,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-enum EName {
-    NAME_None = 0
-};
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 struct FGuid;
 struct FFrame;
@@ -16,13 +14,6 @@ struct FFrame;
 class __declspec(novtable) FOutputDevice {
 public:
     virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 // Core.Object (Versus): 0x28 bytes, 22 virtual functions

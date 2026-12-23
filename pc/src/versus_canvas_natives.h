@@ -4,6 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 #define RESULT_DECL void *const Result
 
@@ -33,21 +34,6 @@ public:
     ~FString();
     FString Left(INT Count) const;
     const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
-
-// The hardcoded names this code uses, by their place in retail's name registry.
-enum EName {
-    NAME_SHudTextures = 0x171,
-    NAME_HUD_optimize = 0x22b,
-    NAME_Warning = 0x237,
-    NAME_MN_boutons = 0x438
-};
-
-class FName {
-public:
-    FName(EName Name) : Index(Name) {}
-
-    INT Index;
 };
 
 class FOutputDevice {

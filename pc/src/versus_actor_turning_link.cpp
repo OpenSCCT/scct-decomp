@@ -59,8 +59,8 @@ __declspec(noinline) INT AActor::fixedTurn(INT current, INT desired, INT deltaRa
 
 inline UBOOL UObject::IsProbing(FName ProbeName) const
 {
-    return ProbeName.Index < NAME_PROBEMIN || ProbeName.Index >= NAME_PROBEMAX || !StateFrame
-        || (StateFrame->ProbeMask & ((unsigned __int64)1 << (ProbeName.Index - NAME_PROBEMIN)));
+    return ProbeName.Index < NAME_ProbeFirst || ProbeName.Index >= NAME_ProbeEnd || !StateFrame
+        || (StateFrame->ProbeMask & ((unsigned __int64)1 << (ProbeName.Index - NAME_ProbeFirst)));
 }
 
 // AActor::eventEndedRotation (0x12f660)

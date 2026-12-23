@@ -4,6 +4,7 @@
 // The members listed are the ones the constructors set. Members and classes named after an
 // offset or an address are not identified.
 #include "versus_primitive_construction.h"
+#include "versus_core_exec.h"
 
 class UMeshInstance : public UPrimitive {
 public:
@@ -58,16 +59,11 @@ public:
 
 #pragma pack(pop)
 
-// The second base of a render device: one vtable pointer.
-class FExec {
-public:
-    virtual void Exec();
-};
-
 class URenderDevice : public UObject, public FExec {
 public:
     URenderDevice() {}
     virtual ~URenderDevice();
+    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 
     BYTE unk_2c[0x34 - 0x2c];
     TArray<FElement_4> unk_34;

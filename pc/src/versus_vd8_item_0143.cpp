@@ -3,16 +3,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-enum EName {
-    NAME_GUI_GetFont = 0xd19c
-};
-
-class FName {
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-};
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 class FArray {
 public:
@@ -39,13 +31,6 @@ public:
 
 struct FGuid;
 class UFunction;
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 
 class UObject : public FUnknown {
 public:
@@ -178,7 +163,7 @@ public:
         UGUIFont_eventGetFont_Parms Parms;
         Parms.ReturnValue = 0;
         Parms.XRes = XRes;
-        ProcessEvent(FindFunctionChecked(NAME_GUI_GetFont), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_GetFont), &Parms);
         return Parms.ReturnValue;
     }
 };

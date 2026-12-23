@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_names.h"
 
 class FArray {
 public:
@@ -62,19 +63,6 @@ public:
     TArray<FString> Op;             // +0x28
     FString         Portal;         // +0x34
     INT             Valid;          // +0x40
-};
-
-enum EName {
-    NAME_None = 0,
-    NAME_NetDriverPackage = 0x19,   // guessed from the class it loads, as is the next
-    NAME_NetDriverClass = 0xd1
-};
-
-class FName {
-public:
-    INT Index;
-
-    FName(EName N) : Index(N) {}
 };
 
 class FOutputDevice {

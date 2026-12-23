@@ -6,28 +6,12 @@
 #include "versus_large_1649c0.h"
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_guid.h"
+#include "versus_core_names.h"
 
 enum ENativeConstructor { EC_NativeConstructor };
 
-// Name indices (EName). Indices whose names are not recovered are written as casts.
-enum EName
-{
-    NAME_System            = 0x256,
-};
-
 #define RF_Native_Flags 0x4084004
-
-struct FName
-{
-    INT Index;
-    FName(EName N) : Index(N) {}
-};
-
-struct FGuid
-{
-    DWORD A, B, C, D;
-    FGuid(DWORD InA, DWORD InB, DWORD InC, DWORD InD) : A(InA), B(InB), C(InC), D(InD) {}
-};
 
 class UObject;
 typedef void (UObject::*StaticConstructorType)();

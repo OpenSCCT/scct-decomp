@@ -2,6 +2,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
 
 struct FGuid;
 struct FStateFrame;
@@ -22,13 +23,6 @@ enum EGUISplitterType {
 };
 
 FLOAT Clamp(FLOAT Value, FLOAT Min, FLOAT Max);
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 
 class UObject : public FUnknown {
 public:

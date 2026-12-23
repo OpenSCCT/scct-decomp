@@ -3,16 +3,9 @@
 // FArray::Add and the text assignment stand here with their own bodies: link-time code
 // generation expands the first and passes the second its operands in registers.
 #include "versus_url_layout.h"
+#include "versus_malloc.h"
 
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int, void *Place) { return Place; }
 

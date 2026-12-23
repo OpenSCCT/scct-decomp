@@ -8,14 +8,7 @@
 
 #define GEOMETRIC_ELEMENT_FROM_POINTS
 #include "versus_geometric_element.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 inline void *__cdecl operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 inline void __cdecl operator delete(void *Data) { GMalloc->Free(Data); }

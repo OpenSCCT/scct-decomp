@@ -3,6 +3,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -10,21 +11,6 @@ inline INT appRound(FLOAT F)
 {
     return (INT)floor(F + 0.5f);
 }
-
-enum EName
-{
-    NAME_None = 0,
-    GUI_OnPreDraw = 0xce72,
-    GUI_OnDrawText = 0xd196,
-    GUI_GetFont = 0xd19c,
-};
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-};
 
 struct FColor
 {
@@ -172,7 +158,7 @@ UFont *UGUIFont::eventGetFont(INT XRes)
     UGUIFont_eventGetFont_Parms Parms;
     Parms.XRes = XRes;
     Parms.ReturnValue = 0;
-    ProcessEvent(FindFunctionChecked(GUI_GetFont), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_GetFont), &Parms);
     return Parms.ReturnValue;
 }
 
@@ -231,7 +217,7 @@ public:
         UGUIComponent_eventOnPreDraw_Parms Parms;
         Parms.ReturnValue = 0;
         Parms.Canvas = Canvas;
-        ProcessDelegate(GUI_OnPreDraw, &__OnPreDraw__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnPreDraw, &__OnPreDraw__Delegate, &Parms, 0);
         return Parms.ReturnValue;
     }
 };
@@ -444,7 +430,7 @@ UBOOL UGUIStyles::delegateOnDrawText(UCanvas *Canvas, BYTE MenuState, FLOAT Left
     Parms.Height = Height;
     Parms.Align = Align;
     Parms.Text = Text;
-    ProcessDelegate(GUI_OnDrawText, &__OnDrawText__Delegate, &Parms, 0);
+    ProcessDelegate(NAME_OnDrawText, &__OnDrawText__Delegate, &Parms, 0);
     return Parms.ReturnValue;
 }
 

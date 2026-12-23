@@ -2,10 +2,9 @@
 //   0x9e5b0 AActor::LocalToWorld (LTCG: this in EDI, result pointer in ESI)
 //   0x9e800 TArray<FUnnamed_9e800>::~TArray, element size 0x48 (LTCG: this on
 //           the stack, ret 4)
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "versus_malloc.h"
+
 #define FORCEINLINE __forceinline
 
 struct FVector { FLOAT X, Y, Z; };
@@ -89,15 +88,6 @@ FMatrix AActor::LocalToWorld()
 {
     return FMatrix(Location, Rotation, DrawScale3D, DrawScale, PrePivot);
 }
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray
 {

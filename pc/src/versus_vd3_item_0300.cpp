@@ -2,6 +2,7 @@
 // Names are neutral guesses (UnnamedRenderInterface etc.), following item 0295.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 struct UnnamedD3DDevice {
@@ -23,14 +24,6 @@ struct UnnamedD3DDevice {
     virtual void __stdcall Slot60(); virtual void __stdcall Slot61(); virtual void __stdcall Slot62();
     virtual long __stdcall SetTextureStageState(DWORD Stage, DWORD Type, DWORD Value); // +0xfc
 };
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }

@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_names.h"
 
 class FArray {
 public:
@@ -56,19 +57,6 @@ public:
     TArray<FString> Op;             // +0x28
     FString         Portal;         // +0x34
     INT             Valid;          // +0x40
-};
-
-enum EName {
-    NAME_None = 0,
-    NAME_NetDriverPackage = 0x19,   // guessed from the class it loads, as is the next
-    NAME_NetDriverClass = 0xd1
-};
-
-class FName {
-public:
-    INT Index;
-
-    FName(EName N) : Index(N) {}
 };
 
 class FOutputDevice {
@@ -203,8 +191,8 @@ UBOOL ULevel::Listen(FString &Error)
         return 0;
     }
 
-    UClass *DriverClass = StaticLoadClass(UNetDriver::StaticClass(), 0, NAME_NetDriverPackage,
-                                          NAME_None, NAME_NetDriverClass, 0, 1, 0);
+    UClass *DriverClass = StaticLoadClass(UNetDriver::StaticClass(), 0, NAME_IpDrv,
+                                          NAME_None, NAME_TcpNetDriver, 0, 1, 0);
     NetDriver = ConstructObject<UNetDriver>(DriverClass, GObjTransientPkg);
     if (!NetDriver->InitListen(this, URL, Error)) {
         delete NetDriver;

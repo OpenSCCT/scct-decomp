@@ -7,6 +7,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned int size_t;
 
@@ -21,14 +23,6 @@ template <class T> inline T Clamp(const T X, const T Min, const T Max)
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : c + 'A' - 'a'; }
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 extern const TCHAR Text_FStringAssign[]; // L"FString::="
 extern const TCHAR Text_FArray[];        // L"FArray"
 
@@ -107,13 +101,6 @@ FString FString::Caps() const
     return New;
 }
 #pragma auto_inline(on)
-
-enum EName { NAME_ScriptLog = 0x23a };
-struct FName
-{
-    INT Index;
-    FName(EName N) : Index(N) {}
-};
 
 class __single_inheritance UObject;
 struct FFrame;

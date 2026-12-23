@@ -1,6 +1,7 @@
 // w4_item_0022.cpp -- Versus AActor network/platform script natives (RVA 0x126630-0x12675e)
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
 
 
 #define RESULT_DECL void *const Result
@@ -24,13 +25,6 @@ public:
 
     FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
     ~FString();
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown {

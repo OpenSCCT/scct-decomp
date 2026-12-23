@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -169,13 +170,6 @@ public:
         Remove(ArrayNum - 1, 1, sizeof(T));
         return Result;
     }
-};
-
-class FName {
-public:
-    INT Index;
-
-    FName(INT InIndex) : Index(InIndex) {}
 };
 
 class UClass;

@@ -1,13 +1,9 @@
 // versus_texture_dxt3_decode.cpp -- expands a DXT3 texture into 32-bit pixels
 #include "versus_build.h"
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned short TCHAR;
+#include "versus_malloc.h"
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-class FMalloc { public: virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0; };
-extern FMalloc *GMalloc;
 // Expands DXT3 color and 4-bit alpha blocks into 32-bit ARGB pixels.
 void DecompressDXT3(const DWORD *Src, INT Width, INT Height, DWORD *Dest)
 {

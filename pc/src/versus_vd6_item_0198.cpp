@@ -5,20 +5,13 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 enum EName { NAME_None = 0 };
 enum EFindName { FNAME_Find = 0, FNAME_Add = 1, FNAME_Intrinsic = 2 };
 enum { LOAD_NoWarn = 0x0002, LOAD_Quiet = 0x2000 };
 enum { RF_Native = 0x4000000 };
 
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 extern DWORD GCRCTable[256];
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);

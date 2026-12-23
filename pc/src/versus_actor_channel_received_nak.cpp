@@ -4,15 +4,8 @@
 // in the lost packet as dirty again.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 extern const TCHAR FArrayAddTag[];      // L"FArray::Add"
 extern const TCHAR FArrayTag[];         // L"FArray"

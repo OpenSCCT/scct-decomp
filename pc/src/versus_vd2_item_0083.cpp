@@ -9,19 +9,11 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 extern const TCHAR EmptyString[]; // 0x10c10928, TEXT("")
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 extern DWORD GCRCTable[256];
 TCHAR appToUpper(TCHAR c);

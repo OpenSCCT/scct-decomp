@@ -4,6 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -113,14 +114,6 @@ struct UClass
 };
 extern UClass UProxyBitmapMaterial_PrivateStaticClass;
 extern UClass UFinalBlend_PrivateStaticClass;
-
-enum EName { NAME_None = 0 };
-class FName
-{
-public:
-    FName(EName N) : Index(N) {}
-    INT Index;
-};
 
 UObject *StaticConstructObject(UClass *Class, UObject *Outer, FName Name, DWORD SetFlags,
                                UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot, void *Extra);

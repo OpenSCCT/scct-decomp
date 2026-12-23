@@ -2,6 +2,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 #define RESULT_DECL void *const Result
 
@@ -14,18 +16,6 @@ class UStruct;
 class UObject;
 class UGUIController;
 class UGUIComponent;
-
-enum EName {
-    NAME_None     = 0,
-    NAME_GUI_Timer = 0xce84
-};
-
-struct FName {
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-};
 
 struct FScriptDelegate {
     UObject *Object;
@@ -60,13 +50,6 @@ public:
     FString(const FString &Other);
     ~FString();
     FString &operator=(const FString &Other);
-};
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 class UObject : public FUnknown {
@@ -261,7 +244,7 @@ UGUIComponent *UGUIComponent::UnderCursor(FLOAT MouseX, FLOAT MouseY)
 // UGUIComponent::Timer (RVA 0x1598d0, vtable slot 42)
 void UGUIComponent::Timer()
 {
-    ProcessDelegate(NAME_GUI_Timer, &__OnTimer__Delegate, 0);
+    ProcessDelegate(NAME_OnInvalidate, &__OnTimer__Delegate, 0);
 }
 
 // UGUIComponent::execSetTimer (RVA 0x1598f0)

@@ -7,6 +7,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 #define RESULT_DECL void *const Result
 #define EPOLL_FinishAnim 386
@@ -16,11 +18,6 @@ enum EDrawType
     DT_None = 0,
     DT_Sprite = 1,
     DT_Mesh = 2,
-};
-
-enum EName
-{
-    NAME_None = 0,
 };
 
 struct FGuid;
@@ -36,14 +33,6 @@ class __declspec(novtable) FOutputDevice
 {
 public:
     virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
-
-class FUnknown
-{
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
 };
 
 // Core.Object: 0x28 bytes, 22 virtual functions (Versus)

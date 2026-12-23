@@ -4,64 +4,11 @@
 // Called directly from start-up code at 0xad8b.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_guid.h"
+#include "versus_core_names.h"
 
 
 enum ENativeConstructor { EC_NativeConstructor };
-
-// Hard-coded name indices (EName). Values from the retail pushes; names follow
-// UE2's UnNames.h where the class evidence supports them.
-enum EName
-{
-    NAME_ByteProperty       = 1,
-    NAME_IntProperty        = 2,
-    NAME_BoolProperty       = 3,
-    NAME_FloatProperty      = 4,
-    NAME_ObjectProperty     = 5,
-    NAME_NameProperty       = 6,
-    NAME_Property7          = 7,    // StringProperty/DelegateProperty slot
-    NAME_ClassProperty      = 8,
-    NAME_ArrayProperty      = 9,
-    NAME_StructProperty     = 10,
-    NAME_StrProperty        = 13,
-    NAME_MapProperty        = 14,
-    NAME_FixedArrayProperty = 15,
-    NAME_Name13             = 0x13,
-    NAME_Core               = 0x14,
-    NAME_Name22             = 0x22,
-    NAME_Name23             = 0x23,
-    NAME_ObjectExporterT3D  = 0x24,
-    NAME_Struct             = 0x56,
-    NAME_State              = 0x66,
-    NAME_Function           = 0x67,
-    NAME_Enum               = 0x75,
-    NAME_Field              = 0x96,
-    NAME_Object             = 0x97,
-    NAME_TextBuffer         = 0x98,
-    NAME_Linker             = 0x99,
-    NAME_LinkerLoad         = 0x9a,
-    NAME_LinkerSave         = 0x9b,
-    NAME_Subsystem          = 0x9c,
-    NAME_Factory            = 0x9d,
-    NAME_TextBufferFactory  = 0x9e,
-    NAME_Exporter           = 0x9f,
-    NAME_Property           = 0xa1,
-    NAME_System             = 0x256,
-    NAME_Const              = 0x281,
-    NAME_Package            = 0x2a2,
-    NAME_Class              = 0x2a5,
-};
-
-struct FName
-{
-    INT Index;
-    FName(EName N) : Index(N) {}
-};
-
-struct FGuid
-{
-    DWORD A, B, C, D;
-    FGuid(DWORD InA, DWORD InB, DWORD InC, DWORD InD) : A(InA), B(InB), C(InC), D(InD) {}
-};
 
 class UObject;
 typedef void (UObject::*StaticConstructorType)();
@@ -155,7 +102,7 @@ void RegisterCoreClasses_3f530()
 
     IMPLEMENT_NATIVE(UExporter,               0x40,  0x1,     UObject,          UObject,   NAME_Exporter,          UExporter)
     IMPLEMENT_NATIVE(UConst,                  0x3c,  0x0,     UField,           UStruct,   NAME_Const,             UObject)
-    IMPLEMENT_NATIVE(UnnamedClass_10cc83e0,   0x70,  0x8,     UObject,          UObject,   NAME_Name13,            UObject)
+    IMPLEMENT_NATIVE(UnnamedClass_10cc83e0,   0x70,  0x8,     UObject,          UObject,   NAME_PackageMap,            UObject)
     IMPLEMENT_NATIVE(UObject,                 0x28,  0x1,     UObject,          UObject,   NAME_Object,            UObject)
     IMPLEMENT_NATIVE(UTextBuffer,             0x40,  0x0,     UObject,          UObject,   NAME_TextBuffer,        UObject)
     IMPLEMENT_NATIVE(UEnum,                   0x3c,  0x0,     UField,           UStruct,   NAME_Enum,              UObject)
@@ -163,14 +110,14 @@ void RegisterCoreClasses_3f530()
     IMPLEMENT_NATIVE(ULinkerLoad,             0x4fc, 0x8,     ULinker,          UObject,   NAME_LinkerLoad,        UObject)
     IMPLEMENT_NATIVE(ULinkerSave,             0x100, 0x8,     ULinker,          UObject,   NAME_LinkerSave,        UObject)
     IMPLEMENT_NATIVE(USubsystem,              0x28,  0x9,     UObject,          UObject,   NAME_Subsystem,         UObject)
-    IMPLEMENT_NATIVE(UnnamedClass_10cca680,   0x1dc, 0x29,    UObject,          UObject,   NAME_Name22,            UObject)
+    IMPLEMENT_NATIVE(UnnamedClass_10cca680,   0x1dc, 0x29,    UObject,          UObject,   NAME_Commandlet,            UObject)
     IMPLEMENT_NATIVE(UPackage,                0x34,  0x0,     UObject,          UObject,   NAME_Package,           UObject)
     IMPLEMENT_NATIVE(UTextBufferFactory,      0x68,  0x0,     UFactory,         UObject,   NAME_TextBufferFactory, UTextBufferFactory)
-    IMPLEMENT_NATIVE(UnnamedClass_10cca9c8,   0x2c,  0x9,     UObject,          UObject,   NAME_Name23,            UObject)
+    IMPLEMENT_NATIVE(UnnamedClass_10cca9c8,   0x2c,  0x9,     UObject,          UObject,   NAME_Language,            UObject)
     IMPLEMENT_NATIVE(UProperty,               0x58,  0x8001,  UField,           UField,    NAME_Property,          UObject)
     IMPLEMENT_NATIVE(UByteProperty,           0x5c,  0x8000,  UProperty,        UField,    NAME_ByteProperty,      UObject)
     IMPLEMENT_NATIVE(UIntProperty,            0x58,  0x8000,  UProperty,        UField,    NAME_IntProperty,       UObject)
-    IMPLEMENT_NATIVE(UnnamedProperty_10cc8958,0x5c,  0x8000,  UProperty,        UField,    NAME_Property7,         UObject)
+    IMPLEMENT_NATIVE(UnnamedProperty_10cc8958,0x5c,  0x8000,  UProperty,        UField,    NAME_DelegateProperty,         UObject)
     IMPLEMENT_NATIVE(UBoolProperty,           0x5c,  0x28000, UProperty,        UField,    NAME_BoolProperty,      UObject)
     IMPLEMENT_NATIVE(UFloatProperty,          0x58,  0x8000,  UProperty,        UField,    NAME_FloatProperty,     UObject)
     IMPLEMENT_NATIVE(UObjectProperty,         0x5c,  0x18000, UProperty,        UField,    NAME_ObjectProperty,    UObject)

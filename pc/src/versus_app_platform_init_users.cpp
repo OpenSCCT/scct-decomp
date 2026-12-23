@@ -4,15 +4,7 @@
 // ordinary convention when everything else is generated at link time.
 #include "versus_build.h"
 #include "unreal_types.h"
-
-enum EName { NAME_None = 0 };
-
-class FName {
-public:
-    FName(EName Name);
-
-    INT Index;
-};
+#include "versus_core_names.h"
 
 template<class T>
 class TArray {

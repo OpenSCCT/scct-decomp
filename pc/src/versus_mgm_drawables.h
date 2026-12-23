@@ -5,17 +5,6 @@
 #include "versus_mgm_heap.h"
 #include "versus_mgm_widgets.h"
 
-// The library's heap.
-inline void *operator new(unsigned int Bytes)
-{
-    return MagmaMalloc(Bytes, 0);
-}
-
-inline void operator delete(void *Pointer)
-{
-    MagmaFree(Pointer);
-}
-
 // The animated state every keyframe has: a rotation and a color.
 class MgmStateKeyframe : public MgmKeyframe {
 public:

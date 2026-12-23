@@ -4,15 +4,10 @@
 // Class names are neutral: no vtable labels or strings identify these types.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_core_field_hash.h"
+#include "versus_core_names.h"
 
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 extern const TCHAR EmptyString[];   // L"" at 0x10c10928
 extern const TCHAR FArrayTag[];     // L"FArray" at 0x10c10974
@@ -84,16 +79,6 @@ struct UnnamedNameRecord_fd230 {      // 16 bytes, at +0x2c
 
 
 // ---- Types for 0xfd420 ----
-enum EFindName { FNAME_Find, FNAME_Add, FNAME_Intrinsic };
-class FName {
-public:
-    INT Index;
-    FName(const TCHAR *Name, EFindName FindType);   // 0x1ff70 (this in EBX, Name in EAX)
-    INT GetIndex() const { return Index; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    static struct FNameEntry *NameHash[4096];
-};
-struct FNameEntry { INT Index; DWORD Flags; FNameEntry *HashNext; TCHAR Name[64]; };
 enum { NAME_SIZE = 64 };
 
 class UObject;
@@ -113,7 +98,6 @@ public:
     UStruct *Class;             // +0x24
 };
 struct FFieldHashEntry { UObject *Field; INT Next; };
-struct FFieldHash { INT HashCount; FFieldHashEntry *Entries; };
 class UStruct : public UObject {
 public:
     UStruct *SuperField;            // +0x28

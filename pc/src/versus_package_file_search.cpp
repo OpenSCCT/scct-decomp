@@ -3,6 +3,7 @@
 // The strings the function builds and the settings it reads show what it does. The names of its
 // helpers and locals are invented.
 #include "versus_array_storage.h"
+#include "versus_core_guid_text.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -71,17 +72,6 @@ public:
     }
 };
 
-extern const TCHAR GuidFormat[];    // L"%08X%08X%08X%08X"
-
-struct FGuid {
-    TCHAR *String(TCHAR *Buffer) const
-    {
-        appSprintf(Buffer, GuidFormat, A, B, C, D);
-        return Buffer;
-    }
-
-    DWORD A, B, C, D;
-};
 
 class FOutputDevice;
 extern FOutputDevice *GNull;

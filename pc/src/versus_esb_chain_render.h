@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -17,14 +18,6 @@ inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 
 #define SMALL_NUMBER (1.e-8f)
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:

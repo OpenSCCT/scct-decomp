@@ -6,6 +6,7 @@
 #define VERSUS_TCPIP_CONNECTION_H
 
 #include "versus_ipdrv_links.h"
+#include "versus_core_exec.h"
 
 extern FOutputDevice *GError;
 double appSeconds();
@@ -33,11 +34,6 @@ public:
 class FLogTarget {
 public:
     virtual void VirtualSlot0() = 0;
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
 };
 
 class UNetDriver;

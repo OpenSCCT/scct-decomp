@@ -2,12 +2,12 @@
 // Retail compiled this unit with VC7.0 /GL and linked it with /LTCG.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 template<class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 
 struct FRotator { INT Pitch, Yaw, Roll; };
-struct FName { INT Index; FName(INT I) : Index(I) {} };
 struct FFrame;
 class UFunction;
 

@@ -7,6 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -21,13 +22,6 @@ inline FLOAT Abs(FLOAT A) { return (FLOAT)fabs(A); }
 enum EPhysics
 {
     PHYS_Falling = 2,
-};
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(INT InIndex) : Index(InIndex) {}
 };
 
 struct FVector

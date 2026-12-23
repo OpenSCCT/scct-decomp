@@ -1,9 +1,6 @@
 // versus_resolve_info.cpp -- looking up a host name on a thread of its own
 #include "versus_ipdrv_links.h"
-
-struct CRITICAL_SECTION {
-    BYTE unk_0[0x18];
-};
+#include "versus_windows_critical_section.h"
 
 extern "C" {
 __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION *Section);

@@ -6,6 +6,7 @@
 // not name the class: FEngineLoop is an invented name.
 #include "versus_build.h"
 #include "versus_engine_stats.h"
+#include "versus_core_exec.h"
 
 typedef void *HANDLE;
 
@@ -71,12 +72,6 @@ public:
 class FOutputDevice {
 public:
     virtual void Serialize(const TCHAR *Text, EName Event);
-};
-
-// A console command handler.
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 };
 
 // The script class names the two other bases: vfOut at +0x28 and vfExec at +0x2c.

@@ -5,14 +5,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-enum EName { NAME_Unnamed_10b7 = 0x10b7 };
-
-class FName {
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-};
+#include "versus_core_names.h"
 
 struct FVector { FLOAT X, Y, Z; };
 struct FRotator { INT Pitch, Yaw, Roll; };
@@ -166,7 +159,7 @@ public:
     {
         struct { AActor *A; } Parms;
         Parms.A = A;
-        ProcessEvent(FindFunctionChecked(NAME_Unnamed_10b7), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_SetAnimAction), &Parms);
     }
 };
 

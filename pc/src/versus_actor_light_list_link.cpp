@@ -2,6 +2,7 @@
 // copies of committed units under the class names of versus_actor_render_layout.h: the link gives
 // each callee its retail register convention that way. Nothing here is counted.
 #include "versus_actor_render_layout.h"
+#include "versus_malloc.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 enum { HASH_COUNT = 16384 };
@@ -74,13 +75,6 @@ void ComputeLightSortKey(FDynamicLight *Light, FDynamicActor *DynamicActor, FSph
 
 void Escape(void *);
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 extern const TCHAR MemChunk_Tag[];
 
 // 0x577c0 (versus_scene_render_memory.cpp)

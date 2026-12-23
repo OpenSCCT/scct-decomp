@@ -10,7 +10,7 @@ extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR*, const TCHAR*
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscpy(TCHAR*, const TCHAR*);
 
 typedef struct HWND__ *HWND;
-typedef void* HINSTANCE;
+typedef struct HINSTANCE__ *HINSTANCE;
 typedef void* HBITMAP;
 typedef void* HICON;
 typedef void* HGDIOBJ;

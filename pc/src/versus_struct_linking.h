@@ -6,6 +6,7 @@
 #define VERSUS_STRUCT_LINKING_H
 
 #include "versus_core_base.h"
+#include "versus_core_field_hash.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -230,10 +231,10 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-// An entry of a state's table from names to fields.
-struct FFieldHash {
+// One field in a state's table from names to fields.
+struct FFieldHashEntry {
     UField *Field;
-    INT Next;
+    INT Next;           // the next entry with the same hash, or 0
 };
 
 class UState : public UStruct {
@@ -244,8 +245,7 @@ public:
     QWORD IgnoreMask;
     DWORD StateFlags;
     _WORD LabelTableOffset;
-    INT FieldHashCount;
-    FFieldHash *FieldHash;
+    FFieldHash FieldHash;
 };
 
 // The list of fields that are replicated; it owns its memory.

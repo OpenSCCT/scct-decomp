@@ -3,13 +3,12 @@
 // Method names follow UE2 SetAnimFrame; slot names other than the reflected ones are assumed.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
-
-struct FName { INT Index; };
 
 // 144-byte animation channel (see versus_skeletal_channels.c).
 struct MeshAnimChannel {

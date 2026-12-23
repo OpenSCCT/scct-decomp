@@ -8,20 +8,6 @@
 // Class and member names are invented, except where the .mgm reader looks for an attribute of
 // the same name.
 
-// The Magma library's heap: the engine allocator with its default tag.
-inline void *operator new(unsigned int Bytes)
-{
-    return MagmaMalloc(Bytes, 0);
-}
-
-inline void operator delete(void *Pointer)
-{
-    MagmaFree(Pointer);
-}
-
-typedef std::basic_string<wchar_t, std::char_traits<wchar_t>, MagmaAllocator<wchar_t> >
-    MagmaWideString;
-
 class MgmVisitor;
 
 struct MgmPoint {

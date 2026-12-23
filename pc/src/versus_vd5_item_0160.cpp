@@ -8,19 +8,12 @@
 // The object was compiled with VC7.0 /GL and linked with /LTCG.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 
-class FMalloc
-{
-public:
-    virtual void* Malloc(DWORD Count, const TCHAR* Tag) = 0;
-    virtual void* Realloc(void* Original, DWORD Count, const TCHAR* Tag) = 0;
-    virtual void Free(void* Original) = 0;
-};
-extern FMalloc* GMalloc;
 inline void operator delete(void* Ptr) { GMalloc->Free(Ptr); }
 extern const TCHAR FArrayAddTag[];   // TEXT("FArray::Add")
 extern const TCHAR FArrayTag[];      // TEXT("FArray")

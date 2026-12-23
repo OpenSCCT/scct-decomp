@@ -1,9 +1,6 @@
 /* crt_dll_onexit.c -- exit callback registration for a program that uses the shared C runtime */
-typedef void (__cdecl *ExitCallback)(void);
+#include "crt_versus_private.h"
 
-extern ExitCallback *__onexitbegin;
-extern ExitCallback *__onexitend;
-extern ExitCallback (__cdecl *_imp___onexit)(ExitCallback callback);
 extern ExitCallback __cdecl __dllonexit(ExitCallback callback, ExitCallback **begin,
                                         ExitCallback **end);
 

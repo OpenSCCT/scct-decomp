@@ -5,20 +5,8 @@
 // 0xe7060 reverses the winding of a polygon (FPoly::Reverse-style): negates the normal
 //   and swaps the vertices end for end. The layout differs from stock UE2 FPoly
 //   (vertex count is a WORD at 0xe0), so the class keeps a neutral name.
-typedef unsigned short TCHAR;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
+#include "versus_core_names.h"
 
-enum EName { NAME_Unnamed_A37 = 0xa37 }; // event name index; real name not recovered
-
-class FName {
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-};
 
 class UFunction;
 
@@ -46,7 +34,7 @@ void UnnamedClass_e7030::eventUnnamed_e7030(INT Value)
         INT Value;
     } Parms;
     Parms.Value = Value;
-    ProcessEvent(FindFunctionChecked(FName(NAME_Unnamed_A37)), &Parms);
+    ProcessEvent(FindFunctionChecked(FName(NAME_RenderTexture)), &Parms);
 }
 
 class FVector {

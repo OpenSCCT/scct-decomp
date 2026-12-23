@@ -3,18 +3,9 @@
 // The class names and the member names are invented. The offsets come from the retail code at
 // 0x17e750-0x17ed80. versus_geometric_build_node.h declares the same classes for the functions in
 // which every delete is inlined.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 void __cdecl operator delete(void *Data);
 

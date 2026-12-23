@@ -1,14 +1,7 @@
 // versus_actor_destroy.cpp -- takes an actor out of the projector lists, the octree and the render data
 #include "versus_build.h"
 #include "unreal_types.h"
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
+#include "versus_malloc.h"
 
 inline void appFree(void *Memory) { GMalloc->Free(Memory); }
 

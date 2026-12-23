@@ -5,15 +5,8 @@
 // FlushNet (vtable +0x70) is called when the next send would not fit.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag) = 0;
-};
-extern FMalloc *GMalloc;
 
 extern BYTE GShift[8];          // bit masks used by FBitWriter
 BYTE appCeilLogTwo(DWORD Arg);  // retail 0x12050

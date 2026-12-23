@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_object.h"
+#include "versus_malloc.h"
 
 typedef __int64 SQWORD;
 
@@ -243,14 +244,6 @@ extern FGlobalMath GMath;
 
 template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
-
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 inline void *appMalloc(DWORD Count, const TCHAR *Tag) { return GMalloc->Malloc(Count, Tag); }
 inline void *appRealloc(void *Original, DWORD Count, const TCHAR *Tag)

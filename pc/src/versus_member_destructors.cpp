@@ -7,6 +7,7 @@
 #include "versus_engine_classes.h"
 #include "versus_gui_classes.h"
 #include "versus_sbase_classes.h"
+#include "versus_memory_operators.h"
 
 // ADecorationList::~ADecorationList
 ADecorationList::~ADecorationList()

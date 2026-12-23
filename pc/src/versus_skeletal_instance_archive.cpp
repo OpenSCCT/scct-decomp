@@ -7,15 +7,7 @@
 #include "versus_compact_index.inl"
 
 #include "versus_mesh_animation_channels.h"
-
-// The object vtable prefix used by this archive includes Serialize at slot 10.
-class FUnknown
-{
-public:
-    virtual DWORD __stdcall QueryInterface(const struct FGuid &, void **);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
+#include "versus_core_unknown.h"
 
 class UObject : public FUnknown
 {

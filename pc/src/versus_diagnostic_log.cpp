@@ -9,8 +9,6 @@ enum {
     RotationSeconds = 12 * 60 * 60
 };
 
-extern const char EmptyFileName[];
-
 // DiagnosticLog::FormatTime: writes the date and time of day in Greenwich.
 char* DiagnosticLog::FormatTime( char* Text )
 {

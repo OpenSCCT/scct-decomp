@@ -11,6 +11,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
 typedef unsigned short WORD;
 typedef struct HWND__ *HWND;
@@ -19,14 +20,6 @@ typedef long LONG, LPARAM, LRESULT;
 typedef LRESULT (__stdcall *WNDPROC)(HWND, UINT, WPARAM, LPARAM);
 
 #if defined(WINDOW_PROPERTIES) || defined(WINDOW_WIZARD)
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;
 
 #endif
 class FArray

@@ -1,22 +1,9 @@
 // Work item 0330: Versus RVA 0x91300, AActor::SetOwner (LTCG: this in ESI, NewOwner in EBX).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
-
-enum EName {
-    NAME_None = 0,
-    NAME_PROBEMIN = 300,
-    NAME_GainedChild = 302,  // probe 2 in this build
-    NAME_LostChild = 303,    // probe 3 in this build
-};
-
-class FName {
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
-};
 
 class UFunction;
 
@@ -43,7 +30,7 @@ public:
     INT IsProbing(FName ProbeName)
     {
         return !StateFrame
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
     }
 };
 

@@ -9,22 +9,8 @@
 #include "unreal_types.h"
 #include "unreal_math.h"
 #include "unreal_containers.h"
-
-enum EName {
-#define REGISTER_NAME(symbol, index, flags, text) NAME_##symbol = index,
-#include "versus_hardcoded_names.inl"
-#undef REGISTER_NAME
-};
-
-class FName {
-public:
-    INT Index;
-    FName() {}
-    FName(EName Name) : Index(Name) {}
-    INT GetIndex() const { return Index; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
+#include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 struct FBox {
     FVector Min;
@@ -51,13 +37,6 @@ class UActorChannel;
 struct FFrame;
 struct FGuid;
 struct FPropertyRetirement;
-
-class FUnknown {
-public:
-    virtual DWORD __stdcall QueryInterface(const FGuid &RefIID, void **InterfacePtr);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
 
 #pragma pack(push, 4)
 struct FStateFrame {

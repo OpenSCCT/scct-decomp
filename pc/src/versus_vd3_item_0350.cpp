@@ -9,16 +9,8 @@
 // 0x99710 operator<<(FArchive&, TArray<_WORD>&), bulk serializer (Ar in EAX, array in EBX)
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_malloc.h"
 
-
-class FMalloc
-{
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-};
-extern FMalloc *GMalloc;                 // 0x10c73bf0
 
 // Retail keeps this literal in writable data (0x10c748fc).
 extern const TCHAR OperatorShlTArray[];  // L"operator<<(TArray)"

@@ -1,21 +1,12 @@
 // Work item 0322: AActor virtuals and helpers, RVA 0x8ee50-0x8f004.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
 // UE2 Core template.
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
-
-enum EName { NAME_None = 0 };
-
-class FName
-{
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-};
 
 // UE2 FStateFrame: probe mask lives at +0x1c.
 #pragma pack(push, 4)

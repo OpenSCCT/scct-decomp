@@ -1,9 +1,6 @@
 // versus_parse_guid.cpp -- parse a GUID given as 32 hexadecimal digits
 #include "versus_core_misc.h"
-
-struct FGuid {
-    DWORD A, B, C, D;
-};
+#include "versus_core_guid.h"
 
 // Parse
 __declspec(noinline) UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FGuid &Guid)

@@ -1,15 +1,8 @@
 // RVA 0xb6240: builds a bone remap table between two skeletal meshes.
 // Class and member names are neutral guesses (no vtable/string evidence).
-typedef int INT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "versus_malloc.h"
 
-class FMalloc {
-public:
-    virtual void *Malloc(unsigned long Count, const TCHAR *Tag) = 0;
-    virtual void *Realloc(void *Original, unsigned long Count, const TCHAR *Tag) = 0;
-    virtual void Free(void *Original) = 0;
-};
-extern FMalloc *GMalloc;
 
 class FArray {
 public:

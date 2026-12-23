@@ -1,12 +1,9 @@
 // versus_core_serialize_expr.cpp -- UStruct::SerializeExpr, which walks the bytecode of a script
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 class UObject;
-
-struct FName {
-    INT Index;
-};
 
 class FArchive {
 public:

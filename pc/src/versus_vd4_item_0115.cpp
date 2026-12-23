@@ -7,6 +7,7 @@
 // registers), so they are checked with try_ltcg.py.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 class FString
@@ -50,8 +51,6 @@ template<class T> inline void* operator new( unsigned int Size, TArray<T>& Array
 	INT Index = Array.FArray::Add( 1, sizeof(T) );
 	return &Array(Index);
 }
-
-class FName { public: INT Index; };
 
 struct FRegistryObjectInfo
 {

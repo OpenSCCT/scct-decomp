@@ -9,6 +9,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_exec.h"
+#include "versus_core_names.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcschr(const TCHAR *Text, TCHAR Find);
@@ -28,8 +30,6 @@ public:
     INT ArrayMax;
 };
 
-enum EName { NAME_Log = 588 };
-
 class FOutputDevice {
 public:
     virtual void Serialize(const TCHAR *Text, EName Event);
@@ -38,11 +38,6 @@ public:
     void Log(const TCHAR *Text);
     void Log(const FString &Text);
     void Logf(const TCHAR *Format, ...);
-};
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 };
 
 class UObject {

@@ -2,12 +2,7 @@
 //
 // The class is identified by the member it owns: the client connections at +0x2c.
 #include "versus_member_array_types.h"
-
-// The second base of a subsystem: the console command handler, without a destructor.
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, class FOutputDevice &Ar);
-};
+#include "versus_core_exec.h"
 
 // Engine.Subsystem; its destructor is at RVA 0xcac0.
 class USubsystem : public UObject, public FExec {
