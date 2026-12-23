@@ -8,32 +8,12 @@
 #ifndef VERSUS_UBI_DATA_H
 #define VERSUS_UBI_DATA_H
 
+#include "versus_ubi_allocation.h"
+
 void* __stdcall UbiAllocate( unsigned int Size ) throw();
 void __stdcall UbiRelease( void* Memory ) throw();
 
 namespace ExtAlloc {
-    // OverrideAllocOperators: sends new and delete to the library's allocator.
-    class OverrideAllocOperators {
-    public:
-        static void* __stdcall operator new( unsigned int Size )
-        {
-            return UbiAllocate( Size );
-        }
-
-        static void __stdcall operator delete( void* Memory )
-        {
-            UbiRelease( Memory );
-        }
-
-        OverrideAllocOperators()
-        {
-        }
-
-    protected:
-        ~OverrideAllocOperators()
-        {
-        }
-    };
 
     // Allocator: the stateless allocator every container uses.
     template <class T>

@@ -12,7 +12,7 @@ namespace ExtAlloc {
     // OverrideAllocOperators: sends new and delete to the library's allocator.
     class OverrideAllocOperators {
     public:
-        static void* __stdcall operator new( unsigned int Size ) throw()
+        static void* __stdcall operator new( unsigned int Size )
         {
             return UbiAllocate( Size );
         }
@@ -23,6 +23,14 @@ namespace ExtAlloc {
         }
 
     protected:
+        OverrideAllocOperators()
+        {
+        }
+
+        OverrideAllocOperators( const OverrideAllocOperators& )
+        {
+        }
+
         ~OverrideAllocOperators()
         {
         }

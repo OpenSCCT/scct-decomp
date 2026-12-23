@@ -2,14 +2,9 @@
 #ifndef VERSUS_CLDATA_H
 #define VERSUS_CLDATA_H
 
-namespace ExtAlloc {
-    class OverrideAllocOperators {
-    public:
-        static void __stdcall operator delete(void *memory);
+#include "versus_ubi_allocation.h"
 
-    protected:
-        ~OverrideAllocOperators() {}
-    };
+namespace ExtAlloc {
 
     template<class T> class Allocator;
 }

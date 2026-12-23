@@ -8,6 +8,8 @@
 #ifndef VERSUS_UBI_STL_H
 #define VERSUS_UBI_STL_H
 
+#include "versus_ubi_allocation.h"
+
 // The class names _STL::list, _STL::map, _List_base, _STL::pair and less, and ExtAlloc's
 // Allocator, list, map and OverrideAllocOperators, are in the program's type information.
 // guess: the members are written after STLport 4.5; only those this program instantiates are
@@ -28,32 +30,6 @@ inline void operator delete( void*, void* )
 }
 
 namespace ExtAlloc {
-    // OverrideAllocOperators: sends new and delete to the library's allocator.
-    class OverrideAllocOperators {
-    public:
-        static void* __stdcall operator new( size_t Size )
-        {
-            return UbiAllocate( Size );
-        }
-
-        static void __stdcall operator delete( void* Memory )
-        {
-            UbiRelease( Memory );
-        }
-
-    protected:
-        OverrideAllocOperators()
-        {
-        }
-
-        OverrideAllocOperators( const OverrideAllocOperators& )
-        {
-        }
-
-        ~OverrideAllocOperators()
-        {
-        }
-    };
 
     // Allocator: the stateless allocator every container is given.
     template <class T>

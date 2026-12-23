@@ -7,6 +7,7 @@
 #define VERSUS_UBI_FORMAT_TEXT_H
 
 #include <string.h>
+#include "versus_ubi_allocation.h"
 
 void __stdcall UbiRelease( void* Memory ) throw();
 
@@ -32,12 +33,6 @@ namespace ExtAlloc {
         }
     };
 
-    // OverrideAllocOperators: sends new and delete to the library's allocator.
-    class OverrideAllocOperators {
-    public:
-        static void* __stdcall operator new( size_t Size );
-        static void __stdcall operator delete( void* Memory );
-    };
 }
 
 namespace _STL {

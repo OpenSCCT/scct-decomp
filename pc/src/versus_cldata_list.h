@@ -4,29 +4,12 @@
 #define VERSUS_CLDATA_LIST_H
 
 #include "versus_diagnostic_text.h"
+#include "versus_ubi_allocation.h"
 
 void* __stdcall UbiAllocate( unsigned int Size ) throw();
 void __stdcall UbiRelease( void* Memory ) throw();
 
 namespace ExtAlloc {
-    // OverrideAllocOperators: sends new and delete to the library's allocator.
-    class OverrideAllocOperators {
-    public:
-        static void* __stdcall operator new( unsigned int Size )
-        {
-            return UbiAllocate( Size );
-        }
-
-        static void __stdcall operator delete( void* Memory )
-        {
-            UbiRelease( Memory );
-        }
-
-    protected:
-        ~OverrideAllocOperators()
-        {
-        }
-    };
 }
 
 // The base of every piece of data a message is made of. The class names, but not those of the

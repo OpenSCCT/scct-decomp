@@ -10,6 +10,7 @@
 #include <string.h>
 
 #include "versus_stlport_node_alloc.h"
+#include "versus_ubi_allocation.h"
 
 void* __stdcall UbiAllocate( size_t Size ) throw();
 void __stdcall UbiRelease( void* Memory ) throw();
@@ -651,32 +652,6 @@ namespace _STL {
 }
 
 namespace ExtAlloc {
-    // OverrideAllocOperators: sends new and delete to the library's allocator.
-    class OverrideAllocOperators {
-    public:
-        static void* __stdcall operator new( size_t Size )
-        {
-            return UbiAllocate( Size );
-        }
-
-        static void __stdcall operator delete( void* Memory )
-        {
-            UbiRelease( Memory );
-        }
-
-    protected:
-        OverrideAllocOperators()
-        {
-        }
-
-        OverrideAllocOperators( const OverrideAllocOperators& )
-        {
-        }
-
-        ~OverrideAllocOperators()
-        {
-        }
-    };
 }
 
 namespace _STL {

@@ -4,32 +4,12 @@
 // slot passes its arguments on when the function was given. The class names and their bases come
 // from the type information; every other name is invented, and a function is known by its slot.
 
+#include "versus_ubi_allocation.h"
+
 void* __stdcall UbiAllocate( unsigned int Size ) throw();
 void __stdcall UbiRelease( void* Memory ) throw();
 
 namespace ExtAlloc {
-    // OverrideAllocOperators: sends new and delete to the library's allocator.
-    class OverrideAllocOperators {
-    public:
-        static void* __stdcall operator new( unsigned int Size )
-        {
-            return UbiAllocate( Size );
-        }
-
-        static void __stdcall operator delete( void* Memory )
-        {
-            UbiRelease( Memory );
-        }
-
-    protected:
-        OverrideAllocOperators()
-        {
-        }
-
-        ~OverrideAllocOperators()
-        {
-        }
-    };
 }
 
 // clExtalloc_Override_Baseclass: gives an object a virtual destructor and the library's allocator.
