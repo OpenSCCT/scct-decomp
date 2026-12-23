@@ -1,4 +1,4 @@
-"""Routines that were written in assembly, which a target's total leaves out.
+"""Functions that a target's total leaves out: assembly routines, and library functions nobody here can build.
 
 A target may have pc/assembly_maps/<target>.tsv. It names the image on its first line. Each further
 line is one routine, with three tab-separated fields:
@@ -11,7 +11,12 @@ A routine belongs here only when the evidence shows that its whole body was asse
 to match, or that no compiler at hand produces it, is not evidence. A function that mixes C++ statements
 with assembly stays in the total. The file holds addresses and short descriptions, never game bytes.
 
-A counted unit takes its bytes back (see `target_assembly`), so nothing is both counted and left out.
+A target may also have pc/library_maps/<target>.tsv, in the same format. It lists functions that came ready-made
+in a static library and that only a compiler without a clean copy at hand can build. They were not written in
+assembly, so they have a list and a report field of their own. The project owner decides what goes on it
+(AGENTS.md, "Ruling, 2026-12-23"). tools/evidence/libsections.c checks its rows against the library itself.
+
+A counted unit takes its bytes back from either list, so nothing is both counted and left out.
 """
 
 import re
@@ -24,7 +29,7 @@ def load(path, image_sha256):
     """[(start, end, name, evidence)], one entry per interval, sorted."""
     lines = Path(path).read_text(encoding="utf-8").splitlines()
     if f"# Image SHA-256 {image_sha256}" not in lines:
-        raise ValueError(f"{path}: assembly map belongs to another image")
+        raise ValueError(f"{path}: map belongs to another image")
     found = []
     for number, text in enumerate(lines, 1):
         if not text.strip() or text.startswith("#"):
@@ -43,14 +48,32 @@ def load(path, image_sha256):
     return found
 
 
-def target_assembly(folder, target):
-    """The intervals of a target's assembly routines that no counted unit touches; empty without a map."""
-    path = Path(folder) / "assembly_maps" / f'{target["id"]}.tsv'
+def _uncounted(folder, target, maps):
+    """The intervals of a target's map in the folder `maps` that no counted unit touches; empty without a map."""
+    path = Path(folder) / maps / f'{target["id"]}.tsv'
     if not path.is_file():
         return []
     counted = sorted((u["offset"], u["offset"] + u["size"]) for u in target["units"]
                      if "match" in u and u.get("recipe_evidence") is not None)
     return uncovered([entry[:2] for entry in load(path, target["image"]["sha256"])], counted)
+
+
+def target_assembly(folder, target):
+    """The intervals of a target's assembly routines that no counted unit touches."""
+    return _uncounted(folder, target, "assembly_maps")
+
+
+def target_library(folder, target):
+    """The intervals of a target's left-out library functions that no counted unit touches."""
+    return _uncounted(folder, target, "library_maps")
+
+
+def left_out(assembly, library):
+    """Both lists as one, sorted. A byte on both would leave the total twice, so that is an error."""
+    found = sorted([*assembly, *library])
+    if any(a[1] > b[0] for a, b in zip(found, found[1:])):
+        raise ValueError("a function is on the assembly map and on the library map")
+    return found
 
 
 def inside(unit, intervals):

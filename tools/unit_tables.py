@@ -19,12 +19,12 @@ its selector table stays uncounted.
 Other COFF units need nothing: their size is the whole contribution, tables included. The filler between
 the instructions and a table is never counted here.
 
-A unit without a receipt proves nothing. A jump table's byte that a unit, the padding map or an assembly
-routine already accounts for stays there, and a byte that two jump tables share counts once. A table with
+A unit without a receipt proves nothing. A jump table's byte that a unit, the padding map, an assembly
+routine or a listed library function already accounts for stays there, and a byte that two jump tables share counts once. A table with
 a recorded length must be free of all of these: an overlap means a wrong record and is an error.
 """
 
-from assembly_map import inside, target_assembly
+from assembly_map import inside, left_out, target_assembly, target_library
 from link_image import TABLE_ENTRY_LIMIT
 from padding_map import target_padding
 
@@ -136,13 +136,16 @@ def target_tables(folder, target):
 
     A verified unit's jump tables come first, so a candidate never takes a byte from it."""
     spans = [(u["offset"], u["offset"] + u["size"]) for u in target["units"]]
-    padding, assembly = target_padding(folder, target, spans), target_assembly(folder, target)
-    units = sorted((u for u in target["units"] if not inside(u, assembly)), key=lambda u: u.get("recipe_evidence") is None)
+    padding = target_padding(folder, target, spans)
+    assembly, library = target_assembly(folder, target), target_library(folder, target)
+    outside = left_out(assembly, library)
+    units = sorted((u for u in target["units"] if not inside(u, outside)), key=lambda u: u.get("recipe_evidence") is None)
     jumps = {u["id"]: jump_tables(target, u) for u in units}
     measured = {u["id"]: measured_tables(target, u) for u in units}
     groups = [("a unit", spans), ("padding", padding), ("an assembly routine", assembly),
+              ("a library function", library),
               ("a jump table", [t for tables in jumps.values() for t in tables])]
-    taken, result = [*spans, *padding, *assembly], {}
+    taken, result = [*spans, *padding, *outside], {}
     for identifier, tables in measured.items():
         for table in tables:
             for what, others in groups:

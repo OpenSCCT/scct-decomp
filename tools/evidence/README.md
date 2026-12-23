@@ -224,3 +224,17 @@ Passed through unchanged:
   duplicate.
 - A sibling build is a different game on a different compiler. Its names are evidence for a
   spelling and a signature, not for an offset, a size or a layout.
+
+# libsections: a library map against its library
+
+`libsections LIBRARY.lib IMAGE MAP.tsv [OTHERS]` checks the rows of a `pc/library_maps/` file. A row whose evidence
+starts with `identical: MEMBER` must name a function whose code section in that member equals the image, apart
+from the four-byte fields that the linker fills in. The program lists the rows that rest on other evidence. Their
+number must be `OTHERS`, which is 0 when it is left out. It exits with 1 when that number or a row is wrong.
+
+```sh
+cc -std=c99 -O2 -Wall -Wextra -o local/bin/libsections tools/evidence/libsections.c
+sh tools/evidence/test_libsections.sh
+```
+
+The test makes its own library, image and map. The real library is SDK material: it stays under `local/`.

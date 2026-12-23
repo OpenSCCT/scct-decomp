@@ -81,6 +81,10 @@ A two-level switch has a byte selector table directly behind its jump table. It 
 `assembly_maps/<target>.tsv` lists the routines that were written in assembly, with the evidence for each. The total of a target leaves them out.
 `tools/assembly_map.py` describes the format. The rule for adding one is in `AGENTS.md`, "Ruling, 2026-12-22: original assembly".
 
+## Library maps
+
+`library_maps/<target>.tsv` lists library functions that the total leaves out because only a compiler without a clean copy at hand can build them. The format is that of the assembly maps. The list is the project owner's decision: `AGENTS.md`, "Ruling, 2026-12-23". `tools/evidence/libsections.c` compares each row with the library, and [the evidence note](evidence/versus-d3dx8-intel.md) shows the command.
+
 ## Compile and compare
 
 The first independent [campaign C source](src/sound_texture_count.c) implements the sound catalogue's count query. Put the Visual C++ Toolkit 2003 compiler (13.10.3052) on `PATH` and install the [objdiff 3.8.3 CLI](https://github.com/encounter/objdiff/releases/tag/v3.8.3). Supply the CLI path using `--objdiff` if your executable is outside `PATH`.

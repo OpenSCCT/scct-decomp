@@ -1,4 +1,4 @@
-"""Assembly routines leave a target's total, matched or not, and never take counted code with them."""
+"""Assembly routines and listed library functions leave a target's total and never take counted code with them."""
 
 from pathlib import Path
 import tempfile
@@ -72,6 +72,63 @@ class TotalTests(unittest.TestCase):
             path.write_text(f"# Image SHA-256 {sha}\n7fc-800\tcopy\tMMX\n")
             with self.assertRaisesRegex(ValueError, "assembly routine outside"):
                 summary(folder, item)
+
+    def test_library_functions_leave_the_total_under_their_own_field(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "pc"
+            for name in ("src", "assembly_maps", "library_maps", "function_maps"):
+                (folder / name).mkdir(parents=True)
+            (folder / "src/f.c").write_text("int f(void) { return 0; }\n")
+            (folder / "basis.md").write_text("Synthetic compiler evidence.\n")
+            item = target(pe())                                    # 100 bytes of code at 0x400
+            sha = item["image"]["sha256"]
+
+            def unit(name, offset, size, **more):
+                made = dict(id=name, offset=offset, size=size, rebuilt_offset=0, inputs=["src/f.c"],
+                            toolchain="synthetic", build_command="synthetic /O2", **more)
+                made["match"] = dict(bytes_sha256="11" * 32, inputs_sha256=inputs_digest(folder, made, sha))
+                return made
+            evidence = dict(recipe_evidence=dict(compiler="synthetic", flags=["/O2"], basis="basis.md"))
+            item["units"] = [unit("f", 0x400, 10, **evidence)]
+            (folder / "function_maps/synthetic.txt").write_text(
+                f"# Image SHA-256 {sha}\n410 410-418\n420 420-430\n440 440-444\n")
+            assembly, library = (folder / name / "synthetic.tsv" for name in ("assembly_maps", "library_maps"))
+            assembly.write_text(f"# Image SHA-256 {sha}\n410-418\tcopy\tMMX\n")
+            library.write_text(f"# Image SHA-256 {sha}\n420-430\t?sse_f@@YAXXZ\tidentical: sse.obj\n")
+            result = summary(folder, item)
+            self.assertEqual((result["total_bytes"], result["assembly_bytes"], result["library_bytes"]), (76, 8, 16))
+            report = build_report(folder, item)
+            self.assertEqual(report["measures"]["total_code"], "76")
+            self.assertEqual(sum(int(u["measures"]["total_code"]) for u in report["units"]), 76)
+
+            # A match without compiler evidence stays out; a counted one takes its bytes back.
+            item["units"].append(unit("sse", 0x420, 16))
+            result = summary(folder, item)
+            self.assertEqual((result["total_bytes"], result["library_bytes"], result["candidate_bytes"]), (76, 16, 0))
+            item["units"][1] = unit("sse", 0x420, 16, **evidence)
+            result = summary(folder, item)
+            self.assertEqual((result["total_bytes"], result["matched_bytes"]), (92, 26))
+            self.assertNotIn("library_bytes", result)
+
+            # No byte may leave the total twice, and a map belongs to its image.
+            item["units"].pop()
+            assembly.write_text(f"# Image SHA-256 {sha}\n42c-434\tcopy\tMMX\n")
+            with self.assertRaisesRegex(ValueError, "on the assembly map and on the library map"):
+                summary(folder, item)
+            assembly.unlink()
+            library.write_text(f"# Image SHA-256 {sha}\n7fc-800\tf\tidentical: sse.obj\n")
+            with self.assertRaisesRegex(ValueError, "library function outside"):
+                summary(folder, item)
+            library.write_text("# Image SHA-256 ab\n420-430\tf\tidentical: sse.obj\n")
+            with self.assertRaisesRegex(ValueError, "another image"):
+                summary(folder, item)
+
+    def test_the_versus_library_list_is_closed(self):
+        """The owner approved these 48 functions. A longer list needs the owner's decision first."""
+        path = Path(__file__).resolve().parent.parent / "pc/library_maps/steam-252084-versus.tsv"
+        rows = assembly_map.load(path, "e3da0a152a8152af0c912e42dac8ef5378279b2ceb4f335f4efab070d45c80f3")
+        self.assertLessEqual(len(rows), 48)
+        self.assertLessEqual(sum(end - start for start, end, _, _ in rows), 10014)
 
 
 if __name__ == "__main__":

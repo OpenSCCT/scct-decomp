@@ -29,7 +29,7 @@ from link_coff_strings import coff_string_spec, link_coff_strings
 from link_x86 import link_function
 from link_coff_rtti_vtables import check_rtti_spec, link_rtti_function
 from manifests import load_target, save_receipt
-from assembly_map import inside, target_assembly
+from assembly_map import inside, left_out, target_assembly, target_library
 from padding_map import target_padding
 from unit_tables import table_bytes, target_tables
 
@@ -322,13 +322,15 @@ def summary(folder, target):
         if not complete or not all(contains(code, r) for r in padding):
             raise ValueError("padding outside the target's measured code")
         total -= sum(end - begin for begin, end in padding)
-    # Routines that were written in assembly count neither way: they leave the total, matched or not.
-    assembly = target_assembly(folder, target)
-    if assembly:
-        if not complete or not all(contains(code, r) for r in assembly) \
-                or any(a[0] < p[1] and p[0] < a[1] for a in assembly for p in padding):
-            raise ValueError("assembly routine outside the target's measured code")
-        total -= sum(end - begin for begin, end in assembly)
+    # Assembly routines and the listed library functions count neither way: they leave the total, matched or not.
+    assembly, library = target_assembly(folder, target), target_library(folder, target)
+    outside = left_out(assembly, library)
+    for what, intervals in (("assembly routine", assembly), ("library function", library)):
+        if intervals and (not complete or not all(contains(code, r) for r in intervals)
+                          or any(a[0] < p[1] and p[0] < a[1] for a in intervals for p in padding)):
+            raise ValueError(f"{what} outside the target's measured code")
+        if intervals:
+            total -= sum(end - begin for begin, end in intervals)
     if len({identity(u["id"]) for u in units}) != len(units):
         raise ValueError("duplicate unit id")
     # Switch tables behind a function count with its unit when the unit's receipt proves them.
@@ -357,7 +359,7 @@ def summary(folder, target):
                 matched_bytes += unit["size"] + table_bytes(tables, unit)
                 matched_table_bytes += table_bytes(tables, unit)
                 matched_units += 1
-            elif not inside(unit, assembly):
+            elif not inside(unit, outside):
                 candidate_bytes += unit["size"] + table_bytes(tables, unit)
                 candidate_units += 1
     return dict(id=identity(target["id"]), label=target["label"], scope=target["scope"],
@@ -367,7 +369,8 @@ def summary(folder, target):
                 evidence=f"{folder.name}/config/{target['id']}.json",
                 **({"matched_table_bytes": matched_table_bytes} if matched_table_bytes else {}),
                 **({"padding_bytes": sum(end - begin for begin, end in padding)} if padding else {}),
-                **({"assembly_bytes": sum(end - begin for begin, end in assembly)} if assembly else {}))
+                **({"assembly_bytes": sum(end - begin for begin, end in assembly)} if assembly else {}),
+                **({"library_bytes": sum(end - begin for begin, end in library)} if library else {}))
 
 
 def report(root):

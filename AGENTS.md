@@ -17,6 +17,7 @@ R18). Bytes matched is the second number. Report both, every time.
 | matched under the rules | the unit's source passes every [match] rule | computed by `rules`, never by hand |
 | `MATCH-PENDING` | bytes match, a [match] rule fails: open work, not progress | computed by `rules` |
 | `ORIGINAL-ASM` | the evidence shows the original was written in assembly | listed apart, counted neither way (Versus: `pc/assembly_maps/`, outside the total) |
+| left-out library function | a ready-made library function that only a compiler we have no clean copy of can build, on the owner's list | outside the total, counted neither way (Versus: `pc/library_maps/`) |
 
 A byte-exact unit is always kept. A style rule the bytes defeat gets
 `// RULE-EXCEPTION: <rule>, <reason the bytes give>` at the code. A [match] rule cannot be
@@ -162,7 +163,7 @@ Set `$game` to the Steam folder and `$cl` to the Toolkit 2003 `cl.exe`
 | `rules`: every finding | `local/bin/rules --findings` |
 | `rules`: why one unit is pending | `local/bin/rules --explain <unit id>` |
 | regenerate the reports | `python tools/progress.py report` and `local/bin/rules --json reports/rules.json` |
-| tests | `python -m unittest discover -s tools`, `sh tools/rules/test_rules.sh`, `sh tools/evidence/test_symindex.sh` |
+| tests | `python -m unittest discover -s tools`, `sh tools/rules/test_rules.sh`, `sh tools/evidence/test_symindex.sh`, `sh tools/evidence/test_libsections.sh` |
 
 ### Receipts
 
@@ -368,8 +369,27 @@ Versus total.
 - Adding a routine raises the percentage. It therefore needs evidence in the retail bytes, and two reviewers
   who judge separately must both find assembly. Being hard to match is not evidence. Neither is a missing compiler.
 - A C++ function that contains an assembly block stays in the total and counts when it matches as C++. So does
-  the output of any compiler, including the Intel C++ code in the Direct3D math library.
+  the output of any compiler. This first included the Intel C++ code in the Direct3D math library. The ruling of
+  2026-12-23 below reversed that for a named list.
 - Of 125 candidates, 85 qualified (28,995 bytes). The other 40 stayed in the total or are not routines.
+
+### Ruling, 2026-12-23: D3DX8 functions built with Intel C++
+
+Made by the project owner: "Leave them out".
+
+- **The 48 functions in [`pc/library_maps/`](pc/library_maps/steam-252084-versus.tsv) (10,014 bytes) are not part of
+  the Versus total.** Microsoft shipped them ready-made in `d3dx8.lib`. Intel C++ 4.5 and the Special Edition W2.0
+  built them, as the image itself records. No clean copy of either compiler is at hand
+  ([evidence](pc/evidence/versus-d3dx8-intel.md)). `reports/progress.json` shows their size as `library_bytes`.
+- This raised the matched percentage from 99.27 to 99.62 without any new match.
+- They are not `ORIGINAL-ASM` and no report may call them that. Some are an assembly block in a C++ shell. They are on
+  the list because Intel C++ made the shell.
+- The library's other functions follow the general rules. Its pure assembly routines are on the assembly map. The rest
+  stays in the total, matched or not. That includes the functions that mix C++ with an assembly block and that a
+  Microsoft compiler built. The question put to the owner covered those too and called them impossible to rebuild. That
+  was wrong: sources that build their exact bytes exist, so they stay in.
+- The list is closed. A missing compiler is still no evidence for anything else, and only the owner adds a row.
+- A row leaves the list when a counted unit rebuilds the function. The tools then return its bytes to the total.
 
 ## Tooling
 

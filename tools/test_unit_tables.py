@@ -132,7 +132,7 @@ class TotalTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name) / "pc"
-        for name in ("src", "assembly_maps", "function_maps", "padding_maps"):
+        for name in ("src", "assembly_maps", "library_maps", "function_maps", "padding_maps"):
             (self.folder / name).mkdir(parents=True)
         (self.folder / "src/f.c").write_text("int f(void) { return 0; }\n")
         (self.folder / "basis.md").write_text("Synthetic compiler evidence.\n")
@@ -244,6 +244,10 @@ class TotalTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "runs into an assembly routine"):
                         self.totals(f)
                     self.write("assembly_maps/synthetic.tsv", "")
+                    self.write("library_maps/synthetic.tsv", f"{start + 4:x}-{start + 8:x}\tf\tidentical: a.obj\n")
+                    with self.assertRaisesRegex(ValueError, "runs into a library function"):
+                        self.totals(f)
+                    self.write("library_maps/synthetic.tsv", "")
         # The jump table of a COFF switch is measured as well.
         with self.assertRaisesRegex(ValueError, "runs into a unit"):
             self.totals(coff(0x400, 30, 2, 5), switch(0x420, 4, {}, name="g"))

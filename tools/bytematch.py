@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 import re
 
-from assembly_map import inside, target_assembly
+from assembly_map import inside, left_out, target_assembly, target_library
 from function_map import load as load_function_map, unmatched_functions
 from padding_map import target_padding
 from progress import EDITIONS, ROOT, summary, write
@@ -42,10 +42,10 @@ def build_report(folder, target):
     units = []
     described = 0
     totals = {key: [0, 0, 0, 0] for key in CATEGORIES}
-    assembly = target_assembly(folder, target)
+    outside = left_out(target_assembly(folder, target), target_library(folder, target))
     tables = target_tables(folder, target)
     for unit in target["units"]:
-        if inside(unit, assembly):
+        if inside(unit, outside):
             continue
         size = unit["size"] + table_bytes(tables, unit)
         verified = "match" in unit and unit.get("recipe_evidence") is not None
@@ -75,8 +75,8 @@ def build_report(folder, target):
         spans = [(u["offset"], u["offset"] + u["size"]) for u in target["units"]]
         # Padding is not code: claim it like a unit, so no tile draws it.
         spans += target_padding(folder, target, spans)
-        # Assembly routines are outside the total as well.
-        spans += assembly
+        # Assembly routines and the listed library functions are outside the total as well.
+        spans += outside
         # A unit's proved switch tables are drawn with the unit.
         spans += [interval for proved in tables.values() for interval in proved]
         pending, leftover = unmatched_functions(target["image"]["size"], code, spans,
