@@ -1,7 +1,7 @@
 // versus_uobject_path_name.cpp -- an object's path and full name as text
 #include "versus_core_object.h"
+#include "versus_object_globals.h"
 
-extern TCHAR PathResult[];
 TCHAR PathSeparator[] = L".";
 TCHAR PathNone[] = L"None";
 TCHAR FullNameClassFormat[] = L"%s ";

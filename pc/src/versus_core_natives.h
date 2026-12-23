@@ -13,6 +13,7 @@
 #include "versus_object_globals.h"
 #include "versus_core_names.h"
 #include "versus_core_class_flags.h"
+#include "versus_core_property_globals.h"
 
 class UObject;
 class UClass;
@@ -30,9 +31,6 @@ typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
-extern BYTE      *GPropAddr;
-extern UObject   *GPropObject;
-extern UProperty *GProperty;
 
 ANSICHAR *appToAnsi(const TCHAR *Text, ANSICHAR *Buffer = 0);
 TCHAR *appFromAnsi(const ANSICHAR *Text, TCHAR *Buffer = 0);

@@ -1,52 +1,24 @@
 // versus_mgm_action_factory.cpp -- makes the actions a Magma menu file names by kind
 
-#include "versus_magma_library.h"
-
-// Class and member names are invented; they follow the roles.
-
-// What an event of a menu starts.
-class MgmAction {
-public:
-    virtual ~MgmAction();
-};
-
-// Opens the page a link names. Its constructor is at 0x2b77f0.
-class MgmPushPageAction : public MgmAction {
-public:
-    MgmPushPageAction();
-
-private:
-    DWORD unk_04[6];
-};
-
-// The library's own maker of actions. The five other makers are named by their vtable slots.
-class MgmActionFactory {
-public:
-    virtual MgmAction *CreateAction(DWORD Kind);
-    virtual MgmAction *CreateSlot1();
-    virtual MgmAction *CreateSlot2();
-    virtual MgmAction *CreateSlot3();
-    virtual MgmAction *CreatePushPageAction();
-    virtual MgmAction *CreateSlot5();
-    virtual MgmAction *CreateSlot6();
-};
+#include "versus_mgm_heap.h"
+#include "versus_mgm_factory.h"
 
 // MgmActionFactory::CreateAction
-MgmAction *MgmActionFactory::CreateAction(DWORD Kind)
+MgmAction *MgmActionFactory::CreateAction(INT Kind)
 {
     switch (Kind) {
-    case 0:
-        return CreateSlot1();
-    case 2:
-        return CreateSlot2();
-    case 1:
-        return CreateSlot3();
-    case 3:
+    case MGMACTION_GotoFrame:
+        return CreateFrameAction();
+    case MGMACTION_Continue:
+        return CreateContinueAction();
+    case MGMACTION_Stop:
+        return CreateStopAction();
+    case MGMACTION_PushPage:
         return CreatePushPageAction();
-    case 4:
-        return CreateSlot5();
-    case 5:
-        return CreateSlot6();
+    case MGMACTION_PopPage:
+        return CreatePopPageAction();
+    case MGMACTION_PlaySound:
+        return CreateSoundAction();
     }
     return 0;
 }
@@ -55,4 +27,34 @@ MgmAction *MgmActionFactory::CreateAction(DWORD Kind)
 MgmAction *MgmActionFactory::CreatePushPageAction()
 {
     return new MgmPushPageAction;
+}
+
+// MgmActionFactory::CreatePopPageAction
+MgmAction *MgmActionFactory::CreatePopPageAction()
+{
+    return new MgmPopPageAction;
+}
+
+// MgmActionFactory::CreateSoundAction
+MgmAction *MgmActionFactory::CreateSoundAction()
+{
+    return new MgmSoundAction;
+}
+
+// MgmActionFactory::CreateFrameAction
+MgmAction *MgmActionFactory::CreateFrameAction()
+{
+    return new MgmFrameAction;
+}
+
+// MgmActionFactory::CreateContinueAction
+MgmAction *MgmActionFactory::CreateContinueAction()
+{
+    return new MgmContinueAction;
+}
+
+// MgmActionFactory::CreateStopAction
+MgmAction *MgmActionFactory::CreateStopAction()
+{
+    return new MgmStopAction;
 }

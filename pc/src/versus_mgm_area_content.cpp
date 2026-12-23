@@ -1,24 +1,27 @@
 // versus_mgm_area_content.cpp -- the content that shows another area, and its button variant
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_elements.h"
+#include "versus_mgm_contents.h"
+#include "versus_mgm_inlines.h"
+#include "versus_mgm_draw_state.h"
+#include "versus_mgm_files.h"
 
 // MgmStateArea::SetState
-void MgmStateArea::SetState(INT State, BYTE Update, bool Play)
+void MgmStateArea::SetState(INT State, bool bUpdate, bool bPlay)
 {
-    FLOAT Seconds = StateFrames[State] * MillisecondsPerFrame * 0.001f;
-    if (Seconds != GetTime() && Play)
-        SetPlaying(1);
-    SetTime(Seconds, Update);
+    FLOAT Seconds = GetStateTime(State);
+    if (Seconds != GetTime() && bPlay)
+        SetPlaying(true);
+    SetTime(Seconds, bUpdate);
 }
 
 // MgmAreaLink::SetArea
-void MgmAreaLink::SetArea(MgmFile *InFile, MgmArea *InArea)
+void MgmAreaLink::SetArea(MgmPackage *InPackage, MgmArea *InArea)
 {
-    File = InFile;
+    Package = InPackage;
     Area = InArea;
     if (Names) {
-        Names->FileName = InFile ? InFile->Name : MagmaString("");
+        Names->PackageName = InPackage ? InPackage->Name : MagmaString("");
         Names->AreaId = InArea ? InArea->GetId() : MgmId();
     }
 }
@@ -27,7 +30,7 @@ void MgmAreaLink::SetArea(MgmFile *InFile, MgmArea *InArea)
 void MgmButtonContent::Draw()
 {
     if (Link.Area)
-        Link.Area->SetTime(Time, 0);
+        Link.Area->SetTime(Time, false);
     MgmAreaContent::Draw();
 }
 
@@ -35,7 +38,7 @@ void MgmButtonContent::Draw()
 MgmImageRegion &MgmButtonContent::GetBounds(MgmImageRegion &Bounds)
 {
     if (Link.Area)
-        Link.Area->SetTime(Time, 0);
+        Link.Area->SetTime(Time, false);
     return MgmAreaContent::GetBounds(Bounds);
 }
 
@@ -43,8 +46,8 @@ MgmImageRegion &MgmButtonContent::GetBounds(MgmImageRegion &Bounds)
 void MgmButtonContent::OnStateChanged(MgmWidget &Widget, INT)
 {
     MgmStateArea *Area = (MgmStateArea *)Link.Area;
-    if (Area && (Area->GetType() == 2 || Area->GetType() == 3)) {
-        Area->SetState(Widget.GetState(), 1, Link.Timing->GetsPlaying());
+    if (Area && (Area->GetType() == MGMAREA_Button || Area->GetType() == MGMAREA_CheckBox)) {
+        Area->SetState(Widget.GetState(), true, Link.Timing->GetsPlaying());
         Time = Area->GetTime();
         bPlaying = Area->Playing;
     }
@@ -64,11 +67,11 @@ void MgmAreaContent::SetOverrides(MgmChild *Child)
         GMgmRenderState->TextOverride = Text->second.c_str();
     else
         GMgmRenderState->TextOverride = DefaultText;
-    MgmImageMap::iterator Image = Images.find(Child->GetId());
-    if (Image != Images.end())
-        GMgmRenderState->ImageOverride = Image->second;
+    MgmMaterialMap::iterator Material = Materials.find(Child->GetId());
+    if (Material != Materials.end())
+        GMgmRenderState->MaterialOverride = Material->second;
     else
-        GMgmRenderState->ImageOverride = DefaultImage;
+        GMgmRenderState->MaterialOverride = DefaultMaterial;
 }
 
 // MgmAreaContent::Draw
@@ -76,7 +79,7 @@ void MgmAreaContent::Draw()
 {
     if (Link.Area) {
         MgmPositionKeyframe Position;
-        GMgmRenderState->CombinePosition(Position, Keyframe);
+        GMgmRenderState->Combine(Position, *Keyframe);
         GMgmRenderState->PushPosition(Position);
         GMgmRenderState->PushDepth();
         GMgmRenderState->PushColor();
@@ -121,7 +124,7 @@ MgmImageRegion &MgmAreaContent::GetBounds(MgmImageRegion &Bounds)
 
 // MgmAreaContent::MgmAreaContent
 MgmAreaContent::MgmAreaContent()
-    : DefaultImage(0), DefaultText(0), unk_3c(0)
+    : DefaultMaterial(0), DefaultText(0), bNamedText(false)
 {
     Keyframe = new MgmPositionKeyframe;
 }

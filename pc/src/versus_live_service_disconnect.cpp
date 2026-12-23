@@ -1,5 +1,6 @@
 // versus_live_service_disconnect.cpp -- USXBoxLiveRef::execHandleDisconnectionAtTheEndOfTheMatch
 #include "versus_sbase_actor_layout.h"
+#include "versus_ubi_globals.h"
 
 // SBase.SXBoxLiveRef; only the native below is declared.
 class USXBoxLiveRef : public UObject {
@@ -8,7 +9,6 @@ public:
 };
 
 // Set when the server cancelled the match. The name is invented.
-extern bool GMatchCancelled;
 
 struct ULANErrorHandler_eventErrorEventLAN_Parms {
     BYTE EventType;

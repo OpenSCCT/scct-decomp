@@ -1,7 +1,7 @@
 // versus_mgm_list_shown_lines.cpp -- lays out the Magma list and advances its elements
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_list.h"
+#include "versus_mgm_contents.h"
 
 // MgmList::Layout
 void MgmList::Layout()
@@ -59,7 +59,7 @@ void MgmList::Layout()
 // MgmList::TickElement
 void MgmList::TickElement(INT Line, INT InColumn, INT Element)
 {
-    if (Item.Area->GetType() == 2 || Item.Area->GetType() == 3) {
+    if (Item.Area->GetType() == MGMAREA_Button || Item.Area->GetType() == MGMAREA_CheckBox) {
         MgmStateArea *Area = (MgmStateArea *)Item.Area;
         if (Area) {
             INT State;
@@ -68,9 +68,9 @@ void MgmList::TickElement(INT Line, INT InColumn, INT Element)
                 State = 3;
             else
                 State = 0;
-            MgmElement *Child = Area->Elements[Element];
+            MgmChild *Child = Area->Children[Element];
             if (Child)
-                Child->Tick(Area->GetStateTime(State), 0.0f, Area->MillisecondsPerFrame, 0);
+                Child->Tick(Area->GetStateTime(State), 0.0f, Area->MillisecondsPerFrame, false);
         }
     }
 }

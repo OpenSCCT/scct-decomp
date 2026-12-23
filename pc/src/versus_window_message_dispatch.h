@@ -15,6 +15,8 @@
 #include "windows_dispatch_types.h"
 #include "versus_stats_arrays.h"
 #include "versus_windows_gdi_types.h"
+#include "versus_window_geometry.h"
+#include "versus_engine_globals.h"
 
 #define WM_CREATE 0x0001
 #define WM_DESTROY 0x0002
@@ -103,16 +105,6 @@ __declspec(dllimport) INT __stdcall DialogBoxParamX(HINSTANCE Instance, const TC
     HWND Parent, DLGPROC Procedure, LONG Param);
 __declspec(dllimport) LONG __stdcall CallWindowProcX(WNDPROC Procedure, HWND Window, UINT Message,
     UINT wParam, LONG lParam);
-
-struct FPoint {
-    INT X, Y;
-    FPoint(INT InX, INT InY) : X(InX), Y(InY) {}
-    INT &operator()(INT i) { return (&X)[i]; }
-};
-
-struct FRect {
-    FPoint Min, Max;
-};
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
@@ -292,6 +284,5 @@ public:
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
 };
-extern UClient *GClient;
 
 #endif // VERSUS_WINDOW_MESSAGE_DISPATCH_H

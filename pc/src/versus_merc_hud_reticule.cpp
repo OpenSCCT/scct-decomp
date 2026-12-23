@@ -13,6 +13,11 @@ inline UBOOL FString::operator!=(const FString &Other) const
     return _wcsicmp(**this, *Other) != 0;
 }
 
+static inline MgmContent *GetContent(MgmChild *Child)
+{
+    return Child->Content;
+}
+
 void MercHud::UpdateReticule()
 {
     ASPAWNDEFENSE *Pawn = static_cast<ASPAWNDEFENSE *>(Controller->Pawn);
@@ -41,13 +46,13 @@ void MercHud::UpdateReticule()
                 Bounds.Bottom = 0;
                 MgmPoint Position;
 
-                MgmKeyframe *Anchor = Page->GetChild("Reticule")->Content->GetKeyframe();
+                MgmKeyframe *Anchor = GetContent(Page->GetChild("Reticule"))->GetKeyframe();
                 Reticule->GetBounds(Bounds);
                 Position.X = Hud->SpotReticule.X - (Bounds.Right - Bounds.Left) / 2;
                 Position.Y = Hud->SpotReticule.Y - (Bounds.Bottom - Bounds.Top) / 2;
                 Anchor->SetPosition(Position);
 
-                MgmKeyframe *Marker = Reticule->GetChild("Reticule")->Content->GetKeyframe();
+                MgmKeyframe *Marker = GetContent(Reticule->GetChild("Reticule"))->GetKeyframe();
                 Marker->StateColor = Controller->fDateLastShootedPawn + 0.4 > Controller->GetLevel()->TimeSeconds
                     ? 0xff0000ff : 0xffffffff;
                 FLOAT Spread = Weapon->GetAccuracy() / (Weapon->MaxDispersion - Weapon->MinDispersion);
@@ -124,7 +129,7 @@ void MercHud::UpdateReticule()
         Position.Y = Hud->SpotReticule.Y - 240;
         ReticuleMessageKeyframe->SetPosition(Position);
         ReticuleMessage = Hud->ReticuleMessage.Message;
-        ReticuleMessageText->SetExternalText(*ReticuleMessage);
+        ReticuleMessageText->SetText(*ReticuleMessage);
     } else {
         ReticuleMessageChild->Visible = 0;
     }

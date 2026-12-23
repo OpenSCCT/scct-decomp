@@ -8,6 +8,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
 #include "versus_timing.h"
+#include "versus_window_globals.h"
 
 typedef void *HANDLE;
 
@@ -96,8 +97,6 @@ public:
     BYTE unk_0[0x9c];
     FExec *Exec;
 };
-
-extern WLog *GLogWindow;
 
 DOUBLE appSeconds();
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);

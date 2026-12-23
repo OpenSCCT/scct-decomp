@@ -1,6 +1,7 @@
 // versus_vertex_pool_cleanup.cpp -- frees the chain of vertex pools at exit
 #include "versus_build.h"
 #include "versus_malloc.h"
+#include "versus_render_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -36,8 +37,6 @@ public:
     INT UnusedFrames;
 };
 #pragma pack(pop)
-
-extern FVertexPool *GFirstVertexPool;
 
 // Deletes the first pool, which deletes the next one in turn. The class name is invented.
 struct FVertexPoolCleanup {

@@ -1,7 +1,7 @@
 // versus_mgm_check_button.cpp -- the check button of the Magma library
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_elements.h"
+#include "versus_mgm_contents.h"
 
 // MgmCheckButton::MgmCheckButton
 MgmCheckButton::MgmCheckButton(MgmContent *InContent)

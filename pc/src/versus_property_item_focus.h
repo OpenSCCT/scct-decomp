@@ -14,6 +14,8 @@
 #include "versus_core_notify_hook.h"
 #include "versus_app_instance.h"
 #include "versus_windows_gdi_types.h"
+#include "versus_window_geometry.h"
+#include "versus_window_delegate.h"
 
 class UClass;
 class UStruct;
@@ -265,44 +267,11 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
 template <class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 
-struct FPoint {
-    INT X, Y;
-    FPoint() {}
-    FPoint(INT InX, INT InY) : X(InX), Y(InY) {}
-    FPoint operator+(const FPoint &P) const { return FPoint(*this) += P; }
-    FPoint operator-(const FPoint &P) const { return FPoint(*this) -= P; }
-    FPoint &operator+=(const FPoint &P) { X += P.X; Y += P.Y; return *this; }
-    FPoint &operator-=(const FPoint &P) { X -= P.X; Y -= P.Y; return *this; }
-};
-
-struct FRect {
-    FPoint Min, Max;
-    FRect() {}
-    FRect(INT X0, INT Y0, INT X1, INT Y1) : Min(X0, Y0), Max(X1, Y1) {}
-    FRect(FPoint InMin, FPoint InMax) : Min(InMin), Max(InMax) {}
-    INT Width() const { return Max.X - Min.X; }
-    INT Height() const { return Max.Y - Min.Y; }
-    FRect operator+(const FRect &R) const;
-};
-
 class FArchive;
 class FTreeItem;
 class WControl;
 
-class FCommandTarget {
-public:
-    virtual void Unused();
-};
 typedef void (FCommandTarget::*TDelegate)();
-
-class FDelegate {
-public:
-    FCommandTarget *TargetObject;
-    TDelegate TargetInvoke;
-    FDelegate(FCommandTarget *InTargetObject = 0, TDelegate InTargetInvoke = 0)
-        : TargetObject(InTargetObject), TargetInvoke(InTargetInvoke) {}
-    virtual void operator()() { if (TargetObject) (TargetObject->*TargetInvoke)(); }
-};
 
 class WWindow : public FCommandTarget {
 public:

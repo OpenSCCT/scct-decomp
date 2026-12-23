@@ -6,6 +6,7 @@
 #define VERSUS_UNIAUDIO_PACKAGES_H
 
 #include "versus_uniaudio_playback.h"
+#include "versus_engine_globals.h"
 
 class FString : public FArray {
 public:
@@ -50,6 +51,5 @@ public:
             Packages(i).bLoaded = 0;
     }
 };
-extern FSoundPackageFiles GSoundPackageFiles;           // RVA 0x397bf0
 
 #endif

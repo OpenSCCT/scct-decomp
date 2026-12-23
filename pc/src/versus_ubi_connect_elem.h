@@ -12,7 +12,7 @@
 
 #include "versus_cl_message_queue.h"
 #include "versus_ubi_datagram_socket.h"
-#include "versus_ubi_rsa_keys.h"
+#include "versus_ubi_message_keys.h"
 #include "versus_ubi_tcp_protocol.h"
 
 void __cdecl UbiDebugPrint( const char* Format, ... );
@@ -22,31 +22,6 @@ void __stdcall ResolveAddress( const char* Name, unsigned int* Address );
 // Recorded by address, at 0x25f070 and 0x25f1a0.
 unsigned char __stdcall GetMessageKind( const unsigned char* Bytes );
 bool __stdcall IsMessageSizeValid( const unsigned char* Bytes, int Size );
-
-// UbiSessionKey: the bytes of the key both ends of a connection share.
-struct UbiSessionKey {
-    unsigned char* Bytes;
-    unsigned Size;
-};
-
-// UbiMessageKeys: the keys a connection enciphers its messages with.
-class UbiMessageKeys : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    enum Mode { SharedKey, OwnKey };
-
-    UbiMessageKeys( int InMode );
-    ~UbiMessageKeys();
-
-    bool EncryptWithPublicKey( UbiRsaPublicKey* Key, const unsigned char* Data, unsigned Size,
-        unsigned char* Output, unsigned* OutputSize );
-    bool DecryptWithPrivateKey( const unsigned char* Data, unsigned Size, unsigned char* Output,
-        unsigned* OutputSize );
-    void SetSessionKey( const UbiSessionKey* InKey );
-    void GetPublicKey( UbiRsaPublicKey* Key );
-
-    int unk_04;
-    UbiSessionKey SessionKey;
-};
 
 // clTCPClient: a stream this program opens itself.
 class clTCPClient : public clTCPProtocol {

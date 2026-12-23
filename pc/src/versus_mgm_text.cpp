@@ -1,34 +1,36 @@
 // versus_mgm_text.cpp -- layout of the text content of the Magma menu library
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_text.h"
+#include "versus_mgm_contents.h"
+#include "versus_mgm_draw_state.h"
+#include "versus_mgm_fonts.h"
 
 #include <wchar.h>
 
 // MgmText::GetScale
-FLOAT MgmText::GetScale()
+FLOAT MgmText::GetScale() const
 {
     if (Font && Font->IsScalable()) {
         INT LineHeight = Font->LineHeight;
-        FLOAT Size = GetKeyframe()->Size;
-        return Size / LineHeight;
+        FLOAT Height = GetKeyframe()->Height;
+        return Height / LineHeight;
     }
     return 1.0f;
 }
 
 // MgmText::GetSpacing
-FLOAT MgmText::GetSpacing()
+FLOAT MgmText::GetSpacing() const
 {
     if (Font) {
         INT LineHeight = Font->LineHeight;
-        INT Spacing = GetKeyframe()->CharacterSpacing;
+        INT Spacing = GetKeyframe()->Tracking;
         return GetScale() * Spacing * LineHeight * 0.001f;
     }
     return 0.0f;
 }
 
 // MgmText::GetIndent: how far one line starts from the left of the text.
-INT MgmText::GetIndent(const wchar_t *Line)
+INT MgmText::GetIndent(const TCHAR *Line) const
 {
     if (Font && Alignment != MGMALIGN_Left && Alignment != MGMALIGN_Justified) {
         MgmTextKeyframe *Key = GetKeyframe();
@@ -53,7 +55,7 @@ MgmText::MgmText()
 }
 
 // MgmText::CountLines
-INT MgmText::CountLines(const MagmaWideString &String)
+INT MgmText::CountLines(const MagmaWideString &String) const
 {
     INT Count = 1;
     for (const wchar_t *Character = String.c_str(); *Character; ++Character) {
@@ -90,7 +92,7 @@ FLOAT MgmText::GetSpaceWidth(const MagmaWideString &String, INT Index)
 }
 
 // MgmText::Wrap: breaks the lines that are wider than the text and returns their number.
-INT MgmText::Wrap(MagmaWideString &String)
+INT MgmText::Wrap(MagmaWideString &String) const
 {
     INT Width = GetKeyframe()->Region.GetWidth();
     INT Lines = 1;
@@ -137,7 +139,7 @@ INT MgmText::Wrap(MagmaWideString &String)
 }
 
 // MgmText::Shorten: ends a text that does not fit on one line with an ellipsis.
-INT MgmText::Shorten(MagmaWideString &String)
+INT MgmText::Shorten(MagmaWideString &String) const
 {
     if (!Font)
         return 0;
@@ -163,7 +165,7 @@ void MgmText::Draw()
     if (!Font)
         return;
     MgmTextKeyframe Key;
-    GMgmRenderState->Combine(Key, GetKeyframe());
+    GMgmRenderState->Combine(Key, *GetKeyframe());
     MagmaWideString String;
     if (GMgmRenderState->TextOverride)
         String = GMgmRenderState->TextOverride;
@@ -173,7 +175,7 @@ void MgmText::Draw()
         return;
     if (wcschr(String.c_str(), '\\'))
         String.reserve(wcslen(String.c_str()) + 200);
-    Font->Prepare(String.c_str());
+    Font->Prepare(const_cast<TCHAR *>(String.c_str()));
     for (INT i = 0; String[i]; ++i) {
         if (String[i] == '|')
             String[i] = '\n';
@@ -190,14 +192,14 @@ void MgmText::Draw()
     INT Line = 1;
     if (Observer)
         Observer->BeginText(Key);
-    INT LineSpacing = Key.LineSpacing;
+    INT LineSpacing = Key.Leading;
     GMgmRenderState->PushColor();
-    GMgmRenderState->MultiplyColor(FMagmaColor(Key.Color));
+    GMgmRenderState->MultiplyColor(FMagmaColor(Key.TextColor));
     MgmTextStyle Style(GetScale(), GMgmRenderState->GetColor(), bBold, bItalics, bUnderlined,
         GetSpacing());
     MgmTextStyle ShadowStyle = Style;
     GMgmRenderState->PopColor();
-    if (Key.ShadowX || Key.ShadowY) {
+    if (Key.ShadowOffsetX || Key.ShadowOffsetY) {
         GMgmRenderState->PushColor();
         GMgmRenderState->MultiplyColor(FMagmaColor(Key.ShadowColor));
         MgmRenderState *State = GMgmRenderState;
@@ -220,8 +222,8 @@ void MgmText::Draw()
         if (Alignment == MGMALIGN_Justified && Line < Lines)
             SpaceWidth = GetSpaceWidth(String, Line);
         Position.X = Key.Region.Left + GetIndent(&String[Start]);
-        Position.Y = GMgmRenderState->GetCanvasHeight() - Key.Region.Top - Key.Size
-            - (Line - 1) * LineSpacing + (FLOAT)LineSpacing * Lines * Key.ScrollLines
+        Position.Y = GMgmRenderState->GetCanvasHeight() - Key.Region.Top - Key.Height
+            - (Line - 1) * LineSpacing + (FLOAT)LineSpacing * Lines * Key.OffsetY
             + Key.ScrollOffset;
         if (bClipping && !bAutoSized) {
             if (Position.Y > GMgmRenderState->GetCanvasHeight() - Key.Region.Top
@@ -237,13 +239,13 @@ void MgmText::Draw()
             else
                 Observer->BeginLine(Key);
         }
-        if (Key.ShadowX || Key.ShadowY) {
+        if (Key.ShadowOffsetX || Key.ShadowOffsetY) {
             // FAKEMATCH: a plain sum of the position and the shadow's offset. The bytes add the
             // position to the offset, which only the second conversion reproduces so far.
-            Font->DrawText(&String[Start], Position.X + (INT)(DWORD)Key.ShadowX,
-                Position.Y + (INT)(DWORD)Key.ShadowY, ShadowStyle, SpaceWidth, End - Start, 1);
+            Font->DrawText(&String[Start], Position.X + (INT)(DWORD)Key.ShadowOffsetX,
+                Position.Y + (INT)(DWORD)Key.ShadowOffsetY, ShadowStyle, SpaceWidth, End - Start, true);
         }
-        Font->DrawText(&String[Start], Position.X, Position.Y, Style, SpaceWidth, End - Start, 0);
+        Font->DrawText(&String[Start], Position.X, Position.Y, Style, SpaceWidth, End - Start, false);
         bDrewLastLine = Line == Lines;
     }
     bOverflowed = Position.Y < GMgmRenderState->GetCanvasHeight()

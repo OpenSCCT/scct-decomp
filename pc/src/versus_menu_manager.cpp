@@ -38,7 +38,7 @@ UMenuManagerSubsystem::~UMenuManagerSubsystem()
 // MgmPackageStack::Load
 void MgmPackageStack::Load(const FString &Path, const FString &Name)
 {
-    MgmMenuSystem *Menu = GMgmMenuSystem;
+    FMagmaManager *Menu = GMgmMenuSystem;
     MgmPackage *Package = Menu->LoadPackage(appToAnsi(*Path, 0), appToAnsi(*Name, 0));
     Packages[++Top] = Package;
 }

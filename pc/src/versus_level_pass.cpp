@@ -7,6 +7,7 @@
 #include "versus_scene_model_types.h"
 #include "versus_level_render_state.h"
 #include "versus_render_transform_target.h"
+#include "versus_render_globals.h"
 
 struct FBspSection {
     BYTE unk_00[0x24];
@@ -31,9 +32,6 @@ public:
     BITFIELD UseSound : 1;
     BITFIELD UseStaticMeshBatching : 1;
 };
-
-extern INT GFirstStaticMeshPass;        // 0x10c92290
-extern INT GNumStaticMeshPasses;        // 0x10c4757c
 
 // The level passes. The names are invented from what each pass draws.
 enum ELevelPass {

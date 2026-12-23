@@ -1,6 +1,7 @@
 // versus_material_sequence_update.cpp -- UMaterialSequence chooses the material of the moment
 #include "versus_script_object_types.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
 
 extern "C" __declspec(dllimport) double floor(double);
 
@@ -50,7 +51,6 @@ class UGlobalTempObjects : public UObject {
 public:
     FObjectPointerArray GlobalObjectPtrs;
 };
-extern UGlobalTempObjects *GGlobalTempObjects;
 
 // Engine.Material: 0x4c bytes
 class UMaterial : public UObject {

@@ -1,7 +1,8 @@
 // versus_set_game_viewport.cpp -- keeps the viewport that the server browser reports read
 
+#include "versus_input_globals.h"
+
 class UViewport;
-extern UViewport *GViewport;    // 0x10c92250
 
 // SetGViewport: UGameEngine::Init passes its new viewport. The name is invented.
 void SetGViewport(UViewport *Viewport)

@@ -3,6 +3,7 @@
 #include "versus_malloc.h"
 #include "versus_core_config_cache.h"
 #include "versus_core_file_manager.h"
+#include "versus_object_globals.h"
 
 
 void UnnamedExit_13dc0();
@@ -140,7 +141,6 @@ FString *FStringMap::Find(const FString &Key)
 // Scaffolding for the link, not part of the unit: retail 0xf6b0
 // (appStrihash) and 0x14850 (Rehash) are defined here, unverified, only so
 // the LTCG linker gives them their retail register conventions.
-extern DWORD GCRCTable[256];
 TCHAR appToUpper(TCHAR c);
 DWORD appStrihash(const TCHAR *Data)
 {

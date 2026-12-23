@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_object_globals.h"
 
 enum { INDEX_NONE = -1 };
 enum { DEFAULT_ALIGNMENT = 8 };
@@ -197,7 +198,6 @@ FUnnamedContext_135a10::FUnnamedContext_135a10(FUnnamedOwner_135a10 *InOwner, IN
 }
 
 // ---- Scaffolding for LTCG link, not part of the unit ----
-extern DWORD GCRCTable[256];
 extern const TCHAR HashMapHash_Tag[];
 TCHAR appToUpper(TCHAR c);
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }

@@ -8,6 +8,7 @@
 #include "versus_core_names.h"
 #include "versus_timing.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *Text, const TCHAR *Find);
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
@@ -52,7 +53,6 @@ public:
     BYTE unk_00[0x28];
     TArray<UObject **> GlobalObjectPtrs;
 };
-extern UGlobalTempObjects *GGlobalTempObjects;
 
 class UMaterial : public UObject {
 public:

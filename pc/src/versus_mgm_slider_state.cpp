@@ -1,6 +1,7 @@
 // versus_mgm_slider_state.cpp -- range, value, part states, input and drawing of the Magma slider
 
-#include "versus_mgm_slider.h"
+#include "versus_mgm_contents.h"
+#include "versus_mgm_draw_state.h"
 
 // MgmAreaLink::SetTiming
 void MgmAreaLink::SetTiming(INT Index)
@@ -52,7 +53,7 @@ bool MgmSlider::CanMoveFooter() const
 // MgmSlider::UpdateHeader
 void MgmSlider::UpdateHeader()
 {
-    if (Header.Area && (Header.Area->GetType() == 2 || Header.Area->GetType() == 3)) {
+    if (Header.Area && (Header.Area->GetType() == MGMAREA_Button || Header.Area->GetType() == MGMAREA_CheckBox)) {
         MgmStateArea *Button = (MgmStateArea *)Header.Area;
         INT State = 2;
         if (CanMoveHeader() && bEnabled) {
@@ -70,7 +71,7 @@ void MgmSlider::UpdateHeader()
 // MgmSlider::UpdateFooter
 void MgmSlider::UpdateFooter()
 {
-    if (Footer.Area && (Footer.Area->GetType() == 2 || Footer.Area->GetType() == 3)) {
+    if (Footer.Area && (Footer.Area->GetType() == MGMAREA_Button || Footer.Area->GetType() == MGMAREA_CheckBox)) {
         // BUG: the header's area, not the footer's, takes the footer's state.
         MgmStateArea *Button = (MgmStateArea *)Header.Area;
         INT State = 2;
@@ -89,7 +90,7 @@ void MgmSlider::UpdateFooter()
 // MgmSlider::UpdateKnob
 void MgmSlider::UpdateKnob()
 {
-    if (Knob.Area && (Knob.Area->GetType() == 2 || Knob.Area->GetType() == 3)) {
+    if (Knob.Area && (Knob.Area->GetType() == MGMAREA_Button || Knob.Area->GetType() == MGMAREA_CheckBox)) {
         MgmStateArea *Button = (MgmStateArea *)Knob.Area;
         INT State;
         if (!bEnabled)
@@ -109,7 +110,7 @@ void MgmSlider::UpdateKnob()
 // MgmSlider::UpdateHandle
 void MgmSlider::UpdateHandle()
 {
-    if (Handle.Area && (Handle.Area->GetType() == 2 || Handle.Area->GetType() == 3)) {
+    if (Handle.Area && (Handle.Area->GetType() == MGMAREA_Button || Handle.Area->GetType() == MGMAREA_CheckBox)) {
         MgmStateArea *Button = (MgmStateArea *)Handle.Area;
         INT State = 2;
         if (bEnabled) {
@@ -296,10 +297,10 @@ void MgmSlider::Decrease()
     SetValue(NewValue > Limit ? NewValue : Limit);
 }
 
-// MgmSlider::OnMouseReleased
-bool MgmSlider::OnMouseReleased(MgmWidget &Widget, const MgmMouseEvent &Event)
+// MgmSlider::OnMouseUp
+bool MgmSlider::OnMouseUp(MgmWidget &Widget, const MgmMouseEvent &Event)
 {
-    Widget.MouseReleased(Event);
+    Widget.MouseUp(Event);
     INT Part = FindPart(Event.Position);
     if (Part == PressedPart) {
         INT OldValue = GetNearestValue();
@@ -333,10 +334,10 @@ bool MgmSlider::OnMouseReleased(MgmWidget &Widget, const MgmMouseEvent &Event)
     return false;
 }
 
-// MgmSlider::OnMouseMoved
-bool MgmSlider::OnMouseMoved(MgmWidget &Widget, const MgmMouseEvent &Event)
+// MgmSlider::OnMouseMove
+bool MgmSlider::OnMouseMove(MgmWidget &Widget, const MgmMouseEvent &Event)
 {
-    Widget.MouseMoved(Event);
+    Widget.MouseMove(Event);
     if (bDragging) {
         INT OldValue = GetNearestValue();
         DragTo(Event.Position);
@@ -350,10 +351,10 @@ bool MgmSlider::OnMouseMoved(MgmWidget &Widget, const MgmMouseEvent &Event)
     return false;
 }
 
-// MgmSlider::OnMouseLeft
-bool MgmSlider::OnMouseLeft(MgmWidget &Widget)
+// MgmSlider::OnMouseLeave
+bool MgmSlider::OnMouseLeave(MgmWidget &Widget)
 {
-    Widget.MouseLeft();
+    Widget.MouseLeave();
     SetPressedPart(MGMSLIDER_None);
     SetHoverPart(MGMSLIDER_None);
     return false;
@@ -362,7 +363,7 @@ bool MgmSlider::OnMouseLeft(MgmWidget &Widget)
 // MgmSlider::GetType
 INT MgmSlider::GetType() const
 {
-    return 10;
+    return MGMCONTENT_Slider;
 }
 
 // MgmSlider::IsDragging
@@ -371,10 +372,10 @@ bool MgmSlider::IsDragging()
     return bDragging;
 }
 
-// MgmSlider::OnMousePressed
-bool MgmSlider::OnMousePressed(MgmWidget &Widget, const MgmMouseEvent &Event)
+// MgmSlider::OnMouseDown
+bool MgmSlider::OnMouseDown(MgmWidget &Widget, const MgmMouseEvent &Event)
 {
-    Widget.MousePressed(Event);
+    Widget.MouseDown(Event);
     SetPressedPart(FindPart(Event.Position));
     SetHoverPart(PressedPart);
     if (PressedPart == MGMSLIDER_Knob)
@@ -473,7 +474,7 @@ void MgmSlider::Draw()
     GMgmRenderState->PushColor();
     GMgmRenderState->MultiplyColor(FMagmaColor(Keyframe->StateColor));
     if (Header.Area) {
-        Header.Area->SetTime(HeaderTime, 0);
+        Header.Area->SetTime(HeaderTime, false);
         Position.Position.X = HeaderBounds.Left;
         Position.Position.Y = HeaderBounds.Top;
         GMgmRenderState->PushPosition(Position);
@@ -483,7 +484,7 @@ void MgmSlider::Draw()
         GMgmRenderState->PopPosition();
     }
     if (Footer.Area) {
-        Footer.Area->SetTime(FooterTime, 0);
+        Footer.Area->SetTime(FooterTime, false);
         Position.Position.X = FooterBounds.Left;
         Position.Position.Y = FooterBounds.Top;
         GMgmRenderState->PushPosition(Position);
@@ -493,7 +494,7 @@ void MgmSlider::Draw()
         GMgmRenderState->PopPosition();
     }
     if (Handle.Area) {
-        Handle.Area->SetTime(HandleTime, 0);
+        Handle.Area->SetTime(HandleTime, false);
         Position.Position.X = HandleBounds.Left;
         Position.Position.Y = HandleBounds.Top;
         GMgmRenderState->PushPosition(Position);
@@ -503,7 +504,7 @@ void MgmSlider::Draw()
         GMgmRenderState->PopPosition();
     }
     if (Knob.Area) {
-        Knob.Area->SetTime(KnobTime, 0);
+        Knob.Area->SetTime(KnobTime, false);
         Position.Position.X = KnobBounds.Left;
         Position.Position.Y = KnobBounds.Top;
         GMgmRenderState->PushPosition(Position);

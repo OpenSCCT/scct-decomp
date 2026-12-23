@@ -3,7 +3,7 @@
 // Each native reads its parameters and calls one method of the matchmaking subsystem.
 #include "versus_build.h"
 #include "unreal_containers.h"
-#include "unreal_script.h"
+#include "versus_unreal_script.h"
 #include "versus_live_service_accounts.h"
 
 // USXBoxLiveRef::execOnlineStart: also makes this object the service's listener

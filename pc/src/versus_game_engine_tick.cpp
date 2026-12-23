@@ -3,6 +3,7 @@
 #include "versus_core_globals.h"
 #include "versus_timing.h"
 #include "versus_travel_globals.h"
+#include "versus_input_globals.h"
 
 #define TRAVEL_DELAY 0.75           // seconds between asking for a level and leaving for it
 #define JOIN_DELAY 0.25
@@ -15,7 +16,6 @@ enum ETravelNotice {
     TRAVELNOTICE_ConnectionFailed = 7,
     TRAVELNOTICE_ClientsMissing = 8
 };
-
 
 extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(INT ExitCode);
 
@@ -119,8 +119,6 @@ public:
 };
 
 void DumpActor(FOutputDevice &Ar, AActor *Actor);
-
-extern UBOOL  GMouseReleased;       // 0x10c74810
 
 // UGameEngine::Tick: one frame of the game. Ticks the levels, then carries out travel that the
 // server or this machine's player asked for, then drives a level that is still being joined.

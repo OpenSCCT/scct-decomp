@@ -1,5 +1,6 @@
 // versus_ubi_query_client.cpp -- the ubi.com query client's requests and replies
 
+#include "versus_ubi_empty_text.h"
 #include "versus_ubi_service_clients.h"
 
 extern "C" int __cdecl strcmp( const char* First, const char* Second );
@@ -65,7 +66,7 @@ int UbiQueryClient::SendRequest4f( const char* Text )
     if ( !Connection ) {
         return 0x82256000;
     }
-    if ( Text && strcmp( unk_10c74eec, Text ) != 0 ) {
+    if ( Text && strcmp( GUbiEmptyText, Text ) != 0 ) {
         clDataList Data;
 
         Data.Add( Text );
@@ -81,7 +82,7 @@ int UbiQueryClient::SendRequest50( const char* Text )
     if ( !Connection ) {
         return 0x82256000;
     }
-    if ( Text && strcmp( unk_10c74eec, Text ) != 0 ) {
+    if ( Text && strcmp( GUbiEmptyText, Text ) != 0 ) {
         clDataList Data;
 
         Data.Add( Text );

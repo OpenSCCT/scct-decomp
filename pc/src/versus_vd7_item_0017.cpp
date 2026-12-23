@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_globals.h"
+#include "versus_core_property_globals.h"
 
 #define RESULT_DECL void *const Result
 
@@ -15,10 +16,6 @@ class UObject;
 class UProperty;
 class USound;
 struct FFrame;
-
-extern BYTE *GPropAddr;
-extern UObject *GPropObject;
-extern UProperty *GProperty;
 
 struct FVector
 {

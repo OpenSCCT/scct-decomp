@@ -32,7 +32,7 @@ void MercBinocularHudPage::UpdateReticuleMessage()
         Position.Y = static_cast<short>(Hud->SpotReticule.Y - 240.0f);
         ReticuleMessageKeyframe->SetPosition(Position);
         ReticuleMessage = Hud->ReticuleMessage.Message;
-        ReticuleMessageText->SetExternalText(*ReticuleMessage);
+        ReticuleMessageText->SetText(*ReticuleMessage);
     } else if (!ReticuleMessageChild->Visible) {
         ReticuleMessageChild->Visible = 0;
     }

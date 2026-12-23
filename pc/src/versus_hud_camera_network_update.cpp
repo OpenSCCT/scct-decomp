@@ -7,16 +7,16 @@ void CameraNetworkHudPage::RefreshKeyBindings()
     appSprintf(ZoomKeys, L"%s / %s",
                *Controller->Player->GUIController->LocalizedKeyName[KEY_MouseWheelUp],
                *Controller->Player->GUIController->LocalizedKeyName[KEY_MouseWheelDown]);
-    static_cast<MgmTextContent *>(FindMgmChild(CameraArea, "PCtextCamNetwork1Binding")->Content)
-        ->SetExternalText(ZoomKeys);
+    static_cast<MgmText *>(FindMgmChild(CameraArea, "PCtextCamNetwork1Binding")->Content)
+        ->SetText(ZoomKeys);
 
     INT Key = FindBoundKey(L"Use");
     if (Key == -1)
         appSprintf(UseKey, L"");
     else
         appSprintf(UseKey, L"%s", *Controller->Player->GUIController->LocalizedKeyName[Key]);
-    static_cast<MgmTextContent *>(FindMgmChild(CameraArea, "PCtextCamNetwork2Binding")->Content)
-        ->SetExternalText(UseKey);
+    static_cast<MgmText *>(FindMgmChild(CameraArea, "PCtextCamNetwork2Binding")->Content)
+        ->SetText(UseKey);
     Key = FindBoundKey(L"BTW");
     if (Key != -1)
         appSprintf(UseKey, L"%s / %s", UseKey,
@@ -27,8 +27,8 @@ void CameraNetworkHudPage::RefreshKeyBindings()
         appSprintf(FireKey, L"");
     else
         appSprintf(FireKey, L"%s", *Controller->Player->GUIController->LocalizedKeyName[Key]);
-    static_cast<MgmTextContent *>(FindMgmChild(CameraArea, "PCtextCamNetwork3Binding")->Content)
-        ->SetExternalText(FireKey);
+    static_cast<MgmText *>(FindMgmChild(CameraArea, "PCtextCamNetwork3Binding")->Content)
+        ->SetText(FireKey);
 }
 
 // CameraNetworkHudPage::UpdateScreen
@@ -45,7 +45,7 @@ bool CameraNetworkHudPage::UpdateScreen(INT Message, INT Argument)
         } else {
             appSprintf(CameraLabel, L"");
         }
-        CameraText->SetExternalText(CameraLabel);
+        CameraText->SetText(CameraLabel);
         UpdateAlert();
         if (PlayerProfile && PlayerProfile->bKeyboardConfigHasChanged && Page->Visible) {
             RefreshKeyBindings();

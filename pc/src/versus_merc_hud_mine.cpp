@@ -8,7 +8,7 @@ void MercHud::UpdateMineChoices()
         if (i < Mines->NbIT) {
             if (!MineLabels(i)->Visible)
                 MineLabels(i)->Visible = 1;
-            static_cast<MgmTextContent *>(MineLabels(i)->Content)->SetExternalText(const_cast<TCHAR *>(*Mines->MineName[i]));
+            static_cast<MgmText *>(MineLabels(i)->Content)->SetText(const_cast<TCHAR *>(*Mines->MineName[i]));
             MgmTextKeyframe *Key = static_cast<MgmTextKeyframe *>(MineLabels(i)->Content->Keyframe);
             if (i == Mines->iCurrentMineType) {
                 MgmPoint Position;
@@ -17,9 +17,9 @@ void MercHud::UpdateMineChoices()
                 MineButtonImage->SetPosition(Position);
             }
             if (!Mines->CanUse[i] && i < Mines->NbIT - 1)
-                Key->Color = 0x80808080;
+                Key->TextColor = 0x80808080;
             else
-                Key->Color = (i == Mines->iCurrentMineType) ? 0xffffffff : 0xffc8c8c8;
+                Key->TextColor = (i == Mines->iCurrentMineType) ? 0xffffffff : 0xffc8c8c8;
         } else if (MineLabels(i)->Visible) {
             MineLabels(i)->Visible = 0;
         }

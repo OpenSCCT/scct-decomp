@@ -7,7 +7,7 @@
 // - 0x86c50 / 0x86cc0: USpriteEmitter::Initialize and UpdateParticles (vtable
 //   slots 22 and 29 of USpriteEmitter at 0x30b5b8). Layout as in item 0306.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 

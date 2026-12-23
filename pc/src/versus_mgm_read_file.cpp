@@ -1,7 +1,7 @@
 // versus_mgm_read_file.cpp -- opens a menu file's document and ends its reader
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_file_reader.h"
+#include "versus_mgm_reader.h"
 
 // MgmFileReader::~MgmFileReader
 MgmFileReader::~MgmFileReader()

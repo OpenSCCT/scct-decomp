@@ -7,13 +7,13 @@ bool SpyBinocularHudPage::UpdateScreen(INT Message, INT Argument)
     INT Level = INT(Controller->fBinocularVisionFOV * 0.1f);
     if (Level != ZoomLevel) {
         if (Level == 1) {
-            ZoomValue->SetExternalText(ZoomLabels[0]);
+            ZoomValue->SetText(ZoomLabels[0]);
             ZoomInside->SetPosition(Right);
         } else if (Level == 2) {
-            ZoomValue->SetExternalText(ZoomLabels[1]);
+            ZoomValue->SetText(ZoomLabels[1]);
             ZoomInside->SetPosition(Center);
         } else {
-            ZoomValue->SetExternalText(ZoomLabels[2]);
+            ZoomValue->SetText(ZoomLabels[2]);
             ZoomInside->SetPosition(Left);
         }
         ZoomLevel = Level;

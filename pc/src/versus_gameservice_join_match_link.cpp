@@ -6,6 +6,7 @@
 #include "versus_gameservice.h"
 #include "versus_known_match.h"
 #include "versus_lan_settings.h"
+#include "versus_ubi_globals.h"
 
 extern INT GMatchAfterLobby;                     // 0x10d519f0
 
@@ -35,7 +36,6 @@ void FGameServiceClient::JoinLobby(INT Lobby)
 
 extern "C" int __stdcall Resolve(const ANSICHAR *Host);
 extern "C" _WORD __stdcall SwapPort(INT Port);
-extern FString GServerAddress;                   // 0x10cbca5c
 extern FGameServiceClient *GServiceClient;       // 0x10c92248
 
 // Retail passes these three by address to the code that parses a match's description, so a store

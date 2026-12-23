@@ -4,6 +4,7 @@
 #include "versus_canvas_util.h"
 #include "versus_canvas_materials.h"
 #include "versus_global_temp_objects.h"
+#include "versus_engine_globals.h"
 
 static UBOOL IsChildOf(const UClass *Type, const UClass *Base) {
     for (; Type; Type = static_cast<const UClass *>(Type->SuperField)) {
@@ -15,7 +16,6 @@ static UBOOL IsChildOf(const UClass *Type, const UClass *Base) {
 
 #include "versus_construct_object.h"
 extern UObject *GObjTransientPkg;
-extern UGlobalTempObjects *GGlobalTempObjects;
 
 enum EFrameBufferBlending {
     FB_Overwrite = 0, FB_Modulate = 1, FB_AlphaBlend = 2,

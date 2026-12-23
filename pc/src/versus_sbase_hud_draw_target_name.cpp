@@ -1,5 +1,6 @@
 // versus_sbase_hud_draw_target_name.cpp -- ASHud::DrawTargetName
 #include "versus_sbase_hud_drawing_layout.h"
+#include "versus_sound_globals.h"
 
 class UPlayer : public UObject {
 public:
@@ -42,8 +43,6 @@ public:
     virtual void VirtualSlot48();
     virtual UViewport *GetViewport();
 };
-
-extern UUNIAudioSubsystem *GVoiceEngine;    // RVA 0x386bd8
 
 // ASHud::DrawTargetName: locks the pawn the laser points at and types its name above it
 void ASHud::DrawTargetName(UCanvas *Canvas)

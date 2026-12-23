@@ -3,22 +3,12 @@
 // Class and method names are invented.
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_file_reader.h"
+#include "versus_mgm_files.h"
 
-// A loaded menu file. The rest of it is in versus_mgm_package.h.
-class MgmPackage {
-public:
-    virtual ~MgmPackage();
-
-    void AddArea(MgmArea *Area);
-
-    std::vector<MgmArea *, MagmaAllocator<MgmArea *> > Areas;
-};
-
-// MgmArea::AddElement
-void MgmArea::AddElement(MgmElement *Element)
+// MgmArea::AddChild
+void MgmArea::AddChild(MgmChild *Element)
 {
-    Elements.push_back(Element);
+    Children.push_back(Element);
 }
 
 // MgmPackage::AddArea

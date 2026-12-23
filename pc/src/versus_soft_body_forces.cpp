@@ -1,6 +1,6 @@
 // versus_soft_body_forces.cpp -- pushing the particles of a soft body from world space
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_canvas_matrix.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);

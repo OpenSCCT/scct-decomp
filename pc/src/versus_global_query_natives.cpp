@@ -1,8 +1,8 @@
 // versus_global_query_natives.cpp -- script native that returns a value of a global object
 
 #include "versus_build.h"
-#include "unreal_object.h"
-#include "unreal_script.h"
+#include "versus_unreal_object.h"
+#include "versus_unreal_script.h"
 
 // The global object the native queries and the member function it calls. Not identified.
 class Object_c924e8 {

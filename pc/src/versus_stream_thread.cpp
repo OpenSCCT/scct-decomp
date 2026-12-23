@@ -4,6 +4,7 @@
 #include <string.h>
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_object_globals.h"
 
 typedef void *HANDLE;
 
@@ -66,7 +67,6 @@ public:
     static INT ExitState;
     static FCriticalLock *Lock;
 };
-extern FSharedTable *GSharedTable;
 
 inline void FSharedTable::Close(INT Index)
 {

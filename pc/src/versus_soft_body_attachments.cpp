@@ -1,6 +1,6 @@
 // versus_soft_body_attachments.cpp -- moving the actors that hang on a soft body
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

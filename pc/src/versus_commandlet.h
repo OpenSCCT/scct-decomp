@@ -3,7 +3,7 @@
 #define VERSUS_COMMANDLET_H
 
 #ifndef VERSUS_NATIVE_CLASS_TYPES_H
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #endif
 
 #ifdef SCCT_VERSUS

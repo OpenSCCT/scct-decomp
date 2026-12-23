@@ -3,6 +3,7 @@
 // Class identity unknown, hence the neutral name UnnamedClass_58130.
 #include "versus_integer_types.h"
 #include "versus_core_names.h"
+#include "versus_object_globals.h"
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscat(TCHAR* Dest, const TCHAR* Src);
 INT appSprintf(TCHAR* Dest, const TCHAR* Fmt, ...);
@@ -50,7 +51,6 @@ public:
 };
 
 // Was a function-local static result buffer.
-extern TCHAR UnnamedClass_58130_PathResult[];
 extern const TCHAR Str_Dot[];          // 0x10c6f8e8
 extern const TCHAR Str_None[];         // 0x10c6f8ec
 extern const TCHAR Str_58130_A[];      // 0x10c92568
@@ -62,20 +62,20 @@ __forceinline const TCHAR* GetObjectPath(UObject* Obj)
 {
     if (Obj)
     {
-        UnnamedClass_58130_PathResult[0] = 0;
+        PathResult[0] = 0;
         if (Obj->Outer)
         {
-            Obj->Outer->GetPathName(0, UnnamedClass_58130_PathResult);
-            wcscat(UnnamedClass_58130_PathResult, Str_Dot);
+            Obj->Outer->GetPathName(0, PathResult);
+            wcscat(PathResult, Str_Dot);
         }
         const TCHAR* ObjName = Obj->GetName();
-        wcscat(UnnamedClass_58130_PathResult, ObjName);
+        wcscat(PathResult, ObjName);
     }
     else
     {
-        appSprintf(UnnamedClass_58130_PathResult, Str_None);
+        appSprintf(PathResult, Str_None);
     }
-    return UnnamedClass_58130_PathResult;
+    return PathResult;
 }
 
 struct FEntry_1c {

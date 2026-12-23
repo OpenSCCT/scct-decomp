@@ -4,14 +4,14 @@
 void SpyHud::InitResources()
 {
     Energy = FindMgmArea(Package, "A_JaugeEnergie");
-    EnergyGauge = &static_cast<MgmImage *>(FindMgmChild(Energy, "jaugeinterne")->Content->Keyframe)->Region;
-    EnergyLeft = &static_cast<MgmImage *>(FindMgmChild(Energy, "jaugeindicator_gauche")->Content->Keyframe)->Region;
-    EnergyRight = &static_cast<MgmImage *>(FindMgmChild(Energy, "jaugeindicator_droite")->Content->Keyframe)->Region;
+    EnergyGauge = &static_cast<MgmImageKeyframe *>(FindMgmChild(Energy, "jaugeinterne")->Content->Keyframe)->Region;
+    EnergyLeft = &static_cast<MgmImageKeyframe *>(FindMgmChild(Energy, "jaugeindicator_gauche")->Content->Keyframe)->Region;
+    EnergyRight = &static_cast<MgmImageKeyframe *>(FindMgmChild(Energy, "jaugeindicator_droite")->Content->Keyframe)->Region;
     EnergyGaugeHeight = 133.0f;
     EnergyReferenceValue = 100.0f;
 
     BindMgmArea(StickyCam, Package, "A_InteractionStickyCam");
-    StickyCamButtonImage = static_cast<MgmImage *>(FindMgmChild(StickyCam, "PC_Button")->Content->Keyframe);
+    StickyCamButtonImage = static_cast<MgmImageKeyframe *>(FindMgmChild(StickyCam, "PC_Button")->Content->Keyframe);
     StickyCamButton = FindMgmChild(StickyCam, "A_Button");
     TArray<MgmChild *> &Labels = StickyCamText;
     Labels.ArrayNum = 0;

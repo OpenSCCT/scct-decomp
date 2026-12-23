@@ -1,5 +1,6 @@
 // versus_light_map_textures.cpp -- hands the renderer the texels of light map pages
 #include "versus_light_map_textures.h"
+#include "versus_engine_globals.h"
 
 struct FRenderCaps {
     BYTE unk_0[0x34];
@@ -13,7 +14,6 @@ public:
     BYTE         unk_9c[0xa0 - 0x9c];
     FRenderCaps *unk_a0;
 };
-extern UClient *GClient;
 
 // FLightMapPage::GetChild
 FTexture *FLightMapPage::GetChild(INT ChildIndex, INT *OutX, INT *OutY)

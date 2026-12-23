@@ -29,10 +29,6 @@ public:
     BYTE DeviceFlags;                   // +0xa08
 };
 
-// Hardcoded names, from versus_hardcoded_names.inl.
-const EName NAME_ServerChangeVoiceChatter = (EName)4016;
-const EName NAME_ServerGetVoiceChatters = (EName)4019;
-
 // The script event calls, which the original has as inline functions.
 struct APlayerController_eventServerGetVoiceChatters_Parms {
     APlayerController *Player;

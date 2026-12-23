@@ -17,9 +17,14 @@ __forceinline MgmChild *FindMgmChild(MgmArea *Area, const ANSICHAR *Name)
     return Area->GetChild(Name);
 }
 
-static inline MgmTextContent *GetTextContent(const MgmChild *Child)
+static inline MgmImage *GetImageContent(const MgmChild *Child)
 {
-    return static_cast<MgmTextContent *>(Child->Content);
+    return static_cast<MgmImage *>(Child->Content);
+}
+
+static inline MgmText *GetTextContent(const MgmChild *Child)
+{
+    return static_cast<MgmText *>(Child->Content);
 }
 inline const TCHAR *GetText(const FString &Text)
 {
@@ -45,25 +50,25 @@ void MercBinocularHudPage::InitResources()
     FindMgmChild(Zoom, "textZoomDef3")->Visible = 0;
     FindMgmChild(Zoom, "PCtextZoomDef4")->Visible = 0;
     FindMgmChild(Zoom, "PCtextZoomDef4Binding")->Visible = 0;
-    ZoomValue = static_cast<MgmTextContent *>(FindMgmChild(Zoom, "ZoomValue")->Content);
-    ZoomValue->SetExternalText(ZoomLabels[2]);
+    ZoomValue = static_cast<MgmText *>(FindMgmChild(Zoom, "ZoomValue")->Content);
+    ZoomValue->SetText(ZoomLabels[2]);
     ZoomLevel = 1;
     appSprintf(ZoomLabels[0], L"x6");
     appSprintf(ZoomLabels[1], L"x4");
     appSprintf(ZoomLabels[2], L"x2");
 
-    Sights = static_cast<MgmImageContent *>(FindMgmChild(Zoom, "sights")->Content)->GetImage();
-    HorizontalAxis = static_cast<MgmImageContent *>(FindMgmChild(Zoom, "horizontalAxis")->Content)->GetImage();
-    VerticalAxis = static_cast<MgmImageContent *>(FindMgmChild(Zoom, "verticalAxis")->Content)->GetImage();
+    Sights = GetImageContent(FindMgmChild(Zoom, "sights"))->GetKeyframe();
+    HorizontalAxis = GetImageContent(FindMgmChild(Zoom, "horizontalAxis"))->GetKeyframe();
+    VerticalAxis = GetImageContent(FindMgmChild(Zoom, "verticalAxis"))->GetKeyframe();
     Sights->GetPosition(Position);
-    MgmImage *Image = static_cast<MgmImageContent *>(FindMgmChild(Zoom, "sights")->Content)->GetImage();
+    MgmImageKeyframe *Image = GetImageContent(FindMgmChild(Zoom, "sights"))->GetKeyframe();
     HalfWidth = INT((Image->Region.Right - Image->Region.Left) * 0.5f);
     HalfHeight = INT((Image->Region.Bottom - Image->Region.Top) * 0.5f);
 
     BreathGauge = FindMgmArea(Package, "A_GaugeBreath");
     DistanceText = "";
     Distance = GetTextContent(FindMgmChild(Zoom, "distance"));
-    Distance->SetExternalText(GetText(DistanceText));
+    Distance->SetText(GetText(DistanceText));
 
     MessageAlert = FindMgmArea(Package, "A_MessageAlert");
     Speak = FindMgmArea(Package, "A_SpeakDEFBin");
@@ -76,7 +81,7 @@ void MercBinocularHudPage::InitResources()
     ReticuleMessageChild = FindMgmChild(FindMgmArea(Package, "A_MessageReticule"), "messageReticule");
     ReticuleMessageText = GetTextContent(ReticuleMessageChild);
     ReticuleMessage = "";
-    ReticuleMessageText->SetExternalText(*ReticuleMessage);
+    ReticuleMessageText->SetText(*ReticuleMessage);
     ReticuleMessageKeyframe = ReticuleMessageChild->Content->Keyframe;
     MgmHudPage::InitResources();
 }

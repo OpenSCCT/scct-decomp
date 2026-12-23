@@ -3,7 +3,7 @@
 // The class is not named by the executable: its vtable is at 0x10c09840. The array holds the
 // 0x2c-byte vertices that the serializer at 0xa6f50 writes.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_core_archive.h"
 
 template <class T> class TArray {

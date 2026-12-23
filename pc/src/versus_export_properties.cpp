@@ -1,5 +1,6 @@
 // versus_export_properties.cpp -- writing an object's properties as text
 #include "versus_core_class.h"
+#include "versus_hud_globals.h"
 
 enum {
     CPF_ExportObject = 0x8
@@ -32,8 +33,6 @@ public:
 };
 
 // The last row of spaces made, and its length: see versus_class_tree_usage.cpp.
-extern TCHAR SpaceRow[];
-extern INT SpaceCount;
 
 // MakeSpaces: a row of Count spaces. Name invented from its role.
 inline const TCHAR *MakeSpaces(INT Count)

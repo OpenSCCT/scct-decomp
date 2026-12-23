@@ -1,13 +1,13 @@
 // versus_mgm_child.cpp -- the elements of a Magma area and their timelines
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_elements.h"
+#include "versus_mgm_contents.h"
 
 // MgmChild::ReduceKeys
 void MgmChild::ReduceKeys()
 {
     if (Keys.size() == 1 && Keys[0]->Actions.size() == 0 && Keys[0]->Frame == 0) {
-        Content->Keyframe->CopyFrom(Keys[0]->Value);
+        Content->Keyframe->CopyFrom(*Keys[0]->Value);
         MgmTimedKey *Key = Keys[0];
         Keys.clear();
         delete Key;
@@ -19,7 +19,7 @@ void MgmChild::ReduceKeys()
 MgmChild::~MgmChild()
 {
     delete Content;
-    std::vector<MgmTimedKey *, MagmaAllocator<MgmTimedKey *> >::iterator It;
+    MgmTimedKeyVector::iterator It;
     for (It = Keys.begin(); It != Keys.end(); ++It)
         delete *It;
     Keys.clear();
@@ -32,7 +32,7 @@ void MgmChild::AddKey(MgmTimedKey *Key)
         Keys.push_back(Key);
         return;
     }
-    std::vector<MgmTimedKey *, MagmaAllocator<MgmTimedKey *> >::iterator It = Keys.begin();
+    MgmTimedKeyVector::iterator It = Keys.begin();
     while (It != Keys.end() && (*It)->Frame <= Key->Frame)
         ++It;
     Keys.insert(It, 1, Key);
@@ -40,6 +40,6 @@ void MgmChild::AddKey(MgmTimedKey *Key)
 
 // MgmChild::MgmChild
 MgmChild::MgmChild(MgmContent *InContent)
-    : Visible(true), Suspended(false), CurrentKey(0), Content(InContent), unk_50(0)
+    : Visible(true), Suspended(false), CurrentKey(0), Content(InContent), MaskMode(0)
 {
 }

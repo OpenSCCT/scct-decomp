@@ -6,13 +6,12 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_object_globals.h"
 
 inline void *operator new[](unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);
 }
-
-extern DWORD GCRCTable[256];
 
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
 

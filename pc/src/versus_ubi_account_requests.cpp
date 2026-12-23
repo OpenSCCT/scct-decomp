@@ -1,5 +1,6 @@
 // versus_ubi_account_requests.cpp -- account requests to a ubi.com server and their replies
 
+#include "versus_ubi_empty_text.h"
 #include "versus_ubi_service_clients.h"
 
 extern "C" char* __cdecl strcpy( char* Target, const char* Source );
@@ -122,7 +123,7 @@ bool UbiAccountClient::SendRequest62( const char* First, const char* Second, con
     }
     clDataList Data;
 
-    Data.Add( unk_10c74eec );
+    Data.Add( GUbiEmptyText );
     Data.Add( First );
     Data.Add( Second );
     Data.Add( Third );

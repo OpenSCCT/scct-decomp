@@ -5,6 +5,7 @@
 // unpacker takes `this` on the stack and the two words in ecx and eax.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_property_globals.h"
 
 #define RESULT_DECL void *const Result
 
@@ -15,9 +16,6 @@ struct FFrame;
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
 // the property the last variable expression addressed
-extern BYTE *GPropAddr;
-extern UObject *GPropObject;
-extern UProperty *GProperty;
 
 class UObject {
 public:

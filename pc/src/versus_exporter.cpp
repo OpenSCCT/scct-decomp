@@ -2,10 +2,10 @@
 #include "versus_array_storage.h"
 #include "versus_core_globals.h"
 #include "versus_core_names.h"
+#include "versus_object_globals.h"
 
 class UObject;
 class UClass;
-
 
 template <class T> class TArray : public FArray {
 public:
@@ -25,7 +25,6 @@ public:
 
 #include "versus_core_name_table.h"
 #include "versus_core_feedback_context.h"
-
 
 class FString : public TArray<TCHAR> {
 public:
@@ -51,7 +50,6 @@ UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
     }
     return 0;
 }
-
 
 // FOutputDevice::Logf (0x118d0), defined here so that the link gives it the convention of the
 // executable. It is compared on its own elsewhere.
@@ -299,8 +297,6 @@ __declspec(noinline) UExporter *UExporter::FindExporter(UObject *Object, const T
     }
     return 0;
 }
-
-extern TCHAR PathResult[];      // the text GetPathName and GetFullName return; name invented
 
 // UExporter::ExportToOutputDevice
 __declspec(noinline) void UExporter::ExportToOutputDevice(UObject *Object, UExporter *InExporter,

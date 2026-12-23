@@ -8,10 +8,10 @@
 #include "versus_name_registry.h"
 #include "versus_core_name_table.h"
 #include "versus_core_field_iterator.h"
+#include "versus_object_globals.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-extern DWORD GCRCTable[256];                    // 0x10c78cd0
 inline TCHAR appToUpper(TCHAR c)
 {
     return (c < 'a' || c > 'z') ? c : c + 'A' - 'a';

@@ -5,6 +5,7 @@
 // parameter names are invented; the buffer sizes and the __stdcall convention are the
 // binary's.
 #include "versus_build.h"
+#include "versus_ubi_empty_text.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -17,7 +18,6 @@ public:
 };
 
 extern UnkType_10b74810 *unk_10c7503c;
-extern char unk_10c74eec[];
 
 // Unk_10b704d0
 // Formats the address and port key names of one server kind and index, then reads both
@@ -57,7 +57,7 @@ bool __stdcall Unk_10b704d0(int Kind, int Index, char *Address, unsigned short *
     default:
         return false;
     }
-    if (!unk_10c7503c->GetText("Servers", AddressKey, unk_10c74eec, Address, 129)) {
+    if (!unk_10c7503c->GetText("Servers", AddressKey, GUbiEmptyText, Address, 129)) {
         return false;
     }
     *Port = unk_10c7503c->GetNumber("Servers", PortKey, 0);

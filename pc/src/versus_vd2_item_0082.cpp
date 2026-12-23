@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_object_globals.h"
 
 DWORD appStrihash(const TCHAR *Data);
 
@@ -96,7 +97,6 @@ __declspec(noinline) void TPairArray::Empty(INT Slack)
 
 // Scaffolding for the link, not part of the unit: callees given bodies so the
 // linker sees them inside the LTCG module, as retail did.
-extern DWORD GCRCTable[256];
 TCHAR appToUpper(TCHAR c);
 DWORD appStrihash(const TCHAR *Data)
 {

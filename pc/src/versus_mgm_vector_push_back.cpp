@@ -3,9 +3,9 @@
 #include "versus_build.h"
 #include <vector>
 
-#include "versus_shared_object.h"
+#include "versus_mgm_contents.h"
 
-// A counted reference to a SharedObject, as the uninitialized fill at 0x2a1ad0 copies one:
+// A counted reference to a MgmReferenceCounted, as the uninitialized fill at 0x2a1ad0 copies one:
 // the pointer is stored and the reference count of the object is incremented.
 // The class name is invented; no evidence names it.
 class MgmSharedReference {
@@ -14,7 +14,7 @@ public:
     ~MgmSharedReference();
 
 private:
-    SharedObject *Object;
+    MgmReferenceCounted *Object;
 };
 
 // std::vector<MgmSharedReference>::push_back

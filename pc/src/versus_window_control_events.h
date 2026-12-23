@@ -13,6 +13,8 @@
 #include "windows_dispatch_types.h"
 #include "versus_stats_arrays.h"
 #include "versus_windows_gdi_types.h"
+#include "versus_window_geometry.h"
+#include "versus_window_delegate.h"
 
 #define WM_KEYDOWN 0x0100
 #define WM_COMMAND 0x0111
@@ -36,30 +38,6 @@ __declspec(dllimport) LONG __stdcall DefMDIChildProcW(HWND Window, UINT Message,
 }
 __declspec(dllimport) LONG __stdcall SendMessageX(HWND Window, UINT Message, UINT wParam,
     LONG lParam);
-
-struct FPoint {
-    INT X, Y;
-    FPoint() {}
-    FPoint(INT InX, INT InY) : X(InX), Y(InY) {}
-};
-struct FRect {
-    FPoint Min, Max;
-    FRect() {}
-    FRect(INT X0, INT Y0, INT X1, INT Y1) : Min(X0, Y0), Max(X1, Y1) {}
-    FRect(const RECT &R) : Min(R.left, R.top), Max(R.right, R.bottom) {}
-    operator RECT *() const { return (RECT *)this; }
-    INT Width() const { return Max.X - Min.X; }
-    INT Height() const { return Max.Y - Min.Y; }
-};
-
-// What a control calls when something happens to it.
-class FDelegate {
-public:
-    virtual void operator()();
-
-    void *TargetObject;
-    void *TargetInvoke;
-};
 
 class WWindow;
 

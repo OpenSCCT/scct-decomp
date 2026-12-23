@@ -4,7 +4,7 @@
 // Never a unit of its own: the file gives the functions that call WorldToLocal the register
 // convention retail has. The matched function (0x9e3b0) is in versus_actor_world_matrix.cpp.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_canvas_matrix.h"
 
 struct FInverseRotationMatrix : public FMatrix {

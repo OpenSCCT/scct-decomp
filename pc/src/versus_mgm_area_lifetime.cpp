@@ -3,24 +3,21 @@
 // The destructors of MgmPage and MgmStateArea are the ones the compiler writes.
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_objects.h"
-
-class MgmElement : public MgmInterface {
-};
+#include "versus_mgm_contents.h"
 
 // MgmArea::MgmArea
 MgmArea::MgmArea()
-    : Id(0), Time(0.0f), MillisecondsPerFrame(100), Playing(1), Visible(1)
+    : Id(0), Time(0.0f), MillisecondsPerFrame(100), Playing(true), Visible(true)
 {
 }
 
 // MgmArea::~MgmArea
 MgmArea::~MgmArea()
 {
-    std::vector<MgmElement *, MagmaAllocator<MgmElement *> >::iterator It;
-    for (It = Elements.begin(); It != Elements.end(); ++It)
+    MgmChildVector::iterator It;
+    for (It = Children.begin(); It != Children.end(); ++It)
         delete *It;
-    Elements.clear();
+    Children.clear();
 }
 
 // MgmPage::MgmPage

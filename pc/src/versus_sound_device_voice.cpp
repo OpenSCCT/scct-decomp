@@ -20,9 +20,6 @@ public:
 inline void *operator new(size_t Size) { return GMalloc->Malloc(Size, L"new"); }
 inline void operator delete(void *Object) { GMalloc->Free(Object); }
 
-// Hardcoded name, from versus_hardcoded_names.inl.
-const EName NAME_ServerChangeVoiceChatter = (EName)4016;
-
 struct APlayerController_eventServerChangeVoiceChatter_Parms {
     APlayerController *Player;
     UBOOL              bEnabled;

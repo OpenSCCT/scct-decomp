@@ -15,6 +15,7 @@
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
 #include "versus_core_class_flags.h"
+#include "versus_core_property_globals.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl fabs(double Value);
@@ -42,9 +43,6 @@ typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
-extern BYTE      *GPropAddr;
-extern UObject   *GPropObject;
-extern UProperty *GProperty;
 
 inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }

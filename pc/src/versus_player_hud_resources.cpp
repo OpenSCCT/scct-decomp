@@ -7,9 +7,9 @@
 #include "versus_array_growth.inl"
 
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-static inline MgmImage *GetMgmImage(MgmChild *Child)
+static inline MgmImageKeyframe *GetMgmImage(MgmChild *Child)
 {
-    return static_cast<MgmImageContent *>(Child->Content)->GetImage();
+    return static_cast<MgmImage *>(Child->Content)->GetKeyframe();
 }
 
 void MgmPlayerHud::InitResources()
@@ -35,20 +35,20 @@ void MgmPlayerHud::InitResources()
     GadgetNumber = FindMgmChild(Gadget, "NbGadget")->Content;
 
     Clock = FindMgmArea(Package, "A_Chrono");
-    ClockText = static_cast<MgmTextContent *>(FindMgmChild(Clock, "Chrono")->Content);
+    ClockText = static_cast<MgmText *>(FindMgmChild(Clock, "Chrono")->Content);
     if (Controller->GameReplicationInfo->GameMode == GM_DeathMatch) {
         FindMgmArea(Package, "A_Objectif")->SetVisible(0, 1);
         Objective = FindMgmArea(Package, "A_deathmatch");
-        ObjectiveText = static_cast<MgmTextContent *>(FindMgmChild(Objective, "objectif")->Content);
+        ObjectiveText = static_cast<MgmText *>(FindMgmChild(Objective, "objectif")->Content);
     } else {
         FindMgmArea(Package, "A_deathmatch")->SetVisible(0, 1);
         Objective = FindMgmArea(Package, "A_Objectif");
-        ObjectiveText = static_cast<MgmTextContent *>(FindMgmChild(Objective, "objectif")->Content);
+        ObjectiveText = static_cast<MgmText *>(FindMgmChild(Objective, "objectif")->Content);
     }
 
     HackTimer = FindMgmArea(Package, "A_ChronoHack");
     HackTimer->SetVisible(0, 1);
-    HackTime = static_cast<MgmTextContent *>(FindMgmChild(HackTimer, "Chrono_Hack")->Content);
+    HackTime = static_cast<MgmText *>(FindMgmChild(HackTimer, "Chrono_Hack")->Content);
     ObjectiveTimers[0] = FindMgmArea(Package, "A_ChronoObjectif");
     ObjectiveTimers[0]->SetVisible(0, 1);
     ObjectiveTimes[0] = FindMgmChild(ObjectiveTimers[0], "Chrono_Objectif")->Content;
@@ -57,9 +57,9 @@ void MgmPlayerHud::InitResources()
     ObjectiveTimes[1] = FindMgmChild(ObjectiveTimers[1], "Chrono_Objectif2")->Content;
     AlarmTimer = FindMgmArea(Package, "A_ChronoAlarme");
     AlarmTimer->SetVisible(0, 1);
-    AlarmTime = static_cast<MgmTextContent *>(FindMgmChild(AlarmTimer, "Chrono_Alarm")->Content);
+    AlarmTime = static_cast<MgmText *>(FindMgmChild(AlarmTimer, "Chrono_Alarm")->Content);
 
-    Options = FindMgmPackage(&GMgmMenuSystem->Packages, "Options");
+    Options = FindMgmPackage(GMgmMenuSystem->Packages, "Options");
     Ballistic = FindMgmArea(Package, "A_Ballistic");
     BallisticState = 0;
     Ballistic->SetVisible(0, 1);
@@ -126,11 +126,11 @@ void MgmPlayerHud::InitResources()
     BindMgmArea(ZoneMessage, Package, "A_ZoneMessage");
     ZoneMessageChild = FindMgmChild(ZoneMessage, "_ZoneMessage");
     ZoneMessage->SetVisible(0, 1);
-    SystemMessageText = static_cast<MgmTextContent *>(FindMgmChild(SystemMessage, "messageSystem")->Content);
-    StateMessageText = static_cast<MgmTextContent *>(FindMgmChild(StateMessage, "messageState")->Content);
-    GameMessageText = static_cast<MgmTextContent *>(FindMgmChild(GameMessage, "messageGame")->Content);
-    TutorialMessageText = static_cast<MgmTextContent *>(TutorialMessageChild->Content);
-    ZoneMessageText = static_cast<MgmTextContent *>(ZoneMessageChild->Content);
+    SystemMessageText = static_cast<MgmText *>(FindMgmChild(SystemMessage, "messageSystem")->Content);
+    StateMessageText = static_cast<MgmText *>(FindMgmChild(StateMessage, "messageState")->Content);
+    GameMessageText = static_cast<MgmText *>(FindMgmChild(GameMessage, "messageGame")->Content);
+    TutorialMessageText = static_cast<MgmText *>(TutorialMessageChild->Content);
+    ZoneMessageText = static_cast<MgmText *>(ZoneMessageChild->Content);
 
     BindMgmArea(Heart[0], Package, "A_Heart");
     BindMgmArea(Heart[1], Package, "A_Heart1");
@@ -154,13 +154,13 @@ void MgmPlayerHud::InitResources()
     LivesChildren[3] = FindMgmChild(ConnectedPlayers, "PCText_Lives4");
 
     for (INT j = 0; j < 4; ++j) {
-        PlayerText[j] = static_cast<MgmTextContent *>(PlayerChildren[j]->Content);
-        PlayerObjectiveText[j] = static_cast<MgmTextContent *>(ObjectiveChildren[j]->Content);
-        LivesText[j] = static_cast<MgmTextContent *>(LivesChildren[j]->Content);
+        PlayerText[j] = static_cast<MgmText *>(PlayerChildren[j]->Content);
+        PlayerObjectiveText[j] = static_cast<MgmText *>(ObjectiveChildren[j]->Content);
+        LivesText[j] = static_cast<MgmText *>(LivesChildren[j]->Content);
         appSprintf(LivesLabels[j], L"");
         appSprintf(ObjectiveLabels[j], L"");
-        PlayerObjectiveText[j]->SetExternalText(ObjectiveLabels[j]);
-        LivesText[j]->SetExternalText(LivesLabels[j]);
+        PlayerObjectiveText[j]->SetText(ObjectiveLabels[j]);
+        LivesText[j]->SetText(LivesLabels[j]);
     }
 
     SpyIcons[0] = FindMgmChild(ConnectedPlayers, "IcoSpy1");

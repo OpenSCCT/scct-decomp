@@ -12,6 +12,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_notify_hook.h"
 #include "versus_core_names.h"
+#include "versus_window_globals.h"
 
 typedef struct HWND__ *HWND;
 
@@ -286,7 +287,6 @@ public:
     BYTE unk_3c[0x40 - 0x3c];
     WEdit Display;
 };
-extern WLog *GLogWindow;
 
 class WProperties : public WWindow {
 public:

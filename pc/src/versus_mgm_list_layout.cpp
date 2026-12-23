@@ -1,7 +1,7 @@
 // versus_mgm_list_layout.cpp -- places the parts of the Magma list
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_list.h"
+#include "versus_mgm_contents.h"
 
 // MgmList::Center
 void MgmList::Center(MgmImageRegion &Bounds)

@@ -1,9 +1,8 @@
 // versus_gameservice_requests.cpp -- the ubi.com client's list of unanswered requests
 #include "versus_gameservice.h"
+#include "versus_ubi_globals.h"
 
 // Seconds the client waits for an answer
-extern FLOAT GLadderRequestTimeout;
-extern FLOAT GGroupRequestTimeout;
 
 // FGameServiceClient::AddLadderRequest
 void FGameServiceClient::AddLadderRequest(INT Id, TArray<FGsLadderInfo> *LadderInfos, INT Team,

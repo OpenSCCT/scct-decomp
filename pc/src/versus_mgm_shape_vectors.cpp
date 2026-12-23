@@ -2,19 +2,7 @@
 
 #include "versus_mgm_heap.h"
 #include "unreal_types.h"
-
-// Eight bytes copied as two words. The name is a guess.
-struct MgmTextSpan {
-    INT First, Second;
-};
-
-// The 32-byte entry of the list. The name is a guess.
-struct MgmTextLine {
-    INT unk_0, unk_4;
-    std::vector<MgmTextSpan, MagmaAllocator<MgmTextSpan> > Spans;
-    INT unk_18;
-    BYTE unk_1c;
-};
+#include "versus_mgm_contents.h"
 
 template void std::vector<MgmTextLine, MagmaAllocator<MgmTextLine> >
     ::push_back(const MgmTextLine &);

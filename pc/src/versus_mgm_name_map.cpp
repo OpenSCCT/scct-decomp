@@ -1,6 +1,7 @@
 // versus_mgm_name_map.cpp -- the name-to-object map of the Magma library
 
 #include "versus_mgm_heap.h"
+#include "versus_mgm_contents.h"
 
 class MgmObject;
 

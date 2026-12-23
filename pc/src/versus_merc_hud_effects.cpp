@@ -9,9 +9,9 @@ inline void ASHud::eventStopHudPerturbation()
     ProcessEvent(FindFunctionChecked(NAME_StopHudPerturbation, 0), 0, 0);
 }
 
-void MgmArea::SetFrame(INT Frame, BYTE Update)
+void MgmArea::SetFrame(INT Frame, bool bUpdate)
 {
-    SetTime(MillisecondsPerFrame * Frame * 0.001f, Update);
+    SetTime(MillisecondsPerFrame * Frame * 0.001f, bUpdate);
 }
 
 bool MercHud::UpdateShutdown()
@@ -21,7 +21,7 @@ bool MercHud::UpdateShutdown()
             ShutdownStart = INT(Controller->XLevel->TimeSeconds);
             ShutdownActive = 1;
             for (INT i = 0; i < Page->NumChildren(); ++i) {
-                MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Area;
+                MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Link.Area;
                 Area->SetFrame(10, 1);
                 Area->SetPlaying(1);
             }
@@ -32,7 +32,7 @@ bool MercHud::UpdateShutdown()
     }
     if (ShutdownActive) {
         for (INT i = 0; i < Page->NumChildren(); ++i) {
-            MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Area;
+            MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Link.Area;
             if (!Area->Playing && Area->GetFrame() < 40 && Area->GetFrame() > 10) {
                 Area->SetFrame(40, 1);
                 Area->SetPlaying(1);
@@ -51,7 +51,7 @@ bool MercHud::UpdatePerturbation()
         if (!PerturbationActive) {
             PerturbationActive = 1;
             for (INT i = 0; i < Page->NumChildren(); ++i) {
-                MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Area;
+                MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Link.Area;
                 Area->SetFrame(60, 1);
                 Area->SetPlaying(1);
             }
@@ -64,7 +64,7 @@ bool MercHud::UpdatePerturbation()
     if (PerturbationActive) {
         PerturbationActive = 0;
         for (INT i = 0; i < Page->NumChildren(); ++i) {
-            MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Area;
+            MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Link.Area;
             Area->SetFrame(0, 1);
             Area->SetPlaying(0);
         }

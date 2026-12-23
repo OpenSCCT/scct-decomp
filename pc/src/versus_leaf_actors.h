@@ -10,6 +10,7 @@
 #include "versus_malloc.h"
 #include "versus_core_memory.h"
 #include "versus_scene_list.h"
+#include "versus_render_globals.h"
 
 typedef unsigned int size_t;
 
@@ -375,7 +376,6 @@ public:
 };
 
 extern FCoronaActorTable GCoronaActors;
-extern INT GVisibilityTag;
 extern const FLOAT GOpaqueLimit;
 
 UBOOL CanActorReceiveLight(AActor *Actor, AActor *LightActor);

@@ -4,21 +4,7 @@
 // where 6 is TEXT and 9 is PLACEHOLDER. Class and method names are invented.
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_elements.h"
-
-enum { MGMCONTENT_Placeholder = 9 };
-
-// A line or a block of text.
-class MgmText : public MgmContent {
-public:
-    virtual INT GetType() const;
-};
-
-// A content with nothing to draw but a size. Its constructor is in versus_mgm_rect_content.cpp.
-class MgmRectContent : public MgmContent {
-public:
-    virtual INT GetType() const;
-};
+#include "versus_mgm_contents.h"
 
 // MgmText::GetType
 INT MgmText::GetType() const

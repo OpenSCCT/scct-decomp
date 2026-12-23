@@ -14,6 +14,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_field_iterator.h"
+#include "versus_object_globals.h"
 
 enum { INDEX_NONE = -1 };
 enum { CPF_Transient = 0x2000, CPF_Config = 0x4000 };
@@ -50,7 +51,6 @@ public:
 	}
 };
 
-extern DWORD GCRCTable[256];
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCHAR* B );
 inline TCHAR appToUpper( TCHAR c ) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
 inline INT appStricmp( const TCHAR* A, const TCHAR* B ) { return _wcsicmp( A, B ); }

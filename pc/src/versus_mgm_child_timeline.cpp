@@ -1,14 +1,13 @@
-#include "versus_mgm.h"
-#include "versus_mgm_content.h"
+#include "versus_mgm_contents.h"
 
-void MgmChild::SetTime(FLOAT Seconds, INT MillisecondsPerFrame, BYTE Update)
+void MgmChild::SetTime(FLOAT Seconds, INT MillisecondsPerFrame, bool bUpdate)
 {
-    EvaluateTime(Seconds, MillisecondsPerFrame, Update);
+    EvaluateTime(Seconds, MillisecondsPerFrame, bUpdate);
     Content->SetTime(Seconds);
 }
 
-void MgmChild::Tick(FLOAT Seconds, FLOAT DeltaSeconds, INT MillisecondsPerFrame, BYTE Update)
+void MgmChild::Tick(FLOAT Seconds, FLOAT DeltaSeconds, INT MillisecondsPerFrame, bool bUpdate)
 {
-    EvaluateTime(Seconds, MillisecondsPerFrame, Update);
+    EvaluateTime(Seconds, MillisecondsPerFrame, bUpdate);
     Content->Tick(Seconds, DeltaSeconds);
 }

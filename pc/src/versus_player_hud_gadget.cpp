@@ -9,13 +9,13 @@ void MgmPlayerHud::UpdateGadget()
         if (Pawn && Pawn->SelectedGadget && Pawn->Health > 0) {
             FindMgmChild(Gadget, "Gadget")->Visible = 1;
             appStrcpy(GadgetNameLabel, *Pawn->SelectedGadget->ItemName);
-            GadgetName->SetExternalText(GadgetNameLabel);
+            GadgetName->SetText(GadgetNameLabel);
             if (Pawn->SelectedGadget->Charge < 0) {
                 appSprintf(GadgetNumberLabel, L"");
-                GadgetNumber->SetExternalText(GadgetNumberLabel);
+                GadgetNumber->SetText(GadgetNumberLabel);
             } else {
                 appStrcpy(GadgetNumberLabel, IntToString(Pawn->SelectedGadget->Charge));
-                GadgetNumber->SetExternalText(GadgetNumberLabel);
+                GadgetNumber->SetText(GadgetNumberLabel);
             }
             if (Pawn->SelectedGadget->MagmaIconName.Num())
                 GadgetIcon->SetMaterial(

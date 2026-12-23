@@ -2,20 +2,18 @@
 
 #include <string.h>
 
+#include "versus_ubi_empty_text.h"
 #include "versus_ubi_result_stl.h"
 #include "versus_ubi_player_results.h"
 
 typedef ExtAlloc::map<unsigned int, int, _STL::less<unsigned int> > ValueMap;
-
-// The library's empty string.
-extern char EmptyText[];
 
 // clPlayerResults::clPlayerResults
 clPlayerResults::clPlayerResults()
     : LastId( 0 )
     , Count( 0 )
 {
-    strcpy( Name, EmptyText );
+    strcpy( Name, GUbiEmptyText );
     Mask = 0;
 }
 

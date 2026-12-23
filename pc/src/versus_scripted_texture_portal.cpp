@@ -13,8 +13,8 @@
 #include "versus_core_output_device.h"
 
 #include "versus_object_factory.h"
+#include "versus_engine_globals.h"
 extern UObject *GObjTransientPkg;
-extern UGlobalTempObjects *GGlobalTempObjects;
 
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
 extern Native GNatives[];       // indexed by bytecode token

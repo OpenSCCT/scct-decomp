@@ -1,7 +1,9 @@
-#include "versus_mgm_page_stack.h"
+// versus_mgm_page_stack_state.cpp -- the open pages of the Magma library
 
-MgmPageStack::MgmPageStack(bool InPlayOnShow, bool InActive)
-    : TopLevelIndex(0), Active(InActive), PlayOnShow(InPlayOnShow)
+#include "versus_mgm_menu_system.h"
+
+MgmPageStack::MgmPageStack(bool bInPlayOnShow, bool bInActive)
+    : TopLevelIndex(0), bActive(bInActive), bPlayOnShow(bInPlayOnShow)
 {
 }
 
@@ -9,7 +11,7 @@ void MgmPageStack::UpdateTopLevelIndex()
 {
     TopLevelIndex = 0;
     for (INT i = Entries.size() - 1; i >= 0; --i) {
-        if (Entries[i].TopLevel) {
+        if (Entries[i].bTopLevel) {
             TopLevelIndex = i;
             break;
         }

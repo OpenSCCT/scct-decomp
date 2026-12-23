@@ -3,10 +3,10 @@
 #define VERSUS_SBASE_CLASSES_H
 
 #include "versus_build.h"
-#include "unreal_actor.h"
+#include "versus_unreal_actor.h"
 #include "unreal_containers.h"
-#include "unreal_object.h"
-#include "unreal_pawn.h"
+#include "versus_unreal_object.h"
+#include "versus_unreal_pawn.h"
 #include "versus_engine_classes.h"
 #include "versus_ipdrv_classes.h"
 #include "versus_ltcg.h"

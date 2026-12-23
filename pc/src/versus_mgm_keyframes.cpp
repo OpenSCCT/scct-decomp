@@ -1,4 +1,4 @@
-#include "versus_mgm_keyframes.h"
+#include "versus_mgm_key_states.h"
 
 static inline DWORD PackMgmKeyframeColor(INT Alpha, INT Red, INT Green, INT Blue)
 {
@@ -69,9 +69,9 @@ void MgmRectKeyframe::CopyFrom(const MgmKeyframe &Other)
     Region.Bottom = Source.Region.Bottom;
 }
 
-void MgmImage::CopyFrom(const MgmKeyframe &Other)
+void MgmImageKeyframe::CopyFrom(const MgmKeyframe &Other)
 {
-    const MgmImage &Source = static_cast<const MgmImage &>(Other);
+    const MgmImageKeyframe &Source = static_cast<const MgmImageKeyframe &>(Other);
     MgmRectKeyframe::CopyFrom(Other);
     RotationCenter.X = Source.RotationCenter.X;
     RotationCenter.Y = Source.RotationCenter.Y;
@@ -85,17 +85,7 @@ void MgmImage::CopyFrom(const MgmKeyframe &Other)
     Color[3] = Source.Color[3];
 }
 
-MgmRectKeyframe::MgmRectKeyframe()
-{
-}
-
-MgmPositionKeyframe::MgmPositionKeyframe()
-{
-    Position.X = 0;
-    Position.Y = 0;
-}
-
-MgmImage::MgmImage()
+MgmImageKeyframe::MgmImageKeyframe()
 {
     RotationCenter.X = 5;
     RotationCenter.Y = 5;
@@ -143,11 +133,11 @@ void MgmRectKeyframe::Interpolate(const MgmKeyInterpolation &Blend)
     Region.Bottom = (short)GMgmInterpolator->Mix(From.Region.Bottom, To.Region.Bottom, Blend);
 }
 
-void MgmImage::Interpolate(const MgmKeyInterpolation &Blend)
+void MgmImageKeyframe::Interpolate(const MgmKeyInterpolation &Blend)
 {
     MgmRectKeyframe::Interpolate(Blend);
-    const MgmImage &From = static_cast<const MgmImage &>(*Blend.From);
-    const MgmImage &To = static_cast<const MgmImage &>(*Blend.To);
+    const MgmImageKeyframe &From = static_cast<const MgmImageKeyframe &>(*Blend.From);
+    const MgmImageKeyframe &To = static_cast<const MgmImageKeyframe &>(*Blend.To);
     RotationCenter.X = (short)GMgmInterpolator->Mix(From.RotationCenter.X, To.RotationCenter.X, Blend);
     RotationCenter.Y = (short)GMgmInterpolator->Mix(From.RotationCenter.Y, To.RotationCenter.Y, Blend);
     Tiling.X = GMgmInterpolator->Mix(From.Tiling.X, To.Tiling.X, Blend);

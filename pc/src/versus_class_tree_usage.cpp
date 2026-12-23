@@ -1,11 +1,11 @@
 // versus_class_tree_usage.cpp -- counting the classes of a tree and the objects made from them
 #include "versus_object_iterator.h"
+#include "versus_hud_globals.h"
 
 // Text of the line for the class being listed. Retail builds it but no longer prints it.
 extern TCHAR ClassLine[];
 
 // The last row of spaces made, and its length.
-extern TCHAR SpaceRow[];
 INT SpaceCount = -1;
 
 // Retail keeps this text in writable data, apart from the pooled literals.

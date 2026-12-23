@@ -13,4 +13,6 @@ extern TCHAR GVideoCardName[];    // "No Video"
 extern TCHAR GBuildLabel[];    // "No Label"
 extern UBOOL GHasCMov;
 
+
+
 #endif

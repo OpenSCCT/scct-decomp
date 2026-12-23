@@ -1,8 +1,8 @@
 // versus_vm_vector_add.cpp -- Core.Object vector addition script native
 #include "versus_build.h"
 #include "unreal_math.h"
-#include "unreal_object.h"
-#include "unreal_script.h"
+#include "versus_unreal_object.h"
+#include "versus_unreal_script.h"
 
 // UObject::execAdd_VectorVector (Core.Object.Add_VectorVector). UObject's declaration does not
 // list this native yet, so it is written as a free function taking the receiver in ECX.

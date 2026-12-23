@@ -1,7 +1,7 @@
 // Voice recipient selection and the PlayerController voice natives.
 #include "versus_build.h"
-#include "unreal_actor.h"
-#include "unreal_script.h"
+#include "versus_unreal_actor.h"
+#include "versus_unreal_script.h"
 
 class UField : public UObject {
 public:

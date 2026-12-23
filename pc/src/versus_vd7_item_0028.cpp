@@ -5,6 +5,7 @@
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_core_property_globals.h"
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(struct FFrame &Stack, RESULT_DECL);
@@ -132,10 +133,6 @@ struct FFrame : public FOutputDevice {
         (Context->*GNatives[B])(*this, Result);
     }
 };
-
-extern BYTE      *GPropAddr;
-extern UObject   *GPropObject;
-extern UProperty *GProperty;
 
 #define P_GET_UBOOL(Var) DWORD Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_UBOOL_OPTX(Var, Def) DWORD Var = Def; Stack.Step(Stack.Object, &Var)

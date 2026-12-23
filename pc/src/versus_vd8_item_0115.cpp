@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_engine_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -153,7 +154,6 @@ public:
 };
 
 /* Originally a static local/file BYTE initialized to IST_Hold (2). */
-extern BYTE GGUIRepeatAction;
 
 /* UGUIController::NativeTick */
 void UGUIController::NativeTick(FLOAT DeltaTime)

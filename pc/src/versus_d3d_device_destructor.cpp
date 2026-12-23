@@ -1,6 +1,6 @@
 // versus_d3d_device_destructor.cpp -- the destructor of the Direct3D render device
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_owning_arrays.h"
 #include "versus_memory_operators.h"
 

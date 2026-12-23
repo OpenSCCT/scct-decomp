@@ -1,6 +1,7 @@
 // versus_uniaudio_device_setup.cpp -- the UNIAudio sound device: shutdown, EAX and sounds
 #include "versus_uniaudio_subsystem.h"
 #include "versus_stream_thread_globals.h"
+#include "versus_directsound_guids.h"
 
 extern "C" double log(double Value);
 extern "C" {
@@ -13,9 +14,6 @@ __declspec(dllimport) DWORD __stdcall WaitForSingleObject(void *Object, DWORD Mi
 #define SUCCEEDED(Result) ((Result) >= 0)
 
 // The interface and property sets, named after what they are; the values are the published ones.
-extern const GUID IID_IKsPropertySet;                   // RVA 0x2dfa10
-extern const GUID DSPROPSETID_EAX30_ListenerProperties; // RVA 0x2f0bc0
-extern const GUID DSPROPSETID_EAX30_BufferProperties;   // RVA 0x2f0bd0
 
 enum { DSPROPERTY_EAXBUFFER_OCCLUSIONPARAMETERS = 3 };
 

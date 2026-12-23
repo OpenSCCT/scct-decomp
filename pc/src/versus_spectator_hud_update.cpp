@@ -2,7 +2,8 @@
 #include "versus_build.h"
 #include "unreal_containers.h"
 #include "versus_mgm_hud_pages.h"
-#include "versus_mgm.h"
+#include "versus_mgm_files.h"
+#include "versus_mgm_children.h"
 #include "versus_hud_actor_types.h"
 #include "versus_mgm_localize.h"
 

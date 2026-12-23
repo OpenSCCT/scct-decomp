@@ -5,6 +5,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_cache_ids.h"
+#include "versus_render_globals.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -63,8 +64,6 @@ public:
 };
 
 #pragma pack(pop)
-
-extern FVertexPool *GFirstVertexPool;
 
 // FVertexPool::FVertexPool -- starts an unused pool of InSize bytes in front of InNextPool.
 FVertexPool::FVertexPool(INT InSize, FVertexPool *InNextPool)

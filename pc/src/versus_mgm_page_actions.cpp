@@ -1,50 +1,16 @@
-#include "versus_mgm_hud_context.h"
+// versus_mgm_page_actions.cpp -- what the page actions of the Magma library do
 
-class MgmPageAction {
-public:
-    virtual ~MgmPageAction();
-    virtual void Visit(class MgmActionVisitor &Visitor);
-    virtual void Execute() = 0;
-    virtual INT GetType() const = 0;
-};
-
-struct MgmPageLink {
-    virtual ~MgmPageLink();
-    virtual void Accept(class MgmActionVisitor &Visitor);
-    BYTE Unknown04[4];
-    MgmArea *Page;
-    BYTE Unknown0c[8];
-};
-
-class MgmPushPageAction : public MgmPageAction {
-public:
-    virtual void Execute();
-    virtual INT GetType() const;
-
-    MgmPageLink PageLink;
-    bool TopLevel;
-    signed char Priority;
-};
-
-class MgmPopPageAction : public MgmPageAction {
-public:
-    virtual void Execute();
-    virtual INT GetType() const;
-
-    signed char MaxPriority;
-};
-
-void SelectDefaultMgmArea(MgmArea *Page);
+#include "versus_mgm_globals.h"
 
 void MgmPushPageAction::Execute()
 {
-    if (PageLink.Page) {
-        GMgmMenuSystem->PageStack.PushPage(PageLink.Page, TopLevel, Priority);
-        SelectDefaultMgmArea(PageLink.Page);
+    if (Link.Area) {
+        GMgmMenuSystem->Pages.PushPage((MgmPage *)Link.Area, bTopLevel, Priority);
+        SelectDefaultWidget((MgmPage *)Link.Area);
     }
 }
 
 void MgmPopPageAction::Execute()
 {
-    GMgmMenuSystem->PageStack.PopPage(false, MaxPriority);
+    GMgmMenuSystem->Pages.PopPage(false, MaxPriority);
 }

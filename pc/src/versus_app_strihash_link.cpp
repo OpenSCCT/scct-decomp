@@ -4,9 +4,9 @@
 // noinline stands for the callers this link does not have. Never a unit of its own.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_object_globals.h"
 
 
-extern DWORD GCRCTable[256];
 inline TCHAR appToUpper(TCHAR Ch) { return Ch < 'a' || Ch > 'z' ? Ch : TCHAR(Ch + 'A' - 'a'); }
 
 // appStrihash

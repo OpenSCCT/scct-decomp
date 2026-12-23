@@ -1,7 +1,8 @@
 // versus_mgm_content_input.cpp -- how a button and a text entry of the Magma library take input
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_elements.h"
+#include "versus_mgm_contents.h"
+#include "versus_mgm_inlines.h"
 
 // MgmButtonContent::OnKeyDown
 bool MgmButtonContent::OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event)
@@ -46,19 +47,19 @@ bool MgmButtonContent::OnKeyUp(MgmWidget &Widget, const MgmKeyEvent &Event)
     return bHandled;
 }
 
-// MgmButtonContent::OnMousePressed
-bool MgmButtonContent::OnMousePressed(MgmWidget &Widget, const MgmMouseEvent &Event)
+// MgmButtonContent::OnMouseDown
+bool MgmButtonContent::OnMouseDown(MgmWidget &Widget, const MgmMouseEvent &Event)
 {
-    Widget.MousePressed(Event);
+    Widget.MouseDown(Event);
     if (bTakesInput)
         Widget.SetPressed(true);
     return !bTakesInput;
 }
 
-// MgmButtonContent::OnMouseReleased
-bool MgmButtonContent::OnMouseReleased(MgmWidget &Widget, const MgmMouseEvent &Event)
+// MgmButtonContent::OnMouseUp
+bool MgmButtonContent::OnMouseUp(MgmWidget &Widget, const MgmMouseEvent &Event)
 {
-    Widget.MouseReleased(Event);
+    Widget.MouseUp(Event);
     if (bTakesInput) {
         Widget.SetPressed(false);
         Widget.Press();
@@ -66,19 +67,19 @@ bool MgmButtonContent::OnMouseReleased(MgmWidget &Widget, const MgmMouseEvent &E
     return !bTakesInput;
 }
 
-// MgmButtonContent::OnMouseEntered
-bool MgmButtonContent::OnMouseEntered(MgmWidget &Widget)
+// MgmButtonContent::OnMouseEnter
+bool MgmButtonContent::OnMouseEnter(MgmWidget &Widget)
 {
-    Widget.MouseEntered();
+    Widget.MouseEnter();
     if (bTakesInput)
         Widget.SetHovered(true);
     return !bTakesInput;
 }
 
-// MgmButtonContent::OnMouseLeft
-bool MgmButtonContent::OnMouseLeft(MgmWidget &Widget)
+// MgmButtonContent::OnMouseLeave
+bool MgmButtonContent::OnMouseLeave(MgmWidget &Widget)
 {
-    Widget.MouseLeft();
+    Widget.MouseLeave();
     if (bTakesInput) {
         Widget.SetHovered(false);
         Widget.SetPressed(false);
@@ -94,10 +95,10 @@ void MgmButtonContent::Tick(FLOAT, FLOAT DeltaSeconds)
 }
 
 // MgmAreaContent::SetPlaying
-void MgmAreaContent::SetPlaying(BYTE Value)
+void MgmAreaContent::SetPlaying(bool bValue)
 {
     if (Link.Area)
-        Link.Timing->SetPlaying(Link.Area, Value);
+        Link.Timing->SetPlaying(Link.Area, bValue);
 }
 
 // MgmAreaContent::SetTime
@@ -127,26 +128,26 @@ MgmImageRegion &MgmTextEntry::GetBounds(MgmImageRegion &Bounds)
     return Bounds;
 }
 
-// MgmTextEntry::OnMouseEntered
-bool MgmTextEntry::OnMouseEntered(MgmWidget &Widget)
+// MgmTextEntry::OnMouseEnter
+bool MgmTextEntry::OnMouseEnter(MgmWidget &Widget)
 {
-    bool bHandled = Widget.MouseEntered();
+    bool bHandled = Widget.MouseEnter();
     Widget.SetHovered(true);
     return bHandled;
 }
 
-// MgmTextEntry::OnMouseLeft
-bool MgmTextEntry::OnMouseLeft(MgmWidget &Widget)
+// MgmTextEntry::OnMouseLeave
+bool MgmTextEntry::OnMouseLeave(MgmWidget &Widget)
 {
-    bool bHandled = Widget.MouseLeft();
+    bool bHandled = Widget.MouseLeave();
     Widget.SetHovered(false);
     return bHandled;
 }
 
-// MgmTextEntry::OnMousePressed
-bool MgmTextEntry::OnMousePressed(MgmWidget &Widget, const MgmMouseEvent &Event)
+// MgmTextEntry::OnMouseDown
+bool MgmTextEntry::OnMouseDown(MgmWidget &Widget, const MgmMouseEvent &Event)
 {
-    bool bHandled = Widget.MousePressed(Event);
+    bool bHandled = Widget.MouseDown(Event);
     PlaceCaret(Widget, Event.Position);
     return bHandled;
 }
@@ -154,7 +155,7 @@ bool MgmTextEntry::OnMousePressed(MgmWidget &Widget, const MgmMouseEvent &Event)
 // MgmTextEntry::GetType
 INT MgmTextEntry::GetType() const
 {
-    return 7;
+    return MGMCONTENT_EditBox;
 }
 
 // MgmCheckButton::GetState

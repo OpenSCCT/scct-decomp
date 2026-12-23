@@ -1,6 +1,8 @@
 // versus_uniaudio_source_buffer.cpp -- giving a playing sound its DirectSound buffer
 #include "versus_uniaudio_subsystem.h"
 #include "versus_app_memzero.h"
+#include "versus_directsound_guids.h"
+#include "versus_engine_globals.h"
 
 extern "C" void *memset(void *Dest, INT Value, size_t Count);
 
@@ -60,10 +62,6 @@ struct DS3DBUFFER {
     FLOAT   flMaxDistance;
     DWORD   dwMode;
 };
-
-extern "C" const GUID GUID_NULL;                        // RVA 0x2f1efc
-extern const GUID IID_IDirectSound3DBuffer;             // RVA 0x2dfa30
-extern const GUID IID_IKsPropertySet;                   // RVA 0x2dfa10
 
 void ReportSoundError(HRESULT Result);                  // RVA 0x20d170, invented name
 bool FillSoundBuffer(IDirectSoundBuffer *Buffer, DWORD Offset, const BYTE *Data, DWORD Bytes);
@@ -134,7 +132,6 @@ public:
     BYTE                   unk_2c[0xc];
     FSoundReader           Readers[NUM_READERS];
 };
-extern FSoundPackageFiles GSoundPackageFiles;           // RVA 0x397bf0
 
 #define STREAM_BUFFER_BYTES 0x10000
 #define STREAM_CHUNK_BYTES 0x4000

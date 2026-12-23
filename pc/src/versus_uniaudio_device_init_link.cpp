@@ -2,6 +2,7 @@
 //
 // Never a unit of its own: it gives the callers of FSoundDevice::Init its register convention.
 #include "versus_uniaudio_subsystem.h"
+#include "versus_directsound_guids.h"
 
 extern "C" void *memset(void *Dest, INT Value, size_t Count);
 extern "C" {
@@ -45,12 +46,6 @@ struct DSBUFFERDESC {
 };
 
 // The interface and property sets, named after what they are; the values are the published ones.
-extern "C" const GUID GUID_NULL;                        // RVA 0x2f1efc
-extern const GUID IID_IDirectSound3DListener;           // RVA 0x2dfa40
-extern const GUID IID_IDirectSound3DBuffer;             // RVA 0x2dfa30
-extern const GUID IID_IKsPropertySet;                   // RVA 0x2dfa10
-extern const GUID DSPROPSETID_EAX30_ListenerProperties; // RVA 0x2f0bc0
-extern const GUID DSPROPSETID_EAX30_BufferProperties;   // RVA 0x2f0bd0
 
 void ReportSoundError(HRESULT Result);                  // RVA 0x20d170, invented name
 DWORD __stdcall StreamThreadMain(void *Parameter);      // RVA 0x20d270, invented name

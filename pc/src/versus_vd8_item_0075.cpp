@@ -4,6 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_render_globals.h"
 
 #define INDEX_NONE (-1)
 
@@ -145,8 +146,6 @@ public:
     UBOOL RootOutside;       // +0x104
 };
 
-extern UBOOL GPassedOutside; // 0x10c8bc08
-
 // Helper at RVA 0x140e80 (scaffolding for the LTCG link, not part of this item).
 // Written in loop form so LTCG assigns its retail convention (this in ECX,
 // hidden return in EAX) without propagating EDX preservation across the call,
@@ -283,7 +282,7 @@ static UBOOL FastLineCheck(
 
     if (!Outside)
     {
-        if (!GPassedOutside && (ExtraNodeFlags & NF_IgnoreInitSolid))
+        if (!GModelLineCheckHit && (ExtraNodeFlags & NF_IgnoreInitSolid))
         {
             Outside = 1;
         }
@@ -297,7 +296,7 @@ static UBOOL FastLineCheck(
     }
     else
     {
-        GPassedOutside = 1;
+        GModelLineCheckHit = 1;
     }
     return Outside;
 }
@@ -345,7 +344,7 @@ void ConsumeCollisionCheck(FCollisionCheck *Check);
 
 UBOOL Driver_141f40(FCheckResult &Hit, UModel *Model, FMatrix *LocalToWorld, FVector *End, FVector Start, UBOOL Outside, DWORD ExtraNodeFlags)
 {
-    Escape(&GPassedOutside);
+    Escape(&GModelLineCheckHit);
     Escape(&FMatrix::Identity);
     return FastLineCheck(Hit, Model, LocalToWorld, 0, 0, End, Start, Outside, ExtraNodeFlags);
 }

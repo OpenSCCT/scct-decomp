@@ -5,6 +5,7 @@
 #include "versus_uniaudio_start_scene.h"
 #include "versus_level_trace_types.h"
 #include "versus_leaf_0746e0.h"
+#include "versus_directsound_guids.h"
 
 DOUBLE appSeconds();
 extern "C" double pow(double X, double Y);
@@ -229,9 +230,6 @@ UBOOL UUNIAudioSubsystem::GetOcclusion(FLOAT &Volume, BYTE &Surface,
 }
 
 // The interface and property sets, named after what they are; the values are the published ones.
-extern const GUID IID_IKsPropertySet;                   // RVA 0x2dfa10
-extern const GUID DSPROPSETID_EAX30_ListenerProperties; // RVA 0x2f0bc0
-extern const GUID DSPROPSETID_EAX30_BufferProperties;   // RVA 0x2f0bd0
 
 enum { DSPROPERTY_EAXBUFFER_OCCLUSIONPARAMETERS = 3 };
 

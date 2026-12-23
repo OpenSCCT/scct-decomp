@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_output_device.h"
+#include "versus_core_property_globals.h"
 
 #define NULL 0
 #define MAX_CONST_SIZE 32
@@ -86,10 +87,6 @@ public:
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
-
-extern BYTE *GPropAddr;
-extern UObject *GPropObject;
-extern UProperty *GProperty;
 
 struct FFrame : public FOutputDevice {
     UStruct *Node;

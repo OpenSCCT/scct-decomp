@@ -12,6 +12,7 @@
 #include "versus_core_names.h"
 #include "versus_scene_list.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -303,7 +304,6 @@ public:
     BYTE unk_0[0x28];
     TArray<UObject **> GlobalObjectPtrs;
 };
-extern UGlobalTempObjects *GGlobalTempObjects;
 
 class UParticleMaterial : public UMaterial {
 public:

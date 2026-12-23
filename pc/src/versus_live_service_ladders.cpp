@@ -1,7 +1,7 @@
 // versus_live_service_ladders.cpp -- USXBoxLiveRef natives for ladders and match results
 #include "versus_build.h"
 #include "versus_live_service_text.h"
-#include "unreal_script.h"
+#include "versus_unreal_script.h"
 #include "versus_live_service_accounts.h"
 
 // An out parameter: Var points at the script variable, or at a local when the expression was not

@@ -3,10 +3,10 @@
 // Each destructor runs UObject::ConditionalDestroy before the members and the parent class
 // are destroyed.
 #include "versus_build.h"
-#include "unreal_field.h"
-#include "unreal_function.h"
-#include "unreal_interaction.h"
-#include "unreal_property.h"
+#include "versus_unreal_field.h"
+#include "versus_unreal_function.h"
+#include "versus_unreal_interaction.h"
+#include "versus_unreal_property.h"
 #include "versus_core_classes.h"
 #include "versus_engine_classes.h"
 #include "versus_gui_classes.h"

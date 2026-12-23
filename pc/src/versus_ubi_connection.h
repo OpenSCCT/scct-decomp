@@ -7,6 +7,7 @@
 #define VERSUS_UBI_CONNECTION_H
 
 #include "versus_ubi_connect_elem.h"
+#include "versus_ubi_empty_text.h"
 
 extern "C" {
     __declspec( dllimport ) void* __stdcall CreateMutexA( void* Attributes, int bInitialOwner,
@@ -29,9 +30,6 @@ enum {
     MESSAGE_LOBBY = 0xcc,
     MESSAGE_LOBBY_SERVER = 0xd1
 };
-
-// The library's empty string.
-extern char unk_10c74eec[];
 
 // UbiCopyText: copies a text with its terminator.
 inline void UbiCopyText( char* Target, const char* Source )

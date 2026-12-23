@@ -1,6 +1,6 @@
 // versus_can_see_me.cpp -- whether a player can see an actor
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 inline FLOAT Square(FLOAT Value) { return Value * Value; }
 

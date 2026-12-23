@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_render_globals.h"
 
 typedef unsigned int UINT;
 
@@ -217,8 +218,6 @@ public:
     );
     FPointRegion PointRegion(AZoneInfo *Zone, const FVector &Location) const;
 };
-
-extern UBOOL GModelLineCheckHit; // 0x10c8bc08
 
 // RVA 0x141f40: standard __cdecl BSP fast line check.
 UBOOL __cdecl FastLineCheck_141f40(

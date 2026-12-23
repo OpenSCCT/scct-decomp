@@ -3,7 +3,7 @@
 
 #include "versus_build.h"
 #if !defined(VERSUS_NATIVE_CLASS_TYPES_H) && !defined(VERSUS_PAWN_ACTION_EVENTS_H)
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #endif
 
 // Engine.Material: 0x4c bytes, 35 virtual functions

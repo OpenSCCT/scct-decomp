@@ -3,7 +3,7 @@
 // Slot names follow the classes' recorded methods in versus_small_render_methods.cpp and
 // versus_vd5_item_0125.cpp; the box and the sphere are told apart by the size copied.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 class AActor;
 

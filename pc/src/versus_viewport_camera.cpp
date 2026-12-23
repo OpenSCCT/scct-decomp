@@ -7,6 +7,7 @@
 #include "versus_scene_node_types.h"
 #include "versus_canvas_util.h"
 #include "versus_render_device.h"
+#include "versus_render_globals.h"
 
 
 FLevelSceneNode::FLevelSceneNode(UViewport *V, FRenderTarget *Target)
@@ -142,5 +143,4 @@ public:
 
 #pragma pack(pop)
 
-extern FVertexPool *GFirstVertexPool;
 #include "versus_vertex_pool_update.inl"

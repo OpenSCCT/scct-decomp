@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_render_globals.h"
 
 typedef unsigned int UINT;
 
@@ -229,8 +230,6 @@ public:
     BYTE unk_0c[0x24 - 0x0c];
     FZoneVisibility Zones[64];          // 0x24
 };
-
-extern INT GVisibilityTag;              // retail 0x10c92298
 
 __declspec(noinline) UBOOL CheckCullDistance(FDynamicActor *DynamicActor, const FVector &ViewOrigin, UViewport *Viewport);
 __declspec(noinline) void AddAntiPortals(FLevelVisibility *Vis, INT ZoneIndex);

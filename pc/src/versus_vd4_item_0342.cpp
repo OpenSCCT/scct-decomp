@@ -16,6 +16,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_archive.h"
 #include "versus_core_globals.h"
+#include "versus_object_globals.h"
 
 typedef unsigned __int64 QWORD;
 extern "C" void* memset(void* Dest, int Value, unsigned int Count);
@@ -245,7 +246,6 @@ extern FMemCache GCache;
 // link-time code generation passes `this` on the stack, written as __stdcall.
 void __stdcall FMemCache_Flush(FMemCache* This, QWORD Id, DWORD Mask, UBOOL IgnoreLocked);
 
-extern FExec* GExec;                               // retail 0x10c946c8
 extern USubsystem* GUnnamedSubsystem_946cc;        // retail 0x10c946cc
 
 // TArray<UObject*> (RVA 0x10bd60: RemoveItem, this in EDI).

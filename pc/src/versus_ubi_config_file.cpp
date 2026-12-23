@@ -74,7 +74,7 @@ clConfigFile::clConfigFile( const char** Text )
     char* Line;
 
     Count = 0;
-    strcpy( Section, EmptyText );
+    strcpy( Section, GUbiEmptyText );
     Position = 0;
     while ( ReadLine( &Line, *Text ) ) {
         if ( *Line != '#' ) {
@@ -85,7 +85,7 @@ clConfigFile::clConfigFile( const char** Text )
                 ( *this )[Value] = Created;
                 strcpy( Section, Value );
             } else if ( ParseEntry( Line, Key, Value ) ) {
-                if ( strcmp( Section, EmptyText ) != 0 ) {
+                if ( strcmp( Section, GUbiEmptyText ) != 0 ) {
                     Set( Section, Key, Value );
                 }
             }
@@ -190,7 +190,7 @@ bool clConfigFile::ParseSection( const char* Line, char* Name )
             }
             Name[Length++] = Line[i++];
         } while ( true );
-        strcpy( Name, EmptyText );
+        strcpy( Name, GUbiEmptyText );
     }
     return false;
 }
@@ -209,8 +209,8 @@ bool clConfigFile::ParseEntry( const char* Line, char* Key, char* Value )
             break;
         }
         if ( Line[i] == 0 ) {
-            strcpy( Key, EmptyText );
-            strcpy( Value, EmptyText );
+            strcpy( Key, GUbiEmptyText );
+            strcpy( Value, GUbiEmptyText );
             return false;
         }
         Key[i] = Line[i];

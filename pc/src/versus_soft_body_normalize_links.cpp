@@ -2,7 +2,7 @@
 //
 // No name survives for the function or for the members: they are named after what the code does.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

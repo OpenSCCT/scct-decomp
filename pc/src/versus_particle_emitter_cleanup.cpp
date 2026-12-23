@@ -3,16 +3,16 @@
 #include "versus_build.h"
 #include "versus_particle_emitter_natives.h"
 #include "versus_malloc.h"
+#include "versus_render_globals.h"
 
 // A running total of the elements all emitters hold; the name is a placeholder.
-extern INT GUnnamedCount_c92414;
 
 // UParticleEmitter::FreeParticles
 // Takes the array's elements off the running total, frees the array and clears ActiveParticles and
 // Initialized.
 void UParticleEmitter::FreeParticles()
 {
-    GUnnamedCount_c92414 -= Particles.ArrayNum;
+    GActiveParticleMemory -= Particles.ArrayNum;
     Particles.ArrayNum = 0;
     if (Particles.Data) {
         GMalloc->Free(Particles.Data);

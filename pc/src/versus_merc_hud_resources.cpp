@@ -16,14 +16,14 @@ static inline MgmContent *GetContent(MgmChild *Child)
     return Child->Content;
 }
 
-static inline MgmImageContent *GetImageContent(MgmChild *Child)
+static inline MgmImage *GetImageContent(MgmChild *Child)
 {
-    return static_cast<MgmImageContent *>(GetContent(Child));
+    return static_cast<MgmImage *>(GetContent(Child));
 }
 
-static inline MgmTextContent *GetTextContent(MgmChild *Child)
+static inline MgmText *GetTextContent(MgmChild *Child)
 {
-    return static_cast<MgmTextContent *>(GetContent(Child));
+    return static_cast<MgmText *>(GetContent(Child));
 }
 
 static inline void HideChild(MgmChild *Child)
@@ -64,12 +64,12 @@ void MercHud::InitResources()
     ReticuleMessageChild = FindMgmChild(FindMgmArea(Package, "A_MessageReticule"), "messageReticule");
     ReticuleMessageText = GetTextContent(ReticuleMessageChild);
     ReticuleMessage = "";
-    ReticuleMessageText->SetExternalText((TCHAR *)*ReticuleMessage);
+    ReticuleMessageText->SetText((TCHAR *)*ReticuleMessage);
     ReticuleMessageKeyframe = GetContent(ReticuleMessageChild)->GetKeyframe();
     MessageAlert = FindMgmArea(Package, "A_MessageAlert");
 
     InteractionMine = FindMgmArea(Package, "A_InteractionMine");
-    MineButtonImage = static_cast<MgmImage *>(GetContent(FindMgmChild(InteractionMine, "PC_Button"))->GetKeyframe());
+    MineButtonImage = static_cast<MgmImageKeyframe *>(GetContent(FindMgmChild(InteractionMine, "PC_Button"))->GetKeyframe());
     MineButton = FindMgmChild(InteractionMine, "A_Button");
     TArray<MgmChild *> &Labels = MineLabels;
     Labels.ArrayNum = 0;
@@ -168,7 +168,7 @@ void MercHud::InitResources()
     Backpack[2].Icons[3] = GetImageContent(FindMgmChild(Backpack[2].Page, "Ico4"));
 
     if (GetMgmPersistentData()->PlayerProfile) {
-        MgmPackage *OptionsPackage = FindMgmPackage(&GMgmMenuSystem->Packages, "Options");
+        MgmPackage *OptionsPackage = FindMgmPackage(GMgmMenuSystem->Packages, "Options");
         for (INT Slot = 0; Slot < 4; ++Slot) {
             TCHAR Name[200];
             appStrcpy(Name, *GetMgmPersistentData()->PlayerProfile->eventGetIcoGadgetInCurrentTeam(Slot, Controller));

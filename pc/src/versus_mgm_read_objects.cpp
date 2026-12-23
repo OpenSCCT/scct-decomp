@@ -1,66 +1,65 @@
 // versus_mgm_read_objects.cpp -- fills lists, area kinds, actions and resources from a menu file
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_file_reader.h"
-#include "versus_mgm_reader_objects.h"
+#include "versus_mgm_reader.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-// MgmFileReader::ReadListContent
-void MgmFileReader::ReadListContent(MgmListContent &Content)
+// MgmFileReader::VisitList
+void MgmFileReader::VisitList(MgmList &List)
 {
     if (Document.FindChildElem("BUTTONCOUNT"))
-        Content.ButtonCount = atoi(Document.GetChildData().c_str());
+        List.VisibleCount = atoi(Document.GetChildData().c_str());
     if (Document.FindChildElem("HEADERFOOTERPOS")) {
-        Content.HeaderFooterPosition =
+        List.Orientation =
             FindMgmNameIndex(MGMNAMES_HeaderFooter, Document.GetChildData().c_str());
     }
     Document.FindChildElem("ITEMLINK");
     Document.IntoElem();
-    Content.Item.Accept(*this);
+    List.Item.Accept(*this);
     Document.OutOfElem();
     Document.FindChildElem("HEADERLINK");
     Document.IntoElem();
-    Content.Header.Accept(*this);
+    List.Up.Accept(*this);
     Document.OutOfElem();
     Document.FindChildElem("FOOTERLINK");
     Document.IntoElem();
-    Content.Footer.Accept(*this);
+    List.Down.Accept(*this);
     Document.OutOfElem();
 }
 
-// MgmFileReader::ReadTextEntry
-void MgmFileReader::ReadTextEntry(MgmTextEntry &Entry)
+// MgmFileReader::VisitTextEntry
+void MgmFileReader::VisitTextEntry(MgmTextEntry &Entry)
 {
     if (Document.FindChildElem("LIMIT"))
         Entry.Limit = atoi(Document.GetChildData().c_str());
     Document.FindChildElem("FIELDLINK");
     Document.IntoElem();
-    Entry.Field.Accept(*this);
+    Entry.Background.Accept(*this);
     Document.OutOfElem();
     Document.FindChildElem("CURSORLINK");
     Document.IntoElem();
-    Entry.Cursor.Accept(*this);
+    Entry.Caret.Accept(*this);
     Document.OutOfElem();
 }
 
-// MgmFileReader::ReadPage
-void MgmFileReader::ReadPage(MgmPage &Page)
+// MgmFileReader::VisitPage
+void MgmFileReader::VisitPage(MgmPage &Page)
 {
-    ReadArea(Page);
+    VisitArea(Page);
     LinkNeighbors(&Page);
 }
 
-// MgmFileReader::ReadCheckButton
-void MgmFileReader::ReadCheckButton(MgmWidget &Button)
+// MgmFileReader::VisitCheckButton
+void MgmFileReader::VisitCheckButton(MgmCheckButton &Button)
 {
-    ReadWidget(Button);
+    VisitWidget(Button);
 }
 
-// MgmFileReader::ReadStateArea
-void MgmFileReader::ReadStateArea(MgmStateArea &InArea)
+// MgmFileReader::VisitStateArea
+void MgmFileReader::VisitStateArea(MgmStateArea &InArea)
 {
-    ReadArea(InArea);
+    VisitArea(InArea);
     if (!Document.FindChildElem("TIMINGS"))
         Document.FindChildElem("STATES");
     Document.IntoElem();
@@ -71,10 +70,10 @@ void MgmFileReader::ReadStateArea(MgmStateArea &InArea)
     Document.OutOfElem();
 }
 
-// MgmFileReader::ReadToggleArea
-void MgmFileReader::ReadToggleArea(MgmToggleArea &InArea)
+// MgmFileReader::VisitToggleArea
+void MgmFileReader::VisitToggleArea(MgmToggleArea &InArea)
 {
-    ReadArea(InArea);
+    VisitArea(InArea);
     Document.FindChildElem("TIMINGS");
     Document.IntoElem();
     for (INT i = 0; i < 10; i++) {
@@ -84,18 +83,18 @@ void MgmFileReader::ReadToggleArea(MgmToggleArea &InArea)
     Document.OutOfElem();
 }
 
-// MgmFileReader::ReadCursor
-void MgmFileReader::ReadCursor(MgmCursor &Cursor)
+// MgmFileReader::VisitCursor
+void MgmFileReader::VisitCursor(MgmCursor &Cursor)
 {
-    ReadArea(Cursor);
+    VisitArea(Cursor);
     Document.FindChildElem("HOTSPOT");
     MgmPoint HotSpot;
     sscanf(Document.GetChildData().c_str(), "%hd %hd", &HotSpot.X, &HotSpot.Y);
     Cursor.SetHotSpot(HotSpot);
 }
 
-// MgmFileReader::ReadMaterial
-void MgmFileReader::ReadMaterial(MgmNamedMaterial &Material)
+// MgmFileReader::VisitMaterial
+void MgmFileReader::VisitMaterial(MgmMaterial &Material)
 {
     if (Document.FindChildElem("ID")) {
         DWORD Value;
@@ -108,7 +107,7 @@ void MgmFileReader::ReadMaterial(MgmNamedMaterial &Material)
         Document.IntoElem();
         if (!Document.FindChildElem("FILE"))
             Document.FindChildElem("TGA");
-        Material.SetFile(File, Directory.c_str(), Document.GetChildData().c_str());
+        Material.LoadFile(Package, Directory.c_str(), Document.GetChildData().c_str());
         if (Document.FindChildElem("REGION")) {
             INT Left, Right, Top, Bottom;
             sscanf(Document.GetChildData().c_str(), "%d %d %d %d", &Left, &Top, &Right, &Bottom);
@@ -118,8 +117,8 @@ void MgmFileReader::ReadMaterial(MgmNamedMaterial &Material)
     }
 }
 
-// MgmFileReader::ReadFrameAction
-void MgmFileReader::ReadFrameAction(MgmFrameAction &Action)
+// MgmFileReader::VisitFrameAction
+void MgmFileReader::VisitFrameAction(MgmFrameAction &Action)
 {
     Document.FindChildElem("AREALINK");
     Document.IntoElem();
@@ -129,8 +128,8 @@ void MgmFileReader::ReadFrameAction(MgmFrameAction &Action)
     Action.Frame = atoi(Document.GetChildData().c_str());
 }
 
-// MgmFileReader::ReadPageAction
-void MgmFileReader::ReadPageAction(MgmPageAction &Action)
+// MgmFileReader::VisitPushPageAction
+void MgmFileReader::VisitPushPageAction(MgmPushPageAction &Action)
 {
     if (Document.FindChildElem("PAGELINK")) {
         Document.IntoElem();
@@ -145,22 +144,22 @@ void MgmFileReader::ReadPageAction(MgmPageAction &Action)
         Action.Priority = atoi(Document.GetChildData().c_str());
 }
 
-// MgmFileReader::ReadClosePagesAction
-void MgmFileReader::ReadClosePagesAction(MgmClosePagesAction &Action)
+// MgmFileReader::VisitPopPageAction
+void MgmFileReader::VisitPopPageAction(MgmPopPageAction &Action)
 {
     if (Document.FindChildElem("MAXPRIORITY"))
         Action.MaxPriority = atoi(Document.GetChildData().c_str());
 }
 
-// MgmFileReader::ReadSoundAction
-void MgmFileReader::ReadSoundAction(MgmSoundAction &Action)
+// MgmFileReader::VisitSoundAction
+void MgmFileReader::VisitSoundAction(MgmSoundAction &Action)
 {
     if (Document.FindChildElem("NUMSOUND"))
         Action.Sound = atoi(Document.GetChildData().c_str());
 }
 
-// MgmFileReader::ReadFont
-void MgmFileReader::ReadFont(MgmFontBase &Font)
+// MgmFileReader::VisitExternalFont
+void MgmFileReader::VisitExternalFont(MgmExternalFont &Font)
 {
     INT Value;
     Document.FindChildElem("SIZE");

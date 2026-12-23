@@ -11,10 +11,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_object_globals.h"
 
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
-extern DWORD GCRCTable[256];
 extern "C" __declspec(dllimport) TCHAR __cdecl towupper(TCHAR);
 // 0x1090f6b0: outside this item, defined so the link gives it its retail
 // convention (string in EAX).

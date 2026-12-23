@@ -9,6 +9,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_object_globals.h"
 
 
 class FArray
@@ -42,7 +43,6 @@ inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 inline void appMemmove(void *D, const void *S, INT C) { memmove(D, S, C); }
 
 // ---- FName (retail 0x1091ff70: this in EBX, Name in EAX, FindType pushed) ----
-extern DWORD GCRCTable[256];                     // 0x10c78cd0
 #define RF_Native 0x04000000
 inline TCHAR appToUpper(TCHAR c)
 {

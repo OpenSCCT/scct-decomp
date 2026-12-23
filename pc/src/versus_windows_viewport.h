@@ -22,6 +22,8 @@
 #include "versus_core_globals.h"
 #include "versus_app_instance.h"
 #include "versus_windows_gdi_types.h"
+#include "versus_window_geometry.h"
+#include "versus_engine_globals.h"
 
 struct FGuid;
 class UClass;
@@ -81,27 +83,6 @@ __declspec(dllimport) LONG __stdcall SetWindowLongW(HWND Window, INT Index, LONG
 __declspec(dllimport) BOOL __stdcall PostMessageW(HWND Window, UINT Message, UINT wParam,
     LONG lParam);
 }
-
-struct FPoint {
-    INT X, Y;
-    FPoint() {}
-    FPoint(INT InX, INT InY) : X(InX), Y(InY) {}
-    FPoint &operator+=(const FPoint &Other)
-    {
-        X += Other.X;
-        Y += Other.Y;
-        return *this;
-    }
-    FPoint operator+(const FPoint &Other) const { return FPoint(*this) += Other; }
-};
-struct FRect {
-    FPoint Min, Max;
-    FRect() {}
-    FRect(INT X0, INT Y0, INT X1, INT Y1) : Min(X0, Y0), Max(X1, Y1) {}
-    FRect(FPoint InMin, FPoint InMax) : Min(InMin), Max(InMax) {}
-    operator RECT *() const { return (RECT *)this; }
-    FPoint Size() const { return FPoint(Max.X - Min.X, Max.Y - Min.Y); }
-};
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -442,7 +423,6 @@ public:
     virtual UViewport *NewViewport(FName Name);
     virtual void MakeCurrent(UViewport *Viewport);
 };
-extern UClient *GClient;
 
 struct FAccessibilityFlags {
     UINT Size;

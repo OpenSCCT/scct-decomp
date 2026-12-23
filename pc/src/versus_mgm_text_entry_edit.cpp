@@ -1,7 +1,7 @@
 // versus_mgm_text_entry_edit.cpp -- start and end of an edit in a text entry
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_elements.h"
+#include "versus_mgm_contents.h"
 
 // MgmTextEntry::BeginEdit
 void MgmTextEntry::BeginEdit()

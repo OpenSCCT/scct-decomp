@@ -1,7 +1,7 @@
 // versus_live_service_lobby.cpp -- USXBoxLiveRef natives that return the server's name and address
 #include "versus_build.h"
 #include "versus_live_service_text.h"
-#include "unreal_script.h"
+#include "versus_unreal_script.h"
 #include "versus_live_service_accounts.h"
 
 // USXBoxLiveRef::execGetDebugString: this build has no debug text

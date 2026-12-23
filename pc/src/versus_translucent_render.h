@@ -10,6 +10,7 @@
 #include "versus_arrays.h"
 #include "versus_malloc.h"
 #include "versus_scene_list.h"
+#include "versus_render_globals.h"
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -235,8 +236,6 @@ public:
 };
 
 extern FCoronaRenderer GCoronaRenderer; // 0x10ca7068
-extern INT GFirstStaticMeshPass;        // 0x10c92290
-extern INT GNumStaticMeshPasses;        // 0x10c4757c
 
 // DrawActor, 0x1371d0 (its recorded source is versus_level_projectors.cpp)
 void DrawActor(FLevelRenderState *State, FDynamicActor *Actor, UBOOL UpdateLights, INT Pass);

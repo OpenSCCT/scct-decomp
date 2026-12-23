@@ -15,6 +15,7 @@
 #include "versus_app_instance.h"
 #include "versus_core_names.h"
 #include "versus_windows_gdi_types.h"
+#include "versus_window_geometry.h"
 
 
 extern "C" {
@@ -123,24 +124,6 @@ public:
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }
 inline INT appAtoi(const TCHAR *Text) { return _wtoi(Text); }
-
-struct FPoint {
-    INT X, Y;
-    FPoint() {}
-    FPoint(INT InX, INT InY) : X(InX), Y(InY) {}
-    FPoint(const POINT &P) : X(P.x), Y(P.y) {}
-    operator POINT *() const { return (POINT *)this; }
-};
-struct FRect {
-    FPoint Min, Max;
-    FRect() {}
-    FRect(INT X0, INT Y0, INT X1, INT Y1) : Min(X0, Y0), Max(X1, Y1) {}
-    FRect(FPoint InMin, FPoint InMax) : Min(InMin), Max(InMax) {}
-    FRect(const RECT &R) : Min(R.left, R.top), Max(R.right, R.bottom) {}
-    operator RECT *() const { return (RECT *)this; }
-    INT Width() const { return Max.X - Min.X; }
-    INT Height() const { return Max.Y - Min.Y; }
-};
 
 class FArchive;
 class WWindow;

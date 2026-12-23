@@ -1,5 +1,6 @@
 // versus_uniaudio_map_sounds.cpp -- finding the streamed sounds of a map in the package files
 #include "versus_core_class.h"
+#include "versus_engine_globals.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *Object);
@@ -42,7 +43,6 @@ public:
         SoundFile = INVALID_HANDLE_VALUE;
     }
 };
-extern FSoundPackageFiles GSoundPackageFiles;           // RVA 0x397bf0
 
 // Walks over every loaded sound. Its members stay calls in the executable.
 class FSoundIterator {

@@ -4,6 +4,7 @@
 // FCoords::Inverse passes the address of the result in esi.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_property_globals.h"
 
 #define RESULT_DECL void *const Result
 
@@ -15,9 +16,6 @@ struct FCoords;
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
 // the property the last variable expression addressed
-extern BYTE *GPropAddr;
-extern UObject *GPropObject;
-extern UProperty *GProperty;
 
 struct FVector {
     FLOAT X, Y, Z;

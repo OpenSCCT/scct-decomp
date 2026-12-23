@@ -12,6 +12,7 @@
 #include "versus_core_guid.h"
 #include "versus_core_config_cache.h"
 #include "versus_core_names.h"
+#include "versus_object_globals.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -251,7 +252,6 @@ void appThrowf(const TCHAR *Format, ...);
 void SafeLoadError(DWORD LoadFlags, const TCHAR *Error, const TCHAR *Format, ...);
 
 // The names' shared result buffer, and the literals the inlined copies of GetFullName share.
-extern TCHAR PathResult[];
 extern TCHAR FullNameClassFormat[];     // "%s "
 extern TCHAR FullNameNone[];            // "None"
 

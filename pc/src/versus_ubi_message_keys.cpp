@@ -1,8 +1,10 @@
 // versus_ubi_message_keys.cpp -- the keys a connection of the ubi.com library enciphers its
 // messages with
 //
-// The names are invented. The class is the one that versus_global_buffers.cpp knows by its
-// address, 0x261b90; the two files share its layout and the globals from 0x10c74f18 on.
+// The names are invented.
+
+#include "versus_ubi_empty_text.h"
+#include "versus_ubi_message_keys.h"
 #include "versus_ubi_rsa.h"
 
 #include <string.h>
@@ -18,15 +20,18 @@ __int64 __cdecl UbiGetMilliseconds();
 namespace UbiCrypto {
     PRNGAlgorithm* __stdcall CreateRandom( PRNGAlgorithm::Kind Kind,
         HashAlgorithm::Kind HashKind, const unsigned char* Seed, unsigned int SeedSize );
+    void __stdcall DestroyRandom( PRNGAlgorithm* Random );
     void __stdcall GetRandomBytes( PRNGAlgorithm* Random, unsigned char* Output,
         unsigned int Size );
     CryptoAlgorithm* __stdcall CreateCipher( CryptoAlgorithm::Kind Kind,
         const unsigned char* Key, unsigned int KeySize );
+    void __stdcall DestroyCipher( CryptoAlgorithm* Cipher );
     bool __stdcall Encrypt( CryptoAlgorithm* Cipher, const unsigned char* Data,
         unsigned int Size, unsigned char* Output, unsigned int* OutputSize );
     bool __stdcall Decrypt( CryptoAlgorithm* Cipher, const unsigned char* Data,
         unsigned int Size, unsigned char* Output, unsigned int* OutputSize );
     PKCAlgorithm* __stdcall CreatePublicKeyCipher( PKCAlgorithm::Kind Kind );
+    void __stdcall DestroyPublicKeyCipher( PKCAlgorithm* Cipher );
     bool __stdcall GenerateKeys( PKCAlgorithm* Cipher, UbiRsaPublicKey* PublicKey,
         UbiRsaPrivateKey* PrivateKey, UbiRsaKeyRequest* Request, UbiRandomState* Random );
     bool __stdcall PublicEncrypt( PKCAlgorithm* Cipher, const unsigned char* Data,
@@ -43,84 +48,12 @@ namespace UbiCrypto {
         UbiRandomState* Random );
 }
 
-class UbiMessageKeys : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    enum Mode { SharedKey, OwnKey };
-    enum KeyChoice { DefaultKey, UseSharedKey, UseOwnKey };
-
-    UbiMessageKeys( int InMode );
-
-    bool EncryptWithPublicKey( UbiRsaPublicKey* Key, const unsigned char* Data,
-        unsigned int Size, unsigned char* Output, unsigned int* OutputSize );
-    bool DecryptWithPrivateKey( const unsigned char* Data, unsigned int Size,
-        unsigned char* Output, unsigned int* OutputSize );
-    bool Encrypt( const unsigned char* Data, unsigned int Size, unsigned char* Output,
-        unsigned int* OutputSize, int Choice );
-    bool Decrypt( const unsigned char* Data, unsigned int Size, unsigned char* Output,
-        unsigned int* OutputSize, int Choice );
-    void GetPublicKey( UbiRsaPublicKey* Key );
-    bool AllocateBuffers();
-    bool MakeKey( unsigned int Size );
-    bool GenerateKeys();
-    void FeedRandom();
-
-    // SelectCipher: the cipher a caller asks for, or the one that goes with the mode.
-    CryptoAlgorithm* SelectCipher( int Choice )
-    {
-        CryptoAlgorithm* Selected;
-
-        switch ( Choice ) {
-        case DefaultKey:
-            Selected = 0;
-            break;
-        case UseSharedKey:
-            Selected = GSharedCipher;
-            break;
-        case UseOwnKey:
-            Selected = Cipher;
-            break;
-        default:
-            Selected = GSharedCipher;
-            break;
-        }
-        if ( Selected == 0 ) {
-            switch ( GMode ) {
-            case SharedKey:
-                Selected = GSharedCipher;
-                break;
-            case OwnKey:
-                Selected = Cipher;
-                break;
-            default:
-                Selected = GSharedCipher;
-                break;
-            }
-        }
-        return Selected;
-    }
-
-    CryptoAlgorithm* Cipher;
-    unsigned char* Key;
-    unsigned int KeySize;
-
-    static unsigned char GSharedKey[];
-    static PKCAlgorithm* GPublicKeyCipher;
-    static PRNGAlgorithm* GRandom;
-    static CryptoAlgorithm* GSharedCipher;
-    static int GUsers;
-    static UbiRandomState* GRandomState;
-    static UbiRsaPublicKey* GPublicKey;
-    static UbiRsaPrivateKey* GPrivateKey;
-    static UbiRsaKeyRequest* GKeyRequest;
-    static int GMode;
-};
-
 // UbiMessageKeys::UbiMessageKeys: the first object also makes what all of them share.
 UbiMessageKeys::UbiMessageKeys( int InMode )
 {
     GMode = InMode;
-    Key = 0;
-    KeySize = 0;
+    SessionKey.Bytes = 0;
+    SessionKey.Size = 0;
     if ( GUsers == 0 ) {
         UbiDebugPrint( "Global initialization.\n" );
 
@@ -134,14 +67,15 @@ UbiMessageKeys::UbiMessageKeys( int InMode )
         GRandom = UbiCrypto::CreateRandom( PRNGAlgorithm::Mgf1, HashAlgorithm::Sha1,
             (unsigned char*)Seed, strlen( Seed ) );
         GPublicKeyCipher = UbiCrypto::CreatePublicKeyCipher( PKCAlgorithm::Rsa );
-        GSharedCipher = UbiCrypto::CreateCipher( CryptoAlgorithm::GSXor, GSharedKey, 0 );
+        GSharedCipher = UbiCrypto::CreateCipher( CryptoAlgorithm::GSXor, (const unsigned char*)GUbiEmptyText, 0 );
         AllocateBuffers();
     }
     Cipher = 0;
     switch ( GMode ) {
     case OwnKey:
         MakeKey( 16 );
-        Cipher = UbiCrypto::CreateCipher( CryptoAlgorithm::Blowfish, Key, KeySize );
+        Cipher = UbiCrypto::CreateCipher( CryptoAlgorithm::Blowfish, SessionKey.Bytes,
+            SessionKey.Size );
         if ( GUsers == 0 ) {
             FeedRandom();
             GKeyRequest->Bits = 512;
@@ -151,6 +85,27 @@ UbiMessageKeys::UbiMessageKeys( int InMode )
         break;
     }
     GUsers++;
+}
+
+// UbiMessageKeys::~UbiMessageKeys: the last object also releases what all of them share.
+UbiMessageKeys::~UbiMessageKeys()
+{
+    GUsers--;
+    if ( SessionKey.Bytes ) {
+        UbiRelease( SessionKey.Bytes );
+    }
+    SessionKey.Bytes = 0;
+    SessionKey.Size = 0;
+    if ( Cipher ) {
+        UbiCrypto::DestroyCipher( Cipher );
+    }
+    if ( GUsers == 0 ) {
+        UbiDebugPrint( "Global uninitialization.\n" );
+        ReleaseBuffers();
+        UbiCrypto::DestroyCipher( GSharedCipher );
+        UbiCrypto::DestroyPublicKeyCipher( GPublicKeyCipher );
+        UbiCrypto::DestroyRandom( GRandom );
+    }
 }
 
 // UbiMessageKeys::EncryptWithPublicKey
@@ -188,6 +143,77 @@ bool UbiMessageKeys::Decrypt( const unsigned char* Data, unsigned int Size,
 void UbiMessageKeys::GetPublicKey( UbiRsaPublicKey* Key )
 {
     *Key = *GPublicKey;
+}
+
+// UbiMessageKeys::SetSessionKey: keeps a copy of the key, and enciphers with it if every object
+// has its own key.
+void UbiMessageKeys::SetSessionKey( const UbiSessionKey* InKey )
+{
+    if ( SessionKey.Bytes ) {
+        UbiRelease( SessionKey.Bytes );
+    }
+    SessionKey.Size = InKey->Size;
+    SessionKey.Bytes = (unsigned char*)UbiAllocate( SessionKey.Size );
+    memcpy( SessionKey.Bytes, InKey->Bytes, SessionKey.Size );
+    switch ( GMode ) {
+    case OwnKey:
+        UbiCrypto::DestroyCipher( Cipher );
+        Cipher = UbiCrypto::CreateCipher( CryptoAlgorithm::Blowfish, SessionKey.Bytes,
+            SessionKey.Size );
+        break;
+    }
+}
+
+// UbiMessageKeys::AllocateBuffers: makes room for the shared keys and tells whether it is there.
+bool UbiMessageKeys::AllocateBuffers()
+{
+    ReleaseBuffers();
+    GRandomState = (UbiRandomState*)UbiAllocate( sizeof( UbiRandomState ) );
+    GPublicKey = (UbiRsaPublicKey*)UbiAllocate( sizeof( UbiRsaPublicKey ) );
+    GPrivateKey = (UbiRsaPrivateKey*)UbiAllocate( sizeof( UbiRsaPrivateKey ) );
+    GKeyRequest = (UbiRsaKeyRequest*)UbiAllocate( sizeof( UbiRsaKeyRequest ) );
+    if ( GRandomState && GPublicKey && GPrivateKey && GKeyRequest ) {
+        return true;
+    }
+    return false;
+}
+
+// UbiMessageKeys::ReleaseBuffers
+void UbiMessageKeys::ReleaseBuffers()
+{
+    if ( GRandomState ) {
+        UbiRelease( GRandomState );
+    }
+    if ( GPublicKey ) {
+        UbiRelease( GPublicKey );
+    }
+    if ( GPrivateKey ) {
+        UbiRelease( GPrivateKey );
+    }
+    if ( GKeyRequest ) {
+        UbiRelease( GKeyRequest );
+    }
+    GRandomState = 0;
+    GPublicKey = 0;
+    GPrivateKey = 0;
+    GKeyRequest = 0;
+}
+
+// UbiMessageKeys::MakeKey: a random session key of at least 16 bytes.
+bool UbiMessageKeys::MakeKey( unsigned int Size )
+{
+    UbiGetMilliseconds();
+    if ( Size < 16 ) {
+        return false;
+    }
+    if ( SessionKey.Bytes ) {
+        UbiRelease( SessionKey.Bytes );
+    }
+    SessionKey.Bytes = (unsigned char*)UbiAllocate( Size );
+    SessionKey.Size = Size;
+    UbiCrypto::GetRandomBytes( GRandom, SessionKey.Bytes, Size );
+    UbiGetMilliseconds();
+    return true;
 }
 
 // UbiMessageKeys::GenerateKeys

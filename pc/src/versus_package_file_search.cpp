@@ -7,6 +7,7 @@
 #include "versus_core_archive.h"
 #include "versus_localize_globals.h"
 #include "versus_core_file_manager.h"
+#include "versus_object_globals.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -71,7 +72,6 @@ public:
     }
 };
 
-
 class FOutputDevice;
 
 // The part of the engine's settings that says where packages live.
@@ -84,8 +84,6 @@ struct FPlatformInfo_46cc {
     INT Platform;           // guess: which console's packages are wanted
 };
 extern FPlatformInfo_46cc *GPlatformInfo;
-
-extern TCHAR UserPath[];                // the user's own folder, or empty
 
 inline UBOOL FileExists(const TCHAR *Filename)
 {

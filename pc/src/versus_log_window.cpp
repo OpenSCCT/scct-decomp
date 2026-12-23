@@ -1,6 +1,8 @@
 // versus_log_window.cpp -- the log window and its icon in the notification area
 #include "versus_property_items.h"
 #include "versus_core_globals.h"
+#include "versus_object_globals.h"
+#include "versus_window_globals.h"
 
 #define WS_EX_MDICHILD 0x0040
 #define WS_LOG_WINDOW 0x00cc0000    // caption, system menu, sizing border
@@ -45,13 +47,10 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
     return Dest;
 }
 
-extern FOutputDevice *GLogHook;
-
 // The icon in the notification area, whether it is there, and what takes it away at the end. The
 // names are ours.
 extern NOTIFYICONDATAW NotifyIcon;
 extern ANSICHAR NotifyIconTipAnsi[64];
-extern UBOOL bNotifyIconShown;
 void __cdecl RemoveNotifyIcon();
 
 // A window whose last line takes commands. The names of the members are ours.

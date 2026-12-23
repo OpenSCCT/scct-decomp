@@ -3,8 +3,7 @@
 #include "versus_ubi_cd_key_client.h"
 
 #include <ctype.h>
-
-extern int GCdKeyRequest;       // 0x10c74e88: the number of the last request
+#include "versus_ubi_globals.h"
 
 namespace _STL {
     // transform: writes what a function makes of each element of a range.

@@ -1,7 +1,7 @@
 // versus_mgm_link_maps.cpp -- the maps an area link keeps of the texts and images it replaces
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_elements.h"
+#include "versus_mgm_contents.h"
 
 // std::map<MgmId, MagmaWideString> and std::map<MgmId, INT>: every member of their trees.
 template class std::_Tree<std::_Tmap_traits<MgmId, MagmaWideString, std::less<MgmId>,

@@ -1,6 +1,6 @@
 // versus_actor_world_matrix.cpp -- the transformation from the world to an actor's space
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_canvas_matrix.h"
 
 // guess: the product is an inline function. Retail has one copy of it on its own (RVA 0x7b110).

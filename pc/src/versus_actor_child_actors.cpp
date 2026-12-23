@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_property_globals.h"
 
 typedef unsigned short WORD;
 
@@ -40,9 +41,6 @@ struct FFrame;
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 
 extern Native GNatives[];       // 0x10c819d8
-extern BYTE *GPropAddr;         // 0x10c78b9c
-extern UObject *GPropObject;    // 0x10c78ba4
-extern UProperty *GProperty;    // 0x10c78b64
 
 struct FFrame {
     void *VfTable;

@@ -3,7 +3,7 @@
 // it skips null objects and objects whose class chain does not contain the
 // target class (a private class object at 0x10cc4d30, neutral name below).
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 typedef int INT;
 
@@ -14,8 +14,9 @@ public:
     UClass *SuperClass;  // 0x28 (SuperField)
 };
 
-template <class T> struct TArray
+template <class T> class TArray
 {
+public:
     T *Data;
     INT ArrayNum;
     INT Num() const { return ArrayNum; }

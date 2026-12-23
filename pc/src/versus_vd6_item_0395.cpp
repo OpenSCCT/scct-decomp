@@ -3,7 +3,7 @@
 // link-time inliner folding them into the single scaffolding callers.
 
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_malloc.h"
 
 typedef unsigned int UINT;

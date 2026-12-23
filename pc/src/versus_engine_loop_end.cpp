@@ -9,6 +9,8 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_globals.h"
+#include "versus_object_globals.h"
+#include "versus_window_globals.h"
 
 class FExec;
 
@@ -57,9 +59,6 @@ public:
     BYTE unk_0[0x9c];
     FExec *Exec;
 };
-
-extern WLog *GLogWindow;
-extern FExec *GExec;
 
 // The loop object: the layout is that of its recorded constructor, 0x7c70.
 class FEngineLoop {

@@ -1,8 +1,8 @@
 // versus_gui_mouse_release.cpp -- what a click does to a control
 #include "versus_gui_script_layout.h"
+#include "versus_input_globals.h"
 
 // When the mouse was last released over a control. The name is invented.
-extern DOUBLE LastMouseReleaseTime;
 
 // UGUIComponent::MouseReleased
 UBOOL UGUIComponent::MouseReleased()

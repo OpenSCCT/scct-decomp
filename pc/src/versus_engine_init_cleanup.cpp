@@ -12,6 +12,8 @@
 #include "versus_timing.h"
 #include "versus_travel_globals.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
+#include "versus_object_globals.h"
 
 struct LARGE_INTEGER {
     DWORD LowPart;
@@ -94,7 +96,6 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
-extern UClass *GClassPrimeRoot;
 void AssignAllPrimes();
 
 class AActor : public UObject {
@@ -154,7 +155,6 @@ public:
 
     BYTE GlobalObjectPtrs[0xc];    // +0x28
 };
-extern UGlobalTempObjects *GGlobalTempObjects;
 
 // Recorded on its own as a unit whose types clash with the ones here. The constructor's body is
 // repeated so that the link gives the call the register convention of the executable.

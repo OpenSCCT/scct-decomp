@@ -1,5 +1,6 @@
 // versus_light_map_samples_link.cpp -- what the samples of a light call, for their link
 #include "versus_light_map_samples.h"
+#include "versus_fast_math_tables.h"
 
 extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 #pragma intrinsic(memset)
@@ -11,8 +12,6 @@ __declspec(noinline) BYTE *NewOned(FMemStack &Mem, INT Count, INT Alignment)
     memset(Result, 0xff, Count);
     return Result;
 }
-
-extern const BYTE GCeilLogTable[256];       // name invented
 
 // 0x12050 (versus_vd2_item_0072.cpp)
 __declspec(noinline) BYTE CeilLog2(DWORD N)

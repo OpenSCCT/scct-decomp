@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
+#include "versus_core_property_globals.h"
 
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -97,9 +98,6 @@ class UClass : public UField {
 
 typedef void (UObject::*Native)(FFrame &Stack, void *Result);
 extern Native GNatives[];
-extern BYTE *GPropAddr;
-extern UObject *GPropObject;
-extern UProperty *GProperty;
 
 struct FFrame : public FOutputDevice {
     void *Node;

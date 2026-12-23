@@ -1,11 +1,8 @@
 // versus_level_exec.cpp -- ULevel::Exec, the level's console commands
 #include "versus_level_exec_layout.h"
+#include "versus_travel_globals.h"
 
 // The two attackers and the two defenders that FKM SP places, at VA 0x10c9243c. Names invented.
-extern AActor *GAttacker1;
-extern AActor *GAttacker2;
-extern AActor *GDefender1;
-extern AActor *GDefender2;
 
 // ULevel::Exec
 UBOOL ULevel::Exec(const TCHAR *Cmd, FOutputDevice &Ar)

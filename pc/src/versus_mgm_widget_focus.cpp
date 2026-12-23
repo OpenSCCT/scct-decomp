@@ -1,11 +1,12 @@
 // versus_mgm_widget_focus.cpp -- lifetime, focus moves and handlers of Magma widgets
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_widgets.h"
+#include "versus_mgm_contents.h"
 
 // MgmWidget::MgmWidget
 MgmWidget::MgmWidget(MgmContent *InContent)
-    : MgmElement(InContent), bDefault(0), bEnabled(1), bUnk_4(0), bFocused(0), bUnk_10(0)
+    : MgmChild(InContent), bDefault(false), bEnabled(true), bPressed(false), bFocused(false),
+      bHovered(false)
 {
     for (INT i = 0; i < MGMDIR_Count; i++)
         Neighbors[i] = 0;
@@ -48,9 +49,9 @@ MgmWidget *MgmWidget::MoveFocus(INT Direction)
 }
 
 // MgmWidget::PopHandler
-MgmHandlerReference MgmWidget::PopHandler()
+MgmWidgetHandlerReference MgmWidget::PopHandler()
 {
-    MgmHandlerReference Result;
+    MgmWidgetHandlerReference Result;
     if (!Handlers.empty()) {
         Result = Handlers.back();
         Handlers.pop_back();
@@ -59,7 +60,7 @@ MgmHandlerReference MgmWidget::PopHandler()
 }
 
 // MgmWidget::PushHandler
-void MgmWidget::PushHandler(MgmHandlerReference Handler)
+void MgmWidget::PushHandler(MgmWidgetHandlerReference Handler)
 {
     Handlers.push_back(Handler);
 }

@@ -10,10 +10,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_object_globals.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-extern DWORD GCRCTable[256];
 TCHAR appToUpper(TCHAR c);
 
 // Core UnMisc.cpp; defined here so the link gives it its LTCG convention.

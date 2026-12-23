@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "versus_ubi_empty_text.h"
 #include "versus_ubi_friends_client.h"
 
 // FriendsClient::SetCallbacks: the game's callbacks replace the ones the library made.
@@ -270,7 +271,7 @@ bool FriendsClient::ReadMessage4a( char* First, int* Number, char* Second, int* 
         return false;
     }
     if ( !Message->Data->GetText( Third, 5 ) ) {
-        strncpy( Third, unk_10c74eec, 0x84 );
+        strncpy( Third, GUbiEmptyText, 0x84 );
         if ( Third[0x83] != 0 ) {
             Third[0x83] = 0;
         }
@@ -299,7 +300,7 @@ bool FriendsClient::ReadReply08( unsigned char* Result, int* Error, char* First,
             return false;
         }
         if ( !Details.GetText( Second, 2 ) ) {
-            strcpy( Second, unk_10c74eec );
+            strcpy( Second, GUbiEmptyText );
         }
     }
     return true;

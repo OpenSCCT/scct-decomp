@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_cache_ids.h"
+#include "versus_render_globals.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -65,8 +66,6 @@ public:
 };
 
 #pragma pack(pop)
-
-extern FVertexPool *GFirstVertexPool;
 
 // GetVertexPool (RVA 0x146750; neutral name)
 // Finds a matching or best-fit unused FVertexPool for Stream, or allocates a new one.
@@ -260,8 +259,6 @@ public:
     void *unk_130;
     void *unk_134;
 };
-
-extern INT GCollisionCheckTag;
 
 class FStaticMeshCollisionCheck
 {

@@ -11,6 +11,7 @@
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -228,7 +229,6 @@ public:
 
     void AddReference(UObject **Object) { GlobalObjectPtrs.AddItem(Object); }
 };
-extern UGlobalTempObjects *GGlobalTempObjects;
 
 class UMaterial : public UObject {
 public:

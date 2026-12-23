@@ -4,7 +4,7 @@
 // destroyed. The constructor at RVA 0x10bee0 installs the same vtable. Member names are those of
 // versus_convex_volume_archive.cpp, which serializes the class; they are invented.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "unreal_math.h"
 #include "versus_static_mesh_arrays.h"
 

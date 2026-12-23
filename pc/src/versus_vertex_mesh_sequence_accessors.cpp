@@ -4,7 +4,7 @@
 // invented from the member it returns.
 #include "versus_build.h"
 #include "versus_core_names.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_animation_sequence.h"
 
 // Only the three methods and the member they use; the whole class is in

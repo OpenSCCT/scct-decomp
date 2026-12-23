@@ -3,10 +3,10 @@
 // Class, method and constant names are ours; the column names are the service's.
 #include "versus_build.h"
 #include "versus_ubi_client.h"
+#include "versus_ubi_globals.h"
 
 // Seconds to wait for each type of request.
 extern const FLOAT GStandingsInterval;
-extern FLOAT GRequestTimeouts[UBIREQ_Max];
 
 // FUbiClient::AddCreateRoomRequest
 void FUbiClient::AddCreateRoomRequest(INT Query)

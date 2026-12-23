@@ -6,7 +6,7 @@
 #define VERSUS_MOTION_TRACKING_RENDER_H
 
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_stats_arrays.h"
 
 extern "C" double __cdecl sqrt(double Value);

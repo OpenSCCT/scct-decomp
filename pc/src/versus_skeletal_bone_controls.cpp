@@ -1,7 +1,7 @@
 // Engine.Actor bone control natives and the USkeletalMeshInstance controllers they update.
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "unreal_script.h"
+#include "versus_unreal_script.h"
 
 class AActor;
 class UMeshInstance;

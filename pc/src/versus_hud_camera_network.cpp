@@ -17,7 +17,7 @@ CameraNetworkHudPage::CameraNetworkHudPage() : MgmHudPage("Hud", "P_CamNetwork")
 void CameraNetworkHudPage::InitResources()
 {
     BindMgmArea(CameraArea, Package, "A_CamNetwork");
-    CameraText = static_cast<MgmTextContent *>(FindMgmChild(CameraArea, "textCamNetwork4")->Content);
+    CameraText = static_cast<MgmText *>(FindMgmChild(CameraArea, "textCamNetwork4")->Content);
     BindMgmArea(MessageAlert, Package, "A_MessageAlert");
     FindMgmChild(CameraArea, "IconStickyCamUp")->Visible = 0;
     FindMgmChild(CameraArea, "IconCamNetA")->Visible = 0;

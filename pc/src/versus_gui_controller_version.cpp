@@ -1,9 +1,9 @@
 // versus_gui_controller_version.cpp -- the version natives of GUI.GUIController
 #include "versus_build.h"
 #include "unreal_containers.h"
-#include "unreal_object.h"
-#include "unreal_script.h"
-#include "unreal_interaction.h"
+#include "versus_unreal_object.h"
+#include "versus_unreal_script.h"
+#include "versus_unreal_interaction.h"
 
 // Engine.BaseGUIController: 0xc50 bytes
 class UBaseGUIController : public UInteraction {

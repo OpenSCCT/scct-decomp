@@ -3,6 +3,7 @@
 // Each waits for a message type, takes the answer apart and gives its values back. The names are
 // invented: a reader is named after the number of its message type.
 
+#include "versus_ubi_empty_text.h"
 #include "versus_ubi_lobby_client.h"
 
 extern "C" char* __cdecl strcpy( char* To, const char* From );
@@ -156,7 +157,7 @@ bool LobbyClient::ReadAnswer17( unsigned char* Result, int* Error, char* Text, i
         return false;
     }
     if ( !Answer.GetText( Text, Index ) ) {
-        strcpy( Text, unk_10c74eec );
+        strcpy( Text, GUbiEmptyText );
     }
     return true;
 }
@@ -186,7 +187,7 @@ bool LobbyClient::ReadAnswer18( unsigned char* Result, int* Error, char* Text, i
         return false;
     }
     if ( !Answer.GetText( Text, Index ) ) {
-        strcpy( Text, unk_10c74eec );
+        strcpy( Text, GUbiEmptyText );
     }
     return true;
 }

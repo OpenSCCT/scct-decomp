@@ -32,7 +32,7 @@ clProxyConnection::clProxyConnection( const char* InAddress, unsigned short InPo
     , Log( InLog )
     , Id( InId )
 {
-    Address = InAddress != 0 ? InAddress : EmptyText;
+    Address = InAddress != 0 ? InAddress : GUbiEmptyText;
 }
 
 // clProxyConnection::~clProxyConnection
@@ -84,7 +84,7 @@ bool clProxyConnection::Login( const char* User, const char* Password )
 
     if ( !Connect( Address.c_str(), Port, 0 ) ) {
         sprintf( Text, "Connection to proxy @ %s:%d failed", Address.c_str(), Port );
-        WriteLog( 5, EmptyText, "PROXY", EmptyText, Text );
+        WriteLog( 5, GUbiEmptyText, "PROXY", GUbiEmptyText, Text );
         return false;
     }
 
@@ -124,7 +124,7 @@ bool clProxyConnection::Tick( unsigned int Limit )
     clGSMessage* Message = clConnectElem::GetMessage();
 
     while ( Message != 0 ) {
-        WriteMessageLog( 5, EmptyText, "PROXY", "RCV", Message );
+        WriteMessageLog( 5, GUbiEmptyText, "PROXY", "RCV", Message );
 
         int RequestId = 0;
         unsigned short MessageType = 0;
@@ -175,7 +175,7 @@ void clProxyConnection::HandleLogin( unsigned short Result, clDataList* Values )
 
         Values->GetNumber( &Error, 0 );
         sprintf( Text, "GSFAIL when receiving LOGIN (%d)", Error );
-        WriteLog( 5, EmptyText, "PROXY", EmptyText, Text );
+        WriteLog( 5, GUbiEmptyText, "PROXY", GUbiEmptyText, Text );
         UbiDebugPrint( "GSFAIL when receiving LOGIN (%d)\n", Error );
         Disconnect();
         OnLogin( Id, MESSAGE_FAILURE, Values );
@@ -197,7 +197,7 @@ void clProxyConnection::HandleJoinWaitModule( unsigned short Result, clDataList*
     if ( Result == MESSAGE_FAILURE ) {
         Values->GetNumber( &Error, 0 );
         sprintf( Text, "GSFAIL when receiving JOINWAITMODULE (%d)", Error );
-        WriteLog( 5, EmptyText, "PROXY", EmptyText, Text );
+        WriteLog( 5, GUbiEmptyText, "PROXY", GUbiEmptyText, Text );
         UbiDebugPrint( "GSFAIL when receiving JOINWAITMODULE (%d)\n", Error );
         Disconnect();
         OnJoinWaitModule( Id, MESSAGE_FAILURE, Values );
@@ -215,12 +215,12 @@ void clProxyConnection::HandleJoinWaitModule( unsigned short Result, clDataList*
             if ( !Connect( ModuleAddress, ModulePort, 0 ) ) {
                 sprintf( Text, "Connection to proxy wait @ %s:%d failed", ModuleAddress,
                     ModulePort );
-                WriteLog( 5, EmptyText, "PROXY", EmptyText, Text );
+                WriteLog( 5, GUbiEmptyText, "PROXY", GUbiEmptyText, Text );
                 State = Disconnected;
             } else {
                 State = LoggingIn;
                 sprintf( Text, "Connected to wait module... Logging in..." );
-                WriteLog( 5, EmptyText, "PROXY", EmptyText, Text );
+                WriteLog( 5, GUbiEmptyText, "PROXY", GUbiEmptyText, Text );
 
                 clDataList Message;
 

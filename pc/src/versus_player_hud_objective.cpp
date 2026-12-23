@@ -53,5 +53,5 @@ void MgmPlayerHud::UpdateObjective()
         }
         appSprintf(ObjectiveLabel, L"%u", Controller->eventGetObjectivesLeft());
     }
-    ObjectiveText->SetExternalText(ObjectiveLabel);
+    ObjectiveText->SetText(ObjectiveLabel);
 }

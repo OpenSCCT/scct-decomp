@@ -1,22 +1,9 @@
 // versus_mgm_character_map.cpp -- character to glyph index map of a Magma font
 
 #include "versus_mgm_heap.h"
-#include "versus_build.h"
-#include "unreal_types.h"
+#include "versus_mgm_fonts.h"
+
 #include <memory.h>
-
-// Pages of 256 glyph indices, allocated when a character of theirs is first set.
-// The class and member names are invented.
-class MgmCharacterMap {
-public:
-    _WORD *Pages[256];
-    _WORD DefaultGlyph;
-
-    MgmCharacterMap();
-    ~MgmCharacterMap();
-    void AllocatePage(BYTE Page);
-    void SetGlyph(_WORD Character, _WORD Glyph, BYTE bDefault);
-};
 
 // MgmCharacterMap::MgmCharacterMap
 MgmCharacterMap::MgmCharacterMap()

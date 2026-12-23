@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
 
 
 #define SLOT(n) virtual void VirtualSlot##n();
@@ -150,7 +151,6 @@ public:
     BYTE                unk_00[0x28];
     TArray<UObject **>  Pointers;       // 0x28
 };
-extern UGlobalTempObjects *GGlobalTempObjects;
 
 class FRenderInterface;
 

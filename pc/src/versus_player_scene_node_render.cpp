@@ -17,8 +17,8 @@
 
 #include "versus_object_factory.h"
 #include "versus_core_globals.h"
+#include "versus_engine_globals.h"
 extern UObject *GObjTransientPkg;
-extern UGlobalTempObjects *GGlobalTempObjects;
 extern const FVector &GMath_One;
 extern const FVector &GMath_Zero;
 void UpdateVertexPools(UViewport *Viewport);

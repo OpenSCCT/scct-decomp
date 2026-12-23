@@ -3,6 +3,7 @@
 #include "versus_mgm_heap.h"
 
 #include <string.h>
+#include "versus_mgm_contents.h"
 
 // GetLineLength: the number of characters in one line of a text. Every control character ends a
 // line. The name is invented.

@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 #include "versus_core_guid.h"
 #include "versus_core_names.h"
+#include "versus_fast_math_tables.h"
 
 
 enum ENativeConstructor { EC_NativeConstructor };
@@ -94,7 +95,6 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
         (StaticConstructorType)&TStatic::StaticConstructor);
 
 // 256-entry byte table filled at start-up (0x10c814d8; neutral name).
-extern BYTE GByteTable_10c814d8[256];
 
 // Neutral name: no symbol survives for this function.
 void RegisterCoreClasses_3f530()

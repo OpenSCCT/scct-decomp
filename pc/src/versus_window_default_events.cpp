@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_object_globals.h"
 
 typedef struct HWND__ *HWND;
 
@@ -16,7 +17,6 @@ __declspec(dllimport) INT __stdcall EndDialog(HWND Dialog, INT Result);
 }
 
 class FOutputDevice;
-extern FOutputDevice *GLogHook;
 
 class WWindow {
 public:

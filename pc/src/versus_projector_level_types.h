@@ -10,6 +10,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_engine_globals.h"
 
 typedef unsigned int UINT;
 
@@ -90,7 +91,6 @@ public:
     BYTE unk_2c[0x54 - 0x2c];
     UBOOL Projectors;
 };
-extern UClient *GClient;
 
 // The part of a projector the renderer keeps, shared by reference count.
 class FProjectorRenderInfo {

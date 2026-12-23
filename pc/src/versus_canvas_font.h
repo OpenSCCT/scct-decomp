@@ -2,7 +2,7 @@
 #define VERSUS_CANVAS_FONT_H
 
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_arrays.h"
 
 class UMaterial;

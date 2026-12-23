@@ -5,8 +5,7 @@
 // destroys such an object.
 
 #include "versus_ubi_cd_key_client.h"
-
-extern int GCdKeyRequest;       // 0x10c74e88: the number of the last request
+#include "versus_ubi_globals.h"
 
 // guess: the digest of a kind, 1 is MD5; UbiReleaseHash deletes it.
 HashAlgorithm* __stdcall UbiCreateHash( unsigned int Kind );

@@ -1,8 +1,7 @@
 // versus_uniaudio_weird_effect.cpp -- distorting what the listener hears
 #include "versus_uniaudio_playback.h"
 #include "versus_uniaudio_listener.h"
-
-extern const GUID DSPROPSETID_EAX30_ListenerProperties; // RVA 0x2f0bc0
+#include "versus_directsound_guids.h"
 
 // Engine.I3DL2Listener, the effect of a zone. The members are the script's.
 class UI3DL2Listener : public UObject {

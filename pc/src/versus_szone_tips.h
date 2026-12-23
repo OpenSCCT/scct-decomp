@@ -3,7 +3,7 @@
 #define VERSUS_SZONE_TIPS_H
 
 #include "versus_build.h"
-#include "unreal_actor.h"
+#include "versus_unreal_actor.h"
 
 // guess: the string type of a script-declared member. Its destructor (RVA 0x179000) only runs
 // the FString destructor; the name is the one unit versus-vd-1ebc0 uses for the same function.

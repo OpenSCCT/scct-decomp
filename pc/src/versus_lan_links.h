@@ -14,6 +14,8 @@
 #include "versus_core_globals.h"
 #include "versus_core_class_flags.h"
 #include "versus_windows_sockets.h"
+#include "versus_core_property_globals.h"
+#include "versus_ubi_globals.h"
 
 class UObject;
 class UClass;
@@ -28,9 +30,6 @@ typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
-extern BYTE      *GPropAddr;
-extern UObject   *GPropObject;
-extern UProperty *GProperty;
 
 typedef unsigned int   SOCKET;
 typedef unsigned short USHORT;
@@ -328,7 +327,6 @@ public:
         ArrayNum = 0;
     }
 };
-extern FLanServerList GLanServers;
 
 struct SLANClientLink_eventEventSLANClientLink_Parms {
     BYTE EventType;

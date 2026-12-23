@@ -1,6 +1,6 @@
 // Skeletal mesh animation-channel validation and blend settings.
 #include "versus_build.h"
-#include "unreal_script.h"
+#include "versus_unreal_script.h"
 #include "versus_malloc.h"
 
 class FArray {

@@ -9,7 +9,6 @@
 #include "versus_ubi_globals.h"
 
 extern INT GMatchAfterLobby;
-extern FString GServerAddress;
 
 // FUbiClient::JoinMatch
 void FUbiClient::JoinMatch(INT Group, INT Lobby, INT Match, INT bKnown)

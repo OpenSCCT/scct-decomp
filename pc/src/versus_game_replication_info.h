@@ -1,8 +1,8 @@
 #ifndef VERSUS_GAME_REPLICATION_INFO_H
 #define VERSUS_GAME_REPLICATION_INFO_H
 
-#if !defined(UNREAL_ACTOR_H) && !defined(VERSUS_PAWN_ACTION_EVENTS_H)
-#include "unreal_actor.h"
+#if !defined(VERSUS_UNREAL_ACTOR_H) && !defined(VERSUS_PAWN_ACTION_EVENTS_H)
+#include "versus_unreal_actor.h"
 #endif
 class APlayerReplicationInfo;
 struct FPropertyRetirement;

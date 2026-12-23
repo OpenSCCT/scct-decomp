@@ -2,6 +2,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_render_globals.h"
 
 #define MAXWORD 0xffff
 #define NF_NotCsg 0x01
@@ -54,7 +55,6 @@ public:
 };
 
 // File-static in UnModel.cpp; declared extern so the verifier can bind 0x10c8bc0c.
-extern FBspNode *GFastLineCheckNodes;
 
 // FastLineCheckNode -- recursive BSP traversal for UModel::FastLineCheck (RVA 0x141d90)
 BYTE FastLineCheckNode(_WORD iNode, FVector End, const FVector &Start, BYTE Outside)

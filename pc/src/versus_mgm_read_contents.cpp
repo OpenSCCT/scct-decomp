@@ -1,58 +1,58 @@
 // versus_mgm_read_contents.cpp -- fills what the elements of an area show from a menu file
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_file_reader.h"
+#include "versus_mgm_reader.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-// MgmFileReader::ReadTextContent
-void MgmFileReader::ReadTextContent(MgmTextContent &Content)
+// MgmFileReader::VisitText
+void MgmFileReader::VisitText(MgmText &Text)
 {
     if (Document.FindChildElem("FONTLINK")) {
         Document.IntoElem();
         Document.FindChildElem("NAME");
         MagmaString FontName = Document.GetChildData();
         Document.FindChildElem("PACKAGE");
-        MagmaString FileName = Document.GetChildData();
-        MgmFile *FontFile;
-        if (_stricmp(FileName.c_str(), File->Name.c_str()) == 0)
-            FontFile = File;
+        MagmaString PackageName = Document.GetChildData();
+        MgmPackage *FontPackage;
+        if (_stricmp(PackageName.c_str(), Package->Name.c_str()) == 0)
+            FontPackage = Package;
         else
-            FontFile = FindMgmFile(Files, FileName.c_str());
-        MgmFont *Font = 0;
-        if (FontFile)
-            Font = FontFile->FindFont(FontName.c_str());
+            FontPackage = FindMgmPackage(Packages, PackageName.c_str());
+        MgmFontBase *Font = 0;
+        if (FontPackage)
+            Font = FontPackage->FindFont(FontName.c_str());
         if (!Font)
             NumErrors++;
-        Content.Font = Font;
+        Text.Font = Font;
         Document.OutOfElem();
     } else if (Document.FindChildElem("FONT")) {
-        MgmFont *Font = File->FindFont(Document.GetChildData().c_str());
-        Content.Font = Font;
+        MgmFontBase *Font = Package->FindFont(Document.GetChildData().c_str());
+        Text.Font = Font;
     }
     if (Document.FindChildElem("ALIGNMENT"))
-        Content.Alignment = FindMgmNameIndex(MGMNAMES_Alignment, Document.GetChildData().c_str());
+        Text.Alignment = FindMgmNameIndex(MGMNAMES_Alignment, Document.GetChildData().c_str());
     if (Document.FindChildElem("BOLD"))
-        Content.SetBold(atoi(Document.GetChildData().c_str()) != 0);
+        Text.SetBold(atoi(Document.GetChildData().c_str()) != 0);
     if (Document.FindChildElem("ITALICS"))
-        Content.SetItalics(atoi(Document.GetChildData().c_str()) != 0);
+        Text.SetItalics(atoi(Document.GetChildData().c_str()) != 0);
     if (Document.FindChildElem("UNDERLINED"))
-        Content.SetUnderlined(atoi(Document.GetChildData().c_str()) != 0);
+        Text.SetUnderlined(atoi(Document.GetChildData().c_str()) != 0);
     if (Document.FindChildElem("WRAPPING") || Document.FindChildElem("WRAP"))
-        Content.SetWrapping(atoi(Document.GetChildData().c_str()) != 0);
+        Text.SetWrapping(atoi(Document.GetChildData().c_str()) != 0);
     if (Document.FindChildElem("CLIPPING"))
-        Content.SetClipping(atoi(Document.GetChildData().c_str()) != 0);
+        Text.SetClipping(atoi(Document.GetChildData().c_str()) != 0);
     if (Document.FindChildElem("ELLIPSIS"))
-        Content.SetEllipsis(atoi(Document.GetChildData().c_str()) != 0);
+        Text.SetEllipsis(atoi(Document.GetChildData().c_str()) != 0);
     if (Document.FindChildElem("AUTOSIZED"))
-        Content.SetAutoSized(atoi(Document.GetChildData().c_str()) != 0);
-    Content.SetText(GetMgmObjectFactory()->CreateText(MgmWiden(Area->Name.c_str()).c_str(),
-        MgmWiden(Element->Name.c_str()).c_str()));
-    Content.bNamedText = true;
+        Text.SetAutoSized(atoi(Document.GetChildData().c_str()) != 0);
+    Text.SetText(GetMgmObjectFactory()->CreateText(MgmWiden(Area->Name.c_str()).c_str(),
+        MgmWiden(Child->Name.c_str()).c_str()));
+    Text.bNamedText = true;
 }
 
-// MgmFileReader::ReadImageContent
-void MgmFileReader::ReadImageContent(MgmImageContent &Content)
+// MgmFileReader::VisitImage
+void MgmFileReader::VisitImage(MgmImage &Image)
 {
     if (Document.FindChildElem("MATERIALLINK")) {
         MgmId Id;
@@ -64,29 +64,29 @@ void MgmFileReader::ReadImageContent(MgmImageContent &Content)
             Id = Value;
         }
         Document.FindChildElem("PACKAGE");
-        MagmaString FileName = Document.GetChildData();
-        MgmFile *MaterialFile;
-        if (_stricmp(FileName.c_str(), File->Name.c_str()) == 0)
-            MaterialFile = File;
+        MagmaString PackageName = Document.GetChildData();
+        MgmPackage *MaterialPackage;
+        if (_stricmp(PackageName.c_str(), Package->Name.c_str()) == 0)
+            MaterialPackage = Package;
         else
-            MaterialFile = FindMgmFile(Files, FileName.c_str());
+            MaterialPackage = FindMgmPackage(Packages, PackageName.c_str());
         MgmMaterial *Material = 0;
-        if (MaterialFile)
-            Material = MaterialFile->FindMaterial(Id);
+        if (MaterialPackage)
+            Material = MaterialPackage->FindMaterial(Id);
         if (!Material)
             NumErrors++;
-        Content.Material = Material;
+        Image.Material = Material;
         Document.OutOfElem();
     } else if (Document.FindChildElem("MATERIAL")) {
-        MgmMaterial *Material = File->FindNamedMaterial(Document.GetChildData().c_str());
-        Content.Material = Material;
+        MgmMaterial *Material = Package->FindNamedMaterial(Document.GetChildData().c_str());
+        Image.Material = Material;
     }
     if (Document.FindChildElem("BLENDINGMODE"))
-        Content.Blending = FindMgmNameIndex(MGMNAMES_Blending, Document.GetChildData().c_str());
+        Image.Blending = FindMgmNameIndex(MGMNAMES_Blending, Document.GetChildData().c_str());
 }
 
-// MgmFileReader::ReadSlider
-void MgmFileReader::ReadSlider(MgmSlider &Slider)
+// MgmFileReader::VisitSlider
+void MgmFileReader::VisitSlider(MgmSlider &Slider)
 {
     Document.FindChildElem("RANGEMIN");
     INT Min = atoi(Document.GetChildData().c_str());
@@ -126,12 +126,12 @@ void MgmFileReader::ReadSlider(MgmSlider &Slider)
     }
 }
 
-// MgmFileReader::ReadAreaContent
-void MgmFileReader::ReadAreaContent(MgmAreaContent &Content)
+// MgmFileReader::VisitAreaContent
+void MgmFileReader::VisitAreaContent(MgmAreaContent &Content)
 {
     if (Document.FindChildElem("LABEL")) {
         Content.SetDefaultText(GetMgmObjectFactory()->CreateText(
-            MgmWiden(Area->Name.c_str()).c_str(), MgmWiden(Element->Name.c_str()).c_str()));
+            MgmWiden(Area->Name.c_str()).c_str(), MgmWiden(Child->Name.c_str()).c_str()));
         Content.bNamedText = true;
     }
     if (Document.FindChildElem("MATERIALLINK")) {
@@ -144,28 +144,28 @@ void MgmFileReader::ReadAreaContent(MgmAreaContent &Content)
             Id = Value;
         }
         Document.FindChildElem("PACKAGE");
-        MagmaString FileName = Document.GetChildData();
-        MgmFile *MaterialFile;
-        if (_stricmp(FileName.c_str(), File->Name.c_str()) == 0)
-            MaterialFile = File;
+        MagmaString PackageName = Document.GetChildData();
+        MgmPackage *MaterialPackage;
+        if (_stricmp(PackageName.c_str(), Package->Name.c_str()) == 0)
+            MaterialPackage = Package;
         else
-            MaterialFile = FindMgmFile(Files, FileName.c_str());
+            MaterialPackage = FindMgmPackage(Packages, PackageName.c_str());
         MgmMaterial *Material = 0;
-        if (MaterialFile)
-            Material = MaterialFile->FindMaterial(Id);
+        if (MaterialPackage)
+            Material = MaterialPackage->FindMaterial(Id);
         if (!Material)
             NumErrors++;
         Content.DefaultMaterial = Material;
         Document.OutOfElem();
     } else if (Document.FindChildElem("MATERIAL")) {
-        MgmMaterial *Material = File->FindNamedMaterial(Document.GetChildData().c_str());
+        MgmMaterial *Material = Package->FindNamedMaterial(Document.GetChildData().c_str());
         Content.DefaultMaterial = Material;
     }
     if (Document.FindChildElem("TIMING")) {
         INT Timing = FindMgmNameIndex(MGMNAMES_Timing, Document.GetChildData().c_str());
         Content.Link.SetTiming(Timing);
     } else if (Document.FindChildElem("SYNCHRONIZED")) {
-        Content.Link.SetTiming(atoi(Document.GetChildData().c_str()) != 0 ? 2 : 0);
+        Content.Link.SetTiming(atoi(Document.GetChildData().c_str()) != 0 ? MGMTIMING_Synchronized : MGMTIMING_None);
     }
     Document.FindChildElem("LINK");
     Document.IntoElem();

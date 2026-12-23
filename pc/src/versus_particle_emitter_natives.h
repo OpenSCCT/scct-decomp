@@ -3,10 +3,10 @@
 #ifndef VERSUS_PARTICLE_EMITTER_NATIVES_H
 #define VERSUS_PARTICLE_EMITTER_NATIVES_H
 
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_arrays.h"
 #include "versus_min_max.h"
-#include "unreal_script.h"
+#include "versus_unreal_script.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 

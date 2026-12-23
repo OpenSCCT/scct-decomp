@@ -4,7 +4,7 @@
 #include "unreal_types.h"
 #include "versus_stats_arrays.h"
 #if !defined(VERSUS_PAWN_ACTION_EVENTS_H)
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #endif
 
 template<class Key, class Value> class TMap {

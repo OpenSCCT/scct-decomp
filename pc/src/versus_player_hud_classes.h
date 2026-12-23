@@ -8,8 +8,9 @@
 #include "versus_build.h"
 #include "unreal_containers.h"
 #include "versus_mgm_hud_pages.h"
-#include "versus_mgm.h"
-#include "versus_mgm_content.h"
+#include "versus_mgm_files.h"
+#include "versus_mgm_children.h"
+#include "versus_mgm_contents.h"
 
 struct FVector;
 class ASPlayerController;
@@ -64,26 +65,26 @@ public:
     MgmPackage *Options;
     TCHAR ClockLabel[20];
     MgmArea *Clock;
-    MgmTextContent *ClockText;
+    MgmText *ClockText;
     BYTE ClockActive;
     TCHAR HackLabel[20];
     MgmArea *HackTimer;
-    MgmTextContent *HackTime;
+    MgmText *HackTime;
     TCHAR AlarmLabel[20];
     MgmArea *AlarmTimer;
-    MgmTextContent *AlarmTime;
+    MgmText *AlarmTime;
     FString ObjectiveNames[2];
     MgmArea *ObjectiveTimers[2];
     MgmContent *ObjectiveTimes[2];
     MgmArea *Objective;
     TCHAR ObjectiveLabel[20];
-    MgmTextContent *ObjectiveText;
+    MgmText *ObjectiveText;
     INT LastObjectiveCount;
     BYTE Unknown274[4];
     MgmArea *Radar;
     MgmArea *CompassBackground;
     INT RadarIconLeft;
-    MgmImage *CompassImage;
+    MgmImageKeyframe *CompassImage;
     BYTE Unknown288[0x28c - 0x288];
     INT RadarTeammateCount;
     INT RadarEnemyCount;
@@ -105,11 +106,11 @@ public:
     MgmArea *GameMessage;
     MgmChild *TutorialMessageChild;
     MgmChild *ZoneMessageChild;
-    MgmTextContent *SystemMessageText;
-    MgmTextContent *StateMessageText;
-    MgmTextContent *GameMessageText;
-    MgmTextContent *TutorialMessageText;
-    MgmTextContent *ZoneMessageText;
+    MgmText *SystemMessageText;
+    MgmText *StateMessageText;
+    MgmText *GameMessageText;
+    MgmText *TutorialMessageText;
+    MgmText *ZoneMessageText;
     MgmArea *TutorialMessage;
     MgmArea *Heart[2];
     BYTE Unknown2b28[0x2b30 - 0x2b28];
@@ -122,9 +123,9 @@ public:
     MgmChild *PlayerChildren[4];
     MgmChild *ObjectiveChildren[4];
     MgmChild *LivesChildren[4];
-    MgmTextContent *PlayerText[4];
-    MgmTextContent *PlayerObjectiveText[4];
-    MgmTextContent *LivesText[4];
+    MgmText *PlayerText[4];
+    MgmText *PlayerObjectiveText[4];
+    MgmText *LivesText[4];
     TCHAR ObjectiveLabels[4][10];
     TCHAR LivesLabels[4][10];
     MgmChild *SpyIcons[4];
@@ -155,7 +156,7 @@ public:
     FLOAT EnergyGaugeHeight, EnergyReferenceValue;
     MgmArea *StickyCam;
     TArray<MgmChild *> StickyCamText;
-    MgmImage *StickyCamButtonImage;
+    MgmImageKeyframe *StickyCamButtonImage;
     MgmChild *StickyCamButton;
     MgmArea *CoopMove[4];
     MgmChild *CoopButton[4];
@@ -179,14 +180,14 @@ public:
     MgmChild *SoundUp, *SoundDown;
     MgmArea *Sound[4];
     MgmChild *ReticuleMessageChild;
-    MgmTextContent *ReticuleMessageText;
+    MgmText *ReticuleMessageText;
     MgmKeyframe *ReticuleMessageKeyframe;
     FString ReticuleMessage;
-    MgmTextContent *AmmoStockText;
+    MgmText *AmmoStockText;
     MgmArea *AmmoStock, *MessageAlert;
     MgmArea *InteractionMine;
     TArray<MgmChild *> MineLabels;
-    MgmImage *MineButtonImage;
+    MgmImageKeyframe *MineButtonImage;
     MgmChild *MineButton;
     INT AlarmCount;
     TArray<MgmChild *> AlarmIcons, AlarmIconsHigher, AlarmIconsLower, AlarmArrows;
@@ -195,16 +196,16 @@ public:
     bool GasMaskActive;
     MgmArea *BackpackPage0;
     FString BackpackLabels0[4];
-    MgmTextContent *BackpackText0[4];
-    MgmImageContent *BackpackIcons0[4];
+    MgmText *BackpackText0[4];
+    MgmImage *BackpackIcons0[4];
     MgmArea *BackpackPage1;
     FString BackpackLabels1[4];
-    MgmTextContent *BackpackText1[4];
-    MgmImageContent *BackpackIcons1[4];
+    MgmText *BackpackText1[4];
+    MgmImage *BackpackIcons1[4];
     MgmArea *BackpackPage2;
     FString BackpackLabels2[4];
-    MgmTextContent *BackpackText2[4];
-    MgmImageContent *BackpackIcons2[4];
+    MgmText *BackpackText2[4];
+    MgmImage *BackpackIcons2[4];
     MgmArea *Droplets, *StickShock2, *StickShock, *Extinguisher;
     INT LastProjectionStop;
     MgmArea *MoveMerc, *Flash;

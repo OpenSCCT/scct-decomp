@@ -1,6 +1,6 @@
 // versus_core_linker_constructors.cpp -- constructors of the package linkers
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_app_memzero.h"
 #include "versus_core_archive.h"
 

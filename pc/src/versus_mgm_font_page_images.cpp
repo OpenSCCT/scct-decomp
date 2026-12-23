@@ -1,39 +1,10 @@
 // versus_mgm_font_page_images.cpp -- loads the pages of a Magma font from TGA files
 
 #include "versus_mgm_heap.h"
-#include "unreal_types.h"
+#include "versus_mgm_fonts.h"
+#include "versus_mgm_globals.h"
+
 #include <sstream>
-
-// Class and member names are invented.
-
-// Where a font is read from.
-class MgmReader {
-public:
-    virtual ~MgmReader();
-    virtual bool Open(const char *Path);
-    virtual void Close();
-    virtual void Read(void *Buffer, INT Bytes);
-};
-
-// What the program around the library supplies.
-class MgmHostObject {
-public:
-    virtual void VirtualSlot0();
-    virtual MgmReader *CreateReader();
-};
-
-MgmHostObject *GetMgmHost();
-
-// A named part of a package.
-class MgmResource {
-public:
-    virtual ~MgmResource();
-    void SetName(const char *InName);
-
-protected:
-    INT References;
-    char Name[0x40];
-};
 
 // The header of a TGA image.
 struct MgmTgaHeader {
@@ -51,93 +22,64 @@ struct MgmTgaHeader {
     BYTE Descriptor;
 };
 
-class MgmFont : public MgmResource {
-public:
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual bool CreateTextures();
-    virtual bool LoadPages(const char *Folder, INT Set);
-
-    bool Load(const char *Folder, const char *InName, INT Set);
-    bool LoadPageImages(const char *Folder);
-    bool Read(MgmReader *Reader, INT &Version);
-    void ReleasePageData();
-
-private:
-    BYTE unk_48[0x464 - 0x48];
-    INT PageFormat;
-    _WORD *PageWidths;
-    _WORD *PageHeights;
-    BYTE PageCount;
-    BYTE **PageData;
-};
-
 // The colour of a pixel that is read past.
 static BYTE GSkippedColor[3];
-
-// What stands between a font's name and a page's number: one space, in writable data.
-extern char GMgmPageSeparator[];
 
 // MgmFont::LoadPageImages
 bool MgmFont::LoadPageImages(const char *Folder)
 {
+    MgmStream *Stream;
     for (INT i = 0; i < PageCount; i++) {
         PageData[i] = 0;
         std::basic_ostringstream<char, std::char_traits<char>, MagmaAllocator<char> > Path;
         Path << Folder << Name << GMgmPageSeparator << i << ".tga";
-        MgmReader *Reader = GetMgmHost()->CreateReader();
-        if (!Reader)
+        Stream = GetMgmHost()->CreateStream();
+        if (!Stream)
             return false;
-        if (!Reader->Open(Path.str().c_str())) {
-            delete Reader;
+        if (!Stream->Open(Path.str().c_str())) {
+            delete Stream;
             return false;
         }
 
         MgmTgaHeader Header;
-        Reader->Read(&Header.CommentLength, sizeof(Header.CommentLength));
-        Reader->Read(&Header.PaletteType, sizeof(Header.PaletteType));
-        Reader->Read(&Header.ImageType, sizeof(Header.ImageType));
-        Reader->Read(&Header.PaletteStart, sizeof(Header.PaletteStart));
-        Reader->Read(&Header.PaletteCount, sizeof(Header.PaletteCount));
-        Reader->Read(&Header.PaletteBits, sizeof(Header.PaletteBits));
-        Reader->Read(&Header.Left, sizeof(Header.Left));
-        Reader->Read(&Header.Top, sizeof(Header.Top));
-        Reader->Read(&Header.Width, sizeof(Header.Width));
-        Reader->Read(&Header.Height, sizeof(Header.Height));
-        Reader->Read(&Header.BitsPerPixel, sizeof(Header.BitsPerPixel));
-        Reader->Read(&Header.Descriptor, sizeof(Header.Descriptor));
+        Stream->Read(&Header.CommentLength, sizeof(Header.CommentLength));
+        Stream->Read(&Header.PaletteType, sizeof(Header.PaletteType));
+        Stream->Read(&Header.ImageType, sizeof(Header.ImageType));
+        Stream->Read(&Header.PaletteStart, sizeof(Header.PaletteStart));
+        Stream->Read(&Header.PaletteCount, sizeof(Header.PaletteCount));
+        Stream->Read(&Header.PaletteBits, sizeof(Header.PaletteBits));
+        Stream->Read(&Header.Left, sizeof(Header.Left));
+        Stream->Read(&Header.Top, sizeof(Header.Top));
+        Stream->Read(&Header.Width, sizeof(Header.Width));
+        Stream->Read(&Header.Height, sizeof(Header.Height));
+        Stream->Read(&Header.BitsPerPixel, sizeof(Header.BitsPerPixel));
+        Stream->Read(&Header.Descriptor, sizeof(Header.Descriptor));
         if (Header.CommentLength != 0 || Header.PaletteType != 0
             || (Header.ImageType != 3 && Header.ImageType != 2) || Header.PaletteStart != 0
             || Header.PaletteCount != 0 || Header.PaletteBits != 0 || Header.Left != 0
             || Header.Top != 0 || Header.Width != PageWidths[i] || Header.Height != PageHeights[i]
             || (Header.BitsPerPixel != 8 && Header.BitsPerPixel != 32)) {
-            Reader->Close();
-            delete Reader;
+            Stream->Close();
+            delete Stream;
             return false;
         }
 
         PageData[i] = (BYTE *)MagmaMalloc(PageHeights[i] * PageWidths[i], 0);
         for (INT Pixel = 0; Pixel < PageHeights[i] * PageWidths[i]; Pixel++) {
             if (Header.BitsPerPixel == 32)
-                Reader->Read(GSkippedColor, sizeof(GSkippedColor));
-            Reader->Read(&PageData[i][Pixel], sizeof(BYTE));
+                Stream->Read(GSkippedColor, sizeof(GSkippedColor));
+            Stream->Read(&PageData[i][Pixel], sizeof(BYTE));
         }
-        Reader->Close();
-        delete Reader;
+        Stream->Close();
+        delete Stream;
     }
     return true;
 }
 
 // MgmFont::LoadPages
-bool MgmFont::LoadPages(const char *Folder, INT Set)
+bool MgmFont::LoadPages(const char *Folder, MgmPackage *Package)
 {
-    if (PageFormat < 0 || PageFormat > 1)
+    if (Format < 0 || Format > 1)
         return false;
     return LoadPageImages(Folder);
 }

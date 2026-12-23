@@ -3,6 +3,8 @@
 #include "unreal_types.h"
 #include "versus_app_instance.h"
 #include "versus_windows_gdi_types.h"
+#include "versus_window_delegate.h"
+#include "versus_object_globals.h"
 
 typedef int BOOL, INT, INT_PTR;
 typedef unsigned int UINT, WPARAM;
@@ -112,10 +114,6 @@ inline INT appStrlen(const TCHAR* S) { return wcslen(S); }
 inline INT appStricmp(const TCHAR* A, const TCHAR* B) { return _wcsicmp(A, B); }
 inline TCHAR* appStrcpy(TCHAR* Dest, const TCHAR* Src) { return wcscpy(Dest, Src); }
 
-extern TCHAR GWindowsDir[256];
-extern TCHAR GSystemDir[256];
-extern TCHAR GModuleFile[256];
-
 // RVA 0x69e0: cache the OS directories and the executable path, mapping .ICD to .EXE.
 void InitLauncherPaths()
 {
@@ -137,12 +135,6 @@ public:
 	{
 		return ArrayNum ? Data : L"";
 	}
-};
-
-class FCommandTarget
-{
-public:
-	virtual void Unused();
 };
 
 class WWindow : public FCommandTarget

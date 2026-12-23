@@ -3,7 +3,7 @@
 
 // Network objects used by native property replication.
 #if !defined(VERSUS_PAWN_ACTION_EVENTS_H)
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #endif
 
 // Core.PackageMap: 0x70 bytes.

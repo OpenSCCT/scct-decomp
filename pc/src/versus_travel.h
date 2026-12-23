@@ -11,6 +11,7 @@
 #include "versus_known_match.h"
 #include "versus_travel_globals.h"
 #include "versus_core_names.h"
+#include "versus_ubi_globals.h"
 
 double __cdecl appSeconds();
 
@@ -231,8 +232,6 @@ public:
 // What the host announces about itself.
 extern INT     _server_locked;
 extern INT     _server_punkbuster;
-extern FString GKnownMapName;       // 0x10cbca68
-extern FString GKnownServerName;    // 0x10cbca74
 
 // One player who asked to be let in; 0xc0 bytes.
 struct FTravelRequest {

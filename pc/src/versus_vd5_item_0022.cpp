@@ -11,6 +11,7 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 #include "versus_core_field_iterator.h"
+#include "versus_fast_math_tables.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -22,13 +23,12 @@ __declspec(noinline) INT appRound(FLOAT F) { return appFloor(F + 0.5f); }
 
 // 0x12050: appCeilLogTwo. Retail keeps it out of line; the linker passes
 // its argument in EDX.
-extern const BYTE CeilLogTable_12050[256];
 __declspec(noinline) BYTE appCeilLogTwo(DWORD Arg)
 {
     if (--Arg == (DWORD)-1)
         return 0;
     BYTE Shift = Arg <= 0x10000 ? (Arg <= 0x100 ? 0 : 8) : (Arg <= 0x1000000 ? 16 : 24);
-    return Shift + CeilLogTable_12050[Arg >> Shift];
+    return Shift + GCeilLogTable[Arg >> Shift];
 }
 
 template<class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }

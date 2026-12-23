@@ -9,7 +9,7 @@ class MgmArea;
 class MgmChild;
 class APlayerController;
 class ASHud;
-struct MgmTextContent;
+class MgmText;
 class USound;
 class MgmPackage;
 class ASPlayerController;
@@ -102,7 +102,7 @@ public:
     MgmChild *SpyLivesSuddenDeath, *MercLivesSuddenDeath;
     MgmArea *ConnectedPlayers;
     MgmChild *PlayerChildren[4], *ObjectiveChildren[4], *LivesChildren[4];
-    MgmTextContent *PlayerText[4], *ObjectiveText[4], *LivesText[4];
+    MgmText *PlayerText[4], *ObjectiveText[4], *LivesText[4];
     TCHAR ObjectiveLabels[4][10], LivesLabels[4][10];
     MgmChild *SpyIcons[4], *MercIcons[4], *SpectatorIcons[4];
     BYTE Tutorial;

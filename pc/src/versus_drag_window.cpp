@@ -1,5 +1,6 @@
 // versus_drag_window.cpp -- the window that takes the mouse while a splitter is dragged
 #include "versus_property_items.h"
+#include "versus_window_globals.h"
 
 #define VK_ESCAPE 0x1b
 #define PATINVERT 0x005a0049
@@ -12,8 +13,6 @@ __declspec(dllimport) HANDLE __stdcall SelectObject(HDC DC, HANDLE Object);
 __declspec(dllimport) INT __stdcall PatBlt(HDC DC, INT X, INT Y, INT Width, INT Height,
     DWORD Operation);
 }
-
-extern HBRUSH BrushWhite;
 
 // FAKEMATCH: the original is WWindow::GetCursorPos, 0x214910. The link expands it here and calls it in
 // other functions, so this copy has its body.

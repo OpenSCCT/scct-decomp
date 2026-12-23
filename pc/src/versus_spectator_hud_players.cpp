@@ -5,8 +5,9 @@
 #include "versus_game_replication_info.h"
 #include "versus_mgm_hud_pages.h"
 #include "versus_hud_objective_types.h"
-#include "versus_mgm.h"
-#include "versus_mgm_content.h"
+#include "versus_mgm_files.h"
+#include "versus_mgm_children.h"
+#include "versus_mgm_contents.h"
 #include "versus_mgm_localize.h"
 
 TCHAR *IntToString(INT Value);
@@ -23,18 +24,18 @@ void SpectatorHudPage::UpdateConnectedPlayers()
         for (INT Index = 0; Index < Game->PRIArray.Num(); ++Index) {
             APlayerReplicationInfo *Player = Game->PRIArray(Index);
             if (!Player->bOnlySpectator && Player->Team->TeamIndex == 0) {
-                PlayerText[Row]->SetExternalText(*Player->PlayerName);
+                PlayerText[Row]->SetText(*Player->PlayerName);
                 if (Player->NumLives < 100)
                     appStrcpy(LivesLabels[Row], IntToString(Player->NumLives));
                 else
                     appStrcpy(LivesLabels[Row], LocalizeMgm(NAME_Inifite_Short));
-                LivesText[Row]->SetExternalText(LivesLabels[Row]);
+                LivesText[Row]->SetText(LivesLabels[Row]);
 
                 if (Controller->GameReplicationInfo->GameMode == GM_DeathMatch)
                     appSprintf(ObjectiveLabels[Row], IntToString(Player->Kills));
                 else
                     appSprintf(ObjectiveLabels[Row], IntToString(Player->iNbObjectivesTaken));
-                ObjectiveText[Row]->SetExternalText(ObjectiveLabels[Row]);
+                ObjectiveText[Row]->SetText(ObjectiveLabels[Row]);
                 MercIcons[Row]->Visible = 0;
                 SpectatorIcons[Row]->Visible = 0;
                 ++Row;
@@ -43,14 +44,14 @@ void SpectatorHudPage::UpdateConnectedPlayers()
         for (INT Index = 0; Index < Game->PRIArray.Num(); ++Index) {
             APlayerReplicationInfo *Player = Game->PRIArray(Index);
             if (!Player->bOnlySpectator && Player->Team->TeamIndex == 1) {
-                PlayerText[Row]->SetExternalText(*Player->PlayerName);
+                PlayerText[Row]->SetText(*Player->PlayerName);
                 if (Player->NumLives < 100)
                     appStrcpy(LivesLabels[Row], IntToString(Player->NumLives));
                 else
                     appStrcpy(LivesLabels[Row], LocalizeMgm(NAME_Inifite_Short));
-                LivesText[Row]->SetExternalText(LivesLabels[Row]);
+                LivesText[Row]->SetText(LivesLabels[Row]);
                 appSprintf(ObjectiveLabels[Row], IntToString(Player->Kills));
-                ObjectiveText[Row]->SetExternalText(ObjectiveLabels[Row]);
+                ObjectiveText[Row]->SetText(ObjectiveLabels[Row]);
                 SpyIcons[Row]->Visible = 0;
                 SpectatorIcons[Row]->Visible = 0;
                 ++Row;
@@ -60,7 +61,7 @@ void SpectatorHudPage::UpdateConnectedPlayers()
             APlayerReplicationInfo *Player = Game->PRIArray(Index);
             if (Player->bOnlySpectator
                 && ((Game->ServerOnly && !Player->bIAmServer) || !Game->ServerOnly)) {
-                PlayerText[Row]->SetExternalText(*Player->PlayerName);
+                PlayerText[Row]->SetText(*Player->PlayerName);
                 ObjectiveChildren[Row]->Visible = 0;
                 LivesChildren[Row]->Visible = 0;
                 SpyIcons[Row]->Visible = 0;

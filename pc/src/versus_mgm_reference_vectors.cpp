@@ -1,13 +1,13 @@
-// versus_mgm_reference_vectors.cpp -- std::vector members for lists of counted references
+// versus_mgm_reference_vectors.cpp -- std::vector members for lists of counted References
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_reference.h"
+#include "versus_mgm_contents.h"
 
 // Two object classes held by reference, one per copy of the list code. Names are guesses.
-struct MgmFontPage : SharedObject {
+struct MgmFontPage : MgmReferenceCounted {
 };
 
-struct MgmImagePage : SharedObject {
+struct MgmImagePage : MgmReferenceCounted {
 };
 
 template void std::vector<MgmReference<MgmFontPage>, MagmaAllocator<MgmReference<MgmFontPage> > >

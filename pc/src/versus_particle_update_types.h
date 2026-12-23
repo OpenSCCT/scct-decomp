@@ -4,7 +4,7 @@
 #define VERSUS_PARTICLE_UPDATE_TYPES_H
 
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 extern "C" __declspec(dllimport) double __cdecl floor(double);

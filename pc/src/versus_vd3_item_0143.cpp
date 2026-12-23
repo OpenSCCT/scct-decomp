@@ -5,7 +5,7 @@
 // at 0x2c that zeroes itself (with a TArray at its end), four further arrays and a
 // string. Class and member names were not recovered.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_memory_operators.h"
 
 typedef unsigned short TCHAR;

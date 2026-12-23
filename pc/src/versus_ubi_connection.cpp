@@ -24,7 +24,7 @@ CCurMessage::~CCurMessage()
 CConnection::CConnection()
 {
     Element = 0;
-    UbiCopyText( Address, unk_10c74eec );
+    UbiCopyText( Address, GUbiEmptyText );
     Port = 0;
     Id = 0;
     Kind = 0;
@@ -115,7 +115,7 @@ CCurMessage* CConnection::GetMessage()
 // CConnectionList::~CConnectionList
 CConnectionList::~CConnectionList()
 {
-    UbiCopyText( Address, unk_10c74eec );
+    UbiCopyText( Address, GUbiEmptyText );
     RemoveAll();
 }
 

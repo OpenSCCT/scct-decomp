@@ -6,7 +6,7 @@
 void MercBinocularHudPage::UpdateSpeak()
 {
     if (Controller->VoiceChatTarget) {
-        SpeakText->SetExternalText(LocalizeMgm(NAME_TextChat2, NAME_HUD));
+        SpeakText->SetText(LocalizeMgm(NAME_TextChat2, NAME_HUD));
         if (!Speak->Visible) {
             Speak->SetVisible(1, 1);
             HideMgmChild(Speak, "Element4");
@@ -22,7 +22,7 @@ void MercBinocularHudPage::UpdateSpeak()
 void SpyBinocularHudPage::UpdateSpeak()
 {
     if (Controller->VoiceChatTarget) {
-        SpeakText->SetExternalText(LocalizeMgm(NAME_TextChat2, NAME_HUD));
+        SpeakText->SetText(LocalizeMgm(NAME_TextChat2, NAME_HUD));
         if (!Speak->Visible) {
             Speak->SetVisible(1, 1);
             HideMgmChild(Speak, "Element4");

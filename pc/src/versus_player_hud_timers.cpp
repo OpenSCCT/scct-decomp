@@ -26,7 +26,7 @@ void MgmPlayerHud::UpdateClock()
     if (!Clock->Visible)
         Clock->SetVisible(1, 1);
     appSprintf(ClockLabel, L"%u:%02u", Minutes, 59 - Controller->GameReplicationInfo->ElapsedTime % 60);
-    ClockText->SetExternalText(ClockLabel);
+    ClockText->SetText(ClockLabel);
 }
 
 void MgmPlayerHud::UpdateHackTimer()
@@ -38,7 +38,7 @@ void MgmPlayerHud::UpdateHackTimer()
             ASTriggerInteraction *Trigger = static_cast<ASTriggerInteraction *>(Hud->ActorToDraw(i));
             INT Seconds = INT(Trigger->MinTriggerTime - Controller->GameReplicationInfo->ElapsedTime) + 1;
             appSprintf(HackLabel, L"0:%02u", Max(0, Seconds));
-            HackTime->SetExternalText(HackLabel);
+            HackTime->SetText(HackLabel);
             if (!HackTimer->Visible) {
                 HackTimer->SetVisible(1, 1);
                 HackTimer->SetTime(0, 1);
@@ -63,7 +63,7 @@ void MgmPlayerHud::UpdateAlarmTimer()
             INT Seconds = Alarm->Duration - Controller->GameReplicationInfo->ElapsedTime + Alarm->StartTime;
             if (Seconds > 0) {
                 appSprintf(AlarmLabel, L"0:%02u", Seconds % 60);
-                AlarmTime->SetExternalText(AlarmLabel);
+                AlarmTime->SetText(AlarmLabel);
                 if (!AlarmTimer->Visible) {
                     AlarmTimer->SetVisible(1, 1);
                     AlarmTimer->SetFrame(0, 1);

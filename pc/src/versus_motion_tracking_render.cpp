@@ -1,11 +1,9 @@
 // versus_motion_tracking_render.cpp -- UCanvas: the motion tracking overlay of the HUD
 #include "versus_motion_tracking_render.h"
+#include "versus_hud_globals.h"
 
 // Names invented: the colors of the sweep bar, the text and the frame of a target that is not
 // marked ItsMyFriend.
-extern FColor GMotionLockColor;
-extern FColor GMotionTextColor;
-extern FColor GMotionFrameColor;
 
 // The values of SBase.SMotionTrackingVision's script constants remanencetime and remanenceecho.
 // Declared extern so that the link gives EchoTime a name of its own.

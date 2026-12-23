@@ -5,7 +5,7 @@
 #include "versus_mgm_hud_pages.h"
 #include "versus_mgm_hud_context.h"
 #include "versus_mgm_bindings.h"
-#include "versus_mgm_content.h"
+#include "versus_mgm_contents.h"
 
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
@@ -38,13 +38,13 @@ void SpectatorHudPage::InitResources()
 
     FindMgmChild(Spectator, "bouton01")->Visible = 0;
     FindMgmChild(Spectator, "bouton02")->Visible = 0;
-    static_cast<MgmTextContent *>(RespawnTime->Content)->SetExternalText(RespawnLabel);
-    static_cast<MgmTextContent *>(FindMgmChild(Spectator, "textNbObjectives")->Content)->SetExternalText(ObjectivesLabel);
-    static_cast<MgmTextContent *>(NumTeamLives->Content)->SetExternalText(TeamLivesLabel);
-    static_cast<MgmTextContent *>(FindMgmChild(Spectator, "textNbRemainingTime")->Content)->SetExternalText(RemainingTimeLabel);
-    static_cast<MgmTextContent *>(FindMgmChild(Spectator, "textNbDeaths")->Content)->SetExternalText(DeathsLabel);
-    static_cast<MgmTextContent *>(FindMgmChild(Spectator, "textPlayerWatched")->Content)->SetExternalText(WatchedPlayerLabel);
-    static_cast<MgmTextContent *>(FindMgmChild(Spectator, "textTip")->Content)->SetExternalText(TipLabel);
+    static_cast<MgmText *>(RespawnTime->Content)->SetText(RespawnLabel);
+    static_cast<MgmText *>(FindMgmChild(Spectator, "textNbObjectives")->Content)->SetText(ObjectivesLabel);
+    static_cast<MgmText *>(NumTeamLives->Content)->SetText(TeamLivesLabel);
+    static_cast<MgmText *>(FindMgmChild(Spectator, "textNbRemainingTime")->Content)->SetText(RemainingTimeLabel);
+    static_cast<MgmText *>(FindMgmChild(Spectator, "textNbDeaths")->Content)->SetText(DeathsLabel);
+    static_cast<MgmText *>(FindMgmChild(Spectator, "textPlayerWatched")->Content)->SetText(WatchedPlayerLabel);
+    static_cast<MgmText *>(FindMgmChild(Spectator, "textTip")->Content)->SetText(TipLabel);
 
     {
         INT NumTut, NumTeam;
@@ -72,13 +72,13 @@ void SpectatorHudPage::InitResources()
     LivesChildren[3] = FindMgmChild(ConnectedPlayers, "PCText_Lives4");
 
     for (INT i = 0; i < 4; ++i) {
-        PlayerText[i] = static_cast<MgmTextContent *>(PlayerChildren[i]->Content);
-        ObjectiveText[i] = static_cast<MgmTextContent *>(ObjectiveChildren[i]->Content);
-        LivesText[i] = static_cast<MgmTextContent *>(LivesChildren[i]->Content);
+        PlayerText[i] = static_cast<MgmText *>(PlayerChildren[i]->Content);
+        ObjectiveText[i] = static_cast<MgmText *>(ObjectiveChildren[i]->Content);
+        LivesText[i] = static_cast<MgmText *>(LivesChildren[i]->Content);
         appSprintf(LivesLabels[i], L"");
         appSprintf(ObjectiveLabels[i], L"");
-        ObjectiveText[i]->SetExternalText(ObjectiveLabels[i]);
-        LivesText[i]->SetExternalText(LivesLabels[i]);
+        ObjectiveText[i]->SetText(ObjectiveLabels[i]);
+        LivesText[i]->SetText(LivesLabels[i]);
     }
 
     SpyIcons[0] = FindMgmChild(ConnectedPlayers, "IcoSpy1");

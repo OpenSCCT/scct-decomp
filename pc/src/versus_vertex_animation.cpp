@@ -1,7 +1,7 @@
 // Named sequence lookups on legacy vertex mesh instances.
 #include "versus_build.h"
 #include "versus_core_names.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_animation_sequence.h"
 
 class UPrimitive : public UObject {

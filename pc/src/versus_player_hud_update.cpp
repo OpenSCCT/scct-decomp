@@ -20,7 +20,7 @@ bool MgmPlayerHud::UpdateScreen(INT Message, INT Argument)
     if (Controller->GameReplicationInfo && Controller->PlayerReplicationInfo && Active) {
         Active = 0;
         for (INT i = 0; i < Page->NumChildren(); ++i) {
-            MgmArea *Child = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Area;
+            MgmArea *Child = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Link.Area;
             Child->SetTime(0, 1);
             Child->SetPlaying(0);
         }

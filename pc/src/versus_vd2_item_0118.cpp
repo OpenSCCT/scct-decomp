@@ -11,13 +11,13 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_object_globals.h"
 
 enum { INDEX_NONE = -1 };
 enum { CLASS_IsAUProperty = 0x8000 };
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-extern DWORD GCRCTable[256];
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }

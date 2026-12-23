@@ -1,6 +1,6 @@
 // versus_level_command_iterators.cpp -- object iterators the level's console commands use
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 template<class T> class TObjectArray {
 public:

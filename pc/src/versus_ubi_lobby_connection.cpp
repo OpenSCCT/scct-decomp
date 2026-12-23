@@ -6,7 +6,7 @@
 bool CLobbySrvConnectionList::AddRoom( int RoomId, int ServerId )
 {
     if ( !HasServer( ServerId ) ) {
-        AddServer( ServerId, unk_10c74eec, 0 );
+        AddServer( ServerId, GUbiEmptyText, 0 );
     }
 
     UbiAddressMap::iterator Server = Addresses.find( ServerId );

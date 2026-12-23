@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_render_globals.h"
 
 #define NULL 0
 #define INDEX_NONE (-1)
@@ -220,7 +221,6 @@ struct FStaticMeshVertex
     FVector Normal;                             // +0x0c
 };
 
-extern INT GCollisionCheckTag;                  // 0x10c92294
 extern INT GTriangleCheckTags[];                // 0x10c8bc10
 
 struct FStaticMeshCollisionCheck

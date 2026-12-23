@@ -2,7 +2,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_globals.h"
-
+#include "versus_input_globals.h"
+#include "versus_object_globals.h"
 
 extern "C" __declspec(dllimport) DWORD __stdcall GetLastError();
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsncpy(TCHAR *, const TCHAR *, unsigned int);
@@ -13,9 +14,6 @@ class UObject {
 public:
     static void StaticShutdownAfterError();
 };
-
-extern UBOOL unk_10c96908;              // cleared with GIsRunning; not identified
-extern TCHAR GErrorHist[4096];
 
 inline INT appStrlen(const TCHAR *String)
 {

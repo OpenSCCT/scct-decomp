@@ -1,21 +1,7 @@
 // versus_mgm_screen_handlers.cpp -- MgmScreen: construction, input handlers and closing
 #include "versus_mgm_screen_types.h"
-
-// The library's page visitor. Only the slots a page calls are named by number.
-class MgmPageVisitor {
-public:
-    virtual ~MgmPageVisitor() {}
-    virtual void VisitorSlot1();
-    virtual void VisitorSlot2();
-    virtual void VisitorSlot3();
-    virtual void VisitorSlot4();
-    virtual void VisitorSlot5();
-    virtual void VisitorSlot6();
-    virtual void VisitorSlot7();
-    virtual void VisitorSlot8();
-
-    void VisitPage(MgmPage *Page);
-};
+#include "versus_mgm_children.h"
+#include "versus_mgm_page_visitor.h"
 
 // GetMgmScreen
 MgmScreen *GetMgmScreen(INT Index)
@@ -60,17 +46,17 @@ bool CloseMgmScreen()
         return false;
     GMgmScreens[GMgmScreenIndex]->CloseScreen();
     MgmPageVisitor Visitor;
-    Visitor.VisitPage(GMgmScreens[GMgmScreenIndex]->Page);
+    Visitor.VisitPage(*GMgmScreens[GMgmScreenIndex]->Page);
     if (GMgmScreens[GMgmScreenIndex]->DeleteOnClose)
         delete GMgmScreens[GMgmScreenIndex];
     GMgmScreens[GMgmScreenIndex] = 0;
     GMgmScreenIndex--;
-    GMgmMenuSystem->PageStack.PopPage(false, 0);
+    GMgmMenuSystem->Pages.PopPage(false, 0);
     return true;
 }
 
 // MgmScreen::PushPageHandler
-void MgmScreen::PushPageHandler(MgmHandlerReference Handler)
+void MgmScreen::PushPageHandler(MgmPageHandlerReference Handler)
 {
     Page->PushHandler(Handler);
     NumPageHandlers++;

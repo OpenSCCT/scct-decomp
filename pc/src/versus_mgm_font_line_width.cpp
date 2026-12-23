@@ -1,6 +1,6 @@
 // versus_mgm_font_line_width.cpp -- measures a line of text in a Magma bitmap font
 
-#include "versus_magma_font_draw.h"
+#include "versus_mgm_fonts.h"
 
 // MgmFont::GetLineWidth
 INT MgmFont::GetLineWidth(const TCHAR *Text)

@@ -7,9 +7,9 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_globals.h"
+#include "versus_object_globals.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
-extern DWORD GCRCTable[256];
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
 
 // appStrihash (RVA 0xf6b0; defined so the link gives it its retail register

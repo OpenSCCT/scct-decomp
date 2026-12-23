@@ -5,6 +5,7 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 #include "versus_core_file_manager.h"
+#include "versus_object_globals.h"
 
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr(const TCHAR*, const TCHAR*);
@@ -267,7 +268,6 @@ extern "C" __declspec(dllimport) void* __cdecl memmove(void*, const void*, unsig
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR*, const TCHAR*);
 extern const TCHAR ConfigParseTag[];          // 0x10c71080
 class FOutputDevice;
-extern DWORD GCRCTable[256];                  // 0x10c78cd0
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c - ('a' - 'A')); }
 #pragma auto_inline(off)
 DWORD appStrihash(const TCHAR* Data)          // RVA 0xf6b0

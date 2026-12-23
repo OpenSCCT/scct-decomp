@@ -3,7 +3,7 @@
 #define VERSUS_CORE_CLASSES_H
 
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 // Core.Exporter: 0x40 bytes, 24 virtual functions
 class UExporter : public UObject {

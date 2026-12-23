@@ -5,28 +5,7 @@
 // invented.
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_elements.h"
-
-// Acts on the area a link names.
-class MgmLinkAction : public MgmAction {
-public:
-    virtual void Accept(MgmVisitor &Visitor);
-    virtual void Execute() = 0;
-
-    MgmAreaLink Link;
-};
-
-class MgmStopAction : public MgmLinkAction {
-public:
-    virtual void Accept(MgmVisitor &Visitor);
-    virtual void Execute();
-};
-
-class MgmContinueAction : public MgmLinkAction {
-public:
-    virtual void Accept(MgmVisitor &Visitor);
-    virtual void Execute();
-};
+#include "versus_mgm_contents.h"
 
 // MgmStopAction::Execute
 void MgmStopAction::Execute()

@@ -29,9 +29,9 @@ void MgmPlayerHud::UpdateSpeak()
         return;
     }
     if (!Controller->CanTalkToGuy() && !bNear)
-        SpeakText->SetExternalText(LocalizeMgm(NAME_TextChat2, NAME_HUD));
+        SpeakText->SetText(LocalizeMgm(NAME_TextChat2, NAME_HUD));
     else
-        SpeakText->SetExternalText(LocalizeMgm(NAME_TextChat1, NAME_HUD));
+        SpeakText->SetText(LocalizeMgm(NAME_TextChat1, NAME_HUD));
     if (!Speak->Visible) {
         Speak->SetVisible(1, 1);
         HideMgmChild(Speak, "Element1");

@@ -13,6 +13,7 @@
 #include "versus_travel_globals.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_ubi_globals.h"
 
 typedef unsigned int UINT;
 
@@ -139,7 +140,6 @@ public:
     bool ReceivedText(const TCHAR *ServerURL, UNetConnection *From, const TCHAR *Text);
 };
 
-extern UBOOL GConnectionAsServerOnly;           // the host itself does not play
 extern INT _lan_mode;
 
 // One package both ends agreed on: 0x44 bytes.

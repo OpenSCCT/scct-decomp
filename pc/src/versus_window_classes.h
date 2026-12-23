@@ -3,7 +3,7 @@
 #define VERSUS_WINDOW_CLASSES_H
 
 #include "versus_build.h"
-#include "unreal_subsystem.h"
+#include "versus_unreal_subsystem.h"
 
 // Window.WindowManager: 0x28 bytes, 23 virtual functions
 class UWindowManager : public USubsystem {

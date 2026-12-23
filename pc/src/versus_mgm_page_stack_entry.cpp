@@ -1,6 +1,8 @@
-#include "versus_mgm_page_stack.h"
+// versus_mgm_page_stack_entry.cpp -- one open page of the Magma library
 
-MgmPageStackEntry::MgmPageStackEntry(MgmArea *InPage, bool InTopLevel, signed char InPriority)
-    : Page(InPage), TopLevel(InTopLevel), Priority(InPriority)
+#include "versus_mgm_menu_system.h"
+
+MgmPageStackEntry::MgmPageStackEntry(MgmPage *InPage, bool bInTopLevel, signed char InPriority)
+    : Page(InPage), bTopLevel(bInTopLevel), Priority(InPriority)
 {
 }

@@ -3,7 +3,8 @@
 // The destructor of MgmTextEntry is the one the compiler writes.
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_elements.h"
+#include "versus_mgm_contents.h"
+#include "versus_mgm_fonts.h"
 
 // MgmTextEntry::Tick
 void MgmTextEntry::Tick(FLOAT, FLOAT DeltaSeconds)
@@ -30,7 +31,7 @@ void MgmTextEntry::PlaceCaret(MgmWidget &, const MgmPoint &Position)
 {
     MgmChild *Child = FindLabel();
     if (Child) {
-        MgmLabel *Label = (MgmLabel *)Child->Content;
+        MgmText *Label = (MgmText *)Child->Content;
         FLOAT Scale = Label->GetScale();
         const MgmPositionKeyframe *Origin = (const MgmPositionKeyframe *)Keyframe;
         const MgmPositionKeyframe *LabelOrigin = (const MgmPositionKeyframe *)Label->Keyframe;
@@ -41,7 +42,7 @@ void MgmTextEntry::PlaceCaret(MgmWidget &, const MgmPoint &Position)
         CaretIndex = Text.length();
         if (X >= Limit) {
             for (INT i = 0; i < CaretIndex; i++) {
-                MgmFont *Font = Label->Font;
+                MgmFontBase *Font = Label->Font;
                 INT CharacterWidth = Font->GetCharacterWidth(Text[i]);
                 if ((CharacterWidth * 0.5f + Width) * Scale > X) {
                     CaretIndex = i;
@@ -64,15 +65,15 @@ MgmTextEntry::MgmTextEntry()
 void MgmTextEntry::OnStateChanged(MgmWidget &Widget, INT)
 {
     MgmStateArea *Area = (MgmStateArea *)Background.Area;
-    if (Area && (Area->GetType() == 2 || Area->GetType() == 3)) {
-        Area->SetState(Widget.GetState(), 1, Background.Timing->GetsPlaying());
+    if (Area && (Area->GetType() == MGMAREA_Button || Area->GetType() == MGMAREA_CheckBox)) {
+        Area->SetState(Widget.GetState(), true, Background.Timing->GetsPlaying());
         Time = Area->GetTime();
         bPlaying = Area->Playing;
     }
     if (Caret.Area) {
         if (!Caret.Area->Visible && Widget.bFocused)
-            Caret.Area->SetTime(0.0f, 1);
-        Caret.Area->SetVisible(Widget.bFocused, 0);
+            Caret.Area->SetTime(0.0f, true);
+        Caret.Area->SetVisible(Widget.bFocused, false);
         Caret.Area->SetPlaying(Widget.bFocused && Caret.Timing->GetsPlaying());
     }
     if (Widget.bFocused) {

@@ -1,23 +1,14 @@
 // versus_mgm_list_state.cpp -- selection, part states and lines of the Magma list
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_list.h"
-
-// MgmStateArea::SetState
-void MgmStateArea::SetState(INT State, BYTE Update, bool Play)
-{
-    FLOAT Seconds = GetStateTime(State);
-    if (Seconds != GetTime() && Play)
-        SetPlaying(1);
-    SetTime(Seconds, Update);
-}
+#include "versus_mgm_contents.h"
 
 // MgmList::MgmList
 MgmList::MgmList(BYTE bInCentered, BYTE bInShowSelection, BYTE bInKeepSelection)
-    : UpTime(0.0f), DownTime(0.0f), UpPlaying(1), DownPlaying(1), VisibleCount(0), Selected(-1),
+    : UpTime(0.0f), DownTime(0.0f), bUpPlaying(true), bDownPlaying(true), VisibleCount(0), Selected(-1),
       Pressed(MGMLIST_None), Hovered(MGMLIST_None), Orientation(0), bEnabled(1),
       bShowSelection(bInShowSelection), bKeepSelection(bInKeepSelection), bCentered(bInCentered),
-      bSelecting(0), bUnk_20(1), DrawnLine(0), Column(-1), bWholeLine(1)
+      bSelecting(0), bUnk_20(1), DrawnLine(0), Column(-1), bWholeLine(true)
 {
     Keyframe = new MgmPositionKeyframe;
 }
@@ -34,7 +25,7 @@ bool MgmList::NextColumn()
 // MgmList::RefreshUp
 void MgmList::RefreshUp()
 {
-    if (Up.Area && (Up.Area->GetType() == 2 || Up.Area->GetType() == 3)) {
+    if (Up.Area && (Up.Area->GetType() == MGMAREA_Button || Up.Area->GetType() == MGMAREA_CheckBox)) {
         MgmStateArea *Button = (MgmStateArea *)Up.Area;
         INT State;
         if (Selected != 0 && !Lines.empty()) {
@@ -45,16 +36,16 @@ void MgmList::RefreshUp()
         } else {
             State = 2;
         }
-        Button->SetState(State, 1, Up.Timing->GetsPlaying());
+        Button->SetState(State, true, Up.Timing->GetsPlaying());
         UpTime = Button->GetTime();
-        UpPlaying = Button->Playing;
+        bUpPlaying = Button->Playing;
     }
 }
 
 // MgmList::RefreshDown
 void MgmList::RefreshDown()
 {
-    if (Down.Area && (Down.Area->GetType() == 2 || Down.Area->GetType() == 3)) {
+    if (Down.Area && (Down.Area->GetType() == MGMAREA_Button || Down.Area->GetType() == MGMAREA_CheckBox)) {
         MgmStateArea *Button = (MgmStateArea *)Down.Area;
         INT State;
         if (Selected != Lines.size() - 1 && !Lines.empty()) {
@@ -65,9 +56,9 @@ void MgmList::RefreshDown()
         } else {
             State = 2;
         }
-        Button->SetState(State, 1, Down.Timing->GetsPlaying());
+        Button->SetState(State, true, Down.Timing->GetsPlaying());
         DownTime = Button->GetTime();
-        DownPlaying = Button->Playing;
+        bDownPlaying = Button->Playing;
     }
 }
 
@@ -81,7 +72,7 @@ void MgmList::SetSelectionFlags(BYTE bInShowSelection, BYTE bInKeepSelection)
 }
 
 // MgmList::Select
-void MgmList::Select(INT Line, BYTE bForce)
+void MgmList::Select(INT Line, bool bForce)
 {
     INT Previous = Selected;
     bool bWasFirst = Selected == 0;
@@ -102,7 +93,7 @@ bool MgmList::SelectNext()
 {
     if (Lines.empty() || Selected == Lines.size() - 1)
         return false;
-    Select(Selected + 1, 0);
+    Select(Selected + 1, false);
     return true;
 }
 
@@ -111,7 +102,7 @@ bool MgmList::SelectLast()
 {
     if (Lines.empty() || Selected == Lines.size() - 1)
         return false;
-    Select(Lines.size() - 1, 0);
+    Select(Lines.size() - 1, false);
     return true;
 }
 
@@ -119,22 +110,22 @@ bool MgmList::SelectLast()
 void MgmList::Clear()
 {
     Lines.clear();
-    Select(-1, 0);
+    Select(-1, false);
     Shown.First = 0;
     Shown.Count = 0;
 }
 
 // MgmList::AddLine
-INT MgmList::AddLine(INT Text, INT InUnk4)
+INT MgmList::AddLine(const TCHAR *Text, MgmMaterial *Material)
 {
-    Lines.push_back(MgmTextLine(Text, InUnk4));
+    Lines.push_back(MgmTextLine(Text, Material));
     if (Lines.size() == 1) {
         if (Item.Timing->GetsPlaying() && !bSelecting) {
             bSelecting = 1;
-            Select(0, 0);
+            Select(0, false);
             bSelecting = 0;
         } else {
-            Select(0, 0);
+            Select(0, false);
         }
         if (!bWholeLine)
             Column = 0;

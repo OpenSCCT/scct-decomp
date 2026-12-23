@@ -9,6 +9,7 @@
 #include "versus_canvas_matrix.h"
 #include "versus_projector_batch.h"
 #include "versus_sphere.h"
+#include "versus_engine_globals.h"
 
 inline void FRenderInterface::EnableLighting(INT Dynamic, INT Static, INT Modulate, INT LightingOnly, FSphere LightSphere)
 {
@@ -26,7 +27,6 @@ inline INT FRenderInterface::SetDynamicStream(INT Index, FVertexStream *Stream)
 }
 
 extern UObject *GObjTransientPkg;
-extern UGlobalTempObjects *GGlobalTempObjects;
 extern FVector *GZeroVector;
 // The CRT constructs this object at 0x2d9bb0. The Engine registrar initializes its class metadata later.
 UClass UProjectorMaterial::PrivateStaticClass(0);

@@ -1,5 +1,6 @@
 // versus_gui_controller_frame.cpp -- GUI.GUIController: input, drawing and the map natives
 #include "versus_gui_controller_layout.h"
+#include "versus_engine_globals.h"
 
 __declspec(nothrow) void appClipboardCopy(const TCHAR *Text);
 
@@ -21,7 +22,6 @@ class ULevel : public UObject {
 };
 
 // The key state of the frame's last input event.
-extern BYTE GGUIRepeatAction;
 
 // UGUIController::NativePostRender
 // Draws the open page, the mouse cursor and the two debugging overlays.

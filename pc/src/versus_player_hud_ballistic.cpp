@@ -1,9 +1,9 @@
 // versus_player_hud_ballistic.cpp -- the frame of the aiming marks
 #include "versus_hud_page_screens.h"
 
-inline void MgmArea::SetFrame(INT Frame, BYTE Update)
+inline void MgmArea::SetFrame(INT Frame, bool bUpdate)
 {
-    SetTime(Frame * MillisecondsPerFrame * 0.001f, Update);
+    SetTime(Frame * MillisecondsPerFrame * 0.001f, bUpdate);
 }
 
 // MgmPlayerHud::UpdateBallistic

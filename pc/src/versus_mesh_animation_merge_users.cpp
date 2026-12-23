@@ -2,7 +2,7 @@
 // Compiled without link-time code generation: other objects of the original call the destructor
 // too, which holds it to the ordinary convention of a member. Not part of a unit.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 template<class T> class TArray {
 public:

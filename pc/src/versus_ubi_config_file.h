@@ -4,6 +4,7 @@
 #define VERSUS_UBI_CONFIG_FILE_H
 
 #include "versus_ubi_config_stl.h"
+#include "versus_ubi_empty_text.h"
 
 // The class names and their bases come from the type information of the image. The names of
 // their members, and of what the functions do, are invented.
@@ -105,8 +106,5 @@ private:
     int Count;
     __int64 Position;
 };
-
-// The empty text of the library.
-extern char EmptyText[];
 
 #endif

@@ -1,22 +1,10 @@
 // versus_mgm_list_draw_line.cpp -- draws one line of the Magma list
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_list.h"
+#include "versus_mgm_contents.h"
+#include "versus_mgm_draw_state.h"
+#include "versus_mgm_inlines.h"
 
-// The drawing state: the stack of positions, the depth levels, and the text and color that replace
-// those of the element being drawn.
-class MgmRenderState {
-public:
-    void PushPosition(const MgmPositionKeyframe &Position);
-    void PopPosition();
-    void PushLevel();
-    void PopLevel();
-
-    BYTE unk_0[0xa4];
-    INT Text, Color;
-};
-
-extern MgmRenderState *GMgmRenderState;
 
 // MgmList::DrawLine
 void MgmList::DrawLine(INT Line, const MgmPositionKeyframe &Position)
@@ -24,18 +12,18 @@ void MgmList::DrawLine(INT Line, const MgmPositionKeyframe &Position)
     if (Line >= Lines.size())
         return;
     if (bWholeLine && Item.Area && Lines.size() > 0)
-        Item.Area->SetTime(Lines[Line].Time, 0);
+        Item.Area->SetTime(Lines[Line].Time, false);
     DrawnLine = Line;
     GMgmRenderState->PushPosition(Position);
-    GMgmRenderState->Text = Lines[Line].Text;
+    GMgmRenderState->TextOverride = Lines[Line].Text;
     if (Columns.empty()) {
-        GMgmRenderState->PushLevel();
+        GMgmRenderState->PushDepth();
         Item.Area->Render();
-        GMgmRenderState->PopLevel();
+        GMgmRenderState->PopDepth();
     } else {
-        GMgmRenderState->PushLevel();
+        GMgmRenderState->PushDepth();
         MgmArea *Area = Item.Area;
-        for (INT i = 0; i < (INT)Area->Elements.size(); i++) {
+        for (INT i = 0; i < (INT)Area->Children.size(); i++) {
             std::vector<MgmId, MagmaAllocator<MgmId> >::iterator It = Columns.begin();
             std::vector<MgmTextSpan, MagmaAllocator<MgmTextSpan> >::iterator Span
                 = Lines[Line].Spans.begin();
@@ -46,21 +34,21 @@ void MgmList::DrawLine(INT Line, const MgmPositionKeyframe &Position)
                 if (It->Value == Area->GetElement(i)->GetId().Value)
                     goto Found;
             }
-            GMgmRenderState->Text = Entry.Text;
+            GMgmRenderState->TextOverride = Entry.Text;
             Area->GetElement(i)->Draw();
             continue;
 
 Found:
-            GMgmRenderState->Text = Span->Text;
-            GMgmRenderState->Color = Span->Color;
+            GMgmRenderState->TextOverride = Span->Text;
+            GMgmRenderState->MaterialOverride = Span->Material;
             if (!bWholeLine)
                 TickElement(Line, Index, i);
             Area->GetElement(i)->Draw();
-            GMgmRenderState->Text = 0;
-            GMgmRenderState->Color = 0;
+            GMgmRenderState->TextOverride = 0;
+            GMgmRenderState->MaterialOverride = 0;
         }
-        GMgmRenderState->PopLevel();
+        GMgmRenderState->PopDepth();
     }
-    GMgmRenderState->Text = 0;
+    GMgmRenderState->TextOverride = 0;
     GMgmRenderState->PopPosition();
 }

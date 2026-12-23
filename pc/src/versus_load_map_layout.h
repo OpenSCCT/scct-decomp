@@ -15,6 +15,7 @@
 #include "versus_travel_globals.h"
 #include "versus_core_names.h"
 #include "versus_core_field_iterator.h"
+#include "versus_render_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -996,7 +997,6 @@ public:
     BYTE         unk_4[0x1c - 0x4];
     FVertexPool *NextPool;                  // +0x1c
 };
-extern FVertexPool *GFirstVertexPool;
 
 // The object that tells the script about travel errors.
 class UTravelNotify : public UObject {

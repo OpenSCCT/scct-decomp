@@ -2,6 +2,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
+#include "versus_core_property_globals.h"
+#include "versus_ubi_globals.h"
 
 
 #define RESULT_DECL void *const Result
@@ -13,9 +15,6 @@ class UProperty;
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
-extern BYTE *GPropAddr;
-extern UObject *GPropObject;
-extern UProperty *GProperty;
 
 class FString {
 public:
@@ -82,7 +81,6 @@ struct UGameEngine {
     UObject *PersistentData;
 };
 
-extern UBOOL GConnectionAsServerOnly;
 extern UGameEngine *GEngine;
 
 #define P_GET_UBOOL(Var) DWORD Var = 0; Stack.Step(Stack.Object, &Var)

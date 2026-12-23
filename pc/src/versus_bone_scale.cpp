@@ -1,5 +1,5 @@
 #include "versus_build.h"
-#include "unreal_script.h"
+#include "versus_unreal_script.h"
 #include "versus_malloc.h"
 
 // The initial allocator dispatches to the C runtime. Engine initialization can replace it.

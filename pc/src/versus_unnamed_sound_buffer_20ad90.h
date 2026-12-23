@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "windows_iunknown.h"
+#include "versus_directsound_guids.h"
 
 extern "C" void *memset(void *Dest, int Value, unsigned int Count);
 
@@ -37,8 +38,6 @@ struct IDirectSound : public IUnknown {
     virtual long __stdcall CreateSoundBuffer(const DSBUFFERDESC *Desc,
                                              IDirectSoundBuffer **Buffer, IUnknown *Outer) = 0;
 };
-
-extern "C" const GUID GUID_NULL;
 
 // The function at RVA 0x2087a0 has an empty body (unit versus-leaf-2087a0); this caller passes
 // it one argument. The name is a placeholder.

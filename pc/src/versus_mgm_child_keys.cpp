@@ -1,4 +1,4 @@
-#include "versus_mgm_timed_key.h"
+#include "versus_mgm_contents.h"
 
 #pragma optimize("", off)
 INT MgmChild::FindKey(FLOAT Seconds, INT MillisecondsPerFrame) const
@@ -18,7 +18,7 @@ INT MgmChild::FindKey(FLOAT Seconds, INT MillisecondsPerFrame) const
 
 #pragma optimize("", on)
 
-void MgmChild::EvaluateTime(FLOAT Seconds, INT MillisecondsPerFrame, BYTE Update)
+void MgmChild::EvaluateTime(FLOAT Seconds, INT MillisecondsPerFrame, bool bUpdate)
 {
     if (Keys.size()) {
         const INT PreviousKey = CurrentKey;
@@ -39,7 +39,7 @@ void MgmChild::EvaluateTime(FLOAT Seconds, INT MillisecondsPerFrame, BYTE Update
                 Content->Keyframe->CopyFrom(*Keys[CurrentKey]->Value);
             }
             const INT EventKey = CurrentKey;
-            if (PreviousKey != EventKey && Update) {
+            if (PreviousKey != EventKey && bUpdate) {
                 for (unsigned int i = 0; i < Keys[EventKey]->Actions.size(); ++i)
                     Keys[EventKey]->Actions[i]->Execute();
             }

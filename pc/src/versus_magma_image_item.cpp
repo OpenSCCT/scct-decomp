@@ -5,7 +5,9 @@
 #include "versus_build.h"
 #include "versus_malloc.h"
 
-inline void *__cdecl operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"Magma"); }
+extern const TCHAR GMagmaAllocTag[];
+
+inline void *__cdecl operator new(unsigned int Size) { return GMalloc->Malloc(Size, GMagmaAllocTag); }
 inline void __cdecl operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 
 class MgmKeyframe;

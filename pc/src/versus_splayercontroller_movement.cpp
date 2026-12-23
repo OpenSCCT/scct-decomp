@@ -1,5 +1,5 @@
 #include "versus_build.h"
-#include "unreal_script.h"
+#include "versus_unreal_script.h"
 #include "versus_check_result.h"
 #include "versus_sbase_classes.h"
 

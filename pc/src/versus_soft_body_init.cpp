@@ -1,6 +1,6 @@
 // versus_soft_body_init.cpp -- setting a soft body up from the actor that owns it
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_malloc.h"
 
 inline FLOAT Clamp(FLOAT Value, FLOAT Low, FLOAT High)

@@ -4,6 +4,7 @@
 // registers. The bodies are as large as their register use requires; noinline stands for the
 // callers this link does not have.
 #include "versus_skeletal_render_types.h"
+#include "versus_engine_globals.h"
 
 // FAKEMATCH: the original is FSceneNode::Project, 0x112d60
 __declspec(noinline) FPlane FSceneNode::Project(const FVector &Point)
@@ -50,7 +51,6 @@ public:
     UBOOL unk_50;
     UBOOL Projectors;
 };
-extern UClient *GClient;
 #include "versus_projector_render_info.inl"
 
 // The program exports IsA, so its callers keep the declared convention.

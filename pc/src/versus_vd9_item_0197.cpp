@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_fast_math_tables.h"
 
 
 /* 0xe4750: three-way double clamp (name unknown, UnnamedClamp_e4750). */
@@ -22,13 +23,12 @@ double UnnamedClamp_e4750(double X, double Min, double Max)
 
 // Retail 0x12050 (published as CeilLog2_12050), UE2 appCeilLogTwo; defined
 // here so the LTCG link gives it its retail register convention (argument in EDX).
-extern const BYTE CeilLogTable_12050[256];
 __declspec(noinline) BYTE appCeilLogTwo(DWORD Arg)
 {
 	if (--Arg == (DWORD)-1)
 		return 0;
 	BYTE Shift = Arg <= 0x10000 ? (Arg <= 0x100 ? 0 : 8) : (Arg <= 0x1000000 ? 16 : 24);
-	return Shift + CeilLogTable_12050[Arg >> Shift];
+	return Shift + GCeilLogTable[Arg >> Shift];
 }
 
 /* Neutral names: the interface and owner classes are not identified yet. */

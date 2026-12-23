@@ -1,6 +1,6 @@
 // versus_emitter_tick.cpp -- advancing an emitter actor and the particle emitters it holds
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

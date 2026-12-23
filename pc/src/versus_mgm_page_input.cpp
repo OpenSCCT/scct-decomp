@@ -1,25 +1,25 @@
 // versus_mgm_page_input.cpp -- mouse dispatch, handlers and deactivation of Magma pages
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_widgets.h"
+#include "versus_mgm_contents.h"
 
 // MgmPage::UpdateMouse
-bool MgmPage::UpdateMouse(const MgmMouseEvent &Mouse)
+bool MgmPage::UpdateMouse(const MgmMouseEvent &Event)
 {
     if (Captured) {
-        Captured->Content->OnMouseMove(Captured, Mouse);
+        Captured->Content->OnMouseMove(*Captured, Event);
         return true;
     }
-    MgmWidget *Hit = HitTest(Mouse.Position);
+    MgmWidget *Hit = HitTest(Event.Position);
     if (Hit != Hovered) {
         if (Hovered)
-            Hovered->Content->OnMouseLeave(Hovered);
+            Hovered->Content->OnMouseLeave(*Hovered);
         Hovered = Hit;
         if (Hit)
-            Hit->Content->OnMouseEnter(Hit);
+            Hit->Content->OnMouseEnter(*Hit);
     }
     if (Hit)
-        Hit->Content->OnMouseMove(Hit, Mouse);
+        Hit->Content->OnMouseMove(*Hit, Event);
     return true;
 }
 
@@ -27,20 +27,21 @@ bool MgmPage::UpdateMouse(const MgmMouseEvent &Mouse)
 void MgmPage::Deactivate()
 {
     if (Hovered) {
-        Hovered->Content->OnMouseLeave(Hovered);
+        Hovered->Content->OnMouseLeave(*Hovered);
         Hovered = 0;
     }
     if (Captured)
         Captured = 0;
-    for (MgmHandlerVector::reverse_iterator It = Handlers.rbegin(); It != Handlers.rend(); ++It)
+    for (MgmPageHandlerVector::reverse_iterator It = Handlers.rbegin(); It != Handlers.rend();
+        ++It)
         if ((*It)->bActive && (*It)->OnDeactivate(this))
             break;
 }
 
 // MgmPage::PopHandler
-MgmHandlerReference MgmPage::PopHandler()
+MgmPageHandlerReference MgmPage::PopHandler()
 {
-    MgmHandlerReference Result;
+    MgmPageHandlerReference Result;
     if (!Handlers.empty()) {
         Result = Handlers.back();
         Handlers.pop_back();
@@ -49,7 +50,7 @@ MgmHandlerReference MgmPage::PopHandler()
 }
 
 // MgmPage::PushHandler
-void MgmPage::PushHandler(MgmHandlerReference Handler)
+void MgmPage::PushHandler(MgmPageHandlerReference Handler)
 {
     Handlers.push_back(Handler);
 }

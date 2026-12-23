@@ -1,6 +1,7 @@
 // versus_window_control_drawing.cpp -- how the Window package's own-drawn controls look
 #include "versus_window_control_events.h"
 #include "versus_windows_gdi_types.h"
+#include "versus_window_globals.h"
 
 typedef HANDLE HPEN;
 typedef DWORD COLORREF;
@@ -27,7 +28,6 @@ __declspec(dllimport) INT __stdcall GetObjectA(HGDIOBJ Object, INT Size, void *D
 __declspec(dllimport) BOOL __stdcall BitBlt(HDC Dest, INT X, INT Y, INT Width, INT Height,
     HDC Source, INT SourceX, INT SourceY, DWORD Operation);
 }
-extern HBRUSH BrushGray80;
 
 // WButton::DrawItem: the bitmap in the middle, moved a little and framed while pressed.
 void WButton::DrawItem(DRAWITEMSTRUCT *Info)

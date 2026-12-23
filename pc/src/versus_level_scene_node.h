@@ -11,6 +11,7 @@
 #include "versus_core_names.h"
 #include "versus_mem_mark.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -97,7 +98,6 @@ public:
 
     void AddReference(UObject **Ref) { GlobalObjectPtrs.AddItem(Ref); }
 };
-extern UGlobalTempObjects *GGlobalTempObjects;
 
 class FTexture {
 public:

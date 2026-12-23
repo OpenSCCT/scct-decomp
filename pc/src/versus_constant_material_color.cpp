@@ -1,6 +1,6 @@
 // versus_constant_material_color.cpp -- the colour of a constant material that sets none
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 struct FColor {
     FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}

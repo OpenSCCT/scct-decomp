@@ -5,6 +5,8 @@
 #include "versus_core_globals.h"
 #include "versus_core_config_cache.h"
 #include "versus_app_instance.h"
+#include "versus_input_globals.h"
+#include "versus_object_globals.h"
 
 struct HINSTANCE__;
 
@@ -14,10 +16,6 @@ public:
 };
 class FConfigCache;
 class FOutputDevice;
-
-extern UBOOL unk_10c96908;              // cleared with GIsRunning; not identified
-extern FOutputDevice *GLogHook;
-extern TCHAR GErrorHist[4096];
 
 static const UINT MB_ICONERROR_TASKMODAL = 0x2010;
 

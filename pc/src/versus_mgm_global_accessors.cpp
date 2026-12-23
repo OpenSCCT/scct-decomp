@@ -3,20 +3,10 @@
 //
 // The function names are invented, or the ones recorded callers already use.
 
-struct MgmMenuSystem;
-class MgmSoundPlayer;
-class MgmObjectFactory;
-class MgmHostObject;
-class MgmResourceCache;
-
-extern MgmMenuSystem *GMgmMenuSystem;
-extern MgmSoundPlayer *GMgmSoundPlayer;
-extern MgmObjectFactory *GMgmObjectFactory;
-extern MgmHostObject *GMgmHost_c75ea4;
-extern MgmResourceCache *GMgmResourceCache;
+#include "versus_mgm_globals.h"
 
 // SetMgmMenuSystem
-void SetMgmMenuSystem(MgmMenuSystem *MenuSystem)
+void SetMgmMenuSystem(FMagmaManager *MenuSystem)
 {
     GMgmMenuSystem = MenuSystem;
 }
@@ -34,19 +24,19 @@ MgmObjectFactory *GetMgmObjectFactory()
 }
 
 // GetMgmHost
-MgmHostObject *GetMgmHost()
+MgmHost *GetMgmHost()
 {
-    return GMgmHost_c75ea4;
+    return GMgmHost;
 }
 
 // SetMgmHost
-void SetMgmHost(MgmHostObject *Host)
+void SetMgmHost(MgmHost *Host)
 {
-    GMgmHost_c75ea4 = Host;
+    GMgmHost = Host;
 }
 
-// GetMagmaResourceManager
-MgmResourceCache *GetMagmaResourceManager()
+// GetMgmFontCache
+MgmFontCache *GetMgmFontCache()
 {
-    return GMgmResourceCache;
+    return GMgmFontCache;
 }

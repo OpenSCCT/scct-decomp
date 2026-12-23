@@ -5,64 +5,8 @@
 // and method names are invented.
 
 #include "unreal_types.h"
+#include "versus_mgm_contents.h"
 
-class MgmWidget;
-struct MgmKeyEvent;
-struct MgmMouseEvent;
-
-enum EMgmEvent {
-    MGMEVENT_SetFocus,
-    MGMEVENT_KillFocus,
-    MGMEVENT_Activate,
-    MGMEVENT_Escape,
-    MGMEVENT_KeyDown,
-    MGMEVENT_KeyUp,
-    MGMEVENT_MouseDown,
-    MGMEVENT_MouseUp,
-    MGMEVENT_MouseDblClick,
-    MGMEVENT_MouseMove,
-    MGMEVENT_MouseEnter,
-    MGMEVENT_MouseLeave
-};
-
-// Hears about the events of a widget. True means that it took the event.
-class MgmEventHandler {
-public:
-    virtual ~MgmEventHandler();
-    virtual void HandlerSlot1();
-    virtual bool OnSetFocus(MgmWidget &Widget);
-    virtual bool OnKillFocus(MgmWidget &Widget);
-    virtual bool OnActivate(MgmWidget &Widget);
-    virtual bool OnEscape(MgmWidget &Widget);
-    virtual bool OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event);
-    virtual bool OnKeyUp(MgmWidget &Widget, const MgmKeyEvent &Event);
-    virtual bool OnMouseDown(MgmWidget &Widget, const MgmMouseEvent &Event);
-    virtual bool OnMouseUp(MgmWidget &Widget, const MgmMouseEvent &Event);
-    virtual bool OnMouseDblClick(MgmWidget &Widget, const MgmMouseEvent &Event);
-    virtual bool OnMouseMove(MgmWidget &Widget, const MgmMouseEvent &Event);
-    virtual bool OnMouseEnter(MgmWidget &Widget);
-    virtual bool OnMouseLeave(MgmWidget &Widget);
-};
-
-// Runs a list of actions for each event and lets the event pass on. The lists themselves are in
-// versus_mgm_timeline_objects.cpp.
-class MgmActionHandler : public MgmEventHandler {
-public:
-    virtual bool OnSetFocus(MgmWidget &Widget);
-    virtual bool OnKillFocus(MgmWidget &Widget);
-    virtual bool OnActivate(MgmWidget &Widget);
-    virtual bool OnEscape(MgmWidget &Widget);
-    virtual bool OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event);
-    virtual bool OnKeyUp(MgmWidget &Widget, const MgmKeyEvent &Event);
-    virtual bool OnMouseDown(MgmWidget &Widget, const MgmMouseEvent &Event);
-    virtual bool OnMouseUp(MgmWidget &Widget, const MgmMouseEvent &Event);
-    virtual bool OnMouseDblClick(MgmWidget &Widget, const MgmMouseEvent &Event);
-    virtual bool OnMouseMove(MgmWidget &Widget, const MgmMouseEvent &Event);
-    virtual bool OnMouseEnter(MgmWidget &Widget);
-    virtual bool OnMouseLeave(MgmWidget &Widget);
-
-    void RunActions(INT Event);
-};
 
 // MgmActionHandler::OnSetFocus
 bool MgmActionHandler::OnSetFocus(MgmWidget &)

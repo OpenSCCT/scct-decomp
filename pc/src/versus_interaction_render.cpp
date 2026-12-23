@@ -1,5 +1,5 @@
 #include "versus_interaction_array.h"
-#include "unreal_script.h"
+#include "versus_unreal_script.h"
 #include "versus_interaction_types.h"
 #include "versus_viewport_types.h"
 

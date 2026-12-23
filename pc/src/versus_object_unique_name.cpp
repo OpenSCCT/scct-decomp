@@ -1,6 +1,7 @@
 // versus_object_unique_name.cpp -- a name for an object that was given none
 
 #include "versus_core_objects.h"
+#include "versus_object_globals.h"
 
 enum { NAME_SIZE = 64 };
 
@@ -15,8 +16,6 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
     return Dest;
 }
 inline UBOOL appIsDigit(TCHAR Char) { return Char >= '0' && Char <= '9'; }
-
-extern INT GUniqueNameCount;    // name invented; at 0x10c92588
 
 // MakeUniqueObjectName, name invented; the object's owner is not looked at
 FName MakeUniqueObjectName(UObject *Outer, UClass *Class)

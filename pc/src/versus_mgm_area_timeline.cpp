@@ -1,28 +1,27 @@
-#include "versus_mgm.h"
-#include "versus_mgm_content.h"
+#include "versus_mgm_contents.h"
 
-void MgmArea::SetVisible(BYTE Value, BYTE IncludeChildren)
+void MgmArea::SetVisible(bool bValue, bool bIncludeChildren)
 {
-    Visible = Value;
-    if (IncludeChildren)
-        for (MgmChild **It = Children; It != ChildrenEnd; ++It)
-            (*It)->Visible = Value;
+    Visible = bValue;
+    if (bIncludeChildren)
+        for (MgmChildVector::iterator It = Children.begin(); It != Children.end(); ++It)
+            (*It)->Visible = bValue;
 }
 
-void MgmArea::SetPlaying(BYTE Value)
+void MgmArea::SetPlaying(bool bValue)
 {
-    if (Playing != Value) {
-        Playing = Value;
-        for (MgmChild **It = Children; It != ChildrenEnd; ++It)
-            (*It)->Content->SetPlaying(Value);
+    if (Playing != bValue) {
+        Playing = bValue;
+        for (MgmChildVector::iterator It = Children.begin(); It != Children.end(); ++It)
+            (*It)->Content->SetPlaying(bValue);
     }
 }
 
-void MgmArea::SetTime(FLOAT Seconds, BYTE Update)
+void MgmArea::SetTime(FLOAT Seconds, bool bUpdate)
 {
     Time = Seconds;
-    for (MgmChild **It = Children; It != ChildrenEnd; ++It)
-        (*It)->SetTime(Seconds, MillisecondsPerFrame, Update);
+    for (MgmChildVector::iterator It = Children.begin(); It != Children.end(); ++It)
+        (*It)->SetTime(Seconds, MillisecondsPerFrame, bUpdate);
 }
 
 INT MgmArea::GetFrame() const
@@ -42,14 +41,14 @@ void MgmArea::Tick(FLOAT DeltaSeconds)
 {
     if (Playing)
         Time += DeltaSeconds;
-    for (MgmChild **It = Children; It != ChildrenEnd; ++It)
-        (*It)->Tick(Time, DeltaSeconds, MillisecondsPerFrame, 1);
+    for (MgmChildVector::iterator It = Children.begin(); It != Children.end(); ++It)
+        (*It)->Tick(Time, DeltaSeconds, MillisecondsPerFrame, true);
 }
 
 MgmImageRegion &MgmArea::GetBounds(MgmImageRegion &Bounds) const
 {
     Bounds.Left = Bounds.Right = Bounds.Top = Bounds.Bottom = 0;
-    for (MgmChild **It = Children; It != ChildrenEnd; ++It) {
+    for (MgmChildVector::const_iterator It = Children.begin(); It != Children.end(); ++It) {
         MgmImageRegion ChildBounds;
         ChildBounds.Left = 0;
         ChildBounds.Right = 0;

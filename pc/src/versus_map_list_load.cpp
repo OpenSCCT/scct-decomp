@@ -1,6 +1,7 @@
 // versus_map_list_load.cpp -- the list of maps on disk, in the order the menus show them
 #include "versus_array_storage.h"
 #include "versus_core_file_manager.h"
+#include "versus_object_globals.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Source);
@@ -53,8 +54,6 @@ extern FPlatformInfo_46cc *GPlatformInfo;
 struct FURL {
     static FString DefaultMapExt;
 };
-
-extern TCHAR UserPath[];           // the user's own folder, or empty
 
 // The maps found on disk. The member and method names are invented.
 class FMapListManager {

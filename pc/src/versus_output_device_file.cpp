@@ -3,6 +3,7 @@
 #include "versus_file_manager.h"
 #include "versus_core_globals.h"
 #include "versus_core_file_manager.h"
+#include "versus_object_globals.h"
 
 struct SYSTEMTIME {
     _WORD wYear;
@@ -32,7 +33,6 @@ const TCHAR *appTimestamp();
 #define ARRAY_COUNT(Array) (sizeof(Array) / sizeof((Array)[0]))
 
 extern UBOOL GInCriticalLog;                // the function's own guard
-extern FOutputDevice *GLogHook;             // a second device that gets every line
 
 // Event 0x245 goes to the window's title, not to the file.
 enum { FILEWRITE_Flags = 0x28, FILEWRITE_Append = 0x10 };

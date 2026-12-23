@@ -5,8 +5,9 @@
 #define VERSUS_HUD_PAGE_SCREENS_H
 
 #include "versus_hud_page_actors.h"
-#include "versus_mgm.h"
-#include "versus_mgm_content.h"
+#include "versus_mgm_files.h"
+#include "versus_mgm_children.h"
+#include "versus_mgm_contents.h"
 
 // A page of a package, and the events it takes.
 class MgmScreen {
@@ -98,33 +99,33 @@ public:
     MgmArea *PoisonGauge;
     TCHAR GadgetNumberLabel[20];
     MgmArea *Gadget;
-    MgmImageContent *GadgetIcon;
-    MgmTextContent *GadgetNumber;
+    MgmImage *GadgetIcon;
+    MgmText *GadgetNumber;
     TCHAR GadgetNameLabel[30];
-    MgmTextContent *GadgetName;
+    MgmText *GadgetName;
     MgmPackage *Options;
     TCHAR ClockLabel[20];
     MgmArea *Clock;
-    MgmTextContent *ClockText;
+    MgmText *ClockText;
     BYTE ClockActive;
     TCHAR HackLabel[20];
     MgmArea *HackTimer;
-    MgmTextContent *HackTime;
+    MgmText *HackTime;
     TCHAR AlarmLabel[20];
     MgmArea *AlarmTimer;
-    MgmTextContent *AlarmTime;
+    MgmText *AlarmTime;
     FString ObjectiveNames[2];
     MgmArea *ObjectiveTimers[2];
-    MgmTextContent *ObjectiveTimes[2];
+    MgmText *ObjectiveTimes[2];
     MgmArea *Objective;
     TCHAR ObjectiveLabel[20];
-    MgmTextContent *ObjectiveText;
+    MgmText *ObjectiveText;
     INT LastObjectiveCount;
     BYTE unk_274[4];
     MgmArea *Radar;
     MgmArea *CompassBackground;
     INT RadarIconLeft;
-    MgmImage *CompassImage;
+    MgmImageKeyframe *CompassImage;
     BYTE unk_288[4];
     INT RadarTeammateCount;
     INT RadarEnemyCount;
@@ -148,25 +149,25 @@ public:
     MgmArea *GameMessage;
     MgmChild *TutorialMessageChild;
     MgmChild *ZoneMessageChild;
-    MgmTextContent *SystemMessageText;
-    MgmTextContent *StateMessageText;
-    MgmTextContent *GameMessageText;
-    MgmTextContent *TutorialMessageText;
-    MgmTextContent *ZoneMessageText;
+    MgmText *SystemMessageText;
+    MgmText *StateMessageText;
+    MgmText *GameMessageText;
+    MgmText *TutorialMessageText;
+    MgmText *ZoneMessageText;
     MgmArea *TutorialMessage;
     MgmArea *Heart[2];
     BYTE unk_2b28[0x2b30 - 0x2b28];
     BYTE Active;
     MgmArea *Speak;
-    MgmTextContent *SpeakText;
+    MgmText *SpeakText;
     MgmArea *RadarTrap;
     MgmArea *ConnectedPlayers;
     MgmChild *PlayerChildren[4];
     MgmChild *ObjectiveChildren[4];
     MgmChild *LivesChildren[4];
-    MgmTextContent *PlayerText[4];
-    MgmTextContent *PlayerObjectiveText[4];
-    MgmTextContent *LivesText[4];
+    MgmText *PlayerText[4];
+    MgmText *PlayerObjectiveText[4];
+    MgmText *LivesText[4];
     TCHAR ObjectiveLabels[4][10];
     TCHAR LivesLabels[4][10];
     MgmChild *SpyIcons[4];
@@ -190,7 +191,7 @@ public:
     ASBasePawn *Pawn;
     TCHAR CameraLabel[100];
     MgmArea *CameraArea;
-    MgmTextContent *CameraText;
+    MgmText *CameraText;
     TCHAR UseKey[50];
     TCHAR ZoomKeys[50];
     TCHAR FireKey[50];
@@ -231,11 +232,11 @@ public:
     TCHAR ZoomLabels[3][10];
     MgmPoint Right, Center, Left;
     MgmArea *Zoom;
-    MgmTextContent *ZoomValue;
-    MgmImage *ZoomInside;
+    MgmText *ZoomValue;
+    MgmImageKeyframe *ZoomInside;
     INT ZoomLevel;
     MgmArea *Speak;
-    MgmTextContent *SpeakText;
+    MgmText *SpeakText;
 };
 
 class MercBinocularHudPage : public MgmHudPage {
@@ -256,25 +257,25 @@ public:
     MgmArea *Frame;
     INT ZoomLevel;
     TCHAR ZoomLabels[3][10];
-    MgmTextContent *ZoomValue;
-    MgmImage *Sights;
+    MgmText *ZoomValue;
+    MgmImageKeyframe *Sights;
     MgmKeyframe *HorizontalAxis;
     MgmKeyframe *VerticalAxis;
     MgmPoint Position;
     INT HalfWidth;
     INT HalfHeight;
     MgmArea *BreathGauge;
-    MgmTextContent *Distance;
+    MgmText *Distance;
     FString DistanceText;
     MgmArea *MessageAlert;
     MgmArea *Speak;
-    MgmTextContent *SpeakText;
+    MgmText *SpeakText;
     TCHAR FireKey[50];
     TCHAR ZoomKeys[50];
     TCHAR SwitchKey[50];
     TCHAR HackKey[50];
     MgmChild *ReticuleMessageChild;
-    MgmTextContent *ReticuleMessageText;
+    MgmText *ReticuleMessageText;
     MgmKeyframe *ReticuleMessageKeyframe;
     FString ReticuleMessage;
 };

@@ -1411,30 +1411,38 @@
     "id": "versus-ubi-message-keys-construct",
     "offset": 2497424,
     "size": 333,
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "keys of the ubi.com library's connections, read off the crypto functions it calls; names invented",
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "1affea10c95da38e76ab3cc57788aed72900e3661876762fac006f13cf79f026",
+      "inputs_sha256": "61d2cb9017f8febdd4e72a6198eadeae8eb1fa65490fd4e8c0876d156b5fb4f7"
+    },
     "inputs": [
       "src/versus_ubi_message_keys.cpp",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_rsa_keys.h",
       "src/versus_ubi_rsa.h",
       "src/versus_ubi_crypto.h",
       "src/versus_cl_extalloc.h",
-      "src/versus_ubi_allocation.h",
       "src/versus_md5.h",
       "src/versus_secure_hash_algorithm_1.h",
       "src/versus_ubi_stl.h",
-      "src/versus_ubi_big_number.h",
-      "src/versus_ubi_rsa_keys.h"
+      "src/versus_ubi_big_number.h"
     ],
     "rebuilt_symbol": "??0UbiMessageKeys@@QAE@H@Z",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_ubi_message_keys_6gx.obj src/versus_ubi_message_keys.cpp",
-    "identification": "keys of the ubi.com library's connections, read off the crypto functions it calls; names invented",
-    "system_headers": {
-      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
-      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f"
-    },
-    "coff_alignment": 16,
     "link_bindings": {
-      "$L2696": {
+      "$L2766": {
         "va": 280791482,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1486,7 +1494,7 @@
         "va": 280373760,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GSharedKey@UbiMessageKeys@@2PAEA": {
+      "?GUbiEmptyText@@3PADA": {
         "va": 281497324,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1523,6 +1531,87 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "coff_alignment": 16,
+    "system_headers": {
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f"
+    }
+  },
+  {
+    "id": "versus-global-state-release",
+    "offset": 2497760,
+    "size": 122,
+    "inputs": [
+      "src/versus_ubi_message_keys.cpp",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_rsa.h",
+      "src/versus_ubi_crypto.h",
+      "src/versus_cl_extalloc.h",
+      "src/versus_md5.h",
+      "src/versus_secure_hash_algorithm_1.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_big_number.h"
+    ],
+    "rebuilt_symbol": "??1UbiMessageKeys@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_ubi_message_keys_6gx.obj src/versus_ubi_message_keys.cpp",
+    "identification": "UbiMessageKeys (invented name) is the class whose constructor is at 0x261b90; the function works on the same members and on the same shared keys and ciphers from 0x10c74f18 on.",
+    "system_headers": {
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GUsers@UbiMessageKeys@@2HA": {
+        "va": 281497380,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DestroyCipher@UbiCrypto@@YGXPAVCryptoAlgorithm@@@Z": {
+        "va": 280373696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0BK@JDFO@Global?5uninitialization?4?6?$AA@": {
+        "va": 281253480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiDebugPrint@@YAXPBDZZ": {
+        "va": 278302496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReleaseBuffers@UbiMessageKeys@@QAEXXZ": {
+        "va": 280371088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSharedCipher@UbiMessageKeys@@2PAVCryptoAlgorithm@@A": {
+        "va": 281497376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GPublicKeyCipher@UbiMessageKeys@@2PAVPKCAlgorithm@@A": {
+        "va": 281497368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DestroyPublicKeyCipher@UbiCrypto@@YGXPAVPKCAlgorithm@@@Z": {
+        "va": 280373776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GRandom@UbiMessageKeys@@2PAVPRNGAlgorithm@@A": {
+        "va": 281497372,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DestroyRandom@UbiCrypto@@YGXPAVPRNGAlgorithm@@@Z": {
+        "va": 280373632,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
@@ -1532,83 +1621,8 @@
       ]
     },
     "match": {
-      "bytes_sha256": "1affea10c95da38e76ab3cc57788aed72900e3661876762fac006f13cf79f026",
-      "inputs_sha256": "1485b531828e5efed0988bdda539431ddee232f5f4d081d941a436643aa7928b"
-    }
-  },
-  {
-    "id": "versus-global-state-release",
-    "offset": 2497760,
-    "size": 128,
-    "inputs": [
-      "src/versus_global_buffers.cpp",
-      "src/versus_build.h"
-    ],
-    "rebuilt_symbol": "?Unk_10b61ce0@UnkType_10b61b90@@QAEXXZ",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /G5 /Ob1 /c /Folocal/versus_global_buffers.obj src/versus_global_buffers.cpp",
-    "system_headers": {
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
-    },
-    "link_bindings": {
-      "?unk_10c74f24@@3HA": {
-        "va": 281497380,
-        "basis": "Writable counter at 0x10c74f24: decremented on entry and compared with zero before the shared release."
-      },
-      "?Unk_10a71510@@YGXPAX@Z": {
-        "va": 279385360,
-        "basis": "Each call pushes one non-null global pointer; the callee at 0x10a71510 removes its argument. The record deletion units bind the same address as their release function."
-      },
-      "?Unk_10b629c0@@YGXPAX@Z": {
-        "va": 280373696,
-        "basis": "Each call pushes one pointer, the member at 4 or the global at 0x10c74f20; the callee at 0x10b629c0 removes its argument."
-      },
-      "??_C@_0BK@JDFO@Global?5uninitialization?4?6?$AA@": {
-        "va": 281253480,
-        "basis": "The complete initialized narrow literal, including its terminator, matches the retail string."
-      },
-      "?Unk_10968f20@@YAXPBDZZ": {
-        "va": 278302496,
-        "basis": "The call pushes the one message line and the caller removes it: a C variadic print function at 0x10968f20."
-      },
-      "?Unk_10b61f90@UnkType_10b61b90@@QAEXXZ": {
-        "va": 280371088,
-        "basis": "The first instruction calls the function at 0x10b61f90, the unit versus-global-buffers-release, with the receiver still in ECX."
-      },
-      "?unk_10c74f20@@3PAXA": {
-        "va": 281497376,
-        "basis": "Writable pointer at 0x10c74f20, passed to the function at 0x10b629c0."
-      },
-      "?unk_10c74f18@@3PAXA": {
-        "va": 281497368,
-        "basis": "Writable pointer at 0x10c74f18, passed to the function at 0x10b62a10."
-      },
-      "?Unk_10b62a10@@YGXPAX@Z": {
-        "va": 280373776,
-        "basis": "The call pushes the pointer at 0x10c74f18; the callee at 0x10b62a10 removes its argument."
-      },
-      "?unk_10c74f1c@@3PAXA": {
-        "va": 281497372,
-        "basis": "Writable pointer at 0x10c74f1c, passed to the function at 0x10b62980."
-      },
-      "?Unk_10b62980@@YGXPAX@Z": {
-        "va": 280373632,
-        "basis": "The call pushes the pointer at 0x10c74f1c; the callee at 0x10b62980 removes its argument."
-      }
-    },
-    "identification": "Complete Versus function at file offset 0x261ce0 (VA 0x10b61ce0) in the ubi.com GameService library: a member that decrements the global counter at 0x10c74f24, releases the pointer at 8, clears the members at 8 and 0xc, releases the member at 4 when it is set, and when the counter reaches zero prints \"Global uninitialization.\", releases the four global buffers through the function at 0x10b61f90 and releases the three global values at 0x10c74f20, 0x10c74f18 and 0x10c74f1c. The unit is the compiler's complete section, the code and the padding bytes that end it (128 bytes). Every name is a placeholder; the member offsets, the message and the __stdcall calls are the binary's.",
-    "match": {
-      "bytes_sha256": "441f40652ef7b2572664d8d3f4b0ba3749b3aa62d26979f7c10d9b62024ea14c",
-      "inputs_sha256": "9b7b94219fe49289f93784f37d96afcbaa9333f30762b5ec593ead91b24b6bd0"
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/G5",
-        "/Ob1"
-      ]
+      "bytes_sha256": "fb67746ad6f50bdd1b0fc17498a0de1a7c60dc463ee90583664a19a4ddd55b7e",
+      "inputs_sha256": "f28a68a1312a476a271f584d85748205d29a14cc822d3e2e0801fb73e7b946df"
     }
   },
   {
@@ -1617,15 +1631,17 @@
     "size": 50,
     "inputs": [
       "src/versus_ubi_message_keys.cpp",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_rsa_keys.h",
       "src/versus_ubi_rsa.h",
       "src/versus_ubi_crypto.h",
       "src/versus_cl_extalloc.h",
-      "src/versus_ubi_allocation.h",
       "src/versus_md5.h",
       "src/versus_secure_hash_algorithm_1.h",
       "src/versus_ubi_stl.h",
-      "src/versus_ubi_big_number.h",
-      "src/versus_ubi_rsa_keys.h"
+      "src/versus_ubi_big_number.h"
     ],
     "rebuilt_symbol": "?EncryptWithPublicKey@UbiMessageKeys@@QAE_NPAUUbiRsaPublicKey@@PBEIPAEPAI@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -1665,7 +1681,7 @@
     },
     "match": {
       "bytes_sha256": "0d03e709f8d97f633e4fa17a3a2f0efa834d28faba8707ff7513a87194ddc688",
-      "inputs_sha256": "b6d3fe1ba26aebdd410154e972bee6cdaf60fb8af023a12c7662cde391db690e"
+      "inputs_sha256": "0b8de6feacd6dc4afa9c0200b27f04ff8e4b507a7c97e7a52ede5d8ff3b7ae48"
     }
   },
   {
@@ -1674,15 +1690,17 @@
     "size": 41,
     "inputs": [
       "src/versus_ubi_message_keys.cpp",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_rsa_keys.h",
       "src/versus_ubi_rsa.h",
       "src/versus_ubi_crypto.h",
       "src/versus_cl_extalloc.h",
-      "src/versus_ubi_allocation.h",
       "src/versus_md5.h",
       "src/versus_secure_hash_algorithm_1.h",
       "src/versus_ubi_stl.h",
-      "src/versus_ubi_big_number.h",
-      "src/versus_ubi_rsa_keys.h"
+      "src/versus_ubi_big_number.h"
     ],
     "rebuilt_symbol": "?DecryptWithPrivateKey@UbiMessageKeys@@QAE_NPBEIPAEPAI@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -1718,7 +1736,7 @@
     },
     "match": {
       "bytes_sha256": "65c432ae56986fb26c16cab0ebefac274cc8d2f8fe8ff7a356bcdd0aa4b814c7",
-      "inputs_sha256": "4cdd731978717a5a4acd9fe883f8e72be1f8b7fc5115886ce1af0022a378e427"
+      "inputs_sha256": "ff603a354c19a9a7def467ea9d23ee14885f17dcea74e73713a7d71b30db1ae5"
     }
   },
   {
@@ -1727,15 +1745,17 @@
     "size": 93,
     "inputs": [
       "src/versus_ubi_message_keys.cpp",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_rsa_keys.h",
       "src/versus_ubi_rsa.h",
       "src/versus_ubi_crypto.h",
       "src/versus_cl_extalloc.h",
-      "src/versus_ubi_allocation.h",
       "src/versus_md5.h",
       "src/versus_secure_hash_algorithm_1.h",
       "src/versus_ubi_stl.h",
-      "src/versus_ubi_big_number.h",
-      "src/versus_ubi_rsa_keys.h"
+      "src/versus_ubi_big_number.h"
     ],
     "rebuilt_symbol": "?Encrypt@UbiMessageKeys@@QAE_NPBEIPAEPAIH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -1771,7 +1791,7 @@
     },
     "match": {
       "bytes_sha256": "347048bc539ac4053b33486704d0da4c9adc2b077c34d03ca0dc913dd038d23e",
-      "inputs_sha256": "e87afbc20624d87facee668c2cb4c62c98fbdc239ecdde1f4fd58fc423acf820"
+      "inputs_sha256": "48adb8635ea8028dd69408011c66873299318723ddd2b1713c09cc6327e2afee"
     }
   },
   {
@@ -1780,15 +1800,17 @@
     "size": 93,
     "inputs": [
       "src/versus_ubi_message_keys.cpp",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_rsa_keys.h",
       "src/versus_ubi_rsa.h",
       "src/versus_ubi_crypto.h",
       "src/versus_cl_extalloc.h",
-      "src/versus_ubi_allocation.h",
       "src/versus_md5.h",
       "src/versus_secure_hash_algorithm_1.h",
       "src/versus_ubi_stl.h",
-      "src/versus_ubi_big_number.h",
-      "src/versus_ubi_rsa_keys.h"
+      "src/versus_ubi_big_number.h"
     ],
     "rebuilt_symbol": "?Decrypt@UbiMessageKeys@@QAE_NPBEIPAEPAIH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -1824,7 +1846,7 @@
     },
     "match": {
       "bytes_sha256": "ad3ff01ff8f2544a8fca90d923e9701c6092cb6e5ffc2d75101d5ce8db85c053",
-      "inputs_sha256": "6b8d0f366a5a822c9df56218b65641050a4e54e3c2ced1c96cf6e63dd240ec94"
+      "inputs_sha256": "66cd2b0b0781e5c80329c699769b592ea35b44645f9d502e242eab1c06a49603"
     }
   },
   {
@@ -1833,15 +1855,17 @@
     "size": 24,
     "inputs": [
       "src/versus_ubi_message_keys.cpp",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_rsa_keys.h",
       "src/versus_ubi_rsa.h",
       "src/versus_ubi_crypto.h",
       "src/versus_cl_extalloc.h",
-      "src/versus_ubi_allocation.h",
       "src/versus_md5.h",
       "src/versus_secure_hash_algorithm_1.h",
       "src/versus_ubi_stl.h",
-      "src/versus_ubi_big_number.h",
-      "src/versus_ubi_rsa_keys.h"
+      "src/versus_ubi_big_number.h"
     ],
     "rebuilt_symbol": "?GetPublicKey@UbiMessageKeys@@QAEXPAUUbiRsaPublicKey@@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -1869,215 +1893,263 @@
     },
     "match": {
       "bytes_sha256": "b5310abca8039522e82a11ab9eb3e4446182c5725683149d36f014cd01284732",
-      "inputs_sha256": "00b6ca1d77b6c9ad84559279462f33b903db8514d96c2c41702be8253559caf5"
+      "inputs_sha256": "1024e6fc39b9fd7a9aff18847fbacc31ca82252dfc9179bc8a3adceae9a86758"
     }
   },
   {
     "id": "versus-global-state-copy-buffer",
     "offset": 2498224,
-    "size": 112,
+    "size": 99,
     "inputs": [
-      "src/versus_global_buffers.cpp",
-      "src/versus_build.h"
+      "src/versus_ubi_message_keys.cpp",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_rsa.h",
+      "src/versus_ubi_crypto.h",
+      "src/versus_cl_extalloc.h",
+      "src/versus_md5.h",
+      "src/versus_secure_hash_algorithm_1.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_big_number.h"
     ],
-    "rebuilt_symbol": "?Unk_10b61eb0@UnkType_10b61b90@@QAEXPBUUnkPair_10b61eb0@@@Z",
+    "rebuilt_symbol": "?SetSessionKey@UbiMessageKeys@@QAEXPBUUbiSessionKey@@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /G5 /Ob1 /c /Folocal/versus_global_buffers.obj src/versus_global_buffers.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_ubi_message_keys_6gx.obj src/versus_ubi_message_keys.cpp",
+    "identification": "UbiMessageKeys (invented name) is the class whose constructor is at 0x261b90; the function works on the same members and on the same shared keys and ciphers from 0x10c74f18 on.",
     "system_headers": {
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f"
     },
+    "coff_alignment": 16,
     "link_bindings": {
-      "?Unk_10a71510@@YGXPAX@Z": {
+      "?UbiRelease@@YGXPAX@Z": {
         "va": 279385360,
-        "basis": "Each call pushes one non-null global pointer; the callee at 0x10a71510 removes its argument. The record deletion units bind the same address as their release function."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?Unk_10a714d0@@YGPAXI@Z": {
+      "?UbiAllocate@@YGPAXI@Z": {
         "va": 279385296,
-        "basis": "Each call pushes one byte count and stores EAX in a global pointer; the callee at 0x10a714d0 removes its argument."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?unk_10c74f38@@3HA": {
+      "?GMode@UbiMessageKeys@@2HA": {
         "va": 281497400,
-        "basis": "Writable value at 0x10c74f38, compared with 1 before the member at 4 is replaced."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?Unk_10b629c0@@YGXPAX@Z": {
+      "?DestroyCipher@UbiCrypto@@YGXPAVCryptoAlgorithm@@@Z": {
         "va": 280373696,
-        "basis": "Each call pushes one pointer, the member at 4 or the global at 0x10c74f20; the callee at 0x10b629c0 removes its argument."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?Unk_10b629b0@@YGPAXHPAXI@Z": {
+      "?CreateCipher@UbiCrypto@@YGPAVCryptoAlgorithm@@W4Kind@2@PBEI@Z": {
         "va": 280373680,
-        "basis": "The call pushes zero, the buffer at 8 and its size; the callee at 0x10b629b0 removes its three arguments and EAX is stored in the member at 4."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Complete Versus function at file offset 0x261eb0 (VA 0x10b61eb0) in the ubi.com GameService library: a member of one argument, a pointer to a pair of a byte pointer and a count, that releases the buffer at 8, records the count at 0xc, allocates that many bytes and copies them, and when the global at 0x10c74f38 is 1 releases the member at 4 and replaces it with the result of the function at 0x10b629b0 for the new buffer. The mode test is written as a one-case switch, the form whose code (dec, jne) the retail bytes have. The unit is the compiler's complete section, the code and the padding bytes that end it (112 bytes). Every name is a placeholder; the member offsets and the calling conventions are the binary's.",
-    "match": {
-      "bytes_sha256": "22d4a35c4ed5e19e975c0de90749432723cdd0ec9c56899db4354bccbd0adf87",
-      "inputs_sha256": "f60997099e63909dec651a3bee939108c8f484ec67cb80fdb834f4a9f557dd1e"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
         "/O2",
-        "/G5",
-        "/Ob1"
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "a6554504293c20c4c0ba7e009dbea6c08f64c77cd6c03479b14624a80330bf8f",
+      "inputs_sha256": "d014fe45eae292e353661d3651a873f8a41069c36cf5165146be00eea0157fed"
     }
   },
   {
     "id": "versus-global-buffers-allocate",
     "offset": 2498336,
-    "size": 112,
+    "size": 99,
     "inputs": [
-      "src/versus_global_buffers.cpp",
-      "src/versus_build.h"
+      "src/versus_ubi_message_keys.cpp",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_rsa.h",
+      "src/versus_ubi_crypto.h",
+      "src/versus_cl_extalloc.h",
+      "src/versus_md5.h",
+      "src/versus_secure_hash_algorithm_1.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_big_number.h"
     ],
-    "rebuilt_symbol": "?Unk_10b61f20@UnkType_10b61b90@@QAE_NXZ",
+    "rebuilt_symbol": "?AllocateBuffers@UbiMessageKeys@@QAE_NXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /G5 /Ob1 /c /Folocal/versus_global_buffers.obj src/versus_global_buffers.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_ubi_message_keys_6gx.obj src/versus_ubi_message_keys.cpp",
+    "identification": "UbiMessageKeys (invented name) is the class whose constructor is at 0x261b90; the function works on the same members and on the same shared keys and ciphers from 0x10c74f18 on.",
     "system_headers": {
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f"
     },
+    "coff_alignment": 16,
     "link_bindings": {
-      "?Unk_10b61f90@UnkType_10b61b90@@QAEXXZ": {
+      "?ReleaseBuffers@UbiMessageKeys@@QAEXXZ": {
         "va": 280371088,
-        "basis": "The first instruction calls the function at 0x10b61f90, the unit versus-global-buffers-release, with the receiver still in ECX."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?Unk_10a714d0@@YGPAXI@Z": {
+      "?UbiAllocate@@YGPAXI@Z": {
         "va": 279385296,
-        "basis": "Each call pushes one byte count and stores EAX in a global pointer; the callee at 0x10a714d0 removes its argument."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?unk_10c74f28@@3PAXA": {
+      "?GRandomState@UbiMessageKeys@@2PAUUbiRandomState@@A": {
         "va": 281497384,
-        "basis": "Writable pointer at 0x10c74f28: the first buffer, 0x28 bytes."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?unk_10c74f2c@@3PAXA": {
+      "?GPublicKey@UbiMessageKeys@@2PAUUbiRsaPublicKey@@A": {
         "va": 281497388,
-        "basis": "Writable pointer at 0x10c74f2c: the second buffer, 0x104 bytes."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?unk_10c74f30@@3PAXA": {
+      "?GPrivateKey@UbiMessageKeys@@2PAUUbiRsaPrivateKey@@A": {
         "va": 281497392,
-        "basis": "Writable pointer at 0x10c74f30: the third buffer, 0x2c4 bytes."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?unk_10c74f34@@3PAXA": {
+      "?GKeyRequest@UbiMessageKeys@@2PAUUbiRsaKeyRequest@@A": {
         "va": 281497396,
-        "basis": "Writable pointer at 0x10c74f34: the fourth buffer, 8 bytes."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Complete Versus function at file offset 0x261f20 (VA 0x10b61f20) in the ubi.com GameService library: releases four global buffers through the function at 0x10b61f90, allocates them again (0x28, 0x104, 0x2c4 and 8 bytes) and returns whether all four pointers are non-null. The callers at 0x10b61c67 and 0x10b61d30 pass a receiver in ECX that the function never reads, so it is written as a member. The unit is the compiler's complete section, the code and the padding bytes that end it (112 bytes). Every name is a placeholder; the buffer sizes and the __stdcall allocation calls are the binary's.",
-    "match": {
-      "bytes_sha256": "0cd288f4f48fb4f3a52df99bc2d53ce49d8733505261a699c114c27b22c535e6",
-      "inputs_sha256": "db76fb6a33e008b7774d4d4aff98d3e046778b98249ce02d03c81dc6d57e5cba"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
         "/O2",
-        "/G5",
-        "/Ob1"
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "e09bec24c56e8ecc04f604bbfaf36882d38a64a995caeb54b0de4dec2fc4432c",
+      "inputs_sha256": "7ac196653254ba7495011632c72f423e6aa793115f9f21120d9a740d27b3792e"
     }
   },
   {
     "id": "versus-global-buffers-release",
     "offset": 2498448,
-    "size": 96,
+    "size": 89,
     "inputs": [
-      "src/versus_global_buffers.cpp",
-      "src/versus_build.h"
+      "src/versus_ubi_message_keys.cpp",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_rsa.h",
+      "src/versus_ubi_crypto.h",
+      "src/versus_cl_extalloc.h",
+      "src/versus_md5.h",
+      "src/versus_secure_hash_algorithm_1.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_big_number.h"
     ],
-    "rebuilt_symbol": "?Unk_10b61f90@UnkType_10b61b90@@QAEXXZ",
+    "rebuilt_symbol": "?ReleaseBuffers@UbiMessageKeys@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /G5 /Ob1 /c /Folocal/versus_global_buffers.obj src/versus_global_buffers.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_ubi_message_keys_6gx.obj src/versus_ubi_message_keys.cpp",
+    "identification": "UbiMessageKeys (invented name) is the class whose constructor is at 0x261b90; the function works on the same members and on the same shared keys and ciphers from 0x10c74f18 on.",
     "system_headers": {
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f"
     },
+    "coff_alignment": 16,
     "link_bindings": {
-      "?unk_10c74f28@@3PAXA": {
+      "?GRandomState@UbiMessageKeys@@2PAUUbiRandomState@@A": {
         "va": 281497384,
-        "basis": "Writable pointer at 0x10c74f28: the first buffer, 0x28 bytes."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?Unk_10a71510@@YGXPAX@Z": {
+      "?UbiRelease@@YGXPAX@Z": {
         "va": 279385360,
-        "basis": "Each call pushes one non-null global pointer; the callee at 0x10a71510 removes its argument. The record deletion units bind the same address as their release function."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?unk_10c74f2c@@3PAXA": {
+      "?GPublicKey@UbiMessageKeys@@2PAUUbiRsaPublicKey@@A": {
         "va": 281497388,
-        "basis": "Writable pointer at 0x10c74f2c: the second buffer, 0x104 bytes."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?unk_10c74f30@@3PAXA": {
+      "?GPrivateKey@UbiMessageKeys@@2PAUUbiRsaPrivateKey@@A": {
         "va": 281497392,
-        "basis": "Writable pointer at 0x10c74f30: the third buffer, 0x2c4 bytes."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?unk_10c74f34@@3PAXA": {
+      "?GKeyRequest@UbiMessageKeys@@2PAUUbiRsaKeyRequest@@A": {
         "va": 281497396,
-        "basis": "Writable pointer at 0x10c74f34: the fourth buffer, 8 bytes."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Complete Versus function at file offset 0x261f90 (VA 0x10b61f90) in the ubi.com GameService library: releases each of four global buffers whose pointer is non-null, then clears the four pointers. The caller at 0x10b61d30 runs it after printing \"Global uninitialization.\". The callers at 0x10b61c67 and 0x10b61d30 pass a receiver in ECX that the function never reads, so it is written as a member. The unit is the compiler's complete section, the code and the padding bytes that end it (96 bytes). Every name is a placeholder; the buffer sizes and the __stdcall allocation calls are the binary's.",
-    "match": {
-      "bytes_sha256": "fdfebc8c54fc35a31f069a72559a54d598f130c1339ed00b7f66851ec8ae8ecb",
-      "inputs_sha256": "42f6f555cd2cb30ef6c52cf6c86dddc084f7113f1bc1988fea49ec7cfa23ca18"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
         "/O2",
-        "/G5",
-        "/Ob1"
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "b6bde472555ba41744567e66d6cda9ec8de4425675526d8943509dff4f379f50",
+      "inputs_sha256": "3d0cd5074383208ba45ada78d01b4fcdb229d98109e380412e8855d037a3f21f"
     }
   },
   {
     "id": "versus-global-state-resize-buffer",
     "offset": 2498544,
-    "size": 80,
+    "size": 75,
     "inputs": [
-      "src/versus_global_buffers.cpp",
-      "src/versus_build.h"
+      "src/versus_ubi_message_keys.cpp",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_rsa.h",
+      "src/versus_ubi_crypto.h",
+      "src/versus_cl_extalloc.h",
+      "src/versus_md5.h",
+      "src/versus_secure_hash_algorithm_1.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_big_number.h"
     ],
-    "rebuilt_symbol": "?Unk_10b61ff0@UnkType_10b61b90@@QAE_NI@Z",
+    "rebuilt_symbol": "?MakeKey@UbiMessageKeys@@QAE_NI@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /G5 /Ob1 /c /Folocal/versus_global_buffers.obj src/versus_global_buffers.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_ubi_message_keys_6gx.obj src/versus_ubi_message_keys.cpp",
+    "identification": "UbiMessageKeys (invented name) is the class whose constructor is at 0x261b90; the function works on the same members and on the same shared keys and ciphers from 0x10c74f18 on.",
     "system_headers": {
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f"
     },
+    "coff_alignment": 16,
     "link_bindings": {
-      "?Unk_10b5c980@@YAXXZ": {
+      "?UbiGetMilliseconds@@YA_JXZ": {
         "va": 280349056,
-        "basis": "Called with no arguments on entry and again before the successful return; nothing is removed from the stack after either call."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?Unk_10a71510@@YGXPAX@Z": {
+      "?UbiRelease@@YGXPAX@Z": {
         "va": 279385360,
-        "basis": "Each call pushes one non-null global pointer; the callee at 0x10a71510 removes its argument. The record deletion units bind the same address as their release function."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?Unk_10a714d0@@YGPAXI@Z": {
+      "?UbiAllocate@@YGPAXI@Z": {
         "va": 279385296,
-        "basis": "Each call pushes one byte count and stores EAX in a global pointer; the callee at 0x10a714d0 removes its argument."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?unk_10c74f1c@@3PAXA": {
+      "?GRandom@UbiMessageKeys@@2PAVPRNGAlgorithm@@A": {
         "va": 281497372,
-        "basis": "Writable pointer at 0x10c74f1c, passed to the function at 0x10b62980."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?Unk_10b629a0@@YGXPAX0I@Z": {
+      "?GetRandomBytes@UbiCrypto@@YGXPAVPRNGAlgorithm@@PAEI@Z": {
         "va": 280373664,
-        "basis": "The call pushes the pointer at 0x10c74f1c, the new buffer and its size; the callee at 0x10b629a0 removes its three arguments."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Complete Versus function at file offset 0x261ff0 (VA 0x10b61ff0) in the ubi.com GameService library: a member of one argument that calls the function at 0x10b5c980, returns false for a size below 16, and otherwise releases the buffer at 8, allocates one of the given size, records the size at 0xc, passes the global at 0x10c74f1c, the buffer and the size to the function at 0x10b629a0, calls 0x10b5c980 again and returns true. The unit is the compiler's complete section, the code and the padding bytes that end it (80 bytes). Every name is a placeholder; the member offsets, the size limit and the calling conventions are the binary's.",
-    "match": {
-      "bytes_sha256": "c556d5578770122657e80253ce6bbd7eb259cd226e6b041217b76fd93d108e1f",
-      "inputs_sha256": "7f70cbb127c4d2b8a500ae2fcbb6cbbc3b94c0e58a367f306d680692b9f25b40"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
         "/O2",
-        "/G5",
-        "/Ob1"
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "c01315dbb877dadd209a73172006e31ecf6b8fe3d215109c214ee2d21c46bbbe",
+      "inputs_sha256": "258661a6802c8ecc81b255d1c24bdcd7e5bb3730b978fed109b0d353df3bfff3"
     }
   },
   {
@@ -2086,15 +2158,17 @@
     "size": 73,
     "inputs": [
       "src/versus_ubi_message_keys.cpp",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_rsa_keys.h",
       "src/versus_ubi_rsa.h",
       "src/versus_ubi_crypto.h",
       "src/versus_cl_extalloc.h",
-      "src/versus_ubi_allocation.h",
       "src/versus_md5.h",
       "src/versus_secure_hash_algorithm_1.h",
       "src/versus_ubi_stl.h",
-      "src/versus_ubi_big_number.h",
-      "src/versus_ubi_rsa_keys.h"
+      "src/versus_ubi_big_number.h"
     ],
     "rebuilt_symbol": "?GenerateKeys@UbiMessageKeys@@QAE_NXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -2150,7 +2224,7 @@
     },
     "match": {
       "bytes_sha256": "93af7726d32e1df3420c605bf213e03a0f1e05c3dbd61f0483897c1e153a8443",
-      "inputs_sha256": "6a4d80a6c629a48c56bd363dc9f398f7ba78c04b56ae19ea92ea34aed97970b6"
+      "inputs_sha256": "c1ba4f5d51ad3b9ecaaed035c4db42e2c89e0d3eb89908361558c2f8170399ce"
     }
   },
   {
@@ -2159,15 +2233,17 @@
     "size": 160,
     "inputs": [
       "src/versus_ubi_message_keys.cpp",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_rsa_keys.h",
       "src/versus_ubi_rsa.h",
       "src/versus_ubi_crypto.h",
       "src/versus_cl_extalloc.h",
-      "src/versus_ubi_allocation.h",
       "src/versus_md5.h",
       "src/versus_secure_hash_algorithm_1.h",
       "src/versus_ubi_stl.h",
-      "src/versus_ubi_big_number.h",
-      "src/versus_ubi_rsa_keys.h"
+      "src/versus_ubi_big_number.h"
     ],
     "rebuilt_symbol": "?FeedRandom@UbiMessageKeys@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -2230,7 +2306,7 @@
     },
     "match": {
       "bytes_sha256": "16a1915aec43d1300801b0b77239f56d72b49a5af8e0874ac2028a562e5c214d",
-      "inputs_sha256": "e59ea30fb556488bd23648ad8db7e567ed58bb033b3a79210513d2f68f7eb26f"
+      "inputs_sha256": "79da6decd5825aaa7debdcfe6d29998b974296533bc5d8b274fe3b1b30164faf"
     }
   },
   {
@@ -12112,7 +12188,8 @@
       "src/versus_ubi_config_stl.h",
       "src/versus_stlport_node_alloc.h",
       "src/versus_stlport_lock.h",
-      "src/versus_ubi_allocation.h"
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_empty_text.h"
     ],
     "rebuilt_symbol": "??0UbiGameSockets@@QAE@PAVUbiAddressConnection@@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -12159,7 +12236,7 @@
     },
     "match": {
       "bytes_sha256": "2d64957f3ef8ab78cc857020fd62ee3e2d8cd12b552b4de78c23d5f896126c2d",
-      "inputs_sha256": "83e5a030ac07ab4f49263fa9a402e998db9d873a9951c306e4d884aef17a820c"
+      "inputs_sha256": "1153d450b3c228d2c3af00fadd0a63bd300efe84f49675767eacea2543c25873"
     }
   },
   {
@@ -12526,7 +12603,8 @@
       "src/versus_ubi_config_stl.h",
       "src/versus_stlport_node_alloc.h",
       "src/versus_stlport_lock.h",
-      "src/versus_ubi_allocation.h"
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_empty_text.h"
     ],
     "rebuilt_symbol": "?Erase@?$clPointerMap@EPAVclGameSocket@@@@UAE?AU?$_Rb_tree_iterator@U?$pair@$$CBEPAVclGameSocket@@@_STL@@@_STL@@U23@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -12569,7 +12647,7 @@
     },
     "match": {
       "bytes_sha256": "e1faf9a4287a6d3a53b58fc8f2a15ff8f0132579f739d19517527615d80dfb92",
-      "inputs_sha256": "3dd61d49c1748747df0815c73651d0ecc7382d24a629bf52973f1777a7b6fad5"
+      "inputs_sha256": "2b3175085103a30822f1c666e253fc66dd7f54aefd1c6fc41763cb1ea9ca5d10"
     }
   },
   {
@@ -12582,7 +12660,8 @@
       "src/versus_ubi_config_stl.h",
       "src/versus_stlport_node_alloc.h",
       "src/versus_stlport_lock.h",
-      "src/versus_ubi_allocation.h"
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_empty_text.h"
     ],
     "rebuilt_symbol": "?Erase@?$clPointerMap@EPAVclGameSocket@@@@UAEHU?$_Rb_tree_iterator@U?$pair@$$CBEPAVclGameSocket@@@_STL@@@_STL@@0@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -12641,7 +12720,7 @@
     },
     "match": {
       "bytes_sha256": "18cc094403a9d15a319c9ac50fb13a575a3a4acf9540484ae3009fbcbc1a094a",
-      "inputs_sha256": "84c97ff17f48634f784e9fb70b30085346f870086880e3fcc0dc6b7f0c51ccb3"
+      "inputs_sha256": "ebd8f17f879ead7967ec8f3a0ecb42027f6fe64f271f534777156fc3f2438fe1"
     }
   },
   {
@@ -12654,7 +12733,8 @@
       "src/versus_ubi_config_stl.h",
       "src/versus_stlport_node_alloc.h",
       "src/versus_stlport_lock.h",
-      "src/versus_ubi_allocation.h"
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_empty_text.h"
     ],
     "rebuilt_symbol": "?Erase@?$clPointerMap@EPAVclGameSocket@@@@UAEXE@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -12683,7 +12763,7 @@
     },
     "match": {
       "bytes_sha256": "30c9ffafc0c1e5979bd82a4167e50a2639f11277016da88ab31b1ee2a61cb0e1",
-      "inputs_sha256": "e8dd230741327bf9d6b569d3db13f2287e9b3669a50d125b1406731625bc326b"
+      "inputs_sha256": "c88a2b03798c268a392a40768c9c17d94d0eaedf99cf083438043caf8fa2fc9f"
     }
   },
   {
@@ -14060,9 +14140,26 @@
     "id": "versus-ubi-proxy-connection-constructor",
     "offset": 2540416,
     "size": 461,
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "clProxyConnection of the ubi.com library (class names from the type information, message names from the texts it prints; member names invented).",
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "78ae3a05bc40ec4fa62df05270d10287fed5ff384de8a84088842d83c4c66f7b",
+      "inputs_sha256": "b14a3981f389e4e04df0b092b9a0462c9887e59cb760fc86ad8278f3d28f8e61"
+    },
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -14071,24 +14168,9 @@
       "src/versus_ubi_data_classes.h"
     ],
     "rebuilt_symbol": "??0clProxyConnection@@QAE@PBDGPAVclProxyHandler@@PAVMessageLog@@G@Z",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /GF- /c /Folocal/versus_ubi_proxy_connection_6gxgzgf.obj src/versus_ubi_proxy_connection.cpp",
-    "identification": "clProxyConnection of the ubi.com library (class names from the type information, message names from the texts it prints; member names invented).",
-    "system_headers": {
-      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
-      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
-      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
-      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
-      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
-      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
-      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
-      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
-      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    },
-    "coff_alignment": 16,
     "link_bindings": {
-      "$L5122": {
+      "$L5123": {
         "va": 280793464,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14128,7 +14210,7 @@
         "va": 280894964,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?EmptyText@@3PADA": {
+      "?GUbiEmptyText@@3PADA": {
         "va": 281497324,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14141,19 +14223,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz",
-        "/GF-"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "78ae3a05bc40ec4fa62df05270d10287fed5ff384de8a84088842d83c4c66f7b",
-      "inputs_sha256": "b56dbe1309f2d251d94ba56a0bb29d18997d4c65099390c24f2a8de93ad40e77"
+    "coff_alignment": 16,
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -14163,6 +14244,7 @@
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -14208,7 +14290,7 @@
     },
     "match": {
       "bytes_sha256": "f0e26e569273324413b7a9d9c182e85996169e8d73b20b04924b1725a2bbc7c7",
-      "inputs_sha256": "8bb570ed34bb1672b00a43a0e7b308d7d24cf70bacf22cd9e2d7d2a3889b5747"
+      "inputs_sha256": "c3427586aea58be7e4f72c4737600b53d38df5812cd862ef30ca1064ed5ef50f"
     }
   },
   {
@@ -14306,6 +14388,7 @@
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -14331,7 +14414,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L5506": {
+      "$L5507": {
         "va": 280793554,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14375,7 +14458,7 @@
     },
     "match": {
       "bytes_sha256": "7768ca3998c51b8c6060268e851cd8b7db72ac7164911532bea7739731f5b800",
-      "inputs_sha256": "a14862c97e250f657a0bd496a120f9215f6cf3adc77182a18b57c6436fb3e944"
+      "inputs_sha256": "572d44201e752a04c6072fc54c2d5577f6ff5dac23aed5b5185b7224492fb08f"
     }
   },
   {
@@ -14385,6 +14468,7 @@
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -14410,7 +14494,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L5724": {
+      "$L5725": {
         "va": 280793649,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14498,7 +14582,7 @@
     },
     "match": {
       "bytes_sha256": "49b137480fbf90a4b812f713b9300874a0309deec827892fc3ee6ba1b13e8130",
-      "inputs_sha256": "c20e481977e016a52f909f4ef31a7022063d2ac440054cc361dbdb63bf791ad1"
+      "inputs_sha256": "9d8c05748408c3bdd994840691af7010c1e08028335854190c23520f619c20f3"
     }
   },
   {
@@ -14508,6 +14592,7 @@
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -14549,16 +14634,32 @@
     },
     "match": {
       "bytes_sha256": "e48e33d605a64a63f0576cb6de45f5c05d867c7b1f4d2d6f4216cec12f5d617c",
-      "inputs_sha256": "728da4eebba59a21492f8ef9364ca7537440aaa4ab3df48fd78d36d6d2d91a6f"
+      "inputs_sha256": "de5483c72f054dfc2391c63dc45cc0d33c8e911b573ebd53c6e9783266a350ac"
     }
   },
   {
     "id": "versus-ubi-proxy-connection-login",
     "offset": 2541680,
     "size": 387,
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "clProxyConnection of the ubi.com library (class names from the type information, message names from the texts it prints; member names invented).",
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d9397c435adaefd883c6275215344612a181dd784a1690f8322ac34640f66de5",
+      "inputs_sha256": "65a07ddbc7cf0ecf9e4fbf829c76f83a3a74390e67cc2d473b43a253c316dcee"
+    },
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -14567,24 +14668,9 @@
       "src/versus_ubi_data_classes.h"
     ],
     "rebuilt_symbol": "?Login@clProxyConnection@@QAE_NPBD0@Z",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_proxy_connection_6gxgz.obj src/versus_ubi_proxy_connection.cpp",
-    "identification": "clProxyConnection of the ubi.com library (class names from the type information, message names from the texts it prints; member names invented).",
-    "system_headers": {
-      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
-      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
-      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
-      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
-      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
-      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
-      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
-      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
-      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    },
-    "coff_alignment": 16,
     "link_bindings": {
-      "$L6322": {
+      "$L6323": {
         "va": 280793773,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14600,7 +14686,7 @@
         "va": 280508976,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?EmptyText@@3PADA": {
+      "?GUbiEmptyText@@3PADA": {
         "va": 281497324,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14661,18 +14747,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "d9397c435adaefd883c6275215344612a181dd784a1690f8322ac34640f66de5",
-      "inputs_sha256": "4ef30522347bcdb080f88c55741ade685fd66c7fdbd16bc1b61335eece0548a4"
+    "coff_alignment": 16,
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -14682,6 +14768,7 @@
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -14731,16 +14818,32 @@
     },
     "match": {
       "bytes_sha256": "7e0a11b41c3140ba1de559ddfa3cc7d29d8bf4cbae8ecc8fa34da4db5cdf3489",
-      "inputs_sha256": "afccf9a795ea15e01efebcab3df2fdc92b94e45590161f973f5ed18464401d83"
+      "inputs_sha256": "27b0dfb53aa002530619e6874501fe0d07784eab3318c98099a5e54ccaaa845c"
     }
   },
   {
     "id": "versus-ubi-proxy-connection-tick",
     "offset": 2542128,
     "size": 428,
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "clProxyConnection of the ubi.com library (class names from the type information, message names from the texts it prints; member names invented).",
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2d7311abb044a5b812be102cbdbd2ffc8b457beefaec60bf2c46eec19c43292e",
+      "inputs_sha256": "da2e13bb8cc497119133f7f94f775cd7a858abca3443af5813ee3125674992f0"
+    },
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -14749,22 +14852,7 @@
       "src/versus_ubi_data_classes.h"
     ],
     "rebuilt_symbol": "?Tick@clProxyConnection@@QAE_NI@Z",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_proxy_connection_6xgz.obj src/versus_ubi_proxy_connection.cpp",
-    "identification": "clProxyConnection of the ubi.com library (class names from the type information, message names from the texts it prints; member names invented).",
-    "system_headers": {
-      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
-      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
-      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
-      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
-      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
-      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
-      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
-      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
-      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    },
-    "coff_alignment": 16,
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_proxy_connection_6gxgz.obj src/versus_ubi_proxy_connection.cpp",
     "link_bindings": {
       "?GetElapsedMilliseconds@@YGIXZ": {
         "va": 280349056,
@@ -14790,7 +14878,7 @@
         "va": 281259884,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?EmptyText@@3PADA": {
+      "?GUbiEmptyText@@3PADA": {
         "va": 281497324,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14831,38 +14919,7 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "2d7311abb044a5b812be102cbdbd2ffc8b457beefaec60bf2c46eec19c43292e",
-      "inputs_sha256": "086cb44395742fdcbe92cd8891232239ecf4b1b5b85118aff4ca1a7375fc4935"
-    }
-  },
-  {
-    "id": "versus-ubi-proxy-connection-handle-login",
-    "offset": 2542560,
-    "size": 415,
-    "inputs": [
-      "src/versus_ubi_proxy_connection.cpp",
-      "src/versus_ubi_proxy_connection.h",
-      "src/versus_ubi_message_data.h",
-      "src/versus_ubi_string.h",
-      "src/versus_ubi_stl.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_ubi_pointer_list.h",
-      "src/versus_ubi_data_classes.h"
-    ],
-    "rebuilt_symbol": "?HandleLogin@clProxyConnection@@AAEXGPAVclDataList@@@Z",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_proxy_connection_6xgz.obj src/versus_ubi_proxy_connection.cpp",
-    "identification": "clProxyConnection of the ubi.com library (class names from the type information, message names from the texts it prints; member names invented).",
+    "coff_alignment": 16,
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -14874,10 +14931,42 @@
       "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
       "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    }
+  },
+  {
+    "id": "versus-ubi-proxy-connection-handle-login",
+    "offset": 2542560,
+    "size": 415,
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "clProxyConnection of the ubi.com library (class names from the type information, message names from the texts it prints; member names invented).",
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
     },
-    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "b4e3de2ff8b4d13795aa98c63d4764431c1b5af3474d46b793c15298ac4fa90b",
+      "inputs_sha256": "e4065b78eebb1288e64816a35782af7b65ce668726c6da8f821e7ae26980a582"
+    },
+    "inputs": [
+      "src/versus_ubi_proxy_connection.cpp",
+      "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h"
+    ],
+    "rebuilt_symbol": "?HandleLogin@clProxyConnection@@AAEXGPAVclDataList@@@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_proxy_connection_6gxgz.obj src/versus_ubi_proxy_connection.cpp",
     "link_bindings": {
-      "$L6568": {
+      "$L6569": {
         "va": 280793773,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14897,7 +14986,7 @@
         "va": 280508976,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?EmptyText@@3PADA": {
+      "?GUbiEmptyText@@3PADA": {
         "va": 281497324,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14962,38 +15051,7 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "b4e3de2ff8b4d13795aa98c63d4764431c1b5af3474d46b793c15298ac4fa90b",
-      "inputs_sha256": "f08a89e4c13a3bf5e45d73b04e680194e12abf4103e19ba09f837af20c0b1566"
-    }
-  },
-  {
-    "id": "versus-ubi-proxy-connection-handle-join-wait-module",
-    "offset": 2542976,
-    "size": 661,
-    "inputs": [
-      "src/versus_ubi_proxy_connection.cpp",
-      "src/versus_ubi_proxy_connection.h",
-      "src/versus_ubi_message_data.h",
-      "src/versus_ubi_string.h",
-      "src/versus_ubi_stl.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_ubi_pointer_list.h",
-      "src/versus_ubi_data_classes.h"
-    ],
-    "rebuilt_symbol": "?HandleJoinWaitModule@clProxyConnection@@AAEXGPAVclDataList@@@Z",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_proxy_connection_6gxgz.obj src/versus_ubi_proxy_connection.cpp",
-    "identification": "clProxyConnection of the ubi.com library (class names from the type information, message names from the texts it prints; member names invented).",
+    "coff_alignment": 16,
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -15005,10 +15063,42 @@
       "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
       "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    }
+  },
+  {
+    "id": "versus-ubi-proxy-connection-handle-join-wait-module",
+    "offset": 2542976,
+    "size": 661,
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "clProxyConnection of the ubi.com library (class names from the type information, message names from the texts it prints; member names invented).",
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
     },
-    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "0bfc1af0c8359b074851986dc9c90b9a56927f42c6fe0c84d23a702308a80fb4",
+      "inputs_sha256": "0af3dc9d6c99404a263ae1a8008fca5f225a06aabcc463636c8963b21baeae09"
+    },
+    "inputs": [
+      "src/versus_ubi_proxy_connection.cpp",
+      "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h"
+    ],
+    "rebuilt_symbol": "?HandleJoinWaitModule@clProxyConnection@@AAEXGPAVclDataList@@@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_proxy_connection_6gxgz.obj src/versus_ubi_proxy_connection.cpp",
     "link_bindings": {
-      "$L6797": {
+      "$L6798": {
         "va": 280793901,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -15028,7 +15118,7 @@
         "va": 280508976,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?EmptyText@@3PADA": {
+      "?GUbiEmptyText@@3PADA": {
         "va": 281497324,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -15113,18 +15203,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "0bfc1af0c8359b074851986dc9c90b9a56927f42c6fe0c84d23a702308a80fb4",
-      "inputs_sha256": "2cc935d38f1f74ddc36e1e558f8496fa4eb35f2e6b9ae8deb6014e65f3c4ce2f"
+    "coff_alignment": 16,
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -15134,6 +15224,7 @@
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -15187,7 +15278,7 @@
     },
     "match": {
       "bytes_sha256": "64bd6905024d9d0ff78b394adc809a71e6d8f3e9f75a2742867a01d318b09519",
-      "inputs_sha256": "d3d3f7f2c8f10ffafc657574ad6fe02ba54ded1df43f60e8d97e27f353d0e2ee"
+      "inputs_sha256": "d32aebad3b8a53a490bf1b9c6ea3a373aea93347b345a7582a05447a2c14584c"
     }
   },
   {
@@ -15197,6 +15288,7 @@
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -15238,7 +15330,7 @@
     },
     "match": {
       "bytes_sha256": "56c6f48a81704dfb5199dd129f55a9fffd0518c0da0ca98f0a3291acccb3d04d",
-      "inputs_sha256": "593f1bddc7b43ce54b3eaebf1f45405989ae2bb5cea5c35546030c5595bbd06e"
+      "inputs_sha256": "bef171fe6ccb63ae81ce6bdd54e0b4046fa0988720c1a9c0701236d4d4f5d01b"
     }
   },
   {
@@ -15248,6 +15340,7 @@
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -15289,7 +15382,7 @@
     },
     "match": {
       "bytes_sha256": "70ce66737e7ad00a26f6441ab504c3c0b70e6b0ca7eb2ae25a390fff0476ea0f",
-      "inputs_sha256": "3e1f682c5b37e2272d57449b7908315cbbdc43d1ae3176c5b6bd10eb4d6eec81"
+      "inputs_sha256": "cd5689508f44486008bfbfaab0852736b8e79cce5e4e1551346bf0c6a453ab18"
     }
   },
   {
@@ -15299,6 +15392,7 @@
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -15334,7 +15428,7 @@
     },
     "match": {
       "bytes_sha256": "51071a37d2e24b296bc2b40d36926b673b2ac80d71d0f401270d5650e8d057dd",
-      "inputs_sha256": "09d064d2548a730d0ec34eac387624cb2b7fa04739743c9db81142501ffb4612"
+      "inputs_sha256": "b8c5f7df2a2cc01068da3dd59ccf43bc08e989132b8554dc95733f8180e92ba4"
     }
   },
   {
@@ -15344,6 +15438,7 @@
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -15379,7 +15474,7 @@
     },
     "match": {
       "bytes_sha256": "b74ff3ba1acb49cf518d71a8a35ae8a418ad75b09342d78f4e6f3c517efd94ee",
-      "inputs_sha256": "c24b7e84878bb900473e4b0925e8eccc4cd6d184cfc8eef9e5d692069b79305a"
+      "inputs_sha256": "ecc1f4f4d2ae16b76647303b7c760bddd2d78de68107c651d7ff15bddf6870da"
     }
   },
   {
@@ -15389,6 +15484,7 @@
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -15424,7 +15520,7 @@
     },
     "match": {
       "bytes_sha256": "cf5bbfd5011b2804e821a2241110b10ec43bc4f6b98c0860b671303039620cd4",
-      "inputs_sha256": "ad1078109ddac09eb6830c5c5192a0763a9b14d5d657db0cb861f42ae0c7ce6d"
+      "inputs_sha256": "66780aeb52e1323371ae879c8fea335088a82af64c4f258d3efaa7274964f525"
     }
   },
   {
@@ -15434,6 +15530,7 @@
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -15469,7 +15566,7 @@
     },
     "match": {
       "bytes_sha256": "c2884eb46d0b9ec61c6d06ab9d964dcac81dbb6e9cb104082eb6c0d0e54a2592",
-      "inputs_sha256": "0f5e0cf8d9c437bed022586a1e56cb1b5521d75e1909dbe8fa82492966d7b7a5"
+      "inputs_sha256": "20947b67a4905cdd44a4acd25a7b126158f68a25bc0fe242d559e0a3656b2719"
     }
   },
   {
@@ -15563,6 +15660,7 @@
     "inputs": [
       "src/versus_ubi_proxy_connection.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -15612,7 +15710,7 @@
     },
     "match": {
       "bytes_sha256": "a5998d505b2309fb1c916e56d415bf1bd88e97208748c68b3ce9020f0b64a22e",
-      "inputs_sha256": "c21d8d6e3bf17cf6bab56bb5be3c372c8bf051fd716ca1f578b852bc56294480"
+      "inputs_sha256": "c93d8c848de59942a48fe21ddd061da9298c722ef86cc6cdd46eaa4b523db89e"
     }
   },
   {
@@ -15698,6 +15796,7 @@
     "inputs": [
       "src/versus_ubi_proxy_message.cpp",
       "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_message_data.h",
       "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
@@ -15722,7 +15821,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L4659": {
+      "$L4660": {
         "va": 280794031,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -15770,7 +15869,7 @@
     },
     "match": {
       "bytes_sha256": "47a3762eb594f20938f7c5df1e2bd831feb8d9200fc6447d39739f65ff5dcaaa",
-      "inputs_sha256": "09446f86ed25de173755334eaf4ca89e7278d653fbc1dc7c797a37172aebb464"
+      "inputs_sha256": "4296cbb8c96434e9d565c6c01c515ad7f3e7055fa462d576a9fd0f5eaa0f24f3"
     }
   },
   {
@@ -16600,6 +16699,7 @@
     "size": 119,
     "inputs": [
       "src/versus_ubi_player_results.cpp",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_result_stl.h",
       "src/versus_stlport_node_alloc.h",
       "src/versus_stlport_lock.h",
@@ -16635,7 +16735,7 @@
         "va": 279385296,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?EmptyText@@3PADA": {
+      "?GUbiEmptyText@@3PADA": {
         "va": 281497324,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -16656,7 +16756,7 @@
     },
     "match": {
       "bytes_sha256": "65de9137b600546c3a473e48fca26ecf881e3a3abbd7bc5ee01fde97d8ba2f29",
-      "inputs_sha256": "38d8aa3d843d58cfbd0971e5f34ae9393275cb5bb83fb733c271c59f0fd0916e"
+      "inputs_sha256": "616b550b4ffea46ce739c4081166ee87033a71e0e767775b1c40d8fee967e335"
     }
   },
   {
@@ -16665,6 +16765,7 @@
     "size": 347,
     "inputs": [
       "src/versus_ubi_player_results.cpp",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_result_stl.h",
       "src/versus_stlport_node_alloc.h",
       "src/versus_stlport_lock.h",
@@ -16724,7 +16825,7 @@
     },
     "match": {
       "bytes_sha256": "fa2a40a4f7b69fac593a2d276008e8d81f0b965d0d77f44d98651460d83fc7b8",
-      "inputs_sha256": "495edc1a770234d1d343ad456da9ffaf5c26e27ba5c69ed30f5ecb633adb14a4"
+      "inputs_sha256": "5fdec12303db6a6ac4925abe5f69fda62c619d05fe57e692eb6d295e0ca97d11"
     }
   },
   {
@@ -16834,6 +16935,7 @@
     "size": 43,
     "inputs": [
       "src/versus_ubi_player_results.cpp",
+      "src/versus_ubi_empty_text.h",
       "src/versus_ubi_result_stl.h",
       "src/versus_stlport_node_alloc.h",
       "src/versus_stlport_lock.h",
@@ -16867,7 +16969,7 @@
     },
     "match": {
       "bytes_sha256": "0570524f16bd91c454a38a22c1daa0b23f0c7435b5d7c1998b8d90014fcdda86",
-      "inputs_sha256": "fbd6982d93b8a9bcce43387074eadd1098c7d81295513f0141b0ff9189f03ad1"
+      "inputs_sha256": "1de8d547b4f0b6d801c8c842b0216804fe875c6e0654962d00d8769a0ed3ba9b"
     }
   },
   {

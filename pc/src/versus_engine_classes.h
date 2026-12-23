@@ -3,12 +3,12 @@
 #define VERSUS_ENGINE_CLASSES_H
 
 #include "versus_build.h"
-#include "unreal_actor.h"
+#include "versus_unreal_actor.h"
 #include "versus_commandlet.h"
 #include "unreal_containers.h"
-#include "unreal_interaction.h"
-#include "unreal_object.h"
-#include "unreal_pawn.h"
+#include "versus_unreal_interaction.h"
+#include "versus_unreal_object.h"
+#include "versus_unreal_pawn.h"
 #include "versus_core_classes.h"
 #include "versus_canvas.h"
 #include "versus_projector_material.h"

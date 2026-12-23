@@ -18,4 +18,10 @@ extern UTravelNotify *GTravelNotifyObject;
 extern TCHAR GJoinIpAddress[64];
 extern INT GJoinIpPort;
 
+class AActor;
+extern AActor *GAttacker1;
+extern AActor *GAttacker2;
+extern AActor *GDefender1;
+extern AActor *GDefender2;
+
 #endif

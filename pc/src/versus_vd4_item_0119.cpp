@@ -2,7 +2,7 @@
 // An object-array iterator (UObject::GObjObjects style) and a
 // TMap<UObject*, 8-byte value> instantiation, all LTCG (register conventions).
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_malloc.h"
 
 class FArray

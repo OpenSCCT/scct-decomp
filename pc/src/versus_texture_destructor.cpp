@@ -2,7 +2,7 @@
 //
 // UTexture is the class whose vtable is at 0x10c03f10; versus_texture_layout.h lists its members.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 class FArray {
 public:

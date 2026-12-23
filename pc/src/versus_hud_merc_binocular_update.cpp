@@ -9,9 +9,9 @@ inline DOUBLE appSqrt(DOUBLE Value)
     return sqrt(Value);
 }
 
-inline void MgmArea::SetFrame(INT Frame, BYTE Update)
+inline void MgmArea::SetFrame(INT Frame, bool bUpdate)
 {
-    SetTime(Frame * MillisecondsPerFrame * 0.001f, Update);
+    SetTime(Frame * MillisecondsPerFrame * 0.001f, bUpdate);
 }
 
 static inline ULevel *GetLevel(AActor *Actor)
@@ -42,7 +42,7 @@ bool MercBinocularHudPage::UpdateScreen(INT Message, INT Argument)
         INT Meters = INT(Range * Hud->fDistanceUnit);
         INT Fraction = INT(Range - Meters / Hud->fDistanceUnit);
         DistanceText = FString::Printf(L"%02i.%02i", Meters, Fraction);
-        Distance->SetExternalText(*DistanceText);
+        Distance->SetText(*DistanceText);
     }
 
     INT Level = INT(Controller->fBinocularVisionFOV * 0.1f);
@@ -53,11 +53,11 @@ bool MercBinocularHudPage::UpdateScreen(INT Message, INT Argument)
             Frame->SetFrame(20, 1);
         Frame->SetPlaying(1);
         if (Level == 1)
-            ZoomValue->SetExternalText(ZoomLabels[0]);
+            ZoomValue->SetText(ZoomLabels[0]);
         else if (Level == 2)
-            ZoomValue->SetExternalText(ZoomLabels[1]);
+            ZoomValue->SetText(ZoomLabels[1]);
         else
-            ZoomValue->SetExternalText(ZoomLabels[2]);
+            ZoomValue->SetText(ZoomLabels[2]);
         ZoomLevel = Level;
     }
 

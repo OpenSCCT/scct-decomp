@@ -1,7 +1,7 @@
 // versus_mgm_radio_button.cpp -- the radio button of the Magma library
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_elements.h"
+#include "versus_mgm_contents.h"
 #include <algorithm>
 
 // MgmRadioButton::Press
@@ -15,7 +15,7 @@ bool MgmRadioButton::Press()
 }
 
 // MgmRadioButton::ClearGroup
-void MgmRadioButton::ClearGroup(MgmRadioButtonList &Visited)
+void MgmRadioButton::ClearGroup(MgmRadioButtonVector &Visited)
 {
     for (INT i = 0; i < 4; i++) {
         MgmRadioButton *Button = (MgmRadioButton *)Neighbors[i];
@@ -32,7 +32,7 @@ void MgmRadioButton::ClearGroup(MgmRadioButtonList &Visited)
 void MgmRadioButton::SetChecked(bool Value)
 {
     if (Value) {
-        MgmRadioButtonList Visited;
+        MgmRadioButtonVector Visited;
         Visited.push_back(this);
         ClearGroup(Visited);
     }

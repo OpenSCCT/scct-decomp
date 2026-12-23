@@ -15,6 +15,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_windows_gdi_types.h"
+#include "versus_window_delegate.h"
 
 typedef unsigned short WORD;
 typedef struct HWND__ *HWND;
@@ -49,23 +50,7 @@ public:
     }
 };
 
-class FCommandTarget
-{
-public:
-    virtual void Unused();
-};
 typedef void (FCommandTarget::*TDelegate)();
-
-class FDelegate
-{
-public:
-    FCommandTarget *TargetObject;
-    TDelegate TargetInvoke;
-    FDelegate() : TargetObject(0), TargetInvoke(0) {}
-    FDelegate(FCommandTarget *InTargetObject, TDelegate InTargetInvoke)
-        : TargetObject(InTargetObject), TargetInvoke(InTargetInvoke) {}
-    virtual void operator()() { if (TargetObject) (TargetObject->*TargetInvoke)(); }
-};
 
 class WControl;
 class WWindow : public FCommandTarget

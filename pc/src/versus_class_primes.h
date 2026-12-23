@@ -3,6 +3,7 @@
 #define VERSUS_CLASS_PRIMES_H
 
 #include "versus_array_storage.h"
+#include "versus_object_globals.h"
 
 template<class T> class TArray : public FArray {
 public:
@@ -96,6 +97,5 @@ public:
 };
 
 extern const short *GClassPrimeCursor;      // the next unused number
-extern UClass *GClassPrimeRoot;
 
 #endif

@@ -5,8 +5,9 @@
 #include "versus_arrays.h"
 #endif
 #include "versus_mgm_hud_pages.h"
-#include "versus_mgm.h"
-#include "versus_mgm_content.h"
+#include "versus_mgm_files.h"
+#include "versus_mgm_children.h"
+#include "versus_mgm_contents.h"
 
 struct FVector;
 class ASPlayerController;
@@ -60,26 +61,26 @@ public:
     MgmPackage *Options;
     TCHAR ClockLabel[20];
     MgmArea *Clock;
-    MgmTextContent *ClockText;
+    MgmText *ClockText;
     BYTE ClockActive;
     TCHAR HackLabel[20];
     MgmArea *HackTimer;
-    MgmTextContent *HackTime;
+    MgmText *HackTime;
     TCHAR AlarmLabel[20];
     MgmArea *AlarmTimer;
-    MgmTextContent *AlarmTime;
+    MgmText *AlarmTime;
     BYTE Unknown218[0x230 - 0x218];
     MgmArea *ObjectiveTimers[2];
     MgmContent *ObjectiveTimes[2];
     MgmArea *Objective;
     TCHAR ObjectiveLabel[20];
-    MgmTextContent *ObjectiveText;
+    MgmText *ObjectiveText;
     INT LastObjectiveCount;
     BYTE Unknown274[4];
     MgmArea *Radar;
     MgmArea *CompassBackground;
     INT RadarIconLeft;
-    MgmImage *CompassImage;
+    MgmImageKeyframe *CompassImage;
     BYTE Unknown288[0x28c - 0x288];
     INT RadarTeammateCount;
     INT RadarEnemyCount;
@@ -101,11 +102,11 @@ public:
     MgmArea *GameMessage;
     MgmChild *TutorialMessageChild;
     MgmChild *ZoneMessageChild;
-    MgmTextContent *SystemMessageText;
-    MgmTextContent *StateMessageText;
-    MgmTextContent *GameMessageText;
-    MgmTextContent *TutorialMessageText;
-    MgmTextContent *ZoneMessageText;
+    MgmText *SystemMessageText;
+    MgmText *StateMessageText;
+    MgmText *GameMessageText;
+    MgmText *TutorialMessageText;
+    MgmText *ZoneMessageText;
     MgmArea *TutorialMessage;
     MgmArea *Heart[2];
     BYTE Unknown2b28[0x2b30 - 0x2b28];
@@ -118,9 +119,9 @@ public:
     MgmChild *PlayerChildren[4];
     MgmChild *ObjectiveChildren[4];
     MgmChild *LivesChildren[4];
-    MgmTextContent *PlayerText[4];
-    MgmTextContent *PlayerObjectiveText[4];
-    MgmTextContent *LivesText[4];
+    MgmText *PlayerText[4];
+    MgmText *PlayerObjectiveText[4];
+    MgmText *LivesText[4];
     TCHAR ObjectiveLabels[4][10];
     TCHAR LivesLabels[4][10];
     MgmChild *SpyIcons[4];
@@ -150,7 +151,7 @@ public:
     FLOAT EnergyGaugeHeight, EnergyReferenceValue;
     MgmArea *StickyCam;
     TArray<MgmChild *> StickyCamText;
-    MgmImage *StickyCamButtonImage;
+    MgmImageKeyframe *StickyCamButtonImage;
     MgmChild *StickyCamButton;
     MgmArea *CoopMove[4];
     MgmChild *CoopButton[4];

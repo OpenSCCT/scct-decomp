@@ -1,16 +1,17 @@
-#include "versus_mgm_allocator.h"
-#include "versus_mgm.h"
-#include "versus_mgm_page_stack.h"
+// versus_mgm_page_stack.cpp -- opens and closes pages of the Magma library
 
-void MgmPageStack::PushPage(MgmArea *Page, bool TopLevel, signed char Priority)
+#include "versus_mgm_allocator.h"
+#include "versus_mgm_menu_system.h"
+
+void MgmPageStack::PushPage(MgmPage *Page, bool bTopLevel, signed char Priority)
 {
     INT Index = Entries.size();
     while (Index > 0 && Priority < Entries[Index - 1].Priority)
         --Index;
 
-    TopLevel = TopLevel || Entries.empty();
-    if (Active) {
-        if (TopLevel) {
+    bTopLevel = bTopLevel || Entries.empty();
+    if (bActive) {
+        if (bTopLevel) {
             for (INT i = Index - 1; i >= TopLevelIndex; --i)
                 Entries[i].Page->Deactivate();
         } else {
@@ -19,21 +20,21 @@ void MgmPageStack::PushPage(MgmArea *Page, bool TopLevel, signed char Priority)
         }
     }
 
-    Entries.insert(Entries.begin() + Index, MgmPageStackEntry(Page, TopLevel, Priority));
-    if (TopLevel && Index > TopLevelIndex)
+    Entries.insert(Entries.begin() + Index, MgmPageStackEntry(Page, bTopLevel, Priority));
+    if (bTopLevel && Index > TopLevelIndex)
         TopLevelIndex = Index;
-    if (Active)
+    if (bActive)
         Page->Activate();
-    if (PlayOnShow) {
-        Page->SetTime(0.f, 1);
-        Page->SetPlaying(1);
+    if (bPlayOnShow) {
+        Page->SetTime(0.0f, true);
+        Page->SetPlaying(true);
     }
     Page->UpdateMouse(MgmMouseEvent(0, MousePosition));
 }
 
-void MgmPageStack::PopPage(bool All, signed char MaxPriority)
+void MgmPageStack::PopPage(bool bAll, signed char MaxPriority)
 {
-    bool RemovedTopLevel = false;
+    bool bRemovedTopLevel = false;
     INT Index;
     do {
         Index = Entries.size() - 1;
@@ -45,27 +46,27 @@ void MgmPageStack::PopPage(bool All, signed char MaxPriority)
 
         MgmPageStackEntry Removed = Entries[Index];
         Entries.erase(Entries.begin() + Index);
-        if (Active)
+        if (bActive)
             Removed.Page->Deactivate();
-        if (Removed.TopLevel) {
-            RemovedTopLevel = true;
+        if (Removed.bTopLevel) {
+            bRemovedTopLevel = true;
             break;
         }
-        if (Active) {
+        if (bActive) {
             for (INT i = Index - 1; i >= 0; --i) {
                 Entries[i].Page->PagePopped(Removed.Page);
-                if (Entries[i].TopLevel)
+                if (Entries[i].bTopLevel)
                     break;
             }
         }
-    } while (All);
+    } while (bAll);
 
     UpdateTopLevelIndex();
-    if (RemovedTopLevel) {
+    if (bRemovedTopLevel) {
         for (INT i = TopLevelIndex; i < Index; ++i) {
-            if (PlayOnShow)
-                Entries[i].Page->SetTime(0.f, 1);
-            if (Active)
+            if (bPlayOnShow)
+                Entries[i].Page->SetTime(0.0f, true);
+            if (bActive)
                 Entries[i].Page->Activate();
         }
     }

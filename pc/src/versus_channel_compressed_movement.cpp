@@ -3,9 +3,9 @@
 // The compressed forms of a rotator (0xdf840) and of a vector (0xdf930), with the function that
 // replicates an actor's first location and rotation (0xdfab0). Its name is invented.
 #include "versus_actor_channel.h"
+#include "versus_fast_math_tables.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
-extern const BYTE CeilLogTable_12050[256];
 
 inline INT appRound(FLOAT F) { return (INT)floor(F + 0.5f); }
 template <class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
@@ -21,7 +21,7 @@ __declspec(noinline) BYTE appCeilLogTwo(DWORD Arg)
     if (--Arg == (DWORD)-1)
         return 0;
     BYTE Shift = Arg <= 0x10000 ? (Arg <= 0x100 ? 0 : 8) : (Arg <= 0x1000000 ? 16 : 24);
-    return Shift + CeilLogTable_12050[Arg >> Shift];
+    return Shift + GCeilLogTable[Arg >> Shift];
 }
 
 // SerializeCompressedRotator: each axis is a flag and, unless it is zero, one byte

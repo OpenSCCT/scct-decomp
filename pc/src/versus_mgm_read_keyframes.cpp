@@ -1,13 +1,12 @@
 // versus_mgm_read_keyframes.cpp -- fills the keyframes of an element from a menu file
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_file_reader.h"
-#include "versus_mgm_reader_objects.h"
+#include "versus_mgm_reader.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-// MgmFileReader::ReadKeyframe
-void MgmFileReader::ReadKeyframe(MgmKeyframe &Keyframe)
+// MgmFileReader::VisitKeyframe
+void MgmFileReader::VisitKeyframe(MgmKeyframe &Keyframe)
 {
     if (Document.FindChildElem("ROTATION"))
         Keyframe.SetRotation((FLOAT)atof(Document.GetChildData().c_str()));
@@ -18,19 +17,19 @@ void MgmFileReader::ReadKeyframe(MgmKeyframe &Keyframe)
     }
 }
 
-// MgmFileReader::ReadPositionKeyframe
-void MgmFileReader::ReadPositionKeyframe(MgmPositionKeyframe &Keyframe)
+// MgmFileReader::VisitPositionKeyframe
+void MgmFileReader::VisitPositionKeyframe(MgmPositionKeyframe &Keyframe)
 {
     INT X, Y;
     Document.FindChildElem("POSITION");
     sscanf(Document.GetChildData().c_str(), "%d %d", &X, &Y);
     Keyframe.Position.X = X;
     Keyframe.Position.Y = Y;
-    ReadKeyframe(Keyframe);
+    VisitKeyframe(Keyframe);
 }
 
-// MgmFileReader::ReadRectKeyframe
-void MgmFileReader::ReadRectKeyframe(MgmRectKeyframe &Keyframe)
+// MgmFileReader::VisitRectKeyframe
+void MgmFileReader::VisitRectKeyframe(MgmRectKeyframe &Keyframe)
 {
     Document.FindChildElem("LEFT");
     Keyframe.Region.Left = atoi(Document.GetChildData().c_str());
@@ -40,11 +39,11 @@ void MgmFileReader::ReadRectKeyframe(MgmRectKeyframe &Keyframe)
     Keyframe.Region.Top = atoi(Document.GetChildData().c_str());
     Document.FindChildElem("BOTTOM");
     Keyframe.Region.Bottom = atoi(Document.GetChildData().c_str());
-    ReadKeyframe(Keyframe);
+    VisitKeyframe(Keyframe);
 }
 
-// MgmFileReader::ReadImageKeyframe
-void MgmFileReader::ReadImageKeyframe(MgmImageKeyframe &Keyframe)
+// MgmFileReader::VisitImageKeyframe
+void MgmFileReader::VisitImageKeyframe(MgmImageKeyframe &Keyframe)
 {
     if (Document.FindChildElem("ROTATIONCENTER")) {
         INT X, Y;
@@ -69,11 +68,11 @@ void MgmFileReader::ReadImageKeyframe(MgmImageKeyframe &Keyframe)
         if (Document.FindChildElem(Name))
             Keyframe.Color[i] = atoi(Document.GetChildData().c_str());
     }
-    ReadRectKeyframe(Keyframe);
+    VisitRectKeyframe(Keyframe);
 }
 
-// MgmFileReader::ReadTextKeyframe
-void MgmFileReader::ReadTextKeyframe(MgmTextKeyframe &Keyframe)
+// MgmFileReader::VisitTextKeyframe
+void MgmFileReader::VisitTextKeyframe(MgmTextKeyframe &Keyframe)
 {
     INT Fourth, Third, Second, First;
     if (!Document.FindChildElem("TEXTCOLOR"))
@@ -98,5 +97,5 @@ void MgmFileReader::ReadTextKeyframe(MgmTextKeyframe &Keyframe)
         Keyframe.Leading = atoi(Document.GetChildData().c_str());
     if (Document.FindChildElem("TRACKING"))
         Keyframe.Tracking = atoi(Document.GetChildData().c_str());
-    ReadRectKeyframe(Keyframe);
+    VisitRectKeyframe(Keyframe);
 }

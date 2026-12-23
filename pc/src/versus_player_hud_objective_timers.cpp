@@ -46,7 +46,7 @@ bool MgmPlayerHud::UpdateObjectiveTimers()
     for (INT k = 0; k < Min(2, Count); k++) {
         ObjectiveNames[k] = FString::Printf(
             L"0:%02u", Max(0, INT(Hacked[k]->MinTriggerTime - Controller->GameReplicationInfo->ElapsedTime)));
-        ObjectiveTimes[k]->SetExternalText(*ObjectiveNames[k]);
+        ObjectiveTimes[k]->SetText(*ObjectiveNames[k]);
         if (!ObjectiveTimers[k]->Visible) {
             ObjectiveTimers[k]->SetVisible(1, 1);
             ObjectiveTimers[k]->SetTime(0, 1);

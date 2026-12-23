@@ -6,8 +6,8 @@
 struct MgmHudBackpack {
     MgmArea *Page;
     FString Labels[4];
-    MgmTextContent *Text[4];
-    MgmImageContent *Icons[4];
+    MgmText *Text[4];
+    MgmImage *Icons[4];
 };
 
 class MercHud : public MgmPlayerHud {
@@ -22,14 +22,14 @@ public:
     MgmChild *SoundUp, *SoundDown;
     MgmArea *Sound[4];
     MgmChild *ReticuleMessageChild;
-    MgmTextContent *ReticuleMessageText;
+    MgmText *ReticuleMessageText;
     MgmKeyframe *ReticuleMessageKeyframe;
     FString ReticuleMessage;
-    MgmTextContent *AmmoStockText;
+    MgmText *AmmoStockText;
     MgmArea *AmmoStock, *MessageAlert;
     MgmArea *InteractionMine;
     TArray<MgmChild *> MineLabels;
-    MgmImage *MineButtonImage;
+    MgmImageKeyframe *MineButtonImage;
     MgmChild *MineButton;
     INT AlarmCount;
     TArray<MgmChild *> AlarmIcons, AlarmIconsHigher, AlarmIconsLower, AlarmArrows;

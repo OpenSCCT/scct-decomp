@@ -8,14 +8,13 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_object_globals.h"
 
 extern "C" {
 __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 __declspec(dllimport) TCHAR __cdecl towupper(TCHAR c);
 __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, unsigned int Count);
 }
-
-extern DWORD GCRCTable[256];
 
 class FArray {
 public:

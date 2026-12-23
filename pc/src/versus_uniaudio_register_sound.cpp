@@ -1,5 +1,6 @@
 // versus_uniaudio_register_sound.cpp -- loading a sound into the UNIAudio subsystem
 #include "versus_core_class.h"
+#include "versus_engine_globals.h"
 
 // The sound object, as far as this function reads it.
 class USound : public UObject {
@@ -23,7 +24,6 @@ public:
 
     FString Path;
 };
-extern FSoundPackageFiles GSoundPackageFiles;           // RVA 0x397bf0
 
 class FSoundDevice {
 public:

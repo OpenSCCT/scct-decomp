@@ -1,7 +1,7 @@
 // versus_mgm_text_entry_keys.cpp -- what the keys do to a text being edited
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_elements.h"
+#include "versus_mgm_contents.h"
 
 // MgmTextEntry::OnKeyDown
 bool MgmTextEntry::OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event)

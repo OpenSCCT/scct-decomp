@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_feedback_context.h"
+#include "versus_object_globals.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -29,7 +30,6 @@ double __cdecl sqrt(double Value);
 #pragma intrinsic(sqrt)
 
 extern FNameEntry **NameTable;
-extern TCHAR PathResult[];
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
 class UClass;

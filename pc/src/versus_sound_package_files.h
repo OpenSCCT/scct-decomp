@@ -11,6 +11,7 @@
 #include "versus_malloc.h"
 #include "versus_windows_critical_section.h"
 #include "versus_core_names.h"
+#include "versus_engine_globals.h"
 
 typedef void *HANDLE;
 typedef int BOOL;
@@ -276,6 +277,5 @@ public:
         }
     }
 };
-extern FSoundPackageFiles GSoundPackageFiles;
 
 #endif // VERSUS_SOUND_PACKAGE_FILES_H

@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_shader_source.h"
 
 
 struct UnnamedD3DDevice {
@@ -56,9 +57,7 @@ struct UnnamedRenderDevice {
 // retail register convention (Flags in EAX, Generator on the stack).
 // Stand-in declarations for GenerateShader's body (not part of this item).
 extern "C" __declspec(dllimport) int __cdecl sprintf(char *Dest, const char *Format, ...);
-extern char *GShaderCursor;
 inline void ShaderAppend(const char *Text) { while (*Text) *GShaderCursor++ = *Text++; }
-extern char GShaderLine[];
 extern char GShaderBuffer[];
 extern const char GShaderFmt0[], GShaderFmt1[], GShaderFmt2[], GShaderFmt3[], GShaderFmt4[];
 extern const char GShaderA[], GShaderB[], GShaderC[], GShaderD[];

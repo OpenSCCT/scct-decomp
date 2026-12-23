@@ -1,11 +1,10 @@
 // versus_uniaudio_sequence_play.cpp -- playing the sounds of a sound object one after the other
 #include "versus_uniaudio_start_types.h"
+#include "versus_sound_globals.h"
 
 // Id: the low bits choose a slot, and 8 there marks an ambient sound.
 #define SLOT_Mask 0xe
 #define SLOT_Ambient 8
-
-extern INT GNextSoundId;                    // RVA 0x4519ec, invented name
 
 // UUNIAudioSubsystem::PlaySound, 0x203d00: here as the caller the link starts from.
 UBOOL UUNIAudioSubsystem::PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,

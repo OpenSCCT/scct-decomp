@@ -4,7 +4,7 @@
 // the destructor runs ConditionalDestroy(), then the Formats array is destroyed
 // and UObject's destructor (RVA 0x15ee0) runs.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 typedef unsigned short TCHAR;
 typedef int INT;

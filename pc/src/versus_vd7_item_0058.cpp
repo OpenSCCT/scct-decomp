@@ -3,15 +3,13 @@
 // structure and algorithm; no symbol strings in these four functions).
 #include "versus_build.h"
 #include "unreal_types.h"
-
+#include "versus_object_globals.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR __cdecl towupper(TCHAR);
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-
-extern DWORD GCRCTable[256];
 
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 inline FLOAT appSqrt(FLOAT A) { return (FLOAT)sqrt(A); }

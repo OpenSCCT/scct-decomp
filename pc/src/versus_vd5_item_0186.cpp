@@ -3,7 +3,7 @@
 // channel class matched as UnnamedClass304548 (0xe1de0, likely UChannel).
 // Only the members this destructor touches are declared.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_memory_operators.h"
 
 enum { INDEX_NONE = -1 };

@@ -2,7 +2,7 @@
 #include "versus_canvas.h"
 #include "versus_canvas_font.h"
 #include "versus_arrays.h"
-#include "unreal_script.h"
+#include "versus_unreal_script.h"
 
 void UCanvas::StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL, const TCHAR *Text)
 {

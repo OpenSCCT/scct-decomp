@@ -1,7 +1,7 @@
 // versus_mgm_content_maps.cpp -- the maps a Magma text content keeps
 
 #include "versus_magma_library.h"
-#include "versus_mgm_content_maps.h"
+#include "versus_mgm_contents.h"
 
 template class std::_Tree<std::_Tmap_traits<INT, MagmaWideString, std::less<INT>,
     MagmaAllocator<std::pair<const INT, MagmaWideString> >, false> >;

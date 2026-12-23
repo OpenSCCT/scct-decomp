@@ -52,7 +52,7 @@ void SpyHud::UpdateStickyCameraMenu()
     if (Selected->IsA(&class_object_ASGadStickyCam)) {
         ASGadStickyCam *Gadget = static_cast<ASGadStickyCam *>(Selected);
         for (INT i = 0; i < 3; ++i) {
-            static_cast<MgmTextContent *>(StickyCamText(i)->Content)->SetExternalText(
+            static_cast<MgmText *>(StickyCamText(i)->Content)->SetText(
                 MenuText(Gadget->TextMenu[i]));
             if (i == 1 && !Controller->SBPawn->UsedObject)
                 continue;
@@ -66,9 +66,9 @@ void SpyHud::UpdateStickyCameraMenu()
                 StickyCamButtonImage->SetPosition(TextPosition);
             }
             if (Gadget->iCanUse[i] || i == 2)
-                Text->Color = i == Gadget->iCurrentSelectedMenu ? 0xffffffff : 0xffc8c8c8;
+                Text->TextColor = i == Gadget->iCurrentSelectedMenu ? 0xffffffff : 0xffc8c8c8;
             else
-                Text->Color = 0x80808080;
+                Text->TextColor = 0x80808080;
         }
     } else {
         StickyCam->SetVisible(0, 1);

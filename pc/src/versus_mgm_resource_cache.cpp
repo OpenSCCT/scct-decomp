@@ -1,71 +1,71 @@
-// versus_mgm_resource_cache.cpp -- the Magma library's cache of loaded resources
+// versus_mgm_resource_cache.cpp -- the Magma library's cache of loaded fonts
 
 #include "versus_magma_library.h"
-#include "versus_mgm_resource_cache.h"
+#include "versus_mgm_globals.h"
 #include <string.h>
 
-// MgmResourceCache::MgmResourceCache
-MgmResourceCache::MgmResourceCache(MgmResourceFactory *InFactory)
+// MgmFontCache::MgmFontCache
+MgmFontCache::MgmFontCache(MgmFontFactory *InFactory)
     : Factory(InFactory)
 {
 }
 
-// MgmResourceCache::~MgmResourceCache
-MgmResourceCache::~MgmResourceCache()
+// MgmFontCache::~MgmFontCache
+MgmFontCache::~MgmFontCache()
 {
     delete Factory;
 }
 
-// MgmResourceCache::Find: the resource with this name, or none.
-MgmResourceReference MgmResourceCache::Find(const char *Name)
+// MgmFontCache::Find: the font with this name, or none.
+MgmFontReference MgmFontCache::Find(const char *Name)
 {
-    for (ResourceList::iterator It = Resources.begin(); It != Resources.end(); ++It) {
+    for (MgmFontVector::iterator It = Fonts.begin(); It != Fonts.end(); ++It) {
         if (_stricmp((*It)->Name, Name) == 0)
             return *It;
     }
     return 0;
 }
 
-// MgmResourceCache::Load: makes a resource, loads it and keeps it when that succeeds.
-MgmResourceReference MgmResourceCache::Load(const char *Name, INT Kind, INT Options)
+// MgmFontCache::Load: makes a font, loads it and keeps it when that succeeds.
+MgmFontReference MgmFontCache::Load(const char *Name, INT Kind, MgmPackage *Package)
 {
-    MgmResourceReference Resource = Factory->Create(Kind);
-    if (!Resource.Object || !Resource->Load(Directory.c_str(), Name, Options))
+    MgmFontReference Font = Factory->Create(Kind);
+    if (!Font.Object || !Font->Load(Directory.c_str(), Name, Package))
         return 0;
-    Resources.push_back(Resource);
-    return Resource;
+    Fonts.push_back(Font);
+    return Font;
 }
 
-// MgmResourceCache::Get: the resource with this name, loaded on first use.
-MgmResourceReference MgmResourceCache::Get(const char *Name, INT Kind, INT Options)
+// MgmFontCache::Get: the font with this name, loaded on first use.
+MgmFontReference MgmFontCache::Get(const char *Name, INT Kind, MgmPackage *Package)
 {
-    MgmResourceReference Resource = Find(Name);
-    if (Resource.Object)
-        return Resource;
-    return Load(Name, Kind, Options);
+    MgmFontReference Font = Find(Name);
+    if (Font.Object)
+        return Font;
+    return Load(Name, Kind, Package);
 }
 
-// MgmResourceCache::RemoveUnused: drops every resource nobody else refers to.
-void MgmResourceCache::RemoveUnused()
+// MgmFontCache::RemoveUnused: drops every font nobody else refers to.
+void MgmFontCache::RemoveUnused()
 {
-    ResourceList::iterator It = Resources.begin();
-    while (It != Resources.end()) {
-        if ((*It)->references > 1)
+    MgmFontVector::iterator It = Fonts.begin();
+    while (It != Fonts.end()) {
+        if ((*It)->References > 1)
             ++It;
         else
-            It = Resources.erase(It);
+            It = Fonts.erase(It);
     }
 }
 
-// CreateMgmResourceCache
-void CreateMgmResourceCache(MgmResourceFactory *Factory)
+// CreateMgmFontCache
+void CreateMgmFontCache(MgmFontFactory *Factory)
 {
-    GMgmResourceCache = new MgmResourceCache(Factory);
+    GMgmFontCache = new MgmFontCache(Factory);
 }
 
 // MagmaShutdownB
 void MagmaShutdownB()
 {
-    delete GMgmResourceCache;
-    GMgmResourceCache = 0;
+    delete GMgmFontCache;
+    GMgmFontCache = 0;
 }

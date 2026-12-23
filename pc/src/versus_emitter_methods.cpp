@@ -1,6 +1,6 @@
 // versus_emitter_methods.cpp -- setting up and drawing an emitter actor
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "unreal_math.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);

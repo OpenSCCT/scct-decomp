@@ -11,7 +11,7 @@ void MercHud::UpdateAmmoStock()
         ASWeaponDefense *Weapon =
             static_cast<ASWeaponDefense *>(static_cast<ASBasePawn *>(Pawn)->MyWeapon);
         appSprintf(AmmoStockLabel, L"%u/%u", Weapon->ClipAmmo, Weapon->Ammo);
-        AmmoStockText->SetExternalText(AmmoStockLabel);
+        AmmoStockText->SetText(AmmoStockLabel);
         if (!AmmoStock->Visible)
             AmmoStock->SetVisible(1, 1);
     } else if (AmmoStock->Visible) {

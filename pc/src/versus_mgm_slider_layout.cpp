@@ -1,6 +1,7 @@
 // versus_mgm_slider_layout.cpp -- construction and layout of the Magma slider
 
-#include "versus_mgm_slider.h"
+#include "versus_mgm_heap.h"
+#include "versus_mgm_contents.h"
 
 #define Max(A, B) ((A) > (B) ? (A) : (B))
 
@@ -82,8 +83,8 @@ MgmImageRegion &MgmSlider::GetBounds(MgmImageRegion &Bounds)
     return Bounds;
 }
 
-// MgmSlider::GetPointerPosition
-MgmPoint MgmSlider::GetPointerPosition()
+// MgmSlider::GetAnchor
+MgmPoint MgmSlider::GetAnchor()
 {
     Layout();
     return MgmPoint(KnobBounds.Left + KnobBounds.GetWidth() / 2,

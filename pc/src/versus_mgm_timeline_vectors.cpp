@@ -1,9 +1,8 @@
 // versus_mgm_timeline_vectors.cpp -- std::vector members for the page and key lists of Magma
 
 #include "versus_mgm_heap.h"
+#include "versus_mgm_contents.h"
 
-class MgmPage;
-class MgmTimedKey;
 class MgmFileNode;
 
 // std::vector<T, MagmaAllocator<T> >: every member, among them _Insert_n and _Xlen. The key list

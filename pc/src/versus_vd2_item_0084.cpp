@@ -7,8 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
-
-extern DWORD GCRCTable[256];      // 0x10c78cd0
+#include "versus_object_globals.h"
 
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c - ('a' - 'A')); }
 

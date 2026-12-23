@@ -13,6 +13,8 @@
 #include "versus_core_names.h"
 #include "versus_app_instance.h"
 #include "versus_windows_gdi_types.h"
+#include "versus_window_delegate.h"
+#include "versus_object_globals.h"
 
 typedef int BOOL, INT, INT_PTR;
 typedef unsigned short WORD;
@@ -48,23 +50,7 @@ public:
     }
 };
 
-class FCommandTarget
-{
-public:
-    virtual void Unused();
-};
 typedef void (FCommandTarget::*TDelegate)();
-
-class FDelegate
-{
-public:
-    FCommandTarget *TargetObject;
-    TDelegate TargetInvoke;
-    FDelegate() : TargetObject(0), TargetInvoke(0) {}
-    FDelegate(FCommandTarget *InTargetObject, TDelegate InTargetInvoke)
-        : TargetObject(InTargetObject), TargetInvoke(InTargetInvoke) {}
-    virtual void operator()() { if (TargetObject) (TargetObject->*TargetInvoke)(); }
-};
 
 class WControl;
 class WWindow : public FCommandTarget
@@ -199,7 +185,6 @@ WButton::WButton(WWindow *InOwner, INT InId, FDelegate InClicked, WNDPROC InSupe
 WCheckBox::~WCheckBox() { MaybeDestroy(); }
 __declspec(noinline) WLabel::~WLabel() { MaybeDestroy(); }
 
-
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(HGDIOBJ ho);
 
 typedef struct HINSTANCE__ *HINSTANCE;
@@ -248,10 +233,6 @@ inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src
 extern "C" __declspec(dllimport) UINT __stdcall GetWindowsDirectoryX(TCHAR *Buffer, UINT Size);
 extern "C" __declspec(dllimport) UINT __stdcall GetSystemDirectoryX(TCHAR *Buffer, UINT Size);
 extern "C" __declspec(dllimport) DWORD __stdcall GetModuleFileNameX(void *Module, TCHAR *Buffer, DWORD Size);
-
-extern TCHAR GWindowsDir[256];
-extern TCHAR GSystemDir[256];
-extern TCHAR GModuleFile[256];
 
 // RVA 0x69e0: cache the OS directories and the executable path, mapping .ICD to .EXE.
 void InitLauncherPaths()

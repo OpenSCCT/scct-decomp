@@ -5,16 +5,16 @@
 // invented.
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_elements.h"
+#include "versus_mgm_contents.h"
 
-// MgmContent::OnMouseEntered
-bool MgmContent::OnMouseEntered(MgmWidget &Widget)
+// MgmContent::OnMouseEnter
+bool MgmContent::OnMouseEnter(MgmWidget &Widget)
 {
-    return Widget.MouseEntered();
+    return Widget.MouseEnter();
 }
 
-// MgmContent::OnMouseLeft
-bool MgmContent::OnMouseLeft(MgmWidget &Widget)
+// MgmContent::OnMouseLeave
+bool MgmContent::OnMouseLeave(MgmWidget &Widget)
 {
-    return Widget.MouseLeft();
+    return Widget.MouseLeave();
 }

@@ -8,6 +8,7 @@
 #include "versus_core_globals.h"
 #include "versus_app_instance.h"
 #include "versus_core_file_manager.h"
+#include "versus_object_globals.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -85,7 +86,6 @@ public:
     virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
     virtual void NotifyDestroy(void *Src);
 };
-extern FExec *GExec;
 
 // The wizard dialog, and its page for a failed start.
 class UnnamedOwnerWindow;

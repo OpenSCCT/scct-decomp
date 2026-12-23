@@ -1,11 +1,8 @@
 // versus_mgm_vectors.cpp -- std::vector members for the object lists of the Magma library
 
 #include "versus_mgm_heap.h"
+#include "versus_mgm_contents.h"
 
-class MgmChild;
-class MgmArea;
-class MgmMaterial;
-class MgmFont;
 
 // std::vector<T, MagmaAllocator<T> >: every member, among them _Insert_n and _Xlen. Each list
 // of the library has a copy of its own; which list belongs to which copy is a guess for all but

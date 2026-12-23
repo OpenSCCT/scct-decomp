@@ -2,6 +2,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_fast_math_tables.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -12,13 +13,12 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max) { return X
 
 // Retail 0x12050 (published as CeilLog2_12050); defined here so the LTCG
 // link gives it its retail register convention (argument in EDX).
-extern const BYTE CeilLogTable_12050[256];
 __declspec(noinline) BYTE appCeilLogTwo(DWORD Arg)
 {
     if (--Arg == (DWORD)-1)
         return 0;
     BYTE Shift = Arg <= 0x10000 ? (Arg <= 0x100 ? 0 : 8) : (Arg <= 0x1000000 ? 16 : 24);
-    return Shift + CeilLogTable_12050[Arg >> Shift];
+    return Shift + GCeilLogTable[Arg >> Shift];
 }
 
 class FVector

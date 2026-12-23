@@ -1,10 +1,10 @@
 // versus_mgm_handler_set.cpp -- creates the three-handler part of the MGM library
 
 #include "versus_mgm_allocator.h"
-#include "versus_mgm_services.h"
+#include "versus_mgm_globals.h"
 
-// CreateMgmHandlerSet
-void CreateMgmHandlerSet()
+// CreateMgmTimings
+void CreateMgmTimings()
 {
-    GMgmHandlerSet = new MgmHandlerSet;
+    GMgmTimings = new MgmTimingTable;
 }

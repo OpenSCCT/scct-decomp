@@ -1,5 +1,5 @@
 #include "versus_sbase_classes.h"
-#include "unreal_class.h"
+#include "versus_unreal_class.h"
 #include "versus_merc_hud.h"
 #include "versus_mgm_hud_context.h"
 #include "versus_stock_class_objects.h"
@@ -15,11 +15,11 @@ enum { UnavailableColor = 0x80808080, EmptyColor = 0xff0000ff, StockedColor = 0x
 
 #define SET_CHARGE_COLOR(Panel, Slot, Charges) \
     if ((Charges) < 0) \
-        Backpack[Panel].Text[Slot]->GetTextKeyframe()->Color = UnavailableColor; \
+        Backpack[Panel].Text[Slot]->GetKeyframe()->TextColor = UnavailableColor; \
     else if ((Charges) == 0) \
-        Backpack[Panel].Text[Slot]->GetTextKeyframe()->Color = EmptyColor; \
+        Backpack[Panel].Text[Slot]->GetKeyframe()->TextColor = EmptyColor; \
     else \
-        Backpack[Panel].Text[Slot]->GetTextKeyframe()->Color = StockedColor;
+        Backpack[Panel].Text[Slot]->GetKeyframe()->TextColor = StockedColor;
 
 #define SET_BACKPACK_LAYOUT(Panel, Label) \
     if (static_cast<ASTeamInfo *>(Controller->PlayerReplicationInfo->Team)->iNBGadgets < 4) { \
@@ -94,10 +94,10 @@ void MercHud::UpdateBackpack()
             SET_CHARGE_COLOR(SelfPack, 3, Mate->aNbChargesGad_Mate_B3);
             Backpack[SelfPack].Labels[3] = BACKPACK_COUNT(Mate->aNbChargesGad_Mate_B3);
         }
-        Backpack[SelfPack].Text[0]->SetExternalText(*Backpack[SelfPack].Labels[0]);
-        Backpack[SelfPack].Text[1]->SetExternalText(*Backpack[SelfPack].Labels[1]);
-        Backpack[SelfPack].Text[2]->SetExternalText(*Backpack[SelfPack].Labels[2]);
-        Backpack[SelfPack].Text[3]->SetExternalText(*Backpack[SelfPack].Labels[3]);
+        Backpack[SelfPack].Text[0]->SetText(*Backpack[SelfPack].Labels[0]);
+        Backpack[SelfPack].Text[1]->SetText(*Backpack[SelfPack].Labels[1]);
+        Backpack[SelfPack].Text[2]->SetText(*Backpack[SelfPack].Labels[2]);
+        Backpack[SelfPack].Text[3]->SetText(*Backpack[SelfPack].Labels[3]);
         SET_BACKPACK_LAYOUT(SelfPack, "self");
     } else if (static_cast<ASBasePawn *>(Pawn)->SelectedGadget &&
                static_cast<ASBasePawn *>(Pawn)->SelectedGadget->IsA(&ASGadBackPack_PrivateStaticClass)) {
@@ -130,7 +130,7 @@ void MercHud::UpdateBackpack()
         for (INT i = 0; i < 4; ++i) {
             Backpack[SelfPack].Labels[i] = BACKPACK_COUNT(Gadget->aNbChargesGad_Self[i]);
             SET_CHARGE_COLOR(SelfPack, i, Gadget->aNbChargesGad_Self[i]);
-            Backpack[SelfPack].Text[i]->SetExternalText(*Backpack[SelfPack].Labels[i]);
+            Backpack[SelfPack].Text[i]->SetText(*Backpack[SelfPack].Labels[i]);
         }
         SET_BACKPACK_LAYOUT(SelfPack, "self");
         if (Backpack[FriendPack].Page->Visible) {
@@ -142,10 +142,10 @@ void MercHud::UpdateBackpack()
             SET_CHARGE_COLOR(FriendPack, 2, static_cast<ASBasePawn *>(Pawn)->aNbChargesGad_Mate_A2);
             Backpack[FriendPack].Labels[3] = BACKPACK_COUNT(static_cast<ASBasePawn *>(Pawn)->aNbChargesGad_Mate_A3);
             SET_CHARGE_COLOR(FriendPack, 3, static_cast<ASBasePawn *>(Pawn)->aNbChargesGad_Mate_A3);
-            Backpack[FriendPack].Text[0]->SetExternalText(*Backpack[FriendPack].Labels[0]);
-            Backpack[FriendPack].Text[1]->SetExternalText(*Backpack[FriendPack].Labels[1]);
-            Backpack[FriendPack].Text[2]->SetExternalText(*Backpack[FriendPack].Labels[2]);
-            Backpack[FriendPack].Text[3]->SetExternalText(*Backpack[FriendPack].Labels[3]);
+            Backpack[FriendPack].Text[0]->SetText(*Backpack[FriendPack].Labels[0]);
+            Backpack[FriendPack].Text[1]->SetText(*Backpack[FriendPack].Labels[1]);
+            Backpack[FriendPack].Text[2]->SetText(*Backpack[FriendPack].Labels[2]);
+            Backpack[FriendPack].Text[3]->SetText(*Backpack[FriendPack].Labels[3]);
             SET_BACKPACK_LAYOUT(FriendPack, "friend");
         }
         if (Backpack[SecondFriendPack].Page->Visible) {
@@ -157,10 +157,10 @@ void MercHud::UpdateBackpack()
             SET_CHARGE_COLOR(SecondFriendPack, 2, static_cast<ASBasePawn *>(Pawn)->aNbChargesGad_Mate_B2);
             Backpack[SecondFriendPack].Labels[3] = BACKPACK_COUNT(static_cast<ASBasePawn *>(Pawn)->aNbChargesGad_Mate_B3);
             SET_CHARGE_COLOR(SecondFriendPack, 3, static_cast<ASBasePawn *>(Pawn)->aNbChargesGad_Mate_B3);
-            Backpack[SecondFriendPack].Text[0]->SetExternalText(*Backpack[SecondFriendPack].Labels[0]);
-            Backpack[SecondFriendPack].Text[1]->SetExternalText(*Backpack[SecondFriendPack].Labels[1]);
-            Backpack[SecondFriendPack].Text[2]->SetExternalText(*Backpack[SecondFriendPack].Labels[2]);
-            Backpack[SecondFriendPack].Text[3]->SetExternalText(*Backpack[SecondFriendPack].Labels[3]);
+            Backpack[SecondFriendPack].Text[0]->SetText(*Backpack[SecondFriendPack].Labels[0]);
+            Backpack[SecondFriendPack].Text[1]->SetText(*Backpack[SecondFriendPack].Labels[1]);
+            Backpack[SecondFriendPack].Text[2]->SetText(*Backpack[SecondFriendPack].Labels[2]);
+            Backpack[SecondFriendPack].Text[3]->SetText(*Backpack[SecondFriendPack].Labels[3]);
             SET_BACKPACK_LAYOUT(SecondFriendPack, "friend");
         }
     } else {

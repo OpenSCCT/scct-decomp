@@ -5,6 +5,9 @@
 #include "windows_dispatch_types.h"
 #include "versus_app_instance.h"
 #include "versus_windows_gdi_types.h"
+#include "versus_window_delegate.h"
+#include "versus_input_globals.h"
+#include "versus_window_globals.h"
 
 typedef DWORD COLORREF;
 struct tagWNDCLASSEXW {
@@ -61,11 +64,6 @@ ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);
 #define TCHAR_TO_ANSI(str) winToANSI((ANSICHAR *)_alloca(winGetSizeANSI(str)), str, winGetSizeANSI(str))
 #define TCHAR_CALL_OS(funcW, funcA) (GUnicodeOS ? (funcW) : (funcA))
 
-// Only the static registration interface is needed for these control classes.
-class FCommandTarget {
-public:
-    virtual void VirtualSlot0();
-};
 class WWindow : public FCommandTarget {
 public:
     static LRESULT __stdcall StaticProc(HWND Window, UINT Msg, WPARAM WParam, LPARAM LParam);
@@ -92,7 +90,6 @@ public:
     static void InternalConstructor(void *Storage);
 };
 extern const TCHAR WindowClassFormat[];
-extern UWindowManager *GWindowManager;
 extern TArray<UObject *> GObjRoot;
 const TCHAR *appPackage();
 INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
@@ -101,15 +98,13 @@ typedef BOOL (__stdcall *ShellNotifyIconProc)(DWORD Message, NOTIFYICONDATAW *Da
 typedef BOOL (__stdcall *SpecialFolderPathProc)(HWND Owner, LPWSTR Path, INT Folder, BOOL Create);
 extern ShellNotifyIconProc ShellNotifyIconW;
 extern SpecialFolderPathProc ShellGetSpecialFolderPathW;
-extern UINT WindowMessageUnrealOpen, WindowMessageMouseWheel;
-extern HFONT WindowDefaultFont, WindowTextFont, WindowSmallFont;
+extern UINT WindowMessageUnrealOpen;
+extern HFONT WindowTextFont, WindowSmallFont;
 extern HBRUSH BrushBlack;
-extern HBRUSH BrushWhite;
 extern HBRUSH BrushGrayE0;
 extern HBRUSH BrushGrayC8;
 extern HBRUSH BrushGrayA0;
 extern HBRUSH BrushGray40;
-extern HBRUSH BrushGray80;
 extern HBRUSH BrushButtonFace;
 extern HBRUSH BrushGrayA0Alternate;
 extern HBRUSH BrushGrayB4;

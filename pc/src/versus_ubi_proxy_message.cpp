@@ -12,7 +12,7 @@ void HoldListHeader( const ExtAlloc::Allocator<_STL::List_node<clData*> >& Alloc
 {
     ListHeader Header( Allocator, 0 );
 
-    UbiDebugPrint( EmptyText );
+    UbiDebugPrint( GUbiEmptyText );
 }
 
 // DeleteFirstMessage: names the list, whose functions end the messages.

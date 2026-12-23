@@ -9,6 +9,8 @@
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_cache_ids.h"
+#include "versus_engine_globals.h"
+#include "versus_render_globals.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -834,7 +836,6 @@ extern FDynamicLight **GSceneLights;            // 0x10c922a0
 extern FProjectorRenderInfo **GSceneProjectors; // 0x10c922a4
 extern INT GNumSceneLights;                     // 0x10c8bc00
 extern INT GNumSceneProjectors;                 // 0x10c8bbfc
-extern INT GVisibilityTag;                      // 0x10c92298
 extern BYTE unk_10ca766c[0x100];
 extern INT unk_10ca777c;
 
@@ -886,8 +887,6 @@ public:
 
     void AddReference(UObject **Reference) { GlobalObjectPtrs.AddItem(Reference); }
 };
-
-extern UGlobalTempObjects *GGlobalTempObjects;
 
 extern const BYTE CeilLogTable[256];
 

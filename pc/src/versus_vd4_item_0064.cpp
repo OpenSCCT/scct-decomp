@@ -18,6 +18,7 @@
 #include "versus_malloc.h"
 #include "versus_core_config_cache.h"
 #include "versus_core_file_manager.h"
+#include "versus_object_globals.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
@@ -48,7 +49,6 @@ public:
 };
 
 // 0xf6b0: UE2 appStrihash (case-insensitive CRC of a string).
-extern DWORD GCRCTable[256];
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
 __declspec(noinline) DWORD appStrihash(const TCHAR *Data)
 {

@@ -1,8 +1,8 @@
 // versus_game_engine_draw.cpp -- UGameEngine::Draw
 #include "versus_game_engine_draw_layout.h"
+#include "versus_render_globals.h"
 
 // Cleared at each draw; meaning not established and name invented, RVA 0x3cad6c.
-extern INT GDrawCounter;
 
 // UGameEngine::Draw
 // Draws a viewport: the level through its player's eyes, only the interface when the player is not

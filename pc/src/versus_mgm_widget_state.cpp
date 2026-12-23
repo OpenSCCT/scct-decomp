@@ -1,7 +1,7 @@
 // versus_mgm_widget_state.cpp -- the state a Magma widget shows
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_elements.h"
+#include "versus_mgm_contents.h"
 
 // MgmWidget::GetState
 INT MgmWidget::GetState() const

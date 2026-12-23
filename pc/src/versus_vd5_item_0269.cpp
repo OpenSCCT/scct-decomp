@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_render_globals.h"
 
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
@@ -23,8 +24,6 @@ __declspec(dllimport) extern const FVector GZeroVector;
 struct FFrame { BYTE unk_0[0xc]; BYTE *Code; };
 
 // Global particle counters (0x10c92414 / 0x10c92418).
-extern INT GActiveParticleMemory;
-extern INT GPeakParticleMemory;
 
 // Tags for the SCCT simple array (no ArrayMax); retail keeps them in .data.
 extern const unsigned short FSArray_Tag[];      // L"FSArray"

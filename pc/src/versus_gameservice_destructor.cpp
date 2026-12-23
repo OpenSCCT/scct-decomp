@@ -4,7 +4,7 @@
 // its own, with the array on the stack. Member names follow versus_gameservice.h; an unk_ member
 // is known by its offset only. Of the element types only the size and the destructor matter here.
 #include "versus_member_array_types.h"
-#include "unreal_subsystem.h"
+#include "versus_unreal_subsystem.h"
 #include "versus_core_exec.h"
 
 struct FGameServiceAccount {

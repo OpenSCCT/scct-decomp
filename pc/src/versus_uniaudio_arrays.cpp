@@ -3,7 +3,7 @@
 // Four of the arrays share two destructors, which are recorded under the element sizes. This file
 // keeps its own short declarations for that; versus_uniaudio_subsystem.h has the full classes.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "unreal_math.h"
 #include "versus_static_mesh_arrays.h"
 

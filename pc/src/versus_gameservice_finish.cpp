@@ -1,7 +1,6 @@
 // versus_gameservice_finish.cpp -- the end of a match as the game service sees it
 #include "versus_gameservice_match.h"
-
-extern BYTE GMatchCancelled;                     // 0x10c923bc
+#include "versus_ubi_globals.h"
 
 // UGameServiceSubsystem::MatchFinished
 void UGameServiceSubsystem::MatchFinished(AGameReplicationInfo *GRI)

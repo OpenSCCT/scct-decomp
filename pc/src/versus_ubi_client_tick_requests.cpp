@@ -3,9 +3,9 @@
 // Class, method and constant names are ours.
 #include "versus_build.h"
 #include "versus_ubi_client.h"
+#include "versus_ubi_globals.h"
 
 // Seconds until a request of each type is sent again.
-extern FLOAT GRequestRetryDelays[UBIREQ_Max];
 
 // A row of the shown ladder.
 struct FLadderRow {

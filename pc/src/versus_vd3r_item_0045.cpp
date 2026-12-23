@@ -6,7 +6,7 @@
 // (link-time-generated convention: operator++ returns *this, which keeps
 // this in EAX); its constructor is at RVA 0xc750.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 typedef int INT;
 

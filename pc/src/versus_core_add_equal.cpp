@@ -1,6 +1,7 @@
 // versus_core_add_equal.cpp -- UObject += script natives for int and float (Core)
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_property_globals.h"
 
 #define RESULT_DECL void *const Result
 
@@ -10,9 +11,6 @@ struct FFrame;
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
-extern BYTE *GPropAddr;
-extern UObject *GPropObject;
-extern UProperty *GProperty;
 
 class UObject {
 public:

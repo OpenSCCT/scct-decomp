@@ -3,7 +3,7 @@
 // The unit was recorded through a link that knows only the virtual functions declared here, so
 // this file keeps its own short declarations. versus_uniaudio_subsystem.h has the full classes.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "unreal_math.h"
 #include "versus_static_mesh_arrays.h"
 #include "versus_core_exec.h"

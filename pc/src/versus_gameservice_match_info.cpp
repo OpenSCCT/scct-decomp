@@ -1,8 +1,7 @@
 // versus_gameservice_match_info.cpp -- UGameServiceSubsystem::RequestMatchInfo
 #include "versus_gameservice_travel.h"
 #include "versus_lan_settings.h"
-
-extern FString GServerAddress;      // 0x10cbca5c
+#include "versus_ubi_globals.h"
 
 // UGameServiceSubsystem::RequestMatchInfo: asks the host at an address about its match. The
 // launcher contacts it as if the player travelled there.

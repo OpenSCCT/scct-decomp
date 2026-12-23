@@ -10,32 +10,32 @@ void MercBinocularHudPage::RefreshKeyBindings()
     appSprintf(ZoomKeys, L"%s / %s",
                *Controller->Player->GUIController->LocalizedKeyName[KEY_MouseWheelUp],
                *Controller->Player->GUIController->LocalizedKeyName[KEY_MouseWheelDown]);
-    static_cast<MgmTextContent *>(FindMgmChild(Zoom, "PCtextZoomDef1Binding")->Content)
-        ->SetExternalText(ZoomKeys);
+    static_cast<MgmText *>(FindMgmChild(Zoom, "PCtextZoomDef1Binding")->Content)
+        ->SetText(ZoomKeys);
 
     INT Key = FindBoundKey(L"SwitchBinocularVision");
     if (Key == -1)
         appSprintf(SwitchKey, L"");
     else
         appSprintf(SwitchKey, L"%s", *Controller->Player->GUIController->LocalizedKeyName[Key]);
-    static_cast<MgmTextContent *>(FindMgmChild(Zoom, "PCtextZoomDef2Binding")->Content)
-        ->SetExternalText(SwitchKey);
+    static_cast<MgmText *>(FindMgmChild(Zoom, "PCtextZoomDef2Binding")->Content)
+        ->SetText(SwitchKey);
 
     Key = FindBoundKey(FIRE_COMMAND);
     if (Key == -1)
         appSprintf(FireKey, L"");
     else
         appSprintf(FireKey, L"%s", *Controller->Player->GUIController->LocalizedKeyName[Key]);
-    static_cast<MgmTextContent *>(FindMgmChild(Zoom, "PCtextZoomDef3Binding")->Content)
-        ->SetExternalText(FireKey);
+    static_cast<MgmText *>(FindMgmChild(Zoom, "PCtextZoomDef3Binding")->Content)
+        ->SetText(FireKey);
 
     Key = FindBoundKey(L"HackComm");
     if (Key == -1)
         appSprintf(HackKey, L"");
     else
         appSprintf(HackKey, L"%s", *Controller->Player->GUIController->LocalizedKeyName[Key]);
-    static_cast<MgmTextContent *>(FindMgmChild(Zoom, "PCtextZoomDef4Binding")->Content)
-        ->SetExternalText(HackKey);
+    static_cast<MgmText *>(FindMgmChild(Zoom, "PCtextZoomDef4Binding")->Content)
+        ->SetText(HackKey);
 }
 
 // SpyBinocularHudPage::RefreshKeyBindings
@@ -44,22 +44,22 @@ void SpyBinocularHudPage::RefreshKeyBindings()
     appSprintf(ZoomKeys, L"%s / %s",
                *Controller->Player->GUIController->LocalizedKeyName[KEY_MouseWheelUp],
                *Controller->Player->GUIController->LocalizedKeyName[KEY_MouseWheelDown]);
-    static_cast<MgmTextContent *>(FindMgmChild(Zoom, "PCtextZoomAtt1Binding")->Content)
-        ->SetExternalText(ZoomKeys);
+    static_cast<MgmText *>(FindMgmChild(Zoom, "PCtextZoomAtt1Binding")->Content)
+        ->SetText(ZoomKeys);
 
     INT Key = FindBoundKey(L"SwitchBinocularVision");
     if (Key == -1)
         appSprintf(SwitchKey, L"");
     else
         appSprintf(SwitchKey, L"%s", *Controller->Player->GUIController->LocalizedKeyName[Key]);
-    static_cast<MgmTextContent *>(FindMgmChild(Zoom, "PCtextZoomAtt2Binding")->Content)
-        ->SetExternalText(SwitchKey);
+    static_cast<MgmText *>(FindMgmChild(Zoom, "PCtextZoomAtt2Binding")->Content)
+        ->SetText(SwitchKey);
 
     Key = FindBoundKey(L"HackComm");
     if (Key == -1)
         appSprintf(HackKey, L"");
     else
         appSprintf(HackKey, L"%s", *Controller->Player->GUIController->LocalizedKeyName[Key]);
-    static_cast<MgmTextContent *>(FindMgmChild(Zoom, "PCtextZoomAtt3Binding")->Content)
-        ->SetExternalText(HackKey);
+    static_cast<MgmText *>(FindMgmChild(Zoom, "PCtextZoomAtt3Binding")->Content)
+        ->SetText(HackKey);
 }

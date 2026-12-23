@@ -3,8 +3,8 @@
 // Its callers inline one level of it and call the rest. The function is a unit of
 // versus_uobject_path_name.cpp.
 #include "versus_core_class.h"
+#include "versus_object_globals.h"
 
-extern TCHAR PathResult[];
 TCHAR PathSeparator[] = L".";
 TCHAR PathNone[] = L"None";
 

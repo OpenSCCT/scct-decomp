@@ -6,7 +6,7 @@
 #define VERSUS_SYSTEM_OBJECT_H
 
 #include "versus_build.h"
-#include "unreal_subsystem.h"
+#include "versus_unreal_subsystem.h"
 #include "versus_core_exec.h"
 
 class FString {

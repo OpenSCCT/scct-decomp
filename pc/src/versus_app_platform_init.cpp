@@ -9,6 +9,7 @@
 #include "versus_core_globals.h"
 #include "versus_machine_info.h"
 #include "versus_timing.h"
+#include "versus_object_globals.h"
 
 #define NULL 0
 typedef void *HANDLE;
@@ -143,7 +144,6 @@ __forceinline UObject *GetTransientPackage()
 }
 
 extern USystem *GSys;
-extern DWORD GSharedTableThreadId;
 
 void __stdcall UnnamedListAdd_1d1a0(INT Item);
 INT __stdcall ConsoleControlHandler(DWORD Type);

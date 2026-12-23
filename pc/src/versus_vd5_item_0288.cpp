@@ -3,6 +3,7 @@
 // optional end-of-line string, then calls the wrapping helper at 0xfff80.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_property_globals.h"
 
 #define RESULT_DECL void *const Result
 
@@ -14,9 +15,6 @@ struct FFrame;
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
-extern BYTE *GPropAddr;
-extern UObject *GPropObject;
-extern UProperty *GProperty;
 
 // The default end-of-line text of the optional parameter (shared literal).
 extern const TCHAR WrapStringToArray_DefaultEOL[];

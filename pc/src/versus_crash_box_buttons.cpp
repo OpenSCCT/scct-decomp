@@ -1,6 +1,7 @@
 // versus_crash_box_buttons.cpp -- what the critical error dialog shows and what its buttons do
 #include "versus_wizard_dialog.h"
 #include "versus_machine_info.h"
+#include "versus_input_globals.h"
 
 #define ENGINE_VERSION 2110
 
@@ -12,8 +13,6 @@ void appLaunchURL(const TCHAR *URL, const TCHAR *Parms = L"", FString *Error = 0
 FString UrlEncode(const TCHAR *Text);
 const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package,
     const TCHAR *LangExt = 0, UBOOL bOptional = 0);
-
-extern HANDLE WindowDefaultFont;
 
 // What the report begins with. The program writes over the texts at its start; the names are ours,
 // except GWindowsName's, which versus_app_os_version.cpp gives.

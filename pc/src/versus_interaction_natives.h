@@ -2,8 +2,8 @@
 #ifndef VERSUS_INTERACTION_NATIVES_H
 #define VERSUS_INTERACTION_NATIVES_H
 
-#include "unreal_object.h"
-#include "unreal_script.h"
+#include "versus_unreal_object.h"
+#include "versus_unreal_script.h"
 
 // The hardcoded name of the script event Interaction.Initialize calls; its spelling is not
 // recovered.

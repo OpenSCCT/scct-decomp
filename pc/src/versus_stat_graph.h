@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_object_globals.h"
 
 extern "C" {
 __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -26,8 +27,6 @@ template <class T> inline T Clamp(const T X, const T Low, const T High)
 {
     return X < Low ? Low : X < High ? X : High;
 }
-
-extern DWORD GCRCTable[256];
 
 // 0xf6b0
 __declspec(noinline) inline DWORD appStrihash(const TCHAR *Data)

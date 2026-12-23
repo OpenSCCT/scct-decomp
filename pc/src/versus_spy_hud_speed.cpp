@@ -3,9 +3,9 @@
 #include "versus_hud_actor_types.h"
 
 // MgmArea::SetFrame
-inline void MgmArea::SetFrame(INT Frame, BYTE Update)
+inline void MgmArea::SetFrame(INT Frame, bool bUpdate)
 {
-    SetTime(MillisecondsPerFrame * Frame * 0.001f, Update);
+    SetTime(MillisecondsPerFrame * Frame * 0.001f, bUpdate);
 }
 
 // SpyHud::UpdateSpeed

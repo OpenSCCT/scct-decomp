@@ -2,6 +2,8 @@
 #include "versus_core_misc.h"
 #include "versus_core_memory.h"
 #include "versus_core_globals.h"
+#include "versus_fast_math_tables.h"
+#include "versus_object_globals.h"
 
 // The parts of the core this start-up brings up in turn.
 class FFileManager {
@@ -45,12 +47,6 @@ extern FFileManager *GFileManager;
 extern FOutputDevice *GLog;
 extern FOutputDevice *GError;
 extern FOutputDevice *GWarn;
-extern DWORD GCRCTable[256];
-extern BYTE GCeilLogTable[257];
-extern TCHAR GErrorHist[];
-extern TCHAR GIni[1024];
-extern TCHAR GUserIni[];
-extern FSharedTable *GSharedTable;
 
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 const TCHAR *appBaseDir();

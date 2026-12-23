@@ -4,6 +4,7 @@
 // and member names are those of the script packages.
 #include "versus_gameservice.h"
 #include "versus_ubi_globals.h"
+#include "versus_input_globals.h"
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(ANSICHAR *Dest, const ANSICHAR *Fmt, ...);
 
@@ -100,7 +101,6 @@ public:
     UPersistentData *GPersistentData;    // 0x184
 };
 
-extern UViewport *GViewport;                    // 0x10c92250
 extern UGameEngine *GEngine;                    // 0x10c923c4
 
 // The client as versus_ubi_client.h declares it; FGameServiceClient is the same class.

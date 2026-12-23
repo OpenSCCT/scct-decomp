@@ -1,7 +1,7 @@
 // versus_player_scene_node_render_link.cpp -- link context for versus_player_scene_node_render.cpp:
 // functions it calls that no other linked source defines
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_canvas_util.h"
 #include "versus_render_interface.h"
 #include "versus_global_temp_objects.h"

@@ -4,6 +4,7 @@
 // whole function, so which of the tests here are helpers of their own is part of the match.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_render_globals.h"
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -35,7 +36,6 @@ struct FViewFrustum {
 };
 
 // The four corners of each face. The name is invented.
-extern const INT FrustumFaces[6][4];
 
 UBOOL QuadsIntersect(const FVector *A, const FVector *B);
 

@@ -8,11 +8,10 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 #include "versus_core_names.h"
+#include "versus_object_globals.h"
 
 enum { LOAD_NoWarn = 0x0002, LOAD_Quiet = 0x2000 };
 enum { RF_Native = 0x4000000 };
-
-extern DWORD GCRCTable[256];
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);

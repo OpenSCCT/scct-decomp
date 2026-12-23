@@ -11,6 +11,7 @@
 #include "versus_ubi_globals.h"
 #include "versus_core_names.h"
 #include "versus_core_field_iterator.h"
+#include "versus_object_globals.h"
 
 enum { INDEX_NONE = -1 };
 enum { CPF_Config = 0x4000, CPF_GlobalConfig = 0x40000 };
@@ -313,7 +314,6 @@ void __stdcall UObject::SaveConfig( DWORD Flags, const TCHAR* InFilename, UBOOL 
 
 // ---- Scaffolding for the link, not part of the unit: callees given bodies so
 // the link gives them their retail conventions (published separately). ----
-extern DWORD GCRCTable[256];
 TCHAR appToUpper( TCHAR c );
 DWORD appStrihash( const TCHAR* Data )
 {

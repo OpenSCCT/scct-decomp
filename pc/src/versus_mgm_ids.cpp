@@ -1,4 +1,4 @@
-#include "versus_mgm.h"
+#include "versus_mgm_contents.h"
 
 MgmId MgmArea::GetId() const
 {

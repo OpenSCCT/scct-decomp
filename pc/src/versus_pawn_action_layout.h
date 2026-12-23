@@ -12,6 +12,7 @@
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
 #include "versus_core_class_flags.h"
+#include "versus_core_property_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -44,9 +45,6 @@ typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
-extern BYTE      *GPropAddr;
-extern UObject   *GPropObject;
-extern UProperty *GProperty;
 
 // Exchanges two values.
 template<class T> inline void Exchange(T &A, T &B)

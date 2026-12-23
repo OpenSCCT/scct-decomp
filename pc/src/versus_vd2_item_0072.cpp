@@ -10,6 +10,7 @@
  */
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_fast_math_tables.h"
 
 typedef char *va_list;
 
@@ -33,7 +34,6 @@ void __cdecl IntToString_11f50(INT Value)
 
 /* 0x12050: number of bits needed to hold values below N (ceil(log2 N)),
    via a 256-entry log table. ECX is unused. Neutral name. */
-extern const BYTE CeilLogTable_12050[256];
 
 BYTE __fastcall CeilLog2_12050(DWORD Unused, DWORD N)
 {
@@ -43,10 +43,10 @@ BYTE __fastcall CeilLog2_12050(DWORD Unused, DWORD N)
 	if (N <= 0x10000)
 	{
 		BYTE Shift = (N > 0x100) ? 8 : 0;
-		return CeilLogTable_12050[N >> Shift] + Shift;
+		return GCeilLogTable[N >> Shift] + Shift;
 	}
 	BYTE Shift = (N > 0x1000000) ? 24 : 16;
-	return CeilLogTable_12050[N >> Shift] + Shift;
+	return GCeilLogTable[N >> Shift] + Shift;
 }
 
 /* 0x120a0: UE2 appThrowf. TempStr (VA 0x10d4d670) was a local static. */

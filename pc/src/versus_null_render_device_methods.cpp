@@ -4,7 +4,7 @@
 // data is fetched as it would be for a real device. Members and methods named after an offset or
 // an address are not identified.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_malloc.h"
 
 class FArray {

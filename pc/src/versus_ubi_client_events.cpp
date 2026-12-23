@@ -3,6 +3,7 @@
 // Class, method and constant names are ours. The events are numbered: nothing names them.
 #include "versus_ubi_client_events.h"
 #include "versus_app_from_ansi.h"
+#include "versus_ubi_globals.h"
 
 enum { PLAYER_Waiting = 0x10 };            // FUbiPlayer::Flags
 enum { ROOM_ConfirmPlayers = 0x1000 };     // FRoomInfo::Flags
@@ -12,7 +13,6 @@ extern "C" int __cdecl strcmp(const char *A, const char *B);
 #pragma intrinsic(strcmp)
 
 // Set when the service was lost during a match, to be reported after it.
-extern BYTE GLogoffPending;
 
 // TArray::Remove: the requests can own memory. The unit is in versus_ubi_client_tick_requests.cpp.
 template<> void TArray<FUbiRequest>::Remove(INT Index, INT Count)
@@ -32,10 +32,10 @@ void FUbiClient::Disconnected()
         WantedLobby = -1;
     }
     if (bLoggedOn && Owner->GameInfo && Owner->GameInfo->Flags & GAME_InProgress)
-        GLogoffPending = 1;
+        GMatchCancelled = 1;
     if (LoginState)
         Owner->Logout(0);
-    if (bLoggedOn && !GLogoffPending)
+    if (bLoggedOn && !GMatchCancelled)
         Owner->NotifyLogonEvent(9);
 }
 

@@ -7,6 +7,7 @@
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -141,8 +142,6 @@ public:
     // 0x81a50.
     __declspec(noinline) void AddReferenceCalled(UObject **Ref) { GlobalObjectPtrs.AddItem(Ref); }
 };
-
-extern UGlobalTempObjects *GGlobalTempObjects;
 
 class UMaterial : public UObject {
 public:

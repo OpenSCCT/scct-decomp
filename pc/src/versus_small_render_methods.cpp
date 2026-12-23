@@ -1,7 +1,7 @@
 // versus_small_render_methods.cpp -- forwarding methods of modifiers and mesh instances, and the
 // serializer of the vertex stream base class
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_core_archive.h"
 
 // The root's Serialize, which every class calls first (RVA 0x15f50).

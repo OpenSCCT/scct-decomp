@@ -3,9 +3,9 @@
 // Each destructor runs UObject::ConditionalDestroy before the members and the parent class
 // are destroyed.
 #include "versus_build.h"
-#include "unreal_actor.h"
-#include "unreal_class.h"
-#include "unreal_pawn.h"
+#include "versus_unreal_actor.h"
+#include "versus_unreal_class.h"
+#include "versus_unreal_pawn.h"
 #include "versus_engine_classes.h"
 #include "versus_gui_classes.h"
 #include "versus_sbase_classes.h"

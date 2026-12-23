@@ -38,8 +38,8 @@ public:
 
 #endif // VERSUS_ARRAYS_H
 
-#include "unreal_actor.h"
-#include "unreal_script.h"
+#include "versus_unreal_actor.h"
+#include "versus_unreal_script.h"
 #include "versus_archive.h"
 #include "versus_info.h"
 

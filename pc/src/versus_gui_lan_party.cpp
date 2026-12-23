@@ -7,6 +7,7 @@
 #include "versus_profile_directory.h"
 #include "versus_core_config_cache.h"
 #include "versus_windows_sockets.h"
+#include "versus_ubi_globals.h"
 
 #define AF_INET 2
 #define SOCK_DGRAM 2
@@ -118,7 +119,6 @@ struct FLANPartyPacket {
     INT             PlayedTime;
     INT             ObjectivesTime;
 };
-extern FLANPartyPacket *LANPartyPacket;
 
 // UGUIController::execLANParty_MatchStarted
 void UGUIController::execLANParty_MatchStarted(FFrame &Stack, void *const Result)

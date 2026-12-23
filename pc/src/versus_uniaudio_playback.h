@@ -14,11 +14,12 @@
 #define VERSUS_UNIAUDIO_SUBSYSTEM_H
 
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "unreal_math.h"
 #include "versus_static_mesh_arrays.h"
 #include "windows_iunknown.h"
 #include "versus_core_exec.h"
+#include "versus_sound_globals.h"
 
 typedef long LONG;
 
@@ -640,7 +641,6 @@ public:
 
 class UUNIAudioSubsystem;
 // The subsystem that plays the sounds, 0 while there is none.
-extern UUNIAudioSubsystem *GVoiceEngine;    // RVA 0x386bd8
 
 class USubsystem : public UObject {
 public:

@@ -10,6 +10,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -157,7 +158,6 @@ public:
     BYTE unk_0[0x28];
     TArray<UObject **> Pointers;                // 0x28
 };
-extern UGlobalTempObjects *GGlobalTempObjects;
 
 template <class T> __forceinline T *ConstructObject()
 {

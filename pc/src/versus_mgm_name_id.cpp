@@ -3,15 +3,7 @@
 #include "versus_mgm_heap.h"
 #include "unreal_types.h"
 #include <string.h>
-
-// The CRC32 of a lowercase name.
-class MgmId {
-public:
-    MgmId(DWORD InValue) : Value(InValue) {}
-    MgmId(const MgmId &Other) : Value(Other.Value) {}
-
-    DWORD Value;
-};
+#include "versus_mgm_contents.h"
 
 static BYTE GBuildCrcTable = 1;
 static DWORD GCrcTable[256];

@@ -1,5 +1,6 @@
 // versus_hud_objective_marks.cpp -- the marks that the HUD draws over the objectives of a map
 #include "versus_hud_objective_marks_layout.h"
+#include "versus_hud_globals.h"
 
 // The macros below stand for text that retail repeats in full; their names are invented.
 
@@ -17,10 +18,6 @@ struct FObjectiveDistance {
 };
 
 // The marks grow while the player stands still and shrink while he moves. Names invented.
-extern UBOOL GHudMoving;            // read by the malfunction marks as well
-extern UBOOL GHudWasMoving;
-extern FLOAT GHudMoveChangeTime;
-extern FLOAT GHudZoom;
 
 #define ENTRY(i) ObjectivesAndTriggersList(i)
 #define OBJECTIVE(i) ((ASObjective *)ObjectivesAndTriggersList(i).objactor)

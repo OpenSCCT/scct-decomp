@@ -1,6 +1,6 @@
 // versus_linker_load_internal_constructor.cpp -- constructing ULinkerLoad's default object in place
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_core_archive.h"
 
 enum EInternal { EC_Internal };

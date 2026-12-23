@@ -1,26 +1,7 @@
 // versus_mgm_interaction_page.cpp -- the list of objects the player can use from where he stands
 #include "versus_hud_page_screens.h"
 #include "versus_mgm_inline_lookups.h"
-
-// One line of a list: only its size matters here.
-struct MgmListLine {
-    BYTE unk_0[0x20];
-};
-
-class MgmList {
-public:
-    void Clear();
-    INT AddLine(INT Text, INT InUnk4);
-    void SetSelectionFlags(BYTE bInShowSelection, BYTE bInKeepSelection);
-    void Select(INT Line, BYTE bForce);
-
-    INT GetLineCount() const { return Lines.size(); }
-
-    BYTE unk_0[0x64];
-    std::vector<MgmListLine> Lines;
-    BYTE unk_74[0x84 - 0x74];
-    BYTE bEnabled : 1;
-};
+#include "versus_mgm_contents.h"
 
 class MgmInteractionPage : public MgmHudPage {
 public:
@@ -50,7 +31,7 @@ __forceinline MgmChild *FindMgmChild(MgmArea *Area, const ANSICHAR *Name)
 
 static inline MgmList *GetListContent(const MgmChild *Child)
 {
-    return reinterpret_cast<MgmList *>(Child->Content);
+    return static_cast<MgmList *>(Child->Content);
 }
 
 // MgmInteractionPage::RefreshList
@@ -62,7 +43,7 @@ void MgmInteractionPage::RefreshList()
     for (INT i = 0; i < Controller->IManager->NbObjects; i++) {
         if (Controller->IManager->Interactions[i] &&
             Controller->IManager->Interactions[i]->IsUsableBy(Controller)) {
-            List->AddLine(reinterpret_cast<INT>(*Controller->IManager->Interactions[i]->Description), 0);
+            List->AddLine(*Controller->IManager->Interactions[i]->Description, 0);
             if (i == Controller->IManager->SelectedInteractions)
                 Selected = Line;
             Line++;

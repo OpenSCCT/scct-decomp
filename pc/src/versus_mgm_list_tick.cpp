@@ -1,20 +1,20 @@
 // versus_mgm_list_tick.cpp -- advances the parts of the Magma list
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_list_events.h"
+#include "versus_mgm_contents.h"
 
-// MgmListContent::Tick
-void MgmListContent::Tick(FLOAT Seconds, FLOAT DeltaSeconds)
+// MgmList::Tick
+void MgmList::Tick(FLOAT Seconds, FLOAT DeltaSeconds)
 {
     if (Up.Area)
-        Up.Timing->Advance(&UpTime, (bool *)&UpPlaying, Up.Area, DeltaSeconds);
+        Up.Timing->Advance(&UpTime, &bUpPlaying, Up.Area, DeltaSeconds);
     MgmArea *Area = Item.Area;
     if (Area) {
         for (DWORD i = 0; i < Lines.size(); i++) {
             MgmTiming *Timing = Item.Timing;
-            Timing->Advance(&Lines[i].Time, (bool *)&Lines[i].Playing, Area, DeltaSeconds);
+            Timing->Advance(&Lines[i].Time, &Lines[i].bPlaying, Area, DeltaSeconds);
         }
     }
     if (Down.Area)
-        Down.Timing->Advance(&DownTime, (bool *)&DownPlaying, Down.Area, DeltaSeconds);
+        Down.Timing->Advance(&DownTime, &bDownPlaying, Down.Area, DeltaSeconds);
 }

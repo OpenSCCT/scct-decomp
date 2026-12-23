@@ -1,6 +1,6 @@
 // versus_projector_actor_methods.cpp -- AProjector overrides that attach and detach the projector
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 // The actor's virtual functions after the object's; only the ones used here are named.
 class AActor : public UObject {

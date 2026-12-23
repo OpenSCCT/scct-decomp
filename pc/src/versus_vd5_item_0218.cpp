@@ -11,6 +11,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_object_globals.h"
 
 DWORD appStrihash(const TCHAR *Data);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -264,7 +265,6 @@ void TPairStringStringArray::Empty(INT Slack)
         (&(*this)(i))->~TPairStringString();
     FArray::Empty(sizeof(TPairStringString), Slack);
 }
-extern DWORD GCRCTable[256];
 TCHAR appToUpper(TCHAR c);
 __declspec(noinline) DWORD appStrihash(const TCHAR *Data)
 {

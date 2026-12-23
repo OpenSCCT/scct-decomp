@@ -2,7 +2,7 @@
 // shader flags. Class and member names are invented unless a comment says otherwise.
 #include "versus_build.h"
 #include "unreal_types.h"
-
+#include "versus_shader_source.h"
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(char *Buffer, const char *Format, ...);
 
@@ -23,11 +23,6 @@ struct UnnamedShaderGenerator {
 
     DWORD GenerateShader(DWORD Flags);
 };
-
-extern const DWORD *GShaderDeclaration;    // 0x10c4db78
-extern char *GShaderCursor;                 // 0x10c4db88, the end of the text in GShaderSource
-extern char GShaderLine[256];               // 0x10c859d8
-extern char GShaderSource[];                // 0x10c85ad8
 
 // Adds a string to the shader source.
 #define APPEND_TEXT(Text)                   \

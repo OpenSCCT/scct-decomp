@@ -3,7 +3,7 @@
 // Like every DECLARE_CLASS destructor, it runs UObject::ConditionalDestroy()
 // and then the members' destructors and AInfo's destructor.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_memory_operators.h"
 
 enum { INDEX_NONE = -1 };

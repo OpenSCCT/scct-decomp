@@ -8,15 +8,13 @@
 #ifndef VERSUS_UBI_PROXY_CONNECTION_H
 #define VERSUS_UBI_PROXY_CONNECTION_H
 
+#include "versus_ubi_empty_text.h"
 #include "versus_ubi_message_data.h"
 
 // GetElapsedMilliseconds: the time since the last call.
 unsigned int __stdcall GetElapsedMilliseconds();
 
 void __cdecl UbiDebugPrint( const char* Format, ... );
-
-// The library's empty string.
-extern char EmptyText[];
 
 // clGSMessage: a message as it came from the connection.
 class clGSMessage {

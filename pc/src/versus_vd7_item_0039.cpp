@@ -6,6 +6,7 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 #include "versus_core_output_device.h"
+#include "versus_render_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -176,7 +177,6 @@ public:
 };
 
 extern const TCHAR GLineTerminator[]; // retail L"\r\n" in writable .data
-extern FLOAT       GAverageFrameTime; // retail global at 0x10cbf650
 extern INT         GSetPhysicsArg;    // retail global at 0x10ccacbc
 
 // RVA 0x12a6a0: ASLogManager::execLogEvent

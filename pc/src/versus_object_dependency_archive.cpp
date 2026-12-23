@@ -1,9 +1,9 @@
 // versus_object_dependency_archive.cpp -- listing the objects that an object needs from elsewhere
 #include "versus_object_archives.h"
+#include "versus_object_globals.h"
 
 extern const TCHAR FullNameClassFormat[];       // "%s "
 extern const TCHAR FullNameNone[];              // "None"
-extern TCHAR PathResult[];
 
 // UObject::GetFullName, expanded in place here; its own copy is another unit.
 inline const TCHAR *UObject::GetFullName(TCHAR *Text) const

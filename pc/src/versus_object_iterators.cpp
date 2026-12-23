@@ -1,6 +1,6 @@
 // versus_object_iterators.cpp -- iterators over all objects of one class
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 template<class T> class TObjectArray {
 public:

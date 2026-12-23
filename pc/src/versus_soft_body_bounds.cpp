@@ -1,6 +1,6 @@
 // versus_soft_body_bounds.cpp -- the box and the sphere around a soft body
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }

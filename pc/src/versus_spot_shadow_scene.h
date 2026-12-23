@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_render_globals.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -549,8 +550,6 @@ struct FLevelRenderState {
         RI->PopState();
     }
 };
-
-extern INT GVisibilityTag; // 0x10c92298
 
 UBOOL CanActorReceiveLight(AActor *Actor, AActor *LightActor);
 

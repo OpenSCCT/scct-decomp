@@ -1,5 +1,6 @@
 // versus_sbase_hud_malfunctions.cpp -- the marks over the game play objects that are out of order
 #include "versus_sbase_hud_drawing_scene.h"
+#include "versus_hud_globals.h"
 
 #pragma intrinsic(sqrt)
 
@@ -39,7 +40,6 @@ public:
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 FLOAT __cdecl Select3_4f040(FLOAT X, FLOAT Min, FLOAT Max);     // name invented (0x4f040)
-extern FColor GMalfunctionColor;    // name invented (RVA 0x373bf4)
 extern INT unk_10c913ac;
 
 // Name invented; FMatrix::TransformFVector does the same.

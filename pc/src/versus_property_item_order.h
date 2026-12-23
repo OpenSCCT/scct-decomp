@@ -13,6 +13,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_windows_gdi_types.h"
+#include "versus_window_geometry.h"
+#include "versus_window_delegate.h"
 
 typedef unsigned __int64 QWORD;
 typedef unsigned int UINT;
@@ -20,14 +22,6 @@ typedef long LONG;
 typedef struct HWND__ *HWND;
 struct tagCOPYDATASTRUCT;
 typedef tagCOPYDATASTRUCT COPYDATASTRUCT;
-
-struct FPoint {
-    INT X, Y;
-};
-
-struct FRect {
-    FPoint Min, Max;
-};
 
 class FArchive;
 class FTreeItem;
@@ -39,18 +33,7 @@ class WTrackBar;
 class WComboBox;
 class WLabel;
 
-class FCommandTarget {
-public:
-    virtual void Unused();
-};
 typedef void (FCommandTarget::*TDelegate)();
-
-class FDelegate {
-public:
-    FCommandTarget *TargetObject;
-    TDelegate TargetInvoke;
-    virtual void operator()();
-};
 
 class WWindow : public FCommandTarget {
 public:

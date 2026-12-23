@@ -9,6 +9,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_object_globals.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -349,7 +350,6 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-extern TCHAR PathResult[];
 extern const TCHAR FullNameNone[]; // L"None" at 0x10c6f900, a second copy of the text
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const

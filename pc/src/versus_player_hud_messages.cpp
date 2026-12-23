@@ -36,7 +36,7 @@ void MgmPlayerHud::UpdateMessages()
             appSprintf(SystemLabel, L"");
             for (i = 0; i < Hud->MessageStack.Num(); i++)
                 appSprintf(SystemLabel, L"%s\n%s", SystemLabel, GetText(Hud->MessageStack(i).Message));
-            SystemMessageText->SetExternalText(SystemLabel);
+            SystemMessageText->SetText(SystemLabel);
             if (!SystemMessage->Visible) {
                 SystemMessage->SetVisible(1, 1);
                 SystemMessage->SetTime(0, 1);
@@ -61,7 +61,7 @@ void MgmPlayerHud::UpdateMessages()
             appSprintf(StateLabel, L"");
             for (i = 0; i < Hud->AuxiliaryMessageStack.Num(); i++)
                 appSprintf(StateLabel, L"%s\n%s", StateLabel, GetText(Hud->AuxiliaryMessageStack(i).Message));
-            StateMessageText->SetExternalText(StateLabel);
+            StateMessageText->SetText(StateLabel);
             if (!StateMessage->Visible) {
                 StateMessage->SetVisible(1, 1);
                 StateMessage->SetTime(0, 1);
@@ -85,7 +85,7 @@ void MgmPlayerHud::UpdateMessages()
         }
         if (Hud->GameMessageQueue.Num()) {
             appSprintf(GameLabel, L"%s", GetText(Hud->GameMessageQueue(0).Message));
-            GameMessageText->SetExternalText(GameLabel);
+            GameMessageText->SetText(GameLabel);
             if (!GameMessage->Visible) {
                 GameMessage->SetVisible(1, 1);
                 GameMessage->SetTime(0, 1);
@@ -116,7 +116,7 @@ void MgmPlayerHud::UpdateMessages()
             appSprintf(ZoneLabel, L"");
             for (i = 0; i < Hud->InfoMessageStack.Num(); i++)
                 appSprintf(ZoneLabel, L"%s\n%s", ZoneLabel, GetText(Hud->InfoMessageStack(i).Message));
-            ZoneMessageText->SetExternalText(ZoneLabel);
+            ZoneMessageText->SetText(ZoneLabel);
             if (!ZoneMessage->Visible) {
                 ZoneMessage->SetVisible(1, 1);
                 ZoneMessage->SetTime(0, 1);

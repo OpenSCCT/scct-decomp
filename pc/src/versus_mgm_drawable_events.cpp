@@ -2,68 +2,43 @@
 
 #include "versus_mgm_heap.h"
 #include "unreal_types.h"
+#include "versus_mgm_contents.h"
 
 // Class and member names are invented.
 
-struct MgmKeyEvent;
-struct MgmMouseEvent;
 
-// The widget that shows the drawable. Each member offers the event to the widget's handlers. True
-// means one of them took it.
-class MgmWidget {
-public:
-    bool KeyDown(const MgmKeyEvent &Event);
-    bool KeyUp(const MgmKeyEvent &Event);
-    bool MousePressed(const MgmMouseEvent &Event);
-    bool MouseReleased(const MgmMouseEvent &Event);
-    bool DispatchSlot10(const MgmMouseEvent &Event);
-    bool MouseMoved(const MgmMouseEvent &Event);
-};
-
-// The base of images, texts, sliders and lists: vtable at VA 0x10bf0e60. The slots before the
-// input events are declared in versus_mgm_drawable_bounds.cpp.
-class MgmDrawable {
-public:
-    virtual bool OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event);
-    virtual bool OnKeyUp(MgmWidget &Widget, const MgmKeyEvent &Event);
-    virtual bool OnMousePressed(MgmWidget &Widget, const MgmMouseEvent &Event);
-    virtual bool OnMouseReleased(MgmWidget &Widget, const MgmMouseEvent &Event);
-    virtual bool DrawableSlot12(MgmWidget &Widget, const MgmMouseEvent &Event);
-    virtual bool OnMouseMoved(MgmWidget &Widget, const MgmMouseEvent &Event);
-};
-
-// MgmDrawable::OnKeyDown
-bool MgmDrawable::OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event)
+// MgmContent::OnKeyDown
+bool MgmContent::OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event)
 {
     return Widget.KeyDown(Event);
 }
 
-// MgmDrawable::OnKeyUp
-bool MgmDrawable::OnKeyUp(MgmWidget &Widget, const MgmKeyEvent &Event)
+// MgmContent::OnKeyUp
+bool MgmContent::OnKeyUp(MgmWidget &Widget, const MgmKeyEvent &Event)
 {
     return Widget.KeyUp(Event);
 }
 
-// MgmDrawable::OnMousePressed
-bool MgmDrawable::OnMousePressed(MgmWidget &Widget, const MgmMouseEvent &Event)
+// MgmContent::OnMouseDown
+bool MgmContent::OnMouseDown(MgmWidget &Widget, const MgmMouseEvent &Event)
 {
-    return Widget.MousePressed(Event);
+    return Widget.MouseDown(Event);
 }
 
-// MgmDrawable::OnMouseReleased
-bool MgmDrawable::OnMouseReleased(MgmWidget &Widget, const MgmMouseEvent &Event)
+// MgmContent::OnMouseUp
+bool MgmContent::OnMouseUp(MgmWidget &Widget, const MgmMouseEvent &Event)
 {
-    return Widget.MouseReleased(Event);
+    return Widget.MouseUp(Event);
 }
 
-// MgmDrawable::DrawableSlot12
-bool MgmDrawable::DrawableSlot12(MgmWidget &Widget, const MgmMouseEvent &Event)
+// MgmContent::OnMouseDblClick
+bool MgmContent::OnMouseDblClick(MgmWidget &Widget, const MgmMouseEvent &Event)
 {
-    return Widget.DispatchSlot10(Event);
+    return Widget.MouseDblClick(Event);
 }
 
-// MgmDrawable::OnMouseMoved
-bool MgmDrawable::OnMouseMoved(MgmWidget &Widget, const MgmMouseEvent &Event)
+// MgmContent::OnMouseMove
+bool MgmContent::OnMouseMove(MgmWidget &Widget, const MgmMouseEvent &Event)
 {
-    return Widget.MouseMoved(Event);
+    return Widget.MouseMove(Event);
 }

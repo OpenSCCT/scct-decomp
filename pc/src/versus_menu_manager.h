@@ -69,7 +69,7 @@ public:
     void Load(const FString &Path, const FString &Name);
     void Unload()
     {
-        GMgmMenuSystem->UnloadPackage(&Packages[Top]);
+        GMgmMenuSystem->UnloadPackage(Packages[Top]);
         Packages[Top] = 0;
         Top--;
     }

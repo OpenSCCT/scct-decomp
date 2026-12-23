@@ -22,5 +22,5 @@ void MgmPlayerHud::UpdateTutorialMessage()
         if (TutorialMessage->Visible)
             TutorialMessage->SetVisible(0, 1);
     }
-    TutorialMessageText->SetExternalText(TutorialLabel);
+    TutorialMessageText->SetText(TutorialLabel);
 }

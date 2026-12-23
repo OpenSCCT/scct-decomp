@@ -5,6 +5,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_core_property_globals.h"
 
 #define RESULT_DECL void *const Result
 
@@ -193,8 +194,5 @@ struct FOutParmRec {
 };
 
 // the property the last variable expression addressed
-extern BYTE      *GPropAddr;
-extern UObject   *GPropObject;
-extern UProperty *GProperty;
 
 #endif // VERSUS_PROCESS_INTERNAL_H

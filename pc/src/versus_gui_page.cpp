@@ -2,14 +2,13 @@
 //
 // Member names and offsets are those the script packages record for the GUI package.
 #include "versus_gui_control_layout.h"
+#include "versus_hud_globals.h"
 
 enum { MSAT_Disabled = 5 };     // name invented
 enum { IST_Press = 1, IST_Hold = 2, IST_Release = 3 };
 enum { IK_RightMouse = 2, IK_Enter = 13, IK_Escape = 27 };
 
 // Set while the program shuts down or restarts; versus_win_main.cpp sets both.
-extern UBOOL unk_10c92328;
-extern UBOOL unk_10c923b0;
 
 // Engine.LevelInfo, as far as a page reads it
 class ALevelInfo : public UObject {

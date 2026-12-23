@@ -3,6 +3,7 @@
 // Each class is known by the destructor that installs the vtable. The slot names are the ones the
 // callers' headers use; only the methods defined here and the members they touch are declared.
 #include "versus_texture_layout.h"
+#include "versus_engine_globals.h"
 
 class FDynamicActor;
 class FLevelSceneNode;
@@ -19,7 +20,6 @@ class UClient : public UObject {
 public:
     virtual void Destroy();
 };
-extern UClient *GClient;
 
 class UEngine : public UObject {
 public:

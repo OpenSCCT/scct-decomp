@@ -11,6 +11,7 @@
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -108,7 +109,6 @@ class UGlobalTempObjects : public UObject {
 public:
     void AddReference(UObject **Ref); // 0x81a50
 };
-extern UGlobalTempObjects *GGlobalTempObjects;
 
 class UMaterial : public UObject {
 public:

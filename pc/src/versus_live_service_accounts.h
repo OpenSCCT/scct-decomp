@@ -8,9 +8,9 @@
 
 #include "versus_build.h"
 #include "unreal_containers.h"
-#include "unreal_object.h"
-#include "unreal_script.h"
-#include "unreal_subsystem.h"
+#include "versus_unreal_object.h"
+#include "versus_unreal_script.h"
+#include "versus_unreal_subsystem.h"
 
 class USXBoxLiveRef;
 

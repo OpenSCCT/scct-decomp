@@ -3,7 +3,7 @@
 // image base). It runs UObject::ConditionalDestroy(), destroys a member at +0x70
 // through a stdcall helper (FUN_109f4d30), then runs the parent destructor.
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_memory_operators.h"
 
 enum { INDEX_NONE = -1 };

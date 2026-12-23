@@ -2,7 +2,7 @@
 #include "versus_pawn_action_events.h"
 #include "versus_persistent_data.h"
 #include "versus_mgm_device_pages.h"
-#include "versus_mgm_content.h"
+#include "versus_mgm_contents.h"
 #include "versus_mgm_bindings.h"
 
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
@@ -23,10 +23,10 @@ void SpyBinocularHudPage::InitResources()
     appSprintf(ZoomLabels[0], L"x6");
     appSprintf(ZoomLabels[1], L"x4");
     appSprintf(ZoomLabels[2], L"x2");
-    ZoomValue = static_cast<MgmTextContent *>(FindMgmChild(Zoom, "ZoomValue")->Content);
-    ZoomValue->SetExternalText(ZoomLabels[2]);
+    ZoomValue = static_cast<MgmText *>(FindMgmChild(Zoom, "ZoomValue")->Content);
+    ZoomValue->SetText(ZoomLabels[2]);
     ZoomLevel = 1;
-    ZoomInside = static_cast<MgmImage *>(FindMgmChild(Zoom, "zoomInside")->Content->Keyframe);
+    ZoomInside = static_cast<MgmImageKeyframe *>(FindMgmChild(Zoom, "zoomInside")->Content->Keyframe);
     ZoomInside->GetPosition(Center);
     Right.X = Center.X + 35;
     Right.Y = Center.Y;

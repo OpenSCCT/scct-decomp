@@ -1,6 +1,6 @@
 #include "versus_build.h"
 #include "unreal_containers.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_octree_bounds.h"
 
 static UBOOL __fastcall BoxContainsNode(const FOctreeNodeBounds *Bounds, const FBox *Box)

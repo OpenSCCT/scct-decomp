@@ -3,8 +3,8 @@
 #include "versus_build.h"
 #include <map>
 #include <string>
+#include "versus_mgm_contents.h"
 
-class MgmArea;
 
 // std::map<std::string, MgmArea *>: every member of its tree, among them
 // erase(iterator, iterator).

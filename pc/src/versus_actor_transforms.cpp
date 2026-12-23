@@ -1,6 +1,6 @@
 // versus_actor_transforms.cpp -- the transformation from an actor's space to the world
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 #include "versus_canvas_matrix.h"
 
 class AActor : public UObject {

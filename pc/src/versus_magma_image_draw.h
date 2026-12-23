@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_magma_blending.h"
 #include "versus_mgm_interpolator.h"
+#include "versus_mgm_geometry.h"
 
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl cos(double);
@@ -15,19 +16,6 @@ extern "C" double __cdecl cos(double);
 
 inline FLOAT appSin(FLOAT Value) { return (FLOAT)sin(Value); }
 inline FLOAT appCos(FLOAT Value) { return (FLOAT)cos(Value); }
-
-struct MgmPoint {
-    short X, Y;
-    MgmPoint() : X(0), Y(0) {}
-};
-
-struct MgmImageRegion {
-    short Left, Right, Top, Bottom;
-    MgmImageRegion() : Left(0), Right(20), Top(20), Bottom(0) {}
-
-    void SetPosition(const MgmPoint &Position);
-    void Translate(INT DeltaX, INT DeltaY);
-};
 
 class MgmKeyframeVisitor;
 class MgmPositionKeyframe;

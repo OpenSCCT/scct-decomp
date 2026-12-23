@@ -38,7 +38,7 @@ bool MgmPlayerHud::PositionRadarIcons(MgmChild *Icon, MgmChild *Higher, MgmChild
             Higher->Visible = 0;
             Lower->Visible = 0;
             if (Arrow) {
-                MgmArea *Area = static_cast<MgmAreaContent *>(Arrow->Content)->Area;
+                MgmArea *Area = static_cast<MgmAreaContent *>(Arrow->Content)->Link.Area;
                 Area->GetBounds(Bounds);
                 MgmChild *Pointer = FindMgmChild(Area, "Arrow");
                 MgmKeyframe *ArrowKey = Pointer->Content->Keyframe;
@@ -73,7 +73,7 @@ bool MgmPlayerHud::PositionRadarIcons(MgmChild *Icon, MgmChild *Higher, MgmChild
             if (Arrow)
                 Arrow->Visible = 0;
             if (DeltaZ < -2.0f) {
-                MgmArea *Area = static_cast<MgmAreaContent *>(Lower->Content)->Area;
+                MgmArea *Area = static_cast<MgmAreaContent *>(Lower->Content)->Link.Area;
                 Area->GetBounds(Bounds);
                 Keyframe = Lower->Content->Keyframe;
                 if (!Lower->Visible) {
@@ -84,7 +84,7 @@ bool MgmPlayerHud::PositionRadarIcons(MgmChild *Icon, MgmChild *Higher, MgmChild
                 Higher->Visible = 0;
                 Lower->Visible = 1;
             } else if (DeltaZ > 7.0f) {
-                MgmArea *Area = static_cast<MgmAreaContent *>(Higher->Content)->Area;
+                MgmArea *Area = static_cast<MgmAreaContent *>(Higher->Content)->Link.Area;
                 Area->GetBounds(Bounds);
                 Keyframe = Higher->Content->Keyframe;
                 if (!Higher->Visible) {
@@ -95,7 +95,7 @@ bool MgmPlayerHud::PositionRadarIcons(MgmChild *Icon, MgmChild *Higher, MgmChild
                 Higher->Visible = 1;
                 Lower->Visible = 0;
             } else {
-                MgmArea *Area = static_cast<MgmAreaContent *>(Icon->Content)->Area;
+                MgmArea *Area = static_cast<MgmAreaContent *>(Icon->Content)->Link.Area;
                 Area->GetBounds(Bounds);
                 Keyframe = Icon->Content->Keyframe;
                 if (!Icon->Visible) {

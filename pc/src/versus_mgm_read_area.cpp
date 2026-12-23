@@ -1,12 +1,13 @@
 // versus_mgm_read_area.cpp -- fills areas, their elements, keys and handlers from a menu file
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_file_reader.h"
+#include "versus_mgm_inlines.h"
+#include "versus_mgm_reader.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-// MgmFileReader::ReadLinkAction
-void MgmFileReader::ReadLinkAction(MgmLinkAction &Action)
+// MgmFileReader::VisitContinueAction
+void MgmFileReader::VisitContinueAction(MgmContinueAction &Action)
 {
     if (Document.FindChildElem("AREALINK")) {
         Document.IntoElem();
@@ -15,8 +16,8 @@ void MgmFileReader::ReadLinkAction(MgmLinkAction &Action)
     }
 }
 
-// MgmFileReader::ReadActionTable
-void MgmFileReader::ReadActionTable(MgmActionTable &Table)
+// MgmFileReader::VisitActionHandler
+void MgmFileReader::VisitActionHandler(MgmActionHandler &Handler)
 {
     while (Document.FindChildElem()) {
         INT Event = FindMgmNameIndex(MGMNAMES_Event, Document.GetChildTagName().c_str());
@@ -29,7 +30,7 @@ void MgmFileReader::ReadActionTable(MgmActionTable &Table)
                 Document.IntoElem();
                 Action->Accept(*this);
                 Document.OutOfElem();
-                Table.AddAction(Action, Event);
+                Handler.AddAction(Action, Event);
             }
             Document.OutOfElem();
         }
@@ -37,14 +38,14 @@ void MgmFileReader::ReadActionTable(MgmActionTable &Table)
     }
 }
 
-// MgmFileReader::ReadTimedKey
-void MgmFileReader::ReadTimedKey(MgmTimedKey &Key)
+// MgmFileReader::VisitTimedKey
+void MgmFileReader::VisitTimedKey(MgmTimedKey &Key)
 {
     Document.FindChildElem("IDX");
     Key.Frame = atoi(Document.GetChildData().c_str());
     Document.FindChildElem("INTERPOLATION");
-    Key.Interpolation =
-        FindMgmNameIndex(MGMNAMES_Interpolation, Document.GetChildData().c_str());
+    Key.Interpolation = (EMgmInterpolationMode)FindMgmNameIndex(MGMNAMES_Interpolation,
+        Document.GetChildData().c_str());
     Key.Value->Accept(*this);
     if (Document.FindChildElem("ACTIONS")) {
         Document.IntoElem();
@@ -60,8 +61,8 @@ void MgmFileReader::ReadTimedKey(MgmTimedKey &Key)
     }
 }
 
-// MgmFileReader::ReadArea
-void MgmFileReader::ReadArea(MgmArea &InArea)
+// MgmFileReader::VisitArea
+void MgmFileReader::VisitArea(MgmArea &InArea)
 {
     Area = &InArea;
     if (Document.FindChildElem("ID")) {
@@ -74,30 +75,30 @@ void MgmFileReader::ReadArea(MgmArea &InArea)
     Document.FindChildElem("FRAMERATE");
     InArea.SetFrameRate(atoi(Document.GetChildData().c_str()));
     Document.FindChildElem("CURRENTFRAME");
-    InArea.SetFrame(atoi(Document.GetChildData().c_str()));
+    InArea.SetFrame(atoi(Document.GetChildData().c_str()), false);
     Document.FindChildElem("CHILDREN");
     Document.IntoElem();
     while (Document.FindChildElem()) {
         INT Kind = FindMgmNameIndex(MGMNAMES_Element, Document.GetChildTagName().c_str());
-        MgmElement *Child = GetMgmObjectFactory()->CreateElement(Kind);
+        MgmChild *NewChild = GetMgmObjectFactory()->CreateChild(Kind);
         Document.IntoElem();
-        Child->Accept(*this);
+        NewChild->Accept(*this);
         Document.OutOfElem();
-        InArea.AddElement(Child);
+        InArea.AddChild(NewChild);
     }
-    InArea.SetTime(0.0f, 0);
+    InArea.SetTime(0.0f, false);
     Document.OutOfElem();
 }
 
-// MgmFileReader::ReadAreaLink
-void MgmFileReader::ReadAreaLink(MgmAreaLink &Link)
+// MgmFileReader::VisitAreaLink
+void MgmFileReader::VisitAreaLink(MgmAreaLink &Link)
 {
     if (Document.FindChildElem("TIMING")) {
         INT Timing = FindMgmNameIndex(MGMNAMES_Timing, Document.GetChildData().c_str());
         Link.SetTiming(Timing);
     }
     if (Document.FindChildElem("PACKAGE"))
-        Link.Names->SetFileName(Document.GetChildData().c_str());
+        Link.Names->SetPackageName(Document.GetChildData().c_str());
     if (Document.FindChildElem("AREA") && Version >= 5.0f) {
         DWORD Value;
         sscanf(Document.GetChildData().c_str(), "%u", &Value);
@@ -105,44 +106,44 @@ void MgmFileReader::ReadAreaLink(MgmAreaLink &Link)
     }
 }
 
-// MgmFileReader::ReadElement
-void MgmFileReader::ReadElement(MgmElement &InElement)
+// MgmFileReader::VisitChild
+void MgmFileReader::VisitChild(MgmChild &InChild)
 {
-    Element = &InElement;
+    Child = &InChild;
     if (Document.FindChildElem("ID")) {
         DWORD Value;
         sscanf(Document.GetChildData().c_str(), "%u", &Value);
-        InElement.Id = Value;
+        InChild.Id = Value;
     }
     if (Document.FindChildElem("NAME"))
-        InElement.Name = Document.GetChildData().c_str();
+        InChild.Name = Document.GetChildData().c_str();
     if (Document.FindChildElem("HIDDEN"))
-        InElement.SetHidden(atoi(Document.GetChildData().c_str()) != 0);
+        InChild.SetSuspended(atoi(Document.GetChildData().c_str()) != 0);
     if (Document.FindChildElem("MASKMODE"))
-        InElement.MaskMode = FindMgmNameIndex(MGMNAMES_Mask, Document.GetChildData().c_str());
+        InChild.MaskMode = FindMgmNameIndex(MGMNAMES_Mask, Document.GetChildData().c_str());
     Document.FindChildElem("KEYFRAMES");
     Document.IntoElem();
     while (Document.FindChildElem()) {
         MgmTimedKey *Key =
-            GetMgmObjectFactory()->CreateTimedKey(InElement.Content->GetType());
+            GetMgmObjectFactory()->CreateTimedKey(InChild.Content->GetType());
         Document.IntoElem();
         Key->Accept(*this);
         Document.OutOfElem();
-        InElement.AddKey(Key);
+        InChild.AddKey(Key);
     }
     Document.OutOfElem();
     if (!Document.FindChildElem("KEYFRAMESOPT") || atoi(Document.GetChildData().c_str()) != 0)
-        InElement.ReduceKeys();
-    InElement.Content->Accept(*this);
+        InChild.ReduceKeys();
+    InChild.Content->Accept(*this);
 }
 
-// MgmFileReader::ReadWidget
-void MgmFileReader::ReadWidget(MgmWidget &Widget)
+// MgmFileReader::VisitWidget
+void MgmFileReader::VisitWidget(MgmWidget &Widget)
 {
-    ReadElement(Widget);
+    VisitChild(Widget);
     Document.FindChildElem("NEIGHBORS");
     Document.IntoElem();
-    for (INT i = 0; i < 4; i++) {
+    for (INT i = 0; i < MGMDIR_Count; i++) {
         Document.FindChildElem(GetMgmName(MGMNAMES_Direction, i));
         Widget.NeighborNames[i] = Document.GetChildData().c_str();
     }
@@ -155,9 +156,9 @@ void MgmFileReader::ReadWidget(MgmWidget &Widget)
             INT Kind = FindMgmNameIndex(MGMNAMES_Handler, Document.GetChildTagName().c_str());
             MgmActionHandler *Handler = GetMgmObjectFactory()->CreateHandler(Kind);
             Document.IntoElem();
-            Handler->Actions.Accept(*this);
+            Handler->Accept(*this);
             Document.OutOfElem();
-            Widget.PushHandler(MgmHandlerReference(Handler));
+            Widget.PushHandler(MgmWidgetHandlerReference(Handler));
         }
         Document.OutOfElem();
     }

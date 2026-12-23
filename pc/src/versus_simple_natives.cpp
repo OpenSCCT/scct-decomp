@@ -2,7 +2,7 @@
 //
 // The called method is named after the native; its own name is not recorded.
 #include "versus_build.h"
-#include "unreal_script.h"
+#include "versus_unreal_script.h"
 #include "versus_engine_classes.h"
 #include "versus_sbase_classes.h"
 

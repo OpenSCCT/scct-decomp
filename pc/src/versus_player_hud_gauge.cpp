@@ -5,9 +5,9 @@ extern "C" int __cdecl abs(int);
 #pragma intrinsic(abs)
 
 // MgmArea::SetFrame
-inline void MgmArea::SetFrame(INT Frame, BYTE Update)
+inline void MgmArea::SetFrame(INT Frame, bool bUpdate)
 {
-    SetTime(Frame * MillisecondsPerFrame * 0.001f, Update);
+    SetTime(Frame * MillisecondsPerFrame * 0.001f, bUpdate);
 }
 
 // FAKEMATCH: the original is an accessor of MgmInterpolator, whose first member is the sample count

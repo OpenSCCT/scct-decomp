@@ -1,71 +1,37 @@
 // versus_mgm_page_stack_frame.cpp -- drawing and key input of the MGM page stack
 
-#include "versus_mgm_page_stack.h"
-#include "versus_mgm_render_state.h"
+#include "versus_mgm_draw_state.h"
+#include "versus_mgm_menu_system.h"
 
-// A page as the stack sees it. Its virtual functions are named by what the callers do.
-class MgmPage {
-public:
-    virtual ~MgmPage();
-    virtual void VirtualSlot1();
-    virtual void Tick(FLOAT DeltaSeconds);
-    virtual void Draw();
-
-    void DrawPointer(const MgmPoint &Position);
-    bool KeyHeld(const void *Key);
-    bool KeyReleased(const void *Key);
-};
-
-struct MgmPageEntry {
-    MgmPage *Page;
-    bool TopLevel;
-    signed char Priority;
-};
-
-// The same page stack as MgmPageStack, with the page type its drawing code needs.
-class MgmPageDrawStack {
-public:
-    void Draw();
-    bool KeyHeld(const void *Key);
-    bool KeyReleased(const void *Key);
-    void Tick(FLOAT DeltaSeconds);
-
-private:
-    std::vector<MgmPageEntry> Entries;
-    INT TopLevelIndex;
-    bool Active, PlayOnShow;
-    MgmPoint MousePosition;
-};
-
-// MgmPageDrawStack::Draw: every page from the top-level one up, then the pointer.
-void MgmPageDrawStack::Draw()
+// MgmPageStack::Draw: every page from the top-level one up, then the cursor.
+void MgmPageStack::Draw()
 {
     GMgmRenderState->ResetDepth();
     GMgmRenderState->unk_1e0 = -1;
     for (DWORD i = TopLevelIndex; i < Entries.size(); ++i)
-        Entries[i].Page->Draw();
+        Entries[i].Page->Render();
     if (!Entries.empty())
-        Entries.back().Page->DrawPointer(MousePosition);
+        Entries.back().Page->DrawCursor(MousePosition);
 }
 
-// MgmPageDrawStack::KeyHeld
-bool MgmPageDrawStack::KeyHeld(const void *Key)
+// MgmPageStack::KeyDown
+bool MgmPageStack::KeyDown(const MgmKeyEvent &Event)
 {
     if (Entries.empty())
         return false;
-    return Entries.back().Page->KeyHeld(Key);
+    return Entries.back().Page->KeyDown(Event);
 }
 
-// MgmPageDrawStack::KeyReleased
-bool MgmPageDrawStack::KeyReleased(const void *Key)
+// MgmPageStack::KeyUp
+bool MgmPageStack::KeyUp(const MgmKeyEvent &Event)
 {
     if (Entries.empty())
         return false;
-    return Entries.back().Page->KeyReleased(Key);
+    return Entries.back().Page->KeyUp(Event);
 }
 
-// MgmPageDrawStack::Tick
-void MgmPageDrawStack::Tick(FLOAT DeltaSeconds)
+// MgmPageStack::Tick
+void MgmPageStack::Tick(FLOAT DeltaSeconds)
 {
     for (DWORD i = TopLevelIndex; i < Entries.size(); ++i)
         Entries[i].Page->Tick(DeltaSeconds);

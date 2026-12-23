@@ -5,7 +5,7 @@
 #define VERSUS_EMITTER_NEW_PARTICLE_TYPES_H
 
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 template<class T> class TArray {
 public:

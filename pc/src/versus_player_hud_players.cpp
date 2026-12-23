@@ -10,7 +10,7 @@ const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Packa
 
 inline const TCHAR *LocalizeMgm(FName Name)
 {
-    return Localize(GMgmLocalizationSection, FName::Names(Name.Index)->Name, GMgmLocalizationPackage);
+    return Localize(GMgmLocalizationSection, *Name, GMgmLocalizationPackage);
 }
 
 // MgmPlayerHud::UpdateConnectedPlayers
@@ -23,18 +23,18 @@ void MgmPlayerHud::UpdateConnectedPlayers()
         for (INT Index = 0; Index < Game->PRIArray.Num(); ++Index) {
             APlayerReplicationInfo *Player = Game->PRIArray(Index);
             if (!Player->bOnlySpectator && Player->Team->TeamIndex == 0) {
-                PlayerText[Row]->SetExternalText(*Player->PlayerName);
+                PlayerText[Row]->SetText(*Player->PlayerName);
                 if (Player->NumLives < 100)
                     appStrcpy(LivesLabels[Row], IntToString(Player->NumLives));
                 else
                     appStrcpy(LivesLabels[Row], LocalizeMgm(NAME_Inifite_Short));
-                LivesText[Row]->SetExternalText(LivesLabels[Row]);
+                LivesText[Row]->SetText(LivesLabels[Row]);
 
                 if (Controller->GameReplicationInfo->GameMode == GM_DeathMatch)
                     appSprintf(ObjectiveLabels[Row], IntToString(Player->Kills));
                 else
                     appSprintf(ObjectiveLabels[Row], IntToString(Player->iNbObjectivesTaken));
-                PlayerObjectiveText[Row]->SetExternalText(ObjectiveLabels[Row]);
+                PlayerObjectiveText[Row]->SetText(ObjectiveLabels[Row]);
                 MercIcons[Row]->Visible = 0;
                 SpectatorIcons[Row]->Visible = 0;
                 ++Row;
@@ -43,14 +43,14 @@ void MgmPlayerHud::UpdateConnectedPlayers()
         for (INT Index = 0; Index < Game->PRIArray.Num(); ++Index) {
             APlayerReplicationInfo *Player = Game->PRIArray(Index);
             if (!Player->bOnlySpectator && Player->Team->TeamIndex == 1) {
-                PlayerText[Row]->SetExternalText(*Player->PlayerName);
+                PlayerText[Row]->SetText(*Player->PlayerName);
                 if (Player->NumLives < 100)
                     appStrcpy(LivesLabels[Row], IntToString(Player->NumLives));
                 else
                     appStrcpy(LivesLabels[Row], LocalizeMgm(NAME_Inifite_Short));
-                LivesText[Row]->SetExternalText(LivesLabels[Row]);
+                LivesText[Row]->SetText(LivesLabels[Row]);
                 appSprintf(ObjectiveLabels[Row], IntToString(Player->Kills));
-                PlayerObjectiveText[Row]->SetExternalText(ObjectiveLabels[Row]);
+                PlayerObjectiveText[Row]->SetText(ObjectiveLabels[Row]);
                 SpyIcons[Row]->Visible = 0;
                 SpectatorIcons[Row]->Visible = 0;
                 ++Row;
@@ -60,7 +60,7 @@ void MgmPlayerHud::UpdateConnectedPlayers()
             APlayerReplicationInfo *Player = Game->PRIArray(Index);
             if (Player->bOnlySpectator
                 && ((Game->ServerOnly && !Player->bIAmServer) || !Game->ServerOnly)) {
-                PlayerText[Row]->SetExternalText(*Player->PlayerName);
+                PlayerText[Row]->SetText(*Player->PlayerName);
                 ObjectiveChildren[Row]->Visible = 0;
                 LivesChildren[Row]->Visible = 0;
                 SpyIcons[Row]->Visible = 0;

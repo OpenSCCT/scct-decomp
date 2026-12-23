@@ -2,6 +2,7 @@
 #include "versus_property_items.h"
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
+#include "versus_window_globals.h"
 
 #define WM_NULL 0x0000
 #define WM_LBUTTONDOWN 0x0201
@@ -43,7 +44,6 @@ __declspec(dllimport) INT __stdcall PostMessageX(HWND Window, UINT Message, UINT
 
 extern INT (__stdcall *ShellNotifyIconW)(DWORD Message, NOTIFYICONDATAW *Data);
 extern NOTIFYICONDATAW NotifyIcon;
-extern UBOOL bNotifyIconShown;
 
 UBOOL ParseToken(const TCHAR *&Stream, TCHAR *Result, INT MaxLen, UBOOL UseEscape);
 void LocalizeSubMenu(HMENU Menu, const TCHAR *Name, const TCHAR *Package);
@@ -74,8 +74,6 @@ public:
     virtual void VirtualSlot19(INT Command);
     virtual UBOOL VirtualSlot55();
 };
-
-extern WLog *GLogWindow;
 
 // RemoveNotifyIcon: takes the icon out of the notification area. The name is ours.
 void __cdecl RemoveNotifyIcon()

@@ -1,6 +1,6 @@
 // versus_tex_oscillator_matrix.cpp -- UTexOscillator's texture matrix
 #include "versus_build.h"
-#include "unreal_object.h"
+#include "versus_unreal_object.h"
 
 #define PI 3.1415926535897932f
 

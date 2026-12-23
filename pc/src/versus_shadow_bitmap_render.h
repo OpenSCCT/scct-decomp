@@ -15,6 +15,7 @@ typedef unsigned __int64 QWORD;
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
 
 extern "C" double __cdecl tan(double);
 extern "C" double __cdecl pow(double, double);
@@ -187,7 +188,6 @@ public:
 
     void AddReference(UObject **Reference);                 // 0x81a50
 };
-extern UGlobalTempObjects *GGlobalTempObjects;
 
 class UViewport;
 class AActor;

@@ -3,6 +3,7 @@
 // Never a unit of its own.
 
 #include "versus_d3d_light_beam_setup.h"
+#include "versus_shader_source.h"
 
 enum EFillMode {
     FM_Solid = 2
@@ -53,14 +54,12 @@ FD3DMaterialState::FD3DMaterialState() throw()
 }
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(char *Dest, const char *Format, ...);
-extern char *GShaderCursor;
 inline void ShaderAppend(const char *Text)
 {
     while (*Text) {
         *GShaderCursor++ = *Text++;
     }
 }
-extern char GShaderLine[];
 extern char GShaderBuffer[];
 extern const char GShaderFmt0[], GShaderFmt1[], GShaderFmt2[], GShaderFmt3[], GShaderFmt4[];
 extern const char GShaderA[], GShaderB[], GShaderC[], GShaderD[];

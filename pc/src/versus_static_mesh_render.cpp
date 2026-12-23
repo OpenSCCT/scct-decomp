@@ -3,9 +3,8 @@
 // A mesh whose sections were all put into the level's batches is drawn from the batches. Any other
 // mesh is drawn from its own streams. The projectors on the actor follow in passes of their own.
 #include "versus_static_mesh_render_types.h"
+#include "versus_render_globals.h"
 
-extern INT GFirstStaticMeshPass;        // 0x10c92290
-extern INT GNumStaticMeshPasses;        // 0x10c4757c
 extern TList<FProjectorRenderBatch *> *GProjectorList;
 
 inline FProjectorRenderBatch::FProjectorRenderBatch(UMaterial *Base, FProjectorRenderInfo *Info,

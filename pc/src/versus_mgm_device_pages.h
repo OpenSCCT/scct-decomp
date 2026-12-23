@@ -3,14 +3,14 @@
 
 #include "versus_mgm_hud_pages.h"
 #include "versus_mgm_hud_context.h"
-#include "versus_mgm_keyframes.h"
+#include "versus_mgm_key_states.h"
 
 class AHUD;
 class MgmArea;
 class USPlayerProfile;
-struct MgmImage;
-struct MgmContent;
-struct MgmTextContent;
+class MgmImageKeyframe;
+class MgmContent;
+class MgmText;
 
 
 class StickyCameraHudPage : public MgmHudPage {
@@ -43,8 +43,8 @@ public:
     TCHAR ZoomLabels[3][10];
     MgmPoint Right, Center, Left;
     MgmArea *Zoom;
-    MgmTextContent *ZoomValue;
-    MgmImage *ZoomInside;
+    MgmText *ZoomValue;
+    MgmImageKeyframe *ZoomInside;
     INT ZoomLevel;
     MgmArea *Speak;
     MgmContent *SpeakText;

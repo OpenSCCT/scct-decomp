@@ -1,19 +1,19 @@
 // versus_mgm_list_events.cpp -- mouse and focus events of the Magma list
 
 #include "versus_mgm_heap.h"
-#include "versus_mgm_list_events.h"
+#include "versus_mgm_contents.h"
 
-// MgmListContent::OnStateChanged
-void MgmListContent::OnStateChanged(MgmListOwner &Owner, INT Place)
+// MgmList::OnStateChanged
+void MgmList::OnStateChanged(MgmWidget &Owner, INT Place)
 {
     bSelecting = Owner.bFocused;
     RefreshLine(Selected, Place);
 }
 
-// MgmListContent::OnMousePressed
-bool MgmListContent::OnMousePressed(MgmListOwner &Owner, const MgmMouseEvent &Event)
+// MgmList::OnMouseDown
+bool MgmList::OnMouseDown(MgmWidget &Owner, const MgmMouseEvent &Event)
 {
-    Owner.MousePressed(Event);
+    Owner.MouseDown(Event);
     if (bEnabled) {
         SetPressed(FindPart(Event.Position));
         SetHovered(Pressed);
@@ -21,10 +21,10 @@ bool MgmListContent::OnMousePressed(MgmListOwner &Owner, const MgmMouseEvent &Ev
     return !bEnabled;
 }
 
-// MgmListContent::OnMouseMoved
-bool MgmListContent::OnMouseMoved(MgmListOwner &Owner, const MgmMouseEvent &Event)
+// MgmList::OnMouseMove
+bool MgmList::OnMouseMove(MgmWidget &Owner, const MgmMouseEvent &Event)
 {
-    Owner.MouseMoved(Event);
+    Owner.MouseMove(Event);
     if (bEnabled) {
         SetHovered(FindPart(Event.Position));
         if (Pressed != Hovered)

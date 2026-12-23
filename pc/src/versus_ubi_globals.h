@@ -14,4 +14,21 @@ extern TCHAR GUbiAccountsDir[];
 extern ANSICHAR GServiceVersion[];
 extern _WORD GListenPort;
 
+struct FLANPartyPacket;
+class FLanServerList;
+class FString;
+extern int GCdKeyRequest;
+extern FLOAT GRequestRetryDelays[];
+extern FLOAT GRequestTimeouts[];
+extern FLOAT GLadderRequestTimeout;
+extern FLOAT GGroupRequestTimeout;
+extern INT GTravelKey1;
+extern UBOOL GConnectionAsServerOnly;    // the host itself does not play
+extern bool GMatchCancelled;
+extern FLANPartyPacket *LANPartyPacket;
+extern FString GServerAddress;
+extern FString GKnownMapName;
+extern FString GKnownServerName;
+extern FLanServerList GLanServers;
+
 #endif

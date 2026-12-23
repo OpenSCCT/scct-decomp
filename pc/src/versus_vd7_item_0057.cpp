@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_object_globals.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) INT __cdecl _wcsnicmp(const TCHAR *, const TCHAR *, unsigned int);
@@ -15,8 +16,6 @@ extern "C" __declspec(dllimport) TCHAR __cdecl towupper(TCHAR);
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 inline INT appStrnicmp(const TCHAR *A, const TCHAR *B, INT Count) { return _wcsnicmp(A, B, Count); }
 inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
-
-extern DWORD GCRCTable[256];
 
 // 0x1090f6b0: outside this item, defined so the link gives it its retail
 // convention (Data in EAX).

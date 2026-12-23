@@ -10,6 +10,7 @@
 #include "versus_build.h"
 #include "versus_core_names.h"
 #include "versus_malloc.h"
+#include "versus_object_globals.h"
 
 class FArray
 {
@@ -135,7 +136,6 @@ UnnamedClass_1d130::~UnnamedClass_1d130()
 
 // ---- 0x1d1e0: make a unique object name ----
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
-extern DWORD GCRCTable[256];                    // 0x10c78cd0
 inline TCHAR appToUpper(TCHAR c)
 {
     return (c < 'a' || c > 'z') ? c : c + 'A' - 'a';

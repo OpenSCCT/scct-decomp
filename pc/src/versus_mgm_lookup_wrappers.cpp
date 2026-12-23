@@ -1,4 +1,5 @@
-#include "versus_mgm.h"
+#include "versus_mgm_files.h"
+#include "versus_mgm_children.h"
 
 MgmArea *FindMgmArea(MgmPackage *Package, MgmId Id)
 {
