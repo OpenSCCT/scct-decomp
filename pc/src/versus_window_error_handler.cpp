@@ -7,6 +7,7 @@
 #include "versus_app_instance.h"
 #include "versus_input_globals.h"
 #include "versus_object_globals.h"
+#include "versus_window_error_device.h"
 
 struct HINSTANCE__;
 
@@ -18,16 +19,6 @@ class FConfigCache;
 class FOutputDevice;
 
 static const UINT MB_ICONERROR_TASKMODAL = 0x2010;
-
-// The class is not named in the program: an output device that keeps the error text.
-class FOutputDeviceWindowsError {
-public:
-    virtual void Serialize(const TCHAR *Text, INT Event);
-    virtual void HandleError();
-
-    INT ErrorPos;
-    INT ErrorType;
-};
 
 // FOutputDeviceWindowsError::HandleError: shuts the objects down and shows the error, in the
 // crash dialog or, when that fails, in a message box.

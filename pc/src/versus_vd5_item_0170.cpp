@@ -5,7 +5,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
-
+#include "versus_static_mesh_triangle.h"
 
 class UObject;
 
@@ -48,7 +48,6 @@ public:
 };
 
 // Element types are not recovered: neutral names by size.
-struct FUnnamedElement_cd780 { INT A, B; };              // 8 bytes
 struct FUnnamedElement_cd820 { INT A, B, C, D, E, F; };  // 24 bytes
 
 template<class T> class TBulkArray : public FArray
@@ -204,7 +203,7 @@ public:
 
 // Scaffolding for the LTCG link, not part of the unit.
 void Escape(void *);
-FArchive *Driver_cd780(FArchive *Ar, TBulkArray<FUnnamedElement_cd780> *A) { Escape(&GMalloc); return &(*Ar << *A); }
+FArchive *Driver_cd780(FArchive *Ar, TBulkArray<FStaticMeshUV> *A) { Escape(&GMalloc); return &(*Ar << *A); }
 FArchive *Driver_cd820(FArchive *Ar, TBulkArray<FUnnamedElement_cd820> *A) { Escape(&GMalloc); return &(*Ar << *A); }
 void Driver_cd8c0(TSimpleArray<FUnnamedElement_cd8c0> *A) { Escape(&GMalloc); A->~TSimpleArray<FUnnamedElement_cd8c0>(); }
 void Driver_cd990(TArrayD<FUnnamedElement_cd990> *A) { Escape(&GMalloc); A->~TArrayD<FUnnamedElement_cd990>(); }

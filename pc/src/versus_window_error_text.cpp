@@ -4,6 +4,7 @@
 #include "versus_core_globals.h"
 #include "versus_input_globals.h"
 #include "versus_object_globals.h"
+#include "versus_window_error_device.h"
 
 extern "C" __declspec(dllimport) DWORD __stdcall GetLastError();
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsncpy(TCHAR *, const TCHAR *, unsigned int);
@@ -37,17 +38,6 @@ inline TCHAR *appStrncat(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
         appStrncpy(End, Src, MaxLen);
     return Dest;
 }
-
-// The class is not named in the program: an output device that keeps the error text.
-class FOutputDeviceWindowsError {
-public:
-    virtual void VirtualSlot0();
-    virtual void Serialize(const TCHAR *Text, INT Event);
-    virtual void HandleError();
-
-    INT ErrorPos;
-    INT ErrorType;
-};
 
 // FOutputDeviceWindowsError::Serialize: keeps the first error, then unwinds or leaves.
 void FOutputDeviceWindowsError::Serialize(const TCHAR *Text, INT Event)

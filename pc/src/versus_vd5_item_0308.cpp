@@ -8,7 +8,7 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 #include "versus_core_math.h"
-
+#include "versus_poly.h"
 
 class UObject;
 
@@ -115,25 +115,14 @@ void UFlicFlocEmitter::UpdateSlot29()
 // LTCG part (0x107440-0x10795b). Type names are neutral; layouts come from
 // the offsets used.
 
-// 0xe4-byte shape record allocated by 0x107560 (allocation tag at 0x10c109d8).
-struct FUnnamedShape_1077c0
-{
-    FVector A;                  // 0x00
-    FVector B;                  // 0x0c
-    FVector Points[16];         // 0x18
-    FLOAT   Value;              // 0xd8
-    UObject *Object;            // 0xdc
-    _WORD   NumPoints;          // 0xe0
-};
-
 // 0x1077c0: archive in EBX, record on the stack (cdecl). Older fields that
 // are no longer kept are read into locals and dropped.
-FArchive &SerializeShape_1077c0(FArchive &Ar, FUnnamedShape_1077c0 *S)
+FArchive &SerializeShape_1077c0(FArchive &Ar, FPoly *S)
 {
-    INT Num = S->NumPoints;
+    INT Num = S->NumVertices;
     Ar << AR_INDEX(Num);
-    S->NumPoints = Num;
-    Ar << S->A << S->B;
+    S->NumVertices = Num;
+    Ar << S->Base << S->Normal;
     {
         FVector Dropped;
         Ar << Dropped;
@@ -142,12 +131,12 @@ FArchive &SerializeShape_1077c0(FArchive &Ar, FUnnamedShape_1077c0 *S)
         FVector Dropped;
         Ar << Dropped;
     }
-    for (INT i = 0; i < S->NumPoints; i++)
-        Ar << S->Points[i];
-    Ar << S->Value;
+    for (INT i = 0; i < S->NumVertices; i++)
+        Ar << S->Vertex[i];
+    Ar << S->PolyFlags;
     UObject *DroppedObject = 0;
     Ar << DroppedObject;
-    Ar << S->Object;
+    Ar << S->unk_dc;
     FName DroppedName;
     DroppedName.Index = 0;
     INT DroppedIndex = 0;
@@ -161,7 +150,7 @@ FArchive &SerializeShape_1077c0(FArchive &Ar, FUnnamedShape_1077c0 *S)
 }
 
 // 0x107760: archive in ECX, record in EAX.
-__declspec(noinline) FArchive &operator<<(FArchive &Ar, FUnnamedShape_1077c0 *S)
+__declspec(noinline) FArchive &operator<<(FArchive &Ar, FPoly *S)
 {
     SerializeShape_1077c0(Ar, S);
     if (!IsConsolePlatform())
@@ -180,7 +169,7 @@ struct FUnnamedRecord_107560
     UObject *Object;                // 0x10
     DWORD   Flags;                  // 0x14
     _WORD   Index[4];               // 0x18
-    FUnnamedShape_1077c0 *Shape;    // 0x20
+    FPoly *Shape;    // 0x20
     FLOAT   SizeA;                  // 0x24
     FLOAT   SizeB;                  // 0x28
 };
@@ -233,7 +222,7 @@ FArchive &operator<<(FArchive &Ar, FUnnamedRecord_107560 &R)
     }
     else if (Ar.IsLoading())
     {
-        R.Shape = (FUnnamedShape_1077c0 *)GMalloc->Malloc(sizeof(FUnnamedShape_1077c0), L"new");
+        R.Shape = (FPoly *)GMalloc->Malloc(sizeof(FPoly), L"new");
         if (Ar.Ver() >= 0xa5)
             Ar << R.Shape;
     }

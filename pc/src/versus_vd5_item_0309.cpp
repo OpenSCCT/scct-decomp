@@ -11,6 +11,7 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 #include "versus_core_math.h"
+#include "versus_model_records.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -338,16 +339,9 @@ struct UnnamedElement_2c
     ~UnnamedElement_2c() { if (Shape) GMalloc->Free(Shape); }
     friend FArchive &operator<<(FArchive &Ar, UnnamedElement_2c &E);
 };
-struct FUnnamedBulk_c3280 { INT Value; };
 FArchive &operator<<(FArchive &Ar, TArray<FUnnamedBulk_c3280> &A);   // 0xc3280
 FArchive &operator<<(FArchive &Ar, TArray<FVector> &A);              // 0x86bb0
 FArchive &operator<<(FArchive &Ar, TArray<UObject *> &A);            // 0xf85a0
-// 4-byte element: serializer 0x10a1b0 (archive in EAX, element in EBX), item w3 0314.
-struct UnnamedElement_4
-{
-    unsigned short A;
-    short B;
-};
 FArchive &operator<<(FArchive &Ar, UnnamedElement_4 &E);
 struct UnnamedElement_38
 {

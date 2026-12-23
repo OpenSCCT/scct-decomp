@@ -20,7 +20,8 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
-
+#include "versus_integer_types.h"
+#include "versus_model_records.h"
 
 #pragma pack(push, 4)
 
@@ -88,7 +89,6 @@ template FArchive &operator<<(FArchive &Ar, TArray<FUnnamedRecord_c0f50> &A);
 
 // ---- 0xc1060 ----
 // Member types of the 0x68-byte element (serializers at 0xc3280, 0xc2f20, 0xb4910).
-struct FUnnamedBulk_c3280 { INT X; };
 FArchive &operator<<(FArchive &Ar, TArray<FUnnamedBulk_c3280> &A);   // 0xc3280
 struct FUnnamedElement_c2f20
 {

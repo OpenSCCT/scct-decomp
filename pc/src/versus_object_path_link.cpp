@@ -4,12 +4,11 @@
 // helpers throw nothing. The bodies are those of the units recorded at 0xf4f0 and 0x15d90.
 
 #include "versus_core_objects.h"
+#include "versus_object_text_globals.h"
 
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Dest, unsigned int Count,
                                                          const TCHAR *Format, char *Args);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
-
-extern TCHAR PathNone[];                // "None"
 
 // appSprintf
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...)

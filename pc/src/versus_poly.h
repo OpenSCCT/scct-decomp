@@ -2,6 +2,7 @@
 #define VERSUS_POLY_H
 
 struct FPlane;
+class UObject;
 
 class FPoly {
 public:
@@ -11,7 +12,7 @@ public:
     FVector Normal;                 // +0x0C
     FVector Vertex[MAX_VERTICES];   // +0x18
     DWORD   PolyFlags;              // +0xD8
-    DWORD   unk_dc;                 // +0xDC
+    UObject *unk_dc;                // +0xDC, saved as an object
     _WORD   NumVertices;            // +0xE0
 
     void Init();

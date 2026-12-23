@@ -3,6 +3,8 @@
 #include "versus_unreal_object.h"
 #include "versus_app_memzero.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
+#include "versus_poly.h"
 
 class FArray {
 public:
@@ -33,11 +35,7 @@ template<class T> INT TArray<T>::AddZeroed(INT Count)
     return Index;
 }
 
-// A polygon as it is saved; its serializer is at RVA 0x1077c0.
-struct FUnnamedShape_1077c0 {
-    BYTE unk_0[0xe4];
-};
-FArchive &SerializeShape_1077c0(FArchive &Ar, FUnnamedShape_1077c0 *Shape);
+FArchive &SerializeShape_1077c0(FArchive &Ar, FPoly *Shape);
 
 // The root's Serialize, which every class calls first (RVA 0x15f50).
 class UObject_15f50 : public UObject {
@@ -49,7 +47,7 @@ class UPolys : public UObject_15f50 {
 public:
     void Serialize(FArchive &Ar);
 
-    TArray<FUnnamedShape_1077c0> Element;
+    TArray<FPoly> Element;
     UObject *Owner;
 };
 

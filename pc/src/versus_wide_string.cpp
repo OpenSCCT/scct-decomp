@@ -4,6 +4,7 @@
 // string functions are the ones the parser made the compiler emit beside it.
 
 #include "versus_wide_string.h"
+#include "versus_ubi_stats.h"
 
 extern "C" size_t __cdecl strlen(const ANSICHAR *String);
 #pragma intrinsic(strlen)
@@ -11,19 +12,6 @@ extern "C" __declspec(dllimport) int __cdecl atoi(const ANSICHAR *String);
 extern "C" __declspec(dllimport) ANSICHAR *__cdecl strncpy(
     ANSICHAR *Dest, const ANSICHAR *Source, size_t Count);
 ANSICHAR *appToAnsi(const TCHAR *Source, ANSICHAR *Dest);
-
-// Where a web address points.
-struct FWebAddress {
-    ANSICHAR Host[0x400];
-    ANSICHAR Path[0x400];
-    _WORD Port;
-};
-
-// The part of the ubi.com client that reports statistics.
-class FUbiStats {
-public:
-    UBOOL ParseAddress(const ANSICHAR *Address, FWebAddress *Out);
-};
 
 // FUbiStats::ParseAddress
 UBOOL FUbiStats::ParseAddress(const ANSICHAR *Address, FWebAddress *Out)

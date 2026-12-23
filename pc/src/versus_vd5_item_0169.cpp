@@ -9,7 +9,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
-
+#include "versus_static_mesh_triangle.h"
 
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 
@@ -88,12 +88,11 @@ struct FUnnamedRecord_104
     TCHAR Text[130];
 };
 
-// Element serialized through 0xcd780 (Ar in EAX, array in EBX); not recovered.
-struct FUnnamedElement_cd780
+// Serialized through 0xcd780 (Ar in EAX, array in EBX).
+inline FArchive &operator<<(FArchive &Ar, FStaticMeshUV &UV)
 {
-    INT A, B;
-    friend FArchive& operator<<(FArchive& Ar, FUnnamedElement_cd780& E) { return Ar << E.A << E.B; }
-};
+    return Ar << UV.U << UV.V;
+}
 
 extern unsigned __int64 UnnamedClass_86620_NextId; // 0x10c96930
 
@@ -108,7 +107,7 @@ public:
     ~UnnamedClass_cd6a0();  // 0xcd430, out of line (this in EAX)
     virtual void Slot0();
 
-    TArray<FUnnamedElement_cd780> Items; // +04
+    TArray<FStaticMeshUV> Items; // +04
     INT A;                               // +10
     unsigned __int64 Id;                 // +14
     INT B;                               // +1c

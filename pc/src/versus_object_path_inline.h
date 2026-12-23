@@ -3,9 +3,9 @@
 #define VERSUS_OBJECT_PATH_INLINE_H
 
 #include "versus_core_objects.h"
+#include "versus_object_text_globals.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
-extern TCHAR PathNone[];                // "None"
 
 // appStrcat
 inline TCHAR *appStrcat(TCHAR *Dest, const TCHAR *Src) { return wcscat(Dest, Src); }

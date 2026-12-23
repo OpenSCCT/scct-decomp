@@ -136,45 +136,7 @@ struct FUbiStandingAnswer {
     INT Ladder;                            // 0xc
 };
 
-// A list of rooms and the links the records hang on.
-struct FRoomNode : public FRoomInfo {
-    FRoomNode *Next;
-    FRoomNode *Prev;
-};
-
-// A place in the list.
-struct FRoomCursor {
-    FRoomCursor() : Node(0) {}
-
-    FRoomNode *Node;
-};
-
-// The list under the name versus_gameservice.h has for it.
-struct FGameServiceMatchList {
-    struct FGameServiceMatchNode *&Remove(struct FGameServiceMatchNode *&Node);
-    void RemoveAll();
-};
-
-class FRoomList {
-public:
-    FRoomList() : bInitialized(0) { Init(); }
-    void Init();
-    FRoomNode **Add();
-    FRoomNode *&Remove(FRoomNode *&Node)
-    {
-        FGameServiceMatchList *List = (FGameServiceMatchList *)this;
-        return (FRoomNode *&)List->Remove((FGameServiceMatchNode *&)Node);
-    }
-    void RemoveAll() { ((FGameServiceMatchList *)this)->RemoveAll(); }
-    FRoomNode *Begin() { return Current.Node = Head->Next; }
-    FRoomNode *End() { return Current.Node = Head; }
-
-    FRoomNode *Free;
-    FRoomNode *Head;
-    FRoomCursor Current;
-    INT Count;
-    INT bInitialized;
-};
+#include "versus_ubi_room_list.h"
 
 // A lobby server of the service.
 struct FUbiLobby {
@@ -268,21 +230,7 @@ struct FUbiRequest {
     }
 };
 
-// The object at 0x4bc of the client.
-class FUbiStats {
-public:
-    FUbiStats();
-    virtual ~FUbiStats();
-    FString GetLanguage();
-    UBOOL ParseAddress(const ANSICHAR *Address, struct FWebAddress *Out);
-
-    INT Friend;                    // the last one whose status changed
-    INT unk_8[3];                  // the room, the group and the lobby of the player asked for
-    TCHAR PlayerName[0x10];        // 0x14
-    BYTE unk_34[0x38 - 0x34];
-    INT unk_38[3];                 // the room, the group and the lobby of the room asked for
-    INT Invite;                    // the invitation that named that room
-};
+#include "versus_ubi_stats.h"
 
 // An address as the address service gives it, in host order.
 struct FUbiMappedAddress {
@@ -541,7 +489,7 @@ class FUbiEvents8 {
 public:
     virtual void LobbyServiceAnswered(BYTE Result, INT Reason);
     virtual void LobbyClosed(INT LobbyId);
-    virtual void UnkFunc_10a76ae0(INT A);
+    virtual void UnkFunc_10a76ae0();
     virtual void CreateRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
     virtual void JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, INT LobbyId);
     virtual void JoinRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
@@ -729,7 +677,7 @@ public:
                               const ANSICHAR *Game);
     virtual void LobbyServiceAnswered(BYTE Result, INT Reason);
     virtual void LobbyClosed(INT LobbyId);
-    virtual void UnkFunc_10a76ae0(INT A);
+    virtual void UnkFunc_10a76ae0();
     virtual void CreateRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
     virtual void JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, INT LobbyId);
     virtual void JoinRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);

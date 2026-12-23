@@ -1,9 +1,9 @@
 // versus_object_static_load.cpp -- loading an object by its path text
 
 #include "versus_object_loading.h"
+#include "versus_object_text_globals.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
-extern TCHAR PathNone[];                // "None"
 
 // appStrcat
 inline TCHAR *appStrcat(TCHAR *Dest, const TCHAR *Src) { return wcscat(Dest, Src); }

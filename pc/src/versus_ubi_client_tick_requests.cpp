@@ -2,16 +2,10 @@
 //
 // Class, method and constant names are ours.
 #include "versus_build.h"
-#include "versus_ubi_client.h"
+#include "versus_ubi_ladder.h"
 #include "versus_ubi_globals.h"
 
 // Seconds until a request of each type is sent again.
-
-// A row of the shown ladder.
-struct FLadderRow {
-    FString Name;
-    BYTE unk_c[0x6c - 0xc];
-};
 
 // TArray::Remove: the requests can own memory.
 template<> void TArray<FUbiRequest>::Remove(INT Index, INT Count)

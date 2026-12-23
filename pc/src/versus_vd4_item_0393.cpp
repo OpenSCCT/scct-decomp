@@ -8,8 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_archive.h"
-#include "versus_core_math.h"
-
+#include "versus_core_untransformed_vertex.h"
 
 #pragma pack(push, 4)
 
@@ -44,19 +43,10 @@ inline FArchive &operator<<(FArchive &Ar, FVector &V)
     return Ar << V.X << V.Y << V.Z;
 }
 
-struct FUntransformedVertex
+inline FArchive &operator<<(FArchive &Ar, FUntransformedVertex &V)
 {
-    FVector Position;
-    FVector Normal;
-    DWORD Color;
-    FLOAT U, V;
-    FLOAT U2, V2;
-
-    friend FArchive &operator<<(FArchive &Ar, FUntransformedVertex &V)
-    {
-        return Ar << V.Position << V.Normal << V.Color << V.U << V.V << V.U2 << V.V2;
-    }
-};
+    return Ar << V.Position << V.Normal << V.Color << V.U << V.V << V.U2 << V.V2;
+}
 
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {

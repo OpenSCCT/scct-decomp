@@ -4,8 +4,8 @@
 // destroyed. The class names are those of the deleting destructors that call them. The array sizes
 // are those of the FArray::Remove call in each array destructor; the member name is invented.
 #include "versus_member_array_types.h"
+#include "versus_core_untransformed_vertex.h"
 
-struct FUntransformedVertex { BYTE unk_0[0x2c]; };
 struct FPosNormTexVertex { BYTE unk_0[0x28]; };
 struct FCoordinatePair { FLOAT U, V; };
 

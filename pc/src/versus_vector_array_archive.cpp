@@ -86,8 +86,8 @@ struct FUnnamedPair_860d0 {
 };
 FArchive &operator<<(FArchive &Ar, FUnnamedPair_860d0 &P);
 
-// A vertex with a second vector and four more numbers.
-struct FStreamVertex {
+// The element of Engine.VertexStreamPosNormTex.
+struct FPosNormTexVertex {
     FVector Position;
     FVector Normal;
     FLOAT unk_18;
@@ -96,8 +96,8 @@ struct FStreamVertex {
     FLOAT unk_24;
 };
 
-// operator<<(FArchive &, FStreamVertex &)
-FArchive &operator<<(FArchive &Ar, FStreamVertex &V)
+// operator<<(FArchive &, FPosNormTexVertex &)
+FArchive &operator<<(FArchive &Ar, FPosNormTexVertex &V)
 {
     Ar << V.Position.X << V.Position.Y << V.Position.Z;
     Ar << V.Normal;
@@ -119,6 +119,6 @@ FArchive &Driver_VectorArrays(FArchive &Ar, char *Object, const FElement_1c &Ite
                           << *(TArchiveArray<FUnnamedPair_860d0> *)(Object + 0x40);
     ((TArchiveArray<FElement_1c> *)(Object + 0x60))->AddItem(Item);
     for (INT i = 0; i < 4; i++)
-        Result << ((FStreamVertex *)(Object + 0x80))[i];
+        Result << ((FPosNormTexVertex *)(Object + 0x80))[i];
     return Result;
 }

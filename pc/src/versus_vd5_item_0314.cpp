@@ -18,6 +18,8 @@
 #include "versus_core_archive.h"
 #include "versus_core_math.h"
 #include "versus_cache_ids.h"
+#include "versus_integer_types.h"
+#include "versus_model_records.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -132,7 +134,6 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     }
     return Ar;
 }
-
 
 // Sub-records of the 0x70-byte element (neutral names).
 // +0x08 is a TArray of 4-byte items; its serializer (RVA 0xc3280) is a
@@ -279,14 +280,6 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_38 &E)
     return Ar;
 }
 
-// 4-byte element: two 16-bit values stored as compact indices; serializer
-// RVA 0x10a1b0 (archive in EAX, element in EBX). Versions up to 0x9a carry an
-// extra index and eight bytes that are read and dropped.
-struct UnnamedElement_4
-{
-    unsigned short A;
-    short B;
-};
 // With no destructor to run, Empty reduces to FArray::Empty and retail
 // inlines it here (written as an inline specialisation).
 template <> inline void TArray<UnnamedElement_4>::Empty(INT Slack)

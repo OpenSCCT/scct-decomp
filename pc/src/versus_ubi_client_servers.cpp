@@ -47,13 +47,6 @@ __declspec(dllimport) int __cdecl _snprintf(char *Dest, unsigned int Count, cons
 
 ANSICHAR *appToAnsi(const TCHAR *Source, ANSICHAR *Dest);
 
-// Where a web address points.
-struct FWebAddress {
-    ANSICHAR Host[0x400];
-    ANSICHAR Path[0x400];
-    _WORD Port;
-};
-
 // FUbiClient::DownloadServers: asks the start page which servers this user should use.
 INT FUbiClient::DownloadServers(const TCHAR *UserName, ANSICHAR *Answer, INT Size)
 {
