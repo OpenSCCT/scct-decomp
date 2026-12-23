@@ -2034,7 +2034,9 @@ public:
                           const FVector &Extent = GMath_Zero);
     TArray<FGeometricElement *> &GetElements(const FVector &Min, const FVector &Max, FLOAT Unused);
 
-    BYTE                        unk_28[0x39e8 - 0x28];
+    BYTE                        unk_28[0x5c - 0x28];
+    TArray<AActor *>            BoneActors;     // name invented
+    BYTE                        unk_68[0x39e8 - 0x68];
     FGeometricIndex             GeometricIndex;
     TArray<FGeometricElement *> FoundElements;
 };

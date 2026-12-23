@@ -1,12 +1,13 @@
 // Work item 0142 (Versus RVA 0x15c0c0): UGUIHorzScrollButton::Draw.
 // Retail compiled with VC7.0 /GL and linked with /LTCG. UCanvas tile helpers
 // take custom LTCG register conventions (DrawTile: this in ESI, Mat in EAX;
-// DrawTileStretched: this in EAX, Mat in EBX; DrawTileFull: this in EAX,
+// DrawTileStretched: this in EAX, Mat in EBX; DrawTileScaleBound: this in EAX,
 // Mat in EDI; DrawTileRect: this in EAX, Mat on stack).
 
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"
+#include "versus_unreal_object.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
@@ -39,27 +40,7 @@ public:
     virtual INT MaterialVSize(); // 0x6c
 };
 
-class UCanvas
-{
-public:
-    BYTE unk_00[0x2c];
-    FLOAT OrgX;       // 0x2c
-    FLOAT OrgY;       // 0x30
-    FLOAT ClipX;      // 0x34
-    FLOAT ClipY;      // 0x38
-    FLOAT CurX;       // 0x3c
-    FLOAT CurY;       // 0x40
-    FLOAT Z;          // 0x44
-    BYTE Style;       // 0x48
-    FLOAT CurYL;      // 0x4c
-    FColor DrawColor; // 0x50
-
-    void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL,
-                  FLOAT U, FLOAT V, FLOAT UL, FLOAT VL, FLOAT Z, FColor Color);
-    void DrawTileStretched(UMaterial *Mat, FLOAT Left, FLOAT Top, FLOAT AWidth, FLOAT AHeight);
-    void DrawTileRect_102550(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL);
-    void DrawTileFull_102590(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL);
-};
+#include "versus_engine_canvas.h"
 
 class UGUIStyles
 {
@@ -197,13 +178,13 @@ void UGUIHorzScrollButton::Draw(UCanvas *Canvas)
     else if (Position == ICP_Scaled)
     {
         if (LeftButton)
-            Canvas->DrawTileFull_102590(Graphic, L, T, W, H);
+            Canvas->DrawTileScaleBound(Graphic, L, T, W, H);
         else
             Canvas->DrawTile(Graphic, L, T, W, H, MatW, 0.0f, -MatW, MatH, 0.0f, Canvas->DrawColor);
     }
     else if (Position == ICP_Bound)
     {
-        Canvas->DrawTileRect_102550(Graphic, L, T, W, H);
+        Canvas->DrawTileBound(Graphic, L, T, W, H);
     }
     else
     {
@@ -270,13 +251,13 @@ void UCanvas::DrawTileStretched(UMaterial *Mat, FLOAT Left, FLOAT Top, FLOAT AWi
     DrawTile(Mat, CurX + AWidth - fX, CurY + AHeight - fY, fX, fY, mW - fX, mH - fY, fX, fY, 0, DrawColor);
 }
 
-void UCanvas::DrawTileRect_102550(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL)
+void UCanvas::DrawTileBound(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL)
 {
     if (Style)
         DrawTile(Mat, X, Y, XL, YL, 0, 0, XL, YL, 0, DrawColor);
 }
 
-void UCanvas::DrawTileFull_102590(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL)
+void UCanvas::DrawTileScaleBound(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL)
 {
     if (Style)
     {

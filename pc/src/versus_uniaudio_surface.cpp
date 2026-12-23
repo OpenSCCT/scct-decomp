@@ -3,10 +3,6 @@
 #include "versus_level_trace_types.h"
 #include "versus_leaf_0746e0.h"
 
-inline FVector operator-(const FVector &V) { return FVector(-V.X, -V.Y, -V.Z); }
-
-extern const FVector &GMath_Zero;           // the zero vector
-
 class ULevel {
 public:
     UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,

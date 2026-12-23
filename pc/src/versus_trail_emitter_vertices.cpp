@@ -80,10 +80,10 @@ void FTrailVertexStream::GetStreamData(void *Dest)
                 if (j == 0)
                     Direction = (NextLocation - Location).SafeNormal();
                 else if (j == NumPoints - 1)
-                    Direction = (Location - PreviousLocation).CalledSafeNormal();
+                    Direction = (Location - PreviousLocation).SafeNormal();
                 else
                     Direction = (((NextLocation - Location) + (Location - PreviousLocation)) * 0.5f)
-                                    .CalledSafeNormal();
+                                    .SafeNormal();
 
                 FVector ViewDirection = (Location - CameraPosition).SafeNormal();
                 FVector Side = (GMath_UnitZ ^ Direction).SafeNormal();
@@ -92,7 +92,7 @@ void FTrailVertexStream::GetStreamData(void *Dest)
                                   : (ViewDirection | Side) * Emitter->MaxTrailTwistAngle;
                 FVector Offset = Emitter->UseCrossedSheets && !Sheet
                     ? Side
-                    : Side.RotateAngleAxis((INT)Angle, Direction).CalledSafeNormal();
+                    : Side.RotateAngleAxis((INT)Angle, Direction).SafeNormal();
                 Offset.X *= Size;
                 Offset.Y *= Size;
                 Offset.Z *= Size;

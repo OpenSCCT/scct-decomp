@@ -10,7 +10,7 @@
 
 #include "versus_build.h"
 #include "versus_unreal_object.h"
-#include "versus_static_mesh_arrays.h"
+#include "versus_no_init_array_index.h"
 #include "windows_iunknown.h"
 #include "versus_core_exec.h"
 #include "versus_sound_globals.h"
@@ -58,8 +58,6 @@ struct FListenerProperties;
 
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, size_t Count);
 
-inline void MoveMemory(void *Dest, const void *Src, INT Count) { memmove(Dest, Src, Count); }
-
 // An array without a capacity field; FSArray is the name its allocation tag gives.
 class FSArray {
 public:
@@ -77,9 +75,9 @@ public:
     void Remove(INT Index, INT Count, INT ElementSize)      // RVA 0x11aa0
     {
         if (Count) {
-            MoveMemory((BYTE *)Data + Index * ElementSize,
+            memmove((BYTE *)Data + Index * ElementSize,
                     (BYTE *)Data + (Index + Count) * ElementSize,
-                    (ArrayNum - Index - Count) * ElementSize);
+                    (ArrayNum - (Index + Count)) * ElementSize);
             ArrayNum -= Count;
             if (ArrayNum == 0) {
                 GMalloc->Free(Data);
@@ -89,7 +87,7 @@ public:
             }
         }
     }
-    INT Add(INT Count, INT ElementSize)
+    INT Add(INT Count, INT ElementSize)                     // RVA 0x3b5e0
     {
         INT Index = ArrayNum;
         ArrayNum += Count;
@@ -100,7 +98,7 @@ public:
             Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
         return Index;
     }
-    INT __stdcall AddZeroed(INT ElementSize, INT Count);    // RVA 0x53e20
+    INT AddZeroed(INT ElementSize, INT Count);              // RVA 0x53e20
     void Empty()
     {
         ArrayNum = 0;
@@ -113,33 +111,13 @@ public:
 
 template<class T> class TSArray : public FSArray {
 public:
+    TSArray() {}
     ~TSArray() { FSArray::Remove(0, ArrayNum, sizeof(T)); }
     T &operator()(INT i) { return *(T *)((BYTE *)Data + i * sizeof(T)); }
     INT Num() const { return ArrayNum; }
-    // FAKEMATCH: the original is Add. The link leaves one of its three calls in
-    // RequestAmbientSound out of line (0x207ec0).
-    __declspec(noinline) INT AddOut(INT Count = 1)
-    {
-        return FSArray::Add(Count, sizeof(T));
-    }
-    // FAKEMATCH: the original is FSArray::Add(Count, sizeof(T)), which the link expands here.
-    INT Add(INT Count = 1)
-    {
-        return FSArray::Add(Count, sizeof(T));
-    }
-    // FAKEMATCH: the original is a plain inline member. FSoundDevice::AllocateStream (0x20d110)
-    // matches only with this keyword.
-    __forceinline INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
-    void Remove(INT Index)
-    {
-        memmove(&(*this)(Index), &(*this)(Index + 1), (ArrayNum - Index - 1) * sizeof(T));
-        if (--ArrayNum == 0) {
-            GMalloc->Free(Data);
-            Data = 0;
-        } else {
-            Data = GMalloc->Realloc(Data, ArrayNum * sizeof(T), L"FSArray");
-        }
-    }
+    INT Add(INT Count = 1) { return FSArray::Add(Count, sizeof(T)); }
+    INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
+    void Remove(INT Index, INT Count = 1) { FSArray::Remove(Index, Count, sizeof(T)); }
 };
 
 // A class: the test for a base class divides the product of the bases' prime numbers.
@@ -359,15 +337,6 @@ public:
 
 struct FSoundSequence;
 
-// The sounds a sound object chooses from. The accessor stays a call in the executable.
-// FAKEMATCH: the original is the plain TArray<USound *>. The specialization keeps operator() out
-// of line.
-template<> class TArray<USound *> : public FArray {
-public:
-    USound *&operator()(INT Index);     // RVA 0xe59f0
-    INT Num() const { return ArrayNum; }
-};
-
 // The sound object, as far as the subsystem reads it.
 class FLazyLoader {
 public:
@@ -395,8 +364,8 @@ public:
     DWORD Flags;                        // +0x60, SOUND_ values
     FLOAT Volume;                       // +0x64
     FLOAT Radius;                       // +0x68
-    TArray<USound *> Sounds;            // +0x6c, what a multiple sound chooses from
-    TArray<INT>      Choices;           // +0x78, a rate, surface type or repeat count for each
+    TArrayNoInit<USound *> Sounds;      // +0x6c, what a multiple sound chooses from
+    TArray<INT>            Choices;     // +0x78, a rate, surface type or repeat count for each
 };
 
 // A list of sounds played one after the other: 0x34 bytes.

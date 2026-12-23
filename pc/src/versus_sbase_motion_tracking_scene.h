@@ -26,12 +26,7 @@ public:
     void AddRectangle(FLOAT X1, FLOAT X2, FLOAT Y1, FLOAT Y2);
 };
 
-class UCanvas : public UObject {
-public:
-    BYTE  unk_28[0x34 - 0x28];
-    FLOAT ClipX;
-    FLOAT ClipY;
-};
+#include "versus_engine_canvas.h"
 
 class UPlayer : public UObject {
 public:

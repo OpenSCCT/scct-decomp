@@ -11,90 +11,11 @@
 #include "versus_d3d_shadow_globals.h"
 #include "versus_core_math.h"
 
-// FAKEMATCH: the original has one constructor of FModifierInfo. The retail link expands the first use
-// in a function and calls the out-of-line copy from later ones; this twin stands for the called uses.
-struct FModifierInfoCalled : public FModifierInfo {
-    FModifierInfoCalled();
-};
-
-// Takes a free state, or makes one, and copies the template to it.
-// FAKEMATCH: the original is FD3DMaterialStateArray::Get, 0x68e50. The retail link expands it in the
-// setups and calls it from the render interface; this twin stands for the expanded uses.
-__forceinline FD3DMaterialState *GetPass(FD3DMaterialStateArray &States,
-    FD3DMaterialState *Template)
-{
-    FD3DMaterialState *State;
-    if (States.ArrayNum) {
-        INT Index = States.ArrayNum - 1;
-        State = ((FD3DMaterialState **)States.Data)[Index];
-        States.Remove(Index, 1, sizeof(FD3DMaterialState *));
-    } else {
-        State = new(L"D3DMaterialState") FD3DMaterialState;
-    }
-    if (Template) {
-        appMemcpy(State, Template, sizeof(FD3DMaterialState));
-    }
-    State->RefCount = 1;
-    return State;
-}
-
 template<class T> inline T *LoadObject(UObject *Outer, FName PackageName, FName GroupName,
     FName ObjectName, const TCHAR *Filename, DWORD LoadFlags, UPackageMap *Sandbox)
 {
     return (T *)UObject::StaticLoadObject(T::StaticClass(), Outer, PackageName, GroupName,
         ObjectName, Filename, LoadFlags, Sandbox);
-}
-
-// Gives up the passes of the current state. A state that nobody holds is free for reuse.
-__forceinline void ReleasePasses(FD3DRenderInterface *RI)
-{
-    for (INT i = 0; i < RI->CurrentState->NumPasses; i++) {
-        RI->CurrentState->Passes[i]->RefCount--;
-        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
-        if (!Pass->RefCount) {
-            RI->MaterialStates.AddItem(Pass);
-        }
-        RI->CurrentState->Passes[i] = 0;
-    }
-}
-
-// FAKEMATCH: the original is ReleasePasses with FArray::Add, 0x118f0, expanded in it. The retail link
-// expands Add in some of the setups and calls it in others; this twin stands for the first kind.
-__forceinline INT AddPointerExpanded(FArray &Array)
-{
-    INT Index = Array.ArrayNum;
-    Array.ArrayNum++;
-    if (Array.ArrayNum > Array.ArrayMax) {
-        Array.ArrayMax = Array.ArrayNum + 3 * Array.ArrayNum / 8 + 32;
-        if (!Array.Data) {
-            Array.Data = GMalloc->Malloc(Array.ArrayMax * 4, L"FArray::Add");
-        } else {
-            Array.Data = GMalloc->Realloc(Array.Data, Array.ArrayMax * 4, L"FArray");
-        }
-    }
-    return Index;
-}
-
-__forceinline void ReleasePassesExpanded(FD3DRenderInterface *RI)
-{
-    for (INT i = 0; i < RI->CurrentState->NumPasses; i++) {
-        RI->CurrentState->Passes[i]->RefCount--;
-        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
-        if (!Pass->RefCount) {
-            INT Index = AddPointerExpanded(RI->MaterialStates);
-            ((FD3DMaterialState **)RI->MaterialStates.Data)[Index] = Pass;
-        }
-        RI->CurrentState->Passes[i] = 0;
-    }
-}
-
-// Switches the device's eight lights off.
-__forceinline void DisableLights(FD3DRenderInterface *RI)
-{
-    for (INT i = 0; i < 8; i++) {
-        RI->RenDev->DeferredState.LightEnabled[i] = 0;
-        RI->CurrentState->LightEnabled[i] = 0;
-    }
 }
 
 // What the interface draws a shadow or a spotlight for. The members are named by offset.

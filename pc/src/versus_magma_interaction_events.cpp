@@ -18,16 +18,7 @@ public:
     FRenderInterface *RI;                       // 0x10
 };
 
-// Engine.Canvas, with the members the menus touch.
-class UCanvas : public UObject {
-public:
-    BYTE unk_28[0x3c - 0x28];
-    FLOAT CurX, CurY;                           // 0x3c
-    FLOAT Z;
-    BYTE Style;                                 // 0x48
-    BYTE unk_49[0x7c - 0x49];
-    FCanvasUtil *pCanvasUtil;                   // 0x7c
-};
+#include "versus_engine_canvas.h"
 
 // What the engine keeps at +0x44: it sees a key before the menus do. Its name is not known.
 class UEnginePart_44 : public UObject {

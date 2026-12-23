@@ -25,12 +25,8 @@ public:
     INT ArrayNum;
     INT ArrayMax;
 
-    INT Add(INT Count, INT ElementSize);                    // 0x44e0
-    INT AddZeroed(INT ElementSize, INT Count);              // 0x15400
-
-    // FAKEMATCH: the original is FArray::Add (0x44e0). Retail calls it at every site of 0x1443e0
-    // but the last, where the linker expanded it; this copy marks the expanded one.
-    INT AddExpanded(INT Count, INT ElementSize)
+    // 0x44e0
+    INT Add(INT Count, INT ElementSize)
     {
         INT Index = ArrayNum;
         if ((ArrayNum += Count) > ArrayMax) {
@@ -42,6 +38,7 @@ public:
         }
         return Index;
     }
+    INT AddZeroed(INT ElementSize, INT Count);              // 0x15400
     void Remove(INT Index, INT Count, INT ElementSize);     // 0x119c0
     // The slack-free form frees the block itself.
     void Empty()

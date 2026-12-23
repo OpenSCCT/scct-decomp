@@ -104,11 +104,6 @@ public:
 #include "versus_core_name_table.h"
 #include "versus_core_output_device.h"
 
-// What an empty FString reads as: the pooled L"" of the whole program. The window code's own
-// literals are not pooled, so its units cannot spell this one as a literal.
-// FAKEMATCH: the original is the literal L""; this name is invented.
-extern const TCHAR EmptyFStringText[];
-
 class FString : public TArray<TCHAR> {
 public:
     FString() {}
@@ -123,7 +118,7 @@ public:
     FString operator+(const FString &Str) const;
     static FString __cdecl Printf(const TCHAR *Format, ...);
 
-    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : EmptyFStringText; }
+    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
     INT Len() const { return Num() ? Num() - 1 : 0; }
     UBOOL operator==(const TCHAR *Other) const { return _wcsicmp(**this, Other) == 0; }
     FString Left(INT Count) const;

@@ -9732,25 +9732,6 @@
     "id": "versus-magma-font-draw-text",
     "offset": 1390560,
     "size": 2247,
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "identification": "Slot 2 of the vtable at 0x10c03268: draws a run of characters of a Magma font as canvas quads, with bold, italic and underlined styles, and an icon of the button texture (names SHudTextures, HUD_optimize, MN_boutons) for a backslash code. Class and method names are invented after the slot MgmText calls; the arguments are those of versus_mgm_text.h.",
-    "ltcg_callees": [
-      "versus-canvas-util-draw-blended-quad",
-      "object-static-load-object-by-name"
-    ],
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/GL"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "78090240239942ba9c1f7e01b4e9658fd0c42e9c972770c5684fe3814a7a4cd6",
-      "inputs_sha256": "4c0d6f0fde84405453e6a0d0e5ca3c820075bb23c822ba2e3bfa129efcfe07db"
-    },
     "inputs": [
       "src/versus_magma_font_draw.cpp",
       "src/versus_magma_font_draw.h",
@@ -9772,10 +9753,62 @@
       "src/versus_mgm_handlers.h",
       "src/versus_magma_allocator.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_magma_font_draw_link.cpp"
     ],
     "rebuilt_symbol": "?DrawText@FMagmaFont@@UAEXPBGHHABUMgmTextStyle@@MH_N@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_magma_font_draw_70lgx.obj src/versus_magma_font_draw.cpp",
+    "identification": "Slot 2 of the vtable at 0x10c03268: draws a run of characters of a Magma font as canvas quads, with bold, italic and underlined styles, and an icon of the button texture (names SHudTextures, HUD_optimize, MN_boutons) for a backslash code. Class and method names are invented after the slot MgmText calls; the arguments are those of versus_mgm_text.h.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
     "link_bindings": {
       "?GMgmMenuSystem@@3PAVFMagmaManager@@A": {
         "va": 281501332,
@@ -9862,7 +9895,7 @@
         "?GIdentityMatrix@@3UFMatrix@@A",
         "?GImportCount@@3HA",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GMgmMenuSystem@@3PAVFMagmaManager@@A",
         "?GMgmRenderState@@3PAVMgmRenderState@@A",
         "?GObjBeginLoadCount@@3HA",
@@ -9878,7 +9911,6 @@
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
         "?PathNone@@3PAGA",
         "?PathResult@@3PAGA",
-        "?PathSeparator@@3PAGA",
         "?PrivateStaticClass@UClass@@2V1@A",
         "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
         "?PrivateStaticClass@UObject@@2VUClass@@A",
@@ -10210,19 +10242,19 @@
         ]
       ],
       "symbols": {
-        "?GMgmMenuSystem@@3PAVFMagmaManager@@A": 268446944,
-        "?GMgmRenderState@@3PAVMgmRenderState@@A": 268446945,
+        "?GMgmMenuSystem@@3PAVFMagmaManager@@A": 268446945,
+        "?GMgmRenderState@@3PAVMgmRenderState@@A": 268446946,
         "?ComputeAspectScale@FMagmaManager@@QAEMHH@Z": 268445072,
         "__real@3e800000": 268447848,
         "?ScalePackedColor@@YA?AUFColor@@KM@Z": 268445184,
-        "?PrivateStaticClass@UTexture@@2VUClass@@A": 268446964,
+        "?PrivateStaticClass@UTexture@@2VUClass@@A": 268446965,
         "?StaticLoadObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22PBGKPAVUPackageMap@@@Z": 268444400,
         "__real@41200000": 268447844,
         "__real@3f000000": 268447828,
         "__real@3f800000": 268447820,
         "?DrawBlendedQuad@FCanvasUtil@@QAEXPBUFVector@@MMMMPAVUMaterial@@UFColor@@222EKK@Z": 268443248,
-        "?GetGlyph@MgmCharacterMap@@QAEGG@Z": 268446950,
-        "__ftol2": 268446980,
+        "?GetGlyph@MgmCharacterMap@@QAEGG@Z": 268446951,
+        "__ftol2": 268446981,
         "__real@3fc00000": 268447840
       },
       "constants": {
@@ -10233,55 +10265,10 @@
         "__real@3fc00000": 4
       }
     },
-    "system_headers": {
-      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
-      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
-      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
-      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
-      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
-      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
-      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
-      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
-      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
-      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
-      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
-      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
-      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
-      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
-      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
-      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
-      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
-      "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
-      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
-      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
-      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
-      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
-      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
-      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
-      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
-      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
-      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
-      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
-      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
-      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
-      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
-      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
-      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
-      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
-      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
-      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
-      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
-      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
-      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
-      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
-      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
-      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
-      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
-      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
-      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
-      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
-      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
-    },
+    "ltcg_callees": [
+      "versus-canvas-util-draw-blended-quad",
+      "object-static-load-object-by-name"
+    ],
     "ltcg_context": [
       {
         "id": "ctx-versus-magma-font-draw-link",
@@ -10305,7 +10292,8 @@
           "src/versus_mgm_areas.h",
           "src/versus_mgm_handlers.h",
           "src/versus_magma_allocator.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_magma_font_draw_link_ctx.obj src/versus_magma_font_draw_link.cpp",
         "system_headers": {
@@ -10358,7 +10346,20 @@
           "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
         }
       }
-    ]
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "78090240239942ba9c1f7e01b4e9658fd0c42e9c972770c5684fe3814a7a4cd6",
+      "inputs_sha256": "9f932fd327f7c29be55032ce103d7e198489535bc321a4fd5763806c00207e7e"
+    }
   },
   {
     "id": "versus-magma-font-factory-create",
@@ -11773,6 +11774,10 @@
       "src/versus_magma_color.h",
       "src/versus_mgm_menu_system.h",
       "src/versus_core_math.h",
+      "src/versus_unreal_object.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h",
       "src/versus_magma_image_draw_link.cpp",
       "src/versus_magma_blending.cpp",
       "src/versus_vector_iterator_link.cpp",
@@ -12100,7 +12105,11 @@
           "src/versus_mgm_draw_state.h",
           "src/versus_magma_color.h",
           "src/versus_mgm_menu_system.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_magma_image_draw_link_ctx.obj src/versus_magma_image_draw_link.cpp",
         "system_headers": {
@@ -12204,7 +12213,7 @@
     },
     "match": {
       "bytes_sha256": "c449e263ee9c91361fc74826380320b58bdb28323f1b9d6774278e378c35b3dd",
-      "inputs_sha256": "3109a046112551615db14febd43342a959c7da38b7edc77f4c0633a685fec0b6"
+      "inputs_sha256": "7c11a2c5c1987720277b64a912ced0f34abfdf0919f92dc96f4b6c810eeca503"
     },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -12452,6 +12461,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
       "src/versus_core_name_table.h",
+      "src/versus_engine_canvas.h",
       "src/versus_engine_globals.h",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp",
@@ -12460,6 +12470,7 @@
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_array_add_zeroed_link.cpp",
       "src/versus_core_class.h",
       "src/versus_core_base.h",
@@ -12587,13 +12598,13 @@
         "?DefaultSoundLocation@@3HA",
         "?Determinant@@YAMPBUFMatrix@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?Escape@@YAXPBX@Z",
         "?FLogTwo@@YAEK@Z",
@@ -12849,27 +12860,27 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?NativePostRender@UGUIController@@UAEXPAVUCanvas@@@Z": 268458840,
+        "__ehhandler$?NativePostRender@UGUIController@@UAEXPAVUCanvas@@@Z": 268457656,
         "__real@3f4999999999999a": 268460224,
-        "__ftol2": 268458584,
+        "__ftol2": 268457399,
         "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z": 268444496,
         "?FullNameNone@@3PAGA+0xc": 268465748,
-        "??0FString@@QAE@PBG@Z": 268458512,
+        "??0FString@@QAE@PBG@Z": 268457328,
         "?eventGetMenuFont@UGUIController@@QAEPAVUGUIFont@@ABVFString@@@Z": 268439600,
-        "??1FString@@QAE@XZ": 268458514,
-        "?eventGetFont@UGUIFont@@QAEPAVUFont@@H@Z": 268456528,
+        "??1FString@@QAE@XZ": 268457330,
+        "?eventGetFont@UGUIFont@@QAEPAVUFont@@H@Z": 268455344,
         "?FullNameNone@@3PAGA+0x34": 268465788,
-        "?StrLen@UCanvas@@QAEXPAVUFont@@MMAAH1PBG@Z": 268449184,
-        "?GetFullName@UObject@@QBEPBGPAG@Z": 268449040,
+        "?StrLen@UCanvas@@QAEXPAVUFont@@MMAAH1PBG@Z": 268448000,
+        "?GetFullName@UObject@@QBEPBGPAG@Z": 268447856,
         "?FullNameNone@@3PAGA+0x38": 268465792,
-        "?DrawTextJustified@UCanvas@@QAAXEMMMMPBGZZ": 268457936,
+        "?DrawTextJustified@UCanvas@@QAAXEMMMMPBGZZ": 268456752,
         "?DrawTileStretched@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": 268446096,
         "?FullNameNone@@3PAGA+0x4c": 268465812,
         "?FullNameNone@@3PAGA+0x6c": 268465844,
         "?FullNameNone@@3PAGA+0x88": 268465872,
         "?FullNameNone@@3PAGA+0xb4": 268465916,
         "?FullNameNone@@3PAGA+0xd0": 268465944,
-        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": 268458554,
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": 268457370,
         "??_C@_11LOCGONAA@?$AA?$AA@": 268466132
       },
       "constants": {
@@ -12918,7 +12929,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
           "src/versus_core_math.h",
-          "src/versus_core_name_table.h"
+          "src/versus_core_name_table.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_frame_link_ctx.obj src/versus_gui_controller_frame_link.cpp"
       },
@@ -12932,7 +12944,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -12946,7 +12959,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -12955,7 +12969,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -12993,7 +13012,7 @@
     },
     "match": {
       "bytes_sha256": "de64113552ff2a0e51ca5eebd5238ca87d1f2cfdc2c12bfa94199c401dc55370",
-      "inputs_sha256": "2f05e5213fe5b2bc8e9ad3cb128272c3baa2b6bdb9e7999d230cba5bfe8df9e3"
+      "inputs_sha256": "acef4b9aa19faf7bd8847f10caff8cc493f0313d53f3a602f8c025ae57d89a7a"
     }
   },
   {
@@ -14855,6 +14874,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
       "src/versus_core_name_table.h",
+      "src/versus_engine_canvas.h",
       "src/versus_globals.h",
       "src/versus_array_add_zeroed_link.cpp",
       "src/versus_core_class.h",
@@ -15044,7 +15064,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
           "src/versus_core_math.h",
-          "src/versus_core_name_table.h"
+          "src/versus_core_name_table.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_frame_link_ctx.obj src/versus_gui_controller_frame_link.cpp"
       }
@@ -15061,7 +15082,7 @@
     },
     "match": {
       "bytes_sha256": "1306785259d5b9383c92ffc3bd71a9b6262a5e4f0a994640ff18f8d1ecb2509b",
-      "inputs_sha256": "a87192f4057164494a7b111fd3f0fa585281b764fcb568c5d96cb154874c4fa1"
+      "inputs_sha256": "19b23e73840ebc9adcfc5fc417190e3a84d9de9713c852e144199d701d5581b0"
     }
   },
   {
@@ -15147,6 +15168,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
       "src/versus_core_name_table.h",
+      "src/versus_engine_canvas.h",
       "src/versus_engine_globals.h",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp",
@@ -15155,6 +15177,7 @@
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_array_add_zeroed_link.cpp",
       "src/versus_core_class.h",
       "src/versus_core_base.h",
@@ -15218,13 +15241,13 @@
         "?DefaultSoundLocation@@3HA",
         "?Determinant@@YAMPBUFMatrix@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?Escape@@YAXPBX@Z",
         "?FLogTwo@@YAEK@Z",
@@ -15345,12 +15368,12 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?execGetCurrentRes@UGUIController@@QAEXAAUFFrame@@QAX@Z": 268458688,
+        "__ehhandler$?execGetCurrentRes@UGUIController@@QAEXAAUFFrame@@QAX@Z": 268457504,
         "?FullNameNone@@3PAGA+0xd4": 268465948,
-        "?Printf@FString@@SA?AV1@PBGZZ": 268458556,
-        "??4FString@@QAEAAV0@ABV0@@Z": 268458515,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268457372,
+        "??4FString@@QAEAAV0@ABV0@@Z": 268457331,
         "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x4": 268466120,
-        "??1FString@@QAE@XZ": 268458514
+        "??1FString@@QAE@XZ": 268457330
       },
       "writable_strings": {
         "?FullNameNone@@3PAGA+0xd4": 12
@@ -15388,7 +15411,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
           "src/versus_core_math.h",
-          "src/versus_core_name_table.h"
+          "src/versus_core_name_table.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_frame_link_ctx.obj src/versus_gui_controller_frame_link.cpp"
       },
@@ -15402,7 +15426,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -15416,7 +15441,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -15425,7 +15451,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -15463,7 +15494,7 @@
     },
     "match": {
       "bytes_sha256": "07ae5ff44b01bfb7071d437934d415738fecad266d9b9ba5149155ecdc111cae",
-      "inputs_sha256": "54f9c95af0a45b4239a6070b11296eaa02f0fa9d227c105e1a7c0cea348d51d1"
+      "inputs_sha256": "398c8eb1b5e3278db2f857cd7def8b9bc36a4980e4595ba3380e8d5dd233c28a"
     }
   },
   {
@@ -15620,6 +15651,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
       "src/versus_core_name_table.h",
+      "src/versus_engine_canvas.h",
       "src/versus_engine_globals.h",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp",
@@ -15628,6 +15660,7 @@
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_array_add_zeroed_link.cpp",
       "src/versus_core_class.h",
       "src/versus_core_base.h",
@@ -15671,13 +15704,13 @@
         "?DefaultSoundLocation@@3HA",
         "?Determinant@@YAMPBUFMatrix@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?Escape@@YAXPBX@Z",
         "?FLogTwo@@YAEK@Z",
@@ -15763,7 +15796,7 @@
         ]
       ],
       "symbols": {
-        "?unk_3923c0@@3PAUUnkType_3923C0@@A": 268458579
+        "?unk_3923c0@@3PAUUnkType_3923C0@@A": 268457394
       }
     },
     "ltcg_callees": [
@@ -15798,7 +15831,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
           "src/versus_core_math.h",
-          "src/versus_core_name_table.h"
+          "src/versus_core_name_table.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_frame_link_ctx.obj src/versus_gui_controller_frame_link.cpp"
       },
@@ -15812,7 +15846,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -15826,7 +15861,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -15835,7 +15871,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -15873,7 +15914,7 @@
     },
     "match": {
       "bytes_sha256": "4bc26ad1fa9c4869c27408d35391e4478d47f6586a02ac08a53c4559a3bec604",
-      "inputs_sha256": "a1d34f5bab09245b8d8ee5c106187169256e4ccd2f98f7c28863a037279c5302"
+      "inputs_sha256": "3be02e50565258e7b3d2ad637e00fa2650e7def965a18953bd639c161be1e416"
     }
   },
   {
@@ -16007,6 +16048,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
       "src/versus_core_name_table.h",
+      "src/versus_engine_canvas.h",
       "src/versus_engine_globals.h",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp",
@@ -16015,6 +16057,7 @@
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_array_add_zeroed_link.cpp",
       "src/versus_core_class.h",
       "src/versus_core_base.h",
@@ -16104,13 +16147,13 @@
         "?DefaultSoundLocation@@3HA",
         "?Determinant@@YAMPBUFMatrix@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?Escape@@YAXPBX@Z",
         "?FLogTwo@@YAEK@Z",
@@ -16336,19 +16379,19 @@
         ]
       ],
       "symbols": {
-        "?delegateOnNeedRawKeyPress@UGUIController@@QAEKE@Z": 268453136,
-        "?eventMoveFocused@UGUIController@@QAEXPAVUGUIComponent@@HHHHMM@Z": 268453040,
+        "?delegateOnNeedRawKeyPress@UGUIController@@QAEKE@Z": 268451952,
+        "?eventMoveFocused@UGUIController@@QAEXPAVUGUIComponent@@HHHHMM@Z": 268451856,
         "?FullNameNone@@3PAGA+0xe0": 268461864,
-        "?Printf@FString@@SA?AV1@PBGZZ": 268453324,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268452140,
         "??_C@_11LOCGONAA@?$AA?$AA@": 268462036,
-        "?appClipboardCopy@@YAXPBG@Z": 268453200,
-        "??1FString@@QAE@XZ": 268453282,
+        "?appClipboardCopy@@YAXPBG@Z": 268452016,
+        "??1FString@@QAE@XZ": 268452098,
         "?FullNameNone@@3PAGA+0x150": 268461976,
         "?appFloor@@YAHM@Z": 268443056,
-        "__ftol2": 268453352,
+        "__ftol2": 268452167,
         "__real@00000000": 268456080,
         "__real@bf800000": 268456088,
-        "?GGUIRepeatAction@@3EA": 268453301,
+        "?GGUIRepeatAction@@3EA": 268452117,
         "__real@40400000": 268456084
       },
       "constants": {
@@ -16393,7 +16436,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
           "src/versus_core_math.h",
-          "src/versus_core_name_table.h"
+          "src/versus_core_name_table.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_frame_link_ctx.obj src/versus_gui_controller_frame_link.cpp"
       },
@@ -16407,7 +16451,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -16421,7 +16466,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -16430,7 +16476,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -16468,7 +16519,7 @@
     },
     "match": {
       "bytes_sha256": "14c37a2a9a5b84da800b5da55832b55c02bca9c2b06971c09c00aacba99140e5",
-      "inputs_sha256": "c4bfb1e2e75acfcf131ca0855dc68606161b9285f2fbab1babea043a80073b45"
+      "inputs_sha256": "7e567d1e33699040095104da8f933a5ef826f4168aef99dcbcf16dff1e653adb"
     }
   },
   {
@@ -16485,6 +16536,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
       "src/versus_core_name_table.h",
+      "src/versus_engine_canvas.h",
       "src/versus_engine_globals.h",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp",
@@ -16493,6 +16545,7 @@
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_array_add_zeroed_link.cpp",
       "src/versus_core_class.h",
       "src/versus_core_base.h",
@@ -16531,13 +16584,13 @@
         "?DefaultSoundLocation@@3HA",
         "?Determinant@@YAMPBUFMatrix@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?Escape@@YAXPBX@Z",
         "?FLogTwo@@YAEK@Z",
@@ -16650,7 +16703,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
           "src/versus_core_math.h",
-          "src/versus_core_name_table.h"
+          "src/versus_core_name_table.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_frame_link_ctx.obj src/versus_gui_controller_frame_link.cpp"
       },
@@ -16664,7 +16718,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -16678,7 +16733,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -16687,7 +16743,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -16725,7 +16786,7 @@
     },
     "match": {
       "bytes_sha256": "75cad59f94fe115bb948965cb95f39a97966bfe9484aeeef56cb2b7950dd8178",
-      "inputs_sha256": "a0420f974c114b0f14b839066824240d1a49948621a28f9067212bfb6d2ef93c"
+      "inputs_sha256": "d40dc57b16388549caae42a722bd7b5f8d670da13d7039ff4b96841dd6a6c492"
     }
   },
   {
@@ -17056,6 +17117,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
       "src/versus_core_name_table.h",
+      "src/versus_engine_canvas.h",
       "src/versus_engine_globals.h",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp",
@@ -17064,6 +17126,7 @@
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_array_add_zeroed_link.cpp",
       "src/versus_core_class.h",
       "src/versus_core_base.h",
@@ -17111,13 +17174,13 @@
         "?DefaultSoundLocation@@3HA",
         "?Determinant@@YAMPBUFMatrix@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?Escape@@YAXPBX@Z",
         "?FLogTwo@@YAEK@Z",
@@ -17208,8 +17271,8 @@
         ]
       ],
       "symbols": {
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268458537,
-        "?PlaySound@UGUIController@@QAEXPAVUSound@@@Z": 268456432
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268457353,
+        "?PlaySound@UGUIController@@QAEXPAVUSound@@@Z": 268455248
       }
     },
     "ltcg_callees": [
@@ -17244,7 +17307,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
           "src/versus_core_math.h",
-          "src/versus_core_name_table.h"
+          "src/versus_core_name_table.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_frame_link_ctx.obj src/versus_gui_controller_frame_link.cpp"
       },
@@ -17258,7 +17322,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -17272,7 +17337,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -17281,7 +17347,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -17319,7 +17390,7 @@
     },
     "match": {
       "bytes_sha256": "1c88eb1e21f708d3c50b5341bb7fa5c47ec0b86bd4bf8bd24bf4534d42aab755",
-      "inputs_sha256": "582beb645fd8fdd79b547e6803e1ccc23f700630e175ce11f567b1053bf37afd"
+      "inputs_sha256": "ef859776e37db2ef534cc880b9bd9f5b0e7dd7474bb77e7315ea89f7f5b16293"
     }
   },
   {
@@ -17336,6 +17407,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
       "src/versus_core_name_table.h",
+      "src/versus_engine_canvas.h",
       "src/versus_engine_globals.h",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp",
@@ -17344,6 +17416,7 @@
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_array_add_zeroed_link.cpp",
       "src/versus_core_class.h",
       "src/versus_core_base.h",
@@ -17418,13 +17491,13 @@
         "?DefaultSoundLocation@@3HA",
         "?Determinant@@YAMPBUFMatrix@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?Escape@@YAXPBX@Z",
         "?FLogTwo@@YAEK@Z",
@@ -17595,15 +17668,15 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?MouseMove@UGUIController@@UAEXMM@Z": 268454320,
-        "__ftol2": 268454216,
+        "__ehhandler$?MouseMove@UGUIController@@UAEXMM@Z": 268453136,
+        "__ftol2": 268453031,
         "?eventMenuStateChange@UGUIComponent@@QAEXE@Z": 268439552,
-        "?PlaySound@UGUIController@@QAEXPAVUSound@@@Z": 268454048,
+        "?PlaySound@UGUIController@@QAEXPAVUSound@@@Z": 268452864,
         "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x8": 268462028,
-        "??0FString@@QAE@PBG@Z": 268454144,
-        "?eventChangeHint@UGUIPage@@QAEXABVFString@@@Z": 268453824,
-        "??1FString@@QAE@XZ": 268454146,
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268454161,
+        "??0FString@@QAE@PBG@Z": 268452960,
+        "?eventChangeHint@UGUIPage@@QAEXABVFString@@@Z": 268452640,
+        "??1FString@@QAE@XZ": 268452962,
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268452977,
         "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0xc": 268462032
       }
     },
@@ -17639,7 +17712,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
           "src/versus_core_math.h",
-          "src/versus_core_name_table.h"
+          "src/versus_core_name_table.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_frame_link_ctx.obj src/versus_gui_controller_frame_link.cpp"
       },
@@ -17653,7 +17727,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -17667,7 +17742,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -17676,7 +17752,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -17714,7 +17795,7 @@
     },
     "match": {
       "bytes_sha256": "c925e8b06609fd92e5ff7a978d28b7b12fe60a83bb346c2224082db2b14eac64",
-      "inputs_sha256": "29603eba297fd8676f41f53d77f890604128f74fd8c085ac9a2ffc02a70c0965"
+      "inputs_sha256": "6e28b121425055ed497fecbe8cfe53af4dc5b2da639791d993ff3b5674b48ac3"
     }
   },
   {
@@ -17730,7 +17811,8 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
-      "src/versus_core_name_table.h"
+      "src/versus_core_name_table.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?HasMouseMoved@UGUIController@@QAEKXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17759,7 +17841,7 @@
     },
     "match": {
       "bytes_sha256": "a76214fa4e2ad1f803c188dc5eef7b3d310dfc4ad03989a6472304556a6ae518",
-      "inputs_sha256": "9c7a5d17cc4f489c577dadd0b5d08655352e4ee9db87ae45618fec428d0f4874"
+      "inputs_sha256": "fbe681efc424f4a933fd199eb05b104d117dc9bf7ab6c715d000a3c1318826bd"
     }
   },
   {
@@ -20672,7 +20754,7 @@
     },
     "match": {
       "bytes_sha256": "908fc371332b5401528c50dadc1a006154486c0dac1693495e1ce85b5f166300",
-      "inputs_sha256": "647f778b3cbffa50e226b5f37cb4f2295299ab40d8592a8f649c13f68729f09d"
+      "inputs_sha256": "1295012d7ea7bf0d787c9858a66110295a84055f796f8d9f2b708eaaa91e480d"
     }
   },
   {
@@ -20741,6 +20823,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_math.h",
       "src/versus_core_name_table.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_style_types.h",
       "src/versus_gui_style_draw.inl",
       "src/versus_core_globals.h"
@@ -20889,7 +20972,7 @@
     },
     "match": {
       "bytes_sha256": "3adfafd780db2c8278d4dac4caea955e8a6466620672673377d34c609b9ac71c",
-      "inputs_sha256": "2d26b489f707219769d05dccfccce01a98f17f674429004018b959be89e8bdd0"
+      "inputs_sha256": "5f83a45c5298eb07020c1dacbb3d6328e678a64f856df61689b7e58f3f67f177"
     }
   },
   {
@@ -20905,6 +20988,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_math.h",
       "src/versus_core_name_table.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_style_types.h",
       "src/versus_gui_style_draw.inl",
       "src/versus_core_globals.h"
@@ -21001,7 +21085,7 @@
     },
     "match": {
       "bytes_sha256": "ca766c925d9f5d64f27339c2dcf7c00c1f5a83000afd7a059ed5f1586701ea8e",
-      "inputs_sha256": "0f714d73248d04bd923769085cd8148fde4e17e126a38a4c5cc663762f02fe88"
+      "inputs_sha256": "da7f0b9b530f0916669812bd174713bd5ad26ee90d6cf0acaf712bcce0946147"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -21025,6 +21109,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_math.h",
       "src/versus_core_name_table.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_style_types.h",
       "src/versus_gui_style_draw.inl",
       "src/versus_core_globals.h"
@@ -21166,7 +21251,7 @@
     },
     "match": {
       "bytes_sha256": "67b1e2f3676264ebeb4229b9081eef5c5130cf1e32124b93647c0565cc69bef5",
-      "inputs_sha256": "74d454eb6d6c1df4babc875058b33dfcedaf5e4d48c9cf0445b2411f5c6830c9"
+      "inputs_sha256": "4f17b6de3d56a344700622f10b6fd7ac65c4cc6aaad5f1dd852911fc4b79a788"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -21191,6 +21276,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_math.h",
       "src/versus_core_name_table.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_style_types.h",
       "src/versus_gui_style_draw.inl",
       "src/versus_core_globals.h"
@@ -21282,7 +21368,7 @@
     },
     "match": {
       "bytes_sha256": "8b6844eb10ef7dc493e67f6da1abd453e06731eafb226f23b56b2caa0bf81d70",
-      "inputs_sha256": "0def9e2fa62a94f1e57fee7de72f9d76b15f23a0b44e4913847f7f383415ad9f"
+      "inputs_sha256": "8bd23edc32f1eceb6f7c7a37b6f7d42dd51d276c124df8edc844b87835e867bf"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -21303,7 +21389,8 @@
       "src/unreal_types.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?DrawText@UGUIStyles@@QAEXPAVUCanvas@@EMMMMEPBG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -21475,7 +21562,7 @@
     },
     "match": {
       "bytes_sha256": "7182d64ccdac5bf07247a15757cf574cd643ad4ff6ee9791bc3897342e17f3e3",
-      "inputs_sha256": "4260e791ec33dc9bfba7aa702c7bf4e5ffe9542a1c1a453b86f44927961cc572"
+      "inputs_sha256": "b8c23bb1d888e39a3b2fbe6eb71666481c17d52a1e5fea26e1ae0febe9469638"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -21497,7 +21584,8 @@
       "src/unreal_types.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?TextSize@UGUIStyles@@QAEXPAVUCanvas@@EPBGAAH2@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -21577,7 +21665,7 @@
     },
     "match": {
       "bytes_sha256": "9564fdcba7d316b3ff4cecd24553beb1b41ab6ee450744c7b31739ec03422ab1",
-      "inputs_sha256": "03b865c7acf0502ee33b9350ffd7f9477ed7c94aaec1b3892165bfdcb48c0f76"
+      "inputs_sha256": "92a5ba29a7d664075c4443136fe7ec8513b5ed0b1a9784f94aa77b6462729987"
     }
   },
   {
@@ -21590,7 +21678,8 @@
       "src/unreal_types.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?PreDraw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -21622,7 +21711,7 @@
     },
     "match": {
       "bytes_sha256": "fc3fc95d5e8e8978c6122f57e48ba5db58f5ef9ea8f45480e804a5cecdc6e7e2",
-      "inputs_sha256": "ce13d9397a6b023df8bf1b17c718f75e67d64a33d2afb37a2593fc3bfec8f1b0"
+      "inputs_sha256": "3b3a794d0c6131d0ce9bb058c52ee0584c70ae8ff27c1801117d2bbb11998967"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -21643,7 +21732,8 @@
       "src/unreal_types.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?Draw@UGUIMultiPageLabel@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -21688,7 +21778,7 @@
     },
     "match": {
       "bytes_sha256": "9d5198ffa21c1a92fa09d99cabe19961b84d94537c2865b810b2893edb1a7c9f",
-      "inputs_sha256": "c8316e55b379d1e330d45bd49dcc04255059b9f047b49df4c4160e30dca1914f"
+      "inputs_sha256": "d4174ff1253a9bbcc767b61d92c6ed25ee9444e0e88911ce1f13e23a31bb1465"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -22147,6 +22237,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_input_globals.h",
       "src/versus_gui_controller_link.cpp"
     ],
@@ -22303,7 +22394,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       }
@@ -22318,7 +22410,7 @@
     },
     "match": {
       "bytes_sha256": "9860c0a6fedba6bda3c21c07e31e8ff231ce22d8e5f57de90800eaef96bac0e0",
-      "inputs_sha256": "4a30e60dfabad577435d227682c30b18071735605349cf9ca5295662eec6f4e4"
+      "inputs_sha256": "10a3fb1475314683ed9fc27a1b8d9d7450d9541a450e61167fa51e740ff0eb18"
     }
   },
   {
@@ -22843,7 +22935,8 @@
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?PerformInBounds@UGUIMultiComponent@@UAEKHH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -22865,7 +22958,7 @@
     },
     "match": {
       "bytes_sha256": "602f9b142eace8bd6ffa4e7f448dbd92dfe4bf2bbb790d94c36a828ba17a214d",
-      "inputs_sha256": "73a952d34b6a6782b49a7fd5d21581e13cd3988f86ec3cd94320e89731fa2971"
+      "inputs_sha256": "bc5dae20c63f746ad212929ec14a75657ef067a96ea977904b79adc201a0c4dc"
     }
   },
   {
@@ -22880,7 +22973,8 @@
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?PreDraw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -22902,7 +22996,7 @@
     },
     "match": {
       "bytes_sha256": "3a83bf9b23d86d7272dfb6e2d67f79fd58d05c142dac421b29536e45ebe5a74e",
-      "inputs_sha256": "897af63534b8ac4310bc3b2cd15a4fb22bf173fe6d3299477fec9efe88b18cf0"
+      "inputs_sha256": "1307481b462c529ba5c0b6f69b69dbcd2c6e9c261eacf42c4113515398598f13"
     }
   },
   {
@@ -22917,7 +23011,8 @@
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -22939,7 +23034,7 @@
     },
     "match": {
       "bytes_sha256": "ee833d1b46cf348aed48efe915c36085735eb591e8df43f6e35e932e654feb54",
-      "inputs_sha256": "c76bdd715fb973298558e98c917031894de434d47ed614217d46264bfe7099ca"
+      "inputs_sha256": "4092673299867a3cb2b01aed0cce058217720c14fa4792c76a3a1e9668f7dc37"
     }
   },
   {
@@ -23150,11 +23245,13 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_hud_globals.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_gui_canvas_link.cpp",
       "src/versus_gui_page_link.cpp",
       "src/versus_link_data_base.cpp",
@@ -23198,13 +23295,13 @@
         "?Determinant@@YAMPBUFMatrix@@@Z",
         "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?FLogTwo@@YAEK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
@@ -23284,7 +23381,7 @@
         ]
       ],
       "symbols": {
-        "__real@3fe0000000000000": 268460248
+        "__real@3fe0000000000000": 268456152
       },
       "constants": {
         "__real@3fe0000000000000": 8
@@ -23307,7 +23404,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -23321,7 +23419,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -23330,7 +23429,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -23344,7 +23448,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_canvas_link_ctx.obj src/versus_gui_canvas_link.cpp"
       },
@@ -23358,7 +23463,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_page_link_ctx.obj src/versus_gui_page_link.cpp"
       },
@@ -23389,7 +23495,7 @@
     },
     "match": {
       "bytes_sha256": "50b6846409b4d336adfaaeb01233efe8a4a6dfad8b38abd8d561dbef22f2a75d",
-      "inputs_sha256": "4860214eede1bc67311f9746ae9498175611aad79bb2f34f48179628e334baf0"
+      "inputs_sha256": "4ef6a230c705f4767fa0329b7b311d71d65762e9a8e38103a7afa0dba1a5d42a"
     }
   },
   {
@@ -23462,11 +23568,13 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_hud_globals.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_gui_canvas_link.cpp",
       "src/versus_gui_page_link.cpp",
       "src/versus_link_data_base.cpp",
@@ -23485,7 +23593,7 @@
         "va": 281617344,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?DrawTileFull_102590@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": {
+      "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": {
         "va": 278930832,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -23558,13 +23666,13 @@
         "?Determinant@@YAMPBUFMatrix@@@Z",
         "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?FLogTwo@@YAEK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
@@ -23650,7 +23758,7 @@
         [
           243,
           "rel32",
-          "?DrawTileFull_102590@UCanvas@@QAEXPAVUMaterial@@MMMM@Z"
+          "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z"
         ],
         [
           259,
@@ -23734,19 +23842,19 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?Draw@UGUIPage@@UAEXPAVUCanvas@@@Z": 268456488,
-        "?unk_3923c0@@3PAUUnkType_3923C0@@A": 268456132,
-        "?DrawTileFull_102590@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": 268455632,
-        "?LinkDataBase@@3HA+0x620": 268465696,
-        "??0FString@@QAE@PBG@Z": 268456065,
+        "__ehhandler$?Draw@UGUIPage@@UAEXPAVUCanvas@@@Z": 268455304,
+        "?unk_3923c0@@3PAUUnkType_3923C0@@A": 268454946,
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": 268454448,
+        "?LinkDataBase@@3HA+0x620": 268461600,
+        "??0FString@@QAE@PBG@Z": 268454881,
         "?eventGetMenuFont@UGUIController@@QAEPAVUGUIFont@@ABVFString@@@Z": 268439648,
-        "??1FString@@QAE@XZ": 268456067,
-        "?eventGetFont@UGUIFont@@QAEPAVUFont@@H@Z": 268453648,
-        "?LinkDataBase@@3HA+0x644": 268465732,
-        "?DrawTextJustified@UCanvas@@QAAXEMMMMPBGZZ": 268455056,
+        "??1FString@@QAE@XZ": 268454883,
+        "?eventGetFont@UGUIFont@@QAEPAVUFont@@H@Z": 268452464,
+        "?LinkDataBase@@3HA+0x644": 268461636,
+        "?DrawTextJustified@UCanvas@@QAAXEMMMMPBGZZ": 268453872,
         "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z": 268442400,
-        "__real@3fe8000000000000": 268460296,
-        "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z": 268456072
+        "__real@3fe8000000000000": 268456200,
+        "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z": 268454888
       },
       "constants": {
         "__real@3fe8000000000000": 8
@@ -23773,7 +23881,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -23787,7 +23896,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -23796,7 +23906,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -23810,7 +23925,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_canvas_link_ctx.obj src/versus_gui_canvas_link.cpp"
       },
@@ -23824,7 +23940,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_page_link_ctx.obj src/versus_gui_page_link.cpp"
       },
@@ -23855,7 +23972,7 @@
     },
     "match": {
       "bytes_sha256": "ed421233f1668a7da5ae9a0af7b95e6946ca8af977983399e551d141d9c4645b",
-      "inputs_sha256": "820e2383e38e42d8128ad79d64468ca917e6b45d77c36b0e44144ee744e919d2"
+      "inputs_sha256": "50a08edf51ad09803c54089cc071bdd268172fab9afdfd6252a927081e524926"
     }
   },
   {
@@ -23871,11 +23988,13 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_hud_globals.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_gui_canvas_link.cpp",
       "src/versus_gui_page_link.cpp",
       "src/versus_link_data_base.cpp",
@@ -23955,13 +24074,13 @@
         "?Determinant@@YAMPBUFMatrix@@@Z",
         "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?FLogTwo@@YAEK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
@@ -24096,16 +24215,16 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?NativeKeyEvent@UGUIPage@@UAEKAAE0M@Z": 268456272,
-        "?unk_10c92328@@3KA": 268456130,
-        "?unk_10c923b0@@3KA": 268456131,
-        "?NativeKeyEvent@UGUIMultiComponent@@UAEKAAE0M@Z": 268456108,
-        "?delegateOnCanClose@UGUIPage@@QAEKK@Z": 268455824,
-        "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x4": 268465788,
-        "??0FString@@QAE@PBD@Z": 268456064,
-        "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x5": 268465789,
-        "?eventCloseMenu@UBaseGUIController@@QAEKKVFName@@ABVFString@@1@Z": 268455888,
-        "??1FString@@QAE@XZ": 268456067
+        "__ehhandler$?NativeKeyEvent@UGUIPage@@UAEKAAE0M@Z": 268455088,
+        "?unk_10c92328@@3KA": 268454944,
+        "?unk_10c923b0@@3KA": 268454945,
+        "?NativeKeyEvent@UGUIMultiComponent@@UAEKAAE0M@Z": 268454923,
+        "?delegateOnCanClose@UGUIPage@@QAEKK@Z": 268454640,
+        "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x4": 268461692,
+        "??0FString@@QAE@PBD@Z": 268454880,
+        "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x5": 268461693,
+        "?eventCloseMenu@UBaseGUIController@@QAEKKVFName@@ABVFString@@1@Z": 268454704,
+        "??1FString@@QAE@XZ": 268454883
       }
     },
     "ltcg_callees": [
@@ -24125,7 +24244,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -24139,7 +24259,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -24148,7 +24269,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -24162,7 +24288,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_canvas_link_ctx.obj src/versus_gui_canvas_link.cpp"
       },
@@ -24176,7 +24303,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_page_link_ctx.obj src/versus_gui_page_link.cpp"
       },
@@ -24207,7 +24335,7 @@
     },
     "match": {
       "bytes_sha256": "d01d12ff7db9ea9adab147e264a0535b41373c335555e835b8e44f04df354a89",
-      "inputs_sha256": "1dbda7e242b9a6879cf81055b41ff42d71aefe55f2f2dddb8f1548f9d95bfac3"
+      "inputs_sha256": "b0698ea1537ee9e6a58f33cdf3d65cf00ded53447b3b835d8bacc799dbd37dcb"
     }
   },
   {
@@ -24316,11 +24444,13 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_hud_globals.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_gui_canvas_link.cpp",
       "src/versus_gui_page_link.cpp",
       "src/versus_link_data_base.cpp",
@@ -24364,13 +24494,13 @@
         "?Determinant@@YAMPBUFMatrix@@@Z",
         "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?FLogTwo@@YAEK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
@@ -24455,7 +24585,7 @@
         ]
       ],
       "symbols": {
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268456091
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268454906
       }
     },
     "ltcg_callees": [
@@ -24475,7 +24605,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -24489,7 +24620,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -24498,7 +24630,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -24512,7 +24649,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_canvas_link_ctx.obj src/versus_gui_canvas_link.cpp"
       },
@@ -24526,7 +24664,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_page_link_ctx.obj src/versus_gui_page_link.cpp"
       },
@@ -24557,7 +24696,7 @@
     },
     "match": {
       "bytes_sha256": "5cac2247337223d91f1caf6dfa7aab3647fc64438c438679d55142422b05e061",
-      "inputs_sha256": "f4dc3f62b4bc8c6cc4be49fed4ed2e62023b8b5ee12b5c53ffb52853167f1038"
+      "inputs_sha256": "18d59ce7ba176d2c64c0848436344bb3ebf40d0edf4d23a27b059375bdad09ab"
     }
   },
   {
@@ -24573,6 +24712,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_canvas_link.cpp"
@@ -24795,15 +24935,15 @@
         ]
       ],
       "symbols": {
-        "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z": 268452902,
+        "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z": 268451718,
         "$cases_0": 268440972,
         "?Min@@YAMMM@Z": 268441008,
         "__real@3f000000": 268456080,
         "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z": 268441040,
         "?DrawTileStretched@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": 268442608,
-        "?DrawTileFull_102590@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": 268452352,
-        "?DrawTileRect_102550@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": 268452288,
-        "?DrawTileAspect_102600@UCanvas@@QAEXPAVUMaterial@@MMMME@Z": 268452464
+        "?DrawTileFull_102590@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": 268451168,
+        "?DrawTileRect_102550@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": 268451104,
+        "?DrawTileAspect_102600@UCanvas@@QAEXPAVUMaterial@@MMMME@Z": 268451280
       },
       "constants": {
         "__real@3f000000": 4
@@ -24828,7 +24968,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -24842,7 +24983,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -24856,7 +24998,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_gui_canvas_link_ctx.obj src/versus_gui_canvas_link.cpp"
       }
@@ -24872,7 +25015,7 @@
     },
     "match": {
       "bytes_sha256": "3902ad5a3f1af5eebde171068d918f21f304c4f583ea540d459e97bac3e2c401",
-      "inputs_sha256": "658c7be317a970162cd12560ce7cf37c3730596056e4dbe554c3caf1f0fec2e3"
+      "inputs_sha256": "058e957777276f72a28dc980ddef966406dc8c5708a0112c143fccc9c919010d"
     }
   },
   {
@@ -24888,9 +25031,11 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp"
     ],
@@ -24963,7 +25108,7 @@
         "va": 278931712,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?WrapStringToArray@UCanvas@@SGXPAV1@PBGPAV?$TArray@VFString@@@@MPAVUFont@@G@Z": {
+      "?WrapStringToArray@UCanvas@@QAEXPBGPAV?$TArray@VFString@@@@MPAVUFont@@G@Z": {
         "va": 278921088,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -25016,13 +25161,13 @@
         "?Determinant@@YAMPBUFMatrix@@@Z",
         "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?FLogTwo@@YAEK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
@@ -25071,7 +25216,7 @@
         "?Slot28@FTexture@@UAEXXZ",
         "?StaticAllocateObject@@YAPAVUObject@@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
         "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
-        "?WrapStringToArray@UCanvas@@SGXPAV1@PBGPAV?$TArray@VFString@@@@MPAVUFont@@G@Z",
+        "?WrapStringToArray@UCanvas@@QAEXPBGPAV?$TArray@VFString@@@@MPAVUFont@@G@Z",
         "?appRound@@YAHM@Z",
         "?appSprintf@@YAHPAGPBGZZ",
         "?delegateOnDraw@UGUIStyles@@QAEKPAVUCanvas@@EMMMM@Z",
@@ -25090,8 +25235,8 @@
         "__imp__wcsncpy",
         "__imp__wcsstr"
       ],
-      "rebuilt_offset": 1344,
-      "rebuilt_address": 268439872,
+      "rebuilt_offset": 1360,
+      "rebuilt_address": 268439888,
       "fields": [
         [
           9,
@@ -25211,7 +25356,7 @@
         [
           897,
           "rel32",
-          "?WrapStringToArray@UCanvas@@SGXPAV1@PBGPAV?$TArray@VFString@@@@MPAVUFont@@G@Z"
+          "?WrapStringToArray@UCanvas@@QAEXPBGPAV?$TArray@VFString@@@@MPAVUFont@@G@Z"
         ],
         [
           920,
@@ -25221,7 +25366,7 @@
         [
           940,
           "rel32",
-          "?WrapStringToArray@UCanvas@@SGXPAV1@PBGPAV?$TArray@VFString@@@@MPAVUFont@@G@Z"
+          "?WrapStringToArray@UCanvas@@QAEXPBGPAV?$TArray@VFString@@@@MPAVUFont@@G@Z"
         ],
         [
           1022,
@@ -25315,27 +25460,27 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?Draw@UGUILabel@@UAEXPAVUCanvas@@@Z": 268456827,
-        "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z": 268456440,
-        "?eventGetFont@UGUIFont@@QAEPAVUFont@@H@Z": 268453824,
+        "__ehhandler$?Draw@UGUILabel@@UAEXPAVUCanvas@@@Z": 268458091,
+        "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z": 268457603,
+        "?eventGetFont@UGUIFont@@QAEPAVUFont@@H@Z": 268453936,
         "?eventGetMenuFont@UGUIController@@QAEPAVUGUIFont@@ABVFString@@@Z": 268439616,
-        "__real@3ff0000000000000": 268460280,
-        "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z": 268442576,
-        "?Draw@UGUIStyles@@QAEXPAVUCanvas@@EMMMM@Z": 268443776,
-        "??_C@_11LOCGONAA@?$AA?$AA@": 268465720,
-        "?appRound@@YAHM@Z": 268456495,
-        "?DrawTextJustified@UCanvas@@QAAXEMMMMPBGZZ": 268455856,
-        "?DrawText@UGUIStyles@@QAEXPAVUCanvas@@EMMMMEPBG@Z": 268454096,
-        "?LinkDataBase@@3HA+0x620": 268465696,
-        "?StrLen@UCanvas@@QAEXPAVUFont@@MMAAH1PBG@Z": 268446960,
-        "__imp__wcschr": 268456507,
-        "__imp__wcscpy": 268456508,
-        "?ReplaceTextTokens@UCanvas@@QAEXPAG@Z": 268454512,
-        "?WrapStringToArray@UCanvas@@SGXPAV1@PBGPAV?$TArray@VFString@@@@MPAVUFont@@G@Z": 268456494,
-        "__real@3f000000": 268460236,
-        "__imp__floor": 268456505,
-        "__ftol2": 268456502,
-        "??1?$TArray@VFString@@@@QAE@XZ": 268439776
+        "__real@3ff0000000000000": 268460264,
+        "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z": 268446144,
+        "?Draw@UGUIStyles@@QAEXPAVUCanvas@@EMMMM@Z": 268447344,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268465928,
+        "?appRound@@YAHM@Z": 268457655,
+        "?DrawTextJustified@UCanvas@@QAAXEMMMMPBGZZ": 268455968,
+        "?DrawText@UGUIStyles@@QAEXPAVUCanvas@@EMMMMEPBG@Z": 268454208,
+        "?LinkDataBase@@3HA+0x620": 268465856,
+        "?StrLen@UCanvas@@QAEXPAVUFont@@MMAAH1PBG@Z": 268441648,
+        "__imp__wcschr": 268457667,
+        "__imp__wcscpy": 268457668,
+        "?ReplaceTextTokens@UCanvas@@QAEXPAG@Z": 268454624,
+        "?WrapStringToArray@UCanvas@@QAEXPBGPAV?$TArray@VFString@@@@MPAVUFont@@G@Z": 268442288,
+        "__real@3f000000": 268460220,
+        "__imp__floor": 268457665,
+        "__ftol2": 268457662,
+        "??1?$TArray@VFString@@@@QAE@XZ": 268439792
       },
       "constants": {
         "__real@3ff0000000000000": 8,
@@ -25346,10 +25491,11 @@
       }
     },
     "ltcg_callees": [
-      "versus-vd-f7d0",
-      "versus-vd-ff300",
+      "versus-canvas-string-extent",
+      "versus-canvas-wrap-string-to-array",
       "versus-vd-101ce0",
-      "versus-canvas-string-extent"
+      "versus-vd-f7d0",
+      "versus-vd-ff300"
     ],
     "ltcg_context": [
       {
@@ -25362,7 +25508,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -25376,7 +25523,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -25385,7 +25533,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -25416,7 +25569,7 @@
     },
     "match": {
       "bytes_sha256": "a04e2459af47511c65319e8ce63d71f8b31e96f17b2d6dcbe1834768d5e97740",
-      "inputs_sha256": "f0ccfd58046492bde665b7a8642b95e5681f768b8889debd95ab5c117cfe407b"
+      "inputs_sha256": "1a0fb1cb859bc07d2842cd9cf5cf1847cda06815a0b778334817eebe9b67f64a"
     }
   },
   {
@@ -25427,7 +25580,10 @@
       "src/versus_vd8_item_0138.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?Draw@UGUILabelPad@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -25574,7 +25730,7 @@
     },
     "match": {
       "bytes_sha256": "c0632d2e3018d05a600f4476e2f9d3796e0f5e08345478fe0217978a68daf4ab",
-      "inputs_sha256": "04285739267669c9a313d376beb64ed883a155c21e0869794c685f4e4c9d1c5a"
+      "inputs_sha256": "59f6ebac3efa4d27be1cbef05ecea411b0aa0d8b3644b5fb753955eb36be5a70"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -25593,7 +25749,10 @@
       "src/versus_vd8_item_0138.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?Draw@UGUICadre@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -25675,7 +25834,7 @@
     },
     "match": {
       "bytes_sha256": "ce6c1e4e44eb7b67f2d18650d51d3c6995fb2850f87de4cc3cc40630b2d40fbe",
-      "inputs_sha256": "3569307e1c90345edd0fc829fed3ff8b54f72f6ef283aff2c8ba2b8a43c5b59f"
+      "inputs_sha256": "8e22c182c987f8f03492b9ab80d450d9ca14cd5f3fd5764f62fd44e9b246f19f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -25694,7 +25853,10 @@
       "src/versus_vd8_item_0138.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?PreDraw@UGUISearchFilterBox@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -25721,7 +25883,7 @@
     },
     "match": {
       "bytes_sha256": "6426fbaf2c94ce60167f9bb17b7d03dbd7ca62ebcd61b25f69b802c38df9e8a5",
-      "inputs_sha256": "9e36f3f9ad81b4ffc9b278ade2a36aeadb75b9a0bb7b7fb439f7c3a6dce89e31"
+      "inputs_sha256": "6079d8529271aabc573f4217fed6b3143390df625e93dff924fef99b99d52dae"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -25742,7 +25904,8 @@
       "src/versus_core_unknown.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?PreDraw@UGUISessionInfoBox@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -25757,7 +25920,7 @@
     },
     "match": {
       "bytes_sha256": "1931ef4851144b04f3730f530b856871425f6f451797dece7bcb74c302525b7e",
-      "inputs_sha256": "dc0136849ae987d4386af3300877ca25f1c742f495dbb3fa1f4b52fc73f53300"
+      "inputs_sha256": "d9bdf3b6964a5022ede5ad40359c8682e9fb708d0ddb58ee2772327313e22a57"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -25778,7 +25941,8 @@
       "src/versus_core_unknown.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?PreDraw@UGUIMOTDInfoBox@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -25801,7 +25965,7 @@
     },
     "match": {
       "bytes_sha256": "7f546261e3eaf9888db5dc540249ab0bec89abd5cf32547bad81a0bbe20cd2c1",
-      "inputs_sha256": "020c68dab34034600c8d3bfa418fc7910683783efa7ec26563749a69946e57a9"
+      "inputs_sha256": "369334a829ba0100b2cfadcc4e8e6b55d0c91402375fa0be2b35fce9adede4e5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -25822,7 +25986,8 @@
       "src/versus_core_unknown.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?Draw@UGUIButton@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -25951,7 +26116,7 @@
     },
     "match": {
       "bytes_sha256": "58fd4b9045a139800ef77a44a9730af7134a85b84a4743a3892b917ba59a9565",
-      "inputs_sha256": "0b70de91da23f9dccaa8e63e0d08c74e4fa9eca28267e2ac7e289b9297c0ba50"
+      "inputs_sha256": "0b5c620e948005dac86388e0c817dcfcce15ae9baafe800ad66ab760a37a0730"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -25971,7 +26136,11 @@
       "src/versus_vd8_item_0140.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_unreal_object.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?Draw@UGUIGFXButton@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -26116,7 +26285,7 @@
     },
     "match": {
       "bytes_sha256": "da4bc50cad25628fce0e3ce1ef10e396b0b2f515c1a0c380b53ac88f1347eedd",
-      "inputs_sha256": "9dea05524829ae4357a2447f7af2e721afd39269b1b50383ef27e1db4cb3d68f"
+      "inputs_sha256": "6b0985af5e527ae02f50198410d15708dd1b407a4e12ab6493b9e52c15b9e92e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -26135,7 +26304,11 @@
       "src/versus_vd8_item_0141.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_unreal_object.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?Draw@UGUIVertScrollButton@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -26270,7 +26443,7 @@
     },
     "match": {
       "bytes_sha256": "01700eeb69eb92890ba81af19035fb016f52c103214682029a9b6c1a7c9a8413",
-      "inputs_sha256": "eaefd4ed196df83f512b2c66a5a955f7df7f65200ad808b449a2dcaf82c397a2"
+      "inputs_sha256": "bff97591b62ccc79188a77bb9950234e7f5f896de1ad18c35dcf75c0c86f6387"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -26289,7 +26462,11 @@
       "src/versus_vd8_item_0142.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_unreal_object.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?Draw@UGUIHorzScrollButton@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -26425,7 +26602,7 @@
     },
     "match": {
       "bytes_sha256": "4974d759156ab1952305c35db6ad1faa073f3e9ef697815695703ae531d4a456",
-      "inputs_sha256": "b975705c3ff21a9570546871a07d0a0e1ac56360d4b6d5cd85124f3bf26a1f03"
+      "inputs_sha256": "904acc8047e39fe069682517fd09f4ea59a39013df3e8787047479ea8699b9fe"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -26449,6 +26626,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_styles_link.cpp",
       "src/versus_link_data_base.cpp",
@@ -26864,22 +27042,22 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?Draw@UGUIEditBox@@UAEXPAVUCanvas@@@Z": 268453952,
-        "?Draw@UGUIButton@@UAEXPAVUCanvas@@@Z": 268453658,
-        "??4FString@@QAEAAV0@ABV0@@Z": 268453653,
+        "__ehhandler$?Draw@UGUIEditBox@@UAEXPAVUCanvas@@@Z": 268452768,
+        "?Draw@UGUIButton@@UAEXPAVUCanvas@@@Z": 268452474,
+        "??4FString@@QAEAAV0@ABV0@@Z": 268452469,
         "?LinkDataBase@@3HA+0x8": 268460040,
-        "__ftol2": 268453719,
+        "__ftol2": 268452533,
         "?Mid@FString@@QBE?AV1@HH@Z": 268441392,
-        "??1FString@@QAE@XZ": 268453651,
+        "??1FString@@QAE@XZ": 268452467,
         "??_C@_11LOCGONAA@?$AA?$AA@": 268460068,
-        "?TextSize@UGUIStyles@@QAEXPAVUCanvas@@EPBGAAH2@Z": 268452928,
+        "?TextSize@UGUIStyles@@QAEXPAVUCanvas@@EPBGAAH2@Z": 268451744,
         "?LinkDataBase@@3HA+0xc": 268460044,
         "__real@3f000000": 268456076,
         "__real@3f800000": 268456096,
         "__real@00000000": 268456080,
         "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z": 268441616,
         "__real@3c23d70a": 268456116,
-        "?DrawText@UGUIStyles@@QAEXPAVUCanvas@@EMMMMEPBG@Z": 268453232
+        "?DrawText@UGUIStyles@@QAEXPAVUCanvas@@EMMMMEPBG@Z": 268452048
       },
       "constants": {
         "__real@3f000000": 4,
@@ -26909,7 +27087,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -26923,7 +27102,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -26954,7 +27134,7 @@
     },
     "match": {
       "bytes_sha256": "c85c880935a5c9c9bc278df709e8e7d76aa14ccf333f23001e7753deffbca41d",
-      "inputs_sha256": "2d17e63b84f601e64a55c888206d7428970465ac67d08b189532d307ea5e3b1a"
+      "inputs_sha256": "a6b6392230ff95cd4fdac75ca6bf4204ed1ef7511c2cb386cc56da80247d0718"
     }
   },
   {
@@ -26967,7 +27147,9 @@
       "src/unreal_types.h",
       "src/versus_core_unknown.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?MyTextLength@UGUIEditBox@@UAEHPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -27077,7 +27259,7 @@
     },
     "match": {
       "bytes_sha256": "29c8d1d91011517014ccbb9dc3916cf2c17540987f213c102951811d13d8d137",
-      "inputs_sha256": "942f5a3b688c79e590146fee42d8d74286474de8fd3bacf3549445e491c15318"
+      "inputs_sha256": "e029d43fc66979eac0b6065202d88cc21c52b3283033f824cb45089dfbebb8bf"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -27101,6 +27283,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
@@ -27267,7 +27450,7 @@
       "symbols": {
         "__real@3f000000": 268456144,
         "__real@3f800000": 268456164,
-        "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z": 268454856
+        "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z": 268453672
       },
       "constants": {
         "__real@3f000000": 4,
@@ -27292,7 +27475,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -27306,7 +27490,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -27320,7 +27505,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_component_link_ctx.obj src/versus_gui_component_link.cpp"
       }
@@ -27337,7 +27523,7 @@
     },
     "match": {
       "bytes_sha256": "0e7ebe2000bbb5050b304b88cd22175acaf77ac9ed78396bfe99e09cad1f8cb5",
-      "inputs_sha256": "0ce779c035c39961c14788d8450ed736352f365be2d1e7a402aa209d6c4ea0af"
+      "inputs_sha256": "4e012794795fb848d1127fe215f9532bb89e7f07260f7b14414dc40b307d0c7e"
     }
   },
   {
@@ -27352,7 +27538,8 @@
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?VirtualSlot43@UGUINumericEdit@@UAEHPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -27433,7 +27620,7 @@
     },
     "match": {
       "bytes_sha256": "c8ced4f6cd041240fddd543d8f0ebee2876e34e4d8e0e1d0a5702a9bbe47d0a3",
-      "inputs_sha256": "4406a574ce5f480fede79d605c460e47a7420f88179d4fdebc52457e526879a4"
+      "inputs_sha256": "0bf904fb325a6445fc653284c80332fb888905420b97743254aab998de2679e7"
     }
   },
   {
@@ -27445,7 +27632,10 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_core_unknown.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?Draw@UGUIVertScrollZone@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -27490,8 +27680,8 @@
         "?Destroy@UObject@@UAEXXZ",
         "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
-        "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@1@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?DrawTileStretched@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?GetCanvas@@YAPAVUCanvas@@XZ",
@@ -27568,14 +27758,14 @@
       ],
       "symbols": {
         "__real@3f800000": 268444000,
-        "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z": 268440894,
+        "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z": 268440862,
         "__real@40000000": 268444004,
         "?Draw@UGUIStyles@@QAEXPAVUCanvas@@EMMMM@Z": 268440272
       }
     },
     "match": {
       "bytes_sha256": "1fc758fe6cf69c4918ea648418474d11510f3bc1b7b2bc4b586a5fcea0b031f9",
-      "inputs_sha256": "08d39ec71fdbec9714bfdd0eb212872d90602bedac8317b1aac42d7d46d3f71d"
+      "inputs_sha256": "9bf3018637f49740da168924d591d6ee523d6e833ed39701612a0e7d45ea0f18"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -27595,7 +27785,10 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_core_unknown.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?PreDraw@UGUIVertScrollBar@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -27630,7 +27823,7 @@
     },
     "match": {
       "bytes_sha256": "b79197af96aa1362aa7cfdf200aec7a8b5a6e206f949938ccfb8b1befb0420a8",
-      "inputs_sha256": "07ad6cf6fd76d6e6a7f365292b1d5109e58dcc6df68c2b17dd17baaac945c4bf"
+      "inputs_sha256": "abf9bf4e6c1014c0088152cd8a7d4d821e1373be339bf1583337b98ebcecaa58"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -27649,7 +27842,10 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_core_unknown.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?Draw@UGUIVertScrollBar@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -27686,8 +27882,8 @@
         "?Destroy@UObject@@UAEXXZ",
         "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
-        "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@1@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?DrawTileStretched@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?GetCanvas@@YAPAVUCanvas@@XZ",
@@ -27748,13 +27944,13 @@
         ]
       ],
       "symbols": {
-        "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z": 268440895,
+        "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z": 268440863,
         "?Draw@UGUIStyles@@QAEXPAVUCanvas@@EMMMM@Z": 268440272
       }
     },
     "match": {
       "bytes_sha256": "1000180bfdca63ca4a05c89565a608cb2d6132ca7aff68b8934e2c65e0f40ec0",
-      "inputs_sha256": "7a14b279e4b19eb0f146fb296306491567e49cbc4eaa5aaf26503d0a9d4313ce"
+      "inputs_sha256": "bafda3416265e56b8cf60f3cd2d08b1d353b938395ba05d898a5c602ca9892ac"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -27774,7 +27970,10 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_core_unknown.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?PreDraw@UGUIListBox@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -27793,7 +27992,7 @@
     },
     "match": {
       "bytes_sha256": "c164d1ab2f5056f4f2e1f7c5c1abf4cc52e8b585271ec09114eddbd4c1d36310",
-      "inputs_sha256": "39b96fb410f237c26df262ba708ccdb02b22702b3377344c33edb95a06757560"
+      "inputs_sha256": "a7b98476e5a2b80eec5c243cd9042c59bd453a1e92c4dfb494dbe59ec1e69ced"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -27812,7 +28011,10 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_core_unknown.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?Draw@UGUIListBox@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -27827,7 +28029,7 @@
     },
     "match": {
       "bytes_sha256": "db71a3c268b94c3de07b36e8934a6713cc78c6ad97ccf3e68a029dea3610d8d8",
-      "inputs_sha256": "bf164e2ddc6c4d46928733436e033321678ca75a2f82479fc0bc25b723076ebe"
+      "inputs_sha256": "8b9408837ae6dd5412fe024e6eeb4256d6870e027826b1939bd45265267753bb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -27850,10 +28052,12 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_gui_canvas_link.cpp",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp"
@@ -27863,7 +28067,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_control_drawing_70lxgf.obj src/versus_gui_control_drawing.cpp",
     "identification": "Drawing and layout of panels, lists across, combo boxes, tab controls and sliders. Class, members and offsets from the GUI script package; the function by the class's vtable slot.",
     "link_bindings": {
-      "?DrawTileFull_102590@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": {
+      "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": {
         "va": 278930832,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -27918,13 +28122,13 @@
         "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?FLogTwo@@YAEK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
@@ -27997,7 +28201,7 @@
         [
           150,
           "rel32",
-          "?DrawTileFull_102590@UCanvas@@QAEXPAVUMaterial@@MMMM@Z"
+          "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z"
         ],
         [
           182,
@@ -28016,10 +28220,10 @@
         ]
       ],
       "symbols": {
-        "?DrawTileFull_102590@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": 268459232,
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": 268458048,
         "__real@40000000": 268460268,
         "?Draw@UGUIStyles@@QAEXPAVUCanvas@@EMMMM@Z": 268446448,
-        "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z": 268459353
+        "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z": 268458169
       },
       "constants": {
         "__real@40000000": 4
@@ -28042,7 +28246,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -28056,7 +28261,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -28065,7 +28271,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -28079,7 +28290,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_canvas_link_ctx.obj src/versus_gui_canvas_link.cpp"
       },
@@ -28110,7 +28322,7 @@
     },
     "match": {
       "bytes_sha256": "2d0d67ac3ab59c33a73cd34cd01d42e4ce753044c9823c550523ddb751624d01",
-      "inputs_sha256": "e352c2dc8a75d4d22d3b94b7a4c46563ad220f2a77c0f926760755d1eb72e76e"
+      "inputs_sha256": "3dd636aa355703367694e55a6762325122b181ded62c1851d33a400496ead0e1"
     }
   },
   {
@@ -28123,7 +28335,9 @@
       "src/unreal_types.h",
       "src/versus_core_unknown.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?PreDraw@UGUIList@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -28273,7 +28487,7 @@
     },
     "match": {
       "bytes_sha256": "9ae35e6673fc2953c7b650f1064a458a7921ad92b7d8d7d1460d9cdd24b42870",
-      "inputs_sha256": "ca2c23601db2112dc300e39d8856a7d605a013eece110104ea86853a689b50a5"
+      "inputs_sha256": "8c21c57cd231b777d7fe32fe07932f80e7283ffc9639341b120f12781886ef15"
     }
   },
   {
@@ -28289,6 +28503,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_styles_link.cpp"
     ],
@@ -28451,8 +28666,8 @@
       ],
       "symbols": {
         "?Draw@UGUIStyles@@QAEXPAVUCanvas@@EMMMM@Z": 268444992,
-        "__ftol2": 268455970,
-        "?HasMouseMoved@UGUIController@@QAEKXZ": 268455072,
+        "__ftol2": 268454784,
+        "?HasMouseMoved@UGUIController@@QAEKXZ": 268453888,
         "?appFloor@@YAHM@Z": 268445360,
         "?delegateOnDrawItem@UGUIListBase@@QAEXPAVUCanvas@@HMMMMK@Z": 268444048,
         "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z": 268443792,
@@ -28476,7 +28691,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -28490,7 +28706,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       }
@@ -28506,7 +28723,7 @@
     },
     "match": {
       "bytes_sha256": "f9e11fd14738a0a8a01b038966625a655c5ac69f752a0d4787d6aa34b9e7f23f",
-      "inputs_sha256": "9c7568d1bd0f0cbeda67f8dda0f5b8ccc9e3083962b5f69b8508be6c1332d29b"
+      "inputs_sha256": "86b08e696154fbd741c758c1e6857b377b201e64cac30de5732c10d6a95f72a4"
     }
   },
   {
@@ -28522,6 +28739,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_input_globals.h",
       "src/versus_gui_controller_link.cpp"
     ],
@@ -28708,7 +28926,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       }
@@ -28723,7 +28942,7 @@
     },
     "match": {
       "bytes_sha256": "78bc0711d7faf0cc5ff8bb645487e66532d959884aab002881c8273d5d10cbc2",
-      "inputs_sha256": "b8151f51fbe0f88dc73dfab2da3ae773d01e56e8b21efdb334a537f05d8bf4f8"
+      "inputs_sha256": "e51f10b7cd837cbb64851531ce93789e301e247fb208d13f80f034363f258e16"
     }
   },
   {
@@ -28739,10 +28958,12 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_gui_canvas_link.cpp",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp"
@@ -28819,13 +29040,13 @@
         "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?FLogTwo@@YAEK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
@@ -28948,8 +29169,8 @@
       ],
       "symbols": {
         "?Draw@UGUIStyles@@QAEXPAVUCanvas@@EMMMM@Z": 268446448,
-        "__imp__floor": 268459418,
-        "__ftol2": 268459415,
+        "__imp__floor": 268458232,
+        "__ftol2": 268458229,
         "?appFloor@@YAHM@Z": 268446816,
         "?delegateOnDrawItem@UGUIListBase@@QAEXPAVUCanvas@@HMMMMK@Z": 268445504,
         "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z": 268445248,
@@ -28973,7 +29194,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -28987,7 +29209,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -28996,7 +29219,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -29010,7 +29238,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_canvas_link_ctx.obj src/versus_gui_canvas_link.cpp"
       },
@@ -29041,7 +29270,7 @@
     },
     "match": {
       "bytes_sha256": "aae22a3d0bf8a78d51cc747ac930e9bf80249b75b6d0fb97af5ad574557629cf",
-      "inputs_sha256": "e40e3e7464973054d1561ec54431b65c77e07bfcff8dc1c7737be48cfddc5ebb"
+      "inputs_sha256": "35c987d08f13d79d08a118cc18ce7992f8b0a8b317ba9078e729448720bf6b43"
     }
   },
   {
@@ -29057,10 +29286,12 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_gui_canvas_link.cpp",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp"
@@ -29133,13 +29364,13 @@
         "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?FLogTwo@@YAEK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
@@ -29268,7 +29499,7 @@
       "symbols": {
         "?Draw@UGUIStyles@@QAEXPAVUCanvas@@EMMMM@Z": 268446448,
         "?appFloor@@YAHM@Z": 268446816,
-        "__ftol2": 268459415,
+        "__ftol2": 268458229,
         "?delegateOnDrawItem@UGUIListBase@@QAEXPAVUCanvas@@HMMMMK@Z": 268445504,
         "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z": 268445248,
         "?DrawTileStretched@UCanvas@@QAEXPAVUMaterial@@MMMM@Z": 268446848
@@ -29291,7 +29522,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -29305,7 +29537,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -29314,7 +29547,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -29328,7 +29566,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_canvas_link_ctx.obj src/versus_gui_canvas_link.cpp"
       },
@@ -29359,7 +29598,7 @@
     },
     "match": {
       "bytes_sha256": "9e0eece0ced6ae04c344aa05a88df9706441fc78745ec4bab45124c0601b8c1f",
-      "inputs_sha256": "c1fb0f630ee74592ed10366070617f2ec4c5d63140c0245259a6a192713de6f9"
+      "inputs_sha256": "fd500ba46e926af02d6d7493f2589292fbc9624acb36ed0b6ae9a5245ee70b04"
     }
   },
   {
@@ -29373,7 +29612,8 @@
       "src/versus_core_unknown.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?DrawItem@UGUIList@@UAEXPAVUCanvas@@HMMMM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -29414,6 +29654,7 @@
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
         "?Release@FUnknown@@UAGKXZ",
+        "?StrLen@UCanvas@@QAEXPAVUFont@@MMAAH1PBG@Z",
         "?VirtualSlot10@UObject@@UAEXXZ",
         "?VirtualSlot11@UObject@@UAEXXZ",
         "?VirtualSlot12@UObject@@UAEXXZ",
@@ -29452,7 +29693,6 @@
         "?VirtualSlot6@UObject@@UAEXXZ",
         "?VirtualSlot7@UObject@@UAEXXZ",
         "?VirtualSlot8@UObject@@UAEXXZ",
-        "?WrappedStrLenf@UCanvas@@QAEXPAVUFont@@MMAAH1PBG@Z",
         "___CxxFrameHandler",
         "__chkstk",
         "__except_list",
@@ -29485,7 +29725,7 @@
     },
     "match": {
       "bytes_sha256": "99f4efd76408c5f5fbc07d3f9615e29165203fd144c1a1d0c2bba93c7d2b8734",
-      "inputs_sha256": "6ed7ffba256873fedd227144e155c3832657793afe15d11f07beef3c7eb6363f"
+      "inputs_sha256": "cfea8ce37136f50748e0496e385e913f0c841e9d3991312fde35a2ec642c84bc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -29510,10 +29750,12 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_gui_canvas_link.cpp",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp"
@@ -29586,13 +29828,13 @@
         "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?FLogTwo@@YAEK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
@@ -29699,7 +29941,7 @@
         "__real@3f000000": 268460236,
         "__real@40a00000": 268460296,
         "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z": 268445248,
-        "?DrawText@UGUIStyles@@QAEXPAVUCanvas@@EMMMMEPBG@Z": 268456896
+        "?DrawText@UGUIStyles@@QAEXPAVUCanvas@@EMMMMEPBG@Z": 268455712
       },
       "constants": {
         "__real@41800000": 4,
@@ -29724,7 +29966,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -29738,7 +29981,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -29747,7 +29991,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -29761,7 +30010,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_canvas_link_ctx.obj src/versus_gui_canvas_link.cpp"
       },
@@ -29792,7 +30042,7 @@
     },
     "match": {
       "bytes_sha256": "5e751e100fcfef7aaa90ed616b9339a095de90bf8e5777ef30b8e2b5da61209a",
-      "inputs_sha256": "18cbde1738fc955d5f66e4cd3beccda0a285683517fa1355f9ced703d19f0bb9"
+      "inputs_sha256": "ce24bc7fc3fd95599454b8eb39744001246578ecec265dba9fefb75745eb606d"
     }
   },
   {
@@ -30068,10 +30318,12 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_gui_canvas_link.cpp",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp"
@@ -30148,13 +30400,13 @@
         "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?FLogTwo@@YAEK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
@@ -30286,10 +30538,10 @@
         ]
       ],
       "symbols": {
-        "?PreDraw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z": 268459389,
+        "?PreDraw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z": 268458204,
         "__real@3e800000": 268460256,
         "__real@3f000000": 268460236,
-        "__ftol2": 268459415,
+        "__ftol2": 268458229,
         "__real@3f800000": 268460252,
         "__real@41b00000": 268460248,
         "__real@3e2aaaab": 268460244
@@ -30319,7 +30571,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -30333,7 +30586,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -30342,7 +30596,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -30356,7 +30615,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_canvas_link_ctx.obj src/versus_gui_canvas_link.cpp"
       },
@@ -30387,7 +30647,7 @@
     },
     "match": {
       "bytes_sha256": "2b63069c4496dd8c1593b1eac4ec4f9914b6e795493b0e65cd87cf9f749cfa74",
-      "inputs_sha256": "57b9d8dcdeec091c310cc8631d64d3ae628d887e6a3b60932cd085fe887422fe"
+      "inputs_sha256": "d636144d617768a117650f3b5e94a4ee04b0459d00926e9ad243a83abb2e922d"
     }
   },
   {
@@ -30403,10 +30663,12 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_gui_canvas_link.cpp",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp"
@@ -30483,13 +30745,13 @@
         "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?FLogTwo@@YAEK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
@@ -30646,12 +30908,12 @@
         ]
       ],
       "symbols": {
-        "?PreDraw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z": 268459389,
+        "?PreDraw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z": 268458204,
         "__real@3f800000": 268460252,
         "??_C@_11LOCGONAA@?$AA?$AA@": 268465724,
-        "?TextSize@UGUIStyles@@QAEXPAVUCanvas@@EPBGAAH2@Z": 268456592,
-        "__imp__floor": 268459418,
-        "__ftol2": 268459415,
+        "?TextSize@UGUIStyles@@QAEXPAVUCanvas@@EPBGAAH2@Z": 268455408,
+        "__imp__floor": 268458232,
+        "__ftol2": 268458229,
         "__real@40400000": 268460288
       },
       "constants": {
@@ -30676,7 +30938,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -30690,7 +30953,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -30699,7 +30963,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -30713,7 +30982,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_canvas_link_ctx.obj src/versus_gui_canvas_link.cpp"
       },
@@ -30744,7 +31014,7 @@
     },
     "match": {
       "bytes_sha256": "27f4b7ca7e9e2e0d4df9a81813561aaa848c7dac6597d3f233b960b775e3dc22",
-      "inputs_sha256": "776089a7c311c1ff1595867cc08955597f23c565357b62d29f9df4b14b3ed4d6"
+      "inputs_sha256": "bc8dbd1e1230dc7910b55cc731ff49bb759bdac1bd966befb738d267ac9c5b07"
     }
   },
   {
@@ -30755,7 +31025,10 @@
       "src/versus_vd8_item_0149.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?Draw@UGUITabControl@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -30805,7 +31078,7 @@
     },
     "match": {
       "bytes_sha256": "28fca1f7a5dad83ecdddacf8cc0ca4f9ab2ecde4d4b5a35bc0bc8a2e5f98ab78",
-      "inputs_sha256": "f1a75da40602aee8e564c20760d1234c565455e15c910d6b5aea2cc5952d6e34"
+      "inputs_sha256": "d04997ce2e2d81312f94695544a038881ef00f74962ed455bad3f918266a8194"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -30824,7 +31097,10 @@
       "src/versus_vd8_item_0149.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?UnderCursor@UGUITabControl@@UAEPAVUGUIComponent@@MM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -30839,7 +31115,7 @@
     },
     "match": {
       "bytes_sha256": "db1560e46c04eb1f34abfd56af71c5228bc39e60d2771aa82fd2e58673fc4c08",
-      "inputs_sha256": "c12354db8e1766eab86a3cbe05156fb226a33438604707cb4b564b87fbf1fc62"
+      "inputs_sha256": "5616acc25c26239904d53c56b359b3db618376e73b4aa59905872739eb09af1b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -30862,6 +31138,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
@@ -30988,7 +31265,7 @@
         ]
       ],
       "symbols": {
-        "?VirtualSlot41@UGUIComponent@@UAEKXZ": 268454704
+        "?VirtualSlot41@UGUIComponent@@UAEKXZ": 268453520
       }
     },
     "ltcg_callees": [
@@ -31009,7 +31286,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -31023,7 +31301,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -31037,7 +31316,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_component_link_ctx.obj src/versus_gui_component_link.cpp"
       }
@@ -31054,7 +31334,7 @@
     },
     "match": {
       "bytes_sha256": "086bfef20173a9aea1296b79a099a698048c194c7c334da52e7a590403febaf9",
-      "inputs_sha256": "7ec5e4f33d7a66fada63354652a011cb063d103a92cfc1c6cef5de8c9a837610"
+      "inputs_sha256": "4afab21783de4982c03c695f239d96f4c0728f903f0bc7136f585f53c966f01d"
     }
   },
   {
@@ -31065,7 +31345,10 @@
       "src/versus_vd8_item_0149.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?PreDraw@UGUIMenuOption@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -31092,7 +31375,7 @@
     },
     "match": {
       "bytes_sha256": "1d841aa6f25190fd557287b33e5d6a82e4481b10d7b06ae59f0492b133b1c67a",
-      "inputs_sha256": "4cb582bff62e15fe8d9c1e886f87acd8c86de3251942df5376ed57c61847f272"
+      "inputs_sha256": "2f9de3bfd6321439b7ae7c1aed7ba2f9e2bd2bfa880bd1406902bdaab48961a8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -31115,6 +31398,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
@@ -31292,7 +31576,7 @@
         ]
       ],
       "symbols": {
-        "?PreDraw@UGUIMenuOption@@UAEXPAVUCanvas@@@Z": 268454892,
+        "?PreDraw@UGUIMenuOption@@UAEXPAVUCanvas@@@Z": 268453707,
         "__real@3f000000": 268456144,
         "__real@3c75c28f": 268456160,
         "__real@3f8eb851eb851eb8": 268456152,
@@ -31323,7 +31607,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -31337,7 +31622,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -31351,7 +31637,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_component_link_ctx.obj src/versus_gui_component_link.cpp"
       }
@@ -31368,7 +31655,7 @@
     },
     "match": {
       "bytes_sha256": "6e5129449422921cadb7d583e0cb33863f68a3e4cb33b463812b2aa3ce1eff40",
-      "inputs_sha256": "45645fcd5c9f2457858f20df6060a9f5024ea3ccbe019c6799517ccdc593da89"
+      "inputs_sha256": "861b3ce8f076a5c65fd37a5129496e516e86b646e92421fd46a338b4ef2fefbb"
     }
   },
   {
@@ -31384,6 +31671,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
@@ -31529,8 +31817,8 @@
       ],
       "symbols": {
         "__real@41800000+0xf38": 268460036,
-        "?TextSize@UGUIStyles@@QAEXPAVUCanvas@@EPBGAAH2@Z": 268454608,
-        "?PreDraw@UGUIComponent@@UAEXPAVUCanvas@@@Z": 268454891
+        "?TextSize@UGUIStyles@@QAEXPAVUCanvas@@EPBGAAH2@Z": 268453424,
+        "?PreDraw@UGUIComponent@@UAEXPAVUCanvas@@@Z": 268453706
       },
       "writable_strings": {
         "__real@41800000+0xf38": 12
@@ -31554,7 +31842,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -31568,7 +31857,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -31582,7 +31872,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_component_link_ctx.obj src/versus_gui_component_link.cpp"
       }
@@ -31599,7 +31890,7 @@
     },
     "match": {
       "bytes_sha256": "ebee7c7f08a1b18901f251d32c68deddb08e807b8b74dc52657fdf1502cb3fe7",
-      "inputs_sha256": "c779e519d61b6342dd25b177213adb5cbe21ac27160565611d0aad032f715dcc"
+      "inputs_sha256": "60c1e4f21e31509523a86c74c956c402681c704c894609ef63d1d2e87abebad6"
     }
   },
   {
@@ -31613,7 +31904,8 @@
       "src/versus_core_unknown.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?Draw@UGUITitleBar@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -31746,7 +32038,7 @@
     },
     "match": {
       "bytes_sha256": "ed6497257af6e52bc3fc3b4bbf35571a196d2f9c61ef6764e6818af4e177738a",
-      "inputs_sha256": "a99dd7e881d515acad7ba5f313e4e9b98139a37d5e0181656350ad91b32887da"
+      "inputs_sha256": "ea09626d5b3ed1f23b187d9e6347ca2ddd5623bae17308218cdd0d77459d8dcd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -31769,7 +32061,8 @@
       "src/versus_core_unknown.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?Draw@UGUISplitter@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -31894,7 +32187,7 @@
     },
     "match": {
       "bytes_sha256": "caf428d695ef623f0cbf2331ea4c6e4555320d58c017610a53372e0d1265da69",
-      "inputs_sha256": "d385c2c61bd1b0c093a8b8da2afd6086071a0447f64f806f1222c8eaa80b7999"
+      "inputs_sha256": "ca1f30273a46ad0eb6cd7897b894cf42470a248bc9eb1cc9e187ea28dc17a9ec"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -31919,6 +32212,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
@@ -32054,7 +32348,7 @@
         ]
       ],
       "symbols": {
-        "?PreDraw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z": 268454893,
+        "?PreDraw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z": 268453708,
         "?SplitterUpdatePositions@UGUISplitter@@QAEXXZ": 268441840
       }
     },
@@ -32076,7 +32370,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -32090,7 +32385,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -32104,7 +32400,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_component_link_ctx.obj src/versus_gui_component_link.cpp"
       }
@@ -32121,7 +32418,7 @@
     },
     "match": {
       "bytes_sha256": "b43d5a530f248486397a48088e55d6ab4aacec4ae7b09dd718ed8c29b9e5175b",
-      "inputs_sha256": "5479f70015759a262637031569890c272e2bba51cc8cffb7fc61deb79277a22e"
+      "inputs_sha256": "714ef015d907344ffd9322083ad72356d4c70d6403e98b1f8a5db52d5ce5a722"
     }
   },
   {
@@ -32245,6 +32542,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
@@ -32379,7 +32677,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -32393,7 +32692,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -32407,7 +32707,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_component_link_ctx.obj src/versus_gui_component_link.cpp"
       }
@@ -32424,7 +32725,7 @@
     },
     "match": {
       "bytes_sha256": "f2cd5e8f22aa410ca08a4eb6886903d60dc375f63ca857ce8c46524c954c4dc7",
-      "inputs_sha256": "61e75f24475154782a00ca432ef50199ac703465f8b09ee095cd095cb752f003"
+      "inputs_sha256": "608532de8f207df0ce6013e1bbfebb1ffe8ace94073305ec628919255a5f35ff"
     }
   },
   {
@@ -32440,6 +32741,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
@@ -32566,7 +32868,7 @@
         ]
       ],
       "symbols": {
-        "?MousePressed@UGUIComponent@@UAEKK@Z": 268454890
+        "?MousePressed@UGUIComponent@@UAEKK@Z": 268453705
       }
     },
     "ltcg_callees": [
@@ -32587,7 +32889,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -32601,7 +32904,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -32615,7 +32919,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_component_link_ctx.obj src/versus_gui_component_link.cpp"
       }
@@ -32632,7 +32937,7 @@
     },
     "match": {
       "bytes_sha256": "e080c01328b5be592c0f237b8ba957498fab21e2a7dd746dc0efa26c5306d664",
-      "inputs_sha256": "def6374a30f6e8bb6a33f1cb6c7db04d3987a8d941af8226bf9677fb80aebba3"
+      "inputs_sha256": "b65cb7ca7b1244e824ddc2e474c162ff8787ec2176a1d4e59b66085b6765c437"
     }
   },
   {
@@ -32775,10 +33080,12 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
       "src/versus_gui_progress_bar_link.cpp",
+      "src/versus_unreal_object.h",
       "src/versus_gui_canvas_link.cpp",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp"
@@ -32879,13 +33186,13 @@
         "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIMultiComponent@@UAEXPAVUCanvas@@@Z",
         "?Draw@UGUIVertList@@UAEXPAVUCanvas@@@Z",
-        "?DrawCodedTextLine@UCanvas@@QAEXPAVUFont@@MMHHPBGK@Z",
+        "?DrawCodedGlyphLine@UCanvas@@QAEHPAVUFont@@MMHHPBGK@Z",
+        "?DrawJustifiedLine@UCanvas@@QAEHPAVUFont@@MMHHHKPBGK@Z",
         "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
         "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
         "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
         "?DrawLine_WhiteTexture_Guard@@3KA",
-        "?DrawTextLines@UCanvas@@QAEXPAVUFont@@MMHHHKPBGK@Z",
-        "?DrawTileScaled@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
+        "?DrawTileScaleBound@UCanvas@@QAEXPAVUMaterial@@MMMM@Z",
         "?Escape@@YAXPAX@Z",
         "?FLogTwo@@YAEK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
@@ -33037,19 +33344,19 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?Draw@UGUISlider@@UAEXPAVUCanvas@@@Z": 268459720,
+        "__ehhandler$?Draw@UGUISlider@@UAEXPAVUCanvas@@@Z": 268458536,
         "__real@00000000": 268460240,
-        "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z": 268459352,
+        "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z": 268458168,
         "__real@3ccccccd": 268460292,
         "__real@3f000000": 268460236,
         "__real@3e800000": 268460256,
         "?Draw@UGUIStyles@@QAEXPAVUCanvas@@EMMMM@Z": 268446448,
         "?LinkDataBase@@3HA+0x620": 268465696,
-        "?TextSize@UGUIStyles@@QAEXPAVUCanvas@@EPBGAAH2@Z": 268456592,
+        "?TextSize@UGUIStyles@@QAEXPAVUCanvas@@EPBGAAH2@Z": 268455408,
         "?delegateOnDrawCaption@UGUISlider@@QAE?AVFString@@XZ": 268439680,
         "??_C@_11LOCGONAA@?$AA?$AA@": 268465724,
-        "?DrawText@UGUIStyles@@QAEXPAVUCanvas@@EMMMMEPBG@Z": 268456896,
-        "??1FString@@QAE@XZ": 268459347
+        "?DrawText@UGUIStyles@@QAEXPAVUCanvas@@EMMMMEPBG@Z": 268455712,
+        "??1FString@@QAE@XZ": 268458163
       },
       "constants": {
         "__real@00000000": 4,
@@ -33078,7 +33385,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -33092,7 +33400,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -33101,7 +33410,12 @@
         "inputs": [
           "src/versus_gui_progress_bar_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_unreal_object.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
@@ -33115,7 +33429,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_canvas_link_ctx.obj src/versus_gui_canvas_link.cpp"
       },
@@ -33146,7 +33461,7 @@
     },
     "match": {
       "bytes_sha256": "8ee3833e377993f84c9c56e5d9bef99e03b54c4adc71b7a7773f9cb31aebf99a",
-      "inputs_sha256": "c48a8eb340e66db53da6bd1ab159286f3fd086801310cbea9527634ff40df1d1"
+      "inputs_sha256": "210fb5c3d9448c0f454da8d80fc877ca8e0f95f14c8b56560a47cf2aada58bd2"
     }
   },
   {
@@ -33162,6 +33477,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
@@ -33302,8 +33618,8 @@
         ]
       ],
       "symbols": {
-        "?PlayInterfaceSound@UGUIController@@QAEXE@Z": 268454464,
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268454866
+        "?PlayInterfaceSound@UGUIController@@QAEXE@Z": 268453280,
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268453681
       }
     },
     "ltcg_callees": [
@@ -33324,7 +33640,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -33338,7 +33655,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -33352,7 +33670,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_component_link_ctx.obj src/versus_gui_component_link.cpp"
       }
@@ -33369,7 +33688,7 @@
     },
     "match": {
       "bytes_sha256": "c32d45df211b840be834806195be386f8cce8a2679b832df67ed40af75923af1",
-      "inputs_sha256": "78347778aaa931ae9529781f345370cb8515cc1464e9a08c125d4431050d0aab"
+      "inputs_sha256": "157e6e0cddcaddbbebfd4e2d2090fdf25a636287aa5c53fe82c8620e4facad7c"
     }
   },
   {
@@ -33384,7 +33703,8 @@
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?MouseReleased@UGUITabButton@@UAEKXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -33406,7 +33726,7 @@
     },
     "match": {
       "bytes_sha256": "0baaab355d8ec08004de8323ca5585282d7e2b2c463d7995526742ecea7ca23d",
-      "inputs_sha256": "3bce2d5d3f1ed8431aa99851aadedbd567b292f1112ccbe54ee882f927cc37db"
+      "inputs_sha256": "402cb1fa05d1146b2aec56aa74df0426f99e447973c686679d9b5407f91ae3da"
     }
   },
   {
@@ -33422,6 +33742,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_script_layout.h",
       "src/versus_gui_styles_link.cpp",
@@ -33548,7 +33869,7 @@
         ]
       ],
       "symbols": {
-        "?Draw@UGUIButton@@UAEXPAVUCanvas@@@Z": 268454855
+        "?Draw@UGUIButton@@UAEXPAVUCanvas@@@Z": 268453671
       }
     },
     "ltcg_callees": [
@@ -33569,7 +33890,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -33583,7 +33905,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -33597,7 +33920,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_component_link_ctx.obj src/versus_gui_component_link.cpp"
       }
@@ -33614,7 +33938,7 @@
     },
     "match": {
       "bytes_sha256": "4497763e5e46f56cc9dfee66c745d1d44569066ac27a1f2bf464cc39d1dbf636",
-      "inputs_sha256": "86685cd16919fb8e34da566f977399bf87efcbd8488231808b2b00af9b04dd97"
+      "inputs_sha256": "5c0ddb0fba26ef8a89c7a41e992a5ef0a85d0377c4ae69fc67c5f79051d741cb"
     }
   },
   {
@@ -33629,7 +33953,8 @@
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?PreDraw@UGUIHorzScrollBar@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -33663,7 +33988,7 @@
     },
     "match": {
       "bytes_sha256": "84d106251e12b4021198c055cf51126c67a63405586237701eb04090d5cad46e",
-      "inputs_sha256": "b8d8560648c2f372d774f98916328723f86029a63906b55c8d020c3402bbcfc4"
+      "inputs_sha256": "10daa2f66d3f91078bdc9149fbf603398af551742c43d5f4fa4513e154bc7da3"
     }
   },
   {
@@ -33678,7 +34003,8 @@
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_engine_canvas.h"
     ],
     "rebuilt_symbol": "?PreDraw@UGUIMultiColumnListBox@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -33712,7 +34038,7 @@
     },
     "match": {
       "bytes_sha256": "896d2c37c8438d0982f5d25710d829a74bc8901075d8a39d6a856b3704f5c195",
-      "inputs_sha256": "a6020d638c5425a9d9833a5f7384ef466c1b5853999df91d1a79f0c949d0a988"
+      "inputs_sha256": "d696c5b98a8fe79eef935083a1da07d03c2b073f2de754e59c021091b8bbe4b4"
     }
   },
   {
@@ -33728,6 +34054,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_styles_link.cpp",
       "src/versus_link_data_base.cpp"
@@ -33817,7 +34144,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -33831,7 +34159,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -33854,7 +34183,7 @@
     },
     "match": {
       "bytes_sha256": "f298e74ce2c0dbdeeaf7eb9b3e182dc96bc711119b7ff8c044b12977eeb66d71",
-      "inputs_sha256": "7783fc7b93b58497e8df059fcb1a0f38f1428f04e46e23fcae79acb30629ea1e"
+      "inputs_sha256": "9560df7dbf1f2af4846069b0844c6c09802c80021e8c70367bf792e522084e81"
     }
   },
   {
@@ -33870,6 +34199,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_property_globals.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_gui_controller_link.cpp",
       "src/versus_gui_styles_link.cpp",
       "src/versus_link_data_base.cpp"
@@ -33991,7 +34321,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
@@ -34005,7 +34336,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus_core_math.h",
+          "src/versus_engine_canvas.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
@@ -34028,7 +34360,7 @@
     },
     "match": {
       "bytes_sha256": "ee2c9e856cfef9d495d160006566a5f9091abf918283a84a592e87b1a74794b9",
-      "inputs_sha256": "753b7c46a98c2171d7b1f79b61c038cc362785c753763469644051973bb687e3"
+      "inputs_sha256": "619706054dca80e6c767b1746b60bf73aa6e907f3f6fef5353d8e697edbfb8d9"
     }
   }
 ]

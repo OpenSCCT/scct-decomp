@@ -80,6 +80,8 @@ class AActor;
 class ULevel;
 // RVA 0x21a790: ULevel::DestroyActor; its link-time convention takes the level
 // on the stack with the arguments (declared __stdcall since the body is elsewhere).
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 UBOOL __stdcall ULevel_DestroyActor(ULevel *Level, AActor *Actor, UBOOL bNetForce);
 
 class AActor

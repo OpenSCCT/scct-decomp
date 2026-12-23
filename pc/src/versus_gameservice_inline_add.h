@@ -21,12 +21,10 @@ inline INT FArray::Add(INT Count, INT ElementSize)
     return Index;
 }
 
-// FAKEMATCH: the original is TArray<T>::AddZeroed(Count). The compiler declines to expand the
-// member here and expands this function with the same body.
-__forceinline INT AddCleared(FArray &Array, INT ElementSize, INT Count = 1)
+inline INT FArray::AddZeroed(INT ElementSize, INT Count)
 {
-    INT Index = Array.Add(Count, ElementSize);
-    appMemzero((BYTE *)Array.Data + Index * ElementSize, Count * ElementSize);
+    INT Index = Add(Count, ElementSize);
+    appMemzero((BYTE *)Data + Index * ElementSize, Count * ElementSize);
     return Index;
 }
 

@@ -2,6 +2,8 @@
 //
 // Class and member names are invented, apart from UD3DRenderDevice.
 #include "versus_malloc.h"
+#include "versus_arrays.h"
+#include "versus_shader_declaration.h"
 
 inline void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 
@@ -24,16 +26,10 @@ public:
     FD3DVertexShader *LightBeamShaders[32];                 // 0x30eac, by the flags of the beam
 };
 
-// Sets up a shader declaration (0x6ac30).
-// FAKEMATCH: the original is the constructor of the declaration, a member with 'this' on the stack.
-void __stdcall InitShaderDeclaration(void *Declaration);
-
 struct FD3DVertexShader {
     INT Type;                                               // 0x000
-    BYTE Declaration[0x444];                                // 0x004
-    INT unk_448;                                            // 0x448
-    INT unk_44c;                                            // 0x44c
-    INT unk_450;                                            // 0x450
+    FShaderDeclaration Declaration;                         // 0x004
+    TArray<DWORD> Codes;                                    // 0x448
     DWORD Handle;                                           // 0x454
     UD3DRenderDevice *RenDev;                               // 0x458
     FD3DVertexShader *NextShader;                           // 0x45c
@@ -45,10 +41,6 @@ struct FD3DVertexShader {
 // which is recorded from another file as versus-vd-6a790.
 __declspec(noinline) FD3DVertexShader::FD3DVertexShader(UD3DRenderDevice *InRenDev, DWORD InHandle)
 {
-    InitShaderDeclaration(Declaration);
-    unk_448 = 0;
-    unk_44c = 0;
-    unk_450 = 0;
     Type = 1;
     RenDev = InRenDev;
     Handle = InHandle;

@@ -37,7 +37,7 @@ void ASAnimatedMesh::MoveByRootMotion(FLOAT DeltaTime)
     UBOOL bOldCollideWorld = bCollideWorld;
     UBOOL bOldCollideActors = bCollideActors;
     FCheckResult Hit(1.0f, 0);
-    UpdateRootMotion(Instance, this, 0);
+    Instance->UpdateRootMotion(this, 0);
     FVector Delta = Instance->ConsumeDelta();
     bCollideActors = 0;
     bCollideWorld = 0;

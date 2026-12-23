@@ -2,22 +2,6 @@
 #include "versus_uniaudio_subsystem.h"
 #include "versus_ds_audio_voice.h"
 
-// FSArray::Remove, RVA 0x11aa0, which the link inlined into ChangeVoiceChatter.
-inline void FSArray::Remove(INT Index, INT Count, INT ElementSize)
-{
-    if (Count) {
-        memmove((BYTE *)Data + Index * ElementSize, (BYTE *)Data + (Index + Count) * ElementSize,
-                (ArrayNum - (Index + Count)) * ElementSize);
-        ArrayNum -= Count;
-        if (ArrayNum == 0) {
-            GMalloc->Free(Data);
-            Data = 0;
-        } else {
-            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
-        }
-    }
-}
-
 // The script event calls, which the original has as inline functions.
 struct APlayerController_eventServerGetVoiceChatters_Parms {
     APlayerController *Player;

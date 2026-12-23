@@ -78,24 +78,7 @@ public:
     UFunction *FindFunctionChecked(FName InName, UBOOL Global = 0);
 };
 
-class UCanvas : public UObject {
-public:
-    UFont  *Font;           // 0x28
-    BYTE    unk_2c[0x10];
-    FLOAT   CurX;           // 0x3c
-    FLOAT   CurY;           // 0x40
-    BYTE    Z[0x4];
-    BYTE    Style;          // 0x48
-    BYTE    unk_49[0x7];
-    FColor  Color;          // 0x50
-    BYTE    unk_54[0x4];
-    INT     SizeX;          // 0x58
-
-    void WrappedStrLenf(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL,
-                        const TCHAR *Text);
-    void __cdecl DrawTextJustified(BYTE Justification, FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2,
-                                   const TCHAR *Fmt, ...);
-};
+#include "versus_engine_canvas.h"
 
 // GUI.GUI: 0x2c bytes, 22 virtual functions
 class UGUI : public UObject {
@@ -236,7 +219,7 @@ void __cdecl UCanvas::DrawTextJustified(BYTE Justification, FLOAT X1, FLOAT Y1, 
     INT XL = 0, YL = 0;
     CurX = 0.0f;
     CurY = 0.0f;
-    WrappedStrLenf(Font, 1.0f, 1.0f, XL, YL, Buffer);
+    StrLen(Font, 1.0f, 1.0f, XL, YL, Buffer);
     CurY = (Y2 - Y1) * 0.5f - (FLOAT)(YL / 2);
     if (Justification == 0)
         CurX = X1;
@@ -274,7 +257,7 @@ void UGUIStyles::DrawText(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top
                           FLOAT Height, BYTE Align, const TCHAR *Text)
 {
     BYTE   OldStyle = Canvas->Style;
-    FColor OldColor = Canvas->Color;
+    FColor OldColor = Canvas->DrawColor;
     UFont *OldFont  = Canvas->Font;
 
     Left   = (FLOAT)appRound(Left);
@@ -292,7 +275,7 @@ void UGUIStyles::DrawText(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top
         return;
 
     Canvas->Style = RStyles[MenuState];
-    Canvas->Color = FontColors[MenuState];
+    Canvas->DrawColor = FontColors[MenuState];
     UFont *Font   = Fonts[MenuState]->eventGetFont(Canvas->SizeX);
     Canvas->Font  = Font;
 
@@ -303,7 +286,7 @@ void UGUIStyles::DrawText(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top
         Canvas->DrawTextJustified(Align, Left, Top, Left + Width, Top + Height, Text);
 
     Canvas->Style = OldStyle;
-    Canvas->Color = OldColor;
+    Canvas->DrawColor = OldColor;
     Canvas->Font  = OldFont;
 }
 

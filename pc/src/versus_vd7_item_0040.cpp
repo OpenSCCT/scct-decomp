@@ -165,6 +165,8 @@ class UClass : public UObject {};
 class USkeletalMeshInstance : public UObject
 {
 public:
+    // FAKEMATCH: the original is an ordinary member function; the link passes its
+    // object on the stack, which __stdcall imitates here.
     void __stdcall LockRootMotion(UBOOL bLock); // 0x109b82b0
 };
 

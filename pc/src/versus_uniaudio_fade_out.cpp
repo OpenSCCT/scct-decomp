@@ -1,5 +1,6 @@
 // versus_uniaudio_fade_out.cpp -- fading every sound out and stopping it, before a level change
 #include "versus_uniaudio_packages.h"
+#include "versus_core_math_functions.h"
 #include "versus_app_memzero.h"
 
 extern "C" double log(double Value);

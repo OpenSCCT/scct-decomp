@@ -58,13 +58,10 @@ public:
     FVector OldRootLocation;
     FRotator OldRootRotation;
 
-    UBOOL __stdcall LockRootMotion(UBOOL bLock);
-    FVector __stdcall ConsumeDelta();
+    UBOOL LockRootMotion(UBOOL bLock);
+    void UpdateRootMotion(AActor *Owner, BYTE bLocked);    // name descriptive
+    FVector ConsumeDelta();
     FRotator ConsumeYawDelta();
 };
-
-// FAKEMATCH: the original is a member of USkeletalMeshInstance (0xb9c40). The link gave it `this`
-// on the stack, which a free __stdcall function imitates here. The name is descriptive.
-void __stdcall UpdateRootMotion(USkeletalMeshInstance *Instance, AActor *Owner, UBOOL bLocked);
 
 #endif // VERSUS_PAWN_ROOT_MOTION_H

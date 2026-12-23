@@ -26,57 +26,6 @@ FLOAT GetLightAttenuation(FLOAT Distance, FLOAT Radius)
 
 /*
 ================
-FitAttenuation
-
-Direct3D's attenuation is 1 / (Attenuation0 + Attenuation1 * Distance). Chooses the two factors so
-that it agrees with the engine's own curve at the near and at the far side of the object's sphere.
-================
-*/
-__forceinline void FitAttenuation(FD3DRenderInterface *RI, FDynamicLight *Light,
-    D3DLIGHT8 *D3DLight)
-{
-    // FAKEMATCH: the original of this alias is not known. Retail loads the light once here, where
-    // the code around it loads the parameter again for each use.
-    FDynamicLight *FittedLight = Light;
-    FPlane LightPosition(FittedLight->Position, 0.f);
-    FRenderState *State = RI->CurrentState;
-
-    FLOAT Distance = MaxCalled(0.1f, (State->LitSphere - LightPosition).Size());
-    FLOAT Far = ClampCalled(Distance + State->LitSphere.W, 0.05f * FittedLight->Radius,
-        0.9f * FittedLight->Radius);
-    FLOAT Near = ClampCalled(Distance - State->LitSphere.W, 0.1f * FittedLight->Radius,
-        0.95f * FittedLight->Radius);
-    FLOAT InvNear = 1.f / GetLightAttenuation(Near, FittedLight->Radius);
-    FLOAT InvFar = 1.f / GetLightAttenuation(Far, FittedLight->Radius);
-    if (AbsCalled(InvNear - InvFar) < SMALL_NUMBER) {
-        D3DLight->Attenuation0 = InvNear;
-        D3DLight->Attenuation1 = 0.f;
-    } else {
-        D3DLight->Attenuation0 =
-            MaxCalled(0.01f, InvNear - (InvFar - InvNear) / (Far - Near) * Near);
-        D3DLight->Attenuation1 = MaxCalled(0.f, (InvNear - D3DLight->Attenuation0) / Near);
-    }
-    D3DLight->Attenuation2 = 0.f;
-    D3DLight->Range =
-        (256.f - D3DLight->Attenuation0) / MaxCalled(0.01f, D3DLight->Attenuation1);
-}
-
-// Gives the light its color: LE_PointAmbient lights only add to the ambient light.
-__forceinline void SetLightColor(FDynamicLight *Light, D3DLIGHT8 *D3DLight)
-{
-    if (Light->Actor && Light->Actor->LightEffect == LE_PointAmbient) {
-        D3DLight->Ambient.r = Light->Color.X * Light->Alpha;
-        D3DLight->Ambient.g = Light->Color.Y * Light->Alpha;
-        D3DLight->Ambient.b = Light->Color.Z * Light->Alpha;
-    } else {
-        D3DLight->Diffuse.r = Light->Color.X * Light->Alpha;
-        D3DLight->Diffuse.g = Light->Color.Y * Light->Alpha;
-        D3DLight->Diffuse.b = Light->Color.Z * Light->Alpha;
-    }
-}
-
-/*
-================
 FD3DLitSetup::SetLight
 
 Without a light the slot is switched off.
@@ -132,12 +81,84 @@ void FD3DLitSetup::SetLight(FD3DRenderInterface *Interface, INT Index, FDynamicL
                 D3DLight->Phi = Angle * 1.15f;
                 D3DLight->Falloff = 1.f;
                 D3DLight->Theta = D3DLight->Phi * 0.05f;
-                FitAttenuation(RI, Light, D3DLight);
-                SetLightColor(Light, D3DLight);
+
+                // Direct3D's attenuation is 1 / (Attenuation0 + Attenuation1 * Distance). The two
+                // factors make it agree with the engine's own curve at the near and at the far side
+                // of the object's sphere.
+                // FAKEMATCH: the original of this alias is not known. Retail loads the light once
+                // here, where the code around it loads the parameter again for each use.
+                FDynamicLight *FittedLight = Light;
+                FPlane LightPosition(FittedLight->Position, 0.f);
+                FRenderState *State = RI->CurrentState;
+
+                FLOAT Distance = Max(0.1f, (State->LitSphere - LightPosition).Size());
+                FLOAT Far = Clamp(Distance + State->LitSphere.W, 0.05f * FittedLight->Radius,
+                    0.9f * FittedLight->Radius);
+                FLOAT Near = Clamp(Distance - State->LitSphere.W, 0.1f * FittedLight->Radius,
+                    0.95f * FittedLight->Radius);
+                FLOAT InvNear = 1.f / GetLightAttenuation(Near, FittedLight->Radius);
+                FLOAT InvFar = 1.f / GetLightAttenuation(Far, FittedLight->Radius);
+                if (Abs(InvNear - InvFar) < SMALL_NUMBER) {
+                    D3DLight->Attenuation0 = InvNear;
+                    D3DLight->Attenuation1 = 0.f;
+                } else {
+                    D3DLight->Attenuation0 =
+                        Max(0.01f, InvNear - (InvFar - InvNear) / (Far - Near) * Near);
+                    D3DLight->Attenuation1 = Max(0.f, (InvNear - D3DLight->Attenuation0) / Near);
+                }
+                D3DLight->Attenuation2 = 0.f;
+                D3DLight->Range =
+                    (256.f - D3DLight->Attenuation0) / Max(0.01f, D3DLight->Attenuation1);
+                // LE_PointAmbient lights only add to the ambient light.
+                if (Light->Actor && Light->Actor->LightEffect == LE_PointAmbient) {
+                    D3DLight->Ambient.r = Light->Color.X * Light->Alpha;
+                    D3DLight->Ambient.g = Light->Color.Y * Light->Alpha;
+                    D3DLight->Ambient.b = Light->Color.Z * Light->Alpha;
+                } else {
+                    D3DLight->Diffuse.r = Light->Color.X * Light->Alpha;
+                    D3DLight->Diffuse.g = Light->Color.Y * Light->Alpha;
+                    D3DLight->Diffuse.b = Light->Color.Z * Light->Alpha;
+                }
             } else {
                 D3DLight->Type = D3DLIGHT_POINT;
-                FitAttenuation(RI, Light, D3DLight);
-                SetLightColor(Light, D3DLight);
+
+                // Direct3D's attenuation is 1 / (Attenuation0 + Attenuation1 * Distance). The two
+                // factors make it agree with the engine's own curve at the near and at the far side
+                // of the object's sphere.
+                // FAKEMATCH: the original of this alias is not known. Retail loads the light once
+                // here, where the code around it loads the parameter again for each use.
+                FDynamicLight *FittedLight = Light;
+                FPlane LightPosition(FittedLight->Position, 0.f);
+                FRenderState *State = RI->CurrentState;
+
+                FLOAT Distance = Max(0.1f, (State->LitSphere - LightPosition).Size());
+                FLOAT Far = Clamp(Distance + State->LitSphere.W, 0.05f * FittedLight->Radius,
+                    0.9f * FittedLight->Radius);
+                FLOAT Near = Clamp(Distance - State->LitSphere.W, 0.1f * FittedLight->Radius,
+                    0.95f * FittedLight->Radius);
+                FLOAT InvNear = 1.f / GetLightAttenuation(Near, FittedLight->Radius);
+                FLOAT InvFar = 1.f / GetLightAttenuation(Far, FittedLight->Radius);
+                if (Abs(InvNear - InvFar) < SMALL_NUMBER) {
+                    D3DLight->Attenuation0 = InvNear;
+                    D3DLight->Attenuation1 = 0.f;
+                } else {
+                    D3DLight->Attenuation0 =
+                        Max(0.01f, InvNear - (InvFar - InvNear) / (Far - Near) * Near);
+                    D3DLight->Attenuation1 = Max(0.f, (InvNear - D3DLight->Attenuation0) / Near);
+                }
+                D3DLight->Attenuation2 = 0.f;
+                D3DLight->Range =
+                    (256.f - D3DLight->Attenuation0) / Max(0.01f, D3DLight->Attenuation1);
+                // LE_PointAmbient lights only add to the ambient light.
+                if (Light->Actor && Light->Actor->LightEffect == LE_PointAmbient) {
+                    D3DLight->Ambient.r = Light->Color.X * Light->Alpha;
+                    D3DLight->Ambient.g = Light->Color.Y * Light->Alpha;
+                    D3DLight->Ambient.b = Light->Color.Z * Light->Alpha;
+                } else {
+                    D3DLight->Diffuse.r = Light->Color.X * Light->Alpha;
+                    D3DLight->Diffuse.g = Light->Color.Y * Light->Alpha;
+                    D3DLight->Diffuse.b = Light->Color.Z * Light->Alpha;
+                }
             }
             D3DLight->Diffuse.a = 1.f;
         }

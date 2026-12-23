@@ -69,7 +69,6 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
-
 class UClass;
 class UPackageMap;
 struct FFrame;
@@ -188,29 +187,7 @@ public:
     virtual INT MaterialVSize(); // +0x6c
 };
 
-class UCanvas : public UObject
-{
-public:
-    UFont *Font;        // +0x28
-    FLOAT OrgX;         // +0x2c
-    FLOAT OrgY;         // +0x30
-    FLOAT ClipX;        // +0x34
-    FLOAT ClipY;        // +0x38
-    FLOAT CurX;         // +0x3c
-    FLOAT CurY;         // +0x40
-    FLOAT Z;            // +0x44
-    BYTE Style;         // +0x48
-    FLOAT CurYL;        // +0x4c
-    FColor DrawColor;   // +0x50
-    INT SizeY;          // +0x54
-    INT SizeX;          // +0x58
-
-    void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL,
-                  FLOAT U, FLOAT V, FLOAT UL, FLOAT VL, FLOAT Z, FColor Color);
-    void DrawTileStretched(UMaterial *Mat, FLOAT Left, FLOAT Top, FLOAT AWidth, FLOAT AHeight);
-    void DrawTileScaled(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL);
-    void DrawTextJustified(BYTE Just, FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, const TCHAR *Fmt, ...);
-};
+#include "versus_engine_canvas.h"
 
 class UGUI : public UObject
 {
@@ -537,7 +514,7 @@ void UCanvas::DrawTileStretched(UMaterial *Mat, FLOAT Left, FLOAT Top, FLOAT AWi
     DrawTile(Mat, CurX + AWidth - fX, CurY + AHeight - fY, fX, fY, mW - fX, mH - fY, fX, fY, 0, DrawColor);
 }
 
-void UCanvas::DrawTileScaled(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL)
+void UCanvas::DrawTileScaleBound(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL)
 {
     if (Style)
     {
@@ -577,7 +554,7 @@ void Driver_158740(UGUIStyles *St, FFrame *S, void *R, UCanvas *C, BYTE M, FLOAT
     (St->*Fn)(*S, R);
     St->Draw(C, M, X, Y, W, H);
     C->DrawTileStretched(0, X, Y, W, H);
-    C->DrawTileScaled(0, X, Y, W, H);
+    C->DrawTileScaleBound(0, X, Y, W, H);
 }
 
 void UseDrawTextA(UGUIStyles *St, UCanvas *C, BYTE M, FLOAT *P, BYTE J, const TCHAR *T)

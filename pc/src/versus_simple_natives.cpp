@@ -9,11 +9,11 @@
 // UCanvas::execRenderMotionTracking
 void UCanvas::execRenderMotionTracking(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_INT(A0);
-    P_GET_INT(A1);
-    P_GET_INT(A2);
+    P_GET_OBJECT(class AHUD, HUD);
+    P_GET_OBJECT(AMotionTrackingVision, Vision);
+    P_GET_FLOAT(TimeSeconds);
     P_FINISH;
-    RenderMotionTracking(A0, A1, A2);
+    RenderMotionTracking(HUD, Vision, TimeSeconds);
 }
 
 // ASWeaponDefense::execGetAccuracy

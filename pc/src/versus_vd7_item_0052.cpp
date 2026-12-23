@@ -104,6 +104,8 @@ public:
 class ULevel;
 
 // RVA 0x130730: ULevel::ServerTickClient; link-time convention takes Level on the stack.
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall ULevel_ServerTickClient(ULevel *Level, UNetConnection *Connection, FLOAT DeltaSeconds);
 
 class ULevel

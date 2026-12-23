@@ -199,13 +199,7 @@ public:
     TArray<UInteraction *> GlobalInteractions;
 };
 
-class UCanvas : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    void Init(UViewport *InViewport);
-};
+#include "versus_engine_canvas.h"
 
 // Turns keys into commands; only the slot the viewport calls is named.
 class UInput : public UObject {

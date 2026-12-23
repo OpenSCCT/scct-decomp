@@ -95,12 +95,12 @@ void UGUIPage::Draw(UCanvas *Canvas)
     if (unk_3923c0->unk_40 && unk_3923c0->unk_40->VirtualSlot34()) {
         if (BackgroundUBICom) {
             Canvas->Style = BackgroundRStyle;
-            Canvas->DrawTileFull_102590(BackgroundUBICom, ActualLeft(), ActualTop(),
+            Canvas->DrawTileScaleBound(BackgroundUBICom, ActualLeft(), ActualTop(),
                 ActualWidth(), ActualHeight());
         }
     } else if (Background) {
         Canvas->Style = BackgroundRStyle;
-        Canvas->DrawTileFull_102590(Background, ActualLeft(), ActualTop(), ActualWidth(),
+        Canvas->DrawTileScaleBound(Background, ActualLeft(), ActualTop(), ActualWidth(),
             ActualHeight());
     }
 

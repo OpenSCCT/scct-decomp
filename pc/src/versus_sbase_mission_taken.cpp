@@ -18,16 +18,7 @@ inline void ASMission::eventNotifyTaken(AController *Scorer, ASObjectiveTrigger 
     ProcessEvent(FindFunctionChecked(NAME_NotifyTaken, 0), &Parms, 0);
 }
 
-// FAKEMATCH: the original calls eventNotifyTaken here too. The program's link expanded one of the
-// two calls and left the other; this copy is the one it left.
-template<class T> __declspec(noinline) void CallNotifyTaken(T *Mission, AController *Scorer,
-                                                            ASObjectiveTrigger *Trigger)
-{
-    Mission->eventNotifyTaken(Scorer, Trigger);
-}
-
-// noinline stands for the size limit the program's link had reached.
-__declspec(noinline) void ASMission::eventDoBroadcastLocalizedMessage(INT i)
+inline void ASMission::eventDoBroadcastLocalizedMessage(INT i)
 {
     ASMission_eventDoBroadcastLocalizedMessage_Parms Parms;
     Parms.i = i;
@@ -63,7 +54,7 @@ void ASMission::execNotifyChildTaken(FFrame &Stack, RESULT_DECL)
             eventDoReset(Objectives(CurrentObjectiveIndex));
             eventDoBroadcastLocalizedMessage(CurrentObjectiveIndex);
         } else {
-            CallNotifyTaken(this, Scorer, 0);
+            eventNotifyTaken(Scorer, 0);
             ObjectivesLeft = 0;
         }
     } else {

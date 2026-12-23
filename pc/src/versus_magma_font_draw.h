@@ -23,12 +23,12 @@ public:
                                      FName GroupName, FName ObjectName, const TCHAR *Filename,
                                      DWORD LoadFlags, UPackageMap *Sandbox);
 
-    BYTE unk_4[0x28];
+    BYTE unk_4[0x24];
 };
 
 class UMaterial : public UObject {
 public:
-    BYTE unk_2c[0x20];
+    BYTE unk_28[0x24];
 };
 
 // A batch of tiles, text and lines in canvas coordinates.
@@ -58,15 +58,11 @@ public:
     static UClass PrivateStaticClass;
 };
 
-class UCanvas : public UObject {
-public:
-    BYTE unk_2c[0x50];
-    FCanvasUtil *pCanvasUtil;                   // 0x7c
-};
+#include "versus_engine_canvas.h"
 
 class UViewport : public UObject {
 public:
-    BYTE unk_2c[0x3c];
+    BYTE unk_28[0x40];
     UCanvas *Canvas;                            // 0x68
     BYTE unk_6c[0xd4];
     FRenderInterface *RI;                       // 0x140

@@ -49,14 +49,6 @@ public:
         return 0;
     }
 
-    // 0x103fd0. FAKEMATCH: the original is Find itself, which the link expands at some calls only.
-    __declspec(noinline) TCHAR *FindOutOfLine(const TCHAR &Key)
-    {
-        for (INT i = Hash[Key & (HashCount - 1)]; i != -1; i = Pairs(i).HashNext)
-            if (Pairs(i).Key == Key)
-                return &Pairs(i).Value;
-        return 0;
-    }
 };
 
 class UFont {
@@ -80,7 +72,7 @@ public:
     {
         if (!IsRemapped)
             return Ch;
-        const TCHAR *Remapped = CharRemap.FindOutOfLine(Ch);
+        const TCHAR *Remapped = CharRemap.Find(Ch);
         return Remapped ? *Remapped : ' ';
     }
 };

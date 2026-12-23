@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"
+#include "versus_core_names.h"
 
 class FArray
 {
@@ -71,26 +72,7 @@ public:
     BYTE unk_04[0x24];
 };
 
-class UCanvas : public UObject
-{
-public:
-    BYTE Font[0x4];
-    FLOAT OrgX;       // 0x2c
-    FLOAT OrgY;       // 0x30
-    FLOAT ClipX;      // 0x34
-    FLOAT ClipY;      // 0x38
-    FLOAT CurX;       // 0x3c
-    FLOAT CurY;       // 0x40
-    FLOAT Z;          // 0x44
-    BYTE Style;       // 0x48
-    FLOAT CurYL;      // 0x4c
-    FColor DrawColor; // 0x50
-
-    void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL,
-                  FLOAT U, FLOAT V, FLOAT UL, FLOAT VL, FLOAT Z, FColor Color);
-    void DrawTileStretched(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL);
-    void DrawTileFull(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL);
-};
+#include "versus_engine_canvas.h"
 
 class UGUIComponent;
 
@@ -274,7 +256,7 @@ void UGUITabControl::Draw(UCanvas *Canvas)
     }
 
     if (BackgroundImage)
-        Canvas->DrawTileFull(BackgroundImage, ActualLeft(), ActualTop(), ActualWidth(), ActualHeight());
+        Canvas->DrawTileScaleBound(BackgroundImage, ActualLeft(), ActualTop(), ActualWidth(), ActualHeight());
 
     for (INT i = 0; i < TabStack.Num(); i++)
     {
@@ -420,7 +402,7 @@ void UCanvas::DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL
     ExtPrepare(this, 0);
 }
 
-void UCanvas::DrawTileFull(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL)
+void UCanvas::DrawTileScaleBound(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL)
 {
     if (Style)
     {
@@ -466,7 +448,7 @@ void UGUIStyles::Draw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FL
             Canvas->DrawTileStretched(Mat, Left, Top, Width, Height);
             break;
         case 2:
-            Canvas->DrawTileFull(Mat, Left, Top, Width, Height);
+            Canvas->DrawTileScaleBound(Mat, Left, Top, Width, Height);
             break;
         }
     }

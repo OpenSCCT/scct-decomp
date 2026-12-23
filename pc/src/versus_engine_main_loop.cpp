@@ -196,6 +196,8 @@ struct FStats
     INT STATS_Frame_TotalCycles;                      // +0x134
 };
 extern FStats GStats;                                 // 0x10cbf650
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall FStats_Clear(FStats *Stats);           // 0x1ce190 (unidentified, this on stack)
 
 double appSeconds();                                  // 0x4030

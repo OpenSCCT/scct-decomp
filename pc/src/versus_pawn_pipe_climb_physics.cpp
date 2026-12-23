@@ -1,5 +1,4 @@
 // versus_pawn_pipe_climb_physics.cpp -- moves a pawn that climbs an upright pipe
-#define PAWN_ZERO_THROUGH_POINTER
 #include "versus_pawn_pipe_climb_layout.h"
 
 FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point, const FVector &Origin,
@@ -116,8 +115,10 @@ void ASBasePawn::physOnPipe(FLOAT DeltaTime)
                             if (Controller->RemoteRole != ROLE_AutonomousProxy) {
                                 ZipP1 = ((FLedgeElement *)Next)->Start;
                                 ZipP2 = ((FLedgeElement *)Next)->End;
+                                // GMath_Zero is read through its member: its conversion would load
+                                // the pointer earlier than retail does.
                                 ((ASPlayerController *)Controller)
-                                    ->eventZipLine(GMath_Zero, FRotator(0, 0, 0));
+                                    ->eventZipLine(*GMath_Zero.Vector, FRotator(0, 0, 0));
                             }
                         }
                     }
@@ -230,6 +231,6 @@ void Escape(void *);
 
 void Driver_PhysOnPipe(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
-    Escape(&GMath_ZeroPtr);
+    Escape(&GMath_Zero);
     Pawn->physOnPipe(DeltaTime);
 }

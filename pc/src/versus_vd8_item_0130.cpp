@@ -111,23 +111,7 @@ public:
     UInteractionMaster *Master;
 };
 
-class UCanvas : public UObject
-{
-public:
-    UFont *Font;               // +0x28
-    BYTE unk_2c[0x10];
-    FLOAT CurX;                // +0x3c
-    FLOAT CurY;                // +0x40
-    FLOAT CurZ;                // +0x44
-    BYTE Style;                // +0x48
-    BYTE unk_49[0x7];
-    FColor DrawColor;          // +0x50
-    BYTE unk_54[0x4];
-    INT SizeX;                 // +0x58
-
-    void StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL, const TCHAR *Text);
-    void __cdecl DrawTextJustified(BYTE Justification, FLOAT x1, FLOAT y1, FLOAT x2, FLOAT y2, const TCHAR *Fmt, ...);
-};
+#include "versus_engine_canvas.h"
 
 class UGUI : public UObject
 {

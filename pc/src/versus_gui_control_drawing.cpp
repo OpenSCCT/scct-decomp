@@ -16,7 +16,7 @@ void UGUIPanel::Draw(UCanvas *Canvas)
         return;
 
     if (Background)
-        Canvas->DrawTileFull_102590(Background, ActualLeft(), ActualTop(), ActualWidth(),
+        Canvas->DrawTileScaleBound(Background, ActualLeft(), ActualTop(), ActualWidth(),
             ActualHeight());
     if (Style && bDrawBoundingBox)
         Style->Draw(Canvas, 0, ActualLeft(), ActualTop(), ActualWidth(), ActualHeight() - 2.f);

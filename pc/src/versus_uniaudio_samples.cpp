@@ -3,20 +3,8 @@
 #include "versus_app_memzero.h"
 #include "versus_wave_mod_info.h"
 
-// FSArray::Add and FSArray::AddZeroed, which the link inlined into LoadSound.
-__forceinline INT FSArray::Add(INT Count, INT ElementSize)
-{
-    INT Index = ArrayNum;
-    ArrayNum += Count;
-    if (!Data)
-        Data = ArrayNum * ElementSize > 0 ? GMalloc->Malloc(ArrayNum * ElementSize, L"FSArray::Add")
-                                          : 0;
-    else
-        Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
-    return Index;
-}
-
-__forceinline INT FSArray::AddZeroed(INT ElementSize, INT Count)
+// FSArray::AddZeroed, which the link inlined into LoadSound.
+inline INT FSArray::AddZeroed(INT ElementSize, INT Count)
 {
     INT Index = Add(Count, ElementSize);
     appMemzero((BYTE *)Data + Index * ElementSize, Count * ElementSize);

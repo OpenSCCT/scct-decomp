@@ -15,15 +15,6 @@ FVector FVector::SafeNormal() const
 }
 
 // FVector::SafeNormal (0x50d30), where the link kept the call
-// FAKEMATCH: the original is SafeNormal above, one function for both kinds of call.
-__declspec(noinline) FVector FVector::CalledSafeNormal() const
-{
-    FLOAT SquareSum = X * X + Y * Y + Z * Z;
-    if (SquareSum < 1e-8f)
-        return GMath_Zero;
-    FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
-    return FVector(X * Scale, Y * Scale, Z * Scale);
-}
 
 // FSceneNode::Deproject (0x112dd0)
 __declspec(noinline) FVector FSceneNode::Deproject(const FPlane &Screen)
@@ -53,5 +44,5 @@ __declspec(noinline) FVector FVector::RotateAngleAxis(const INT Angle, const FVe
 // Scaffolding for the link, not part of the unit.
 void Driver_Normal(FVector *A, FVector *B)
 {
-    *A = B->CalledSafeNormal();
+    *A = B->SafeNormal();
 }

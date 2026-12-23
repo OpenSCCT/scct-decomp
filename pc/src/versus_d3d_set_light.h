@@ -30,20 +30,7 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
     return X < Min ? Min : X < Max ? X : Max;
 }
 
-// FAKEMATCH: the original has one inline Max (0xc860), one inline Clamp (0x4f040) and one inline
-// Abs (0x4f020). The retail link expands them where SetLight uses them itself and calls them where
-// the code comes from FitAttenuation. These three copies stand for the calls.
-template<class T> __declspec(noinline) T MaxCalled(const T A, const T B)
-{
-    return A >= B ? A : B;
-}
-
-template<class T> __declspec(noinline) T ClampCalled(const T X, const T Min, const T Max)
-{
-    return X < Min ? Min : X < Max ? X : Max;
-}
-
-template<class T> __declspec(noinline) T AbsCalled(const T A)
+template<class T> inline T Abs(const T A)
 {
     return A >= (T)0 ? A : -A;
 }

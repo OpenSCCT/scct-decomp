@@ -1,13 +1,9 @@
 // versus_canvas_wrap_to_array.cpp -- breaking a text into the lines that fit a width
 #include "versus_canvas_string_array.h"
+#include "versus_core_math.h"
+#include "versus_core_names.h"
 
-class UCanvas : public UObject {
-public:
-    UFont *Font;
-
-    void WrapStringToArray(const TCHAR *Text, TArray<FString> *OutArray, FLOAT Width, UFont *InFont,
-        TCHAR EOL);
-};
+#include "versus_engine_canvas.h"
 
 // UCanvas::WrapStringToArray: each EOL character ends a line unless it is a space. A character too
 // wide for the line gets one of its own. Retail passes the text pointer where the format wants the

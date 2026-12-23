@@ -126,6 +126,8 @@ struct FD3DRenderInterface
 };
 
 // RVA 0x620f0 (declared): looks the texture up in the device cache.
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 FD3DTexture *__stdcall CacheTexture_620f0(FD3DRenderInterface *RI, FBaseTexture *Texture);
 
 // RVA 0x75ce0: resets stage Index and makes it the last one.

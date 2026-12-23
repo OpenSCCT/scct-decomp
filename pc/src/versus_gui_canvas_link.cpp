@@ -2,7 +2,7 @@
 #include "versus_gui_script_layout.h"
 
 // Draws a material at its natural scale. The name is invented.
-__declspec(noinline) void UCanvas::DrawTileRect_102550(UMaterial *Material, FLOAT X, FLOAT Y,
+__declspec(noinline) void UCanvas::DrawTileBound(UMaterial *Material, FLOAT X, FLOAT Y,
     FLOAT XL, FLOAT YL)
 {
     if (Style)
@@ -10,7 +10,7 @@ __declspec(noinline) void UCanvas::DrawTileRect_102550(UMaterial *Material, FLOA
 }
 
 // Stretches the whole material over the box. The name is invented.
-__declspec(noinline) void UCanvas::DrawTileFull_102590(UMaterial *Material, FLOAT X, FLOAT Y,
+__declspec(noinline) void UCanvas::DrawTileScaleBound(UMaterial *Material, FLOAT X, FLOAT Y,
     FLOAT XL, FLOAT YL)
 {
     if (Style) {
@@ -22,7 +22,7 @@ __declspec(noinline) void UCanvas::DrawTileFull_102590(UMaterial *Material, FLOA
 
 // Fits the whole material into the box and keeps its proportions; Align 1 centres it, 2 moves it to
 // the right or the bottom. The name is invented.
-__declspec(noinline) void UCanvas::DrawTileAspect_102600(UMaterial *Material, FLOAT X, FLOAT Y,
+__declspec(noinline) void UCanvas::DrawTileJustified(UMaterial *Material, FLOAT X, FLOAT Y,
     FLOAT XL, FLOAT YL, BYTE Align)
 {
     if (!Style)

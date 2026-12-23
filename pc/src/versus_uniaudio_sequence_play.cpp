@@ -1,5 +1,6 @@
 // versus_uniaudio_sequence_play.cpp -- playing the sounds of a sound object one after the other
 #include "versus_uniaudio_start_types.h"
+#include "versus_core_math_functions.h"
 #include "versus_sound_globals.h"
 
 // Id: the low bits choose a slot, and 8 there marks an ambient sound.
@@ -159,7 +160,7 @@ UBOOL UUNIAudioSubsystem::StartSound(AActor *Actor, INT Id, USound *Sound,
 
     if (Zoom != 0.f) {
         AActor *ViewActor = Viewport->Actor;
-        FVectorValue ViewLocation = ViewActor->Location;
+        FVector ViewLocation = ViewActor->Location;
         FRotator ViewRotation = ViewActor->Rotation;
         Viewport->Actor->GetPlayerView(ViewActor, ViewLocation, ViewRotation, 1);
         FPlayerSceneNode SceneNode(Viewport, &Viewport->RenderTarget, ViewActor, ViewActor,
@@ -176,8 +177,8 @@ UBOOL UUNIAudioSubsystem::StartSound(AActor *Actor, INT Id, USound *Sound,
     Device.Sources(Index).Actor = Actor;
     Device.Sources(Index).Bone = Bone;
     Device.Sources(Index).Priority = Importance;
-    Device.Sources(Index).Location = (Flags & SOURCE_Unpositioned) ? GMath_Zero
-        : (const FVector &)Origin;
+    Device.Sources(Index).Location = (Flags & SOURCE_Unpositioned)
+        ? (const FVector &)GMath_Zero : Origin;
     Device.Sources(Index).Radius = Radius != 0.f ? Radius : 10.f;
     Device.Sources(Index).StartTime = Viewport->CurrentTime;
     Device.Sources(Index).FadeTime = FadeInTime;
@@ -206,7 +207,7 @@ UBOOL UUNIAudioSubsystem::StartSound(AActor *Actor, INT Id, USound *Sound,
                     (Flags & SOURCE_Music) ? Pitch : Pitch * WeirdSounds);
     if (!(Flags & SOURCE_Unpositioned)) {
         Device.SetPosition(&Device.Sources(Index), Device.Sources(Index).Location);
-        FVectorValue Velocity = Actor ? Actor->Velocity : GMath_Zero;
+        FVector Velocity = Actor ? Actor->Velocity : (const FVector &)GMath_Zero;
         FVector Final = Velocity;
         if (Actor == Viewport->Actor || Velocity.Size() > 300.f)
             Final = GMath_Zero;
@@ -228,7 +229,7 @@ DOUBLE appSeconds();
 #define REPEAT_Loop 0x2000
 
 // UUNIAudioSubsystem::PlaySequence
-UBOOL UUNIAudioSubsystem::PlaySequence(FSoundSequence *Sequence, FVectorValue Location)
+UBOOL UUNIAudioSubsystem::PlaySequence(FSoundSequence *Sequence, FVector Location)
 {
     if (Sequence->Index == Sequence->Sound->Sounds.Num()) {
         GMalloc->Free(Sequence);

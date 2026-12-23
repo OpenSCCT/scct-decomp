@@ -43,7 +43,7 @@ void UGUIStyles::Draw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FL
             Canvas->DrawTileStretched(M, Left, Top, Width, Height);
             break;
         case ISTY_Scaled:
-            Canvas->DrawTileScaled(M, Left, Top, Width, Height);
+            Canvas->DrawTileScaleBound(M, Left, Top, Width, Height);
             break;
     }
 }

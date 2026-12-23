@@ -99,6 +99,8 @@ void FStaticMeshProjectorClipper::ClipTriangle(
 
 // 0x114ad0 and 0x90e60: left out of this link, so the callers assume that they change any memory.
 FDynamicActor *CreateDynamicActor(AActor *Actor);
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall RebuildDynamicActor(AActor *Actor);
 
 // FAKEMATCH: the original is AActor::GetActorRenderData (0x90c90), which allocates the render data

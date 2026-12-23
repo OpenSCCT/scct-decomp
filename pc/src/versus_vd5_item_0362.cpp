@@ -22,6 +22,8 @@ struct UnnamedLevel_115450
     char unk_140[0x4ae0 - 0x140];
     INT Ready;                              // +0x4ae0
 };
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall UnnamedPrepare_f5830(UnnamedLevel_115450 *Level);  // retail 0x109f5830
 
 struct UnnamedLevelInfo_115450

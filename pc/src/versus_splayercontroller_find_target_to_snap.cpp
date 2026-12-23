@@ -27,13 +27,6 @@ public:
 // SBase.SWeapon, as far as this needs it.
 class ASWeapon : public AActor {};
 
-// The level's actors. Name invented.
-// FAKEMATCH: the original is a member of ULevel, which the shared header does not have yet.
-inline TArray<AActor *> &ActorsOf(ULevel *Level)
-{
-    return *(TArray<AActor *> *)((BYTE *)Level + 0x5c);
-}
-
 // SBase.SPlayerController.NativeFindTargetToSnap
 void ASPlayerController::execNativeFindTargetToSnap(FFrame &Stack, RESULT_DECL)
 {
@@ -42,8 +35,8 @@ void ASPlayerController::execNativeFindTargetToSnap(FFrame &Stack, RESULT_DECL)
     bool bFound = false;
     TargetPawn = 0;
     if (fNormePadCam < 0.82 && fNormePadCam > 0.1) {
-        for (INT i = 0; i < ActorsOf(GetLevel()).Num();) {
-            AActor *Actor = ActorsOf(GetLevel())(i++);
+        for (INT i = 0; i < GetLevel()->BoneActors.Num();) {
+            AActor *Actor = GetLevel()->BoneActors(i++);
             if (Actor && !Actor->bHidden && Actor->IsA(&ASBasePawn_PrivateStaticClass)) {
                 ASBasePawn *Target = (ASBasePawn *)Actor;
                 if (Target->SPawnType != SPawnType &&

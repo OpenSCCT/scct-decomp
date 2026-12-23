@@ -3,7 +3,7 @@
 // Class and member names are invented unless a comment says otherwise.
 
 #define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
-#include "versus_d3d_setup_passes.h"
+#include "versus_d3d_setup_classes.h"
 #include "versus_app_memzero.h"
 
 /*
@@ -41,9 +41,17 @@ void FD3DSetup2c::Set(FD3DRenderInterface *Interface)
     }
     RenDev->DeferredState.Ambient = 0xff000000;
 
-    ReleasePassesExpanded(RI);
+    // Give up the passes of the current state. A state that nobody holds is free for reuse.
+    for (i = 0; i < RI->CurrentState->NumPasses; i++) {
+        RI->CurrentState->Passes[i]->RefCount--;
+        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
+        if (!Pass->RefCount) {
+            RI->MaterialStates.AddItem(Pass);
+        }
+        RI->CurrentState->Passes[i] = 0;
+    }
     RI->CurrentState->NumPasses = 1;
-    RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+    RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
     InitPass(RI);
 }
 
@@ -61,12 +69,25 @@ void FD3DSetup34::Set(FD3DRenderInterface *RI)
     RI->RenDev->DeferredState.Lighting = 0;
     RI->CurrentState->UseDynamicLighting = 0;
     RI->CurrentState->AmbientColor = 0;
-    SwitchLightsOff(RI);
+    for (INT i = 0; i < 8; i++) {
+        UD3DRenderDevice *RenDev = RI->RenDev;
+        RenDev->DeferredState.LightEnabled[i] = 0;
+        FRenderState *State = RI->CurrentState;
+        State->LightEnabled[i] = 0;
+    }
     RI->RenDev->DeferredState.Ambient = 0xff000000;
 
-    ReleasePassesExpanded(RI);
+    // Give up the passes of the current state. A state that nobody holds is free for reuse.
+    for (i = 0; i < RI->CurrentState->NumPasses; i++) {
+        RI->CurrentState->Passes[i]->RefCount--;
+        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
+        if (!Pass->RefCount) {
+            RI->MaterialStates.AddItem(Pass);
+        }
+        RI->CurrentState->Passes[i] = 0;
+    }
     RI->CurrentState->NumPasses = 1;
-    RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+    RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
     ResetStage(RI, 1);
     RI->EnableColorWrite(0, 0, 1, 1);
     RI->CurrentState->Passes[0]->Stages[0].ColorOp = D3DTOP_SELECTARG2;
@@ -86,12 +107,25 @@ void FD3DSetup30::Set(FD3DRenderInterface *RI)
     RI->RenDev->DeferredState.Lighting = 0;
     RI->CurrentState->UseDynamicLighting = 0;
     RI->CurrentState->AmbientColor = 0;
-    SwitchLightsOff(RI);
+    for (INT i = 0; i < 8; i++) {
+        UD3DRenderDevice *RenDev = RI->RenDev;
+        RenDev->DeferredState.LightEnabled[i] = 0;
+        FRenderState *State = RI->CurrentState;
+        State->LightEnabled[i] = 0;
+    }
     RI->RenDev->DeferredState.Ambient = 0xff000000;
 
-    ReleaseStatePasses(RI);
+    for (i = 0; i < RI->CurrentState->NumPasses; i++) {
+        FRenderState *State = RI->CurrentState;
+        State->Passes[i]->RefCount--;
+        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
+        if (!Pass->RefCount) {
+            RI->MaterialStates.AddItem(Pass);
+        }
+        RI->CurrentState->Passes[i] = 0;
+    }
     RI->CurrentState->NumPasses = 1;
-    RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+    RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
     FD3DMaterialState *Pass = RI->CurrentState->Passes[0];
 
     Pass->Stages[0].Matrix = FMatrix(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1);
@@ -116,8 +150,8 @@ void FD3DSetup30::Set(FD3DRenderInterface *RI)
     Pass->StagesUsed = 2;
     Pass->NumPixelShaderConstants = 1;
     Pass->PixelShader = RI->RenDev->unk_30f68;
-    for (INT i = 1; i < 8; i++) {
-        RI->CurrentState->Passes[i] = GetPass(RI->MaterialStates, RI->CurrentState->Passes[0]);
+    for (i = 1; i < 8; i++) {
+        RI->CurrentState->Passes[i] = RI->MaterialStates.Get(RI->CurrentState->Passes[0]);
     }
     RI->EnableColorWrite(0, 0, 1, 0);
 }
@@ -132,10 +166,23 @@ A pass through a vertex shader that takes its texture coordinates from the posit
 void FD3DSetup58::Set(FD3DRenderInterface *RI)
 {
     SetShaderTransforms(RI);
-    ReleasePasses(RI);
-    RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+    // Give up the passes of the current state. A state that nobody holds is free for reuse.
+    for (INT i = 0; i < RI->CurrentState->NumPasses; i++) {
+        RI->CurrentState->Passes[i]->RefCount--;
+        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
+        if (!Pass->RefCount) {
+            RI->MaterialStates.AddItem(Pass);
+        }
+        RI->CurrentState->Passes[i] = 0;
+    }
+    RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
     RI->CurrentState->NumPasses = 1;
-    SwitchLightsOff(RI);
+    for (i = 0; i < 8; i++) {
+        UD3DRenderDevice *RenDev = RI->RenDev;
+        RenDev->DeferredState.LightEnabled[i] = 0;
+        FRenderState *State = RI->CurrentState;
+        State->LightEnabled[i] = 0;
+    }
 
     FD3DMaterialState *Pass = RI->CurrentState->Passes[0];
     RI->SetZBias(1);
@@ -171,11 +218,24 @@ void FD3DSetup68::Set(FD3DRenderInterface *RI)
     RI->RenDev->DeferredState.Lighting = 0;
     RI->CurrentState->UseDynamicLighting = 0;
     RI->CurrentState->AmbientColor = 0;
-    SwitchLightsOff(RI);
+    for (INT i = 0; i < 8; i++) {
+        UD3DRenderDevice *RenDev = RI->RenDev;
+        RenDev->DeferredState.LightEnabled[i] = 0;
+        FRenderState *State = RI->CurrentState;
+        State->LightEnabled[i] = 0;
+    }
 
-    ReleasePassesExpanded(RI);
+    // Give up the passes of the current state. A state that nobody holds is free for reuse.
+    for (i = 0; i < RI->CurrentState->NumPasses; i++) {
+        RI->CurrentState->Passes[i]->RefCount--;
+        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
+        if (!Pass->RefCount) {
+            RI->MaterialStates.AddItem(Pass);
+        }
+        RI->CurrentState->Passes[i] = 0;
+    }
     RI->CurrentState->NumPasses = 1;
-    RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+    RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
     FD3DMaterialState *Pass = RI->CurrentState->Passes[0];
 
     Pass->Stages[0].Texture = 0;
@@ -222,11 +282,24 @@ void FD3DSetup70::Set(FD3DRenderInterface *RI)
     RI->RenDev->DeferredState.Lighting = 0;
     RI->CurrentState->UseDynamicLighting = 0;
     RI->CurrentState->AmbientColor = 0;
-    SwitchLightsOff(RI);
+    for (INT i = 0; i < 8; i++) {
+        UD3DRenderDevice *RenDev = RI->RenDev;
+        RenDev->DeferredState.LightEnabled[i] = 0;
+        FRenderState *State = RI->CurrentState;
+        State->LightEnabled[i] = 0;
+    }
 
-    ReleasePassesExpanded(RI);
+    // Give up the passes of the current state. A state that nobody holds is free for reuse.
+    for (i = 0; i < RI->CurrentState->NumPasses; i++) {
+        RI->CurrentState->Passes[i]->RefCount--;
+        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
+        if (!Pass->RefCount) {
+            RI->MaterialStates.AddItem(Pass);
+        }
+        RI->CurrentState->Passes[i] = 0;
+    }
     RI->CurrentState->NumPasses = 1;
-    RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+    RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
     FD3DMaterialState *Pass = RI->CurrentState->Passes[0];
 
     Pass->Stages[0].Texture = 0;

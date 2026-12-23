@@ -33,7 +33,20 @@ public:
     INT ArrayNum;
     INT ArrayMax;
 
-    INT Add(INT Count, INT ElementSize);
+    INT Add(INT Count, INT ElementSize)
+    {
+        INT Index = ArrayNum;
+        ArrayNum += Count;
+        if (ArrayNum > ArrayMax) {
+            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+            if (!Data) {
+                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
+            } else {
+                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
+            }
+        }
+        return Index;
+    }
     void Remove(INT Index, INT Count, INT ElementSize);
     void Empty()
     {
@@ -104,13 +117,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
 }
 
 template<class T> inline T *Cast(UObject *Src)
-{
-    return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
-}
-
-// FAKEMATCH: the original has one inline Cast. The retail link expands most uses and calls the
-// out-of-line copy from a few, and this twin stands for the called uses.
-template<class T> __declspec(noinline) T *CastCalled(UObject *Src)
 {
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
 }
@@ -563,7 +569,22 @@ public:
         ((FD3DMaterialState **)Data)[Index] = Item;
         return Index;
     }
-    FD3DMaterialState *Get(FD3DMaterialState *Template);
+    FD3DMaterialState *Get(FD3DMaterialState *Template)
+    {
+        FD3DMaterialState *State;
+        if (ArrayNum) {
+            INT Index = ArrayNum - 1;
+            State = ((FD3DMaterialState **)Data)[Index];
+            Remove(Index, 1, sizeof(FD3DMaterialState *));
+        } else {
+            State = new(L"D3DMaterialState") FD3DMaterialState;
+        }
+        if (Template) {
+            appMemcpy(State, Template, sizeof(FD3DMaterialState));
+        }
+        State->RefCount = 1;
+        return State;
+    }
 };
 
 struct D3DCOLORVALUE {

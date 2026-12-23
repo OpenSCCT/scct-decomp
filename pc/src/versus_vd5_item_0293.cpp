@@ -11,6 +11,7 @@
 #include "versus_malloc.h"
 #include "versus_cache_ids.h"
 #include "versus_core_math.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 #define RESULT_DECL void *const Result
@@ -84,12 +85,14 @@ public:
     virtual void Slot23(); virtual void Slot24(); virtual void Slot25();
     virtual INT MaterialUSize();                                   // +0x68
     virtual INT MaterialVSize();                                   // +0x6c
+
+    BYTE unk_4[0x28 - 0x04];
 };
 
 class AActor : public UObject
 {
 public:
-    BYTE unk_4[0x1a0 - 0x04];
+    BYTE unk_28[0x1a0 - 0x28];
     void *Region;                                                  // +0x1a0
 };
 class UMaterial : public UObject {};
@@ -135,14 +138,7 @@ public:
     INT Precaching;                                                // +0x14c
 };
 
-class UCanvas
-{
-public:
-    BYTE unk_0[0x78];
-    UViewport *Viewport;                                           // +0x78
-    FCanvasUtil *pCanvasUtil;                                      // +0x7c
-    void execDrawPortal(FFrame &Stack, RESULT_DECL);
-};
+#include "versus_engine_canvas.h"
 
 struct FFrame
 {
@@ -306,6 +302,8 @@ public:
     INT Initialised;                                               // +0x4ae0
 };
 void SceneNode_NoModel();                                          // 0x1090c0
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall Level_Initialise(ULevel *Level);                    // 0xf5830
 
 class FSceneNode : public FRenderBase
@@ -375,6 +373,8 @@ FActorSceneNode::FActorSceneNode(UViewport *InViewport, FRenderTarget *InRenderT
     SceneNode_Setup(this);
 }
 
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall Viewport_Precache(UViewport *Viewport);             // 0x10b050
 
 struct FPendingFlush

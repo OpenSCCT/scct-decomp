@@ -9,8 +9,8 @@
 
 #include "versus_build.h"
 #include "versus_unreal_object.h"
-#include "unreal_math.h"
-#include "versus_static_mesh_arrays.h"
+#include "versus_core_math.h"
+#include "versus_no_init_array_index.h"
 #include "windows_iunknown.h"
 #include "versus_core_exec.h"
 #include "versus_directsound_buffer.h"
@@ -26,11 +26,14 @@ class FVoiceChat;
 class UI3DL2Listener;
 struct FListenerProperties;
 
+extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, size_t Count);
+
 // An array without a capacity field; FSArray is the name its allocation tag gives.
 class FSArray {
 public:
     void *Data;
     INT ArrayNum;
+    FSArray() : Data(0), ArrayNum(0) {}
     ~FSArray()
     {
         if (Data) {
@@ -39,9 +42,33 @@ public:
         }
         ArrayNum = 0;
     }
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x11aa0
-    INT Add(INT Count, INT ElementSize);
-    INT __stdcall AddZeroed(INT ElementSize, INT Count);    // RVA 0x53e20
+    void Remove(INT Index, INT Count, INT ElementSize)      // RVA 0x11aa0
+    {
+        if (Count) {
+            memmove((BYTE *)Data + Index * ElementSize,
+                    (BYTE *)Data + (Index + Count) * ElementSize,
+                    (ArrayNum - (Index + Count)) * ElementSize);
+            ArrayNum -= Count;
+            if (ArrayNum == 0) {
+                GMalloc->Free(Data);
+                Data = 0;
+            } else {
+                Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
+            }
+        }
+    }
+    INT Add(INT Count, INT ElementSize)                     // RVA 0x3b5e0
+    {
+        INT Index = ArrayNum;
+        ArrayNum += Count;
+        if (!Data)
+            Data = ArrayNum * ElementSize > 0
+                ? GMalloc->Malloc(ArrayNum * ElementSize, L"FSArray::Add") : 0;
+        else
+            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
+        return Index;
+    }
+    INT AddZeroed(INT ElementSize, INT Count);              // RVA 0x53e20
     void Empty()
     {
         ArrayNum = 0;
@@ -52,46 +79,15 @@ public:
     }
 };
 
-extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, size_t Count);
-
 template<class T> class TSArray : public FSArray {
 public:
+    TSArray() {}
     ~TSArray() { FSArray::Remove(0, ArrayNum, sizeof(T)); }
     T &operator()(INT i) { return *(T *)((BYTE *)Data + i * sizeof(T)); }
     INT Num() const { return ArrayNum; }
-    // FAKEMATCH: the original is FSArray::Add(Count, sizeof(T)), which the link expands here.
-    INT Add(INT Count = 1)
-    {
-        INT Index = ArrayNum;
-        ArrayNum += Count;
-        INT Bytes = ArrayNum * sizeof(T);
-        if (!Data)
-            Data = Bytes > 0 ? GMalloc->Malloc(Bytes, L"FSArray::Add") : 0;
-        else
-            Data = GMalloc->Realloc(Data, Bytes, L"FSArray");
-        return Index;
-    }
-    // FAKEMATCH: the original is a plain inline member. FSoundDevice::AllocateStream (0x20d110)
-    // matches only with this keyword.
-    __forceinline INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
-    void Remove(INT Index)
-    {
-        memmove(&(*this)(Index), &(*this)(Index + 1), (ArrayNum - Index - 1) * sizeof(T));
-        if (--ArrayNum == 0) {
-            GMalloc->Free(Data);
-            Data = 0;
-        } else {
-            Data = GMalloc->Realloc(Data, ArrayNum * sizeof(T), L"FSArray");
-        }
-    }
-};
-
-// A vector passed by value.
-// FAKEMATCH: the original is FVector, whose own copy constructor the shared header does not have.
-struct FVectorValue : public FVector {
-    FVectorValue(FLOAT InX, FLOAT InY, FLOAT InZ) : FVector(InX, InY, InZ) {}
-    FVectorValue(const FVector &V) { X = V.X; Y = V.Y; Z = V.Z; }
-    FVectorValue(const FVectorValue &V) { X = V.X; Y = V.Y; Z = V.Z; }
+    INT Add(INT Count = 1) { return FSArray::Add(Count, sizeof(T)); }
+    INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
+    void Remove(INT Index, INT Count = 1) { FSArray::Remove(Index, Count, sizeof(T)); }
 };
 
 // The actor, as far as the subsystem reads it.
@@ -217,15 +213,6 @@ public:
 
 struct FSoundSequence;
 
-// The sounds a sound object chooses from. The accessor stays a call in the executable.
-// FAKEMATCH: the original is the plain TArray<USound *>. The specialization keeps operator() out
-// of line.
-template<> class TArray<USound *> : public FArray {
-public:
-    USound *&operator()(INT Index);     // RVA 0xe59f0
-    INT Num() const { return ArrayNum; }
-};
-
 // The sound object, as far as the subsystem reads it.
 class FLazyLoader {
 public:
@@ -253,8 +240,8 @@ public:
     DWORD Flags;                        // +0x60, SOUND_ values
     FLOAT Volume;                       // +0x64
     FLOAT Radius;                       // +0x68
-    TArray<USound *> Sounds;            // +0x6c, what a multiple sound chooses from
-    TArray<INT>      Choices;           // +0x78, a rate, surface type or repeat count for each
+    TArrayNoInit<USound *> Sounds;      // +0x6c, what a multiple sound chooses from
+    TArray<INT>            Choices;     // +0x78, a rate, surface type or repeat count for each
 };
 
 // A list of sounds played one after the other: 0x34 bytes.
@@ -580,10 +567,10 @@ public:
     FLOAT GetPriority(UViewport *Listener, FVector Location, FLOAT Volume, FLOAT Radius,
                       DWORD Flags);
     USound *ChooseAtRandom(USound *Sound);
-    UBOOL GetOcclusion(BYTE &Surface, FLOAT &Volume, AActor *Actor, FVectorValue Location,
-                       FVectorValue Listener);
+    UBOOL GetOcclusion(BYTE &Surface, FLOAT &Volume, AActor *Actor, FVector Location,
+                       FVector Listener);
     USound *ChooseBySurface(USound *Sound, AActor *Actor, FVector Location);
-    UBOOL PlaySequence(FSoundSequence *Sequence, FVectorValue Location);
+    UBOOL PlaySequence(FSoundSequence *Sequence, FVector Location);
     UBOOL UpdateSequence(INT Index);
     UBOOL StartSound(AActor *Actor, INT Id, USound *Sound, const FVector &Location, FLOAT Volume,
                      FLOAT Radius, FLOAT Pitch, DWORD Flags, FLOAT unk_20, FLOAT unk_24,

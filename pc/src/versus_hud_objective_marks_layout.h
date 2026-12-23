@@ -2239,41 +2239,7 @@ public:
     void GetCharSize(TCHAR InCh, INT &Width, INT &Height);
 };
 
-// Engine.Canvas: 0x80 bytes
-class UCanvas : public UObject {
-public:
-    void ClippedPrint(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, UBOOL bCenter, const TCHAR *Text);
-    void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U, FLOAT V,
-                  FLOAT UL, FLOAT VL, FLOAT InZ, FColor Color);
-    void WrappedPrint(DWORD Draw, INT &XL, INT &YL, UFont *InFont, FLOAT ScaleX, FLOAT ScaleY,
-                      UBOOL Center, TCHAR *Text);
-    INT DrawGlyphLine(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT X, INT Y, const TCHAR *Text,
-                      UBOOL Clip);
-
-    UFont *Font;
-    FLOAT OrgX;
-    FLOAT OrgY;
-    FLOAT ClipX;
-    FLOAT ClipY;
-    FLOAT CurX;
-    FLOAT CurY;
-    FLOAT Z;
-    BYTE Style;
-    FLOAT CurYL;
-    FColor DrawColor;
-    BITFIELD bCenter : 1;
-    BITFIELD bNoSmooth : 1;
-    INT SizeX;
-    INT SizeY;
-    UFont *TinyFont;
-    UFont *SmallFont;
-    UFont *MedFont;
-    FName TinyFontName;
-    FName SmallFontName;
-    FName MedFontName;
-    UViewport *Viewport;
-    class FCanvasUtil *pCanvasUtil;
-};
+#include "versus_engine_canvas.h"
 
 // Whether Object is of a class or of one made from it. A class's product of
 // primes is divisible by the prime of each class it is made from.

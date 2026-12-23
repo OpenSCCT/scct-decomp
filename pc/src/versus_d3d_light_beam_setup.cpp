@@ -16,41 +16,6 @@
 #define LBF_Parallel 8
 #define LBF_ShadowDepth 0x10
 
-// Gives up the passes of the current state. A state that nobody holds is free for reuse.
-__forceinline void ReleasePasses(FD3DRenderInterface *RI)
-{
-    for (INT i = 0; i < RI->CurrentState->NumPasses; i++) {
-        FRenderState *State = RI->CurrentState;
-        State->Passes[i]->RefCount--;
-        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
-        if (!Pass->RefCount) {
-            RI->MaterialStates.AddItem(Pass);
-        }
-        RI->CurrentState->Passes[i] = 0;
-    }
-}
-
-// Takes a free state, or makes one, and copies the template to it.
-// FAKEMATCH: the original is FD3DMaterialStateArray::Get, 0x68e50. The retail link expands it in the
-// setups and calls it from the render interface; this twin stands for the expanded use.
-__forceinline FD3DMaterialState *GetPass(FD3DMaterialStateArray &States,
-    FD3DMaterialState *Template)
-{
-    FD3DMaterialState *State;
-    if (States.ArrayNum) {
-        INT Index = States.ArrayNum - 1;
-        State = ((FD3DMaterialState **)States.Data)[Index];
-        States.Remove(Index, 1, sizeof(FD3DMaterialState *));
-    } else {
-        State = new(L"D3DMaterialState") FD3DMaterialState;
-    }
-    if (Template) {
-        appMemcpy(State, Template, sizeof(FD3DMaterialState));
-    }
-    State->RefCount = 1;
-    return State;
-}
-
 // guess: the four textures at 0x30e30 are shadow maps, and each light says which one it uses.
 inline void *GetShadowMap(UD3DRenderDevice *RenDev, INT Index)
 {
@@ -74,9 +39,17 @@ void FD3DLightBeamSetup::SetMaterial(FD3DRenderInterface *RI, UMaterial *Materia
     // The beam takes no light itself.
     FSphere NoSphere(GMath_Zero, 0);
     RI->Setup->EnableLighting(RI, 0, 0, 0, 0, NoSphere);
-    ReleasePasses(RI);
+    for (INT i = 0; i < RI->CurrentState->NumPasses; i++) {
+        FRenderState *State = RI->CurrentState;
+        State->Passes[i]->RefCount--;
+        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
+        if (!Pass->RefCount) {
+            RI->MaterialStates.AddItem(Pass);
+        }
+        RI->CurrentState->Passes[i] = 0;
+    }
     RI->CurrentState->NumPasses = 1;
-    RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+    RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
 
     AEffectSource *Source = RI->unk_18;
     AActor *Light = Source->Light;

@@ -4,7 +4,6 @@
 // Each body follows the recorded unit of that function (versus_script_event_thunks.cpp,
 // versus_pawn_script_events.cpp, versus_vd3_item_0210.cpp and versus_sbase_pawn_pipe_top.cpp), which
 // declare their own classes. Never a unit.
-#define PAWN_ZERO_THROUGH_POINTER
 #include "versus_pawn_pipe_climb_layout.h"
 
 struct ASPlayerController_eventTopPipe_Parms {

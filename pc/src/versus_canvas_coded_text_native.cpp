@@ -16,7 +16,7 @@ void UCanvas::execDrawTextTRC(FFrame &Stack, RESULT_DECL)
         return;
     }
     INT XL = 0, YL = 0;
-    WrappedPrintCoded(Style, XL, YL, Font, ClipX * (1.0 / 640.0), ClipY * (1.0 / 480.0), bCenter,
+    WrappedPrintTRCButton(Style, XL, YL, Font, ClipX * (1.0 / 640.0), ClipY * (1.0 / 480.0), bCenter,
         *InText);
     CurX += XL;
     CurYL = Max(CurYL, static_cast<FLOAT>(YL));

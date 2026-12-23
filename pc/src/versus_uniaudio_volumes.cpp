@@ -1,5 +1,6 @@
 // versus_uniaudio_volumes.cpp -- the volume settings of the Versus UNIAudio subsystem
 #include "versus_uniaudio_subsystem.h"
+#include "versus_core_math_functions.h"
 
 
 // UUNIAudioSubsystem::SetSoundVolume

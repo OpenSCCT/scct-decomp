@@ -7,7 +7,6 @@
 inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
     : FVector(InNormal), W(InBase | InNormal)
 {
-    PlaneCheck(1);
 }
 
 // PointTriangleCheck -- does a cylinder at Center touch the triangle? Separating planes through each

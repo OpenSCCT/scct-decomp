@@ -5,7 +5,7 @@
     "size": 696,
     "inputs": [
       "src/versus_config_file_write.cpp",
-      "src/versus_config_text.h",
+      "src/versus_config_text_append.h",
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_malloc.h",
@@ -13,11 +13,12 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_config_text_append_users.cpp"
+      "src/versus_config_text_append_users.cpp",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "?Write@FConfigFile@@QAEKPBG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_config_file_write_70lx.obj src/versus_config_file_write.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_config_file_write_70lgx.obj src/versus_config_file_write.cpp",
     "identification": "Writes a configuration file back to disk when something changed: every section and its values, from the format strings and the call that saves a text. The append that is expanded is marked FAKEMATCH.",
     "link_bindings": {
       "__ehhandler$?Write@FConfigFile@@QAEKPBG@Z": {
@@ -28,7 +29,7 @@
         "va": 281086248,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?LineTerminator@@3QBGB": {
+      "??_C@_15JNBOKNOG@?$AA?$AN?$AA?6?$AA?$AA@": {
         "va": 281086208,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -82,29 +83,25 @@
         "?Driver_100e0@@YAKXZ"
       ],
       "stubs": [
-        "??1FString@@QAE@XZ",
         "??3@YAXPAX@Z",
-        "??YFString@@QAEAAV0@PBG@Z",
-        "?Add@FArray@@QAEHHH@Z",
         "?Escape@@YAXPAX@Z",
+        "?FailAssert@@YAXPBD@Z",
         "?GFileManager@@3PAVFFileManager@@A",
         "?GForceUnicodeSave@@3KA",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GNull@@3PAVFOutputDevice@@A",
         "?GetFile@@YAPAVFConfigFile@@XZ",
         "?GetName@@YAPBGXZ",
-        "?LineTerminator@@3QBGB",
+        "?OtherWork@@YAXXZ",
         "?Printf@FString@@SA?AV1@PBGZZ",
         "?Remove@FArray@@QAEXHHH@Z",
-        "?Text_Empty@@3QBGB",
-        "?Text_FArrayCstor@@3QBGB",
         "___CxxFrameHandler",
         "__except_list",
         "__imp__wcscpy",
         "__imp__wcslen"
       ],
-      "rebuilt_offset": 1072,
-      "rebuilt_address": 268439600,
+      "rebuilt_offset": 4464,
+      "rebuilt_address": 268439920,
       "fields": [
         [
           9,
@@ -119,7 +116,7 @@
         [
           128,
           "abs",
-          "?LineTerminator@@3QBGB"
+          "??_C@_15JNBOKNOG@?$AA?$AN?$AA?6?$AA?$AA@"
         ],
         [
           138,
@@ -174,7 +171,7 @@
         [
           281,
           "abs",
-          "?LineTerminator@@3QBGB"
+          "??_C@_15JNBOKNOG@?$AA?$AN?$AA?6?$AA?$AA@"
         ],
         [
           294,
@@ -224,7 +221,7 @@
         [
           449,
           "abs",
-          "?LineTerminator@@3QBGB"
+          "??_C@_15JNBOKNOG@?$AA?$AN?$AA?6?$AA?$AA@"
         ],
         [
           455,
@@ -283,23 +280,24 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?Write@FConfigFile@@QAEKPBG@Z": 268441120,
-        "??_C@_11LOCGONAA@?$AA?$AA@": 268443748,
-        "?LineTerminator@@3QBGB": 268443740,
+        "__ehhandler$?Write@FConfigFile@@QAEKPBG@Z": 268441600,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268443788,
+        "??_C@_15JNBOKNOG@?$AA?$AN?$AA?6?$AA?$AA@": 268443740,
         "??_C@_1O@DLFDJJNL@?$AA?$FL?$AA?$CF?$AAs?$AA?$FN?$AA?$CF?$AAs?$AA?$AA@": 268443724,
-        "?Printf@FString@@SA?AV1@PBGZZ": 268441003,
-        "??YFString@@QAEAAV0@PBG@Z": 268440994,
-        "??1FString@@QAE@XZ": 268440992,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268441434,
+        "??YFString@@QAEAAV0@PBG@Z": 268439824,
+        "??1FString@@QAE@XZ": 268439712,
         "??_C@_13NEIAEHFG@?$AA?$CC?$AA?$AA@": 268443720,
         "??_C@_1BI@CELPMFMG@?$AA?$CF?$AAs?$AA?$DN?$AA?$CF?$AAs?$AA?$CF?$AAs?$AA?$CF?$AAs?$AA?$CF?$AAs?$AA?$AA@": 268443696,
-        "__imp__wcslen": 268441008,
-        "?Add@FArray@@QAEHHH@Z": 268440995,
-        "__imp__wcscpy": 268441007,
-        "?GFileManager@@3PAVFFileManager@@A": 268440997,
-        "?appSaveStringToFile@@YAKABVFString@@PBGPAVFFileManager@@@Z": 268440336
+        "__imp__wcslen": 268441439,
+        "?Add@FArray@@QAEHHH@Z": 268439600,
+        "__imp__wcscpy": 268441438,
+        "?GFileManager@@3PAVFFileManager@@A": 268441427,
+        "?appSaveStringToFile@@YAKABVFString@@PBGPAVFFileManager@@@Z": 268440768
       },
       "constants": {
-        "??_C@_11LOCGONAA@?$AA?$AA@": 2
+        "??_C@_11LOCGONAA@?$AA?$AA@": 2,
+        "??_C@_15JNBOKNOG@?$AA?$AN?$AA?6?$AA?$AA@": 6
       },
       "writable_strings": {
         "??_C@_1O@DLFDJJNL@?$AA?$FL?$AA?$CF?$AAs?$AA?$FN?$AA?$CF?$AAs?$AA?$AA@": 14,
@@ -317,6 +315,13 @@
           "src/versus_config_text_append_users.cpp"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_config_text_append_users_ctx.obj src/versus_config_text_append_users.cpp"
+      },
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -324,13 +329,13 @@
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GX",
-        "/GL"
+        "/GL",
+        "/GX"
       ]
     },
     "match": {
       "bytes_sha256": "e1afb58ba207dc9fca54c619d2a0751ac744859f1f93cbf845bf29c589298165",
-      "inputs_sha256": "5f750465547c953b1761decbf64973d11d135d9bf7f71c5956c8c1c6472b0256"
+      "inputs_sha256": "32e2806fd4d052c0e4692cd94e0abe02a0c6a3317ade348418fb298c664e948d"
     }
   },
   {
@@ -941,7 +946,7 @@
         "?GetStr@FConfigCacheIni@@UAEPBGPBGK00@Z",
         "?GetText@@YAAAVFString@@XZ",
         "?Init@FConfigCacheIni@@UAEXPBG0K@Z",
-        "?LineTerminator@@3QBGB",
+        "?OtherWork@@YAXXZ",
         "?Printf@FString@@SA?AV1@PBGZZ",
         "?ProcessInputFileContents@FConfigFile@@QAEXAAVFString@@@Z",
         "?Remove@FArray@@QAEXHHH@Z",
@@ -959,7 +964,7 @@
         "__imp__wcscpy",
         "__imp__wcslen"
       ],
-      "rebuilt_offset": 1056,
+      "rebuilt_offset": 4128,
       "rebuilt_address": 268439584,
       "fields": [
         [
@@ -992,7 +997,7 @@
     },
     "match": {
       "bytes_sha256": "d25e2ae356f05f46eef9dfc2ef4b133e88e8085d563017b352aa64517e7217a7",
-      "inputs_sha256": "c50c62bd3eebc96e7297b8f14353983ea2d7af10a249b046b4913c1cf975614a"
+      "inputs_sha256": "d2ac7bded138ca56f296134a15468b8e019655d74f779cee97262c456c94e5ee"
     }
   },
   {
@@ -10602,7 +10607,7 @@
     },
     "match": {
       "bytes_sha256": "b6e598cf342981274d40617489ee31de994b8e47283fb71dfbf7ef7bcc934e47",
-      "inputs_sha256": "fd25b4c4a5ce7333268002b86bacf7f5c38ecf21f25faf93c9067f60b01ffeae"
+      "inputs_sha256": "07d24faa7e31b6da8d2649c061d8643f6db133833abe703ee98e4a6a6d3b3d36"
     }
   },
   {
@@ -15387,9 +15392,11 @@
       "src/versus_unreal_actor.h",
       "src/unreal_containers.h",
       "src/unreal_math.h",
+      "src/versus_array_no_init.h",
       "src/versus_commandlet.h",
       "src/versus_unreal_pawn.h",
       "src/versus_canvas.h",
+      "src/versus_engine_canvas.h",
       "src/versus_projector_material.h",
       "src/versus_canvas_materials.h",
       "src/versus_material.h",
@@ -15418,8 +15425,7 @@
       "src/versus_player_profile_class.h",
       "src/versus_softbody_classes.h",
       "src/versus_memory_operators.h",
-      "src/versus_malloc.h",
-      "src/versus_array_no_init.h"
+      "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "??1UPackage@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -15445,7 +15451,7 @@
     "identification": "UPackage::~UPackage at RVA 0x155b0 of the Versus executable. It installs the vtable at RVA 0x30d1f0 (22 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the UObject destructor at RVA 0x15ee0. Name: the UClass registration at RVA 0x3f940 registers Core.Package (hardcoded name table), 0x34 bytes, with the placement constructor at RVA 0x3e380, which installs this vtable.",
     "match": {
       "bytes_sha256": "6122b5f11a24191f45af2618c17a1e5d02f7879793d04987edd404984c64f1d8",
-      "inputs_sha256": "927a05f018cd770b91cb80fc7b90f2b43073d58904f8b34ea839e6c1d5533658"
+      "inputs_sha256": "2c622fc2fdc80231ed87e9e39c559be9ce3f103fa800d3de8c02a5a908f12485"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -15478,9 +15484,11 @@
       "src/versus_unreal_actor.h",
       "src/unreal_containers.h",
       "src/unreal_math.h",
+      "src/versus_array_no_init.h",
       "src/versus_commandlet.h",
       "src/versus_unreal_pawn.h",
       "src/versus_canvas.h",
+      "src/versus_engine_canvas.h",
       "src/versus_projector_material.h",
       "src/versus_canvas_materials.h",
       "src/versus_material.h",
@@ -15509,8 +15517,7 @@
       "src/versus_player_profile_class.h",
       "src/versus_softbody_classes.h",
       "src/versus_memory_operators.h",
-      "src/versus_malloc.h",
-      "src/versus_array_no_init.h"
+      "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "??_GUPackage@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -15537,7 +15544,7 @@
     },
     "match": {
       "bytes_sha256": "4976713081c3203033d6cf5011bf33466cf7bb2c34492a6d61a234a11b4530fc",
-      "inputs_sha256": "3f5e2f6f3515aefcb49fee618d731a1da384898e03e968ed8a05dc1778c01a27"
+      "inputs_sha256": "644fc0fefd1cadcd370609c73d18941f16447316093093b8cbadab425792e633"
     }
   },
   {
@@ -16435,10 +16442,12 @@
       "src/versus_unreal_actor.h",
       "src/unreal_containers.h",
       "src/unreal_math.h",
+      "src/versus_array_no_init.h",
       "src/versus_commandlet.h",
       "src/versus_unreal_interaction.h",
       "src/versus_unreal_pawn.h",
       "src/versus_canvas.h",
+      "src/versus_engine_canvas.h",
       "src/versus_projector_material.h",
       "src/versus_canvas_materials.h",
       "src/versus_material.h",
@@ -16465,8 +16474,7 @@
       "src/versus_softbody_classes.h",
       "src/versus_window_classes.h",
       "src/versus_memory_operators.h",
-      "src/versus_malloc.h",
-      "src/versus_array_no_init.h"
+      "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "??1UTextBufferFactory@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16501,7 +16509,7 @@
     },
     "match": {
       "bytes_sha256": "7bcfaa71a618f9ad10f1e3d6f799f797222c733866fa613635feb45f42ee0751",
-      "inputs_sha256": "3016dd44339bc594820ab210ef92a2222dfacdf01b5bb4194a920fda737a7113"
+      "inputs_sha256": "dcb6693bc04cb27a820bc1f511ddccd3829d0ca155a7c344061cda9a4474387a"
     }
   },
   {
@@ -16524,10 +16532,12 @@
       "src/versus_unreal_actor.h",
       "src/unreal_containers.h",
       "src/unreal_math.h",
+      "src/versus_array_no_init.h",
       "src/versus_commandlet.h",
       "src/versus_unreal_interaction.h",
       "src/versus_unreal_pawn.h",
       "src/versus_canvas.h",
+      "src/versus_engine_canvas.h",
       "src/versus_projector_material.h",
       "src/versus_canvas_materials.h",
       "src/versus_material.h",
@@ -16554,8 +16564,7 @@
       "src/versus_softbody_classes.h",
       "src/versus_window_classes.h",
       "src/versus_memory_operators.h",
-      "src/versus_malloc.h",
-      "src/versus_array_no_init.h"
+      "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "??_GUTextBufferFactory@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16582,7 +16591,7 @@
     },
     "match": {
       "bytes_sha256": "4976713081c3203033d6cf5011bf33466cf7bb2c34492a6d61a234a11b4530fc",
-      "inputs_sha256": "4044679e7fc4c9686a62baee7645e842cf1d92807f1cfbf7734476d43945f9d3"
+      "inputs_sha256": "43d58376edc1717943c198517dada902d9e7e12ca5a1378eff0f7b71cdf2c295"
     }
   },
   {
@@ -18257,7 +18266,7 @@
     },
     "match": {
       "bytes_sha256": "973fd5a0178d3d08c28e2962e24f2f5bb43e69ec3c1efa69582e20e350058f5d",
-      "inputs_sha256": "b3f5b8c0ac7cb7abd8b56a1b16c1ec11dd7c86a4a1350b67bf7ccc6c8a2ebcb7"
+      "inputs_sha256": "977affa78377c245b72f2dd88d681ad9e62395cb42df24566051edab73ace2bb"
     }
   },
   {
@@ -19628,7 +19637,7 @@
     },
     "match": {
       "bytes_sha256": "0790c7b747b13a1f049cbb6559a066f4550bdac66e270f35e24b480cf617d55c",
-      "inputs_sha256": "a18828d09de2f8ba961fe9e007b76d29f18e6607bbe1d6dfb149572268c114f3"
+      "inputs_sha256": "2ebe4b1db2b4703264b518df75d4ed22d4bb9daf56a0abca464d59827cef4a6e"
     }
   },
   {
@@ -19952,7 +19961,7 @@
     },
     "match": {
       "bytes_sha256": "f7c6d74474f879c1d4392935ab2e52204e3cd897418134ef06c2e541c52e9cc1",
-      "inputs_sha256": "3a88283aecdcdb0718a2330051f1879264ab01ff73fd6cd699670321dd848641"
+      "inputs_sha256": "e2a52c2f45b8550c0efce57db3d8c1c93142df8ff08a47a7dd1d6ee8e317e1de"
     }
   },
   {
@@ -20444,7 +20453,7 @@
     },
     "match": {
       "bytes_sha256": "4a75ca785a84f41dd94a2cd4bc1785749ea4ba702214a27d618c5efed4add25d",
-      "inputs_sha256": "46a162617c3b4372b29c09d2eac771d5d55f617a15448d2cf14b9f7324da9b0b"
+      "inputs_sha256": "04d4b3fa4965b278aba5bc5ee4c8428863b21f2f84000dc0b778e220c79fc879"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -21590,7 +21599,7 @@
     },
     "match": {
       "bytes_sha256": "7619e2534f821a548baa36d9df73ad320ab36f70c6116f4458d40f9f5abea07a",
-      "inputs_sha256": "55ed678fde33cb74dd270b2d24de3ecca017b61985c05ad71a98be554a57e8d5"
+      "inputs_sha256": "97d1fe8215425e210bfea68869085dfb19430bfb66753d2ceb50ad39c118ec2c"
     }
   },
   {
@@ -23076,7 +23085,7 @@
     },
     "match": {
       "bytes_sha256": "ed98e452846806376bf38921ce6bcd17d608ac05a7bc51c00a20800770e8a935",
-      "inputs_sha256": "d7e1673dbeb7c6be6755b0f3dfd05250bb12d688f6d53a8dfecb1da4dbdf95e9"
+      "inputs_sha256": "3d224d78d5da78614fc319e5599d63f34ac29092bdbe295b4a0e8ca489286ed9"
     }
   },
   {
@@ -23278,7 +23287,7 @@
     },
     "match": {
       "bytes_sha256": "cd38c101e46b185bc32b47359dc14945f94a759f8e7abee4b12f1f916296657b",
-      "inputs_sha256": "189b8d66e4a6c3c00e586a28f636e12a18c179e5cdd636a1c38068cb0a0949cf"
+      "inputs_sha256": "7c0add07ff64f46a1d87ad8896ade875eca25d277b7bd794db4edb846686f84e"
     }
   },
   {
@@ -23480,7 +23489,7 @@
     },
     "match": {
       "bytes_sha256": "64a5c625d972b092279ea64d788bf7c3d5641b46867ac130797287808ada2896",
-      "inputs_sha256": "2fecad4ef4559a4238cfc4ce4219c45df9c84804bd66207a010bdea14b5acb2c"
+      "inputs_sha256": "42db1877add32498d51ca07260b6353ffd7ceebdfa38a534cc57cef28f459e56"
     }
   },
   {
@@ -26164,7 +26173,7 @@
     },
     "match": {
       "bytes_sha256": "a394d525ba0df41908be330925b8c82f9f209fc5d970497c89836cc49d979c9f",
-      "inputs_sha256": "7603acd47c9216c9d0c9e8941b8dffef8bf267eecb341f1238aebe6d86d1a36b"
+      "inputs_sha256": "469d3c16f79e1201b920744cd52bc4c8494b2bd8acecd17a07e594455a8e3132"
     }
   },
   {
@@ -26343,7 +26352,7 @@
     },
     "match": {
       "bytes_sha256": "dd41321d18b1fe64c16a31df5e06400680cbf56694836e2b92e262e58aeb1290",
-      "inputs_sha256": "62f82b644581665c9806aa4487a4ce97005468e1c85417a9d876a63f7bd32728"
+      "inputs_sha256": "3fd5e8016a195ca43d82e43ffa63fedf51604efe1a585468c644d50284c2a74c"
     }
   },
   {
@@ -27201,7 +27210,7 @@
     },
     "match": {
       "bytes_sha256": "f6dc2a74b0052bf4969118a65d00065400c104649f7757bb7109740609ed8550",
-      "inputs_sha256": "4c34ed8675d764fa107c5e82f2c60b668da0b4bcbb51209eec7b7f88719e7b30"
+      "inputs_sha256": "faf32dff09a576becd0f820e23e9fd426b9a1dc45716622ee92ade14aeab2c19"
     }
   },
   {
@@ -27413,7 +27422,7 @@
     },
     "match": {
       "bytes_sha256": "6d5b59600a9bd06a2cfc863e651417a7fdcb55a76c840f41b49b84d9e64a2667",
-      "inputs_sha256": "6840d8332496d36d57583d5d1ba2851d4eaed153b1d8172ba150e71a19499892"
+      "inputs_sha256": "56b6a44bd9264d3d8452ef19642648938a19219b216e20a9f2a5e325e3454d3a"
     }
   },
   {
@@ -27561,7 +27570,7 @@
     },
     "match": {
       "bytes_sha256": "ea16156b8b104f6f8dd0b425651bcbd98800c907ec04125a5d3eb37ab0aa5b42",
-      "inputs_sha256": "568ca5cd9a17e6627a6b2f4215eeacd95bf2bd22f5b0fa74fa1f0c8298c160d4"
+      "inputs_sha256": "7a317e110ab4e62a32439c13f4a87cedce3b37d8d87ebf5fbfb1458fde1bfadf"
     }
   },
   {
@@ -27690,7 +27699,7 @@
     },
     "match": {
       "bytes_sha256": "9fe9c27b02da462321663c9fc68632c2a81da2eb83dff0ea5841e2c030adf134",
-      "inputs_sha256": "4a7cafcf7297fc2addb54c6d131d815c6aecd120eebde29abd61c0b11447be52"
+      "inputs_sha256": "3976d80649dc2d349d165da9e24b238f3d3df04d3f3e915f17779e35f21c849f"
     }
   },
   {
@@ -28082,7 +28091,7 @@
     },
     "match": {
       "bytes_sha256": "7d19b3d9174bbdb4cb8ec636fd2f03c90227202c9ff96b46a5340b1cafb89b45",
-      "inputs_sha256": "732722eb04dd5c1b6870fefeef3230282595fab6854a2fdf952426c131f37b26"
+      "inputs_sha256": "d0d2f6a7575cdf45be957bcae9f8e15e0e1450d3aa4a67706e400e9f7de9366c"
     }
   },
   {
@@ -28552,7 +28561,7 @@
     },
     "match": {
       "bytes_sha256": "61e9438d2ddfa296e249a11132f20be8e1c9965e58cc288184b6aeddec830c74",
-      "inputs_sha256": "2b5731fe88968fee43efedb6366673197581127c8e5a61704bfe4578b4a4ea5e"
+      "inputs_sha256": "b7c65f6254c8b94d4e0e03f85b31877b86c62e5b6ec11031975db3e05eff4415"
     }
   },
   {
@@ -29047,7 +29056,7 @@
     },
     "match": {
       "bytes_sha256": "12d6969157b478eb254527c35a0c6d7192a7e1b5a96ba3058585d4c2a7feaf39",
-      "inputs_sha256": "07ffb858d42cf3ab226fe9a8bcd59ef2adf04a08fba61bdf57d0ee9e1011bfb1"
+      "inputs_sha256": "595a5a4fee387cb51f5288737be25396f2fc97cb4088884860ab36fcb3a4be03"
     }
   },
   {
@@ -29375,7 +29384,7 @@
     },
     "match": {
       "bytes_sha256": "9ebe79604d606fec6ce57d08afd9b683150f9806aa859f80b61328d480067743",
-      "inputs_sha256": "d9012738542c6f62eef8b40ebb1595964dd439babe6715d2ad56971ba6732886"
+      "inputs_sha256": "c0394e8da5e4a1929c266a39970c3196fe8134c27b2f420c56f2a0a1e09c0e62"
     }
   },
   {
@@ -29703,7 +29712,7 @@
     },
     "match": {
       "bytes_sha256": "414e10f0d84c378ab39cacc3f82ee12dff08290258589c987c6fe0bb7efa3244",
-      "inputs_sha256": "9b0b6085a7b0b59f0369f8b9c1f1cb3134e8cc1c62a9d703469fde68701149f3"
+      "inputs_sha256": "2b52957563af74f8b22c91d63546c326014695c2ad961955f2cea8357552d791"
     }
   },
   {
@@ -30107,7 +30116,7 @@
     },
     "match": {
       "bytes_sha256": "649f515ab4f38c6f37cae28876fbd05d6d29cee550336c1de4c17218d98bc1c4",
-      "inputs_sha256": "7d146160a4c7af97c75176a9a52a16268ddeff2d82835b315eae268ecbd52237"
+      "inputs_sha256": "0c2eb0465b8cceedacc9736d6f9d3b2f7fb165bf2bd05402b2ce405177526fa2"
     }
   },
   {
@@ -30155,7 +30164,7 @@
     },
     "match": {
       "bytes_sha256": "50152327aedaa35f5a50ec08106a7db85230df4e81509376ef055a86fd7e63e2",
-      "inputs_sha256": "608a84c76253590a1cc8023978b91288672169c296c21b7b7b64f68a2c29de0d"
+      "inputs_sha256": "4114c1acd291148ca3e3cc63f205f570195eb6b7a91bae5c2fea0ad6dea54a6e"
     }
   },
   {
@@ -30203,7 +30212,7 @@
     },
     "match": {
       "bytes_sha256": "5813bc73418d30a8a4d14d4fde0d3e9c5b9c0680dcbf785912e2ec8ddecc9d9a",
-      "inputs_sha256": "007f661208d907fe768652c3a108cc7efc1e774fc4bf0f6e2680cc0f0467677a"
+      "inputs_sha256": "9c6c6a5a4103b5c6c206322b05999755d3cd05db159c4dc00290d4c85ac5c338"
     }
   },
   {
@@ -30276,7 +30285,7 @@
     },
     "match": {
       "bytes_sha256": "945891c378aa0a3e28824f5e00d0a5dbde81aaefe94187559d4ed6f370c1ccca",
-      "inputs_sha256": "a5c4fa9c6dc82c913f9117c27206389874c3a5fa5afd62b248d7f17898281ecd"
+      "inputs_sha256": "cf23d2b8dae77d1d208e4ba8c8ac00037fa0eea19b2b63fb8ed559cc855e89dd"
     }
   },
   {
@@ -32751,7 +32760,7 @@
     },
     "match": {
       "bytes_sha256": "fdb32f6f242d066e08a7f0c78752a50e882803d0dfc1ce7c8f157b5225fb9446",
-      "inputs_sha256": "6be653fdbdb629867e76cdbca7f910529dd10cc27c60090a40a0663b39bd71cb"
+      "inputs_sha256": "f42d5d4e60a0da4a99556f6915160521659089e752892e29eea7948f6a52791b"
     }
   },
   {
@@ -33447,7 +33456,7 @@
     },
     "match": {
       "bytes_sha256": "72cda12682174b26c6c358affe3fb7fe6f9c757c055f2257b7fb17dcfe79b468",
-      "inputs_sha256": "2fc48e5ecd912a8ed3e2ab73187752c019096eb92444c8d539c2b6223ec9e9e4"
+      "inputs_sha256": "5bf2048537644ca52da6fe36538631392659e71df9a6930039022610468e862f"
     }
   },
   {
@@ -33718,7 +33727,7 @@
     },
     "match": {
       "bytes_sha256": "61f310228d8e7d5b34dca9f171f61235e34b8d35c6493240e3bc8cee336ebb1d",
-      "inputs_sha256": "df9f720ff3dce8bc3ad7474592042a794200cac2c20b800a848e3beefec5f93a"
+      "inputs_sha256": "71dc16de642dea8240fd57696a4c44ef621ee6e02a59f63a84327e239a7c04a6"
     }
   },
   {
@@ -33947,7 +33956,7 @@
     },
     "match": {
       "bytes_sha256": "3dc08eef6b08d4f60c16c5d4929e95f4895df987ace7f58e86ef1f21728542e1",
-      "inputs_sha256": "a9d30689bc3d1e717e06c07fdc3eb0a82964b9fd384ba69f4e51a32dc6df85dd"
+      "inputs_sha256": "ba22066b68b86e5dbc7fd46e1254f62c9dac0d2813912dfeac3673c3d2ffd07c"
     }
   },
   {
@@ -34108,7 +34117,7 @@
     },
     "match": {
       "bytes_sha256": "4ba9c200c60b6b8aa2ed6e31c87a0850faa17dbfab5cc8fadc78786b41f7c10f",
-      "inputs_sha256": "c96192b09c31d68fd67427b0bd087b4c4b5b1299db7d8283feb3b5586b06fb34"
+      "inputs_sha256": "0f3a712aec216c6b7f2a157389568cd7ce7ac682310e1a36e445386fd6c26a28"
     }
   },
   {
@@ -34158,7 +34167,7 @@
     },
     "match": {
       "bytes_sha256": "f06d50ee1400d9b7137f625362d486e47e13051c1fd676fa99760bc5ee29b0a4",
-      "inputs_sha256": "3fdb551e2d3b6c75c0777d8593427fad60c24e88f6a5b2be11e6748b07e90ab3"
+      "inputs_sha256": "71fc470f97d72110bdfe9fe405798ae3180cfcde7840141b8914081d7dd507a5"
     }
   },
   {
@@ -34204,7 +34213,7 @@
     },
     "match": {
       "bytes_sha256": "74037ab395ace87aa9035d36fb8240326c9b65504c6f85d19b72dd278ee91ee7",
-      "inputs_sha256": "14d18b93d3173aaba74459b3bd1f17c38856f8e51e88699e12fd86295e6ffa94"
+      "inputs_sha256": "e83b5859deda75322a469593ea76e5feaa05ce0f428e41012b94f7003475373c"
     }
   },
   {
@@ -34404,7 +34413,7 @@
     },
     "match": {
       "bytes_sha256": "19612846efaaaa4205c6e922c1c000911c87148f7826951f7aea20361f754fdd",
-      "inputs_sha256": "17e739b792597dc96a57ec8cf4207e3a7696f7f0e7703521b2385e98552d478f"
+      "inputs_sha256": "856911248bf8a3b14318df0dca90fd8850897f5d38891909dea4628e663178db"
     }
   },
   {
@@ -34705,13 +34714,13 @@
       "symbols": {
         "__ehhandler$?ParseParms@@YGXPAVUObject@@PBG@Z": 268440648,
         "?IterateToNext@?$TFieldIterator@VUProperty@@@@QAEXXZ": 268440512,
-        "?UObject_PrivateStaticClass@@3VUClass@@A": 268440613,
-        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268440611,
+        "?UObject_PrivateStaticClass@@3VUClass@@A": 268440612,
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268440610,
         "??0FString@@QAE@PBG@Z": 268440368,
         "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x4": 268448080,
         "??HFString@@QBE?AV0@PBG@Z": 268440608,
-        "?EmptyFStringText@@3QBGB": 268440609,
-        "?Parse@@YAKPBG0AAVFString@@@Z": 268440612,
+        "?EmptyFStringText@@3QBGB": 268448084,
+        "?Parse@@YAKPBG0AAVFString@@@Z": 268440611,
         "??1FString@@QAE@XZ": 268440464
       }
     },
@@ -34777,7 +34786,7 @@
     },
     "match": {
       "bytes_sha256": "0ad7b04df8a0385bee14aedbad2c2091ca11e8b792fac2e1c5cca08f41aa3b3f",
-      "inputs_sha256": "77e619db389214de88d50951e9c9710487cd43a6372399165e6e652e14e5a238"
+      "inputs_sha256": "e8cb7ed81fe093322e20abec5d38762ca591fb3463f81836480c868dae041726"
     }
   },
   {
@@ -36102,7 +36111,7 @@
     },
     "match": {
       "bytes_sha256": "79d7ad761d0b1118111e96ba7ff4fda1fe26ec99c94470d5b6e25c6c01bfa54f",
-      "inputs_sha256": "55e9b79f705227ad4631ec6e54f87d2d15fdc3c2f66b12f44e6c9c0081d21e22"
+      "inputs_sha256": "908bc615680d30355d1c501e6fb8b875a3f6b7ce1f2aa5e070a5864b7859fbab"
     }
   },
   {
@@ -36815,7 +36824,7 @@
     },
     "match": {
       "bytes_sha256": "8e005f2d2f2406b2219507b440f6fd759eec28cd961556c4d6dbc82311a9f311",
-      "inputs_sha256": "e7fcd4b8c88d59c98894cf6ffeb311b9be3b4a73977e81f1c9705309d6ee525c"
+      "inputs_sha256": "90848adbdbcd5136a381538476044208d4a9384bca0f4010847a82e6a26db093"
     }
   },
   {
@@ -36935,7 +36944,7 @@
     },
     "match": {
       "bytes_sha256": "b89eb80c32855ade50c2e314c2cd435e55d782d92b1d107b266e604752058da6",
-      "inputs_sha256": "48119fa0bffd1c16df678cfc711ddee65e5def0656734955fba489d2bb478a05"
+      "inputs_sha256": "848035afeae795836c47b288e9e0f7a837c6f6b1ab8fafb9dc2df8e26f08b0e8"
     }
   },
   {
@@ -37610,7 +37619,7 @@
     },
     "match": {
       "bytes_sha256": "73ec96b13937ccb3e3a4c3f86ffd9df21847cb2b4407cdd17693fa9288969962",
-      "inputs_sha256": "48b3b99ed3021683506776a8c04b8ec7782dff391abfa632185d777bdd35a566"
+      "inputs_sha256": "1bca99f35581c77a70a973c30c349993dafc34b7c5cab0b86ab6cf1ecabe7ce5"
     }
   },
   {
@@ -37703,7 +37712,7 @@
         "va": 277890272,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "$SG5236": {
+      "$SG5239": {
         "va": 281481192,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -37713,7 +37722,7 @@
       }
     },
     "coff_private_strings": {
-      "$SG5236": {
+      "$SG5239": {
         "utf16": 30
       }
     },
@@ -37727,7 +37736,7 @@
     },
     "match": {
       "bytes_sha256": "d1b0c4c8ed6c7d580358759817d26c9a5280251caf33461266af840550fe6af6",
-      "inputs_sha256": "d6e31d5feac9669e1a8d109e71857403adf4b144105c14f80f010aef78a69e67"
+      "inputs_sha256": "78a53c0745104c40e92b11d2d81fd7e6eaf026c9001cfa06716a4f05eab32e0c"
     }
   },
   {
@@ -37872,7 +37881,7 @@
     },
     "match": {
       "bytes_sha256": "c43adc655e10e7ca39abd4e0143f9c082788f392c48368db26e6e5d1fda58529",
-      "inputs_sha256": "20ac5db66a41d8c4904b6522f3e4c31f5a17fe18db2b5f6122abfc77fa67fa0c"
+      "inputs_sha256": "5de52b02f4077bf38872b3236abaebdf4bc6aa5202baf5f5684331bb6a8b630c"
     }
   },
   {
@@ -38064,7 +38073,7 @@
     },
     "match": {
       "bytes_sha256": "80c30519af4b91929b7ecb6a21b6e5de6a539861a343f16d6d7933e1d3dbcf90",
-      "inputs_sha256": "f02e87f323c9536f1c3ea206966e03934cac018b3fd903aa3b22310a2eb1ef94"
+      "inputs_sha256": "c6718d848af5ae972eea8c9f3d8b8b23b5d0c7fef273cc4f5f75e399e9bd408a"
     }
   },
   {
@@ -39208,8 +39217,8 @@
         ]
       ],
       "symbols": {
-        "?EmptyFStringText@@3QBGB": 268440561,
-        "__imp___wcsicmp": 268440569,
+        "?EmptyFStringText@@3QBGB": 268448104,
+        "__imp___wcsicmp": 268440568,
         "??1TPairStringString@@QAE@XZ": 268440288,
         "?Remove@FArray@@QAEXHHH@Z": 268440064,
         "?Rehash@TStringMap@@QAEXXZ": 268440368
@@ -39275,7 +39284,7 @@
     },
     "match": {
       "bytes_sha256": "f9c8d5d0d5206c66619ff23d524c6211753bbaa0540b136ef46670da9d93047d",
-      "inputs_sha256": "9f2a865987a44cffb97a5c8edc49e74b42f34e00bdb5039fe6dde3b551661ddb"
+      "inputs_sha256": "ab7445d4778f726cc2b00667e877dca84cccd283a7681e6b132e6dede44e8426"
     }
   },
   {
@@ -39352,7 +39361,7 @@
     },
     "match": {
       "bytes_sha256": "9dae8686da07c3ef64393bb1fd6b897faeacacb1b119c5a7f8528c204bc44b91",
-      "inputs_sha256": "8dd2365eed59e866397546d1bfcd62bd239fce7b09027480721ecbe6a2b260b5"
+      "inputs_sha256": "6b4e2d401ca03553a298e051f2f92f288ec6c2aadcc7eeeb658e4b04adae4490"
     }
   },
   {
@@ -40943,7 +40952,7 @@
     },
     "match": {
       "bytes_sha256": "11b0d4873ee2ef4c74fd5c9863f2946bfd36d6cd3505c14fe7a18492b0f2cc83",
-      "inputs_sha256": "e2f2611f5610abd3ce31ac28f9f90b082fea2db6e0e3da7edc0fa3d91bf5f725"
+      "inputs_sha256": "b73f2955d84fe8a1afd08f94b30f50fdb29ad202a5d2d07a769d1f2484b14b36"
     }
   },
   {
@@ -41016,7 +41025,7 @@
     },
     "match": {
       "bytes_sha256": "ff819ab33c520b671865dd22554bd15540771eaea4b41c109cfc77f9a526ffa0",
-      "inputs_sha256": "55bfe016fbb7dd91a22e5cbad33179a16f18b31e668958565a6bc80d8da02a9a"
+      "inputs_sha256": "1d963939df0d61a397c4a9f668b534ceab265da565c3a57cbc161e9bf61869e4"
     }
   },
   {
@@ -41089,7 +41098,7 @@
     },
     "match": {
       "bytes_sha256": "aa621ac4c31b13c17c5b331b1d4e80b61ecb45032447a0409300f34a77995962",
-      "inputs_sha256": "b7c2b71713ca7035ddea55e1bbbee0aadf1041dcfb5b8696d23c97a3f06a66f0"
+      "inputs_sha256": "db1e84937339e72031a058e35051cfceb5e0f099c721a1aaf819cf1f2f586f0a"
     }
   },
   {
@@ -41162,7 +41171,7 @@
     },
     "match": {
       "bytes_sha256": "40920b662d97c356eb3dea29510117d9268fa2dc3eada543a504540f2ced52e5",
-      "inputs_sha256": "b9f9e9d3ea9623ef616e1f213d32428fbc322d4ba06cb88a33ba964273a956a8"
+      "inputs_sha256": "44766635325f5ee14fef130122f0876ef153c8017e0b559747812cb71a4beb56"
     }
   },
   {
@@ -41235,7 +41244,7 @@
     },
     "match": {
       "bytes_sha256": "d6029c3b9d3ea465af280bfdeabbed8c04df6e74ab6e863f8ebd6b28966a216e",
-      "inputs_sha256": "03d536d3416e841aaf76c91758391704a701dfed81fdd7ef1d7a8ed8d6237885"
+      "inputs_sha256": "f418e85e734ad08a948767daa0d84b92a8ee779a3470035f0dbcc7ac186d811b"
     }
   },
   {
@@ -41308,7 +41317,7 @@
     },
     "match": {
       "bytes_sha256": "51f9aa080065f911a0cc2883047a4b7c63d3b88939b7d73e7316719c0a481f0a",
-      "inputs_sha256": "5e92453ad8ba50fa57a5f58d58e4b03a98a21750a7b1f70c10da8b39327243f4"
+      "inputs_sha256": "f00ce4c3b20d48d06e8d5fd13349b416b840de14f123fc917cb5d2ba8ebaa41b"
     }
   },
   {
@@ -41381,7 +41390,7 @@
     },
     "match": {
       "bytes_sha256": "b938415e33462bde52ca0a6860884c597f92c49ec6d14817c812e83f35f78a50",
-      "inputs_sha256": "6b392d51c99b6ef04e5e755124ea28f9072e3265f96fac4940e1d9eecfa33736"
+      "inputs_sha256": "3bd87dc0fe666c8848c8b752970a43193d3ce913125dff08996eae29ec3d58e4"
     }
   },
   {
@@ -41476,7 +41485,7 @@
     },
     "match": {
       "bytes_sha256": "082d717a3c07b9a2db27cc6766cdc81d69ea3bc455a8ee22fec98d66c4de4c0e",
-      "inputs_sha256": "c936a50d441b3b053d3632ffc889bd53a8268a255a63614d125ff9e7b5457f3a"
+      "inputs_sha256": "4c276116de107c607e86abbf11eede9a402ec5c651d838f1c3c1aa2121b27b6f"
     }
   },
   {
@@ -41614,7 +41623,7 @@
     },
     "match": {
       "bytes_sha256": "0b04a707db846d37907520e92d4d3d0d73f771d21c69098d195378a14b9c5fc1",
-      "inputs_sha256": "de9a78c2cb89865acd2e60ce20266419a3036ae307c6730db34a274d9d977e48"
+      "inputs_sha256": "aafb76afdaf32218fbd700a0800d1abf904b6c0aa80750de253171108dcfa07e"
     }
   },
   {
@@ -41687,7 +41696,7 @@
     },
     "match": {
       "bytes_sha256": "67e5cee050fa3747ff0364be3664f057554636e6e34b3f30fe0d61bdcabf4428",
-      "inputs_sha256": "1762a52a5a78ca3647a2fd511b5bb179169ebacbe8d68c64e496177fe629ef4e"
+      "inputs_sha256": "e4d6d568535d42e802994016f522e7650b0c590eb18e554e9a1bfd21b1db5a8b"
     }
   },
   {

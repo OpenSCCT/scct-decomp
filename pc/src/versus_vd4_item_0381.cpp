@@ -58,6 +58,8 @@ inline void *operator new(unsigned int, EInternal *Mem) { return Mem; }
 inline void operator delete(void *, EInternal *) {}
 
 class UnnamedClass_a5440;
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall UnnamedClass_a5440_Construct(UnnamedClass_a5440 *This); /* RVA 0xa5440 */
 
 class UnnamedClass_a5440 {

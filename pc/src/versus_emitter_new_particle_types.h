@@ -66,9 +66,7 @@ struct FVector {
         Z += V.Z;
         return *this;
     }
-    // FAKEMATCH: the original is a plain inline operator, 0x406e0. Retail's inliner left both calls
-    // out of line for a reason not found yet; noinline stands in for that decision.
-    __declspec(noinline) FVector operator*=(FLOAT Scale)
+    FVector operator*=(FLOAT Scale)
     {
         X *= Scale;
         Y *= Scale;

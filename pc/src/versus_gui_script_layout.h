@@ -360,51 +360,7 @@ public:
     UBaseGUIController *GUIController;
 };
 
-// Engine.Canvas: 0x80 bytes
-class UCanvas : public UObject {
-public:
-    void StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL, const TCHAR *Text);
-    void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U, FLOAT V,
-        FLOAT UL, FLOAT VL, FLOAT Z, FColor Color);
-    void DrawTileStretched(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT Width, FLOAT Height);
-    void DrawTileRect_102550(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT Width, FLOAT Height);
-    void DrawTileFull_102590(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT Width, FLOAT Height);
-    void DrawTileAspect_102600(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT Width, FLOAT Height,
-        BYTE Align);
-    void __cdecl DrawTextJustified(BYTE Justification, FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2,
-        const TCHAR *Format, ...);
-    // Expands the key tokens of a text in place. The name is invented.
-    void ReplaceTextTokens(TCHAR *Text);
-    static void __stdcall WrapStringToArray(UCanvas *Canvas, const TCHAR *Text,
-        TArray<FString> *OutArray, FLOAT Width, UFont *Font, TCHAR EOL);
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    UFont *Font;
-    FLOAT OrgX;
-    FLOAT OrgY;
-    FLOAT ClipX;
-    FLOAT ClipY;
-    FLOAT CurX;
-    FLOAT CurY;
-    FLOAT Z;
-    BYTE Style;
-    FLOAT CurYL;
-    FColor DrawColor;
-    BITFIELD bCenter : 1;
-    BITFIELD bNoSmooth : 1;
-    INT SizeX;
-    INT SizeY;
-    UFont *TinyFont;
-    UFont *SmallFont;
-    UFont *MedFont;
-    FName TinyFontName;
-    FName SmallFontName;
-    FName MedFontName;
-    UViewport *Viewport;
-    INT pCanvasUtil;
-};
+#include "versus_engine_canvas.h"
 
 // Engine.Interactions: 0x28 bytes
 class UInteractions : public UObject {

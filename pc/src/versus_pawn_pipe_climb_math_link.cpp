@@ -4,7 +4,6 @@
 // The bodies are those of the recorded units of these addresses (versus_vd3_item_0151.cpp to
 // 0156.cpp, 0206.cpp, versus_vd4_item_0211.cpp). versus_pawn_pipe_climb_math_users.cpp holds some of
 // them to the ordinary member convention. Never a unit.
-#define PAWN_ZERO_THROUGH_POINTER
 #include "versus_pawn_pipe_climb_layout.h"
 
 // 0x40540

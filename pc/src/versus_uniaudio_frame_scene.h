@@ -10,7 +10,7 @@
 
 #include "versus_build.h"
 #include "versus_unreal_object.h"
-#include "versus_static_mesh_arrays.h"
+#include "versus_no_init_array_index.h"
 #include "windows_iunknown.h"
 #include "versus_core_exec.h"
 #include "versus_sound_globals.h"
@@ -158,7 +158,7 @@ public:
             Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
         return Index;
     }
-    INT __stdcall AddZeroed(INT ElementSize, INT Count);    // RVA 0x53e20
+    INT AddZeroed(INT ElementSize, INT Count);    // RVA 0x53e20
     void Empty()
     {
         ArrayNum = 0;
@@ -176,14 +176,11 @@ public:
     __forceinline ~TSArray() { FSArray::Remove(0, ArrayNum, sizeof(T)); }
     T &operator()(INT i) { return *(T *)((BYTE *)Data + i * sizeof(T)); }
     INT Num() const { return ArrayNum; }
-    // FAKEMATCH: the original is FSArray::Add(Count, sizeof(T)), which the link expands here.
     INT Add(INT Count = 1)
     {
         return FSArray::Add(Count, sizeof(T));
     }
-    // FAKEMATCH: the original is a plain inline member. FSoundDevice::AllocateStream (0x20d110)
-    // matches only with this keyword.
-    __forceinline INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
+    INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
     void Remove(INT Index)
     {
         memmove(&(*this)(Index), &(*this)(Index + 1), (ArrayNum - Index - 1) * sizeof(T));
@@ -413,15 +410,6 @@ public:
 
 struct FSoundSequence;
 
-// The sounds a sound object chooses from. The accessor stays a call in the executable.
-// FAKEMATCH: the original is the plain TArray<USound *>. The specialization keeps operator() out
-// of line.
-template<> class TArray<USound *> : public FArray {
-public:
-    USound *&operator()(INT Index);     // RVA 0xe59f0
-    INT Num() const { return ArrayNum; }
-};
-
 // The sound object, as far as the subsystem reads it.
 class FLazyLoader {
 public:
@@ -449,8 +437,8 @@ public:
     DWORD Flags;                        // +0x60, SOUND_ values
     FLOAT Volume;                       // +0x64
     FLOAT Radius;                       // +0x68
-    TArray<USound *> Sounds;            // +0x6c, what a multiple sound chooses from
-    TArray<INT>      Choices;           // +0x78, a rate, surface type or repeat count for each
+    TArrayNoInit<USound *> Sounds;      // +0x6c, what a multiple sound chooses from
+    TArray<INT>            Choices;     // +0x78, a rate, surface type or repeat count for each
 };
 
 // A list of sounds played one after the other: 0x34 bytes.

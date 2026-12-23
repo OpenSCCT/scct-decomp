@@ -20,7 +20,7 @@ UBOOL UUNIAudioSubsystem::UpdateSequence(INT Index)
     FSoundSequence *Sequence = Device.Sources(Index).Sequence;
     if (IsSourceFinished(Device, &Device.Sources(Index))
         || (Sequence->EndTime != 0.0 && appSeconds() >= Sequence->EndTime)) {
-        FVectorValue Location = Device.Sources(Index).Location;
+        FVector Location = Device.Sources(Index).Location;
         Device.Sources(Index).Sequence = 0;
         StopSource(Index);
         PlaySequence(Sequence, Location);

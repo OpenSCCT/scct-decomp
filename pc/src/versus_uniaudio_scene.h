@@ -4,20 +4,6 @@
 
 #include "versus_uniaudio_playback.h"
 
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) { X = V.X; Y = V.Y; Z = V.Z; W = InW; }
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) { X = InX; Y = InY; Z = InZ; W = InW; }
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FPlane TransformFPlane(const FPlane &P) const;      // RVA 0x4fe60
-};
-
 class FRenderInterface;
 
 // A view of a level. The executable names none of these classes.

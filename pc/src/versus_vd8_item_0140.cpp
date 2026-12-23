@@ -4,7 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"
-
+#include "versus_unreal_object.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
@@ -46,28 +46,7 @@ public:
     virtual INT MaterialVSize();    // 0x6c
 };
 
-class UCanvas
-{
-public:
-    virtual void Vf00();
-    BYTE unk_04[0x28];
-    FLOAT OrgX;         // 0x2c
-    FLOAT OrgY;         // 0x30
-    FLOAT ClipX;        // 0x34
-    FLOAT ClipY;        // 0x38
-    FLOAT CurX;         // 0x3c
-    FLOAT CurY;         // 0x40
-    FLOAT Z;            // 0x44
-    BYTE Style;         // 0x48
-    FLOAT CurYL;        // 0x4c
-    FColor DrawColor;   // 0x50
-
-    void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL,
-                  FLOAT U, FLOAT V, FLOAT UL, FLOAT VL, FLOAT Z, FColor Color);
-    void DrawTileStretched(UMaterial *Mat, FLOAT Left, FLOAT Top, FLOAT AWidth, FLOAT AHeight);
-    void DrawTileBound(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL);
-    void DrawTileScaleBound(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL);
-};
+#include "versus_engine_canvas.h"
 
 class UGUIStyles
 {

@@ -8,20 +8,12 @@
 #include "versus_malloc.h"
 #include "versus_core_globals.h"
 #include "versus_core_math.h"
-
-
-#define RESULT_DECL void *const Result
+#include "versus_unreal_object.h"
 
 class UObject;
 struct FFrame;
 typedef void (UObject::*Native)(FFrame &TheStack, RESULT_DECL);
 extern Native GNatives[];
-
-class UObject
-{
-public:
-    void *VfTable_Dummy;
-};
 
 struct FOutputDevice
 {
@@ -50,25 +42,7 @@ template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B;
 
 class UMaterial;
 
-class UCanvas : public UObject
-{
-public:
-    BYTE unk_4[0x2c - 0x04];
-    FLOAT OrgX;      // 0x2c
-    FLOAT OrgY;      // 0x30
-    FLOAT ClipX;     // 0x34
-    FLOAT ClipY;     // 0x38
-    FLOAT CurX;      // 0x3c
-    FLOAT CurY;      // 0x40
-    FLOAT Z;         // 0x44
-    BYTE Style;      // 0x48
-    FLOAT CurYL;     // 0x4c
-    FColor DrawColor; // 0x50
-
-    void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL,
-                  FLOAT U, FLOAT V, FLOAT UL, FLOAT VL, FLOAT Z, FColor Color);
-    void execDrawTile(FFrame &Stack, RESULT_DECL);
-};
+#include "versus_engine_canvas.h"
 
 void UCanvas::execDrawTile(FFrame &Stack, RESULT_DECL)
 {

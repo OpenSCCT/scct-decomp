@@ -18,6 +18,8 @@ public:
 };
 
 // retail 0x10a19a20, FCollisionHash::RemoveActor (LTCG: hash and actor on the stack)
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall FCollisionHash_RemoveActor(FCollisionHash *Hash, AActor *Actor);
 
 struct ULevel

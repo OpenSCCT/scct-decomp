@@ -11,6 +11,7 @@
 #include "versus_mgm_draw_state.h"
 #include "versus_mgm_menu_system.h"
 #include "versus_core_math.h"
+#include "versus_unreal_object.h"
 
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl cos(double);
@@ -30,11 +31,7 @@ public:
                          FColor Color4, BYTE Blending, UBOOL ZWrite, UBOOL AlphaTest);
 };
 
-class UCanvas {
-public:
-    BYTE unk_00[0x7c];
-    FCanvasUtil *pCanvasUtil;                   // 0x7c
-};
+#include "versus_engine_canvas.h"
 
 class UViewport {
 public:

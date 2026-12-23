@@ -34,7 +34,7 @@ void UGUIScrollText::PreDraw(UCanvas *Canvas)
         UFont *Font = Style->Fonts[0]->eventGetFont(Canvas->SizeX);
         if (bNewContent || Width != oldWidth) {
             TArray<FString> Lines;
-            UCanvas::WrapStringToArray(Canvas, *Content, &Lines, Width, Font, **Separator);
+            Canvas->WrapStringToArray(*Content, &Lines, Width, Font, **Separator);
             Elements.Empty();
             for (INT i = 0; i < Lines.Num(); i += 2) {
                 Elements.AddZeroed();
@@ -57,7 +57,7 @@ void UGUIScrollText::PreDraw(UCanvas *Canvas)
         if (NewText != FString("") && ItemsPerPage > 0) {
             Content += *(Separator + NewText);
             TArray<FString> Lines;
-            UCanvas::WrapStringToArray(Canvas, *NewText, &Lines, Width, Font, **Separator);
+            Canvas->WrapStringToArray(*NewText, &Lines, Width, Font, **Separator);
             for (INT i = 0; i < Lines.Num(); i++) {
                 INT Item = AddZeroedItem(Elements);
                 Elements(Item).Item = Lines(i);

@@ -244,6 +244,8 @@ public:
 
     // RVA 0x134800: link-time convention passes `this` on the stack (ret 0x10);
     // declared __stdcall because its body is not part of this unit.
+    // FAKEMATCH: the original is an ordinary member function; the link passes its
+    // object on the stack, which __stdcall imitates here.
     void __stdcall RemoveLine(FString LineName);
 
     // RVA 0x134dc0

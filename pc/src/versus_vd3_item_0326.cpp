@@ -84,6 +84,8 @@ struct FCheckResult
 enum { TRACE_AllColliding = 0x9f };
 
 class FCollisionHash;
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall FCollisionHash_RemoveActor(FCollisionHash *Hash, AActor *Actor);  // RVA 0x119a20
 class FCollisionHash
 {

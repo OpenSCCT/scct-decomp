@@ -9,7 +9,6 @@ inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
     : FVector(InNormal),
       W(InNormal.Y * InBase.Y + (InNormal.Z * InBase.Z + InNormal.X * InBase.X))
 {
-    PlaneCheck(1);
 }
 
 // FStaticMeshPointCheck::CheckNode -- walks the tree from NodeIndex, recursing into the near side.

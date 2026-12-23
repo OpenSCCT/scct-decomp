@@ -126,6 +126,8 @@ public:
     BYTE unk_28[0xf0 - 0x28];
     UEngine *Engine;                    // +0xf0
     UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);                    // 0xf6450
+    // FAKEMATCH: the original is an ordinary member function; the link passes its
+    // object on the stack, which __stdcall imitates here.
     UBOOL __stdcall DestroyActor(AActor *Actor, UBOOL bNetForce);        // 0x11a790
 };
 

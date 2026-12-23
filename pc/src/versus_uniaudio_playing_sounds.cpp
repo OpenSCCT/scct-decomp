@@ -1,5 +1,6 @@
 // versus_uniaudio_playing_sounds.cpp -- listing the sounds that are playing for the script
 #include "versus_build.h"
+#include "versus_core_math_functions.h"
 #include "versus_core_names.h"
 #include "versus_uniaudio_subsystem.h"
 #include "versus_core_name_table.h"

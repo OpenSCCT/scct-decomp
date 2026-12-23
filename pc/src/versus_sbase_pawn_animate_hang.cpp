@@ -15,13 +15,9 @@ inline FLOAT appFabs(FLOAT Value) { return (FLOAT)fabs(Value); }
 __forceinline void GetDirectionWeights(FLOAT X, FLOAT Y, FLOAT &Straight, FLOAT &Diagonal)
 {
     if (X + Y < 1.9999f) {
-        FLOAT Rest = 2.0f - X - Y;
-        FLOAT Slope = (Y - X) / Rest;
-        // FAKEMATCH: the original divides by Rest twice without one reciprocal for both; what kept
-        // the two divisors apart there is not known, and this second name for Rest does it here.
-        FLOAT SideRest = Rest;
+        FLOAT Slope = (Y - X) / (2.0f - X - Y);
         FLOAT Side = X - 1.0f;
-        Diagonal = 1.0f - appFabs(Side / SideRest);
+        Diagonal = 1.0f - appFabs(Side / (2.0f - X - Y));
         FLOAT Up = Y - 1.0f;
         FLOAT Less = Slope - 1.0f;
         FLOAT More = Slope + 1.0f;

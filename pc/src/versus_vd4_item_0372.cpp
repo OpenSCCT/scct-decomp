@@ -49,6 +49,8 @@ template <class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Co
 // `this` on the stack; they are declared here as __stdcall functions.
 struct UnnamedElement_2C;
 struct UnnamedElement_5C;
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall UnnamedElement_2C_Destroy(UnnamedElement_2C *Self); // 0x86010
 void __stdcall UnnamedElement_5C_Destroy(UnnamedElement_5C *Self); // 0x861a0
 
@@ -68,10 +70,20 @@ struct UnnamedElement_5C
 // 0xa4060: destructor of a UObject subclass (vtable at 0x10c0a6b0).
 
 // Member destructors, LTCG-rewritten to take `this` on the stack.
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall UnnamedArray_Release(void *Array);            // 0x17bf30
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall UnnamedMember_124_Destroy(void *Member);      // 0x1edf20
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall UnnamedMember_130_Destroy(void *Member);      // 0x1fb4d0
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall UnnamedMember_14C_Destroy(void *Member);      // 0x1ee510
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall UnnamedArray2C_Destroy(TArray<UnnamedElement_2C> *Array); // 0xa4170
 
 struct UnnamedArray_Member

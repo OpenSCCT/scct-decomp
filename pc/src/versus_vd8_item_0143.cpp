@@ -5,6 +5,7 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 class FArray {
 public:
@@ -110,18 +111,11 @@ public:
     }
 };
 
-class UCanvas : public UObject {
-public:
-    UFont *Font;        // 0x28
-    BYTE   unk_2c[0x2c];
-    INT    SizeX;       // 0x58
-
-    void ClippedStrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL, const TCHAR *Text);
-};
+#include "versus_engine_canvas.h"
 
 // Out-of-line helper at retail 0x1009d0. Compiled with /GL so LTCG passes
 // InFont in ECX, Text in EAX, and (this, ScaleX, ScaleY, &XL, &YL) on the stack.
-void UCanvas::ClippedStrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL, const TCHAR *Text)
+void UCanvas::StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL, const TCHAR *Text)
 {
     XL = 0;
     YL = 0;
@@ -240,7 +234,7 @@ INT UGUIEditBox::MyTextLength(UCanvas *Canvas)
 
     INT XL, YL;
     UFont *Font = Style->Fonts[MenuState]->eventGetFont(Canvas->SizeX);
-    Canvas->ClippedStrLen(Font, 1.0f, 1.0f, XL, YL, *TextStr);
+    Canvas->StrLen(Font, 1.0f, 1.0f, XL, YL, *TextStr);
     return XL;
 }
 
@@ -251,7 +245,7 @@ INT Driver_15ca90(void *Mem, UGUIEditBox *Box, UCanvas *Canvas, UFont *Font, con
 {
     Escape(new(Mem) UGUIEditBox);
     INT XL, YL;
-    Canvas->ClippedStrLen(Font, 1.0f, 1.0f, XL, YL, Text);
+    Canvas->StrLen(Font, 1.0f, 1.0f, XL, YL, Text);
     Escape(&XL);
     Escape(&YL);
     return Box->MyTextLength(Canvas);

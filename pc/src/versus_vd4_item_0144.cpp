@@ -43,6 +43,8 @@ public:
 // it `this` on the stack, so it is declared as the __stdcall function the
 // linker made of it.
 class UnnamedBase_3e520;
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall UnnamedBase_3e520_Construct(UnnamedBase_3e520 *Self);
 
 class __declspec(novtable) UnnamedBase_3e520 : public UObject {
@@ -93,6 +95,8 @@ public:
 };
 
 // Retail 0x10a7bf30: releases a TArray-like member, `this` on the stack.
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall UnnamedArray_Release(void *Array);
 
 struct UnnamedArray {

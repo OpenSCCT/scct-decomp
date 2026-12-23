@@ -122,15 +122,14 @@ struct FGlobalMath {
     FCoords UnitCoords;
 };
 extern FGlobalMath GMath;
-// FAKEMATCH: the original has a single const FVector &GMath_Zero (0x10ccacc0), not an import and not
-// a macro. The retail link reads the pointer to it again after a store through another pointer. The
-// import reproduces that in most units, and a source that needs more names the pointer itself.
-#ifdef PAWN_ZERO_THROUGH_POINTER
-extern FVector *GMath_ZeroPtr;
-#define GMath_Zero (*GMath_ZeroPtr)
-#else
-__declspec(dllimport) extern const FVector GMath_Zero;
-#endif
+// A constant vector that is made at startup from one of GMath's
+struct FConstantVector {
+    const FVector *Vector;
+
+    FConstantVector(const FVector &V) : Vector(&V) {}
+    operator const FVector &() const { return *Vector; }
+};
+extern FConstantVector GMath_Zero;
 extern const FVector &GMath_UnitX;
 extern const FVector &GMath_UnitY;
 extern const FVector &GMath_UnitZ;

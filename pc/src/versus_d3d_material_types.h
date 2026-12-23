@@ -65,13 +65,6 @@ template<class T> inline T *Cast(UObject *Src)
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
 }
 
-// FAKEMATCH: the original has one inline Cast. The retail link expands most uses and calls the
-// out-of-line copy from a few, and this twin stands for the called uses.
-template<class T> __declspec(noinline) T *CastCalled(UObject *Src)
-{
-    return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
-}
-
 class FBaseTexture;
 class UBitmapMaterial;
 class UViewport;

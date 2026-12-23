@@ -7,10 +7,10 @@ public:
     INT SizeY;                  // 0xa4
 };
 
-// UCanvas::WrappedPrintCoded (name invented): UCanvas::WrappedPrint for text in which a backslash
+// UCanvas::WrappedPrintTRCButton (name invented): UCanvas::WrappedPrint for text in which a backslash
 // and a character stand for the picture of a controller button. A button counts as 16 pixels each
 // way.
-void UCanvas::WrappedPrintCoded(DWORD Draw, INT &XL, INT &YL, UFont *InFont,
+void UCanvas::WrappedPrintTRCButton(DWORD Draw, INT &XL, INT &YL, UFont *InFont,
     FLOAT ScaleX, FLOAT ScaleY, UBOOL Center, const TCHAR *Text)
 {
     if (ClipX < 0.f || ClipY < 0.f)
@@ -68,7 +68,7 @@ void UCanvas::WrappedPrintCoded(DWORD Draw, INT &XL, INT &YL, UFont *InFont,
 // Scaffolding for the link, not part of the unit.
 void Driver_CodedWrap(UCanvas *Canvas, UFont *Font, INT *Values, const TCHAR *Text, FLOAT Scale)
 {
-    Canvas->WrappedPrintCoded(Values[0], Values[1], Values[2], Font, Scale, 1.f, Values[3], Text);
-    Canvas[1].WrappedPrintCoded(Values[4], Values[5], Values[6], Font, 2.f, Scale, Values[7],
+    Canvas->WrappedPrintTRCButton(Values[0], Values[1], Values[2], Font, Scale, 1.f, Values[3], Text);
+    Canvas[1].WrappedPrintTRCButton(Values[4], Values[5], Values[6], Font, 2.f, Scale, Values[7],
         Text + 1);
 }

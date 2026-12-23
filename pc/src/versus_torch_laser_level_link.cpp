@@ -26,10 +26,10 @@ FCheckResult::FCheckResult(FLOAT InTime, FCheckResult *InNext)
 __declspec(noinline) UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta,
                                              const FRotator &NewRotation, FCheckResult &Hit,
                                              UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases,
-                                             UBOOL bNoFail, UBOOL bUnknown)
+                                             UBOOL bNoFail, FVector *Refused)
 {
     AnyMemory(Hit);
-    if (bTest || bNoFail || bIgnorePawns || bIgnoreBases || bUnknown)
+    if (bTest || bNoFail || bIgnorePawns || bIgnoreBases || Refused)
         return Actors.Num();
     Hit.Time = 1.0f;
     Actor->Location.X += Delta.X;

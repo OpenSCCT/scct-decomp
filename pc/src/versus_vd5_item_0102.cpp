@@ -19,7 +19,11 @@ struct ULevel
 
 class AActor;
 // Collision hash helpers (neutral names; RVA 0x119a20 and 0x1198a0).
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall FUN_10a19a20(void *Hash, AActor *Actor);
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall FUN_10a198a0(void *Hash);
 
 // Zero vector reached through a reference (0x10ccacc0).

@@ -16,14 +16,22 @@ not fit is marked for its fallback, or gives way to the default material, and is
 */
 void FD3DLitOpacitySetup::SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT *NumPasses)
 {
-    ReleasePasses(RI);
+    // Give up the passes of the current state. A state that nobody holds is free for reuse.
+    for (INT i = 0; i < RI->CurrentState->NumPasses; i++) {
+        RI->CurrentState->Passes[i]->RefCount--;
+        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
+        if (!Pass->RefCount) {
+            RI->MaterialStates.AddItem(Pass);
+        }
+        RI->CurrentState->Passes[i] = 0;
+    }
     RI->CurrentState->NumPasses = 1;
 
     if (!Material || !RI->unk_2b354) {
         Material = Cast<UMaterial>(UMaterial::StaticClass()->GetDefaultObject())->DefaultMaterial;
     }
 
-    RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+    RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
 
     for (;;) {
         FModifierInfo ModifierInfo;
@@ -66,11 +74,10 @@ void FD3DLitOpacitySetup::SetMaterial(FD3DRenderInterface *RI, UMaterial *Materi
 
         for (INT i = 0; RI->CurrentState->Passes[i]; i++) {
             FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
-            INT Index = AddPointerExpanded(RI->MaterialStates);
-            ((FD3DMaterialState **)RI->MaterialStates.Data)[Index] = Pass;
+            RI->MaterialStates.AddItem(Pass);
             RI->CurrentState->Passes[i] = 0;
         }
-        RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+        RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
         RI->CurrentState->NumPasses = 1;
     }
 

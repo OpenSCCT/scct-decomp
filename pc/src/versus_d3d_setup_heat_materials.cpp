@@ -210,7 +210,7 @@ void FD3DSetup2c::SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT 
     Pass->TwoSided = 0;
     Pass->NumPixelShaderConstants = 0;
     if (Material) {
-        FModifierInfoCalled ModifierInfo;
+        FModifierInfo ModifierInfo;
         UParticleMaterial *ParticleMaterial =
             CheckMaterial<UParticleMaterial>(RI, Material, &ModifierInfo, 0);
         if (ParticleMaterial) {

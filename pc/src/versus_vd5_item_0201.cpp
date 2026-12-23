@@ -112,7 +112,7 @@ void UI3DL2Listener::PostEditChange()
 }
 
 // ---------------------------------------------------------------------------
-// RVA 0xe59f0-0xe5aed: an object iterator over a TArray of object pointers
+// RVA 0xe5a10-0xe5aed: an object iterator over a TArray of object pointers
 // (the shape of Unreal's TObjectIterator). Compiled /Od under LTCG, so the
 // array accessor at 0xac2d0 takes the array in EAX and the index in EDX.
 class UClass;
@@ -142,17 +142,6 @@ UnnamedClass_4bc0 *&FObjectArray::operator()(INT i)
     return Data[i];
 }
 #pragma optimize("", off)
-
-// RVA 0xe59f0: neutral name; a thin array wrapper forwarding to the accessor.
-class UnnamedArray_e59f0 : public FObjectArray {
-public:
-    UnnamedClass_4bc0 *&operator()(INT i);
-};
-
-UnnamedClass_4bc0 *&UnnamedArray_e59f0::operator()(INT i)
-{
-    return FObjectArray::operator()(i);
-}
 
 FObjectArray *GetObjectArray_4ba0();          // RVA 0x4ba0
 UnnamedClass_4bc0 *GetFilterClass_4c60();     // RVA 0x4c60
@@ -215,5 +204,4 @@ UnnamedClass_4bc0 *UnnamedIterator_e5a10::operator*()
 
 // Scaffolding for the LTCG link, not part of the unit.
 void Escape(void *);
-void Driver_e59f0(UnnamedArray_e59f0 *A, INT i) { Escape(&(*A)(i)); }
 void Driver_e5a10(UnnamedIterator_e5a10 *It) { UnnamedIterator_e5a10 X; Escape(&X); Escape(*X); ++*It; Escape(**It); }

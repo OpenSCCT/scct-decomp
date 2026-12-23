@@ -113,16 +113,12 @@ FString FString::operator*(const FString &Text) const
 }
 
 // FFileManagerGeneric::DeleteDirectory: deletes a directory's files and directories, then itself.
-// FAKEMATCH: the original's reason for these expansions is not known. The checks here emit nothing,
-// their tests are invented, and they stand where they make the link expand the calls retail does.
 UBOOL FFileManagerGeneric::DeleteDirectory(const TCHAR *Path, UBOOL RequireExists, UBOOL Tree)
 {
-    check(Path);
     if (!appStrlen(Path))
         return 0;
     FString Spec = FString(Path) * TEXT("*");
     TArray<FString> List = FindFiles(*Spec, 1, 0);
-    check(List.Num() >= 0);
     for (INT i = 0; i < List.Num(); i++)
         if (!Delete(*(FString(Path) * List(i)), 1, 1))
             return 0;

@@ -90,7 +90,7 @@ UBOOL FD3DRenderInterface::SetProjectorMaterial(UProjectorMaterial *ProjectorMat
         Mask = Shader->Opacity;
         State->TwoSided = Shader->TwoSided;
     } else if (LitSpecular) {
-        Texture = CastCalled<UTexture>(LitSpecular->Diffuse);
+        Texture = Cast<UTexture>(LitSpecular->Diffuse);
         if (Texture && (Texture->bMasked || Texture->bAlphaTexture)) {
             Mask = LitSpecular->Diffuse;
         }

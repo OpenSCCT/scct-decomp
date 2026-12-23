@@ -8,7 +8,6 @@
 inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
     : FVector(InNormal), W(InBase | InNormal)
 {
-    PlaneCheck(1);
 }
 
 
@@ -66,12 +65,6 @@ struct FBoxCall : public FBox
         *this += InMax;
     }
 };
-
-// FAKEMATCH: the original is FMatrix::TransformFVector (0x4ff40), the calls retail left out of line.
-__declspec(noinline) FVector FMatrix::TransformFVectorCall(const FVector &V) const
-{
-    return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f));
-}
 
 // FMatrix::TransformNormal (0x9e330).
 __declspec(noinline) FPlane FMatrix::TransformNormal(const FVector &V) const

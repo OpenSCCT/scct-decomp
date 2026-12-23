@@ -3,17 +3,6 @@
 
 UBOOL IsSameOrDerivedClassName(FName ChildName, FName ParentName);
 
-// Cast<UPackage>, 0x1fd20: VerifyImport calls it, where Verify expands it.
-// FAKEMATCH: the original is the plain Cast template, which the link left out of line by itself.
-template<> __declspec(noinline) inline UPackage *Cast<UPackage>(UObject *Src)
-{
-    if (Src)
-        for (UClass *TempClass = Src->GetClass(); TempClass; TempClass = TempClass->GetSuperClass())
-            if (TempClass == UPackage::StaticClass())
-                return (UPackage *)Src;
-    return 0;
-}
-
 // ULinkerLoad::VerifyImport: finds the linker and the export that an import refers to.
 void ULinkerLoad::VerifyImport(INT Index)
 {

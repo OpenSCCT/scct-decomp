@@ -5,12 +5,9 @@
 //
 // Neutral names: no vtable label or string identifies these classes. A
 // record links itself into a singly linked list headed at +0x40b4 of its
-// owner and keeps a TArray-like buffer at +0x448.
+// owner and keeps the codes of its declaration in the array at +0x448.
 
 #include "versus_d3d_shader_lists.h"
-
-typedef unsigned long DWORD;
-typedef int INT;
 
 // COM-style interface (stdcall methods, `this` pushed) reached through
 // +0x46a4 of the owning device.
@@ -74,11 +71,6 @@ struct UnnamedOwner_6a790
     UnnamedSlot_6a620 Slot;             // +0x2fb58
 };
 
-// Retail 0x10a7bf30: releases a TArray-like member, `this` on the stack.
-void __stdcall UnnamedArray_Release(void *Array);
-// Retail RVA 0x6ac30: initialises the block at +4, `this` on the stack.
-void __stdcall UnnamedBlock_Init(void *Block);
-
 // Retail RVA 0x6a790.
 UnnamedRecord_6a790::UnnamedRecord_6a790(UnnamedOwner_6a790 *InOwner, INT InHandle)
 {
@@ -120,19 +112,18 @@ UnnamedRecord_6a790::~UnnamedRecord_6a790()
     S->Device->Interface->Release(H);
 }
 
-// A record created from a copy of an existing block, registered with the
-// owner's interface.
+// A record created from a declaration, registered with the owner's interface.
 struct UnnamedRecordCopy_6a700 : UnnamedRecord_6a790
 {
-    UnnamedRecordCopy_6a700(UnnamedOwner_6a790 *InOwner, const UnnamedBlock_6ac30 &Src);
+    UnnamedRecordCopy_6a700(UnnamedOwner_6a790 *InOwner, const FShaderDeclaration &InDeclaration);
 };
 
 // Retail RVA 0x6a700.
-UnnamedRecordCopy_6a700::UnnamedRecordCopy_6a700(UnnamedOwner_6a790 *InOwner, const UnnamedBlock_6ac30 &Src)
-    : UnnamedRecord_6a790(InOwner, Src)
+UnnamedRecordCopy_6a700::UnnamedRecordCopy_6a700(UnnamedOwner_6a790 *InOwner, const FShaderDeclaration &InDeclaration)
+    : UnnamedRecord_6a790(InOwner, InDeclaration)
 {
     Active = 0;
-    Owner->Interface->Create(Buffer.Data, 0, &Handle, InOwner->Flag40d8 ? 0 : 0x10);
+    Owner->Interface->Create(Codes.Data, 0, &Handle, InOwner->Flag40d8 ? 0 : 0x10);
 }
 
 // Scaffolding for the link, not part of the unit.
@@ -142,18 +133,9 @@ UnnamedRecord_6a790 *Driver_6a790(void *Mem, UnnamedOwner_6a790 *O, INT H)
 {
     return new(Mem) UnnamedRecord_6a790(O, H);
 }
-// Stand-in for retail RVA 0x6a2f0 (published elsewhere), defined here only so
-// the linker gives it the same this-on-the-stack convention as retail.
-void __stdcall UnnamedRecord_FillBuffer(UnnamedRecord_6a790 *R);
-__declspec(noinline) UnnamedRecord_6a790::UnnamedRecord_6a790(UnnamedOwner_6a790 *InOwner, const UnnamedBlock_6ac30 &Src)
+UnnamedRecordCopy_6a700 *Driver_6a700(void *Mem, UnnamedOwner_6a790 *O, const FShaderDeclaration *Declaration)
 {
-    Owner = InOwner;
-    Block = Src;
-    UnnamedRecord_FillBuffer(this);
-}
-UnnamedRecordCopy_6a700 *Driver_6a700(void *Mem, UnnamedOwner_6a790 *O, const UnnamedBlock_6ac30 *Src)
-{
-    return new(Mem) UnnamedRecordCopy_6a700(O, *Src);
+    return new(Mem) UnnamedRecordCopy_6a700(O, *Declaration);
 }
 void Driver_6a620(UnnamedRecord_6a790 *R)
 {

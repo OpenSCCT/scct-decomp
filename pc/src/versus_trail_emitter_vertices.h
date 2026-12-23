@@ -30,9 +30,6 @@ struct FVector {
     FVector operator+=(const FVector &V) { X += V.X; Y += V.Y; Z += V.Z; return *this; }
     UBOOL Normalize();                                          // 0x4f7a0
     FVector SafeNormal() const;                                 // 0x50d30
-    // FAKEMATCH: the original is SafeNormal; retail's link expanded some of its calls and kept
-    // others, and this name stands for the calls it kept.
-    FVector CalledSafeNormal() const;                           // 0x50d30
     const FVector &UnkFunc_109885b0() const;                    // 0x885b0
     FVector RotateAngleAxis(const INT Angle, const FVector &Axis) const;    // 0x40ba0
     FVector TransformPointBy(const FCoords &Coords) const;

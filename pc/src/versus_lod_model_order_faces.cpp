@@ -17,12 +17,6 @@ inline void AddFace(TArray<FMeshFace> &Faces, const FMeshFace &Item)
     CopyFace(Faces(Index), Item);
 }
 
-// FAKEMATCH: the original is FArray::Add (0x44e0). Retail calls it for the first item and expands it
-// inside the loops; this twin marks the call.
-struct FArrayCall : public FArray {
-    INT AddCall(INT Count, INT ElementSize);
-};
-
 // OrderFaces (invented name): reorders the faces of a detail level so that each one is followed by the
 // unused face of the same material whose corners it shares or that were used before.
 void OrderFaces(FStaticLODModel *Model)
@@ -35,7 +29,7 @@ void OrderFaces(FStaticLODModel *Model)
     FaceUsed.AddZeroed(Model->Faces.Items.Num());
 
     INT Current = 0;
-    Order(((FArrayCall &)Order).AddCall(1, sizeof(INT))) = 0;
+    Order.AddItem(0);
     for (INT i = 0; i < Model->Faces.Items.Num() - 1; i++) {
         FaceUsed(Current) = 1;
         INT Material = Model->Faces.Items(Current).MaterialIndex;

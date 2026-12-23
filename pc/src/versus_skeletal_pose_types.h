@@ -520,8 +520,8 @@ public:
     UBOOL ApplyBlendParams(INT Stage, FLOAT Alpha, FLOAT InTime, FLOAT OutTime, FName Bone,
                            UBOOL bGlobal);                  // 0xb6de0
     void BlendToAlpha(INT Channel, FLOAT Target, FLOAT Seconds); // 0xc03c0
-    UBOOL __stdcall LockRootMotion(UBOOL bLock);            // 0xb82b0
-    void __stdcall UpdateRootMotion(AActor *Owner, BYTE bLocked); // 0xb9c40
+    UBOOL LockRootMotion(UBOOL bLock);            // 0xb82b0
+    void UpdateRootMotion(AActor *Owner, BYTE bLocked); // 0xb9c40
     INT GetBoneLines(AActor *Owner, INT Unused, TArray<FVector> &Out); // 0xb8100
 };
 #pragma pack(pop)

@@ -3509,39 +3509,7 @@ public:
     void GetCharSize(TCHAR InCh, INT &Width, INT &Height);
 };
 
-// Engine.Canvas: 0x80 bytes
-class UCanvas : public UObject {
-public:
-    void ClippedPrint(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, UBOOL bCenter, const TCHAR *Text);
-    void __cdecl DrawTextJustified(BYTE Justification, FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2,
-                                   const TCHAR *Format, ...);
-    void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U, FLOAT V,
-                  FLOAT UL, FLOAT VL, FLOAT InZ, FColor Color);
-
-    UFont *Font;
-    FLOAT OrgX;
-    FLOAT OrgY;
-    FLOAT ClipX;
-    FLOAT ClipY;
-    FLOAT CurX;
-    FLOAT CurY;
-    FLOAT Z;
-    BYTE Style;
-    FLOAT CurYL;
-    FColor DrawColor;
-    BITFIELD bCenter : 1;
-    BITFIELD bNoSmooth : 1;
-    INT SizeX;
-    INT SizeY;
-    UFont *TinyFont;
-    UFont *SmallFont;
-    UFont *MedFont;
-    FName TinyFontName;
-    FName SmallFontName;
-    FName MedFontName;
-    UViewport *Viewport;
-    INT pCanvasUtil;
-};
+#include "versus_engine_canvas.h"
 
 #include "versus_player_profile_class.h"
 

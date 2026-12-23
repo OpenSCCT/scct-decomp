@@ -1,4 +1,5 @@
 // versus_uniaudio_start_sound.cpp -- starting a sound of the UNIAudio subsystem
+#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
 #include "versus_uniaudio_start_scene.h"
 #include "versus_sound_globals.h"
 
@@ -165,7 +166,8 @@ UBOOL UUNIAudioSubsystem::StartSound(AActor *Actor, INT Id, USound *Sound,
     Device.Sources(Index).Actor = Actor;
     Device.Sources(Index).Bone = Bone;
     Device.Sources(Index).Priority = Importance;
-    Device.Sources(Index).Location = (Flags & SOURCE_Unpositioned) ? GMath_Zero : Origin;
+    Device.Sources(Index).Location = (Flags & SOURCE_Unpositioned) ? (const FVector &)GMath_Zero
+        : Origin;
     Device.Sources(Index).Radius = Radius != 0.f ? Radius : 10.f;
     Device.Sources(Index).StartTime = Viewport->CurrentTime;
     Device.Sources(Index).FadeTime = FadeInTime;
@@ -196,7 +198,7 @@ UBOOL UUNIAudioSubsystem::StartSound(AActor *Actor, INT Id, USound *Sound,
     if (!(Flags & SOURCE_Unpositioned)) {
         FVector Position = Device.Sources(Index).Location;
         Device.SetPosition(&Device.Sources(Index), Position, 1);
-        FVector Velocity = Actor ? Actor->Velocity : GMath_Zero;
+        FVector Velocity = Actor ? Actor->Velocity : (const FVector &)GMath_Zero;
         if (Actor == Viewport->Actor || (Flags & SOURCE_Unpositioned) || Velocity.Size() > 300.f)
             Velocity = GMath_Zero;
         Device.SetVelocity(&Device.Sources(Index), Velocity, 1);

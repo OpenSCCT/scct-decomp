@@ -181,6 +181,8 @@ class FConfigSection : public TMapFString
 {
 public:
 	// RVA 0x1f330; the link gives it `this` on the stack, callee cleans.
+	// FAKEMATCH: the original is an ordinary member function; the link passes its
+	// object on the stack, which __stdcall imitates here.
 	INT __stdcall Remove( const TCHAR* Key );
 };
 

@@ -77,7 +77,8 @@ public:
     FString &operator=(const TCHAR *Other);
     FString &operator+=(const TCHAR *Str);
     static FString __cdecl Printf(const TCHAR *Format, ...);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
+    INT Num() const { return ArrayNum; }
+    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
     INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
 };
 

@@ -34,9 +34,7 @@ void UStaticMesh::Serialize(FArchive &Ar)
         Ar << VertexStream;
         Ar << ColorStream << AlphaStream;
         Ar << UVStreams << IndexBuffer;
-        // FAKEMATCH: the original is an unidentified form of this block that lowers its weight for
-        // the inliner. Retail calls this constructor and expands the one in the second block below.
-        if (1) {
+        {
             FRawIndexBuffer OldWireframeBuffer;
             Ar << OldWireframeBuffer;
         }

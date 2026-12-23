@@ -119,26 +119,7 @@ public:
     virtual INT MaterialVSize();
 };
 
-class UCanvas : public UObject {
-public:
-    UFont *Font;
-    BYTE   unk_2c[0x10];
-    FLOAT  CurX;
-    FLOAT  CurY;
-    FLOAT  CurZ;
-    BYTE   Style;
-    BYTE   unk_49[0x7];
-    FColor DrawColor;
-    BYTE   unk_54[0x4];
-    INT    SizeX;
-
-    void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL,
-                  FLOAT U, FLOAT V, FLOAT UL, FLOAT VL, FLOAT Z, FColor Color);
-    void DrawTileStretched(UMaterial *Mat, FLOAT Left, FLOAT Top, FLOAT AWidth, FLOAT AHeight);
-    void DrawTileScaleBound(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL);
-    void __cdecl DrawTextJustified(BYTE Justification, FLOAT x1, FLOAT y1, FLOAT x2, FLOAT y2,
-                                   const TCHAR *Fmt, ...);
-};
+#include "versus_engine_canvas.h"
 
 class UGUI : public UObject {
 public:

@@ -1522,12 +1522,7 @@ public:
     BYTE unk_4[0x5c - 0x4];
 };
 
-class UCanvas : public UObject {
-public:
-    BYTE  unk_28[0x34 - 0x28];
-    FLOAT ClipX;
-    FLOAT ClipY;
-};
+#include "versus_engine_canvas.h"
 
 class UViewport;
 

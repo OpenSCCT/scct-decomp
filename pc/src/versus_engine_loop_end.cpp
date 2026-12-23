@@ -42,8 +42,7 @@ public:
 
 template <class T> class TArray : public FArray {
 public:
-    // FAKEMATCH: the original has no __forceinline; the link expands it here in retail.
-    __forceinline ~TArray() { Remove(0, ArrayNum); }
+    ~TArray() { Remove(0, ArrayNum); }
     T &operator()(INT i) { return ((T *)Data)[i]; }
     void Remove(INT Index, INT Count)
     {

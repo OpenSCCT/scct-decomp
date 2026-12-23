@@ -6,7 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"
-
+#include "versus_unreal_object.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
@@ -25,36 +25,12 @@ public:
     virtual INT MaterialVSize();   // 0x6c
 };
 
-class UCanvas
-{
-public:
-    void *VfTable_Dummy;
-    BYTE unk_4[0x2c - 0x04];
-    FLOAT OrgX;      // 0x2c
-    FLOAT OrgY;      // 0x30
-    FLOAT ClipX;     // 0x34
-    FLOAT ClipY;     // 0x38
-    FLOAT CurX;      // 0x3c
-    FLOAT CurY;      // 0x40
-    FLOAT Z;         // 0x44
-    BYTE Style;      // 0x48
-    FLOAT CurYL;     // 0x4c
-    FColor DrawColor; // 0x50
-
-    void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL,
-                  FLOAT U, FLOAT V, FLOAT UL, FLOAT VL, FLOAT Z, FColor Color);
-
-    void DrawTileStretched_1021c0(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT W, FLOAT H,
-                                  FLOAT U, FLOAT V, FLOAT UL, FLOAT VL);
-    void DrawTileRect_102550(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL);
-    void DrawTileFull_102590(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL);
-    void DrawTileAspect_102600(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, BYTE Align);
-};
+#include "versus_engine_canvas.h"
 
 #pragma auto_inline(off)
 // Draws a material as a nine-slice box (UE2 UCanvas::DrawTileStretched with
 // an explicit source rectangle); X/Y/W/H are fractions of the clip area.
-void UCanvas::DrawTileStretched_1021c0(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT W, FLOAT H,
+void UCanvas::DrawTileStretchedScreenPercentUV(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT W, FLOAT H,
                                        FLOAT U, FLOAT V, FLOAT UL, FLOAT VL)
 {
     FLOAT AWidth = W * ClipX;
@@ -101,13 +77,13 @@ void UCanvas::DrawTileStretched_1021c0(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT W
     }
 }
 
-void UCanvas::DrawTileRect_102550(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL)
+void UCanvas::DrawTileBound(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL)
 {
     if (Style)
         DrawTile(Mat, X, Y, XL, YL, 0, 0, XL, YL, 0, DrawColor);
 }
 
-void UCanvas::DrawTileFull_102590(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL)
+void UCanvas::DrawTileScaleBound(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL)
 {
     if (Style)
     {
@@ -119,7 +95,7 @@ void UCanvas::DrawTileFull_102590(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FL
 
 // Fits the whole material into the box keeping its aspect ratio; Align 1
 // centres it, 2 pushes it to the right/bottom, anything else to the left/top.
-void UCanvas::DrawTileAspect_102600(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, BYTE Align)
+void UCanvas::DrawTileJustified(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, BYTE Align)
 {
     if (!Style)
         return;
@@ -156,32 +132,20 @@ void UCanvas::DrawTileAspect_102600(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, 
 
 #pragma auto_inline(on)
 
-// Scaffolding for the link, not part of the unit: a stand-in DrawTile body
-// so the linker gives it retail's register convention, and drivers.
-void ExtPrepare(UCanvas *, UMaterial *);
-void ExtTile(UCanvas *, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FColor);
-#pragma auto_inline(off)
-void UCanvas::DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL,
-                  FLOAT U, FLOAT V, FLOAT UL, FLOAT VL, FLOAT Z, FColor Color)
-{
-    ExtPrepare(this, Material);
-    ExtTile(this, X, Y, XL, YL, U, V, UL, VL, Z, Color);
-    ExtPrepare(this, 0);
-}
-#pragma auto_inline(on)
+// Scaffolding for the link, not part of the unit: drivers.
 void Driver_1021c0(UCanvas *C, UMaterial *M, FLOAT a, FLOAT b, FLOAT c, FLOAT d, FLOAT e, FLOAT f, FLOAT g, FLOAT h)
 {
-    C->DrawTileStretched_1021c0(M, a, b, c, d, e, f, g, h);
+    C->DrawTileStretchedScreenPercentUV(M, a, b, c, d, e, f, g, h);
 }
 void Driver_102550(UCanvas *C, UMaterial *M, FLOAT a, FLOAT b, FLOAT c, FLOAT d)
 {
-    C->DrawTileRect_102550(M, a, b, c, d);
+    C->DrawTileBound(M, a, b, c, d);
 }
 void Driver_102590(UCanvas *C, UMaterial *M, FLOAT a, FLOAT b, FLOAT c, FLOAT d)
 {
-    C->DrawTileFull_102590(M, a, b, c, d);
+    C->DrawTileScaleBound(M, a, b, c, d);
 }
 void Driver_102600(UCanvas *C, UMaterial *M, FLOAT a, FLOAT b, FLOAT c, FLOAT d, BYTE Al)
 {
-    C->DrawTileAspect_102600(M, a, b, c, d, Al);
+    C->DrawTileJustified(M, a, b, c, d, Al);
 }

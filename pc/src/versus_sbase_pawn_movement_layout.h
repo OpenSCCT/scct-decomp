@@ -1692,6 +1692,8 @@ public:
     }
     void UpdateBlendAlpha(INT Channel, FLOAT Target, FLOAT Rate);
     UBOOL ValidateAnimChannel(INT Channel);
+    // FAKEMATCH: the original is an ordinary member function; the link passes its
+    // object on the stack, which __stdcall imitates here.
     UBOOL __stdcall LockRootMotion(UBOOL bLock);        // the link passes both on the stack
     void SetBlendAlpha(INT Channel, FLOAT Alpha);
     void SetAnimSequence(INT Channel, FName Sequence);

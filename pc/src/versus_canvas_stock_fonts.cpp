@@ -1,5 +1,7 @@
 // versus_canvas_stock_fonts.cpp -- UCanvas: attaching to a viewport and loading the stock fonts
 #include "versus_core_objects.h"
+#include "versus_core_math.h"
+#include "versus_core_names.h"
 
 // The names the engine package registers. The values are retail's; the names follow their use.
 #define ANY_PACKAGE ((UObject *)-1)
@@ -38,16 +40,7 @@ public:
     FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI);
 };
 
-class UCanvas : public UObject {
-public:
-    BYTE unk_28[0x60 - 0x28];
-    UFont *TinyFont, *SmallFont, *MedFont;
-    FName TinyFontName, SmallFontName, MedFontName;
-    UViewport *Viewport;
-    FCanvasUtil *pCanvasUtil;
-
-    void Init(UViewport *InViewport);
-};
+#include "versus_engine_canvas.h"
 
 // The object the names lead to, as a T. A macro, because retail builds the name arguments in place.
 #define LoadObject(T, Outer, PackageName, GroupName, Name, Filename, LoadFlags, Sandbox) \

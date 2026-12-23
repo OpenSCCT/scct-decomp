@@ -4,7 +4,7 @@
 
 #include "versus_core_math.h"
 
-#include "versus_d3d_setup_passes.h"
+#include "versus_d3d_setup_classes.h"
 
 /*
 ================
@@ -15,10 +15,23 @@ The texture is projected from the screen, with half a pixel added for the center
 */
 void FD3DSetup64::Set(FD3DRenderInterface *RI)
 {
-    ReleasePasses(RI);
-    RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+    // Give up the passes of the current state. A state that nobody holds is free for reuse.
+    for (INT i = 0; i < RI->CurrentState->NumPasses; i++) {
+        RI->CurrentState->Passes[i]->RefCount--;
+        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
+        if (!Pass->RefCount) {
+            RI->MaterialStates.AddItem(Pass);
+        }
+        RI->CurrentState->Passes[i] = 0;
+    }
+    RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
     RI->CurrentState->NumPasses = 1;
-    SwitchLightsOff(RI);
+    for (i = 0; i < 8; i++) {
+        UD3DRenderDevice *RenDev = RI->RenDev;
+        RenDev->DeferredState.LightEnabled[i] = 0;
+        FRenderState *State = RI->CurrentState;
+        State->LightEnabled[i] = 0;
+    }
 
     FD3DMaterialState *Pass = RI->CurrentState->Passes[0];
     Pass->ZWrite = 0;

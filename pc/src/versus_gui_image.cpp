@@ -49,7 +49,7 @@ void UGUIImage::Draw(UCanvas *Canvas)
 
     case 2:
         if (x1 < 0 && x2 < 0 && y1 < 0 && y2 < 0)
-            Canvas->DrawTileFull_102590(Image, ActualLeft(), ActualTop(), ActualWidth(),
+            Canvas->DrawTileScaleBound(Image, ActualLeft(), ActualTop(), ActualWidth(),
                 ActualHeight());
         else
             Canvas->DrawTile(Image, ActualLeft(), ActualTop(), ActualWidth(), ActualHeight(),
@@ -57,12 +57,12 @@ void UGUIImage::Draw(UCanvas *Canvas)
         break;
 
     case 3:
-        Canvas->DrawTileRect_102550(Image, ActualLeft(), ActualTop(), ActualWidth(),
+        Canvas->DrawTileBound(Image, ActualLeft(), ActualTop(), ActualWidth(),
             ActualHeight());
         break;
 
     case 4:
-        Canvas->DrawTileAspect_102600(Image, ActualLeft(), ActualTop(), ActualWidth(),
+        Canvas->DrawTileJustified(Image, ActualLeft(), ActualTop(), ActualWidth(),
             ActualHeight(), ImageAlign);
         break;
     }

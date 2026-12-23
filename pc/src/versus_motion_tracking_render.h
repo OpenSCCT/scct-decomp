@@ -24,28 +24,7 @@ class AHUD;
 class ALevelInfo;
 class AMotionTrackingVision;
 
-// Engine.Canvas
-class UCanvas : public UObject {
-public:
-    UFont *Font;
-    FLOAT OrgX, OrgY;
-    FLOAT ClipX, ClipY;
-    FLOAT CurX, CurY;
-    FLOAT Z;
-    BYTE Style;
-    FLOAT CurYL;
-    FColor DrawColor;
-    BITFIELD bCenter : 1;
-    INT SizeX, SizeY;
-    UFont *TinyFont, *SmallFont, *MedFont;
-
-    void ClippedPrint(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, UBOOL Centered, const TCHAR *Text);
-    void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U, FLOAT V,
-        FLOAT UL, FLOAT VL, FLOAT Z, FColor Color);
-    void WrappedPrint(UBOOL Draw, INT &XL, INT &YL, UFont *InFont, FLOAT ScaleX, FLOAT ScaleY,
-        UBOOL Centered, TCHAR *Text);
-    void RenderMotionTracking(AHUD *HUD, AMotionTrackingVision *Vision, FLOAT Time);
-};
+#include "versus_engine_canvas.h"
 
 class AActor : public UObject {
 public:
@@ -69,7 +48,9 @@ class APlayerController : public AActor {
 public:
     BYTE unk_2f8[4];
     APawn *Pawn;
-    BYTE unk_300[0x5d0 - 0x300];
+    BYTE unk_300[0x52c - 0x300];
+    AHUD *myHUD;
+    BYTE unk_530[0x5d0 - 0x530];
     FLOAT unk_5d0;
 };
 

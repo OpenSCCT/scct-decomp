@@ -20,23 +20,6 @@ INT FArray::Add(INT Count, INT ElementSize)
     return Index;
 }
 
-// FAKEMATCH: the original is FArray::Add (0x44e0), for the calls retail left out of line.
-struct FArrayCall : public FArray {
-    INT AddCall(INT Count, INT ElementSize);
-};
-__declspec(noinline) INT FArrayCall::AddCall(INT Count, INT ElementSize)
-{
-    INT Index = ArrayNum;
-    if ((ArrayNum += Count) > ArrayMax) {
-        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-        if (!Data)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    return Index;
-}
-
 // FArray::AddZeroed (versus-array-add-zeroed)
 __declspec(noinline) INT FArray::AddZeroed(INT ElementSize, INT Count)
 {
@@ -68,4 +51,3 @@ __declspec(noinline) void FArray::Remove(INT Index, INT Count, INT ElementSize)
 // to the ordinary member convention. Taking their addresses has the same effect here.
 INT (FArray::*GLodLinkAdd)(INT, INT) = &FArray::Add;
 void (FArray::*GLodLinkRemove)(INT, INT, INT) = &FArray::Remove;
-INT (FArrayCall::*GLodLinkAddCall)(INT, INT) = &FArrayCall::AddCall;

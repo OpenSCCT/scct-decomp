@@ -55,6 +55,8 @@ public:
 };
 
 // ReconstructRawMesh (descriptive name): 0x144c40, rebuilds the raw lists of an old package.
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall ReconstructRawMesh(USkeletalMesh *Mesh);
 
 // USkeletalMesh::PostLoad: upgrades old meshes and builds missing detail levels.

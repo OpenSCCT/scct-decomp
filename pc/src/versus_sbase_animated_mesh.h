@@ -50,8 +50,8 @@ class USkeletalMeshInstance : public UMeshInstance {
 public:
     static UClass PrivateStaticClass;
 
-    // FAKEMATCH: the original is an ordinary member; the link passes this on the stack.
-    UBOOL __stdcall LockRootMotion(UBOOL bLock);
+    UBOOL LockRootMotion(UBOOL bLock);
+    void UpdateRootMotion(AActor *Owner, BYTE bLocked);    // name descriptive
     FVector ConsumeDelta();
     FRotator ConsumeYawDelta();
 
@@ -68,7 +68,4 @@ public:
 };
 
 // Retail 0xb9c40; the name is invented.
-// FAKEMATCH: the original is a member of the instance; the link passes this on the stack.
-void __stdcall UpdateRootMotion(USkeletalMeshInstance *Instance, AActor *Owner, UBOOL bLocked);
-
 #endif // VERSUS_SBASE_ANIMATED_MESH_H

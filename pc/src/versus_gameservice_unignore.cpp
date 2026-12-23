@@ -16,7 +16,7 @@ void UGameServiceSubsystem::BLUnIgnorePlayer(FString Value)
             break;
         }
     if (Friend == -1) {
-        INT Index = AddCleared(Client->unk_638, sizeof(FGameServicePlayer));
+        INT Index = Client->unk_638.AddZeroed();
         appStrcpy(Client->unk_638(Index).Name, *Value);
     }
     INT Ignored = -1;

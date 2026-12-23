@@ -84,7 +84,7 @@ struct FURL {
     UBOOL IsInternal() const;
     UBOOL IsLocalInternal() const;
     // The link passes `this` on the stack.
-    FString __stdcall String(UBOOL bFullyQualified = 0) const;
+    FString String(UBOOL bFullyQualified = 0) const;
 };
 
 extern UObject *GObjTransientPkg;

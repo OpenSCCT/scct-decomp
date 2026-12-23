@@ -80,13 +80,8 @@ extern USystem *GSys;
 INT GetFileAgeDays(const TCHAR *Filename);
 
 // appCleanFileCache: deletes the temporary files and the cached packages past their age.
-// FAKEMATCH: the original's reason for these expansions is not known. The checks here emit nothing,
-// their tests are invented, and they stand where they make the link expand the calls retail does.
 void appCleanFileCache()
 {
-    check(GSys);
-    check(GFileManager);
-    check(GSys->PurgeCacheDays >= 0);
     {
         FString Temp = FString::Printf(L"%s\\*.tmp", *GSys->CachePath);
         TArray<FString> Found = GFileManager->FindFiles(*Temp, 1, 0);

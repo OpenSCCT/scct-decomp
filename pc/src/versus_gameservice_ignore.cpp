@@ -15,7 +15,7 @@ void UGameServiceSubsystem::BLIgnorePlayer(FString Value)
         }
     if (Friend > -1)
         Client->unk_638.Remove(Friend);
-    INT Index = AddCleared(Client->BlackList, sizeof(FGameServiceBannedName));
+    INT Index = Client->BlackList.AddZeroed();
     appStrcpy(Client->BlackList(Index).Name, *Value);
 }
 
@@ -41,7 +41,7 @@ void UGameServiceSubsystem::AddFriend(const FString &PlayerName)
         if (appStricmp(Client->Friends(i).Name, *PlayerName) == 0)
             return;
     if (bAllowed) {
-        INT Index = AddCleared(Client->unk_638, sizeof(FGameServicePlayer));
+        INT Index = Client->unk_638.AddZeroed();
         appStrcpy(Client->unk_638(Index).Name, *PlayerName);
         NotifyOnLineEvent(TEXT_FRIEND_REQUEST_SENT);
     }

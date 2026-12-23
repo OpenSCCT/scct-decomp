@@ -123,11 +123,11 @@ public:
             }
         }
         if (!Outside && Model->Nodes(iParent).iCollisionBound != INDEX_NONE) {
-            // FAKEMATCH: an unused structure local; its real name and type are not known.
-            FPlane HullPlane;
-            SetupHull(Model->Nodes(iParent));
+            const FBspNode &HullNode = Model->Nodes(iParent);
+            SetupHull(HullNode);
             for (INT i = 0; i < NumHullPlanes; i++) {
-                if (!ClipPlane(HullPlanes[i], HullItems[i] & ~HULL_FLIPPED)) {
+                const FPlane &HullPlane = HullPlanes[i];
+                if (!ClipPlane(HullPlane, HullItems[i] & ~HULL_FLIPPED)) {
                     goto Done;
                 }
             }

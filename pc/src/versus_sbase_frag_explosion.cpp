@@ -73,12 +73,6 @@ struct APlayerController_eventPawnTakeDamage_Parms {
     INT     PercentDamageRefillable;
 };
 
-// FAKEMATCH: Cast itself, which retail keeps as a call at three of the places below that use it
-template<class T> __declspec(noinline) T *CastCall(UObject *Object)
-{
-    return Cast<T>(Object);
-}
-
 // ASProjFrag::Explode: hurts the pawns and objects within range that nothing shields, and shakes
 // the view of the pawns that are farther away.
 void ASProjFrag::Explode(const FVector &HitLocation, const FVector &HitNormal)
@@ -154,10 +148,10 @@ void ASProjFrag::Explode(const FVector &HitLocation, const FVector &HitNormal)
                 if (Pawn->SPawnType == SPAWNOFFENSE && Pawn->m_AttackTarget
                     && (FLOAT)fabs(Pawn->m_AttackTarget->Location.Z - Pawn->Location.Z) < 30.0f) {
                     ASPlayerController *Controller =
-                        CastCall<ASPlayerController>(Pawn->m_AttackTarget->Controller);
+                        Cast<ASPlayerController>(Pawn->m_AttackTarget->Controller);
                     if (Controller)
                         CallScriptFunc(Controller, NAME_PawnTakeDamage, &Parms);
-                    Controller = CastCall<ASPlayerController>(CastCall<APawn>(Actor)->Controller);
+                    Controller = Cast<ASPlayerController>(Cast<APawn>(Actor)->Controller);
                     if (Controller)
                         CallScriptFunc(Controller, NAME_PawnTakeDamage, &Parms);
                 } else if (Pawn->SPawnType == SPAWNDEFENSE && Pawn->m_AttackedBy

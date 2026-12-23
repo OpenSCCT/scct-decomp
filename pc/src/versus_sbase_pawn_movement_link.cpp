@@ -43,7 +43,7 @@ inline void FArray::Shrink(INT ElementSize)
 }
 
 // Gives an array of channels no more storage than it needs (0xc0d50).
-template<> __declspec(noinline) void TArray<MeshAnimChannel>::Shrink()
+template<> inline void TArray<MeshAnimChannel>::Shrink()
 {
     FArray::Shrink(sizeof(MeshAnimChannel));
 }

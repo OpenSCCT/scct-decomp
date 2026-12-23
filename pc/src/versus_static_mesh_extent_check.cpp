@@ -7,7 +7,6 @@
 inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
     : FVector(InNormal), W(InBase | InNormal)
 {
-    PlaneCheck(1);
 }
 
 // FStaticMeshExtentLineCheck::CheckNode -- walks the tree from NodeIndex, near side first, sweeping
@@ -23,15 +22,13 @@ UBOOL FStaticMeshExtentLineCheck::CheckNode(INT NodeIndex, const FBox *Box)
         const FPlane &Plane = Planes[Node.TriangleIndex];
 
         DecompressBoundingBox(*Box, Node.PackedBox, NodeBox);
-        if (!FLineBoxIntersection(FBox(NodeBox.Min - LocalExtent, NodeBox.Max + LocalExtent),
-                LocalStart, LocalEnd, LocalDir, LocalOneOverDir))
+        FBox ExtentBox(NodeBox.Min - LocalExtent, NodeBox.Max + LocalExtent);
+        UBOOL bIntersects =
+            FLineBoxIntersection(ExtentBox, LocalStart, LocalEnd, LocalDir, LocalOneOverDir);
+        if (!bIntersects)
             break;
 
         FLOAT StartDistance = Plane.PlaneDot(LocalStart);
-        // FAKEMATCH: the original has no such references; two more declarations here give the second
-        // PlaneDot retail's operand order.
-        const FVector &TraceStart = LocalStart;
-        const FVector &TraceEnd = LocalEnd;
         FLOAT EndDistance = Plane.PlaneDot(LocalEnd);
         FLOAT PushOut = BoxPushOut(Plane, LocalExtent);
 

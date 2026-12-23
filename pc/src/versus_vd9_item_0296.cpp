@@ -1,7 +1,8 @@
 // UCanvas::execDrawTextJustified (Versus RVA 0x1027b0).
 #include "versus_build.h"
 #include "unreal_types.h"
-
+#include "versus_core_math.h"
+#include "versus_core_names.h"
 
 struct FFrame;
 class UObject {
@@ -33,11 +34,7 @@ struct FFrame {
     }
 };
 
-class UCanvas : public UObject {
-public:
-    void DrawTextJustified(BYTE Justification, FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, const TCHAR *Fmt, ...);
-    void execDrawTextJustified(FFrame &Stack, void *Result);
-};
+#include "versus_engine_canvas.h"
 
 void UCanvas::execDrawTextJustified(FFrame &Stack, void *Result)
 {

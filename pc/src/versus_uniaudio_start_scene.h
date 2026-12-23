@@ -9,11 +9,12 @@
 #include "versus_build.h"
 #include "versus_uniaudio_start_math.h"
 #include "versus_unreal_object.h"
-#include "versus_static_mesh_arrays.h"
+#include "versus_no_init_array_index.h"
 #include "windows_iunknown.h"
 #include "versus_core_exec.h"
 #include "versus_sound_globals.h"
 #include "versus_directsound_buffer.h"
+#include "versus_core_math.h"
 
 typedef long LONG;
 
@@ -35,6 +36,9 @@ struct FPointRegion {
     BYTE       ZoneNumber;              // +0x8
 };
 
+extern "C" void *__cdecl memset(void *Dest, int Value, size_t Count);
+extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, size_t Count);
+
 // An array without a capacity field; FSArray is the name its allocation tag gives.
 class FSArray {
 public:
@@ -49,9 +53,33 @@ public:
         }
         ArrayNum = 0;
     }
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x11aa0
-    INT Add(INT Count, INT ElementSize);
-    INT __stdcall AddZeroed(INT ElementSize, INT Count);    // RVA 0x53e20
+    void Remove(INT Index, INT Count, INT ElementSize)      // RVA 0x11aa0
+    {
+        if (Count) {
+            memmove((BYTE *)Data + Index * ElementSize,
+                    (BYTE *)Data + (Index + Count) * ElementSize,
+                    (ArrayNum - (Index + Count)) * ElementSize);
+            ArrayNum -= Count;
+            if (ArrayNum == 0) {
+                GMalloc->Free(Data);
+                Data = 0;
+            } else {
+                Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
+            }
+        }
+    }
+    INT Add(INT Count, INT ElementSize)                     // RVA 0x3b5e0
+    {
+        INT Index = ArrayNum;
+        ArrayNum += Count;
+        if (!Data)
+            Data = ArrayNum * ElementSize > 0
+                ? GMalloc->Malloc(ArrayNum * ElementSize, L"FSArray::Add") : 0;
+        else
+            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
+        return Index;
+    }
+    INT AddZeroed(INT ElementSize, INT Count);              // RVA 0x53e20
     void Empty()
     {
         ArrayNum = 0;
@@ -62,40 +90,15 @@ public:
     }
 };
 
-extern "C" void *__cdecl memset(void *Dest, int Value, size_t Count);
-extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, size_t Count);
-
 template<class T> class TSArray : public FSArray {
 public:
     TSArray() {}
     ~TSArray() { FSArray::Remove(0, ArrayNum, sizeof(T)); }
     T &operator()(INT i) { return *(T *)((BYTE *)Data + i * sizeof(T)); }
     INT Num() const { return ArrayNum; }
-    // FAKEMATCH: the original is FSArray::Add(Count, sizeof(T)), which the link expands here.
-    INT Add(INT Count = 1)
-    {
-        INT Index = ArrayNum;
-        ArrayNum += Count;
-        INT Bytes = ArrayNum * sizeof(T);
-        if (!Data)
-            Data = Bytes > 0 ? GMalloc->Malloc(Bytes, L"FSArray::Add") : 0;
-        else
-            Data = GMalloc->Realloc(Data, Bytes, L"FSArray");
-        return Index;
-    }
-    // FAKEMATCH: the original is a plain inline member. FSoundDevice::AllocateStream (0x20d110)
-    // matches only with this keyword.
-    __forceinline INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
-    void Remove(INT Index)
-    {
-        memmove(&(*this)(Index), &(*this)(Index + 1), (ArrayNum - Index - 1) * sizeof(T));
-        if (--ArrayNum == 0) {
-            GMalloc->Free(Data);
-            Data = 0;
-        } else {
-            Data = GMalloc->Realloc(Data, ArrayNum * sizeof(T), L"FSArray");
-        }
-    }
+    INT Add(INT Count = 1) { return FSArray::Add(Count, sizeof(T)); }
+    INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
+    void Remove(INT Index, INT Count = 1) { FSArray::Remove(Index, Count, sizeof(T)); }
 };
 
 // The actor, as far as the subsystem reads it.
@@ -241,15 +244,6 @@ public:
 
 struct FSoundSequence;
 
-// The sounds a sound object chooses from. The accessor stays a call in the executable.
-// FAKEMATCH: the original is the plain TArray<USound *>. The specialization keeps operator() out
-// of line.
-template<> class TArray<USound *> : public FArray {
-public:
-    USound *&operator()(INT Index);     // RVA 0xe59f0
-    INT Num() const { return ArrayNum; }
-};
-
 // The sound object, as far as the subsystem reads it.
 class FLazyLoader {
 public:
@@ -277,17 +271,13 @@ public:
     DWORD Flags;                        // +0x60, SOUND_ values
     FLOAT Volume;                       // +0x64
     FLOAT Radius;                       // +0x68
-    TArray<USound *> Sounds;            // +0x6c, what a multiple sound chooses from
-    TArray<INT>      Choices;           // +0x78, a rate, surface type or repeat count for each
+    TArrayNoInit<USound *> Sounds;      // +0x6c, what a multiple sound chooses from
+    TArray<INT>            Choices;     // +0x78, a rate, surface type or repeat count for each
 };
 
 // A list of sounds played one after the other: 0x34 bytes.
 #pragma pack(push, 4)
 struct FSoundSequence {
-    // FAKEMATCH: the original is the global operator new, RVA 0x42e0. The link expands it where
-    // UpdateRadius makes a view and calls it where StartSound makes a sequence.
-    static void *operator new(unsigned int Size);
-
     USound *Sound;
     INT     Index;
     INT     Repeats;
@@ -581,8 +571,6 @@ enum ESourceFade {
     SOURCEFADE_Out = 2
 };
 
-extern const FVector &GMath_Zero;           // the zero vector
-
 #include "versus_audio_stat_ids.h"
 
 class UUNIAudioSubsystem;
@@ -697,9 +685,7 @@ public:
                      FLOAT Radius, FLOAT Pitch, DWORD Flags, FLOAT FadeInTime, FLOAT Priority,
                      INT Bone, FSoundSequence *Sequence);
     // RVA 0x206280, name invented.
-    // FAKEMATCH: the original has no __declspec(nothrow). The link sees that the body, down to
-    // FMatrix::TransformFPlane, throws nothing.
-    __declspec(nothrow) FLOAT GetZoomFactor(FSceneNode *SceneNode, const FVector &Location);
+    FLOAT GetZoomFactor(FSceneNode *SceneNode, const FVector &Location);
     void SetEAX(UBOOL bEnable);
     void Restart(UBOOL bInUseEAX, UBOOL bInUseHardware);
     void UpdateMusicVolume();
@@ -741,20 +727,6 @@ public:
     BYTE             unk_1dc[0x4];
 };
 #pragma pack(pop)
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) { X = V.X; Y = V.Y; Z = V.Z; W = InW; }
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) { X = InX; Y = InY; Z = InZ; W = InW; }
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FPlane TransformFPlane(const FPlane &P) const;      // RVA 0x4fe60
-};
 
 class FRenderInterface;
 

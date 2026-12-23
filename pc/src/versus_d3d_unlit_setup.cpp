@@ -5,63 +5,6 @@
 
 #include "versus_d3d_unlit_setup.h"
 
-inline FD3DMaterialState *PopState(FD3DMaterialStateArray &States)
-{
-    INT Index = States.ArrayNum - 1;
-    FD3DMaterialState *State = ((FD3DMaterialState **)States.Data)[Index];
-    States.Remove(Index, 1, sizeof(FD3DMaterialState *));
-    return State;
-}
-
-// Takes a free state, or makes one, and copies the template to it.
-// FAKEMATCH: the original is FD3DMaterialStateArray::Get, 0x68e50. The retail link expands it here
-// three times and calls it once; this twin stands for the expanded uses.
-__forceinline FD3DMaterialState *GetPass(FD3DMaterialStateArray &States,
-    FD3DMaterialState *Template)
-{
-    FD3DMaterialState *State;
-    if (States.ArrayNum) {
-        State = PopState(States);
-    } else {
-        State = new(L"D3DMaterialState") FD3DMaterialState;
-    }
-    if (Template) {
-        appMemcpy(State, Template, sizeof(FD3DMaterialState));
-    }
-    State->RefCount = 1;
-    return State;
-}
-
-// FAKEMATCH: the original is FArray::Add, 0x44e0. The retail link calls it once here and expands it
-// once; this twin stands for the expanded use.
-__forceinline INT AddPointerExpanded(FArray &Array)
-{
-    INT Index = Array.ArrayNum;
-    Array.ArrayNum++;
-    if (Array.ArrayNum > Array.ArrayMax) {
-        Array.ArrayMax = Array.ArrayNum + 3 * Array.ArrayNum / 8 + 32;
-        if (!Array.Data) {
-            Array.Data = GMalloc->Malloc(Array.ArrayMax * 4, L"FArray::Add");
-        } else {
-            Array.Data = GMalloc->Realloc(Array.Data, Array.ArrayMax * 4, L"FArray");
-        }
-    }
-    return Index;
-}
-
-// Gives up the passes of the current state. A state that nobody holds is free for reuse.
-__forceinline void ReleasePasses(FD3DRenderInterface *RI)
-{
-    for (INT i = 0; i < RI->CurrentState->NumPasses; i++) {
-        RI->CurrentState->Passes[i]->RefCount--;
-        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
-        if (!Pass->RefCount) {
-            RI->MaterialStates.AddItem(Pass);
-        }
-        RI->CurrentState->Passes[i] = 0;
-    }
-}
-
 /*
 ================
 UnnamedMaterialSetup_10c0bec8::SetMaterial
@@ -74,16 +17,26 @@ the fog's color in by the distance from the camera.
 void UnnamedMaterialSetup_10c0bec8::SetMaterial(FD3DRenderInterface *RI, UMaterial *Material,
     INT *NumPasses)
 {
-    ReleasePasses(RI);
+    for (INT i = 0; i < RI->CurrentState->NumPasses; i++) {
+        RI->CurrentState->Passes[i]->RefCount--;
+        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
+        if (!Pass->RefCount) {
+            RI->MaterialStates.AddItem(Pass);
+        }
+        RI->CurrentState->Passes[i] = 0;
+    }
     RI->CurrentState->NumPasses = 1;
 
     if (!Material || !RI->unk_2b354) {
         Material = GetDefault<UMaterial>()->DefaultMaterial;
     }
 
-    RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+    RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
 
     UBOOL UsedShader = 0;
+    // The shipped editor reads this from the viewport here. It is constant in the retail program,
+    // where only the alignment behind the loop is left of the second way out below.
+    UBOOL UseFallback = 1;
     FModifierInfo ModifierInfo;
 
     for (;;) {
@@ -91,10 +44,10 @@ void UnnamedMaterialSetup_10c0bec8::SetMaterial(FD3DRenderInterface *RI, UMateri
         UMaterial *Rendered;
         UBOOL Result;
 
-        if ((Rendered = CheckMaterial<UBitmapMaterial>(RI, Material, &ModifierInfo, 1)) != 0) {
+        if ((Rendered = CheckMaterial<UBitmapMaterial>(RI, Material, &ModifierInfo, UseFallback)) != 0) {
             Result = RI->SetBitmapMaterial(Rendered, ModifierInfo);
         } else if ((Rendered = CheckMaterial<ULitSpecularMaterial>(RI, Material, &ModifierInfo,
-                    1)) != 0) {
+                    UseFallback)) != 0) {
             ULitSpecularMaterial *LitSpecular = (ULitSpecularMaterial *)Rendered;
             Result = SetLitSpecularMaterial(RI, LitSpecular, ModifierInfo);
             if (LitSpecular->SelfIllumination) {
@@ -141,67 +94,73 @@ void UnnamedMaterialSetup_10c0bec8::SetMaterial(FD3DRenderInterface *RI, UMateri
                     }
                 }
             }
-        } else if ((Rendered = CheckMaterial<UShader>(RI, Material, &ModifierInfo, 1)) != 0) {
+        } else if ((Rendered = CheckMaterial<UShader>(RI, Material, &ModifierInfo, UseFallback)) != 0) {
             Result = SetShaderMaterial(RI, (UShader *)Rendered, ModifierInfo);
             UsedShader = 1;
-        } else if ((Rendered = CheckMaterial<UCombiner>(RI, Material, &ModifierInfo, 1)) != 0) {
+        } else if ((Rendered = CheckMaterial<UCombiner>(RI, Material, &ModifierInfo, UseFallback)) != 0) {
             Result = RI->SetBitmapMaterial(Rendered, ModifierInfo);
         } else if ((Rendered = CheckMaterial<UParticleMaterial>(RI, Material, &ModifierInfo,
-                    1)) != 0) {
+                    UseFallback)) != 0) {
             Result = RI->SetParticleMaterial((UParticleMaterial *)Rendered, ModifierInfo);
         } else if ((Rendered = CheckMaterial<UProjectorMaterial>(RI, Material, &ModifierInfo,
-                    1)) != 0) {
+                    UseFallback)) != 0) {
             Result = RI->SetProjectorMaterial((UProjectorMaterial *)Rendered, ModifierInfo);
         } else if ((Rendered = CheckMaterial<UConstantMaterial>(RI, Material, &ModifierInfo,
-                    1)) != 0) {
+                    UseFallback)) != 0) {
             Result = RI->SetBitmapMaterial(Rendered, ModifierInfo);
         } else {
             break;
         }
-        if (Result) {
+        if (UseFallback) {
+            if (Result) {
+                break;
+            }
+
+            if (ModifierInfo.UsedModifier) {
+                ModifierInfo.UsedModifier->UseFallback = 1;
+            } else if (Rendered->VirtualSlot34()) {
+                Rendered->UseFallback = 1;
+            } else {
+                Material = GetDefault<UMaterial>()->DefaultMaterial;
+            }
+
+            for (INT i = 0; RI->CurrentState->Passes[i]; i++) {
+                FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
+                RI->MaterialStates.AddItem(Pass);
+                RI->CurrentState->Passes[i] = 0;
+            }
+            RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
+            RI->CurrentState->NumPasses = 1;
+        } else {
+            if (!Result) {
+                for (INT i = 0; RI->CurrentState->Passes[i]; i++) {
+                    FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
+                    RI->MaterialStates.AddItem(Pass);
+                    RI->CurrentState->Passes[i] = 0;
+                }
+                RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
+                RI->CurrentState->NumPasses = 1;
+            }
             break;
         }
-
-        if (ModifierInfo.UsedModifier) {
-            ModifierInfo.UsedModifier->UseFallback = 1;
-        } else if (Rendered->VirtualSlot34()) {
-            Rendered->UseFallback = 1;
-        } else {
-            Material = GetDefault<UMaterial>()->DefaultMaterial;
-        }
-
-        for (INT i = 0; RI->CurrentState->Passes[i]; i++) {
-            FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
-            INT Index = AddPointerExpanded(RI->MaterialStates);
-            ((FD3DMaterialState **)RI->MaterialStates.Data)[Index] = Pass;
-            RI->CurrentState->Passes[i] = 0;
-        }
-        RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
-        RI->CurrentState->NumPasses = 1;
     }
 
-    // FAKEMATCH: the original of this loop is not known. Retail aligns the code below like the head
-    // of a loop but has no jump back to it, as the compiler does when a flag ends the first round.
-    UBOOL Done = 0;
-    while (!Done) {
-        if (!UsedShader) {
-            RI->CurrentState->Passes[0]->AlphaBlending = 1;
-            RI->CurrentState->Passes[0]->SrcBlend = D3DBLEND_DESTCOLOR;
-            if (RI->CurrentState->LightingModulate2X) {
-                RI->CurrentState->Passes[0]->DestBlend = D3DBLEND_SRCCOLOR;
-            } else {
-                RI->CurrentState->Passes[0]->DestBlend = D3DBLEND_ZERO;
-            }
-            RI->CurrentState->Passes[0]->ZWrite = 0;
-            RI->CurrentState->Passes[0]->ZTest = 2;
+    if (!UsedShader) {
+        RI->CurrentState->Passes[0]->AlphaBlending = 1;
+        RI->CurrentState->Passes[0]->SrcBlend = D3DBLEND_DESTCOLOR;
+        if (RI->CurrentState->LightingModulate2X) {
+            RI->CurrentState->Passes[0]->DestBlend = D3DBLEND_SRCCOLOR;
+        } else {
+            RI->CurrentState->Passes[0]->DestBlend = D3DBLEND_ZERO;
         }
-        Done = 1;
+        RI->CurrentState->Passes[0]->ZWrite = 0;
+        RI->CurrentState->Passes[0]->ZTest = 2;
     }
 
     if (RI->CurrentState->SavedFogEnabled && RI->CurrentState->NumPasses < 8) {
         INT PassIndex = RI->CurrentState->NumPasses++;
         RI->CurrentState->Passes[PassIndex] =
-            GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+            RI->MaterialStates.Get(&RI->DefaultMaterialState);
         FD3DMaterialState *Pass = RI->CurrentState->Passes[PassIndex];
         Pass->ZWrite = 0;
         Pass->AlphaTest = 0;

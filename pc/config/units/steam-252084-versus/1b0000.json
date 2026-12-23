@@ -1629,6 +1629,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h",
       "src/versus_sbase_damage_hud_calls_link.cpp"
     ],
@@ -1737,6 +1738,7 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
           "src/versus_player_profile_class.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_damage_hud_calls_link_ctx.obj src/versus_sbase_damage_hud_calls_link.cpp"
@@ -1752,7 +1754,7 @@
     },
     "match": {
       "bytes_sha256": "72db7cd3fa6886316d73d25337493adf701be65cbf5fa823879fdce72ff51bfd",
-      "inputs_sha256": "49cdda61a30c39a4c13c656884325a0bba65521ba9ed42bf8798697edd7f2005"
+      "inputs_sha256": "a9e2ad3e1cfbb733327f8bdea08d9c174d514c5eef03cdaa080ac8098f408cb3"
     }
   },
   {
@@ -1780,6 +1782,7 @@
       "src/versus_sbase_effect_projectiles.h",
       "src/versus_sbase_hud_layout.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h",
       "src/versus_sbase_damage_hud_calls_link.cpp"
     ],
@@ -1845,6 +1848,7 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
           "src/versus_player_profile_class.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_damage_hud_ctx.obj src/versus_sbase_damage_hud.cpp"
@@ -1864,6 +1868,7 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
           "src/versus_player_profile_class.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_damage_hud_calls_link_ctx.obj src/versus_sbase_damage_hud_calls_link.cpp"
@@ -1879,7 +1884,7 @@
     },
     "match": {
       "bytes_sha256": "bd685a5bcb7cae04a5699b777383116dc124e3d599c98dbbd35d68da10d5fad9",
-      "inputs_sha256": "8183a5b6cd322d8f0d7f594050009afbcc590a8526fbc1e2490aeed36ede2a08"
+      "inputs_sha256": "5a78712fd55284092a68ee2e1cb8975a9b0be920bbb96f93a718a3b16ab2897e"
     }
   },
   {
@@ -4241,7 +4246,7 @@
     },
     "match": {
       "bytes_sha256": "0ad44a6db7d6b3f781caee49a0924df72da7132246f931cd37e08e8eeaf7c210",
-      "inputs_sha256": "9cfe706099267d7702e1c836296b5d1cfc06ef5fd7d233a2b55f58d61675442a"
+      "inputs_sha256": "1cbf8f28b84a7fe55f740396c5598cb8ca07a36ca19e096a4b183fddb6103c6a"
     }
   },
   {
@@ -9153,6 +9158,667 @@
     }
   },
   {
+    "id": "versus-proj-frag-explode",
+    "offset": 1787776,
+    "size": 2131,
+    "inputs": [
+      "src/versus_sbase_frag_explosion.cpp",
+      "src/versus_sbase_frag_grenade.h",
+      "src/versus_sbase_devices_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_field_hash.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_travel_globals.h",
+      "src/versus_core_class_flags.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_geometric_base.h",
+      "src/versus_geometric_ledge.h",
+      "src/versus_malloc.h",
+      "src/versus_sbase_grenade_script_call_link.cpp",
+      "src/versus_sbase_grenade_script_call.cpp",
+      "src/versus_actor_trace_link.cpp",
+      "src/versus_actor_iterators.h",
+      "src/versus_mem_mark.h",
+      "src/versus_core_memory.h",
+      "src/versus_core_math.h",
+      "src/versus_core_expr_token.h",
+      "src/versus_check_result.cpp",
+      "src/versus_level_trace_vector.h",
+      "src/versus_level_trace_types.h",
+      "src/versus_check_result_users.cpp",
+      "src/versus_player_cam_level.h",
+      "src/versus_sbase_actor_layout.h",
+      "src/versus_sbase_actor_array_link.cpp",
+      "src/versus_sbase_hud_layout.h",
+      "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
+      "src/versus_player_profile_class.h"
+    ],
+    "rebuilt_symbol": "?Explode@ASProjFrag@@UAEXABUFVector@@0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_sbase_frag_explosion_70lgx.obj src/versus_sbase_frag_explosion.cpp",
+    "identification": "ASProjFrag::Explode, vtable slot 70 of the SBase.SProjFrag class: spawns the explosion, hurts unshielded actors in range and shakes farther views. Name from the slot's place in the grenade classes; members from the script packages; helper struct and enum names invented.",
+    "link_bindings": {
+      "__ehhandler$?Explode@ASProjFrag@@UAEXABUFVector@@0@Z": {
+        "va": 280850208,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$TArray@PAVAActor@@@@QAE@ABV0@@Z": {
+        "va": 278986496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z": {
+        "va": 279029648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CallScriptFunc@ASProjGrenade@@QAEXPAVUObject@@VFName@@PAX@Z": {
+        "va": 279679120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@4622f8e0": {
+        "va": 281087068,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ASGrenadeExplosion@@2VUClass@@A": {
+        "va": 281647264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@VFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z": {
+        "va": 279028688,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41700000": {
+        "va": 281086548,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UClass@@2V1@A": {
+        "va": 281844504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": {
+        "va": 277968672,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": {
+        "va": 281649224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c": {
+        "va": 281649492,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ASMines@@2VUClass@@A": {
+        "va": 281669672,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ASMines@@2VUClass@@A+0x10c": {
+        "va": 281669940,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ASProjFrag@@2VUClass@@A": {
+        "va": 281660144,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ASProjFrag@@2VUClass@@A+0x10c": {
+        "va": 281660412,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_Zero@@3ABUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": {
+        "va": 279040512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f666666": {
+        "va": 281087336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 281086480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41f00000": {
+        "va": 281087520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Cast@?$@VASPlayerController@@@@YAPAVASPlayerController@@PAVUObject@@@Z": {
+        "va": 279525408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Cast@?$@VAPawn@@@@YAPAVAPawn@@PAVUObject@@@Z": {
+        "va": 278667504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@APawn@@2VUClass@@A": {
+        "va": 281810280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ASPlayerController@@2VUClass@@A": {
+        "va": 281661272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_FragExplosion@@YAXPAVASProjFrag@@PAUFVector@@@Z"
+      ],
+      "stubs": [
+        "?ActorLineCheck@FCollisionOctree@@QAEPAUFCheckResult@@AAVFMemStack@@ABUFVector@@11KKPAVAActor@@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?CheckEncroachment@ULevel@@QAEKPAVAActor@@UFVector@@UFRotator@@K@Z",
+        "?CompareHits@@YAHPBX0@Z",
+        "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Escape@@YAXPBX@Z",
+        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z",
+        "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z",
+        "?GActorListClassA_Standin@@3PAVUClass@@A",
+        "?GActorListClassB_Standin@@3PAVUClass@@A",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMathZero@@3PBUFVector@@B",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMem@@3VFMemStack@@A",
+        "?GZeroVec_Standin@@3PBUFVector@@B",
+        "?GZeroVector_10ccacc0@@3PAUFVector@@A",
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKPAU3@@Z",
+        "?PrivateStaticClass@AActor@@2VUClass@@A",
+        "?PrivateStaticClass@APawn@@2VUClass@@A",
+        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A",
+        "?PrivateStaticClass@ASGrenadeExplosion@@2VUClass@@A",
+        "?PrivateStaticClass@ASMines@@2VUClass@@A",
+        "?PrivateStaticClass@ASPlayerController@@2VUClass@@A",
+        "?PrivateStaticClass@ASProjFrag@@2VUClass@@A",
+        "?PrivateStaticClass@UClass@@2V1@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?RemoveActor@FCollisionHashBase@@QAGXPAVAActor@@@Z",
+        "?SafeNormal@FVector@@QBE?AU1@XZ",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z",
+        "?UnnamedBox@@YAPAUFBox@@PAVAActor@@PAU1@@Z",
+        "?UnnamedExpand@@YAPAUFBox@@PAU1@0M@Z",
+        "?UnnamedFindBaseHelper@@YAXPAVAActor@@M@Z",
+        "?UnnamedInsert@@YAXPAVFCollisionHashBase@@PAVAActor@@H@Z",
+        "?UnnamedSortHelper@@YAXPAVULevel@@PAVAActor@@H@Z",
+        "?UnnamedSpotCheck@@YAKPAVULevel@@PAVAActor@@PBUFVector@@PAU3@H@Z",
+        "?UnnamedUse@@YAXPAVAActor@@H@Z",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "?eventBulletWentTru@AActor@@QAEXPAV1@UFVector@@11@Z",
+        "___CxxFrameHandler",
+        "__allshl",
+        "__except_list",
+        "__ftol2",
+        "__imp__qsort"
+      ],
+      "rebuilt_offset": 1056,
+      "rebuilt_address": 268439584,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$?Explode@ASProjFrag@@UAEXABUFVector@@0@Z"
+        ],
+        [
+          95,
+          "rel32",
+          "??0?$TArray@PAVAActor@@@@QAE@ABV0@@Z"
+        ],
+        [
+          135,
+          "rel32",
+          "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z"
+        ],
+        [
+          174,
+          "rel32",
+          "?CallScriptFunc@ASProjGrenade@@QAEXPAVUObject@@VFName@@PAX@Z"
+        ],
+        [
+          286,
+          "abs",
+          "__real@4622f8e0"
+        ],
+        [
+          291,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          325,
+          "abs",
+          "__real@4622f8e0"
+        ],
+        [
+          330,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          380,
+          "abs",
+          "?PrivateStaticClass@ASGrenadeExplosion@@2VUClass@@A"
+        ],
+        [
+          389,
+          "rel32",
+          "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@VFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z"
+        ],
+        [
+          422,
+          "abs",
+          "__real@4622f8e0"
+        ],
+        [
+          427,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          453,
+          "abs",
+          "__real@4622f8e0"
+        ],
+        [
+          458,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          516,
+          "abs",
+          "__real@41700000"
+        ],
+        [
+          528,
+          "abs",
+          "__real@41700000"
+        ],
+        [
+          544,
+          "abs",
+          "__real@41700000"
+        ],
+        [
+          597,
+          "abs",
+          "?PrivateStaticClass@UClass@@2V1@A"
+        ],
+        [
+          612,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          632,
+          "abs",
+          "?PrivateStaticClass@UClass@@2V1@A"
+        ],
+        [
+          659,
+          "rel32",
+          "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@VFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z"
+        ],
+        [
+          673,
+          "abs",
+          "?PrivateStaticClass@ASBasePawn@@2VUClass@@A"
+        ],
+        [
+          689,
+          "abs",
+          "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c"
+        ],
+        [
+          856,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          909,
+          "abs",
+          "?PrivateStaticClass@ASBasePawn@@2VUClass@@A"
+        ],
+        [
+          925,
+          "abs",
+          "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c"
+        ],
+        [
+          1067,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ],
+        [
+          1089,
+          "abs",
+          "?PrivateStaticClass@ASMines@@2VUClass@@A"
+        ],
+        [
+          1105,
+          "abs",
+          "?PrivateStaticClass@ASMines@@2VUClass@@A+0x10c"
+        ],
+        [
+          1133,
+          "abs",
+          "?PrivateStaticClass@ASProjFrag@@2VUClass@@A"
+        ],
+        [
+          1149,
+          "abs",
+          "?PrivateStaticClass@ASProjFrag@@2VUClass@@A+0x10c"
+        ],
+        [
+          1176,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          1204,
+          "rel32",
+          "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z"
+        ],
+        [
+          1212,
+          "abs",
+          "?PrivateStaticClass@ASBasePawn@@2VUClass@@A"
+        ],
+        [
+          1228,
+          "abs",
+          "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c"
+        ],
+        [
+          1254,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1277,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          1283,
+          "abs",
+          "__real@3f666666"
+        ],
+        [
+          1343,
+          "rel32",
+          "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z"
+        ],
+        [
+          1356,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1368,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          1414,
+          "rel32",
+          "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z"
+        ],
+        [
+          1508,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1556,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          1569,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          1581,
+          "abs",
+          "?PrivateStaticClass@ASBasePawn@@2VUClass@@A"
+        ],
+        [
+          1597,
+          "abs",
+          "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c"
+        ],
+        [
+          1732,
+          "abs",
+          "__real@41f00000"
+        ],
+        [
+          1750,
+          "rel32",
+          "?Cast@?$@VASPlayerController@@@@YAPAVASPlayerController@@PAVUObject@@@Z"
+        ],
+        [
+          1779,
+          "rel32",
+          "?CallScriptFunc@ASProjGrenade@@QAEXPAVUObject@@VFName@@PAX@Z"
+        ],
+        [
+          1786,
+          "rel32",
+          "?Cast@?$@VAPawn@@@@YAPAVAPawn@@PAVUObject@@@Z"
+        ],
+        [
+          1797,
+          "rel32",
+          "?Cast@?$@VASPlayerController@@@@YAPAVASPlayerController@@PAVUObject@@@Z"
+        ],
+        [
+          1856,
+          "abs",
+          "__real@41f00000"
+        ],
+        [
+          1879,
+          "abs",
+          "?PrivateStaticClass@APawn@@2VUClass@@A"
+        ],
+        [
+          1912,
+          "abs",
+          "?PrivateStaticClass@ASPlayerController@@2VUClass@@A"
+        ],
+        [
+          2011,
+          "rel32",
+          "?CallScriptFunc@ASProjGrenade@@QAEXPAVUObject@@VFName@@PAX@Z"
+        ],
+        [
+          2040,
+          "rel32",
+          "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z"
+        ],
+        [
+          2069,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          2094,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?Explode@ASProjFrag@@UAEXABUFVector@@0@Z": 268446592,
+        "??0?$TArray@PAVAActor@@@@QAE@ABV0@@Z": 268446320,
+        "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z": 268446484,
+        "?CallScriptFunc@ASProjGrenade@@QAEXPAVUObject@@VFName@@PAX@Z": 268445152,
+        "__real@4622f8e0": 268447812,
+        "__ftol2": 268446526,
+        "?PrivateStaticClass@ASGrenadeExplosion@@2VUClass@@A": 268446504,
+        "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@VFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z": 268441984,
+        "__real@41700000": 268447832,
+        "?PrivateStaticClass@UClass@@2V1@A": 268446508,
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268446513,
+        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": 268446503,
+        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c": 268446771,
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268446489,
+        "?PrivateStaticClass@ASMines@@2VUClass@@A": 268446505,
+        "?PrivateStaticClass@ASMines@@2VUClass@@A+0x10c": 268446773,
+        "?PrivateStaticClass@ASProjFrag@@2VUClass@@A": 268446507,
+        "?PrivateStaticClass@ASProjFrag@@2VUClass@@A+0x10c": 268446775,
+        "?GMath_Zero@@3ABUFVector@@B": 268446496,
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268445872,
+        "__real@3f800000": 268447816,
+        "__real@3f666666": 268447828,
+        "__real@3f000000": 268447824,
+        "__real@41f00000": 268447820,
+        "?Cast@?$@VASPlayerController@@@@YAPAVASPlayerController@@PAVUObject@@@Z": 268441888,
+        "?Cast@?$@VAPawn@@@@YAPAVAPawn@@PAVUObject@@@Z": 268441936,
+        "?PrivateStaticClass@APawn@@2VUClass@@A": 268446502,
+        "?PrivateStaticClass@ASPlayerController@@2VUClass@@A": 268446506,
+        "?Remove@FArray@@QAEXHHH@Z": 268446509,
+        "?GMalloc@@3PAVFMalloc@@A": 268446494
+      },
+      "constants": {
+        "__real@4622f8e0": 4,
+        "__real@41700000": 4,
+        "__real@3f800000": 4,
+        "__real@3f666666": 4,
+        "__real@3f000000": 4,
+        "__real@41f00000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-11a3d0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-sbase-grenade-script-call-link",
+        "inputs": [
+          "src/versus_sbase_grenade_script_call_link.cpp",
+          "src/versus_sbase_grenade_script_call.cpp",
+          "src/versus_sbase_devices_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_travel_globals.h",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_geometric_base.h",
+          "src/versus_geometric_ledge.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_sbase_grenade_script_call_link_ctx.obj src/versus_sbase_grenade_script_call_link.cpp"
+      },
+      {
+        "id": "ctx-versus-actor-trace-link",
+        "inputs": [
+          "src/versus_actor_trace_link.cpp",
+          "src/versus_actor_iterators.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_mem_mark.h",
+          "src/versus_core_memory.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h",
+          "src/versus_core_expr_token.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_actor_trace_link_ctx.obj src/versus_actor_trace_link.cpp"
+      },
+      {
+        "id": "ctx-versus-check-result",
+        "inputs": [
+          "src/versus_check_result.cpp",
+          "src/versus_level_trace_vector.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_level_trace_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_check_result_ctx.obj src/versus_check_result.cpp"
+      },
+      {
+        "id": "ctx-versus-check-result-users",
+        "inputs": [
+          "src/versus_check_result_users.cpp",
+          "src/versus_player_cam_level.h",
+          "src/versus_sbase_actor_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_check_result_users_ctx.obj src/versus_check_result_users.cpp"
+      },
+      {
+        "id": "ctx-versus-sbase-actor-array-link",
+        "inputs": [
+          "src/versus_sbase_actor_array_link.cpp",
+          "src/versus_sbase_hud_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
+          "src/versus_player_profile_class.h",
+          "src/versus_malloc.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_sbase_actor_array_link_ctx.obj src/versus_sbase_actor_array_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "bd1e26327e2daafa3132e65589a57a8e7aa2d0e677aa1c514a24f00214f38577",
+      "inputs_sha256": "b0d5dcab2e1490f7de83702dfd44c7e13d9959b23f76fc90c06dde5d25f3a165"
+    }
+  },
+  {
     "id": "versus-proj-frag-process-touch",
     "offset": 1789920,
     "size": 5,
@@ -13188,7 +13854,14 @@
       "src/versus_sbase_devices_link.cpp",
       "src/versus_mem_mark.h",
       "src/versus_core_memory.h",
-      "src/versus_sbase_animated_mesh_link.cpp"
+      "src/versus_sbase_animated_mesh_link.cpp",
+      "src/versus_skeletal_update_root_motion.cpp",
+      "src/versus_quat_coords.h",
+      "src/versus_skeletal_pose_types.h",
+      "src/versus_unreal_object.h",
+      "src/versus_malloc.h",
+      "src/versus_timing.h",
+      "src/versus_skeletal_root_lock.cpp"
     ],
     "rebuilt_symbol": "?physRootMotion@ASAnimatedMesh@@UAEXM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13212,41 +13885,55 @@
         "??0FCheckResult@@QAE@MPAU0@@Z",
         "??0FCoords@@QAE@ABU0@@Z",
         "??DFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "??DFCoords@@QBE?AU0@ABUFScale@@@Z",
+        "??DFCoords@@QBE?AU0@ABUFVector@@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?AddZeroed@FArray@@QAEHHH@Z",
+        "?AlignFQuatWith@@YAXAAUFQuat@@ABU1@@Z",
         "?AnyMemory@@YAXUFCheckResult@@@Z",
+        "?ApplyPivot@FCoords@@QBE?AU1@ABU1@@Z",
         "?AreActorsJoined@@YAKPAVAActor@@0@Z",
         "?DeleteActor@FCollisionOctree@@QAEXPAVAActor@@@Z",
+        "?Empty@FArray@@QAEXHH@Z",
         "?EndTouch@AActor@@QAEXPAV1@K@Z",
         "?Escape@@YAXPAPBUFVector@@@Z",
         "?Escape@@YAXPAX@Z",
+        "?FMatrixToQuat@@YA?AUFQuat@@ABUFMatrix@@@Z",
+        "?FQuaternionCoords@@YAXABUFQuat@@ABUFVector@@AAUFCoords@@@Z",
         "?FastLineCheckNode@@YAEHUFVector@@ABU1@E@Z",
         "?FindEncroached@@YAXPAUFOctreeNode@@PAVFCollisionOctree@@@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z",
+        "?GFrameCounter@@3_JA",
+        "?GMalloc@@3PAVFMalloc@@A",
         "?GMath@@3UFGlobalMath@@A",
         "?GMathZero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GMem@@3VFMemStack@@A",
         "?GModelFastLineCheckNodes@@3PAXA",
         "?GSpawnedIndex@@3HA",
         "?GSpawnedX@@3MA",
-        "?GUnnamedFrame_c71ae0@@3_JA",
-        "?GZeroVector_acc0@@3ABUFVector@@B",
         "?GetActorBox@@YA?AUFBox@@PAVAActor@@@Z",
+        "?GetInverse@FCoords@@QBE?AU1@XZ",
         "?InsertActor@@YAXPAVFCollisionHash@@PAVAActor@@H@Z",
         "?InsertActor@FCollisionOctree@@QAEXPAVAActor@@@Z",
-        "?LockRootMotion@USkeletalMeshInstance@@QAGKK@Z",
+        "?Inverse@FCoords@@QBE?AU1@XZ",
+        "?Matrix@FCoords@@QBE?AUFMatrix@@XZ",
         "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
         "?MoveActorTo@@YAKPAVULevel@@PAVAActor@@MHPAUFCheckResult@@K@Z",
         "?MulCoords@@YAXAAUFCoords@@ABU1@@Z",
+        "?PrivateStaticClass@APawn@@2VUClass@@A",
         "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A",
         "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A",
         "?RefreshLightBatches@@YAXPAVAActor@@H@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
         "?RemoveActor@FCollisionHash@@QAGXPAVAActor@@@Z",
+        "?RotatorToQuat@@YA?AUFQuat@@ABUFRotator@@@Z",
         "?SpawnElsewhere@@YAPAVAActor@@PAVULevel@@VFName@@KKPAV1@PAVAPawn@@@Z",
         "?TouchPair@@YAXPAVAActor@@0ABUFVector@@1@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
         "?UnnamedFindInstance@@YAPAVUSkeletalMeshInstance@@XZ",
-        "?UpdateRootMotion@@YGXPAVUSkeletalMeshInstance@@PAVAActor@@K@Z",
         "?appAtan2@@YAMMM@Z",
         "?appRound@@YAHM@Z"
       ],
@@ -13265,7 +13952,7 @@
         ]
       ],
       "symbols": {
-        "__real@399d4952": 268443660,
+        "__real@399d4952": 268447816,
         "?MoveByRootMotion@ASAnimatedMesh@@QAEXM@Z": 268439600
       },
       "constants": {
@@ -13314,6 +14001,37 @@
           "src/versus_geometric_ledge.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_animated_mesh_link_ctx.obj src/versus_sbase_animated_mesh_link.cpp"
+      },
+      {
+        "id": "ctx-versus-skeletal-update-root-motion",
+        "inputs": [
+          "src/versus_skeletal_update_root_motion.cpp",
+          "src/versus_quat_coords.h",
+          "src/versus_skeletal_pose_types.h",
+          "src/versus_build.h",
+          "src/versus_unreal_object.h",
+          "src/unreal_types.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_malloc.h",
+          "src/versus_timing.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_skeletal_update_root_motion_ctx.obj src/versus_skeletal_update_root_motion.cpp"
+      },
+      {
+        "id": "ctx-versus-skeletal-root-lock",
+        "inputs": [
+          "src/versus_skeletal_root_lock.cpp",
+          "src/versus_skeletal_pose_types.h",
+          "src/versus_build.h",
+          "src/versus_unreal_object.h",
+          "src/unreal_types.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_malloc.h",
+          "src/versus_timing.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_skeletal_root_lock_ctx.obj src/versus_skeletal_root_lock.cpp"
       }
     ],
     "recipe_evidence": {
@@ -13326,7 +14044,7 @@
     },
     "match": {
       "bytes_sha256": "d4c8cbb9fde136d9cea9c2e40e1510341561eb67e543904b3504b944b83e9a1e",
-      "inputs_sha256": "cfc8f8049ef5527b05ed19cba3f4e6c27e702e3096d906e1c4e316ed6ac38cdb"
+      "inputs_sha256": "870de1889c7281868b87d68a1eac6aa07ff8dd864854b6003a3cd19d349c47d7"
     }
   },
   {
@@ -13350,7 +14068,14 @@
       "src/versus_sbase_devices_link.cpp",
       "src/versus_mem_mark.h",
       "src/versus_core_memory.h",
-      "src/versus_sbase_animated_mesh_link.cpp"
+      "src/versus_sbase_animated_mesh_link.cpp",
+      "src/versus_skeletal_update_root_motion.cpp",
+      "src/versus_quat_coords.h",
+      "src/versus_skeletal_pose_types.h",
+      "src/versus_unreal_object.h",
+      "src/versus_malloc.h",
+      "src/versus_timing.h",
+      "src/versus_skeletal_root_lock.cpp"
     ],
     "rebuilt_symbol": "?MoveByRootMotion@ASAnimatedMesh@@QAEXM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13373,7 +14098,7 @@
         "va": 281807760,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?LockRootMotion@USkeletalMeshInstance@@QAGKK@Z": {
+      "?LockRootMotion@USkeletalMeshInstance@@QAEKK@Z": {
         "va": 278626992,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -13385,7 +14110,7 @@
         "va": 278472624,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?UpdateRootMotion@@YGXPAVUSkeletalMeshInstance@@PAVAActor@@K@Z": {
+      "?UpdateRootMotion@USkeletalMeshInstance@@QAEXPAVAActor@@E@Z": {
         "va": 278633536,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -13414,41 +14139,55 @@
         "??0FCheckResult@@QAE@MPAU0@@Z",
         "??0FCoords@@QAE@ABU0@@Z",
         "??DFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "??DFCoords@@QBE?AU0@ABUFScale@@@Z",
+        "??DFCoords@@QBE?AU0@ABUFVector@@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?AddZeroed@FArray@@QAEHHH@Z",
+        "?AlignFQuatWith@@YAXAAUFQuat@@ABU1@@Z",
         "?AnyMemory@@YAXUFCheckResult@@@Z",
+        "?ApplyPivot@FCoords@@QBE?AU1@ABU1@@Z",
         "?AreActorsJoined@@YAKPAVAActor@@0@Z",
         "?DeleteActor@FCollisionOctree@@QAEXPAVAActor@@@Z",
+        "?Empty@FArray@@QAEXHH@Z",
         "?EndTouch@AActor@@QAEXPAV1@K@Z",
         "?Escape@@YAXPAPBUFVector@@@Z",
         "?Escape@@YAXPAX@Z",
+        "?FMatrixToQuat@@YA?AUFQuat@@ABUFMatrix@@@Z",
+        "?FQuaternionCoords@@YAXABUFQuat@@ABUFVector@@AAUFCoords@@@Z",
         "?FastLineCheckNode@@YAEHUFVector@@ABU1@E@Z",
         "?FindEncroached@@YAXPAUFOctreeNode@@PAVFCollisionOctree@@@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z",
+        "?GFrameCounter@@3_JA",
+        "?GMalloc@@3PAVFMalloc@@A",
         "?GMath@@3UFGlobalMath@@A",
         "?GMathZero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GMem@@3VFMemStack@@A",
         "?GModelFastLineCheckNodes@@3PAXA",
         "?GSpawnedIndex@@3HA",
         "?GSpawnedX@@3MA",
-        "?GUnnamedFrame_c71ae0@@3_JA",
-        "?GZeroVector_acc0@@3ABUFVector@@B",
         "?GetActorBox@@YA?AUFBox@@PAVAActor@@@Z",
+        "?GetInverse@FCoords@@QBE?AU1@XZ",
         "?InsertActor@@YAXPAVFCollisionHash@@PAVAActor@@H@Z",
         "?InsertActor@FCollisionOctree@@QAEXPAVAActor@@@Z",
-        "?LockRootMotion@USkeletalMeshInstance@@QAGKK@Z",
+        "?Inverse@FCoords@@QBE?AU1@XZ",
+        "?Matrix@FCoords@@QBE?AUFMatrix@@XZ",
         "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
         "?MoveActorTo@@YAKPAVULevel@@PAVAActor@@MHPAUFCheckResult@@K@Z",
         "?MulCoords@@YAXAAUFCoords@@ABU1@@Z",
+        "?PrivateStaticClass@APawn@@2VUClass@@A",
         "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A",
         "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A",
         "?RefreshLightBatches@@YAXPAVAActor@@H@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
         "?RemoveActor@FCollisionHash@@QAGXPAVAActor@@@Z",
+        "?RotatorToQuat@@YA?AUFQuat@@ABUFRotator@@@Z",
         "?SpawnElsewhere@@YAPAVAActor@@PAVULevel@@VFName@@KKPAV1@PAVAPawn@@@Z",
         "?TouchPair@@YAXPAVAActor@@0ABUFVector@@1@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
         "?UnnamedFindInstance@@YAPAVUSkeletalMeshInstance@@XZ",
-        "?UpdateRootMotion@@YGXPAVUSkeletalMeshInstance@@PAVAActor@@K@Z",
         "?appAtan2@@YAMMM@Z",
         "?appRound@@YAHM@Z"
       ],
@@ -13493,7 +14232,7 @@
         [
           220,
           "rel32",
-          "?LockRootMotion@USkeletalMeshInstance@@QAGKK@Z"
+          "?LockRootMotion@USkeletalMeshInstance@@QAEKK@Z"
         ],
         [
           248,
@@ -13508,7 +14247,7 @@
         [
           348,
           "rel32",
-          "?UpdateRootMotion@@YGXPAVUSkeletalMeshInstance@@PAVAActor@@K@Z"
+          "?UpdateRootMotion@USkeletalMeshInstance@@QAEXPAVAActor@@E@Z"
         ],
         [
           359,
@@ -13532,14 +14271,14 @@
         ]
       ],
       "symbols": {
-        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A": 268441355,
-        "?GMathZero@@3PBUFVector@@B": 268441343,
-        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268441352,
-        "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A": 268441356,
-        "?LockRootMotion@USkeletalMeshInstance@@QAGKK@Z": 268441351,
-        "__real@38d1b717": 268443652,
-        "??0FCheckResult@@QAE@MPAU0@@Z": 268441328,
-        "?UpdateRootMotion@@YGXPAVUSkeletalMeshInstance@@PAVAActor@@K@Z": 268441363,
+        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A": 268444666,
+        "?GMathZero@@3PBUFVector@@B": 268444650,
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268444662,
+        "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A": 268444667,
+        "?LockRootMotion@USkeletalMeshInstance@@QAEKK@Z": 268444016,
+        "__real@38d1b717": 268447804,
+        "??0FCheckResult@@QAE@MPAU0@@Z": 268444624,
+        "?UpdateRootMotion@USkeletalMeshInstance@@QAEXPAVAActor@@E@Z": 268441648,
         "?ConsumeDelta@USkeletalMeshInstance@@QAE?AUFVector@@XZ": 268440320,
         "?ConsumeYawDelta@USkeletalMeshInstance@@QAE?AUFRotator@@XZ": 268440960,
         "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268441120,
@@ -13591,6 +14330,37 @@
           "src/versus_geometric_ledge.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_animated_mesh_link_ctx.obj src/versus_sbase_animated_mesh_link.cpp"
+      },
+      {
+        "id": "ctx-versus-skeletal-update-root-motion",
+        "inputs": [
+          "src/versus_skeletal_update_root_motion.cpp",
+          "src/versus_quat_coords.h",
+          "src/versus_skeletal_pose_types.h",
+          "src/versus_build.h",
+          "src/versus_unreal_object.h",
+          "src/unreal_types.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_malloc.h",
+          "src/versus_timing.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_skeletal_update_root_motion_ctx.obj src/versus_skeletal_update_root_motion.cpp"
+      },
+      {
+        "id": "ctx-versus-skeletal-root-lock",
+        "inputs": [
+          "src/versus_skeletal_root_lock.cpp",
+          "src/versus_skeletal_pose_types.h",
+          "src/versus_build.h",
+          "src/versus_unreal_object.h",
+          "src/unreal_types.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_malloc.h",
+          "src/versus_timing.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_skeletal_root_lock_ctx.obj src/versus_skeletal_root_lock.cpp"
       }
     ],
     "recipe_evidence": {
@@ -13603,7 +14373,7 @@
     },
     "match": {
       "bytes_sha256": "aa3035586268464e7b7ba3b5a096c3177dc3dda14a717e5c7b4bd4a0a0875f41",
-      "inputs_sha256": "b8000630849f7f695ea880045cd0a711c77c3e336daeb1ced609c503ac82fa71"
+      "inputs_sha256": "1eaa88e346ce24c6efb8ab3a6886e0e3804674a7382c2d03e3ce6ccec9b326cf"
     }
   },
   {
@@ -14150,7 +14920,670 @@
     },
     "match": {
       "bytes_sha256": "cdb475c9e99b01c7034f37604b0437b22dfbeac11b0d6bf133a628df33ccdec2",
-      "inputs_sha256": "079fc2c9d4a402a61d187a7816b0836bcc8c2e4ffb50a88c42f98f625bb55188"
+      "inputs_sha256": "8085911b76c960d5254dc451ab8d2d4f813b9cf20d2a040dcfe556ae609d4782"
+    }
+  },
+  {
+    "id": "versus-sbase-weapon-attaque-update-laser",
+    "offset": 1801344,
+    "size": 1808,
+    "inputs": [
+      "src/versus_sbase_weapon_laser.cpp",
+      "src/versus_sbase_devices_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_field_hash.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_travel_globals.h",
+      "src/versus_core_class_flags.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_geometric_base.h",
+      "src/versus_geometric_ledge.h",
+      "src/versus_check_result_users.cpp",
+      "src/versus_player_cam_level.h",
+      "src/versus_sbase_actor_layout.h",
+      "src/versus_core_math.h",
+      "src/versus_sbase_weapon_laser_link.cpp",
+      "src/versus_malloc.h",
+      "src/versus_player_cam_math_link.cpp",
+      "src/versus_actor_trace_bone.cpp",
+      "src/versus_actor_draw_scale_link.cpp",
+      "src/versus_skeletal_bone_users.cpp"
+    ],
+    "rebuilt_symbol": "?UpdateLaser@ASWeaponAttaque@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_sbase_weapon_laser_70lgx.obj src/versus_sbase_weapon_laser.cpp",
+    "identification": "Called from the attacker weapon's tick (0x1b7870). Fields bLaserOn, LaserProjector, LaserBeam and SBPawn come from the script package. The name UpdateLaser is invented.",
+    "link_bindings": {
+      "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": {
+        "va": 278787296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z": {
+        "va": 278615984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z": {
+        "va": 278625104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41000000": {
+        "va": 281087316,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@40800000": {
+        "va": 281086648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41f00000": {
+        "va": 281087520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FCheckResult@@QAE@MPAU0@@Z": {
+        "va": 278472624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z": {
+        "va": 278468928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SafeNormal@FVector@@QBE?AU1@XZ": {
+        "va": 278203696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 281086480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": {
+        "va": 279033008,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Rotation@FVector@@QAE?AUFRotator@@XZ": {
+        "va": 278200512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_Zero@@3ABUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": {
+        "va": 279033728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindLocalPlayerController@ALevelInfo@@QAEXXZ": {
+        "va": 279064160,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3a2ec33e": {
+        "va": 281087340,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3fa999999999999a": {
+        "va": 281088664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetDrawScale@AActor@@QAEXM@Z": {
+        "va": 278463344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@APawn@@2VUClass@@A": {
+        "va": 281810280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@APawn@@2VUClass@@A+0x10c": {
+        "va": 281810548,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AttachToActor@AProjector@@QAEXPAVAActor@@@Z": {
+        "va": 278685360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetDrawScale3D@AActor@@QAEXUFVector@@@Z": {
+        "va": 278463648,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_UpdateLaser@@YAXPAPAVASWeaponAttaque@@@Z"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "??XFCoords@@QAEAAU0@ABU0@@Z",
+        "?A22@AActor@@UAEXXZ",
+        "?A23@AActor@@UAEXXZ",
+        "?A24@AActor@@UAEXXZ",
+        "?A25@AActor@@UAEXXZ",
+        "?A26@AActor@@UAEXXZ",
+        "?A27@AActor@@UAEXXZ",
+        "?A28@AActor@@UAEXXZ",
+        "?A29@AActor@@UAEXXZ",
+        "?A30@AActor@@UAEXXZ",
+        "?A31@AActor@@UAEXXZ",
+        "?A32@AActor@@UAEXXZ",
+        "?A33@AActor@@UAEXXZ",
+        "?A34@AActor@@UAEXXZ",
+        "?A35@AActor@@UAEXXZ",
+        "?A36@AActor@@UAEXXZ",
+        "?A37@AActor@@UAEXXZ",
+        "?A38@AActor@@UAEXXZ",
+        "?A39@AActor@@UAEXXZ",
+        "?A40@AActor@@UAEXXZ",
+        "?A41@AActor@@UAEXXZ",
+        "?A42@AActor@@UAEXXZ",
+        "?A43@AActor@@UAEXXZ",
+        "?A45@AActor@@UAEXXZ",
+        "?A46@AActor@@UAEXXZ",
+        "?A47@AActor@@UAEXXZ",
+        "?A48@AActor@@UAEXXZ",
+        "?A49@AActor@@UAEXXZ",
+        "?A50@AActor@@UAEXXZ",
+        "?A51@AActor@@UAEXXZ",
+        "?A52@AActor@@UAEXXZ",
+        "?A53@AActor@@UAEXXZ",
+        "?A54@AActor@@UAEXXZ",
+        "?A55@AActor@@UAEXXZ",
+        "?A56@AActor@@UAEXXZ",
+        "?A57@AActor@@UAEXXZ",
+        "?A58@AActor@@UAEXXZ",
+        "?A59@AActor@@UAEXXZ",
+        "?A60@AActor@@UAEXXZ",
+        "?A61@AActor@@UAEXXZ",
+        "?A62@AActor@@UAEXXZ",
+        "?A63@AActor@@UAEXXZ",
+        "?A64@AActor@@UAEXXZ",
+        "?A65@AActor@@UAEXXZ",
+        "?A66@AActor@@UAEXXZ",
+        "?A67@AActor@@UAEXXZ",
+        "?A68@AActor@@UAEXXZ",
+        "?A69@AActor@@UAEXXZ",
+        "?A70@AActor@@UAEXXZ",
+        "?A71@AActor@@UAEXXZ",
+        "?A72@AActor@@UAEXXZ",
+        "?A73@AActor@@UAEXXZ",
+        "?A74@AActor@@UAEXXZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?BeginTouch@AActor@@QAEXPAV1@ABUFVector@@1@Z",
+        "?EndTouch@AActor@@QAEXPAV1@K@Z",
+        "?Escape@@YAXP8AActor@@AEXAAUFFrame@@QAX@Z@Z",
+        "?Escape@@YAXP8AHUD@@AEXAAUFFrame@@QAX@Z@Z",
+        "?Escape@@YAXP8AVolume@@AEXAAUFFrame@@QAX@Z@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FArrayAddTag@@3QBGB",
+        "?FArrayTag@@3QBGB",
+        "?FCollisionHash_RemoveActor@@YGXPAVFCollisionHash@@PAVAActor@@@Z",
+        "?Flush@FLineBatcher@@QAEXK@Z",
+        "?GCacheIdCounter@@3_KA",
+        "?GClient@@3PAUUClientView@@A",
+        "?GClient@@3PAVUClient@@A",
+        "?GLastTraceItem@@3HA",
+        "?GLastTraceTime@@3MA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMathZero@@3PAUFVector@@A",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
+        "?GMem@@3VFMemStack@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
+        "?GetPrimitive@AActor@@UAEPAVUPrimitive@@XZ",
+        "?InitRenderInfo@@YGPAUFProjectorRenderInfo@@PAU1@PAVAProjector@@M@Z",
+        "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z",
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKPAU3@@Z",
+        "?MoveActorTo@@YAKPAVULevel@@PAVAActor@@MHPAUFCheckResult@@K@Z",
+        "?PointSegmentDist_52270@@YAMABUFVector@@00@Z",
+        "?PrivateStaticClass@APawn@@2VUClass@@A",
+        "?PrivateStaticClass@UViewport@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "?UseMatrix@@YAXABUFMatrix@@@Z",
+        "?V00@FVertexStream@@UAEXXZ",
+        "?V00@UObject@@UAEXXZ",
+        "?V01@FVertexStream@@UAEXXZ",
+        "?V01@UObject@@UAEXXZ",
+        "?V02@FVertexStream@@UAEXXZ",
+        "?V02@UObject@@UAEXXZ",
+        "?V03@FVertexStream@@UAEXXZ",
+        "?V03@UObject@@UAEXXZ",
+        "?V04@UObject@@UAEXXZ",
+        "?V05@UObject@@UAEXXZ",
+        "?V06@UObject@@UAEXXZ",
+        "?V07@UObject@@UAEXXZ",
+        "?V08@UObject@@UAEXXZ",
+        "?V09@UObject@@UAEXXZ",
+        "?V10@UObject@@UAEXXZ",
+        "?V11@UObject@@UAEXXZ",
+        "?V12@UObject@@UAEXXZ",
+        "?V13@UObject@@UAEXXZ",
+        "?V14@UObject@@UAEXXZ",
+        "?V15@UObject@@UAEXXZ",
+        "?V16@UObject@@UAEXXZ",
+        "?V17@UObject@@UAEXXZ",
+        "?V18@UObject@@UAEXXZ",
+        "?V19@UObject@@UAEXXZ",
+        "?V20@UObject@@UAEXXZ",
+        "?V21@UObject@@UAEXXZ",
+        "?VolumeEncompassesHelper@@YAKPAVAVolume@@PAUFVector@@@Z",
+        "__allmul",
+        "__ftol2",
+        "__imp_?GBoxStartMin@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          52,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          78,
+          "rel32",
+          "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z"
+        ],
+        [
+          116,
+          "rel32",
+          "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z"
+        ],
+        [
+          139,
+          "abs",
+          "__real@41000000"
+        ],
+        [
+          149,
+          "abs",
+          "__real@41000000"
+        ],
+        [
+          163,
+          "abs",
+          "__real@41000000"
+        ],
+        [
+          177,
+          "abs",
+          "__real@40800000"
+        ],
+        [
+          187,
+          "abs",
+          "__real@40800000"
+        ],
+        [
+          197,
+          "abs",
+          "__real@40800000"
+        ],
+        [
+          211,
+          "abs",
+          "__real@41f00000"
+        ],
+        [
+          221,
+          "abs",
+          "__real@41f00000"
+        ],
+        [
+          231,
+          "abs",
+          "__real@41f00000"
+        ],
+        [
+          365,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          391,
+          "rel32",
+          "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z"
+        ],
+        [
+          429,
+          "rel32",
+          "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z"
+        ],
+        [
+          452,
+          "abs",
+          "__real@41000000"
+        ],
+        [
+          462,
+          "abs",
+          "__real@41000000"
+        ],
+        [
+          476,
+          "abs",
+          "__real@41000000"
+        ],
+        [
+          490,
+          "abs",
+          "__real@40800000"
+        ],
+        [
+          500,
+          "abs",
+          "__real@40800000"
+        ],
+        [
+          510,
+          "abs",
+          "__real@40800000"
+        ],
+        [
+          524,
+          "abs",
+          "__real@41f00000"
+        ],
+        [
+          534,
+          "abs",
+          "__real@41f00000"
+        ],
+        [
+          544,
+          "abs",
+          "__real@41f00000"
+        ],
+        [
+          765,
+          "rel32",
+          "??0FCheckResult@@QAE@MPAU0@@Z"
+        ],
+        [
+          833,
+          "rel32",
+          "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z"
+        ],
+        [
+          980,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          1014,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          1032,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          1046,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          1150,
+          "rel32",
+          "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z"
+        ],
+        [
+          1166,
+          "rel32",
+          "??0FCheckResult@@QAE@MPAU0@@Z"
+        ],
+        [
+          1213,
+          "rel32",
+          "?Rotation@FVector@@QAE?AUFRotator@@XZ"
+        ],
+        [
+          1219,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          1231,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          1242,
+          "rel32",
+          "?FindLocalPlayerController@ALevelInfo@@QAEXXZ"
+        ],
+        [
+          1335,
+          "abs",
+          "__real@3a2ec33e"
+        ],
+        [
+          1345,
+          "abs",
+          "__real@3fa999999999999a"
+        ],
+        [
+          1376,
+          "rel32",
+          "?SetDrawScale@AActor@@QAEXM@Z"
+        ],
+        [
+          1391,
+          "abs",
+          "?PrivateStaticClass@APawn@@2VUClass@@A"
+        ],
+        [
+          1407,
+          "abs",
+          "?PrivateStaticClass@APawn@@2VUClass@@A+0x10c"
+        ],
+        [
+          1474,
+          "rel32",
+          "?AttachToActor@AProjector@@QAEXPAVAActor@@@Z"
+        ],
+        [
+          1640,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1653,
+          "rel32",
+          "?SetDrawScale3D@AActor@@QAEXUFVector@@@Z"
+        ],
+        [
+          1672,
+          "rel32",
+          "??0FCheckResult@@QAE@MPAU0@@Z"
+        ],
+        [
+          1746,
+          "rel32",
+          "?Rotation@FVector@@QAE?AUFRotator@@XZ"
+        ],
+        [
+          1752,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          1764,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          1793,
+          "rel32",
+          "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z"
+        ]
+      ],
+      "symbols": {
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268444067,
+        "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z": 268444066,
+        "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z": 268444063,
+        "__real@41000000": 268447852,
+        "__real@40800000": 268447848,
+        "__real@41f00000": 268447844,
+        "??0FCheckResult@@QAE@MPAU0@@Z": 268442912,
+        "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z": 268443232,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268441792,
+        "__real@3f000000": 268447816,
+        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": 268442656,
+        "?Rotation@FVector@@QAE?AUFRotator@@XZ": 268443152,
+        "?GMath_Zero@@3ABUFVector@@B": 268444059,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268442448,
+        "?FindLocalPlayerController@ALevelInfo@@QAEXXZ": 268441392,
+        "__real@3a2ec33e": 268447840,
+        "__real@3fa999999999999a": 268447832,
+        "?SetDrawScale@AActor@@QAEXM@Z": 268441568,
+        "?PrivateStaticClass@APawn@@2VUClass@@A": 268444071,
+        "?PrivateStaticClass@APawn@@2VUClass@@A+0x10c": 268444339,
+        "?AttachToActor@AProjector@@QAEXPAVAActor@@@Z": 268443024,
+        "__real@3f800000": 268447788,
+        "?SetDrawScale3D@AActor@@QAEXUFVector@@@Z": 268443936
+      },
+      "constants": {
+        "__real@41000000": 4,
+        "__real@40800000": 4,
+        "__real@41f00000": 4,
+        "__real@3f000000": 4,
+        "__real@3a2ec33e": 4,
+        "__real@3fa999999999999a": 8,
+        "__real@3f800000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-level-find-local-player",
+      "versus-vd-90370",
+      "versus-vd-50d30",
+      "versus-vd-12a2a0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-check-result-users",
+        "inputs": [
+          "src/versus_check_result_users.cpp",
+          "src/versus_player_cam_level.h",
+          "src/versus_sbase_actor_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_check_result_users_ctx.obj src/versus_check_result_users.cpp"
+      },
+      {
+        "id": "ctx-versus-sbase-weapon-laser-link",
+        "inputs": [
+          "src/versus_sbase_weapon_laser_link.cpp",
+          "src/versus_sbase_devices_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_travel_globals.h",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_geometric_base.h",
+          "src/versus_geometric_ledge.h",
+          "src/versus_malloc.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_sbase_weapon_laser_link_ctx.obj src/versus_sbase_weapon_laser_link.cpp"
+      },
+      {
+        "id": "ctx-versus-player-cam-math-link",
+        "inputs": [
+          "src/versus_player_cam_math_link.cpp",
+          "src/versus_sbase_actor_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_player_cam_math_link_ctx.obj src/versus_player_cam_math_link.cpp"
+      },
+      {
+        "id": "ctx-versus-actor-trace-bone",
+        "inputs": [
+          "src/versus_actor_trace_bone.cpp",
+          "src/versus_player_cam_level.h",
+          "src/versus_sbase_actor_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_actor_trace_bone_ctx.obj src/versus_actor_trace_bone.cpp"
+      },
+      {
+        "id": "ctx-versus-actor-draw-scale-link",
+        "inputs": [
+          "src/versus_actor_draw_scale_link.cpp",
+          "src/versus_sbase_actor_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_actor_draw_scale_link_ctx.obj src/versus_actor_draw_scale_link.cpp"
+      },
+      {
+        "id": "ctx-versus-skeletal-bone-users",
+        "inputs": [
+          "src/versus_skeletal_bone_users.cpp",
+          "src/versus_sbase_actor_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_skeletal_bone_users_ctx.obj src/versus_skeletal_bone_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "cee7bf3c673aab4bb3a5c20673937e31bca044c1b30d43bc140e47ebb6f46964",
+      "inputs_sha256": "25e7b3d55dced43559fc1dccf8df7c8d8307bdacc28a40963886993ee5efaecd"
     }
   },
   {
@@ -14213,6 +15646,387 @@
     }
   },
   {
+    "id": "versus-proj-flash-bang-explode",
+    "offset": 1803216,
+    "size": 905,
+    "inputs": [
+      "src/versus_sbase_flash_grenade.cpp",
+      "src/versus_sbase_flash_grenade.h",
+      "src/versus_sbase_devices_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_field_hash.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_travel_globals.h",
+      "src/versus_core_class_flags.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_geometric_base.h",
+      "src/versus_geometric_ledge.h",
+      "src/versus_sbase_grenade_script_call_link.cpp",
+      "src/versus_sbase_grenade_script_call.cpp",
+      "src/versus_check_result.cpp",
+      "src/versus_level_trace_vector.h",
+      "src/versus_level_trace_types.h",
+      "src/versus_check_result_users.cpp",
+      "src/versus_player_cam_level.h",
+      "src/versus_sbase_actor_layout.h",
+      "src/versus_core_math.h",
+      "src/versus_sbase_actor_array_link.cpp",
+      "src/versus_sbase_hud_layout.h",
+      "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
+      "src/versus_player_profile_class.h",
+      "src/versus_malloc.h",
+      "src/versus_sbase_flash_grenade_link.cpp"
+    ],
+    "rebuilt_symbol": "?Explode@ASProjFlashBang@@UAEXABUFVector@@0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_flash_grenade_70l.obj src/versus_sbase_flash_grenade.cpp",
+    "identification": "exact; the register conventions of the callees come from their bodies",
+    "link_bindings": {
+      "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z": {
+        "va": 279029648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_Zero@@3ABUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ASPlayerController@@2VUClass@@A": {
+        "va": 281661272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ASPlayerController@@2VUClass@@A+0x10c": {
+        "va": 281661540,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_UnitZ@@3ABUFVector@@B": {
+        "va": 281849020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath@@3UFGlobalMath@@A": {
+        "va": 281848832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": {
+        "va": 278139296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SafeNormalInPlace@FVector@@QAE?AU1@XZ": {
+        "va": 279186944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FCheckResult@@QAE@MPAU0@@Z": {
+        "va": 278472624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": {
+        "va": 279040512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3ff0000000000000": {
+        "va": 281086680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CallScriptFunc@ASProjGrenade@@QAEXPAVUObject@@VFName@@PAX@Z": {
+        "va": 279679120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@4622f8e0": {
+        "va": 281087068,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ASFlashBang@@2VUClass@@A": {
+        "va": 281676112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@VFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z": {
+        "va": 279028688,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_FlashGrenade@@YAXPAVASProjFlashBang@@PAUFVector@@@Z"
+      ],
+      "stubs": [
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?CheckEncroachment@ULevel@@QAEKPAVAActor@@UFVector@@UFRotator@@K@Z",
+        "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Escape@@YAXPBX@Z",
+        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z",
+        "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GActorListClassA_Standin@@3PAVUClass@@A",
+        "?GActorListClassB_Standin@@3PAVUClass@@A",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMathUnitZ@@3PBUFVector@@B",
+        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMem@@3VFMemStack@@A",
+        "?GZeroVec_Standin@@3PBUFVector@@B",
+        "?GZeroVector_10ccacc0@@3PAUFVector@@A",
+        "?HitWall@ASProjGrenade@@UAEXABUFVector@@PAVAActor@@@Z",
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKPAU3@@Z",
+        "?PrivateStaticClass@AActor@@2VUClass@@A",
+        "?PrivateStaticClass@APawn@@2VUClass@@A",
+        "?PrivateStaticClass@ASFlashBang@@2VUClass@@A",
+        "?PrivateStaticClass@ASPlayerController@@2VUClass@@A",
+        "?ProcessTouch@ASProjGrenade@@UAEXPAVAActor@@ABUFVector@@1@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?RemoveActor@FCollisionHashBase@@QAGXPAVAActor@@@Z",
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?UnnamedBox@@YAPAUFBox@@PAVAActor@@PAU1@@Z",
+        "?UnnamedExpand@@YAPAUFBox@@PAU1@0M@Z",
+        "?UnnamedFindBaseHelper@@YAXPAVAActor@@M@Z",
+        "?UnnamedInsert@@YAXPAVFCollisionHashBase@@PAVAActor@@H@Z",
+        "?UnnamedSortHelper@@YAXPAVULevel@@PAVAActor@@H@Z",
+        "?UnnamedSpotCheck@@YAKPAVULevel@@PAVAActor@@PBUFVector@@PAU3@H@Z",
+        "?UnnamedUse@@YAXPAVAActor@@H@Z",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "__allshl",
+        "__ftol2"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          34,
+          "rel32",
+          "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z"
+        ],
+        [
+          45,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          193,
+          "abs",
+          "?PrivateStaticClass@ASPlayerController@@2VUClass@@A"
+        ],
+        [
+          209,
+          "abs",
+          "?PrivateStaticClass@ASPlayerController@@2VUClass@@A+0x10c"
+        ],
+        [
+          323,
+          "abs",
+          "?GMath_UnitZ@@3ABUFVector@@B"
+        ],
+        [
+          357,
+          "abs",
+          "?GMath@@3UFGlobalMath@@A"
+        ],
+        [
+          441,
+          "rel32",
+          "??KFCoords@@QBE?AU0@ABUFRotator@@@Z"
+        ],
+        [
+          486,
+          "rel32",
+          "?SafeNormalInPlace@FVector@@QAE?AU1@XZ"
+        ],
+        [
+          559,
+          "rel32",
+          "??0FCheckResult@@QAE@MPAU0@@Z"
+        ],
+        [
+          565,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          593,
+          "rel32",
+          "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z"
+        ],
+        [
+          606,
+          "abs",
+          "__real@3ff0000000000000"
+        ],
+        [
+          636,
+          "rel32",
+          "?CallScriptFunc@ASProjGrenade@@QAEXPAVUObject@@VFName@@PAX@Z"
+        ],
+        [
+          768,
+          "abs",
+          "__real@4622f8e0"
+        ],
+        [
+          773,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          807,
+          "abs",
+          "__real@4622f8e0"
+        ],
+        [
+          812,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          864,
+          "abs",
+          "?PrivateStaticClass@ASFlashBang@@2VUClass@@A"
+        ],
+        [
+          873,
+          "rel32",
+          "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@VFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z"
+        ],
+        [
+          888,
+          "rel32",
+          "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z"
+        ]
+      ],
+      "symbols": {
+        "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z": 268444531,
+        "?GMath_Zero@@3ABUFVector@@B": 268444544,
+        "?PrivateStaticClass@ASPlayerController@@2VUClass@@A": 268444553,
+        "?PrivateStaticClass@ASPlayerController@@2VUClass@@A+0x10c": 268444821,
+        "?GMath_UnitZ@@3ABUFVector@@B": 268444543,
+        "?GMath@@3UFGlobalMath@@A": 268444541,
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268444528,
+        "?SafeNormalInPlace@FVector@@QAE?AU1@XZ": 268444288,
+        "??0FCheckResult@@QAE@MPAU0@@Z": 268444192,
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268444557,
+        "__real@3ff0000000000000": 268447784,
+        "?CallScriptFunc@ASProjGrenade@@QAEXPAVUObject@@VFName@@PAX@Z": 268444080,
+        "__real@4622f8e0": 268447772,
+        "__ftol2": 268444568,
+        "?PrivateStaticClass@ASFlashBang@@2VUClass@@A": 268444552,
+        "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@VFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z": 268440912
+      },
+      "constants": {
+        "__real@3ff0000000000000": 8,
+        "__real@4622f8e0": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-11a3d0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-sbase-grenade-script-call-link",
+        "inputs": [
+          "src/versus_sbase_grenade_script_call_link.cpp",
+          "src/versus_sbase_grenade_script_call.cpp",
+          "src/versus_sbase_devices_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_travel_globals.h",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_geometric_base.h",
+          "src/versus_geometric_ledge.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_grenade_script_call_link_ctx.obj src/versus_sbase_grenade_script_call_link.cpp"
+      },
+      {
+        "id": "ctx-versus-check-result",
+        "inputs": [
+          "src/versus_check_result.cpp",
+          "src/versus_level_trace_vector.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_level_trace_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_check_result_ctx.obj src/versus_check_result.cpp"
+      },
+      {
+        "id": "ctx-versus-check-result-users",
+        "inputs": [
+          "src/versus_check_result_users.cpp",
+          "src/versus_player_cam_level.h",
+          "src/versus_sbase_actor_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_check_result_users_ctx.obj src/versus_check_result_users.cpp"
+      },
+      {
+        "id": "ctx-versus-sbase-actor-array-link",
+        "inputs": [
+          "src/versus_sbase_actor_array_link.cpp",
+          "src/versus_sbase_hud_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
+          "src/versus_player_profile_class.h",
+          "src/versus_malloc.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_actor_array_link_ctx.obj src/versus_sbase_actor_array_link.cpp"
+      },
+      {
+        "id": "ctx-versus-sbase-flash-grenade-link",
+        "inputs": [
+          "src/versus_sbase_flash_grenade_link.cpp",
+          "src/versus_sbase_devices_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_travel_globals.h",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_geometric_base.h",
+          "src/versus_geometric_ledge.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_flash_grenade_link_ctx.obj src/versus_sbase_flash_grenade_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9a6cb84703d7321156a95250fe5e3887b0bba5282ef7a0f2ca1706d44e2365d4",
+      "inputs_sha256": "53671dad86af96d360f32e7c04052937fb10281162a86ec5943521e9ac9eb9ec"
+    }
+  },
+  {
     "id": "versus-proj-flash-bang-hit-wall",
     "offset": 1804128,
     "size": 69,
@@ -14260,6 +16074,296 @@
     "match": {
       "bytes_sha256": "6493e3503e4983ece55c47da036b095dd20532567f31ee1b53819307403e76bf",
       "inputs_sha256": "7b0ef35bb573943d7444b069fc6e2756f1bf241372ef8f79aa6f08e79758ed83"
+    }
+  },
+  {
+    "id": "versus-proj-flash-bang-process-touch",
+    "offset": 1804208,
+    "size": 286,
+    "inputs": [
+      "src/versus_sbase_flash_grenade.cpp",
+      "src/versus_sbase_flash_grenade.h",
+      "src/versus_sbase_devices_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_field_hash.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_travel_globals.h",
+      "src/versus_core_class_flags.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_geometric_base.h",
+      "src/versus_geometric_ledge.h",
+      "src/versus_sbase_grenade_script_call_link.cpp",
+      "src/versus_sbase_grenade_script_call.cpp",
+      "src/versus_check_result.cpp",
+      "src/versus_level_trace_vector.h",
+      "src/versus_level_trace_types.h",
+      "src/versus_check_result_users.cpp",
+      "src/versus_player_cam_level.h",
+      "src/versus_sbase_actor_layout.h",
+      "src/versus_core_math.h",
+      "src/versus_sbase_actor_array_link.cpp",
+      "src/versus_sbase_hud_layout.h",
+      "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
+      "src/versus_player_profile_class.h",
+      "src/versus_malloc.h",
+      "src/versus_sbase_flash_grenade_link.cpp"
+    ],
+    "rebuilt_symbol": "?ProcessTouch@ASProjFlashBang@@UAEXPAVAActor@@ABUFVector@@1@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_flash_grenade_70l.obj src/versus_sbase_flash_grenade.cpp",
+    "identification": "exact; the register conventions of the callees come from their bodies",
+    "link_bindings": {
+      "?PrivateStaticClass@APawn@@2VUClass@@A": {
+        "va": 281810280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@APawn@@2VUClass@@A+0x10c": {
+        "va": 281810548,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMathUnitZ@@3PBUFVector@@B": {
+        "va": 281849020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SafeNormal@FVector@@QBE?AU1@XZ": {
+        "va": 278203696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@42c80000": {
+        "va": 281086432,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_Zero@@3ABUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z": {
+        "va": 279029648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ProcessTouch@ASProjGrenade@@UAEXPAVAActor@@ABUFVector@@1@Z": {
+        "va": 279679216,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_FlashGrenade@@YAXPAVASProjFlashBang@@PAUFVector@@@Z"
+      ],
+      "stubs": [
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?CheckEncroachment@ULevel@@QAEKPAVAActor@@UFVector@@UFRotator@@K@Z",
+        "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Escape@@YAXPBX@Z",
+        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z",
+        "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GActorListClassA_Standin@@3PAVUClass@@A",
+        "?GActorListClassB_Standin@@3PAVUClass@@A",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMathUnitZ@@3PBUFVector@@B",
+        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMem@@3VFMemStack@@A",
+        "?GZeroVec_Standin@@3PBUFVector@@B",
+        "?GZeroVector_10ccacc0@@3PAUFVector@@A",
+        "?HitWall@ASProjGrenade@@UAEXABUFVector@@PAVAActor@@@Z",
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKPAU3@@Z",
+        "?PrivateStaticClass@AActor@@2VUClass@@A",
+        "?PrivateStaticClass@APawn@@2VUClass@@A",
+        "?PrivateStaticClass@ASFlashBang@@2VUClass@@A",
+        "?PrivateStaticClass@ASPlayerController@@2VUClass@@A",
+        "?ProcessTouch@ASProjGrenade@@UAEXPAVAActor@@ABUFVector@@1@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?RemoveActor@FCollisionHashBase@@QAGXPAVAActor@@@Z",
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?UnnamedBox@@YAPAUFBox@@PAVAActor@@PAU1@@Z",
+        "?UnnamedExpand@@YAPAUFBox@@PAU1@0M@Z",
+        "?UnnamedFindBaseHelper@@YAXPAVAActor@@M@Z",
+        "?UnnamedInsert@@YAXPAVFCollisionHashBase@@PAVAActor@@H@Z",
+        "?UnnamedSortHelper@@YAXPAVULevel@@PAVAActor@@H@Z",
+        "?UnnamedSpotCheck@@YAKPAVULevel@@PAVAActor@@PBUFVector@@PAU3@H@Z",
+        "?UnnamedUse@@YAXPAVAActor@@H@Z",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "__allshl",
+        "__ftol2"
+      ],
+      "rebuilt_offset": 1936,
+      "rebuilt_address": 268440464,
+      "fields": [
+        [
+          43,
+          "abs",
+          "?PrivateStaticClass@APawn@@2VUClass@@A"
+        ],
+        [
+          59,
+          "abs",
+          "?PrivateStaticClass@APawn@@2VUClass@@A+0x10c"
+        ],
+        [
+          101,
+          "abs",
+          "?GMathUnitZ@@3PBUFVector@@B"
+        ],
+        [
+          131,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          141,
+          "abs",
+          "__real@42c80000"
+        ],
+        [
+          146,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          158,
+          "abs",
+          "__real@42c80000"
+        ],
+        [
+          173,
+          "abs",
+          "__real@42c80000"
+        ],
+        [
+          250,
+          "rel32",
+          "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z"
+        ],
+        [
+          275,
+          "rel32",
+          "?ProcessTouch@ASProjGrenade@@UAEXPAVAActor@@ABUFVector@@1@Z"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@APawn@@2VUClass@@A": 268444551,
+        "?PrivateStaticClass@APawn@@2VUClass@@A+0x10c": 268444819,
+        "?GMathUnitZ@@3PBUFVector@@B": 268444542,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268444416,
+        "__real@42c80000": 268447776,
+        "?GMath_Zero@@3ABUFVector@@B": 268444544,
+        "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z": 268444531,
+        "?ProcessTouch@ASProjGrenade@@UAEXPAVAActor@@ABUFVector@@1@Z": 268444554
+      },
+      "constants": {
+        "__real@42c80000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-11a3d0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-sbase-grenade-script-call-link",
+        "inputs": [
+          "src/versus_sbase_grenade_script_call_link.cpp",
+          "src/versus_sbase_grenade_script_call.cpp",
+          "src/versus_sbase_devices_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_travel_globals.h",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_geometric_base.h",
+          "src/versus_geometric_ledge.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_grenade_script_call_link_ctx.obj src/versus_sbase_grenade_script_call_link.cpp"
+      },
+      {
+        "id": "ctx-versus-check-result",
+        "inputs": [
+          "src/versus_check_result.cpp",
+          "src/versus_level_trace_vector.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_level_trace_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_check_result_ctx.obj src/versus_check_result.cpp"
+      },
+      {
+        "id": "ctx-versus-check-result-users",
+        "inputs": [
+          "src/versus_check_result_users.cpp",
+          "src/versus_player_cam_level.h",
+          "src/versus_sbase_actor_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_check_result_users_ctx.obj src/versus_check_result_users.cpp"
+      },
+      {
+        "id": "ctx-versus-sbase-actor-array-link",
+        "inputs": [
+          "src/versus_sbase_actor_array_link.cpp",
+          "src/versus_sbase_hud_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
+          "src/versus_player_profile_class.h",
+          "src/versus_malloc.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_actor_array_link_ctx.obj src/versus_sbase_actor_array_link.cpp"
+      },
+      {
+        "id": "ctx-versus-sbase-flash-grenade-link",
+        "inputs": [
+          "src/versus_sbase_flash_grenade_link.cpp",
+          "src/versus_sbase_devices_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_core_field_hash.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_travel_globals.h",
+          "src/versus_core_class_flags.h",
+          "src/versus_core_property_globals.h",
+          "src/versus_geometric_base.h",
+          "src/versus_geometric_ledge.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_flash_grenade_link_ctx.obj src/versus_sbase_flash_grenade_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "75ca80fc50f6f7a20e479483a7270a946e7e4b457de5b23091604122fb4141ee",
+      "inputs_sha256": "a98fd90b1073ddf0855145b7ee80f356f504f4fd15764b662d413e047aa56f95"
     }
   },
   {
@@ -18664,7 +20768,7 @@
     },
     "match": {
       "bytes_sha256": "14bdc445cc40df3463d70e87f6c130df4c8add02d2fa1b661635230ff300d5ea",
-      "inputs_sha256": "a5778c6070ff60a537d54ff1ed1eb25e4e74500d2c7155250aa7979a93c617ec"
+      "inputs_sha256": "c13102d0f8f112edd62c8a47d97178a236fe46f2969e0d8f64acdd527aa3d271"
     }
   },
   {
@@ -18684,12 +20788,14 @@
       "src/versus_unreal_actor.h",
       "src/unreal_containers.h",
       "src/unreal_math.h",
+      "src/versus_array_no_init.h",
       "src/versus_commandlet.h",
       "src/versus_unreal_interaction.h",
       "src/versus_unreal_pawn.h",
       "src/versus_core_classes.h",
       "src/versus_net_channel.h",
       "src/versus_canvas.h",
+      "src/versus_engine_canvas.h",
       "src/versus_projector_material.h",
       "src/versus_canvas_materials.h",
       "src/versus_material.h",
@@ -18712,8 +20818,7 @@
       "src/versus_sbase_interaction_types.h",
       "src/versus_player_camera.h",
       "src/versus_player_profile.h",
-      "src/versus_player_profile_class.h",
-      "src/versus_array_no_init.h"
+      "src/versus_player_profile_class.h"
     ],
     "rebuilt_symbol": "?execGetAccuracy@ASWeaponDefense@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -18736,7 +20841,7 @@
     },
     "match": {
       "bytes_sha256": "049f9c0bbd829b29ef81783f15eec266b8824f3cf4969ae848ea1f70103ab6f8",
-      "inputs_sha256": "b42f29b3e20a777dd3e00c35aebd6659e5740d8ea2fa632056587e3e40ae54a8"
+      "inputs_sha256": "cc026d75af7ccfd782b76032dda9d51329fd6e2b14bad22dde6e37287e1d6f85"
     }
   },
   {
@@ -19009,7 +21114,7 @@
     },
     "match": {
       "bytes_sha256": "a9a6772a39885d2473761740bc12177445d2ff7163754af7e1afa4f65fa3e5f5",
-      "inputs_sha256": "db1f0cd88bd466f770770d079dce8445b6c5693d560a303f9dfecc23a37db0a0"
+      "inputs_sha256": "b063ead5be3d6442890e06720d67f70bac91f6a5765a58a9dc56b79f393ed0d8"
     }
   },
   {
@@ -19298,7 +21403,7 @@
     },
     "match": {
       "bytes_sha256": "c29c24e820568a2e40e6751be595367b1fac4757754436526016cf42160482c4",
-      "inputs_sha256": "b085bf2fb17c8f765294e0d596c5d1c8d3f3c90160017bbfc64e11a8744fe525"
+      "inputs_sha256": "5070cc622ba4e6cf09b9dd80d0374de2d1a4f7e6d7a9d868d04fce67679e4b1d"
     }
   },
   {
@@ -19466,7 +21571,7 @@
     },
     "match": {
       "bytes_sha256": "2c77e7cd5ddb0c1a1860c962b027cd61fd386e1d0655bc61cb5a140bbb939c43",
-      "inputs_sha256": "ae40bc99e1c83317ff7c4fe11cbf293163d05cf6f2ea290175005d13573c7b3e"
+      "inputs_sha256": "b8e95b6a76e74efe62cb2f50f67a540c759dbdbe2aae13911884d4777cfe36c9"
     }
   },
   {
@@ -19879,7 +21984,7 @@
     },
     "match": {
       "bytes_sha256": "273100267c3c4db52d8cbdc230d59b1f85f46d322211957cbe9a24a1036038f6",
-      "inputs_sha256": "bbd15771321b94aeaea569adde8f910349406f7538b6b46cf4bb53a11103728e"
+      "inputs_sha256": "d63c850fdbe0dc8c13d9e1a6dd4cd7fcb9e7728d4316750c13a93825b028f14a"
     }
   },
   {
@@ -21668,6 +23773,7 @@
       "src/versus_sbase_actor_array_link.cpp",
       "src/versus_sbase_hud_layout.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h",
       "src/versus_sbase_grenade_script_call.cpp",
       "src/versus_sbase_devices_layout.h",
@@ -21731,6 +23837,7 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
           "src/versus_player_profile_class.h",
           "src/versus_malloc.h"
         ],
@@ -21766,7 +23873,7 @@
     },
     "match": {
       "bytes_sha256": "cc517fa60732c185b6c13ed0c6c8bd176a7874d8d7b6d818a2cffedccdd114f8",
-      "inputs_sha256": "f1a8e05d1f5f4695168ba564d612c2a583aff3cd3c1a65431b3ec5d93c5520d1"
+      "inputs_sha256": "43e4618fb3f71c89b812f52c23b6cd56644b75cc0ec157c02b5eee664e9ceaf2"
     }
   },
   {
@@ -21787,6 +23894,7 @@
       "src/versus_sbase_actor_array_link.cpp",
       "src/versus_sbase_hud_layout.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h",
       "src/versus_sbase_chaff_grenade_link.cpp",
       "src/versus_sbase_grenade_script_call.cpp",
@@ -21994,6 +24102,7 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
           "src/versus_player_profile_class.h",
           "src/versus_malloc.h"
         ],
@@ -22059,7 +24168,7 @@
     },
     "match": {
       "bytes_sha256": "32789184cc7d59b1f6b7b197b4788d3b6bd4f9b2f5b0f259dbc68e829650f7a7",
-      "inputs_sha256": "384b92a8d213e1ae7d306f3d098f3cd48bff1e11c223920a72af5d02b449ef27"
+      "inputs_sha256": "c2ece3773fb8cf7b4a7875bec1aa289be77b274a5c8a20261bb35ee2cc6e2e81"
     }
   },
   {
@@ -22080,6 +24189,7 @@
       "src/versus_sbase_actor_array_link.cpp",
       "src/versus_sbase_hud_layout.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h",
       "src/versus_sbase_grenade_script_call.cpp",
       "src/versus_sbase_devices_layout.h",
@@ -22230,6 +24340,7 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
           "src/versus_player_profile_class.h",
           "src/versus_malloc.h"
         ],
@@ -22272,7 +24383,7 @@
     },
     "match": {
       "bytes_sha256": "47322c148ecd3bad05adff5312fbdc05754c1beb3d678649a1d7b45e5832ffb4",
-      "inputs_sha256": "1d2d1d33a911db96419b94ae8c7476801d15103406773b216220b2fb36b0b35e"
+      "inputs_sha256": "54895050282d7baa9f6787c3dd8ea92c65ec81a29c613ed390add0edfd9a9dee"
     }
   },
   {
@@ -25250,7 +27361,8 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
-      "src/versus_core_math.h"
+      "src/versus_core_math.h",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "?execNotifyChildTaken@ASMission@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -25277,7 +27389,7 @@
         "va": 279708640,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?CallNotifyTaken@@YAXPAVASMission@@PAVAController@@PAVASObjectiveTrigger@@@Z": {
+      "?eventNotifyTaken@ASMission@@QAEXPAVAController@@PAVASObjectiveTrigger@@@Z": {
         "va": 279708592,
         "basis": "Retail operand at the same position of the complete function."
       }
@@ -25289,18 +27401,19 @@
       "stubs": [
         "?CheckLedgeGrab@ASBasePawn@@QAEHE@Z",
         "?FadeChannels@AActor@@QAEXHHM@Z",
+        "?GIsScriptable@@3KA",
         "?GMath_UnitZ@@3ABUFVector@@B",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
-        "?GScriptFunctionLookupEnabled@@3KA",
         "?GetTopOwner@@YAPAVAPlayerController@@PAVAActor@@@Z",
+        "?OtherWork@@YAXXZ",
         "?PlayWalkingAction@ASBasePawn@@QAEXH@Z",
         "?PrivateStaticClass@ASMission@@2VUClass@@A",
         "?RegisterNative@@YAXP8UObject@@AEXAAUFFrame@@QAX@Z@Z",
         "?SetCollision@AActor@@QAEXKKK@Z",
         "__ftol2"
       ],
-      "rebuilt_offset": 1072,
-      "rebuilt_address": 268439600,
+      "rebuilt_offset": 4192,
+      "rebuilt_address": 268439648,
       "fields": [
         [
           41,
@@ -25335,7 +27448,7 @@
         [
           257,
           "rel32",
-          "?CallNotifyTaken@@YAXPAVASMission@@PAVAController@@PAVASObjectiveTrigger@@@Z"
+          "?eventNotifyTaken@ASMission@@QAEXPAVAController@@PAVASObjectiveTrigger@@@Z"
         ],
         [
           383,
@@ -25344,16 +27457,25 @@
         ]
       ],
       "symbols": {
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268440787,
-        "?PrivateStaticClass@ASMission@@2VUClass@@A": 268440790,
-        "?PrivateStaticClass@ASMission@@2VUClass@@A+0x10c": 268441058,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268440788,
+        "?PrivateStaticClass@ASMission@@2VUClass@@A": 268440792,
+        "?PrivateStaticClass@ASMission@@2VUClass@@A+0x10c": 268441060,
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440688,
-        "?eventDoBroadcastLocalizedMessage@ASMission@@QAEXH@Z": 268439552,
-        "?CallNotifyTaken@@YAXPAVASMission@@PAVAController@@PAVASObjectiveTrigger@@@Z": 268440032
+        "?eventDoBroadcastLocalizedMessage@ASMission@@QAEXH@Z": 268439600,
+        "?eventNotifyTaken@ASMission@@QAEXPAVAController@@PAVASObjectiveTrigger@@@Z": 268439552
       }
     },
     "ltcg_callees": [
       "versus-object-find-function"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+      }
     ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -25365,7 +27487,7 @@
     },
     "match": {
       "bytes_sha256": "13d32550946d1ebb726b5adc1ec60b00497d29ede2f665627ece224af69a32de",
-      "inputs_sha256": "a218a785363f944058be56cbb3c7fc83837840aef748a6214b17158b1d6fc72d"
+      "inputs_sha256": "8a2d9aa3a2ac2e2c4d88fed48b07ced0e418d382336038879ed28797b772f5fa"
     }
   }
 ]

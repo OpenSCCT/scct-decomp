@@ -83,9 +83,17 @@ void FD3DSetup4c::Set(FD3DRenderInterface *Interface)
     RI->CurrentState->AmbientColor = 0;
     RenDev->DeferredState.Ambient = 0;
 
-    ReleasePassesExpanded(RI);
+    // Give up the passes of the current state. A state that nobody holds is free for reuse.
+    for (i = 0; i < RI->CurrentState->NumPasses; i++) {
+        RI->CurrentState->Passes[i]->RefCount--;
+        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
+        if (!Pass->RefCount) {
+            RI->MaterialStates.AddItem(Pass);
+        }
+        RI->CurrentState->Passes[i] = 0;
+    }
     RI->CurrentState->NumPasses = 1;
-    RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+    RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
 
     FD3DMaterialState *Pass = RI->CurrentState->Passes[0];
     Pass->ZWrite = 0;

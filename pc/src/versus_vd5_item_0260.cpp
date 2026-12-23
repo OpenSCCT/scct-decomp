@@ -78,6 +78,8 @@ public:
 // Global cleared by retail 0x112e60 (a stack-this member after LTCG).
 struct FGlobal_CA7068;
 extern FGlobal_CA7068 GGlobal_CA7068;
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall ClearGlobal_112e60(FGlobal_CA7068 *G);
 
 void __stdcall DetachProjector(FProjectorRenderInfo *Info, ULevel *Level, UBOOL bClear, UBOOL bStatic);

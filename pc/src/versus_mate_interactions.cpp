@@ -1,7 +1,5 @@
 // versus_mate_interactions.cpp -- when a player can take a spy bullet off a team mate
-// The link that built retail inlined the first vector difference of CanUse and called the second.
 #define VERSUS_ROTATOR_VECTOR_CALLED
-#define VERSUS_VECTOR_CALL __declspec(noinline)
 #include "versus_sbase_items_helpers.h"
 
 extern "C" double __cdecl sqrt(double);
@@ -25,12 +23,6 @@ inline UBOOL FVector::Normalize()
     return 0;
 }
 
-// FAKEMATCH: the original is FVector::operator-, which the link inlined at this one place.
-inline FVector GetOffset(const FVector &To, const FVector &From)
-{
-    return FVector(To.X - From.X, To.Y - From.Y, To.Z - From.Z);
-}
-
 // ASRemoveSpyBulletInteraction::CanUse
 UBOOL ASRemoveSpyBulletInteraction::CanUse(ASPlayerController *TheController)
 {
@@ -40,7 +32,7 @@ UBOOL ASRemoveSpyBulletInteraction::CanUse(ASPlayerController *TheController)
         ASBasePawn *Other = (ASBasePawn *)GetLevel()->Actors(i);
         if (Other && Other->Health > 0 && !Other->bLyingOnGround) {
             FVector Direction, Facing;
-            Direction = GetOffset(Other->Location, TheController->Pawn->Location);
+            Direction = Other->Location - TheController->Pawn->Location;
             Direction.Normalize();
             Facing = Other->Rotation.Vector();
             Facing.Normalize();

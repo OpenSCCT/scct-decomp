@@ -29,20 +29,6 @@ void FStaticLODModel::Clear()
     unk_108[1] = 0;
 }
 
-// FArray::Add (versus-array-add)
-__declspec(noinline) INT FArray::Add(INT Count, INT ElementSize)
-{
-    INT Index = ArrayNum;
-    if ((ArrayNum += Count) > ArrayMax) {
-        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-        if (!Data)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    return Index;
-}
-
 // FArray::AddZeroed (versus-array-add-zeroed)
 INT FArray::AddZeroed(INT ElementSize, INT Count)
 {
@@ -68,16 +54,6 @@ void FArray::Remove(INT Index, INT Count, INT ElementSize)
                 Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
         }
     }
-}
-
-// FAKEMATCH: the original is FArray::Add (0x44e0); versus_lod_model_order_faces.cpp calls it by
-// this name.
-struct FArrayCall : public FArray {
-    INT AddCall(INT Count, INT ElementSize);
-};
-INT FArrayCall::AddCall(INT Count, INT ElementSize)
-{
-    return Add(Count, ElementSize);
 }
 
 // Retail also calls these from objects built without link-time code generation, which holds them

@@ -120,13 +120,9 @@ __declspec(noinline) DWORD FLightBeamShaderGenerator::GenerateShader(DWORD Flags
     return Handle;
 }
 
-void __stdcall InitShaderBlock(void *Block);      // 0x6ac30
-
 // 0x6a790, recorded as versus-vd-6a790
 __declspec(noinline) FD3DVertexShader::FD3DVertexShader(UD3DRenderDevice *InRenDev, DWORD InHandle)
 {
-    InitShaderBlock(unk_4);
-    unk_448 = unk_44c = unk_450 = 0;
     RefCount = 1;
     RenDev = InRenDev;
     Handle = InHandle;

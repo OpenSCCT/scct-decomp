@@ -22,7 +22,7 @@ void FD3DFixedFunctionSetup::SetOpacityStage(FD3DRenderInterface *RI, UMaterial 
 
     UShader *Shader = CheckMaterial<UShader>(RI, Material, &ModifierInfo, 1);
     if (Shader) {
-        FModifierInfoCalled OpacityInfo;
+        FModifierInfo OpacityInfo;
         UBitmapMaterial *Opacity = 0;
 
         if (ModifierInfo.ModifyFramebufferBlending) {
@@ -115,7 +115,7 @@ void FD3DFixedFunctionSetup::SetOpacityStage(FD3DRenderInterface *RI, UMaterial 
             }
 
             if (!FinalBlend) {
-                UTexture *Texture = CastCalled<UTexture>(Current);
+                UTexture *Texture = Cast<UTexture>(Current);
                 if (Texture) {
                     if (Texture->bMasked) {
                         AlphaRef = 0x7f;

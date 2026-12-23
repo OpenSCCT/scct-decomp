@@ -147,6 +147,8 @@ public:
     AActor *SpawnActor(UClass *Class, FName InName, const FVector &Location,
                        const FRotator &Rotation, AActor *Template, UBOOL bNoCollisionFail,
                        UBOOL bRemoteOwned, AActor *Owner, APawn *Instigator);   // 0x11a3d0
+    // FAKEMATCH: the original is an ordinary member function; the link passes its
+    // object on the stack, which __stdcall imitates here.
     UBOOL __stdcall DestroyActor(AActor *Actor, UBOOL bNetForce);               // 0x11a790
     UBOOL FarMoveActor(AActor *Actor, const FVector &DestLocation, UBOOL bTest,
                        UBOOL bNoCheck, UBOOL bAttachedMove);                    // 0x11b4b0

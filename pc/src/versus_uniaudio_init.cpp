@@ -1,5 +1,6 @@
 // versus_uniaudio_init.cpp -- starting the UNIAudio subsystem
 #include "versus_uniaudio_packages.h"
+#include "versus_core_math_functions.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);

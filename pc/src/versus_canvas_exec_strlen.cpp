@@ -7,6 +7,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
+#include "versus_core_names.h"
 
 #define RESULT_DECL void *const Result
 
@@ -60,25 +62,15 @@ struct FFrame {
     }
 };
 
-class UCanvas : public UObject {
-public:
-    UFont *Font;                // +0x28
-    FLOAT OrgX, OrgY;           // +0x2c
-    FLOAT ClipX, ClipY;         // +0x34
-    FLOAT CurX, CurY;           // +0x3c
+#include "versus_engine_canvas.h"
 
-    void WrappedPrint(DWORD Draw, INT &XL, INT &YL, UFont *InFont, FLOAT ScaleX, FLOAT ScaleY,
-        DWORD Centered, TCHAR *Text);                                           // RVA 0x100590
-    void execStrLen(FFrame &Stack, RESULT_DECL);
-
-    // Measuring form of WrappedPrint, expanded inline in execStrLen: retail stores each scale
-    // in a temporary before it is pushed. The name is invented.
-    void WrappedStrLen(UFont *InFont, INT &XL, INT &YL, FLOAT ScaleX, FLOAT ScaleY,
-        const TCHAR *Text)
-    {
-        WrappedPrint(0, XL, YL, InFont, ScaleX, ScaleY, 0, (TCHAR *)Text);
-    }
-};
+// Measuring form of WrappedPrint, expanded inline in execStrLen: retail stores each scale
+// in a temporary before it is pushed. The name is invented.
+inline void UCanvas::WrappedStrLen(UFont *InFont, INT &XL, INT &YL, FLOAT ScaleX, FLOAT ScaleY,
+    const TCHAR *Text)
+{
+    WrappedPrint(0, XL, YL, InFont, ScaleX, ScaleY, 0, (TCHAR *)Text);
+}
 
 #define P_GET_STR(var) FString var; Stack.Step(Stack.Object, &var);
 #define P_GET_FLOAT_REF(var) FLOAT var##T = 0.f; Stack.StepRef(Stack.Object, &var##T); \

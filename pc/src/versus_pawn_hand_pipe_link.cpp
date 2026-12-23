@@ -3,7 +3,6 @@
 // Each body follows the recorded unit of that event (versus_vd7_item_0049.cpp,
 // versus_script_event_parameter_thunks.cpp and versus_pawn_script_events.cpp), which declare their
 // own classes. Never a unit.
-#define PAWN_ZERO_THROUGH_POINTER
 #include "versus_pawn_hand_pipe_layout.h"
 
 struct AController_eventNotifyHitWall_Parms {

@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -112,15 +113,7 @@ public:
     }
 };
 
-class UCanvas : public UObject {
-public:
-    UFont *Font;        // 0x28
-    BYTE   unk_2c[0x2c];
-    INT    SizeX;       // 0x58
-
-    void ClippedStrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY,
-                       INT &XL, INT &YL, const TCHAR *Text);
-};
+#include "versus_engine_canvas.h"
 
 class UGUI : public UObject {
 public:
@@ -234,14 +227,14 @@ void UGUIList::PreDraw(UCanvas *Canvas)
         return;
 
     INT XL, YL;
-    Canvas->ClippedStrLen(Canvas->Font, 1.0f, 1.0f, XL, YL, L"WQ,2");
+    Canvas->StrLen(Canvas->Font, 1.0f, 1.0f, XL, YL, L"WQ,2");
     ItemHeight = YL;
     ItemsPerPage = appFloor((ClientBounds[3] - ClientBounds[1]) / YL);
 }
 
 // Scaffolding for the LTCG link of 0x15d390, not part of the unit.
 #pragma auto_inline(off)
-void UCanvas::ClippedStrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY,
+void UCanvas::StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY,
                             INT &XL, INT &YL, const TCHAR *Text)
 {
     XL = 0;
@@ -281,7 +274,7 @@ void Driver_15d390(void *Mem, UGUIList *List, UCanvas *Canvas, UGUIFont *GuiFont
     Escape(new(Mem) UGUIList);
     Escape(GuiFont->eventGetFont(XRes));
     INT XL, YL;
-    Canvas->ClippedStrLen(Font, 1.0f, 1.0f, XL, YL, Text);
+    Canvas->StrLen(Font, 1.0f, 1.0f, XL, YL, Text);
     Escape(&XL);
     Escape(&YL);
     List->PreDraw(Canvas);

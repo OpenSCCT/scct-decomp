@@ -3,6 +3,16 @@
 
 #include "versus_static_mesh_collision_checks.h"
 
+// FAKEMATCH: something the original FPlane(Base, Normal) constructor expands inline reaches a function
+// this link cannot see, in a call that folds away. Callers therefore assume that the constructor may
+// write any memory. Which expression it was is not known.
+void FailCheck();
+inline void PlaneCheck(UBOOL bValid)
+{
+    if (!bValid)
+        FailCheck();
+}
+
 // FAKEMATCH: the original is FPlane::FPlane (0xc9d30), whose W is InBase | InNormal. Written out in
 // this order the inlined sums come out as in retail.
 inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
@@ -11,24 +21,6 @@ inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
 {
     PlaneCheck(1);
 }
-
-// FAKEMATCH: the original is FVector::UnsafeNormal at every call. Retail's inliner leaves these call
-// sites out of line and expands the others; this twin marks which.
-__declspec(noinline) inline FVector FVector::UnsafeNormalCall() const
-{
-    FLOAT Scale = 1.f / appSqrt(X * X + Y * Y + Z * Z);
-    return FVector(X * Scale, Y * Scale, Z * Scale);
-}
-
-// FAKEMATCH: the original is FPlane::FPlane(const FVector &, const FVector &) (0xc9d30), which retail
-// calls out of line here.
-struct FPlaneCall : public FPlane
-{
-    __declspec(noinline) FPlaneCall(const FVector &InBase, const FVector &InNormal)
-        : FPlane(InBase, InNormal)
-    {
-    }
-};
 
 // ExtentLineTriangleCheck -- separating-axis test of a moving cylinder against the triangle V0 V1 V2;
 // narrows T0..T1 and keeps the normal of the last plane entered. Name invented.
@@ -77,14 +69,14 @@ UBOOL ExtentLineTriangleCheck(
                     FPlane(*P, Normal), Start, Delta, Extent, T0, T1, HitNormal, bHit))
                 return 0;
 
-            Normal = (GMath_UnitX ^ Edge).UnsafeNormalCall();
+            Normal = (GMath_UnitX ^ Edge).UnsafeNormal();
             if ((Normal | Side) > 0.f)
                 Normal = -Normal;
             if (!TestSeparatingPlane(
                     FPlane(*P, Normal), Start, Delta, Extent, T0, T1, HitNormal, bHit))
                 return 0;
 
-            Normal = (GMath_UnitY ^ Edge).UnsafeNormalCall();
+            Normal = (GMath_UnitY ^ Edge).UnsafeNormal();
             if ((Normal | Side) > 0.f)
                 Normal = -Normal;
             if (!TestSeparatingPlane(
@@ -96,11 +88,11 @@ UBOOL ExtentLineTriangleCheck(
         Normal.Z = 0.f;
         if (Normal.SizeSquared2D() > 0.001f)
         {
-            Normal = Normal.UnsafeNormalCall();
+            Normal = Normal.UnsafeNormal();
             if ((Normal | Edge) < 0.001f && (Normal | Side) < 0.001f)
             {
                 if (!TestSeparatingPlane(
-                        FPlaneCall(*P, Normal), Start, Delta, Extent, T0, T1, HitNormal, bHit))
+                        FPlane(*P, Normal), Start, Delta, Extent, T0, T1, HitNormal, bHit))
                     return 0;
             }
         }

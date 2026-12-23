@@ -2,7 +2,6 @@
 //
 // A stretch of pipe is known by its two ends (ZipP1, ZipP2). Near an end the pawn slows down, holds
 // on, or goes over to the pipe, fence or zip line that starts there.
-#define PAWN_ZERO_THROUGH_POINTER
 #include "versus_pawn_hand_pipe_layout.h"
 
 FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point, const FVector &Origin,
@@ -113,7 +112,10 @@ void ASBasePawn::physOnPipeH(FLOAT DeltaTime)
             if (Controller->RemoteRole != 3 && NewDistance < 3.f) {
                 ZipP1 = ((FLedgeElement *)Next)->Start;
                 ZipP2 = ((FLedgeElement *)Next)->End;
-                ((ASPlayerController *)Controller)->eventZipLine(GMath_Zero, FRotator(0, 0, 0));
+                // GMath_Zero is read through its member: its conversion would load the pointer earlier
+                // than retail does.
+                ((ASPlayerController *)Controller)
+                    ->eventZipLine(*GMath_Zero.Vector, FRotator(0, 0, 0));
             }
         }
         if (NewDistance < Limit && OldDistance > Limit)
@@ -229,6 +231,6 @@ void Escape(void *);
 
 void Driver_PhysOnPipeH(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
-    Escape(&GMath_ZeroPtr);
+    Escape(&GMath_Zero);
     Pawn->physOnPipeH(DeltaTime);
 }

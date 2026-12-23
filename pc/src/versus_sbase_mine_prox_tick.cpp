@@ -15,7 +15,9 @@ UBOOL ASMineProx::Tick(FLOAT DeltaTime, ELevelTick TickType)
     if (!AActor::Tick(DeltaTime, TickType))
         return 0;
     if (Role == ROLE_Authority) {
-        if (MoverWhereIAm && MoverWhereIAm->Velocity != FVector(0.0f, 0.0f, 0.0f))
+        if (MoverWhereIAm
+            && (MoverWhereIAm->Velocity.X != 0.0f || MoverWhereIAm->Velocity.Y != 0.0f
+                || MoverWhereIAm->Velocity.Z != 0.0f))
             Explosion();
     } else if (CurrentSkin != Skins(1)) {
         Skins(1) = CurrentSkin;

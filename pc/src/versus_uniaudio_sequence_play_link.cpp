@@ -3,34 +3,16 @@
 // Never a unit of its own. The bodies tell the link which registers these functions take their
 // arguments in.
 #include "versus_uniaudio_start_types.h"
+#include "versus_core_math_functions.h"
 #include "versus_level_trace_types.h"
 #include "versus_leaf_0746e0.h"
 #include "versus_sound_radius.h"
-
-inline FVector operator-(const FVector &V) { return FVector(-V.X, -V.Y, -V.Z); }
 
 extern "C" double pow(double X, double Y);
 extern "C" double sqrt(double X);
 #pragma intrinsic(pow, sqrt)
 
 template<class T> inline T Square(const T A) { return A * A; }
-
-// UUNIAudioSubsystem::GetPriority, RVA 0x206bc0
-FLOAT UUNIAudioSubsystem::GetPriority(UViewport *Listener, FVectorValue Location,
-                                      FLOAT Volume, FLOAT Radius, DWORD Flags)
-{
-    FLOAT Priority;
-    if (Radius != 0.f) {
-        AActor *Target = Listener->Actor->GetViewTarget();
-        FVector Delta = Target->Location - Location;
-        Priority = Clamp(1.f - (Delta | Delta) / Square(GSoundRadiusScale * Radius), 0.01f, 1.f);
-    } else {
-        Priority = 1.f;
-    }
-    FLOAT Bonus = (FLOAT)((Flags & 16) ? 1 : 0) + (FLOAT)((Flags & SOURCE_Music) ? 2 : 0)
-        + (FLOAT)((Flags & SOURCE_Stream) ? 1 : 0);
-    return Priority * Volume + Bonus;
-}
 
 // A material, as the class test in versus_leaf_0746e0.cpp sees it. One that passes the test
 // changes another material, which has the surface type.
@@ -58,7 +40,7 @@ inline FSurfaceMaterial *CastModifier(FSurfaceMaterial *Object)
 #define NO_SURFACE 255
 
 // UUNIAudioSubsystem::ChooseBySurface, RVA 0x206cf0
-USound *UUNIAudioSubsystem::ChooseBySurface(USound *Sound, AActor *Actor, FVectorValue Location)
+USound *UUNIAudioSubsystem::ChooseBySurface(USound *Sound, AActor *Actor, FVector Location)
 {
     INT Surface = 0;
     if (Device.ForcedSurface == NO_SURFACE) {
@@ -114,7 +96,7 @@ template<class T> inline T Min(const T A, const T B)
 FLOAT UUNIAudioSubsystem::GetZoomFactor(FSceneNode *SceneNode, const FVector &Location)
 {
     FPlane Screen = SceneNode->Project(Location);
-    FVectorValue View = SceneNode->ScreenToCamera.TransformFPlane(FPlane(Screen, 1.f));
+    FVector View = SceneNode->ScreenToCamera.TransformFPlane(FPlane(Screen, 1.f));
     FLOAT Factor = Min<FLOAT>(Screen.W > 0.f
         ? sqrt(View.X * View.X + View.Y * View.Y) * (112.5 / Viewport->Actor->FovAngle) : 1.0, 1.f);
     return (3.f - Factor * 3.9f) * Zoom + 1.f;

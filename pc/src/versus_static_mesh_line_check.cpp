@@ -3,6 +3,16 @@
 
 #include "versus_static_mesh_collision_checks.h"
 
+// FAKEMATCH: something the original FPlane(Base, Normal) constructor expands inline reaches a function
+// this link cannot see, in a call that folds away. Callers therefore assume that the constructor may
+// write any memory. Which expression it was is not known.
+void FailCheck();
+inline void PlaneCheck(UBOOL bValid)
+{
+    if (!bValid)
+        FailCheck();
+}
+
 // FPlane::FPlane(const FVector &, const FVector &) (0xc9d30).
 inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
     : FVector(InNormal), W((InBase | InNormal))

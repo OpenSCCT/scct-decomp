@@ -52,6 +52,9 @@ public:
     ~TArray();
     // FAKEMATCH: the original has as many inlined layers as this forwarder and GetObject add, but
     // the bytes do not show where. They only show in the operand order of LIST's class rows.
+    // Tried without either layer or with one of them, and with a const accessor, FString as a
+    // TArray, the iterator's operators by value, and the sizes read without accessors: the same
+    // eight operands stay the other way round.
     INT Num() const { return FArray::Num(); }
     T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
     INT AddItem(const T &Item);

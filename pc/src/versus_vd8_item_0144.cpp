@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_math.h"
+#include "versus_core_names.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -72,18 +73,7 @@ public:
     virtual INT MaterialVSize();
 };
 
-class UCanvas : public UObject {
-public:
-    BYTE   unk_28[0x20];
-    BYTE   Style;
-    BYTE   unk_49[0x7];
-    FColor DrawColor;
-
-    void DrawTile(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL,
-                  FLOAT U, FLOAT V, FLOAT UL, FLOAT VL, FLOAT Z, FColor Color, FColor Fog);
-    void DrawTileStretched(UMaterial *Mat, FLOAT Left, FLOAT Top, FLOAT AWidth, FLOAT AHeight);
-    void DrawTileScaled(UMaterial *Mat, FLOAT Left, FLOAT Top, FLOAT XScale, FLOAT YScale);
-};
+#include "versus_engine_canvas.h"
 
 class UGUI : public UObject {
 public:
@@ -328,13 +318,13 @@ void UGUIStyles::Draw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FL
 
     switch (ImgStyle[MenuState]) {
     case 0:
-        Canvas->DrawTile(Img, Left, Top, USize, VSize, 0.0f, 0.0f, USize, VSize, 0.0f, FColor(128, 128, 128, 255), FColor(0, 0, 0, 0));
+        Canvas->DrawTile(Img, Left, Top, USize, VSize, 0.0f, 0.0f, USize, VSize, 0.0f, FColor(128, 128, 128, 255));
         break;
     case 1:
         Canvas->DrawTileStretched(Img, Left, Top, Width, Height);
         break;
     case 2:
-        Canvas->DrawTileScaled(Img, Left, Top, Width, Height);
+        Canvas->DrawTileScaleBound(Img, Left, Top, Width, Height);
         break;
     }
 }

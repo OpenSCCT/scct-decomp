@@ -27,24 +27,32 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-// Scaffolding for the link, not part of the unit.
-UObject *Driver_Casts(UObject *Object)
+// Scaffolding for the link, not part of the unit. The casts stand in nested blocks, as in the
+// functions that look at a material, because the link calls the copy from there.
+UObject *Driver_Casts(UObject *Object, UBOOL bFirst, UBOOL bSecond)
 {
-    UObject *Result = CastCalled<UFinalBlend>(Object);
-    if (!Result) {
-        Result = CastCalled<UEMFTextureModifier>(Object);
-    }
-    if (!Result) {
-        Result = CastCalled<UHeatTextureModifier>(Object);
-    }
-    if (!Result) {
-        Result = CastCalled<USpecialVisionTextureModifier>(Object);
-    }
-    if (!Result) {
-        Result = CastCalled<UEMFChannelTextures>(Object);
-    }
-    if (!Result) {
-        Result = CastCalled<UMaterial>(Object);
+    UObject *Result = 0;
+    if (bFirst) {
+        if (bSecond) {
+            if (!Result) {
+                Result = Cast<UFinalBlend>(Object);
+            }
+            if (!Result) {
+                Result = Cast<UEMFTextureModifier>(Object);
+            }
+            if (!Result) {
+                Result = Cast<UHeatTextureModifier>(Object);
+            }
+            if (!Result) {
+                Result = Cast<USpecialVisionTextureModifier>(Object);
+            }
+            if (!Result) {
+                Result = Cast<UEMFChannelTextures>(Object);
+            }
+            if (!Result) {
+                Result = Cast<UMaterial>(Object);
+            }
+        }
     }
     return Result;
 }

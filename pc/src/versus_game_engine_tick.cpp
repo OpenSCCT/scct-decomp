@@ -95,12 +95,6 @@ public:
 
 extern UGUIController *GGUIController;
 
-// FAKEMATCH: the original is the template of versus_core_objects.h, which the link leaves alone.
-template <> __declspec(noinline) UGUIController *Cast<UGUIController>(UObject *Src)
-{
-    return Src && Src->IsA(UGUIController::StaticClass()) ? (UGUIController *)Src : 0;
-}
-
 // FAKEMATCH: the original is the assignment itself, which the link inlines in this one place.
 inline void AssignTravelInfo(FTravelInfo &Info, const FTravelInfo &Other)
 {

@@ -228,6 +228,8 @@ public:
 };
 
 // Standard calling convention callees of 0x13bc40.
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall AddBspNode_10a4e9f0(FTranslucentBspDrawList *DrawList, INT iNode, INT Arg3, INT Arg4, INT Arg5, INT Arg6, FSceneNode *SceneNode);
 INT __cdecl CheckActorBatch_10a37610(struct FLevelRenderList *List, FDynamicActor *DynActor, void *Param2);
 void __cdecl BuildActorBatch_10a4e040(FBatchState_13bc40 *Batch, FDynamicActor *DynActor, FSceneNode *SceneNode, FRenderInterface *RI);

@@ -54,16 +54,6 @@ struct FVector
     }
 };
 
-// FAKEMATCH: something the original FPlane(Base, Normal) constructor expands inline reaches a function
-// this link cannot see, in a call that folds away. Callers therefore assume that the constructor may
-// write any memory. Which expression it was is not known.
-void FailCheck();
-inline void PlaneCheck(UBOOL bValid)
-{
-    if (!bValid)
-        FailCheck();
-}
-
 struct FPlane : public FVector
 {
     FLOAT W;
@@ -95,8 +85,6 @@ struct FMatrix
     {
         return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f));
     }
-    // FAKEMATCH: the original is TransformFVector; this twin marks the calls retail did not expand.
-    FVector TransformFVectorCall(const FVector &V) const;
     FPlane TransformNormal(const FVector &V) const;         // 0x9e330
 };
 

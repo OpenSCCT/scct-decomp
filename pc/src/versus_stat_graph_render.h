@@ -22,17 +22,19 @@ class FOutputDevice;
 
 class UObject {
 public:
+    virtual ~UObject();
+
     static UObject *StaticAllocateObject(UClass *Class, UObject *Outer, FName Name, DWORD Flags,
                                          UObject *Template, FOutputDevice *Error, UObject *Place,
                                          UObject *SubobjectRoot);
 
-    BYTE unk_00[0x2c];
+    BYTE unk_4[0x28 - 0x04];
 };
 extern UObject *GObjTransientPkg;
 
 class UClass : public UObject {
 public:
-    BYTE unk_2c[0x104 - 0x2c];
+    BYTE unk_28[0x104 - 0x28];
     void (*ClassConstructor)(void *);
 };
 
@@ -57,7 +59,7 @@ public:
 
 class UMaterial : public UObject {
 public:
-    BYTE unk_2c[0x4c - 0x2c];
+    BYTE unk_28[0x4c - 0x28];
 };
 
 class UConstantColor : public UMaterial {
@@ -79,29 +81,18 @@ public:
 
 class UFont;
 
-class UCanvas : public UObject {
-public:
-    void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U, FLOAT V,
-                  FLOAT UL, FLOAT VL, FLOAT Z, FColor Color);
-    void SetClip(INT X, INT Y, INT XL, INT YL)
-    {
-        CurX = 0.f;
-        CurY = 0.f;
-        OrgX = (FLOAT)X;
-        OrgY = (FLOAT)Y;
-        ClipX = (FLOAT)XL;
-        ClipY = (FLOAT)YL;
-    }
-    void __cdecl WrappedPrintf(UFont *InFont, DWORD Centered, const TCHAR *Format, ...);
+#include "versus_engine_canvas.h"
 
-    FLOAT OrgX, OrgY;
-    FLOAT ClipX, ClipY;
-    FLOAT CurX, CurY;
-    BYTE unk_44[0x50 - 0x44];
-    FColor DrawColor;
-    BYTE unk_54[0x64 - 0x54];
-    UFont *SmallFont;
-};
+// Starts a drawing area with the pen in its corner. The name is that of the script function.
+inline void UCanvas::SetClip(INT X, INT Y, INT XL, INT YL)
+{
+    CurX = 0.f;
+    CurY = 0.f;
+    OrgX = (FLOAT)X;
+    OrgY = (FLOAT)Y;
+    ClipX = (FLOAT)XL;
+    ClipY = (FLOAT)YL;
+}
 
 class FRenderTarget {
 public:
@@ -118,7 +109,7 @@ public:
 
 class UViewport : public UObject {
 public:
-    BYTE unk_2c[0x68 - 0x2c];
+    BYTE unk_28[0x68 - 0x28];
     UCanvas *Canvas;
     BYTE unk_6c[0xa0 - 0x6c];
     INT SizeX, SizeY;

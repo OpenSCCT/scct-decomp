@@ -26,6 +26,8 @@ class UnnamedInterface304168 { public: virtual void InterfaceSlot0(); };
 
 struct UnnamedArray304168;
 // Retail 0x10a7bf30: releases a TArray-like member, `this` on the stack.
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall UnnamedArray_Release(UnnamedArray304168 *Array);
 
 struct UnnamedArray304168 {

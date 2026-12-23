@@ -324,7 +324,36 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
             INT i;
             GLevel->TimeSeconds = 0;
             GLevel->GetLevelInfo()->TimeSeconds = 0;
-            GLevel->GetLevelInfo()->SortMapFloors();
+
+            // Drop the floors without a picture and put the others in order of height.
+            ALevelInfo *LevelInfo = GLevel->GetLevelInfo();
+            INT Last = LevelInfo->MapFloors.Num() - 1;
+            while (Last >= 0 && !LevelInfo->MapFloors(Last).FloorMapTexture)
+                Last--;
+            if (Last == 0 && !LevelInfo->MapFloors(0).FloorMapTexture) {
+                LevelInfo->MapFloors.Empty();
+            } else {
+                for (i = 0; i < Last; i++) {
+                    if (!LevelInfo->MapFloors(i).FloorMapTexture) {
+                        LevelInfo->MapFloors(i) = LevelInfo->MapFloors(Last);
+                        Last--;
+                    }
+                }
+                if (LevelInfo->MapFloors.Num() - Last - 1 > 0) {
+                    LevelInfo->MapFloors.Remove(Last + 1, LevelInfo->MapFloors.Num() - Last - 1);
+                    LevelInfo->MapFloors.Shrink();
+                }
+                TArray<FSnapCameraFloorStruct> &Floors = LevelInfo->MapFloors;
+                for (i = 0; i < Last; i++) {
+                    INT Lowest = i;
+                    for (INT j = i + 1; j <= Last; j++)
+                        if (Floors(Lowest).FloorZ > Floors(j).FloorZ)
+                            Lowest = j;
+                    FSnapCameraFloorStruct Floor = Floors(Lowest);
+                    Floors(Lowest) = Floors(i);
+                    Floors(i) = Floor;
+                }
+            }
 
             // A client keeps the actors that never travel; the server sends the others.
             if (GLevel->NetDriver && GLevel->NetDriver->ServerConnection) {

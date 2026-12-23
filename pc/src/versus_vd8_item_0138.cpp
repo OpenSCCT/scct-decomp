@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"
+#include "versus_core_names.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
@@ -61,23 +62,7 @@ public:
     virtual INT MaterialVSize(); // +0x6c
 };
 
-class UCanvas : public UObject
-{
-public:
-    BYTE unk_28[0x0c];
-    FLOAT ClipX;    // 0x34
-    FLOAT ClipY;    // 0x38
-    FLOAT CurX;     // 0x3c
-    FLOAT CurY;     // 0x40
-    FLOAT CurZ;     // 0x44
-    BYTE Style;     // 0x48
-    BYTE unk_49[7];
-    FColor Color;   // 0x50
-
-    void DrawTile(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL,
-                  FLOAT U, FLOAT V, FLOAT UL, FLOAT VL, FLOAT Z, FColor InColor);
-    void DrawTileStretched(UMaterial *Mat, FLOAT Left, FLOAT Top, FLOAT AWidth, FLOAT AHeight);
-};
+#include "versus_engine_canvas.h"
 
 class UGUIController : public UObject
 {
@@ -318,27 +303,27 @@ void UCanvas::DrawTileStretched(UMaterial *Mat, FLOAT Left, FLOAT Top, FLOAT AWi
     if (mW < AWidth) {
         fX = MidX;
         fY = (mH > AHeight) ? (AHeight * 0.5f) : MidY;
-        DrawTile(Mat, CurX + fX, CurY, SmallTileW, fY, fX, 0, 1.f, fY, 0, Color);
-        DrawTile(Mat, CurX + fX, CurY + AHeight - fY, SmallTileW, fY, fX, mH - fY, 1.f, fY, 0, Color);
+        DrawTile(Mat, CurX + fX, CurY, SmallTileW, fY, fX, 0, 1.f, fY, 0, DrawColor);
+        DrawTile(Mat, CurX + fX, CurY + AHeight - fY, SmallTileW, fY, fX, mH - fY, 1.f, fY, 0, DrawColor);
     } else {
         fX = AWidth * 0.5f;
     }
 
     if (mH < AHeight) {
         fY = MidY;
-        DrawTile(Mat, CurX, CurY + fY, fX, SmallTileH, 0, fY, fX, 1.f, 0, Color);
-        DrawTile(Mat, CurX + AWidth - fX, CurY + fY, fX, SmallTileH, mW - fX, fY, fX, 1.f, 0, Color);
+        DrawTile(Mat, CurX, CurY + fY, fX, SmallTileH, 0, fY, fX, 1.f, 0, DrawColor);
+        DrawTile(Mat, CurX + AWidth - fX, CurY + fY, fX, SmallTileH, mW - fX, fY, fX, 1.f, 0, DrawColor);
     } else {
         fY = AHeight * 0.5f;
     }
 
     if (mH < AHeight && mW < AWidth)
-        DrawTile(Mat, CurX + fX, CurY + fY, SmallTileW, SmallTileH, fX, fY, 1.f, 1.f, 0, Color);
+        DrawTile(Mat, CurX + fX, CurY + fY, SmallTileW, SmallTileH, fX, fY, 1.f, 1.f, 0, DrawColor);
 
-    DrawTile(Mat, CurX, CurY, fX, fY, 0, 0, fX, fY, 0, Color);
-    DrawTile(Mat, CurX + AWidth - fX, CurY, fX, fY, mW - fX, 0, fX, fY, 0, Color);
-    DrawTile(Mat, CurX, CurY + AHeight - fY, fX, fY, 0, mH - fY, fX, fY, 0, Color);
-    DrawTile(Mat, CurX + AWidth - fX, CurY + AHeight - fY, fX, fY, mW - fX, mH - fY, fX, fY, 0, Color);
+    DrawTile(Mat, CurX, CurY, fX, fY, 0, 0, fX, fY, 0, DrawColor);
+    DrawTile(Mat, CurX + AWidth - fX, CurY, fX, fY, mW - fX, 0, fX, fY, 0, DrawColor);
+    DrawTile(Mat, CurX, CurY + AHeight - fY, fX, fY, 0, mH - fY, fX, fY, 0, DrawColor);
+    DrawTile(Mat, CurX + AWidth - fX, CurY + AHeight - fY, fX, fY, mW - fX, mH - fY, fX, fY, 0, DrawColor);
 }
 
 void UGUIStyles::Draw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height)
@@ -357,14 +342,14 @@ void UGUIStyles::Draw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FL
     } else {
         C.B = C.G = C.R = 128;
     }
-    Canvas->Color = C;
+    Canvas->DrawColor = C;
     UMaterial *Img = Images[MenuState];
     if (!Img)
         return;
     FLOAT mW = (FLOAT)Img->MaterialUSize();
     FLOAT mH = (FLOAT)Img->MaterialVSize();
     Canvas->Style = RStyles[MenuState];
-    Canvas->Color = ImgColors[MenuState];
+    Canvas->DrawColor = ImgColors[MenuState];
     switch (ImgStyle[MenuState]) {
     case 0:
         {

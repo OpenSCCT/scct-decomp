@@ -29,7 +29,7 @@ void ASBasePawn::physRootMotion(FLOAT DeltaTime)
     UBOOL bOldCollideWorld = bCollideWorld;
     UBOOL bOldCollideActors = bCollideActors;
     FCheckResult Hit(1.f);
-    UpdateRootMotion(Instance, this, 0);
+    Instance->UpdateRootMotion(this, 0);
     vDeltaMove = Instance->ConsumeDelta();
 
     if (bUseRootMotionAdditionnalPhysics) {

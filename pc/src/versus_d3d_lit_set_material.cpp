@@ -13,52 +13,15 @@ public:
     virtual void SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT *NumPasses);
 };
 
-// Takes a free state, or makes one, and copies the template to it.
-// FAKEMATCH: the original is FD3DMaterialStateArray::Get, 0x68e50. The retail link expands it here
-// twice and calls it once; this twin stands for the expanded uses.
-__forceinline FD3DMaterialState *GetPass(FD3DMaterialStateArray &States,
-    FD3DMaterialState *Template)
-{
-    FD3DMaterialState *State;
-    if (States.ArrayNum) {
-        State = States.Pop();
-    } else {
-        State = new(L"D3DMaterialState") FD3DMaterialState;
-    }
-    if (Template) {
-        appMemcpy(State, Template, sizeof(FD3DMaterialState));
-    }
-    State->RefCount = 1;
-    return State;
-}
-
-// FAKEMATCH: the original is FArray::Add, 0x44e0. The retail link calls it once here and expands it
-// once; this twin stands for the expanded use.
-__forceinline INT AddPointerExpanded(FArray &Array)
-{
-    INT Index = Array.ArrayNum;
-    Array.ArrayNum++;
-    if (Array.ArrayNum > Array.ArrayMax) {
-        Array.ArrayMax = Array.ArrayNum + 3 * Array.ArrayNum / 8 + 32;
-        if (!Array.Data) {
-            Array.Data = GMalloc->Malloc(Array.ArrayMax * 4, L"FArray::Add");
-        } else {
-            Array.Data = GMalloc->Realloc(Array.Data, Array.ArrayMax * 4, L"FArray");
-        }
-    }
-    return Index;
-}
-
 // Gives all passes back and starts again with one that holds the default state.
 __forceinline void RestartPasses(FD3DRenderInterface *RI)
 {
     for (INT i = 0; RI->CurrentState->Passes[i]; i++) {
         FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
-        INT Index = AddPointerExpanded(RI->MaterialStates);
-        ((FD3DMaterialState **)RI->MaterialStates.Data)[Index] = Pass;
+        RI->MaterialStates.AddItem(Pass);
         RI->CurrentState->Passes[i] = 0;
     }
-    RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+    RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
     RI->CurrentState->NumPasses = 1;
 }
 
@@ -165,7 +128,7 @@ void FD3DLitSetup::SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT
         Material = GetDefaultMaterial();
     }
 
-    RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+    RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
 
     UBOOL Success = 0;
     if (RI->CurrentState->LightingOnly) {

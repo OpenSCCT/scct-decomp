@@ -1,5 +1,6 @@
 // versus_uniaudio_settings_edited.cpp -- holding the volume settings to their ranges
 #include "versus_uniaudio_playback.h"
+#include "versus_core_math_functions.h"
 
 // UUNIAudioSubsystem::VirtualSlot16, called after a property was edited
 void UUNIAudioSubsystem::VirtualSlot16()

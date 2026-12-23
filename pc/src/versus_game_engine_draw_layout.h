@@ -273,13 +273,7 @@ public:
     void *unk_0;
 };
 
-class UCanvas : public UObject {
-public:
-    void Update();
-
-    BYTE         unk_28[0x7c - 0x28];
-    FCanvasUtil *pCanvasUtil;               // +0x7c
-};
+#include "versus_engine_canvas.h"
 
 class UInteractionMaster : public UObject {
 public:

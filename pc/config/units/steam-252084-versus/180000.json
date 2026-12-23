@@ -3642,7 +3642,7 @@
     },
     "match": {
       "bytes_sha256": "7172e5d1d0ff2d17b2a752754329a722c3a6d6e281ad444209d4e26dd596bc5d",
-      "inputs_sha256": "f951410d76b309b00ff3d1d2d26675ab2876de889c26c7c8dbc4e4c539ceefed"
+      "inputs_sha256": "6b21fea1e4e452c6e07342535adc6057044090f01434de700d5e5117beb9efb4"
     }
   },
   {
@@ -6222,7 +6222,7 @@
     },
     "match": {
       "bytes_sha256": "9ee489d44f5510ec60c9fefe596a9be3ecc4963c6d42949c555a84025669e60a",
-      "inputs_sha256": "f21e798fd0a0fd1fb24f11cb051e2ebe170e9539fa2ad34f18326a9fd63624c6"
+      "inputs_sha256": "88801b8fdaa872e8e16ce7843d6e0a7b81ea2868eb6b2b1532180c5214639729"
     }
   },
   {
@@ -8911,6 +8911,7 @@
       "src/versus_core_classes.h",
       "src/versus_net_channel.h",
       "src/versus_canvas.h",
+      "src/versus_engine_canvas.h",
       "src/versus_projector_material.h",
       "src/versus_canvas_materials.h",
       "src/versus_material.h",
@@ -8937,7 +8938,7 @@
     "identification": "ATcpLink destructor: known from the class registration's vtable (0x10bff280); it runs ConditionalDestroy, then destroys the SendFIFO byte array and AInternetLink.",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L8999": {
+      "$L9137": {
         "va": 280844998,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -8968,7 +8969,7 @@
     },
     "match": {
       "bytes_sha256": "dfa51a52c5f53644e8639890a64110c32426db19ba09fc4adfa4868a4b612506",
-      "inputs_sha256": "8bbdf3abc92a67ec49d9367e1a9a1074c3f01cacc4c1d822ec2a5f04db8565bd"
+      "inputs_sha256": "ec7d542266659e0d6c988041fe2c0a7b8422efdc1c6b670d87878795bf4d7b78"
     }
   },
   {
@@ -8987,12 +8988,14 @@
       "src/versus_unreal_object.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_array_no_init.h",
       "src/versus_commandlet.h",
       "src/versus_unreal_interaction.h",
       "src/versus_unreal_pawn.h",
       "src/versus_core_classes.h",
       "src/versus_net_channel.h",
       "src/versus_canvas.h",
+      "src/versus_engine_canvas.h",
       "src/versus_projector_material.h",
       "src/versus_canvas_materials.h",
       "src/versus_material.h",
@@ -9011,8 +9014,7 @@
       "src/versus_magma_interaction.h",
       "src/versus_persistent_data_types.h",
       "src/versus_memory_operators.h",
-      "src/versus_malloc.h",
-      "src/versus_array_no_init.h"
+      "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "??_GATcpLink@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9039,7 +9041,7 @@
     },
     "match": {
       "bytes_sha256": "fa8cbaf21ed652b38789f7831d0975f729efbdec62184fb4325991fe7637a751",
-      "inputs_sha256": "ab0045d9a86ac1c7128501be79a112bfdce265a37272a4028c6b1d5e5eb2726b"
+      "inputs_sha256": "be3ec4259e3e349b2cd93964549c1550c9bd75989c8719f52e08ab73e3cfb9c5"
     }
   },
   {
@@ -25489,6 +25491,7 @@
       "src/versus_core_exec.h",
       "src/versus_core_unknown.h",
       "src/versus_core_math.h",
+      "src/versus_engine_canvas.h",
       "src/versus_persistent_data_types.h",
       "src/versus_object_load_class_name.cpp",
       "src/versus_core_objects.h",
@@ -25504,7 +25507,7 @@
     ],
     "rebuilt_symbol": "?CreatePersistentData@@YAXPAVUGameEngine@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /GF- /c /Folocal/versus_engine_persistent_data_70lxob1gf.obj src/versus_engine_persistent_data.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /GF- /c /Folocal/versus_engine_persistent_data_70lgxob1gf.obj src/versus_engine_persistent_data.cpp",
     "identification": "called from the program's engine start-up at 0xa730; loads and constructs the Engine.PersistentData class and stores it in the engine; names invented",
     "link_bindings": {
       "?PrivateStaticClass@UPersistentData@@2VUClass@@A": {
@@ -25626,7 +25629,7 @@
           "src/versus_core_feedback_context.h",
           "src/versus_core_output_device.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /GF- /c /Folocal/versus_object_load_class_name_ctx.obj src/versus_object_load_class_name.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /GF- /c /Folocal/versus_object_load_class_name_ctx.obj src/versus_object_load_class_name.cpp"
       },
       {
         "id": "ctx-versus-core-link",
@@ -25636,7 +25639,7 @@
           "src/unreal_types.h",
           "src/versus_malloc.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /GF- /c /Folocal/versus_core_link_ctx.obj src/versus_core_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /GF- /c /Folocal/versus_core_link_ctx.obj src/versus_core_link.cpp"
       },
       {
         "id": "ctx-versus-url-link",
@@ -25656,7 +25659,7 @@
           "src/versus_core_feedback_context.h",
           "src/versus_core_output_device.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /GF- /c /Folocal/versus_url_link_ctx.obj src/versus_url_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /GF- /c /Folocal/versus_url_link_ctx.obj src/versus_url_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -25664,15 +25667,15 @@
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GX",
         "/GL",
+        "/GX",
         "/Ob1",
         "/GF-"
       ]
     },
     "match": {
       "bytes_sha256": "3658a6824fab61fd426b308c7735b8dd552619a5bc8f4617053868b33089bfb8",
-      "inputs_sha256": "3f35ae82276a66fcc817b7fcf9b34f2c40ff3ba94f53e8212d02cf6521089662"
+      "inputs_sha256": "1f49806a17245a76d5706728ab4821843910dd1f2a4a1ead433771945418c0a1"
     }
   },
   {
@@ -27964,7 +27967,7 @@
     },
     "match": {
       "bytes_sha256": "a9b4285d4eb5a0ae74d2e64ed96fdcb9a6b3f85b089124c49c5522c500cafbf0",
-      "inputs_sha256": "03fb9758b90f947a67801d18cfa7c4fe412000872524c84c4e3a723cbf2dcde2"
+      "inputs_sha256": "fb3081b88cf7c3ba33e9c7d7eff924956ddb1c7904a18349234a1255d9f0d1ce"
     },
     "ltcg_callees": [
       "versus-vd-17010"
@@ -30547,7 +30550,7 @@
     },
     "match": {
       "bytes_sha256": "8765c4112c8f71c90c21823477cc759f568485712c0ed488c45ed8e79e971ec8",
-      "inputs_sha256": "117d87e61521f67e6f1932791c02906a893390ae333c91c0aee578870d5e9355"
+      "inputs_sha256": "06a96dcfdc4bc853fadbc1de99ef91bcdff4ded7a47c1572018216700bd28746"
     },
     "ltcg_callees": [
       "versus-vd-17010"
@@ -32522,6 +32525,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h"
     ],
     "rebuilt_symbol": "?HasPlayedMap@USPlayerProfile@@QAE_NVFString@@@Z",
@@ -32626,7 +32630,7 @@
     },
     "match": {
       "bytes_sha256": "fbf8eb8891e8e60ac401436439e7b5634164b8c62fdb9c2b75174761b4cefac8",
-      "inputs_sha256": "90e549c0dc220b6f983b9269aaa10893687cca5b3e9e783e7886443daa30f618"
+      "inputs_sha256": "68440551d4db32f9b9a86a965b3854071c824d477a64ee4d03ea7969175485e0"
     }
   },
   {
@@ -32644,6 +32648,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h"
     ],
     "rebuilt_symbol": "?execsetMapAlreadyPlayed@USPlayerProfile@@QAEXAAUFFrame@@QAX@Z",
@@ -32738,7 +32743,7 @@
     },
     "match": {
       "bytes_sha256": "da7aeeabe779e9fbbc193435a1a15b4bff71a352f6499ced4cd9b8c36bfe6a5a",
-      "inputs_sha256": "ed32248f37d7a2e432ba7cbaa5da5688f2773983bf9553724385c39e8dad672c"
+      "inputs_sha256": "30bf472bd00723a6e664e93efd64fd8d6124d00652148a6041f1c8a32dccd54e"
     }
   },
   {
@@ -32756,6 +32761,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h"
     ],
     "rebuilt_symbol": "?SetMapPlayed@USPlayerProfile@@QAEXVFString@@@Z",
@@ -32875,7 +32881,7 @@
     },
     "match": {
       "bytes_sha256": "2b6788b317d4b6eebafc150d73a135371e5e7f9c62318e4307aec7f221cb36d6",
-      "inputs_sha256": "dafe4791588e1102c1de8fdfe1710e7e08aa4c00831196383a4d04565df37882"
+      "inputs_sha256": "54cb48e251e14c35292bfb33ae221cf1791239e8f68b7f08c768be6c95541985"
     }
   },
   {
@@ -32895,6 +32901,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h"
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASFlaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
@@ -33017,7 +33024,7 @@
     },
     "match": {
       "bytes_sha256": "4df68d3777d92d1b04c2dad66d3d54d0b05cecae22152b23dfd80b725dcc0cf8",
-      "inputs_sha256": "31f172baa6f82baa86de8fe81442227be4337dcf6bbb84a6015cf69346c055a4"
+      "inputs_sha256": "958fbac3b34caa598358180cf3477fc158bb76cf5de375fd6aada7d61afd2678"
     }
   },
   {
@@ -33037,6 +33044,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h"
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASProjoFixe@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
@@ -33169,7 +33177,7 @@
     },
     "match": {
       "bytes_sha256": "1fc25564dacde48795bdd5cc8e068a1c696c97ae8bb45ec0bd7cd91794963f5f",
-      "inputs_sha256": "ab907b562ea9eb7efa7bb00ecdb948ae0012f00a4247579a2a8e0d3b4b235b50"
+      "inputs_sha256": "f6f173e18b0d336f049e55afb507791425d53000597891eb19381880b01ca80a"
     }
   },
   {
@@ -33778,6 +33786,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h"
     ],
     "rebuilt_symbol": "?Tick@ASAlarm@@UAEKMW4ELevelTick@@@Z",
@@ -33832,7 +33841,7 @@
     },
     "match": {
       "bytes_sha256": "90be8b16a5da353c0167fd937acccc91bb3ae5f0622cbbb43f42d897c376176c",
-      "inputs_sha256": "160f2ca9d1a493d032ca275b2459f70c2c79736ce6b429acf97b0cb87c7912bb"
+      "inputs_sha256": "5d4a8637d88b484e100fa07adb84a48c7b89a0dae862c1edb14ac55019b7fe1c"
     }
   },
   {
@@ -34509,6 +34518,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h",
       "src/versus_sound_radius.h"
     ],
@@ -34568,7 +34578,7 @@
     },
     "match": {
       "bytes_sha256": "47e01694478ae813c9805346fee5cb2e35c830c2084e3613141da0fb6955d0e8",
-      "inputs_sha256": "ce7a39815a7a19f601ea1a05123e5109043324cd19f70097eae4b09953283fd6"
+      "inputs_sha256": "356dc70057baec19147359ae8601c15a7cdcc52e635f3ef2dc996cd00f52bb84"
     }
   },
   {
@@ -34588,6 +34598,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h",
       "src/versus_sound_radius.h"
     ],
@@ -34673,7 +34684,7 @@
     },
     "match": {
       "bytes_sha256": "355a73da04d76e84884d13b74f2d0d6b5ba9a6edb5f271b0244b9c697d5ba109",
-      "inputs_sha256": "3f2525f473da7fafca08ebe4e45362ef7bca2fe8faef7354ac7501481d4d7311"
+      "inputs_sha256": "10ee93d8aeca253e398f4297535f37eb32502fb815046240d227dbdd1b42232e"
     }
   },
   {
@@ -34957,6 +34968,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h",
       "src/versus_sound_radius.h"
     ],
@@ -35070,7 +35082,7 @@
     },
     "match": {
       "bytes_sha256": "3b2883071eb619bc942e1bca54683236c2927ddb5bcc030ff95fa452e958c853",
-      "inputs_sha256": "1c24cbafdfe007b2d3b70ab957959646b5ba89b83e5d866f883ad5c4d654935f"
+      "inputs_sha256": "4208a9ab6edd2916c24d82c6066804cd8efd1ff63924e0fc97298b4b7f92028e"
     }
   },
   {
@@ -35229,6 +35241,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h",
       "src/versus_sound_radius.h"
     ],
@@ -35352,7 +35365,7 @@
     },
     "match": {
       "bytes_sha256": "0b09aa26ed9cadd4a52c95c73400b9a0f81c8fcde256fedc62732516f6900dbe",
-      "inputs_sha256": "c517514a32eaa464dcef854a93b3bf81797a9e45ca37d0125e39c01cae9de77e"
+      "inputs_sha256": "8cfe05cb6bcf74d423b2945774b0117c0ed83fd335dbd3bc0f1baa06e23972e0"
     }
   },
   {
@@ -35370,6 +35383,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h",
       "src/versus_core_name_table.h",
       "src/versus_core_output_device.h"
@@ -35522,7 +35536,7 @@
     },
     "match": {
       "bytes_sha256": "95e31166e3814f20c5a96a402599457ca6a0e794c2b1da926a2b571c8f5fb62d",
-      "inputs_sha256": "e466d1c66f91c3dafca6cb436055d708bd530e1b6921bed24fdcbf7e4e29235e"
+      "inputs_sha256": "fbf1eef1726a65e74b5d5c6317c6b6fec26756a3207d2b463617c1b5f45aba2c"
     }
   },
   {
@@ -35541,6 +35555,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h",
       "src/versus_core_globals.h",
       "src/versus_core_link.cpp",
@@ -35734,6 +35749,7 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
           "src/versus_player_profile_class.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_actor_invalidate_link_ctx.obj src/versus_sbase_actor_invalidate_link.cpp"
@@ -35751,6 +35767,7 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
           "src/versus_player_profile_class.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_vector_rotation_link_ctx.obj src/versus_sbase_vector_rotation_link.cpp"
@@ -35768,6 +35785,7 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
           "src/versus_player_profile_class.h",
           "src/versus_malloc.h"
         ],
@@ -35787,6 +35805,7 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
           "src/versus_player_profile_class.h",
           "src/versus_core_name_table.h",
           "src/versus_core_output_device.h"
@@ -35837,7 +35856,7 @@
     },
     "match": {
       "bytes_sha256": "2f6441a4379f41058bf0299f61988d2f2d4dc45050f1dc98203a6bf1f7badea4",
-      "inputs_sha256": "884bea21bf5a9e28e67b4c0ddbe69a64c2c2ff60da438baa3ce56c0c1a3cbd30"
+      "inputs_sha256": "005e2de0f3f93fbd3dbbdce6fd6459d97ab05dbfb205324dea73a35388ed478b"
     }
   },
   {
@@ -35856,6 +35875,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
       "src/versus_stacked_message.h",
+      "src/versus_engine_canvas.h",
       "src/versus_player_profile_class.h",
       "src/versus_core_globals.h",
       "src/versus_core_link.cpp",
@@ -36484,6 +36504,7 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
           "src/versus_player_profile_class.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_actor_invalidate_link_ctx.obj src/versus_sbase_actor_invalidate_link.cpp"
@@ -36501,6 +36522,7 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
           "src/versus_player_profile_class.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_vector_rotation_link_ctx.obj src/versus_sbase_vector_rotation_link.cpp"
@@ -36518,6 +36540,7 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
           "src/versus_player_profile_class.h",
           "src/versus_malloc.h"
         ],
@@ -36537,6 +36560,7 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_stacked_message.h",
+          "src/versus_engine_canvas.h",
           "src/versus_player_profile_class.h",
           "src/versus_core_name_table.h",
           "src/versus_core_output_device.h"
@@ -36587,7 +36611,7 @@
     },
     "match": {
       "bytes_sha256": "ac58b9681fcd37a0edc919afa63a72753e6cb4ac2e47716f9a11880cbbc9bf0a",
-      "inputs_sha256": "4b2348921a24f5c15d88ea1c1c027ceb20a6d00766c11d422336fb4ffe2ec278"
+      "inputs_sha256": "9ef0bd259de1f5f31b1b756097bdaf2cd3190e7307abde9684171ce095e0a33a"
     }
   }
 ]

@@ -150,6 +150,11 @@ public:
 
 // FAKEMATCH: the original is a plain FString. The link that built the game called its destructor
 // (0x48b0) here and expanded it for the string before it; this class makes the first a call.
+// Tried: a plain FString makes the call right once TArray::Remove has the three tests that the
+// shipped editor shows in it. The link then calls IsProbing for PreBeginPlay and BeginPlay, which
+// retail expands. With IsProbing as one return statement it expands the one for PostBeginPlay too,
+// which retail calls. About five more statements ahead of that place would give the exact bytes;
+// what they are is not known.
 class FOptionsText : public FString {
 public:
     FOptionsText(const TCHAR *In);
@@ -580,42 +585,7 @@ public:
 #include "versus_script_members_zone_info.inl"
 #include "versus_script_members_level_info.inl"
 #undef FString
-
-    void SortMapFloors();           // name invented
 };
-
-// Drops the floors without a picture and puts the others in order of height.
-__forceinline void ALevelInfo::SortMapFloors()
-{
-    INT Last = MapFloors.Num() - 1;
-    while (Last >= 0 && !MapFloors(Last).FloorMapTexture)
-        Last--;
-    if (Last == 0 && !MapFloors(0).FloorMapTexture) {
-        MapFloors.Empty();
-        return;
-    }
-    INT i;
-    for (i = 0; i < Last; i++) {
-        if (!MapFloors(i).FloorMapTexture) {
-            MapFloors(i) = MapFloors(Last);
-            Last--;
-        }
-    }
-    if (MapFloors.Num() - Last - 1 > 0) {
-        MapFloors.Remove(Last + 1, MapFloors.Num() - Last - 1);
-        MapFloors.Shrink();
-    }
-    TArray<FSnapCameraFloorStruct> &Floors = MapFloors;
-    for (i = 0; i < Last; i++) {
-        INT Lowest = i;
-        for (INT j = i + 1; j <= Last; j++)
-            if (Floors(Lowest).FloorZ > Floors(j).FloorZ)
-                Lowest = j;
-        FSnapCameraFloorStruct Floor = Floors(Lowest);
-        Floors(Lowest) = Floors(i);
-        Floors(i) = Floor;
-    }
-}
 
 class APlayerController : public AActor {
 public:

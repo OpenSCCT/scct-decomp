@@ -13,6 +13,8 @@ class AActor;
 
 class FCollisionOctree {
 public:
+    // FAKEMATCH: the original is an ordinary member function; the link passes its
+    // object on the stack, which __stdcall imitates here.
     void __stdcall RemoveActor(AActor *Actor);          // RVA 0x119a20
 };
 

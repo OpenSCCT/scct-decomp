@@ -87,57 +87,7 @@ struct FFrame : public FOutputDevice {
     }
 };
 
-class UCanvas : public UObject {
-public:
-    UFont *Font;
-    FLOAT OrgX, OrgY;
-    FLOAT ClipX, ClipY;
-    FLOAT CurX, CurY;
-    FLOAT Z;
-    BYTE Style;
-    FLOAT CurYL;
-    FColor DrawColor;
-    UBOOL bCenter : 1;
-    INT SizeX, SizeY;
-    UFont *TinyFont, *SmallFont, *MedFont;
-    BYTE unk_6c[0xc];
-    class UViewport *Viewport;
-    class FCanvasUtil *pCanvasUtil;
-
-    void DrawRoundedTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U,
-        FLOAT V, FLOAT UL, FLOAT VL);
-    UMaterial *GetStyleMaterial(UMaterial *Material);
-
-    void WrappedPrint(DWORD Draw, INT &XL, INT &YL, UFont *InFont, FLOAT ScaleX, FLOAT ScaleY,
-        UBOOL Center, TCHAR *Text);
-    void StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL, const TCHAR *Text);
-    INT DrawGlyphLine(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT X, INT Y, const TCHAR *Text,
-        UBOOL Clip);
-    INT DrawJustifiedLine(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT X, INT Y, INT Width,
-        UBOOL Coded, const TCHAR *Text, UBOOL Clip);
-    void __cdecl DrawTextJustified(BYTE Justification, FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2,
-        const TCHAR *Format, ...);
-    void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U, FLOAT V,
-        FLOAT UL, FLOAT VL, FLOAT Z, FColor Color);
-
-    // Text with codes for controller buttons. Names invented.
-    void WrappedPrintCoded(DWORD Draw, INT &XL, INT &YL, UFont *InFont, FLOAT ScaleX, FLOAT ScaleY,
-        UBOOL Center, const TCHAR *Text);
-    INT DrawCodedGlyphLine(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT X, INT Y,
-        const TCHAR *Text, UBOOL Clip);
-    UBOOL GetButtonPicture(TCHAR Code, INT &U, INT &V);
-
-    // Text with words for the player's keys. Names invented.
-    void ReplaceTextTokens(TCHAR *Text);
-    INT FindKeyForBinding(const TCHAR *Binding, class APlayerController *PC);
-
-    void execDrawText(FFrame &Stack, RESULT_DECL);
-    void execDrawTextTRC(FFrame &Stack, RESULT_DECL);
-    void execDrawTextStretched(FFrame &Stack, RESULT_DECL);
-    void execDrawTextClipped(FFrame &Stack, RESULT_DECL);
-    void execDrawTileClipped(FFrame &Stack, RESULT_DECL);
-    void execTextSize(FFrame &Stack, RESULT_DECL);
-};
+#include "versus_engine_canvas.h"
 
 #define P_GET_STR(var) FString var; Stack.Step(Stack.Object, &var);
 #define P_GET_UBOOL_OPTX(var, def) UBOOL var = def; Stack.Step(Stack.Object, &var);

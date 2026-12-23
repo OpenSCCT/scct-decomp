@@ -14,9 +14,17 @@ One pass that writes no color.
 */
 void FD3DSetup3c::Set(FD3DRenderInterface *RI)
 {
-    ReleasePasses(RI);
+    // Give up the passes of the current state. A state that nobody holds is free for reuse.
+    for (INT i = 0; i < RI->CurrentState->NumPasses; i++) {
+        RI->CurrentState->Passes[i]->RefCount--;
+        FD3DMaterialState *Pass = RI->CurrentState->Passes[i];
+        if (!Pass->RefCount) {
+            RI->MaterialStates.AddItem(Pass);
+        }
+        RI->CurrentState->Passes[i] = 0;
+    }
     RI->CurrentState->NumPasses = 1;
-    RI->CurrentState->Passes[0] = GetPass(RI->MaterialStates, &RI->DefaultMaterialState);
+    RI->CurrentState->Passes[0] = RI->MaterialStates.Get(&RI->DefaultMaterialState);
     RI->CurrentState->Passes[0]->ZWrite = 1;
     if (RI->unk_24) {
         RI->CurrentState->Passes[0]->ZTest = 3;

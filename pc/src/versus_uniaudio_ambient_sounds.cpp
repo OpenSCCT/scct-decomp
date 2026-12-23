@@ -92,7 +92,7 @@ void UUNIAudioSubsystem::RequestAmbientSound(TSArray<FSoundRequest> &Requests, A
             FLOAT Scale = Level->GetAttenuation(ActorRegion.ZoneNumber, Region.ZoneNumber, 0.8f);
             if (DistanceSquared(Actor->Location, Location)
                 <= Square((GSoundRadiusScale * Actor->SoundRadius) * Scale)) {
-                INT Index = Requests.AddOut();
+                INT Index = Requests.Add();
                 Requests(Index).Actor = Actor;
                 Requests(Index).Priority = GetPriority(Viewport, Actor->Location,
                                                        Actor->GetAmbientVolume(AmbientVolume),

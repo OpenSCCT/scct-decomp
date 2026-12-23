@@ -1,5 +1,6 @@
 // versus_uniaudio_choice.cpp -- which sound the UNIAudio subsystem plays, and how important it is
 #include "versus_uniaudio_subsystem.h"
+#include "versus_core_math_functions.h"
 #include "versus_sound_radius.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand();

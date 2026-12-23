@@ -161,6 +161,8 @@ public:
     void *PendingView;                                             // +0x18c
 
     void UpdateScreenEffects();                                    // 0x10af70
+    // FAKEMATCH: the original is an ordinary member function; the link passes its
+    // object on the stack, which __stdcall imitates here.
     void __stdcall DrawPendingView();                                      // 0x10b050
 };
 
@@ -225,6 +227,8 @@ public:
 };
 
 void SceneNode_NoModel();                                          // 0x1090c0
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall Level_Initialise(ULevel *Level);                    // 0xf5830
 
 FSceneNode::FSceneNode(UViewport *InViewport, FRenderTarget *InRenderTarget)

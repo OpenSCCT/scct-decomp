@@ -4,7 +4,6 @@
 
 extern "C" double pow(double X, double Y);
 extern "C" double sqrt(double X);
-extern const FVector &GMath_Zero;           // the zero vector
 
 class AZoneInfo;
 
@@ -53,7 +52,7 @@ template<class T> inline T Min(const T A, const T B)
 
 // UUNIAudioSubsystem::GetOcclusion
 UBOOL UUNIAudioSubsystem::GetOcclusion(BYTE &Surface, FLOAT &Volume, AActor *Actor,
-                                       FVectorValue Location, FVectorValue Listener)
+                                       FVector Location, FVector Listener)
 {
     FSoundTrace Near, Far;
     if (Actor->unk_2e5 == 1) {

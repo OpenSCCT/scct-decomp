@@ -103,6 +103,8 @@ public:
     // The export's index by name, or -1. The link passes `this` in ebx.
     INT FindExportIndex(FName ClassName, FName ClassPackage, FName ObjectName, INT PackageIndex);
     // The export as an object, created on first use. The link passes `this` on the stack.
+    // FAKEMATCH: the original is an ordinary member function; the link passes its
+    // object on the stack, which __stdcall imitates here.
     UObject *__stdcall CreateExport(INT Index);
 };
 

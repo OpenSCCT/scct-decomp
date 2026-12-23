@@ -1,6 +1,8 @@
 // versus_gui_progress_bar_link.cpp -- justified text of the canvas, linked in as context
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_unreal_object.h"
+#include "versus_core_math.h"
 
 class UFont;
 class UCanvas;
@@ -33,30 +35,7 @@ public:
     UPlayer *Player;            // 0x30
 };
 
-// The canvas as far as this file uses it; versus_canvas.h has the class without these members.
-class UCanvas {
-public:
-    virtual ~UCanvas();
-
-    void StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL, const TCHAR *Text);
-    INT DrawGlyphLine(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT X, INT Y, const TCHAR *Text,
-        DWORD Clip);
-    void ReplaceTextTokens(TCHAR *Text);
-    void DrawTextLines(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT X, INT Y, INT Width,
-        UBOOL bCoded, const TCHAR *Text, UBOOL bClip);
-    void DrawCodedTextLine(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT X, INT Y,
-        const TCHAR *Text, UBOOL bClip);
-    void __cdecl DrawTextJustified(BYTE Justification, FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2,
-        const TCHAR *Format, ...);
-
-    BYTE   unk_04[0x24];
-    UFont *Font;                // 0x28
-    FLOAT  OrgX, OrgY;          // 0x2c
-    FLOAT  ClipX, ClipY;        // 0x34
-    FLOAT  CurX, CurY;          // 0x3c
-    BYTE   unk_44[0x34];
-    UViewport *Viewport;        // 0x78
-};
+#include "versus_engine_canvas.h"
 
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Dest, unsigned int Count,
                                                          const TCHAR *Format, char *Args);
@@ -234,9 +213,9 @@ void __cdecl UCanvas::DrawTextJustified(BYTE Justification, FLOAT X1, FLOAT Y1, 
     ClipX = Width;
     ClipY = Y2 - Y1;
     if (Justification == 3)
-        DrawTextLines(Font, 1.f, 1.f, (INT)CurX, (INT)Y, (INT)Width, bCoded, Text, 1);
+        DrawJustifiedLine(Font, 1.f, 1.f, (INT)CurX, (INT)Y, (INT)Width, bCoded, Text, 1);
     else if (bCoded)
-        DrawCodedTextLine(Font, 1.f, 1.f, (INT)CurX, (INT)Y, Text, 1);
+        DrawCodedGlyphLine(Font, 1.f, 1.f, (INT)CurX, (INT)Y, Text, 1);
     else
         DrawGlyphLine(Font, 1.f, 1.f, (INT)CurX, (INT)Y, Text, 1);
     ClipX = (FLOAT)OldClipX;

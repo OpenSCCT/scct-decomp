@@ -4,10 +4,6 @@
 #define MAX_PATH_TEXT 256
 #define NOTICE_SECONDS 6.f
 
-// FAKEMATCH: the original is FString::operator*, which reads the length through FString::Num.
-inline INT TextNum(const FString &S) { return S.ArrayNum; }
-inline const TCHAR *TextOf(const FString &S) { return TextNum(S) ? (const TCHAR *)S.Data : L""; }
-
 inline INT appAtoi(const TCHAR *Text) { return _wtoi(Text); }
 
 // UGameEngine::Browse: goes to an address. The options of the URL ask for the entry level, a level
@@ -22,7 +18,7 @@ UBOOL UGameEngine::Browse(FURL URL, const FTravelInfo *TravelInfo, FString &Erro
         Audio->unk_98();
 
     if (!URL.Valid) {
-        Error = FString::Printf(L"Invalid URL: %s", TextOf(URL.String()));
+        Error = FString::Printf(L"Invalid URL: %s", *URL.String());
         return 0;
     } else if (URL.HasOption(L"failed") || URL.HasOption(L"entry")) {
         if (GLevel && GLevel != GEntry)
@@ -41,9 +37,9 @@ UBOOL UGameEngine::Browse(FURL URL, const FTravelInfo *TravelInfo, FString &Erro
     } else if (URL.HasOption(L"pop")) {
         if (GLevel && GLevel->GetLevelInfo()->HubStackLevel > 0) {
             TCHAR Filename[MAX_PATH_TEXT], SavedPortal[MAX_PATH_TEXT];
-            appSprintf(Filename, L"%s\\Game%i.usa", TextOf(GPlatformInfo->SavePath),
+            appSprintf(Filename, L"%s\\Game%i.usa", *GPlatformInfo->SavePath,
                        GLevel->GetLevelInfo()->HubStackLevel - 1);
-            wcscpy(SavedPortal, TextOf(URL.Portal));
+            wcscpy(SavedPortal, *URL.Portal);
             URL = FURL(&URL, Filename, TRAVEL_Partial);
             URL.Portal = SavedPortal;
         } else
@@ -52,22 +48,22 @@ UBOOL UGameEngine::Browse(FURL URL, const FTravelInfo *TravelInfo, FString &Erro
         URL = LastURL;
     } else if ((Position = URL.GetOption(L"load=", 0)) != 0) {
         FString LoadError;
-        FString Text = FString::Printf(L"%s\\Save%i.usa?load", TextOf(GPlatformInfo->SavePath),
+        FString Text = FString::Printf(L"%s\\Save%i.usa?load", *GPlatformInfo->SavePath,
                                        appAtoi(Position));
-        if (LoadMap(FURL(&LastURL, TextOf(Text), TRAVEL_Partial), 0, 0, LoadError, 0)) {
+        if (LoadMap(FURL(&LastURL, *Text, TRAVEL_Partial), 0, 0, LoadError, 0)) {
             INT i;
             for (i = 0; i < GLevel->GetLevelInfo()->HubStackLevel; i++) {
                 TCHAR Src[MAX_PATH_TEXT], Dest[MAX_PATH_TEXT];
-                appSprintf(Src, L"%s\\Save%i%i.usa", TextOf(GPlatformInfo->SavePath),
+                appSprintf(Src, L"%s\\Save%i%i.usa", *GPlatformInfo->SavePath,
                            appAtoi(Position), i);
-                appSprintf(Dest, L"%s\\Game%i.usa", TextOf(GPlatformInfo->SavePath), i);
+                appSprintf(Dest, L"%s\\Game%i.usa", *GPlatformInfo->SavePath, i);
                 GFileManager->Copy(Src, Dest);
             }
             while (1) {
-                Text = FString::Printf(L"%s\\Game%i.usa", TextOf(GPlatformInfo->SavePath), i++);
-                if (GFileManager->FileSize(TextOf(Text)) <= 0)
+                Text = FString::Printf(L"%s\\Game%i.usa", *GPlatformInfo->SavePath, i++);
+                if (GFileManager->FileSize(*Text) <= 0)
                     break;
-                GFileManager->Delete(TextOf(Text));
+                GFileManager->Delete(*Text);
             }
             LastURL = GLevel->URL;
             return 1;
@@ -82,7 +78,7 @@ UBOOL UGameEngine::Browse(FURL URL, const FTravelInfo *TravelInfo, FString &Erro
             CancelPending();
         GPendingLevel = new (GetTransientPackage()) UNetPendingLevel(this, URL);
         if (!GPendingLevel->NetDriver) {
-            SetProgress(L"Networking Failed", TextOf(GPendingLevel->Error), NOTICE_SECONDS);
+            SetProgress(L"Networking Failed", *GPendingLevel->Error, NOTICE_SECONDS);
             delete GPendingLevel;
             GPendingLevel = 0;
         }
@@ -91,7 +87,7 @@ UBOOL UGameEngine::Browse(FURL URL, const FTravelInfo *TravelInfo, FString &Erro
         Error = L"Connection Failed";
         return 0;
     } else {
-        appLaunchURL(TextOf(URL.String()), L"", &Error);
+        appLaunchURL(*URL.String(), L"", &Error);
         return 0;
     }
 }

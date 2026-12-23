@@ -5,6 +5,8 @@
 #include "unreal_types.h"
 #include "versus_core_property_globals.h"
 #include "versus_kept_text.h"
+#include "versus_core_math.h"
+#include "versus_core_names.h"
 
 #define RESULT_DECL void *const Result
 
@@ -70,14 +72,7 @@ struct FFrame {
     }
 };
 
-class UCanvas : public UObject {
-public:
-    void execWrapStringToArray(FFrame &Stack, RESULT_DECL);
-};
-
-// Retail helper at 0xfff80: stdcall, takes the canvas as its first argument.
-void __stdcall WrapStringToArray(UCanvas *Canvas, const TCHAR *Text, TArray<FString> *OutArray,
-                                 FLOAT dX, UFont *pFont, TCHAR EOL);
+#include "versus_engine_canvas.h"
 
 #define P_GET_STR(var) FString var; Stack.Step(Stack.Object, &var);
 #define P_GET_STR_OPTX(var, def) FString var(def); Stack.Step(Stack.Object, &var);
@@ -94,5 +89,5 @@ void UCanvas::execWrapStringToArray(FFrame &Stack, RESULT_DECL)
     P_GET_FLOAT(dX);
     P_GET_STR_OPTX(EOL, WrapStringToArray_DefaultEOL);
     P_FINISH;
-    WrapStringToArray(this, *Text, OutArray, dX, 0, EOL(0));
+    WrapStringToArray(*Text, OutArray, dX, 0, EOL(0));
 }

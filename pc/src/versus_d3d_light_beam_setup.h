@@ -6,6 +6,8 @@
 #include "versus_malloc.h"
 #include "versus_d3d_shadow_globals.h"
 #include "versus_core_math.h"
+#include "versus_shader_declaration.h"
+#include "versus_arrays.h"
 
 // versus_d3d_light_beam_setup.h -- the material setup that draws the beam of a spotlight
 //
@@ -27,16 +29,6 @@ inline void operator delete(void *Ptr, const TCHAR *Tag)
 {
     GMalloc->Free(Ptr);
 }
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
 
 enum D3DTEXTUREOP {
     D3DTOP_SELECTARG1 = 2,
@@ -202,6 +194,27 @@ public:
         ((FD3DMaterialState **)Data)[Index] = Item;
         return Index;
     }
+    FD3DMaterialState *Pop()
+    {
+        INT Index = ArrayNum - 1;
+        FD3DMaterialState *Result = ((FD3DMaterialState **)Data)[Index];
+        Remove(Index, 1, sizeof(FD3DMaterialState *));
+        return Result;
+    }
+    FD3DMaterialState *Get(FD3DMaterialState *Template)
+    {
+        FD3DMaterialState *State;
+        if (ArrayNum) {
+            State = Pop();
+        } else {
+            State = new(L"D3DMaterialState") FD3DMaterialState;
+        }
+        if (Template) {
+            appMemcpy(State, Template, sizeof(FD3DMaterialState));
+        }
+        State->RefCount = 1;
+        return State;
+    }
 };
 
 class IDirect3DDevice8 {
@@ -254,10 +267,8 @@ struct FD3DDeferredState {
 
 struct FD3DVertexShader {
     INT RefCount;                       // 0x000
-    BYTE unk_4[0x444];
-    INT unk_448;                        // 0x448
-    INT unk_44c;                        // 0x44c
-    INT unk_450;                        // 0x450
+    FShaderDeclaration Declaration;     // 0x004
+    TArray<DWORD> Codes;                // 0x448
     DWORD Handle;                       // 0x454
     UD3DRenderDevice *RenDev;           // 0x458
     FD3DVertexShader *NextShader;       // 0x45c

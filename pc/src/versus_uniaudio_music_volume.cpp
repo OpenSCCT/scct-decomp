@@ -1,5 +1,6 @@
 // versus_uniaudio_music_volume.cpp -- the UNIAudio subsystem's music volume, applied at once
 #include "versus_uniaudio_subsystem.h"
+#include "versus_core_math_functions.h"
 
 extern "C" double log(double Value);
 

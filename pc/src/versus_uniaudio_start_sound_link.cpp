@@ -2,6 +2,7 @@
 //
 // Never a unit of its own. The bodies tell the link which registers these functions take their
 // arguments in.
+#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
 #include "versus_uniaudio_start_scene.h"
 #include "versus_level_trace_types.h"
 #include "versus_leaf_0746e0.h"

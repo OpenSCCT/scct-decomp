@@ -3572,42 +3572,7 @@ public:
 class UTexture : public UBitmapMaterial {
 };
 
-// Engine.Canvas: 0x80 bytes
-class UCanvas : public UObject {
-public:
-    void WrappedPrint(UBOOL Draw, INT &XL, INT &YL, UFont *InFont, FLOAT ScaleX, FLOAT ScaleY,
-                      UBOOL Centered, TCHAR *Text);
-    INT DrawGlyphLine(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT X, INT Y, const TCHAR *Text,
-                      DWORD Clip);
-    void RenderMotionTracking(AHUD *HUD, AMotionTrackingVision *Vision, FLOAT Time);
-    void ClippedPrint(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, UBOOL bCenter, const TCHAR *Text);
-    void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U, FLOAT V,
-                  FLOAT UL, FLOAT VL, FLOAT InZ, FColor Color);
-
-    UFont *Font;
-    FLOAT OrgX;
-    FLOAT OrgY;
-    FLOAT ClipX;
-    FLOAT ClipY;
-    FLOAT CurX;
-    FLOAT CurY;
-    FLOAT Z;
-    BYTE Style;
-    FLOAT CurYL;
-    FColor DrawColor;
-    BITFIELD bCenter : 1;
-    BITFIELD bNoSmooth : 1;
-    INT SizeX;
-    INT SizeY;
-    UFont *TinyFont;
-    UFont *SmallFont;
-    UFont *MedFont;
-    FName TinyFontName;
-    FName SmallFontName;
-    FName MedFontName;
-    UViewport *Viewport;
-    INT pCanvasUtil;
-};
+#include "versus_engine_canvas.h"
 
 #include "versus_player_profile_class.h"
 

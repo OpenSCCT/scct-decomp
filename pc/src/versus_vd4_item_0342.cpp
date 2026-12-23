@@ -230,6 +230,8 @@ __declspec(noinline) void FMemCache::CheckState()
 
 // RVA 0x21ffd0, FMemCache::Flush(QWORD Id, DWORD Mask, UBOOL IgnoreLocked);
 // link-time code generation passes `this` on the stack, written as __stdcall.
+// FAKEMATCH: the original is an ordinary member function; the link passes its
+// object on the stack, which __stdcall imitates here.
 void __stdcall FMemCache_Flush(FMemCache* This, QWORD Id, DWORD Mask, UBOOL IgnoreLocked);
 
 extern USubsystem* GUnnamedSubsystem_946cc;        // retail 0x10c946cc

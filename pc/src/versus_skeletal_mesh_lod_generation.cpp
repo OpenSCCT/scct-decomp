@@ -81,7 +81,7 @@ void USkeletalMesh::GenerateLodModel(INT Lod, FLOAT Reduction, FLOAT DistanceFac
     Model->Points.Items.Add(Points.Items.Num());
     for (INT i = 0; i < Points.Items.Num(); i++)
         Model->Points.Items(i) = Points.Items(i);
-    Model->Influences.Items.AddExpanded(Influences.Items.Num(), sizeof(FVertexInfluence));
+    Model->Influences.Items.Add(Influences.Items.Num());
     for (INT i = 0; i < Influences.Items.Num(); i++)
         Model->Influences.Items(i) = Influences.Items(i);
 

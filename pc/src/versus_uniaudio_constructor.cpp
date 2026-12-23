@@ -2,8 +2,6 @@
 #include "versus_uniaudio_playback.h"
 #include "versus_stream_thread_globals.h"
 
-extern FVector *GZeroVector;                            // RVA 0x3cacc0, the zero vector
-
 enum EInternal { EC_Internal };
 inline void *operator new(unsigned int, EInternal *Storage) { return Storage; }
 inline void operator delete(void *, EInternal *) {}
@@ -13,7 +11,7 @@ UUNIAudioSubsystem::UUNIAudioSubsystem()
 {
     LastTime = 0.0;
     LastHWUpdateTime = 0.0;
-    ListenerLocation = *GZeroVector;
+    ListenerLocation = GMath_Zero;
     GStopStreamThread = 0;
     CurrentMusic = 0;
 

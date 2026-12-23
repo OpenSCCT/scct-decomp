@@ -24,7 +24,20 @@ public:
     INT ArrayNum;
     INT ArrayMax;
 
-    INT Add(INT Count, INT ElementSize);
+    INT Add(INT Count, INT ElementSize)
+    {
+        INT Index = ArrayNum;
+        ArrayNum += Count;
+        if (ArrayNum > ArrayMax) {
+            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+            if (!Data) {
+                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
+            } else {
+                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
+            }
+        }
+        return Index;
+    }
     void Remove(INT Index, INT Count, INT ElementSize);
 };
 
@@ -284,7 +297,27 @@ public:
         ((FD3DMaterialState **)Data)[Index] = Item;
         return Index;
     }
-    FD3DMaterialState *Get(FD3DMaterialState *Template);
+    FD3DMaterialState *Pop()
+    {
+        INT Index = ArrayNum - 1;
+        FD3DMaterialState *Result = ((FD3DMaterialState **)Data)[Index];
+        Remove(Index, 1, sizeof(FD3DMaterialState *));
+        return Result;
+    }
+    FD3DMaterialState *Get(FD3DMaterialState *Template)
+    {
+        FD3DMaterialState *State;
+        if (ArrayNum) {
+            State = Pop();
+        } else {
+            State = new(L"D3DMaterialState") FD3DMaterialState;
+        }
+        if (Template) {
+            appMemcpy(State, Template, sizeof(FD3DMaterialState));
+        }
+        State->RefCount = 1;
+        return State;
+    }
 };
 
 class UD3DRenderDevice {

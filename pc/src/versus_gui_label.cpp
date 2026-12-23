@@ -3,7 +3,6 @@
 // Member names and offsets are those the script packages record for GUI.GUILabel.
 #include "versus_gui_script_layout.h"
 
-
 // FAKEMATCH: the original is the array template's own destructor (0xc5f0), which retail calls here
 template<> __declspec(noinline) TArray<FString>::~TArray()
 {
@@ -78,9 +77,9 @@ void UGUILabel::Draw(UCanvas *Canvas)
         TCHAR Text[1024];
         appStrcpy(Text, *Caption);
         Canvas->ReplaceTextTokens(Text);
-        UCanvas::WrapStringToArray(Canvas, Text, &Lines, Width, 0, '|');
+        Canvas->WrapStringToArray(Text, &Lines, Width, 0, '|');
     } else
-        UCanvas::WrapStringToArray(Canvas, *Caption, &Lines, Width, 0, '|');
+        Canvas->WrapStringToArray(*Caption, &Lines, Width, 0, '|');
 
     if (!Style) {
         Canvas->DrawColor = TextColor;
