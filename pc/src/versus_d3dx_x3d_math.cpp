@@ -1,39 +1,7 @@
 // versus_d3dx_x3d_math.cpp -- D3DX 3DNow! math routines
 
 #include "d3dx_math_cpu_implementations.h"
-
-// Constants of the D3DX 3DNow! math routines. Their names are not recovered.
-extern "C" unsigned __int64 unk_10bec2e0;
-extern "C" unsigned __int64 unk_10bec2f0;
-extern "C" unsigned __int64 unk_10bec300;
-extern "C" unsigned __int64 unk_10bec308;
-extern "C" unsigned __int64 unk_10bec310;
-extern "C" unsigned __int64 unk_10bec318;
-extern "C" unsigned __int64 unk_10bec320;
-extern "C" unsigned __int64 unk_10bec338;
-extern "C" unsigned __int64 unk_10bec340;
-extern "C" unsigned __int64 unk_10bec348;
-extern "C" unsigned __int64 unk_10bec350;
-extern "C" unsigned __int64 unk_10bec368;
-extern "C" unsigned __int64 unk_10bec370;
-extern "C" unsigned __int64 unk_10bec378;
-extern "C" unsigned __int64 unk_10bec380;
-extern "C" unsigned __int64 unk_10bec388;
-extern "C" unsigned __int64 unk_10bec390;
-extern "C" unsigned __int64 unk_10bec398;
-extern "C" unsigned __int64 unk_10bec3a0;
-extern "C" unsigned __int64 unk_10bec3c0;
-extern "C" unsigned __int64 unk_10bec3c8;
-extern "C" unsigned __int64 unk_10bec3d0;
-extern "C" unsigned __int64 unk_10bec3d8;
-extern "C" unsigned __int64 unk_10bec3e0;
-extern "C" unsigned __int64 unk_10bec3e8;
-
-// Helpers of the D3DX 3DNow! math routines. Their names and signatures are not recovered.
-extern "C" void sub_10b97ac0();
-extern "C" void sub_10b97bc0();
-extern "C" void sub_10b981a0();
-extern "C" void sub_10b982c0();
+#include "versus_d3dx_x3d_constants.h"
 
 // x3d_D3DXQuaternionMultiply
 // ORIGINAL-ASM: hand-scheduled 3DNow! code, kept as the instructions of a naked function.

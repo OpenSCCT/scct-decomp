@@ -4,6 +4,7 @@
 #include "versus_core_names.h"
 #include "versus_core_name_table.h"
 #include "versus_window_globals.h"
+#include "versus_memory_operators.h"
 
 // WControl::WControl: registers the control with its owner, under the next free id when none is given.
 __declspec(noinline) WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)

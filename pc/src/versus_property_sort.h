@@ -93,10 +93,7 @@ INT Compare(FTreeItem *A, FTreeItem *B);
 // Walks every live object of class T.
 template <class T> class TObjectIterator {
 public:
-    TObjectIterator() : Objects(&UObject::GObjObjects), Index(-1) { First(); }
-    // FAKEMATCH: the constructor calls operator++. The executable keeps that one call out of line
-    // and expands the one in the loop, which this compiler does only for two functions.
-    TObjectIterator &First();
+    TObjectIterator() : Objects(&UObject::GObjObjects), Index(-1) { ++*this; }
     TObjectIterator &operator++()
     {
         while (++Index < Objects->Num()

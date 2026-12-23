@@ -7,25 +7,6 @@ inline FRect FRect::operator+(const FRect &R) const
     return FRect(Min + R.Min, Max + R.Max);
 }
 
-// FAKEMATCH: the original is the plain Cast template. The link calls the copy for float properties
-// here and expands others; noinline stands for that choice.
-template <> __declspec(noinline) UFloatProperty *Cast<UFloatProperty>(UObject *Object)
-{
-    return Object && Object->IsA(UFloatProperty::StaticClass()) ? (UFloatProperty *)Object : 0;
-}
-
-// FAKEMATCH: the original is FRect::operator+ throughout. The link calls it for the last sum of
-// Draw and expands the one before; this copy stands for the called one.
-class FCalledRect : public FRect {
-public:
-    FRect Add(const FRect &R) const;
-};
-
-__declspec(noinline) FRect FCalledRect::Add(const FRect &R) const
-{
-    return FRect(Min + R.Min, Max + R.Max);
-}
-
 // FPropertyItem::Draw: the name left of the divider, the value right of it.
 void FPropertyItem::Draw(HDC DC)
 {
@@ -79,7 +60,7 @@ void FPropertyItem::Draw(HDC DC)
                     Equation = Text;
                 appStrcpy(Text, *Equation);
                 DrawTextExX(DC, Text, appStrlen(Text),
-                    ((FCalledRect &)RightRect).Add(FRect(4, 1, 0, 0)), DT_WINDOW_TEXT, 0);
+                    RightRect + FRect(4, 1, 0, 0), DT_WINDOW_TEXT, 0);
             } else {
                 DrawTextExX(DC, Text, appStrlen(Text), RightRect + FRect(4, 1, 0, 0),
                     DT_WINDOW_TEXT, 0);

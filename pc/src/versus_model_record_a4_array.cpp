@@ -14,6 +14,7 @@ public:
     INT ArrayNum;
     INT ArrayMax;
 
+    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
     INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
     void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
 };
@@ -47,18 +48,7 @@ template<class T> FArchive &operator<<(FArchive &Ar, TArray<T> &Array)
     return Ar;
 }
 
-class FUnnamedRecord_109e80 {
-public:
-    FUnnamedRecord_109e80();                                // RVA 0x109e10
-    ~FUnnamedRecord_109e80();
-
-    BYTE unk_0[0x8c];
-    void *unk_8c;
-    INT unk_90;
-    INT unk_94;
-    BYTE unk_98[0xa4 - 0x98];
-};
-FArchive &operator<<(FArchive &Ar, FUnnamedRecord_109e80 &Record);      // RVA 0x109e80
+#include "versus_model_elements.h"
 
 // Scaffolding for the link, not part of the unit.
 // The bodies of the functions at 0x1096f0 and 0x109e10, as far as their register use goes.
@@ -69,13 +59,8 @@ template<class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
         (&(*this)(i))->~T();
     FArray::Empty(sizeof(T), Slack);
 }
-// FAKEMATCH: the original is the record's constructor, 0x109e10
-__declspec(noinline) FUnnamedRecord_109e80::FUnnamedRecord_109e80()
-{
-    unk_8c = 0;
-    unk_90 = 0;
-    unk_94 = 0;
-}
+// FUnnamedRecord_109e80::FUnnamedRecord_109e80
+__declspec(noinline) FUnnamedRecord_109e80::FUnnamedRecord_109e80() {}
 void Driver_Records(FArchive *Ar, TArray<FUnnamedRecord_109e80> *Records)
 {
     *Ar << Records[0];

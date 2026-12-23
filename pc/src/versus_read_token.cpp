@@ -7,19 +7,7 @@
 enum { TEXT_Marker = 0xa7 };        // the section sign that opens an object's "(index)" mark
 
 // Copies a marker, from the section sign to the closing parenthesis, when the text has one here.
-__declspec(noinline) const TCHAR *CopyMarker(const TCHAR *Buffer, TCHAR *String, INT &Count, INT MaxLen)
-{
-    if (*Buffer == TEXT_Marker) {
-        do
-            String[Count++] = *Buffer++;
-        while (*Buffer != ')');
-        String[Count++] = *Buffer++;
-    }
-    return Buffer;
-}
-
-// FAKEMATCH: the same CopyMarker, which the original link expanded inside loops only.
-inline const TCHAR *CopyMarkerInline(const TCHAR *Buffer, TCHAR *String, INT &Count, INT MaxLen)
+const TCHAR *CopyMarker(const TCHAR *Buffer, TCHAR *String, INT &Count, INT MaxLen)
 {
     if (*Buffer == TEXT_Marker) {
         do
@@ -64,7 +52,7 @@ const TCHAR *ReadToken(const TCHAR *Buffer, TCHAR *String, INT MaxLen, UBOOL Dot
                 String[Count++] = HexDigit(Buffer[0]) * 16 + HexDigit(Buffer[1]);
                 Buffer += 2;
             }
-            Buffer = CopyMarkerInline(Buffer, String, Count, MaxLen);
+            Buffer = CopyMarker(Buffer, String, Count, MaxLen);
         }
         if (Count == MaxLen - 1)
             return 0;
@@ -78,7 +66,7 @@ const TCHAR *ReadToken(const TCHAR *Buffer, TCHAR *String, INT MaxLen, UBOOL Dot
                 || (DottedNames && *Buffer == '.'))
                && Count < MaxLen - 1) {
             String[Count++] = *Buffer++;
-            Buffer = CopyMarkerInline(Buffer, String, Count, MaxLen);
+            Buffer = CopyMarker(Buffer, String, Count, MaxLen);
         }
         if (Count == MaxLen - 1)
             return 0;

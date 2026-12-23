@@ -5,6 +5,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_math.h"
+#include "versus_sized_elements.h"
 
 class FArray
 {
@@ -43,7 +44,6 @@ public:
 };
 
 struct FElement8 { DWORD A, B; };
-struct FElement16 { DWORD A, B, C, D; };
 
 // RVA 0x8ffe0: implicit-member destructor of an unidentified record (neutral
 // name). Members destroyed in reverse order: FString at 0x20, 8-byte array at

@@ -132,25 +132,15 @@ extern void __fastcall destroy_2be380(struct Record *self);
 extern void __fastcall destroy_2bf570(struct Record *self);
 extern void __fastcall destroy_2c0d30(struct Record *self);
 extern void __fastcall destroy_2c18c0(struct Record *self);
-extern void __stdcall destroy_004dc0(struct Record *self);
-extern void __stdcall destroy_004e70(struct Record *self);
-extern void __stdcall destroy_004f90(struct Record *self);
-extern void __stdcall destroy_0050a0(struct Record *self);
-extern void __stdcall destroy_005150(struct Record *self);
-extern void __stdcall destroy_005200(struct Record *self);
 extern void __stdcall destroy_0052b0(struct Record *self);
 extern void __stdcall destroy_005470(struct Record *self);
 extern void __stdcall destroy_0055d0(struct Record *self);
-extern void __stdcall destroy_005890(struct Record *self);
 extern void __stdcall destroy_005940(struct Record *self);
-extern void __stdcall destroy_005b00(struct Record *self);
-extern void __stdcall destroy_005c20(struct Record *self);
 extern void __stdcall destroy_005ed0(struct Record *self);
 extern void __stdcall destroy_005f90(struct Record *self);
 extern void __stdcall destroy_006000(struct Record *self);
 extern void __stdcall destroy_0062d0(struct Record *self);
 extern void __stdcall destroy_006340(struct Record *self);
-extern void __stdcall destroy_0064d0(struct Record *self);
 extern void __stdcall destroy_0065e0(struct Record *self);
 extern void __stdcall destroy_006a80(struct Record *self);
 extern void __stdcall destroy_006ce0(struct Record *self);
@@ -163,38 +153,22 @@ extern void __stdcall destroy_06a810(struct Record *self);
 extern void __stdcall destroy_0b47c0(struct Record *self);
 extern void __stdcall destroy_0dffa0(struct Record *self);
 extern void __stdcall destroy_0fc660(struct Record *self);
-extern void __stdcall destroy_20f080(struct Record *self);
-extern void __stdcall destroy_215970(struct Record *self);
 extern void __stdcall destroy_21ea60(struct Record *self);
 extern void __stdcall destroy_21ed30(struct Record *self);
-extern void __stdcall destroy_21ee70(struct Record *self);
 extern void __stdcall destroy_21f170(struct Record *self);
-extern void __stdcall destroy_21f2a0(struct Record *self);
-extern void __stdcall destroy_21f350(struct Record *self);
 extern void __stdcall release_record(struct Record *object);
 
 DELETE_RECORD(delete_record_004ca0, destroy_2146b0, free_on_heap)
-DELETE_RECORD(delete_record_004d70, destroy_215970, free_on_heap)
-DELETE_RECORD(delete_record_004e20, destroy_004dc0, free_on_heap)
-DELETE_RECORD(delete_record_004f40, destroy_004e70, free_on_heap)
-DELETE_RECORD(delete_record_005050, destroy_004f90, free_on_heap)
-DELETE_RECORD(delete_record_005100, destroy_0050a0, free_on_heap)
-DELETE_RECORD(delete_record_0051b0, destroy_005150, free_on_heap)
-DELETE_RECORD(delete_record_005260, destroy_005200, free_on_heap)
 DELETE_RECORD(delete_record_005420, destroy_0052b0, free_on_heap)
 DELETE_RECORD(delete_record_005570, destroy_005470, free_on_heap)
 DELETE_RECORD(delete_record_005840, destroy_0055d0, free_on_heap)
-DELETE_RECORD(delete_record_0058f0, destroy_005890, free_on_heap)
 DELETE_RECORD(delete_record_005a00, destroy_005940, free_on_heap)
-DELETE_RECORD(delete_record_005ad0, destroy_005b00, free_on_heap)
 DELETE_RECORD(delete_record_005bc0, destroy_005b50, free_on_heap)
-DELETE_RECORD(delete_record_005de0, destroy_005c20, free_on_heap)
 DELETE_RECORD(delete_record_005ea0, destroy_005ed0, free_on_heap)
 DELETE_RECORD(delete_record_005f60, destroy_005f90, free_on_heap)
 DELETE_RECORD(delete_record_006110, destroy_006000, free_on_heap)
 DELETE_RECORD(delete_record_0061d0, destroy_0062d0, free_on_heap)
 DELETE_RECORD(delete_record_006480, destroy_006340, free_on_heap)
-DELETE_RECORD(delete_record_006590, destroy_0064d0, free_on_heap)
 DELETE_RECORD(delete_record_006880, destroy_0065e0, free_on_heap)
 DELETE_RECORD(delete_record_006c90, destroy_006a80, free_on_heap)
 DELETE_RECORD(delete_record_0070e0, destroy_006ce0, free_on_heap)
@@ -274,14 +248,10 @@ DELETE_RECORD(delete_record_1f2df0, destroy_1f2e20, free_on_heap)
 DELETE_RECORD(delete_record_1fed50, destroy_1fed80, free_on_heap)
 DELETE_RECORD(delete_record_202650, destroy_202680, free_on_heap)
 DELETE_RECORD(delete_record_208560, destroy_2084e0, free_on_heap)
-DELETE_RECORD(delete_record_20f100, destroy_20f080, free_on_heap)
 DELETE_RECORD(delete_record_21ea30, destroy_21ea60, free_on_heap)
 DELETE_RECORD(delete_record_21ed00, destroy_21ed30, free_on_heap)
 DELETE_RECORD(delete_record_21ed80, destroy_005bf0, free_on_heap)
-DELETE_RECORD(delete_record_21ee40, destroy_21ee70, free_on_heap)
 DELETE_RECORD(delete_record_21f140, destroy_21f170, free_on_heap)
-DELETE_RECORD(delete_record_21f270, destroy_21f2a0, free_on_heap)
-DELETE_RECORD(delete_record_21f320, destroy_21f350, free_on_heap)
 DELETE_RECORD(delete_record_2262c0, destroy_226260, free_on_heap)
 DELETE_RECORD(delete_record_235bb0, destroy_235bd0, release_record)
 DELETE_RECORD(delete_record_236660, destroy_2369c0, release_record)

@@ -232,6 +232,7 @@ class WTrackBar : public WControl {
 public:
     WTrackBar(WWindow *InOwner, INT InId = 0, WNDPROC InSuperProc = 0)
         : WControl(InOwner, InId, InSuperProc ? InSuperProc : SuperProc), ManualTicks(0) {}
+    ~WTrackBar();
     virtual void GetWindowClassName(TCHAR *Result);
     virtual UBOOL VirtualSlot9(UINT Message, UINT wParam, LONG lParam);
     void OpenWindow(UBOOL bVisible);
@@ -326,6 +327,7 @@ public:
           DrawWidth(InDrawWidth), DragClamp(InDragClamp), Success(1)
     {
     }
+    ~WDragInterceptor();
     virtual void GetWindowClassName(TCHAR *Result);
     virtual void VirtualSlot23(TCHAR Key);
     virtual void VirtualSlot43();
@@ -347,7 +349,6 @@ public:
 class WPropertiesBase : public WWindow, public FControlSnoop {
 public:
     WPropertiesBase(FName InPersistentName, WWindow *InOwnerWindow);
-    ~WPropertiesBase();
     virtual void VirtualSlot21(UBOOL bActive);
     virtual void VirtualSlot33();
     virtual UBOOL VirtualSlot54();

@@ -13,7 +13,8 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 #include "versus_core_math.h"
-
+#include "versus_vector_pair.h"
+#include "versus_sized_elements.h"
 
 #pragma pack(push, 4)
 
@@ -50,12 +51,6 @@ class FString : public TArray<TCHAR>
 {
 public:
     ~FString();
-};
-
-// 16-byte element serialized in bulk.
-struct FElement16
-{
-    FLOAT X, Y, Z, W;
 };
 
 // RVA 0x85f30.
@@ -110,11 +105,6 @@ template <> __declspec(noinline) void TArray<FUnnamedEntry_86010>::Empty(INT Sla
     FArray::Empty(sizeof(FUnnamedEntry_86010), Slack);
 }
 
-struct FUnnamedVec4_86060
-{
-    FLOAT X, Y, Z, W;
-};
-
 // RVA 0x86060.
 FArchive &operator<<(FArchive &Ar, FUnnamedVec4_86060 &V)
 {
@@ -128,12 +118,6 @@ inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
     return Ar << V.X << V.Y << V.Z;
 }
-
-struct FUnnamedPair_860d0
-{
-    FVector A;
-    FVector B;
-};
 
 // RVA 0x860d0.
 FArchive &operator<<(FArchive &Ar, FUnnamedPair_860d0 &P)

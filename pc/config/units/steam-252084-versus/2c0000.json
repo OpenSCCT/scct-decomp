@@ -52804,7 +52804,7 @@
     },
     "match": {
       "bytes_sha256": "e78b4664ca2ece3491992f9d6d7b8f8a5b29ba1408183d82fdfc5760d50bbb82",
-      "inputs_sha256": "947dc168d617c8667f477b4b26b0316c981332633652331ea5e74e1790babe4f"
+      "inputs_sha256": "b79cf4aae855ce17fbb2c354b10be32030c63c38420bd341b6cb613e641df4a7"
     }
   },
   {
@@ -54592,7 +54592,8 @@
       "src/versus_geometric_ledge.h",
       "src/versus_geometric_axis_profile_create_link.cpp",
       "src/versus_geometric_build_node.h",
-      "src/versus_array_destructor_users.cpp"
+      "src/versus_array_destructor_users.cpp",
+      "src/versus_program_size_link.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_geometric_axis_profile_points_70lgx.obj src/versus_geometric_axis_profile_points.cpp",
@@ -54626,6 +54627,13 @@
           "src/versus_array_destructor_users.cpp"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_array_destructor_users_ctx.obj src/versus_array_destructor_users.cpp"
+      },
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
       }
     ],
     "identification": "Unwind section of versus-axis-profile-create: the frame handler stub that function installs, at VA 0x10bcbc2f, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
@@ -54659,19 +54667,20 @@
         "??1FAxisProfile@@QAE@XZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
+        "?OtherWork@@YAXXZ",
         "___CxxFrameHandler",
         "__except_list",
         "__imp__memmove",
         "__imp__qsort"
       ],
-      "rebuilt_offset": 2960,
+      "rebuilt_offset": 6032,
       "rebuilt_address": 268441488,
       "symbols": {
-        "??1?$TArray@PAUFSplitPoint@@@@QAE@XZ": 268440928,
-        "??1?$TArray@UFElementEdge@@@@QAE@XZ": 268441040,
+        "??1?$TArray@PAUFSplitPoint@@@@QAE@XZ": 268441040,
+        "??1?$TArray@UFElementEdge@@@@QAE@XZ": 268441152,
         "??1FArray@@QAE@XZ": 268439552,
         "__ehfuncinfo$??0FAxisProfile@@QAE@PAVFGeometricBuildNode@@H@Z": 268443792,
-        "___CxxFrameHandler": 268441443
+        "___CxxFrameHandler": 268441444
       },
       "fields": [
         [
@@ -54703,7 +54712,7 @@
     },
     "match": {
       "bytes_sha256": "e288510a545577eb38a6963dd9aa835d2525b052c37c334e11a5a9e21c8ea886",
-      "inputs_sha256": "09fbe7a25ef3b291f200de6ee29525643a3e2f79ead5490ed305a187b6876028"
+      "inputs_sha256": "bc1190adac2ba94d21070805ebd5a25ef39f46c9e1428fc60fea4f04b81222a6"
     }
   },
   {
@@ -56951,7 +56960,8 @@
       "src/versus_core_preferences_info.h",
       "src/versus_core_config_cache.h",
       "src/versus_core_name_table.h",
-      "src/versus_window_globals.h"
+      "src/versus_window_globals.h",
+      "src/versus_memory_operators.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_properties_70lx.obj src/versus_window_properties.cpp",
@@ -56998,9 +57008,7 @@
         "??1WListBox@@UAE@XZ",
         "??1WObjectProperties@@UAE@XZ",
         "??1WProperties@@UAE@XZ",
-        "??1WPropertiesBase@@UAE@XZ",
         "??1WWindow@@UAE@XZ",
-        "??3@YAXPAX@Z",
         "??4FString@@QAEAAV0@PBG@Z",
         "??HFString@@QBE?AV0@PBG@Z",
         "?AcceptFlags@FObjectsItem@@UAEKK@Z",
@@ -57183,8 +57191,8 @@
         "___CxxFrameHandler",
         "__except_list"
       ],
-      "rebuilt_offset": 4576,
-      "rebuilt_address": 268443104,
+      "rebuilt_offset": 4832,
+      "rebuilt_address": 268443360,
       "fields": [
         [
           8,
@@ -57208,14 +57216,14 @@
         ]
       ],
       "symbols": {
-        "??1?$TArray@PAX@@QAE@XZ": 268442704,
-        "__ehfuncinfo$??1FTreeItem@@UAE@XZ": 268446260,
-        "___CxxFrameHandler": 268443023
+        "??1?$TArray@PAX@@QAE@XZ": 268442944,
+        "__ehfuncinfo$??1FTreeItem@@UAE@XZ": 268450392,
+        "___CxxFrameHandler": 268443261
       }
     },
     "match": {
       "bytes_sha256": "e660ab5f631b1fe8770210491480b972c04857d6e3195ce4650243f8719a9942",
-      "inputs_sha256": "dfc8e8a0eaad37fdfb09174f91badad8d3306b3ec86bd7db8aa64f4acbf74563"
+      "inputs_sha256": "75bb469ed8dfcaf4512de0e9e3ab6b8d92d52b809bfefa056f094d27186144d7"
     }
   },
   {
@@ -57462,7 +57470,8 @@
       "src/versus_window_dialogs.h",
       "src/versus_windows_bitmap.h",
       "src/versus_window_property_windows.h",
-      "src/versus_core_preferences_info.h"
+      "src/versus_core_preferences_info.h",
+      "src/versus_memory_operators.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_property_item_destroy_70lx.obj src/versus_property_item_destroy.cpp",
@@ -57503,7 +57512,8 @@
           "src/versus_core_preferences_info.h",
           "src/versus_core_config_cache.h",
           "src/versus_core_name_table.h",
-          "src/versus_window_globals.h"
+          "src/versus_window_globals.h",
+          "src/versus_memory_operators.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_properties_ctx.obj src/versus_window_properties.cpp"
       }
@@ -57722,8 +57732,8 @@
         "___CxxFrameHandler",
         "__except_list"
       ],
-      "rebuilt_offset": 1824,
-      "rebuilt_address": 268440352,
+      "rebuilt_offset": 1840,
+      "rebuilt_address": 268440368,
       "fields": [
         [
           4,
@@ -57742,14 +57752,14 @@
         ]
       ],
       "symbols": {
-        "??1FTreeItem@@UAE@XZ": 268439840,
+        "??1FTreeItem@@UAE@XZ": 268439856,
         "__ehfuncinfo$??1FPropertyItem@@UAE@XZ": 268443940,
-        "___CxxFrameHandler": 268440257
+        "___CxxFrameHandler": 268440271
       }
     },
     "match": {
       "bytes_sha256": "211a7f6a946c2e0cefb8009c50509fd7e298b209c24ee5df13fb4228e97cd6b5",
-      "inputs_sha256": "6c6d61e7fed5678ff7d8e1c0a0afd648c550d47689ea6ec49e1e65501af58d82"
+      "inputs_sha256": "2f7cfa0aef608f0c1b4b4088a6c3544c1d181a240fb717537e9c39d614206b91"
     }
   },
   {
@@ -57925,7 +57935,7 @@
     },
     "match": {
       "bytes_sha256": "4c68f5c90cdaaba70758d96627709188be1a4994c0a235984f0b1f69dc8d21f6",
-      "inputs_sha256": "defe34155e5c54013eb63cee58f09247c8e215181fe8dc7c282dc519b8dbe13f"
+      "inputs_sha256": "9c8574f156c3bc592bd9e9eccf8052bc59a727b7db13887454ba8e9bb3dc7d40"
     }
   },
   {
@@ -58197,7 +58207,7 @@
     },
     "match": {
       "bytes_sha256": "fc4588a4cbc6a085fa0c1ea49ce05ace9033cb0a11e8f093a3afa4fc6d6908c9",
-      "inputs_sha256": "314e57b31c66974315a0452082b1da2f5177d24c7c9db43694a2c74bc96caad7"
+      "inputs_sha256": "924cca1f5615f966d9e8d0bc975a3610e0f1f4064370c0891a1ffb4353699c4c"
     }
   },
   {
@@ -58218,7 +58228,7 @@
     "identification": "Unwind section of versus-window-destructor: the frame handler stub that function installs, at VA 0x10bcbf7d, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
     "match": {
       "bytes_sha256": "39ed1bc3eb93cd1e14a86981445e29341ca310b4e34b6c616b4b71a428b08ddf",
-      "inputs_sha256": "3762733b7dfe1ee8f7bb092839b8cd19202e48cb4369ab4e6543db3ab4a7a438"
+      "inputs_sha256": "3bbc04b04fac26bfb18d4357abf06f05c6fed98168d6ee23f98238e9ca9d87df"
     },
     "inputs": [
       "src/versus_window_release.cpp",
@@ -60963,7 +60973,7 @@
     },
     "match": {
       "bytes_sha256": "1aaa21624afd22df980b98e50080f773cc70fb687eb7ef8352ed8d8ebf1f6a13",
-      "inputs_sha256": "cf770dedfb03639a304dc6f3f138fa9a2193761522b4382e26bafdd38b8d5ad1"
+      "inputs_sha256": "95af681b0be91189c57154413d027c8a062b4eb0483b053ce082559907abc61e"
     }
   },
   {
@@ -61631,7 +61641,7 @@
       "src/versus_object_globals.h",
       "src/versus_core_memory.h"
     ],
-    "rebuilt_symbol": "__ehhandler$??1FUnnamedEntry_34@@QAE@XZ",
+    "rebuilt_symbol": "__ehhandler$??1FUnnamedEntry_1359c0@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd7_item_0060_vc70_ltcg_o2gygxgl.obj src/versus_vd7_item_0060.cpp",
     "link_bindings": {
@@ -61643,14 +61653,14 @@
         "va": 280509012,
         "basis": "Retail operand of the complete unwind section."
       },
-      "__ehfuncinfo$??1FUnnamedEntry_34@@QAE@XZ": {
+      "__ehfuncinfo$??1FUnnamedEntry_1359c0@@QAE@XZ": {
         "va": 281154872,
         "basis": "The operand of the frame handler stub at +0xe in the linked image is the function's FuncInfo, which 13.00.9466 leaves unnamed; this key is a label for it. The retail operand is VA 0x10c21538; its 1 unwind state and funclet offsets agree with the linked action table."
       }
     },
     "ltcg_link": {
       "roots": [
-        "?Driver_135900@@YAXPAV?$TArray@UFUnnamedEntry_34@@@@HH@Z"
+        "?Driver_135900@@YAXPAV?$TArray@UFUnnamedEntry_1359c0@@@@HH@Z"
       ],
       "stubs": [
         "??1FString@@QAE@XZ",
@@ -61682,7 +61692,7 @@
         [
           14,
           "abs",
-          "__ehfuncinfo$??1FUnnamedEntry_34@@QAE@XZ"
+          "__ehfuncinfo$??1FUnnamedEntry_1359c0@@QAE@XZ"
         ],
         [
           19,
@@ -61692,7 +61702,7 @@
       ],
       "symbols": {
         "??1?$TArray@UFUnnamedSubElement_10a7bf30@@@@QAE@XZ": 268439792,
-        "__ehfuncinfo$??1FUnnamedEntry_34@@QAE@XZ": 268443692,
+        "__ehfuncinfo$??1FUnnamedEntry_1359c0@@QAE@XZ": 268443692,
         "___CxxFrameHandler": 268440062
       }
     },
@@ -61708,7 +61718,7 @@
     },
     "match": {
       "bytes_sha256": "72f010f58e411c2b9bb8e35084c6cac5dbb36ca87e2659b098f78ccba6793a20",
-      "inputs_sha256": "a8f0b12a2748b2ee27bec8bcb8a47ceded0c8a7db6275fe360f3761078992370"
+      "inputs_sha256": "7eac3211a364d22b0b8bbfd294597cefd36c2467da0182b067b91b9a0da19dd8"
     }
   },
   {
@@ -69969,10 +69979,12 @@
       "src/versus_windows_bitmap.h",
       "src/versus_window_property_windows.h",
       "src/versus_core_preferences_info.h",
+      "src/versus_memory_operators.h",
       "src/versus_property_sort_link.cpp",
       "src/versus_core_fstring_link.cpp",
       "src/versus_string_users.cpp",
-      "src/versus_array_destructor_users.cpp"
+      "src/versus_array_destructor_users.cpp",
+      "src/versus_program_size_link.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_new_object_item_create_70lgx.obj src/versus_new_object_item_create.cpp",
@@ -70023,41 +70035,10 @@
           "src/versus_core_preferences_info.h",
           "src/versus_core_config_cache.h",
           "src/versus_core_name_table.h",
-          "src/versus_window_globals.h"
+          "src/versus_window_globals.h",
+          "src/versus_memory_operators.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_window_properties_ctx.obj src/versus_window_properties.cpp"
-      },
-      {
-        "id": "ctx-versus-property-sort-link",
-        "inputs": [
-          "src/versus_property_sort_link.cpp",
-          "src/versus_property_sort.h",
-          "src/versus_property_items.h",
-          "src/versus_property_core.h",
-          "src/versus_build.h",
-          "src/unreal_types.h",
-          "src/versus_malloc.h",
-          "src/versus_core_config_cache.h",
-          "src/versus_core_globals.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_name_table.h",
-          "src/versus_core_output_device.h",
-          "src/versus_property_classes.h",
-          "src/versus_core_field_iterator.h",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_notify_hook.h",
-          "src/versus_core_archive.h",
-          "src/versus_app_instance.h",
-          "src/versus_window_globals.h",
-          "src/versus_windows_gdi_types.h",
-          "src/windows_dispatch_types.h",
-          "src/versus_window_geometry.h",
-          "src/versus_window_delegate.h",
-          "src/versus_window_tree_items.h",
-          "src/versus_window_types.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_property_sort_link_ctx.obj src/versus_property_sort_link.cpp"
       },
       {
         "id": "ctx-versus-core-fstring-link",
@@ -70082,6 +70063,13 @@
           "src/versus_array_destructor_users.cpp"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_array_destructor_users_ctx.obj src/versus_array_destructor_users.cpp"
+      },
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
       }
     ],
     "identification": "Unwind section of versus-new-object-item-constructor: the frame handler stub that function installs, at VA 0x10bcd055, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
@@ -70213,6 +70201,7 @@
         "?OnRightButtonDown@WListBox@@UAEXXZ",
         "?OnRightButtonDown@WWindow@@UAEXXZ",
         "?OnSelectionChange@WProperties@@QAEXXZ",
+        "?OtherWork@@YAXXZ",
         "?PrivateStaticClass@UClass@@2V1@A",
         "?PropertiesWindows@@3V?$TArray@PAVWProperties@@@@A",
         "?PropertyWindows@@3V?$TArray@PAVWProperties@@@@A",
@@ -70323,15 +70312,15 @@
         "__imp__wcscpy",
         "__imp__wcslen"
       ],
-      "rebuilt_offset": 3904,
-      "rebuilt_address": 268442432,
+      "rebuilt_offset": 7008,
+      "rebuilt_address": 268442464,
       "symbols": {
-        "??1FHeaderItem@@UAE@XZ": 268439632,
-        "??1FString@@QAE@XZ": 268441728,
-        "??1?$TArray@PAX@@QAE@XZ": 268440464,
+        "??1FHeaderItem@@UAE@XZ": 268439648,
+        "??1FString@@QAE@XZ": 268441760,
+        "??1?$TArray@PAX@@QAE@XZ": 268440496,
         "??1FArray@@QAE@XZ": 268439552,
         "__ehfuncinfo$??0FNewObjectItem@@QAE@PAVWPropertiesBase@@PAVFTreeItem@@PAVUObjectProperty@@@Z": 268444320,
-        "___CxxFrameHandler": 268442310
+        "___CxxFrameHandler": 268442341
       },
       "fields": [
         [
@@ -70368,7 +70357,7 @@
     },
     "match": {
       "bytes_sha256": "ef5e81837344ceff79440cd3147026ad91ceb7f04740059d7d5f117cf96ce91f",
-      "inputs_sha256": "de55c45acd7feac2264b6cbd4e924b19f8cdc88fb95681ee858469d0a726b87e"
+      "inputs_sha256": "f176973f8420a29b16259ce0576af59503fa7179cc0a9d0a86e9a4fb90f723f5"
     }
   },
   {
@@ -70521,7 +70510,7 @@
     },
     "match": {
       "bytes_sha256": "742f5e740ac4da4084f7d934e9af5792e40bb08837709f6b12af2a860806eecc",
-      "inputs_sha256": "53ca392386b2f91d26184e93a849f0d1024d6ee3f616aca6e3b2fb7df1a10f0d"
+      "inputs_sha256": "15f4de949c1a2ef801e7b4e4d337f9f5318220347d65cc43f88a95d6769e2eec"
     }
   },
   {
@@ -70705,7 +70694,7 @@
     },
     "match": {
       "bytes_sha256": "afefd6321d1ad3c3d260d93c10c26fd8a2c7d045937cec0affe2ed523cab0a90",
-      "inputs_sha256": "4dd9149626a81319654d0da719b562dc1e299cae7a933d52281c5b60306ebb1b"
+      "inputs_sha256": "55eeda9a409dd3dece66289316cd8ee6ec6b9fe38e057538ed8d8bdf73ba58f6"
     }
   },
   {
@@ -70914,7 +70903,7 @@
     },
     "match": {
       "bytes_sha256": "dc239587ba5d390334a187b8a3c69669630dea7818599a17acfd926aacde9a27",
-      "inputs_sha256": "51e68f15e0b099b2339aa98951dffa52d36a0bd69b67d0dc3a9038e143992386"
+      "inputs_sha256": "458003133b8eb9f83f4fb5ca7f517bfaccdbe7e6a4a069cc72628a3969f3d6ef"
     }
   },
   {
@@ -71088,7 +71077,7 @@
     },
     "match": {
       "bytes_sha256": "aa175501045829ec2be107a3479b1e36755e69891f576eb0e76b168b4abd5cba",
-      "inputs_sha256": "4ee01a108231e4513483c60ec05d14cf29cde8c93ab12116f950d160552a9863"
+      "inputs_sha256": "52319285b82a214febebe6188c7ba73fb5e0e2930d445e9bf1f07c606d64a0a5"
     }
   },
   {
@@ -71284,7 +71273,7 @@
     },
     "match": {
       "bytes_sha256": "5554db1a13aabf5de8556a46672a008b6f4ce9ae8276e51f002f50120ba110a5",
-      "inputs_sha256": "b61eea27e3a408623fe508ad92bbfd25869bad3923eba9b0ba63075e4f30d63d"
+      "inputs_sha256": "b8195b654bd2ef35e28a279172e9039edb7408234ad59a53430148fc392f91fc"
     }
   },
   {
@@ -71333,7 +71322,7 @@
         "va": 278802608,
         "basis": "Retail operand of the complete unwind section."
       },
-      "$T7607": {
+      "$T7601": {
         "va": 281162616,
         "basis": "Retail operand of the complete unwind section."
       },
@@ -71344,7 +71333,7 @@
     },
     "match": {
       "bytes_sha256": "3648e84ca27f7b24a38e2e954ecab6e5d01ce2ecab763cf45d4f17519d2e5143",
-      "inputs_sha256": "529ec5c0335a45eba4e45ad4edd25e9b6ff0ee773071f2f5be0f9d8838ae93d5"
+      "inputs_sha256": "0f2b1ad191bcc60c98e30c18ab77ac0c97bcba8b0525f77868ba8e46b820f9fc"
     }
   },
   {
@@ -84015,6 +84004,7 @@
       "src/versus_arrays.h",
       "src/versus_shader_declaration.h",
       "src/versus_build.h",
+      "src/versus_d3d_shader_generator.h",
       "src/versus_d3d_vertex_shader_generator.cpp",
       "src/versus_shader_source.h",
       "src/versus_dword_array_link.cpp",
@@ -84039,7 +84029,8 @@
           "src/versus_d3d_vertex_shader_generator.cpp",
           "src/versus_build.h",
           "src/unreal_types.h",
-          "src/versus_shader_source.h"
+          "src/versus_shader_source.h",
+          "src/versus_d3d_shader_generator.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_d3d_vertex_shader_generator_ctx.obj src/versus_d3d_vertex_shader_generator.cpp"
       },
@@ -84117,7 +84108,7 @@
     },
     "match": {
       "bytes_sha256": "ebf4cd2dcc6a5b1aff3cb0d89fd65c563519a3b47d03f155e8fb3cbdcb7be839",
-      "inputs_sha256": "4abe9fec8beffc5dd4100b30c2cf3699637c247541c6f8ece017bcc470632509"
+      "inputs_sha256": "147067aff9d566a0471cf9da6a20f6862d4451f8fb6392a7176b8feed0bdbece"
     }
   },
   {
@@ -86648,7 +86639,7 @@
     },
     "match": {
       "bytes_sha256": "e204cef0690f1401d8af1339de8ec5f7d1544941d8cb67edceb2658f6c82c8ac",
-      "inputs_sha256": "9601a702420fa49e01fe0ce3df93a02b8f26b1fea8243d457040cc4fe46f5a91"
+      "inputs_sha256": "dc94e93e36417fbd99e28ca0365e747506c4619c88494ff3de3a5e9da9d39904"
     }
   },
   {
@@ -86780,7 +86771,7 @@
     },
     "match": {
       "bytes_sha256": "5325cb4ded7f44af1ff110fff56758b5d2e4deb5e68db42b31bf3700129b731e",
-      "inputs_sha256": "f6d2fdec0aeff88387ddb24c53780defbf824b34df9d3b98611b03082cf48b9a"
+      "inputs_sha256": "3fb1a1e7e418137ea7d33bc1ec2e694ea8dacd10cfd89b20889c46d1d9fa9501"
     }
   },
   {
@@ -86854,7 +86845,6 @@
         "??0FName@@QAE@PBGW4EFindName@@@Z",
         "??0FString@@QAE@PBG@Z",
         "??1FString@@QAE@XZ",
-        "??1WDialog@@UAE@XZ",
         "??1WWindow@@UAE@XZ",
         "??HFString@@QBE?AV0@PBG@Z",
         "??YFString@@QAEAAV0@PBG@Z",
@@ -87026,12 +87016,12 @@
         "__imp__ShellExecuteX@24",
         "__imp__wcslen"
       ],
-      "rebuilt_offset": 3856,
-      "rebuilt_address": 268442384,
+      "rebuilt_offset": 3872,
+      "rebuilt_address": 268442400,
       "symbols": {
-        "??1FString@@QAE@XZ": 268442114,
+        "??1FString@@QAE@XZ": 268442130,
         "__ehfuncinfo$?OnOk@WConfigPageSafeOptions@@UAEHXZ": 268445420,
-        "___CxxFrameHandler": 268442278
+        "___CxxFrameHandler": 268442293
       },
       "fields": [
         [
@@ -87063,7 +87053,7 @@
     },
     "match": {
       "bytes_sha256": "916adc57a73b0b1c05eec1228bb7f5a3b1fffe1986fdd6db6414b7adaaacf3eb",
-      "inputs_sha256": "10d536970d6b464efaab0c7636f930e55942122f75674deb9e253ba48d37a587"
+      "inputs_sha256": "ff29a3aa8e5a452709e6ae9354d7b6a6729cf4ec3ba8550174279d8193597d1f"
     }
   },
   {
@@ -87083,7 +87073,7 @@
     },
     "match": {
       "bytes_sha256": "c405ca5c9a52b387970f7612be8b1b9d79fd45aabe618de1e9b28e585c21f29b",
-      "inputs_sha256": "32170215124e2082e1b4436403cdca3fd7cda4a82d1a00ad70a71abbc7ebc56e"
+      "inputs_sha256": "53aad8e58f0a7befa5e2bed43ae17f6ac7e55efcf21c5f634fb80d5c2b50f63e"
     },
     "inputs": [
       "src/versus_vd3r_item_0030.cpp",
@@ -87130,7 +87120,6 @@
         "??1FString@@QAE@XZ",
         "??1WButton@@UAE@XZ",
         "??1WControl@@UAE@XZ",
-        "??1WDialog@@UAE@XZ",
         "??1WWindow@@UAE@XZ",
         "??3@YAXPAX@Z",
         "?Add@FArray@@QAEHHH@Z",
@@ -87253,7 +87242,7 @@
       "symbols": {
         "??1FWindowsBitmap@@QAE@XZ": 268439568,
         "__ehfuncinfo$?InitSplash@@YAXPBG@Z": 268445188,
-        "___CxxFrameHandler": 268441986
+        "___CxxFrameHandler": 268442001
       },
       "fields": [
         [
@@ -87278,12 +87267,7 @@
     "id": "versus-vd-64d0-unwind",
     "offset": 2943760,
     "size": 18,
-    "rebuilt_symbol": "__ehhandler$??1UnnamedRecord_5150@@QAE@XZ",
-    "inputs": [
-      "src/versus_vd3r_item_0013.cpp"
-    ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd3r_item_0013_uw.obj src/versus_vd3r_item_0013.cpp",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -87293,13 +87277,46 @@
         "/GL"
       ]
     },
-    "identification": "Unwind section of versus-vd-64d0: the frame handler stub that function installs, at VA 0x10bceb18, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "identification": "WWizardPage::~WWizardPage. The class is named by the GetWindowClassName function in slot 6 of its vtable at 0x10c0f068.",
+    "match": {
+      "bytes_sha256": "8836a8558e3d7cfd741e1bdc23a4d45d5a3cd989d2ffb07804fea14dd1d1493d",
+      "inputs_sha256": "176389ee6773dbb61a022cffbed0c844c67f038c4c70c3bca09c66481697f6dc"
+    },
+    "inputs": [
+      "src/versus_window_destructors.cpp",
+      "src/versus_window_objects.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_malloc.h",
+      "src/versus_core_notify_hook.h",
+      "src/versus_core_config_cache.h",
+      "src/versus_app_instance.h",
+      "src/versus_window_globals.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_windows_gdi_types.h",
+      "src/versus_window_geometry.h",
+      "src/versus_core_name_table.h",
+      "src/versus_window_types.h",
+      "src/versus_window_delegate.h",
+      "src/versus_window_terminals.h",
+      "src/versus_core_exec.h",
+      "src/versus_core_output_device.h",
+      "src/versus_window_dialogs.h",
+      "src/versus_windows_bitmap.h",
+      "src/versus_windows_viewport_window.h",
+      "src/versus_memory_operators.h",
+      "src/versus_window_release.cpp"
+    ],
+    "rebuilt_symbol": "__ehhandler$??1WWizardPage@@UAE@XZ",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_destructors_70lx.obj src/versus_window_destructors.cpp",
     "link_bindings": {
-      "??1UnnamedRecordRoot_2146b0@@QAE@XZ": {
+      "??1WDialog@@UAE@XZ": {
         "va": 277894560,
         "basis": "Retail operand of the complete unwind section."
       },
-      "__ehfuncinfo$??1UnnamedRecord_5150@@QAE@XZ": {
+      "__ehfuncinfo$??1WWizardPage@@UAE@XZ": {
         "va": 281174128,
         "basis": "Retail operand of the complete unwind section."
       },
@@ -87310,50 +87327,148 @@
     },
     "ltcg_link": {
       "roots": [
-        "?Driver_5150@@YAXPAVUnnamedRecord_5150@@@Z"
+        "?Driver_WindowDestroy@@YAXPAVWTerminalBase@@PAVWWizardPage@@PAVWDragInterceptor@@PAVWWindowsViewportWindow@@@Z"
       ],
       "stubs": [
-        "??1UnnamedRecordRoot_2146b0@@QAE@XZ",
-        "??3@YAXPAX@Z",
-        "?DeletingDestructor@UnnamedRecord_5150@@UAEPAXI@Z",
-        "?Shutdown@UnnamedRecord_5150@@UAEXXZ",
-        "?Slot0@UnnamedRecord_5150@@UAEXXZ",
-        "?Slot2@UnnamedRecord_5150@@UAEXXZ",
-        "?Slot3@UnnamedRecord_5150@@UAEXXZ",
-        "?Slot4@UnnamedRecord_5150@@UAEXXZ",
+        "?CallDefaultProc@WWindow@@UAEJIIJ@Z",
+        "?CloseWindow@WWindow@@UAEKXZ",
+        "?DrawEdges@WWindow@@UAEXPAUHDC__@@PAUtagRECT@@K@Z",
+        "?DrawItem@WWindow@@UAEXPAUtagDRAWITEMSTRUCT@@@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?GWindowsToDelete@@3V?$TArray@PAVWWindow@@@@A",
+        "?GetBackText@WWizardPage@@UAEPBGXZ",
+        "?GetCancelText@WWizardPage@@UAEPBGXZ",
+        "?GetFinishText@WWizardPage@@UAEPBGXZ",
+        "?GetLength@WWindow@@UAEHXZ",
+        "?GetNext@WWizardPage@@UAEPAV1@XZ",
+        "?GetNextText@WWizardPage@@UAEPBGXZ",
+        "?GetPackageName@WWindow@@UAEPBGXZ",
+        "?GetShow@WWizardPage@@UAEKXZ",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?GetWindowClassName@WDragInterceptor@@UAEXPAG@Z",
+        "?GetWindowClassName@WTerminalBase@@UAEXPAG@Z",
+        "?GetWindowClassName@WWindow@@UAEXPAG@Z",
+        "?GetWindowClassName@WWindowsViewportWindow@@UAEXPAG@Z",
+        "?GetWindowClassName@WWizardPage@@UAEXPAG@Z",
+        "?LocalizeText@WDialog@@UAEXPBG0@Z",
+        "?OnCancel@WWizardPage@@UAEXXZ",
+        "?OnDestroy@WWindow@@UAEXXZ",
+        "?OnInitDialog@WDialog@@UAEXXZ",
+        "?OnInitDialog@WWindow@@UAEXXZ",
+        "?OnRightButtonDown@WWindow@@UAEXXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Serialize@WWindow@@UAEXAAVFArchive@@@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?Show@WDialog@@UAEXK@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?Unused@FCommandTarget@@UAEXXZ",
+        "?VirtualSlot13@WWindow@@UAEXPAUHWND__@@PAUtagCOPYDATASTRUCT@@@Z",
+        "?VirtualSlot14@WWindow@@UAEXPAUHWND__@@@Z",
+        "?VirtualSlot15@WWindow@@UAEXPAUHWND__@@@Z",
+        "?VirtualSlot16@WWindow@@UAEXKHH@Z",
+        "?VirtualSlot17@WWindow@@UAEXPAH000@Z",
+        "?VirtualSlot18@WWindow@@UAEXHH@Z",
+        "?VirtualSlot19@WWindow@@UAEXH@Z",
+        "?VirtualSlot20@WWindow@@UAEKH@Z",
+        "?VirtualSlot21@WWindow@@UAEXK@Z",
+        "?VirtualSlot22@WWindow@@UAEXG@Z",
+        "?VirtualSlot23@WDragInterceptor@@UAEXG@Z",
+        "?VirtualSlot23@WWindow@@UAEXG@Z",
+        "?VirtualSlot24@WWindow@@UAEXXZ",
+        "?VirtualSlot25@WWindow@@UAEXXZ",
+        "?VirtualSlot26@WWindow@@UAEXXZ",
+        "?VirtualSlot27@WWindow@@UAEXK@Z",
+        "?VirtualSlot28@WWindow@@UAEXXZ",
+        "?VirtualSlot29@WWindow@@UAEKXZ",
+        "?VirtualSlot30@WWindow@@UAEXIJ@Z",
+        "?VirtualSlot31@WWindow@@UAEXIJ@Z",
+        "?VirtualSlot32@WWindow@@UAEXIJ@Z",
+        "?VirtualSlot33@WWindow@@UAEXXZ",
+        "?VirtualSlot34@WWindow@@UAEXXZ",
+        "?VirtualSlot36@WWindow@@UAEXPAUtagMEASUREITEMSTRUCT@@@Z",
+        "?VirtualSlot38@WWindow@@UAEXXZ",
+        "?VirtualSlot39@WWindow@@UAEXXZ",
+        "?VirtualSlot40@WWindow@@UAEXXZ",
+        "?VirtualSlot41@WWindow@@UAEXXZ",
+        "?VirtualSlot42@WWindow@@UAEXXZ",
+        "?VirtualSlot43@WDragInterceptor@@UAEXXZ",
+        "?VirtualSlot43@WWindow@@UAEXXZ",
+        "?VirtualSlot44@WWindow@@UAEXK@Z",
+        "?VirtualSlot45@WDragInterceptor@@UAEXKUFPoint@@@Z",
+        "?VirtualSlot45@WWindow@@UAEXKUFPoint@@@Z",
+        "?VirtualSlot46@WWindow@@UAEXXZ",
+        "?VirtualSlot47@WWindow@@UAEXXZ",
+        "?VirtualSlot48@WWindow@@UAEXXZ",
+        "?VirtualSlot49@WWindow@@UAEXXZ",
+        "?VirtualSlot51@WDragInterceptor@@UAEXXZ",
+        "?VirtualSlot51@WWindow@@UAEXXZ",
+        "?VirtualSlot52@WWindow@@UAEXXZ",
+        "?VirtualSlot53@WWindow@@UAEXPAVWDragInterceptor@@K@Z",
+        "?VirtualSlot54@WWindow@@UAEKXZ",
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z",
+        "?VirtualSlot58@WDragInterceptor@@UAEXXZ",
+        "?VirtualSlot59@WDragInterceptor@@UAEXPAUHDC__@@@Z",
+        "?VirtualSlot60@WWizardPage@@UAEXXZ",
+        "?VirtualSlot9@WWindow@@UAEKIIJ@Z",
+        "?WndProc@WWindow@@UAEJIIJ@Z",
+        "?WndProc@WWindowsViewportWindow@@UAEJIIJ@Z",
         "___CxxFrameHandler",
         "__except_list",
-        "__imp_?Shutdown@UnnamedRecord_5150@@UAEXXZ"
+        "__imp__DestroyWindow@4",
+        "__purecall"
       ],
-      "rebuilt_offset": 1152,
-      "rebuilt_address": 268439680,
+      "rebuilt_offset": 2288,
+      "rebuilt_address": 268440816,
+      "symbols": {
+        "??1WDialog@@UAE@XZ": 268439648,
+        "__ehfuncinfo$??1WWizardPage@@UAE@XZ": 268445052,
+        "___CxxFrameHandler": 268440707
+      },
       "fields": [
         [
           4,
           "rel32",
-          "??1UnnamedRecordRoot_2146b0@@QAE@XZ"
+          "??1WDialog@@UAE@XZ"
         ],
         [
           9,
           "abs",
-          "__ehfuncinfo$??1UnnamedRecord_5150@@QAE@XZ"
+          "__ehfuncinfo$??1WWizardPage@@UAE@XZ"
         ],
         [
           14,
           "rel32",
           "___CxxFrameHandler"
         ]
-      ],
-      "symbols": {
-        "??1UnnamedRecordRoot_2146b0@@QAE@XZ": 268439664,
-        "__ehfuncinfo$??1UnnamedRecord_5150@@QAE@XZ": 268443680,
-        "___CxxFrameHandler": 268439672
-      }
+      ]
     },
-    "match": {
-      "bytes_sha256": "8836a8558e3d7cfd741e1bdc23a4d45d5a3cd989d2ffb07804fea14dd1d1493d",
-      "inputs_sha256": "1d608025a417cc027fff429a33eb3b71c3c0a0749aeffbde975719d804b0577a"
-    }
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-window-release",
+        "inputs": [
+          "src/versus_window_release.cpp",
+          "src/versus_window_objects.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/windows_dispatch_types.h",
+          "src/versus_malloc.h",
+          "src/versus_core_notify_hook.h",
+          "src/versus_core_config_cache.h",
+          "src/versus_app_instance.h",
+          "src/versus_window_globals.h",
+          "src/versus_core_names.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_windows_gdi_types.h",
+          "src/versus_window_geometry.h",
+          "src/versus_core_name_table.h",
+          "src/versus_window_types.h",
+          "src/versus_window_delegate.h",
+          "src/versus_memory_operators.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_release_ctx.obj src/versus_window_release.cpp"
+      }
+    ]
   },
   {
     "id": "versus-vd-6140-unwind",
@@ -87643,81 +87758,189 @@
     "id": "versus-vd-50a0-unwind",
     "size": 20,
     "offset": 2943952,
-    "inputs": [
-      "src/versus_vd3r_item_0012.cpp"
-    ],
-    "rebuilt_symbol": "__ehhandler$??1UnnamedRecord_50a0@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd3r_item_0012_vc70_ltcg_o2gygxgl.obj src/versus_vd3r_item_0012.cpp",
+    "identification": "WEdit::~WEdit. The class is named by the GetWindowClassName function in slot 6 of its vtable at 0x10c0ef78.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "bfb49af952bc069e587750cd20f85a83304f2393f456b68a8f36f1e064bb05a2",
+      "inputs_sha256": "9930a5fa70a2368b104f60e0295611dc4fb5110f58b13d4b7f174eb887b9c629"
+    },
+    "inputs": [
+      "src/versus_window_controls.cpp",
+      "src/versus_window_objects.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_malloc.h",
+      "src/versus_core_notify_hook.h",
+      "src/versus_core_config_cache.h",
+      "src/versus_app_instance.h",
+      "src/versus_window_globals.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_windows_gdi_types.h",
+      "src/versus_window_geometry.h",
+      "src/versus_core_name_table.h",
+      "src/versus_window_types.h",
+      "src/versus_window_delegate.h",
+      "src/versus_window_terminals.h",
+      "src/versus_core_exec.h",
+      "src/versus_core_output_device.h",
+      "src/versus_memory_operators.h"
+    ],
+    "rebuilt_symbol": "__ehhandler$??1WEdit@@UAE@XZ",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_controls_70lx.obj src/versus_window_controls.cpp",
     "link_bindings": {
-      "??1UnnamedNode_4cd0@@QAE@XZ": {
+      "??1WControl@@UAE@XZ": {
         "va": 280058224,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "__ehfuncinfo$??1WEdit@@UAE@XZ": {
+        "va": 281174608,
         "basis": "Retail operand of the complete unwind section."
       },
       "___CxxFrameHandler": {
         "va": 280509012,
         "basis": "Retail operand of the complete unwind section."
-      },
-      "__ehfuncinfo$??1UnnamedRecord_50a0@@QAE@XZ": {
-        "va": 281174608,
-        "basis": "The operand of the frame handler stub at +0xb in the linked image is the function's FuncInfo, which 13.00.9466 leaves unnamed; this key is a label for it. The retail operand is VA 0x10c26250; its 1 unwind state and funclet offsets agree with the linked action table."
       }
     },
     "ltcg_link": {
       "roots": [
-        "?Driver_50a0@@YAXPAVUnnamedRecord_50a0@@00@Z"
+        "?Driver_ControlDestroy@@YAXPAVWLabel@@PAVWButton@@PAVWCoolButton@@PAVWEdit@@PAVWComboBox@@PAVWTrackBar@@PAVWEditTerminal@@PAVWListBox@@PAVWItemBox@@PAVWControl@@@Z",
+        "?Driver_ButtonCreate@@YAXPAEPAVWWindow@@P6GJPAUHWND__@@IIJ@ZHVFDelegate@@4K@Z",
+        "?Driver_ItemBoxCreate@@YAXPAVWItemBox@@PAPAVWWindow@@PAH@Z"
       ],
       "stubs": [
-        "??1UnnamedRoot_2146b0@@QAE@XZ",
-        "?DeletingDestructor@UnnamedRoot_2146b0@@UAEPAXI@Z",
-        "?Release@UnnamedRoot_2146b0@@UAEXXZ",
-        "?RemoveItem@UnnamedNodeList_4cd0@@QAEXABQAVUnnamedNode_4cd0@@@Z",
-        "?Slot0@UnnamedRoot_2146b0@@UAEXXZ",
-        "?Slot2@UnnamedRoot_2146b0@@UAEXXZ",
-        "?Slot3@UnnamedRoot_2146b0@@UAEXXZ",
-        "?Slot4@UnnamedRoot_2146b0@@UAEXXZ",
+        "??1WWindow@@UAE@XZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?AddString@WComboBox@@UAEHPBG@Z",
+        "?CallDefaultProc@WControl@@UAEJIIJ@Z",
+        "?CallDefaultProc@WWindow@@UAEJIIJ@Z",
+        "?CloseWindow@WWindow@@UAEKXZ",
+        "?DoDestroy@WWindow@@UAEXXZ",
+        "?DrawEdges@WWindow@@UAEXPAUHDC__@@PAUtagRECT@@K@Z",
+        "?DrawItem@WButton@@UAEXPAUtagDRAWITEMSTRUCT@@@Z",
+        "?DrawItem@WWindow@@UAEXPAUtagDRAWITEMSTRUCT@@@Z",
+        "?FindString@WComboBox@@UAEHPBG@Z",
+        "?FindStringExact@WComboBox@@UAEHPBG@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GetCount@WComboBox@@UAEHXZ",
+        "?GetCurrent@WComboBox@@UAEHXZ",
+        "?GetLength@WWindow@@UAEHXZ",
+        "?GetPackageName@WWindow@@UAEPBGXZ",
+        "?GetString@WComboBox@@UAE?AVFString@@H@Z",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?GetWindowClassName@WButton@@UAEXPAG@Z",
+        "?GetWindowClassName@WComboBox@@UAEXPAG@Z",
+        "?GetWindowClassName@WCoolButton@@UAEXPAG@Z",
+        "?GetWindowClassName@WEdit@@UAEXPAG@Z",
+        "?GetWindowClassName@WEditTerminal@@UAEXPAG@Z",
+        "?GetWindowClassName@WItemBox@@UAEXPAG@Z",
+        "?GetWindowClassName@WLabel@@UAEXPAG@Z",
+        "?GetWindowClassName@WListBox@@UAEXPAG@Z",
+        "?GetWindowClassName@WTrackBar@@UAEXPAG@Z",
+        "?GetWindowClassName@WWindow@@UAEXPAG@Z",
+        "?NotifyClicked@WButton@@UAEXXZ",
+        "?OnDestroy@WCoolButton@@UAEXXZ",
+        "?OnDestroy@WWindow@@UAEXXZ",
+        "?OnInitDialog@WWindow@@UAEXXZ",
+        "?OnRightButtonDown@WEditTerminal@@UAEXXZ",
+        "?OnRightButtonDown@WListBox@@UAEXXZ",
+        "?OnRightButtonDown@WWindow@@UAEXXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?SelectText@WComboBox@@UAEXPBG@Z",
+        "?Serialize@WWindow@@UAEXAAVFArchive@@@Z",
+        "?SetCurrent@WComboBox@@UAEXH@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?SuperProc@WButton@@2P6GJPAUHWND__@@IIJ@ZA",
+        "?SuperProc@WListBox@@2P6GJPAUHWND__@@IIJ@ZA",
+        "?Unused@FCommandTarget@@UAEXXZ",
+        "?VirtualSlot13@WWindow@@UAEXPAUHWND__@@PAUtagCOPYDATASTRUCT@@@Z",
+        "?VirtualSlot14@WWindow@@UAEXPAUHWND__@@@Z",
+        "?VirtualSlot15@WWindow@@UAEXPAUHWND__@@@Z",
+        "?VirtualSlot16@WWindow@@UAEXKHH@Z",
+        "?VirtualSlot17@WWindow@@UAEXPAH000@Z",
+        "?VirtualSlot18@WWindow@@UAEXHH@Z",
+        "?VirtualSlot19@WWindow@@UAEXH@Z",
+        "?VirtualSlot20@WWindow@@UAEKH@Z",
+        "?VirtualSlot21@WWindow@@UAEXK@Z",
+        "?VirtualSlot22@WEditTerminal@@UAEXG@Z",
+        "?VirtualSlot22@WWindow@@UAEXG@Z",
+        "?VirtualSlot23@WWindow@@UAEXG@Z",
+        "?VirtualSlot24@WWindow@@UAEXXZ",
+        "?VirtualSlot25@WWindow@@UAEXXZ",
+        "?VirtualSlot26@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot26@WWindow@@UAEXXZ",
+        "?VirtualSlot27@WWindow@@UAEXK@Z",
+        "?VirtualSlot28@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot28@WWindow@@UAEXXZ",
+        "?VirtualSlot29@WWindow@@UAEKXZ",
+        "?VirtualSlot30@WWindow@@UAEXIJ@Z",
+        "?VirtualSlot31@WWindow@@UAEXIJ@Z",
+        "?VirtualSlot32@WWindow@@UAEXIJ@Z",
+        "?VirtualSlot33@WWindow@@UAEXXZ",
+        "?VirtualSlot34@WWindow@@UAEXXZ",
+        "?VirtualSlot36@WWindow@@UAEXPAUtagMEASUREITEMSTRUCT@@@Z",
+        "?VirtualSlot38@WWindow@@UAEXXZ",
+        "?VirtualSlot39@WWindow@@UAEXXZ",
+        "?VirtualSlot40@WWindow@@UAEXXZ",
+        "?VirtualSlot41@WWindow@@UAEXXZ",
+        "?VirtualSlot42@WWindow@@UAEXXZ",
+        "?VirtualSlot43@WWindow@@UAEXXZ",
+        "?VirtualSlot44@WWindow@@UAEXK@Z",
+        "?VirtualSlot45@WWindow@@UAEXKUFPoint@@@Z",
+        "?VirtualSlot46@WWindow@@UAEXXZ",
+        "?VirtualSlot47@WWindow@@UAEXXZ",
+        "?VirtualSlot48@WWindow@@UAEXXZ",
+        "?VirtualSlot49@WWindow@@UAEXXZ",
+        "?VirtualSlot51@WWindow@@UAEXXZ",
+        "?VirtualSlot52@WWindow@@UAEXXZ",
+        "?VirtualSlot53@WWindow@@UAEXPAVWDragInterceptor@@K@Z",
+        "?VirtualSlot54@WWindow@@UAEKXZ",
+        "?VirtualSlot9@WButton@@UAEKIIJ@Z",
+        "?VirtualSlot9@WComboBox@@UAEKIIJ@Z",
+        "?VirtualSlot9@WEdit@@UAEKIIJ@Z",
+        "?VirtualSlot9@WListBox@@UAEKIIJ@Z",
+        "?VirtualSlot9@WTrackBar@@UAEKIIJ@Z",
+        "?VirtualSlot9@WWindow@@UAEKIIJ@Z",
+        "?WndProc@WComboBox@@UAEJIIJ@Z",
+        "?WndProc@WWindow@@UAEJIIJ@Z",
         "___CxxFrameHandler",
-        "__except_list",
-        "__imp_?ReleaseSlot@UnnamedRecord_50a0@@QAEXXZ"
+        "__except_list"
       ],
-      "rebuilt_offset": 1312,
-      "rebuilt_address": 268439840,
+      "rebuilt_offset": 3696,
+      "rebuilt_address": 268442224,
+      "symbols": {
+        "??1WControl@@UAE@XZ": 268439968,
+        "__ehfuncinfo$??1WEdit@@UAE@XZ": 268446060,
+        "___CxxFrameHandler": 268442175
+      },
       "fields": [
         [
           5,
           "rel32",
-          "??1UnnamedNode_4cd0@@QAE@XZ"
+          "??1WControl@@UAE@XZ"
         ],
         [
           11,
           "abs",
-          "__ehfuncinfo$??1UnnamedRecord_50a0@@QAE@XZ"
+          "__ehfuncinfo$??1WEdit@@UAE@XZ"
         ],
         [
           16,
           "rel32",
           "___CxxFrameHandler"
         ]
-      ],
-      "symbols": {
-        "??1UnnamedNode_4cd0@@QAE@XZ": 268439648,
-        "__ehfuncinfo$??1UnnamedRecord_50a0@@QAE@XZ": 268443740,
-        "___CxxFrameHandler": 268439800
-      }
-    },
-    "identification": "Unwind section of versus-vd-50a0: its frame handler at VA 0x10bcebda (the handler that function installs) and the 10 bytes of unwind funclets before it, which the FuncInfo the handler loads names. Rebuilt from the same link-time code generation link as that function.",
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/GL"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
-    },
-    "match": {
-      "bytes_sha256": "bfb49af952bc069e587750cd20f85a83304f2393f456b68a8f36f1e064bb05a2",
-      "inputs_sha256": "63ccbcc11413a64ed153f58f341310c4cc18aa826b1b73454015a1ee63054a6c"
+      ]
     }
   },
   {
@@ -88014,7 +88237,7 @@
     },
     "match": {
       "bytes_sha256": "5195253ac5c3028089102d3a158cd801454de4de7c52fdad525d4f8d4c8295ea",
-      "inputs_sha256": "8069a595217005e9845e8e3818d41d54f8135fe090aa72aed41e9f77d1fdb31c"
+      "inputs_sha256": "56a4887da9c479c1c32da9f37acf0a16c8174af80eebef6447c7659f7b6aabaf"
     }
   },
   {
@@ -88273,7 +88496,7 @@
     },
     "match": {
       "bytes_sha256": "fe8dd1b014206fb54c47e004b5b0b8dc1ecd6d5b8f95a93e29542a4625144f29",
-      "inputs_sha256": "565487efc9c69b1dbf539a0205fc5b3f14dae2c612796fe1e0b67069df7a65d7"
+      "inputs_sha256": "a9dd8913e28ed70a444d17c3f0d1d8a0132ebc8577173020e5a012f7a3e7baaa"
     }
   },
   {
@@ -88451,7 +88674,7 @@
     },
     "match": {
       "bytes_sha256": "ea64001bbcc32610e9317703b6f5d0a892bfd5d9a2c75793ff3668042fcafd7a",
-      "inputs_sha256": "272ad2d08f71c493408c066418e866ca9a803b67bf92f2619f149f8cbe3b7e12"
+      "inputs_sha256": "355f62af2a8f9fe1d4b3694c7f4c854af24f836e65eb49b120fc5fd5afe8acb5"
     }
   },
   {
@@ -97728,7 +97951,9 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_malloc.h",
-      "src/versus_core_archive.h"
+      "src/versus_core_archive.h",
+      "src/versus_vector_pair.h",
+      "src/versus_core_math.h"
     ],
     "rebuilt_symbol": "__ehhandler$?Serialize@UnnamedPrimitive_af0d0@@QAEXAAVFArchive@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -97813,7 +98038,7 @@
     },
     "match": {
       "bytes_sha256": "4a1f4ba5f8cbee2fdff0a6eee152e908d5b9b673068708dd5a43fa4b60fdbebe",
-      "inputs_sha256": "0247f89626f1b0b81ee0fd065ceba36305784d1cea22f34d9f43f6adc27a4539"
+      "inputs_sha256": "f6bab2063c5e88210299e2d42f72f11618413b45d149208c824dfc559185bd0f"
     }
   },
   {

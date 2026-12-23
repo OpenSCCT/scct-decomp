@@ -12,14 +12,6 @@ extern "C" __declspec(dllimport) void __cdecl qsort(
 int __cdecl CompareClassUse(const void *A, const void *B);  // RVA 0x3b8b0
 
 // FClassObjectIterator::operator++, as the constructor calls it
-__declspec(noinline) FClassObjectIterator &FClassObjectIterator::First()
-{
-    while (++Index < Array->Num()
-           && (!(*Array)(Index) || !(*Array)(Index)->IsA(&UClass::PrivateStaticClass)))
-        ;
-    return *this;
-}
-
 // UClass::AssignPrime
 __declspec(noinline) void UClass::AssignPrime()
 {

@@ -60,6 +60,14 @@ public:
 
 template<class T> class TArray : public FArray {
 public:
+    TArray() {}
+    TArray(const TArray &Other)
+    {
+        ArrayNum = ArrayMax = Other.ArrayNum;
+        if (ArrayMax)
+            Data = GMalloc->Malloc(ArrayMax * sizeof(T), L"Farray::protectedcstor");
+        appMemcpy(Data, Other.Data, ArrayNum * sizeof(T));
+    }
     ~TArray() { Remove(0, ArrayNum); }
     INT Num() const { return ArrayNum; }
     T &operator()(INT Index) { return ((T *)Data)[Index]; }
@@ -86,6 +94,8 @@ public:
         FArray::Remove(Index, Count, sizeof(T));
     }
     void Empty() { FArray::Empty(); }
+    void Empty(INT Slack);
+    TArray &operator=(const TArray &Other);
 };
 
 struct FNamedBone {
@@ -413,22 +423,9 @@ template<class T> inline void CopyArray(TArray<T> &To, const TArray<T> &From)
     }
 }
 
-// FAKEMATCH: the original is the copy constructor of TArray<T>.
-template<class T> __declspec(noinline) void ConstructArray(TArray<T> *To, const TArray<T> &From)
-{
-    new(To) TArray<T>;
-    To->ArrayNum = To->ArrayMax = From.ArrayNum;
-    if (To->ArrayMax)
-        To->Data = GMalloc->Malloc(To->ArrayMax * sizeof(T), L"Farray::protectedcstor");
-    appMemcpy(To->Data, From.Data, To->ArrayNum * sizeof(T));
-}
-
 __declspec(noinline) AnalogTrack::AnalogTrack(const AnalogTrack &Other)
-    : Flags(Other.Flags)
+    : Flags(Other.Flags), KeyQuat(Other.KeyQuat), KeyPos(Other.KeyPos), KeyTime(Other.KeyTime)
 {
-    ConstructArray(&KeyQuat, Other.KeyQuat);
-    ConstructArray(&KeyPos, Other.KeyPos);
-    ConstructArray(&KeyTime, Other.KeyTime);
 }
 
 __declspec(noinline) AnalogTrack::~AnalogTrack() {}
@@ -448,24 +445,23 @@ inline void *operator new(unsigned int Size, TArray<AnalogTrack> &Array)
     return &Array(Index);
 }
 
-// FAKEMATCH: the original is TArray<AnalogTrack>::Empty(Slack).
-__declspec(noinline) void EmptyTracks(TArray<AnalogTrack> &Array, INT Slack)
+// TArray<AnalogTrack>::Empty and operator=
+template<> __declspec(noinline) void TArray<AnalogTrack>::Empty(INT Slack)
 {
-    for (INT i = 0; i < Array.ArrayNum; i++)
-        (&Array(i))->~AnalogTrack();
-    ((FArray &)Array).Empty(sizeof(AnalogTrack), Slack);
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~AnalogTrack();
+    FArray::Empty(sizeof(AnalogTrack), Slack);
 }
 
-// FAKEMATCH: the original is TArray<AnalogTrack>::operator=.
-__declspec(noinline) TArray<AnalogTrack> &CopyTracks(TArray<AnalogTrack> &To,
-    const TArray<AnalogTrack> &From)
+template<> __declspec(noinline) TArray<AnalogTrack> &TArray<AnalogTrack>::operator=(
+    const TArray<AnalogTrack> &Other)
 {
-    if (&To != &From) {
-        EmptyTracks(To, From.ArrayNum);
-        for (INT i = 0; i < From.ArrayNum; i++)
-            new(To) AnalogTrack(From(i));
+    if (this != &Other) {
+        Empty(Other.ArrayNum);
+        for (INT i = 0; i < Other.ArrayNum; i++)
+            new(*this) AnalogTrack(Other(i));
     }
-    return To;
+    return *this;
 }
 
 __declspec(noinline) MotionChunk &MotionChunk::operator=(const MotionChunk &Other)
@@ -476,7 +472,7 @@ __declspec(noinline) MotionChunk &MotionChunk::operator=(const MotionChunk &Othe
     Flags = Other.Flags;
     RootTrack = Other.RootTrack;
     CopyArray(BoneIndices, Other.BoneIndices);
-    CopyTracks(AnimTracks, Other.AnimTracks);
+    AnimTracks = Other.AnimTracks;
     return *this;
 }
 

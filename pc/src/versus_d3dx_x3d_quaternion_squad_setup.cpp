@@ -1,23 +1,7 @@
 // versus_d3dx_x3d_quaternion_squad_setup.cpp -- D3DX 3DNow! quaternion squad setup routine
 
 #include "d3dx_math_cpu_implementations.h"
-
-// Constants of the D3DX 3DNow! math routines. Their names are not recovered.
-extern "C" unsigned __int64 unk_10bec318;
-extern "C" unsigned __int64 unk_10bec328;
-extern "C" unsigned __int64 unk_10bec338;
-extern "C" unsigned __int64 unk_10bec340;
-extern "C" unsigned __int64 unk_10bec348;
-extern "C" unsigned __int64 unk_10bec350;
-extern "C" unsigned __int64 unk_10bec370;
-extern "C" unsigned __int64 unk_10bec388;
-extern "C" unsigned __int64 unk_10bec3d0;
-extern "C" unsigned __int64 unk_10beca60;
-
-// Helpers of the D3DX 3DNow! math routines. Their names and signatures are not recovered.
-extern "C" void sub_10b97bc0();
-extern "C" void sub_10b981a0();
-extern "C" void sub_10b982c0();
+#include "versus_d3dx_x3d_constants.h"
 
 // x3d_D3DXQuaternionSquadSetup
 // ORIGINAL-ASM: hand-scheduled 3DNow! code. femms sits between pop ebp and ret, which no

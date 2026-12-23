@@ -4,18 +4,11 @@
 #include "versus_malloc.h"
 #include "versus_arrays.h"
 #include "versus_shader_declaration.h"
+#include "versus_d3d_shader_generator.h"
 
 inline void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 
 struct FD3DVertexShader;
-
-// Writes and assembles the vertex shader for a set of flags. Its one function is recorded from
-// versus_d3d_vertex_shader_generator.cpp, which this file is linked with.
-struct UnnamedShaderGenerator {
-    class UD3DRenderDevice *RenDev;
-
-    DWORD GenerateShader(DWORD Flags);                      // 0x6ae90
-};
 
 class UD3DRenderDevice {
 public:

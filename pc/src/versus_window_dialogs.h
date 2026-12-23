@@ -18,7 +18,6 @@ public:
     {
         ControlId = InDialogId;
     }
-    ~WDialog();
     virtual void Show(UBOOL bShow);
     virtual void OnInitDialog();
     virtual INT VirtualSlot58(HINSTANCE Instance);              // opens it and waits for its end

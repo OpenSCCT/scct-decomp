@@ -9,7 +9,6 @@
 #include "versus_core_archive.h"
 #include "versus_core_math.h"
 
-
 class UObject;
 
 // UE2 FCompactIndex (UnArc.h); operator<< is RVA 0x1ea40 (Ar in ESI, index in EDI).
@@ -25,6 +24,8 @@ public:
     void* Data;
     INT ArrayNum;
     INT ArrayMax;
+    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
+    ~FArray();                                           // RVA 0xf250
     INT Num() const { return ArrayNum; }
     INT Add(INT Count, INT ElementSize);                 // RVA 0x44e0
     void Empty(INT ElementSize, INT Slack);              // RVA 0x4550
@@ -69,44 +70,7 @@ template<class T> inline void* operator new(unsigned int Size, TArray<T>& Array)
     return &Array(Array.Add());
 }
 
-// Array storage owned by the entry; FArray::~FArray is RVA 0xf250.
-class FUnnamedEntryArray
-{
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FUnnamedEntryArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FUnnamedEntryArray();
-};
-
-// 0x34-byte entry (name not recovered): constructor RVA 0xcd0e0,
-// destructor RVA 0xa4770, serializer RVA 0x107440.
-class FUnnamedEntry_34
-{
-public:
-    UObject* Object;                    // +00
-    FUnnamedEntryArray Array;           // +04
-    INT unk_10[9];                         // +10
-    __declspec(noinline) FUnnamedEntry_34() {}
-    __declspec(noinline) ~FUnnamedEntry_34() {}
-    friend FArchive& operator<<(FArchive& Ar, FUnnamedEntry_34& E);
-};
-
-class FUnnamedRecord_109e80
-{
-public:
-    INT Unknown0;                       // +00
-    UObject* Object;                    // +04
-    INT Indices[7];                     // +08..+20
-    INT Value24;                        // +24
-    FMatrix Matrix;                     // +28
-    FVector Vector68;                   // +68
-    FVector Vector74;                   // +74
-    FVector Vector80;                   // +80
-    TArray<FUnnamedEntry_34> Entries;   // +8c
-    friend FArchive& operator<<(FArchive& Ar, FUnnamedRecord_109e80& R);
-};
+#include "versus_model_elements.h"
 
 // RVA 0x10a010 (Ar in ESI, matrix in EAX)
 FArchive& operator<<(FArchive& Ar, FMatrix& M)
@@ -190,6 +154,8 @@ FArchive& operator<<(FArchive& Ar, FCompactIndex& I)
         I.Value = -I.Value;
     return Ar;
 }
+__declspec(noinline) FUnnamedEntry_34::FUnnamedEntry_34() {}
+__declspec(noinline) FUnnamedEntry_34::~FUnnamedEntry_34() {}
 // Body not recovered here; defined only so the linker gives RVA 0x107440
 // retail's register convention (Ar in ESI, entry in EAX).
 FArchive& operator<<(FArchive& Ar, FUnnamedEntry_34& E)

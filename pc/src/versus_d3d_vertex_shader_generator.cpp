@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_shader_source.h"
+#include "versus_d3d_shader_generator.h"
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(char *Buffer, const char *Format, ...);
 
@@ -16,12 +17,6 @@ public:
 
     unsigned char unk_0[0x40dc];
     UBOOL UseHardwareVS;                // 0x40dc
-};
-
-struct UnnamedShaderGenerator {
-    UD3DRenderDevice *RenDev;
-
-    DWORD GenerateShader(DWORD Flags);
 };
 
 // Adds a string to the shader source.

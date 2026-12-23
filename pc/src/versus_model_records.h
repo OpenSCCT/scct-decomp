@@ -2,6 +2,8 @@
 #ifndef VERSUS_MODEL_RECORDS_H
 #define VERSUS_MODEL_RECORDS_H
 
+#include "versus_integer_types.h"
+
 // The names follow the addresses of the functions that save them; the original names are not known.
 
 struct FUnnamedBulk_c3280 {
@@ -9,7 +11,7 @@ struct FUnnamedBulk_c3280 {
 };
 
 // Two numbers saved as compact indices (0x10a1b0).
-struct UnnamedElement_4 {
+struct FUnnamedPair_10a1b0 {
     _WORD A;
     SWORD B;
 };

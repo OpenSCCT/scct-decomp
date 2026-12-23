@@ -4,6 +4,7 @@
 // The element types are not identified; each is described by what its serializer reads.
 #include "versus_object_construction.h"
 #include "versus_core_archive.h"
+#include "versus_vector_pair.h"
 
        // RVA 0x1ea40
 inline FArchive &operator<<(FArchive &Ar, FVector &V)
@@ -73,18 +74,6 @@ struct FObjectVector {
         return Ar << V.Object << V.X << V.Y << V.Z;
     }
 };
-
-// Two vectors; the first component of each has a default. Its serializer is at RVA 0x860d0.
-struct FUnnamedPair_860d0 {
-    FUnnamedPair_860d0()
-    {
-        A.X = 1.f;
-        B.X = 0.f;
-    }
-    FVector A;
-    FVector B;
-};
-FArchive &operator<<(FArchive &Ar, FUnnamedPair_860d0 &P);
 
 #include "versus_core_pos_norm_tex_vertex.h"
 

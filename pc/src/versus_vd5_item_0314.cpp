@@ -6,7 +6,7 @@
 //            element serializer is inlined (an object, a 4-byte-item array, a
 //            QWORD and an INT, plus a version-gated record when ArVer >= 0x74).
 //  0x109930  TArray<UnnamedElement_38>: array in EBX, archive on the stack.
-//  0x1099f0  TArray<UnnamedElement_4>: archive in EAX, array on the stack.
+//  0x1099f0  TArray<FUnnamedPair_10a1b0>: archive in EAX, array on the stack.
 // Callees are written out so the link gives each call its retail register
 // convention. Several of them also match retail (listed near the end); the
 // ones built from Touch() calls, and the 4-byte-item array serializer at
@@ -19,7 +19,6 @@
 #include "versus_core_math.h"
 #include "versus_cache_ids.h"
 #include "versus_integer_types.h"
-#include "versus_model_records.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -135,10 +134,11 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
+#include "versus_model_elements.h"
+
 // Sub-records of the 0x70-byte element (neutral names).
 // +0x08 is a TArray of 4-byte items; its serializer (RVA 0xc3280) is a
 // separate instantiation with a bulk path, stood in here.
-struct UnnamedRecord_c : public FArray {};      // serializer RVA 0xc3280
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedRecord_c &A)
 {
     Ar.CountBytes(A.ArrayNum * 4, A.ArrayMax * 4);
@@ -147,29 +147,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedRecord_c &A)
     Ar.Serialize(A.Data, A.ArrayNum * 4);
     return Ar;
 }
-struct UnnamedVec_18
-{
-    BYTE unk_0[0x18];
-    UnnamedVec_18();            // RVA 0x10a6b0
-    ~UnnamedVec_18();           // RVA 0xa8df0
-};
-FArchive &operator<<(FArchive &Ar, UnnamedVec_18 &V);   // RVA 0xe5b80
 BYTE CeilLogTwo_12050(INT V);                          // RVA 0x12050
-// Polymorphic record (vtable 0x10c03ac8): ctor RVA 0x10a5c0, serializer RVA 0x10a6c0.
-class UnnamedRecord_50
-{
-public:
-    UnnamedRecord_50();
-    ~UnnamedRecord_50();
-    virtual void V00();
-    UnnamedVec_18 V[2];         // +0x04, +0x1c
-    BYTE B34;                   // +0x34
-    INT I38;                    // +0x38
-    INT I3c;                    // +0x3c
-    INT I40, I44;
-    INT I48;                    // +0x48
-    BYTE B4c, B4d;              // +0x4c
-};
 __declspec(noinline) UnnamedRecord_50::UnnamedRecord_50() {}
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedRecord_50 &R)
 {
@@ -181,28 +159,6 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedRecord_50 &R)
     return Ar;
 }
 
-// 0x70-byte polymorphic element (vtable 0x10c03b18): ctor RVA 0x10a550,
-// dtor RVA 0x9a8d90 (non-virtual: TArray::Empty calls it directly).
-class UnnamedElement_70
-{
-public:
-    virtual void V00();
-    UObject *Object;            // +0x04
-    UnnamedRecord_c RecordA;    // +0x08
-    UnnamedRecord_50 RecordB;   // +0x14
-    QWORD Value64;              // +0x64
-    INT Value6c;                // +0x6c
-    UnnamedElement_70();
-    ~UnnamedElement_70();
-
-    friend FArchive &operator<<(FArchive &Ar, UnnamedElement_70 &E)
-    {
-        Ar << E.Object << E.RecordA << E.Value64 << E.Value6c;
-        if (Ar.Ver() >= 0x74)
-            Ar << E.RecordB;
-        return Ar;
-    }
-};
 __declspec(noinline) UnnamedElement_70::UnnamedElement_70() {}
 __declspec(noinline) UnnamedElement_70::~UnnamedElement_70() { Touch(&Object); Touch(&Object); Touch(this); }
 
@@ -216,12 +172,6 @@ inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
     return Ar << V.X << V.Y << V.Z;
 }
-struct UnnamedItem_28
-{
-    FVector A;                  // +0x00
-    FVector B;                  // +0x0c
-    FLOAT C[4];                 // +0x18
-};
 template <> inline void TArray<UnnamedItem_28>::Empty(INT Slack)
 {
     FArray::Empty(sizeof(UnnamedItem_28), Slack);
@@ -236,35 +186,12 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedItem_28 &I)
         Ar << I.B;
     return Ar;
 }
-struct UnnamedResource_1c
-{
-    virtual void V00();
-    TArray<UnnamedItem_28> Items;   // +0x04
-    QWORD CacheId;                  // +0x10
-    INT Revision;                   // +0x18
-    UnnamedResource_1c();
-};
 __declspec(noinline) UnnamedResource_1c::UnnamedResource_1c()
 {
     CacheId = GCacheIdCounter++ * 256 + 0xe1;
     Revision = 0;
 }
 
-// 0x38-byte element: ctor RVA 0x10a220 (this in EAX), dtor RVA 0x9a8c70,
-// serializer RVA 0x10a350 (element in EAX, archive on the stack).
-struct UnnamedElement_38
-{
-    UnnamedResource_1c Res;         // +0x00
-    INT Value1c;                    // +0x1c
-    UObject *Object;                // +0x20
-    INT Value24;                    // +0x24
-    INT Value28;                    // +0x28
-    INT Value2c;                    // +0x2c
-    INT Value30;                    // +0x30
-    INT Value34;                    // +0x34
-    UnnamedElement_38();
-    ~UnnamedElement_38();
-};
 __declspec(noinline) UnnamedElement_38::UnnamedElement_38()
     : Value1c(0), Value24(0), Value28(-1), Value2c(-1), Value30(0), Value34(0)
 {
@@ -282,12 +209,12 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_38 &E)
 
 // With no destructor to run, Empty reduces to FArray::Empty and retail
 // inlines it here (written as an inline specialisation).
-template <> inline void TArray<UnnamedElement_4>::Empty(INT Slack)
+template <> inline void TArray<FUnnamedPair_10a1b0>::Empty(INT Slack)
 {
-    FArray::Empty(sizeof(UnnamedElement_4), Slack);
+    FArray::Empty(sizeof(FUnnamedPair_10a1b0), Slack);
 }
 
-__declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_4 &E)
+__declspec(noinline) FArchive &operator<<(FArchive &Ar, FUnnamedPair_10a1b0 &E)
 {
     INT V = E.A;
     Ar << AR_INDEX(V);
@@ -307,7 +234,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_4 &E)
 // operator<< above:
 //   RVA 0x1097c0  operator<<(FArchive&, TArray<UnnamedElement_70>&)
 //   RVA 0x109930  operator<<(FArchive&, TArray<UnnamedElement_38>&)
-//   RVA 0x1099f0  operator<<(FArchive&, TArray<UnnamedElement_4>&)
+//   RVA 0x1099f0  operator<<(FArchive&, TArray<FUnnamedPair_10a1b0>&)
 // (also matching: 0x10a550 UnnamedElement_70 ctor, 0x10a350 / 0x10a480 /
 // 0x10a1b0 element serializers, 0x10a3d0 TArray<UnnamedItem_28> serializer.)
 
@@ -326,7 +253,7 @@ struct UnnamedOwner
     BYTE unk_0[0xa4];
     UnnamedPart_a4 PartA4;                      // +0xa4
     UnnamedRecord_c ArrayB0;                    // +0xb0
-    TArray<UnnamedElement_4> ArrayBc;           // +0xbc
+    TArray<FUnnamedPair_10a1b0> ArrayBc;           // +0xbc
     UnnamedPart_c8 PartC8;                      // +0xc8
     TArray<UnnamedElement_38> ArrayD4;          // +0xd4
     TArray<UnnamedElement_70> ArrayE0;          // +0xe0

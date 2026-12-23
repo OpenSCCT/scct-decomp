@@ -2,31 +2,7 @@
 
 #include "d3dx_math_cpu_implementations.h"
 #include "versus_d3dx_x3d_inline_helpers.h"
-
-// Constants of the D3DX 3DNow! math routines. Their names are not recovered.
-extern "C" unsigned __int64 unk_10bec2f0;
-extern "C" unsigned __int64 unk_10c3e898;
-extern "C" unsigned __int64 unk_10c3e89c;
-extern "C" unsigned __int64 unk_10c3e8a8;
-extern "C" unsigned __int64 unk_10c3e8ac;
-extern "C" unsigned __int64 unk_10c3e8b4;
-extern "C" unsigned __int64 unk_10c3e8c8;
-extern "C" unsigned __int64 unk_10c3e8cc;
-extern "C" unsigned __int64 unk_10c3e8d0;
-extern "C" unsigned __int64 unk_10c3e8d4;
-extern "C" unsigned __int64 unk_10c3e8d8;
-extern "C" unsigned __int64 unk_10c3e8dc;
-extern "C" unsigned __int64 unk_10c3e8e0;
-extern "C" unsigned __int64 unk_10c3e8e4;
-extern "C" unsigned __int64 unk_10c3e8e8;
-extern "C" unsigned __int64 unk_10c3e8ec;
-extern "C" unsigned __int64 unk_10c3e8f0;
-extern "C" unsigned __int64 unk_10c3e8f4;
-extern "C" unsigned __int64 unk_10c3e8f8;
-
-// Helpers of the D3DX 3DNow! math routines. Their names and signatures are not recovered.
-extern "C" void sub_10b97ac0();
-extern "C" void sub_10b97bc0();
+#include "versus_d3dx_x3d_constants.h"
 
 // x3d_D3DXMatrixIdentity
 // ORIGINAL-ASM: hand-scheduled 3DNow! code, kept as the instructions of a naked function.

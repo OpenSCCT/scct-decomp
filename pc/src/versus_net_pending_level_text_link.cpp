@@ -54,17 +54,6 @@ UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, DWORD &Value)
     return 0;
 }
 
-// 0x12440
-UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, INT &Value)
-{
-    const TCHAR *Found = appStrfind(Stream, Match);
-    if (Found) {
-        Value = appAtoi(Found + appStrlen(Match));
-        return 1;
-    }
-    return 0;
-}
-
 // 0x12480
 UBOOL ParseUBOOL(const TCHAR *Stream, const TCHAR *Match, UBOOL &Value)
 {

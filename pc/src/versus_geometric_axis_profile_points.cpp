@@ -123,16 +123,6 @@ public:
 extern "C" __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Count,
     unsigned int Width, int (__cdecl *Compare)(const void *, const void *));
 
-// FAKEMATCH: the original is FArray::Add (0x44e0), for the calls retail left out of line.
-struct FArrayCall : public FArray {
-    INT AddCall(INT Count, INT ElementSize);
-};
-
-inline INT AddEdge(TArray<FElementEdge> &Edges)
-{
-    return ((FArrayCall &)Edges).AddCall(1, sizeof(FElementEdge));
-}
-
 // CompareElementEdges
 // Orders edges by position.
 int __cdecl CompareElementEdges(const void *A, const void *B)
@@ -155,10 +145,10 @@ FAxisProfile::FAxisProfile(FGeometricBuildNode *InNode, INT InAxis)
         FVector First, Second;
         if ((*Each)->Clip(First, Second, Node->Min, Node->Max)) {
             if ((&First.X)[Axis] == (&Second.X)[Axis])
-                Edges(AddEdge(Edges)) = FElementEdge((&First.X)[Axis], 3);
+                Edges.AddItem(FElementEdge((&First.X)[Axis], 3));
             else {
-                Edges(AddEdge(Edges)) = FElementEdge((&First.X)[Axis], 1);
-                Edges(AddEdge(Edges)) = FElementEdge((&Second.X)[Axis], 2);
+                Edges.AddItem(FElementEdge((&First.X)[Axis], 1));
+                Edges.AddItem(FElementEdge((&Second.X)[Axis], 2));
             }
         }
     }

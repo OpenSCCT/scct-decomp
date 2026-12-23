@@ -9,8 +9,7 @@ inline FLOAT appSqrt(FLOAT Value) { return ((FLOAT)sqrt(Value)); }
 inline FLOAT Abs(FLOAT Value) { return Value >= 0.0f ? Value : -Value; }
 inline FLOAT Max(FLOAT A, FLOAT B) { return A >= B ? A : B; }
 
-class FVector {
-public:
+struct FVector {
     FLOAT X;
     FLOAT Y;
     FLOAT Z;
@@ -36,7 +35,7 @@ struct FRange {
     FLOAT Min;
 
     FLOAT GetCenter() const { return (Min + Max) * 0.5f; }
-    FLOAT GetRand();                                        // RVA 0xaf020
+    FLOAT GetRand() const;                                        // RVA 0xaf020
 };
 
 struct FRangeVector {
@@ -44,7 +43,7 @@ struct FRangeVector {
     FRange Y;
     FRange Z;
 
-    FVector GetRand();                                      // RVA 0xaf050
+    FVector GetRand() const;                                      // RVA 0xaf050
 };
 
 // A box whose corners span exactly one unit along X is empty.

@@ -15,6 +15,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_vector_pair.h"
 
 #pragma pack(push, 4)
 
@@ -77,49 +78,23 @@ template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
     return Ar;
 }
 
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    friend FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
-};
-
-struct FRange
-{
-    FLOAT Min, Max;
-    FLOAT GetRand();
-};
+inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 
 // The FRange::GetRand body; retail inlines it into FRangeVector::GetRand while
 // keeping an out-of-line FRange::GetRand.
 inline FLOAT RangeRand(const FRange &R) { return R.Max + (R.Min - R.Max) * appFrand(); }
 
-struct FRangeVector
-{
-    FRange X, Y, Z;
-    FVector GetRand();
-};
-
 // RVA 0xaf020.
-__declspec(noinline) FLOAT FRange::GetRand()
+__declspec(noinline) FLOAT FRange::GetRand() const
 {
     return RangeRand(*this);
 }
 
 // RVA 0xaf050.
-FVector FRangeVector::GetRand()
+FVector FRangeVector::GetRand() const
 {
     return FVector(RangeRand(X), RangeRand(Y), RangeRand(Z));
 }
-
-// 0x18-byte bounding box as the retail serializer treats it (see 0x860d0).
-struct FUnnamedPair_860d0
-{
-    FVector A;
-    FVector B;
-};
 
 // Restated from published RVA 0x860d0.
 FArchive &operator<<(FArchive &Ar, FUnnamedPair_860d0 &P)
@@ -132,11 +107,6 @@ FArchive &operator<<(FArchive &Ar, FUnnamedPair_860d0 &P)
     }
     return Ar;
 }
-
-struct FUnnamedVec4_86060
-{
-    FLOAT X, Y, Z, W;
-};
 
 // Restated from published RVA 0x86060.
 FArchive &operator<<(FArchive &Ar, FUnnamedVec4_86060 &V)
@@ -267,12 +237,7 @@ inline FArchive &operator<<(FArchive &Ar, FUnnamedTriple_a5a80 &T) { return Ar <
 struct FUnnamedPair_a7400 { INT A, B; };
 inline FArchive &operator<<(FArchive &Ar, FUnnamedPair_a7400 &P) { return Ar << P.A << P.B; }
 
-class FColor
-{
-public:
-    BYTE B, G, R, A;
-    friend FArchive &operator<<(FArchive &Ar, FColor &C) { return Ar << C.R << C.G << C.B << C.A; }
-};
+inline FArchive &operator<<(FArchive &Ar, FColor &C) { return Ar << C.R << C.G << C.B << C.A; }
 
 // 0x38-byte entry serialized by 0xaf4e0 (not part of this item).
 struct FUnnamedEntry_af4e0

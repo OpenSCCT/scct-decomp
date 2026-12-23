@@ -3692,7 +3692,8 @@
       "src/versus_arrays.h",
       "src/versus_core_output_device.h",
       "src/versus_output_device.h",
-      "src/versus_core_feedback_context.h"
+      "src/versus_core_feedback_context.h",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "?ReadToken@@YAPBGPBGPAGHK@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3740,6 +3741,7 @@
         "?IsA@UObject@@QBEKPAVUClass@@@Z",
         "?NameHash@FName@@2PAPAUFNameEntry@@A",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?OtherWork@@YAXXZ",
         "?PackageClass_ResolveName@@3VUClass@@A",
         "?Remove@FArray@@QAEXHHH@Z",
         "?Text_CR@@3QBGB",
@@ -3767,7 +3769,7 @@
         "__imp__wcsstr",
         "__imp__wcstoul"
       ],
-      "rebuilt_offset": 1088,
+      "rebuilt_offset": 4160,
       "rebuilt_address": 268439616,
       "fields": [
         [
@@ -3825,8 +3827,17 @@
     },
     "match": {
       "bytes_sha256": "239fe36da2742e19df06ac64730b8978e52057e0188febcdc8a9e08ddfc72025",
-      "inputs_sha256": "d3d7a20f51deddeee1715596244c429783b11580a1b02d557af7c4c7125ad825"
-    }
+      "inputs_sha256": "30607f884aed6cc045f0776c638d9a132833ba84c867f0a0fb866c944c6875c2"
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+      }
+    ]
   },
   {
     "id": "versus-vd-54140",
@@ -7423,7 +7434,8 @@
       "src/versus_app_memzero.h",
       "src/versus_read_token.cpp",
       "src/versus_output_device.h",
-      "src/versus_core_feedback_context.h"
+      "src/versus_core_feedback_context.h",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "?ImportText@UStrProperty@@UBEPBGPBGPAEH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -7467,6 +7479,7 @@
         "?IsA@UObject@@QBEKPAVUClass@@@Z",
         "?NameHash@FName@@2PAPAUFNameEntry@@A",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?OtherWork@@YAXXZ",
         "?PackageClass_ResolveName@@3VUClass@@A",
         "?Remove@FArray@@QAEXHHH@Z",
         "?Text_CR@@3QBGB",
@@ -7494,7 +7507,7 @@
         "__imp__wcsstr",
         "__imp__wcstoul"
       ],
-      "rebuilt_offset": 1024,
+      "rebuilt_offset": 4096,
       "rebuilt_address": 268439552,
       "fields": [
         [
@@ -7514,7 +7527,7 @@
         ]
       ],
       "symbols": {
-        "__chkstk": 268441044,
+        "__chkstk": 268441045,
         "?ReadToken@@YAPBGPBGPAGHK@Z": 268440384,
         "??4FString@@QAEAAV0@PBG@Z": 268440032
       }
@@ -7541,6 +7554,13 @@
           "src/versus_core_feedback_context.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_read_token_ctx.obj src/versus_read_token.cpp"
+      },
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -7554,7 +7574,7 @@
     },
     "match": {
       "bytes_sha256": "6d50ceccac9d086bb3f09867edce297c5c7e819f1552b1b64bf8ab2d5f65b166",
-      "inputs_sha256": "a8b79162b5e5fb00a04f8a97f5b8eaffa4fb101cadd9b8f2c5882bd10edd9be9"
+      "inputs_sha256": "8f3b1b4c8a66920fa7bdf1d399d8d50f1e25e665c35ee930c6e4bc2030559589"
     }
   },
   {
@@ -17571,8 +17591,8 @@
         "__imp__wcsncpy",
         "__imp__wcsstr"
       ],
-      "rebuilt_offset": 1120,
-      "rebuilt_address": 268439648,
+      "rebuilt_offset": 1056,
+      "rebuilt_address": 268439584,
       "fields": [],
       "symbols": {}
     },
@@ -17611,7 +17631,7 @@
     },
     "match": {
       "bytes_sha256": "72e48eb5fce3bf70edb3d9426311ab11ebde95cb1d4f99945189eb9f9a20cccd",
-      "inputs_sha256": "6a0884b6f1285a05fb8f6a64ac6d681d0603bde4be5c0dfdf0fd93170f60661c"
+      "inputs_sha256": "200d7a54e70ec7e01b0fef3d1de75fa404b346a948b97b5745c1085ec6135f2a"
     }
   },
   {
@@ -17633,7 +17653,9 @@
       "src/versus_core_misc.h",
       "src/versus_core_config_cache.h",
       "src/versus_core_globals.h",
-      "src/versus_core_name_table.h"
+      "src/versus_core_name_table.h",
+      "src/versus_program_size_link.cpp",
+      "src/versus_link_bss_base.cpp"
     ],
     "rebuilt_symbol": "?StaticImportObject@@YAPAVUObject@@PAVULevel@@PAVUClass@@PAV1@VFName@@KPBG2PAVUFactory@@4PAVFFeedbackContext@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17766,6 +17788,7 @@
         "?GObjTransientPkg@@3PAVUObject@@A",
         "?Initialized@FName@@2KA",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?OtherWork@@YAXXZ",
         "?ParseParms@@YGXPAVUObject@@PBG@Z",
         "?PrivateStaticClass@UClass@@2V1@A",
         "?PrivateStaticClass@UFactory@@2VUClass@@A",
@@ -17795,7 +17818,7 @@
         "__imp__wcsncpy",
         "__imp__wcsstr"
       ],
-      "rebuilt_offset": 1152,
+      "rebuilt_offset": 4224,
       "rebuilt_address": 268439680,
       "fields": [
         [
@@ -17979,20 +18002,20 @@
         "?Add@FArray@@QAEHHH@Z": 268442672,
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A": 268443080,
         "?First@FClassObjectIterator@@QAEAAV1@XZ": 268439584,
-        "?PrivateStaticClass@UFactory@@2VUClass@@A": 268443086,
+        "?PrivateStaticClass@UFactory@@2VUClass@@A": 268443087,
         "?GError@@3PAVFOutputDevice@@A": 268443076,
         "?GObjTransientPkg@@3PAVUObject@@A": 268443081,
-        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": 268443087,
-        "?PrivateStaticClass@UClass@@2V1@A": 268443085,
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": 268443088,
+        "?PrivateStaticClass@UClass@@2V1@A": 268443086,
         "?CompareFactories@@YAHPBX0@Z": 268439648,
-        "__imp__qsort": 268443096,
-        "?EmptyFilename_1@@3QBGB": 268447944,
-        "__imp___wcsicmp": 268443093,
-        "?ParseParms@@YGXPAVUObject@@PBG@Z": 268443084,
-        "?EmptyFilename_2@@3QBGB": 268447948,
+        "__imp__qsort": 268443097,
+        "?EmptyFilename_1@@3QBGB": 268447948,
+        "__imp___wcsicmp": 268443094,
+        "?ParseParms@@YGXPAVUObject@@PBG@Z": 268443085,
+        "?EmptyFilename_2@@3QBGB": 268447952,
         "?GFileManager@@3PAVFFileManager@@A": 268443077,
         "?appLoadFileToString@@YAKAAVFString@@PBGPAVFFileManager@@@Z": 268440928,
-        "??_C@_11LOCGONAA@?$AA?$AA@": 268447952,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268447956,
         "?UnnamedStripPath_11ec0@@YAPBGPBG@Z": 268441696,
         "??1FString@@QAE@XZ": 268443073,
         "?appLoadFileToArray@@YAKAAV?$TArray@E@@PBGPAVFFileManager@@@Z": 268441488,
@@ -18028,6 +18051,20 @@
           "src/versus_core_output_device.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_static_import_object_link_ctx.obj src/versus_static_import_object_link.cpp"
+      },
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+      },
+      {
+        "id": "ctx-versus-link-bss-base",
+        "inputs": [
+          "src/versus_link_bss_base.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_link_bss_base_ctx.obj src/versus_link_bss_base.cpp"
       }
     ],
     "recipe_evidence": {
@@ -18042,7 +18079,7 @@
     },
     "match": {
       "bytes_sha256": "c36635deea24743e03745f52a58dd1fd1a812d3db0e747bd9b330fdfcaf92bee",
-      "inputs_sha256": "cfd936e2b5c9d45b20d74fda43738dfff196373ee6491cc38dc47c1afb6da709"
+      "inputs_sha256": "0040a55ec10aec026e41eda13a764ee3744fd0d95731ea5f421fd84e87979f74"
     }
   },
   {

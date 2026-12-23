@@ -1,5 +1,5 @@
 // Work item w3 0309: Versus RVA 0x107960-0x107f3a. LTCG unit (custom conventions).
-//   0x107960 operator<<(FArchive&, FUnnamedRecord_107960&)  (record in EAX, Ar on the stack)
+//   0x107960 operator<<(FArchive&, UnnamedElement_5c&)  (record in EAX, Ar on the stack)
 //   0x107bd0 Serialize of the class the analyzer labels UModel@308b08 (slot 10)
 //   0x107e10 UObject::PostLoad
 //   0x107e30 Destroy of the class the analyzer labels UModel@308b08 (slot 9)
@@ -11,7 +11,7 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 #include "versus_core_math.h"
-#include "versus_model_records.h"
+#include "versus_vector_pair.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -86,49 +86,10 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     return &Array(Index);
 }
 
-// 16-byte vector serialized by 0x86060 (archive ESI, value EAX); see item 0314.
-struct FUnnamedVec4_86060
-{
-    FLOAT X, Y, Z, W;
-};
-FArchive &operator<<(FArchive &Ar, FUnnamedVec4_86060 &V);
+#include "versus_model_elements.h"
 
-// Pointer records serialized by 0x92420 (Ar in EAX, array in EBX); see item 0335.
-struct FRecordA
-{
-    BYTE unk_0[0x18];
-    UObject *ObjA;      // 0x18
-    UObject *ObjB;      // 0x1c
-    friend FArchive &operator<<(FArchive &Ar, FRecordA *R) { return Ar << R->ObjA << R->ObjB; }
-};
-struct FRecordB
-{
-    FRecordA *Record;   // 0x00
-    UObject *Obj;       // 0x04
-    friend FArchive &operator<<(FArchive &Ar, FRecordB *R) { return Ar << R->Record << R->Obj; }
-};
-
-// ---------------------------------------------------------------------------
-// RVA 0x107960.
-struct FUnnamedRecord_107960
-{
-    INT A, B, C, D;                  // 0x00
-    FUnnamedVec4_86060 Vec;          // 0x10
-    QWORD Bits;                      // 0x20
-    INT Index28, Index2c;            // 0x28 (compact indices)
-    INT Index30, Index34, Index38;   // 0x30
-    INT Value3c;                     // 0x3c
-    TArray<FRecordB *> Records;      // 0x40
-    SWORD Word4c, Word4e;            // 0x4c
-    SWORD Word50, Word52;            // 0x50
-    SWORD Word54, Word56;            // 0x54 (compact indices)
-    BYTE Byte58, Byte59, Byte5a;     // 0x58
-    BYTE Flags5b;                    // 0x5b
-    FUnnamedRecord_107960();         // 0x109e00
-    ~FUnnamedRecord_107960();        // 0xa8a40
-};
-
-FArchive &operator<<(FArchive &Ar, FUnnamedRecord_107960 &R)
+// RVA 0x107960
+FArchive &operator<<(FArchive &Ar, UnnamedElement_5c &R)
 {
     Ar << R.A << R.B << R.C << R.D;
     Ar << R.Bits;
@@ -293,15 +254,6 @@ void UnnamedClass_107e30::Destroy()
 
 inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 
-// 24-byte box serialized by 0x860d0 (archive ESI, value EDI); see item 0314.
-struct FUnnamedPair_860d0
-{
-    FVector A;
-    FVector B;
-    FUnnamedPair_860d0() { A.X = 1.f; B.X = 0.f; }
-};
-FArchive &operator<<(FArchive &Ar, FUnnamedPair_860d0 &P);
-
 template <class T> class TTransArray : public TArray<T>
 {
 public:
@@ -314,95 +266,12 @@ public:
     }
 };
 
-// Element types of the other arrays (serializers in items w3 0314 and 0315).
-struct UnnamedWord_109d00
-{
-    SWORD Value;
-    friend FArchive &operator<<(FArchive &Ar, UnnamedWord_109d00 &W)
-    {
-        INT V = W.Value;
-        Ar << AR_INDEX(V);
-        W.Value = V;
-        V = 0;
-        Ar << AR_INDEX(V);
-        return Ar;
-    }
-};
-struct UnnamedElement_2c
-{
-    DWORD Data[4];
-    UObject *Object;            // 0x10
-    DWORD Flags;                // 0x14
-    BYTE unk_18[8];
-    void *Shape;                // 0x20
-    BYTE unk_24[8];
-    ~UnnamedElement_2c() { if (Shape) GMalloc->Free(Shape); }
-    friend FArchive &operator<<(FArchive &Ar, UnnamedElement_2c &E);
-};
 FArchive &operator<<(FArchive &Ar, TArray<FUnnamedBulk_c3280> &A);   // 0xc3280
 FArchive &operator<<(FArchive &Ar, TArray<FVector> &A);              // 0x86bb0
 FArchive &operator<<(FArchive &Ar, TArray<UObject *> &A);            // 0xf85a0
-FArchive &operator<<(FArchive &Ar, UnnamedElement_4 &E);
-struct UnnamedElement_38
-{
-    BYTE unk_0[0x38];
-    UnnamedElement_38();
-    ~UnnamedElement_38();
-};
-FArchive &operator<<(FArchive &Ar, UnnamedElement_38 &E);
+FArchive &operator<<(FArchive &Ar, FUnnamedPair_10a1b0 &E);
 // 0x70-byte element and its sub-records (item w3 0314).
-struct UnnamedRecord_c : public FArray {};      // serializer RVA 0xc3280
-FArchive &operator<<(FArchive &Ar, UnnamedRecord_c &A);
-struct UnnamedVec_18
-{
-    BYTE unk_0[0x18];
-    UnnamedVec_18();            // RVA 0x10a6b0
-    ~UnnamedVec_18();           // RVA 0xa8df0
-};
-FArchive &operator<<(FArchive &Ar, UnnamedVec_18 &V);   // RVA 0xe5b80
 BYTE CeilLogTwo_12050(INT V);                          // RVA 0x12050
-class UnnamedRecord_50
-{
-public:
-    UnnamedRecord_50();
-    ~UnnamedRecord_50();
-    virtual void V00();
-    UnnamedVec_18 V[2];         // +0x04, +0x1c
-    BYTE B34;                   // +0x34
-    INT I38;                    // +0x38
-    INT I3c;                    // +0x3c
-    INT I40, I44;
-    INT I48;                    // +0x48
-    BYTE B4c, B4d;              // +0x4c
-};
-FArchive &operator<<(FArchive &Ar, UnnamedRecord_50 &R);
-class UnnamedElement_70
-{
-public:
-    virtual void V00();
-    FName Name;                 // +0x04
-    UnnamedRecord_c RecordA;    // +0x08
-    UnnamedRecord_50 RecordB;   // +0x14
-    QWORD Value64;              // +0x64
-    INT Value6c;                // +0x6c
-    UnnamedElement_70();
-    ~UnnamedElement_70();
-
-    friend FArchive &operator<<(FArchive &Ar, UnnamedElement_70 &E)
-    {
-        Ar << E.Name << E.RecordA << E.Value64 << E.Value6c;
-        if (Ar.Ver() >= 0x74)
-            Ar << E.RecordB;
-        return Ar;
-    }
-};
-struct UnnamedElement_a4
-{
-    BYTE unk_0[0xa4];
-    UnnamedElement_a4();
-    ~UnnamedElement_a4();
-};
-FArchive &operator<<(FArchive &Ar, UnnamedElement_a4 &E);
 
 struct FZoneSet { QWORD Bits; };
 struct FZoneProperties
@@ -444,18 +313,18 @@ class UModel : public UPrimitive
 {
 public:
     UObject *Polys;                                     // 0x50
-    TTransArray<FUnnamedRecord_107960> Nodes;           // 0x54
+    TTransArray<UnnamedElement_5c> Nodes;           // 0x54
     TTransArray<UnnamedWord_109d00> Verts;              // 0x64
     TTransArray<FVector> Vectors;                       // 0x74
     TTransArray<FVector> Points;                        // 0x84
     TTransArray<UnnamedElement_2c> Surfs;               // 0x94
     TArray<FUnnamedPair_860d0> ArrayA4;                 // 0xa4
     TArray<FUnnamedBulk_c3280> ArrayB0;                 // 0xb0
-    TArray<UnnamedElement_4> ArrayBC;                   // 0xbc
+    TArray<FUnnamedPair_10a1b0> ArrayBC;                   // 0xbc
     TArray<UObject *> ArrayC8;                          // 0xc8
     TArray<UnnamedElement_38> ArrayD4;                  // 0xd4
     TArray<UnnamedElement_70> ArrayE0;                  // 0xe0
-    TArray<UnnamedElement_a4> ArrayEC;                  // 0xec
+    TArray<FUnnamedRecord_109e80> ArrayEC;                  // 0xec
     BYTE unk_f8[0x104 - 0xf8];
     INT RootOutside;                                    // 0x104
     INT Linked;                                         // 0x108
@@ -623,19 +492,19 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_2c &E)
 {
     Ar << E.Object;
     Ar.Serialize(&E.Flags, 4);
-    INT V = E.unk_18[0];
+    INT V = E.Index[0];
     Ar << AR_INDEX(V);
-    E.unk_18[0] = V;
+    E.Index[0] = V;
     return Ar;
 }
 // Element constructors, destructors and serializers (stand-ins, items w3 0314/0315).
-__declspec(noinline) FUnnamedRecord_107960::FUnnamedRecord_107960() {}
-__declspec(noinline) FUnnamedRecord_107960::~FUnnamedRecord_107960() {}
-template <> __declspec(noinline) void TArray<FUnnamedRecord_107960>::Empty(INT Slack)
+__declspec(noinline) UnnamedElement_5c::UnnamedElement_5c() {}
+__declspec(noinline) UnnamedElement_5c::~UnnamedElement_5c() {}
+template <> __declspec(noinline) void TArray<UnnamedElement_5c>::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
-        (&(*this)(i))->~FUnnamedRecord_107960();
-    FArray::Empty(sizeof(FUnnamedRecord_107960), Slack);
+        (&(*this)(i))->~UnnamedElement_5c();
+    FArray::Empty(sizeof(UnnamedElement_5c), Slack);
 }
 template <> __declspec(noinline) void TArray<UnnamedElement_2c>::Empty(INT Slack)
 {
@@ -643,7 +512,7 @@ template <> __declspec(noinline) void TArray<UnnamedElement_2c>::Empty(INT Slack
         (&(*this)(i))->~UnnamedElement_2c();
     FArray::Empty(sizeof(UnnamedElement_2c), Slack);
 }
-__declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_4 &E)
+__declspec(noinline) FArchive &operator<<(FArchive &Ar, FUnnamedPair_10a1b0 &E)
 {
     INT V = E.A;
     Ar << AR_INDEX(V);
@@ -658,8 +527,8 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_4 &E)
     }
     return Ar;
 }
-__declspec(noinline) UnnamedElement_38::UnnamedElement_38() { Touch(unk_0 + 8); Touch(this); }
-__declspec(noinline) UnnamedElement_38::~UnnamedElement_38() { Touch(this); Touch(unk_0 + 4); }
+__declspec(noinline) UnnamedElement_38::UnnamedElement_38() { Touch(&Value1c); Touch(this); }
+__declspec(noinline) UnnamedElement_38::~UnnamedElement_38() { Touch(this); Touch(&Value24); }
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_38 &E) { Touch(&E); Touch(&E); Touch(&Ar); return Ar; }
 template <> __declspec(noinline) void TArray<UnnamedElement_38>::Empty(INT Slack)
 {
@@ -686,21 +555,21 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedRecord_50 &R)
     return Ar;
 }
 __declspec(noinline) UnnamedElement_70::UnnamedElement_70() {}
-__declspec(noinline) UnnamedElement_70::~UnnamedElement_70() { Touch(&Name); Touch(&Name); Touch(this); }
+__declspec(noinline) UnnamedElement_70::~UnnamedElement_70() { Touch(&Object); Touch(&Object); Touch(this); }
 template <> __declspec(noinline) void TArray<UnnamedElement_70>::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
         (&(*this)(i))->~UnnamedElement_70();
     FArray::Empty(sizeof(UnnamedElement_70), Slack);
 }
-__declspec(noinline) UnnamedElement_a4::UnnamedElement_a4() { Touch(unk_0 + 8); Touch(this); }
-__declspec(noinline) UnnamedElement_a4::~UnnamedElement_a4() { Touch(this); Touch(unk_0 + 4); }
-__declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_a4 &E) { Touch(&E); Touch(&Ar); Touch(&E); Touch(&Ar); return Ar; }
-template <> __declspec(noinline) void TArray<UnnamedElement_a4>::Empty(INT Slack)
+__declspec(noinline) FUnnamedRecord_109e80::FUnnamedRecord_109e80() { Touch(Indices); Touch(this); }
+__declspec(noinline) FUnnamedRecord_109e80::~FUnnamedRecord_109e80() { Touch(this); Touch(&Object); }
+__declspec(noinline) FArchive &operator<<(FArchive &Ar, FUnnamedRecord_109e80 &E) { Touch(&E); Touch(&Ar); Touch(&E); Touch(&Ar); return Ar; }
+template <> __declspec(noinline) void TArray<FUnnamedRecord_109e80>::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
-        (&(*this)(i))->~UnnamedElement_a4();
-    FArray::Empty(sizeof(UnnamedElement_a4), Slack);
+        (&(*this)(i))->~FUnnamedRecord_109e80();
+    FArray::Empty(sizeof(FUnnamedRecord_109e80), Slack);
 }
 // 0x207ec0 (array in ESI, count in EAX).
 __declspec(noinline) INT FZoneArray::AddExact(INT Count)
@@ -721,7 +590,7 @@ __declspec(noinline) void UObject::LoadLocalized()
     ExtA(this, 1); ExtA(Outer, 2); ExtA(this, 3); ExtA(Outer, 4); ExtA(this, 5); ExtA(Outer, 6);
     ExtA(this, 7); ExtA(Outer, 8); ExtA(this, 9); ExtA(Outer, 10);
 }
-void Driver_107960(FArchive *Ar, FUnnamedRecord_107960 *R, INT N)
+void Driver_107960(FArchive *Ar, UnnamedElement_5c *R, INT N)
 {
     for (INT i = 0; i < N; i++)
         *Ar << R[i];

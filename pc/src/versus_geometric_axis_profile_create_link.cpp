@@ -6,15 +6,6 @@
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src,
     unsigned int Count);
 
-// FAKEMATCH: the original is FArray::Add (0x44e0), for the calls retail left out of line.
-struct FArrayCall : public FArray {
-    INT AddCall(INT Count, INT ElementSize);
-};
-__declspec(noinline) INT FArrayCall::AddCall(INT Count, INT ElementSize)
-{
-    return FArray::Add(Count, ElementSize);
-}
-
 // FArray::Remove (versus-array-remove)
 void FArray::Remove(INT Index, INT Count, INT ElementSize)
 {
@@ -36,4 +27,4 @@ void FArray::Remove(INT Index, INT Count, INT ElementSize)
 
 // Keeps FArray::Remove an ordinary __thiscall function, as retail has it.
 void (FArray::*GArrayRemove)(INT, INT, INT) = &FArray::Remove;
-INT (FArrayCall::*GArrayAddCall)(INT, INT) = &FArrayCall::AddCall;
+INT (FArray::*GArrayAdd)(INT, INT) = &FArray::Add;

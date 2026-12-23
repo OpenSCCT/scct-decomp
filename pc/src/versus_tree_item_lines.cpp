@@ -3,12 +3,11 @@
 
 #define HEADER_HEIGHT 20
 
-// FAKEMATCH: the original is GetDepth, 0x217290. The link calls it once in DrawTreeLines and expands
-// it once, so this copy has its body.
-inline INT ItemDepth(FTreeItem *Item)
+// FTreeItem::GetDepth, 0x217290
+inline INT FTreeItem::GetDepth()
 {
     INT Depth = 0;
-    for (FTreeItem *P = Item->Parent; P != Item->OwnerProperties->GetRoot(); P = P->Parent)
+    for (FTreeItem *P = Parent; P != OwnerProperties->GetRoot(); P = P->Parent)
         Depth++;
     return Depth;
 }
@@ -31,7 +30,7 @@ void FTreeItem::DrawTreeLines(HDC DC, FRect Rect, UBOOL bTop)
                 if (bAbove || bBelow)
                     FillRect(DC, FRect(Corner + FPoint(8, bAbove ? 0 : 8),
                         Corner + FPoint(9, bBelow ? GetHeight() : 8)), BrushGray40);
-                if (i == ItemDepth(this))
+                if (i == GetDepth())
                     FillRect(DC, FRect(Corner + FPoint(8, 8), Corner + FPoint(20, 9)),
                         BrushGray40);
             }

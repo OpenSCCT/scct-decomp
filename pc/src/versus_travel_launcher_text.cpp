@@ -10,15 +10,15 @@ UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FString &Value);
 
-UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, INT &Value);
-
-// FAKEMATCH: the original is Parse with an INT, which the link expanded at the first three calls
-// below and called at the others. The name is ours.
-inline void ParseNumber(const TCHAR *Stream, const TCHAR *Match, INT &Value)
+// Parse, 0x12440: reads the number that follows a key.
+inline UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, INT &Value)
 {
     const TCHAR *Found = appStrfind(Stream, Match);
-    if (Found)
+    if (Found) {
         Value = appAtoi(Found + appStrlen(Match));
+        return 1;
+    }
+    return 0;
 }
 
 // FTravelLauncher::ReceivedText: true if the text was meant for the launcher.
@@ -27,9 +27,9 @@ bool FTravelLauncher::ReceivedText(UNetConnection *From, const TCHAR *Text)
     if (ParseCommand(&Text, L"TRAVELLAUNCHER")) {
         if (ParseCommand(&Text, L"ACCEPT")) {
             INT Key1, Key2, Version;
-            ParseNumber(Text, L"Key1=", Key1);
-            ParseNumber(Text, L"Key2=", Key2);
-            ParseNumber(Text, L"pandoraversion=", Version);
+            Parse(Text, L"Key1=", Key1);
+            Parse(Text, L"Key2=", Key2);
+            Parse(Text, L"pandoraversion=", Version);
             if (Version == TRAVEL_VERSION) {
                 Launch(Key1, Key2);
             } else {

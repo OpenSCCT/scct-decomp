@@ -7,7 +7,7 @@
 //  0x109c30 operator<<(FArchive&, TArray<UnnamedElement_2c>&): both on the stack.
 //  0x109d00 operator<<(FArchive&, TArray<UnnamedWord_109d00>&): archive in EAX,
 //           array in EBX.
-//  0x109e10 UnnamedClass_109e10 constructor (vtable 0x10c03b80), this in EAX.
+//  0x109e10 FUnnamedRecord_109e80 constructor (vtable 0x10c03b80), this in EAX.
 // Element and class names are neutral: nothing in the binary names them.
 #include "versus_build.h"
 #include "unreal_types.h"
@@ -15,6 +15,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_vector_pair.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -94,94 +95,16 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     return &Array(Index);
 }
 
-// 0x5c-byte element (the record of item w3 0309): constructor 0x109e00
-// (this in EAX) clears the array at +0x40; destructor 0xa8a40 (this in EAX);
-// serializer 0x107960 (element in EAX, archive on the stack).
-struct FUnnamedVec4_86060 { FLOAT X, Y, Z, W; };
-FArchive &operator<<(FArchive &Ar, FUnnamedVec4_86060 &V);   // 0x86060, item 0314
-struct FRecordA
-{
-    BYTE unk_0[0x18];
-    UObject *ObjA;      // 0x18
-    UObject *ObjB;      // 0x1c
-    friend FArchive &operator<<(FArchive &Ar, FRecordA *R) { return Ar << R->ObjA << R->ObjB; }
-};
-struct FRecordB
-{
-    FRecordA *Record;   // 0x00
-    UObject *Obj;       // 0x04
-    friend FArchive &operator<<(FArchive &Ar, FRecordB *R) { return Ar << R->Record << R->Obj; }
-};
-struct UnnamedElement_5c
-{
-    INT A, B, C, D;                  // 0x00
-    FUnnamedVec4_86060 Vec;          // 0x10
-    QWORD Bits;                      // 0x20
-    INT Index28, Index2c;            // 0x28 (compact indices)
-    INT Index30, Index34, Index38;   // 0x30
-    INT Value3c;                     // 0x3c
-    TArray<FRecordB *> Records;      // 0x40
-    SWORD Word4c, Word4e;            // 0x4c
-    SWORD Word50, Word52;            // 0x50
-    SWORD Word54, Word56;            // 0x54 (compact indices)
-    BYTE Byte58, Byte59, Byte5a;     // 0x58
-    BYTE Flags5b;                    // 0x5b
-    UnnamedElement_5c();
-    ~UnnamedElement_5c();
-    friend FArchive &operator<<(FArchive &Ar, UnnamedElement_5c &E);
-};
-
 // 0x2c-byte element (the record of item w3 0308): empty constructor; its
 // destructor frees the shape at +0x20 (inlined into Empty, 0x109770);
 // serializer 0x107560 (archive in EAX, element in EBX).
-struct FUnnamedShape_1077c0;
-FArchive &operator<<(FArchive &Ar, FUnnamedShape_1077c0 *S);   // 0x107760, item w3 0308
-struct UnnamedElement_2c
-{
-    DWORD   Data[4];                // 0x00
-    UObject *Object;                // 0x10
-    DWORD   Flags;                  // 0x14
-    unsigned short Index[4];        // 0x18
-    FUnnamedShape_1077c0 *Shape;    // 0x20
-    FLOAT   SizeA;                  // 0x24
-    FLOAT   SizeB;                  // 0x28
-    UnnamedElement_2c() {}
-    ~UnnamedElement_2c() { if (Shape) GMalloc->Free(Shape); }
-    friend FArchive &operator<<(FArchive &Ar, UnnamedElement_2c &E);
-};
 
-// 2-byte element: a signed word stored as a compact index, followed by a
-// compact index that is always written as zero (a dropped field).
-struct UnnamedWord_109d00
-{
-    SWORD Value;
-    friend FArchive &operator<<(FArchive &Ar, UnnamedWord_109d00 &W)
-    {
-        INT V = W.Value;
-        Ar << AR_INDEX(V);
-        W.Value = V;
-        V = 0;
-        Ar << AR_INDEX(V);
-        return Ar;
-    }
-};
+#include "versus_model_elements.h"
 
 // RVA 0x109b70, 0x109c30, 0x109d00: the TArray<T> serializer above,
 // instantiated by the owner serializer for the three element types.
 
-// RVA 0x109e10: 0xa4-byte element of another serialized array (stride 0xa4
-// at 0x109af0); two arrays at 0x8c and 0x98 are its only initialised members.
-class UnnamedClass_109e10
-{
-public:
-    virtual void Slot0();
-    BYTE unk_4[0x88];
-    TArray<INT> ListA;          // 0x8c
-    TArray<INT> ListB;          // 0x98
-    UnnamedClass_109e10();
-};
-
-__declspec(noinline) UnnamedClass_109e10::UnnamedClass_109e10() {}
+__declspec(noinline) FUnnamedRecord_109e80::FUnnamedRecord_109e80() {}
 
 // ---- Stand-ins for callees of other units, defined so the link gives them
 // their retail register conventions. Not part of this unit's match. ----
@@ -388,8 +311,8 @@ void Driver_107c00(FArchive &Ar, FUnnamedOwner_107c00 *O)
     if (Ar.IsError()) return;
     Ar << O->C;
 }
-void Driver_109e10(TArray<UnnamedClass_109e10> *A, INT N)
+void Driver_109e10(TArray<FUnnamedRecord_109e80> *A, INT N)
 {
     for (INT i = 0; i < N; i++)
-        Escape(new(&(*A)(A->Add(1, sizeof(UnnamedClass_109e10)))) UnnamedClass_109e10);
+        Escape(new(&(*A)(A->Add(1, sizeof(FUnnamedRecord_109e80)))) FUnnamedRecord_109e80);
 }

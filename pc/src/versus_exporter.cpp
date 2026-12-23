@@ -146,10 +146,7 @@ inline UObject *ConstructObject(UClass *Type, UObject *Outer = GObjTransientPkg,
 // Walks the classes in the object table.
 class FClassObjectIterator {
 public:
-    FClassObjectIterator() : Array(&UObject::GObjObjects), Index(-1) { First(); }
-    // FAKEMATCH: the constructor calls operator++. The executable keeps that one call out of line
-    // and expands the one in the loop, which this compiler does only for two functions.
-    FClassObjectIterator &First();
+    FClassObjectIterator() : Array(&UObject::GObjObjects), Index(-1) { ++*this; }
     FClassObjectIterator &operator++()
     {
         while (++Index < Array->Num()
@@ -164,14 +161,6 @@ public:
     TArray<UObject *> *Array;
     INT                Index;
 };
-
-__declspec(noinline) FClassObjectIterator &FClassObjectIterator::First()
-{
-    while (++Index < Array->Num()
-           && (!(*Array)(Index) || !(*Array)(Index)->IsA(&UClass::PrivateStaticClass)))
-        ;
-    return *this;
-}
 
 inline DWORD GetTypeHash(const UObject *Object) { return Object ? Object->GetIndex() : 0; }
 

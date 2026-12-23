@@ -116,7 +116,7 @@ INT FStringIntMap::Remove(const TCHAR *InKey)
     return Count;
 }
 
-// ---- RVA 0x135900, 0x135970, 0x1359c0: TArray<FUnnamedEntry_34> teardown ----
+// ---- RVA 0x135900, 0x135970, 0x1359c0: TArray<FUnnamedEntry_1359c0> teardown ----
 // Neutral names: no evidence identifies this 0x34-byte element type.
 struct FUnnamedSubElement_10a7bf30
 {
@@ -124,8 +124,8 @@ struct FUnnamedSubElement_10a7bf30
     ~FUnnamedSubElement_10a7bf30();
 };
 
-// Array member at +0x04 of FUnnamedEntry_34 (destructor at 0x10a7bf30, this on stack).
-struct FUnnamedEntry_34
+// Array member at +0x04 of FUnnamedEntry_1359c0 (destructor at 0x10a7bf30, this on stack).
+struct FUnnamedEntry_1359c0
 {
     INT unk_00;                                      // +0x00
     TArray<FUnnamedSubElement_10a7bf30> SubItems;    // +0x04
@@ -133,24 +133,24 @@ struct FUnnamedEntry_34
     FString Name;                                    // +0x18
     BYTE unk_24[0x10];                               // +0x24
 
-    ~FUnnamedEntry_34();
+    ~FUnnamedEntry_1359c0();
 };
 
 // RVA 0x1359c0
-FUnnamedEntry_34::~FUnnamedEntry_34()
+FUnnamedEntry_1359c0::~FUnnamedEntry_1359c0()
 {
 }
 
 // RVA 0x135970: out of line in retail (Index in EDI, this and Count on stack).
-template <> __declspec(noinline) void TArray<FUnnamedEntry_34>::Remove(INT Index, INT Count)
+template <> __declspec(noinline) void TArray<FUnnamedEntry_1359c0>::Remove(INT Index, INT Count)
 {
     for (INT i = Index; i < Index + Count; i++)
-        (&(*this)(i))->~FUnnamedEntry_34();
-    FArray::Remove(Index, Count, sizeof(FUnnamedEntry_34));
+        (&(*this)(i))->~FUnnamedEntry_1359c0();
+    FArray::Remove(Index, Count, sizeof(FUnnamedEntry_1359c0));
 }
 
 // Explicit instantiation for RVA 0x135900 (~TArray).
-template TArray<FUnnamedEntry_34>::~TArray();
+template TArray<FUnnamedEntry_1359c0>::~TArray();
 
 #include "versus_core_memory.h"
 
@@ -256,11 +256,11 @@ INT Driver_135820(FStringIntMap *M, const TCHAR *Key)
     return M->Remove(Key);
 }
 
-void Driver_135900(TArray<FUnnamedEntry_34> *A, INT Index, INT Count)
+void Driver_135900(TArray<FUnnamedEntry_1359c0> *A, INT Index, INT Count)
 {
     Escape(&GMalloc);
     A->Remove(Index, Count);
-    A->~TArray<FUnnamedEntry_34>();
+    A->~TArray<FUnnamedEntry_1359c0>();
 }
 
 void Driver_135a10(void *Mem, FUnnamedOwner_135a10 *Owner, INT Index)

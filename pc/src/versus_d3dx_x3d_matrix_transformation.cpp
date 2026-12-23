@@ -1,11 +1,7 @@
 // versus_d3dx_x3d_matrix_transformation.cpp -- D3DX 3DNow! matrix transformation routines
 
 #include "d3dx_math_cpu_implementations.h"
-
-// Constants of the D3DX 3DNow! math routines. Their names are not recovered.
-extern "C" unsigned __int64 unk_10bec2e0;
-extern "C" unsigned __int64 unk_10bec2f0;
-extern "C" unsigned __int64 unk_10bec300;
+#include "versus_d3dx_x3d_constants.h"
 
 // x3d_D3DXMatrixTransformation
 // ORIGINAL-ASM: hand-scheduled 3DNow! code. femms sits between pop ebp and ret, which no
