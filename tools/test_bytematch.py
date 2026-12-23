@@ -58,6 +58,12 @@ class ReportTests(unittest.TestCase):
 
             report = build_report(folder, item)
             measures = report["measures"]
+            self.assertEqual(measures["fuzzy_match_percent"], measures["matched_code_percent"])
+            # The whole program is never linked, so nothing may claim to be linked, matched or not.
+            self.assertEqual((measures["complete_code"], measures["complete_code_percent"]), ("0", 0))
+            self.assertFalse(any(unit["metadata"].get("complete") for unit in report["units"]))
+            for unit in report["units"]:
+                self.assertEqual(unit["measures"]["fuzzy_match_percent"], unit["measures"]["matched_code_percent"])
             self.assertEqual(measures["total_code"], "100")
             self.assertEqual(measures["matched_code"], "16")
             self.assertEqual(measures["total_functions"], 4)

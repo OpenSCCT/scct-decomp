@@ -13,8 +13,12 @@ from unit_tables import table_bytes, target_tables
 
 
 def code_measures(total, matched, functions=0, matched_functions=0):
-    return dict(total_code=str(total), matched_code=str(matched),
-                matched_code_percent=100 * matched / total if total else 0,
+    """Nothing here claims linked code: `complete` in this format means that the rebuilt object stands in the final
+    program, and this project does not link the whole program. The fuzzy figure counts exact code only, because
+    partial matches are not measured."""
+    percent = 100 * matched / total if total else 0
+    return dict(fuzzy_match_percent=percent, total_code=str(total), matched_code=str(matched),
+                matched_code_percent=percent, complete_code="0", complete_code_percent=0,
                 total_functions=functions, matched_functions=matched_functions,
                 matched_functions_percent=100 * matched_functions / functions if functions else 0)
 
@@ -64,7 +68,7 @@ def build_report(folder, target):
         totals[category][2] += 1
         totals[category][3] += int(verified)
         units.append(dict(name=f'{folder.name}/{stem}/{unit["id"]}', measures=measures, functions=[function],
-                          metadata=dict(source_path=f"{folder.name}/{source}", complete=verified,
+                          metadata=dict(source_path=f"{folder.name}/{source}", complete=False,
                                         progress_categories=[category])))
         described += size
     remainder = counts["total_bytes"] - described
