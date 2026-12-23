@@ -5,7 +5,7 @@
 UBOOL UESBPatch::CollideCylinder(INT ParticleIndex, INT ColliderIndex, FLOAT HalfHeight, FLOAT Radius)
 {
     FESBCollider &C = Colliders[ColliderIndex];
-    BYTE *Data = C.Data;
+    FVector &ActorVelocity = C.Velocity;
     FVector &Loc = Particles[ParticleIndex].Location;
     FLOAT Top = C.Location.Z + HalfHeight;
     FLOAT Bottom = C.Location.Z - HalfHeight;
@@ -22,7 +22,7 @@ UBOOL UESBPatch::CollideCylinder(INT ParticleIndex, INT ColliderIndex, FLOAT Hal
         else
             Loc += Delta.SafeNormal() * DistRadial;
         Loc = Loc.BoundToCube(1000.f);
-        NotifyCollision(ParticleIndex, Data);
+        NotifyCollision(ParticleIndex, ActorVelocity);
         return 1;
     }
     return 0;

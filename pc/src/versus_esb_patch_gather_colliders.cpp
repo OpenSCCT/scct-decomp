@@ -156,14 +156,7 @@ template<class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
     return &Array(Index);
 }
 
-// An actor in the way of the patch, in the space of the patch: 0x1c bytes.
-struct FESBCollider {
-    AActor *Actor;
-    FVector Location;
-    FVector Velocity;
-
-    FESBCollider(AActor *InActor, const FVector &InLocation, const FVector &InVelocity);
-};
+#include "versus_esb_collider.h"
 
 class UESBPatch {
 public:

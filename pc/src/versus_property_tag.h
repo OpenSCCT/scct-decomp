@@ -7,7 +7,6 @@
 #include "versus_struct_linking.h"
 #include "versus_core_names.h"
 
-
 class UBoolProperty : public UProperty {
 public:
     DWORD BitMask;
@@ -32,37 +31,6 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-struct FPropertyTag {
-    BYTE Type;
-    BYTE Info;
-    FName Name;
-    FName ItemName;
-    INT Size;
-    INT ArrayIndex;
-
-    FPropertyTag() {}
-    FPropertyTag(FArchive &InSaveAr, UProperty *Property, INT InIndex, BYTE *Value);
-
-    // Stores or loads the value itself. The tag holds the value of a boolean.
-    void SerializeTaggedProperty(FArchive &Ar, UProperty *Property, BYTE *Value,
-        INT MaxReadBytes, BYTE *Defaults)
-    {
-        if (Property->GetClass() == UBoolProperty::StaticClass()) {
-            UBoolProperty *BoolProperty = (UBoolProperty *)Property;
-            if (Ar.IsLoading()) {
-                if (Info & 0x80)
-                    *(DWORD *)Value |= BoolProperty->BitMask;
-                else
-                    *(DWORD *)Value &= ~BoolProperty->BitMask;
-            }
-        } else
-            Property->SerializeItem(Ar, Value, MaxReadBytes);
-    }
-
-    __declspec(noinline) void SerializeTaggedPropertyCall(FArchive &Ar, UProperty *Property,
-        BYTE *Value, INT MaxReadBytes);
-
-    friend FArchive &operator<<(FArchive &Ar, FPropertyTag &Tag);
-};
+#include "versus_core_property_tag.h"
 
 #endif

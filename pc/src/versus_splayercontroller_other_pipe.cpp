@@ -39,9 +39,9 @@ void ASPlayerController::execCheckForOtherPipeV(FFrame &Stack, RESULT_DECL)
             }
         }
         if (Nearest && Nearest->GetKind() == GE_Pipe) {
-            *vZipP1 = Nearest->Start;
-            *vZipP2 = Nearest->End;
-            *vNormal = ((FGeometricPlane *)Nearest)->Third - Nearest->Start;
+            *vZipP1 = ((FLedgeElement *)Nearest)->Start;
+            *vZipP2 = ((FLedgeElement *)Nearest)->End;
+            *vNormal = ((FLadderElement *)Nearest)->Side - ((FLedgeElement *)Nearest)->Start;
             *vNormal = vNormal->SafeNormal();
             *(UBOOL *)Result = 1;
         }

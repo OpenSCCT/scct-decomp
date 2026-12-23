@@ -13,7 +13,7 @@ void ASPlayerController::CheckFeetLedge(FGeometricElement *Element, const FVecto
         return;
     }
     FVector Closest, Direction;
-    Element->Project(Closest, Direction, Center);
+    Element->FindClosest(Closest, Direction, Center);
     FVector First, Second;
     Element->GetEnds(First, Second);
 

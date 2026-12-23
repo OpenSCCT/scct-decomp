@@ -163,14 +163,16 @@ void ASPlayerController::execCheckGEForWallJump(FFrame &Stack, RESULT_DECL)
         FLOAT NearestHeight = 300.0f;
         for (INT i = 0; i < Elements.Num(); i++) {
             if (Elements(i)->GetKind() == GE_Ledge) {
-                FVector First = Elements(i)->Start;
-                FVector Edge = Elements(i)->Start - Elements(i)->End;
+                FVector First = ((FLedgeElement *)Elements(i))->Start;
+                FVector Edge = ((FLedgeElement *)Elements(i))->Start
+                    - ((FLedgeElement *)Elements(i))->End;
                 if (appFabs((Pawn->Rotation.Vector() | Edge) / Edge.Size()) < 0.342f) {
                     FLOAT Height = First.Z - Start.Z;
                     if (Height <= NearestHeight && Height > 87.5f) {
                         FVector Closest;
-                        ClosestPointOnSegment(Closest, Pawn->Location, Elements(i)->Start,
-                                              Elements(i)->End);
+                        ClosestPointOnSegment(Closest, Pawn->Location,
+                            ((FLedgeElement *)Elements(i))->Start,
+                                              ((FLedgeElement *)Elements(i))->End);
                         FVector Gap = Pawn->Location - Closest;
                         if (appFabs((FLOAT)appSqrt(Gap.Y * Gap.Y + Gap.X * Gap.X) - Distance)
                             <= 12.75f) {

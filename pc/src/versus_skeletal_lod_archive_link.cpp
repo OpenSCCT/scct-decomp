@@ -64,11 +64,11 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<FElement_20> &Array)
 template FArchive &operator<<(FArchive &Ar, TArray<FQuat> &Array);
 template FArchive &operator<<(FArchive &Ar, TArray<FElement_14> &Array);
 template FArchive &operator<<(FArchive &Ar, TArray<FMeshWedge> &Array);
-template FArchive &operator<<(FArchive &Ar, TArray<FMeshFace> &Array);
+template FArchive &operator<<(FArchive &Ar, TArray<FElement_a> &Array);
 
 template FArchive &operator<<(FArchive &Ar, TLazyArray<FSkeletalVertexInfluence> &Array);
 template FArchive &operator<<(FArchive &Ar, TLazyArray<FMeshWedge> &Array);
-template FArchive &operator<<(FArchive &Ar, TLazyArray<FMeshFace> &Array);
+template FArchive &operator<<(FArchive &Ar, TLazyArray<FElement_a> &Array);
 template FArchive &operator<<(FArchive &Ar, TLazyArray<FVector> &Array);
 
 // 0xc2a80

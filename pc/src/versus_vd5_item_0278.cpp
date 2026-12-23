@@ -19,7 +19,6 @@
 #include "versus_input_globals.h"
 #include "versus_stock_class_objects.h"
 
-
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -75,7 +74,6 @@ class FOutputDevice;
 
 class UObject;
 inline void *operator new(unsigned int, void *P) { return P; }
-
 
 class UClass;
 
@@ -179,7 +177,6 @@ public:
     TArray<FName> Names;      // 0x30
 };
 
-
 enum ECppProperty { EC_CppProperty };
 enum { RF_Public = 0x4 };
 enum { CPF_Config = 0x4000 };
@@ -223,12 +220,7 @@ public:
         : UProperty(EC_CppProperty, InOffset, InCategory, InFlags), Struct(InStruct) {}
 };
 
-struct FInputAlias {
-    FName Alias;
-    FString Command;
-    FInputAlias();
-    ~FInputAlias();
-};
+#include "versus_input_alias.h"
 
 class UInput : public UObject, public FExec {
 public:

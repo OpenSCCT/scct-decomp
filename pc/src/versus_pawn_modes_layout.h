@@ -2610,32 +2610,8 @@ struct FCheckResult {
 // The kinds of climbable geometry, as FGeometricElement::GetKind returns them. Names invented.
 enum { GEO_PipeH = 4, GEO_Ledge = 8, GEO_Pipe = 0x20, GEO_Fence = 0x40 };
 
-// A piece of climbable geometry: a ledge, a pipe, a ladder. As in versus_splayer_geometry.h,
-// names invented.
-class FGeometricElement {
-public:
-    INT     unk_4;
-    DWORD   Flags;
-    INT     unk_c;
-    BYTE    unk_10;
-    FVector Start;
-    FVector End;
-
-    virtual UBOOL Clip(FVector &First, FVector &Second, const FVector &Min, const FVector &Max);
-    virtual void GetBounds(FVector &Min, FVector &Max);
-    virtual UBOOL IsDisabled();
-    virtual void Enable();
-    virtual void GetPoints(FVector *&First, FVector *&Second, FVector *&Third);
-    virtual UBOOL Touches(FGeometricElement *Other);
-    virtual FLOAT Distance(const FVector &Point);
-    virtual INT GetKind();
-    virtual UBOOL IsSame(FGeometricElement *Other);
-    virtual void Log(class FOutputDevice *Out);
-    virtual void VirtualSlot10(INT);
-    virtual void Serialize(FArchive &Ar);
-    virtual void Project(FVector &Closest, FVector &Direction, const FVector &Point);
-    virtual void GetEnds(FVector &First, FVector &Second);
-};
+#include "versus_geometric_base.h"
+#include "versus_geometric_ledge.h"
 
 class ULevel : public UObject {
 public:

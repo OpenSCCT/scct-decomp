@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 
@@ -142,12 +143,7 @@ public:
 class UModel;
 class AActor;
 
-class FGeometricIndex {
-public:
-    friend FArchive &operator<<(FArchive &Ar, FGeometricIndex &Index);
-
-    BYTE unk_0[0x3a4c - 0x39e8];
-};
+#include "versus_geometric_level_index.h"
 
 class ULevelBase : public UObject {
 public:
@@ -170,6 +166,8 @@ public:
     FStringMap      TravelInfo;         // +0x198
     BYTE            unk_1ac[0x39e8 - 0x1ac];
     FGeometricIndex GeometricIndex;     // +0x39e8
+    TArray<FGeometricElement *> FoundElements;  // +0x3a3c
+    BYTE            unk_3a48[0x3a4c - 0x3a48];
     AActor         *FirstDeleted;       // +0x3a4c
 };
 

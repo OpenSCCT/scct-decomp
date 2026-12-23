@@ -20,8 +20,8 @@ INT ASBasePawn::GetHoistType(FGeometricElement *Ledge, FVector Start, FRotator F
         return 0;
 
     FCoords Coords = GMath.UnitCoords / Facing;
-    FVector LedgeStart = Ledge->Start;
-    FVector LedgeEnd = Ledge->End;
+    FVector LedgeStart = ((FLedgeElement *)Ledge)->Start;
+    FVector LedgeEnd = ((FLedgeElement *)Ledge)->End;
     FVector Extent;
     Extent = FVector(35.0f, 35.0f, 87.5f);
     Extent.Z = CrouchHeight;
@@ -67,18 +67,20 @@ INT ASBasePawn::GetHoistType(FGeometricElement *Ledge, FVector Start, FRotator F
         FGeometricElement *Upper = Current;
         if ((Upper && Upper->GetKind() == GE_Ledge)
             || ((Upper = Next) != 0 && Upper->GetKind() == GE_Ledge)) {
-            FLOAT Height = fabs(LedgeStart.Z - Upper->Start.Z);
+            FLOAT Height = fabs(LedgeStart.Z - ((FLedgeElement *)Upper)->Start.Z);
             if (Height > 90.0f && Height < 102.0f) {
                 FLOAT T;
                 FVector Point = Start - Coords.YAxis * 20.0f;
-                PointSegmentDist(Upper->Start, Upper->End, Point, T);
+                PointSegmentDist(((FLedgeElement *)Upper)->Start, ((FLedgeElement *)Upper)->End,
+                    Point, T);
                 if (T > 0.0f && T < 1.0f) {
                     Point = Start + Coords.YAxis * 75.0f;
                     PointSegmentDist(LedgeStart, LedgeEnd, Point, T);
                     if (T > 0.0f && T < 1.0f) {
                         From = Start;
                         To = Start;
-                        To.Z = CrouchHeight * 2.0f + 2.0f + Upper->Start.Z - CollisionHeight;
+                        To.Z = CrouchHeight * 2.0f + 2.0f + ((FLedgeElement *)Upper)->Start.Z
+                            - CollisionHeight;
                         Extent.Z = CollisionHeight;
                         GetLevel()->SingleLineCheck(Hit, this, To, From, TraceFlags, Extent);
                         if (Hit.Time == 1.0f) {

@@ -11,10 +11,7 @@ inline UNameProperty::UNameProperty(ECppProperty, INT InOffset, FName InCategory
 class USubsystem : public UObject {};
 class UInteractions : public UObject { public: static UClass PrivateStaticClass; };
 
-struct FInputAlias {
-    FName Alias;
-    FString Command;
-};
+#include "versus_input_alias.h"
 
 // RegisterEngineClasses initializes this stock UClass in place. The Core class
 // record gives its 0x114-byte extent, and the shutdown table uses this C symbol.
@@ -43,7 +40,6 @@ typedef char UInputSizeCheck[sizeof(UInput) == 0x1b5c ? 1 : -1];
 static const DWORD RF_Public = 4;
 static const DWORD CPF_Config = 0x4000;
 #define STRUCT_OFFSET(type, member) ((INT)&((type *)0)->member)
-
 
 template <class T>
 inline T *FindObject(UObject *Outer, FName Package, FName Group, FName Name, UBOOL ExactClass)

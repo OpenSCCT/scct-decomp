@@ -11,7 +11,7 @@ UBOOL ASPlayerController::CheckBarrier(FGeometricElement *Element, const FVector
                                        FGeometricElement *Second, FLOAT Radius)
 {
     FVector Closest, Direction, First, Last;
-    Element->Project(Closest, Direction, Center);
+    Element->FindClosest(Closest, Direction, Center);
     Element->GetEnds(First, Last);
 
     FVector Facing = Pawn->Rotation.Vector();
@@ -44,8 +44,8 @@ UBOOL ASPlayerController::CheckBarrier(FGeometricElement *Element, const FVector
             Start.Z -= 85.2f;
             GetLevel()->SingleLineCheck(Hit, Pawn, Start, End, TRACE_Barrier, Extent);
             if (Hit.Time == 1.0f) {
-                SBPawn->ZipP1 = Element->Start;
-                SBPawn->ZipP2 = Element->End;
+                SBPawn->ZipP1 = ((FLedgeElement *)Element)->Start;
+                SBPawn->ZipP2 = ((FLedgeElement *)Element)->End;
                 return 1;
             }
         }

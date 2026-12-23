@@ -34,7 +34,7 @@ void ASPlayerController::execbCanTakeLedgeFromPipe(FFrame &Stack, RESULT_DECL)
             FCoords View = GMath.UnitCoords * SBPawn->Rotation;
             FVector Reach = SBPawn->Location + View.XAxis * 14.0f + View.YAxis * Side * -45.0f;
             FVector Closest, Direction;
-            Current->Project(Closest, Direction, Reach);
+            Current->FindClosest(Closest, Direction, Reach);
             FVector First, Second;
             Current->GetEnds(First, Second);
             FVector ToFirst = First - Closest;

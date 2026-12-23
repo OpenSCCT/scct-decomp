@@ -6,9 +6,9 @@
 #define VERSUS_SKELETAL_LOD_TYPES_H
 
 #include "versus_skeletal_archive_types.h"
+#include "versus_core_mesh_records.h"
 
-struct FSkeletalVertexInfluence { BYTE unk_0[0x8]; };
-struct FMeshFace { _WORD unk_0[5]; };
+struct FElement_a { _WORD unk_0[5]; };
 struct FElement_14 { _WORD unk_0[10]; };
 struct FElement_20 { INT unk_0[8]; };
 struct FMeshWedge { _WORD iVertex; FLOAT U, V; };
@@ -56,7 +56,7 @@ struct FStaticLODModel {
     FVertexStream_c0a020 unk_6c;
     TLazyMember<FSkeletalVertexInfluence> unk_98;
     TLazyMember<FMeshWedge> unk_b0;
-    TLazyMember<FMeshFace> unk_c8;
+    TLazyMember<FElement_a> unk_c8;
     TLazyMember<FVector> unk_e0;
     INT unk_f8[6];
 };
@@ -106,7 +106,7 @@ inline FArchive &operator<<(FArchive &Ar, FMeshWedge &Wedge)
     return Ar << Wedge.iVertex << Wedge.U << Wedge.V;
 }
 
-inline FArchive &operator<<(FArchive &Ar, FMeshFace &Element)
+inline FArchive &operator<<(FArchive &Ar, FElement_a &Element)
 {
     return Ar << Element.unk_0[0] << Element.unk_0[1] << Element.unk_0[2] << Element.unk_0[3]
               << Element.unk_0[4];

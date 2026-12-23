@@ -24,7 +24,6 @@ inline FVector FVector::BoundToCube(FLOAT Radius) const
                    Clamp(Z, -Radius, Radius));
 }
 
-
 #define ZeroVector_Ref (GMath_Zero)
 
 struct FESBParticle            // 0x48 bytes
@@ -38,12 +37,7 @@ struct FESBParticle            // 0x48 bytes
     BYTE    unk_40[8];
 };
 
-struct FESBCollider            // 0x1c bytes
-{
-    INT     Type;              // 0x00
-    FVector Location;          // 0x04
-    BYTE    Data[0x0c];        // 0x10, passed to NotifyCollision
-};
+#include "versus_esb_collider.h"
 
 struct FESBPatchTemplate { BYTE unk_0[0x27c]; FLOAT Mass; };
 
@@ -68,7 +62,7 @@ public:
     virtual UBOOL CollideCapsule(INT ParticleIndex, INT ColliderIndex, const FVector &Start, const FVector &End, FLOAT Radius); // 44, 0x9b4a0
     virtual void Integrate();              // 45 (0xb4)
     virtual void v46(); virtual void v47();
-    virtual void NotifyCollision(INT ParticleIndex, BYTE *ColliderData); // 48 (0xc0)
+    virtual void NotifyCollision(INT ParticleIndex, FVector &ActorVelocity); // 48 (0xc0)
 
     BYTE  unk_4[0x54 - 4];
     FESBPatchTemplate *Template;   // 0x54

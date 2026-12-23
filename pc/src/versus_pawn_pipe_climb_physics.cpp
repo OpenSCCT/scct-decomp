@@ -119,14 +119,15 @@ void ASBasePawn::physOnPipe(FLOAT DeltaTime)
                         FCoords Coords = ToWorld();
                         FVector FenceArms = Zone.TransformPointBy(Coords);
                         FVector OnFence;
-                        PointDistToLine(OnFence, FenceArms, Next->First, Next->Second);
+                        PointDistToLine(OnFence, FenceArms, ((FLedgeElement *)Next)->Start,
+                            ((FLedgeElement *)Next)->End);
                         FVector Gap = OnFence - Location - Zone;
                         FLOAT Distance = Gap.SizeSquared2D();
                         if (Gap.Z < 10.f && Distance < 400.f) {
                             Delta.Z -= Gap.Z - 5.63f;
                             if (Controller->RemoteRole != ROLE_AutonomousProxy) {
-                                ZipP1 = Next->First;
-                                ZipP2 = Next->Second;
+                                ZipP1 = ((FLedgeElement *)Next)->Start;
+                                ZipP2 = ((FLedgeElement *)Next)->End;
                                 ((ASPlayerController *)Controller)
                                     ->eventZipLine(GMath_Zero, FRotator(0, 0, 0));
                             }
@@ -137,14 +138,15 @@ void ASBasePawn::physOnPipe(FLOAT DeltaTime)
                         FCoords Coords = ToWorld();
                         FVector PipeArms = Zone.TransformPointBy(Coords);
                         FVector OnPipe;
-                        PointDistToLine(OnPipe, PipeArms, Next->First, Next->Second);
+                        PointDistToLine(OnPipe, PipeArms, ((FLedgeElement *)Next)->Start,
+                            ((FLedgeElement *)Next)->End);
                         FVector Gap = OnPipe - PipeArms;
                         FLOAT Distance = Gap.SizeSquared2D();
                         if (Gap.Z < -6.f && Distance < 600.f) {
                             Delta.Z = Gap.Z + Delta.Z + 6.f;
                             if (Controller->RemoteRole != ROLE_AutonomousProxy) {
-                                NewZipP1 = Next->First;
-                                NewZipP2 = Next->Second;
+                                NewZipP1 = ((FLedgeElement *)Next)->Start;
+                                NewZipP2 = ((FLedgeElement *)Next)->End;
                                 ((ASPlayerController *)Controller)->eventHandOverHand();
                             }
                         }
@@ -171,7 +173,7 @@ void ASBasePawn::physOnPipe(FLOAT DeltaTime)
                             if (Next && Next->GetKind() == GEO_Ledge) {
                                 FVector OnLedge;
                                 FVector Normal;
-                                Next->FindNearest(OnLedge, Normal, Arms);
+                                Next->FindClosest(OnLedge, Normal, Arms);
                                 FLOAT Distance = (OnLedge - Arms).SizeSquared2D();
                                 if (Distance < 1000.f
                                     && appFabs(OnLedge.Z - Arms.Z) < 2.f)
@@ -193,7 +195,8 @@ void ASBasePawn::physOnPipe(FLOAT DeltaTime)
                 FCoords Coords = ToWorld();
                 FVector PipeArms = Zone.TransformPointBy(Coords);
                 FVector OnPipe;
-                PointDistToLine(OnPipe, PipeArms, Next->First, Next->Second);
+                PointDistToLine(OnPipe, PipeArms, ((FLedgeElement *)Next)->Start,
+                    ((FLedgeElement *)Next)->End);
                 FVector Gap = OnPipe - PipeArms;
                 FLOAT Distance = Gap.SizeSquared2D();
                 if (Gap.Z > -210.f && Distance < 600.f) {
@@ -211,8 +214,8 @@ void ASBasePawn::physOnPipe(FLOAT DeltaTime)
                             FVector Forward = End + Axes.XAxis * 97.9f + Axes.YAxis * 0.f;
                             GetLevel()->SingleLineCheck(Hit, this, Forward, End, 0x243, Extent);
                             if (Hit.Time == 1.f) {
-                                NewZipP1 = Next->First;
-                                NewZipP2 = Next->Second;
+                                NewZipP1 = ((FLedgeElement *)Next)->Start;
+                                NewZipP2 = ((FLedgeElement *)Next)->End;
                                 ((ASPlayerController *)Controller)->eventHandOverHand();
                             }
                         }

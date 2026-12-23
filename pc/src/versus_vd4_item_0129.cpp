@@ -7,7 +7,6 @@
 #include "versus_core_archive.h"
 #include "versus_core_names.h"
 
-
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
 
@@ -121,36 +120,7 @@ template <class T> inline T *Cast(UObject *Src)
     return Src && Src->IsA<T>() ? (T *)Src : 0;
 }
 
-// PrevTag was a function-local static in operator<<(FArchive&, FPropertyTag&).
-extern TCHAR FPropertyTag_PrevTag[NAME_SIZE]; // 0x10ccadb0
-
-struct FPropertyTag
-{
-    BYTE Type;
-    BYTE Info;
-    FName Name;
-    FName ItemName;
-    INT Size;
-    INT ArrayIndex;
-
-    FPropertyTag(FArchive &InSaveAr, UProperty *Property, INT InIndex, BYTE *Value);
-
-    // Serialize the tagged property's value.
-    void SerializeTaggedProperty(FArchive &Ar, UProperty *Property, BYTE *Value, INT MaxReadBytes, BYTE *Defaults)
-    {
-        if (Property->GetClass() == UBoolProperty::StaticClass()) {
-            UBoolProperty *Bool = (UBoolProperty *)Property;
-            if (Ar.IsLoading()) {
-                if (Info & 0x80) *(BITFIELD *)Value |= Bool->BitMask;
-                else             *(BITFIELD *)Value &= ~Bool->BitMask;
-            }
-        } else {
-            Property->SerializeItem(Ar, Value, MaxReadBytes);
-        }
-    }
-
-    friend FArchive &operator<<(FArchive &Ar, FPropertyTag &Tag);
-};
+#include "versus_core_property_tag.h"
 
 // RVA 0x3b9b0
 FPropertyTag::FPropertyTag(FArchive &InSaveAr, UProperty *Property, INT InIndex, BYTE *Value)

@@ -112,12 +112,7 @@ __declspec(noinline) FLOAT PointDistToLine(FVector &OutClosest, const FVector &P
     return Offset.Size();
 }
 
-// A node of the search tree.
-class FGeometricNode {
-public:
-    virtual ~FGeometricNode();
-    virtual void Find(FGeometricResults *Results, const FVector &Min, const FVector &Max) = 0;
-};
+#include "versus_geometric_node.h"
 
 __declspec(noinline) UBOOL GetBoxOverlap(FVector &OutMin, FVector &OutMax, const FVector &MinA,
                                          const FVector &MaxA, const FVector &MinB,
@@ -146,7 +141,7 @@ __declspec(noinline) void FGeometricIndex::Collect(const FVector &BoxMin, const 
     FVector OverlapMin, OverlapMax;
     Found.Last = Found.First;
     if (GetBoxOverlap(OverlapMin, OverlapMax, Min, Max, BoxMin, BoxMax)) {
-        Node->Find((FGeometricResults *)this, OverlapMin, OverlapMax);
+        Node->Find(this, OverlapMin, OverlapMax);
     }
     for (FGeometricElement **Each = Found.First; Each != Found.Last; Each++) {
         FGeometricElement *Element = *Each;

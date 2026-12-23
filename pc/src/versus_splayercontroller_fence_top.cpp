@@ -20,7 +20,7 @@ UBOOL AController::TryFenceTop(FGeometricElement *Fence, const FVector &Arms,
     FVector Normal;
     FVector First;
     FVector Second;
-    Fence->FindNearest(Nearest, Normal, Arms);
+    Fence->FindClosest(Nearest, Normal, Arms);
     Fence->GetEnds(First, Second);
     FVector Facing = Pawn->Rotation.Vector();
     Facing = Facing.SafeNormal();

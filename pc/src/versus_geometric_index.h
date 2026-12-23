@@ -104,6 +104,8 @@ public:
     }
 };
 
+#include "versus_geometric_level_index.h"
+
 // Retail keeps one copy of the destructor for every array of pointers and calls it from all over
 // the engine. noinline stands for the callers this link does not have.
 template<> __declspec(noinline) inline TArray<FGeometricElement *>::~TArray()
@@ -111,10 +113,6 @@ template<> __declspec(noinline) inline TArray<FGeometricElement *>::~TArray()
     FArray::Remove(0, ArrayNum, sizeof(FGeometricElement *));
 }
 
-// An entry of the list the leaves share. It is saved as the element's place in the index.
-struct FGeometricListEntry {
-    FGeometricElement *Element;
-};
 FArchive &operator<<(FArchive &Ar, FGeometricListEntry &Entry);
 template<> __declspec(noinline) inline TArray<FGeometricListEntry>::~TArray()
 {
@@ -126,75 +124,39 @@ inline FArchive &operator<<(FArchive &Ar, FVector &V)
     return Ar << V.X << V.Y << V.Z;
 }
 
-// The elements a search has found, in address order.
-struct FGeometricResults {
-    FGeometricElement **First;
-    FGeometricElement **Last;
-    FGeometricElement **End;
-};
+inline FGeometricElement *FGeometricIndex::LoadElement(FArchive &Ar)
+{
+    INT Index;
+    Ar << Index;
+    if (Index == -1)
+        return 0;
+    return Elements(Index);
+}
 
-class FGeometricCanvas;
+inline FGeometricElement **FGeometricIndex::LoadPlace(FArchive &Ar)
+{
+    INT Index;
+    Ar << Index;
+    return &List(Index).Element;
+}
 
-class FGeometricIndex {
-public:
-    BYTE *KindMask;
-    TArray<FGeometricElement *> Elements;
-    INT Version;
-    FGeometricNode *Root;
-    TArray<FGeometricListEntry> List;
-    FVector Min;
-    FVector Max;
-    FGeometricResults Found;
-    TArray<FGeometricElement *> AllElements;
+inline void FGeometricIndex::SavePlace(FArchive &Ar, FGeometricElement **Place)
+{
+    INT Index = Place - &List(0).Element;
+    Ar << Index;
+}
 
-    // An element is saved as its place in the index, or -1 for none.
-    FGeometricElement *LoadElement(FArchive &Ar)
-    {
-        INT Index;
-        Ar << Index;
-        if (Index == -1)
-            return 0;
-        return Elements(Index);
-    }
-    void SaveElement(FArchive &Ar, FGeometricElement *Element);
+inline void FGeometricIndex::DeleteTree()
+{
+    delete Root;
+    Root = 0;
+}
 
-    // A pointer into the shared list is saved as its place there.
-    FGeometricElement **LoadPlace(FArchive &Ar)
-    {
-        INT Index;
-        Ar << Index;
-        return &List(Index).Element;
-    }
-    void SavePlace(FArchive &Ar, FGeometricElement **Place)
-    {
-        INT Index = Place - &List(0).Element;
-        Ar << Index;
-    }
-
-    FGeometricIndex();
-    ~FGeometricIndex();
-    void DeleteTree()
-    {
-        delete Root;
-        Root = 0;
-    }
-    // Every element knows its place, counted from one.
-    void NumberElements()
-    {
-        for (INT i = 0; i < Elements.Num(); i++)
-            Elements(i)->unk_4 = i + 1;
-    }
-    void RemoveDuplicates();
-    void Empty();
-    void Build();
-    void SelectForPlatform(INT Platform);
-    void RestoreAll();
-    void LoadOldVersion(FArchive &Ar);
-    void Collect(const FVector &BoxMin, const FVector &BoxMax, TArray<FGeometricElement *> &Out);
-    void AddFound(FGeometricElement **First, FGeometricElement **Last);
-    void Draw(FGeometricCanvas *Canvas, UBOOL bTree, UBOOL bElements);
-    friend FArchive &operator<<(FArchive &Ar, FGeometricIndex &Index);
-};
+inline void FGeometricIndex::NumberElements()
+{
+    for (INT i = 0; i < Elements.Num(); i++)
+        Elements(i)->unk_4 = i + 1;
+}
 
 // The index that is being loaded or saved.
 extern FGeometricIndex *GSerializedGeometry;

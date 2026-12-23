@@ -116,8 +116,8 @@ void ASBasePawn::physOnPipeH(FLOAT DeltaTime)
         if (appFabs(Acceleration.X) >= 120.f && Next && Next->GetKind() == GEO_Fence) {
             Limit = 0.f;
             if (Controller->RemoteRole != 3 && NewDistance < 3.f) {
-                ZipP1 = Next->First;
-                ZipP2 = Next->Second;
+                ZipP1 = ((FLedgeElement *)Next)->Start;
+                ZipP2 = ((FLedgeElement *)Next)->End;
                 ((ASPlayerController *)Controller)->eventZipLine(GMath_Zero, FRotator(0, 0, 0));
             }
         }
@@ -160,24 +160,24 @@ void ASBasePawn::physOnPipeH(FLOAT DeltaTime)
         if (Current->GetKind() == GEO_Pipe)
             Next = Current;
         if (Next->GetKind() == GEO_PipeH && Current->GetKind() == GEO_PipeH && !bSlow) {
-            if (ZipP1 == Next->First && ZipP2 == Next->Second)
+            if (ZipP1 == ((FLedgeElement *)Next)->Start && ZipP2 == ((FLedgeElement *)Next)->End)
                 Next = Current;
             FVector Position;
             FVector Normal;
-            Next->FindNearest(Position, Normal, Arms);
+            Next->FindClosest(Position, Normal, Arms);
             Position.Z = Arms.Z;
             FLOAT Gap = (Position - Arms).SizeSquared2D();
             if (Gap < 961.f) {
                 FCoords Coords = GMath.UnitCoords / Rotation;
                 FVector NewDir;
-                FLOAT FirstDistance = (Location - Next->First).SizeSquared2D();
-                FLOAT SecondDistance = (Location - Next->Second).SizeSquared2D();
+                FLOAT FirstDistance = (Location - ((FLedgeElement *)Next)->Start).SizeSquared2D();
+                FLOAT SecondDistance = (Location - ((FLedgeElement *)Next)->End).SizeSquared2D();
                 if (FirstDistance < SecondDistance)
-                    NewDir = Next->Second - Next->First;
+                    NewDir = ((FLedgeElement *)Next)->End - ((FLedgeElement *)Next)->Start;
                 else
-                    NewDir = Next->First - Next->Second;
-                NewZipP1 = Next->First;
-                NewZipP2 = Next->Second;
+                    NewDir = ((FLedgeElement *)Next)->Start - ((FLedgeElement *)Next)->End;
+                NewZipP1 = ((FLedgeElement *)Next)->Start;
+                NewZipP2 = ((FLedgeElement *)Next)->End;
                 if (NewDir.Y * Coords.XAxis.X - NewDir.X * Coords.XAxis.Y > 0.f)
                     ((ASPlayerController *)Controller)->eventOrthoPipeH(0);
                 else
@@ -190,11 +190,12 @@ void ASBasePawn::physOnPipeH(FLOAT DeltaTime)
             FVector PipeArms = PipeZone.TransformPointBy(World);
             FVector Position;
             FVector Normal;
-            Next->FindNearest(Position, Normal, PipeArms);
+            Next->FindClosest(Position, Normal, PipeArms);
             Position.Z = PipeArms.Z;
             FLOAT Distance = (Position - PipeArms).Size();
             FLOAT Reach = m_PipeArmsZone.X - 34.f;
-            if (Next->First.Z > Location.Z && Next->Second.Z > Location.Z) {
+            if (((FLedgeElement *)Next)->Start.Z > Location.Z
+                && ((FLedgeElement *)Next)->End.Z > Location.Z) {
                 Reach = 48.f - m_PipeArmsZone.X;
                 if (Distance < Reach) {
                     FCheckResult Hit(1.f);
@@ -209,8 +210,8 @@ void ASBasePawn::physOnPipeH(FLOAT DeltaTime)
                         GetLevel()->SingleLineCheck(Hit, this, Start, End, 0x243, Extent);
                         if (Hit.Time == 1.f) {
                             m_geoNormal = Normal;
-                            ZipP1 = Next->First;
-                            ZipP2 = Next->Second;
+                            ZipP1 = ((FLedgeElement *)Next)->Start;
+                            ZipP2 = ((FLedgeElement *)Next)->End;
                             ((ASPlayerController *)Controller)
                                 ->eventPipe(Position, FRotator(0, 0, 0));
                         }
@@ -218,8 +219,8 @@ void ASBasePawn::physOnPipeH(FLOAT DeltaTime)
                 }
             } else if (Distance < Reach) {
                 m_geoNormal = Normal;
-                ZipP1 = Next->First;
-                ZipP2 = Next->Second;
+                ZipP1 = ((FLedgeElement *)Next)->Start;
+                ZipP2 = ((FLedgeElement *)Next)->End;
                 ((ASPlayerController *)Controller)->eventPipe(Position, FRotator(0, 0, 0));
             }
         }

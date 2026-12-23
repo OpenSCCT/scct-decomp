@@ -6,7 +6,7 @@ bool ASPlayerController::CheckBackFeetLedge(FGeometricElement *Element, const FV
                                             FLOAT Radius)
 {
     FVector Closest, Direction;
-    Element->Project(Closest, Direction, Center);
+    Element->FindClosest(Closest, Direction, Center);
     FVector First, Second;
     Element->GetEnds(First, Second);
 
@@ -59,8 +59,8 @@ void ASPlayerController::execCheckBackFeetZone(FFrame &Stack, RESULT_DECL)
             }
             if (Nearest) {
                 if (Nearest->GetKind() == GE_Ledge) {
-                    SBPawn->ZipP1 = Nearest->Start;
-                    SBPawn->ZipP2 = Nearest->End;
+                    SBPawn->ZipP1 = ((FLedgeElement *)Nearest)->Start;
+                    SBPawn->ZipP2 = ((FLedgeElement *)Nearest)->End;
                 }
                 if (Nearest->GetKind() == GE_Ledge) {
                     bFound = CheckBackFeetLedge(Nearest, Center, Radius);

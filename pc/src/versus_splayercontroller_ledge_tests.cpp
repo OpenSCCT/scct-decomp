@@ -32,21 +32,24 @@ void ASPlayerController::execbTestGrabLedgeGeo(FFrame &Stack, RESULT_DECL)
         FGeometricElement *Ledge;
         if (((Ledge = Current) != 0 && Ledge->GetKind() == GEO_Ledge)
             || ((Ledge = Next) != 0 && Ledge->GetKind() == GEO_Ledge)) {
-            FLOAT Height = (FLOAT)fabs(SBPawn->ZipP1.Z - Ledge->Start.Z);
+            FLOAT Height = (FLOAT)fabs(SBPawn->ZipP1.Z - ((FLedgeElement *)Ledge)->Start.Z);
             if (Height > 90.f && Height < 102.f) {
                 FVector First, Second;
                 PointDistToLine(First, SBPawn->Location, SBPawn->ZipP1, SBPawn->ZipP2);
-                PointDistToLine(Second, SBPawn->Location, Ledge->Start, Ledge->End);
+                PointDistToLine(Second, SBPawn->Location, ((FLedgeElement *)Ledge)->Start,
+                    ((FLedgeElement *)Ledge)->End);
                 FLOAT X = First.X - Second.X;
                 FLOAT Y = First.Y - Second.Y;
                 if (X * X + Y * Y < 100.f) {
                     FLOAT T;
                     FCoords Coords = GMath.UnitCoords / Pawn->Rotation;
                     FVector Point = Location - Coords.YAxis * 20.f;
-                    PointSegmentDist(Ledge->Start, Ledge->End, Point, T);
+                    PointSegmentDist(((FLedgeElement *)Ledge)->Start, ((FLedgeElement *)Ledge)->End,
+                        Point, T);
                     if (T > 0.f && T < 1.f) {
                         Point = Location + Coords.YAxis * 20.f;
-                        PointSegmentDist(Ledge->Start, Ledge->End, Point, T);
+                        PointSegmentDist(((FLedgeElement *)Ledge)->Start,
+                            ((FLedgeElement *)Ledge)->End, Point, T);
                         if (T > 0.f && T < 1.f)
                             bCanGrab = 1;
                     }

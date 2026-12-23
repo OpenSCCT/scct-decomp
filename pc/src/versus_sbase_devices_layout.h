@@ -2411,24 +2411,8 @@ struct FCheckResult {
 // The kind of a geometric element that is a ledge, from the line the element logs.
 enum { GE_Ledge = 0x08 };
 
-// A ledge, ladder, pipe or the like of the level; only the slots the units call are named.
-class FGeometricElement {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual INT GetKind();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void Project(FVector &Closest, FVector &Direction, const FVector &Point);
-    virtual void GetEnds(FVector &First, FVector &Second);
-};
+#include "versus_geometric_base.h"
+#include "versus_geometric_ledge.h"
 
 // Engine.Primitive; only the slot the units call is named.
 class UPrimitive : public UObject {

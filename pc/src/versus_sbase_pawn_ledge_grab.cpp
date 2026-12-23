@@ -69,18 +69,20 @@ INT ASBasePawn::CheckLedgeGrab(BYTE Mode)
             FGeometricElement *Ledge;
             if (((Ledge = Current) != 0 && Ledge->GetKind() == GEO_Ledge)
                 || ((Ledge = Next) != 0 && Ledge->GetKind() == GEO_Ledge)) {
-                FLOAT Height = (FLOAT)fabs(ZipP1.Z - Ledge->Start.Z);
+                FLOAT Height = (FLOAT)fabs(ZipP1.Z - ((FLedgeElement *)Ledge)->Start.Z);
                 if (Height > 90.f && Height < 102.f) {
                     FLOAT T;
                     FVector Point = Location - Coords.YAxis * 20.f;
-                    PointSegmentDist(Ledge->Start, Ledge->End, Point, T);
+                    PointSegmentDist(((FLedgeElement *)Ledge)->Start, ((FLedgeElement *)Ledge)->End,
+                        Point, T);
                     if (T > 0.f && T < 1.f) {
                         Point = Location + Coords.YAxis * 75.f;
                         PointSegmentDist(ZipP1, ZipP2, Point, T);
                         if (T > 0.f && T < 1.f) {
                             Start = Location;
                             End = Location;
-                            End.Z = Ledge->Start.Z + CrouchHeight * 2.f + 2.f - CollisionHeight;
+                            End.Z = ((FLedgeElement *)Ledge)->Start.Z + CrouchHeight * 2.f + 2.f
+                                - CollisionHeight;
                             Extent.Z = CollisionHeight;
                             XLevel->SingleLineCheck(Hit, this, End, Start, 0x2df, Extent);
                             if (Hit.Time == 1.f) {

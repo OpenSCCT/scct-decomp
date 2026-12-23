@@ -200,15 +200,16 @@ void ASBasePawn::physLedge(FLOAT DeltaTime, INT Iterations)
                 m_CurrentArmsRadius = m_LedgeGrabArmsRadius;
                 FindClimbables(Current, Next);
                 if (Current && Current->GetKind() == GEO_Ledge) {
-                    FVector Offset = Nearest - Current->First;
-                    FVector Line = Current->Second - Current->First;
+                    FVector Offset = Nearest - ((FLedgeElement *)Current)->Start;
+                    FVector Line = ((FLedgeElement *)Current)->End
+                        - ((FLedgeElement *)Current)->Start;
                     FLOAT Along = Offset | Line;
                     if (Along > 0.f && Along < Line.SizeSquared())
                         goto Found;
                 }
                 if (Next && Next->GetKind() == GEO_Ledge) {
-                    FVector Offset = Nearest - Next->First;
-                    FVector Line = Next->Second - Next->First;
+                    FVector Offset = Nearest - ((FLedgeElement *)Next)->Start;
+                    FVector Line = ((FLedgeElement *)Next)->End - ((FLedgeElement *)Next)->Start;
                     FLOAT Along = Offset | Line;
                     if (Along > 0.f && Along < Line.SizeSquared())
                         goto Found;
@@ -312,13 +313,16 @@ Found:
                             }
                         }
                         if (Controller && bFree) {
-                            if (!(appFabs(ZipP1.X - Next->First.X) > 1.f)
-                                && !(appFabs(ZipP2.X - Next->Second.X) > 1.f)
-                                && !(appFabs(ZipP1.Y - Next->First.Y) > 1.f)
-                                && !(appFabs(ZipP2.Y - Next->Second.Y) > 1.f))
-                                Controller->eventChangeLedge(Turn, Current->First, Current->Second);
+                            if (!(appFabs(ZipP1.X - ((FLedgeElement *)Next)->Start.X) > 1.f)
+                                && !(appFabs(ZipP2.X - ((FLedgeElement *)Next)->End.X) > 1.f)
+                                && !(appFabs(ZipP1.Y - ((FLedgeElement *)Next)->Start.Y) > 1.f)
+                                && !(appFabs(ZipP2.Y - ((FLedgeElement *)Next)->End.Y) > 1.f))
+                                Controller->eventChangeLedge(Turn,
+                                    ((FLedgeElement *)Current)->Start,
+                                    ((FLedgeElement *)Current)->End);
                             else
-                                Controller->eventChangeLedge(Turn, Next->First, Next->Second);
+                                Controller->eventChangeLedge(Turn, ((FLedgeElement *)Next)->Start,
+                                    ((FLedgeElement *)Next)->End);
                         }
                     }
                 }
@@ -329,11 +333,13 @@ Found:
                     Next = Swap;
                 }
                 if (Current->GetKind() == GEO_Ledge && Next->GetKind() == GEO_Pipe
-                    && Current->First == ZipP1 && Current->Second == ZipP2) {
+                    && ((FLedgeElement *)Current)->Start == ZipP1
+                        && ((FLedgeElement *)Current)->End == ZipP2) {
                     FCoords World = ToWorld();
                     FVector Arms = m_PipeArmsZone.TransformPointBy(World);
                     FVector OnPipe;
-                    PointDistToLine(OnPipe, Arms, Next->First, Next->Second);
+                    PointDistToLine(OnPipe, Arms, ((FLedgeElement *)Next)->Start,
+                        ((FLedgeElement *)Next)->End);
                     FVector Right = Coords.YAxis;
                     FVector Ahead = Coords.XAxis;
                     FVector Offset = OnPipe - Arms;
@@ -341,10 +347,11 @@ Found:
                     FLOAT Depth = Offset | Ahead;
                     if (appFabs(Across) < 46.f && appFabs(Offset.Z) < 2.f
                         && appFabs(Depth) < 16.f) {
-                        m_geoNormal = Next->Third - Next->First;
+                        m_geoNormal = ((FLadderElement *)Next)->Side
+                            - ((FLedgeElement *)Next)->Start;
                         m_geoNormal.Normalize();
-                        ZipP1 = Next->First;
-                        ZipP2 = Next->Second;
+                        ZipP1 = ((FLedgeElement *)Next)->Start;
+                        ZipP2 = ((FLedgeElement *)Next)->End;
                         Controller->eventTopPipe(Side < 0.f);
                     }
                 }

@@ -38,13 +38,13 @@ void ASPlayerController::execCheckFeetZone(FFrame &Stack, RESULT_DECL)
         case GE_HandOverHand:
         case GE_Ledge:
         case GE_ZipLine:
-            SBPawn->ZipP1 = Nearest->Start;
-            SBPawn->ZipP2 = Nearest->End;
+            SBPawn->ZipP1 = ((FLedgeElement *)Nearest)->Start;
+            SBPawn->ZipP2 = ((FLedgeElement *)Nearest)->End;
             break;
         case GE_Ladder:
         case GE_Pipe:
-            SBPawn->ZipP1 = Nearest->Start;
-            SBPawn->ZipP2 = Nearest->End;
+            SBPawn->ZipP1 = ((FLedgeElement *)Nearest)->Start;
+            SBPawn->ZipP2 = ((FLedgeElement *)Nearest)->End;
             break;
         }
         switch (Nearest->GetKind()) {
@@ -67,7 +67,7 @@ void ASPlayerController::CheckTopPipe(FGeometricElement *Element, const FVector 
 {
     if (aForward * aForward + aStrafe * aStrafe < 16000000.0f) {
         FVector Closest, Direction;
-        Element->Project(Closest, Direction, Center);
+        Element->FindClosest(Closest, Direction, Center);
         FVector First, Second;
         Element->GetEnds(First, Second);
 
@@ -145,7 +145,7 @@ void ASPlayerController::CheckTopLadder(FGeometricElement *Element, const FVecto
                                         FLOAT Radius)
 {
     FVector Closest, Direction;
-    Element->Project(Closest, Direction, Center);
+    Element->FindClosest(Closest, Direction, Center);
     FVector First, Second;
     Element->GetEnds(First, Second);
 

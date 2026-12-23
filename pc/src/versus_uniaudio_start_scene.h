@@ -583,14 +583,7 @@ enum ESourceFade {
 
 extern const FVector &GMath_Zero;           // the zero vector
 
-// The indices of the subsystem's statistics, laid out in versus_audio_stats.h.
-class FAudioStats {
-public:
-    FAudioStats() { memset(this, -1, sizeof(*this)); }
-    void Init();                            // RVA 0x207730
-
-    BYTE unk_0[0x34];
-};
+#include "versus_audio_stat_ids.h"
 
 class UUNIAudioSubsystem;
 // The subsystem that plays the sounds, 0 while there is none.

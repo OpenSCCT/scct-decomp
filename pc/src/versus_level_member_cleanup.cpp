@@ -72,24 +72,7 @@ public:
     BYTE unk_138[0x148 - 0x138];
 };
 
-// The level's index of geometric elements: the elements, their search tree and the bounds.
-class FGeometricIndex {
-public:
-    FGeometricIndex();
-    ~FGeometricIndex();
-
-    BYTE *KindMask;
-    TArray<FElement_4> Elements;
-    INT Version;
-    void *Root;
-    TArray<FElement_4> List;
-    FVector Min;
-    FVector Max;
-    void **FoundFirst;
-    void **FoundLast;
-    void **FoundEnd;
-    TArray<FElement_4> AllElements;
-};
+#include "versus_geometric_level_index.h"
 
 // The map type the engine's classes use: it adds no data to the plain map. The clean-up code calls
 // one destructor for it, at RVA 0xab0d0, which frees the hash chains and then the pairs.
@@ -123,7 +106,7 @@ public:
     BYTE unk_148[0x198 - 0x148];
     FStringTable unk_198;
     FLevelMember_1ac unk_1ac;
-    FGeometricIndex unk_39e8;
+    FGeometricIndex GeometricIndex;
     TArray<FElement_4> unk_3a3c;
     BYTE unk_3a48[0x4a68 - 0x3a48];
     TArray<FElement_4> unk_4a68;
@@ -156,9 +139,9 @@ FGeometricIndex::FGeometricIndex()
     Max.X = 0.f;
     Max.Y = 0.f;
     Max.Z = 0.f;
-    FoundFirst = (void **)GMalloc->Malloc(sizeof(void *), L"geo");
-    FoundLast = FoundFirst;
-    FoundEnd = FoundFirst + 1;
+    Found.First = (FGeometricElement **)GMalloc->Malloc(sizeof(FGeometricElement *), L"geo");
+    Found.Last = Found.First;
+    Found.End = Found.First + 1;
 }
 
 // ULevel::InternalConstructor

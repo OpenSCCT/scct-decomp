@@ -249,23 +249,18 @@ public:
     DECLARE_STATIC_CLASS
 };
 
-// What the level's geometric partition draws itself with; versus_geometric_canvas.h has the slots.
-class FGeometricCanvas {
-public:
-    virtual void VirtualSlot0() = 0;
-};
+#include "versus_geometric_canvas.h"
+
+#include "versus_geometric_level_index.h"
 
 // The canvas whose virtual table is at VA 0x10c03f04. Name invented.
 class FLevelGeometricCanvas : public FGeometricCanvas {
 public:
-    virtual void VirtualSlot0();
-};
-
-class FGeometricIndex {
-public:
-    void Draw(FGeometricCanvas *Canvas, UBOOL bTree, UBOOL bElements);
-
-    BYTE unk_0[0x4];
+    virtual void DrawLine(FGeometricElement *Element, const FVector &Start, const FVector &End,
+        const FGeometricColor &Color);
+    virtual void VirtualSlot1();
+    virtual void DrawQuad(FGeometricElement *Element, const FVector &A, const FVector &B,
+        const FVector &C, const FVector &D, const FGeometricColor &Color);
 };
 
 class UNetDriver : public UObject, public FExec {
@@ -304,7 +299,7 @@ public:
     FURL             URL;
     BYTE             unk_11c[0x39e8 - 0x11c];
     FGeometricIndex  GeometricIndex;
-    BYTE             unk_39ec[0x4ae4 - 0x39ec];
+    BYTE             unk_3a3c[0x4ae4 - 0x3a3c];
     UBOOL            bShowLineChecks;           // the last three names are invented
     UBOOL            bShowExtentLineChecks;
     UBOOL            bShowPointChecks;

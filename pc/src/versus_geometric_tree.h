@@ -16,16 +16,7 @@ inline void __cdecl operator delete(void *Data) { GMalloc->Free(Data); }
 // A level's elements with their tree, and what a search of it has found.
 class FGeometricIndex;
 
-class FGeometricNode {
-public:
-    virtual ~FGeometricNode() {}
-    virtual void Find(FGeometricIndex *Index, const FVector &Min, const FVector &Max) = 0;
-    // Takes the node's box.
-    virtual void Draw(const FVector &Min, const FVector &Max, FGeometricCanvas *Canvas) = 0;
-    virtual INT GetKind() = 0;
-    virtual void Sort() {}
-    virtual void Serialize(FArchive &Ar) {}
-};
+#include "versus_geometric_node.h"
 
 FArchive &operator<<(FArchive &Ar, FGeometricNode *&Node);
 

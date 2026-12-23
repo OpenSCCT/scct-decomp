@@ -6,7 +6,7 @@ UBOOL ASPlayerController::CheckNarrowLadder(FGeometricElement *Element, FGeometr
                                             const FVector &Center, FLOAT Radius)
 {
     FVector Closest, Direction;
-    Element->Project(Closest, Direction, Center);
+    Element->FindClosest(Closest, Direction, Center);
     FVector First, Last;
     Element->GetEnds(First, Last);
 
@@ -53,7 +53,7 @@ UBOOL ASPlayerController::CheckHandOverHand(FGeometricElement *Element, FGeometr
                                             const FVector &Center, FLOAT Radius)
 {
     FVector Closest, Direction;
-    Element->Project(Closest, Direction, Center);
+    Element->FindClosest(Closest, Direction, Center);
     FVector First, Last;
     Element->GetEnds(First, Last);
 

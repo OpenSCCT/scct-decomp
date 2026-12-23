@@ -11,7 +11,7 @@ UBOOL ASPlayerController::CheckLedge(FGeometricElement *Element, FGeometricEleme
     FVector Arms = Pawn->Location;
     Arms.Z += SBPawn->m_LedgeGrabArmsZone.Z;
     FVector Closest, Direction;
-    Element->Project(Closest, Direction, Arms);
+    Element->FindClosest(Closest, Direction, Arms);
     FVector First, Last;
     Element->GetEnds(First, Last);
 

@@ -63,7 +63,7 @@ BYTE ASBasePawn::FindHoistClimbType(FGeometricElement *Ledge, FVector Start, FVe
         if (!Ledge)
             return 0;
         FVector Grab = Start - Direction * 8.0f;
-        Grab.Z = Ledge->Start.Z - m_LedgeGrabArmsZone.Z;
+        Grab.Z = ((FLedgeElement *)Ledge)->Start.Z - m_LedgeGrabArmsZone.Z;
         Type = GetHoistType(Ledge, Grab, (-Direction).Rotation(), bThroughPawns);
     }
 

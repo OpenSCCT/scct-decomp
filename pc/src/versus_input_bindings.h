@@ -106,10 +106,7 @@ public:
     }
 };
 
-struct FInputAlias {
-    FName Alias;
-    FString Command;
-};
+#include "versus_input_alias.h"
 
 // UInput's object base. The UObject of versus_core_class.h declares virtual functions that belong
 // to its fields too, which would move UInput's own slots.

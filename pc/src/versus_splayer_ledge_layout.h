@@ -211,24 +211,8 @@ public:
 // The value of Engine.Actor.EPhysics the check uses.
 enum { PHYS_Walking = 1 };
 
-// A ledge, ladder, pipe or the like, as the level's geometry index keeps it.
-class FGeometricElement {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void Project(FVector &Closest, FVector &Direction, const FVector &Point);
-    virtual void GetEnds(FVector &First, FVector &Second);
-};
+#include "versus_geometric_base.h"
+#include "versus_geometric_ledge.h"
 
 // The result of a trace against the level.
 struct FCheckResult {

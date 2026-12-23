@@ -23,16 +23,16 @@ UBOOL ASBasePawn::CheckIfCanStartSHL(FVector &Start, FVector &Direction, FVector
         if (FindSHLStart(Current, CurrentStart, CurrentDirection, bThroughPawns)) {
             Start = CurrentStart;
             Direction = CurrentDirection;
-            LedgeStart = Current->Start;
-            LedgeEnd = Current->End;
+            LedgeStart = ((FLedgeElement *)Current)->Start;
+            LedgeEnd = ((FLedgeElement *)Current)->End;
             if (Next) {
                 if (FindSHLStart(Next, NextStart, NextDirection, bThroughPawns)) {
                     if (Square(CurrentStart.X - Location.X) + Square(CurrentStart.Y - Location.Y)
                         > Square(NextStart.X - Location.X) + Square(NextStart.Y - Location.Y)) {
                         Start = NextStart;
                         Direction = NextDirection;
-                        LedgeStart = Next->Start;
-                        LedgeEnd = Next->End;
+                        LedgeStart = ((FLedgeElement *)Next)->Start;
+                        LedgeEnd = ((FLedgeElement *)Next)->End;
                     }
                 }
             }
@@ -43,8 +43,8 @@ UBOOL ASBasePawn::CheckIfCanStartSHL(FVector &Start, FVector &Direction, FVector
         if (FindSHLStart(Next, NextStart, NextDirection, bThroughPawns)) {
             Start = NextStart;
             Direction = NextDirection;
-            LedgeStart = Next->Start;
-            LedgeEnd = Next->End;
+            LedgeStart = ((FLedgeElement *)Next)->Start;
+            LedgeEnd = ((FLedgeElement *)Next)->End;
             return 1;
         }
     }

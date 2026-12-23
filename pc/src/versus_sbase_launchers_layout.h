@@ -2558,60 +2558,9 @@ enum EGeometricKind {
     GE_ZipLine = 0x40
 };
 
-// A ledge, ladder, pipe or the like: two points, or two points and a direction.
-class FGeometricElement {
-public:
-    INT     unk_4;
-    DWORD   Flags;
-    INT     unk_c;
-    BYTE    unk_10;
-    FVector Start;
-    FVector End;
-
-    virtual UBOOL Clip(FVector &First, FVector &Second, const FVector &Min, const FVector &Max);
-    virtual void GetBounds(FVector &Min, FVector &Max);
-    virtual UBOOL IsDisabled();
-    virtual void Enable();
-    virtual void GetPoints(FVector *&First, FVector *&Second, FVector *&Third);
-    virtual UBOOL Touches(FGeometricElement *Other);
-    virtual FLOAT Distance(const FVector &Point);
-    virtual INT GetKind();
-    virtual UBOOL IsSame(FGeometricElement *Other);
-    virtual void Log(class FOutputDevice *Out);
-    virtual void VirtualSlot10(INT);
-    virtual void Serialize(FArchive &Ar);
-    virtual void Project(FVector &Closest, FVector &Direction, const FVector &Point);
-    virtual void GetEnds(FVector &First, FVector &Second);
-};
-
-// A geometric element with a direction beside its two points: a pipe or a ladder.
-class FGeometricPlane : public FGeometricElement {
-public:
-    FVector Third;
-};
-
-// The elements a search has found, in address order.
-struct FGeometricResults {
-    FGeometricElement **First;
-    FGeometricElement **Last;
-    FGeometricElement **End;
-};
-
-// A level's elements with their search tree.
-class FGeometricIndex {
-public:
-    BYTE                       *KindMask;
-    TArray<FGeometricElement *> Elements;
-    INT                         Version;
-    class FGeometricNode       *Root;
-    TArray<FGeometricElement *> List;
-    FVector                     Min;
-    FVector                     Max;
-    FGeometricResults           Found;
-    TArray<FGeometricElement *> AllElements;
-
-    void Collect(const FVector &BoxMin, const FVector &BoxMax, TArray<FGeometricElement *> &Out);
-};
+#include "versus_geometric_level_index.h"
+#include "versus_geometric_ladder.h"
+#include "versus_geometric_ledge.h"
 
 // Engine.Primitive; only the slot the units call is named.
 class UPrimitive : public UObject {

@@ -37,9 +37,4 @@ inline void *operator new(unsigned int, TArray<FString> &Array)
     return &Array(Index);
 }
 
-// SBase.SPlayerProfile
-class USPlayerProfile : public UObject {
-public:
-    DECLARE_NATIVE(execDeleteProfile)
-    DECLARE_NATIVE(execGetProfileList)
-};
+#include "versus_player_profile_class.h"

@@ -47,7 +47,6 @@ template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 
-
 // The untyped storage of every dynamic array.
 class FArray {
 public:
@@ -2006,30 +2005,8 @@ struct FCheckResult {
 // The kinds a pawn can hold on to. The names of the kinds are the level's own (its log names them).
 enum { GEO_Fence2D = 2, GEO_PipeH = 4, GEO_Ledge = 8, GEO_Pipe = 0x20, GEO_Fence = 0x40 };
 
-// A pole, fence, ledge, ladder or pipe of the level, known by two or three points. The names are
-// those of versus_geometric_element.h, FindNearest (its slot 12) is invented.
-class FGeometricElement {
-public:
-    virtual UBOOL VirtualSlot0(INT, INT, INT, INT);
-    virtual void GetBounds(FVector &Min, FVector &Max);
-    virtual UBOOL IsDisabled();
-    virtual void Enable();
-    virtual void GetPoints(FVector *&First, FVector *&Second, FVector *&Third);
-    virtual UBOOL Touches(FGeometricElement *Other);
-    virtual FLOAT Distance(const FVector &Point);
-    virtual INT GetKind();
-    virtual UBOOL IsSame(FGeometricElement *Other);
-    virtual void Log(class FOutputDevice *Out);
-    virtual void VirtualSlot10(INT);
-    virtual void Serialize(class FArchive &Ar);
-    virtual void FindNearest(FVector &Nearest, FVector &Normal, const FVector &Point);
-    virtual void GetEnds(FVector &First, FVector &Second);
-
-    DWORD   Flags;
-    INT     unk_8[3];
-    FVector First;
-    FVector Second;
-};
+#include "versus_geometric_base.h"
+#include "versus_geometric_ledge.h"
 
 class ULevel : public UObject {
 public:

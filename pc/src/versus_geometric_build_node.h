@@ -83,14 +83,8 @@ public:
     T &GetNext() const { return Array(Index < Array.Num() - 1 ? Index + 1 : 0); }
 };
 
-// One geometric element of the level, as the builder uses it.
-class FGeometricElement {
-public:
-    // Gives the bounds of the part of the element inside a box, if there is any.
-    virtual UBOOL Clip(FVector &OutMin, FVector &OutMax, const FVector &Min,
-        const FVector &Max) = 0;
-    virtual void GetBounds(FVector &Min, FVector &Max) = 0;
-};
+#include "versus_geometric_base.h"
+#include "versus_geometric_ledge.h"
 
 struct FGeometricListEntry;
 class FGeometricNode;

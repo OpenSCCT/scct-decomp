@@ -214,12 +214,7 @@ public:
     virtual void ResetInput();                  // slot 28
 };
 
-// One 16-byte alias slot: the alias name and its command text.
-struct FInputAlias
-{
-    FName Alias;
-    FString Command;
-};
+#include "versus_input_alias.h"
 
 struct FInputCommand;                   // compiled command (opaque here)
 

@@ -474,14 +474,7 @@ public:
     BITFIELD bCanTalkToGuy : 1;
 };
 
-// SBase.SPlayerProfile
-class USPlayerProfile : public UObject {
-public:
-    BYTE unk_28[0xbc - 0x28];
-    BITFIELD bDisplayHelpInGame : 1;
-    BITFIELD unk_bc_1 : 4;
-    BITFIELD bKeyboardConfigHasChanged : 1;
-};
+#include "versus_player_profile_class.h"
 
 // SBase.SPersistentData
 class USPersistentData : public UObject {

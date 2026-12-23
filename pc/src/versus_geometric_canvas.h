@@ -5,7 +5,7 @@
 #ifndef VERSUS_GEOMETRIC_CANVAS_H
 #define VERSUS_GEOMETRIC_CANVAS_H
 
-#include "versus_geometric_element.h"
+#include "versus_geometric_base.h"
 
 // A colour with its opacity.
 struct FGeometricColor {

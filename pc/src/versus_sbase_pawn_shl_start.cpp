@@ -37,8 +37,9 @@ inline FLOAT GetDistance2D(const FVector &A, const FVector &B)
 UBOOL ASBasePawn::FindSHLStart(FGeometricElement *Ledge, FVector &Start, FVector &Direction,
                                UBOOL bThroughPawns)
 {
-    if (Ledge && Ledge->GetKind() == GE_Ledge && Square(Ledge->Start.Z - Ledge->End.Z) < 225.0f) {
-        FLOAT Height = Ledge->Start.Z - Location.Z + CollisionHeight;
+    if (Ledge && Ledge->GetKind() == GE_Ledge
+        && Square(((FLedgeElement *)Ledge)->Start.Z - ((FLedgeElement *)Ledge)->End.Z) < 225.0f) {
+        FLOAT Height = ((FLedgeElement *)Ledge)->Start.Z - Location.Z + CollisionHeight;
         if (Height > 502.0f && Height < 512.0f) {
             FVector First, Second;
             Ledge->GetEnds(First, Second);
@@ -55,33 +56,43 @@ UBOOL ASBasePawn::FindSHLStart(FGeometricElement *Ledge, FVector &Start, FVector
             if (Side > -250.0f && Side < 250.0f && Reach > -18086.0f
                 && Reach < Along.SizeSquared() + 18086.0f) {
                 FVector Closest;
-                ClosestPointOnSegment(Closest, Location, Ledge->Start, Ledge->End);
-                if (GetSize2D(Ledge->Start - Ledge->End) < 192.0f)
-                    Closest = Ledge->Start + GetSize2D(Ledge->Start - Ledge->End) * 0.5
-                        * (Ledge->End - Ledge->Start).SafeNormalInPlace();
-                if (GetDistance2D(Closest, Ledge->Start) < CollisionRadius)
-                    Closest = Ledge->Start
-                        + CollisionRadius * (Ledge->End - Ledge->Start).SafeNormalInPlace();
-                if (GetDistance2D(Closest, Ledge->End) < CollisionRadius)
-                    Closest = Ledge->End
-                        + CollisionRadius * (Ledge->Start - Ledge->End).SafeNormalInPlace();
+                ClosestPointOnSegment(Closest, Location, ((FLedgeElement *)Ledge)->Start,
+                    ((FLedgeElement *)Ledge)->End);
+                if (GetSize2D(((FLedgeElement *)Ledge)->Start
+                    - ((FLedgeElement *)Ledge)->End) < 192.0f)
+                    Closest = ((FLedgeElement *)Ledge)->Start
+                        + GetSize2D(((FLedgeElement *)Ledge)->Start - ((FLedgeElement *)Ledge)->End)
+                        * 0.5
+                        * (((FLedgeElement *)Ledge)->End
+                            - ((FLedgeElement *)Ledge)->Start).SafeNormalInPlace();
+                if (GetDistance2D(Closest, ((FLedgeElement *)Ledge)->Start) < CollisionRadius)
+                    Closest = ((FLedgeElement *)Ledge)->Start
+                        + CollisionRadius
+                            * (((FLedgeElement *)Ledge)->End
+                            - ((FLedgeElement *)Ledge)->Start).SafeNormalInPlace();
+                if (GetDistance2D(Closest, ((FLedgeElement *)Ledge)->End) < CollisionRadius)
+                    Closest = ((FLedgeElement *)Ledge)->End
+                        + CollisionRadius
+                            * (((FLedgeElement *)Ledge)->Start
+                            - ((FLedgeElement *)Ledge)->End).SafeNormalInPlace();
 
                 FVector Facing;
                 {
-                    FVector Edge = Ledge->End - Ledge->Start;
+                    FVector Edge = ((FLedgeElement *)Ledge)->End - ((FLedgeElement *)Ledge)->Start;
                     Facing.X = -Edge.Y;
                     Facing.Y = Edge.X;
                     Facing.Z = 0.0f;
                 }
                 Facing.Normalize();
-                Facing = (Facing | (Ledge->End - Location).SafeNormalInPlace()) < 0.0f
+                Facing = (Facing | (((FLedgeElement *)Ledge)->End
+                    - Location).SafeNormalInPlace()) < 0.0f
                     ? Facing : -Facing;
 
                 FLOAT Radius = CollisionRadius;
                 FLOAT Height = CollisionHeight;
                 FVector Point = Subtract(Add(Closest, Facing * (Radius + 10.0f)),
                                          506.0f * GMath_UnitZ);
-                Point.Z = Ledge->Start.Z - 510.0f + Height;
+                Point.Z = ((FLedgeElement *)Ledge)->Start.Z - 510.0f + Height;
                 if (FindReachableHoist(Ledge, Point, Facing, bThroughPawns)) {
                     Start = Point;
                     Direction = Facing;
@@ -90,7 +101,7 @@ UBOOL ASBasePawn::FindSHLStart(FGeometricElement *Ledge, FVector &Start, FVector
                 Facing = -Facing;
                 Point = Subtract(Add(Closest, Facing * (Radius + 10.0f)),
                                  506.0f * GMath_UnitZ);
-                Point.Z = Ledge->Start.Z - 510.0f + Height;
+                Point.Z = ((FLedgeElement *)Ledge)->Start.Z - 510.0f + Height;
                 if (FindReachableHoist(Ledge, Point, Facing, bThroughPawns)) {
                     Start = Point;
                     Direction = Facing;

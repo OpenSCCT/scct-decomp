@@ -595,26 +595,8 @@ struct FActorNetChannel {
 // The kinds of climbable geometry, as FGeometricElement::GetKind returns them. Names invented.
 enum { GEO_PipeH = 4, GEO_Ledge = 8, GEO_Pipe = 0x20, GEO_Fence = 0x40 };
 
-// A piece of climbable geometry: a ledge, a pipe, a ladder. As in versus_pawn_modes_layout.h,
-// names invented.
-class FGeometricElement {
-public:
-    INT     unk_4;
-    DWORD   Flags;
-    INT     unk_c;
-    BYTE    unk_10;
-    FVector Start;
-    FVector End;
-
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual INT GetKind();
-};
+#include "versus_geometric_base.h"
+#include "versus_geometric_ledge.h"
 
 // The distance of a point to a segment; T is where along the segment the nearest point lies.
 FLOAT PointSegmentDist(const FVector &Start, const FVector &End, const FVector &Point, FLOAT &T);

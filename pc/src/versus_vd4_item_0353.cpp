@@ -5,7 +5,6 @@
 #include "unreal_types.h"
 #include "versus_core_math.h"
 
-
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 inline FLOAT Clamp(FLOAT V, FLOAT Lo, FLOAT Hi) { return V < Lo ? Lo : V < Hi ? V : Hi; }
@@ -15,7 +14,6 @@ inline FVector FVector::UnsafeNormal() const
     FLOAT Scale = 1.0f / appSqrt(X * X + Y * Y + Z * Z);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
-
 
 struct FESBParticle            // 0x48 bytes
 {
@@ -28,12 +26,7 @@ struct FESBParticle            // 0x48 bytes
     BYTE    unk_40[8];
 };
 
-struct FESBCollider            // 0x1c bytes
-{
-    INT     Type;              // 0x00
-    FVector Location;          // 0x04
-    BYTE    Data[0x0c];        // 0x10, passed to NotifyCollision
-};
+#include "versus_esb_collider.h"
 
 struct FESBPatchTemplate { BYTE unk_0[0x27c]; FLOAT Mass; };
 
@@ -58,7 +51,7 @@ public:
     virtual UBOOL CollideCapsule(INT ParticleIndex, INT ColliderIndex, const FVector &Start, const FVector &End, FLOAT Radius); // 44, 0x9b4a0
     virtual void Integrate();              // 45 (0xb4)
     virtual void v46(); virtual void v47();
-    virtual void NotifyCollision(INT ParticleIndex, BYTE *ColliderData); // 48 (0xc0)
+    virtual void NotifyCollision(INT ParticleIndex, FVector &ActorVelocity); // 48 (0xc0)
 
     BYTE  unk_4[0x54 - 4];
     FESBPatchTemplate *Template;   // 0x54
@@ -123,7 +116,7 @@ void UESBPatch::Verlet()
 UBOOL UESBPatch::CollideCylinder(INT ParticleIndex, INT ColliderIndex, FLOAT HalfHeight, FLOAT Radius)
 {
     FESBCollider &C = Colliders[ColliderIndex];
-    BYTE *Data = C.Data;
+    FVector &ActorVelocity = C.Velocity;
     FVector &Loc = Particles[ParticleIndex].Location;
     FLOAT Top = C.Location.Z + HalfHeight;
     FLOAT Bottom = C.Location.Z - HalfHeight;
@@ -140,12 +133,11 @@ UBOOL UESBPatch::CollideCylinder(INT ParticleIndex, INT ColliderIndex, FLOAT Hal
         else
             Loc += Delta.SafeNormal() * DistRadial;
         Loc = Loc.BoundToCube(1000.f);
-        NotifyCollision(ParticleIndex, Data);
+        NotifyCollision(ParticleIndex, ActorVelocity);
         return 1;
     }
     return 0;
 }
-
 
 // RVA 0x9b4a0, vtable slot 44 (LTCG unit)
 UBOOL UESBPatch::CollideCapsule(INT ParticleIndex, INT ColliderIndex, const FVector &Start, const FVector &End, FLOAT Radius)

@@ -169,12 +169,7 @@ struct FESBParticle {               // 0x48 bytes
     }
 };
 
-// An actor in the way of the patch, in the space of the patch.
-struct FESBCollider {               // 0x1c bytes
-    AActor *Actor;
-    FVector Location;
-    FVector Velocity;
-};
+#include "versus_esb_collider.h"
 
 class UESBPatch {
 public:

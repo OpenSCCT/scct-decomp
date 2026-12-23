@@ -86,15 +86,7 @@ struct FUnnamedPair_860d0 {
 };
 FArchive &operator<<(FArchive &Ar, FUnnamedPair_860d0 &P);
 
-// The element of Engine.VertexStreamPosNormTex.
-struct FPosNormTexVertex {
-    FVector Position;
-    FVector Normal;
-    FLOAT unk_18;
-    FLOAT unk_1c;
-    FLOAT unk_20;
-    FLOAT unk_24;
-};
+#include "versus_core_pos_norm_tex_vertex.h"
 
 // operator<<(FArchive &, FPosNormTexVertex &)
 FArchive &operator<<(FArchive &Ar, FPosNormTexVertex &V)

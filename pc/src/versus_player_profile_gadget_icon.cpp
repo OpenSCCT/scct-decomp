@@ -1,11 +1,7 @@
 // versus_player_profile_gadget_icon.cpp -- the script event that names a gadget's icon
 #include "versus_hud_actor_types.h"
 
-// SBase.SPlayerProfile
-class USPlayerProfile : public UObject {
-public:
-    FString eventGetIcoGadgetInCurrentTeam(INT Index, ASPlayerController *Controller);
-};
+#include "versus_player_profile_class.h"
 
 struct USPlayerProfile_eventGetIcoGadgetInCurrentTeam_Parms {
     INT Index;

@@ -16,13 +16,13 @@ void ASPlayerController::execCheckArmsZone(FFrame &Stack, RESULT_DECL)
             case GE_HandOverHand:
             case GE_Ledge:
             case GE_ZipLine:
-                SBPawn->ZipP1 = Current->Start;
-                SBPawn->ZipP2 = Current->End;
+                SBPawn->ZipP1 = ((FLedgeElement *)Current)->Start;
+                SBPawn->ZipP2 = ((FLedgeElement *)Current)->End;
                 break;
             case GE_Ladder:
             case GE_Pipe:
-                SBPawn->ZipP1 = Current->Start;
-                SBPawn->ZipP2 = Current->End;
+                SBPawn->ZipP1 = ((FLedgeElement *)Current)->Start;
+                SBPawn->ZipP2 = ((FLedgeElement *)Current)->End;
                 break;
             }
 
