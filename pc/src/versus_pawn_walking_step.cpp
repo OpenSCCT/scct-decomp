@@ -1,8 +1,8 @@
 // versus_pawn_walking_step.cpp -- walks an SBasePawn over the floor
 #include "versus_pawn_walking_step_layout.h"
+#include "versus_render_globals.h"
 
 // How far a wall is felt for beyond the pawn and how much its sides are drawn in. Name invented.
-extern FLOAT WallMargin;
 extern const FVector &GDownVector;
 
 // The distances a pawn keeps from the floor it walks on. Names invented.

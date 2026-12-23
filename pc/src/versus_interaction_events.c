@@ -15,7 +15,7 @@ static __inline int compare_priority(const struct Interaction *first, const stru
     return second->priority >= first->priority ? 3 : 1;
 }
 void __fastcall versus_compare_interactions(void *self, unsigned reserved_edx,
-                                            struct ArgumentFrame *frame, int *result) {
+                                            struct ScriptFrame *frame, int *result) {
     struct Interaction *first = 0;
     struct Interaction *second;
     read_argument(frame, &first);
@@ -25,7 +25,7 @@ void __fastcall versus_compare_interactions(void *self, unsigned reserved_edx,
     *result = compare_priority(first, second);
 }
 void __fastcall versus_post_interact(struct Interaction *self, unsigned reserved_edx,
-                                     struct ArgumentFrame *frame, void *result) {
+                                     struct ScriptFrame *frame, void *result) {
     void *instigator = 0;
     int subinteraction;
     read_argument(frame, &instigator);

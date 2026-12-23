@@ -90,7 +90,6 @@ public:
     static UClass PrivateStaticClass;
     static void InternalConstructor(void *Storage);
 };
-extern const TCHAR WindowClassFormat[];
 extern TArray<UObject *> GObjRoot;
 const TCHAR *appPackage();
 INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);

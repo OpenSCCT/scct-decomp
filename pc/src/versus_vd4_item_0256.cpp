@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_stock_class_objects.h"
 
 
 enum ECppProperty { EC_CppProperty };
@@ -86,7 +87,6 @@ public:
 // Retail passes the iterator in EAX.
 
 // Retail 0x10cbc930: the class object the iterator filters on.
-extern UClass UnnamedClass_602a0_Target;
 
 inline int IsA(UObject *Obj, UClass *SomeBase)
 {
@@ -106,7 +106,7 @@ struct UnnamedIterator_602a0
 UnnamedIterator_602a0 &UnnamedIterator_602a0::operator++()
 {
     while (++Index < Array->Num() &&
-           (!(*Array)(Index) || !IsA((*Array)(Index), &UnnamedClass_602a0_Target)))
+           (!(*Array)(Index) || !IsA((*Array)(Index), &UViewport_PrivateStaticClass)))
         ;
     return *this;
 }
@@ -182,7 +182,7 @@ UnnamedProperty_60380::UnnamedProperty_60380(ECppProperty, INT InOffset, FName I
 void Escape(void *);
 void Driver_602a0(UnnamedIterator_602a0 *It)
 {
-    Escape(&UnnamedClass_602a0_Target);
+    Escape(&UViewport_PrivateStaticClass);
     ++*It;
     Escape(It);
     ++*It;

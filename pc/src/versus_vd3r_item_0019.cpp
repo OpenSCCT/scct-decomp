@@ -5,6 +5,8 @@
 // string identifies the engine's names.
 
 // FArray from Unreal Engine 2: Add() is the published add_array at RVA 0x44e0.
+#include "versus_core_globals.h"
+
 class FArray {
 public:
     int Add(int Count, int ElementSize);
@@ -80,7 +82,6 @@ public:
 };
 
 // Value handed to the base constructor (retail global 0x10c91c10).
-extern int GUnnamedValue_59a0;
 
 // Intermediate class holding the slots; its destructor is RVA 0x5890. Its
 // own vtable store is dead in the derived constructor and is removed.

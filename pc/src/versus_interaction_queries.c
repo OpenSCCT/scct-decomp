@@ -11,19 +11,19 @@ struct InteractionSlotOwner {
 };
 
 void __fastcall versus_interaction_count(struct InteractionSlotOwner *self, unsigned reserved_edx,
-                                         struct VersusScriptFrame *stack, int *result) {
+                                         struct ScriptFrame *stack, int *result) {
     ++stack->code;
     *result = self->count;
 }
 
 void __fastcall versus_current_subinteraction(struct InteractionSlotOwner *self, unsigned reserved_edx,
-                                              struct VersusScriptFrame *stack, int *result) {
+                                              struct ScriptFrame *stack, int *result) {
     ++stack->code;
     *result = self->current_subinteraction;
 }
 
 void __fastcall versus_current_interaction(struct InteractionSlotOwner *self, unsigned reserved_edx,
-                                           struct VersusScriptFrame *stack, void * *result) {
+                                           struct ScriptFrame *stack, void * *result) {
     int selected;
     ++stack->code;
     selected = self->selected;

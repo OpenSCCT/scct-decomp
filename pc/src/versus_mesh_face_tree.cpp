@@ -1,4 +1,5 @@
-// versus_mesh_face_tree.cpp -- the set of faces the mesh striper has started strips from
+// versus_mesh_face_tree.cpp -- the set of faces the mesh striper has started strips from,
+// and the library's tree under it
 
 #include "versus_mesh_face_set.h"
 

@@ -36,11 +36,7 @@ public:
     BYTE unk_2f8[0x350 - 0x2f8];
 };
 
-class UPersistentData : public UObject {
-public:
-    virtual ~UPersistentData();
-    BYTE unk_28[0x7c - 0x28];
-};
+#include "versus_persistent_data_types.h"
 
 class ASPlayerController : public APlayerController {
 public:

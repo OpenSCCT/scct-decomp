@@ -12,7 +12,7 @@ struct Controller {
 };
 
 void __fastcall versus_stop_waiting(struct Controller *self, unsigned reserved_edx,
-                                    struct VersusScriptFrame *frame, void *result) {
+                                    struct ScriptFrame *frame, void *result) {
     ++frame->code;
     if (self->state->latent_action == 384) {
         self->move_timer = -1.0f;

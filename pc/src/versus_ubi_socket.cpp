@@ -1,12 +1,11 @@
 // versus_ubi_socket.cpp -- the socket wrapper of the ubi.com online library
 #include "versus_ubi_socket.h"
 #include <string.h>
+#include "versus_ubi_statics.h"
 
 // guess: fills in a socket address. Recorded by address.
 bool __stdcall MakeSocketAddress( unsigned int HostAddress, unsigned short Port,
     sockaddr_in* Address );
-
-extern long GConnectTimeout;                    // seconds; name invented
 
 // UbiSocket::CreateStream
 bool UbiSocket::CreateStream()

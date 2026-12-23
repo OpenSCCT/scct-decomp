@@ -263,7 +263,6 @@ public:
 
     void Render(UViewport *Viewport, FRenderInterface *RI);
 };
-extern FStatGraph *GStatGraph;
 
 class FSceneNode {
 public:

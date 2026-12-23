@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -323,7 +324,6 @@ UBOOL FStatGraph::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-extern FStatGraph *GStatGraph;
 UBOOL Driver_134dc0(const TCHAR *Cmd, FOutputDevice *Ar)
 {
     Escape(&GMalloc);

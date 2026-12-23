@@ -10,16 +10,16 @@ struct OnlineService { const union OnlineMethod *methods; };
 struct GameEngine { unsigned char before_service[0x40]; struct OnlineService *online; };
 extern struct GameEngine *game_engine;
 
-static __forceinline struct OnlineService *finish_argument(struct ArgumentFrame *frame)
+static __forceinline struct OnlineService *finish_argument(struct ScriptFrame *frame)
 {
-    const unsigned char *cursor = ((volatile struct ArgumentFrame *)frame)->code;
+    const unsigned char *cursor = ((volatile struct ScriptFrame *)frame)->code;
     struct GameEngine *engine = game_engine;
     frame->code = cursor + 1;
     return engine->online;
 }
 
 #define ONLINE_QUERY(Entry, Slot) \
-    void __fastcall Entry(void *self, unsigned unused_edx, struct ArgumentFrame *frame, int *result) \
+    void __fastcall Entry(void *self, unsigned unused_edx, struct ScriptFrame *frame, int *result) \
     { \
         struct StackInt argument = {0}; \
         struct OnlineService *service; \
@@ -29,7 +29,7 @@ static __forceinline struct OnlineService *finish_argument(struct ArgumentFrame 
     }
 
 #define ONLINE_ACTION(Entry, Slot) \
-    void __fastcall Entry(void *self, unsigned unused_edx, struct ArgumentFrame *frame, void *result) \
+    void __fastcall Entry(void *self, unsigned unused_edx, struct ScriptFrame *frame, void *result) \
     { \
         struct StackInt argument = {0}; \
         struct OnlineService *service; \

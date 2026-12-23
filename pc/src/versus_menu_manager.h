@@ -8,6 +8,9 @@
 #include "versus_mgm_menu_system.h"
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
+#include "versus_core_names.h"
+
+class UClass;
 
 // Core.Object and Core.Subsystem as this package sees them: ConditionalDestroy is a call here, where
 // unreal_object.h has the body Core's own destructors expand.
@@ -37,6 +40,9 @@ public:
     virtual void VirtualSlot20();
     virtual void VirtualSlot21();
     INT ConditionalDestroy();
+    static UClass PrivateStaticClass;
+    static FName StaticConfigName() { return NAME_System; }
+    void StaticConstructor();
 
     BYTE unk_4[0x28 - 0x4];
 };
@@ -53,6 +59,7 @@ class UMenuManagerSubsystem : public USubsystem, public FExec {
 public:
     UMenuManagerSubsystem() {}
     virtual ~UMenuManagerSubsystem();
+    static UClass PrivateStaticClass;
     virtual void LoadMenuPackage(const FString &Name) = 0;
     virtual void UnloadMenuPackage() = 0;
     virtual void OpenHudPage(INT Page) = 0;
@@ -96,6 +103,7 @@ public:
     virtual UBOOL SendScreenEvent(INT A, INT B, INT C);
     virtual void QueryScreens(INT A, INT B);
 
+    static UClass PrivateStaticClass;
     static void InternalConstructor(void *Storage);
 
     MgmPackageStack Packages;

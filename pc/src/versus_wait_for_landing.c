@@ -26,7 +26,7 @@ struct LandingController {
 };
 
 void __fastcall versus_wait_for_landing(struct LandingController *self, unsigned reserved_edx,
-                                        struct VersusScriptFrame *stack, void *result) {
+                                        struct ScriptFrame *stack, void *result) {
     ++stack->code;
     self->move_timer = 4.0f;
     if (self->pawn && self->pawn->mode == 2) {

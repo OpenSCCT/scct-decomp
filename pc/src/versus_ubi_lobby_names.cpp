@@ -1,6 +1,6 @@
 // versus_ubi_lobby_names.cpp -- the names the ubi.com lobby client picks rooms by
 
-#include "versus_ubi_lobby_names.h"
+#include "versus_ubi_lobby_client.h"
 
 // LobbyClient::HasName
 bool LobbyClient::HasName( const char* Name )

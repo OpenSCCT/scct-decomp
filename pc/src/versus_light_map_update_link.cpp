@@ -2,6 +2,7 @@
 #include "versus_core_math.h"
 
 #include "versus_light_map_update.h"
+#include "versus_render_globals.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 extern "C" double __cdecl sqrt(double);
@@ -63,8 +64,6 @@ __declspec(noinline) FColor::FColor(const FPlane &P)
       A((BYTE)Clamp(appFloor(P.W * 256.f), 0, 255))
 {
 }
-
-extern INT GLightSpread[128][4];            // 0x10cbb868; name invented
 
 BYTE *NewZeroed(FMemStack &Mem, INT Count, INT Alignment);  // 0x1217d0
 BYTE *NewOned(FMemStack &Mem, INT Count, INT Alignment);    // 0x121770

@@ -2,7 +2,7 @@
 //
 // The names of the functions are invented.
 
-#include "versus_ubi_cd_key_client.h"
+#include "versus_ubi_cd_key_process.h"
 
 // UbiHasCdKeySocket: whether the socket of a process could be opened.
 unsigned char __stdcall UbiHasCdKeySocket( CCDKeyProcess* Process );

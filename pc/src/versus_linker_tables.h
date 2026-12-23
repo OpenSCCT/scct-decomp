@@ -10,6 +10,7 @@
 #include "versus_core_archive.h"
 #include "versus_core_globals.h"
 #include "versus_core_file_manager.h"
+#include "versus_engine_globals.h"
 
 class FLazyLoader;
 
@@ -91,7 +92,6 @@ FArchive &operator<<(FArchive &Ar, FPackageFileSummary &Summary);
 FArchive &operator<<(FArchive &Ar, FObjectImport &Import);
 FArchive &operator<<(FArchive &Ar, FObjectExport &Export);
 
-extern INT GObjBeginLoadCount;
 extern INT GImportCount;
 
 class ULinker : public UObject {

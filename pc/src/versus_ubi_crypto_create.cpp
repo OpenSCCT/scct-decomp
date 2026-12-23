@@ -4,18 +4,7 @@
 // An algorithm is handled by its address. Every algorithm that was handed out is kept in a map
 // that owns it. The names of the functions are invented. guess: the inline helpers, a map made
 // on first use and passed on in one expression, are read from how the stack slots are shared.
-#include "versus_ubi_pointer_map.h"
-#include "versus_ubi_rsa.h"
-
-typedef clPointerMap<void*, HashAlgorithm*> UbiHashMap;
-typedef clPointerMap<void*, PRNGAlgorithm*> UbiRandomMap;
-typedef clPointerMap<void*, CryptoAlgorithm*> UbiCipherMap;
-typedef clPointerMap<void*, PKCAlgorithm*> UbiPublicKeyMap;
-
-extern UbiHashMap* GUbiHashes;
-extern UbiRandomMap* GUbiRandoms;
-extern UbiCipherMap* GUbiCiphers;
-extern UbiPublicKeyMap* GUbiPublicKeyCiphers;
+#include "versus_ubi_crypto_globals.h"
 
 // OwnedMap: the map an algorithm is entered in.
 // FAKEMATCH: the original has one more level of inlining where a map is made or returned. This
@@ -63,6 +52,27 @@ HashAlgorithm* __stdcall UbiCreateHash( HashAlgorithm::Kind Kind )
     return Hash;
 }
 
+// UbiReleaseHash: deletes one that was handed out, and the map with the last of them.
+void __stdcall UbiReleaseHash( HashAlgorithm* Hash )
+{
+    if ( GUbiHashes != 0 ) {
+        GUbiHashes->Erase( Hash );
+        if ( GUbiHashes->size() == 0 ) {
+            delete GUbiHashes;
+            GUbiHashes = 0;
+        }
+    }
+}
+
+// UbiReleaseHashes: deletes the map with all of them.
+void UbiReleaseHashes()
+{
+    if ( GUbiHashes != 0 ) {
+        delete GUbiHashes;
+        GUbiHashes = 0;
+    }
+}
+
 // UbiCreateRandom
 PRNGAlgorithm* __stdcall UbiCreateRandom( PRNGAlgorithm::Kind Kind,
     HashAlgorithm::Kind HashKind, const unsigned char* Seed, unsigned int SeedSize )
@@ -79,6 +89,27 @@ PRNGAlgorithm* __stdcall UbiCreateRandom( PRNGAlgorithm::Kind Kind,
     }
     KeepAlgorithm( CreatedMap( GUbiRandoms ), Random );
     return Random;
+}
+
+// UbiReleaseRandom: deletes one that was handed out, and the map with the last of them.
+void __stdcall UbiReleaseRandom( PRNGAlgorithm* Random )
+{
+    if ( GUbiRandoms != 0 ) {
+        GUbiRandoms->Erase( Random );
+        if ( GUbiRandoms->size() == 0 ) {
+            delete GUbiRandoms;
+            GUbiRandoms = 0;
+        }
+    }
+}
+
+// UbiReleaseRandoms: deletes the map with all of them.
+void UbiReleaseRandoms()
+{
+    if ( GUbiRandoms != 0 ) {
+        delete GUbiRandoms;
+        GUbiRandoms = 0;
+    }
 }
 
 // UbiCreateCipher
@@ -102,6 +133,27 @@ CryptoAlgorithm* __stdcall UbiCreateCipher( CryptoAlgorithm::Kind Kind,
     return Cipher;
 }
 
+// UbiReleaseCipher: deletes one that was handed out, and the map with the last of them.
+void __stdcall UbiReleaseCipher( CryptoAlgorithm* Cipher )
+{
+    if ( GUbiCiphers != 0 ) {
+        GUbiCiphers->Erase( Cipher );
+        if ( GUbiCiphers->size() == 0 ) {
+            delete GUbiCiphers;
+            GUbiCiphers = 0;
+        }
+    }
+}
+
+// UbiReleaseCiphers: deletes the map with all of them.
+void UbiReleaseCiphers()
+{
+    if ( GUbiCiphers != 0 ) {
+        delete GUbiCiphers;
+        GUbiCiphers = 0;
+    }
+}
+
 // UbiCreatePublicKeyCipher
 PKCAlgorithm* __stdcall UbiCreatePublicKeyCipher( PKCAlgorithm::Kind Kind )
 {
@@ -117,4 +169,25 @@ PKCAlgorithm* __stdcall UbiCreatePublicKeyCipher( PKCAlgorithm::Kind Kind )
     }
     KeepAlgorithm( CreatedMap( GUbiPublicKeyCiphers ), Cipher );
     return Cipher;
+}
+
+// UbiReleasePublicKeyCipher: deletes one that was handed out, and the map with the last of them.
+void __stdcall UbiReleasePublicKeyCipher( PKCAlgorithm* Cipher )
+{
+    if ( GUbiPublicKeyCiphers != 0 ) {
+        GUbiPublicKeyCiphers->Erase( Cipher );
+        if ( GUbiPublicKeyCiphers->size() == 0 ) {
+            delete GUbiPublicKeyCiphers;
+            GUbiPublicKeyCiphers = 0;
+        }
+    }
+}
+
+// UbiReleasePublicKeyCiphers: deletes the map with all of them.
+void UbiReleasePublicKeyCiphers()
+{
+    if ( GUbiPublicKeyCiphers != 0 ) {
+        delete GUbiPublicKeyCiphers;
+        GUbiPublicKeyCiphers = 0;
+    }
 }

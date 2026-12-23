@@ -4,6 +4,11 @@
 #include "unreal_types.h"
 
 class FName;
+
+// The package and section that a menu text is looked up in without a section of its own.
+extern const TCHAR *GMgmLocalizationPackage;
+extern const TCHAR *GMgmLocalizationSection;
+
 const TCHAR *LocalizeMgm(FName Name);
 const TCHAR *LocalizeMgm(FName Key, FName Section);
 

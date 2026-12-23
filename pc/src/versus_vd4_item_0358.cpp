@@ -77,7 +77,6 @@ template void TArray<FElement28_9da50>::AddItem(const FElement28_9da50 &);
 
 #include "versus_core_memory.h"
 // Memory stack at retail 0x10c73cac (not GMem; neutral name).
-extern FMemStack GMemStack_c73cac;
 inline void *operator new(unsigned int Size, FMemStack &Mem) { return Mem.PushBytes(Size, 8); }
 
 // A list of pointers kept in 32-entry chunks pushed on a memory stack
@@ -100,7 +99,7 @@ struct FChunkedPointerList_9da80
 void FChunkedPointerList_9da80::Add(void *Item)
 {
     if (!Last || Count - Last->Base == 32) {
-        FPointerChunk_9da80 *Chunk = new(GMemStack_c73cac) FPointerChunk_9da80;
+        FPointerChunk_9da80 *Chunk = new(GSceneMem) FPointerChunk_9da80;
         Chunk->Next = 0;
         if (Last) {
             Chunk->Base = Last->Base + 32;
@@ -233,7 +232,7 @@ void Driver_9da50b(TArray<FElement28_9da50> *A, FElement28_9da50 *Item)
 }
 void Driver_9da80(FChunkedPointerList_9da80 *L, void *Item)
 {
-    Escape(&GMemStack_c73cac);
+    Escape(&GSceneMem);
     Escape(&GMalloc);
     Escape(&FMemStack::UnusedChunks);
     L->Add(Item);

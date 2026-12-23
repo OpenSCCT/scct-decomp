@@ -3,12 +3,12 @@
 //
 // Takes four planes at a time when the processor has SSE. Otherwise it tests one plane at a time.
 #include "versus_convex_volume_checks.h"
+#include "versus_core_globals.h"
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 
 // Clears the sign of four values at once. The data at 0x10c03850 is 0x7fffffff four times.
-extern const DWORD GAbsMask[4];
 
 inline FLOAT Abs(FLOAT Value) { return (FLOAT)fabs(Value); }
 

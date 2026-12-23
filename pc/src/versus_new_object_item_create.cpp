@@ -1,9 +1,9 @@
 // versus_new_object_item_create.cpp -- how the line that offers a new object begins
 #include "versus_property_items.h"
 #include "versus_property_sort.h"
+#include "versus_window_globals.h"
 
 // The class last chosen for a new object; the name is ours.
-extern FString GLastNewObjectClass;
 
 // FNewObjectItem::FNewObjectItem: offers the class chosen last time when it fits, otherwise the
 // first class that can be made.

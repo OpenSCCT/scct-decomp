@@ -2,6 +2,7 @@
 // Each one is matched in its own unit; linking them gives the callers retail's register use.
 
 #include "versus_static_mesh_collision_checks.h"
+#include "versus_render_globals.h"
 
 // FPlane::FPlane(const FVector &, const FVector &) (0xc9d30).
 inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
@@ -193,8 +194,6 @@ __declspec(noinline) UBOOL FLineBoxIntersection(
 }
 
 // Face planes of the unit box (0x10c73bf8, 0x10c73c28).
-extern FPlane PositiveAxisPlanes[3];
-extern FPlane NegativeAxisPlanes[3];
 
 // TestSeparatingPlane (0x148700).
 __declspec(noinline) UBOOL TestSeparatingPlane(

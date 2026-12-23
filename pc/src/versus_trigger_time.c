@@ -20,12 +20,12 @@ struct Trigger {
     unsigned flags;
 };
 void __fastcall versus_trigger_time(struct Trigger *self, unsigned reserved_edx,
-                                    struct VersusScriptFrame *frame, float *result) {
+                                    struct ScriptFrame *frame, float *result) {
     ++frame->code;
     *result = (self->flags & 4) ? self->trigger_time + self->capture_time : FLOAT_ZERO;
 }
 void __fastcall versus_deactivate_trigger(struct Trigger *self, unsigned reserved_edx,
-                                          struct VersusScriptFrame *frame, void *result) {
+                                          struct ScriptFrame *frame, void *result) {
     ++frame->code;
     self->methods->deactivate(self);
 }

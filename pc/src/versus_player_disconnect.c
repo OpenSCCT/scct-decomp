@@ -17,7 +17,7 @@ struct Player {
     struct Level *level;
 };
 void __fastcall versus_player_disconnect(struct Player *self, unsigned reserved_edx,
-                                         struct VersusScriptFrame *frame, void *result) {
+                                         struct ScriptFrame *frame, void *result) {
     struct Engine *engine;
     ++frame->code;
     engine = self->level->engine;

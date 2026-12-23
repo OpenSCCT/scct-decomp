@@ -24,5 +24,5 @@ bool UbiAddressConnection::RequestToken( unsigned char Handle )
     Values.Add( Game );
     Values.Add( Version );
     Message.Add( Values );
-    return Link->Send( MESSAGE_ADDRESS_SERVICE, &Message );
+    return Link->SendInOrder( MESSAGE_ADDRESS_SERVICE, &Message );
 }

@@ -8,6 +8,7 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 #include "versus_core_math.h"
+#include "versus_cache_ids.h"
 
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
@@ -167,12 +168,11 @@ public:
 // 0x14-byte helper with vtable 0x10c040d8; constructor at RVA 0xf4460
 // (object in ESI, owner in EAX). Defined here only so the LTCG link gives
 // its callers the retail convention; it is published with work item 0253.
-extern unsigned __int64 GUnnamedCounter_4460;   // 0x10c96930
 #pragma pack(push, 4)
 struct UnnamedHelper_4460
 {
     __declspec(noinline) UnnamedHelper_4460(void *InOwner)
-        : Owner(InOwner), Id(GUnnamedCounter_4460++ * 0x100 + 0xe0), Active(1) {}
+        : Owner(InOwner), Id(GCacheIdCounter++ * 0x100 + 0xe0), Active(1) {}
     virtual void Slot0();
     void *Owner;
     unsigned __int64 Id;
@@ -236,7 +236,7 @@ UnnamedBase_26e0::UnnamedBase_26e0()
 }
 void Driver_47a0(void *Mem, void *Mem2)
 {
-    Escape(&GMalloc); Escape(&GUnnamedCounter_4460);
+    Escape(&GMalloc); Escape(&GCacheIdCounter);
     UnnamedClass_47a0 *A = new(Mem) UnnamedClass_47a0;
     Escape(A);
     UnnamedClass_47a0 *B = new(Mem2) UnnamedClass_47a0;

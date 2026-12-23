@@ -13,7 +13,7 @@ struct Controller {
 };
 
 void __fastcall versus_add_controller(struct Controller *self, unsigned reserved_edx,
-                                      struct VersusScriptFrame *stack, void *result) {
+                                      struct ScriptFrame *stack, void *result) {
     struct Level *level;
     ++stack->code;
     level = self->level;
@@ -22,7 +22,7 @@ void __fastcall versus_add_controller(struct Controller *self, unsigned reserved
 }
 
 void __fastcall versus_remove_controller(struct Controller *self, unsigned reserved_edx,
-                                         struct VersusScriptFrame *stack, void *result) {
+                                         struct ScriptFrame *stack, void *result) {
     struct Controller *node;
     struct Level *level;
     ++stack->code;

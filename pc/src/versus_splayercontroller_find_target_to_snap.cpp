@@ -1,9 +1,9 @@
 // versus_splayercontroller_find_target_to_snap.cpp -- the opponent the pad's aim is drawn to
 #include <stdlib.h>
 #include "versus_splayer_geometry.h"
+#include "versus_stock_class_objects.h"
 
 // ASBasePawn's own class object.
-extern UClass ASBasePawn_PrivateStaticClass;
 
 // Every class has a prime number, and the product of its own and its parents' numbers.
 inline UBOOL UObject::IsA(UClass *SomeBase) const

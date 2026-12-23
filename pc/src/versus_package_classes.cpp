@@ -1,26 +1,9 @@
 // Construct each package's stock UClass objects in the order used by its native registrar.
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "versus_core_names.h"
-#include "versus_core_guid.h"
-
-enum ENativeConstructor { EC_NativeConstructor };
-
-class UObject;
-typedef void (UObject::*StaticConstructorType)();
-
-class UClass
-{
-public:
-    UClass(ENativeConstructor, DWORD Size, DWORD ClassFlags, UClass *BaseClass,
-           UClass *WithinClass, FGuid Guid, FName Name, FName Package, FName Config,
-           DWORD ObjectFlags, void (*Constructor)(void *), StaticConstructorType StaticConstructor);
-};
+#include "versus_class_registration.h"
 
 inline void *operator new(unsigned int, void *Storage) { return Storage; }
-
-
-enum { NativeClassObjectFlags = 0x04084004 };
 
 class UObject
 {
@@ -42,7 +25,6 @@ class UViewport : public UPlayer { public: static UClass PrivateStaticClass; };
 class UAudioSubsystem : public USubsystem { public: static UClass PrivateStaticClass; };
 class UESoftBody : public UPrimitive { public: static UClass PrivateStaticClass; };
 class UMatchmakingSubsystem : public USubsystem { public: static UClass PrivateStaticClass; };
-class UMenuManagerSubsystem : public USubsystem { public: static UClass PrivateStaticClass; };
 class UNetConnection : public UPlayer { public: static UClass PrivateStaticClass; };
 class UNetDriver : public USubsystem { public: static UClass PrivateStaticClass; };
 class URenderDevice : public USubsystem { public: static UClass PrivateStaticClass; };
@@ -178,13 +160,6 @@ public:
     static void InternalConstructor(void *Storage);
 };
 
-class UMenuManager : public UMenuManagerSubsystem
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-
 class AESBChainActor : public AESBRopeActor
 {
 public:
@@ -199,13 +174,6 @@ public:
     static void InternalConstructor(void *Storage);
 };
 
-// Each callback initializes the class named by the registration; inherited static constructors
-// remain inherited here. The sizes are the values passed to the retail UClass constructor.
-#define REGISTER_CLASS(type, size, flags, base, within, name, package) \
-    new (&type::PrivateStaticClass) UClass(EC_NativeConstructor, size, flags, \
-        &base::PrivateStaticClass, &within::PrivateStaticClass, FGuid(0, 0, 0, 0), name, \
-        package, type::StaticConfigName(), NativeClassObjectFlags, type::InternalConstructor, \
-        (StaticConstructorType)&type::StaticConstructor)
 
 void RegisterD3DDrvClasses()
 {
@@ -274,11 +242,3 @@ void RegisterWindowClasses()
     REGISTER_CLASS(UWindowManager, 0x28, 0x8, UObject, UObject,
                    NAME_WindowManager, NAME_Window);
 }
-
-void RegisterMenusClasses()
-{
-    REGISTER_CLASS(UMenuManager, 0x54, 0x4, UMenuManagerSubsystem, UObject,
-                   NAME_MenuManager, NAME_Menus);
-}
-
-#undef REGISTER_CLASS

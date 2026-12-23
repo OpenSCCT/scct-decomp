@@ -3,12 +3,12 @@
 #include <string.h>
 
 #include "versus_ubi_host_address.h"
+#include "versus_ubi_statics.h"
 
 enum { SOCKETS_VERSION = 2 };
 enum { INADDR_NONE = 0xffffffff };
 
 // The address of the host StartSockets was given, 0 when it was given none. The name is invented.
-extern unsigned long GHostAddress;
 
 // StartSockets: starts Windows sockets and looks up the address of this host.
 bool __stdcall StartSockets( const char* HostName )

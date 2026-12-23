@@ -2,12 +2,11 @@
 
 #include "versus_object_archive.h"
 #include "versus_core_name_table.h"
+#include "versus_engine_globals.h"
 
 void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
 enum { RF_EliminateObject = 0x00000400 };       // guess: references to the object are cleared
-
-extern INT GSerializedCount;            // at 0x10c925fc; objects met so far; name invented
 
 // Clears flags of an object.
 inline void ClearObjectFlags(UObject *Object, DWORD Flags)

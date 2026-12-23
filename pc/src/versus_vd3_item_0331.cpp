@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_math.h"
+#include "versus_stock_class_objects.h"
 
 class UObject;
 
@@ -39,11 +40,10 @@ public:
 
 // UE2 Cast<T>, inlined; the target class is the PrivateStaticClass at
 // retail 0x10cc0a78 (class not identified).
-extern UClass UnnamedClass_10cc0a78;
 class UnnamedObject_10cc0a78 : public UObject {};
 inline UnnamedObject_10cc0a78 *CastUnnamed(UObject *Src)
 {
-    return (Src && Src->IsA(&UnnamedClass_10cc0a78)) ? (UnnamedObject_10cc0a78 *)Src : 0;
+    return (Src && Src->IsA(&USkeletalMesh_PrivateStaticClass)) ? (UnnamedObject_10cc0a78 *)Src : 0;
 }
 
 class AActor
@@ -171,7 +171,7 @@ UBOOL AController::AttachPawn_91840(APawn *P, FName Param)
 // RVA 0x918b0.
 UBOOL AController::DetachPawn_918b0(APawn *P)
 {
-    if (F1BC && F1BC->IsA(&UnnamedClass_10cc0a78)) {
+    if (F1BC && F1BC->IsA(&USkeletalMesh_PrivateStaticClass)) {
         P->Slot47(0, GUnnamedVector_10ccacbc, 1);
         P->F2B8.Index = 0;
         return 1;

@@ -20,4 +20,14 @@ extern UBOOL GModelLineCheckHit;
 extern FBspNode *GFastLineCheckNodes;
 extern FLOAT GAverageFrameTime;
 
+struct FPlane;
+class UFinalBlend;
+extern FLOAT WallMargin;
+extern FLOAT GActorStatMinimum;
+extern INT GLightSpread[128][4];
+extern FLOAT GLightFalloff[4096];
+extern UFinalBlend *BlendMaterial;
+extern FPlane PositiveAxisPlanes[3];
+extern FPlane NegativeAxisPlanes[3];
+
 #endif

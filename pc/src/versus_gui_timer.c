@@ -10,7 +10,7 @@ struct GuiTimer {
 };
 
 void __fastcall versus_kill_timer(struct GuiTimer *self, unsigned reserved_edx,
-                                  struct VersusScriptFrame *stack, void *result) {
+                                  struct ScriptFrame *stack, void *result) {
     ++stack->code;
     self->elapsed = 0;
     self->interval = 0;

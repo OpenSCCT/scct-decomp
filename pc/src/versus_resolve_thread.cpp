@@ -4,6 +4,7 @@
 #include "versus_ipdrv_links.h"
 #include "versus_app_from_ansi.h"
 #include "versus_critical_lock.h"
+#include "versus_core_globals.h"
 
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(DWORD Milliseconds);
@@ -13,8 +14,6 @@ INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
 enum { WSAHOST_NOT_FOUND = 11001, WSANO_DATA = 11004 };
 enum { RESOLVE_TRIES = 3, RESOLVE_RETRY_DELAY = 1000 };
-
-extern FCriticalLock *GResolveLock;
 
 // ResolveThreadEntry: fills in the address, or the reason why there is none.
 DWORD __stdcall ResolveThreadEntry(void *Arg)

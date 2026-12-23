@@ -13,4 +13,14 @@ extern UClient *GClient;
 extern FSoundPackageFiles GSoundPackageFiles;
 extern UGlobalTempObjects *GGlobalTempObjects;
 
+class FStatGraph;
+class UGUIList;
+extern const ANSICHAR *GEngineCopyright;
+extern const BYTE GEngineKeyBytes[];
+extern INT GPendingFlushCount;
+extern INT GObjBeginLoadCount;
+extern INT GSerializedCount;
+extern FStatGraph *GStatGraph;
+extern UGUIList *GSortingList;
+
 #endif

@@ -3,9 +3,9 @@
 #include "versus_name_registry.h"
 #include "versus_core_name_table.h"
 #include "versus_core_output_device.h"
+#include "versus_core_globals.h"
 
 // The run's mode; the names file is written in modes 1 and 6.
-extern DWORD GUnknown_96910;
 
 void SaveNamesToFile();
 

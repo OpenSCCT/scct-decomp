@@ -1,19 +1,19 @@
 // versus_ubi_service_logon.cpp -- what a server answers to the log-on to its service
 //
-// The names are invented, see versus_ubi_service_replies.h.
+// The names are invented, see versus_ubi_services.h.
 
-#include "versus_ubi_service_replies.h"
+#include "versus_ubi_services.h"
 
 // CCurMessage::CCurMessage: recorded from versus_ubi_connection.cpp. The bytes of the functions
 // below show that the compiler had seen a constructor like it before them.
-CCurMessage::CCurMessage( unsigned char InType, const clDataList* InData, int InSource )
+CCurMessage::CCurMessage( unsigned char InType, const clDataList* InData, int InServerId )
 {
     Type = InType;
     Data = new clDataList( *InData );
     unk_0c = 0;
     unk_10 = 0;
     unk_14 = 0;
-    Source = InSource;
+    ServerId = InServerId;
 }
 
 // ServiceClient::ReadResult: recorded from versus_ubi_service_replies.cpp. It and the next function
@@ -148,7 +148,7 @@ bool ServiceClient::OnMessage4d()
         }
         Request.Add( (int)Id );
         Packet.Add( Request );
-        Router->SendSecure( MessageService, 1, &Packet );
+        Router->Send( MessageService, 1, &Packet );
         if ( strcmp( Name, "ladderquery" ) == 0 ) {
             OnLadderService( Result, Error );
             return true;

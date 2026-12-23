@@ -1,22 +1,22 @@
-// versus_ubi_group_manager.cpp -- the groups a player of the ubi.com library is a member of
+// versus_ubi_group_manager.cpp -- the servers behind the ubi.com router and the services on them
 //
 // The class is not in the program's type information. Its name and the names of its members are
 // invented, after what they do.
 //
-// RemoveMember and RemoveAllMembers, last here, sit between SetMemberReady and Send in the
-// program. In front of Join they tell this compiler that clData's constructor throws nothing,
-// which then leaves out a state store that Join has. The answer to a failed connection
+// RemoveService and RemoveAllServices, last here, sit between SetServiceReady and Send in the
+// program. In front of OpenService they tell this compiler that clData's constructor throws nothing,
+// which then leaves out a state store that OpenService has. The answer to a failed connection
 // (0x252200), also missing here, does not match yet.
-#include "versus_ubi_group_manager.h"
+#include "versus_ubi_service_proxy.h"
 
 extern "C" char* __cdecl strncpy( char* To, const char* From, unsigned int Count );
 extern "C" int __cdecl strcmp( const char* A, const char* B );
 
-// UbiGroupManager::UbiGroupManager: keeps the connection, the handler and the player's credentials
-UbiGroupManager::UbiGroupManager( UbiConnection* InConnection, clProxyHandler* InHandler,
+// ServiceProxy::ServiceProxy: keeps the connection, the handler and the player's credentials
+ServiceProxy::ServiceProxy( CConnection* InRouter, clProxyHandler* InHandler,
     const char* InName, const char* InPassword )
 {
-    Connection = InConnection;
+    Router = InRouter;
     Handler = InHandler;
     LastMember = 0;
     strncpy( Name, InName, 15 );
@@ -25,26 +25,26 @@ UbiGroupManager::UbiGroupManager( UbiConnection* InConnection, clProxyHandler* I
     Password[32] = 0;
 }
 
-// UbiGroupManager::~UbiGroupManager: closes every group and drops the waiting messages
-UbiGroupManager::~UbiGroupManager()
+// ServiceProxy::~ServiceProxy: closes every server and drops the waiting messages
+ServiceProxy::~ServiceProxy()
 {
     Clear();
 }
 
-// UbiGroupManager::OnConnected: marks a group as connected
-void UbiGroupManager::OnConnected( unsigned short Group )
+// ServiceProxy::SetReady: marks a server as connected
+void ServiceProxy::SetReady( unsigned short Server )
 {
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found != Groups.end() ) {
+    if ( Found != Servers.end() ) {
         ( *Found ).second.State = 2;
     }
 }
 
-// UbiGroupManager::IsConnected: whether any group is connected
-bool UbiGroupManager::IsConnected()
+// ServiceProxy::IsReady: whether any server is connected
+bool ServiceProxy::IsReady()
 {
-    for ( UbiGroupMap::iterator It = Groups.begin(); It != Groups.end(); ++It ) {
+    for ( ServiceServerMap::iterator It = Servers.begin(); It != Servers.end(); ++It ) {
         if ( ( *It ).second.State == 2 ) {
             return true;
         }
@@ -52,57 +52,57 @@ bool UbiGroupManager::IsConnected()
     return false;
 }
 
-// UbiGroupManager::FindGroupOf: the group a member is in, or zero
-unsigned short UbiGroupManager::FindGroupOf( const char* Name, unsigned short A, unsigned short B )
+// ServiceProxy::FindServerOf: the server a service is in, or zero
+unsigned short ServiceProxy::FindServerOf( const char* Name, unsigned short A, unsigned short B )
 {
-    UbiGroupMap::iterator Group = Groups.begin();
+    ServiceServerMap::iterator Server = Servers.begin();
 
-    while ( Group != Groups.end() ) {
-        UbiMemberMap::iterator Member = ( *Group ).second.Members.begin();
+    while ( Server != Servers.end() ) {
+        ServiceMemberMap::iterator Member = ( *Server ).second.Members.begin();
 
-        while ( Member != ( *Group ).second.Members.end() ) {
+        while ( Member != ( *Server ).second.Members.end() ) {
             if ( strcmp( ( *Member ).second.Name, Name ) == 0 && ( *Member ).second.unk_24 == A
                 && ( *Member ).second.unk_26 == B ) {
-                return ( *Group ).first;
+                return ( *Server ).first;
             }
             ++Member;
         }
-        ++Group;
+        ++Server;
     }
     return 0;
 }
 
-// UbiGroupManager::FindActiveGroupOf: the same, among connecting and connected groups
-unsigned short UbiGroupManager::FindActiveGroupOf( const char* Name, unsigned short A,
+// ServiceProxy::FindActiveServerOf: the same, among connecting and connected servers
+unsigned short ServiceProxy::FindActiveServerOf( const char* Name, unsigned short A,
     unsigned short B )
 {
-    UbiGroupMap::iterator Group = Groups.begin();
+    ServiceServerMap::iterator Server = Servers.begin();
 
-    while ( Group != Groups.end() ) {
-        if ( ( *Group ).second.State == 2 || ( *Group ).second.State == 1 ) {
-            UbiMemberMap::iterator Member = ( *Group ).second.Members.begin();
+    while ( Server != Servers.end() ) {
+        if ( ( *Server ).second.State == 2 || ( *Server ).second.State == 1 ) {
+            ServiceMemberMap::iterator Member = ( *Server ).second.Members.begin();
 
-            while ( Member != ( *Group ).second.Members.end() ) {
+            while ( Member != ( *Server ).second.Members.end() ) {
                 if ( strcmp( ( *Member ).second.Name, Name ) == 0 && ( *Member ).second.unk_24 == A
                     && ( *Member ).second.unk_26 == B ) {
-                    return ( *Group ).first;
+                    return ( *Server ).first;
                 }
                 ++Member;
             }
         }
-        ++Group;
+        ++Server;
     }
     return 0;
 }
 
-// UbiGroupManager::FindMember: a member's number in its group, or zero
-unsigned short UbiGroupManager::FindMember( unsigned short Group, const char* Name,
+// ServiceProxy::FindService: a service's number in its server, or zero
+unsigned short ServiceProxy::FindService( unsigned short Server, const char* Name,
     unsigned short A, unsigned short B )
 {
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found != Groups.end() ) {
-        UbiMemberMap::iterator Member = ( *Found ).second.Members.begin();
+    if ( Found != Servers.end() ) {
+        ServiceMemberMap::iterator Member = ( *Found ).second.Members.begin();
 
         while ( Member != ( *Found ).second.Members.end() ) {
             if ( strcmp( ( *Member ).second.Name, Name ) == 0 && ( *Member ).second.unk_24 == A
@@ -115,17 +115,17 @@ unsigned short UbiGroupManager::FindMember( unsigned short Group, const char* Na
     return 0;
 }
 
-// UbiGroupManager::GetOwnName: copies the name of the member that is this player
-bool UbiGroupManager::GetOwnName( unsigned short Group, char* Name )
+// ServiceProxy::GetServiceName: copies the name of the member that is this player
+bool ServiceProxy::GetServiceName( unsigned short Server, char* Name )
 {
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found == Groups.end() ) {
+    if ( Found == Servers.end() ) {
         return false;
     }
 
     unsigned short OwnMember = ( *Found ).second.OwnMember;
-    UbiMemberMap::iterator Own = ( *Found ).second.Members.find( OwnMember );
+    ServiceMemberMap::iterator Own = ( *Found ).second.Members.find( OwnMember );
 
     if ( Own == ( *Found ).second.Members.end() ) {
         return false;
@@ -134,38 +134,38 @@ bool UbiGroupManager::GetOwnName( unsigned short Group, char* Name )
     return true;
 }
 
-// UbiGroupManager::AddGroup: adds a group, not connected yet, and keeps the numbers in order.
-bool UbiGroupManager::AddGroup( unsigned short Group, const char* Name, unsigned short Port )
+// ServiceProxy::AddServer: adds a server, not connected yet, and keeps the numbers in order.
+bool ServiceProxy::AddServer( unsigned short Server, const char* Address, unsigned short Port )
 {
-    if ( Groups.find( Group ) != Groups.end() ) {
+    if ( Servers.find( Server ) != Servers.end() ) {
         return true;
     }
 
-    UbiGroupMap::iterator Position;
+    ServiceServerMap::iterator Position;
 
-    Position = Groups.begin();
-    while ( Position != Groups.end() && ( *Position ).first <= Group ) {
+    Position = Servers.begin();
+    while ( Position != Servers.end() && ( *Position ).first <= Server ) {
         Position++;
     }
 
-    UbiGroup Added;
+    ServiceServer Added;
 
-    strncpy( Added.Name, Name, 0x80 );
-    Added.Name[0x80] = 0;
+    strncpy( Added.Address, Address, 0x80 );
+    Added.Address[0x80] = 0;
     Added.Port = Port;
     Added.State = 0;
-    Added.Connection = new clProxyConnection( Name, Port, Handler, 0, Group );
+    Added.Connection = new clProxyConnection( Address, Port, Handler, 0, Server );
     Added.Members.clear();
-    Groups.insert( Position, UbiGroupMap::value_type( Group, Added ) );
+    Servers.insert( Position, ServiceServerMap::value_type( Server, Added ) );
     return true;
 }
 
-// UbiGroupManager::RemoveGroup: deletes a group's connection and forgets the group
-bool UbiGroupManager::RemoveGroup( unsigned short Group )
+// ServiceProxy::RemoveServer: deletes a server's connection and forgets the server
+bool ServiceProxy::RemoveServer( unsigned short Server )
 {
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found == Groups.end() ) {
+    if ( Found == Servers.end() ) {
         return false;
     }
     if ( ( *Found ).second.Connection != 0 ) {
@@ -173,38 +173,38 @@ bool UbiGroupManager::RemoveGroup( unsigned short Group )
         ( *Found ).second.Connection = 0;
     }
     ( *Found ).second.Members.clear();
-    Groups.erase( Found );
+    Servers.erase( Found );
     return true;
 }
 
-// UbiGroupManager::RemoveAllGroups
-bool UbiGroupManager::RemoveAllGroups()
+// ServiceProxy::RemoveAllServers
+bool ServiceProxy::RemoveAllServers()
 {
-    UbiGroupMap::iterator It = Groups.begin();
+    ServiceServerMap::iterator It = Servers.begin();
 
-    while ( It != Groups.end() ) {
-        RemoveGroup( ( *It++ ).first );
+    while ( It != Servers.end() ) {
+        RemoveServer( ( *It++ ).first );
     }
-    Groups.clear();
+    Servers.clear();
     return true;
 }
 
-// UbiGroupManager::AddMember: gives a new member the next number; false when it is known
-// FAKEMATCH: the original compares with Groups.end(), without the cast. With it the compiler
+// ServiceProxy::AddService: gives a new service the next number; false when it is known
+// FAKEMATCH: the original compares with Servers.end(), without the cast. With it the compiler
 // expands one step more of the insertion, as the program has it.
-bool UbiGroupManager::AddMember( unsigned short Group, const char* Name, int, unsigned short A,
+bool ServiceProxy::AddService( unsigned short Server, const char* Name, int, unsigned short A,
     unsigned short B )
 {
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found == ( (const UbiGroupMap&)Groups ).end() ) {
+    if ( Found == ( (const ServiceServerMap&)Servers ).end() ) {
         return false;
     }
-    if ( FindMember( Group, Name, A, B ) != 0 ) {
+    if ( FindService( Server, Name, A, B ) != 0 ) {
         return false;
     }
 
-    UbiGroupMember Added;
+    ServiceMember Added;
     unsigned short Member = ++LastMember;
 
     strncpy( Added.Name, Name, 0x20 );
@@ -212,33 +212,33 @@ bool UbiGroupManager::AddMember( unsigned short Group, const char* Name, int, un
     Added.unk_24 = A;
     Added.unk_26 = B;
     Added.bReady = false;
-    ( *Found ).second.Members.insert( _STL::pair<const unsigned short, UbiGroupMember>( Member,
+    ( *Found ).second.Members.insert( _STL::pair<const unsigned short, ServiceMember>( Member,
         Added ) );
     return true;
 }
 
-// UbiGroupManager::IsMemberReady
-bool UbiGroupManager::IsMemberReady( const char* Name, unsigned short A, unsigned short B )
+// ServiceProxy::IsConnected
+bool ServiceProxy::IsConnected( const char* Name, unsigned short A, unsigned short B )
 {
-    unsigned short Group = FindActiveGroupOf( Name, A, B );
+    unsigned short Server = FindActiveServerOf( Name, A, B );
 
-    if ( Group == 0 ) {
+    if ( Server == 0 ) {
         return false;
     }
 
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found == Groups.end() ) {
+    if ( Found == Servers.end() ) {
         return false;
     }
 
-    unsigned short Member = FindMember( Group, Name, A, B );
+    unsigned short Member = FindService( Server, Name, A, B );
 
     if ( Member == 0 ) {
         return false;
     }
 
-    UbiMemberMap::iterator Entry = ( *Found ).second.Members.find( Member );
+    ServiceMemberMap::iterator Entry = ( *Found ).second.Members.find( Member );
 
     if ( Entry == ( *Found ).second.Members.end() ) {
         return false;
@@ -246,16 +246,16 @@ bool UbiGroupManager::IsMemberReady( const char* Name, unsigned short A, unsigne
     return ( *Entry ).second.bReady;
 }
 
-// UbiGroupManager::SetMemberReady
-bool UbiGroupManager::SetMemberReady( unsigned short Group, unsigned short Member )
+// ServiceProxy::SetServiceReady
+bool ServiceProxy::SetServiceReady( unsigned short Server, unsigned short Member )
 {
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found == Groups.end() ) {
+    if ( Found == Servers.end() ) {
         return false;
     }
 
-    UbiMemberMap::iterator Entry = ( *Found ).second.Members.find( Member );
+    ServiceMemberMap::iterator Entry = ( *Found ).second.Members.find( Member );
 
     if ( Entry == ( *Found ).second.Members.end() ) {
         return false;
@@ -264,108 +264,108 @@ bool UbiGroupManager::SetMemberReady( unsigned short Group, unsigned short Membe
     return true;
 }
 
-// UbiGroupManager::Send: sends a message to the group a member is in
-int UbiGroupManager::Send( const char* Name, unsigned short A, unsigned short B,
+// ServiceProxy::Send: sends a message to the server a service is in
+int ServiceProxy::Send( const char* Name, unsigned short A, unsigned short B,
     unsigned short Type, clDataList* Data )
 {
-    unsigned short Group = FindActiveGroupOf( Name, A, B );
+    unsigned short Server = FindActiveServerOf( Name, A, B );
 
-    if ( Group == 0 ) {
+    if ( Server == 0 ) {
         return 0;
     }
 
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found == Groups.end() ) {
+    if ( Found == Servers.end() ) {
         return 0;
     }
     return ( *Found ).second.Connection->Request( Type, Data );
 }
 
-// UbiGroupManager::Update: runs the connection of a member's group and sends what waits
-bool UbiGroupManager::Update( const char* Name, unsigned short A, unsigned short B,
+// ServiceProxy::Receive: runs the connection of a service's server and sends what waits
+bool ServiceProxy::Receive( const char* Name, unsigned short A, unsigned short B,
     int Milliseconds )
 {
-    unsigned short Group = FindActiveGroupOf( Name, A, B );
+    unsigned short Server = FindActiveServerOf( Name, A, B );
 
-    if ( Group == 0 ) {
+    if ( Server == 0 ) {
         return false;
     }
 
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found == Groups.end() ) {
+    if ( Found == Servers.end() ) {
         return false;
     }
-    if ( ( *Found ).second.State == 2 && ( *Found ).second.Connection->bConnected == 0 ) {
-        Close( Group );
-        RemoveGroup( Group );
+    if ( ( *Found ).second.State == 2 && ( *Found ).second.Connection->IsDisconnected() ) {
+        Close( Server );
+        RemoveServer( Server );
         return false;
     }
     if ( Outgoing.size() != 0 ) {
-        SendQueued( Group );
+        SendQueued( Server );
     }
     ( *Found ).second.Connection->Tick( Milliseconds );
     return true;
 }
 
-// UbiGroupManager::Join: asks for the group a member is in, or reports it when connected
-bool UbiGroupManager::Join( const char* Name, unsigned short A, unsigned short B )
+// ServiceProxy::OpenService: asks for the server a service is in, or reports it when connected
+bool ServiceProxy::OpenService( const char* Name, unsigned short A, unsigned short B )
 {
-    unsigned short Group = FindGroupOf( Name, A, B );
+    unsigned short Server = FindServerOf( Name, A, B );
 
-    if ( Group == 0 ) {
-        QueueJoinRefused( Name, A, B );
+    if ( Server == 0 ) {
+        FailService( Name, A, B );
         return false;
     }
 
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found == Groups.end() ) {
+    if ( Found == Servers.end() ) {
         return false;
     }
     if ( ( *Found ).second.State == 0 ) {
         clDataList Details;
         clDataList Data;
 
-        Details.Add( Group );
+        Details.Add( Server );
         Data.Add( 2 );
         Data.Add( Details );
-        if ( !Connection->Send( 0xcc, 1, &Data ) ) {
+        if ( !Router->Send( 0xcc, 1, &Data ) ) {
             return false;
         }
         ( *Found ).second.State = 1;
     }
-    ( *Found ).second.OwnMember = FindMember( Group, Name, A, B );
-    SetMemberReady( Group, ( *Found ).second.OwnMember );
+    ( *Found ).second.OwnMember = FindService( Server, Name, A, B );
+    SetServiceReady( Server, ( *Found ).second.OwnMember );
     if ( ( *Found ).second.State == 2 ) {
         clDataList Details;
         clDataList Reply;
         clDataList Data;
 
-        Details.Add( Group );
+        Details.Add( Server );
         Reply.Add( 0x4d );
         Reply.Add( Details );
         Data.Add( 0x26 );
         Data.Add( Reply );
-        Queue( 2, Group, 0xcc, Data );
+        Queue( 2, Server, 0xcc, Data );
     }
     return true;
 }
 
-// UbiGroupManager::LogOn: sends the player's credentials to a group
-bool UbiGroupManager::LogOn( unsigned short Group )
+// ServiceProxy::OpenServer: sends the player's credentials to a server
+bool ServiceProxy::OpenServer( unsigned short Server )
 {
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found == Groups.end() ) {
+    if ( Found == Servers.end() ) {
         return false;
     }
     return ( *Found ).second.Connection->Login( Name, Password );
 }
 
-// UbiGroupManager::QueueJoinRefused: queues the answer to a join no group fits
-bool UbiGroupManager::QueueJoinRefused( const char* Name, unsigned short A, unsigned short B )
+// ServiceProxy::FailService: queues the answer to a join no server fits
+bool ServiceProxy::FailService( const char* Name, unsigned short A, unsigned short B )
 {
     clDataList Details;
     clDataList Data;
@@ -379,10 +379,10 @@ bool UbiGroupManager::QueueJoinRefused( const char* Name, unsigned short A, unsi
     return true;
 }
 
-// UbiGroupManager::ClearOutgoing
-void UbiGroupManager::ClearOutgoing()
+// ServiceProxy::ClearOutgoing
+void ServiceProxy::ClearOutgoing()
 {
-    UbiGroupMessageList::iterator It = Outgoing.begin();
+    ServiceMessageList::iterator It = Outgoing.begin();
 
     while ( It != Outgoing.end() ) {
         delete ( *It )->Data;
@@ -391,10 +391,10 @@ void UbiGroupManager::ClearOutgoing()
     }
 }
 
-// UbiGroupManager::ClearIncoming
-void UbiGroupManager::ClearIncoming()
+// ServiceProxy::ClearIncoming
+void ServiceProxy::ClearIncoming()
 {
-    UbiGroupMessageList::iterator It = Incoming.begin();
+    ServiceMessageList::iterator It = Incoming.begin();
 
     while ( It != Incoming.end() ) {
         delete ( *It )->Data;
@@ -403,15 +403,15 @@ void UbiGroupManager::ClearIncoming()
     }
 }
 
-// UbiGroupManager::Queue: queues a copy of a message; bit 1 for received, bit 0 for sending
-void UbiGroupManager::Queue( int Flags, unsigned short Group, unsigned short Type,
+// ServiceProxy::Queue: queues a copy of a message; bit 1 for received, bit 0 for sending
+void ServiceProxy::Queue( int Flags, unsigned short Server, unsigned short Type,
     const clDataList& Data )
 {
-    UbiGroupMessage* Message = new UbiGroupMessage;
+    ServiceMessage* Message = new ServiceMessage;
 
     clDataList* Copy = new clDataList( Data );
 
-    Message->Group = Group;
+    Message->Server = Server;
     Message->Data = Copy;
     Message->Type = Type;
     if ( Flags & 2 ) {
@@ -422,24 +422,24 @@ void UbiGroupManager::Queue( int Flags, unsigned short Group, unsigned short Typ
     }
 }
 
-// UbiGroupManager::SendQueued: sends the messages that wait for a connected group
-bool UbiGroupManager::SendQueued( unsigned short Group )
+// ServiceProxy::SendQueued: sends the messages that wait for a connected server
+bool ServiceProxy::SendQueued( unsigned short Server )
 {
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found == Groups.end() ) {
+    if ( Found == Servers.end() ) {
         return false;
     }
     if ( ( *Found ).second.State != 2 ) {
         return false;
     }
 
-    UbiGroupMessageList::iterator It = Outgoing.begin();
+    ServiceMessageList::iterator It = Outgoing.begin();
 
     while ( It != Outgoing.end() ) {
-        UbiGroupMessageList::iterator Current = It++;
+        ServiceMessageList::iterator Current = It++;
 
-        if ( ( *Current )->Group == Group ) {
+        if ( ( *Current )->Server == Server ) {
             ( *Found ).second.Connection->Request( ( *Current )->Type, ( *Current )->Data );
             delete ( *Current )->Data;
             delete *Current;
@@ -449,13 +449,13 @@ bool UbiGroupManager::SendQueued( unsigned short Group )
     return true;
 }
 
-// UbiGroupManager::DropIncoming: drops the received messages of a group
-void UbiGroupManager::DropIncoming( unsigned short Group )
+// ServiceProxy::DropIncoming: drops the received messages of a server
+void ServiceProxy::DropIncoming( unsigned short Server )
 {
-    UbiGroupMessageList::iterator It = Incoming.begin();
+    ServiceMessageList::iterator It = Incoming.begin();
 
     while ( It != Incoming.end() ) {
-        if ( ( *It )->Group == Group ) {
+        if ( ( *It )->Server == Server ) {
             delete ( *It )->Data;
             delete *It;
             It = Incoming.erase( It );
@@ -465,12 +465,12 @@ void UbiGroupManager::DropIncoming( unsigned short Group )
     }
 }
 
-// UbiGroupManager::TakeMessage: the oldest received message, or null
-clGSMessage* UbiGroupManager::TakeMessage()
+// ServiceProxy::TakeMessage: the oldest received message, or null
+CCurMessage* ServiceProxy::TakeMessage()
 {
     if ( Incoming.size() != 0 ) {
-        UbiGroupMessageList::iterator First = Incoming.begin();
-        clGSMessage* Message = new clGSMessage( (unsigned char)( *First )->Type, ( *First )->Data,
+        ServiceMessageList::iterator First = Incoming.begin();
+        CCurMessage* Message = new CCurMessage( (unsigned char)( *First )->Type, ( *First )->Data,
             0 );
 
         delete ( *First )->Data;
@@ -481,64 +481,64 @@ clGSMessage* UbiGroupManager::TakeMessage()
     return 0;
 }
 
-// UbiGroupManager::Leave: removes a member and closes the group it leaves empty
-void UbiGroupManager::Leave( const char* Name, unsigned short A, unsigned short B )
+// ServiceProxy::CloseService: removes a service and closes the server it leaves empty
+void ServiceProxy::CloseService( const char* Name, unsigned short A, unsigned short B )
 {
-    unsigned short Group = FindActiveGroupOf( Name, A, B );
+    unsigned short Server = FindActiveServerOf( Name, A, B );
 
-    if ( Group != 0 ) {
-        UbiGroupMap::iterator Found = Groups.find( Group );
+    if ( Server != 0 ) {
+        ServiceServerMap::iterator Found = Servers.find( Server );
 
-        if ( Found != Groups.end() ) {
-            unsigned short Member = FindMember( Group, Name, A, B );
+        if ( Found != Servers.end() ) {
+            unsigned short Member = FindService( Server, Name, A, B );
 
             if ( Member != 0 ) {
-                RemoveMember( Group, Member, false );
+                RemoveService( Server, Member, false );
                 if ( ( *Found ).second.Members.size() == 0 ) {
-                    Close( Group );
-                    RemoveGroup( Group );
+                    Close( Server );
+                    RemoveServer( Server );
                 }
             }
         }
     }
 }
 
-// UbiGroupManager::Close: closes the connection of a connected group
-void UbiGroupManager::Close( unsigned short Group )
+// ServiceProxy::Close: closes the connection of a connected server
+void ServiceProxy::Close( unsigned short Server )
 {
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found != Groups.end() && ( *Found ).second.State == 2 ) {
-        RemoveAllMembers( Group, true );
+    if ( Found != Servers.end() && ( *Found ).second.State == 2 ) {
+        RemoveAllServices( Server, true );
         ( *Found ).second.Connection->Disconnect();
         ( *Found ).second.State = 0;
     }
 }
 
-// UbiGroupManager::CloseAll
-void UbiGroupManager::CloseAll()
+// ServiceProxy::CloseAll
+void ServiceProxy::CloseAll()
 {
-    for ( UbiGroupMap::iterator It = Groups.begin(); It != Groups.end(); ++It ) {
+    for ( ServiceServerMap::iterator It = Servers.begin(); It != Servers.end(); ++It ) {
         Close( ( *It ).first );
     }
 }
 
-// UbiGroupManager::Clear: closes and forgets everything
-void UbiGroupManager::Clear()
+// ServiceProxy::Clear: closes and forgets everything
+void ServiceProxy::Clear()
 {
     CloseAll();
-    RemoveAllGroups();
+    RemoveAllServers();
     ClearOutgoing();
     ClearIncoming();
 }
 
-// UbiGroupManager::RemoveMember: forgets a member and, when asked, queues a notice of it
-bool UbiGroupManager::RemoveMember( unsigned short Group, unsigned short Member, bool bNotify )
+// ServiceProxy::RemoveService: forgets a service and, when asked, queues a notice of it
+bool ServiceProxy::RemoveService( unsigned short Server, unsigned short Member, bool bNotify )
 {
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found != Groups.end() ) {
-        UbiMemberMap::iterator Entry = ( *Found ).second.Members.find( Member );
+    if ( Found != Servers.end() ) {
+        ServiceMemberMap::iterator Entry = ( *Found ).second.Members.find( Member );
 
         if ( Entry != ( *Found ).second.Members.end() ) {
             if ( bNotify == true && ( *Entry ).second.bReady ) {
@@ -550,7 +550,7 @@ bool UbiGroupManager::RemoveMember( unsigned short Group, unsigned short Member,
                 Details.Add( ( *Entry ).second.unk_26 );
                 Data.Add( 0xc9 );
                 Data.Add( Details );
-                Queue( 2, Group, 0xcc, Data );
+                Queue( 2, Server, 0xcc, Data );
             }
             ( *Found ).second.Members.erase( Entry );
             return true;
@@ -559,16 +559,16 @@ bool UbiGroupManager::RemoveMember( unsigned short Group, unsigned short Member,
     return false;
 }
 
-// UbiGroupManager::RemoveAllMembers: the same for every member of a group
-bool UbiGroupManager::RemoveAllMembers( unsigned short Group, bool bNotify )
+// ServiceProxy::RemoveAllServices: the same for every service of a server
+bool ServiceProxy::RemoveAllServices( unsigned short Server, bool bNotify )
 {
-    UbiGroupMap::iterator Found = Groups.find( Group );
+    ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found == Groups.end() ) {
+    if ( Found == Servers.end() ) {
         return false;
     }
 
-    UbiMemberMap::iterator Entry = ( *Found ).second.Members.begin();
+    ServiceMemberMap::iterator Entry = ( *Found ).second.Members.begin();
 
     while ( Entry != ( *Found ).second.Members.end() ) {
         if ( bNotify == true && ( *Entry ).second.bReady ) {
@@ -580,7 +580,7 @@ bool UbiGroupManager::RemoveAllMembers( unsigned short Group, bool bNotify )
             Details.Add( ( *Entry ).second.unk_26 );
             Data.Add( 0xc9 );
             Data.Add( Details );
-            Queue( 2, Group, 0xcc, Data );
+            Queue( 2, Server, 0xcc, Data );
         }
         ( *Found ).second.Members.erase( Entry++ );
     }

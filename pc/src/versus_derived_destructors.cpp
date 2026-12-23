@@ -3,6 +3,9 @@
 // guess: each function is the destructor of a class derived from one whose destructor is out of
 // line; only the shape says so. Class names are placeholders, named by the function's address.
 
+#include "versus_ubi_allocation.h"
+#include "versus_memory_operators.h"
+
 class UnkBaseType_10ba4220
 {
 public:
@@ -59,7 +62,7 @@ UnkType_10a7d9b0::~UnkType_10a7d9b0()
 {
 }
 
-class UnkBaseType_10b5cbb0
+class UnkBaseType_10b5cbb0 : public ExtAlloc::OverrideAllocOperators
 {
 public:
     virtual ~UnkBaseType_10b5cbb0();
@@ -76,7 +79,7 @@ UnkType_10b3c780::~UnkType_10b3c780()
 {
 }
 
-class UnkBaseType_10b5a560
+class UnkBaseType_10b5a560 : public ExtAlloc::OverrideAllocOperators
 {
 public:
     virtual ~UnkBaseType_10b5a560();
@@ -132,7 +135,7 @@ UnkType_10bb5d40::~UnkType_10bb5d40()
 {
 }
 
-class UnkBaseType_10bba930
+class UnkBaseType_10bba930 : public ExtAlloc::OverrideAllocOperators
 {
 public:
     virtual ~UnkBaseType_10bba930();
@@ -149,7 +152,7 @@ UnkType_10bbada0::~UnkType_10bbada0()
 {
 }
 
-class UnkBaseType_10bbe380
+class UnkBaseType_10bbe380 : public ExtAlloc::OverrideAllocOperators
 {
 public:
     virtual ~UnkBaseType_10bbe380();

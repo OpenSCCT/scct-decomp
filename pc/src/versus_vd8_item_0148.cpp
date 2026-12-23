@@ -5,6 +5,7 @@
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *String1, const TCHAR *String2);
 extern "C" __declspec(dllimport) void __cdecl qsort(
@@ -144,7 +145,6 @@ public:
 };
 
 // File-scope pointer holding the list currently being sorted by qsort (originally static).
-extern UGUIList *GSortingList;
 
 // CompareListElem -- qsort comparator for UGUIList::Elements (RVA 0x15e170)
 INT __cdecl CompareListElem(const void *A, const void *B)

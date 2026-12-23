@@ -8,7 +8,7 @@ struct Canvas {
     struct Color draw_color;
 };
 void __fastcall versus_add_colors(void *self, unsigned reserved_edx,
-                                  struct ArgumentFrame *frame, struct Color *result) {
+                                  struct ScriptFrame *frame, struct Color *result) {
     struct Color lhs, rhs;
     read_argument(frame, &lhs);
     read_argument(frame, &rhs);
@@ -19,7 +19,7 @@ void __fastcall versus_add_colors(void *self, unsigned reserved_edx,
     *result = lhs;
 }
 void __fastcall versus_subtract_colors(void *self, unsigned reserved_edx,
-                                       struct ArgumentFrame *frame, struct Color *result) {
+                                       struct ScriptFrame *frame, struct Color *result) {
     struct Color lhs, rhs;
     read_argument(frame, &lhs);
     read_argument(frame, &rhs);
@@ -30,7 +30,7 @@ void __fastcall versus_subtract_colors(void *self, unsigned reserved_edx,
     *result = lhs;
 }
 void __fastcall versus_set_draw_color(struct Canvas *self, unsigned reserved_edx,
-                                      struct ArgumentFrame *frame, void *result) {
+                                      struct ScriptFrame *frame, void *result) {
     unsigned char r = 0, g, b, a;
     read_argument(frame, &r);
     g = 0;
@@ -46,7 +46,7 @@ void __fastcall versus_set_draw_color(struct Canvas *self, unsigned reserved_edx
     self->draw_color.alpha = a ? a : 255;
 }
 void __fastcall versus_make_color(struct Canvas *self, unsigned reserved_edx,
-                                  struct ArgumentFrame *frame, struct Color *result) {
+                                  struct ScriptFrame *frame, struct Color *result) {
     unsigned char r = 0, g, b, a;
     struct Color color;
     read_argument(frame, &r);

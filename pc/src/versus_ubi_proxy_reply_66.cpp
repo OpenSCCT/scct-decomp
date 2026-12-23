@@ -1,4 +1,4 @@
-// versus_ubi_proxy_reply_66.cpp -- CProxyHandler::OnReply66: an answer passed on as a message
+// versus_ubi_proxy_reply_66.cpp -- CProxyHandler::OnLogin: an answer passed on as a message
 //
 // CProxyHandler is named by the type information of the image. The names of its members are
 // invented: this one answers request 0x66.
@@ -13,8 +13,8 @@ AccountClient* MakeAccountClient()
     return new AccountClient;
 }
 
-// CProxyHandler::OnReply66: passes the answer to request 0x66 on.
-void CProxyHandler::OnReply66( unsigned short RequestType, unsigned short Result,
+// CProxyHandler::OnLogin: passes the answer to request 0x66 on.
+void CProxyHandler::OnLogin( unsigned short ProxyId, unsigned short Result,
     clDataList* Data )
 {
     clDataList Request;
@@ -24,7 +24,7 @@ void CProxyHandler::OnReply66( unsigned short RequestType, unsigned short Result
     if ( Result != 0x26 && Result != 0x27 ) {
         return;
     }
-    Data->Add( (int)RequestType );
+    Data->Add( (int)ProxyId );
     Request.Add( 0x66 );
     Request.Add( *Data );
     Reply.Add( (int)Result );

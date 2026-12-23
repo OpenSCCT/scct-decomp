@@ -3,6 +3,7 @@
 // The first viewport also sets up DirectInput's mouse and joystick. The texts of the failed calls
 // are built and dropped: the function that took them does nothing in this build.
 #include "versus_windows_viewport.h"
+#include "versus_input_globals.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 
@@ -43,10 +44,6 @@ struct FInputCapabilities {
 };
 #define INPUT_PROPERTY_BUFFERSIZE (*(const FGuid *)1)
 #define INPUT_PROPERTY_AXISMODE (*(const FGuid *)2)
-
-extern const FGuid GUID_SysMouse;
-extern const FInputDataFormat c_dfDIMouse;
-extern const FInputDataFormat c_dfDIJoystick2;
 
 // The window that shows a viewport.
 class WWindowsViewportWindow : public WWindow {

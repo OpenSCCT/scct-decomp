@@ -6,6 +6,7 @@
 #define VERSUS_NORMALIZATION_CUBEMAP_H
 
 #include "versus_base_texture.h"
+#include "versus_core_math.h"
 
 #define SMALL_NUMBER (1.e-8f)
 
@@ -20,47 +21,16 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
     return X < Min ? Min : X < Max ? X : Max;
 }
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator/(FLOAT Scale) const
-    {
-        FLOAT InvScale = 1.f / Scale;
-        return FVector(X * InvScale, Y * InvScale, Z * InvScale);
-    }
-    FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-    inline FVector SafeNormal() const;
-};
-
-extern const FVector *GMath_Zero;
-
 inline FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
 
     if (SquareSum < SMALL_NUMBER) {
-        return FVector(GMath_Zero->X, GMath_Zero->Y, GMath_Zero->Z);
+        return FVector(GMath_Zero.Vector->X, GMath_Zero.Vector->Y, GMath_Zero.Vector->Z);
     }
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
-};
 
 BYTE CeilLogTwo(DWORD Value);
 
@@ -73,8 +43,11 @@ public:
     INT Size;                           // 0x28
 
     FNormalizationCubemapFace(FVector InBase, FVector InX, FVector InY, INT InSize)
-        : Base(InBase), XVector(InX), YVector(InY), Size(InSize)
     {
+        Base = InBase;
+        XVector = InX;
+        YVector = InY;
+        Size = InSize;
     }
 
     virtual unsigned __int64 GetCacheId() { return 0; }

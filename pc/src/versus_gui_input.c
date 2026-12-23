@@ -20,7 +20,7 @@ struct GUIController {
     struct GUIViewport *viewport;
 };
 void __fastcall versus_cause_input_event(struct GUIController *self, unsigned reserved_edx,
-                                         struct ArgumentFrame *frame, void *result) {
+                                         struct ScriptFrame *frame, void *result) {
     unsigned char key = 0, state;
     float delta;
     struct InputContext *context;

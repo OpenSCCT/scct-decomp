@@ -16,6 +16,8 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 #include "versus_core_output_device.h"
+#include "versus_input_globals.h"
+#include "versus_stock_class_objects.h"
 
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -171,7 +173,6 @@ public:
     UObject *GetDefaultObject() { return (UObject *)&Defaults(0); }
 };
 
-extern class UClass UEnum_PrivateStaticClass;     // 0x10cca108
 class UEnum : public UField {
 public:
     static UClass *StaticClass() { return &UEnum_PrivateStaticClass; }
@@ -273,7 +274,6 @@ public:
     void BuildBindingObjects();       // 0xfd3b0
 };
 
-extern UObject Object_10cbc180;
 template<class T> inline T *FindObject(UObject *Outer, FName A, FName B, FName Name, UBOOL ExactClass)
 {
     return (T *)UObject::StaticFindObject(T::StaticClass(), Outer, A, B, Name, ExactClass);
@@ -283,7 +283,6 @@ void __stdcall UInput_InitStatics_fd0c0(UInput *Input);
 void __stdcall UInput_BuildAliasObjects_fd2f0(UInput *Input);
 void __stdcall UInput_ParseCommands_fd500(UInput *Input, const TCHAR *Cmd, TArray<UObject *> *Out, UBOOL Binding);
 // Was a function-local static flag in Slot32.
-extern UBOOL UInput_Slot32_Initialized;    // 0x10c92408
 
 FString &FString::operator=(const TCHAR *Other)
 {
@@ -340,7 +339,7 @@ void UInput::StaticInitInput()
     AliasProp->ArrayDim = 20;
 
     // Add the key bindings.
-    UEnum *InputKeys = FindObject<UEnum>(&Object_10cbc180, NAME_None, NAME_None, NAME_EInputKey, 0);
+    UEnum *InputKeys = FindObject<UEnum>(&UInteractions_PrivateStaticClass, NAME_None, NAME_None, NAME_EInputKey, 0);
     for (INT i = 0; i < 255; i++)
         if (InputKeys->Names(i) != NAME_None)
             new(StaticClass(), (EName)(NAME_IK_None + i), RF_Public)
@@ -353,7 +352,7 @@ void UInput::StaticInitInput()
 // RVA 0xfce40
 UInput::UInput()
 {
-    InputKeysLoaded = FindObject<UEnum>(&Object_10cbc180, NAME_None, NAME_None, NAME_EInputKey, 0);
+    InputKeysLoaded = FindObject<UEnum>(&UInteractions_PrivateStaticClass, NAME_None, NAME_None, NAME_EInputKey, 0);
     AliasesBuilt = 0;
     Flag_e6f = 0;
     Flag_e70 = 0;
@@ -406,9 +405,9 @@ void UInput::Destroy()
 void UInput::Slot32()
 {
     if (InputKeys && InputKeys->Names.Data) {
-        if (!UInput_Slot32_Initialized) {
+        if (!UInput_KeyMapsBuilt) {
             UInput_InitStatics_fd0c0(this);
-            UInput_Slot32_Initialized = 1;
+            UInput_KeyMapsBuilt = 1;
         }
         if (!AliasesBuilt)
             UInput_BuildAliasObjects_fd2f0(this);
@@ -448,7 +447,7 @@ void Escape(void *);
 void Driver_fcbd0() { Escape(&GError); UInput::StaticInitInput(); }
 void Driver_fce40(void *Mem) { Escape(&GMalloc); new (Mem) UInput; }
 void Driver_fcf50(UObject *I) { Escape(&GMalloc); I->Destroy(); }
-void Driver_fcf70(UInput *I) { Escape(&GMalloc); Escape(&UInput_Slot32_Initialized); I->Slot33(); }
+void Driver_fcf70(UInput *I) { Escape(&GMalloc); Escape(&UInput_KeyMapsBuilt); I->Slot33(); }
 void Driver_fcfd0(UInput *I) { Escape(&GMalloc); I->UInput::Slot33(); }
 void Driver_fd080(UInput *I) { Escape(&GMalloc); I->UInput::ClearBindings(); }
 

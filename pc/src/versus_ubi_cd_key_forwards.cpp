@@ -3,7 +3,7 @@
 // Each hands its arguments on to the function of the same task in versus_ubi_cd_key_api.cpp. The
 // names are invented.
 
-#include "versus_ubi_cd_key_client.h"
+#include "versus_ubi_cd_key_process.h"
 
 int __stdcall UbiRequestCdKeyValidation( CCDKeyProcess* Process, const UbiAddress* To,
     const unsigned char* AuthorizationId, const char* Name, unsigned short Timeout );

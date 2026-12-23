@@ -1,4 +1,4 @@
-// versus_ubi_proxy_reply_5d.cpp -- CProxyHandler::OnReply5d: an answer passed on as a message
+// versus_ubi_proxy_reply_5d.cpp -- CProxyHandler::OnJoinWaitModule: an answer passed on as a message
 //
 // CProxyHandler is named by the type information of the image. The names of its members are
 // invented: this one answers request 0x5d.
@@ -13,8 +13,8 @@ AccountClient* MakeAccountClient()
     return new AccountClient;
 }
 
-// CProxyHandler::OnReply5d: passes the answer to request 0x5d on.
-void CProxyHandler::OnReply5d( unsigned short RequestType, unsigned short Result,
+// CProxyHandler::OnJoinWaitModule: passes the answer to request 0x5d on.
+void CProxyHandler::OnJoinWaitModule( unsigned short ProxyId, unsigned short Result,
     clDataList* Data )
 {
     clDataList Request;
@@ -24,7 +24,7 @@ void CProxyHandler::OnReply5d( unsigned short RequestType, unsigned short Result
     if ( Result != 0x26 && Result != 0x27 ) {
         return;
     }
-    Data->Add( (int)RequestType );
+    Data->Add( (int)ProxyId );
     Request.Add( 0x5d );
     Request.Add( *Data );
     Reply.Add( (int)Result );

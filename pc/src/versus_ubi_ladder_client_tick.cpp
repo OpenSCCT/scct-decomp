@@ -1,21 +1,18 @@
 // versus_ubi_ladder_client_tick.cpp -- the regular work of the client of the ubi.com ladder service
 
-#include "versus_ubi_ladder_client.h"
+#include "versus_ubi_services.h"
 
-extern "C" long __cdecl time( long* Out );
-extern "C" double __cdecl difftime( long End, long Start );
-
-// LadderClient::Tick: sends up to 24 of the requests that wait, or connects again two minutes
+// ServiceClient::TickLadders: sends up to 24 of the requests that wait, or leaves the service two minutes
 // after the last one; then handles the service's messages.
-bool LadderClient::Tick( int Argument )
+bool ServiceClient::TickLadders( int Milliseconds )
 {
-    if ( State == StateReady ) {
+    if ( LadderState == StateReady ) {
         if ( Waiting.size() != 0 ) {
             clPointerMap<unsigned int, clDataList*>::iterator Current = Waiting.begin();
             int Count = 25;
 
             while ( Current != Waiting.end() && --Count != 0 ) {
-                unsigned int Id = Proxy->Send( "ladderquery", 0, 0, MessageAnswer,
+                unsigned int Id = Proxy->Send( "ladderquery", 0, 0, MessageLadderAnswer,
                     ( *Current ).second );
                 _STL::pair<unsigned int, unsigned int> Entry =
                     _STL::make_pair( Id, ( *Current ).first );
@@ -28,12 +25,12 @@ bool LadderClient::Tick( int Argument )
             long Now = time( 0 );
 
             if ( difftime( Now, LastSendTime ) > 120.0 ) {
-                Connect();
+                DisconnectLadders();
             }
         }
     }
     if ( Proxy != 0 ) {
-        Proxy->Receive( "ladderquery", Argument );
+        Proxy->Receive( "ladderquery", Milliseconds );
     }
     return true;
 }

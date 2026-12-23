@@ -1,6 +1,7 @@
 // versus_ubi_cd_key_process.cpp -- CCDKeyProcess: the CD key requests and their answers
 
 #include "versus_ubi_cd_key_process.h"
+#include "versus_ubi_statics.h"
 
 namespace _STL {
     // FAKEMATCH: the original is _Rb_global::_Rotate_right itself. The program expands it at one
@@ -75,13 +76,12 @@ namespace _STL {
 }
 
 // The kind of answer that goes with each kind of request.
-extern const unsigned char AnswerKinds[];
 
-// CCDKeyProcess::SendDisconnection: tells a server that a user it knows has left.
-// Its own record is AnswerStatus in versus_ubi_cd_key_requests.cpp. It stands here too because the
+// CCDKeyProcess::AnswerStatus: answers the server's question about a player.
+// It is recorded from versus_ubi_cd_key_requests.cpp. It stands here too because the
 // first function that makes a clDataList decides how the compiler builds the ones after it.
-int CCDKeyProcess::SendDisconnection(
-    const UbiAddress* To, unsigned char* AuthorizationId, int Reason )
+int CCDKeyProcess::AnswerStatus(
+    const UbiAddress* To, unsigned char* AuthorizationId, unsigned long Status )
 {
     int User = 0;
 
@@ -91,15 +91,15 @@ int CCDKeyProcess::SendDisconnection(
     }
 
     clDataList Fields;
-    clDataList Status;
+    clDataList Values;
     clDataList Message;
 
     Message.Add( User );
-    Message.Add( RequestStatus );
+    Message.Add( KindStatus );
     Message.Add( 1 );
-    Status.Add( Reason );
+    Values.Add( (int)Status );
     Fields.Add( 38 );
-    Fields.Add( Status );
+    Fields.Add( Values );
     Message.Add( Fields );
     Socket->Post( To->Host, To->Port, Message );
     return User;
@@ -117,7 +117,7 @@ bool CCDKeyProcess::HandleMessage( const char* Host, unsigned short InPort, clDa
         || !Message.GetNumber( &Step, 2 ) || !Message.GetList( &Fields, 3 ) ) {
         return false;
     }
-    if ( Kind != RequestStatus && Requests.find( Request ) == Requests.end() ) {
+    if ( Kind != KindStatus && Requests.find( Request ) == Requests.end() ) {
         return true;
     }
 
@@ -126,22 +126,22 @@ bool CCDKeyProcess::HandleMessage( const char* Host, unsigned short InPort, clDa
     strncpy( From.Host, Host, sizeof( From.Host ) - 1 );
     From.Port = InPort;
     switch ( Kind ) {
-    case RequestChallenge:
+    case KindChallenge:
         HandleChallenge( Request, &From, Fields );
         break;
-    case RequestActivation:
+    case KindActivation:
         RemoveRequest( Request );
         HandleActivation( Request, &From, Fields );
         break;
-    case RequestAuthorization:
+    case KindAuthorization:
         RemoveRequest( Request );
         HandleAuthorization( Request, &From, Fields );
         break;
-    case RequestValidation:
+    case KindValidation:
         RemoveRequest( Request );
         HandleValidation( Request, &From, Fields );
         break;
-    case RequestStatus:
+    case KindStatus:
         HandleDisconnection( Request, &From, Fields );
         break;
     default:
@@ -274,7 +274,7 @@ void CCDKeyProcess::HandleDisconnection(
 
     memset( AuthorizationId, 0, sizeof( AuthorizationId ) );
     if ( !Message.GetBytes( AuthorizationId, sizeof( AuthorizationId ), 0 ) ) {
-        SendFailure( From, Request, RequestStatus, ErrorBadAnswer );
+        SendFailure( From, Request, KindStatus, ErrorBadAnswer );
         return;
     }
     AddUser( Request, AuthorizationId );
@@ -289,8 +289,8 @@ void CCDKeyProcess::SendChallenge(
     clDataList Message;
 
     Message.Add( Request );
-    Message.Add( RequestChallenge );
-    Message.Add( RequestChallenge );
+    Message.Add( KindChallenge );
+    Message.Add( KindChallenge );
     Message.Add( Fields );
     AddRequest( Request, Kind, Timeout, To->Host, To->Port );
     Socket->Post( To->Host, To->Port, Message );
@@ -304,7 +304,7 @@ void CCDKeyProcess::SendActivation( int Request, const UbiAddress* To,
     clDataList Message;
 
     Message.Add( Request );
-    Message.Add( RequestActivation );
+    Message.Add( KindActivation );
     Message.Add( 2 );
     Fields.Add( (const char*)unk_arg3, 20 );
     Fields.Add( (const char*)unk_arg4, 20 );
@@ -321,7 +321,7 @@ void CCDKeyProcess::SendAuthorization( int Request, const UbiAddress* To,
     clDataList Message;
 
     Message.Add( Request );
-    Message.Add( RequestAuthorization );
+    Message.Add( KindAuthorization );
     Message.Add( 1 );
     Fields.Add( (const char*)ActivationId, ActivationIdSize );
     Fields.Add( (const char*)unk_arg4, 20 );
@@ -376,16 +376,16 @@ void CCDKeyProcess::CheckTimeouts()
             strcpy( From.Host, Current->second.Host.c_str() );
             From.Port = Current->second.Port;
             switch ( Current->second.Kind ) {
-            case RequestChallenge:
+            case KindChallenge:
                 HandleChallenge( Current->first, &From, Answer );
                 break;
-            case RequestActivation:
+            case KindActivation:
                 HandleActivation( Current->first, &From, Answer );
                 break;
-            case RequestAuthorization:
+            case KindAuthorization:
                 HandleAuthorization( Current->first, &From, Answer );
                 break;
-            case RequestValidation:
+            case KindValidation:
                 HandleValidation( Current->first, &From, Answer );
                 break;
             }
@@ -417,7 +417,7 @@ void CCDKeyProcess::SendKeepAlives()
         clDataList Message;
 
         Message.Add( 0 );
-        Message.Add( RequestKeepAlive );
+        Message.Add( KindKeepAlive );
         while ( Current != Servers.end() ) {
             char Host[128];
 
@@ -532,12 +532,12 @@ bool CCDKeyProcess::Hash( const void* First, unsigned FirstSize, const void* Sec
 {
     bool bDone = true;
 
-    BeginHash( HashState );
-    if ( !AddToHash( HashState, First, FirstSize, 1 )
-        || !AddToHash( HashState, Second, SecondSize, 1 ) || !FinishHash( HashState, Digest ) ) {
+    BeginHash( Hasher );
+    if ( !AddToHash( Hasher, First, FirstSize, 1 )
+        || !AddToHash( Hasher, Second, SecondSize, 1 ) || !FinishHash( Hasher, Digest ) ) {
         bDone = false;
     }
-    EndHash( HashState );
+    EndHash( Hasher );
     return bDone;
 }
 

@@ -3,10 +3,9 @@
 #include "versus_ubi_rsa.h"
 
 #include <string.h>
+#include "versus_ubi_statics.h"
 
 enum { SmallPrimeCount = 4 };
-
-extern unsigned int GUbiSmallPrimes[SmallPrimeCount];       // 3, 5, 7, 11 at 0x10c3acf4
 
 // RSA::RSA
 RSA::RSA()

@@ -1,16 +1,21 @@
-// versus_magma_interaction_tick.cpp -- how the menus' interaction passes the frame time on
-//
-// UInteraction's slots are named in versus_interaction_types.h. Tick (slot 29) is invented.
+// versus_magma_interaction_tick.cpp -- the state of the menus' interaction, and how it passes the frame
+// time on
 #include "versus_texture_layout.h"
 #include "versus_interaction_types.h"
+#include "versus_magma_interaction.h"
 #include "versus_mgm_menu_system.h"
 
-class UMagmaInteraction : public UInteraction {
-public:
-    virtual void NativeTick(FLOAT DeltaTime);
-    virtual void VirtualSlot28();
-    virtual void Tick(FLOAT DeltaTime);             // slot 29
-};
+// UMagmaInteraction::SetInHud
+void UMagmaInteraction::SetInHud(BYTE bNewInHud)
+{
+    bInHud = bNewInHud;
+}
+
+// UMagmaInteraction::IsInMenus
+BYTE UMagmaInteraction::IsInMenus() const
+{
+    return bInMenus;
+}
 
 // UMagmaInteraction::NativeTick
 void UMagmaInteraction::NativeTick(FLOAT DeltaTime)

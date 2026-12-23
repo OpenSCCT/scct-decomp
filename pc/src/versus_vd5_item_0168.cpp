@@ -8,6 +8,7 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 #include "versus_core_math.h"
+#include "versus_cache_ids.h"
 
 class FArray
 {
@@ -361,10 +362,9 @@ typedef unsigned __int64 QWORD;
 
 // Render resources carry a cache id made from a running counter and a type
 // byte (retail counter at 0x10c96930).
-extern QWORD GCacheIDCounter;
 inline QWORD MakeCacheID(BYTE Type)
 {
-    return (GCacheIDCounter++ << 8) + Type;
+    return (GCacheIdCounter++ << 8) + Type;
 }
 
 #pragma pack(push, 4)
@@ -542,6 +542,6 @@ void Driver_cd3e0(UnnamedLazyRecords_cd3e0 *L)
 }
 void Driver_cd1b0(FArchive *Ar, UnnamedStruct_cd1b0 *S)
 {
-    Escape(&GCacheIDCounter);
+    Escape(&GCacheIdCounter);
     Escape(&(*Ar << *S));
 }

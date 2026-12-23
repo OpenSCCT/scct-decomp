@@ -1,6 +1,16 @@
-/* FAKEMATCH: the original members in this range are not recovered; these padding members are not
-   named by offset and only push later members into place. */
-struct VersusScriptFrame {
-    unsigned char unknown[12];
-    const unsigned char *code;
+/* versus_script_frame.h -- the running script function as the C natives see it */
+#ifndef VERSUS_SCRIPT_FRAME_H
+#define VERSUS_SCRIPT_FRAME_H
+
+struct ScriptNode;
+struct ScriptObject;
+
+struct ScriptFrame {
+    void *vfptr;
+    struct ScriptNode *node;
+    struct ScriptObject *object;
+    unsigned char *code;
+    unsigned char *locals;
 };
+
+#endif

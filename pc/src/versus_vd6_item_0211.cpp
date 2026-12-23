@@ -10,6 +10,7 @@
 #include "versus_core_globals.h"
 #include "versus_core_output_device.h"
 #include "versus_input_globals.h"
+#include "versus_stock_class_objects.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -687,13 +688,6 @@ extern UGameEngine *GEngine;                 // 0x10c923c4
 extern UInteraction *GGUIController;         // 0x10c923c8
 
 extern UClass UClass_PrivateStaticClass;
-extern UClass UClient_PrivateStaticClass;    // 0x10cbec78
-extern UClass URenderDevice_PrivateStaticClass; // 0x10cc4e48
-extern UClass UObject40_PrivateStaticClass;  // 0x10cbca88
-extern UClass UObject44_PrivateStaticClass;  // 0x10cbcba0
-extern UClass UObject3C_PrivateStaticClass;  // 0x10cbe5e8
-extern UClass UInteractionMaster_PrivateStaticClass; // 0x10cbc298
-extern UClass UAudioSubsystem_PrivateStaticClass;
 
 extern void InitGlobal1();                   // 0x1090e080
 extern FManager *CreateManager();            // 0x10a4a800
@@ -900,16 +894,16 @@ void UGameEngine::Init()
         GRenDev->Init();
     }
 
-    UClass *Class40 = StaticLoadClass(&UObject40_PrivateStaticClass, 0, NAME_GameService, NAME_None, NAME_GameServiceSubsystem, 1, 0, 0);
+    UClass *Class40 = StaticLoadClass(&UMatchmakingSubsystem_PrivateStaticClass, 0, NAME_GameService, NAME_None, NAME_GameServiceSubsystem, 1, 0, 0);
     Field40 = ConstructObject<UObject40>(Class40, GTransientPackage);
     Field40->Init(this);
 
-    UClass *Class44 = StaticLoadClass(&UObject44_PrivateStaticClass, 0, NAME_Menus, NAME_None, NAME_MenuManager, 0x40, 0, 0);
+    UClass *Class44 = StaticLoadClass(&UMenuManagerSubsystem_PrivateStaticClass, 0, NAME_Menus, NAME_None, NAME_MenuManager, 0x40, 0, 0);
     Field44 = ConstructObject<UObject44>(Class44, GTransientPackage);
 
     GEngine = this;
 
-    UClass *Class3C = StaticLoadClass(&UObject3C_PrivateStaticClass, 0, NAME_WinDrv, NAME_None, NAME_PCSaveGameDevice, 0, 0, 0);
+    UClass *Class3C = StaticLoadClass(&USaveGameDevice_PrivateStaticClass, 0, NAME_WinDrv, NAME_None, NAME_PCSaveGameDevice, 0, 0, 0);
     if (Class3C)
     {
         Field3C = ConstructObject<UObject3C>(Class3C, GTransientPackage);

@@ -1,6 +1,6 @@
 // versus_ubi_cd_key_first_requests.cpp -- CCDKeyProcess: the requests that start with a challenge
 
-#include "versus_ubi_cd_key_client.h"
+#include "versus_ubi_cd_key_process.h"
 
 #include <ctype.h>
 #include "versus_ubi_globals.h"

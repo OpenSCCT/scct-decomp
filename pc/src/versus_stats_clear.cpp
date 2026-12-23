@@ -33,7 +33,6 @@ void FStats::Clear()
 #include "versus_core_output_device.h"
 
 extern UObject* GObjTransientPkg;
-extern DWORD GUnknown_96910;
 
 DOUBLE appSeconds();
 extern "C" __declspec(dllimport) void __stdcall Sleep(DWORD dwMilliseconds);

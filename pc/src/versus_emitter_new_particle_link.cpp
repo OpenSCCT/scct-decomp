@@ -3,6 +3,7 @@
 // Link context: these bodies give the calls their register conventions. Each one is recorded in a
 // unit of its own at the RVA given above it.
 #include "versus_emitter_new_particle_types.h"
+#include "versus_random.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
@@ -33,8 +34,6 @@ __declspec(noinline) FLOAT appFrand()
     return rand() * (1.0f / 32767.0f);
 }
 
-extern INT GSRandSeed;
-extern FLOAT GSRandTemp;
 inline INT appFloor(FLOAT Value) { return (INT)floor(Value); }
 
 // RVA 0xf450

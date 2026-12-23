@@ -21,52 +21,52 @@ struct ProfileCollection {
 /* FAKEMATCH: the volatile result parameter only forces the load order of the caller result slot;
    the original load order is not recovered. */
 void __fastcall versus_gui_join_ip_requested(struct GuiController *self, unsigned reserved_edx,
-                                             struct VersusScriptFrame *stack, int *volatile result) {
+                                             struct ScriptFrame *stack, int *volatile result) {
     ++stack->code;
     *result = JOIN_IP_REQUEST;
 }
 /* FAKEMATCH: the volatile result parameter only forces the load order of the caller result slot;
    the original load order is not recovered. */
 void __fastcall versus_gui_create_server_requested(struct GuiController *self, unsigned reserved_edx,
-                                                   struct VersusScriptFrame *stack, int *volatile result) {
+                                                   struct ScriptFrame *stack, int *volatile result) {
     ++stack->code;
     *result = CREATE_SERVER_REQUEST;
 }
 void __fastcall versus_gui_auto_validate(struct GuiController *self, unsigned reserved_edx,
-                                         struct VersusScriptFrame *stack, int *result) {
+                                         struct ScriptFrame *stack, int *result) {
     ++stack->code;
     *result = JOIN_IP_REQUEST || CREATE_SERVER_REQUEST;
 }
 void __fastcall versus_gui_clear_auto_validate(struct GuiController *self, unsigned reserved_edx,
-                                               struct VersusScriptFrame *stack, void *result) {
+                                               struct ScriptFrame *stack, void *result) {
     ++stack->code;
     JOIN_IP_REQUEST = 0;
     CREATE_SERVER_REQUEST = 0;
 }
 void __fastcall versus_gui_clear_join_ip(struct GuiController *self, unsigned reserved_edx,
-                                         struct VersusScriptFrame *stack, void *result) {
+                                         struct ScriptFrame *stack, void *result) {
     ++stack->code;
     JOIN_IP_REQUEST = 0;
 }
 void __fastcall versus_gui_clear_create_server(struct GuiController *self, unsigned reserved_edx,
-                                               struct VersusScriptFrame *stack, void *result) {
+                                               struct ScriptFrame *stack, void *result) {
     ++stack->code;
     CREATE_SERVER_REQUEST = 0;
 }
 /* FAKEMATCH: the volatile result parameter only forces the load order of the caller result slot;
    the original load order is not recovered. */
 void __fastcall versus_gui_default_server_port(struct GuiController *self, unsigned reserved_edx,
-                                               struct VersusScriptFrame *stack, int *volatile result) {
+                                               struct ScriptFrame *stack, int *volatile result) {
     ++stack->code;
     *result = DEFAULT_SERVER_PORT;
 }
 void __fastcall versus_gui_shutdown(struct GuiController *self, unsigned reserved_edx,
-                                    struct VersusScriptFrame *stack, void *result) {
+                                    struct ScriptFrame *stack, void *result) {
     ++stack->code;
     SHUTDOWN_REQUEST = 1;
 }
 void __fastcall versus_gui_profile_count(struct GuiController *self, unsigned reserved_edx,
-                                         struct VersusScriptFrame *stack, int *result) {
+                                         struct ScriptFrame *stack, int *result) {
     ++stack->code;
     if (PROFILES) {
         *result = PROFILES->count;

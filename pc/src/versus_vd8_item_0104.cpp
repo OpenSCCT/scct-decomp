@@ -1,5 +1,7 @@
 // w4_item_0104.cpp -- Versus work item 0104 (RVA 0x151210 - 0x151337)
 
+#include "versus_core_globals.h"
+
 typedef unsigned int UINT;
 typedef unsigned long DWORD;
 
@@ -15,7 +17,6 @@ public:
 };
 
 // Global allocator pointer (retail 0x10c73bf0; vtable +0x08 is Free).
-extern FCustomHeap *GCustomHeap;
 
 struct FCustomCharAllocator {
     void deallocate(char *Ptr, UINT) {

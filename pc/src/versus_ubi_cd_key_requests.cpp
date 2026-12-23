@@ -4,7 +4,7 @@
 // object with ExtAlloc::OverrideAllocOperators as its base an extra one the first time a file
 // destroys such an object.
 
-#include "versus_ubi_cd_key_client.h"
+#include "versus_ubi_cd_key_process.h"
 #include "versus_ubi_globals.h"
 
 // guess: the digest of a kind, 1 is MD5; UbiReleaseHash deletes it.
@@ -24,7 +24,7 @@ CCDKeyProcess::CCDKeyProcess( unsigned short InPort )
     Servers.clear();
     memset( &Key, 0, sizeof( Key ) );
     memset( &Activation, 0, sizeof( Activation ) );
-    Hash = UbiCreateHash( 1 );
+    Hasher = UbiCreateHash( 1 );
     Socket = new CMessageBuffer( InPort );
 }
 
@@ -48,7 +48,7 @@ CCDKeyProcess::~CCDKeyProcess()
     }
     Users.clear();
     Servers.clear();
-    UbiReleaseHash( Hash );
+    UbiReleaseHash( Hasher );
 }
 
 // UbiStartClock and UbiGetElapsedTime: the milliseconds since the clock was started.
@@ -61,17 +61,17 @@ bool CCDKeyProcess::Tick( unsigned long Budget )
     if ( bKeepAlive ) {
         SendKeepAlives();
     }
-    if ( !Socket->Send() ) {
+    if ( !Socket->SendAll() ) {
         return false;
     }
     UbiStartClock();
 
     UbiAddress From;
-    unsigned long InPort;
+    unsigned short InPort;
     clDataList Message;
 
-    while ( UbiGetElapsedTime() < Budget && Socket->Receive( &From, &InPort, &Message ) ) {
-        HandleMessage( &From, InPort, Message );
+    while ( UbiGetElapsedTime() < Budget && Socket->Receive( From.Host, &InPort, &Message ) ) {
+        HandleMessage( From.Host, InPort, Message );
     }
     CheckTimeouts();
     return true;
@@ -92,8 +92,8 @@ int CCDKeyProcess::RequestValidation( const UbiAddress* To, const unsigned char*
     Values.Add( Name );
     Message.Add( Values );
     AddAuthorizationId( Request, AuthorizationId );
-    AddRequest( Request, 4, Timeout, To, To->Port );
-    Socket->Post( To, To->Port, Message );
+    AddRequest( Request, 4, Timeout, To->Host, To->Port );
+    Socket->Post( To->Host, To->Port, Message );
     return Request;
 }
 
@@ -110,7 +110,7 @@ int CCDKeyProcess::RequestDisconnection( const UbiAddress* To,
     Message.Add( 1 );
     Values.Add( (const char*)AuthorizationId, AuthorizationIdSize );
     Message.Add( Values );
-    Socket->Post( To, To->Port, Message );
+    Socket->Post( To->Host, To->Port, Message );
     return Request;
 }
 
@@ -135,6 +135,6 @@ int CCDKeyProcess::AnswerStatus( const UbiAddress* To, unsigned char* Authorizat
     Answer.Add( 0x26 );
     Answer.Add( Values );
     Message.Add( Answer );
-    Socket->Post( To, To->Port, Message );
+    Socket->Post( To->Host, To->Port, Message );
     return Request;
 }

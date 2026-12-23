@@ -1,15 +1,9 @@
 /* Versus installs the UnrealScript natives and primitive conversions at startup. This C ABI
    view models FFrame's x86 layout; ScriptObject and ScriptNode stand for UObject and UStruct.
    VmHandler is a raw function pointer, distinct from UObject::Native's member pointer. */
+#include "versus_script_frame.h"
 struct ScriptObject;
 struct ScriptNode;
-struct ScriptFrame {
-    void *vfptr;
-    struct ScriptNode *node;
-    struct ScriptObject *object;
-    unsigned char *code;
-    unsigned char *locals;
-};
 typedef void __fastcall VmHandler(struct ScriptObject *, unsigned int, struct ScriptFrame *, void *);
 
 enum { NATIVE_COUNT = 4096, CAST_COUNT = 255 };

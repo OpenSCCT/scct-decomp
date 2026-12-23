@@ -84,15 +84,7 @@ public:
     UBaseGUIController *GUIController;   // 0x64
 };
 
-// Engine.PersistentData
-class UPersistentData : public UObject {
-public:
-    BYTE     unk_28[0x30];
-    BITFIELD bDedicatedServer : 1;       // 0x58
-    BITFIELD bTutorMode : 1;
-    BITFIELD bGamesInARowPlaying : 1;
-    BITFIELD allowVoiceChatInLobby : 1;
-};
+#include "versus_persistent_data_types.h"
 
 // Engine.GameEngine
 class UGameEngine : public UObject {

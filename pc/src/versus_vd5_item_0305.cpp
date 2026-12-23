@@ -14,6 +14,7 @@
 #include "versus_core_globals.h"
 #include "versus_core_output_device.h"
 #include "versus_core_math.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -159,8 +160,7 @@ public:
 
 // Render-resource style members built by the rain object (0xa2f40, 0x1126e0):
 // a TArray, a cache id from the global counter and a revision.
-extern QWORD GCacheIDCounter;
-inline QWORD MakeCacheID(INT Base) { return GCacheIDCounter++ * 256 + Base; }
+inline QWORD MakeCacheID(INT Base) { return GCacheIdCounter++ * 256 + Base; }
 
 class FRainStreamA
 {
@@ -368,7 +368,7 @@ UBOOL UExecPlayer::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
 void Escape(void *);
 void Driver_1060f0(AERainVolume *V)
 {
-    Escape(&GError); Escape(&GRainVecA); Escape(&GRainVecB); Escape(&GCacheIDCounter);
+    Escape(&GError); Escape(&GRainVecA); Escape(&GRainVecB); Escape(&GCacheIdCounter);
     void (AERainVolume::*F)() = &AERainVolume::CreateRain;
     Escape(&F);
     (V->*F)();

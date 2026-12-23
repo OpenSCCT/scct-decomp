@@ -31,7 +31,7 @@ struct AudioActor {
 };
 
 void __fastcall versus_stop_music(struct AudioActor *self, unsigned reserved_edx,
-                                  struct ArgumentFrame *frame, void *result) {
+                                  struct ScriptFrame *frame, void *result) {
     struct StackSound song = {0};
     struct StackInt handle;
     float fade_time;
@@ -49,7 +49,7 @@ void __fastcall versus_stop_music(struct AudioActor *self, unsigned reserved_edx
 }
 
 void __fastcall versus_change_voice_chatter(struct AudioActor *self, unsigned reserved_edx,
-                                            struct ArgumentFrame *frame, void *result) {
+                                            struct ScriptFrame *frame, void *result) {
     struct StackByte id = {0};
     struct StackInt add;
     struct AudioDevice *device;
@@ -64,7 +64,7 @@ void __fastcall versus_change_voice_chatter(struct AudioActor *self, unsigned re
 }
 
 void __fastcall versus_mute_voice_chatter(struct AudioActor *self, unsigned reserved_edx,
-                                          struct ArgumentFrame *frame, void *result) {
+                                          struct ScriptFrame *frame, void *result) {
     struct StackByte id = {0};
     struct StackInt mute;
     struct AudioDevice *device;

@@ -3,7 +3,7 @@
 
 #include "versus_ubi_address_map.h"
 
-typedef _STL::pair<const int, UbiAddress> UbiAddressEntry;
+typedef _STL::pair<const int, LobbyServerAddress> UbiAddressEntry;
 
 template class _STL::_Rb_tree<int, UbiAddressEntry, _STL::_Select1st<UbiAddressEntry>,
     _STL::less<int>, ExtAlloc::Allocator<UbiAddressEntry> >;

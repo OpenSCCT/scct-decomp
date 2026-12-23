@@ -34,7 +34,7 @@ bool UbiAddressConnection::Connect()
 void UbiAddressConnection::Tick()
 {
     if ( Link->Tick() ) {
-        clGSMessage* Message = Link->ReadMessage();
+        clGSMessage* Message = (clGSMessage*)Link->GetMessage();
 
         if ( Message != 0 ) {
             if ( Message->Type == MESSAGE_ADDRESS_SERVICE ) {

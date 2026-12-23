@@ -5,9 +5,10 @@
 
 #include "versus_ubi_stl.h"
 
-// guess: a host name with its port, and the numbers of what uses it. The names are
-// descriptive and invented.
-struct UbiAddress {
+// LobbyServerAddress: the address of a lobby server, the state of its connection and the rooms that
+// use it. It is another type than UbiAddress of the CD key requests, which ends after the port. The
+// names are descriptive and invented.
+struct LobbyServerAddress {
     char Name[0x81];
     unsigned short Port;
     unsigned char unk_84;
@@ -15,16 +16,6 @@ struct UbiAddress {
     int unk_90;
 };
 
-typedef ExtAlloc::map<int, UbiAddress, _STL::less<int> > UbiAddressMap;
-
-// The object that owns the map; not identified.
-class UbiAddressOwner {
-public:
-    bool SetAddress( int Id, const char* Name, unsigned short Port );
-    UbiAddress& AddAddress( const int& Id );
-
-    unsigned char unk_0[0xac];
-    UbiAddressMap Addresses;
-};
+typedef ExtAlloc::map<int, LobbyServerAddress, _STL::less<int> > UbiAddressMap;
 
 #endif

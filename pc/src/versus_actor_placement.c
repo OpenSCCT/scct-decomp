@@ -1,112 +1,71 @@
-/* Unreal's stock AActor base initializer takes the object in EAX and leaves it there. */
-struct actor_header {
-    const void *methods;
-};
+/* versus_actor_placement.c -- the class callbacks that initialize new actors in place */
 
-struct emitter_header {
-    struct actor_header actor;
-    unsigned char preceding_fields[0x32c - sizeof(struct actor_header)];
-    float field_32c;
-    unsigned char middle_fields[0x338 - 0x330];
-    unsigned int field_338;
-};
+#include "versus_object_records.h"
+#include "versus_object_tables.h"
 
-struct projector_header {
-    struct actor_header actor;
-    unsigned char preceding_fields[0x444 - sizeof(struct actor_header)];
-    float field_444;
-    unsigned char middle_fields[0x450 - 0x448];
-    unsigned int field_450;
-};
-
-struct soft_body_actor {
-    struct actor_header actor;
-    unsigned char preceding_fields[0x2d9 - sizeof(struct actor_header)];
-    unsigned char field_2d9;
-};
-
-struct actor_pair {
-    unsigned int component[2];
-};
-
-struct actor_base {
-    struct actor_header header;
-    unsigned char fields_before_c8[0xc8 - sizeof(struct actor_header)];
-    float field_c8;
-    unsigned char fields_before_d4[8];
-    unsigned int field_d4;
-    unsigned char fields_before_pairs[0x10c - 0xd8];
-    struct actor_pair pairs[4];
-    unsigned char fields_before_flags[0x2e8 - 0x12c];
-    unsigned int flags;
-};
-extern const void *const vtable_AActor[];
-static __declspec(noinline) struct actor_header *initialize_actor(struct actor_header *storage)
+/* The stock AActor base initializer. The compiler hands the object over in EAX and leaves it there. */
+static __declspec(noinline) struct actor_header *initialize_actor(struct actor_header *actor)
 {
-    struct actor_base *actor = (struct actor_base *)storage;
-    actor->header.methods = vtable_AActor;
-    actor->field_c8 = 1.0f;
-    actor->field_d4 = 0;
-    {
-        struct actor_pair *pair = actor->pairs;
-        unsigned int remaining = 4;
-        do {
-            unsigned int *end = pair->component + 2;
-            end[-2] = 0;
-            end[-1] = 0;
-            ++pair;
-        } while (--remaining);
-    }
+    struct actor_pair *pair = actor->pairs;
+    int remaining = 4;
+
+    actor->object.methods = vtable_AActor;
+    actor->unk_c8 = 1.0f;
+    actor->unk_d4 = 0;
+    do {
+        unsigned int *end = (unsigned int *)(pair + 1);
+
+        end[-2] = 0;
+        end[-1] = 0;
+        ++pair;
+    } while (--remaining);
     actor->flags &= ~1u;
-    return storage;
+    return actor;
 }
 
 #define PLACE_AS_ACTOR(type) \
-    extern const void *const vtable_##type[]; \
     void place_##type(struct actor_header *storage) \
     { \
         if (storage) \
-            initialize_actor(storage)->methods = vtable_##type; \
+            initialize_actor(storage)->object.methods = vtable_##type; \
     }
 
 static __inline void initialize_emitter_fields(struct emitter_header *emitter)
 {
-    emitter->field_32c = 1.0f;
-    emitter->field_338 = 0;
+    emitter->unk_32c = 1.0f;
+    emitter->unk_338 = 0;
 }
 
 static __inline void initialize_projector_fields(struct projector_header *projector)
 {
-    projector->field_444 = 1.0f;
-    projector->field_450 = 0;
+    projector->unk_444 = 1.0f;
+    projector->unk_450 = 0;
 }
 
 static __inline void initialize_soft_body_field(struct soft_body_actor *actor)
 {
-    actor->field_2d9 = 13;
+    actor->actor.unk_2d9 = 13;
 }
 
 /* The base subclass installs its table before initializing its own members.
    A derived subclass installs its table after the base member initialization. */
 #define PLACE_BASE_ACTOR(type, record, initialize_fields) \
-    extern const void *const vtable_##type[]; \
     void place_##type(struct actor_header *storage) \
     { \
         if (storage) { \
             struct record *object = (struct record *)initialize_actor(storage); \
-            object->actor.methods = vtable_##type; \
+            object->actor.object.methods = vtable_##type; \
             initialize_fields(object); \
         } \
     }
 
 #define PLACE_DERIVED_ACTOR(type, record, initialize_fields) \
-    extern const void *const vtable_##type[]; \
     void place_##type(struct actor_header *storage) \
     { \
         if (storage) { \
             struct record *object = (struct record *)initialize_actor(storage); \
             initialize_fields(object); \
-            object->actor.methods = vtable_##type; \
+            object->actor.object.methods = vtable_##type; \
         } \
     }
 

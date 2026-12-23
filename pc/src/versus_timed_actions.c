@@ -34,7 +34,7 @@ struct ActorTimer {
     unsigned looping : 1;
 };
 void __fastcall versus_actor_sleep(struct SleepActor *self, unsigned reserved_edx,
-                                   struct ArgumentFrame *frame, void *result) {
+                                   struct ScriptFrame *frame, void *result) {
     float duration = 0;
     read_argument(frame, &duration);
     ++frame->code;
@@ -42,7 +42,7 @@ void __fastcall versus_actor_sleep(struct SleepActor *self, unsigned reserved_ed
     self->sleep_time = duration;
 }
 void __fastcall versus_gui_page_sleep(struct SleepPage *self, unsigned reserved_edx,
-                                      struct ArgumentFrame *frame, void *result) {
+                                      struct ScriptFrame *frame, void *result) {
     float duration = 0;
     read_argument(frame, &duration);
     ++frame->code;
@@ -50,14 +50,14 @@ void __fastcall versus_gui_page_sleep(struct SleepPage *self, unsigned reserved_
     self->sleep_time = duration;
 }
 void __fastcall versus_in_latent_execution(struct SleepActor *self, unsigned reserved_edx,
-                                           struct ArgumentFrame *frame, int *result) {
+                                           struct ScriptFrame *frame, int *result) {
     int action = 0;
     read_argument(frame, &action);
     ++frame->code;
     *result = self->state->latent_action == action;
 }
 void __fastcall versus_schedule_objective_reset(struct ActorTimer *self, unsigned reserved_edx,
-                                                struct ArgumentFrame *frame, void *result) {
+                                                struct ScriptFrame *frame, void *result) {
     int duration = 0;
     read_argument(frame, &duration);
     ++frame->code;
@@ -66,7 +66,7 @@ void __fastcall versus_schedule_objective_reset(struct ActorTimer *self, unsigne
     self->looping = 0;
 }
 void __fastcall versus_actor_set_timer(struct ActorTimer *self, unsigned reserved_edx,
-                                       struct ArgumentFrame *frame, void *result) {
+                                       struct ScriptFrame *frame, void *result) {
     float duration = 0;
     int looping;
     read_argument(frame, &duration);

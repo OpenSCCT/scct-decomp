@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "versus_unreal_object.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 inline FLOAT Clamp(FLOAT Value, FLOAT Low, FLOAT High)
 {
@@ -12,72 +13,25 @@ template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 
-struct FVector {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
+inline FVector FVector::UnsafeNormal() const
+{
+    FLOAT Scale = 1.0f / Size();
+    return FVector(X * Scale, Y * Scale, Z * Scale);
+}
 
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    UBOOL operator==(const FVector &V) const { return X == V.X && Y == V.Y && Z == V.Z; }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    FVector UnsafeNormal() const
-    {
-        FLOAT Scale = 1.0f / Size();
-        return FVector(X * Scale, Y * Scale, Z * Scale);
-    }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &Normal, FLOAT InW) : FVector(Normal), W(InW) {}
-    UBOOL operator==(const FPlane &P) const
-    {
-        return X == P.X && Y == P.Y && Z == P.Z && W == P.W;
-    }
-};
-
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_Zero;
-
-// A box between two corners. An empty box has the unit vector X for its lower corner and zero for
-// its upper one, which no real box can have.
-struct FBox {
-    FVector Min;
-    FVector Max;
-
-    FBox() : Min(GMath_UnitX), Max(GMath_Zero) {}
-    FBox(const FVector &InMin, const FVector &InMax) : Min(GMath_UnitX), Max(GMath_Zero)
-    {
-        *this += InMin;
-        *this += InMax;
-    }
-    UBOOL IsValid() const { return Min.X - Max.X != 1.0f; }
-    UBOOL operator==(const FBox &Box) const { return Min == Box.Min && Max == Box.Max; }
-    FBox &operator+=(const FVector &Other);
-};
+inline FBox::FBox(const FVector &InMin, const FVector &InMax)
+{
+    Min = GMath_UnitX;
+    Max = GMath_Zero;
+    *this += InMin;
+    *this += InMax;
+}
 
 struct FESBSegment {
     FBox Box;
-    FESBSegment(const FBox &InBox) : Box(InBox) {}
+    FESBSegment(const FBox &InBox) { Box = InBox; }
     UBOOL operator==(const FESBSegment &S) const { return Box == S.Box; }
-};
-
-struct FRange {
-    FLOAT Min;
-    FLOAT Max;
-};
-
-struct FRangeVector {
-    FRange X;
-    FRange Y;
-    FRange Z;
 };
 
 class FArray {

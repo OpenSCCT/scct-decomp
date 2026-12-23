@@ -26,7 +26,7 @@ static __inline int magnitude(int v) {
 }
 
 void __fastcall versus_resetting_rotation(struct Camera *self, unsigned reserved_edx,
-                                          struct VersusScriptFrame *stack, int *result) {
+                                          struct ScriptFrame *stack, int *result) {
     ++stack->code;
     if (self->level->pauser) {
         *result = 0;

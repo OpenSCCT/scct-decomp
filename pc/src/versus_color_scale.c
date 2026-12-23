@@ -5,7 +5,7 @@ struct Color {
 };
 
 void __fastcall versus_multiply_color_float(void *self, unsigned reserved_edx,
-                                            struct ArgumentFrame *frame, struct Color *result) {
+                                            struct ScriptFrame *frame, struct Color *result) {
     struct Color color;
     float scale;
     read_argument(frame, &color);
@@ -19,7 +19,7 @@ void __fastcall versus_multiply_color_float(void *self, unsigned reserved_edx,
 }
 
 void __fastcall versus_multiply_float_color(void *self, unsigned reserved_edx,
-                                            struct ArgumentFrame *frame, struct Color *result) {
+                                            struct ScriptFrame *frame, struct Color *result) {
     float scale = 0;
     struct Color color;
     read_argument(frame, &scale);

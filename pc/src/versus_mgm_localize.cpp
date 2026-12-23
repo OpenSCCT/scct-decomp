@@ -4,9 +4,6 @@
 
 const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package);
 
-extern const TCHAR *GMgmLocalizationPackage;
-extern const TCHAR *GMgmLocalizationSection;
-
 const TCHAR *LocalizeMgm(FName Name)
 {
     return Localize(GMgmLocalizationSection, FName::Names(Name.Index)->Name, GMgmLocalizationPackage);

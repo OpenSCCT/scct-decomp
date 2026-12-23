@@ -36,7 +36,7 @@ static __inline int is_viewport(const struct PlayerDevice *device) {
 }
 
 void __fastcall versus_player_screenshot(struct PlayerController *self, unsigned reserved_edx,
-                                         struct VersusScriptFrame *frame, void *result) {
+                                         struct ScriptFrame *frame, void *result) {
     struct PlayerDevice *device;
     ++frame->code;
     device = self->device;
@@ -45,7 +45,7 @@ void __fastcall versus_player_screenshot(struct PlayerController *self, unsigned
     }
 }
 void __fastcall versus_rumble_pad_stop(struct PlayerController *self, unsigned reserved_edx,
-                                       struct VersusScriptFrame *frame, void *result) {
+                                       struct ScriptFrame *frame, void *result) {
     struct PlayerDevice *device;
     ++frame->code;
     device = self->device;
@@ -54,7 +54,7 @@ void __fastcall versus_rumble_pad_stop(struct PlayerController *self, unsigned r
     }
 }
 void __fastcall versus_get_locked_pad(struct PlayerController *self, unsigned reserved_edx,
-                                      struct VersusScriptFrame *frame, int *result) {
+                                      struct ScriptFrame *frame, int *result) {
     struct PlayerDevice *device;
     ++frame->code;
     device = self->device;

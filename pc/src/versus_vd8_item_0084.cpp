@@ -3,6 +3,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_render_globals.h"
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -161,8 +162,6 @@ struct FStaticMeshExtentLineCheck : public FStaticMeshCollisionCheck
 };
 
 // Axis-aligned clip planes (retail 0x10c73bf8 and 0x10c73c28, 3 FPlanes each).
-extern FPlane PositiveAxisPlanes[3];
-extern FPlane NegativeAxisPlanes[3];
 
 extern FLOAT appSqrt(FLOAT Value);
 FLOAT CylinderPushOut(const FVector &Normal, FLOAT Radius, FLOAT Height); // RVA 0x14a0b0

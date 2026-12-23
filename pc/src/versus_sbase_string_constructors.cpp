@@ -40,14 +40,12 @@ AActor::AActor() : unk_c8(1.f), unk_d4(0)
     bMustInitNetChannels = 0;
 }
 
-// Engine.PersistentData
-class UPersistentData : public UObject {
-public:
-    UPersistentData() {}
-    virtual ~UPersistentData();
+#include "versus_persistent_data_types.h"
 
-    BYTE unk_28[0x7c - 0x28];
-};
+// UPersistentData::UPersistentData: the class object gives the members their values.
+inline UPersistentData::UPersistentData() : Maps(E_NoInit), LevelName(E_NoInit), BannedIPs(E_NoInit)
+{
+}
 
 class USPersistentData : public UPersistentData {
 public:

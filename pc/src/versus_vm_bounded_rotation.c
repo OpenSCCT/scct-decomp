@@ -4,7 +4,7 @@ typedef struct Rotator { int pitch, yaw, roll; } Rotator;
 typedef int (__cdecl *Rand)(void);
 #define runtime_rand ((Rand const *)0x10bdf3ccu)
 
-void __fastcall execRotRandWithAngle(void *self, unsigned int unused_edx, struct ArgumentFrame *frame, Rotator *result)
+void __fastcall execRotRandWithAngle(void *self, unsigned int unused_edx, struct ScriptFrame *frame, Rotator *result)
 {
     int range = 0;
     Rotator angles;

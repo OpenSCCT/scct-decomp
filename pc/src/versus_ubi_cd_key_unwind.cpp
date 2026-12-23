@@ -7,11 +7,11 @@
 
 #include "versus_ubi_cd_key_process.h"
 
-// CCDKeyProcess::SendDisconnection: tells a server that a user it knows has left.
-// Its own record is AnswerStatus in versus_ubi_cd_key_requests.cpp. It stands here too because the
+// CCDKeyProcess::AnswerStatus: answers the server's question about a player.
+// It is recorded from versus_ubi_cd_key_requests.cpp. It stands here too because the
 // first function that makes a clDataList decides how the compiler builds the ones after it.
-int CCDKeyProcess::SendDisconnection(
-    const UbiAddress* To, unsigned char* AuthorizationId, int Reason )
+int CCDKeyProcess::AnswerStatus(
+    const UbiAddress* To, unsigned char* AuthorizationId, unsigned long Status )
 {
     int User = 0;
 
@@ -21,15 +21,15 @@ int CCDKeyProcess::SendDisconnection(
     }
 
     clDataList Fields;
-    clDataList Status;
+    clDataList Values;
     clDataList Message;
 
     Message.Add( User );
-    Message.Add( RequestStatus );
+    Message.Add( KindStatus );
     Message.Add( 1 );
-    Status.Add( Reason );
+    Values.Add( (int)Status );
     Fields.Add( 38 );
-    Fields.Add( Status );
+    Fields.Add( Values );
     Message.Add( Fields );
     Socket->Post( To->Host, To->Port, Message );
     return User;
@@ -100,16 +100,16 @@ void CCDKeyProcess::CheckTimeouts()
             strcpy( From.Host, Entry.Host.c_str() );
             From.Port = Entry.Port;
             switch ( Entry.Kind ) {
-            case RequestChallenge:
+            case KindChallenge:
                 HandleChallenge( Current->first, &From, Answer );
                 break;
-            case RequestActivation:
+            case KindActivation:
                 HandleActivation( Current->first, &From, Answer );
                 break;
-            case RequestAuthorization:
+            case KindAuthorization:
                 HandleAuthorization( Current->first, &From, Answer );
                 break;
-            case RequestValidation:
+            case KindValidation:
                 HandleValidation( Current->first, &From, Answer );
                 break;
             }

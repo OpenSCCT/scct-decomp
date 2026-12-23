@@ -7,6 +7,7 @@
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
 #include "versus_core_output_device.h"
+#include "versus_stock_class_objects.h"
 
 class FOutputDevice;
 class UClass;
@@ -52,7 +53,6 @@ public:
     virtual UBOOL Init(); // 0x5c
 };
 
-extern UClass UAudioSubsystem_PrivateStaticClass; // UAudioSubsystem::StaticClass()
 extern UObject *GTransientPackage;  // inlined UObject::GetTransientPackage()
 
 extern UClass UClass_PrivateStaticClass; // UClass::StaticClass()

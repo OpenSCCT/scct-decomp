@@ -1,19 +1,19 @@
 // versus_ubi_service_open.cpp -- the reply that lists the servers of a ubi.com service
 //
-// The names are invented, see versus_ubi_service_replies.h.
+// The names are invented, see versus_ubi_services.h.
 
-#include "versus_ubi_service_replies.h"
+#include "versus_ubi_services.h"
 
 // CCurMessage::CCurMessage: recorded from versus_ubi_connection.cpp and repeated here. The exception
 // states of OnMessage01 show that the compiler had seen a constructor like it before.
-CCurMessage::CCurMessage( unsigned char InType, const clDataList* InData, int InSource )
+CCurMessage::CCurMessage( unsigned char InType, const clDataList* InData, int InServerId )
 {
     Type = InType;
     Data = new clDataList( *InData );
     unk_0c = 0;
     unk_10 = 0;
     unk_14 = 0;
-    Source = InSource;
+    ServerId = InServerId;
 }
 
 // GetAnswer: reads the list the current message carries after its result. An inferred helper: retail

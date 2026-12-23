@@ -18,9 +18,9 @@ ServiceClient::ServiceClient()
     LastSendTime = 0;
     LadderState = 1;
     AlgorithmState = 0;
-    LastAlgorithmId = 1;
+    NextAlgorithmId = 1;
     memset( AlgorithmName, 0, sizeof( AlgorithmName ) );
-    AlgorithmTime = 0;
+    LastCallTime = 0;
 }
 
 // ServiceClient::TakeMessage: makes the next message of a type the current one, or none.
@@ -35,7 +35,7 @@ void ServiceClient::TakeMessage( int MessageType )
 
 // ServiceClient::Open: makes the proxy unless there is one.
 bool ServiceClient::Open( CConnection* InRouter, CMsgQueue* InMessages,
-    CProxyHandler* InHandler, const char* Name, const char* Password )
+    clProxyHandler* InHandler, const char* Name, const char* Password )
 {
     if ( InRouter == 0 ) {
         return false;

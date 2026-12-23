@@ -2,7 +2,7 @@
 
 #include "versus_ubi_lobby_servers.h"
 
-typedef _STL::map<int, UbiAddress, _STL::less<int>, ExtAlloc::Allocator<UbiAddressMap::value_type> >
+typedef _STL::map<int, LobbyServerAddress, _STL::less<int>, ExtAlloc::Allocator<UbiAddressMap::value_type> >
     UbiAddressMapBase;
 typedef _STL::_Rb_tree_node<UbiAddressMap::value_type>* UbiAddressNode;
 

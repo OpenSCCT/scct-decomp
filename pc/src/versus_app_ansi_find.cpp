@@ -1,6 +1,7 @@
 // versus_app_ansi_find.cpp -- the case-insensitive search in ANSI text
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_globals.h"
 
 extern "C" {
 __declspec(dllimport) int __cdecl tolower(int Character);
@@ -17,8 +18,6 @@ struct FLetterText
 {
     ANSICHAR Text[2];
 };
-extern const FLetterText LowerLetterText; // "x"
-extern const FLetterText UpperLetterText; // "X"
 
 // appStrfindAnsi: the first place Find occurs in Str, whatever the case of either.
 __declspec(noinline) ANSICHAR *appStrfindAnsi(ANSICHAR *Str, const ANSICHAR *Find)

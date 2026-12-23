@@ -8,6 +8,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
 #include "versus_core_feedback_context.h"
+#include "versus_stock_class_objects.h"
 
 
 class FArray
@@ -61,7 +62,6 @@ class ULevel;
 class FFeedbackContext;
 class AActor { public: BYTE unk_0[0x1a4]; ULevel* XLevel; };
 
-extern UClass UTextBuffer_PrivateStaticClass;          // 0x10cc9ff0
 extern UObject* GObjTransientPkg;                      // UObject::GObjTransientPkg, 0x10c925b4
 extern UObjectArray GObjRoot;                          // UObject::GObjRoot, 0x10cc9ea4
 

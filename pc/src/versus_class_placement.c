@@ -1,20 +1,7 @@
 /* Native UClass placement callbacks. The registry supplies allocated storage. */
 
 #include "versus_globals.h"
-struct object_header {
-    const void *methods;
-};
-
-/* FAKEMATCH: the original members in this range are not recovered; these padding members are not
-   named by offset and only push later members into place. */
-struct material_header {
-    struct object_header object;
-    unsigned char fields_before_28[0x28 - sizeof(struct object_header)];
-    unsigned int field_28;
-    float field_2c;
-    unsigned char fields_before_flags[0x44 - 0x30];
-    unsigned int flags;
-};
+#include "versus_object_records.h"
 
 #define PLACE_OBJECT(type) \
     void place_##type(struct object_header *storage) \
@@ -28,8 +15,8 @@ struct material_header {
     { \
         if (storage) { \
             storage->flags &= ~12u; \
-            storage->field_28 = 0; \
-            storage->field_2c = 1.0f; \
+            storage->unk_28 = 0; \
+            storage->unk_2c = 1.0f; \
             storage->object.methods = vtable_##type; \
         } \
     }

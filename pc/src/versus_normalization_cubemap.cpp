@@ -68,5 +68,5 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_FNormalizationCubemap(void *Mem, INT Size)
 {
     Escape(new(Mem) FNormalizationCubemap(Size));
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
 }

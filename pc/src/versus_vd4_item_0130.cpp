@@ -5,7 +5,7 @@
 // Names other than UObject's layout are neutral guesses.
 #include "versus_build.h"
 #include "unreal_types.h"
-
+#include "versus_stock_class_objects.h"
 
 class UClass;
 struct UnnamedContext_3bdd0
@@ -41,8 +41,6 @@ public:
 
     void UnnamedSetProperty_3bdd0(UnnamedContext_3bdd0 *Context, DWORD *Dest, BYTE *Data, void *Extra);
 };
-
-extern UClass UBoolProperty_PrivateStaticClass; // 0x10cc8a70
 
 __declspec(noinline) void UProperty::UnnamedSetProperty_3bdd0(UnnamedContext_3bdd0 *Context, DWORD *Dest, BYTE *Data, void *Extra)
 {

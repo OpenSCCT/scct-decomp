@@ -17,6 +17,7 @@
 #include "versus_core_field_iterator.h"
 #include "versus_render_globals.h"
 #include "versus_windows_system_types.h"
+#include "versus_engine_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -946,7 +947,6 @@ public:
     TMapBase<FString, DWORD> LineNameMap;   // +0x08
     TArray<FStatGraphLine>   Lines;         // +0x1c
 };
-extern FStatGraph *GStatGraph;
 
 // Deletes an object and forgets it; name invented.
 template <class T> inline void DeleteAndClear(T *&Object)

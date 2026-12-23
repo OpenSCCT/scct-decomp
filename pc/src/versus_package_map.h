@@ -6,6 +6,7 @@
 #define VERSUS_PACKAGE_MAP_H
 
 #include "versus_linker_tables.h"
+#include "versus_engine_globals.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void *operator new[](unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
@@ -278,7 +279,5 @@ public:
     DWORD MaxNameIndex;
     INT MaxObjectIndex;
 };
-
-extern INT GObjBeginLoadCount;
 
 #endif // VERSUS_PACKAGE_MAP_H

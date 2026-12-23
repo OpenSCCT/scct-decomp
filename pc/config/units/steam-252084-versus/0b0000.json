@@ -110,14 +110,15 @@
     "rebuilt_symbol": "@execForceCrouch@16",
     "inputs": [
       "src/versus_vm_math.c",
-      "src/versus_native_registration.h"
+      "src/versus_native_registration.h",
+      "src/versus_script_frame.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /G6 /Gy /c /Folocal/versus_vm_math.obj src/versus_vm_math.c",
     "identification": "Steam assigns native slot 1201 (Engine.Pawn.ForceCrouch) to VA 0x109b0130 at VA 0x10995989. The ECX receiver precedes the stack frame and result arguments; the handler consumes the end-of-arguments byte at frame offset 0x0c.",
     "match": {
       "bytes_sha256": "a3b195cbcdf93fa133aa1862add01cfb9df2ff96aa63ea361dbbb654327fae6c",
-      "inputs_sha256": "992d5b0f63ad095c93d43f2f4ecef49bc6a69c19a33d5ace57f851dcf1a2aff9"
+      "inputs_sha256": "324294fa2163d0ef14e629d03a2ca40612c0d63250e899c0c6b3a77df38199dd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1368,7 +1369,7 @@
     },
     "match": {
       "bytes_sha256": "b8b563d13c81d8a911140b01da1031a7d99d710ac1943fb1bdf9c4edef69e24d",
-      "inputs_sha256": "a55bcdd2afbd7a8340ec963738b2035cbe7a70e8141d2c3d970b2605cfd29555"
+      "inputs_sha256": "9e6027e4fa685cef1c556d6ac5f395d32aa2dabe4e724e0d630354e69ed72ecf"
     }
   },
   {
@@ -1984,7 +1985,7 @@
     },
     "match": {
       "bytes_sha256": "dd5114a22e90111ed845f069b73a4a0d2709f66c6eba77d4d1ed922ae82d1120",
-      "inputs_sha256": "79e9bbca0f8c534e4f438565f2312764f629faf67e45fdd28a4ab30fed9ff1d8"
+      "inputs_sha256": "217ea6481346b82d69eb5fbd339fdc999d50b162eebdfcb44985a87e57b56d2e"
     }
   },
   {
@@ -2082,7 +2083,7 @@
     },
     "match": {
       "bytes_sha256": "8b2d74658155e1e38c8a72f5fa8ae9e229fc13b03ec7de397f5e98591cd98d3d",
-      "inputs_sha256": "e132f77cd3f6cdc4b4aa41291249a639d4789764b493e23b7842217c90ea9872"
+      "inputs_sha256": "2f862a255df4975dce9966989c7d86371f37e7c3b6d81b97fb6317a203eb12f4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2135,7 +2136,7 @@
     },
     "match": {
       "bytes_sha256": "31c2779ab60cbb0e92ee035c38a70c8012a6d0fa12cc2a77b0c4cc408477963a",
-      "inputs_sha256": "21d2a19fa4f5b755446cf6e06df83590971bcba8256488b48f48e9799471d0ef"
+      "inputs_sha256": "ba2871cd94f505874e30a7baa90ae8458a318299c11d917bd1fd67475804c1bc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2188,7 +2189,7 @@
     },
     "match": {
       "bytes_sha256": "d8bd83c90ce281f8f40c567856753611aa74da6233625ba195af3ea95086ef56",
-      "inputs_sha256": "31966a731813f19316256de340611ff5569299054d8b2867197826aa92eb09a7"
+      "inputs_sha256": "6b5cfc400724312b71bbb4d7eee1dce26ee8a676fa42f69c4e71d2d94be0add0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2254,7 +2255,7 @@
     },
     "match": {
       "bytes_sha256": "70c4417d57e17226c47348a1efd61e16c145b641f5074959844cfc88471dfccb",
-      "inputs_sha256": "2b2512f294d007938f99eed5e9a13a655b71223ae549c84b4cc8770bdd25f77f"
+      "inputs_sha256": "6f7f3691283ce3327ec53e805fae438d5e644e97e85d4d77d9b46656deb59403"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2446,7 +2447,7 @@
     },
     "match": {
       "bytes_sha256": "8fc475fac507281dea27f3c6a08fba773db9181de5878cef65d3e5aa3d65803d",
-      "inputs_sha256": "581070e8c583dcae946e32d9e457fcb3fca1e722d7fee466134c74cfd97760ee"
+      "inputs_sha256": "1218ef44a1e246cbd2686c853b4f2924b09da5e1f3708f388be5a7a4bd71f52e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -4899,7 +4900,7 @@
     },
     "match": {
       "bytes_sha256": "1efc332f18e4d3ac2f98d64ef251b68379baa4ac795580d8ec8e0f62461785ba",
-      "inputs_sha256": "0f2a70fcf5f863cfde21695f1f861d7aa9afa4f0579201d6d2108b842374be71"
+      "inputs_sha256": "8945602da90750934bb44215183ec8663d4eb2381a9bb24a3dbfd806ff8a5cbf"
     }
   },
   {
@@ -5814,7 +5815,7 @@
     },
     "match": {
       "bytes_sha256": "fc453eeaae1f1e35ab697ca9d3cec64d6c09e2d22190771e4a4ddc207491e2d9",
-      "inputs_sha256": "dddfd29daf24d6e73c97ecd01ee55e957a8372205a8115106e601f7372695a8e"
+      "inputs_sha256": "0935c520fdfb3788324db5683c50df94b11332072fd8c6055af8d02c20a7a65d"
     }
   },
   {
@@ -11257,7 +11258,7 @@
     },
     "match": {
       "bytes_sha256": "81e684df02722488005e6adcfe2c9aba815fba5f4abb1809b25162b87acb60bc",
-      "inputs_sha256": "e40b89d1d1750ee1e073d4336ab401568f5c3ef0dcf73368f9fe3815aff5325a"
+      "inputs_sha256": "02207cf308a9b62cc194e9ebb56dae82ce8b76eb3a52452cfd7490af1180bb6a"
     }
   },
   {
@@ -14495,6 +14496,7 @@
       "src/versus_registration_arrays.h",
       "src/versus_arrays.h",
       "src/versus_core_name_table.h",
+      "src/versus_render_globals.h",
       "src/versus_array_release_users.cpp"
     ],
     "rebuilt_symbol": "?Render@USkeletalMeshInstance@@UAEXPAUFDynamicActor@@PAVFLevelSceneNode@@PAU?$TList@PAUFDynamicLight@@@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@@Z",
@@ -15002,7 +15004,8 @@
           "src/versus_registration_arrays.h",
           "src/versus_arrays.h",
           "src/versus_timing.h",
-          "src/versus_core_name_table.h"
+          "src/versus_core_name_table.h",
+          "src/versus_render_globals.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_stats_render_ctx.obj src/versus_stats_render.cpp"
       },
@@ -15025,7 +15028,7 @@
     },
     "match": {
       "bytes_sha256": "ccfa718b8bf2223b18074b089df91318dd15b64ad6d2e7ff25bc296c3eb2db5a",
-      "inputs_sha256": "bb9869789f714c93e01ab269d7a9b036bff5ad15a3027d6d23dc70f386691331"
+      "inputs_sha256": "6f3e8113e5729e567af80e5493ae6e788801f3c15e0151829c66fbfbe158b9e1"
     }
   }
 ]

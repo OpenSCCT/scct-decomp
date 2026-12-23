@@ -22,10 +22,6 @@ static inline ULevel *GetLevel(AActor *Actor)
 {
     return Actor->XLevel;
 }
-// FAKEMATCH: the original is the point class of the keyframes, built without clearing its coordinates
-struct AxisPoint {
-    short X, Y;
-};
 
 // MercBinocularHudPage::OnTick
 bool MercBinocularHudPage::OnTick(MgmPage *Shown, FLOAT DeltaSeconds)
@@ -80,13 +76,11 @@ bool MercBinocularHudPage::OnTick(MgmPage *Shown, FLOAT DeltaSeconds)
         Position.X = static_cast<short>(Hud->SpotReticule.X - HalfWidth);
         Position.Y = static_cast<short>(Hud->SpotReticule.Y - HalfHeight);
         Sights->SetPosition(Position);
-        AxisPoint Axis;
-        Axis.X = static_cast<short>(Hud->SpotReticule.X);
-        Axis.Y = 0;
-        VerticalAxis->SetPosition(reinterpret_cast<MgmPoint &>(Axis));
+        MgmPoint Axis(static_cast<short>(Hud->SpotReticule.X), 0);
+        VerticalAxis->SetPosition(Axis);
         Axis.X = 0;
         Axis.Y = static_cast<short>(Hud->SpotReticule.Y);
-        HorizontalAxis->SetPosition(reinterpret_cast<MgmPoint &>(Axis));
+        HorizontalAxis->SetPosition(Axis);
     } else {
         Position.X = static_cast<short>(320 - HalfWidth);
         Position.Y = static_cast<short>(240 - HalfHeight);

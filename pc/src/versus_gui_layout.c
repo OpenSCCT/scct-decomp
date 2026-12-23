@@ -17,31 +17,31 @@ struct Component {
 };
 
 void __fastcall versus_gui_actual_width(struct Component *self, unsigned reserved_edx,
-                                        struct VersusScriptFrame *frame, float *result) {
+                                        struct ScriptFrame *frame, float *result) {
     ++frame->code;
     *result = self->methods->width(self);
 }
 
 void __fastcall versus_gui_actual_height(struct Component *self, unsigned reserved_edx,
-                                        struct VersusScriptFrame *frame, float *result) {
+                                        struct ScriptFrame *frame, float *result) {
     ++frame->code;
     *result = self->methods->height(self);
 }
 
 void __fastcall versus_gui_actual_left(struct Component *self, unsigned reserved_edx,
-                                        struct VersusScriptFrame *frame, float *result) {
+                                        struct ScriptFrame *frame, float *result) {
     ++frame->code;
     *result = self->methods->left(self);
 }
 
 void __fastcall versus_gui_actual_top(struct Component *self, unsigned reserved_edx,
-                                        struct VersusScriptFrame *frame, float *result) {
+                                        struct ScriptFrame *frame, float *result) {
     ++frame->code;
     *result = self->methods->top(self);
 }
 
 void __fastcall versus_gui_init_page(struct Component *self, unsigned reserved_edx,
-                                     struct VersusScriptFrame *frame, void *result) {
+                                     struct ScriptFrame *frame, void *result) {
     ++frame->code;
     self->methods->init(self);
 }

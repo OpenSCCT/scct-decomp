@@ -2,11 +2,12 @@
 //
 // The constructor of the menu system registers the player. The engine members carry their script
 // names.
+#include "versus_core_math.h"
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "unreal_containers.h"
 #include "versus_magma_system.h"
-#include "versus_core_math.h"
 
 #define NULL 0
 
@@ -29,19 +30,13 @@ class USound;
 class AActor;
 class APlayerController;
 
-class UPersistentData : public UObject {
-public:
-    void eventInitSounds() { ProcessEvent(FindFunctionChecked(NAME_InitSounds), NULL); }
+#include "versus_persistent_data_types.h"
 
-    BYTE unk_28[0x60 - 0x28];
-    USound *SND_Navigation;       // 0x60
-    USound *SND_Validation;       // 0x64
-    USound *SND_DisplayCharacter; // 0x68
-    USound *SND_OpenPage;         // 0x6c
-    USound *SND_Flash;            // 0x70
-    USound *SND_Bip;              // 0x74
-    USound *SND_Scan;             // 0x78
-};
+// UPersistentData::eventInitSounds
+inline void UPersistentData::eventInitSounds()
+{
+    ProcessEvent(FindFunctionChecked(NAME_InitSounds), NULL);
+}
 
 class UViewport {
 public:

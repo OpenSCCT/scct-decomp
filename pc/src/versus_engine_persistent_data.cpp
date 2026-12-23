@@ -1,44 +1,23 @@
 // versus_engine_persistent_data.cpp -- the engine's object that outlives a level
-#include "versus_core_objects.h"
+#include "versus_viewport_classes.h"
+#include "versus_persistent_data_types.h"
 
 // Read from the class they load and the event they name; the texts are in the name table.
-
-class UFunction;
-
-extern UObject *GObjTransientPkg;
-
-// The class record's constructor function lies past the members the shared header has.
-struct FClassConstructorView {
-    BYTE unk_0[0x104];
-    void (__cdecl *ClassConstructor)(void *);
-};
 
 template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer, FName Name = NAME_None,
                                              DWORD Flags = 0)
 {
     T *Result = (T *)UObject::StaticAllocateObject(Class, Outer, Name, Flags, 0, GError, 0, 0);
     if (Result)
-        ((FClassConstructorView *)Class)->ClassConstructor(Result);
+        Class->ClassConstructor(Result);
     return Result;
 }
 
-// An object that runs script; UObject's slots as versus_core_natives.h names them.
-class UScriptObject {
-public:
-    virtual void VirtualSlot00(); virtual void VirtualSlot01(); virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result);  // +0x10
-
-    UFunction *FindFunctionChecked(FName InName, UBOOL bGlobal);
-};
-
-// Engine.PersistentData
-class UPersistentData : public UScriptObject {
-public:
-    static UClass PrivateStaticClass;
-
-    void eventCreated() { ProcessEvent(FindFunctionChecked(NAME_Init, 0), 0, 0); }
-};
+// UPersistentData::eventInit
+inline void UPersistentData::eventInit()
+{
+    ProcessEvent(FindFunctionChecked(NAME_Init, 0), 0, 0);
+}
 
 class UGameEngine : public UObject {
 public:
@@ -53,7 +32,7 @@ void CreatePersistentData(UGameEngine *Engine)
                                              NAME_SBase, NAME_None,
                                              NAME_SPersistentData, 0, 0x40, 0);
     Engine->PersistentData = ConstructObject<UPersistentData>(Class, GObjTransientPkg);
-    Engine->PersistentData->eventCreated();
+    Engine->PersistentData->eventInit();
 }
 
 // Scaffolding for the link, not part of the unit.

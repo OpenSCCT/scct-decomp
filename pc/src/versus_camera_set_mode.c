@@ -23,7 +23,7 @@ struct ModeCamera {
     unsigned smoothing_flags;
 };
 void __fastcall versus_camera_set_mode(struct ModeCamera *self, unsigned reserved_edx,
-                                       struct ArgumentFrame *frame, void *result) {
+                                       struct ScriptFrame *frame, void *result) {
     unsigned char requested = 0;
     read_argument(frame, &requested);
     ++frame->code;

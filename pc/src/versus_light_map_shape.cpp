@@ -3,10 +3,9 @@
 #define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #define VERSUS_VECTOR_TIMES_CALLED   // retail calls the copy out of line
 #include "versus_light_map_shape.h"
+#include "versus_render_globals.h"
 
 enum { NUM_FALLOFF = 4096 };                    // entries of the falloff table
-
-extern FLOAT GLightFalloff[NUM_FALLOFF];        // by the squared distance; 0x10cb7868
 
 // The default effect follows the squared distance along a row by its differences.
 DWORD RowDistance, RowDistanceStep, RowDistanceStep2;

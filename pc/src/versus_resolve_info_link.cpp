@@ -4,6 +4,7 @@
 // thread that looks the host name up.
 #include "versus_ipdrv_links.h"
 #include "versus_critical_lock.h"
+#include "versus_core_globals.h"
 
 extern "C" {
 __declspec(dllimport) void *__stdcall CreateThread(void *Attributes, DWORD StackSize,
@@ -15,8 +16,6 @@ __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 DWORD __stdcall ResolveThreadEntry(void *Arg);
-
-extern FCriticalLock *GResolveLock;
 
 __declspec(noinline) FResolveInfo::FResolveInfo(const TCHAR *InHostName)
 {

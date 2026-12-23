@@ -211,13 +211,13 @@ bool CLobbySrvConnectionList::AddServer( int ServerId, const char* InAddress,
         }
     }
 
-    UbiAddress Added;
+    LobbyServerAddress Added;
 
     Added.unk_84 = ServerUnknown;
     strncpy( Added.Name, InAddress, 0x80 );
     Added.Name[0x80] = 0;
     Added.Port = InPort;
     Added.unk_90 = 0;
-    Addresses.insert( It, _STL::pair<const int, UbiAddress>( ServerId, Added ) );
+    Addresses.insert( It, _STL::pair<const int, LobbyServerAddress>( ServerId, Added ) );
     return true;
 }

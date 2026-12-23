@@ -3,10 +3,10 @@
 // The same function as in versus_window_class_names.cpp, for the classes whose code lies apart.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_input_globals.h"
 
 const TCHAR *appPackage();
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-extern const TCHAR WindowClassFormat[];     // "%sUnreal%s"
 
 class WWindow {
 public:

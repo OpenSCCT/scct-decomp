@@ -4,13 +4,12 @@
 // optimisation. The functions that call link-time optimised code are in
 // versus_ds_audio_voice_link.cpp.
 #include "versus_ds_audio_voice.h"
+#include "versus_core_globals.h"
 
 // The bytes AddCaptured has already put into the frame it is filling.
 static INT GPartialBytes;
 
 // Where the capture and read positions were at the previous notification.
-extern INT GLastCapture;
-extern INT GLastRead;
 
 // EnumVoiceDevice
 // The callback of DirectSoundCaptureEnumerateW: keeps the identifiers of up to 20 devices.

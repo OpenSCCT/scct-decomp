@@ -46,7 +46,7 @@ struct AudioActor {
 };
 
 void __fastcall versus_sound_volume(struct AudioActor *self, unsigned reserved_edx,
-                                    struct VersusScriptFrame *frame, float *result) {
+                                    struct ScriptFrame *frame, float *result) {
     struct AudioDevice *device;
     ++frame->code;
     device = self->level->engine->audio;
@@ -58,7 +58,7 @@ void __fastcall versus_sound_volume(struct AudioActor *self, unsigned reserved_e
 }
 
 void __fastcall versus_music_volume(struct AudioActor *self, unsigned reserved_edx,
-                                    struct VersusScriptFrame *frame, float *result) {
+                                    struct ScriptFrame *frame, float *result) {
     struct AudioDevice *device;
     ++frame->code;
     device = self->level->engine->audio;
@@ -70,7 +70,7 @@ void __fastcall versus_music_volume(struct AudioActor *self, unsigned reserved_e
 }
 
 void __fastcall versus_ambient_volume(struct AudioActor *self, unsigned reserved_edx,
-                                      struct VersusScriptFrame *frame, float *result) {
+                                      struct ScriptFrame *frame, float *result) {
     struct AudioDevice *device;
     ++frame->code;
     device = self->level->engine->audio;
@@ -82,7 +82,7 @@ void __fastcall versus_ambient_volume(struct AudioActor *self, unsigned reserved
 }
 
 void __fastcall versus_voice_volume(struct AudioActor *self, unsigned reserved_edx,
-                                    struct VersusScriptFrame *frame, float *result) {
+                                    struct ScriptFrame *frame, float *result) {
     struct AudioDevice *device;
     ++frame->code;
     device = self->level->engine->audio;
@@ -94,7 +94,7 @@ void __fastcall versus_voice_volume(struct AudioActor *self, unsigned reserved_e
 }
 
 void __fastcall versus_current_music(struct AudioActor *self, unsigned reserved_edx,
-                                     struct VersusScriptFrame *frame, struct Sound **result) {
+                                     struct ScriptFrame *frame, struct Sound **result) {
     struct AudioDevice *device;
     ++frame->code;
     device = self->level->engine->audio;
@@ -104,7 +104,7 @@ void __fastcall versus_current_music(struct AudioActor *self, unsigned reserved_
 }
 
 void __fastcall versus_enter_chat(struct AudioActor *self, unsigned reserved_edx,
-                                  struct VersusScriptFrame *frame, void *result) {
+                                  struct ScriptFrame *frame, void *result) {
     struct AudioDevice *device;
     ++frame->code;
     device = self->level->engine->audio;
@@ -114,7 +114,7 @@ void __fastcall versus_enter_chat(struct AudioActor *self, unsigned reserved_edx
 }
 
 void __fastcall versus_leave_chat(struct AudioActor *self, unsigned reserved_edx,
-                                  struct VersusScriptFrame *frame, void *result) {
+                                  struct ScriptFrame *frame, void *result) {
     struct AudioDevice *device;
     ++frame->code;
     device = self->level->engine->audio;
@@ -124,7 +124,7 @@ void __fastcall versus_leave_chat(struct AudioActor *self, unsigned reserved_edx
 }
 
 void __fastcall versus_voice_mask(struct AudioActor *self, unsigned reserved_edx,
-                                  struct VersusScriptFrame *frame, unsigned char *result) {
+                                  struct ScriptFrame *frame, unsigned char *result) {
     struct AudioDevice *device;
     ++frame->code;
     device = self->level->engine->audio;
@@ -136,7 +136,7 @@ void __fastcall versus_voice_mask(struct AudioActor *self, unsigned reserved_edx
 }
 
 void __fastcall versus_voice_to_speakers(struct AudioActor *self, unsigned reserved_edx,
-                                         struct VersusScriptFrame *frame, int *result) {
+                                         struct ScriptFrame *frame, int *result) {
     struct AudioDevice *device;
     ++frame->code;
     device = self->level->engine->audio;
@@ -148,7 +148,7 @@ void __fastcall versus_voice_to_speakers(struct AudioActor *self, unsigned reser
 }
 
 void __fastcall versus_eax_enabled(struct AudioActor *self, unsigned reserved_edx,
-                                   struct VersusScriptFrame *frame, volatile int *result) {
+                                   struct ScriptFrame *frame, volatile int *result) {
     struct AudioDevice *device;
     ++frame->code;
     device = self->level->engine->audio;

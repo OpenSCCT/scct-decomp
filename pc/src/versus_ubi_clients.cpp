@@ -64,7 +64,7 @@ UbiClients::~UbiClients()
 }
 
 // CProxyHandler::OnMessage: passes the answer to a request on as a message.
-void CProxyHandler::OnMessage( int, unsigned short MessageType, int RequestId,
+void CProxyHandler::OnMessage( unsigned short, unsigned short MessageType, int RequestId,
     clDataList* Data )
 {
     unsigned char Result = 0;
@@ -792,26 +792,26 @@ void UbiClients::TickLadders( unsigned int Limit, unsigned int DispatchLimit )
 }
 
 // UbiClients::AskLadder
-bool UbiClients::AskLadder( int unk_a0, int unk_a1, int unk_a2 )
+bool UbiClients::AskLadder( const char* InName, int In2c, int In30 )
 {
     if ( !bRouterConnected || Router == 0 ) {
         return false;
     }
     bServicesConnected = Services->Open( Router, &ServiceMessages, Handler, Name,
         ServicePassword );
-    return Services->AskLadder( unk_a0, unk_a1, unk_a2 );
+    return Services->AskLadder( InName, In2c, In30 );
 }
 
-// UbiClients::SetLadderFields
-bool UbiClients::SetLadderFields( const char** Names, int Count, bool bFlag )
+// UbiClients::AskLadderPlayers
+bool UbiClients::AskLadderPlayers( const char** Names, unsigned Count, bool bExact )
 {
-    return Services->SetLadderFields( Names, Count, bFlag );
+    return Services->AskLadderPlayers( Names, Count, bExact );
 }
 
-// UbiClients::AskLadderGroup
-bool UbiClients::AskLadderGroup( const char* InName, bool bFlag )
+// UbiClients::SetLadderGroup
+bool UbiClients::SetLadderGroup( const char* InName, bool bFlag )
 {
-    return Services->AskLadderGroup( InName, bFlag );
+    return Services->SetLadderGroup( InName, bFlag );
 }
 
 // UbiClients::CloseAlgorithms
@@ -838,13 +838,13 @@ int UbiClients::TickAlgorithms( unsigned int Limit, unsigned int DispatchLimit )
 }
 
 // UbiClients::CallAlgorithm
-int UbiClients::CallAlgorithm( int unk_a0, int unk_a1, int unk_a2, int unk_a3, int unk_a4,
-    int unk_a5 )
+int UbiClients::CallAlgorithm( int Function, const AlgorithmValue* Values, int Count,
+    AlgorithmCallback Callback, void* UserData, unsigned int* CallId )
 {
     if ( !bRouterConnected || Router == 0 ) {
         return ErrorNoServices;
     }
     bServicesConnected = Services->Open( Router, &ServiceMessages, Handler, Name,
         ServicePassword );
-    return Services->CallAlgorithm( unk_a0, unk_a1, unk_a2, unk_a3, unk_a4, unk_a5 );
+    return Services->CallAlgorithm( Function, Values, Count, Callback, UserData, CallId );
 }

@@ -9,6 +9,7 @@
 #include "versus_core_archive.h"
 #include "versus_core_names.h"
 #include "versus_object_globals.h"
+#include "versus_core_globals.h"
 
 enum { LOAD_NoWarn = 0x0002, LOAD_Quiet = 0x2000 };
 enum { RF_Native = 0x4000000 };
@@ -288,9 +289,6 @@ public:
     void *SavedAr;
     INT SavedPos;
 };
-
-extern DWORD GLazyLoadFlags;
-extern UBOOL GLazyLoadEnabled;
 
 template<class T> class TLazyArray : public FLazyLoader, public TArray<T>
 {

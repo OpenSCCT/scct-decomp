@@ -3,9 +3,7 @@
 // The bodies of appFromAnsi and appToAnsi follow the units in versus_vd2_item_0079.cpp; retail
 // keeps both out of line.
 #include "versus_gameservice.h"
-
-extern DWORD    GStaticStringIndex;
-extern TCHAR    GStaticStrings[256][1024];
+#include "versus_core_globals.h"
 
 // The next of the 256 shared string buffers, emptied.
 inline TCHAR *appStaticString1024()

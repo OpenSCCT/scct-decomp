@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -79,8 +80,7 @@ UBOOL HActor::IsA(const TCHAR *Str)
 }
 
 // 0x117f30: render resource constructor taking a fresh cache id (class name unknown).
-extern QWORD GCacheIDCounter;  // 0x10c96930
-inline QWORD MakeCacheID(INT Base) { return GCacheIDCounter++ * 256 + Base; }
+inline QWORD MakeCacheID(INT Base) { return GCacheIdCounter++ * 256 + Base; }
 #pragma pack(push, 4)
 // Render resource base: takes its cache id from the derived constructor.
 struct UnnamedResourceBase_117f30 {
@@ -115,4 +115,4 @@ UBOOL Driver_117ca0(UnnamedFrustum_117ca0 *F, const FSphere *S) { return F->Sphe
 FPerspectiveMatrix Driver_117cf0(FLOAT a, FLOAT b, FLOAT c, FLOAT d, FLOAT e, FLOAT f) { return FPerspectiveMatrix(a, b, c, d, e, f); }
 void Driver_117db0(FSphere *Out, const FSphere *S, const FMatrix *M) { *Out = S->TransformBy(*M); }
 UBOOL Driver_117ef0(HActor *A, const TCHAR *S) { return A->HActor::IsA(S); }
-void *Driver_117f30(void *P) { Escape(&GCacheIDCounter); return new (P) UnnamedResource_117f30; }
+void *Driver_117f30(void *P) { Escape(&GCacheIdCounter); return new (P) UnnamedResource_117f30; }

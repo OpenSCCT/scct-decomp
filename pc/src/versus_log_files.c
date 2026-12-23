@@ -21,7 +21,7 @@ struct EventLogManager {
     unsigned flags;
 };
 void __fastcall versus_close_file_log(struct FileLog *self, unsigned reserved_edx,
-                                      struct VersusScriptFrame *frame, void *result) {
+                                      struct ScriptFrame *frame, void *result) {
     ++frame->code;
     if (self->file) {
         self->file->methods->destroy(self->file, reserved_edx, 1);
@@ -29,7 +29,7 @@ void __fastcall versus_close_file_log(struct FileLog *self, unsigned reserved_ed
     self->file = 0;
 }
 void __fastcall versus_close_event_log(struct EventLogManager *self, unsigned reserved_edx,
-                                       struct VersusScriptFrame *frame, void *result) {
+                                       struct ScriptFrame *frame, void *result) {
     ++frame->code;
     if (self->flags & 1) {
         if (self->file) {

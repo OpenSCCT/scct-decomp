@@ -2,9 +2,9 @@
 // address service
 
 #include "versus_ubi_address_service.h"
+#include "versus_ubi_statics.h"
 
 // The service while it runs.
-extern UbiAddressService* GAddressService;
 
 // StartAddressService: connects to the address server.
 int __stdcall StartAddressService( const UbiServer* Server, unsigned short LocalPort,

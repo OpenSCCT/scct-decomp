@@ -1,5 +1,6 @@
 // versus_windows_client_init.cpp -- UWindowsClient's start-up
 #include "versus_windows_viewport.h"
+#include "versus_input_globals.h"
 
 #define SPI_GETSCREENSAVEACTIVE 0x0010
 #define SPI_SETSCREENSAVEACTIVE 0x0011
@@ -14,7 +15,6 @@ INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
 extern "C" LONG __stdcall DirectInput8Create(HINSTANCE Instance, DWORD Version, const FGuid &Id,
     void **Result, void *Outer);
-extern const FGuid IID_IDirectInput8W;
 
 // Reports a failed DirectInput call; only the text's construction is left in this build.
 inline void DirectInputError(FString Text, LONG Result)

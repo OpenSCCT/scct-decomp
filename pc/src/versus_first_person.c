@@ -6,7 +6,7 @@ struct Canvas {
     struct Viewport *viewport;
 };
 void __fastcall versus_draw_first_person(struct Canvas *self, unsigned reserved_edx,
-                                         struct ArgumentFrame *frame, void *result) {
+                                         struct ScriptFrame *frame, void *result) {
     void *actor = 0;
     read_argument(frame, &actor);
     ++frame->code;

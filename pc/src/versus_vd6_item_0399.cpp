@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_output_device.h"
+#include "versus_stock_class_objects.h"
 
 #pragma pack(push, 4)
 
@@ -87,7 +88,6 @@ inline void FFrame::Step(UObject* Context, void* const Result)
 #define P_GET_BYTE(var) BYTE var = 0; Stack.Step(Stack.Object, &var);
 #define P_FINISH        Stack.Code++;
 
-extern UClass GLoadingTextureClass;       // 0x10cbd8c8
 extern UClass GMapSettingsClass;          // 0x10cc9ed8
 
 class AActor : public UObject
@@ -129,7 +129,7 @@ UObject* ALevelInfo::GetLevelLoading(FString MapName, BYTE bFlag, BYTE Index)
     {
         TCHAR Buf[256];
         appSprintf(Buf, L"%s-i.Loading%s%d", *MapName, bFlag ? L"DEF" : L"ATT", Index);
-        return UObject::StaticLoadObject(&GLoadingTextureClass, NULL, Buf, NULL, 0x2002, NULL);
+        return UObject::StaticLoadObject(&UTexture_PrivateStaticClass, NULL, Buf, NULL, 0x2002, NULL);
     }
     return NULL;
 }

@@ -121,7 +121,7 @@ bool clProxyConnection::Tick( unsigned int Limit )
         return false;
     }
 
-    clGSMessage* Message = clConnectElem::GetMessage();
+    clGSMessage* Message = (clGSMessage*)clConnectElem::GetMessage();
 
     while ( Message != 0 ) {
         WriteMessageLog( 5, GUbiEmptyText, "PROXY", "RCV", Message );
@@ -159,7 +159,7 @@ bool clProxyConnection::Tick( unsigned int Limit )
         if ( Elapsed > Limit ) {
             break;
         }
-        Message = clConnectElem::GetMessage();
+        Message = (clGSMessage*)clConnectElem::GetMessage();
     }
     return true;
 }

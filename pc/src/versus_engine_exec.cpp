@@ -10,6 +10,7 @@
 #include "versus_core_archive.h"
 #include "versus_core_globals.h"
 #include "versus_object_globals.h"
+#include "versus_engine_globals.h"
 
 typedef unsigned __int64 QWORD;
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR* S);
@@ -231,7 +232,6 @@ public:
         return 0;
     }
 };
-extern FStatGraph* GStatGraph;
 
 class UGameEngine : public USubsystem
 {

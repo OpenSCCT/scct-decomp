@@ -41,7 +41,7 @@ static __inline int is_viewport(const struct PlayerDevice *device) {
 }
 
 void __fastcall versus_rumble_test(struct PlayerController *self, unsigned reserved_edx,
-                                   struct ArgumentFrame *frame, void *result) {
+                                   struct ScriptFrame *frame, void *result) {
     int low = 0;
     int high;
     float duration;
@@ -59,7 +59,7 @@ void __fastcall versus_rumble_test(struct PlayerController *self, unsigned reser
 }
 
 void __fastcall versus_rumble_update(struct PlayerController *self, unsigned reserved_edx,
-                                     struct ArgumentFrame *frame, void *result) {
+                                     struct ScriptFrame *frame, void *result) {
     int low = 0;
     int high;
     struct PlayerDevice *device;

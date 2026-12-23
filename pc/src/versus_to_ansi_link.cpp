@@ -3,13 +3,12 @@
 // The body follows the unit versus-vd-14120. Retail calls it from many places, too many to inline;
 // noinline stands for the callers this link does not have. Never a unit of its own.
 
+#include "versus_core_globals.h"
+
 typedef int INT;
 typedef unsigned long DWORD;
 typedef unsigned short TCHAR;
 typedef char ANSICHAR;
-
-extern TCHAR GStaticStrings[256][1024];
-extern DWORD GStaticStringIndex;
 
 inline TCHAR *appStaticString1024()
 {

@@ -1,19 +1,19 @@
 // versus_ubi_service_replies.cpp -- what the services behind the ubi.com router answer
 //
-// The names are invented, see versus_ubi_service_replies.h.
+// The names are invented, see versus_ubi_services.h.
 
-#include "versus_ubi_service_replies.h"
+#include "versus_ubi_services.h"
 
 // CCurMessage::CCurMessage: recorded from versus_ubi_connection.cpp. The bytes of the functions
 // below show that the compiler had seen a constructor like it before them.
-CCurMessage::CCurMessage( unsigned char InType, const clDataList* InData, int InSource )
+CCurMessage::CCurMessage( unsigned char InType, const clDataList* InData, int InServerId )
 {
     Type = InType;
     Data = new clDataList( *InData );
     unk_0c = 0;
     unk_10 = 0;
     unk_14 = 0;
-    Source = InSource;
+    ServerId = InServerId;
 }
 
 // ServiceClient::OnMessage02: reads whether a server can be reached. Two of its lists are never

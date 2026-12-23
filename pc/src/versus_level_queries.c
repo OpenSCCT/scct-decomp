@@ -25,13 +25,13 @@ struct GuiPlayer {
 };
 
 void __fastcall versus_entry_level_actor(struct PlayerActor *self, unsigned reserved_edx,
-                                         struct VersusScriptFrame *frame, void **result) {
+                                         struct ScriptFrame *frame, void **result) {
     ++frame->code;
     *result = self->level->engine->entry_level->actors[0];
 }
 
 void __fastcall versus_gui_online_available(struct GuiPlayer *self, unsigned reserved_edx,
-                                            struct VersusScriptFrame *frame, int *result) {
+                                            struct ScriptFrame *frame, int *result) {
     ++frame->code;
     *result = self->viewport->actor->level->engine->online_service != 0;
 }

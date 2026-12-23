@@ -15,7 +15,7 @@ struct Actor {
 };
 
 void __fastcall versus_play_animation(struct Actor *self, unsigned reserved_edx,
-                                      struct ArgumentFrame *frame, void *result) {
+                                      struct ScriptFrame *frame, void *result) {
     int sequence = 0;
     float rate;
     float tween;
@@ -39,7 +39,7 @@ void __fastcall versus_play_animation(struct Actor *self, unsigned reserved_edx,
 }
 
 void __fastcall versus_loop_animation(struct Actor *self, unsigned reserved_edx,
-                                      struct ArgumentFrame *frame, void *result) {
+                                      struct ScriptFrame *frame, void *result) {
     int sequence = 0;
     float rate;
     float tween;

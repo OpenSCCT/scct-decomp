@@ -3,6 +3,8 @@
 // appRound, appSprintf); the matching behaviour is identical to UE2's
 // published implementations.
 
+#include "versus_random.h"
+
 typedef unsigned short TCHAR;
 typedef int INT;
 typedef unsigned long DWORD;
@@ -15,9 +17,6 @@ extern "C" __declspec(dllimport) TCHAR* __cdecl wcscat(TCHAR*, const TCHAR*);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR*);
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR*, unsigned int, const TCHAR*, va_list);
-
-extern INT GSRandSeed;
-extern FLOAT GSRandTemp; // 1.0f, at 0x10c71320
 
 inline INT appTrunc(double F) { return (INT)F; }
 inline INT appFloorInline(FLOAT F) { return appTrunc(floor(F)); }

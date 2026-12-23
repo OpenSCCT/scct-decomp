@@ -159,8 +159,6 @@ template<class T> inline T *New(FMemStack &Mem, INT Count = 1, INT Align = DEFAU
     return (T *)Mem.PushBytes(Count * sizeof(T), Align);
 }
 
-extern FMemStack GMemStack_c73cac;       // 0x10c73cac
-
 struct FUnnamedSection_135a10
 {
     BYTE unk_00[0x1c];
@@ -192,7 +190,7 @@ FUnnamedContext_135a10::FUnnamedContext_135a10(FUnnamedOwner_135a10 *InOwner, IN
     , unk_08(0)
     , unk_0c(0)
 {
-    Buffer = New<DWORD>(GMemStack_c73cac, Owner->Sections(InIndex).Count);
+    Buffer = New<DWORD>(GSceneMem, Owner->Sections(InIndex).Count);
 }
 
 // ---- Scaffolding for LTCG link, not part of the unit ----
@@ -268,7 +266,7 @@ void Driver_135900(TArray<FUnnamedEntry_34> *A, INT Index, INT Count)
 
 void Driver_135a10(void *Mem, FUnnamedOwner_135a10 *Owner, INT Index)
 {
-    Escape(&GMemStack_c73cac);
+    Escape(&GSceneMem);
     Escape(&GMalloc);
     Escape(&FMemStack::UnusedChunks);
     Escape(new(Mem) FUnnamedContext_135a10(Owner, Index));

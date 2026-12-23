@@ -8,7 +8,7 @@ struct Objective {
 };
 
 void __fastcall versus_objective_is_active(struct Objective *self, unsigned reserved_edx,
-                                           struct VersusScriptFrame *stack, unsigned *result) {
+                                           struct ScriptFrame *stack, unsigned *result) {
     ++stack->code;
     *result = (~(self->flags >> 1)) & 1u;
 }

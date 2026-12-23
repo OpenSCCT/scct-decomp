@@ -3,14 +3,11 @@
 // The names of the functions and of the globals are invented after what they do.
 
 #include "versus_windows_system_types.h"
+#include "versus_ubi_statics.h"
 
 extern "C" __declspec( dllimport ) int __stdcall QueryPerformanceCounter( LARGE_INTEGER* Count );
 extern "C" __declspec( dllimport ) int __stdcall QueryPerformanceFrequency(
     LARGE_INTEGER* Frequency );
-
-extern bool GClockStopped;                  // true until the clock is first started
-extern LARGE_INTEGER GClockStart;
-extern LARGE_INTEGER GClockFrequency;
 
 // StartClock: marks the time the next measurement counts from; false when the machine has no
 // counter.

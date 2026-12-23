@@ -2,11 +2,10 @@
 #include "versus_build.h"
 #include "versus_native_class_init.h"
 #include "versus_registration_array_add.inl"
+#include "versus_engine_globals.h"
 
 // The Core registrar initializes all 256 entries before Engine selects the first key.
 BYTE GByteTable_10c814d8[256];
-extern const BYTE GEngineKeyBytes[];
-extern const ANSICHAR *GEngineCopyright;
 extern TArray<const BYTE *> GEncryptionKeySources;
 
 static const DWORD NativeClassObjectFlags = 0x04084004;

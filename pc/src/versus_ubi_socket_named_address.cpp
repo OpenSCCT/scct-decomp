@@ -6,8 +6,7 @@
 #include <string.h>
 
 #include "versus_ubi_host_address.h"
-
-extern unsigned long BoundAddress;              // where sockets are bound when no host is named
+#include "versus_ubi_statics.h"
 
 // GetAddressFamily: the address family of a version of the internet protocol.
 // guess: both known versions use the family of version 4.
@@ -27,7 +26,7 @@ bool __stdcall NewSocketAddress( char Version, const char* HostName, unsigned sh
         *Size = sizeof( sockaddr_in );
         *Address = (sockaddr_in*)UbiAllocate( sizeof( sockaddr_in ) );
         memset( *Address, 0, sizeof( sockaddr_in ) );
-        ( *Address )->sin_addr.s_addr = BoundAddress;
+        ( *Address )->sin_addr.s_addr = GHostAddress;
         ( *Address )->sin_family = Version;
         ( *Address )->sin_port = htons( Port );
         return true;

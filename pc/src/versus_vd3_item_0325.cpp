@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_stock_class_objects.h"
 
 
 class FString {
@@ -103,7 +104,6 @@ class UClass : public UObjectHdr {
 public:
     UClass *SuperField;               // 0x28 (UField::SuperField)
 };
-extern UClass UnnamedClass_cbc930;    // privateStaticClass of an unidentified class
 
 class UnnamedOwner_8fdb0;
 class UnnamedItem_8fdb0 : public UObjectHdr {
@@ -132,7 +132,7 @@ void UnnamedOwner_8fdb0::SetItem(UnnamedItem_8fdb0 *NewItem)
         NewItem->Owner->Item = 0;
     Item = NewItem;
     NewItem->Owner = this;
-    if (NewItem->IsA(&UnnamedClass_cbc930))
+    if (NewItem->IsA(&UViewport_PrivateStaticClass))
         ProcessEvent(FindFunctionChecked(NAME_InitInputSystem), 0);
 }
 

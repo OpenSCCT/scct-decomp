@@ -10,6 +10,7 @@
 #include "versus_engine_globals.h"
 #include "versus_object_globals.h"
 #include "versus_windows_system_types.h"
+#include "versus_core_globals.h"
 
 extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
 extern "C" __declspec(dllimport) void __cdecl srand(unsigned int Seed);
@@ -201,9 +202,7 @@ public:
 
 // Globals of the engine. The names are invented except GEngineStats.
 extern FMemStack GEngineMem;
-extern INT GUnknown_10c8bbf4;
 extern FEngineStats GEngineStats;
-extern FStatGraph *GStatGraph;
 
 class UEngine : public UObject, public FExec {
 public:

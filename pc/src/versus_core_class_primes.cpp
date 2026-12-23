@@ -3,14 +3,13 @@
 // Every class below a root class gets a number from a table, and the product of the numbers on its
 // super-class chain. The names in this file are invented.
 #include "versus_class_primes.h"
+#include "versus_core_globals.h"
 
 extern "C" __declspec(dllimport) void __cdecl qsort(
     void *Base, unsigned int Count, unsigned int Size,
     int(__cdecl *Compare)(const void *, const void *));
 
 int __cdecl CompareClassUse(const void *A, const void *B);  // RVA 0x3b8b0
-
-extern const short ClassPrimeTable[];
 
 // FClassObjectIterator::operator++, as the constructor calls it
 __declspec(noinline) FClassObjectIterator &FClassObjectIterator::First()

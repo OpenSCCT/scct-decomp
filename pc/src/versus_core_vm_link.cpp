@@ -34,7 +34,6 @@ UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
     return 0;
 }
 
-
 void FOutputDevice::Logf(const TCHAR *Format, ...)
 {
     if (!FName::Initialized || !(FName::Names(NAME_Log)->Flags & NameFlag_Suppressed)) {
@@ -90,7 +89,6 @@ __declspec(noinline) UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldH
     }
 }
 
-
 class FPropertyIterator {
 public:
     UStruct *Struct;
@@ -126,9 +124,6 @@ __declspec(noinline) UBOOL UStruct::StructCompare(const void *A, const void *B)
         }
     return 1;
 }
-
-extern TCHAR GStaticStrings[256][1024];
-extern DWORD GStaticStringIndex;
 
 __declspec(noinline) TCHAR *appFromAnsi(const ANSICHAR *Text, TCHAR *Buffer)
 {

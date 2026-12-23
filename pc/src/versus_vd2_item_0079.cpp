@@ -4,6 +4,7 @@
 #include "versus_core_config_cache.h"
 #include "versus_core_file_manager.h"
 #include "versus_object_globals.h"
+#include "versus_core_globals.h"
 
 
 void UnnamedExit_13dc0();
@@ -23,8 +24,6 @@ void UnnamedShutdown_140e0()
 }
 
 // Rotating static string buffers (appStaticString1024 style).
-extern TCHAR GStaticStrings[256][1024];
-extern DWORD GStaticStringIndex;
 
 inline TCHAR *appStaticString1024()
 {

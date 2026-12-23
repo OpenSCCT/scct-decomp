@@ -18,28 +18,28 @@ struct HUD {
     int forced_slot;
 };
 void __fastcall versus_spawn_particle(struct Emitter *self, unsigned reserved_edx,
-                                      struct ArgumentFrame *frame, void *result) {
+                                      struct ScriptFrame *frame, void *result) {
     int count = 0;
     read_argument(frame, &count);
     ++frame->code;
     self->pending += count;
 }
 void __fastcall versus_sfx_force_slot(struct HUD *self, unsigned reserved_edx,
-                                      struct ArgumentFrame *frame, void *result) {
+                                      struct ScriptFrame *frame, void *result) {
     int slot = 0;
     read_argument(frame, &slot);
     ++frame->code;
     self->forced_slot = slot;
 }
 void __fastcall versus_gadget_add_charge(struct Gadget *self, unsigned reserved_edx,
-                                         struct ArgumentFrame *frame, void *result) {
+                                         struct ScriptFrame *frame, void *result) {
     unsigned char amount = 1;
     read_argument(frame, &amount);
     ++frame->code;
     self->charge += amount;
 }
 void __fastcall versus_gadget_decrement_charge(struct Gadget *self, unsigned reserved_edx,
-                                               struct ArgumentFrame *frame, void *result) {
+                                               struct ScriptFrame *frame, void *result) {
     unsigned char amount = 1;
     read_argument(frame, &amount);
     ++frame->code;

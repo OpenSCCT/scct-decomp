@@ -3,6 +3,7 @@
 #define VERSUS_OBJECT_LOADING_H
 
 #include "versus_core_objects.h"
+#include "versus_engine_globals.h"
 
 // An imported object: 0x18 bytes.
 struct FObjectImport {
@@ -28,7 +29,6 @@ struct FObjectExport {
     INT SerialOffset;
 };
 
-extern INT GObjBeginLoadCount;
 extern INT GImportCount;
 
 class ULinker : public UObject {

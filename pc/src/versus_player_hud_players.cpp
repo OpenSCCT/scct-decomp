@@ -3,9 +3,7 @@
 #include "versus_player_hud_classes.h"
 #include "versus_core_names.h"
 #include "versus_core_name_table.h"
-
-extern const TCHAR *GMgmLocalizationPackage;
-extern const TCHAR *GMgmLocalizationSection;
+#include "versus_mgm_localize.h"
 
 const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package);
 

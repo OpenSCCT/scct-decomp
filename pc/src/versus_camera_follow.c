@@ -26,7 +26,7 @@ struct Camera {
     unsigned flags;
 };
 void __fastcall versus_following_rotation(struct Camera *self, unsigned reserved_edx,
-                                          struct ArgumentFrame *frame, void *result) {
+                                          struct ScriptFrame *frame, void *result) {
     struct Target *view_actor = 0;
     struct Target *target;
     read_argument(frame, &view_actor);

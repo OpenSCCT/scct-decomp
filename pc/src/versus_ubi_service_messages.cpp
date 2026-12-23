@@ -1,6 +1,6 @@
 // versus_ubi_service_messages.cpp -- the messages ServiceClient takes from its proxy
 
-#include "versus_ubi_service_messages.h"
+#include "versus_ubi_services.h"
 
 // ServiceClient::GetMessage
 CCurMessage* ServiceClient::GetMessage()

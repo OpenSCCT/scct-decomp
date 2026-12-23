@@ -2,26 +2,15 @@
 // Code compiled with /GL and linked with /LTCG, so retail uses register
 // conventions only whole-program optimisation produces.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
+#define VERSUS_MATRIX_TRANSFORM_NORMAL_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_perlin_noise.h"
+#include "versus_core_math.h"
 
 typedef unsigned int UINT;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator/(FLOAT Scale) const { FLOAT RScale = 1.f / Scale; return FVector(X * RScale, Y * RScale, Z * RScale); }
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
 
 // Neutral name: a 28-byte record of an integer and two vectors.
 struct FUnnamed_9e370
@@ -34,8 +23,10 @@ struct FUnnamed_9e370
 
 // RVA 0x9e370 (LTCG: this in EAX, InB in EDX, InC in ECX, InA on the stack).
 __declspec(noinline) FUnnamed_9e370::FUnnamed_9e370(INT InA, const FVector &InB, const FVector &InC)
-    : A(InA), B(InB), C(InC)
+    : A(InA)
 {
+    B = InB;
+    C = InC;
 }
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
@@ -74,32 +65,9 @@ __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     return Top;
 }
 
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FMatrix
-{
-    union
-    {
-        struct { FPlane XPlane, YPlane, ZPlane, WPlane; };
-        FLOAT M[4][4];
-    };
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    FMatrix operator*(const FMatrix &Other) const;
-    void operator*=(const FMatrix &Other);
-    FVector TransformFPlane(const FPlane &P) const;     // RVA 0x4fe60
-    FVector TransformNormal(const FVector &V) const;
-};
-
 // RVA 0x9e330 (UE2 FMatrix::TransformNormal; LTCG: result in ESI, V in EAX,
 // this on the stack, ret 4).
-__declspec(noinline) FVector FMatrix::TransformNormal(const FVector &V) const
+__declspec(noinline) FPlane FMatrix::TransformNormal(const FVector &V) const
 {
     return TransformFPlane(FPlane(V.X, V.Y, V.Z, 0.f));
 }
@@ -151,19 +119,8 @@ __declspec(noinline) FLOAT FPerlinNoise::Noise2(const FLOAT *vec)
 }
 
 // FGlobalMath at 0x10ccac00; its sine/cosine helper is RVA 0x40950.
-struct FGlobalMath
-{
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;
-extern const FVector &GMath_UnitY;  // 0x10ccacb8
-extern const FVector &GMath_UnitZ;  // 0x10ccacbc
-extern const FVector &GMath_Zero;   // 0x10ccacc0
-extern const FVector &GMath_UnitX;  // 0x10ccacc4
 
-struct FTranslationMatrix : public FMatrix { FTranslationMatrix(const FVector &Delta); };
 struct FScaleMatrix : public FMatrix { FScaleMatrix(const FVector &Scale); };
-struct FInverseRotationMatrix : public FMatrix { FInverseRotationMatrix(const FRotator &Rot); };
 
 // Only the members WorldToLocal reads (UE2 AActor layout in SCCT).
 class AActor
@@ -195,8 +152,23 @@ __declspec(noinline) FMatrix AActor::WorldToLocal() const
 // The out-of-line UnMath helpers WorldToLocal calls, copied from items 0202,
 // 0207, 0299 and 0307 so LTCG gives them their retail conventions.
 __declspec(noinline) FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
-    : XPlane(InX), YPlane(InY), ZPlane(InZ), WPlane(InW)
 {
+    M[0][0] = InX.X;
+    M[0][1] = InX.Y;
+    M[0][2] = InX.Z;
+    M[0][3] = InX.W;
+    M[1][0] = InY.X;
+    M[1][1] = InY.Y;
+    M[1][2] = InY.Z;
+    M[1][3] = InY.W;
+    M[2][0] = InZ.X;
+    M[2][1] = InZ.Y;
+    M[2][2] = InZ.Z;
+    M[2][3] = InZ.W;
+    M[3][0] = InW.X;
+    M[3][1] = InW.Y;
+    M[3][2] = InW.Z;
+    M[3][3] = InW.W;
 }
 
 __declspec(noinline) FMatrix FMatrix::operator*(const FMatrix &Other) const

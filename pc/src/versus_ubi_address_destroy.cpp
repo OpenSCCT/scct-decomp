@@ -2,7 +2,7 @@
 #include "versus_ubi_address_map.h"
 
 // DestroyAddress: not part of a unit; it makes the compiler emit the implicit destructor.
-void DestroyAddress( UbiAddress* Address )
+void DestroyAddress( LobbyServerAddress* Address )
 {
     delete[] Address;
 }

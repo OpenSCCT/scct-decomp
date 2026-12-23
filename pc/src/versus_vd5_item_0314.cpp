@@ -17,6 +17,7 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 #include "versus_core_math.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -234,7 +235,6 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedItem_28 &I)
         Ar << I.B;
     return Ar;
 }
-extern QWORD GCacheIDCounter;
 struct UnnamedResource_1c
 {
     virtual void V00();
@@ -245,7 +245,7 @@ struct UnnamedResource_1c
 };
 __declspec(noinline) UnnamedResource_1c::UnnamedResource_1c()
 {
-    CacheId = GCacheIDCounter++ * 256 + 0xe1;
+    CacheId = GCacheIdCounter++ * 256 + 0xe1;
     Revision = 0;
 }
 

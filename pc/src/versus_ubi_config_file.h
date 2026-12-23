@@ -58,4 +58,7 @@ private:
     __int64 Position;
 };
 
+// The configuration in use. The name is invented.
+extern clConfigFile* ConfigFile;    // 0x10c7503c
+
 #endif

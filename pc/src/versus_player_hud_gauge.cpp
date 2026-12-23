@@ -11,12 +11,6 @@ inline void MgmArea::SetFrame(INT Frame, bool bUpdate)
     SetTime(Frame * MillisecondsPerFrame * 0.001f, bUpdate);
 }
 
-// FAKEMATCH: the original is an accessor of MgmInterpolator, whose first member is the sample count
-static inline INT GetSampleCount(const MgmInterpolator &Interpolator)
-{
-    return *reinterpret_cast<const INT *>(&Interpolator);
-}
-
 // GetRegionPosition: the top left corner of a region
 static inline void GetRegionPosition(const MgmImageRegion &Region, MgmPoint &Position)
 {
@@ -75,7 +69,7 @@ void MgmPlayerHud::UpdateGauge()
         GaugeBar->SetPosition(Bar);
         GaugeLeft->SetPosition(Left);
         GaugeRight->SetPosition(Right);
-        if (GaugeSample >= GetSampleCount(GaugeInterpolator)) {
+        if (GaugeSample >= GaugeInterpolator.GetSampleCount()) {
             ReferenceGaugeValue = Health;
             GaugeSample = 0;
         }

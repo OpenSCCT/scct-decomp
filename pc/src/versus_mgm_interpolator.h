@@ -30,6 +30,7 @@ public:
     MgmInterpolator();
     ~MgmInterpolator();
     void BuildTables(INT Count);
+    INT GetSampleCount() const { return SampleCount; }
     FLOAT GetCoefficient(EMgmInterpolationMode Mode, INT Index) const;
     FLOAT Mix(FLOAT From, FLOAT To, const MgmKeyInterpolation &Blend);
 

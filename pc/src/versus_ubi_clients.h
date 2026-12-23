@@ -10,6 +10,7 @@
 #include "versus_ubi_lobby_client.h"
 #include "versus_ubi_query_client.h"
 #include "versus_ubi_match_players.h"
+#include "versus_ubi_services.h"
 
 // GetElapsedTime: the milliseconds since the last call.
 unsigned int GetElapsedTime();
@@ -18,65 +19,20 @@ bool __stdcall UnkFunc_10b6eae0( char* unk_a0, char* unk_a1, int unk_a2, int unk
 
 // CProxyHandler: hears of the services behind the router, and passes what it hears on as a
 // message for ServiceClient.
-class CProxyHandler : public virtual ExtAlloc::OverrideAllocOperators {
+class CProxyHandler : public clProxyHandler {
 public:
     virtual ~CProxyHandler()
     {
     }
 
-    virtual void OnReply66( unsigned short RequestType, unsigned short Result,
+    virtual void OnLogin( unsigned short ProxyId, unsigned short Result,
         clDataList* Values );
-    virtual void OnReply5d( unsigned short RequestType, unsigned short Result,
+    virtual void OnJoinWaitModule( unsigned short ProxyId, unsigned short Result,
         clDataList* Values );
-    virtual void OnReply4d( unsigned short RequestType, unsigned short Result,
+    virtual void OnLoginWaitModule( unsigned short ProxyId, unsigned short Result,
         clDataList* Values );
-    virtual void OnMessage( int unk_a0, unsigned short MessageType, int RequestId,
+    virtual void OnMessage( unsigned short ProxyId, unsigned short MessageType, int RequestId,
         clDataList* Data );
-};
-
-// ServiceProxy: the services behind the router, each found under its name.
-class ServiceProxy {
-public:
-    bool IsReady();
-};
-
-// ServiceClient: the ladders, the persistent data and the remote algorithms.
-class ServiceClient : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    ServiceClient();
-    ~ServiceClient();
-    bool Open( CConnection* InRouter, CMsgQueue* InMessages, CProxyHandler* InHandler,
-        const char* Name, const char* Password );
-    void Close();
-    CCurMessage* GetMessage();
-    bool OnRouterLost();
-    bool OnMessage01( unsigned char* Result, int* Error );
-    bool OnMessage02( unsigned char* Result, int* Error );
-    bool OnMessage4d();
-    bool OnMessage5d();
-    bool OnMessage66();
-    bool OnMessagec8();
-    bool OnMessagec9();
-    bool OnMessage( unsigned short MessageType );
-
-    bool CloseLadders();
-    void TickLadders( unsigned int Limit );
-    bool AskLadder( int unk_a0, int unk_a1, int unk_a2 );
-    bool SetLadderFields( const char** Names, int Count, bool bFlag );
-    bool AskLadderGroup( const char* Name, bool bFlag );
-    int CloseAlgorithms();
-    int TickAlgorithms( unsigned int Limit );
-    int CallAlgorithm( int unk_a0, int unk_a1, int unk_a2, int unk_a3, int unk_a4, int unk_a5 );
-
-    // Whether the services can be called.
-    bool IsProxyReady()
-    {
-        return Proxy != 0 && Proxy->IsReady();
-    }
-
-    CConnection* Router;
-    ServiceProxy* Proxy;
-    unsigned char unk_0c[0xb8 - 0xc];
 };
 
 // UbiClients: owns the connection to the router and the clients that share it.
@@ -131,12 +87,13 @@ public:
     bool TickServices( unsigned int Limit, unsigned int DispatchLimit );
     bool CloseLadders();
     void TickLadders( unsigned int Limit, unsigned int DispatchLimit );
-    bool AskLadder( int unk_a0, int unk_a1, int unk_a2 );
-    bool SetLadderFields( const char** Names, int Count, bool bFlag );
-    bool AskLadderGroup( const char* InName, bool bFlag );
+    bool AskLadder( const char* InName, int In2c, int In30 );
+    bool AskLadderPlayers( const char** Names, unsigned Count, bool bExact );
+    bool SetLadderGroup( const char* InName, bool bFlag );
     int CloseAlgorithms();
     int TickAlgorithms( unsigned int Limit, unsigned int DispatchLimit );
-    int CallAlgorithm( int unk_a0, int unk_a1, int unk_a2, int unk_a3, int unk_a4, int unk_a5 );
+    int CallAlgorithm( int Function, const AlgorithmValue* Values, int Count,
+        AlgorithmCallback Callback, void* UserData, unsigned int* CallId );
 
     char Name[0x21];
     char ServicePassword[0x21];

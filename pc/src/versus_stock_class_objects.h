@@ -169,3 +169,20 @@ extern UClass USMapSettings_PrivateStaticClass;
 extern UClass USMatchInfo_PrivateStaticClass;
 extern UClass USPlayerProfile_PrivateStaticClass;
 extern UClass USXBoxLiveRef_PrivateStaticClass;
+extern UClass UInteractionMaster_PrivateStaticClass;
+extern UClass UInteractions_PrivateStaticClass;
+extern UClass UViewport_PrivateStaticClass;    // privateStaticClass of an unidentified class
+extern UClass UMatchmakingSubsystem_PrivateStaticClass;
+extern UClass UMenuManagerSubsystem_PrivateStaticClass;
+extern UClass UTexture_PrivateStaticClass;
+extern UClass UNetDriver_PrivateStaticClass;
+extern UClass USaveGameDevice_PrivateStaticClass;
+extern UClass UAudioSubsystem_PrivateStaticClass;    // UAudioSubsystem::StaticClass()
+extern UClass UClient_PrivateStaticClass;
+extern UClass UMeshInstance_PrivateStaticClass;
+extern UClass USkeletalMesh_PrivateStaticClass;
+extern UClass URenderDevice_PrivateStaticClass;
+extern UClass UBoolProperty_PrivateStaticClass;
+extern UClass UTextBuffer_PrivateStaticClass;
+extern UClass UEnum_PrivateStaticClass;
+

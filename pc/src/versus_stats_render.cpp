@@ -3,8 +3,7 @@
 #include "versus_core_names.h"
 #include "versus_timing.h"
 #include "versus_core_name_table.h"
-
-extern FLOAT GActorStatMinimum;
+#include "versus_render_globals.h"
 
 inline const TCHAR *UObject::GetName() const { return FName::Names(Name.Index)->Name; }
 

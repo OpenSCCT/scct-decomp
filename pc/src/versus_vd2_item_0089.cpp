@@ -4,6 +4,7 @@
 // 0x15730 is a script event thunk: it copies a TArray into the event parameters and
 // runs ProcessEvent on the function named by FName index 0x214.
 #include "versus_core_names.h"
+#include "versus_memory_operators.h"
 
 
 enum { INDEX_NONE = -1 };

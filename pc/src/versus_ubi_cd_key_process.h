@@ -18,12 +18,13 @@ enum {
 
 // The kinds of request, the first number of a message.
 enum {
-    RequestChallenge = 1,
-    RequestActivation = 2,
-    RequestAuthorization = 3,
-    RequestValidation = 4,
-    RequestStatus = 5,
-    RequestKeepAlive = 7
+    KindChallenge = 1,
+    KindActivation = 2,
+    KindAuthorization = 3,
+    KindValidation = 4,
+    KindStatus = 5,
+    KindDisconnection = 6,
+    KindKeepAlive = 7
 };
 
 enum {
@@ -36,6 +37,18 @@ enum {
 struct UbiAddress {
     char Host[129];
     unsigned short Port;
+};
+
+// A CD key as the caller gives it. guess: the second text names the game.
+struct CdKeyText {
+    char Key[33];
+    char Game[24];
+};
+
+// What an activation gives: an identity and a text that goes with it.
+struct CdKeyActivation {
+    unsigned char Id[16];
+    char Text[24];
 };
 
 // What the caller's callbacks are told of a finished request.
@@ -62,11 +75,13 @@ struct AuthorizationIdLess {
     }
 };
 
-// guess: the library's hash interface; the first argument is the state it works on.
-void __stdcall BeginHash( void* State );
-bool __stdcall AddToHash( void* State, const void* Data, unsigned Size, int unk_arg4 );
-bool __stdcall FinishHash( void* State, unsigned char* Digest );
-void __stdcall EndHash( void* State );
+class HashAlgorithm;
+
+// guess: the library's hash interface; the first argument is the digest it works on.
+void __stdcall BeginHash( HashAlgorithm* Hash );
+bool __stdcall AddToHash( HashAlgorithm* Hash, const void* Data, unsigned Size, int unk_arg4 );
+bool __stdcall FinishHash( HashAlgorithm* Hash, unsigned char* Digest );
+void __stdcall EndHash( HashAlgorithm* Hash );
 
 typedef void ( *ActivationCallback )(
     const CdKeyResult&, const UbiAddress*, const unsigned char*, const unsigned char* );
@@ -82,8 +97,15 @@ public:
     CCDKeyProcess( unsigned short InPort );
     virtual ~CCDKeyProcess();
 
-    int SendDisconnection(
-        const UbiAddress* To, unsigned char* AuthorizationId, int Reason );
+    bool Tick( unsigned long Budget );
+    int RequestValidation( const UbiAddress* To, const unsigned char* AuthorizationId,
+        const char* Name, unsigned short Timeout );
+    int RequestDisconnection( const UbiAddress* To, const unsigned char* AuthorizationId );
+    int AnswerStatus(
+        const UbiAddress* To, unsigned char* AuthorizationId, unsigned long Status );
+    int RequestActivation( const UbiAddress* To, const CdKeyText* InKey, unsigned short Timeout );
+    int RequestAuthorization( const UbiAddress* To, const CdKeyActivation* InActivation,
+        unsigned short Timeout );
     bool HandleMessage( const char* Host, unsigned short InPort, clDataList& Message );
     void HandleChallenge( int Request, const UbiAddress* From, clDataList& Message );
     void HandleActivation( int Request, const UbiAddress* From, clDataList& Message );
@@ -133,11 +155,9 @@ public:
     CMessageBuffer* Socket;
     unsigned short Port;
     bool bKeepAlive;
-    void* HashState;
-    char unk_64[33];
-    char unk_85[24];
-    unsigned char unk_9d[16];
-    char unk_ad[24];
+    HashAlgorithm* Hasher;
+    CdKeyText Key;              // in capitals
+    CdKeyActivation Activation;
     ActivationCallback Activated;
     AuthorizationCallback Authorized;
     ValidationCallback Validated;

@@ -7,8 +7,9 @@
 
 extern "C" char* __cdecl strncpy( char* To, const char* From, unsigned int Count );
 
-// ServiceProxy::ServiceProxy: recorded from versus_ubi_group_manager.cpp and repeated here. The
-// exception states of FailServer show that the compiler had seen a constructor like it before.
+// ServiceProxy::ServiceProxy: recorded, like the destructor, from versus_ubi_group_manager.cpp and
+// repeated here. The exception states and the stack of FailServer show that the compiler had seen
+// functions like them before, but none that makes a clDataList.
 ServiceProxy::ServiceProxy( CConnection* InRouter, clProxyHandler* InHandler, const char* InName,
     const char* InPassword )
 {
@@ -19,6 +20,12 @@ ServiceProxy::ServiceProxy( CConnection* InRouter, clProxyHandler* InHandler, co
     Name[15] = 0;
     strncpy( Password, InPassword, 32 );
     Password[32] = 0;
+}
+
+// ServiceProxy::~ServiceProxy
+ServiceProxy::~ServiceProxy()
+{
+    Clear();
 }
 
 // ServiceProxy::FailServer: marks a server as not connected and answers every message that waits

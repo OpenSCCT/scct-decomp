@@ -14,7 +14,7 @@ struct GameEngine {
 extern struct GameEngine *game_engine;
 
 #define LOBBY_QUERY(name, method) \
-    void __fastcall name(void *self, unsigned unused_edx, struct VersusScriptFrame *frame, int *result) \
+    void __fastcall name(void *self, unsigned unused_edx, struct ScriptFrame *frame, int *result) \
     { \
         struct LobbyService *service; \
         ++frame->code; \
@@ -23,7 +23,7 @@ extern struct GameEngine *game_engine;
     }
 
 #define LOBBY_ACTION(name, method) \
-    void __fastcall name(void *self, unsigned unused_edx, struct VersusScriptFrame *frame, void *result) \
+    void __fastcall name(void *self, unsigned unused_edx, struct ScriptFrame *frame, void *result) \
     { \
         struct LobbyService *service; \
         ++frame->code; \

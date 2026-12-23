@@ -578,6 +578,10 @@ public:
 
 // The first channel, which also takes the log lines meant for the other side.
 class UControlChannel : public UChannel, public FOutputDevice {
+public:
+    virtual ~UControlChannel();
+    virtual void Destroy();
+    virtual void Serialize(const TCHAR *Text, EName Event);
 };
 #pragma pack(pop)
 

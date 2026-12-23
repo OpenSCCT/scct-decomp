@@ -5951,7 +5951,8 @@
     "identification": "The matched registration unit register-sbase-natives stores VA 0x10ae4120 in native slot 1404 as SBase.SBasePawn.FindGadgetType (bound there as @exec_SBase_SBasePawn_FindGadgetType@16); package, class and function names come from that table. The handler evaluates one class operand, consumes the end-of-arguments byte and walks the list that starts at receiver offset 0xa88 and links through offset 0x338, returning the first entry whose class pointer at offset 0x24 equals the operand, or null. ScriptGadget, ScriptPawn, their member names and the helper names step and find_gadget are invented; that the list holds gadgets is a guess from the function name. The unit is 112 bytes: the 101-byte function and the eleven nop bytes that follow it up to VA 0x10ae4190, which 13.00.9466 emits as part of its own section. Microsoft C/C++ 13.10.3052 with the same command gives different function bytes (it aligns the loop with lea ecx, [ecx] where retail has mov edi, edi), so the unit is recorded with 13.00.9466.",
     "inputs": [
       "src/versus_sbase_pawn_find_gadget.c",
-      "src/versus_native_registration.h"
+      "src/versus_native_registration.h",
+      "src/versus_script_frame.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_sbase_pawn_find_gadget.obj src/versus_sbase_pawn_find_gadget.c",
@@ -5964,7 +5965,7 @@
     },
     "match": {
       "bytes_sha256": "7ad5da9f268907d147492389a9c68be24376d84a37bfd19b94dc282bc7cf136b",
-      "inputs_sha256": "06d5aa1201a4d8aad660cadcb8f4e905119700e2b2b411e4c72e9d654a1ba7af"
+      "inputs_sha256": "cee719dfd75b91375ae52a58d14d8ff97d29ff8e1707618211a8fe80fc5bc57c"
     }
   },
   {
@@ -6727,7 +6728,7 @@
     },
     "match": {
       "bytes_sha256": "772b73dc591b5be3f44fe0b946e96f945a6c97b4ed56e6438e2bd71753f99fb5",
-      "inputs_sha256": "a7b1265acf61813d5f4b48b4f162ed6dd0e227eb7a0d91457c84e1fa8a3eb0aa"
+      "inputs_sha256": "2c9dc9abb4618f1f28d3e63555d6a94c1f8b6c6c14cd9aaef955fb7bcc816a8f"
     }
   },
   {
@@ -6808,7 +6809,7 @@
         ]
       ],
       "symbols": {
-        "__imp_?GMath_UnitZ@@3UFVector@@B": 268442723,
+        "__imp_?GMath_UnitZ@@3UFVector@@B": 268442722,
         "?SetCollision@AActor@@QAEXKKK@Z": 268439696
       }
     },
@@ -6825,7 +6826,7 @@
     },
     "match": {
       "bytes_sha256": "68ef67dc3cc56e9dab2dac875507328c855c8196393c35cff546c081e34e9c4d",
-      "inputs_sha256": "6661de7d8d9c4a991bc104d5ee921fbf1da51b6102b761bf9d7607c719a7ccb9"
+      "inputs_sha256": "0cfd0d6c61d8fecf08cb51c81773e6ac4e75626d7bbd566e1e72bc3874adea3c"
     }
   },
   {
@@ -7012,7 +7013,7 @@
         ]
       ],
       "symbols": {
-        "__imp_?GMath_UnitZ@@3UFVector@@B": 268444824,
+        "__imp_?GMath_UnitZ@@3UFVector@@B": 268444823,
         "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z": 268441072,
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268444806,
         "?PlayWalkingAction@ASBasePawn@@QAEXH@Z": 268443248,
@@ -7054,7 +7055,7 @@
     },
     "match": {
       "bytes_sha256": "6c9bb28092bb4079213c7afffd79487a9baf17a203251427d553f3166b518f71",
-      "inputs_sha256": "baf9fe81405384173b97edf6b06916e70b8776009f86a306f0369ce777c925e0"
+      "inputs_sha256": "1519640dda3c7fac6359c690d65b6b9402c9ab93d7b1361ab461ef7934c2f9d7"
     }
   },
   {
@@ -11385,7 +11386,7 @@
     },
     "match": {
       "bytes_sha256": "003c473996ddfef0ed4a811f57ced24242117b3d0c349ed379eb19501dea1ec9",
-      "inputs_sha256": "190beed5608ab8a57e3a6cec984b39eab95ee078203db865cfce160c915ad6d8"
+      "inputs_sha256": "06db4385faa428d22edfcf86968c88898f426d875a1a8fa563c0243dee9cd43b"
     }
   },
   {
@@ -11516,7 +11517,7 @@
     },
     "match": {
       "bytes_sha256": "9f6478bebfd847fda45162cbd60cab3369f63d482cc12e373cdfaab03052a14c",
-      "inputs_sha256": "cdc45c28e0262221dc7187d83b1246ee31ee9b0e3e90738f57a5051676b3074d"
+      "inputs_sha256": "8f9dc198351a9b9009a762fbe56f54e76dee115590121fe7e1c53bb9a56a1c71"
     }
   },
   {
@@ -11703,7 +11704,7 @@
     },
     "match": {
       "bytes_sha256": "1b7d08bb77ddfa57b60f736f9d9282b6469f6d5b9b361cd3f3cb63fb8a571b9b",
-      "inputs_sha256": "119cd824dc84c6ec9d821255df2694690bde6db8f9ccd3ccd93b611cb63e0362"
+      "inputs_sha256": "8a392a44f9204b1c90de27bad31e1846f5052c7a4ca57df5dbee295786634ef6"
     }
   },
   {
@@ -13402,7 +13403,7 @@
     "identification": "Retail registration at RVA 0x186af1 assigns GNatives[1317] to RVA 0x1e8af0. The class and function name SObjectiveTrigger.GetTriggerTime agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "87f97c4b01682135ca70d855d7186267573e62ef159d471e518cd265fdc72cef",
-      "inputs_sha256": "f3b2ad981fc26250e1228d19aa7353e19ea064816727c9cb0f214f048cf55ae5"
+      "inputs_sha256": "59c70d9f492a4034f1c4e4f6b7319a13e3eea281e3b6cc464e383ae500dd224e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -13427,7 +13428,7 @@
     "identification": "Retail registration at RVA 0x186aba assigns GNatives[1318] to RVA 0x1e8b30. The class and function name SObjectiveTrigger.IsActive agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "238239e02f16fb280d8d2205f4a72bf0a9950564e7cc025c9da6c6803275a351",
-      "inputs_sha256": "23dcca8728f99a42308679880f2e42bf84348bf7bce460fba14cae01815ff946"
+      "inputs_sha256": "1b54586cf735ed74db0a4443c576f2671a53f3cd2204d7faf7d8a973bc3fbbf6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -14355,14 +14356,15 @@
     "rebuilt_symbol": "@versus_authorize_energy@16",
     "inputs": [
       "src/versus_camera_energy.c",
-      "src/versus_vm_argument.h"
+      "src/versus_vm_argument.h",
+      "src/versus_script_frame.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_camera_energy.obj src/versus_camera_energy.c",
     "identification": "Retail registration at RVA 0x18cf46 assigns GNatives[1811] to RVA 0x1e9510. The class and function name SCamNetwork.AuthorizeEnergy agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "7137f0a2b8a69fa490e2bf412adb325cca638a152191159556529bb565cf25f9",
-      "inputs_sha256": "fc469c797af12f5b0a6f32e1ed1b6bfec6714a0a25b42b92b1b937393f2eeb11"
+      "inputs_sha256": "3219d9b8ecbbd521313a602a43056e0a5df296ba85de101756c9a1dc0ec29a02"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -15041,7 +15043,7 @@
     "identification": "Retail registration at RVA 0x186a83 assigns GNatives[1319] to RVA 0x1e9c60. The class and function name SObjectiveTrigger.Desactivate agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "bdd775ac8bd16174d84276b52b61ee4c45551698ba06fb6bddb1bad715f0595f",
-      "inputs_sha256": "2f0351e7d2a8ddf0bdb5c8492ca7ee6c7a5a9478e7beaa62b967c3ecfc222279"
+      "inputs_sha256": "dfa13bba006484342a687d161924aa121eb716c63f398eade1d33c1b1439bb4c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -17607,7 +17609,7 @@
     },
     "match": {
       "bytes_sha256": "d9d8024e188eb8b30420ce46d3db15a0828ccfb85b0658f45bfe064b8b53f74b",
-      "inputs_sha256": "9f7850076a8b765764509042ec0d0dc1699627f48cfd78621109aec5409f1c10"
+      "inputs_sha256": "a5f2e11b0083b93f30caa2945157a14f156c6cad3ee2ee2ea16310c1ba752dc0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -17623,7 +17625,9 @@
     "offset": 2021840,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASFlagDropZoneInteraction",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -17641,7 +17645,7 @@
     },
     "match": {
       "bytes_sha256": "6bcc5f115bbae9f4a7a4e2c9adc5de54fb33fe4146f3af443bcc6d89558264d4",
-      "inputs_sha256": "516a0b13db912f1e1c1b7e25f278ac6e88baf54e168fc0943d16d90489efe87a"
+      "inputs_sha256": "d7535683f6bbda4e6f9c635b4f6dc962d105d43ef3bc2a26e8205e8dff29879a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -17727,7 +17731,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "8e5a689318eda65efd8fe18d189305d2f1971f629565f8079e7d87765d4d1ff1"
+      "inputs_sha256": "355c9252a77dc0e7bcd089074a6796952ef87587c175583c2a312a4aa4062138"
     }
   },
   {
@@ -17808,7 +17812,7 @@
     "identification": "ASInteractObject::~ASInteractObject at RVA 0x1eda20 of the Versus executable. It installs the vtable at RVA 0x2fdfa8 (80 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the member at 0x304 (FString, destructor RVA 0x48b0) and calls the AActor destructor at RVA 0x925d0. Name: the UClass registration at RVA 0x1ec1cf registers SBase.SInteractObject (hardcoded name table), 0x364 bytes, with the placement constructor at RVA 0x1f1c30, which installs this vtable.",
     "match": {
       "bytes_sha256": "37b5944336b35d4ae271106db7475a85a797ce6e65a2d674ba9a60c89a973fe1",
-      "inputs_sha256": "adc328adcf7907ed907bd66672e47f35dbd8755b505b7ffdd232fba1112b901b"
+      "inputs_sha256": "4ca7278ba66f7e4b04a3a5ad80ea3418fed214b6cbbd729e472085d716967931"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -17899,7 +17903,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "68811228999cf8f1a87b3cc1ca50cd4b8b03730d7f612d120988791f4261244e"
+      "inputs_sha256": "d99a1bdb6bce4ab6e8003ff37d5653aa6d0515a384ad179b84ea7f127de4d521"
     }
   },
   {
@@ -17980,7 +17984,7 @@
     "identification": "ASFlagDropZoneInteraction::~ASFlagDropZoneInteraction at RVA 0x1edad0 of the Versus executable. It installs the vtable at RVA 0x2fde68 (80 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the ASInteractObject destructor at RVA 0x1eda20. Name: the UClass registration at RVA 0x1ed9c7 registers SBase.SFlagDropZoneInteraction (hardcoded name table), 0x368 bytes, with the placement constructor at RVA 0x1ed9d0, which installs this vtable.",
     "match": {
       "bytes_sha256": "c290ea277bd8c96a690e6d80d32037f906378d521b0f6aff3f1464d81d46a8c9",
-      "inputs_sha256": "4c7429dccae4476889263051391c76addfee3a8efafe11286be069a581677f54"
+      "inputs_sha256": "576adf5ccc3099f93bb2a9995bfc84278288aae9ec44701e2a496f4f86acce01"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -17997,7 +18001,9 @@
     "offset": 2022208,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASPresDetector",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -18015,7 +18021,7 @@
     },
     "match": {
       "bytes_sha256": "e37bba2f6b679d4ecc7b97d1767dc1836ba78224ca30fc0576439f040f3b5efd",
-      "inputs_sha256": "f827f0227bd1ce435222c66f963ba538c0ac31ba92d589eaba7afff20a3e81e2"
+      "inputs_sha256": "1771c57e8689fb22dd3af0e950f30072e746fe63a6d3067d0a6ab7989fd1891a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -18101,7 +18107,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "f8331ad814c5f278a95e1d4dfc3b569926ee5db7154d68d060783b1ff3b07cad"
+      "inputs_sha256": "5e5f97ae2069dc71c6ea1513eeec5a64c8959bcf467c40d38ad8aa7d1d73ca58"
     }
   },
   {
@@ -18182,7 +18188,7 @@
     "identification": "ASBasicGamePlayObject::~ASBasicGamePlayObject at RVA 0x1edb90 of the Versus executable. It installs the vtable at RVA 0x2fdd30 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the member at 0x308 (FString, destructor RVA 0x48b0) and calls the AActor destructor at RVA 0x925d0. Name: the UClass registration at RVA 0x1ebf52 registers SBase.SBasicGamePlayObject (hardcoded name table), 0x344 bytes, with the placement constructor at RVA 0x1f23c0, which installs this vtable.",
     "match": {
       "bytes_sha256": "c91283797c1a5b69387661ab946b46d3aa4b7cc4d0fea5654f83e146fd957902",
-      "inputs_sha256": "b4f2f55268f8f5002eb1d98ff048062e378e1f1ee9e301cd53cd546ef9d00bd5"
+      "inputs_sha256": "24f91cbba44d0bc7e5268b7636c2ae163dea30691fd6d6d7a53bf2699fe0f89a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -18273,7 +18279,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "3e8a9dbe579948f5e743fa1b80c8c9bb1229e5932db1353740d299880a4a04d3"
+      "inputs_sha256": "3fcc75c142fc79b2131ce4fafbc9e5791f7201ad2408e3bb9dfa0e4f381d66ba"
     }
   },
   {
@@ -18354,7 +18360,7 @@
     "identification": "ASMines::~ASMines at RVA 0x1edc40 of the Versus executable. It installs the vtable at RVA 0x2fdbf8 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the ASBasicGamePlayObject destructor at RVA 0x1edb90. Name: the UClass registration at RVA 0x1ec60d registers SBase.SMines (hardcoded name table), 0x36c bytes, with the placement constructor at RVA 0x1f1330, which installs this vtable.",
     "match": {
       "bytes_sha256": "d69285de949b24606c5333ea3abc7a69f7bf4f30a158d468824c036ef7a010e1",
-      "inputs_sha256": "0b49ed690565ad76f831e35882d6ae7231837925517c8c6e7a572de98aafcb7e"
+      "inputs_sha256": "13227ee472f572e71952d7edfc0d9df8817136136a88a9d33012be6658299ab3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -18445,7 +18451,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "bafc9d7d42c3af7fbf599345cd89d7315460075d30ca4165760f800f48f8bcef"
+      "inputs_sha256": "83538c7af88decc5c3483f63f4c733aef2421f6c80f81df5dbac14badb0fdbd3"
     }
   },
   {
@@ -18526,7 +18532,7 @@
     "identification": "ASPresDetector::~ASPresDetector at RVA 0x1edce0 of the Versus executable. It installs the vtable at RVA 0x2fdab8 (79 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the ASMines destructor at RVA 0x1edc40. Name: the UClass registration at RVA 0x1ed96b registers SBase.SPresDetector (hardcoded name table), 0x394 bytes, with the placement constructor at RVA 0x1edb40, which installs this vtable.",
     "match": {
       "bytes_sha256": "4d9e8760eb3119c61445f9aec1bdb7185a9f75e72b0395aae42051b5add6663d",
-      "inputs_sha256": "6eb243b2a1bd12812d970bbb59633776724a7ce4033d33309f5df5fd048b8ced"
+      "inputs_sha256": "e1d6c2d18e103980f6ba540d4339a60a5b46682ba82c5dfd725fd8181b447537"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -18543,7 +18549,9 @@
     "offset": 2022736,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASNotifyNoise",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -18561,7 +18569,7 @@
     },
     "match": {
       "bytes_sha256": "a1f8afef2c09571169f3d0781a96cec2d357648c1309db7142053d5d429d67c5",
-      "inputs_sha256": "0a181b69f5ffa19fb706d198f37a30a8679e2b6b053742c933fa5eb5bff3f545"
+      "inputs_sha256": "f45806cfb7f1419915c0b5b183d4d99290361e79749d08ae4195a4c63115ba0f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -18651,7 +18659,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "a80527065f5abbb1eeb35ded844ce2e606652e7efc24ef234661fb882f561e1b"
+      "inputs_sha256": "4ab352529b816d74c72647d4794c4814338eba683d17c9acfff2bb3c88031554"
     }
   },
   {
@@ -18732,7 +18740,7 @@
     "identification": "ASNotifyNoise::~ASNotifyNoise at RVA 0x1edda0 of the Versus executable. It installs the vtable at RVA 0x2fd980 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the AActor destructor at RVA 0x925d0. Name: the UClass registration at RVA 0x1ed912 registers SBase.SNotifyNoise (hardcoded name table), 0x304 bytes, with the placement constructor at RVA 0x1edd50, which installs this vtable.",
     "match": {
       "bytes_sha256": "ad4ddb83474c64d33cc1e5771763bd028fa901e97e4efbf6493c46e80b327ef4",
-      "inputs_sha256": "622dae57e0ca88b9ae0f4271a94c8cb5e38e6d501027af1f1048da49ea19c28b"
+      "inputs_sha256": "c45037efbc31ff8e4fd795ae1e445de33c9c35c8bb762a36914bfeb78d6deab5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -18749,7 +18757,9 @@
     "offset": 2022928,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASDamageVolume",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -18767,7 +18777,7 @@
     },
     "match": {
       "bytes_sha256": "16ea003a30927f926dafeab09ed3b765c0bfc55d69ac4cfe5cb0433d69a08921",
-      "inputs_sha256": "69c6755ad6c00ca4076bf0a371d7a4daffb94a7587e1e233217bbe990892ccd3"
+      "inputs_sha256": "2b31cb833a67ca8a50dbd33d9f3b9a95df73592e3f2b4ca45086861df7103ee3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -18857,7 +18867,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "8413f38e022664722a0884bfb06e5d9690ddc71e18c08368ca2d7fd75fef159a"
+      "inputs_sha256": "5a7ce73ba0fea152e1b796d41773cb4f44c1a0a4b0f184dc161a4c60a7429779"
     }
   },
   {
@@ -18938,7 +18948,7 @@
     "identification": "ASDamageVolume::~ASDamageVolume at RVA 0x1ede60 of the Versus executable. It installs the vtable at RVA 0x2fd848 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the AVolume destructor at RVA 0xac7b0. Name: the UClass registration at RVA 0x1ed8b6 registers SBase.SDamageVolume (hardcoded name table), 0x38c bytes, with the placement constructor at RVA 0x1ede10, which installs this vtable.",
     "match": {
       "bytes_sha256": "2d5f0115fe80c9ed817dfbd7fb95441755e68c40841650130f8890506b2be66d",
-      "inputs_sha256": "1a8eb8a5e099213e5d898b485cbb289ed672d4272536bc785f1b9acb530ec91d"
+      "inputs_sha256": "a80e2c9a1554503f9c157ce8feadae1156e547a7b52d728907a8c9832313bf2b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -18955,7 +18965,9 @@
     "offset": 2023120,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASDisk",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -18973,7 +18985,7 @@
     },
     "match": {
       "bytes_sha256": "173e64e590b3c0224e58b3189de154afbd9fb97de820c47ab7dd545a588a2437",
-      "inputs_sha256": "4300a7173873ce1306fe1614bccacba6cee11e92bb7e5df9fedda5e7e878c999"
+      "inputs_sha256": "bb4639946c730fb8284a30856bc10209b4b442bd21f50a4cd82a68bc390c4c4a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19061,7 +19073,7 @@
     },
     "match": {
       "bytes_sha256": "113668429c33f625903c03f3cb56718c968ba0c3c0450fb27db6a03d5efb865d",
-      "inputs_sha256": "f4ec5eb6f16180640f784355afa050a6d021d514978774b5e2979d1f7b7c970c"
+      "inputs_sha256": "8713608d9be04817f32e976bb5bdf95f32b3a9367be9de1baf96aa33750bafb8"
     }
   },
   {
@@ -19237,7 +19249,7 @@
     "identification": "ASGamePlayObject::~ASGamePlayObject at RVA 0x1edf90 of the Versus executable. It installs the vtable at RVA 0x2fd710 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the members at 0x38c (TArrayLtcg<UnkType_4>, destructor RVA 0x17bf30), 0x380 (TArray<BYTE>, destructor RVA 0xf250), 0x370 (TArrayLtcg<UnkType_4>, destructor RVA 0x17bf30), 0x364 (TArrayLtcg<UnkType_18>, destructor RVA 0x1edf20), 0x358 (TArrayLtcg<UnkType_18>, destructor RVA 0x1edf20) and calls the ASBasicGamePlayObject destructor at RVA 0x1edb90. Name: the UClass registration at RVA 0x1ebfae registers SBase.SGamePlayObject (hardcoded name table), 0x3c4 bytes, with the placement constructor at RVA 0x1f23a0, which installs this vtable. FAKEMATCH, open: the TArrayLtcg members stand for TArray<T> members whose destructors the link-time code generation gave a stack `this`; see src/versus_ltcg.h.",
     "match": {
       "bytes_sha256": "43acae33ba4e86c2ff2750c10f1ff84dc611357b9a07be8cd9368c5646c4bcdc",
-      "inputs_sha256": "acb804733448f9bdfbe8961bb46e6e76e35e82c6fa6013c7fb6ea6d1740d01d3"
+      "inputs_sha256": "105f4489c579353ac13853da27054bf9ebf4fe83f08de9d559b69bdf692f9dbf"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19324,7 +19336,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "37c5ef727c6ca497d852eae5664f6f9a28b9a926df69be760a24a8efd6627b83"
+      "inputs_sha256": "d813fc70465fabeb9da2c075fd57339acaa8a77ef59c259ccb331139fddcaa95"
     }
   },
   {
@@ -19405,7 +19417,7 @@
     "identification": "ASObjectiveTrigger::~ASObjectiveTrigger at RVA 0x1ee090 of the Versus executable. It installs the vtable at RVA 0x2fd5d0 (80 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the member at 0x3c4 (FString, destructor RVA 0x48b0) and calls the ASGamePlayObject destructor at RVA 0x1edf90. Name: the UClass registration at RVA 0x1ec882 registers SBase.SObjectiveTrigger (hardcoded name table), 0x3e8 bytes, with the placement constructor at RVA 0x1f0e30, which installs this vtable.",
     "match": {
       "bytes_sha256": "c98f0d746b5509468a4f1b4e69bd1472d4d4bbaba1de49b5ff51f791c7a176f9",
-      "inputs_sha256": "39e2c235f646319b4fa1ad9bdc88904238b5a04b069fc4560a815ab14a53f12e"
+      "inputs_sha256": "c60707c4bffdf24feeb2d971d77d137ea18fe2abb922d09516df93946f950146"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19496,7 +19508,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "0d185438d138f2a72a14e129d3cba917ad0985d08491a28ec44b2479eda590df"
+      "inputs_sha256": "9b9e780d09405f6bc30eb4eed8a997f21b9dd7312bfb9d468f8457e20d8a0ef6"
     }
   },
   {
@@ -19577,7 +19589,7 @@
     "identification": "ASDisk::~ASDisk at RVA 0x1ee140 of the Versus executable. It installs the vtable at RVA 0x2fd490 (80 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the ASObjectiveTrigger destructor at RVA 0x1ee090. Name: the UClass registration at RVA 0x1ed85e registers SBase.SDisk (hardcoded name table), 0x408 bytes, with the placement constructor at RVA 0x1eded0, which installs this vtable.",
     "match": {
       "bytes_sha256": "fc4e60fa76738eaef60e88c619c91eabbd6b72a4578493575f7095e912675201",
-      "inputs_sha256": "8fea4c056422c6d0bbd0795b62a63454ae6abf5a04ea7fb437b3c64f02ac387b"
+      "inputs_sha256": "059379e6df60c513b2c654f3d3d4976df44234122db4ba4bd1b1df7a74fbf10c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19594,7 +19606,9 @@
     "offset": 2023856,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASFlaque",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19612,7 +19626,7 @@
     },
     "match": {
       "bytes_sha256": "c75aae58b4ad5ee3a081b192ff29b056939364c7854d6ab891513636355d50a8",
-      "inputs_sha256": "2770d0ca7cb75b40e62388f6689fa6eb83d07938419bc483e96877078d218d2b"
+      "inputs_sha256": "0e43ef6e53e3ef9b5f1e08d6ae21979a507c20d51c27c894c72d46e820981940"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19702,7 +19716,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "63551ae0fb71ec4ab1f72db71b64b5cbbd091a0c4a77b1b12065e52777c5c234"
+      "inputs_sha256": "bb843aaf125962ee57c2c3d9f17c4eb0b2a6c4b30f7c4ab8774063e50ff4655e"
     }
   },
   {
@@ -19783,7 +19797,7 @@
     "identification": "ASFlaque::~ASFlaque at RVA 0x1ee200 of the Versus executable. It installs the vtable at RVA 0x2fd358 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the ASBasicGamePlayObject destructor at RVA 0x1edb90. Name: the UClass registration at RVA 0x1ed802 registers SBase.SFlaque (hardcoded name table), 0x348 bytes, with the placement constructor at RVA 0x1ee1b0, which installs this vtable.",
     "match": {
       "bytes_sha256": "5897bee77eb437da25d2167680d8d0df48cf5992729d0aacbe2337f765d64f12",
-      "inputs_sha256": "9e2fbcaeeb445074621294dde9e423ca94640ca86c42d608e8fcde1ae0a1d4c1"
+      "inputs_sha256": "d1c1caa4f2d3e17e7f5d7ea5b7ff9a18f13253b98b11174771444c7cb86f757c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19800,7 +19814,9 @@
     "offset": 2024048,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASSprinkler",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19818,7 +19834,7 @@
     },
     "match": {
       "bytes_sha256": "5cfe247e6a1c54e60f1cd7d81f197d7552873aad7844fcf28d829b6a70445285",
-      "inputs_sha256": "c1b5651529e80aeac0f5282fb0e935914578d584dd463eca24ce6f9be9f47c4d"
+      "inputs_sha256": "a5464191bf29de63c24a2b97b6d68d252ec555f78acac8d1850e24cc333d1c2e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19908,7 +19924,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "e69bae85ca917f298653432a03e722ad7ae3e0520a22de2dcc81711ae26ce4dc"
+      "inputs_sha256": "26aa8cdd16e709de48b62187edd4457d02542194f74c1835a17e0c1ea018896b"
     }
   },
   {
@@ -19989,7 +20005,7 @@
     "identification": "ASSprinkler::~ASSprinkler at RVA 0x1ee2c0 of the Versus executable. It installs the vtable at RVA 0x2fd220 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the ASBasicGamePlayObject destructor at RVA 0x1edb90. Name: the UClass registration at RVA 0x1ed7a6 registers SBase.SSprinkler (hardcoded name table), 0x35c bytes, with the placement constructor at RVA 0x1ee270, which installs this vtable.",
     "match": {
       "bytes_sha256": "aa01faa37d55fc6e04c06ca29cb290c1ca5cae0a2f9ce1cdc67a79279af85731",
-      "inputs_sha256": "b327dda5944a88db1b1c73e7e0af06f835b9c718bd73e84fd0ccafdd18aa1df8"
+      "inputs_sha256": "4062625ef763a0587ff5da225c3c8309da60f34987f869d1b0cf4b08881c4c15"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20006,7 +20022,9 @@
     "offset": 2024240,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASBombTargetInteraction",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20024,7 +20042,7 @@
     },
     "match": {
       "bytes_sha256": "64885322a6d09e7e0505c7fbde005a00916d5e38957073d44236dabfcca84af9",
-      "inputs_sha256": "8acc003c26342255dbbbe503e9d786629dad9d6a4540d8ad87fe9f89c612170c"
+      "inputs_sha256": "da1a72f2bcd1e77b6ecad371ddc8fc14353e87832180b5bed1616deab6ce2db9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20110,7 +20128,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "ecca4b7519b12c35fa237eb3a57f8040a74e581faa5fb8a1a69af915e72e3761"
+      "inputs_sha256": "abc9f4fc3751926f490faa0e2a586c8217cb34b635eaf8ea98aabb71dfc1883c"
     }
   },
   {
@@ -20191,7 +20209,7 @@
     "identification": "ASBombTargetInteraction::~ASBombTargetInteraction at RVA 0x1ee380 of the Versus executable. It installs the vtable at RVA 0x2fd0e0 (80 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the member at 0x364 (FString, destructor RVA 0x48b0) and calls the ASInteractObject destructor at RVA 0x1eda20. Name: the UClass registration at RVA 0x1ed74a registers SBase.SBombTargetInteraction (hardcoded name table), 0x374 bytes, with the placement constructor at RVA 0x1ee330, which installs this vtable.",
     "match": {
       "bytes_sha256": "6bdf0b572e7d21049d3da31882a813878e8a08328a2a36b9bad605eb41133e82",
-      "inputs_sha256": "23e6e20706acf1e231464f23f996c3b795df704970ca5d57feff1fdb2c4707fc"
+      "inputs_sha256": "390fcb580ff1cd4edf89d0db1c2b4a7c41c24bc71d31be8e23692fdb2ac9b0d6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20209,7 +20227,8 @@
     "size": 15,
     "inputs": [
       "src/versus_class_placement.c",
-      "src/versus_globals.h"
+      "src/versus_globals.h",
+      "src/versus_object_records.h"
     ],
     "rebuilt_symbol": "_place_USMapSettings",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20223,7 +20242,7 @@
     },
     "match": {
       "bytes_sha256": "8de793a7caf07b3e460ac2fbeaa6ae4e863f6d7d8439cd41e7659a9488276054",
-      "inputs_sha256": "f3113fecc3ce9fa628a775051eddd8b5671d0755e840cecb92f2ac28c97b6b6d"
+      "inputs_sha256": "5a9101ee6741e85c6f6dfd48da1cc666ce7bab679a649f717c45053a92599522"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20311,7 +20330,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "c70c4ee9b47e3b88d2b0ee2088c9570a9443321f81b86232b13c5271ac6a6aa4"
+      "inputs_sha256": "183045374706c2f5193e7fb66c8b9c5c14b4dbac21369c105e79638cd77cc41a"
     }
   },
   {
@@ -20402,7 +20421,7 @@
     "identification": "USMapSettings::~USMapSettings at RVA 0x1ee440 of the Versus executable. It installs the vtable at RVA 0x2fd088 (22 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the members at 0x74 (TArrayLtcg<UnkType_1EE640>, destructor RVA 0x1ee580), 0x68 (TArrayLtcg<UnkType_20>, destructor RVA 0x1ee510), 0x58 (FString, destructor RVA 0x48b0), 0x4c (FString, destructor RVA 0x48b0), 0x40 (FString, destructor RVA 0x48b0), 0x34 (FString, destructor RVA 0x48b0), 0x28 (FString, destructor RVA 0x48b0) and calls the UObject destructor at RVA 0x15ee0. Name: the UClass registration at RVA 0x1ed6ee registers SBase.SMapSettings (hardcoded name table), 0x80 bytes, with the placement constructor at RVA 0x1ee400, which installs this vtable. FAKEMATCH, open: the TArrayLtcg members stand for TArray<T> members whose destructors the link-time code generation gave a stack `this`; see src/versus_ltcg.h.",
     "match": {
       "bytes_sha256": "bf0e1795b6c68eeee20f5ecc624c22c658918cc816de18df618e2bfc54546a36",
-      "inputs_sha256": "e316a520bb80abe74890e455e137e5edbcb8d67772fff5eaa00bef7f36aaca78"
+      "inputs_sha256": "90958b4cf77d3302e4ef8625aed6b83749e17ffb10348b69c980ba9d1d3bc916"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20956,7 +20975,9 @@
     "offset": 2025168,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASAnimatedMesh",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20974,7 +20995,7 @@
     },
     "match": {
       "bytes_sha256": "ce938f417c13d805ad69cc31db879fe265d1796b2c3adab7495585d5666f9045",
-      "inputs_sha256": "7110bc04ce0820fc55d0b31202e152f45d2d2988ad617eead57061531b978d93"
+      "inputs_sha256": "70914b7db22f5983cbbe75e98f1f35af2394d008abe84008f000717d8c8fe43b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21277,7 +21298,9 @@
     "offset": 2025408,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASProjoFixe",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21295,7 +21318,7 @@
     },
     "match": {
       "bytes_sha256": "65d730ee01c776974e78e1efaf587948e420a05017f652f44d55b123e2e1b564",
-      "inputs_sha256": "d20d3fb02ccec5339d35707f6c83988d54e561bd5804c5a2a6d850f54a1e56b9"
+      "inputs_sha256": "8a6c9dd4b5f5de796cc6e725e6aa61508d708e53be2a0a1060e4062c1491cea3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21385,7 +21408,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "5d6ab5331cbea12fa13d96a19296707037a1df53123ea570fdeb35b407922b59"
+      "inputs_sha256": "a5fe67ed87fb1d21672664a944267a55216c28feba18eb266de1fa6a5dfa2af6"
     }
   },
   {
@@ -21466,7 +21489,7 @@
     "identification": "ASOrientableObject::~ASOrientableObject at RVA 0x1ee810 of the Versus executable. It installs the vtable at RVA 0x2fce18 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the ASBasicGamePlayObject destructor at RVA 0x1edb90. Name: the UClass registration at RVA 0x1ec8de registers SBase.SOrientableObject (hardcoded name table), 0x3a8 bytes, with the placement constructor at RVA 0x1f0e10, which installs this vtable.",
     "match": {
       "bytes_sha256": "4e6f9ef3fd1eb17fba035c00801d61fb64e29580b594ff9db2c37164f6074145",
-      "inputs_sha256": "49c07f73c949532b451759de1425960ecc1ae7f065300fef5234de34421e9bd6"
+      "inputs_sha256": "94235eba282d84d8ea671362c4e83347d9885b911d39040fe944062d765a788f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21557,7 +21580,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "3d7f6bf7868ec696c3239a1132a8a8a3b7aa48750cdbd69854d941a4d7511c49"
+      "inputs_sha256": "c8ed1d4a73bd90d4f7987a6cd624bf5c780e11bf4eb529949852144f568115ad"
     }
   },
   {
@@ -21638,7 +21661,7 @@
     "identification": "ASProjoFixe::~ASProjoFixe at RVA 0x1ee8b0 of the Versus executable. It installs the vtable at RVA 0x2fcce0 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the ASOrientableObject destructor at RVA 0x1ee810. Name: the UClass registration at RVA 0x1ed63a registers SBase.SProjoFixe (hardcoded name table), 0x3bc bytes, with the placement constructor at RVA 0x1ee7c0, which installs this vtable.",
     "match": {
       "bytes_sha256": "6ebb1875c7e5c0256eb55afdb0d45de798bd5531e73d9cdaa03ac0d26ba8c0df",
-      "inputs_sha256": "17fdbda61532d7f53589047ffb983f86b93b2030891f6875999a4aa1f434ced4"
+      "inputs_sha256": "57a07aab15f0b540ccd6647c781b93ca9653bd5077020d7668f411bc5d8df6a1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21770,7 +21793,8 @@
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
       "src/versus_core_math.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_persistent_data_types.h"
     ],
     "rebuilt_symbol": "??0USPersistentData@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -21924,7 +21948,7 @@
     },
     "match": {
       "bytes_sha256": "78c710f8908b81f58462e65531ef537d8197b953dab3ac8c984427009cd1d596",
-      "inputs_sha256": "a5a04a5e90e884a9b15841b97070f8501b0ae09578631c6f973bbee40eb444d2"
+      "inputs_sha256": "2f92e4f6f3344718ad9f433ca239cf9bfeed55faf0f574a981c222d82f130273"
     }
   },
   {
@@ -21943,7 +21967,8 @@
       "src/versus_static_mesh_arrays.h",
       "src/versus_array_storage.h",
       "src/versus_malloc.h",
-      "src/versus_memory_operators.h"
+      "src/versus_memory_operators.h",
+      "src/versus_persistent_data_types.h"
     ],
     "rebuilt_symbol": "??_GUSPersistentData@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -21970,7 +21995,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "c5c3caf9dce62b7533aa76e3358f099790ee0323587b5f09e380ccf0b5c0167c"
+      "inputs_sha256": "418ebb18286b3554f72a2f34b51cc01d4278f1fffedb6f44393873a612053a12"
     }
   },
   {
@@ -21989,7 +22014,8 @@
       "src/versus_static_mesh_arrays.h",
       "src/versus_array_storage.h",
       "src/versus_malloc.h",
-      "src/versus_memory_operators.h"
+      "src/versus_memory_operators.h",
+      "src/versus_persistent_data_types.h"
     ],
     "rebuilt_symbol": "??1USPersistentData@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -21997,7 +22023,7 @@
     "identification": "Destructor of an SBase script class, called by the scalar deleting destructor in the class's vtable. The members it destroys are the string and array members the retail script package declares at those offsets",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6231": {
+      "$L6293": {
         "va": 280826460,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -22040,7 +22066,7 @@
     },
     "match": {
       "bytes_sha256": "ff1769d8bf5a1c1808fe921ccaeda7bcf7f260d401ee561882fdaa4a10ead381",
-      "inputs_sha256": "a4a3065bd0ce727c08391d70f9437f111b573fecd804f756bee99ed8971ea6bb"
+      "inputs_sha256": "08e8bea29dcc2df7528d591c811300203eceb9ead5e629144a729627e158c258"
     }
   },
   {
@@ -22048,7 +22074,9 @@
     "offset": 2026256,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASMagicEvent",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -22066,7 +22094,7 @@
     },
     "match": {
       "bytes_sha256": "ec25d0ada3ba50a9449c57c51eca7d20aa50666d3a87f5a5ee39ecf68c1f5c05",
-      "inputs_sha256": "5294c7bbd52567b23f9aa224b678bc65e89c05f864baf2e62468e0bb01ef0deb"
+      "inputs_sha256": "b889ff4320c8cd53a9f8bed2cca87355217f848b0bc28d6f846747212b231073"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -22889,7 +22917,9 @@
     "offset": 2026832,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASLiftDoor",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -22907,7 +22937,7 @@
     },
     "match": {
       "bytes_sha256": "52132c6764add5865dd3b76f2f8cada0bf76c6d0bbc780c843e7bfbae3c00e66",
-      "inputs_sha256": "ea2d4d57440ee3aa02a3e5e1e548763e442d65b15e459323671621919c741f3a"
+      "inputs_sha256": "54d14ee2e167a79af4527acafbc38d3fe81ea00734da8cbcfbfcd2b13a6165da"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -22997,7 +23027,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "024dd067ed516354ae1e78486516ed8fafb49d01a1c3164ebf377f147a2b9488"
+      "inputs_sha256": "92b9625629143562415507f029f1e2f3860584c6984749f56af5bdba0c59c148"
     }
   },
   {
@@ -23078,7 +23108,7 @@
     "identification": "ASLiftDoor::~ASLiftDoor at RVA 0x1eeda0 of the Versus executable. It installs the vtable at RVA 0x2fca10 (80 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the AMover destructor at RVA 0xa8490. Name: the UClass registration at RVA 0x1ed52d registers SBase.SLiftDoor (hardcoded name table), 0x4e8 bytes, with the placement constructor at RVA 0x1eed50, which installs this vtable.",
     "match": {
       "bytes_sha256": "fffeb8b8b35027a8338b408c52b7edd10143b01171dc198a190c4c34949d1649",
-      "inputs_sha256": "cdd3fab47c063a33145d9d823683bfcb686d3d89cb0b99ade73963c9a6135eaa"
+      "inputs_sha256": "407d93ead52abd7783e7ed5635564d63c6a75d43aed62c5ad2b8bc9ae567d620"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -23095,7 +23125,9 @@
     "offset": 2027024,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASLift",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -23113,7 +23145,7 @@
     },
     "match": {
       "bytes_sha256": "966ef6284ea8687fa610e7597805fd33467c46aad2a55c44e8ad79334beac38c",
-      "inputs_sha256": "705427e7b1fa88e39999a662da8fd1a79d7538b845d56c113523c9c96aa4b8c0"
+      "inputs_sha256": "335a8c0bf2570b7afd8c7e6489ce44b80d67e51419ca7bcaa7463f24246a29de"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -23201,7 +23233,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "372ad36f5a5f0fec0dbf0e2dcde46e9ee95f9f745db165272e2386f52c55e2b2"
+      "inputs_sha256": "cf359d24d0005c56047ef2558aac1e489f391c8b4bc4e8a197a358774ec14f3d"
     }
   },
   {
@@ -23288,7 +23320,7 @@
     "identification": "ASLift::~ASLift at RVA 0x1eee60 of the Versus executable. It installs the vtable at RVA 0x2fc8d0 (80 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the members at 0x4f4 (TArrayLtcg<UnkType_1EEFB0>, destructor RVA 0x1eeef0), 0x4e8 (TArrayLtcg<UnkType_4>, destructor RVA 0x17bf30) and calls the AMover destructor at RVA 0xa8490. Name: the UClass registration at RVA 0x1ed4d1 registers SBase.SLift (hardcoded name table), 0x510 bytes, with the placement constructor at RVA 0x1eee10, which installs this vtable. FAKEMATCH, open: the TArrayLtcg members stand for TArray<T> members whose destructors the link-time code generation gave a stack `this`; see src/versus_ltcg.h.",
     "match": {
       "bytes_sha256": "1fa50b8e644dbbae160f25b6453595cbe68f91c5dafade1ef0d6535732041330",
-      "inputs_sha256": "9830483c743abaaf249dd7f246748058ae25c6880355cf823bc45ac92d1a8107"
+      "inputs_sha256": "bd6007f092f491f963f8b7ee353e380764afe348561c44297feb7a9b6f6d3a15"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -23666,7 +23698,9 @@
     "offset": 2027536,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASInfirmary",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -23684,7 +23718,7 @@
     },
     "match": {
       "bytes_sha256": "b1f8cc6f46ed137b4e9bda5d182eebe78892283c8d5867e6f0a006e358634002",
-      "inputs_sha256": "01d26961d721b1374498a07f0fed60d04a2aae910ef51ecc511edb345a003d8a"
+      "inputs_sha256": "f5adb5fbf4887b7a31d461e7011cc6fd0fe0f993afe95ecbfac502c0d625464a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -23774,7 +23808,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "b03e1c7811f6819b8a7eb8da5dfd5a4dab5bd3b527ae40a34e27d7df5a0af70d"
+      "inputs_sha256": "3f7724111027162c522c42d52df5c5983db045ca5b371ba99f4c70bb60966d0e"
     }
   },
   {
@@ -23855,7 +23889,7 @@
     "identification": "ASInfirmary::~ASInfirmary at RVA 0x1ef060 of the Versus executable. It installs the vtable at RVA 0x2fc798 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the ASBasicGamePlayObject destructor at RVA 0x1edb90. Name: the UClass registration at RVA 0x1ed475 registers SBase.SInfirmary (hardcoded name table), 0x350 bytes, with the placement constructor at RVA 0x1ef010, which installs this vtable.",
     "match": {
       "bytes_sha256": "c5edefb15a704791d62f5a9d521c3f3f31ffb5b311ba1b209433bc601e6d12ef",
-      "inputs_sha256": "180ad5b83c672c899a09301d7b899c3edb339ec9c50972da0a270129301f7fc8"
+      "inputs_sha256": "582403e90df6d7093bd736387671c3fbfc418f0dfdafe2615bac466642434b1d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -23987,7 +24021,8 @@
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
       "src/versus_core_math.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_persistent_data_types.h"
     ],
     "rebuilt_symbol": "??0ASZoneTips@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -24136,7 +24171,7 @@
     },
     "match": {
       "bytes_sha256": "fb1379cb526a59b0da51cd5baf76e27a9b83e00fdcdf4cd3625420e7bfe18715",
-      "inputs_sha256": "d35515896457eb0dc2fecb4914be42055f0edf5b4e3f07290c17b9551ee60d16"
+      "inputs_sha256": "e54d6d3a01a9b9eb5c5a5972745bbd29127abc44f2971857cbb4f010641a5bf1"
     }
   },
   {
@@ -24254,7 +24289,9 @@
     "offset": 2028144,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASFlashGen",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -24272,7 +24309,7 @@
     },
     "match": {
       "bytes_sha256": "85fd03d403c073209e1ecbad9bba32ad99fe22c26eeacdd0b72a70e943ae7216",
-      "inputs_sha256": "2dd54f2276c39532c910220d7d5083faab5e260d3a6967b5ebc01b4575ca6407"
+      "inputs_sha256": "76b710e566aee129e01be35b13a25d1be525e7251207f2675d01d270ff3f71fb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -24362,7 +24399,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "d734d0d8969cdcb467da43a628d6a42f9a71cad00cf06f257137a6e8efb3ab8a"
+      "inputs_sha256": "7af5bb0ff4ac9c8fb1d61cb40d6a519a7f01c65dc8966ec919c5bf0ccfe75892"
     }
   },
   {
@@ -24443,7 +24480,7 @@
     "identification": "ASFlashGen::~ASFlashGen at RVA 0x1ef2c0 of the Versus executable. It installs the vtable at RVA 0x2fc528 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the ALight destructor at RVA 0xae280. Name: the UClass registration at RVA 0x1ed3c5 registers SBase.SFlashGen (hardcoded name table), 0x328 bytes, with the placement constructor at RVA 0x1ef270, which installs this vtable.",
     "match": {
       "bytes_sha256": "e156f78d5104e192605e7258bd3a5a8b1d471fbbde47d4f205f0c152e79ca144",
-      "inputs_sha256": "c9d4054ec80295eef529b8cb17d8f0f507874e95076dcaf9f45aa2488edbd714"
+      "inputs_sha256": "270401d7f1d4716df1102872f3913de41235ecde022f35a69e0f7c933a1c0123"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -24460,7 +24497,9 @@
     "offset": 2028336,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASTeamInfo",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -24478,7 +24517,7 @@
     },
     "match": {
       "bytes_sha256": "d84fa18b2fc7102e5105971322e9035be650e97b20ec36aa61796586b9b2fed1",
-      "inputs_sha256": "5ba5075ae98e3afba61d020d33d64841404e15c1db85260a854eaf590b9e20e7"
+      "inputs_sha256": "683bd1b2cc493ee4915e0e1e7b488118da159fcc20349e71ec10f445e1e4ded0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -24566,7 +24605,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "0e1ce3b4b2263dbc673d7d43b1f2ef43cb1106ca8915fbcc4b0b4bbf5e39c137"
+      "inputs_sha256": "2b04aab0147654899338bf2fe8129b0dcfe4ce6f6e9d36ab035585e88fef41c0"
     }
   },
   {
@@ -24661,7 +24700,7 @@
     "identification": "ASTeamInfo::~ASTeamInfo at RVA 0x1ef380 of the Versus executable. It installs the vtable at RVA 0x2fc3f0 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the members at 0x364 (TArrayLtcg<UnkType_4>, destructor RVA 0x17bf30), 0x354 (TArrayLtcg<UnkType_4>, destructor RVA 0x17bf30), 0x348 (TArray<FString>, destructor RVA 0xc5f0), 0x33c (TArrayLtcg<UnkType_4>, destructor RVA 0x17bf30), 0x330 (TArray<FString>, destructor RVA 0xc5f0), 0x324 (TArray<UnkType_4>, destructor RVA 0x1ef20) and calls the ATeamInfo destructor at RVA 0xac550. Name: the UClass registration at RVA 0x1ed369 registers SBase.STeamInfo (hardcoded name table), 0x378 bytes, with the placement constructor at RVA 0x1ef330, which installs this vtable. FAKEMATCH, open: the TArrayLtcg members stand for TArray<T> members whose destructors the link-time code generation gave a stack `this`; see src/versus_ltcg.h.",
     "match": {
       "bytes_sha256": "c2aeee39d2afc4cda50f2273d8f12bfd77891ecbd30f5425cc696f24fe005feb",
-      "inputs_sha256": "1620e1feaf65627cb3c39a786b8a4eab4bb9d5b8f7872abc8cb0d89ef5be406c"
+      "inputs_sha256": "b2009d70691736e485e8288ee1619b7e43c552ffed65ec163b98da168190bb08"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -24679,7 +24718,8 @@
     "size": 15,
     "inputs": [
       "src/versus_class_placement.c",
-      "src/versus_globals.h"
+      "src/versus_globals.h",
+      "src/versus_object_records.h"
     ],
     "rebuilt_symbol": "_place_USXBoxLiveRef",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -24693,7 +24733,7 @@
     },
     "match": {
       "bytes_sha256": "787584d2904c0a769685363b4d9ef7063b9bac2755cf2c2946cbe5a75c96b95c",
-      "inputs_sha256": "31c047c4e2a25c727b9bee641ceb606565e2ef61a5de3b63c367b39d230089ba"
+      "inputs_sha256": "8fcbaa9e9d384caac8fed6bf9e5f0f96e36a3863fa2f44dc08fc42cc68de028b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -24781,7 +24821,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "62967f7cd389bc4724db77d382e921dbf6634c849b6576d678fce59a13043c67"
+      "inputs_sha256": "17323eddad7c26fb7aaadd6e0a976f0a95f981d20812f81db93aece386921a5d"
     }
   },
   {
@@ -24868,7 +24908,7 @@
     "identification": "USXBoxLiveRef::~USXBoxLiveRef at RVA 0x1ef490 of the Versus executable. It installs the vtable at RVA 0x2fc398 (22 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the members at 0x5c (TArrayLtcg<UnkType_179000>, destructor RVA 0x19edb0), 0x50 (FString, destructor RVA 0x48b0), 0x44 (FString, destructor RVA 0x48b0) and calls the UObject destructor at RVA 0x15ee0. Name: the UClass registration at RVA 0x1ed30d registers SBase.SXBoxLiveRef (hardcoded name table), 0xb8 bytes, with the placement constructor at RVA 0x1ef450, which installs this vtable. FAKEMATCH, open: the TArrayLtcg members stand for TArray<T> members whose destructors the link-time code generation gave a stack `this`; see src/versus_ltcg.h.",
     "match": {
       "bytes_sha256": "89d36d66dea9730f25b2f4cc7674f33f22704b000b2234531d3b6b9f3501b9d6",
-      "inputs_sha256": "1d2f7e0c773224cf85a03a923df958fab885965f8dbb8625e7f076a63492fdae"
+      "inputs_sha256": "4a8cd067c35c32129cc4e9a445ece61d5674c34e036e80e732b85152d908a88b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25003,7 +25043,8 @@
     "size": 15,
     "inputs": [
       "src/versus_class_placement.c",
-      "src/versus_globals.h"
+      "src/versus_globals.h",
+      "src/versus_object_records.h"
     ],
     "rebuilt_symbol": "_place_USPlayerProfile",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25017,7 +25058,7 @@
     },
     "match": {
       "bytes_sha256": "e4286b2c9c82c2b8c2c97b0562f0e3f1568f5c6997c8fc0bba99f84a1e66bacd",
-      "inputs_sha256": "51b95fda449e29f1274af2185bd6ed76873dd74475e090ccf888a98d7768c0ae"
+      "inputs_sha256": "6f5f0055b5436ae5dc015250f1d05425c7f08e5e2e32b19be85d818c36a2c27f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25105,7 +25146,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "114017904d0451110e12de45e431d15590ddd09773715b5b8eec0aa178f95851"
+      "inputs_sha256": "d97afe64add059fb69b5469cc29a9dc4555a310f5008943d841dd9227eca640b"
     }
   },
   {
@@ -25192,7 +25233,7 @@
     "identification": "USPlayerProfile::~USPlayerProfile at RVA 0x1ef580 of the Versus executable. It installs the vtable at RVA 0x2fc340 (22 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the members at 0xd8 (TArray<FString>, destructor RVA 0xc5f0), 0x6c (FString, destructor RVA 0x48b0), 0x60 (FString, destructor RVA 0x48b0), 0x54 (FString, destructor RVA 0x48b0) and calls the UObject destructor at RVA 0x15ee0. Name: the UClass registration at RVA 0x1ed2b5 registers SBase.SPlayerProfile (hardcoded name table), 0xe4 bytes, with the placement constructor at RVA 0x1ef540, which installs this vtable.",
     "match": {
       "bytes_sha256": "463ba7b528a4803aa5a9ba24b93a601fca8443d83cfcd7dc2622a49d4b3b5e39",
-      "inputs_sha256": "e6eedde86189029a3d9172615804e9dd080082c1b6bdbcdc8df9ee58d5b6c6a8"
+      "inputs_sha256": "edd166eb9111ef563dda29e66d3ad8d3bef51fc8666b00c70c7ef42ee34fed9e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25209,7 +25250,9 @@
     "offset": 2029104,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASWeaponDefense",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25227,7 +25270,7 @@
     },
     "match": {
       "bytes_sha256": "00aaa116342fea9f918d0131f6ed71ad54b176f5bedcc47345078fc12cc82dba",
-      "inputs_sha256": "c9c47048c9417a978a3e3c5d17883e5a7d8bad385a48cb2ea5b7abd6534443d7"
+      "inputs_sha256": "2f9fd50ae927a1ab028b2f0cbb667f5ad04afc71958d94411798fd733efa7696"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25317,7 +25360,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "8c01225dd7fd45e32db52752ae0e1d4482f31bf59b89cdf35c57fb792a61e619"
+      "inputs_sha256": "01b8bec627f223302c6f223bfe6524186fbe788191f05ceca48ad923b28bbf18"
     }
   },
   {
@@ -25398,7 +25441,7 @@
     "identification": "ASWeapon::~ASWeapon at RVA 0x1ef680 of the Versus executable. It installs the vtable at RVA 0x2fc208 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the AInventory destructor at RVA 0xa30d0. Name: the UClass registration at RVA 0x1ed1a7 registers SBase.SWeapon (hardcoded name table), 0x37c bytes, with the placement constructor at RVA 0x1ef880, which installs this vtable.",
     "match": {
       "bytes_sha256": "53cc5c3484bb9aaaf487d47a857e9ab364f6df81877eafeb51c791c4acb299a3",
-      "inputs_sha256": "a07fc11ec497ef1c85936eefc247b177ab5fa49fea1fd073099efd96fae92727"
+      "inputs_sha256": "95789dc1057714a18eb578516a2eece14618afa2364310bcd1edb22ee9ff89ca"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25487,7 +25530,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "b56f4b6b865f6b567f203a967ace5ed707a3ceec011b4b36d22412222c5386ec"
+      "inputs_sha256": "c932eb14a6dbee6302c0ec68ed60810f08541226d6ed35c6d8e1bcfc434c6467"
     }
   },
   {
@@ -25570,7 +25613,7 @@
     "identification": "ASWeaponDefense::~ASWeaponDefense at RVA 0x1ef720 of the Versus executable. It installs the vtable at RVA 0x2fc0d0 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the members at 0x3d4 (FString, destructor RVA 0x48b0), 0x3c8 (FString, destructor RVA 0x48b0), 0x3bc (FString, destructor RVA 0x48b0) and calls the ASWeapon destructor at RVA 0x1ef680. Name: the UClass registration at RVA 0x1ed25c registers SBase.SWeaponDefense (hardcoded name table), 0x438 bytes, with the placement constructor at RVA 0x1ef630, which installs this vtable.",
     "match": {
       "bytes_sha256": "1ff4d342d6ef1f666c705468bf34dd99c5f9df23c762dc3434ed7550ceb7678e",
-      "inputs_sha256": "105f224ada032cee1c87a51896e5eab25a5b9440919de68af54123744a89e2c5"
+      "inputs_sha256": "9d5ed06bd5eba7d8bb46f5ca3b4cee83f7903ef03f98ddaff813c49883bb2c52"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25587,7 +25630,9 @@
     "offset": 2029504,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASWeaponAttaque",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25605,7 +25650,7 @@
     },
     "match": {
       "bytes_sha256": "aef012144c771dc771ee2688d5ff2d344567ec41795ab8ae8d7ac64e0e6fb892",
-      "inputs_sha256": "02d6fc50bd1240d098f288f9b28d9507a03a692b0051a4c5c3a867adf4358e7e"
+      "inputs_sha256": "a1d9f6524dd601fe8cf7964b588a31ec72f4f7e02c48f935420a47372b55eaf2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25695,7 +25740,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "c3cc32c81cc84b297aa98112fcc3d28f1698a73d59beb80d9debfd140a36f8a0"
+      "inputs_sha256": "92f57c0752bc104e09cb6be043551198de77e877e1fedc433d676f1320e5bd9e"
     }
   },
   {
@@ -25776,7 +25821,7 @@
     "identification": "ASWeaponAttaque::~ASWeaponAttaque at RVA 0x1ef810 of the Versus executable. It installs the vtable at RVA 0x2fbf98 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the ASWeapon destructor at RVA 0x1ef680. Name: the UClass registration at RVA 0x1ed203 registers SBase.SWeaponAttaque (hardcoded name table), 0x3b0 bytes, with the placement constructor at RVA 0x1ef7c0, which installs this vtable.",
     "match": {
       "bytes_sha256": "a600d8471bde0641e2136a8cf94b186196bb0658c59a8770afc24bf33dc19339",
-      "inputs_sha256": "b71e8872cca6cb40a9e34d4aeff935dfdb231b1a0865543c2a6504326a03c56f"
+      "inputs_sha256": "5419f3173bafcbda51343a5b1b673adb557d7c09c9aadccdda4c1de236e2a3ce"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25793,7 +25838,9 @@
     "offset": 2029696,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASWeapon",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25811,7 +25858,7 @@
     },
     "match": {
       "bytes_sha256": "47077559191abb7e3341c1ae402e8f140314f51b6397a587e0e825bd0a231584",
-      "inputs_sha256": "8b174a90c56cbc7a6a8137ece399b9605fe0d324105a34a2057733a506e507ad"
+      "inputs_sha256": "c8c4a7784b8fa832ab316bc400f1bc892f9ff755caf51ae8855feeb63d08d432"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25827,7 +25874,9 @@
     "offset": 2029728,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASWeaponDefenseDummy",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25845,7 +25894,7 @@
     },
     "match": {
       "bytes_sha256": "494dabea6a746f3d2270e7d47b87458f64edb048662b8a852a0e693eb3d40b9e",
-      "inputs_sha256": "c585d69a6ddd8b39fe3ced1a2581051e745162fa1c41ebdfff0e059e3a56b659"
+      "inputs_sha256": "00cb0af79fdb793c176b352a1a32979aa9c35fe95227ba6466a32970e983158f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -25935,7 +25984,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "c6e0abe4ed22311ac2080b16585f03f3832b66c4d76b2523b6facf0f6fc1ee85"
+      "inputs_sha256": "88163b4828c6ea629e34c8a0513c39cb61f56329a9f3294397a32a8d8dc35dce"
     }
   },
   {
@@ -26016,7 +26065,7 @@
     "identification": "ASWeaponDefenseDummy::~ASWeaponDefenseDummy at RVA 0x1ef8f0 of the Versus executable. It installs the vtable at RVA 0x2fbe60 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the AActor destructor at RVA 0x925d0. Name: the UClass registration at RVA 0x1ed14b registers SBase.SWeaponDefenseDummy (hardcoded name table), 0x318 bytes, with the placement constructor at RVA 0x1ef8a0, which installs this vtable.",
     "match": {
       "bytes_sha256": "76c82a38a19e81c64558d51bdfd94192cbbae02ad2a197948271e7c3a8048571",
-      "inputs_sha256": "e6535e400b511f05d9aeab4931268db164341febfb48b17c37d090643f00d93f"
+      "inputs_sha256": "e773552902913a22cbde7791ef5a42afa89c8a313fc436e6e98e78db317ea2b4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26033,7 +26082,9 @@
     "offset": 2029920,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASVolumetricSensor",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26051,7 +26102,7 @@
     },
     "match": {
       "bytes_sha256": "637a2b6009448103b2f6a7ad0082f5d656813fd5e6d970b9aa72ee0354fd5575",
-      "inputs_sha256": "35fddf47860e741835cd1c09582122900052d8f943add6861bbdf09551044992"
+      "inputs_sha256": "92b396e3c34a36e45f80f3370516de1ad5cd0557384aeb5561ba5a172a1ee45a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26137,7 +26188,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "c53718bf1c8cd20e1ee697a53249fb580c39f8902decea7ff9a2c7b5f5a0d3cd"
+      "inputs_sha256": "4e07565d1e85c0fb52634d1869bf428c916a1599d05510a9077a7f89a1404978"
     }
   },
   {
@@ -26218,7 +26269,7 @@
     "identification": "ASVolumetricSensor::~ASVolumetricSensor at RVA 0x1ef9b0 of the Versus executable. It installs the vtable at RVA 0x2fbd28 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the member at 0x344 (TArrayLtcg<UnkType_4>, destructor RVA 0x17bf30) and calls the ASBasicGamePlayObject destructor at RVA 0x1edb90. Name: the UClass registration at RVA 0x1ed0ef registers SBase.SVolumetricSensor (hardcoded name table), 0x37c bytes, with the placement constructor at RVA 0x1ef960, which installs this vtable. FAKEMATCH, open: the TArrayLtcg members stand for TArray<T> members whose destructors the link-time code generation gave a stack `this`; see src/versus_ltcg.h.",
     "match": {
       "bytes_sha256": "04c703f8fc9105887759328407c4b837b5e5f4d935ccaf56594f18ebb22fdc05",
-      "inputs_sha256": "2d0aa909d21564c24e0cead7610aa98b5b75be27abd4303d390150b8e2a7833a"
+      "inputs_sha256": "bd9304479ecc8d89087ab0e4803455cf20d703944d14e1e72cf91ba307f5d7fb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26235,7 +26286,9 @@
     "offset": 2030128,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASTriggerLight",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26253,7 +26306,7 @@
     },
     "match": {
       "bytes_sha256": "2261348b41c3df6cd4ed12167ee84beccbe1e3d593c8977a3a1e4ff8c83b7086",
-      "inputs_sha256": "0cd076b71bb5d9dac1d5f5969b410eabf3c8943751073e7df0787d0d57b88040"
+      "inputs_sha256": "916515d2d5f16606b4e1e5225f13c60e10d81f68d762f13f61cba6e1ddd64901"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26339,7 +26392,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "bd87746771d0745de142167e39180d6d665aa8907334e2e923077244fdbd26e2"
+      "inputs_sha256": "d1380908cea8e467f39627414ce14349be4631ca7e1d121218846fe1e772dd84"
     }
   },
   {
@@ -26420,7 +26473,7 @@
     "identification": "ASTriggerLight::~ASTriggerLight at RVA 0x1efa80 of the Versus executable. It installs the vtable at RVA 0x2fbbf0 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the member at 0x30c (TArrayLtcg<UnkType_4>, destructor RVA 0x17bf30) and calls the ALight destructor at RVA 0xae280. Name: the UClass registration at RVA 0x1ed093 registers SBase.STriggerLight (hardcoded name table), 0x32c bytes, with the placement constructor at RVA 0x1efa30, which installs this vtable. FAKEMATCH, open: the TArrayLtcg members stand for TArray<T> members whose destructors the link-time code generation gave a stack `this`; see src/versus_ltcg.h.",
     "match": {
       "bytes_sha256": "a16a7f0d40931fa4068afa4edbe45f134cb2fa5ffe6622cbed125e67f11aaefb",
-      "inputs_sha256": "40f780f3ff1cd022aefbfb6eb6901d326569121ff7db582f11408e6a3aadd770"
+      "inputs_sha256": "9a34882c7f4374d5146abc6d7c61ebeeda2c80e35df8158fb7fbb5376d8ebc93"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26437,7 +26490,9 @@
     "offset": 2030336,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASTriggerInteraction",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26455,7 +26510,7 @@
     },
     "match": {
       "bytes_sha256": "b0fb5d163ddc1043cf2654c5cae440557d32448d3bbe08b8c573fae4b72341d0",
-      "inputs_sha256": "0be0d96eeb6ec7e77173283e70d7c0c9bb568d797b0ce58dc457ce505aad8a7a"
+      "inputs_sha256": "70c3632107a0c92a25dae49eb4ebbd2b7e40c99dbdc9f274ca6d3bfcb91f6acd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26545,7 +26600,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "53f8a20f8a20b4fdb6d17a141d4c6e1e3e2adb4ed36c1561c9dfa0b5e9348a7a"
+      "inputs_sha256": "127be06e8b8d5d2d4781a34685c0da35fcd1d9bf29ddf273f941caba975a3cd5"
     }
   },
   {
@@ -26626,7 +26681,7 @@
     "identification": "ASTriggerInteraction::~ASTriggerInteraction at RVA 0x1efb50 of the Versus executable. It installs the vtable at RVA 0x2fbab0 (80 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the ASInteractObject destructor at RVA 0x1eda20. Name: the UClass registration at RVA 0x1ed037 registers SBase.STriggerInteraction (hardcoded name table), 0x380 bytes, with the placement constructor at RVA 0x1efb00, which installs this vtable.",
     "match": {
       "bytes_sha256": "859793a37cbc8facc2b793bdbe37f7dc2e8a6a52872014222aaa9276b177727d",
-      "inputs_sha256": "68aca745389ff17b493eaa2c5829c3ddb1dce04a11c766cbdc9f7e0b4602d42e"
+      "inputs_sha256": "42c53c9f5cdbe667014b4418716ded7bba88c8358c8467f4aa35084c25b5d124"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26643,7 +26698,9 @@
     "offset": 2030528,
     "size": 40,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASStickyCamEmitter",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26661,7 +26718,7 @@
     },
     "match": {
       "bytes_sha256": "1c88b1553eca2efe36d294d43ad92da86fbf69fd5c6f9141e6cdd9394ea4dc22",
-      "inputs_sha256": "f6173179f6e67ec2ed08208ff72dcb7aa3486ce4e10ee3989658b295710a8a5e"
+      "inputs_sha256": "e40af68f4daae441a2df258232f69f8b320a8488288937026fc5ba09d4d4ec68"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26751,7 +26808,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "25698e4ee61ded1b16a8e93eabc5f2ea5fc011ed4438ba4efa16866eeb7ab043"
+      "inputs_sha256": "dd83c4c7d0d2bef6c1a4006102dc634aaf8bbd4cc7c112313a61fb68ba828e08"
     }
   },
   {
@@ -26832,7 +26889,7 @@
     "identification": "ASStickyCamEmitter::~ASStickyCamEmitter at RVA 0x1efc20 of the Versus executable. It installs the vtable at RVA 0x2fb968 (81 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the AEmitter destructor at RVA 0xa82d0. Name: the UClass registration at RVA 0x1ecfdb registers SBase.SStickyCamEmitter (hardcoded name table), 0x390 bytes, with the placement constructor at RVA 0x1efbc0, which installs this vtable.",
     "match": {
       "bytes_sha256": "cf8694220dd1553b8017a88fdc0ab5a772d9ea25f0ef9fa830dc2b9ded115e99",
-      "inputs_sha256": "80add7d2a4d285ab85f1c3d3f52e12bb7e6f1e263ae375620f297b7d075d4c83"
+      "inputs_sha256": "9601bbe4a7c77c8439acb25bfa3421b93305fda946ec588eaf49ed96825fc76d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26849,7 +26906,9 @@
     "offset": 2030736,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASSpyBulletLauncher",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26867,7 +26926,7 @@
     },
     "match": {
       "bytes_sha256": "f5263b168dd0e0dd94877f1f5e93d2e7ce97d5c4c6a65a454467a3d3565fb210",
-      "inputs_sha256": "1ef012e8bf816470d71b49d6534ab8685aca29e3aa0cbaf95f5d82b5387dab91"
+      "inputs_sha256": "7def4b6ad01b5355b9cd3199990c1c7d54871b37a11a448867597b3d3c5d8574"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26957,7 +27016,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "08627eef7a86a185c053e4e7ceae9aca83330bdaaac31f2814c52d31f3f4920b"
+      "inputs_sha256": "16ca0d04555d5b280a560663773b9ee51c4e833714d86709042223dce33c2b49"
     }
   },
   {
@@ -27038,7 +27097,7 @@
     "identification": "ASGadget::~ASGadget at RVA 0x1efce0 of the Versus executable. It installs the vtable at RVA 0x2fb830 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the AInventory destructor at RVA 0xa30d0. Name: the UClass registration at RVA 0x1ebbcd registers SBase.SGadget (hardcoded name table), 0x350 bytes, with the placement constructor at RVA 0x1f2fb0, which installs this vtable.",
     "match": {
       "bytes_sha256": "a0c8c649a72cdfa8d722b0f12e11c69b6ce51ae2ba0a9632fc91c325511901f2",
-      "inputs_sha256": "a0620b1388abc6f4f4736400a5eb092a49744f4eca67754a332d9153fd40e691"
+      "inputs_sha256": "3af6a2ad8ded33a5c26ef7761c269adaf9a71f0e03feb6bad954549665712d69"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -27125,7 +27184,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "edca406446316a8e7946d75b924dcbbe68b4030b2839df8a690bf1221bd7ccba"
+      "inputs_sha256": "0c4d6ef90f8ca34bc5bf58e72a447b33ead6fd639198fcd25462caff5229cd4d"
     }
   },
   {
@@ -27206,7 +27265,7 @@
     "identification": "ASSpyBulletLauncher::~ASSpyBulletLauncher at RVA 0x1efd80 of the Versus executable. It installs the vtable at RVA 0x2fb6f8 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the member at 0x35c (FString, destructor RVA 0x48b0) and calls the ASGadget destructor at RVA 0x1efce0. Name: the UClass registration at RVA 0x1ecf7f registers SBase.SSpyBulletLauncher (hardcoded name table), 0x368 bytes, with the placement constructor at RVA 0x1efc90, which installs this vtable.",
     "match": {
       "bytes_sha256": "103b9f035304e02002463b237a74c49f225623898b2c380cc6f5b7214d9ff07c",
-      "inputs_sha256": "ac5ab6d216680a1f52675608eba9f3943b3e54799e3d2de2ef5cc9e90e61c4fc"
+      "inputs_sha256": "022ce367614fc967cab56f2d36656a22e3fb91bd042535516b0bf9e79aa53f6d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -27223,7 +27282,9 @@
     "offset": 2031104,
     "size": 40,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASSmokeLaunchEmitter",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -27241,7 +27302,7 @@
     },
     "match": {
       "bytes_sha256": "2769f00c78fe21cb41a6b5327f4f0682bf5d6ccc52e204a8b885fc9954ef7f68",
-      "inputs_sha256": "9e68c0244924d2bdbe3d003eff917612c003083ee83ce6f1befc54c6ecb3b8e9"
+      "inputs_sha256": "f55b0ddedcda3013e79fd548328678bcaec4d6c1991fec6cb92c1b339d20a9ff"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -27331,7 +27392,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "2edad5a23c1dc405a249218186bc1ea3223f93f155896a013d55eebe02b2da0a"
+      "inputs_sha256": "977ff81c583eb05d1f9c4596c4dc3b062b8c52b9dcfd794528ce0fd35f11b0a7"
     }
   },
   {
@@ -27412,7 +27473,7 @@
     "identification": "ASSmokeLaunchEmitter::~ASSmokeLaunchEmitter at RVA 0x1efe60 of the Versus executable. It installs the vtable at RVA 0x2fb5b0 (81 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the AEmitter destructor at RVA 0xa82d0. Name: the UClass registration at RVA 0x1ecf26 registers SBase.SSmokeLaunchEmitter (hardcoded name table), 0x364 bytes, with the placement constructor at RVA 0x1efe00, which installs this vtable.",
     "match": {
       "bytes_sha256": "ce5d80c7bfdfc1fbe2fda205ebeb5257d9fba4a72d9928f3d73edaacce219887",
-      "inputs_sha256": "ff23d5fee25ecab2eddeb759f8acaac884f01c1c6e2750391ede80db58c015b9"
+      "inputs_sha256": "67733eabfdb3e56db8d252e0839a14fca0f53a650b035cc8623e49e78bb5bce3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -27429,7 +27490,9 @@
     "offset": 2031312,
     "size": 40,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASSmokeEmitter",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -27447,7 +27510,7 @@
     },
     "match": {
       "bytes_sha256": "f2aa22de8484e435256e9f8e554a8d839d17510295eae6fa93486e8f8a3dbae0",
-      "inputs_sha256": "35851f4aa22560d3e6aed4f205742561ff2f6037ac472b2129d41ea4e7ba0b81"
+      "inputs_sha256": "50470335388f1307c1bd5d673557ec1ca73c6dfad85dd089e9c5fda761cba336"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -27537,7 +27600,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "0a249b894333dfdd90c9a30d8c96a97fad5119299fd7909bdb4b2cd9ba684ee3"
+      "inputs_sha256": "a4e8b1e351473508663f5a336b7f3783b79000d50cee4ebb990231e31263aa76"
     }
   },
   {
@@ -27618,7 +27681,7 @@
     "identification": "ASSmokeEmitter::~ASSmokeEmitter at RVA 0x1eff30 of the Versus executable. It installs the vtable at RVA 0x2fb468 (81 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the AEmitter destructor at RVA 0xa82d0. Name: the UClass registration at RVA 0x1ecece registers SBase.SSmokeEmitter (hardcoded name table), 0x380 bytes, with the placement constructor at RVA 0x1efed0, which installs this vtable.",
     "match": {
       "bytes_sha256": "e609470034cfce99186c4e54f11f3978ac5a79cf4a440c4728b4f5a2290cbd2c",
-      "inputs_sha256": "8aab52f05a3a935db089ec012d33cf3d3c418a38492f85ed7f47ecbe26577d11"
+      "inputs_sha256": "b2fe7b6a4957380a27629f10f47183e87c6b4e535cd27e209c69ad11b557d66b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -27635,7 +27698,9 @@
     "offset": 2031520,
     "size": 20,
     "inputs": [
-      "src/versus_actor_placement.c"
+      "src/versus_actor_placement.c",
+      "src/versus_object_records.h",
+      "src/versus_object_tables.h"
     ],
     "rebuilt_symbol": "_place_ASSavedMove",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -27653,7 +27718,7 @@
     },
     "match": {
       "bytes_sha256": "a977fdff883f02a4a7b3212adefc98742c744fbbbddc2daa30ee07af80d4a2bd",
-      "inputs_sha256": "ab44bf6d52ab60c69a5222e2d1cc1197eb7ac2a1981c9fd8cb7b7bc9d8b91987"
+      "inputs_sha256": "3f52b23172e3a8b4f6253637d4875dcb1ed3aa633ac2574f102f26d9a3978dc7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -27743,7 +27808,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "061f358ce2527253d8ae18cfd749299e1679ad32b477047d124113a2ac174548"
+      "inputs_sha256": "e7f57cdc9ba48ee44f3a92c727124319f37cbeb6da3d1f8ca13d4164df852048"
     }
   },
   {
@@ -27824,7 +27889,7 @@
     "identification": "ASSavedMove::~ASSavedMove at RVA 0x1efff0 of the Versus executable. It installs the vtable at RVA 0x2fb330 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the AInfo destructor at RVA 0xa6850. Name: the UClass registration at RVA 0x1ece76 registers SBase.SSavedMove (hardcoded name table), 0x310 bytes, with the placement constructor at RVA 0x1effa0, which installs this vtable.",
     "match": {
       "bytes_sha256": "8e3ba15fca5aad3b7b8d37ae5424becbab82f65f8f0ef8995904103a98bf6bfe",
-      "inputs_sha256": "f3420f7958ac8f65837fbcc4afad48ae61ebf158897be560f4defe549b7d7bf5"
+      "inputs_sha256": "9bcc08f3dd284ccc8543c07a6c88bf1ba5eba11237c6d896b26b407c115834d7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

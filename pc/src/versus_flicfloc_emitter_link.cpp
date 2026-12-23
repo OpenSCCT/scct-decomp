@@ -4,6 +4,7 @@
 // unit of its own at the RVA given above it.
 #define VERSUS_VECTOR_SCALE_BY_CALLED   // retail calls the copy out of line
 #include "versus_flicfloc_emitter_types.h"
+#include "versus_random.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
@@ -31,8 +32,6 @@ __declspec(noinline) FLOAT appFrand()
     return rand() * (1.0f / 32768.0f);
 }
 
-extern INT GSRandSeed;
-extern FLOAT GSRandTemp;
 inline INT appFloor(FLOAT Value) { return (INT)floor(Value); }
 
 // RVA 0xf450

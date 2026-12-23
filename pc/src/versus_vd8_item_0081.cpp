@@ -56,7 +56,7 @@ inline QWORD MakeCacheID(DWORD Base)
     return (GCacheIdCounter++ * 0x100) + Base;
 }
 
-// Neutral name; chain node whose deleting destructor is at 0x146700 (versus_node_chain_deletion.c).
+// Neutral name; chain node whose deleting destructor is at 0x146700 (versus_vertex_pool_cleanup.cpp).
 class UnnamedNode_146650 {
 public:
     QWORD               CacheId;

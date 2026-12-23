@@ -23,4 +23,23 @@ extern DWORD GUglyHackFlags;
 
 extern TCHAR GCmdLine[];
 
+class FCriticalLock;
+class FCustomHeap;
+struct FLetterText;
+extern INT GUnknown_10c8bbf4;
+extern DWORD GUnknown_96910;
+extern const DWORD GAbsMask[4];
+extern const short ClassPrimeTable[];
+extern const FLetterText UpperLetterText;    // "X"
+extern const FLetterText LowerLetterText;    // "x"
+extern FCriticalLock *GResolveLock;
+extern FCustomHeap *GCustomHeap;
+extern INT GLastCapture;
+extern INT GLastRead;
+extern TCHAR GStaticStrings[256][1024];
+extern DWORD GStaticStringIndex;
+extern UBOOL GLazyLoadEnabled;
+extern DWORD GLazyLoadFlags;
+extern int GUnnamedValue_59a0;
+
 #endif // VERSUS_CORE_GLOBALS_H

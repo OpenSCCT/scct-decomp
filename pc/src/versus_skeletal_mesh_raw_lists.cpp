@@ -5,6 +5,7 @@
 #include "unreal_types.h"
 #include "versus_app_memzero.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 
@@ -67,10 +68,6 @@ public:
         (*this)(Index) = Item;
         return Index;
     }
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
 };
 
 template <class T> class TLazyArray {
@@ -247,7 +244,8 @@ void USkeletalMesh::ReconstructRawMesh()
         RawWedges.Items.AddItem(Wedge);
     }
     for (INT i = 0; i < unk_1b8.Num(); i++) {
-        FVector Point = unk_1b8(i);
+        FVector Point;
+        Point = unk_1b8(i);
         RawPoints.Items.AddItem(Point);
     }
     for (INT i = 0; i < unk_b0.Num(); i++)

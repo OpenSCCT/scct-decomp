@@ -39,7 +39,7 @@ public:
         const char* Second, int Number );
     bool SendLobbyRequest21( int RoomId, int ServerId, const void* Block, int BlockSize,
         unsigned short Kind, const char* Text );
-    bool AskLadderGroup( const char* Name, bool bFlag );
+    bool SetLadderGroup( const char* Name, bool bFlag );
     bool AskPlayers( const char** Names, unsigned Count );
     bool AskPlayersInfo( const char** Names, unsigned Count );
 

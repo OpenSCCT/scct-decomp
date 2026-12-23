@@ -17,7 +17,7 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 #include "versus_core_output_device.h"
-
+#include "versus_stock_class_objects.h"
 
 class UObject;
 class UClass;
@@ -135,8 +135,6 @@ public:
     DWORD ActorBits0 : 15;              // 0x2e8
     DWORD bDeleteMe : 1;                // 0x2e8 bit 15 (neutral guess at the name)
 };
-
-extern UClass UMeshInstance_PrivateStaticClass;     // 0x10cbf1f0
 
 class UMesh : public UObject
 {

@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"
+#include "versus_stock_class_objects.h"
 
 
 // The check result; only the three dwords at +0x2c are set by its
@@ -55,7 +56,6 @@ struct UClass
 
 // Static class objects passed to IsA (0x10cc1568 and 0x10cc03e8).
 extern UClass Unnamed_10cc1568;
-extern UClass Unnamed_10cc03e8;
 
 class AActor
 {
@@ -157,12 +157,12 @@ UBOOL AActor::IsOverlapping(AActor* Other, FCheckResult* Hit)
 
     AActor* PrimitiveActor;
     AActor* BoxActor;
-    if (IsA(&Unnamed_10cc03e8))
+    if (IsA(&AProjector_PrivateStaticClass))
     {
         PrimitiveActor = this;
         BoxActor = Other;
     }
-    else if (Other->IsA(&Unnamed_10cc03e8))
+    else if (Other->IsA(&AProjector_PrivateStaticClass))
     {
         PrimitiveActor = Other;
         BoxActor = this;

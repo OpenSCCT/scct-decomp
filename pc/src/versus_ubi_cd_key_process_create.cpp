@@ -3,12 +3,7 @@
 // Every process that was made is kept in a map that owns it. The names of the functions are
 // invented. guess: the inline helpers, a map made on first use and passed on in one expression,
 // are read from how the stack slots are shared, as in versus_ubi_crypto_create.cpp.
-#include "versus_ubi_cd_key_client.h"
-#include "versus_ubi_pointer_map.h"
-
-typedef clPointerMap<void*, CCDKeyProcess*> CdKeyProcessMap;
-
-extern CdKeyProcessMap* GCdKeyProcesses;    // 0x10c74e84: every CCDKeyProcess that exists
+#include "versus_ubi_cd_key_processes.h"
 
 // OwnedMap: the map a process is entered in.
 // FAKEMATCH: the original has one more level of inlining where a map is made or returned. This
@@ -46,4 +41,25 @@ CCDKeyProcess* __stdcall UbiCreateCdKeyProcess( unsigned short Port )
     }
     KeepProcess( CreatedMap( GCdKeyProcesses ), Process );
     return Process;
+}
+
+// UbiReleaseCdKeyProcess: deletes one that was handed out, and the map with the last of them.
+void __stdcall UbiReleaseCdKeyProcess( CCDKeyProcess* Process )
+{
+    if ( GCdKeyProcesses != 0 ) {
+        GCdKeyProcesses->Erase( Process );
+        if ( GCdKeyProcesses->size() == 0 ) {
+            delete GCdKeyProcesses;
+            GCdKeyProcesses = 0;
+        }
+    }
+}
+
+// UbiReleaseCdKeyProcesses: deletes the map with all of them.
+void UbiReleaseCdKeyProcesses()
+{
+    if ( GCdKeyProcesses != 0 ) {
+        delete GCdKeyProcesses;
+        GCdKeyProcesses = 0;
+    }
 }

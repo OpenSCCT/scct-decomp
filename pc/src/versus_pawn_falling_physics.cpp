@@ -1,8 +1,8 @@
 // versus_pawn_falling_physics.cpp -- drops an SBasePawn under gravity
 #include "versus_pawn_falling_layout.h"
+#include "versus_render_globals.h"
 
 // How far a wall is felt for beyond the pawn and how much its sides are drawn in. Name invented.
-extern FLOAT WallMargin;
 
 #define MINFLOORZ      0.7f         // names invented
 #define FALLGRAVITY    -1500.f

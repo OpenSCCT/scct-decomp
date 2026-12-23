@@ -5,6 +5,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
 #include "versus_core_math.h"
+#include "versus_engine_globals.h"
 
 
 // UnMath.h: intersection of the line Point1-Point2 with Plane (an out-of-line copy, RVA 0xe7670).
@@ -262,7 +263,6 @@ struct ULevel_e77d0 {
     BYTE unk_14[0x2c - 0x14];
     ALevelInfo_e77d0 **Actors;         // +0x2c (Actors TArray data)
 };
-extern INT GCounter_e77d0;             // 0x10c925a4
 void AfterTick_e77d0();                // FUN_1091b510
 
 // Reflected vtable slot 54 (neutral names).
@@ -270,7 +270,7 @@ void UGameEngine::Tick_e77d0(void *InOwner, void *InLevel)
 {
     UnnamedOwner_e77d0 *Owner = (UnnamedOwner_e77d0 *)InOwner;
     ULevel_e77d0 *Level = (ULevel_e77d0 *)InLevel;
-    GCounter_e77d0++;
+    GObjBeginLoadCount++;
     Owner->Sink->Add(Level->Value);
     Owner->Sink->Add(Level->Actors[0]->Mid->Inner->Value);
     Owner->Sink->Flush();

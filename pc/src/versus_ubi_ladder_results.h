@@ -42,6 +42,7 @@ public:
 
     int AddProperty( const clDataText& Name, const clDataText& Value );
     int AddEntry( const ExtAlloc::vector<clDataText>& Values );
+    int GetId() const;
     int Count() const;
     int Seek( unsigned int Index );
     int Next();

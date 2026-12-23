@@ -1,6 +1,6 @@
 // versus_ubi_service_client_destructor.cpp -- the end of the ubi.com library's services client
 
-#include "versus_ubi_service_client.h"
+#include "versus_ubi_services.h"
 
 // ServiceClient::~ServiceClient: deletes the proxy, the current message, the library's own
 // callbacks and the ladder request; the two maps delete what they own.

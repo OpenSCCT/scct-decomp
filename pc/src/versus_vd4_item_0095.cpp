@@ -12,6 +12,7 @@
 #include "versus_malloc.h"
 #include "versus_core_unknown.h"
 #include "versus_core_archive.h"
+#include "versus_core_globals.h"
 typedef unsigned __int64 QWORD;
 
 // Core is built with 4-byte packing (FStateFrame::ProbeMask sits at 0x1c).
@@ -137,7 +138,6 @@ public:
     static UObject *GObjHash[4096];
     static UBOOL GObjInitialized;
 };
-extern UBOOL GIsCriticalError;
 
 class UStruct : public UObject
 {

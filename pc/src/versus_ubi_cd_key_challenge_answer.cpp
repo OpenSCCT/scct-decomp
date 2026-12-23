@@ -12,11 +12,11 @@ struct ChallengeData {
     unsigned Size;
 };
 
-// CCDKeyProcess::SendDisconnection: tells a server that a user it knows has left.
-// Its own record is AnswerStatus in versus_ubi_cd_key_requests.cpp. It stands here too because the
+// CCDKeyProcess::AnswerStatus: answers the server's question about a player.
+// It is recorded from versus_ubi_cd_key_requests.cpp. It stands here too because the
 // first function that makes a clDataList decides how the compiler builds the ones after it.
-int CCDKeyProcess::SendDisconnection(
-    const UbiAddress* To, unsigned char* AuthorizationId, int Reason )
+int CCDKeyProcess::AnswerStatus(
+    const UbiAddress* To, unsigned char* AuthorizationId, unsigned long Status )
 {
     int User = 0;
 
@@ -26,15 +26,15 @@ int CCDKeyProcess::SendDisconnection(
     }
 
     clDataList Fields;
-    clDataList Status;
+    clDataList Values;
     clDataList Message;
 
     Message.Add( User );
-    Message.Add( RequestStatus );
+    Message.Add( KindStatus );
     Message.Add( 1 );
-    Status.Add( Reason );
+    Values.Add( (int)Status );
     Fields.Add( 38 );
-    Fields.Add( Status );
+    Fields.Add( Values );
     Message.Add( Fields );
     Socket->Post( To->Host, To->Port, Message );
     return User;
@@ -69,7 +69,7 @@ void CCDKeyProcess::HandleChallenge(
     unsigned short Kind = TakeChallengeKind( Request );
 
     switch ( Kind ) {
-    case RequestActivation:
+    case KindActivation:
         if ( Answer == AnswerFailure ) {
             Result.bSuccess = false;
             Fields.GetNumber( &Error, 0 );
@@ -83,8 +83,8 @@ void CCDKeyProcess::HandleChallenge(
             if ( !Fields.GetBytes( Challenge.Data, Challenge.Size, 0 ) ) {
                 return;
             }
-            if ( Hash( Challenge.Data, Challenge.Size, unk_85, strlen( unk_85 ), Digest )
-                && Hash( unk_64, strlen( unk_64 ), unk_85, strlen( unk_85 ), KeyDigest ) ) {
+            if ( Hash( Challenge.Data, Challenge.Size, Key.Game, strlen( Key.Game ), Digest )
+                && Hash( Key.Key, strlen( Key.Key ), Key.Game, strlen( Key.Game ), KeyDigest ) ) {
                 SendActivation( Request, From, KeyDigest, Digest );
             } else {
                 Result.bSuccess = false;
@@ -94,7 +94,7 @@ void CCDKeyProcess::HandleChallenge(
             }
         }
         break;
-    case RequestAuthorization:
+    case KindAuthorization:
         if ( Answer == AnswerFailure ) {
             Result.bSuccess = false;
             Fields.GetNumber( &Error, 0 );
@@ -108,13 +108,13 @@ void CCDKeyProcess::HandleChallenge(
             if ( !Fields.GetBytes( Challenge.Data, Challenge.Size, 0 ) ) {
                 return;
             }
-            if ( !Hash( Challenge.Data, Challenge.Size, unk_ad, strlen( unk_ad ), Digest ) ) {
+            if ( !Hash( Challenge.Data, Challenge.Size, Activation.Text, strlen( Activation.Text ), Digest ) ) {
                 Result.bSuccess = false;
                 Result.Error = ErrorBadAnswer;
                 OnAuthorization( Result, From, AuthorizationId );
                 RemoveRequest( Request );
             } else {
-                SendAuthorization( Request, From, unk_9d, Digest );
+                SendAuthorization( Request, From, Activation.Id, Digest );
             }
         }
         break;

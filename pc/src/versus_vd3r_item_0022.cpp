@@ -10,6 +10,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_memory_operators.h"
+#include "versus_core_globals.h"
 
 
 // FArray from Unreal Engine 2; Add is the published add_array (RVA 0x44e0),
@@ -133,7 +134,6 @@ public:
     UnnamedHook_5c20* Hook;                 // 0x1c
     DWORD NodeFields2[8];
 };
-extern DWORD GUnnamedNodeValue;             // retail 0x10c91c10
 
 // Member of the base at 0x44 (constructor at RVA 0x59a0, destructor at RVA
 // 0x5940): a list node followed by six callbacks.
@@ -141,7 +141,7 @@ class UnnamedMember44_5c20 : public UnnamedNode_4cd0
 {
 public:
     __declspec(noinline) UnnamedMember44_5c20(UnnamedRoot_5c20* Owner, INT Index)
-        : UnnamedNode_4cd0(Index, Owner, GUnnamedNodeValue), Field88(0) {}
+        : UnnamedNode_4cd0(Index, Owner, GUnnamedValue_59a0), Field88(0) {}
     ~UnnamedMember44_5c20();
     UnnamedDelegate_5c20 Callbacks[6];      // 0x40
     DWORD Field88;

@@ -17,7 +17,7 @@ typedef struct Actor {
 extern void __fastcall bind_mesh(Mesh *, void *, Actor *);
 extern Vector *__stdcall root_delta(void *, Vector *);
 
-void __fastcall execGetRootLocationDelta(Actor *actor, void *unused, struct ArgumentFrame *frame, Vector *result)
+void __fastcall execGetRootLocationDelta(Actor *actor, void *unused, struct ScriptFrame *frame, Vector *result)
 {
     Mesh *mesh;
     Class *type;

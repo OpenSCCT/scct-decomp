@@ -109,7 +109,6 @@ public:
     void Destroy();
 };
 
-extern INT GDAT_10c8bbf4;
 void __stdcall FUN_10a1a790(void *Owner, UnnamedTarget_10cd80 *Target, INT Flag);
 
 void UnnamedPlayer_10cd80::Destroy()
@@ -144,7 +143,7 @@ void UnnamedPlayer_10cd80::Destroy()
 
     if (Owner->bLocked)
     {
-        if (!GDAT_10c8bbf4)
+        if (!GUnknown_10c8bbf4)
             Owner->bLocked = 0;
     }
     else

@@ -1,5 +1,6 @@
 // versus_travel_launcher_constructor.cpp -- asking a host to let a player travel to it
 #include "versus_travel_launch.h"
+#include "versus_stock_class_objects.h"
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *A, const TCHAR *B);
 
@@ -10,8 +11,6 @@ struct FClassConstructorView {
     BYTE unk_0[0x104];
     void (__cdecl *ClassConstructor)(void *);
 };
-
-extern UClass PrivateStaticClass_UNetDriver;
 
 template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer,
                                              FName Name = NAME_None, DWORD Flags = 0)
@@ -66,7 +65,7 @@ FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItem
     if (!NetDriver) {
         bOwnNetDriver = true;
         unk_2d = true;
-        UClass *Class = StaticLoadClass(&PrivateStaticClass_UNetDriver, 0, NAME_IpDrv,
+        UClass *Class = StaticLoadClass(&UNetDriver_PrivateStaticClass, 0, NAME_IpDrv,
                                         NAME_None, NAME_TcpNetDriver, 0, 1, 0);
         NetDriver = ConstructObject<UNetDriver>(Class, GObjTransientPkg);
         FString Error;

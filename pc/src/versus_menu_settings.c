@@ -19,26 +19,26 @@ struct ServerPreferences {
 #define PREFERENCES (*(struct ServerPreferences **)0x10c923c4u)
 
 void __fastcall versus_toggle_binocular_lock(struct Hud *self, unsigned reserved_edx,
-                                             struct ArgumentFrame *frame, void *result) {
+                                             struct ScriptFrame *frame, void *result) {
     struct HudTarget *target;
     ++frame->code;
     target = AIMED_TARGET;
     self->locked = self->locked == target ? 0 : target;
 }
 void __fastcall versus_set_should_show_menu(void *self, unsigned reserved_edx,
-                                            struct ArgumentFrame *frame, void *result) {
+                                            struct ScriptFrame *frame, void *result) {
     int show = 0;
     read_argument(frame, &show);
     ++frame->code;
     SHOW_MENU = (show != 0);
 }
 void __fastcall versus_get_should_show_menu(void *self, unsigned reserved_edx,
-                                            struct ArgumentFrame *frame, int *result) {
+                                            struct ScriptFrame *frame, int *result) {
     ++frame->code;
     *result = SHOW_MENU != 0;
 }
 void __fastcall versus_set_default_port(void *self, unsigned reserved_edx,
-                                        struct ArgumentFrame *frame, void *result) {
+                                        struct ScriptFrame *frame, void *result) {
     struct ServerPreferences *preferences;
     int port = 0;
     int selected_port;

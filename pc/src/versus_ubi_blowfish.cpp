@@ -2,10 +2,9 @@
 #include "versus_ubi_crypto.h"
 
 #include <string.h>
+#include "versus_ubi_statics.h"
 
 // The digits of pi the cipher starts from, at 0x10c39b48 and 0x10c39b90.
-extern unsigned long GUbiBlowfishP[CBlowFish::Rounds + 2];
-extern unsigned long GUbiBlowfishS[CBlowFish::SBoxes][CBlowFish::SBoxSize];
 
 // CBlowFish::CBlowFish: keeps a copy of the first subkeys and boxes.
 CBlowFish::CBlowFish()

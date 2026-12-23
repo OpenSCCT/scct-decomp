@@ -14,4 +14,7 @@ extern UBOOL bNotifyIconShown;
 extern UWindowManager *GWindowManager;
 extern struct HWND__ *hWndSplash;
 
+class FString;
+extern FString GLastNewObjectClass;
+
 #endif

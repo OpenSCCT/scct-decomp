@@ -7,12 +7,10 @@
 #define VERSUS_APP_FROM_ANSI_H
 
 #include "unreal_types.h"
+#include "versus_core_globals.h"
 
 #define NUM_STATIC_STRINGS 256             // a power of two
 #define STATIC_STRING_SIZE 1024
-
-extern TCHAR GStaticStrings[NUM_STATIC_STRINGS][STATIC_STRING_SIZE];
-extern DWORD GStaticStringIndex;
 
 // The next of the shared string buffers, emptied.
 inline TCHAR *appStaticString1024()

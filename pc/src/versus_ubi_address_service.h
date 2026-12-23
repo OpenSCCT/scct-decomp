@@ -6,6 +6,7 @@
 #ifndef VERSUS_UBI_ADDRESS_SERVICE_H
 #define VERSUS_UBI_ADDRESS_SERVICE_H
 
+#include "versus_ubi_link.h"
 #include "versus_ubi_message_data.h"
 #include "versus_ubi_pointer_map.h"
 
@@ -22,14 +23,9 @@ enum {
 };
 
 extern "C" {
-    long __cdecl time( long* Result );
     __declspec( dllimport ) unsigned long __stdcall htonl( unsigned long Value );
-    __declspec( dllimport ) unsigned long __stdcall ntohl( unsigned long Value );
     char* __cdecl strncpy( char* Target, const char* Source, size_t Size );
 }
-
-void __cdecl UbiDebugPrint( const char* Format, ... );
-void __stdcall ResolveAddress( const char* Name, unsigned int* Address );
 
 // A server to connect to.
 struct UbiServer {
@@ -46,33 +42,6 @@ typedef void ( __stdcall *UbiSendFunction )( unsigned char Handle, const int* Co
     const void* Data, int Size, const UbiMappedAddress* Address );
 typedef void ( __stdcall *UbiAnswerFunction )( unsigned char Handle, int Result,
     const int* Context, const UbiMappedAddress* Address );
-
-// clGSMessage: a message as it came from the connection.
-class clGSMessage {
-public:
-    virtual ~clGSMessage();
-
-    unsigned char unk_04[9];
-    unsigned char Type;
-    unsigned char unk_0e[6];
-    clDataList* Data;
-};
-
-// clSRPGSClient: a message connection over the library's reliable protocol.
-class clSRPGSClient : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    clSRPGSClient( int KeepAliveTime, int unk_a1, int unk_a2, int Timeout );
-    virtual ~clSRPGSClient();
-    virtual bool Connect( const char* Name, unsigned short Port, unsigned short LocalPort );
-    virtual bool Disconnect();
-    virtual clGSMessage* ReadMessage();
-
-    bool Tick();
-    bool IsConnected();
-    bool Send( int Type, const clDataList* Data );
-
-    unsigned char unk_08[0x70 - 8];
-};
 
 class UbiAddressConnection;
 

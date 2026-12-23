@@ -1,15 +1,7 @@
 /* Placement callbacks for reflected property records and offline rendering objects. */
 
 #include "versus_globals.h"
-struct object_header {
-    const void *methods;
-};
-
-struct dynamic_array {
-    void *data;
-    int count;
-    int capacity;
-};
+#include "versus_object_records.h"
 
 static __inline void empty_array(struct dynamic_array *array)
 {
@@ -18,66 +10,34 @@ static __inline void empty_array(struct dynamic_array *array)
     array->capacity = 0;
 }
 
-/* FAKEMATCH: the original members in this range are not recovered; these padding members are not
-   named by offset and only push later members into place. */
-struct property_header {
-    struct object_header object;
-    unsigned char prefix[0x28 - sizeof(struct object_header)];
-    void *field_28;
-    unsigned char gap[4];
-    unsigned short array_dimension;
-    unsigned char property_fields[0x4c - 0x32];
-    void *field_4c;
-};
-
 #define PLACE_PROPERTY(type) \
     void place_##type(struct property_header *property) \
     { \
         if (property) { \
-            property->field_28 = 0; \
+            property->field.super_field = 0; \
             property->array_dimension = 1; \
-            property->field_4c = 0; \
-            property->object.methods = vtable_##type; \
+            property->constructor_link_next = 0; \
+            property->field.object.methods = vtable_##type; \
         } \
     }
-
-/* FAKEMATCH: the original members in this range are not recovered; these padding members are not
-   named by offset and only push later members into place. */
-struct vertex_stream {
-    struct object_header object;
-    unsigned char prefix[0x2c - sizeof(struct object_header)];
-    int stride;
-    int field_30;
-    int format;
-    struct dynamic_array vertices;
-};
 
 #define PLACE_VERTEX_STREAM(type, vertex_stride, format_id) \
     void place_##type(struct vertex_stream *stream) \
     { \
         if (stream) { \
             stream->stride = vertex_stride; \
-            stream->field_30 = 0; \
+            stream->unk_30 = 0; \
             stream->format = format_id; \
             stream->object.methods = vtable_##type; \
             empty_array(&stream->vertices); \
         } \
     }
 
-/* FAKEMATCH: the original members in this range are not recovered; these padding members are not
-   named by offset and only push later members into place. */
-struct particle_emitter {
-    struct object_header object;
-    unsigned char prefix[0xc0 - sizeof(struct object_header)];
-    float field_c0;
-    unsigned char gap[8];
-    unsigned int field_cc;
-};
-
+/* The empty box: its lower corner lies one above its upper corner. */
 static __inline void initialize_particle_fields(struct particle_emitter *emitter)
 {
-    emitter->field_c0 = 1.0f;
-    emitter->field_cc = 0;
+    emitter->box_minimum.x = 1.0f;
+    emitter->box_maximum.x = 0.0f;
 }
 
 #define PLACE_PARTICLE(type) \
@@ -97,77 +57,34 @@ void place_UParticleEmitter(struct particle_emitter *emitter)
     }
 }
 
-/* FAKEMATCH: the original members in this range are not recovered; these padding members are not
-   named by offset and only push later members into place. */
-struct value_record {
-    struct object_header object;
-    unsigned char prefix[0x30 - sizeof(struct object_header)];
-    struct dynamic_array value;
-};
-
-/* FAKEMATCH: the original members in this range are not recovered; these padding members are not
-   named by offset and only push later members into place. */
-struct buffer_record {
-    struct object_header object;
-    unsigned char prefix[0x2c - sizeof(struct object_header)];
-    struct dynamic_array buffer;
-};
-
-#define PLACE_ARRAY(type, record, member) \
+#define PLACE_ARRAY(type, record, base, member) \
     void place_##type(struct record *storage) \
     { \
         if (storage) { \
-            storage->object.methods = vtable_##type; \
+            storage->base.methods = vtable_##type; \
             empty_array(&storage->member); \
         } \
     }
-
-/* FAKEMATCH: the original members in this range are not recovered; these padding members are not
-   named by offset and only push later members into place. */
-struct mesh_animation {
-    struct object_header object;
-    unsigned char prefix[0x2c - sizeof(struct object_header)];
-    struct dynamic_array arrays[3];
-};
 
 void place_UMeshAnimation(struct mesh_animation *animation)
 {
     if (animation) {
         animation->object.methods = vtable_UMeshAnimation;
-        empty_array(&animation->arrays[0]);
-        empty_array(&animation->arrays[1]);
-        empty_array(&animation->arrays[2]);
+        empty_array(&animation->ref_bones);
+        empty_array(&animation->moves);
+        empty_array(&animation->anim_seqs);
     }
 }
-
-/* FAKEMATCH: the original members in this range are not recovered; these padding members are not
-   named by offset and only push later members into place. */
-struct text_buffer_factory {
-    struct object_header object;
-    unsigned char prefix[0x30 - sizeof(struct object_header)];
-    struct dynamic_array arrays[3];
-};
 
 void place_UTextBufferFactory(struct text_buffer_factory *factory)
 {
     if (factory) {
-        empty_array(&factory->arrays[0]);
-        empty_array(&factory->arrays[1]);
-        empty_array(&factory->arrays[2]);
+        empty_array(&factory->description);
+        empty_array(&factory->in_context_command);
+        empty_array(&factory->out_of_context_command);
         factory->object.methods = vtable_UTextBufferFactory;
     }
 }
-
-struct vector3 { float x, y, z; };
-/* FAKEMATCH: the original members in this range are not recovered; these padding members are not
-   named by offset and only push later members into place. */
-struct primitive {
-    struct object_header object;
-    unsigned char prefix[0x28 - sizeof(struct object_header)];
-    struct vector3 minimum, maximum;
-    struct vector3 sphere_center;
-    float sphere_radius;
-};
 
 static __forceinline void copy_vector(struct vector3 *destination, const struct vector3 *value)
 {
@@ -205,10 +122,10 @@ void place_UPrimitive(struct primitive *primitive)
 PLACE_PRIMITIVE(UMeshInstance)
 PLACE_PRIMITIVE(ULodMeshInstance)
 PLACE_PRIMITIVE(UProjectorPrimitive)
-PLACE_ARRAY(UEnum, value_record, value)
-PLACE_ARRAY(UConst, value_record, value)
-PLACE_ARRAY(UIndexBuffer, buffer_record, buffer)
-PLACE_ARRAY(USkinVertexBuffer, buffer_record, buffer)
+PLACE_ARRAY(UEnum, value_record, field.object, value)
+PLACE_ARRAY(UConst, value_record, field.object, value)
+PLACE_ARRAY(UIndexBuffer, buffer_record, object, buffer)
+PLACE_ARRAY(USkinVertexBuffer, buffer_record, object, buffer)
 PLACE_VERTEX_STREAM(UVertexStreamVECTOR, 12, 1)
 PLACE_VERTEX_STREAM(UVertexStreamUV, 8, 3)
 PLACE_VERTEX_STREAM(UVertexStreamPosNormTex, 40, 5)

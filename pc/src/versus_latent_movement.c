@@ -13,13 +13,13 @@ struct Actor {
 /* Both handlers consume the no-argument bytecode terminator and set the
  * polling action that resumes the script when the movement finishes. */
 void __fastcall versus_finish_rotation(struct Actor *actor, unsigned reserved_edx,
-                                       struct VersusScriptFrame *frame, void *result) {
+                                       struct ScriptFrame *frame, void *result) {
     ++frame->code;
     actor->state->latent_action = 509;
 }
 
 void __fastcall versus_finish_interpolation(struct Actor *actor, unsigned reserved_edx,
-                                            struct VersusScriptFrame *frame, void *result) {
+                                            struct ScriptFrame *frame, void *result) {
     ++frame->code;
     actor->state->latent_action = 302;
 }

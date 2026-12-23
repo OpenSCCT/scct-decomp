@@ -1,16 +1,14 @@
 // versus_ubi_persistent_client.cpp -- the answers of the ubi.com service that stores data
 
-#include "versus_ubi_persistent_client.h"
+#include "versus_ubi_services.h"
 
-extern "C" void* __cdecl memset( void* Target, int Value, size_t Size );
-
-// PersistentClient::ReadSize: takes the next answer to a read and gives the size of its data.
-bool PersistentClient::ReadSize( int* Size )
+// ServiceClient::ReadPersistentSize: takes the next answer to a read and gives the size of its data.
+bool ServiceClient::ReadPersistentSize( int* Size )
 {
     clDataList Values;
     clDataList Fields;
 
-    TakeMessage( MessageRead );
+    TakeMessage( MessagePersistentRead );
     if ( Message == 0 ) {
         return false;
     }
@@ -26,17 +24,17 @@ bool PersistentClient::ReadSize( int* Size )
     return true;
 }
 
-// PersistentClient::ReadStored: takes the next answer to a request that stores data.
-bool PersistentClient::ReadStored( unsigned char* Result, int* Error, int* RequestId )
+// ServiceClient::ReadPersistentStored: takes the next answer to a request that stores data.
+bool ServiceClient::ReadPersistentStored( unsigned char* Result, int* Error, int* RequestId )
 {
     clDataList Values;
     clDataList Fields;
 
-    TakeMessage( MessageStored );
+    TakeMessage( MessagePersistentStored );
     if ( Message == 0 ) {
         return false;
     }
-    if ( !ReadResult( MessageStored, Result, Error ) ) {
+    if ( !ReadResult( MessagePersistentStored, Result, Error ) ) {
         return false;
     }
     if ( !Message->Data->GetList( &Values, 1 ) ) {
@@ -51,14 +49,14 @@ bool PersistentClient::ReadStored( unsigned char* Result, int* Error, int* Reque
     return true;
 }
 
-// PersistentClient::ReadData: the result, the request and the data of the current answer.
-bool PersistentClient::ReadData( unsigned char* Result, int* Error, int* RequestId, char* Data,
+// ServiceClient::ReadPersistentData: the result, the request and the data of the current answer.
+bool ServiceClient::ReadPersistentData( unsigned char* Result, int* Error, int* RequestId, char* Data,
     int* Size )
 {
     clDataList Values;
     clDataList Fields;
 
-    if ( !ReadResult( MessageRead, Result, Error ) ) {
+    if ( !ReadResult( MessagePersistentRead, Result, Error ) ) {
         return false;
     }
     if ( !Message->Data->GetList( &Values, 1 ) ) {
@@ -78,19 +76,19 @@ bool PersistentClient::ReadData( unsigned char* Result, int* Error, int* Request
     return true;
 }
 
-// PersistentClient::SetCallbacks: replaces the callbacks; the default ones are deleted.
-bool PersistentClient::SetCallbacks( clPersistentCB* InCallbacks )
+// ServiceClient::SetPersistentCallbacks: replaces the callbacks; the default ones are deleted.
+bool ServiceClient::SetPersistentCallbacks( clPersistentCB* InCallbacks )
 {
-    if ( !bUserCallbacks ) {
-        delete Callbacks;
+    if ( !bUserPersistentCallbacks ) {
+        delete PersistentCallbacks;
     }
-    bUserCallbacks = true;
-    Callbacks = InCallbacks;
+    bUserPersistentCallbacks = true;
+    PersistentCallbacks = InCallbacks;
     return true;
 }
 
-// PersistentClient::HandleRead: takes an answer to a read and passes it to the callbacks.
-bool PersistentClient::HandleRead()
+// ServiceClient::HandlePersistentRead: takes an answer to a read and passes it to the callbacks.
+bool ServiceClient::HandlePersistentRead()
 {
     int RequestId = 0;
     int Error = 0;
@@ -98,15 +96,15 @@ bool PersistentClient::HandleRead()
     int Size = 0;
     char* Data;
 
-    ReadSize( &Size );
+    ReadPersistentSize( &Size );
     if ( Size != 0 ) {
         Data = (char*)UbiAllocate( Size + 1 );
         memset( Data, 0, Size + 1 );
     } else {
         Data = 0;
     }
-    if ( ReadData( &Result, &Error, &RequestId, Data, &Size ) ) {
-        Callbacks->OnRead( Result, Error, RequestId, Data, Size );
+    if ( ReadPersistentData( &Result, &Error, &RequestId, Data, &Size ) ) {
+        PersistentCallbacks->OnRead( Result, Error, RequestId, Data, Size );
         if ( Data != 0 ) {
             UbiRelease( Data );
         }

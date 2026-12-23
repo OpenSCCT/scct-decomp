@@ -13,6 +13,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_output_device.h"
+#include "versus_memory_operators.h"
 
 
 class FString {

@@ -129,6 +129,9 @@ public:
     // HasName: whether the names asked for hold a name, or there are none.
     bool HasName( const char* Name );
 
+    // SetNames: takes the names from a text, where they stand between separators.
+    void SetNames( const char* Text );
+
     // OnMessage<number>: hands a message of one type to the callbacks.
     bool OnMessage06();
     bool OnMessage08();
@@ -185,7 +188,7 @@ public:
     unsigned short LocalPort;
     unsigned char unk_1e[2];
     CMsgQueue* Messages;
-    ExtAlloc::set<_STL::string, _STL::less<_STL::string> > Names;
+    ExtAlloc::set<clDataText> Names;
 };
 
 #endif

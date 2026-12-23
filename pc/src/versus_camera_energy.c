@@ -7,7 +7,7 @@ struct CameraNetwork {
     float energy;
 };
 void __fastcall versus_authorize_energy(struct CameraNetwork *self, unsigned reserved_edx,
-                                        struct ArgumentFrame *frame, int *result) {
+                                        struct ScriptFrame *frame, int *result) {
     int required = 0;
     read_argument(frame, &required);
     ++frame->code;

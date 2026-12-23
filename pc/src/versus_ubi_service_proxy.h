@@ -1,23 +1,17 @@
-// versus_ubi_service_proxy.h -- the servers behind the ubi.com router, on STLport's containers
+// versus_ubi_service_proxy.h -- the servers behind the ubi.com router and the services on them
 //
-// clGSMessage, clProxyConnection, clData, clDataList and the containers are in the program's type
-// information. ServiceProxy and every member name are invented.
-//
-// guess: ServiceProxy is the class versus_ubi_group_manager.h calls UbiGroupManager; its callers
-// know it under this name, and a group is one server. Only what ServiceProxy::FailServer needs is
-// declared. Here a tree iterator is made from a node of its own type, as STLport 4.5 has it.
+// clProxyConnection, clProxyHandler and the containers are in the program's type information. The
+// other names, and all member names, are invented after what the code does.
 
 #ifndef VERSUS_UBI_SERVICE_PROXY_H
 #define VERSUS_UBI_SERVICE_PROXY_H
 
 #include "versus_stlport_tree.h"
-#include "versus_ubi_message_data.h"
+#include "versus_ubi_connection.h"
+#include "versus_ubi_proxy_connection.h"
 
-class CConnection;
-class clProxyHandler;
-class clProxyConnection;
-
-// ServiceMember: a service that runs on a server.
+// ServiceMember: a service that runs on a server. guess: unk_24 and unk_26 are its kind and its
+// group; every search for a service compares them with the name.
 struct ServiceMember {
     char Name[0x21];
     unsigned short unk_22;
@@ -41,9 +35,18 @@ struct ServiceServer {
 
 typedef ExtAlloc::map<unsigned short, ServiceServer, _STL::less<unsigned short> > ServiceServerMap;
 
-// ServiceMessage: a message that waits to be sent to a server, or to be taken by the game. The
-// library's allocator holds it.
+// ServiceMessage: a message that waits to be sent to a server, or to be taken by the game.
 struct ServiceMessage {
+    static void* __stdcall operator new( size_t Size )
+    {
+        return UbiAllocate( Size );
+    }
+
+    static void __stdcall operator delete( void* Memory )
+    {
+        UbiRelease( Memory );
+    }
+
     unsigned short Server;
     unsigned short Type;
     clDataList* Data;
@@ -51,18 +54,61 @@ struct ServiceMessage {
 
 typedef ExtAlloc::list<ServiceMessage*> ServiceMessageList;
 
-// ServiceProxy: every server the router gave, with the messages that go in and out.
+// ServiceProxy: every server the router gave, with the messages that go in and out. A service is
+// found by its name and the two numbers of ServiceMember.
 class ServiceProxy : public virtual ExtAlloc::OverrideAllocOperators {
 public:
     enum { MessageService = 0xcc };
     enum { ResultFailed = 0x27 };
-    enum { QueueIncoming = 2 };
+    enum { QueueOutgoing = 1, QueueIncoming = 2 };
 
     ServiceProxy( CConnection* InRouter, clProxyHandler* InHandler, const char* InName,
         const char* InPassword );
+    ~ServiceProxy();
+    void SetReady( unsigned short Server );
+    bool IsReady();
+    unsigned short FindServerOf( const char* Name, unsigned short A, unsigned short B );
+    unsigned short FindActiveServerOf( const char* Name, unsigned short A, unsigned short B );
+    unsigned short FindService( unsigned short Server, const char* Name, unsigned short A,
+        unsigned short B );
+    bool GetServiceName( unsigned short Server, char* Name );
+    bool AddServer( unsigned short Server, const char* Address, unsigned short Port );
+    bool RemoveServer( unsigned short Server );
+    bool RemoveAllServers();
+    bool AddService( unsigned short Server, const char* Name, int, unsigned short A,
+        unsigned short B );
+    bool IsConnected( const char* Name, unsigned short A, unsigned short B );
+    bool SetServiceReady( unsigned short Server, unsigned short Member );
+    bool RemoveService( unsigned short Server, unsigned short Member, bool bNotify );
+    bool RemoveAllServices( unsigned short Server, bool bNotify );
+    int Send( const char* Name, unsigned short A, unsigned short B, unsigned short Type,
+        clDataList* Data );
+    bool Receive( const char* Name, unsigned short A, unsigned short B, int Milliseconds );
+    bool OpenService( const char* Name, unsigned short A, unsigned short B );
+    bool OpenServer( unsigned short Server );
     bool FailServer( unsigned short Id, int Error );
+    bool FailService( const char* Name, unsigned short A, unsigned short B );
+    void ClearOutgoing();
+    void ClearIncoming();
     void Queue( int Flags, unsigned short Server, unsigned short Type, const clDataList& Data );
+    bool SendQueued( unsigned short Server );
     void DropIncoming( unsigned short Server );
+    CCurMessage* TakeMessage();
+    void CloseService( const char* Name, unsigned short A, unsigned short B );
+    void Close( unsigned short Server );
+    void CloseAll();
+    void Clear();
+
+    // Send and Receive for a service whose two numbers are zero.
+    int Send( const char* Name, unsigned short Type, clDataList* Data )
+    {
+        return Send( Name, 0, 0, Type, Data );
+    }
+
+    bool Receive( const char* Name, int Milliseconds )
+    {
+        return Receive( Name, 0, 0, Milliseconds );
+    }
 
     unsigned short LastMember;
     CConnection* Router;

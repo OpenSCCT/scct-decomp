@@ -5,6 +5,7 @@
 // and UObject's destructor (RVA 0x15ee0) runs.
 #include "versus_build.h"
 #include "versus_unreal_object.h"
+#include "versus_memory_operators.h"
 
 typedef unsigned short TCHAR;
 typedef int INT;

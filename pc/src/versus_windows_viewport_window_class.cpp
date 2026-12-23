@@ -1,10 +1,10 @@
 // versus_windows_viewport_window_class.cpp -- the window that shows a viewport
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_input_globals.h"
 
 const TCHAR *appPackage();
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-extern const TCHAR WindowClassFormat[];     // "%sUnreal%s"
 
 class WWindow {
 public:

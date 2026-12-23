@@ -1,6 +1,7 @@
 // versus_sbase_hud_binocular_objectives.cpp -- the objectives a player sees through the
 // binoculars: marked where they are, described when aimed at, pointed to when out of view
 #include "versus_sbase_hud_kind_of.h"
+#include "versus_stock_class_objects.h"
 
 extern "C" double __cdecl atan2(double Y, double X);
 #pragma intrinsic(atan2, sqrt)
@@ -19,7 +20,6 @@ enum { GM_Multi = 5 };
 #define ROTATOR_PER_RADIAN (65535.0f / (2.0f * 3.1415926535897932f))
 
 // The class object of SBase.SObjective: the shared layout declares none in ASObjective.
-extern UClass ASObjective_PrivateStaticClass;
 
 // The objective the player aims at in this frame. Name invented.
 AActor *AimedObjective;

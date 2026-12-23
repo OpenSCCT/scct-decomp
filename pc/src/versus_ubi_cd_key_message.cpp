@@ -6,11 +6,11 @@
 
 #include "versus_ubi_cd_key_process.h"
 
-// CCDKeyProcess::SendDisconnection: tells a server that a user it knows has left.
-// Its own record is AnswerStatus in versus_ubi_cd_key_requests.cpp. It stands here too because the
+// CCDKeyProcess::AnswerStatus: answers the server's question about a player.
+// It is recorded from versus_ubi_cd_key_requests.cpp. It stands here too because the
 // first function that makes a clDataList decides how the compiler builds the ones after it.
-int CCDKeyProcess::SendDisconnection(
-    const UbiAddress* To, unsigned char* AuthorizationId, int Reason )
+int CCDKeyProcess::AnswerStatus(
+    const UbiAddress* To, unsigned char* AuthorizationId, unsigned long Status )
 {
     int User = 0;
 
@@ -20,15 +20,15 @@ int CCDKeyProcess::SendDisconnection(
     }
 
     clDataList Fields;
-    clDataList Status;
+    clDataList Values;
     clDataList Message;
 
     Message.Add( User );
-    Message.Add( RequestStatus );
+    Message.Add( KindStatus );
     Message.Add( 1 );
-    Status.Add( Reason );
+    Values.Add( (int)Status );
     Fields.Add( 38 );
-    Fields.Add( Status );
+    Fields.Add( Values );
     Message.Add( Fields );
     Socket->Post( To->Host, To->Port, Message );
     return User;
@@ -46,7 +46,7 @@ bool CCDKeyProcess::HandleMessage( const char* Host, unsigned short InPort, clDa
         || !Message.GetNumber( &Step, 2 ) || !Message.GetList( &Fields, 3 ) ) {
         return false;
     }
-    if ( Kind != RequestStatus ) {
+    if ( Kind != KindStatus ) {
         ExtAlloc::map<unsigned long, CdKeyRequest>::iterator End = Requests.end();
         ExtAlloc::map<unsigned long, CdKeyRequest>::iterator Current = Requests.find( Request );
 
@@ -60,22 +60,22 @@ bool CCDKeyProcess::HandleMessage( const char* Host, unsigned short InPort, clDa
     strncpy( From.Host, Host, sizeof( From.Host ) - 1 );
     From.Port = InPort;
     switch ( Kind ) {
-    case RequestChallenge:
+    case KindChallenge:
         HandleChallenge( Request, &From, Fields );
         break;
-    case RequestActivation:
+    case KindActivation:
         RemoveRequest( Request );
         HandleActivation( Request, &From, Fields );
         break;
-    case RequestAuthorization:
+    case KindAuthorization:
         RemoveRequest( Request );
         HandleAuthorization( Request, &From, Fields );
         break;
-    case RequestValidation:
+    case KindValidation:
         RemoveRequest( Request );
         HandleValidation( Request, &From, Fields );
         break;
-    case RequestStatus:
+    case KindStatus:
         HandleDisconnection( Request, &From, Fields );
         break;
     default:

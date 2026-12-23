@@ -5,4 +5,4 @@
 
 #include "versus_ubi_services.h"
 
-template class _STL::_List_base<AlgorithmRequest, ExtAlloc::Allocator<AlgorithmRequest> >;
+template class _STL::_List_base<AlgorithmCall, ExtAlloc::Allocator<AlgorithmCall> >;

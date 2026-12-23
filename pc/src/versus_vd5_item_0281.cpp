@@ -10,6 +10,7 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 #include "versus_object_globals.h"
+#include "versus_input_globals.h"
 
 
 class FArray
@@ -330,7 +331,6 @@ INT UnnamedLookupB_fe140(FName Key)
 
 // ---- UInput::Init and the helpers it calls ----
 // Retail 0x10c92408: set once the key maps exist (a function-local static).
-extern UBOOL UInput_Init_KeyMapsBuilt;
 void AddKeyMapEntry(FUnnamedNode_fd0c0 *Node);    // stands in for retail 0x109feee0
 
 // Retail 0x109fd0c0 (LTCG, this on the stack); simplified, defined only for
@@ -377,9 +377,9 @@ void UInput::Init(UViewport *InViewport)
 {
     Viewport = InViewport;
     if (InViewport && InViewport->Actor) {
-        if (!UInput_Init_KeyMapsBuilt) {
+        if (!UInput_KeyMapsBuilt) {
             BuildKeyMaps();
-            UInput_Init_KeyMapsBuilt = 1;
+            UInput_KeyMapsBuilt = 1;
         }
         ResetInput();
         if (!AliasesCompiled)
@@ -408,7 +408,7 @@ void Driver_fe120(INT *Out, FName A, FName B)
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_fe160(void *Mem, UViewport *V)
 {
-    Escape(&UInput_Init_KeyMapsBuilt); Escape(&GUnnamedMap_c92400); Escape(&GUnnamedMap_c92404); Escape(&GMalloc);
+    Escape(&UInput_KeyMapsBuilt); Escape(&GUnnamedMap_c92400); Escape(&GUnnamedMap_c92404); Escape(&GMalloc);
     UInput *Input = new(Mem) UInput;
     Escape(Input);
     Input->Init(V);

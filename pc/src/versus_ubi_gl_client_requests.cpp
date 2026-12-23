@@ -23,8 +23,8 @@ bool clGLClient::SendLobbyRequest21( int RoomId, int ServerId, const void* Block
     return Clients->SendLobbyRequest21( RoomId, ServerId, Block, BlockSize, Kind, Text );
 }
 
-// clGLClient::AskLadderGroup
-bool clGLClient::AskLadderGroup( const char* Name, bool bFlag )
+// clGLClient::SetLadderGroup
+bool clGLClient::SetLadderGroup( const char* Name, bool bFlag )
 {
-    return Clients->AskLadderGroup( Name, bFlag );
+    return Clients->SetLadderGroup( Name, bFlag );
 }

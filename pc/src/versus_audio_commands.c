@@ -15,7 +15,7 @@ struct Level { unsigned char before_engine[0xf0]; struct Engine *engine; };
 struct Actor { unsigned char before_level[0x1a4]; struct Level *level; };
 
 void __fastcall execStopSound(struct Actor *self, unsigned int unused_edx,
-                               struct ArgumentFrame *frame, void *result)
+                               struct ScriptFrame *frame, void *result)
 {
     struct SoundArg sound = {0};
     struct ActorArg owner;
