@@ -17,6 +17,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_memory_operators.h"
 
 typedef unsigned short WORD;
 typedef struct HWND__ *HWND;
@@ -229,7 +230,7 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
-class FConfigCache
+class FFileManager
 {
 public:
     virtual void Slot0();
@@ -239,7 +240,7 @@ public:
     virtual void Slot4();
     virtual void Flush(const TCHAR *Filename, INT A, INT B);   // slot 5
 };
-extern FConfigCache *GConfig;       // retail 0x10c71ab4
+extern FFileManager *GFileManager;       // retail 0x10c71ab4
 
 const TCHAR *appPackage();          // RVA 0xe6d0
 extern void *hInstance;                                     // retail 0x10c78b50
@@ -326,7 +327,7 @@ INT UnnamedDialog_6d90::OnOk()
     if (DefaultResCheck.IsChecked())
         Params += Str_DefaultRes;
     if (IniCheck.IsChecked())
-        GConfig->Flush(*(FString(appPackage()) + Str_Ini), 0, 0);
+        GFileManager->Flush(*(FString(appPackage()) + Str_Ini), 0, 0);
     if (NoMMXCheck.IsChecked())
         Params += Str_NoMMX;
     if (NoJoyCheck.IsChecked())
@@ -353,7 +354,7 @@ UnnamedDialog_6d90 *Driver_6d90(void *Memory, UnnamedObject *Owner)
 }
 INT Driver_6f50(UnnamedDialog_6d90 *Object)
 {
-    Escape(&GConfig);
+    Escape(&GFileManager);
     return Object->OnOk();
 }
 // Stand-ins for the many retail dialogs built on the 0x6530 base.

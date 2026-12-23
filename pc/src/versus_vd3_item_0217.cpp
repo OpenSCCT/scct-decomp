@@ -2,6 +2,7 @@
 // UnProp.cpp in UE2. Layout follows item 0220 (UBoolProperty).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 
 #define CPF_Net 0x00000080
@@ -10,13 +11,6 @@ TCHAR* __cdecl appSprintf( TCHAR* Dest, const TCHAR* Fmt, ... );
 extern "C" void* __cdecl appMemcpy_40a0( void* Dest, const void* Src, INT Count ); // RVA 0x40a0
 extern "C" __declspec(dllimport) int __cdecl _wtoi( const TCHAR* S );
 
-class FArchive
-{
-public:
-	virtual ~FArchive();
-	virtual void Serialize( void* V, INT Length );
-	virtual void SerializeBits( void* V, INT LengthBits );
-};
 class UPackageMap;
 
 struct FNameEntry

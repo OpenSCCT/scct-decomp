@@ -153,36 +153,7 @@ template <> __declspec(noinline) void TArray<FUnnamedEntry_34>::Remove(INT Index
 // Explicit instantiation for RVA 0x135900 (~TArray).
 template TArray<FUnnamedEntry_34>::~TArray();
 
-// ---- RVA 0x135a10: stack-allocated working buffer constructor ----
-struct FTaggedMemory
-{
-    FTaggedMemory *Next;
-    INT DataSize;
-    BYTE Data[1];
-};
-
-class FMemStack
-{
-public:
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-    static FTaggedMemory *UnusedChunks;
-
-    BYTE *AllocateNewChunk(INT MinSize); // 0x109577c0 (this in EDI, MinSize in EAX)
-    BYTE *PushBytes(INT AllocSize, INT Align)
-    {
-        BYTE *Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-        Top = Result + AllocSize;
-        if (Top > End) {
-            AllocateNewChunk(AllocSize + Align);
-            Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-            Top = Result + AllocSize;
-        }
-        return Result;
-    }
-};
+#include "versus_core_memory.h"
 
 template<class T> inline T *New(FMemStack &Mem, INT Count = 1, INT Align = DEFAULT_ALIGNMENT)
 {

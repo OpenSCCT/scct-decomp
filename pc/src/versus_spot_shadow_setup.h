@@ -188,7 +188,7 @@ public:
 FLOAT BuildPerspectiveShadow(FMatrix &LightToScreen, FMatrix &WorldToLight, AActor *Actor,
                              FVector Origin, FSceneNode *SceneNode);
 
-extern INT GVersusGameMode;
+extern INT GShadowMapFormat;
 extern DWORD unk_10c78b68; // shadow buffer width, 1024
 extern DWORD unk_10c78b8c; // shadow buffer height, 512
 extern FLOAT unk_10c78b90; // deepest depth buffer value, 65535

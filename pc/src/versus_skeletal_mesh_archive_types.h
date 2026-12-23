@@ -7,18 +7,6 @@
 
 #include "versus_skeletal_archive_types.h"
 
-inline FArchive &operator<<(FArchive &Ar, _WORD &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
-
-inline FArchive &operator<<(FArchive &Ar, DWORD &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
-
 template <> FArchive &operator<<(FArchive &Ar, TArray<_WORD> &Array);       // 0x99710
 template <> FArchive &operator<<(FArchive &Ar, TArray<DWORD> &Array);       // 0xc3280
 template <> FArchive &operator<<(FArchive &Ar, TArray<FVector> &Array);     // 0x86bb0

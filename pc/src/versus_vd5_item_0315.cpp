@@ -14,6 +14,7 @@
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -23,37 +24,7 @@ class UObject;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-struct FCompactIndex { INT Value; };
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);            // +0x04
-    virtual void SerializeBits(void *V, INT LengthBits);    // +0x08
-    virtual void SerializeInt(DWORD &Value, DWORD Max);     // +0x0c
-    virtual void Preload(UObject *Object);                  // +0x10
-    virtual void CountBytes(DWORD InNum, DWORD InMax);      // +0x14
-    virtual FArchive &operator<<(FName &N);                 // +0x1c
-    virtual FArchive &operator<<(UObject *&Res);            // +0x18
-
-    INT Ver() { return ArVer; }
-    UBOOL IsLoading() { return ArIsLoading; }
-    UBOOL IsSaving() { return ArIsSaving; }
-    UBOOL IsError() { return ArIsError; }
-
-    friend FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, INT &I) { Ar.Serialize(&I, 4); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, FCompactIndex &I);
-
-    INT ArVer;          // 0x04
-    INT ArNetVer;       // 0x08
-    INT ArLicenseeVer;  // 0x0c
-    UBOOL ArIsLoading;  // 0x10
-    UBOOL ArIsSaving;   // 0x14
-    UBOOL ArIsError;    // 0x18 (tested by the owner serializer after each array)
-};
 
 class FArray
 {
@@ -141,7 +112,6 @@ struct FRecordB
     UObject *Obj;       // 0x04
     friend FArchive &operator<<(FArchive &Ar, FRecordB *R) { return Ar << R->Record << R->Obj; }
 };
-inline FArchive &operator<<(FArchive &Ar, QWORD &Q) { Ar.Serialize(&Q, 8); return Ar; }
 struct UnnamedElement_5c
 {
     INT A, B, C, D;                  // 0x00
@@ -295,8 +265,6 @@ inline UBOOL IsConsolePlatform()
     return GPlatformInfo->Platform == 1 || GPlatformInfo->Platform == 2 || GPlatformInfo->Platform == 3;
 }
 extern const TCHAR Tag_10c109d8[];
-inline FArchive &operator<<(FArchive &Ar, FLOAT &F) { Ar.Serialize(&F, 4); return Ar; }
-inline FArchive &operator<<(FArchive &Ar, DWORD &D) { Ar.Serialize(&D, 4); return Ar; }
 FArchive &operator<<(FArchive &Ar, UnnamedElement_2c &R)
 {
     Ar << R.Object;

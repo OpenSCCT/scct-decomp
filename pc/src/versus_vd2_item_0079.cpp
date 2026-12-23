@@ -5,7 +5,7 @@
 
 // Neutral names: subsystem objects reached through globals; only the
 // vtable slots used here are known.
-class UnnamedSubsystem_c946c0
+class FConfigCache
 {
 public:
     virtual void Slot00(); virtual void Slot04(); virtual void Slot08(); virtual void Slot0c();
@@ -17,14 +17,14 @@ public:
     virtual void Slot50();
     virtual void Destroy(INT Flags);           // +0x54 (scalar deleting destructor)
 };
-class UnnamedService_c71ab4
+class FFileManager
 {
 public:
     virtual void Slot00();
     virtual void Shutdown();                   // +0x04
 };
-extern UnnamedSubsystem_c946c0 *GUnnamedSubsystem_c946c0;
-extern UnnamedService_c71ab4 *GUnnamedService_c71ab4;
+extern FConfigCache *GConfig;
+extern FFileManager *GFileManager;
 void UnnamedExit_13dc0();
 void UnnamedExit_3b3b0();
 
@@ -32,13 +32,13 @@ void UnnamedExit_3b3b0();
 void UnnamedShutdown_140e0()
 {
     UnnamedExit_13dc0();
-    if (GUnnamedSubsystem_c946c0) {
-        GUnnamedSubsystem_c946c0->Exit();
-        if (GUnnamedSubsystem_c946c0)
-            GUnnamedSubsystem_c946c0->Destroy(1);
-        GUnnamedSubsystem_c946c0 = 0;
+    if (GConfig) {
+        GConfig->Exit();
+        if (GConfig)
+            GConfig->Destroy(1);
+        GConfig = 0;
     }
-    GUnnamedService_c71ab4->Shutdown();
+    GFileManager->Shutdown();
     UnnamedExit_3b3b0();
 }
 

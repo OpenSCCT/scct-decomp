@@ -121,13 +121,14 @@ void clDataBin::Print() const
 }
 
 // clDataBin::Set
-void clDataBin::Set( const char* Source, unsigned Size )
+void clDataBin::Set( const void* Source, unsigned Size )
 {
     clear();
 
-    const char* Last = Source + Size;
+    const char* First = (const char*)Source;
+    const char* Last = First + Size;
 
-    for ( const char* Byte = Source; Byte != Last; Byte++ ) {
+    for ( const char* Byte = First; Byte != Last; Byte++ ) {
         push_back( *Byte );
     }
 }

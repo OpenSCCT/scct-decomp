@@ -6,7 +6,7 @@
 #include "versus_sbase_hud_layout.h"
 
 // Set while script functions may be looked up. Descriptive name.
-extern UBOOL GScriptFunctionLookupEnabled;
+extern UBOOL GIsScriptable;
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 
@@ -38,7 +38,7 @@ inline UFunction *CastFunction(UObject *Found)
 // body in place of the call for TriggerEvent and UntriggerEvent.
 inline UFunction *FindFunctionInline(UObject *Object, FName InName, INT Global)
 {
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     return CastFunction(Object->FindInStateOrClass(InName, Global));
 }

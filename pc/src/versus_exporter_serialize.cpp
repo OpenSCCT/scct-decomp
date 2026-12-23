@@ -1,19 +1,7 @@
 // versus_exporter_serialize.cpp -- UExporter archives its members; UObjectExporterT3D describes
 // what it writes
 #include "versus_core_objects.h"
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *Data, INT Num);
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    // The compiler puts the overload that is declared last first in the vtable.
-    virtual FArchive &operator<<(FName &Name);          // +0x1c
-    virtual FArchive &operator<<(UObject *&Object);     // +0x18
-};
+#include "versus_core_archive.h"
 
 FArchive &operator<<(FArchive &Ar, TArray<FString> &Strings);
 

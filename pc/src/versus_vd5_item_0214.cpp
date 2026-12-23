@@ -3,21 +3,11 @@
 // 51): Serialize and CancelPending, as in Unreal Engine 2.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 
 class UObject;
 
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual FArchive& operator<<(UObject*& Res);   // 0x18
-};
 template<class T> inline FArchive& operator<<(FArchive& Ar, T*& Res)
 {
     return Ar << *(UObject**)&Res;

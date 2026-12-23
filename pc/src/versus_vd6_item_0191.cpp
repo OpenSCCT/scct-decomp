@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 extern "C" __declspec(dllimport) double __cdecl atof(const char *);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -63,22 +64,6 @@ class FOutputDevice;
 class UClass;
 class UViewport;
 class APlayerController;
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void Slot08();
-    virtual void Slot0c();
-    virtual void Slot10();
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive &operator<<(class UObject *&Res);
-
-    INT ArVer, ArNetVer, ArLicenseeVer, ArIsLoading, ArIsSaving, ArIsTrans, ArIsPersistent;
-    INT ArForEdit, ArForClient, ArForServer, ArIsError, ArIsCriticalError, ArContainsCode;
-    INT ArFlags3, ArMaxSerializeSize;
-};
 
 FArchive &operator<<(FArchive &Ar, TArray<UViewport *> &A);
 

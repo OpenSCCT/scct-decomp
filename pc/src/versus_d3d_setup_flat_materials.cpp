@@ -4,7 +4,7 @@
 
 #include "versus_d3d_setup_classes.h"
 
-extern INT GVersusGameMode;
+extern INT GShadowMapFormat;
 
 void __stdcall SetFlatStage(FD3DSetup50 *Setup, FD3DRenderInterface *RI, UMaterial *Material,
     FModifierInfo ModifierInfo);
@@ -63,7 +63,7 @@ void FD3DSetup50::SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT 
         Material = Cast<UMaterial>(UMaterial::StaticClass()->GetDefaultObject())->DefaultMaterial;
     }
 
-    INT Stage = GVersusGameMode == 0x15 ? 5 : 3;
+    INT Stage = GShadowMapFormat == 0x15 ? 5 : 3;
     RI->CurrentState->Passes[0]->Stages[Stage].TextureTransformFlags = D3DTTFF_COUNT2;
     RI->CurrentState->Passes[0]->Stages[Stage].TexCoordIndex = 0;
     RI->CurrentState->Passes[0]->Stages[Stage].UseMatrix = 0;

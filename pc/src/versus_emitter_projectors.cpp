@@ -3,46 +3,7 @@
 #include "unreal_types.h"
 #include "unreal_name.h"
 #include "unreal_math.h"
-
-struct FMemStack {
-    struct FTaggedMemory {
-        FTaggedMemory *Next;
-        INT DataSize;
-        BYTE Data[1];
-    };
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    static FTaggedMemory *UnusedChunks;
-
-    void FreeChunks(FTaggedMemory *NewTopChunk);            // RVA 0x57830
-};
-extern FMemStack GMem;
-
-// The position of a memory stack at one moment.
-class FMemMark {
-public:
-    FMemMark(FMemStack &InMem)
-    {
-        Mem = &InMem;
-        Top = Mem->Top;
-        SavedChunk = Mem->TopChunk;
-    }
-    void Pop()
-    {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
-        Mem->Top = Top;
-    }
-
-private:
-    FMemStack *Mem;
-    BYTE *Top;
-    FMemStack::FTaggedMemory *SavedChunk;
-};
+#include "versus_mem_mark.h"
 
 class UObject {
 public:

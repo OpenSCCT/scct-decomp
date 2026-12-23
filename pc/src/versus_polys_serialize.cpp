@@ -2,32 +2,7 @@
 #include "versus_build.h"
 #include "unreal_object.h"
 #include "versus_app_memzero.h"
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-
-    UBOOL IsLoading() const { return ArIsLoading; }
-    UBOOL IsTrans() const { return ArIsTrans; }
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    UBOOL ArIsTrans;
-};
-
-inline FArchive &operator<<(FArchive &Ar, INT &I)
-{
-    Ar.Serialize(&I, 4);
-    return Ar;
-}
+#include "versus_core_archive.h"
 
 class FArray {
 public:

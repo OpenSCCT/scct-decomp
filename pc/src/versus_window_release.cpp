@@ -1,5 +1,6 @@
 // versus_window_release.cpp -- destroying a window's handle and its object
 #include "versus_window_objects.h"
+#include "versus_memory_operators.h"
 
 // WWindow::DoDestroy: tells the watcher, destroys the handle and forgets the window.
 void WWindow::DoDestroy()

@@ -11,12 +11,27 @@ extern "C" char* __cdecl strcpy( char* To, const char* From );
 extern char EmptyText[];
 
 namespace _STL {
+    // copy_aux: moves bytes. The tag says that nothing has to be constructed.
+    char* __stdcall copy_aux( const char* First, const char* Last, char* Result,
+        const true_type& );
+
+    // IsPlainData: the tag that says whether a type may be copied as memory.
+    inline true_type IsPlainData( const char* )
+    {
+        return true_type();
+    }
+
+    // copy: copies a range of bytes and gives the end of the copy.
+    inline char* copy( const char* First, const char* Last, char* Result )
+    {
+        return copy_aux( First, Last, Result, IsPlainData( Result ) );
+    }
+}
+
+namespace _STL {
     template <class T, class A>
     inline vector<T, A>::~vector()
     {
-        if ( Start != 0 ) {
-            UbiRelease( Start );
-        }
     }
 }
 
@@ -32,14 +47,14 @@ bool LobbyClient::CheckReply( unsigned short MessageType, unsigned char* Result,
     if ( Message == 0 || Message->Type != 0xd1 ) {
         return false;
     }
-    if ( !Message->Data->GetShort( &Kind, 0 ) ) {
+    if ( !Message->Data->GetNumber( &Kind, 0 ) ) {
         return false;
     }
     if ( !Message->Data->GetList( &Values, 1 ) ) {
         return false;
     }
     *Result = (unsigned char)Kind;
-    if ( !Values.GetShort( &AnsweredType, 0 ) || AnsweredType != MessageType ) {
+    if ( !Values.GetNumber( &AnsweredType, 0 ) || AnsweredType != MessageType ) {
         return false;
     }
     switch ( *Result ) {
@@ -649,7 +664,7 @@ bool LobbyClient::ReadAnswer20()
         if ( !Peer.GetText( Address, 0 ) ) {
             return false;
         }
-        if ( !Peer.GetShort( &Port, 1 ) ) {
+        if ( !Peer.GetNumber( &Port, 1 ) ) {
             return false;
         }
         Callbacks->OnPeerAddress( RoomId, ServerId, Address, Port );
@@ -739,9 +754,9 @@ bool LobbyClient::ReadBinary( int* Number, int* ServerId, char* Buffer, const in
     }
     *ServerId = Message->ServerId;
     if ( *Size != 0 ) {
-        _STL::copy( Block.Start, Block.Start + *Size, Buffer );
+        _STL::copy( Block.begin(), Block.begin() + *Size, Buffer );
     }
-    if ( !Values.GetShort( Kind, 2 ) ) {
+    if ( !Values.GetNumber( Kind, 2 ) ) {
         return false;
     }
     if ( !Values.GetText( Text, 3 ) ) {

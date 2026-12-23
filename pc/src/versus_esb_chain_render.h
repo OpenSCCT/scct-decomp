@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_scene_list.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -63,11 +64,6 @@ template<class T> inline void *operator new(unsigned int, TArray<T> &Array)
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-template<class T> struct TList {
-    T Element;
-    TList *Next;
-};
 
 struct FVector {
     FLOAT X, Y, Z;

@@ -5,6 +5,7 @@
 // an FString at 0x40c.
 #include "versus_build.h"
 #include "unreal_containers.h"
+#include "versus_memory_operators.h"
 typedef unsigned short TCHAR;
 typedef int INT;
 

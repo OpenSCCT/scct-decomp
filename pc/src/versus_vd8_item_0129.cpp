@@ -32,7 +32,7 @@ public:
     virtual void Flush() {}
     void Logf(const TCHAR *Fmt, ...);
 };
-extern FOutputDevice *GLog;
+extern FOutputDevice *GWarn;
 
 struct FColor
 {
@@ -340,7 +340,7 @@ void UGUIFont::execGetFont(FFrame &Stack, RESULT_DECL)
             UObject::StaticLoadObject(UFont::StaticClass(), 0, FontPackageName, NAME_None,
                                       FontArrayNames(Index), 0, LOAD_NoWarn, 0));
         if (!FontArrayFonts(Index))
-            GLog->Logf(WarnFontLoadFmt, GetName(), *FontArrayNames(Index));
+            GWarn->Logf(WarnFontLoadFmt, GetName(), *FontArrayNames(Index));
     }
 
     *(UFont **)Result = FontArrayFonts(Index);
@@ -590,7 +590,7 @@ void Driver_158550(UGUIController *C, FFrame *S, void *R, FString *Str, const TC
 void Driver_1585f0(UGUIFont *F, FFrame *S, void *R, FOutputDevice *Log, const TCHAR *Fmt)
 {
     Escape(&GMalloc);
-    Escape(&GLog);
+    Escape(&GWarn);
     Escape(&FName_Names);
     Escape(GNatives);
     void (UGUIFont::*Fn)(FFrame &, void *const) = &UGUIFont::execGetFont;

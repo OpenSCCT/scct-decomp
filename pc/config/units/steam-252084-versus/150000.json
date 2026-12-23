@@ -1060,7 +1060,7 @@
     ],
     "rebuilt_symbol": "?GetName@HBspSurf@@UBEPBGXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_hit_proxy_names_70.obj src/versus_hit_proxy_names.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_hit_proxy_names_70gf.obj src/versus_hit_proxy_names.cpp",
     "identification": "Slot 0 of the hit proxy's vtable: the class name, the same constant its IsA compares with. Slot name by its role.",
     "coff_alignment": 16,
     "link_bindings": {
@@ -1073,12 +1073,13 @@
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GF-"
       ]
     },
     "match": {
       "bytes_sha256": "a4a88b6343d0b859fae6359eb6e6ac56042964f48709981a089fe13d5d4c0171",
-      "inputs_sha256": "1ace48ac12d9f406f7457b8d7b4b7d521ec4d5492cdbf3289d2137e8359be1d1"
+      "inputs_sha256": "6d913229ce5dc09673be6041341288f58a0eae37d479c0a1b21d4caeeaa937da"
     }
   },
   {
@@ -1094,33 +1095,34 @@
     ],
     "rebuilt_symbol": "?IsA@HBspSurf@@UBEKPBG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vd8_item_0101_vc70_o2gy.obj src/versus_vd8_item_0101.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_vd8_item_0101_70gf.obj src/versus_vd8_item_0101.cpp",
     "identification": "Complete Versus function at RVA 0x150820. No direct call reaches it; its address is stored in the retail .rdata section at RVA 0x303338 (a virtual method or function table).",
     "coff_alignment": 16,
     "link_bindings": {
       "__imp___wcsicmp": {
         "va": 280884128,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?HBspSurf_Name@@3QBGB": {
         "va": 281495384,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?HHitProxy_Name@@3QBGB": {
         "va": 281495452,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
     },
     "match": {
       "bytes_sha256": "b3a0cca548ae95402b9e8c74180761f3edb5d371ecb58922d59e4dd61f9acf6b",
-      "inputs_sha256": "4ac42a6e4d0dc84542e0c77abab8334d752a9a5582786b2a805671f0a7b48996"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
+      "inputs_sha256": "53afa5080acc8ae0ce51de9d173f17b31695c13884cee33c15f5de1804db01eb"
     }
   },
   {
@@ -1364,6 +1366,7 @@
       "src/versus_magma_file_reader.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_core_archive.h",
       "src/versus_from_ansi_link.cpp"
     ],
     "rebuilt_symbol": "?Open@MagmaFileReader@@UAE_NPBD@Z",
@@ -1440,7 +1443,7 @@
     },
     "match": {
       "bytes_sha256": "4d57296c3116be929bbab9fbe1935f38790cf52a72445dd59c098f8a277335bc",
-      "inputs_sha256": "9587663e0da9c55bccd2493b02b10440978ff393c569533cf4cfdb7ead03091a"
+      "inputs_sha256": "06cc2a164762424a44e7cf600e303adc7ccaeb93551a651c8957e6abd35f165f"
     }
   },
   {
@@ -1451,6 +1454,7 @@
       "src/versus_magma_file_reader.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_core_archive.h",
       "src/versus_from_ansi_link.cpp"
     ],
     "rebuilt_symbol": "?Read@MagmaFileReader@@UAEXPAXH@Z",
@@ -1494,7 +1498,7 @@
     },
     "match": {
       "bytes_sha256": "f1d5128898ceb34f24292345078d72c48094e9887f17859cf8d22d849db0cb6c",
-      "inputs_sha256": "72da8cd3ac9eec8394bb814582d2777da7299502720c877d314466b6ccad5f92"
+      "inputs_sha256": "acedcbc0cb8a638761b75ff2d0b5877b40c085db3d81f99d18728ab390cb9c14"
     }
   },
   {
@@ -1752,23 +1756,24 @@
     "inputs": [
       "src/versus_d3d_vertex_stream.cpp",
       "src/versus_d3d_vertex_stream.h",
+      "src/versus_d3d_render_device.h",
+      "src/versus_native_subsystem.h",
       "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
       "src/versus_name.h",
+      "src/unreal_types.h",
       "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_texture_format.h",
       "src/versus_d3d8_interfaces.h",
       "src/versus_d3d8_format.h",
-      "src/versus_native_subsystem.h",
-      "src/versus_d3d_render_device.h",
       "src/windows_dispatch_types.h",
-      "src/versus_arrays.h",
       "src/windows_iunknown.h",
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
-      "src/versus_native_class_types.h",
-      "src/versus_texture_format.h",
-      "src/versus_malloc.h"
+      "src/versus_memory_operators.h"
     ],
     "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1791,7 +1796,7 @@
     },
     "match": {
       "bytes_sha256": "9cc93e53ab12b3dbfb32b000cab1c98e0ee480a32b4bab6d5ca0d7d06b1590bc",
-      "inputs_sha256": "08aeeb8eb142b0edb059325c5f8ca127ebcdb27d25d702c7d788028add9490af"
+      "inputs_sha256": "c01ccb99518dd76bc3ffed9ed75024687123d5ff75d4a801d70f5ce2197fb663"
     }
   },
   {
@@ -2711,7 +2716,7 @@
     ],
     "rebuilt_symbol": "?overflow@?$basic_stringbuf@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@std@@MAEHH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /MD /c /Folocal/versus_magma_string_streams_70lmd.obj src/versus_magma_string_streams.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /MD /GF- /c /Folocal/versus_magma_string_streams_70lmdgf.obj src/versus_magma_string_streams.cpp",
     "identification": "Vtable slots 1,2,4,8,9 of the string buffer whose vtable the recorded stringbuf destructor installs; standard library members (Visual C++ .NET 2002 <sstream>) instantiated over the Magma allocator (invented allocator name).",
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -2781,7 +2786,6 @@
         "?seekpos@?$basic_stringbuf@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@std@@MAE?AV?$fpos@H@2@V32@H@Z"
       ],
       "stubs": [
-        "??3@YAXPAX@Z",
         "?GMagmaAllocTag@@3QBGB",
         "?GMalloc@@3PAVFMalloc@@A",
         "?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEXABVlocale@2@@Z",
@@ -2875,7 +2879,7 @@
         "inputs": [
           "src/versus_stream_position_link.cpp"
         ],
-        "build_command": "cl /nologo /O2 /Gy /MD /c /Folocal/versus_stream_position_link_ctx.obj src/versus_stream_position_link.cpp",
+        "build_command": "cl /nologo /O2 /Gy /MD /GF- /c /Folocal/versus_stream_position_link_ctx.obj src/versus_stream_position_link.cpp",
         "system_headers": {
           "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
           "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
@@ -2898,12 +2902,13 @@
       "flags": [
         "/O2",
         "/GL",
-        "/MD"
+        "/MD",
+        "/GF-"
       ]
     },
     "match": {
       "bytes_sha256": "e559e1901016b93d5f8cac7d54ee1f6d1e2eba6ac88d9962fd202f411766744b",
-      "inputs_sha256": "5c88cb0ab7a73704b9e7b4030e545b68f25d5dd3af08047492f830b715055d41"
+      "inputs_sha256": "5703347d52cb692f6d6a4bdf4a3d342d9174a1fe91de18002098ea0301d94dc2"
     }
   },
   {
@@ -5778,7 +5783,8 @@
       "src/versus_vd8_item_0111.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_core_archive.h"
     ],
     "rebuilt_symbol": "??1UObjectTable@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -5801,7 +5807,7 @@
     },
     "match": {
       "bytes_sha256": "66e0c68b2df357f631706273f0dd4ec6a419c47bcc3e07bfbbf4bde9d7380005",
-      "inputs_sha256": "101cd1ada8aeaa559f179463d3d6997c2c12059fdb9bd111824cdce39e379ac1"
+      "inputs_sha256": "9ad452f93905712bf809d75bb6b52ff354c45c7818b6f7114b7cb5cbd2096268"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -5819,7 +5825,8 @@
       "src/versus_vd8_item_0111.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_core_archive.h"
     ],
     "rebuilt_symbol": "?SerializeItems@UObjectTable@@QAEXAAVFArchive@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -5843,7 +5850,7 @@
     },
     "match": {
       "bytes_sha256": "e331739e00bdb443577e9a6187d178d78d142a5843ee6433d1aba88295b4fbd1",
-      "inputs_sha256": "cd07060ce01eb7f3dccf7f5f43c062058bcd2da220073866fa08045a6a759362"
+      "inputs_sha256": "97befa9ae8c99e221be12762cef5ccabf6ba9cea8618ba48b29b359e9d0328b0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6578,78 +6585,79 @@
     ],
     "rebuilt_symbol": "?FindKeyForBinding@UnnamedClass_153050@@UAEHPBGPAVAPlayerController@@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_vd8_item_0112_vc71_o2gygx.obj src/versus_vd8_item_0112.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_vd8_item_0112_71gxgf.obj src/versus_vd8_item_0112.cpp",
     "identification": "Complete Versus function at RVA 0x153050. No direct call reaches it; its address is stored in the retail .rdata section at RVA 0x303298 (a virtual method or function table).",
     "link_bindings": {
       "__ehhandler$?FindKeyForBinding@UnnamedClass_153050@@UAEHPBGPAVAPlayerController@@@Z": {
         "va": 280811654,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "__except_list": {
         "va": 0,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_7FStringOutputDevice@@6B@": {
         "va": 281077008,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?KeyNameInitEmpty@@3QBGB": {
         "va": 281617028,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??0FString@@QAE@PBG@Z": {
         "va": 277890752,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?KeyNameFmt@@3QBGB": {
         "va": 281308636,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?appSprintf@@YAHPAGPBGZZ": {
         "va": 277935344,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_C@_11LOCGONAA@?$AA?$AA@": {
         "va": 281086248,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?KeyNameCmpEmpty@@3QBGB": {
         "va": 281617032,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "__imp__wcscmp": {
         "va": 280884132,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?KeyBindingInitEmpty@@3QBGB": {
         "va": 281617036,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?KeyBindingFmt@@3QBGB": {
         "va": 281308660,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "__imp___wcsicmp": {
         "va": 280884128,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??1FString@@QAE@XZ": {
         "va": 277891248,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
     "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
       "flags": [
         "/O2",
-        "/GX"
+        "/GX",
+        "/GF-"
       ],
-      "basis": "evidence/versus-vc70-9466.md"
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
     },
     "match": {
       "bytes_sha256": "78d24a4fe92070c4949b5e13615a36d6f46de7e7636f71449afb86bf2dcad7fd",
-      "inputs_sha256": "87e56d2f7a8dd86ba70a09f1b686d3113ba35fd512df259a82dcd5c34b4d3064"
+      "inputs_sha256": "45c86598ff2e1f9730f3e15caabcee3ba7d3e893f1f3853736263acd93f86304"
     }
   },
   {
@@ -8064,7 +8072,7 @@
     ],
     "rebuilt_symbol": "?CreateFont@MagmaFontFactory@@UAEPAVMagmaFontBase@@PAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_magma_objects_70x.obj src/versus_magma_objects.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_magma_objects_70gxgf.obj src/versus_magma_objects.cpp",
     "identification": "Slot 0 of FMagmaHandlerE_14c100's and FMagmaStream_1541a0's vtables, and the element constructor the recorded MgmRenderState constructor passes for its colour array; the font constructor, destructor and vtable are those of the units at 0x2a3140 and 0x1526c0. Class names invented.",
     "coff_alignment": 16,
     "link_bindings": {
@@ -8098,12 +8106,13 @@
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GX"
+        "/GX",
+        "/GF-"
       ]
     },
     "match": {
       "bytes_sha256": "2880187cd6dea6d0514cd674506fbf1a0aecb8dcc8df112be8af5551290fb6ab",
-      "inputs_sha256": "6767418f92e96b3c70b4e8e7432cc5f9d6c236a58299bef8885147962ea9b686"
+      "inputs_sha256": "ba2e49c38c5b5b41b9818ecb2e89fffce89d534f0fa6860e84f04e6c90d04d4f"
     }
   },
   {
@@ -8118,32 +8127,33 @@
     ],
     "rebuilt_symbol": "?CreateResource_154140@FMagmaInterface@@UAEPAVFMagmaResourceBase@@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd8_item_0113_vc70_ltcg_o2gygxgl.obj src/versus_vd8_item_0113.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_vd8_item_0113_70lgxgf.obj src/versus_vd8_item_0113.cpp",
     "identification": "Complete Versus function at RVA 0x154140. No direct call reaches it; its address is stored in the retail .rdata section at RVA 0x3034a0 (a virtual method or function table).",
     "link_bindings": {
       "__ehhandler$?CreateResource_154140@FMagmaInterface@@UAEPAVFMagmaResourceBase@@XZ": {
         "va": 280803976,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GMagmaAllocTag@@3QBGB": {
         "va": 281310248,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??0FMagmaResourceBase@@QAE@XZ": {
         "va": 280642608,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_7FMagmaResource_154140@@6B@": {
         "va": 281031192,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
     "ltcg_link": {
       "roots": [
+        "?Driver_154450@@YAXPAVFMagmaColor@@PBV1@1H@Z",
         "?CreateResource_154140@FMagmaInterface@@UAEPAVFMagmaResourceBase@@XZ"
       ],
       "stubs": [
@@ -8198,25 +8208,28 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?CreateResource_154140@FMagmaInterface@@UAEPAVFMagmaResourceBase@@XZ": 268439723,
-        "?GMalloc@@3PAVFMalloc@@A": 268439693,
-        "?GMagmaAllocTag@@3QBGB": 268439690,
-        "??0FMagmaResourceBase@@QAE@XZ": 268439680,
-        "??_7FMagmaResource_154140@@6B@": 268443648
-      }
-    },
-    "match": {
-      "bytes_sha256": "0ced6e111d059db1aa90eada26907e9605986d70941d67e4e8670b1b2663e87c",
-      "inputs_sha256": "b42afaaf89f0e65772f71c4e7c90fce23a10cc2b480dc33e14616ff56e8b62ec"
+        "__ehhandler$?CreateResource_154140@FMagmaInterface@@UAEPAVFMagmaResourceBase@@XZ": 268440507,
+        "?GMalloc@@3PAVFMalloc@@A": 268440477,
+        "?GMagmaAllocTag@@3QBGB": 268440474,
+        "??0FMagmaResourceBase@@QAE@XZ": 268440464
+      },
+      "exported_vtables": [
+        "??_7FMagmaResource_154140@@6B@"
+      ]
     },
     "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
+        "/GL",
         "/GX",
-        "/GL"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0ced6e111d059db1aa90eada26907e9605986d70941d67e4e8670b1b2663e87c",
+      "inputs_sha256": "718f08c2371fee8318674924eca134e819b2cc8e2397f08d79684f8b5ee76eae"
     }
   },
   {
@@ -8231,32 +8244,33 @@
     ],
     "rebuilt_symbol": "?CreateStream_1541a0@FMagmaInterface@@UAEPAVFMagmaStreamBase@@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd8_item_0113_vc70_ltcg_o2gygxgl.obj src/versus_vd8_item_0113.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_vd8_item_0113_70lgxgf.obj src/versus_vd8_item_0113.cpp",
     "identification": "Complete Versus function at RVA 0x1541a0. No direct call reaches it; its address is stored in the retail .rdata section at RVA 0x3034ac (a virtual method or function table).",
     "link_bindings": {
       "__ehhandler$?CreateStream_1541a0@FMagmaInterface@@UAEPAVFMagmaStreamBase@@XZ": {
         "va": 280803976,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GMagmaAllocTag@@3QBGB": {
         "va": 281310248,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??0FMagmaStreamBase@@QAE@XZ": {
         "va": 280636400,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_7FMagmaStream_1541a0@@6B@": {
         "va": 281031388,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
     "ltcg_link": {
       "roots": [
+        "?Driver_154450@@YAXPAVFMagmaColor@@PBV1@1H@Z",
         "?CreateStream_1541a0@FMagmaInterface@@UAEPAVFMagmaStreamBase@@XZ"
       ],
       "stubs": [
@@ -8311,25 +8325,28 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?CreateStream_1541a0@FMagmaInterface@@UAEPAVFMagmaStreamBase@@XZ": 268439755,
-        "?GMalloc@@3PAVFMalloc@@A": 268439725,
-        "?GMagmaAllocTag@@3QBGB": 268439722,
-        "??0FMagmaStreamBase@@QAE@XZ": 268439713,
-        "??_7FMagmaStream_1541a0@@6B@": 268443648
-      }
-    },
-    "match": {
-      "bytes_sha256": "b2e42cd2c5ceeea84523807b9e2a1e377638d6da85d58954ad33cf8fae6559c1",
-      "inputs_sha256": "88efe5ed2836d21af53701215a3d791a31d9812910b223776c78d107eb6d5c02"
+        "__ehhandler$?CreateStream_1541a0@FMagmaInterface@@UAEPAVFMagmaStreamBase@@XZ": 268440539,
+        "?GMalloc@@3PAVFMalloc@@A": 268440509,
+        "?GMagmaAllocTag@@3QBGB": 268440506,
+        "??0FMagmaStreamBase@@QAE@XZ": 268440497
+      },
+      "exported_vtables": [
+        "??_7FMagmaStream_1541a0@@6B@"
+      ]
     },
     "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
+        "/GL",
         "/GX",
-        "/GL"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b2e42cd2c5ceeea84523807b9e2a1e377638d6da85d58954ad33cf8fae6559c1",
+      "inputs_sha256": "6a47634ed10555ee6440c5b1c94cba2224d1f195e5bbfea1e91b30c0ab7a0d03"
     }
   },
   {
@@ -8344,45 +8361,46 @@
     ],
     "rebuilt_symbol": "?LocalizeText@FMagmaInterface@@UAEPBGPBG0@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vd8_item_0113_vc70_o2gy.obj src/versus_vd8_item_0113.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_vd8_item_0113_70gf.obj src/versus_vd8_item_0113.cpp",
     "identification": "Complete Versus function at RVA 0x154220. No direct call reaches it; its address is stored in the retail .rdata section at RVA 0x3034b0 (a virtual method or function table).",
     "coff_alignment": 16,
     "link_bindings": {
       "?GCommonTagPrefix@@3QBGB": {
         "va": 281308560,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "__imp__wcsstr": {
         "va": 280884144,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GMagmaPackageNameCommon@@3QBGB": {
         "va": 281308572,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GCommonTagsSection@@3QBGB": {
         "va": 281308584,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Localize@@YAPBGPBG00@Z": {
         "va": 277948800,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GMagmaPackageName@@3QBGB": {
         "va": 281308608,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
     },
     "match": {
       "bytes_sha256": "181f54e6a4f83c8e2d2adb3cb3975c3fea269265d08361990e987e00c96a8945",
-      "inputs_sha256": "d7a0dcb3b0a25b1f5146ca2243b9afaa7494c6863b043ba6063d52ad5dd58a93"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
+      "inputs_sha256": "fe0afd3357fb8a3da33570bcff79460e9cbdc8a677bd2cd36a8f212070d01ff4"
     }
   },
   {
@@ -11394,64 +11412,64 @@
     ],
     "rebuilt_symbol": "?execLaunchURL@UGUIController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd8_item_0120_vc70_ltcg_o2gygxgl.obj src/versus_vd8_item_0120.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_vd8_item_0120_70lgxgf.obj src/versus_vd8_item_0120.cpp",
     "identification": "Complete Versus function at RVA 0x155e30. No call or stored address reaches it; its compiled body occurs once in the image.",
     "link_bindings": {
       "__ehhandler$?execLaunchURL@UGUIController@@QAEXAAUFFrame@@QAX@Z": {
         "va": 280854088,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
         "va": 281549272,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": {
         "va": 281086424,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Text_MyFileHtml1@@3QBGB": {
         "va": 281305516,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_slot_CreateFileW": {
         "va": 281496424,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Text_MyFileHtml2@@3QBGB": {
         "va": 281305540,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_slot_FindExecutableW": {
         "va": 281496532,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_C@_11LOCGONAA@?$AA?$AA@": {
         "va": 281086248,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?appCreateProc@@YAPAXPBG0@Z": {
         "va": 277929840,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "__imp__CloseHandle@4": {
         "va": 280883564,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Text_MyFileHtml3@@3QBGB": {
         "va": 281305564,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_slot_DeleteFileW": {
         "va": 281496436,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??1FString@@QAE@XZ": {
         "va": 277891248,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
     "ltcg_link": {
@@ -11468,16 +11486,16 @@
         "?Text_MyFileHtml3@@3QBGB",
         "?appCreateProc_Fmt@@3QBGB",
         "?appSprintf@@YAHPAGPBGZZ",
-        "_slot_CreateFileW",
-        "_slot_CreateProcessW",
-        "_slot_DeleteFileW",
-        "_slot_FindExecutableW",
         "?winGetSizeANSI@@YAHPBG@Z",
         "?winToANSI@@YAPADPADPBGH@Z",
         "___CxxFrameHandler",
         "__except_list",
         "__imp__CloseHandle@4",
-        "__imp__CreateProcessA@40"
+        "__imp__CreateProcessA@40",
+        "_slot_CreateFileW",
+        "_slot_CreateProcessW",
+        "_slot_DeleteFileW",
+        "_slot_FindExecutableW"
       ],
       "rebuilt_offset": 1200,
       "rebuilt_address": 268439728,
@@ -11562,35 +11580,32 @@
         "__ehhandler$?execLaunchURL@UGUIController@@QAEXAAUFFrame@@QAX@Z": 268440088,
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268440051,
         "?GMalloc@@3PAVFMalloc@@A": 268440050,
-        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 268443652,
+        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 268447744,
         "?Text_MyFileHtml1@@3QBGB": 268440052,
-        "_slot_CreateFileW": 268440057,
+        "_slot_CreateFileW": 268440063,
         "?Text_MyFileHtml2@@3QBGB": 268440053,
-        "_slot_FindExecutableW": 268440060,
-        "??_C@_11LOCGONAA@?$AA?$AA@": 268443648,
+        "_slot_FindExecutableW": 268440066,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268447752,
         "?appCreateProc@@YAPAXPBG0@Z": 268439552,
-        "__imp__CloseHandle@4": 268440065,
+        "__imp__CloseHandle@4": 268440061,
         "?Text_MyFileHtml3@@3QBGB": 268440054,
-        "_slot_DeleteFileW": 268440059,
+        "_slot_DeleteFileW": 268440065,
         "??1FString@@QAE@XZ": 268440048
-      },
-      "constants": {
-        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 8,
-        "??_C@_11LOCGONAA@?$AA?$AA@": 2
       }
     },
-    "match": {
-      "bytes_sha256": "f648ce7075260598eeb0d07e43472d10c36ff5157bfdbc2db6b0c70a42725994",
-      "inputs_sha256": "c7eff69439317ffe3f34ce999bb2716291ccd21004e26ff12292e466fea60f58"
-    },
     "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
+        "/GL",
         "/GX",
-        "/GL"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f648ce7075260598eeb0d07e43472d10c36ff5157bfdbc2db6b0c70a42725994",
+      "inputs_sha256": "3d258dee183067efba07ace278cfcb843de888d2a599017850cbce7a7c0d58b7"
     }
   },
   {
@@ -13524,29 +13539,30 @@
     ],
     "rebuilt_symbol": "?execGetEAXStatus@UGUIController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vd8_item_0123_vc70_o2gy.obj src/versus_vd8_item_0123.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_vd8_item_0123_70gf.obj src/versus_vd8_item_0123.cpp",
     "identification": "Complete Versus function at RVA 0x156ed0. No call or stored address reaches it; its compiled body occurs once in the image.",
     "coff_alignment": 16,
     "link_bindings": {
       "?GLog@@3PAVFOutputDevice@@A": {
         "va": 281483940,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?StrGetEAXStatus@@3QBGB": {
         "va": 281305772,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
     },
     "match": {
       "bytes_sha256": "381ab4b53e156595d7027bae0675887a99c66be0e2396dc22ac1e8fa9e1c649e",
-      "inputs_sha256": "6c51693420dbf280864a87fea025de59ad78aed1995d6954df35f2053ef742b4"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
+      "inputs_sha256": "5beec13baec9ec4f141858226e01e4af498a8f0601d9eac314643190d425685b"
     }
   },
   {
@@ -13564,37 +13580,38 @@
     ],
     "rebuilt_symbol": "?execSetEAXStatus@UGUIController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vd8_item_0123_vc70_o2gy.obj src/versus_vd8_item_0123.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_vd8_item_0123_70gf.obj src/versus_vd8_item_0123.cpp",
     "identification": "Complete Versus function at RVA 0x156f20. No call or stored address reaches it; its compiled body occurs once in the image.",
     "coff_alignment": 16,
     "link_bindings": {
       "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
         "va": 281549272,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GLog@@3PAVFOutputDevice@@A": {
         "va": 281483940,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?StrSetEAXStatusTrue@@3QBGB": {
         "va": 281305800,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?StrSetEAXStatusFalse@@3QBGB": {
         "va": 281305836,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
     },
     "match": {
       "bytes_sha256": "87fe656f611ed33528bba7040f79a2de75b8220ab87252e4fcd18a8d432638e3",
-      "inputs_sha256": "2be5da0923fe3970bbcaffec5515122991ec9b2d6110a380f6bb1acaaac2cca9"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
+      "inputs_sha256": "a7cf59751facae5f84805e3a8ecd9f373aa80f80f43e2f8e5638c097c5936bbb"
     }
   },
   {
@@ -14264,6 +14281,7 @@
       "src/versus_gameservice.h",
       "src/versus_core_unknown.h",
       "src/versus_core_exec.h",
+      "src/versus_core_archive.h",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp"
     ],
@@ -14833,7 +14851,8 @@
           "src/unreal_types.h",
           "src/versus_malloc.h",
           "src/versus_core_unknown.h",
-          "src/versus_core_exec.h"
+          "src/versus_core_exec.h",
+          "src/versus_core_archive.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gameservice_link_ctx.obj src/versus_gameservice_link.cpp"
       },
@@ -14864,7 +14883,7 @@
     },
     "match": {
       "bytes_sha256": "185fe5a3ede75dc0e56dbe3188b85338858c641ec453dbad1c484f5215503863",
-      "inputs_sha256": "455c47752a4150500583b7e0bff108f9be72bc3552fa755c7af80ec428b513b9"
+      "inputs_sha256": "5dc9f9fdb476ecc939120bccb89636801a885a53b66a96a9276923a123b7ab5f"
     }
   },
   {
@@ -14883,6 +14902,7 @@
       "src/versus_gameservice.h",
       "src/versus_core_unknown.h",
       "src/versus_core_exec.h",
+      "src/versus_core_archive.h",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp"
     ],
@@ -15297,7 +15317,8 @@
           "src/unreal_types.h",
           "src/versus_malloc.h",
           "src/versus_core_unknown.h",
-          "src/versus_core_exec.h"
+          "src/versus_core_exec.h",
+          "src/versus_core_archive.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gameservice_link_ctx.obj src/versus_gameservice_link.cpp"
       },
@@ -15328,7 +15349,7 @@
     },
     "match": {
       "bytes_sha256": "d9c5df928e9def0835fcdacd3682ad68b4eda91d1b69a9f907a4ba7f39a77d26",
-      "inputs_sha256": "82ab892599ee016f9bd77c685dcaab4d1aa2d2a8d7a3c39b6273e9df666beb29"
+      "inputs_sha256": "7626cc7375466fc73fae1ae1a506bc463a0d9d5361580c55e2a54ef25bec4b66"
     }
   },
   {
@@ -15347,6 +15368,7 @@
       "src/versus_gameservice.h",
       "src/versus_core_unknown.h",
       "src/versus_core_exec.h",
+      "src/versus_core_archive.h",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp"
     ],
@@ -15851,7 +15873,8 @@
           "src/unreal_types.h",
           "src/versus_malloc.h",
           "src/versus_core_unknown.h",
-          "src/versus_core_exec.h"
+          "src/versus_core_exec.h",
+          "src/versus_core_archive.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gameservice_link_ctx.obj src/versus_gameservice_link.cpp"
       },
@@ -15882,7 +15905,7 @@
     },
     "match": {
       "bytes_sha256": "a1e23970fbe51d03cdfe6b15b1e3b587043ce14e4e7aa751e0c9043e500474a3",
-      "inputs_sha256": "1ff6efa8915e93c85de6e8768805bd95e0c93229daffd8b2aa0dc689df95a459"
+      "inputs_sha256": "af9126e79524e8aa02a4bb0e20d241d5dcd813d888327a978db3cf6780e60da9"
     }
   },
   {
@@ -15901,6 +15924,7 @@
       "src/versus_gameservice.h",
       "src/versus_core_unknown.h",
       "src/versus_core_exec.h",
+      "src/versus_core_archive.h",
       "src/versus_link_data_base.cpp",
       "src/versus_link_bss_base.cpp"
     ],
@@ -16360,7 +16384,8 @@
           "src/unreal_types.h",
           "src/versus_malloc.h",
           "src/versus_core_unknown.h",
-          "src/versus_core_exec.h"
+          "src/versus_core_exec.h",
+          "src/versus_core_archive.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gameservice_link_ctx.obj src/versus_gameservice_link.cpp"
       },
@@ -16391,7 +16416,7 @@
     },
     "match": {
       "bytes_sha256": "bb5ad9d5c20331ea3e0d5db1c96ec0a1d7d86771e571c00480ca16e53f83a893",
-      "inputs_sha256": "df3b1e00218c5eaa05a6b4812b442128a0a754a0d360e97bbc7a0016154db107"
+      "inputs_sha256": "36d6a8734a0fb77c9ad52de11a117dba5369f9bfca1da649c40bb406dabe81d7"
     }
   },
   {
@@ -16643,50 +16668,51 @@
     ],
     "rebuilt_symbol": "?execGetJoinIpPort@UGUIController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_vd8_item_0128_vc70_o2gygx.obj src/versus_vd8_item_0128.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_vd8_item_0128_70gxgf.obj src/versus_vd8_item_0128.cpp",
     "identification": "Complete Versus function at RVA 0x158410. No call or stored address reaches it; its compiled body occurs once in the image.",
     "coff_alignment": 16,
     "link_bindings": {
       "$L688": {
         "va": 280854088,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "__except_list": {
         "va": 0,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GJoinIpPort@@3HA": {
         "va": 281617324,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?TEXT_JoinIpPortFmt@@3QBGB": {
         "va": 281306916,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Printf@FString@@SA?AV1@PBGZZ": {
         "va": 277945120,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??4FString@@QAEAAV0@ABV0@@Z": {
         "va": 277891072,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??1FString@@QAE@XZ": {
         "va": 277891248,
-        "basis": "Retail function, table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "match": {
-      "bytes_sha256": "744af3210323e398dfe0e8feef86d85965b4aa266b032ed3bd5e2e88c2803cd7",
-      "inputs_sha256": "b8e3a5806ec1bfd7dae723e55ffc7a7892ce6a7facc982d2fc63b66ca855d4d3"
-    },
     "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GX"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "744af3210323e398dfe0e8feef86d85965b4aa266b032ed3bd5e2e88c2803cd7",
+      "inputs_sha256": "9c24eff41e6007685d98bca13a6dfc8f66d2af428502406b9616a1a2df76676e"
     }
   },
   {
@@ -16952,45 +16978,48 @@
     ],
     "rebuilt_symbol": "?execGetFont@UGUIFont@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd8_item_0129_vc70_ltcg_o2gygl.obj src/versus_vd8_item_0129.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/versus_vd8_item_0129_70lgf.obj src/versus_vd8_item_0129.cpp",
     "identification": "Complete Versus function at RVA 0x1585f0. No call or stored address reaches it; its compiled body occurs once in the image.",
     "link_bindings": {
       "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
         "va": 281549272,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?AddZeroed@FArray@@QAGHHH@Z": {
         "va": 277959680,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?PrivateStaticClass@UFont@@2VUClass@@A": {
         "va": 281788520,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?StaticLoadObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22PBGKPAVUPackageMap@@@Z": {
         "va": 277983200,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?FName_Names@@3VFArray@@A": {
         "va": 281845340,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?GLog@@3PAVFOutputDevice@@A": {
+      "?GWarn@@3PAVFOutputDevice@@A": {
         "va": 281626300,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?WarnFontLoadFmt@@3QBGB": {
         "va": 281306928,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Logf@FOutputDevice@@QAAXPBGZZ": {
         "va": 277944528,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
     "ltcg_link": {
       "roots": [
-        "?Driver_1585f0@@YAXPAVUGUIFont@@PAUFFrame@@PAXPAVFOutputDevice@@PBG@Z"
+        "?Driver_158550@@YAXPAVUGUIController@@PAUFFrame@@PAXPAVFString@@PBG@Z",
+        "?Driver_1585f0@@YAXPAVUGUIFont@@PAUFFrame@@PAXPAVFOutputDevice@@PBG@Z",
+        "?Driver_158740@@YAXPAVUGUIStyles@@PAUFFrame@@PAXPAVUCanvas@@EMMMM@Z",
+        "?Driver_158850@@YAXPAVUGUIStyles@@PAUFFrame@@PAXPAVUCanvas@@EMMMMEPBG@Z"
       ],
       "stubs": [
         "??0FString@@QAE@PBG@Z",
@@ -17000,7 +17029,7 @@
         "?Escape@@YAXPAX@Z",
         "?FName_Names@@3VFArray@@A",
         "?GCmdLine@@3PAGA",
-        "?GLog@@3PAVFOutputDevice@@A",
+        "?GWarn@@3PAVFOutputDevice@@A",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?Logf_LogFlushParam@@3QBGB",
@@ -17019,8 +17048,8 @@
         "__imp__wcslen",
         "_appMemcpy"
       ],
-      "rebuilt_offset": 1024,
-      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1056,
+      "rebuilt_address": 268439584,
       "fields": [
         [
           41,
@@ -17055,7 +17084,7 @@
         [
           284,
           "abs",
-          "?GLog@@3PAVFOutputDevice@@A"
+          "?GWarn@@3PAVFOutputDevice@@A"
         ],
         [
           297,
@@ -17069,27 +17098,28 @@
         ]
       ],
       "symbols": {
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268440201,
-        "?AddZeroed@FArray@@QAGHHH@Z": 268440195,
-        "?PrivateStaticClass@UFont@@2VUClass@@A": 268440203,
-        "?StaticLoadObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22PBGKPAVUPackageMap@@@Z": 268440207,
-        "?FName_Names@@3VFArray@@A": 268440197,
-        "?GLog@@3PAVFOutputDevice@@A": 268440199,
-        "?WarnFontLoadFmt@@3QBGB": 268440208,
-        "?Logf@FOutputDevice@@QAAXPBGZZ": 268439968
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268443865,
+        "?AddZeroed@FArray@@QAGHHH@Z": 268443859,
+        "?PrivateStaticClass@UFont@@2VUClass@@A": 268443867,
+        "?StaticLoadObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22PBGKPAVUPackageMap@@@Z": 268443871,
+        "?FName_Names@@3VFArray@@A": 268443861,
+        "?GWarn@@3PAVFOutputDevice@@A": 268443863,
+        "?WarnFontLoadFmt@@3QBGB": 268443872,
+        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441168
       }
     },
-    "match": {
-      "bytes_sha256": "3adfafd780db2c8278d4dac4caea955e8a6466620672673377d34c609b9ac71c",
-      "inputs_sha256": "3880031a695e3686097f61b01ec2990b13bd60dd2be61f8a2195f07bc95a4931"
-    },
     "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GL"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3adfafd780db2c8278d4dac4caea955e8a6466620672673377d34c609b9ac71c",
+      "inputs_sha256": "043198ea937613946305db5d56e8498294f0546215b4a167bdb178d3acaa0ee7"
     }
   },
   {
@@ -17130,7 +17160,7 @@
         "?Escape@@YAXPAX@Z",
         "?FName_Names@@3VFArray@@A",
         "?GCmdLine@@3PAGA",
-        "?GLog@@3PAVFOutputDevice@@A",
+        "?GWarn@@3PAVFOutputDevice@@A",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?Logf_LogFlushParam@@3QBGB",
@@ -17195,7 +17225,7 @@
     },
     "match": {
       "bytes_sha256": "ca766c925d9f5d64f27339c2dcf7c00c1f5a83000afd7a059ed5f1586701ea8e",
-      "inputs_sha256": "e1aa02d13b491b6fb5edb435f6fa2ef5d2609399d36961e6e63658721793c339"
+      "inputs_sha256": "3e38e8ddfaf80930772caf70b4024bd88f2aa2f1c47dac74366a283ebf5eee17"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17256,7 +17286,7 @@
         "?Escape@@YAXPAX@Z",
         "?FName_Names@@3VFArray@@A",
         "?GCmdLine@@3PAGA",
-        "?GLog@@3PAVFOutputDevice@@A",
+        "?GWarn@@3PAVFOutputDevice@@A",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?Logf_LogFlushParam@@3QBGB",
@@ -17354,7 +17384,7 @@
     },
     "match": {
       "bytes_sha256": "67b1e2f3676264ebeb4229b9081eef5c5130cf1e32124b93647c0565cc69bef5",
-      "inputs_sha256": "e856c109d9d5a6a891a122741d912e972187c196f93931d279fc017629ac47f8"
+      "inputs_sha256": "36312d6b8f6fe4e3e79f3e7923b24f300d8938a219f9d69914b8e43af0499e18"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17412,7 +17442,7 @@
         "?Escape@@YAXPAX@Z",
         "?FName_Names@@3VFArray@@A",
         "?GCmdLine@@3PAGA",
-        "?GLog@@3PAVFOutputDevice@@A",
+        "?GWarn@@3PAVFOutputDevice@@A",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?Logf_LogFlushParam@@3QBGB",
@@ -17464,7 +17494,7 @@
     },
     "match": {
       "bytes_sha256": "8b6844eb10ef7dc493e67f6da1abd453e06731eafb226f23b56b2caa0bf81d70",
-      "inputs_sha256": "57cba552074690b1c11c3558d450438ba7ac6f8a51126973fc8a91fe6f15b305"
+      "inputs_sha256": "287436855255bf908795ad41d23f685e89e09be22f4835000e7f8dda37cb6639"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17681,25 +17711,26 @@
     ],
     "rebuilt_symbol": "?TextSize@UGUIStyles@@QAEXPAVUCanvas@@EPBGAAH2@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd8_item_0130_vc70_ltcg_o2gygl.obj src/versus_vd8_item_0130.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/versus_vd8_item_0130_70lgf.obj src/versus_vd8_item_0130.cpp",
     "identification": "Complete Versus function at RVA 0x158d20. Direct call at RVA 0x15c572 in the retail function at RVA 0x15c3e0.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Text_W@@3QBGB": {
         "va": 281307000,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?StrLen@UCanvas@@QAEXPAVUFont@@MMAAH1PBG@Z": {
         "va": 278923728,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
     "ltcg_link": {
       "roots": [
-        "?Driver_158d20@@YAXPAVUGUIStyles@@PAVUCanvas@@EPBGPAH31PAVUFont@@MM33@Z"
+        "?Driver_158d20@@YAXPAVUGUIStyles@@PAVUCanvas@@EPBGPAH31PAVUFont@@MM33@Z",
+        "?Driver_158b50@@YAXPAPAVUGUIStyles@@PAVUCanvas@@EMMMMEPBG@Z"
       ],
       "stubs": [
         "??0FString@@QAE@PBG@Z",
@@ -17715,8 +17746,8 @@
         "__imp___vsnwprintf",
         "__imp__floor"
       ],
-      "rebuilt_offset": 1024,
-      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1504,
+      "rebuilt_address": 268440032,
       "fields": [
         [
           55,
@@ -17740,22 +17771,23 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440196,
-        "?Text_W@@3QBGB": 268440198,
-        "?StrLen@UCanvas@@QAEXPAVUFont@@MMAAH1PBG@Z": 268439696
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441268,
+        "?Text_W@@3QBGB": 268441270,
+        "?StrLen@UCanvas@@QAEXPAVUFont@@MMAAH1PBG@Z": 268440176
       }
     },
-    "match": {
-      "bytes_sha256": "9564fdcba7d316b3ff4cecd24553beb1b41ab6ee450744c7b31739ec03422ab1",
-      "inputs_sha256": "ad663092a7116cf34bc15a97118566b5a27e28b785c60a73b19a7ad5de9863d3"
-    },
     "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GL"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9564fdcba7d316b3ff4cecd24553beb1b41ab6ee450744c7b31739ec03422ab1",
+      "inputs_sha256": "493fe330f7206a4b5b9498bba590e615b666b4114481e39fe9145d6014d8a11f"
     }
   },
   {
@@ -18638,44 +18670,44 @@
     ],
     "rebuilt_symbol": "?NativeKeyType@UGUIComponent@@UAEKAAEG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd8_item_0134_vc70_ltcg_o2gygxgl.obj src/versus_vd8_item_0134.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_vd8_item_0134_70lgxgf.obj src/versus_vd8_item_0134.cpp",
     "identification": "Complete Versus function at RVA 0x1596c0. Direct call at RVA 0x159c0a in the function at RVA 0x159bd0, rebuilt in this batch.",
     "link_bindings": {
       "__ehhandler$?NativeKeyType@UGUIComponent@@UAEKAAEG@Z": {
         "va": 280854088,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?eventPrevControl@UGUIComponent@@QAEKPAV1@@Z": {
         "va": 279330880,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?PrivateStaticClass@UGUIMultiComponent@@2VUClass@@A": {
         "va": 281688432,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?IsA@UObject@@QBEKPAVUClass@@@Z": {
         "va": 277892032,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?eventNextControl@UGUIComponent@@QAEKPAV1@@Z": {
         "va": 279330816,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GFormatChar@@3QBGB": {
         "va": 281307004,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Printf@FString@@SA?AV1@PBGZZ": {
         "va": 277945120,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?delegateOnKeyType@UGUIComponent@@QAEKAAEABVFString@@@Z": {
         "va": 279330656,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??1FString@@QAE@XZ": {
         "va": 277891248,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
     "ltcg_link": {
@@ -18760,18 +18792,19 @@
         "??1FString@@QAE@XZ": 268441744
       }
     },
-    "match": {
-      "bytes_sha256": "0709e0d2c747ad3bf90da5b13e094c73a7533a2d85007bdc3babfa5cab7ac4ee",
-      "inputs_sha256": "e7c158c7bab27078e7fc5501b9ab4378983536dae508e258f0f65b597d68d4fd"
-    },
     "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
+        "/GL",
         "/GX",
-        "/GL"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0709e0d2c747ad3bf90da5b13e094c73a7533a2d85007bdc3babfa5cab7ac4ee",
+      "inputs_sha256": "e3fa94eaad50b5be153423d90450e515795f79fa8dc0907bd28f4ed48ccd5f18"
     }
   },
   {
@@ -19298,7 +19331,7 @@
     ],
     "rebuilt_symbol": "?execPollSleep@UGUIPage@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_page_70lxgf.obj src/versus_gui_page.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_page_70lgxgf.obj src/versus_gui_page.cpp",
     "identification": "The page of the GUI: its sleep native 333, drawing, keys and state code. Class, members and offsets from the GUI script package; the function by the class's vtable slot. The names of the native and of the state function are by their role.",
     "link_bindings": {
       "__real@3fe0000000000000": {
@@ -19308,7 +19341,6 @@
     },
     "ltcg_link": {
       "roots": [
-        "??0FName@@QAE@H@Z",
         "??0FString@@QAE@XZ",
         "?Step@FFrame@@QAEXPAVUObject@@QAX@Z",
         "?delegateOnDraw@UGUIComponent@@QAEKPAVUCanvas@@@Z",
@@ -19411,8 +19443,8 @@
         "__imp__wcsncpy",
         "__imp__wcsstr"
       ],
-      "rebuilt_offset": 1312,
-      "rebuilt_address": 268439840,
+      "rebuilt_offset": 1296,
+      "rebuilt_address": 268439824,
       "fields": [
         [
           24,
@@ -19442,7 +19474,7 @@
           "src/versus_build.h",
           "src/unreal_types.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_controller_link_ctx.obj src/versus_gui_controller_link.cpp"
       },
       {
         "id": "ctx-versus-gui-styles-link",
@@ -19452,7 +19484,7 @@
           "src/versus_build.h",
           "src/unreal_types.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_styles_link_ctx.obj src/versus_gui_styles_link.cpp"
       },
       {
         "id": "ctx-versus-gui-progress-bar-link",
@@ -19461,7 +19493,7 @@
           "src/versus_build.h",
           "src/unreal_types.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_progress_bar_link_ctx.obj src/versus_gui_progress_bar_link.cpp"
       },
       {
         "id": "ctx-versus-gui-canvas-link",
@@ -19471,7 +19503,7 @@
           "src/versus_build.h",
           "src/unreal_types.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_canvas_link_ctx.obj src/versus_gui_canvas_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_canvas_link_ctx.obj src/versus_gui_canvas_link.cpp"
       },
       {
         "id": "ctx-versus-gui-page-link",
@@ -19481,7 +19513,7 @@
           "src/versus_build.h",
           "src/unreal_types.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_gui_page_link_ctx.obj src/versus_gui_page_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_gui_page_link_ctx.obj src/versus_gui_page_link.cpp"
       },
       {
         "id": "ctx-versus-link-data-base",
@@ -19503,14 +19535,14 @@
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GX",
         "/GL",
+        "/GX",
         "/GF-"
       ]
     },
     "match": {
       "bytes_sha256": "50b6846409b4d336adfaaeb01233efe8a4a6dfad8b38abd8d561dbef22f2a75d",
-      "inputs_sha256": "adadfe36606d12ac0e71f718df5a92dcf1e26f8a6176b2dd2197a6add9ff0127"
+      "inputs_sha256": "da5c53895df4b21c3d85acd941367fa0736c9e554edbc690114fcc28f76a80c1"
     }
   },
   {
@@ -22960,7 +22992,7 @@
     },
     "match": {
       "bytes_sha256": "c85c880935a5c9c9bc278df709e8e7d76aa14ccf333f23001e7753deffbca41d",
-      "inputs_sha256": "4aeb3148585c77c8e02a70b9fe8230faf55805c8dd91dd392febe6e708b13c19"
+      "inputs_sha256": "75f4561154abe0d5d57ceeac243bcea05a257ee1bea8cb9caeecd85dfcdf3c4c"
     }
   },
   {
@@ -24092,32 +24124,32 @@
     ],
     "rebuilt_symbol": "?PreDraw@UGUIList@@UAEXPAVUCanvas@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd8_item_0145_vc70_ltcg_o2gygl.obj src/versus_vd8_item_0145.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/versus_vd8_item_0145_70lgf.obj src/versus_vd8_item_0145.cpp",
     "identification": "Complete Versus function at RVA 0x15d390. Direct call at RVA 0x160cbf in the retail function at RVA 0x160c70.",
     "link_bindings": {
       "?PreDraw@UGUIComponent@@UAEXPAVUCanvas@@@Z": {
         "va": 279285168,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?eventGetFont@UGUIFont@@QAEPAVUFont@@H@Z": {
         "va": 279332048,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GListMeasureSample@@3QBGB": {
         "va": 281307096,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?ClippedStrLen@UCanvas@@QAEXPAVUFont@@MMAAH1PBG@Z": {
         "va": 278923728,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "__imp__floor": {
         "va": 280884196,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "__ftol2": {
         "va": 280509088,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
     "ltcg_link": {
@@ -24133,53 +24165,53 @@
         "??1UGUIVertList@@UAE@XZ",
         "??1UObject@@UAE@XZ",
         "??3@YAXPAX@Z",
-        "?AddRef@FUnknown@@UAGKXZ",
-        "?Destroy@UObject@@UAEXXZ",
-        "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
-        "?Escape@@YAXPAX@Z",
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@K@Z",
-        "?GListMeasureSample@@3QBGB",
-        "?PreDraw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
-        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
-        "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
-        "?Release@FUnknown@@UAGKXZ",
-        "?Serialize@UObject@@UAEXXZ",
-        "?VirtualSlot11@UObject@@UAEXXZ",
-        "?GotoState@UObject@@UAEXXZ",
-        "?GotoLabel@UObject@@UAEXXZ",
-        "?InitExecution@UObject@@UAEXXZ",
-        "?ShutdownAfterError@UObject@@UAEXXZ",
-        "?PostEditChange@UObject@@UAEXXZ",
-        "?VirtualSlot17@UObject@@UAEXXZ",
-        "?ScriptConsoleExec@UObject@@UAEXXZ",
-        "?Register@UObject@@UAEXXZ",
-        "?LanguageChange@UObject@@UAEXXZ",
-        "?VirtualSlot21@UObject@@UAEXXZ",
-        "?PerformHitTest@UGUIComponent@@UAEXXZ",
-        "?UpdateBounds@UGUIComponent@@UAEXXZ",
-        "?ActualWidth@UGUIComponent@@UAEXXZ",
         "?ActualHeight@UGUIComponent@@UAEXXZ",
         "?ActualLeft@UGUIComponent@@UAEXXZ",
         "?ActualTop@UGUIComponent@@UAEXXZ",
-        "?SaveCanvasState@UGUIComponent@@UAEXXZ",
-        "?RestoreCanvasState@UGUIComponent@@UAEXXZ",
-        "?UnderCursor@UGUIComponent@@UAEXXZ",
-        "?VirtualSlot33@UGUIComponent@@UAEXXZ",
+        "?ActualWidth@UGUIComponent@@UAEXXZ",
+        "?AddRef@FUnknown@@UAGKXZ",
+        "?CloneDims@UGUIComponent@@UAEXXZ",
+        "?Destroy@UObject@@UAEXXZ",
+        "?Draw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
+        "?DrawItem@UGUIListBase@@UAEXXZ",
+        "?Escape@@YAXPAX@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@K@Z",
+        "?GListMeasureSample@@3QBGB",
+        "?GotoLabel@UObject@@UAEXXZ",
+        "?GotoState@UObject@@UAEXXZ",
+        "?InitExecution@UObject@@UAEXXZ",
+        "?LanguageChange@UObject@@UAEXXZ",
         "?MousePressed@UGUIComponent@@UAEXXZ",
         "?MouseReleased@UGUIComponent@@UAEXXZ",
-        "?VirtualSlot36@UGUIComponent@@UAEXXZ",
-        "?NativeKeyType@UGUIComponent@@UAEXXZ",
-        "?NativeKeyEvent@UGUIComponent@@UAEXXZ",
-        "?SetDims@UGUIComponent@@UAEXXZ",
-        "?CloneDims@UGUIComponent@@UAEXXZ",
-        "?SpecialHit@UGUIComponent@@UAEXXZ",
-        "?NativeInvalidate@UGUIComponent@@UAEXXZ",
         "?MyTextLength@UGUIComponent@@UAEXXZ",
-        "?DrawItem@UGUIListBase@@UAEXXZ",
-        "?ProcessDelegate@UObject@@UAEXXZ",
-        "?ProcessState@UObject@@UAEXXZ",
-        "?ProcessRemoteFunction@UObject@@UAEXXZ",
+        "?NativeInvalidate@UGUIComponent@@UAEXXZ",
+        "?NativeKeyEvent@UGUIComponent@@UAEXXZ",
+        "?NativeKeyType@UGUIComponent@@UAEXXZ",
+        "?PerformHitTest@UGUIComponent@@UAEXXZ",
+        "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreDraw@UGUIComponent@@UAEXPAVUCanvas@@@Z",
+        "?ProcessDelegate@UObject@@UAEXXZ",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?ProcessRemoteFunction@UObject@@UAEXXZ",
+        "?ProcessState@UObject@@UAEXXZ",
+        "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
+        "?Register@UObject@@UAEXXZ",
+        "?Release@FUnknown@@UAGKXZ",
+        "?RestoreCanvasState@UGUIComponent@@UAEXXZ",
+        "?SaveCanvasState@UGUIComponent@@UAEXXZ",
+        "?ScriptConsoleExec@UObject@@UAEXXZ",
+        "?Serialize@UObject@@UAEXXZ",
+        "?SetDims@UGUIComponent@@UAEXXZ",
+        "?ShutdownAfterError@UObject@@UAEXXZ",
+        "?SpecialHit@UGUIComponent@@UAEXXZ",
+        "?UnderCursor@UGUIComponent@@UAEXXZ",
+        "?UpdateBounds@UGUIComponent@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot21@UObject@@UAEXXZ",
+        "?VirtualSlot33@UGUIComponent@@UAEXXZ",
+        "?VirtualSlot36@UGUIComponent@@UAEXXZ",
         "__fltused",
         "__ftol2",
         "__imp__floor"
@@ -24219,25 +24251,26 @@
         ]
       ],
       "symbols": {
-        "?PreDraw@UGUIComponent@@UAEXPAVUCanvas@@@Z": 268440238,
+        "?PreDraw@UGUIComponent@@UAEXPAVUCanvas@@@Z": 268440257,
         "?eventGetFont@UGUIFont@@QAEPAVUFont@@H@Z": 268440032,
-        "?GListMeasureSample@@3QBGB": 268440237,
+        "?GListMeasureSample@@3QBGB": 268440243,
         "?ClippedStrLen@UCanvas@@QAEXPAVUFont@@MMAAH1PBG@Z": 268439760,
         "__imp__floor": 268440281,
         "__ftol2": 268440280
       }
     },
-    "match": {
-      "bytes_sha256": "9ae35e6673fc2953c7b650f1064a458a7921ad92b7d8d7d1460d9cdd24b42870",
-      "inputs_sha256": "c7536c7585b1ce3fd45a2ea87e3fe03d8751ea97c73685eb6d087c4280c67ef9"
-    },
     "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GL"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9ae35e6673fc2953c7b650f1064a458a7921ad92b7d8d7d1460d9cdd24b42870",
+      "inputs_sha256": "bc9a00b5e92d6bb7d068d2a66caf3e678722259fb77e1d20f8d9f0ba240cd438"
     }
   },
   {
@@ -27968,7 +28001,7 @@
     },
     "match": {
       "bytes_sha256": "7b109c13d4e48f674ae9dcb8006db451ecc2cbe1f0747c08997bbd6a9ba3157d",
-      "inputs_sha256": "aad42cf1b91aca7c394881a5dab2aa63299661ed49225fe3d9e6eb9034c81bc5"
+      "inputs_sha256": "af99fbf0b857c63585789064eef112d558e5c272091828934894c3400382050a"
     }
   },
   {

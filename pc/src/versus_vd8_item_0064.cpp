@@ -9,6 +9,7 @@
 #include "unreal_math.h"
 #include "versus_zone_visibility.h"
 #include "versus_malloc.h"
+#include "versus_core_memory.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -55,40 +56,6 @@ public:
 // ---------------------------------------------------------------------------
 // FMemStack (Core/UnMem.cpp)
 // ---------------------------------------------------------------------------
-class FMemStack
-{
-public:
-    struct FTaggedMemory
-    {
-        FTaggedMemory *Next;
-        INT DataSize;
-        BYTE Data[1];
-    };
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    static FTaggedMemory *UnusedChunks;
-
-    __declspec(noinline) BYTE *AllocateNewChunk(INT MinSize);
-
-    BYTE *PushBytes(INT AllocSize, INT Alignment)
-    {
-        BYTE *Result = (BYTE *)(((INT)Top + (Alignment - 1)) & ~(Alignment - 1));
-        Top = Result + AllocSize;
-        if (Top > End)
-        {
-            AllocateNewChunk(AllocSize + Alignment);
-            Result = (BYTE *)(((INT)Top + (Alignment - 1)) & ~(Alignment - 1));
-            Top = Result + AllocSize;
-        }
-        return Result;
-    }
-};
-
-extern FMemStack GSceneMem; // 0x10c73cac
 
 inline void *operator new(unsigned int Size, FMemStack &Mem)
 {

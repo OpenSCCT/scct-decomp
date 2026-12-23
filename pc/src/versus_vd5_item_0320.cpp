@@ -4,20 +4,9 @@
 #include "versus_render_device.h"
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 class UObject;
-
-class FArchive
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual FArchive &operator<<(UObject *&Res);
-};
 
 double appSeconds();
 
@@ -144,7 +133,7 @@ public:
     INT Field4a4;                  // 0x4a4
 };
 
-extern INT GIsEditorLike;          // 0x10c9690c
+extern UBOOL GIsRunning;          // 0x10c9690c
 void __stdcall DestroyActorLike_10a1a790(void *Level, AActorLike *Actor, INT bNetForce);
 
 class FArray
@@ -277,7 +266,7 @@ INT UWindowsViewport::SetField_c8(INT New)
 {
     INT Old = Field_c8;
     Field_c8 = New;
-    if (GIsEditorLike)
+    if (GIsRunning)
     {
         if (New)
         {
@@ -316,7 +305,7 @@ void UWindowsViewport::Destroy()
     }
     UViewport *This = this;
     ((UClientViewports *)Outer)->Viewports.RemoveItem(This);
-    if (GIsEditorLike && Actor)
+    if (GIsRunning && Actor)
     {
         void *Level = Actor->XLevel;
         Actor->Field4a4 = 0;

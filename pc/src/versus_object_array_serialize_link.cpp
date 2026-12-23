@@ -3,25 +3,7 @@
 // The body follows the unit at 0xf85a0. Never a unit of its own.
 
 #include "versus_core_objects.h"
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *Data, INT Num);
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void CountBytes(DWORD Num, DWORD Max);
-    virtual FArchive &operator<<(UObject *&Object);
-
-    INT unk_4[3];
-    UBOOL ArIsLoading;
-};
-
-struct FCompactIndex {
-    INT Value;
-    friend FArchive &operator<<(FArchive &Ar, FCompactIndex &Index);
-};
+#include "versus_core_archive.h"
 
 // operator<<
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<UObject *> &Objects)

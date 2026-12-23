@@ -4,6 +4,7 @@
 //   0x3bb30 operator<<(FArchive&, FPropertyTag&) (Ar in ESI, Tag in EDI)
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
@@ -38,42 +39,6 @@ public:
     const TCHAR *operator*() const { return Names(Index)->Name; }
     bool operator==(EName N) const { return Index == N; }
     static TArray<FNameEntry *> Names; // 0x10cc9e5c
-};
-
-class FArchive
-{
-public:
-    FArchive()
-        : ArVer(0xaf), ArNetVer(0x7d0), ArLicenseeVer(0), ArIsLoading(0), ArIsSaving(0)
-        , ArIsTrans(0), ArIsPersistent(0), ArForEdit(1), ArForClient(1), ArForServer(1)
-        , ArIsError(0)
-    {
-        ArUnknown[0] = 0; ArUnknown[1] = 3; ArUnknown[2] = 0; ArUnknown[3] = -1;
-    }
-    virtual ~FArchive() {}
-    virtual void Serialize(void *V, INT Length);          // +0x04
-    virtual void Slot08();
-    virtual void Slot0C();
-    virtual void Slot10();
-    virtual void Slot14();
-    virtual void Slot18();
-    virtual FArchive &operator<<(FName &N);               // +0x1c
-    UBOOL IsLoading() const { return ArIsLoading; }
-    friend FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, _WORD &W) { Ar.Serialize(&W, 2); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, INT &I) { Ar.Serialize(&I, 4); return Ar; }
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    UBOOL ArIsTrans;
-    UBOOL ArIsPersistent;
-    UBOOL ArForEdit;
-    UBOOL ArForClient;
-    UBOOL ArForServer;
-    UBOOL ArIsError;
-    INT ArUnknown[4];       // fields not yet identified; FArchive is 0x40 bytes here
 };
 
 // Counts the bytes serialized into it; constructor at 0x3b8d0 (LTCG: this in

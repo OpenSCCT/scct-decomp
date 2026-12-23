@@ -1,31 +1,9 @@
 // versus_state_serialize.cpp -- a script state's fields, stored after its structure's
 
-typedef unsigned long DWORD;
+#include "versus_core_archive.h"
+
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
-typedef int INT;
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *Data, INT Length);
-
-    friend FArchive &operator<<(FArchive &Ar, QWORD &Value)
-    {
-        Ar.Serialize(&Value, sizeof(Value));
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, DWORD &Value)
-    {
-        Ar.Serialize(&Value, sizeof(Value));
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, WORD &Value)
-    {
-        Ar.Serialize(&Value, sizeof(Value));
-        return Ar;
-    }
-};
 
 class UStruct {
 public:

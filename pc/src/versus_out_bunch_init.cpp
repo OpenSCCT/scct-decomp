@@ -11,6 +11,7 @@ void *appMemcpy(void *Dest, const void *Src, INT Count);
 
 #include "versus_app_memzero.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 extern const TCHAR FArray_ProtectedCstorTag[]; // L"Farray::protectedcstor" (0x10c10944)
 
@@ -63,35 +64,6 @@ class FName;
 class UObject;
 class UClass;
 class FLazyLoader;
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive &operator<<(FName &N);
-    virtual FArchive &operator<<(UObject *&Res);
-    virtual INT MapName(FName *Name);
-    virtual INT MapObject(UObject *Object);
-    virtual INT Tell();
-    virtual INT TotalSize();
-    virtual UBOOL AtEnd();
-    virtual void Seek(INT InPos);
-    virtual void AttachLazyLoader(FLazyLoader *LazyLoader);
-    virtual void DetachLazyLoader(FLazyLoader *LazyLoader);
-    virtual void Precache(INT HintCount);
-    virtual void VirtualSlot17();
-    virtual UBOOL Close();
-    virtual void Flush();
-
-    BYTE unk_04[0x28];
-    UBOOL ArIsError;    // 0x2c
-    BYTE unk_30[0x10];
-};
 
 class UObject
 {

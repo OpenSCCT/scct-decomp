@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_scene_list.h"
 
 typedef unsigned int size_t;
 
@@ -171,11 +172,6 @@ struct FColor {
 
     FColor() {}
     FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : R(InR), G(InG), B(InB), A(InA) {}
-};
-
-template <class T> struct TList {
-    T Element;
-    TList *Next;
 };
 
 // A vertex packed into four bytes.

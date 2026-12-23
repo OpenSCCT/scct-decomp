@@ -4,6 +4,7 @@
 // destroyed.
 #include "versus_build.h"
 #include "versus_engine_classes.h"
+#include "versus_memory_operators.h"
 
 // A vertex stream class that is not identified: its vtable is at 0x10c09840 and it owns one
 // array at 0x38. The array is spelled with the TArrayLtcg stand-in of versus_ltcg.h, which

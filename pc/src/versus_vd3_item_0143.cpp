@@ -6,6 +6,7 @@
 // string. Class and member names were not recovered.
 #include "versus_build.h"
 #include "unreal_object.h"
+#include "versus_memory_operators.h"
 
 typedef unsigned short TCHAR;
 typedef int INT;

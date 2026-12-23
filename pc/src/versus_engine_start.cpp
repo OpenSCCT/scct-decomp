@@ -3,6 +3,7 @@
 #include "versus_script_object_types.h"
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
+#include "versus_core_memory.h"
 
 struct LARGE_INTEGER {
     DWORD LowPart;
@@ -186,21 +187,6 @@ __declspec(noinline) FTravelListener::FTravelListener(bool bInLetIn)
 class FURL {
 public:
     static void StaticInit();
-};
-
-struct FMemStack {
-    void Init(INT InDefaultChunkSize)
-    {
-        DefaultChunkSize = InDefaultChunkSize;
-        TopChunk = 0;
-        End = 0;
-        Top = 0;
-    }
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    void *TopChunk;
 };
 
 class FEngineStats {

@@ -2,6 +2,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_scene_list.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -81,12 +82,6 @@ public:
         Remove(ArrayNum - 1, 1, sizeof(T));
         return Result;
     }
-};
-
-template<class ElementType> class TList {
-public:
-    ElementType         Element;
-    TList<ElementType> *Next;
 };
 
 class FString;

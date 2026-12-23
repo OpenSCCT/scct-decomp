@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -58,22 +59,6 @@ struct FCompressedPosition
     FRotator Rotation;
     FVector Velocity;
 };
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);            // +0x04
-    virtual void SerializeBits(void *V, INT LengthBits);    // +0x08
-    virtual void SerializeInt(DWORD &Value, DWORD Max);     // +0x0c
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;                                      // +0x10
-    UBOOL IsLoading() { return ArIsLoading; }
-};
-inline FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
-inline FArchive &operator<<(FArchive &Ar, SWORD &S) { Ar.Serialize(&S, 2); return Ar; }
 
 class UClass;
 class UStruct;

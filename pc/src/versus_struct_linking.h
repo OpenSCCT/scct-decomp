@@ -7,6 +7,7 @@
 
 #include "versus_core_base.h"
 #include "versus_core_field_hash.h"
+#include "versus_core_archive.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -20,56 +21,6 @@ void appMemcpy(void *Dest, const void *Src, INT Count);
 
 class UClass;
 class UStruct;
-
-class FArchive {
-public:
-    virtual ~FArchive() {}
-    virtual void Serialize(void *Data, INT Length) {}
-    virtual void SerializeBits(void *Data, INT LengthBits) {}
-    virtual void SerializeInt(DWORD &Value, DWORD Max) {}
-    virtual void Preload(class UObject *Object) {}
-    virtual void CountBytes(DWORD Count, DWORD Max) {}
-    // The compiler lays out these two in reverse.
-    virtual FArchive &operator<<(FName &Name) { return *this; }
-    virtual FArchive &operator<<(class UObject *&Object) { return *this; }
-    virtual void Virtual08() {}
-    virtual void Virtual09() {}
-    virtual INT Tell() { return -1; }
-    virtual void Virtual11() {}
-    virtual void Virtual12() {}
-    virtual void Virtual13() {}
-    virtual void Virtual14() {}
-    virtual void Seek(INT Position) {}
-
-    FArchive()
-        : ArVer(175), ArNetVer(2000), ArLicenseeVer(0), ArIsLoading(0), ArIsSaving(0),
-          ArIsTrans(0), ArIsPersistent(0), ArForEdit(1), ArForClient(1), ArForServer(1),
-          ArIsError(0), ArIsCriticalError(0), unk_34(3), unk_38(0), unk_3c(-1)
-    {
-    }
-    INT Ver() const { return ArVer; }
-    UBOOL IsLoading() const { return ArIsLoading; }
-    UBOOL IsSaving() const { return ArIsSaving; }
-    UBOOL IsTrans() const { return ArIsTrans; }
-    UBOOL IsPersistent() const { return ArIsPersistent; }
-
-protected:
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    UBOOL ArIsTrans;
-    UBOOL ArIsPersistent;
-    UBOOL ArForEdit;
-    UBOOL ArForClient;
-    UBOOL ArForServer;
-    UBOOL ArIsError;
-    UBOOL ArIsCriticalError;
-    INT unk_34;
-    INT unk_38;
-    INT unk_3c;
-};
 
 class UObject {
 public:

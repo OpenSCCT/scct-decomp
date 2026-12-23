@@ -2,7 +2,7 @@
 #include "versus_sbase_mission_types.h"
 
 // Set while script functions may be looked up. Descriptive name.
-extern UBOOL GScriptFunctionLookupEnabled;
+extern UBOOL GIsScriptable;
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 
@@ -26,7 +26,7 @@ inline UFunction *CastFunction(UObject *Found)
 
 inline UFunction *UObject::FindFunctionChecked(FName InName, INT Global)
 {
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     return CastFunction(FindInStateOrClass(InName, Global));
 }

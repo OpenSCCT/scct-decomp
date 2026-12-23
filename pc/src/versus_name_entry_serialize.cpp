@@ -7,8 +7,6 @@ enum { NAME_SIZE = 64 };
 
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
 inline TCHAR FromAnsi(BYTE Char) { return Char; }
-inline FArchive &operator<<(FArchive &Ar, BYTE &Value) { return Ar.ByteOrderSerialize(&Value, 1); }
-inline FArchive &operator<<(FArchive &Ar, DWORD &Value) { return Ar.ByteOrderSerialize(&Value, 4); }
 
 FArchive &operator<<(FArchive &Ar, FString &Text);
 

@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_memory.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -158,10 +159,6 @@ public:
         const TCHAR *Filename);
 };
 
-struct FMemStack {
-    void Exit();
-};
-
 class UObject {
 public:
     static void StaticExit();
@@ -194,7 +191,6 @@ extern FFileManager FileManager;
 
 extern FFileManager *GFileManager;
 extern FConfigCache *GConfig;
-extern FMemStack GMem;
 extern WLog *GLogWindow;
 extern TCHAR GPackage[64];
 extern TCHAR GCmdLine[];
@@ -206,7 +202,7 @@ extern UBOOL GIsStarted;
 extern UBOOL unk_10c96908;
 extern UBOOL GIsClient;
 extern UBOOL GIsServer;
-extern UBOOL GScriptFunctionLookupEnabled;
+extern UBOOL GIsScriptable;
 extern UBOOL GLazyLoad;
 extern UBOOL GIsRequestingExit;
 extern HANDLE hInstance;
@@ -216,7 +212,7 @@ extern BYTE *unk_10c9775c;
 extern TCHAR SoundFolder[];
 
 // Settings that later code overwrites. What the unnamed ones are for is not known.
-extern INT GShadowMapSize, GShadowMapPitch, GShadowBlurSize, GShadowDetail, GVersusGameMode;
+extern INT GShadowMapSize, GShadowMapPitch, GShadowBlurSize, GShadowDetail, GShadowMapFormat;
 extern INT dat_10c78b5c, dat_10c78ba8, dat_10c78bc0, unk_10c78b54, unk_10c78b58, unk_10c78b60;
 extern INT unk_10c78b6c, unk_10c78b70, unk_10c78b78, unk_10c78b7c, unk_10c78b80, unk_10c78ba0;
 extern FLOAT GShadowDepthScale;
@@ -308,7 +304,7 @@ extern "C" INT __stdcall WinMain(HINSTANCE hInInstance, HINSTANCE hPrevInstance,
     // The order of these is inferred from how the compiler scheduled the stores.
     GShadowMapSize = 1024;
     GShadowMapPitch = 2048;
-    GVersusGameMode = 80;
+    GShadowMapFormat = 80;
     GShadowDepthScale = 65535.0f;
     GShadowBlurSize = 512;
     unk_10c78b80 = 256;
@@ -414,7 +410,7 @@ extern "C" INT __stdcall WinMain(HINSTANCE hInInstance, HINSTANCE hPrevInstance,
 
     GIsServer = 1;
     GIsClient = !ParseParam(appCmdLine(), L"SERVER");
-    GScriptFunctionLookupEnabled = 1;
+    GIsScriptable = 1;
     GLazyLoad = !GIsClient || ParseParam(appCmdLine(), L"LAZY");
 
     FString Splash = FString(L"") * GPackage + L"SCCT_Versus.bmp";

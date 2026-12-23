@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_object.h"
 #include "versus_app_memzero.h"
+#include "versus_core_archive.h"
 
 // An array that starts empty.
 template<class T> class TArray {
@@ -21,34 +22,6 @@ struct FPackageFileSummary {
     TArray<INT> unk_34;
 
     FPackageFileSummary() { appMemzero(this, sizeof(*this)); }
-};
-
-// The archive half of a linker. The names of the members are not recovered.
-class FArchive {
-public:
-    FArchive()
-        : unk_4(0xaf), unk_8(2000), unk_c(0), unk_10(0), unk_14(0), unk_18(0), unk_1c(0),
-          unk_20(1), unk_24(1), unk_28(1), unk_2c(0), unk_30(0), unk_34(3), unk_38(0),
-          unk_3c(-1)
-    {
-    }
-    virtual ~FArchive() {}
-
-    INT unk_4;
-    INT unk_8;
-    INT unk_c;
-    INT unk_10;
-    INT unk_14;
-    INT unk_18;
-    INT unk_1c;
-    INT unk_20;
-    INT unk_24;
-    INT unk_28;
-    INT unk_2c;
-    INT unk_30;
-    INT unk_34;
-    INT unk_38;
-    INT unk_3c;
 };
 
 class ULinker : public UObject {

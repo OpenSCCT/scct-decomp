@@ -165,12 +165,12 @@ public:
     DWORD ClassFlags;
 };
 
-extern UBOOL GScriptFunctionLookupEnabled;
+extern UBOOL GIsScriptable;
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 
 inline UFunction *UObject::FindFunction(FName InName, UBOOL bGlobal)
 {
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     UObject *Found = 0;
     if (StateFrame && StateFrame->StateNode && !bGlobal)

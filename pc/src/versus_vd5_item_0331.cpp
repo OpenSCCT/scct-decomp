@@ -7,6 +7,7 @@
 // stack in retail, written here as __stdcall members.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
@@ -35,14 +36,6 @@ public:
         }
         return *this;
     }
-};
-
-class FArchive
-{
-public:
-    virtual ~FArchive() {}
-    virtual void Serialize(void *V, INT Length);
-    BYTE ArPad[0x3c];
 };
 
 class FBitWriter : public FArchive

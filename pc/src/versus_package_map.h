@@ -255,11 +255,6 @@ struct FClassNetCache {
 };
 
 inline FArchive &operator<<(FArchive &Ar, FClassNetCache *&) { return Ar; }
-inline FArchive &operator<<(FArchive &Ar, INT &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
 
 class UPackageMap : public UObject {
 public:

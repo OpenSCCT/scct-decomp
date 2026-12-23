@@ -684,7 +684,7 @@ extern UObject *GTransientPackage;           // 0x10c925b4
 extern FOutputDevice *GError;                // 0x10c71aa8
 extern UGameEngine *GEngine;                 // 0x10c923c4
 extern UInteraction *GGUIController;         // 0x10c923c8
-extern UBOOL GIsRunning;                     // 0x10c925f8
+extern UBOOL GIsLoadingGameMap;                     // 0x10c925f8
 extern UViewport *GViewport;                 // 0x10c92250
 extern TCHAR GCmdLine[];                     // 0x10c92680
 
@@ -1013,7 +1013,7 @@ void UGameEngine::Init()
         GLevel->SetDetailMode(Viewport->RenDev->SuperHighDetailActors ? DM_SuperHigh : Viewport->RenDev->HighDetailActors ? DM_High : DM_Low);
     }
 
-    GIsRunning = 1;
+    GIsLoadingGameMap = 1;
 }
 
 // Scaffolding for the link, not part of the unit.
@@ -1028,7 +1028,7 @@ void Driver_e7b00(void *Buf, ULevel *L, UViewport **V, INT Count, const FURL *U,
     Escape(&GError);
     Escape(&GEngine);
     Escape(&GGUIController);
-    Escape(&GIsRunning);
+    Escape(&GIsLoadingGameMap);
     Escape(&GViewport);
     Escape(&FURL::DefaultLocalMap);
     Escape(&FURL::DefaultProtocol);

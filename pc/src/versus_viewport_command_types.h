@@ -118,32 +118,8 @@ public:
     virtual void Serialize(const TCHAR *Text, EName Event);
 };
 
-// Memory given out from the top of a stack of chunks.
-class FMemStack {
-public:
-    struct FTaggedMemory;
-
-    BYTE          *Top;
-    BYTE          *End;
-    INT            DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    BYTE *AllocateNewChunk(INT MinSize);
-};
-extern FMemStack GMem;
+#include "versus_core_memory.h"
 void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT Align = 8);
-
-// The position of a memory stack at one moment.
-class FMemMark {
-public:
-    FMemMark(FMemStack &InMem) : Mem(&InMem), Top(InMem.Top), SavedChunk(InMem.TopChunk) {}
-    void Pop();
-
-private:
-    FMemStack                *Mem;
-    BYTE                     *Top;
-    FMemStack::FTaggedMemory *SavedChunk;
-};
 
 class FFileManager;
 extern FFileManager *GFileManager;

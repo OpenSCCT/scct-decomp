@@ -7,42 +7,11 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 class UObject;
 class UClass;
 struct FFrame;
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(INT InNum, INT InMax);
-    virtual FArchive &operator<<(UObject *&Res);
-    virtual void v1c(); virtual void v20(); virtual void v24();
-    virtual INT GetStringKey(); // slot 0x28; Versus string obfuscation key (by use)
-
-    INT Ver() { return ArVer; }
-    UBOOL IsLoading() { return ArIsLoading; }
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    BYTE unk_18[0x14];
-    UBOOL ArIsError;
-    UBOOL ArIsCriticalError;
-    INT unk_34;
-    INT ArMaxSerializeSize;
-
-    friend FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, _WORD &W) { Ar.Serialize(&W, 2); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, DWORD &D) { Ar.Serialize(&D, 4); return Ar; }
-};
 
 extern FNameEntry **FName_Names; // FName::Names.Data
 
@@ -227,10 +196,6 @@ void FArray_Realloc(FString &S, INT ElementSize);      // FArray::Realloc
 extern const TCHAR FArray_Tag[];                       // L"FArray"
 inline INT Abs(INT A) { return A >= 0 ? A : -A; }
 
-struct FCompactIndex
-{
-    INT Value;
-};
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 // RVA 0x1ea40 (not part of this item; defined for its register convention).
@@ -298,7 +263,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
     Ar << AR_INDEX(SaveNum);
     if (Ar.IsLoading())
     {
-        if (Ar.ArMaxSerializeSize && Abs(SaveNum) > Ar.ArMaxSerializeSize)
+        if (Ar.MaxTextLength && Abs(SaveNum) > Ar.MaxTextLength)
         {
             Ar.ArIsError = 1;
             Ar.ArIsCriticalError = 1;
@@ -327,7 +292,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
                 {
                     BYTE Ch;
                     Ar.Serialize(&Ch, 1);
-                    INT Key = Ar.GetStringKey() - 1;
+                    INT Key = Ar.Tell() - 1;
                     if (Key > 0)
                         Ch ^= Key;
                     A.Data[i] = Ch;
@@ -351,7 +316,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
                 {
                     INT Ch;
                     Ar.Serialize(&Ch, 2);
-                    INT Key = Ar.GetStringKey() - 1;
+                    INT Key = Ar.Tell() - 1;
                     if (Key > 0)
                         Ch ^= Key;
                     A.Data[i] = (TCHAR)Ch;
@@ -385,7 +350,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
             for (INT i = 0; i < A.ArrayNum; i++)
             {
                 BYTE Ch = A.Data[i] < 0x100 ? (BYTE)A.Data[i] : 0x7f;
-                INT Key = Ar.GetStringKey();
+                INT Key = Ar.Tell();
                 if (Key > 0)
                     Ch ^= Key;
                 Ar.Serialize(&Ch, 1);
@@ -407,7 +372,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
             for (INT i = 0; i < A.ArrayNum; i++)
             {
                 INT Ch = A.Data[i];
-                INT Key = Ar.GetStringKey();
+                INT Key = Ar.Tell();
                 if (Key > 0)
                     Ch ^= Key;
                 Ar.Serialize(&Ch, 2);

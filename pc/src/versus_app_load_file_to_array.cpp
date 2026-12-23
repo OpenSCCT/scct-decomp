@@ -1,5 +1,6 @@
 // versus_app_load_file_to_array.cpp -- read a whole file into a byte array
 #include "versus_core_misc.h"
+#include "versus_core_archive.h"
 
 // FArray::Empty, whose out-of-line copy is recorded elsewhere; the linker inlines it here.
 inline void FArray::Empty(INT ElementSize, INT Slack)
@@ -19,31 +20,6 @@ inline void FArray::Empty(INT ElementSize, INT Slack)
         ArrayMax = 0;
     }
 }
-
-class FArchive {
-public:
-    virtual ~FArchive() = 0;
-    virtual void Serialize(void *Data, INT Num) = 0;
-    virtual void Virtual2() = 0;
-    virtual void Virtual3() = 0;
-    virtual void Virtual4() = 0;
-    virtual void Virtual5() = 0;
-    virtual void Virtual6() = 0;
-    virtual void Virtual7() = 0;
-    virtual void Virtual8() = 0;
-    virtual void Virtual9() = 0;
-    virtual void Virtual10() = 0;
-    virtual INT TotalSize() = 0;
-    virtual void Virtual12() = 0;
-    virtual void Virtual13() = 0;
-    virtual void Virtual14() = 0;
-    virtual void Virtual15() = 0;
-    virtual void Virtual16() = 0;
-    virtual void Virtual17() = 0;
-    virtual void Virtual18() = 0;
-    virtual void Virtual19() = 0;
-    virtual UBOOL Close() = 0;
-};
 
 class FFileManager {
 public:

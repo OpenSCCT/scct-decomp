@@ -9,66 +9,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-class FArchive
-{
-public:
-	virtual ~FArchive() {}
-	virtual void Serialize( void* V, INT Length );
-	virtual void S08();
-	virtual void S0c();
-	virtual void S10();
-	virtual void S14();
-	virtual void S18();
-	virtual void S1c();
-	virtual void S20();
-	virtual void S24();
-	virtual void S28();
-	virtual void S2c();
-	virtual void S30();
-	virtual void S34();
-	virtual void S38();
-	virtual void S3c();
-	virtual void S40();
-	virtual void S44();
-	virtual void S48();
-	virtual void Flush();
-	virtual UBOOL Close();
-
-	FArchive()
-	:	ArVer( 175 )
-	,	ArNetVer( 2000 )
-	,	ArLicenseeVer( 0 )
-	,	ArIsLoading( 0 )
-	,	ArIsSaving( 0 )
-	,	ArIsTrans( 0 )
-	,	ArIsPersistent( 0 )
-	,	ArForEdit( 1 )
-	,	ArForClient( 1 )
-	,	ArForServer( 1 )
-	,	ArIsError( 0 )
-	,	ArIsCriticalError( 0 )
-	,	Unknown34( 3 )
-	,	Unknown38( 0 )
-	,	Unknown3c( -1 )
-	{}
-
-	INT ArVer;
-	INT ArNetVer;
-	INT ArLicenseeVer;
-	UBOOL ArIsLoading;
-	UBOOL ArIsSaving;
-	UBOOL ArIsTrans;
-	UBOOL ArIsPersistent;
-	UBOOL ArForEdit;
-	UBOOL ArForClient;
-	UBOOL ArForServer;
-	UBOOL ArIsError;
-	UBOOL ArIsCriticalError;
-	INT Unknown34;
-	INT Unknown38;
-	INT Unknown3c;
-};
+#include "versus_memory_operators.h"
+#include "versus_core_archive.h"
 
 enum { BUFFER_SIZE = 0xf00000 };
 

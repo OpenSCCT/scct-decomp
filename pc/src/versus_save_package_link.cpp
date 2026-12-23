@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 extern "C" {
 __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -186,33 +187,6 @@ template <class TK, class TI> TI *TMapBase<TK, TI>::Find(const TK &Key)
             return &Pairs(i).Value;
     return 0;
 }
-
-class FArchive {
-public:
-    FArchive()
-        : ArVer(175), ArNetVer(2000), ArLicenseeVer(0), ArIsLoading(0), ArIsSaving(0),
-          ArIsTrans(0), ArIsPersistent(0), ArForEdit(1), ArForClient(1), ArForServer(1),
-          ArIsError(0), ArIsCriticalError(0), unk_34(3), unk_38(0), ArMaxSerializeSize(-1)
-    {
-    }
-    virtual ~FArchive() {}
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    UBOOL ArIsTrans;
-    UBOOL ArIsPersistent;
-    UBOOL ArForEdit;
-    UBOOL ArForClient;
-    UBOOL ArForServer;
-    UBOOL ArIsError;
-    UBOOL ArIsCriticalError;
-    INT unk_34;
-    INT unk_38;
-    INT ArMaxSerializeSize;
-};
 
 class UObject {
 public:

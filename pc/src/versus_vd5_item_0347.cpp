@@ -1,6 +1,7 @@
 // Work item 0347: RVA 0x110d40-0x111046.
 #include "versus_build.h"
 #include "versus_malloc.h"
+#include "versus_memory_operators.h"
 
 
 // 0x110de0: frees a heap block held at offset 8 (FArray-like Data pointer).

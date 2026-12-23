@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_mem_mark.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -31,40 +32,6 @@ public:
         (*this)(Index) = Item;
         return Index;
     }
-};
-
-class FMemStack {
-public:
-    struct FTaggedMemory {
-        FTaggedMemory *Next;
-        INT DataSize;
-        BYTE Data[1];
-    };
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    void FreeChunks(FTaggedMemory *NewTopChunk);
-};
-extern FMemStack GSceneMem;
-
-// Remembers where a memory stack stood and takes it back there.
-class FMemMark {
-public:
-    FMemMark(FMemStack &InMem) : Mem(&InMem), Top(InMem.Top), SavedChunk(InMem.TopChunk) {}
-    void Pop()
-    {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
-        Mem->Top = Top;
-    }
-
-private:
-    FMemStack *Mem;
-    BYTE *Top;
-    FMemStack::FTaggedMemory *SavedChunk;
 };
 
 class FVector {

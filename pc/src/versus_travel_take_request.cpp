@@ -4,7 +4,7 @@
 // The lookup is inlined into one of the calls below. Its unit is versus-object-find-function.
 inline UFunction *UTravelNotify::FindFunctionChecked(FName InName, UBOOL bGlobal)
 {
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     return CastFunction(FindObjectField(InName, bGlobal));
 }

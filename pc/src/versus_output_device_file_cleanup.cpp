@@ -1,16 +1,12 @@
 // versus_output_device_file_cleanup.cpp -- the global log file device and its destruction at exit
 #include "versus_build.h"
 #include "versus_output_device.h"
+#include "versus_core_archive.h"
 
 const TCHAR *appTimestamp();
 
 // Event 0x24c marks the line that says the log file was closed. The name is invented.
 static const EName NAME_LogClosed = static_cast<EName>(0x24c);
-
-class FArchive {
-public:
-    virtual ~FArchive();
-};
 
 // The class is not named in the program. Its other methods are in versus_output_device_file.cpp.
 class FOutputDeviceFile : public FOutputDevice {

@@ -72,12 +72,12 @@ UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InNa
     return 0;
 }
 
-extern UBOOL GScriptFunctionLookupEnabled;
+extern UBOOL GIsScriptable;
 
 // UObject::FindFunctionChecked, 0x16830
 __declspec(noinline) UFunction *UObject::FindFunctionChecked(FName InName, INT Global)
 {
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     UObject *Field = 0;
     if (StateFrame && StateFrame->StateNode && !Global)

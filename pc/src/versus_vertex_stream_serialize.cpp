@@ -4,21 +4,7 @@
 // 0x2c-byte vertices that the serializer at 0xa6f50 writes.
 #include "versus_build.h"
 #include "unreal_object.h"
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-
-    INT Ver() const { return ArVer; }
-    INT ArVer;
-};
-
-inline FArchive &operator<<(FArchive &Ar, INT &I)
-{
-    Ar.Serialize(&I, 4);
-    return Ar;
-}
+#include "versus_core_archive.h"
 
 template <class T> class TArray {
 public:

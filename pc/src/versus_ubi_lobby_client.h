@@ -8,50 +8,6 @@
 
 #include "versus_ubi_string.h"
 
-namespace _STL {
-    // The vector under clDataBin. Its destructor stays a call in the lobby client: the image
-    // has it on its own, at 0x2bff70. With the body in sight the compiler drops exception
-    // states around a clDataBin.
-    template <>
-    class vector<char, ExtAlloc::Allocator<char> >
-        : public _Vector_base<char, ExtAlloc::Allocator<char> > {
-    public:
-        explicit vector( const ExtAlloc::Allocator<char>& Allocator = ExtAlloc::Allocator<char>() )
-            : _Vector_base<char, ExtAlloc::Allocator<char> >( Allocator )
-        {
-        }
-
-        ~vector();
-
-        char* begin()
-        {
-            return _M_start;
-        }
-
-        const char* begin() const
-        {
-            return _M_start;
-        }
-
-        char* end()
-        {
-            return _M_finish;
-        }
-
-        const char* end() const
-        {
-            return _M_finish;
-        }
-
-        size_t size() const
-        {
-            return end() - begin();
-        }
-
-        void insert( char* Position, const char* First, const char* Last );
-    };
-}
-
 #include "versus_ubi_connection.h"
 
 namespace _STL {

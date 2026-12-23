@@ -7,68 +7,10 @@
 
 #include "versus_linker_objects.h"
 #include "versus_app_memzero.h"
+#include "versus_core_archive.h"
 
 class FLazyLoader;
 
-class FArchive {
-public:
-    FArchive()
-        : ArVer(0xaf), ArNetVer(2000), ArLicenseeVer(0), ArIsLoading(0), ArIsSaving(0),
-          ArIsTrans(0), ArIsPersistent(0), ArForEdit(1), ArForClient(1), ArForServer(1),
-          ArIsError(0), ArIsCriticalError(0), unk_34(3), unk_38(0), unk_3c(-1)
-    {
-    }
-    virtual ~FArchive() {}
-    virtual void Serialize(void *Data, INT Num);
-    virtual void SerializeBits(void *Data, INT NumBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(DWORD Num, DWORD Max);
-    // The compiler lays the overloads out in reverse: slot 6 takes the object, slot 7 the name.
-    virtual FArchive &operator<<(FName &Name);
-    virtual FArchive &operator<<(UObject *&Object);
-    virtual INT MapName(FName *Name);
-    virtual INT MapObject(UObject *Object);
-    virtual INT Tell();
-    virtual INT TotalSize();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void Seek(INT Position);
-    virtual void AttachLazyLoader(FLazyLoader *LazyLoader);
-    virtual void DetachLazyLoader(FLazyLoader *LazyLoader);
-    virtual void Precache(INT HintCount);
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual UBOOL Close();
-    virtual void VirtualSlot23();
-
-    UBOOL IsLoading() const { return ArIsLoading; }
-    UBOOL IsSaving() const { return ArIsSaving; }
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    UBOOL ArIsTrans;
-    UBOOL ArIsPersistent;
-    UBOOL ArForEdit;
-    UBOOL ArForClient;
-    UBOOL ArForServer;
-    UBOOL ArIsError;
-    UBOOL ArIsCriticalError;
-    INT unk_34;
-    INT unk_38;
-    INT unk_3c;
-};
-
-// A count stored in one to five bytes.
-struct FCompactIndex {
-    INT Value;
-};
-FArchive &operator<<(FArchive &Ar, FCompactIndex &I);
 inline FCompactIndex &CompactIndex(INT &Value) { return *(FCompactIndex *)&Value; }
 
 FArchive &operator<<(FArchive &Ar, TArray<FName> &Array);
@@ -162,7 +104,8 @@ public:
 extern FFileManager *GFileManager;
 extern UBOOL GIsClient;
 extern UBOOL GIsServer;
-extern UBOOL GIsRunning;
+extern UBOOL GIsLoadingGameMap;     // 0 only while the entry map loads; the name is invented
+extern FOutputDevice *GThrow;       // throws the text it is given; the name is invented
 
 class ULinker : public UObject {
 public:

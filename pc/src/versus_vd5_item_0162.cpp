@@ -52,7 +52,7 @@ public:
     void Logf(const TCHAR *Fmt, ...);
 };
 extern FOutputDevice *GLog;              // 0x10c71aa4
-extern FOutputDevice *GLog_10c946bc;      // 0x10c946bc: unidentified log device used for warnings
+extern FOutputDevice *GWarn;
 
 class FExec
 {
@@ -131,7 +131,7 @@ void UInteraction::execConsoleCommand(FFrame &Stack, void *const Result)
     P_GET_STR(S);
     P_FINISH;
     if (!Master) {
-        GLog_10c946bc->Logf(execConsoleCommand_NoMaster);
+        GWarn->Logf(execConsoleCommand_NoMaster);
         return;
     }
     if (wcsstr(*S, execConsoleCommand_InLog))
@@ -178,7 +178,7 @@ extern Native Driver_Table[];
 void Driver_c9e30()
 {
     Escape(&GLog);
-    Escape(&GLog_10c946bc);
+    Escape(&GWarn);
     Escape(&GMalloc);
     Driver_Table[0] = (Native)&UInteraction::execConsoleCommand;
 }

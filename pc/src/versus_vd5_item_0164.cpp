@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "versus_static_mesh_triangle.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 class FArray {
 public:
@@ -81,24 +82,6 @@ void UStaticMesh::Destroy()
     UObject::Destroy();
 }
 
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(void *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive &operator<<(FName &N);
-    INT ArVer;
-    INT Ver() { return ArVer; }
-    void ByteOrderSerialize(void *V, INT Length) { Serialize(V, Length); }
-    friend FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, INT &I) { Ar.ByteOrderSerialize(&I, sizeof(I)); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, DWORD &D) { Ar.ByteOrderSerialize(&D, sizeof(D)); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, FLOAT &F) { Ar.ByteOrderSerialize(&F, sizeof(F)); return Ar; }
-};
-
 inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 inline FArchive &operator<<(FArchive &Ar, FColor &C) { return Ar << C.R << C.G << C.B << C.A; }
 inline FArchive &operator<<(FArchive &Ar, FStaticMeshUV &UV) { return Ar << UV.U << UV.V; }
@@ -150,7 +133,7 @@ FArchive &operator<<(FArchive &Ar, FStaticMeshTriangle &T)
     {
         FVector LegacyNormal;
         Ar << LegacyNormal;
-        Ar << T.LegacyMaterialName << T.LegacyPolyFlags;
+        Ar << T.LegacyMaterial << T.LegacyPolyFlags;
     }
     else
         Ar << T.MaterialIndex;

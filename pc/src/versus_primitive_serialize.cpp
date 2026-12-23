@@ -4,30 +4,11 @@
 // are named for what the two serializers read: two points with a flag, and a point with a radius.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 class UObject;
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive &operator<<(class FName &N);   // +0x1c: overloads go in backwards
-    virtual FArchive &operator<<(UObject *&Object); // +0x18
-
-    INT   ArVer;
-    INT   ArNetVer;
-    INT   ArLicenseeVer;
-    UBOOL ArIsLoading;                  // 0x10
-    UBOOL ArIsSaving;
-    UBOOL unk_18;
-    UBOOL unk_1c;
-};
 
 struct FBox;
 struct FSphere;
@@ -65,7 +46,7 @@ void UPrimitive::Serialize(FArchive &Ar)
 {
     UObject::Serialize(Ar);
     Ar << BoundingBox << BoundingSphere;
-    if (!Ar.unk_1c)
+    if (!Ar.ArIsPersistent)
         Ar << unk_50;
 }
 

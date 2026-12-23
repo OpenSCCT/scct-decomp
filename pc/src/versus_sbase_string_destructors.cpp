@@ -4,6 +4,7 @@
 // Each destructor runs UObject::ConditionalDestroy before the members and the parent class are
 // destroyed. Parent classes list the size the executable gives them, not their members.
 #include "versus_member_array_types.h"
+#include "versus_memory_operators.h"
 
 // The array and string members of a script class. The class object constructs them, so the C++
 // types have no constructor work of their own; the destructor is the parent's.

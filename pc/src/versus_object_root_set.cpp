@@ -1,18 +1,7 @@
 // versus_object_root_set.cpp -- hands the garbage collector the objects that nothing may delete
 
 #include "versus_core_objects.h"
-
-// The archive, as far as this function uses it.
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *Data, INT Num);
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void CountBytes(DWORD Num, DWORD Max);
-    virtual FArchive &operator<<(UObject *&Object) = 0;
-};
+#include "versus_core_archive.h"
 
 FArchive &operator<<(FArchive &Ar, TArray<UObject *> &Objects);
 

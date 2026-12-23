@@ -35,7 +35,7 @@ __forceinline UObject *FindFieldByName(UObject *Object, FName Name)
 UBOOL UObject::CallFunctionByName(const TCHAR *Text, FOutputDevice &Ar, UObject *Executor)
 {
     TCHAR Token[64];
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     if (!ParseToken(Text, Token, 64, 1))
         return 0;

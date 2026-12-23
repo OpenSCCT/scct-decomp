@@ -23,7 +23,7 @@ void ULinkerLoad::Preload(UObject *Object)
 {
     if (Object->GetLinker() == this) {
         if (Object->GetFlags() & RF_NeedLoadData) {
-            if (GIsRunning && Object->GetClass() != UClass::StaticClass())
+            if (GIsLoadingGameMap && Object->GetClass() != UClass::StaticClass())
                 Object->SetFlags(RF_Unk800);
             UStruct *Struct = Cast<UStruct>(Object);
             if (Struct && Struct->SuperField)

@@ -31,13 +31,13 @@ struct UnnamedOwner_7ebc0 {
     UnnamedMenu_7ebc0 *Menu;        // 0x2af10
 };
 
-extern int GVersusGameMode;     // 0x10c78b74
+extern INT GShadowMapFormat;     // 0x10c78b74
 void __stdcall Unnamed_7dbd0(UnnamedOwner_7ebc0 *Owner);
 
 void __stdcall Unnamed_7ebc0(UnnamedOwner_7ebc0 *Owner)
 {
     Unnamed_7dbd0(Owner);
-    if (GVersusGameMode == 0x15) {
+    if (GShadowMapFormat == 0x15) {
         if ((Owner->Flags->Flags & 0xc) == 0)
             Owner->Menu->Pages[0]->Value = Owner->Settings->ValueA;
         else
@@ -433,7 +433,7 @@ UBOOL __stdcall HandleBitmapStage(void *Unused, FD3DRenderInterface *RI, UMateri
 // RVA 0x7ed70
 void FD3DRenderInterface::SetDetailStage(void *Unused, UMaterial *Material, FD3DModifierInfo ModifierInfo)
 {
-    INT Stage = GVersusGameMode == 0x15 ? 5 : 3;
+    INT Stage = GShadowMapFormat == 0x15 ? 5 : 3;
     INT PassesUsed = 0, StagesUsed = Stage, StageBase = 0;
     if (HandleBitmapStage(Unused, this, Material, PassesUsed, StagesUsed, StageBase, ModifierInfo, 0))
     {
@@ -456,7 +456,7 @@ void FD3DRenderInterface::SetDetailStage(void *Unused, UMaterial *Material, FD3D
 void Escape(void *);
 void Driver_7ed70(FD3DRenderInterface *RI, void *Unused, UMaterial *Material, FD3DModifierInfo *Info)
 {
-    Escape(&GVersusGameMode);
+    Escape(&GShadowMapFormat);
     Escape(&FMatrix::Identity);
     UMaterial *M = CheckConstantMaterial_74100(RI, Material, Info, 0);
     if (M)

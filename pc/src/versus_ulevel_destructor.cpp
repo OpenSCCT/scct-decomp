@@ -2,6 +2,7 @@
 //
 // The ULevel destructor is the one its class declares in versus_level_class_members.h.
 #include "versus_level_class_members.h"
+#include "versus_memory_operators.h"
 
 // FLevelMember_39e8::~FLevelMember_39e8
 FLevelMember_39e8::~FLevelMember_39e8()

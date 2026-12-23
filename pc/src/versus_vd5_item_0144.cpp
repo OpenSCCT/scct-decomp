@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -106,61 +107,7 @@ FCoords::FCoords(const FQuat &CQ)
 
 class UObject;
 
-struct FCompactIndex
-{
-    INT Value;
-};
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);            // +0x04
-    virtual void SerializeBits(void *V, INT LengthBits);    // +0x08
-    virtual void SerializeInt(DWORD &Value, DWORD Max);     // +0x0c
-    virtual void Preload(UObject *Object);                  // +0x10
-    virtual void CountBytes(DWORD InNum, DWORD InMax);      // +0x14
-    virtual FArchive &operator<<(class FName &N);           // +0x1c
-    virtual FArchive &operator<<(UObject *&Res);            // +0x18
-    virtual INT MapName(class FName *Name);                 // +0x20
-    virtual INT MapObject(UObject *Object);                 // +0x24
-    virtual INT Tell();                                     // +0x28
-    virtual INT TotalSize();                                // +0x2c
-    virtual UBOOL AtEnd();                                  // +0x30
-    virtual void Flush();                                   // +0x34
-    virtual void Precache(INT HintCount);                   // +0x38
-    virtual void Seek(INT InPos);                           // +0x3c
-    virtual void AttachLazyLoader(class FLazyLoader *LazyLoader);   // +0x40
-
-    UBOOL IsLoading() { return ArIsLoading; }
-    UBOOL IsSaving() { return ArIsSaving; }
-
-    friend FArchive &operator<<(FArchive &Ar, BYTE &B)
-    {
-        Ar.Serialize(&B, 1);
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, FCompactIndex &I);
-    friend FArchive &operator<<(FArchive &Ar, INT &I)
-    {
-        Ar.Serialize(&I, sizeof(I));
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, short &S)
-    {
-        Ar.Serialize(&S, sizeof(S));
-        return Ar;
-    }
-    INT Ver() { return ArVer; }
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    UBOOL ArIsTrans;
-};
 
 class FArray
 {

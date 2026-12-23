@@ -4,6 +4,7 @@
 // through a stdcall helper (FUN_109f4d30), then runs the parent destructor.
 #include "versus_build.h"
 #include "unreal_object.h"
+#include "versus_memory_operators.h"
 
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };

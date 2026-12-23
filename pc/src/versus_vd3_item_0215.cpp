@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_core_archive.h"
 
 enum ECppProperty { EC_CppProperty };
 
@@ -26,30 +27,6 @@ public:
 };
 
 class UObject;
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);                   // 1
-    virtual void SerializeBits(void *V, INT LengthBits);           // 2
-    virtual void SerializeInt(DWORD &Value, DWORD Max);            // 3
-    virtual void Preload(UObject *Object);                         // 4
-    virtual void CountBytes(DWORD InNum, DWORD InMax);             // 5
-    // MSVC lays out overloaded virtuals in reverse declaration order:
-    // operator<<(UObject*&) lands in slot 6, operator<<(FName&) in slot 7.
-    virtual FArchive &operator<<(FName &N);                        // slot 7
-    virtual FArchive &operator<<(UObject *&Res);                   // slot 6
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;  // 0x10
-
-    UBOOL IsLoading() { return ArIsLoading; }
-    FArchive &operator<<(DWORD &D) { Serialize(&D, sizeof(D)); return *this; }
-    FArchive &operator<<(INT &I) { Serialize(&I, sizeof(I)); return *this; }
-};
 
 class UField;
 class UProperty;

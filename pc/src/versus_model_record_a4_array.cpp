@@ -4,27 +4,9 @@
 // placeholder name used here.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(class UObject *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-
-    UBOOL IsLoading() const { return ArIsLoading; }
-
-    INT ArVer, ArNetVer, ArLicenseeVer;
-    UBOOL ArIsLoading, ArIsSaving;
-};
-
-class FCompactIndex {
-public:
-    INT Value;
-};
-FArchive &operator<<(FArchive &Ar, FCompactIndex &Index);   // RVA 0x1ea40
+   // RVA 0x1ea40
 
 class FArray {
 public:

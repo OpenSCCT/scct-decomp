@@ -1,6 +1,7 @@
 // versus_sbase_devices_link.cpp -- link context, not recorded: the small functions the units of
 // the SBase devices call, so that link-time code generation gives each retail's convention
 #include "versus_sbase_devices_layout.h"
+#include "versus_mem_mark.h"
 
 void AnyMemory(FCheckResult Hit);
 
@@ -111,32 +112,6 @@ __declspec(noinline) AActor *ULevel::SpawnActor(UClass *Class, FName InName,
 
 // Memory handed out from chunks and given back all at once.
 struct FTaggedMemory;
-struct FMemStack {
-    BYTE          *Top;
-    BYTE          *End;
-    INT            DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    void FreeChunks(FTaggedMemory *NewTopChunk);
-};
-extern FMemStack GMem;
-
-// Remembers the top of a memory stack.
-class FMemMark {
-public:
-    FMemMark(FMemStack &InMem) : Mem(&InMem), Top(InMem.Top), SavedChunk(InMem.TopChunk) {}
-    void Pop()
-    {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
-        Mem->Top = Top;
-    }
-
-private:
-    FMemStack     *Mem;
-    BYTE          *Top;
-    FTaggedMemory *SavedChunk;
-};
 
 // The collision hash with the members the overlap test fills in.
 class FCollisionOctree : public FCollisionHash {

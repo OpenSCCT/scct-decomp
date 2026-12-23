@@ -527,7 +527,7 @@ public:
 
 APlayerController *GetTopOwner(AActor *Actor);
 extern const FVector &GMath_UnitZ;
-extern UBOOL GScriptFunctionLookupEnabled; // Descriptive name for the gate read at 0x10c968f0.
+extern UBOOL GIsScriptable; // Descriptive name for the gate read at 0x10c968f0.
 
 struct FFieldHashEntry {
     UObject *Field;

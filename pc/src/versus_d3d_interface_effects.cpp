@@ -3,7 +3,7 @@
 #include "versus_build.h"
 #include "versus_d3d_interface.h"
 
-extern INT GVersusGameMode;
+extern INT GShadowMapFormat;
 extern INT dat_10c78ba8;
 extern INT dat_10c78bc0;
 
@@ -18,7 +18,7 @@ void FD3DRenderInterface::Slot70()
     if (RenDev->unk_30e30[Channel]) {
         RenDev->unk_30e30[Channel]->GetSurfaceLevel(0, &Surface);
     }
-    if (GVersusGameMode == 21) {
+    if (GShadowMapFormat == 21) {
         RenDev->Direct3DDevice8->SetRenderTarget(Surface, RenDev->unk_30e2c);
     } else {
         RenDev->Direct3DDevice8->SetRenderTarget(RenDev->unk_30e2c, Surface);

@@ -4,6 +4,7 @@
 // recurses into the Outer). Class names below are neutral guesses.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 
 class UObject
@@ -28,19 +29,11 @@ struct UnnamedOwner_1b9a0
     INT *Counts;        // +0xe8, indexed by UObject::Index
 };
 
-class FArchive
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02();
-    virtual void V03(); virtual void V04(); virtual void V05();
-    virtual FArchive &operator<<(UObject *&Obj); // vtable +0x18
-    char ArPad[0x40];
-};
-
 // Neutral name: the concrete archive class is not identified.
 class FArchiveTagUsed_1b9a0 : public FArchive
 {
 public:
+    INT unk_40;
     UnnamedOwner_1b9a0 *Owner; // +0x44
     FArchive &operator<<(UObject *&Obj);
 };

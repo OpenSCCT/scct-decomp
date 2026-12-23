@@ -3,6 +3,7 @@
 // The destructor runs UObject::ConditionalDestroy before the members and the parent class are
 // destroyed.
 #include "versus_shud_members.h"
+#include "versus_memory_operators.h"
 
 // ASHud::~ASHud
 ASHud::~ASHud()

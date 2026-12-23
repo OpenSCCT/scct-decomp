@@ -11,34 +11,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 #pragma pack(push, 4)
 typedef unsigned int size_t;
 
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);                  // slot 1
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void CountBytes(size_t InNum, size_t InMax);          // slot 5
-    UBOOL IsLoading() { return ArIsLoading; }
-    FArchive &ByteOrderSerialize(void *V, INT Length) { Serialize(V, Length); return *this; }
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;          // +0x10
-    UBOOL ArIsSaving;           // +0x14
-    UBOOL ArIsTrans;            // +0x18
-    UBOOL ArFlag1c;             // +0x1c (tested by the 0x5c record serializer)
-};
-inline FArchive &operator<<(FArchive &Ar, _WORD &W) { return Ar.ByteOrderSerialize(&W, sizeof(W)); }
-inline FArchive &operator<<(FArchive &Ar, DWORD &D) { return Ar.ByteOrderSerialize(&D, sizeof(D)); }
-inline FArchive &operator<<(FArchive &Ar, INT &I) { return Ar.ByteOrderSerialize(&I, sizeof(I)); }
-
-class FCompactIndex { public: INT Value; };
-FArchive &operator<<(FArchive &Ar, FCompactIndex &I);             // RVA 0x1ea40
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 class FArray {
@@ -212,7 +189,7 @@ FArchive &operator<<(FArchive &Ar, UnnamedRecord_869e0 &R)
     Ar << R.Words[6];
     Ar << R.Words[7];
     Ar << R.Words[8];
-    if (!Ar.ArFlag1c)
+    if (!Ar.ArIsPersistent)
         Ar << R.Part1.Elements << R.Part1.Value << R.Part2.Name << R.Part2.Value;
     return Ar;
 }
@@ -226,8 +203,7 @@ FArchive &operator<<(FArchive &Ar, UnnamedRecord_869e0 &R)
 void Escape(void *);
 void appErrorf(const TCHAR *Fmt, ...);
 extern const TCHAR CompactIndexMismatch[];
-inline FArchive &operator<<(FArchive &Ar, BYTE &B) { return Ar.ByteOrderSerialize(&B, 1); }
-FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
+inline __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.ArIsSaving)
     {

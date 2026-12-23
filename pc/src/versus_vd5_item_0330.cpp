@@ -108,7 +108,7 @@ public:
 };
 
 extern INT GDAT_10c8bbf4;
-extern INT GDAT_10c9690c;
+extern UBOOL GIsRunning;
 void __stdcall FUN_10a1a790(void *Owner, UnnamedTarget_10cd80 *Target, INT Flag);
 
 void UnnamedPlayer_10cd80::Destroy()
@@ -165,7 +165,7 @@ void UnnamedPlayer_10cd80::Destroy()
     if (Objb4)
         Objb4->Destroy(1);
 
-    if (GDAT_10c9690c && Target)
+    if (GIsRunning && Target)
     {
         void *TargetOwner = Target->Owner1a4;
         Target->Field4a4 = 0;

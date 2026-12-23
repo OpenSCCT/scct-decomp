@@ -1,5 +1,6 @@
 // versus_viewport_construct.cpp -- the viewport's constructor and the calls it takes from outside
 #include "versus_viewport_classes.h"
+#include "versus_memory_operators.h"
 
 // Entries of the name table. The values are retail's; the names are the packages and classes the
 // calls load.

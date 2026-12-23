@@ -10,32 +10,13 @@
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 #define CPF_CompactArray 0x80000000
 
 class UObject;
 class UProperty;
 
-class FArchive
-{
-public:
-	virtual ~FArchive();
-	virtual void Serialize(void *V, INT Length);
-	virtual void SerializeBits(void *V, INT LengthBits);
-	virtual void SerializeInt(DWORD &Value, DWORD Max);
-	virtual void Preload(UObject *Object);
-	UBOOL IsLoading() { return ArIsLoading; }
-	UBOOL IsSaving() { return ArIsSaving; }
-	friend FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
-	DWORD ArVer;
-	DWORD ArNetVer;
-	DWORD ArLicenseeVer;
-	UBOOL ArIsLoading;        // 0x10
-	UBOOL ArIsSaving;         // 0x14
-};
-
-struct FCompactIndex { INT Value; };
-FArchive &operator<<(FArchive &Ar, FCompactIndex &I);
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 // 12-byte dynamic array.

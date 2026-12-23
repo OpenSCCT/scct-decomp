@@ -30,66 +30,12 @@ extern const TCHAR MemChunk_Tag[];
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-struct FTaggedMemory
-{
-    FTaggedMemory *Next;
-    INT DataSize;
-    BYTE Data[1];
-};
-extern FTaggedMemory *FMemStack_UnusedChunks;
-
-class FMemStack
-{
-public:
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    BYTE *AllocateNewChunk(INT MinSize);
-    void FreeChunks(FTaggedMemory *NewTopChunk);
-
-    BYTE *PushBytes(INT AllocSize, INT Align)
-    {
-        BYTE *Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-        Top = Result + AllocSize;
-        if (Top > End)
-        {
-            AllocateNewChunk(AllocSize + Align);
-            Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-            Top = Result + AllocSize;
-        }
-        return Result;
-    }
-};
-
-extern FMemStack GMem;
+#include "versus_mem_mark.h"
 
 inline void *operator new(unsigned int Size, FMemStack &Mem)
 {
     return Mem.PushBytes(Size, 8);
 }
-
-class FMemMark
-{
-public:
-    FMemMark(FMemStack &InMem)
-    {
-        Mem = &InMem;
-        Top = Mem->Top;
-        MarkedChunk = Mem->TopChunk;
-    }
-    void Pop()
-    {
-        if (MarkedChunk != Mem->TopChunk)
-            Mem->FreeChunks(MarkedChunk);
-        Mem->Top = Top;
-    }
-private:
-    FMemStack *Mem;
-    BYTE *Top;
-    FTaggedMemory *MarkedChunk;
-};
 
 class AActor;
 class ALevelInfo;
@@ -264,7 +210,7 @@ UBOOL ULevel::SinglePointCheck(FCheckResult &Hit, const FVector &Location, const
 __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
 {
     FTaggedMemory *Chunk = 0;
-    for (FTaggedMemory **Link = &FMemStack_UnusedChunks; *Link; Link = &(*Link)->Next)
+    for (FTaggedMemory **Link = &UnusedChunks; *Link; Link = &(*Link)->Next)
     {
         if ((*Link)->DataSize >= MinSize)
         {
@@ -292,8 +238,8 @@ __declspec(noinline) void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
     {
         FTaggedMemory *Released = TopChunk;
         TopChunk = TopChunk->Next;
-        Released->Next = FMemStack_UnusedChunks;
-        FMemStack_UnusedChunks = Released;
+        Released->Next = UnusedChunks;
+        UnusedChunks = Released;
     }
     if (TopChunk)
     {

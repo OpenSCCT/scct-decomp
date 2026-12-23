@@ -3,6 +3,7 @@
 #include "unreal_math.h"
 #include "versus_poly.h"
 #include "versus_malloc.h"
+#include "versus_memory_operators.h"
 
 enum EInternal { EC_Internal };
 enum ENoInit { E_NoInit };

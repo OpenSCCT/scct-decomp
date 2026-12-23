@@ -1,17 +1,11 @@
 // versus_archive_pointer_bytes.cpp -- slot 3 of the archive base class
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_core_archive.h"
 
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *Data, INT Num);
-    virtual void Virtual2();
-    virtual void Virtual3(void *&Data, DWORD Max);
-};
 
-// guess: archives the four bytes a pointer names. The maximum is not used.
-void FArchive::Virtual3(void *&Data, DWORD Max)
+// FArchive::SerializeInt
+// BUG: passes the value where its address belongs. The bit archives override the function, and no
+// other archive is given an integer this way.
+void FArchive::SerializeInt(DWORD &Value, DWORD Max)
 {
-    Serialize(Data, 4);
+    Serialize(reinterpret_cast<void *>(Value), sizeof(Value));
 }

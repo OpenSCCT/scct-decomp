@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
+#include "versus_core_archive.h"
 
 typedef unsigned __int64 QWORD;
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR* S);
@@ -20,17 +21,6 @@ inline UBOOL appIsAlnum(TCHAR c)
 
 class UObject;
 
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual FArchive& operator<<(UObject*& Res);   // 0x18
-};
 template<class T> inline FArchive& operator<<(FArchive& Ar, T*& Res)
 {
     return Ar << *(UObject**)&Res;

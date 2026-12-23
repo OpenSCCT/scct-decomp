@@ -14,6 +14,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
+#include "versus_core_archive.h"
 
 typedef unsigned __int64 QWORD;
 extern "C" void* memset(void* Dest, int Value, unsigned int Count);
@@ -29,17 +30,6 @@ inline UBOOL appIsAlnum(TCHAR c)
 
 class UObject;
 
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual FArchive& operator<<(UObject*& Res);   // 0x18
-};
 template<class T> inline FArchive& operator<<(FArchive& Ar, T*& Res)
 {
     return Ar << *(UObject**)&Res;
@@ -257,7 +247,7 @@ void __stdcall FMemCache_Flush(FMemCache* This, QWORD Id, DWORD Mask, UBOOL Igno
 
 extern FExec* GExec;                               // retail 0x10c946c8
 extern USubsystem* GUnnamedSubsystem_946cc;        // retail 0x10c946cc
-extern INT GUnnamed_9690c;                         // retail 0x10c9690c
+extern UBOOL GIsRunning;                         // retail 0x10c9690c
 
 // TArray<UObject*> (RVA 0x10bd60: RemoveItem, this in EDI).
 struct FObjectArray
@@ -432,7 +422,7 @@ UBOOL UGameEngine::Exec(const TCHAR* Cmd, FOutputDevice& Ar)
 // RVA 0x96e80
 UBOOL UGameEngine::Key(UViewport* Viewport, INT Key, INT Unicode)
 {
-    if (!GUnnamed_9690c)
+    if (!GIsRunning)
         return 0;
     UInteractionMaster* Master = Client->InteractionMaster;
     if (Master)
@@ -452,7 +442,7 @@ INT Driver_96cb0(UGameEngine* E, const TCHAR* Cmd, FOutputDevice* Ar, UViewport*
     Escape(&GUnnamedGlobal_c8bbe0);
     Escape(&GCache);
     Escape(&GUnnamedSingleton_c8bbf8);
-    Escape(&GUnnamed_9690c);
+    Escape(&GIsRunning);
     Escape(&GExec);
     Escape(&GUnnamedSubsystem_946cc);
     E->Destroy();

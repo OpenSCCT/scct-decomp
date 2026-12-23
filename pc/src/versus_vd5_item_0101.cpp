@@ -3,17 +3,8 @@
 // the evidence does not identify the class.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-};
-
-inline FArchive &operator<<(FArchive &Ar, FLOAT &F) { Ar.Serialize(&F, 4); return Ar; }
-inline FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
 
 struct FVector
 {

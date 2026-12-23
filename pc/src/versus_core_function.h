@@ -34,7 +34,7 @@ struct FStateFrame {
     UState *StateNode;
 };
 
-extern UBOOL GScriptFunctionLookupEnabled;
+extern UBOOL GIsScriptable;
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 

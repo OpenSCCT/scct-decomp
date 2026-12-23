@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -23,49 +24,7 @@ class ULevel;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-struct FCompactIndex
-{
-    INT Value;
-};
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);            // +0x04
-    virtual void SerializeBits(void *V, INT LengthBits);    // +0x08
-    virtual void SerializeInt(DWORD &Value, DWORD Max);     // +0x0c
-    virtual void Preload(UObject *Object);                  // +0x10
-    virtual void CountBytes(DWORD InNum, DWORD InMax);      // +0x14
-
-    UBOOL IsLoading() { return ArIsLoading; }
-    UBOOL IsSaving() { return ArIsSaving; }
-
-    friend FArchive &operator<<(FArchive &Ar, BYTE &B)
-    {
-        Ar.Serialize(&B, 1);
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, INT &I)
-    {
-        Ar.Serialize(&I, 4);
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, FLOAT &F)
-    {
-        Ar.Serialize(&F, 4);
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, FCompactIndex &I);
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    UBOOL ArIsTrans;
-};
 
 class FArray
 {
@@ -355,7 +314,7 @@ public:
     AActor *SpawnedActor;               // +0x30
     void Destroy();
 };
-extern UBOOL GActorHolderEnabled;       // 0x10c9690c
+extern UBOOL GIsRunning;       // 0x10c9690c
 
 struct AActorWithField4a4 : public AActor
 {
@@ -366,7 +325,7 @@ struct AActorWithField4a4 : public AActor
 // RVA 0x1062e0.
 void UActorHolder::Destroy()
 {
-    if (GActorHolderEnabled && SpawnedActor) {
+    if (GIsRunning && SpawnedActor) {
         ULevel *Level = SpawnedActor->GetLevel();
         ((AActorWithField4a4 *)SpawnedActor)->Field4a4 = 0;
         Level->DestroyActor(SpawnedActor, 1);
@@ -433,7 +392,7 @@ void Driver_1061b0(FArchive *Ar, TArray<FRainDrop> *A)
 }
 void Driver_1062e0(void *Mem)
 {
-    Escape(&GActorHolderEnabled);
+    Escape(&GIsRunning);
     Escape(new(Mem) UActorHolder);
 }
 void Driver_106320(void *Mem)

@@ -93,7 +93,7 @@ public:
 };
 
 // Whether the events look functions up by name. Name invented.
-extern UBOOL GScriptFunctionLookupEnabled;
+extern UBOOL GIsScriptable;
 
 struct FStateFrame;
 

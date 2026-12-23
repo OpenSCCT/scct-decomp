@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_scene_list.h"
 
 typedef __int64 SQWORD;
 typedef unsigned __int64 QWORD;
@@ -97,11 +98,6 @@ public:
     INT Num() const { return ArrayNum; }
     INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
     void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
-
-template <class T> struct TList {
-    T Element;
-    TList *Next;
 };
 
 class UClass;

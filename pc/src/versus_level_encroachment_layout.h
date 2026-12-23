@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_mem_mark.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -427,44 +428,6 @@ public:
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
     virtual FBox GetCollisionBoundingBox(const AActor *Owner) const;
-};
-
-// The memory stack of short-lived arrays.
-class FMemStack {
-public:
-    struct FTaggedMemory {
-        FTaggedMemory *Next;
-        INT            DataSize;
-        BYTE           Data[1];
-    };
-
-    BYTE          *Top;
-    BYTE          *End;
-    INT            DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    static FTaggedMemory *UnusedChunks;
-
-    void FreeChunks(FTaggedMemory *NewTopChunk);
-};
-
-extern FMemStack GMem;
-
-// Remembers the top of a memory stack.
-class FMemMark {
-public:
-    FMemMark(FMemStack &InMem) : Mem(&InMem), Top(InMem.Top), SavedChunk(InMem.TopChunk) {}
-    void Pop()
-    {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
-        Mem->Top = Top;
-    }
-
-private:
-    FMemStack                *Mem;
-    BYTE                     *Top;
-    FMemStack::FTaggedMemory *SavedChunk;
 };
 
 class FOctreeNode;

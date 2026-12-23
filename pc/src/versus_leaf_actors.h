@@ -8,43 +8,12 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_memory.h"
+#include "versus_scene_list.h"
 
 typedef unsigned int size_t;
 
 template <class T> inline T Square(const T A) { return A * A; }
-
-// The frame memory stack.
-class FMemStack {
-public:
-    struct FTaggedMemory {
-        FTaggedMemory *Next;
-        INT DataSize;
-        BYTE Data[1];
-    };
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    static FTaggedMemory *UnusedChunks;
-
-    BYTE *AllocateNewChunk(INT MinSize);
-
-    BYTE *PushBytes(INT AllocSize, INT Align)
-    {
-        BYTE *Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-        Top = Result + AllocSize;
-        if (Top > End) {
-            AllocateNewChunk(AllocSize + Align);
-            Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-            Top = Result + AllocSize;
-        }
-        return Result;
-    }
-};
-
-extern FMemStack GSceneMem;
 
 inline void *operator new(size_t Size, FMemStack &Mem, INT Count = 1, INT Align = 8)
 {
@@ -64,13 +33,6 @@ template <class T> class TArray : public FArray {
 public:
     T &operator()(INT i) { return ((T *)Data)[i]; }
     const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-};
-
-template <class T> struct TList {
-    T Element;
-    TList *Next;
-
-    TList(const T &InElement, TList *InNext) : Element(InElement), Next(InNext) {}
 };
 
 class FVector {

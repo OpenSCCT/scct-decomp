@@ -1,6 +1,7 @@
 // versus_game_engine_destructor.cpp -- the destructor of the game engine
 #include "versus_member_array_types.h"
 #include "versus_core_exec.h"
+#include "versus_memory_operators.h"
 
 // Engine.Engine; its destructor is at RVA 0x1835a0.
 class UEngine : public UObject, public FExec {

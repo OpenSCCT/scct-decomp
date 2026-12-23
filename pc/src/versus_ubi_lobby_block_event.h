@@ -7,7 +7,7 @@
 #ifndef VERSUS_UBI_LOBBY_BLOCK_EVENT_H
 #define VERSUS_UBI_LOBBY_BLOCK_EVENT_H
 
-#include "versus_ubi_lobby_data.h"
+#include "versus_ubi_connection.h"
 
 // clLobbyCallbacks: what the game implements to hear from the lobby. It has 45 slots; the ones up
 // to the one used here are declared.

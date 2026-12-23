@@ -3,6 +3,7 @@
 // The destructor runs UObject::ConditionalDestroy before the parent class is destroyed.
 #include "versus_build.h"
 #include "unreal_subsystem.h"
+#include "versus_memory_operators.h"
 
 // The second base of the class below: one vtable pointer at 0x28 and no destructor.
 // guess: the engine's FExec, which the Campaign USubsystem carries at the same offset.

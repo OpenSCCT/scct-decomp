@@ -1,6 +1,7 @@
 // Work item 0220: UBoolProperty virtual methods (vtable UBoolProperty@30d4c0).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 
 #define FIRST_BITFIELD 1
@@ -22,20 +23,6 @@ extern const TCHAR Text_Import1[];      // L"1",     VA 0x10c517a8
 extern const TCHAR Text_ImportTrue[];   // L"True",  VA 0x10c517ac
 extern const TCHAR Text_Import0[];      // L"0",     VA 0x10c517b8
 extern const TCHAR Text_ImportFalse[];  // L"False", VA 0x10c517bc
-
-class FArchive
-{
-public:
-	virtual ~FArchive();
-	virtual void Serialize( void* V, INT Length );
-	INT IsLoading() { return ArIsLoading; }
-	INT IsSaving()  { return ArIsSaving; }
-	INT ArVer;
-	INT ArNetVer;
-	INT ArLicenseeVer;
-	UBOOL ArIsLoading;
-	UBOOL ArIsSaving;
-};
 
 class UClass;
 

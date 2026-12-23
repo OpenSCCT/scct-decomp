@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_core_archive.h"
 
 class UObject;
 class UPackageMap;
@@ -17,17 +18,6 @@ struct FName
 {
     INT Index;
     const TCHAR *operator*() const { return GNames_Data[Index]->Name; }
-};
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05();
-    // MSVC lays out overloaded virtuals in reverse declaration order.
-    virtual FArchive &operator<<(FName &N);        // +0x1c (slot after UObject*&)
-    virtual FArchive &operator<<(UObject *&Res);   // +0x18
 };
 
 class UObject

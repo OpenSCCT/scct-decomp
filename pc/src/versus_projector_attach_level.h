@@ -4,6 +4,7 @@
 #define VERSUS_PROJECTOR_ATTACH_LEVEL_H
 
 #include "versus_projector_level_types.h"
+#include "versus_mem_mark.h"
 
 DWORD appCycles();                                          // 0x4000
 
@@ -17,35 +18,6 @@ public:
         ArrayMax = 0;
     }
     ~FIndexList();                                          // 0x1ef20
-};
-
-struct FMemStack {
-    struct FTaggedMemory;
-
-    void FreeChunks(FTaggedMemory *NewTopChunk);            // 0x57830
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-};
-extern FMemStack GMem;
-
-// Remembers how much of a memory stack is in use, to release the rest later.
-class FMemMark {
-public:
-    FMemMark(FMemStack &InMem) : Mem(&InMem), Top(InMem.Top), SavedChunk(InMem.TopChunk) {}
-    void Pop()
-    {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
-        Mem->Top = Top;
-    }
-
-private:
-    FMemStack *Mem;
-    BYTE *Top;
-    FMemStack::FTaggedMemory *SavedChunk;
 };
 
 class UModel {

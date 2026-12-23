@@ -10,6 +10,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -21,27 +22,6 @@ inline FLOAT appFrand()
     FLOAT Fraction = rand() * (1.0f / (RAND_MAX + 1));
     return Fraction;
 }
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-
-    INT ArVer;                              // +0x04
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;                      // +0x10
-    UBOOL ArIsSaving;                       // +0x14
-
-    UBOOL IsLoading() { return ArIsLoading; }
-    UBOOL IsSaving() { return ArIsSaving; }
-    FArchive &ByteOrderSerialize(void *V, INT Length)
-    {
-        Serialize(V, Length);
-        return *this;
-    }
-};
-inline FArchive &operator<<(FArchive &Ar, INT &I) { return Ar.ByteOrderSerialize(&I, sizeof(I)); }
 
 class FOutputDevice;
 class UClass {

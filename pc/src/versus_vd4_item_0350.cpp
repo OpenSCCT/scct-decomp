@@ -10,6 +10,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 
 // Retail keeps this literal in writable data (0x10c748fc).
@@ -32,22 +33,7 @@ public:
     T &operator()(INT i) { return ((T *)Data)[i]; }
 };
 
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);            // +0x04
-    virtual void Slot08(); virtual void Slot0c(); virtual void Slot10();
-    virtual void CountBytes(DWORD InNum, DWORD InMax);      // +0x14
-    INT ArVer, ArNetVer, ArLicenseeVer, ArIsLoading, ArIsSaving, ArIsTrans, ArIsPersistent;
-    INT ArForEdit, ArForClient, ArForServer, ArIsError, ArIsCriticalError, ArContainsCode;
-    INT ArFlags3, ArMaxSerializeSize;
-};
-
 FArchive &SerializeIndex(FArchive &Ar, INT &Value);   // RVA 0x1ea40
-
-inline FArchive &operator<<(FArchive &Ar, INT &V) { Ar.Serialize(&V, sizeof(V)); return Ar; }
-inline FArchive &operator<<(FArchive &Ar, FLOAT &V) { Ar.Serialize(&V, sizeof(V)); return Ar; }
 
 struct FVector
 {

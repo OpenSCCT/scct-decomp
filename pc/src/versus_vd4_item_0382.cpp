@@ -13,36 +13,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_memory_operators.h"
+#include "versus_core_archive.h"
 
 
 class FLazyLoader;
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void* V, INT Length);
-    virtual void SerializeBits(void* V, INT LengthBits);
-    virtual void SerializeInt(DWORD& Value, DWORD Max);
-    virtual void Preload(void* Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive& operator<<(class FName& N);
-    virtual FArchive& operator<<(class UObject*& Res);
-    virtual INT MapName(class FName* Name);
-    virtual INT MapObject(class UObject* Object);
-    virtual INT Tell();
-    virtual INT TotalSize();
-    virtual UBOOL AtEnd();
-    virtual void Unknown34();
-    virtual void Unknown38();
-    virtual void Seek(INT InPos);
-    virtual void AttachLazyLoader(FLazyLoader* LazyLoader);
-    virtual void DetachLazyLoader(FLazyLoader* LazyLoader);
-
-    INT ArVer, ArNetVer, ArLicenseeVer;
-    UBOOL ArIsLoading, ArIsSaving;
-    UBOOL IsLoading() { return ArIsLoading; }
-};
 
 // AR_INDEX serialization (retail 0x1ea40).
 FArchive& SerializeCompactIndex(FArchive& Ar, INT& Value);
@@ -134,8 +109,6 @@ template<class T> TLazyArray<T>::~TLazyArray()
 struct FBulkElem12 { INT A, B, C; };  // 12 bytes, serialized in bulk
 struct FElem4 { INT A; };                 // 4 bytes, serialized per element
 struct FElem12 { _WORD A; INT B; INT C; }; // 12 bytes, serialized per element
-inline FArchive& operator<<(FArchive& Ar, INT& V) { Ar.Serialize(&V, sizeof(V)); return Ar; }
-inline FArchive& operator<<(FArchive& Ar, _WORD& V) { Ar.Serialize(&V, sizeof(V)); return Ar; }
 inline FArchive& operator<<(FArchive& Ar, FElem4& E) { return Ar << E.A; }
 inline FArchive& operator<<(FArchive& Ar, FElem12& E) { return Ar << E.A << E.B << E.C; }
 

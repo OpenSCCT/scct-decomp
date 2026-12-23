@@ -7,6 +7,7 @@
 #include "unreal_object.h"
 #include "unreal_subsystem.h"
 #include "versus_ltcg.h"
+#include "versus_memory_operators.h"
 
 // The second parent of the class below: an interface whose vtable pointer sits at 0x28.
 class UnkType_2FFF38 {

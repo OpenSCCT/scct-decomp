@@ -68,7 +68,7 @@ void FD3DSetup4c::Restore(FD3DRenderInterface *RI)
     RI->RenDev->Direct3DDevice8->SetRenderState(D3DRS_STENCILENABLE, RI->RenDev->UseStencil);
     RI->RenDev->DeferredState.LightEnabled[0] = 0;
     RI->CurrentState->LightEnabled[0] = 0;
-    if (GVersusGameMode == 0x15) {
+    if (GShadowMapFormat == 0x15) {
         RI->RenDev->DeferredState.SetTexture(3, 0);
         DWORD Filter = RI->RenDev->LevelOfAnisotropy > 1 ? 3 : 2;
         RI->RenDev->Direct3DDevice8->SetTextureStageState(0, D3DTSS_MINFILTER, Filter);
@@ -141,7 +141,7 @@ The spotlight with a pixel shader that depends on the kind of light.
 void FD3DSetup50::Set(FD3DRenderInterface *RI)
 {
     FD3DSetup4c::Set(RI);
-    if (GVersusGameMode == 0x15) {
+    if (GShadowMapFormat == 0x15) {
         if (!(RI->unk_18->unk_34 & 0xc)) {
             RI->CurrentState->Passes[0]->PixelShader = RI->RenDev->unk_30e48;
         } else {

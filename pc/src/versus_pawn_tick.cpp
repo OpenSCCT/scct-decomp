@@ -5,7 +5,7 @@ enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
 enum { MAX_CARRIED_GADGETS = 4 };       // name invented
 
 // Set while script functions may be looked up. Descriptive name.
-extern UBOOL GScriptFunctionLookupEnabled;
+extern UBOOL GIsScriptable;
 
 // SBase.SGadTorche: a flashlight. Its own members are not needed here.
 class ASGadTorche : public ASGadget {
@@ -59,7 +59,7 @@ inline UObject *UObject::FindInStateOrClass(FName InName, INT Global)
 // FindFunction: the inline twin of FindFunctionChecked. Name invented.
 inline UFunction *FindFunction(UObject *Object, FName Name)
 {
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     return CastFunction(Object->FindInStateOrClass(Name, 0));
 }

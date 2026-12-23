@@ -566,9 +566,10 @@ namespace _STL {
         {
         }
 
-        ~vector()
-        {
-        }
+        // Defined where a file emits it. With the body in sight the compiler drops exception
+        // states around a clDataBin that the image keeps in the lobby client, and expands calls
+        // that the image has.
+        ~vector();
 
         T* begin()
         {

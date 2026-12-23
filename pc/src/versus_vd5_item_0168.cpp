@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 class FArray
 {
@@ -74,67 +75,7 @@ class UObject;
 class FName;
 class AActor;
 
-struct FCompactIndex
-{
-    INT Value;
-};
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);            // +0x04
-    virtual void SerializeBits(void *V, INT LengthBits);    // +0x08
-    virtual void SerializeInt(DWORD &Value, DWORD Max);     // +0x0c
-    virtual void Preload(UObject *Object);                  // +0x10
-    virtual void CountBytes(DWORD InNum, DWORD InMax);      // +0x14
-    // MSVC lays overloaded virtuals out in reverse order.
-    virtual FArchive &operator<<(FName &N);                 // +0x1c
-    virtual FArchive &operator<<(UObject *&Res);            // +0x18
-    // Slot order past +0x1c inferred from use; names follow UE2.
-    virtual void AttachLazyLoader(void *LazyArray);         // +0x20
-    virtual void DetachLazyLoader(void *LazyArray);         // +0x24
-    virtual INT Tell();                                     // +0x28
-    virtual INT TotalSize();                                // +0x2c
-    virtual UBOOL AtEnd();                                  // +0x30
-    virtual void Flush();                                   // +0x34
-    virtual UBOOL Close();                                  // +0x38
-    virtual void Seek(INT InPos);                           // +0x3c
-
-    INT Ver() { return ArVer; }
-    UBOOL IsLoading() { return ArIsLoading; }
-    UBOOL IsSaving() { return ArIsSaving; }
-
-    friend FArchive &operator<<(FArchive &Ar, BYTE &B)
-    {
-        Ar.Serialize(&B, 1);
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, INT &I)
-    {
-        Ar.Serialize(&I, sizeof(I));
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, SWORD &W)
-    {
-        Ar.Serialize(&W, sizeof(W));
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, FLOAT &F)
-    {
-        Ar.Serialize(&F, sizeof(F));
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, FCompactIndex &I);
-
-    INT ArVer;              // 0x04
-    INT ArNetVer;           // 0x08
-    INT ArLicenseeVer;      // 0x0c
-    UBOOL ArIsLoading;      // 0x10
-    UBOOL ArIsSaving;       // 0x14
-    UBOOL ArIsTrans;        // 0x18
-};
 
 // RVA 0x1ea40 (not part of this item; defined for its register convention).
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)

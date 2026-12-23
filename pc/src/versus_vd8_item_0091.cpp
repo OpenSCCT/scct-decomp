@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 typedef unsigned int UINT;
 
@@ -82,26 +83,6 @@ void InitMagmaPool()
 // ---------------------------------------------------------------------------
 
 class UObject;
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual FArchive &operator<<(UObject *&Res);
-
-    INT   ArVer;
-    INT   ArNetVer;
-    INT   ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-
-    UBOOL IsLoading() const { return ArIsLoading; }
-    UBOOL IsSaving() const { return ArIsSaving; }
-};
 
 // Minimal VC7.0 std::vector<T*> layout (_Ptrit-style iterator)
 template<class T>

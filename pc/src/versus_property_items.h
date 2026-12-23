@@ -17,6 +17,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_notify_hook.h"
+#include "versus_core_archive.h"
 
 typedef unsigned __int64 QWORD;
 typedef unsigned int UINT;
@@ -164,22 +165,6 @@ struct FRect {
     FRect operator+(const FPoint &P) const { return FRect(Min + P, Max + P); }
     FRect operator-(const FPoint &P) const { return FRect(Min - P, Max - P); }
     FRect Inner(FPoint P) const { return FRect(Min + P, Max - P); }
-};
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *Data, INT Count);
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual FArchive &operator<<(FName &Name);
-    virtual FArchive &operator<<(UObject *&Object);
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void Virtual10();
-    virtual INT TotalSize();
 };
 
 class FCommandTarget {

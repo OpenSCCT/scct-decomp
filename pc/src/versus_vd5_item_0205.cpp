@@ -3,6 +3,7 @@
 // name identifies these vtables.
 #include "versus_build.h"
 #include "unreal_containers.h"
+#include "versus_memory_operators.h"
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
 

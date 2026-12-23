@@ -5,6 +5,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *wcscpy(TCHAR *, const TCHAR *);
@@ -13,20 +14,6 @@ extern const TCHAR Tag_NameEntry[];   // L"NameEntry"
 extern const TCHAR Tag_FSArray[];     // L"FSArray"
 extern const TCHAR Tag_FSArray_Add[]; // L"FSArray::Add"
 extern const TCHAR EmptyString[];     // L""
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    INT Ver() { return ArVer; }
-    FArchive &operator<<(BYTE &B) { Serialize(&B, 1); return *this; }
-    FArchive &operator<<(TCHAR &W) { Serialize(&W, 2); return *this; }
-    FArchive &operator<<(DWORD &D) { Serialize(&D, 4); return *this; }
-};
 
 class FString {
 public:

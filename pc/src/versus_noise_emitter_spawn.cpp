@@ -28,7 +28,7 @@ inline UFunction *CastFunction(UObject *Found)
 // UObject::FindFunctionChecked (0x16830), which the link expands into its only call here
 inline UFunction *UObject::FindFunctionChecked(FName InName, INT Global)
 {
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     return CastFunction(FindInStateOrClass(InName, Global));
 }

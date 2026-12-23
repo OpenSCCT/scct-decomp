@@ -5,6 +5,7 @@
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 #define PPF_Delimited 2
 #define CPF_Native    0x00001000
@@ -38,12 +39,6 @@ public:
 };
 
 class UObject;
-class FArchive
-{
-public:
-	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-	virtual void Preload( UObject* Object );   // 0x10
-};
 
 class UStruct
 {

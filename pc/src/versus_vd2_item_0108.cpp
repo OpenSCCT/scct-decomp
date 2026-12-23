@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 #define INDEX_NONE (-1)
 
@@ -26,7 +27,6 @@ enum { CLASS_RuntimeStatic = 0x80 };
 class UObject;
 class UClass;
 class ULinkerLoad;
-class FArchive;
 
 template<class T> struct TArray
 {
@@ -100,8 +100,6 @@ struct FObjectExport
     UObject *_Object;            // 0x14
     BYTE     unk_18[0x1c - 0x18];
 };
-
-class FArchive;
 
 struct FLazyLoader
 {
@@ -198,19 +196,6 @@ void UObject::ResetLoaders(UObject *Pkg, UBOOL DynamicOnly, UBOOL ForceLazyLoad)
         }
     }
 }
-
-class FArchive
-{
-public:
-    virtual void Vf0();
-    virtual void Vf1();
-    virtual void Vf2();
-    virtual void Vf3();
-    virtual void Vf4();
-    virtual void Vf5();
-    virtual FArchive &operator<<(UObject *&Res);   // slot 6 (+0x18)
-    BYTE unk_4[0x40 - 4];
-};
 
 class FArchiveSaveTagExports : public FArchive
 {

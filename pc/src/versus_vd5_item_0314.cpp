@@ -3,7 +3,7 @@
 // UE2 UnTemplate.h, for element types whose names are not recovered (neutral
 // names after their size):
 //  0x1097c0  TArray<UnnamedElement_70>: archive and array on the stack; the
-//            element serializer is inlined (FName, a 4-byte-item array, a
+//            element serializer is inlined (an object, a 4-byte-item array, a
 //            QWORD and an INT, plus a version-gated record when ArVer >= 0x74).
 //  0x109930  TArray<UnnamedElement_38>: array in EBX, archive on the stack.
 //  0x1099f0  TArray<UnnamedElement_4>: archive in EAX, array on the stack.
@@ -15,6 +15,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -22,56 +23,7 @@ typedef unsigned __int64 QWORD;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-struct FCompactIndex
-{
-    INT Value;
-};
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);            // +0x04
-    virtual void SerializeBits(void *V, INT LengthBits);    // +0x08
-    virtual void SerializeInt(DWORD &Value, DWORD Max);     // +0x0c
-    virtual void Preload(void *Object);                     // +0x10
-    virtual void CountBytes(DWORD InNum, DWORD InMax);      // +0x14
-    virtual FArchive &operator<<(FName &N);                 // +0x18
-
-    INT Ver() { return ArVer; }
-    UBOOL IsLoading() { return ArIsLoading; }
-    UBOOL IsSaving() { return ArIsSaving; }
-
-    friend FArchive &operator<<(FArchive &Ar, BYTE &B)
-    {
-        Ar.Serialize(&B, 1);
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, INT &I)
-    {
-        Ar.Serialize(&I, 4);
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, FLOAT &F)
-    {
-        Ar.Serialize(&F, 4);
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, QWORD &Q)
-    {
-        Ar.Serialize(&Q, 8);
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, FCompactIndex &I);   // RVA 0x1ea40
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    UBOOL ArIsTrans;
-};
 
 class FArray
 {
@@ -232,7 +184,7 @@ class UnnamedElement_70
 {
 public:
     virtual void V00();
-    FName Name;                 // +0x04
+    UObject *Object;            // +0x04
     UnnamedRecord_c RecordA;    // +0x08
     UnnamedRecord_50 RecordB;   // +0x14
     QWORD Value64;              // +0x64
@@ -242,14 +194,14 @@ public:
 
     friend FArchive &operator<<(FArchive &Ar, UnnamedElement_70 &E)
     {
-        Ar << E.Name << E.RecordA << E.Value64 << E.Value6c;
+        Ar << E.Object << E.RecordA << E.Value64 << E.Value6c;
         if (Ar.Ver() >= 0x74)
             Ar << E.RecordB;
         return Ar;
     }
 };
 __declspec(noinline) UnnamedElement_70::UnnamedElement_70() {}
-__declspec(noinline) UnnamedElement_70::~UnnamedElement_70() { Touch(&Name); Touch(&Name); Touch(this); }
+__declspec(noinline) UnnamedElement_70::~UnnamedElement_70() { Touch(&Object); Touch(&Object); Touch(this); }
 
 // Render-resource style head of the 0x38-byte element (vtable 0x10c03b58,
 // neutral name): an item array, a cache id from the global counter and a
@@ -306,7 +258,7 @@ struct UnnamedElement_38
 {
     UnnamedResource_1c Res;         // +0x00
     INT Value1c;                    // +0x1c
-    FName Name;                     // +0x20
+    UObject *Object;                // +0x20
     INT Value24;                    // +0x24
     INT Value28;                    // +0x28
     INT Value2c;                    // +0x2c
@@ -318,13 +270,13 @@ struct UnnamedElement_38
 __declspec(noinline) UnnamedElement_38::UnnamedElement_38()
     : Value1c(0), Value24(0), Value28(-1), Value2c(-1), Value30(0), Value34(0)
 {
-    Name.Index = 0;
+    Object = 0;
 }
 __declspec(noinline) UnnamedElement_38::~UnnamedElement_38() { Touch(this); Touch(&Value24); }
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_38 &E)
 {
     Ar << E.Res.Items << E.Res.Revision;
-    Ar << E.Name << E.Value1c << E.Value24 << E.Value28;
+    Ar << E.Object << E.Value1c << E.Value24 << E.Value28;
     if (Ar.Ver() < 0x6b && Ar.IsLoading())
         E.Value28 = -1;
     return Ar;

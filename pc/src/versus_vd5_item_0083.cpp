@@ -4,6 +4,7 @@
 // name is not recovered (vtable 0x10c07758, called UnnamedClass_ab590 here).
 #include "versus_build.h"
 #include "unreal_object.h"
+#include "versus_memory_operators.h"
 
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };

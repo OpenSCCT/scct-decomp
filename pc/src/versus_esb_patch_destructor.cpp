@@ -1,5 +1,6 @@
 // versus_esb_patch_destructor.cpp -- destroying the soft body of a patch
 #include "versus_esb_classes.h"
+#include "versus_memory_operators.h"
 
 // UESBPatch::~UESBPatch
 UESBPatch::~UESBPatch() { ConditionalDestroy(); }

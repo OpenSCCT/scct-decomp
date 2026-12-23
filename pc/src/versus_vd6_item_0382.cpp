@@ -266,16 +266,7 @@ public:
     AGameInfo* Game;       // 0x4dc
 };
 
-struct FMemStack
-{
-    BYTE* Top;
-    BYTE* End;
-    void* TopChunk;
-    void* TopMark;
-
-    void FreeChunks(void* NewTopChunk);
-};
-extern FMemStack GMem;
+#include "versus_core_memory.h"
 
 class ULevel : public UObject
 {
@@ -443,7 +434,7 @@ APlayerController* AGameInfo::eventLogin(const FString& Portal, const FString& O
 UBOOL ULevel::SinglePointCheck(FCheckResult& Hit, const FVector& Location, const FVector& Extent, DWORD ExtraNodeFlags, ALevelInfo* Level)
 {
     BYTE* SavedTop = GMem.Top;
-    void* SavedChunk = GMem.TopChunk;
+    FMemStack::FTaggedMemory* SavedChunk = GMem.TopChunk;
     FCheckResult* Hits = MultiPointCheck_Helper(Level, &GMem, this, Location, Extent, ExtraNodeFlags, 1, 1);
     if (!Hits)
     {
@@ -462,7 +453,7 @@ UBOOL ULevel::SinglePointCheck(FCheckResult& Hit, const FVector& Location, const
 UBOOL ULevel::SingleLineCheck(FCheckResult& Hit, AActor* SourceActor, const FVector& End, const FVector& Start, DWORD TraceFlags, const FVector& Extent)
 {
     BYTE* SavedTop = GMem.Top;
-    void* SavedChunk = GMem.TopChunk;
+    FMemStack::FTaggedMemory* SavedChunk = GMem.TopChunk;
     FCheckResult* Hits = MultiLineCheck_Helper(this, &GMem, End, Start, Extent, GetLevelInfo(), TraceFlags, SourceActor);
     if (Hits)
     {

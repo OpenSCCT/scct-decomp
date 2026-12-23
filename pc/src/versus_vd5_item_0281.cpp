@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 
 class FArray
@@ -150,18 +151,6 @@ __declspec(noinline) INT ExtractNumberMarker_11960(TCHAR *Str)
     return Result;
 }
 
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(class UObject *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive &operator<<(FName &N);
-};
-
 // FString from Unreal Engine 2 (only what the compile helpers below use).
 extern TCHAR GEmptyString[];            // 0x10c10928, TEXT("") in writable data
 class FString : public FArray
@@ -244,7 +233,7 @@ public:
     FInputAlias Aliases[20];                                // +0x2c
     FString Bindings[255];                                  // +0x16c, one per key
     UViewport *Viewport;                                    // +0xd60
-    FName CurrentName;                                      // +0xd64 (neutral name)
+    UObject *InputKeys;                                     // +0xd64, a UEnum
     char unk_d68[0xe74 - 0xd68];
     TShrinkArray<FInputCommand *> CompiledBindings[255];    // +0xe74
     TShrinkArray<FInputCommand *> CompiledAliases[20];      // +0x1a68
@@ -279,7 +268,7 @@ UBOOL UInput::FindAliasIndex(FName Name, INT *Index)
 void UInput::Serialize(FArchive &Ar)
 {
     USubsystem::Serialize(Ar);
-    Ar << CurrentName;
+    Ar << InputKeys;
 }
 
 // RVA 0xfe020 (LTCG: this on the stack, ret 0xc)

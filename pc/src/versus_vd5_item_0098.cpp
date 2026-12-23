@@ -7,7 +7,6 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 
-
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 inline FLOAT appFrand() { return rand() * (1.0f / 32767.0f); }
 
@@ -36,26 +35,15 @@ FVector FRangeVector::GetRand() const
     return FVector(X.GetRand(), Y.GetRand(), Z.GetRand());
 }
 
-// Memory stack. The layout follows the retail code of FreeChunks (0x57830).
-// No evidence is on file for the names of the types and their members.
-struct FTaggedMemory { FTaggedMemory *Next; INT DataSize; BYTE Data[1]; };
-extern FTaggedMemory *FMemStack_UnusedChunks;   // static member FMemStack::UnusedChunks
-class FMemStack {
-public:
-    BYTE *Top;
-    BYTE *End;
-    INT ChunkSize;
-    FTaggedMemory *TopChunk;
-    __declspec(noinline) void FreeChunks(FTaggedMemory *NewTopChunk);
-};
+#include "versus_mem_mark.h"
 // 0x57830; defined here for its LTCG convention (this in EAX, argument in EDX).
 void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 {
     while (TopChunk != NewTopChunk) {
         FTaggedMemory *Released = TopChunk;
         TopChunk = TopChunk->Next;
-        Released->Next = FMemStack_UnusedChunks;
-        FMemStack_UnusedChunks = Released;
+        Released->Next = UnusedChunks;
+        UnusedChunks = Released;
     }
     if (TopChunk) {
         Top = TopChunk->Data;
@@ -65,21 +53,6 @@ void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
         End = 0;
     }
 }
-extern FMemStack GMem;
-class FMemMark {
-public:
-    FMemMark(FMemStack &InMem) { Mem = &InMem; Top = Mem->Top; MarkedChunk = Mem->TopChunk; }
-    void Pop()
-    {
-        if (MarkedChunk != Mem->TopChunk)
-            Mem->FreeChunks(MarkedChunk);
-        Mem->Top = Top;
-    }
-private:
-    FMemStack *Mem;
-    BYTE *Top;
-    FTaggedMemory *MarkedChunk;
-};
 
 class UClass;
 class UObject {
@@ -321,4 +294,4 @@ void AEmitter::Slot80()
 // Scaffolding for the LTCG link, not part of the unit.
 void Escape(void *);
 void Driver_ae550(AEmitter *E, FRangeVector *R) { Escape(&GVecA_10ccacc4); Escape(&GVecB_10ccacc0); E->Slot78(); FVector V = R->GetRand(); Escape(&V); }
-void Driver_ae640(AEmitter *E) { Escape(&GMem); Escape(&FMemStack_UnusedChunks); Escape((void *)E->Slot79()); }
+void Driver_ae640(AEmitter *E) { Escape(&GMem); Escape(&FMemStack::UnusedChunks); Escape((void *)E->Slot79()); }

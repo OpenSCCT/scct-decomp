@@ -126,7 +126,7 @@ inline UFunction *CastFunction(UObject *Found)
 }
 UFunction *UObject::FindFunctionChecked(FName InName, INT Global)
 {
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     return CastFunction(FindInStateOrClass(InName, Global));
 }

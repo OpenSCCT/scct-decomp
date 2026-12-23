@@ -12,6 +12,7 @@
 #include "versus_malloc.h"
 #include "versus_core_unknown.h"
 #include "versus_core_exec.h"
+#include "versus_core_archive.h"
 
 extern "C" __declspec(dllimport) char *__cdecl strncpy(char *Dest, const char *Src,
                                                         unsigned int Count);
@@ -32,7 +33,6 @@ extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 
 struct FGuid;
 struct FFrame;
-class FArchive;
 class AGameReplicationInfo;
 class APlayerReplicationInfo;
 class ASObjective;
@@ -215,17 +215,6 @@ template<class T> T *Cast(UObject *Object)
                 return (T *)Object;
     return 0;
 }
-
-class FArchive {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual FArchive &operator<<(UObject *&Object);
-};
 
 // Object.GsLadderInfo: one row of a ladder; the name comes first.
 struct FGsLadderInfo {

@@ -10,6 +10,7 @@
 #include "versus_archive.h"
 #include "versus_static_mesh_arrays.h"
 #include "versus_core_unknown.h"
+#include "versus_scene_list.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -37,11 +38,6 @@ public:
     const TCHAR *operator*() const { return FName_Names(Index)->Name; }
     UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
     UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
-
-template <class T> struct TList {
-    T Element;
-    TList *Next;
 };
 
 // The records of versus_animation_sequence.h, on this header's FName.

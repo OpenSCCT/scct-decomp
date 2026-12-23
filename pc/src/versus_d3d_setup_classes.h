@@ -9,7 +9,7 @@
 
 #include "versus_d3d_setups.h"
 
-extern INT GVersusGameMode;
+extern INT GShadowMapFormat;
 extern INT GShadowDetail;
 extern const FVector *GMath_Zero;
 extern const TCHAR D3DMaterialStateTag[];       // L"D3DMaterialState"

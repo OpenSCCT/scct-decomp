@@ -42,6 +42,7 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT Count)
 #include "versus_app_memzero.h"
 #include "versus_malloc.h"
 #include "versus_core_guid.h"
+#include "versus_core_archive.h"
 
 template <class T> inline void Exchange(T &A, T &B)
 {
@@ -312,48 +313,6 @@ enum EObjectFlags {
     RF_TagExp = 0x00000010,
     RF_LoadContextFlags = 0x00070000,
     RF_Load = 0x067f01a5
-};
-
-class FArchive {
-public:
-    FArchive()
-        : ArVer(175), ArNetVer(2000), ArLicenseeVer(0), ArIsLoading(0), ArIsSaving(0),
-          ArIsTrans(0), ArIsPersistent(0), ArForEdit(1), ArForClient(1), ArForServer(1),
-          ArIsError(0), ArIsCriticalError(0), unk_34(3), unk_38(0), ArMaxSerializeSize(-1)
-    {
-    }
-    virtual ~FArchive() {}
-    virtual void Serialize(void *Data, INT Num);
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void CountBytes(DWORD Num, DWORD Max);
-    virtual FArchive &operator<<(FName &Name);
-    virtual FArchive &operator<<(UObject *&Object);
-    virtual INT MapName(FName *Name);
-    virtual INT MapObject(UObject *Object);
-    virtual INT Tell();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void Seek(INT Pos);
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    UBOOL ArIsTrans;
-    UBOOL ArIsPersistent;
-    UBOOL ArForEdit;
-    UBOOL ArForClient;
-    UBOOL ArForServer;
-    UBOOL ArIsError;
-    UBOOL ArIsCriticalError;
-    INT unk_34;
-    INT unk_38;
-    INT ArMaxSerializeSize;
 };
 
 class UObject {

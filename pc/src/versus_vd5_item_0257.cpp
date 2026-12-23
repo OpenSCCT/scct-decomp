@@ -16,9 +16,8 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
-
-class FArchive;
 
 class FArray
 {
@@ -55,27 +54,11 @@ public:
 };
 
 class UObject;
-class FArchive;
 template<class T> class TTransArray : public TArray<T>
 {
 public:
     TTransArray(UObject *InOwner) : Owner(InOwner) {}
     UObject *Owner;
-};
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);            // +0x04
-    virtual void Slot08(); virtual void Slot0c(); virtual void Slot10();
-    virtual void CountBytes(DWORD InNum, DWORD InMax);      // +0x14
-    virtual FArchive &operator<<(UObject *&Res);            // +0x18
-    INT ArVer, ArNetVer, ArLicenseeVer, ArIsLoading, ArIsSaving, ArIsTrans;
-    UBOOL IsLoading() const { return ArIsLoading; }
-    UBOOL IsSaving() const { return ArIsSaving; }
-    UBOOL IsTrans() const { return ArIsTrans; }
-    FArchive &operator<<(INT &V) { Serialize(&V, sizeof(V)); return *this; }
 };
 
 template<class T> inline void TArray<T>::CountBytes(FArchive &Ar)

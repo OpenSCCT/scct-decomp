@@ -3,6 +3,7 @@
 // ImportText, UStrProperty::Link. Names follow Unreal Engine 2 (vtable labels).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 
 enum EName { NAME_None = 0 };
@@ -35,13 +36,6 @@ public:
 };
 
 class UObject;
-class FArchive
-{
-public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
-    virtual void Slot04(); virtual void Slot05();
-    virtual FArchive &operator<<(UObject *&Res);
-};
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *, const TCHAR *);

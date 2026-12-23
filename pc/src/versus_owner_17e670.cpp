@@ -1,5 +1,6 @@
 // versus_owner_17e670.cpp -- destructor of a class that owns two polymorphic objects
 #include "versus_build.h"
+#include "versus_memory_operators.h"
 
 // The class whose vtable is at RVA 0x2ff730. Its destructor does nothing but restore that
 // vtable.

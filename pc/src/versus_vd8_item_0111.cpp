@@ -4,31 +4,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 class UObject;
 class FName;
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void* V, INT Length);
-    virtual void SerializeBits(void* V, INT LengthBits);
-    virtual void SerializeInt(DWORD& Value, DWORD Max);
-    virtual void Preload(void* Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive& operator<<(FName& N);
-    virtual FArchive& operator<<(UObject*& Res);
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-
-    UBOOL IsLoading() const { return ArIsLoading; }
-    UBOOL IsSaving() const { return ArIsSaving; }
-};
 
 class UBaseObject
 {

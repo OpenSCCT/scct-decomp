@@ -1,15 +1,11 @@
 // versus_fstring_serialize.cpp -- read or write a string through an archive
 #include "versus_file_manager.h"
+#include "versus_core_archive.h"
 
 // FArray::Realloc
 class FReallocArray : public FArray {
 public:
     void Realloc(INT ElementSize);
-};
-
-struct FCompactIndex {
-    INT Value;
-    friend FArchive &operator<<(FArchive &Ar, FCompactIndex &Index);
 };
 
 TCHAR StringLoadTag[] = L"operator<<(FString)";
@@ -42,7 +38,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FString &Text)
     Ar << reinterpret_cast<FCompactIndex &>(SaveNum);
     INT i;
     if (Ar.IsLoading()) {
-        if (Ar.ArMaxSerializeSize && Abs(SaveNum) > Ar.ArMaxSerializeSize) {
+        if (Ar.MaxTextLength && Abs(SaveNum) > Ar.MaxTextLength) {
             Ar.ArIsError = 1;
             Ar.ArIsCriticalError = 1;
             return Ar;

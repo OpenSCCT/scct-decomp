@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -239,7 +240,6 @@ __declspec(noinline) void QuantizeCollisionTree(UStaticMesh *Mesh, INT NodeIndex
 // --- FInBunch serialization overrides (0x14a530, 0x14a560) ---
 
 class UClass;
-class FArchive;
 
 class UObject
 {
@@ -268,23 +268,10 @@ public:
     UPackageMap *PackageMap; // +0xb4
 };
 
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive &operator<<(FName &Name);
-    virtual FArchive &operator<<(UObject *&Object);
-};
-
 class FBitReader : public FArchive
 {
 public:
-    BYTE unk_4[0x50 - 4];
+    BYTE unk_40[0x50 - 0x40];
 };
 
 class FInBunch : public FBitReader

@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -27,12 +28,6 @@ protected:
     TCHAR *Data;
     INT    ArrayNum;
     INT    ArrayMax;
-};
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
 };
 
 class __declspec(novtable) FOutputDevice {

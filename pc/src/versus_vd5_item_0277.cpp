@@ -6,6 +6,7 @@
 // /LTCG: this arrives on the stack (ret 4) and the string in EDI.
 #include "versus_build.h"
 #include "versus_malloc.h"
+#include "versus_memory_operators.h"
 
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);

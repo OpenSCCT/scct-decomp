@@ -81,34 +81,7 @@ public:
     AActor *unk_38c;
 };
 
-struct FTaggedMemory {
-    FTaggedMemory *Next;
-    INT            DataSize;
-    BYTE           Data[1];
-};
-
-class FMemStack {
-public:
-    BYTE          *Top;
-    BYTE          *End;
-    INT            DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-    static FTaggedMemory *UnusedChunks;
-
-    BYTE *AllocateNewChunk(INT MinSize);
-
-    BYTE *PushBytes(INT AllocSize, INT Align)
-    {
-        BYTE *Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-        Top = Result + AllocSize;
-        if (Top > End) {
-            AllocateNewChunk(AllocSize + Align);
-            Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-            Top = Result + AllocSize;
-        }
-        return Result;
-    }
-};
+#include "versus_core_memory.h"
 
 // 0x121770: NewOned<BYTE> (FMemStack::PushBytes + appMemset 0xFF)
 __declspec(noinline) BYTE *NewOned(FMemStack &Mem, INT Count, INT Align)
@@ -162,7 +135,6 @@ __declspec(noinline) FLOAT AActor::LifeFraction()
 extern void Escape(void *);
 extern void UseFloat(FLOAT);
 extern void UsePtr(void *);
-extern FMemStack GMem;
 extern const TCHAR GMemStackTag[];
 
 // Retail 0x577c0 (FMemStack::AllocateNewChunk), defined here unverified so the

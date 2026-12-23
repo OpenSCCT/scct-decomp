@@ -29,7 +29,7 @@ inline UFunction *AsFunction(UObject *Found)
 // UObject::FindFunctionChecked: finds a script function in the object's state, then in its class.
 inline UFunction *UObject::FindFunctionChecked(FName InName, INT Global)
 {
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     return AsFunction(FindObjectField(InName, Global));
 }

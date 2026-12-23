@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_object.h"
 #include "versus_owning_arrays.h"
+#include "versus_memory_operators.h"
 
 // Compiled on its own in retail, 0xf250: an array of bytes does not take part in the link's code
 // generation.

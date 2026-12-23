@@ -1,5 +1,5 @@
 // versus_ubi_lobby_connection_send.cpp -- how the ubi.com library sends to its lobby servers
-#include "versus_ubi_data.h"
+#include "versus_ubi_message_data.h"
 
 enum { MESSAGE_LOBBY_SERVER = 0xd1 };
 

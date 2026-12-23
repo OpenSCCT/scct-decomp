@@ -13,24 +13,6 @@
 
 void appMemcpy(void *Dest, const void *Src, INT Count);         // 0x40a0
 
-inline FArchive &operator<<(FArchive &Ar, _WORD &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
-
-inline FArchive &operator<<(FArchive &Ar, SWORD &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
-
-inline FArchive &operator<<(FArchive &Ar, DWORD &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
-
 extern const TCHAR ArrayConstructorTag[];                       // L"Farray::protectedcstor"
 
 class FArray {

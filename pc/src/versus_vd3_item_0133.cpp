@@ -9,31 +9,9 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 class UObject;
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void* V, INT Length);
-    virtual void SerializeBits(void* V, INT LengthBits);
-    virtual void SerializeInt(DWORD& Value, DWORD Max);
-    virtual void Preload(UObject* Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    // MSVC lays overloaded virtuals out in reverse declaration order.
-    virtual FArchive& operator<<(FName& N);
-    virtual FArchive& operator<<(UObject*& Res);
-
-    void ByteOrderSerialize(void* V, INT Length) { Serialize(V, Length); }
-    INT Ver() { return ArVer; }
-    UBOOL IsLoading() { return ArIsLoading; }
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-};
 
 // Script bytecode buffer at UStruct+0x3c: SCCT's FSArray (data pointer and
 // count, no capacity; allocation tags L"FSArray" and L"FSArray::Add").

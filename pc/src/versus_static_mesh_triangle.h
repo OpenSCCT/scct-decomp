@@ -5,11 +5,13 @@
 #include "unreal_math.h"
 #include "unreal_name.h"
 
+class UObject;
+
 struct FStaticMeshUV {
     FLOAT U, V;
 };
 
-// Legacy packages store a material name and flags in the final eight bytes of each triangle.
+// Legacy packages store a material reference and flags in the final eight bytes of each triangle.
 struct FStaticMeshTriangle {
     FVector Vertices[3];          // 0x00
     FStaticMeshUV UVs[3][8];      // 0x24
@@ -17,7 +19,7 @@ struct FStaticMeshTriangle {
     INT MaterialIndex;            // 0xf0
     INT SmoothingMask;            // 0xf4
     INT NumUVs;                   // 0xf8
-    FName LegacyMaterialName;     // 0xfc
+    UObject *LegacyMaterial;      // 0xfc
     DWORD LegacyPolyFlags;        // 0x100
 };
 

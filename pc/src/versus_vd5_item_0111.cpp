@@ -11,78 +11,55 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(class UObject *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive &operator<<(class FName &N);
-    virtual FArchive &operator<<(class UObject *&Res);
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    INT ArIsLoading;
-    INT ArIsSaving;
-    friend FArchive &operator<<(FArchive &Ar, BYTE &V) { Ar.Serialize(&V, 1); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, INT &V) { Ar.Serialize(&V, 4); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, DWORD &V) { Ar.Serialize(&V, 4); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, FLOAT &V) { Ar.Serialize(&V, 4); return Ar; }
-};
-
-class FCompactIndex {
-public:
-    INT Value;
-    friend __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
-    {
-        if (!Ar.ArIsLoading && !Ar.ArIsSaving) {
-            Ar << I.Value;
-        } else {
-            INT Original = I.Value;
-            DWORD V = Original >= 0 ? Original : -Original;
-            BYTE B0 = (BYTE)((Original >= 0 ? 0 : 0x80) + (V < 0x40 ? V : (V & 0x3f) + 0x40));
-            I.Value = 0;
-            Ar << B0;
-            if (B0 & 0x40) {
-                V >>= 6;
-                BYTE B1 = (BYTE)(V < 0x80 ? V : (V & 0x7f) + 0x80);
-                Ar << B1;
-                if (B1 & 0x80) {
+__declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
+{
+    if (!Ar.ArIsLoading && !Ar.ArIsSaving) {
+        Ar << I.Value;
+    } else {
+        INT Original = I.Value;
+        DWORD V = Original >= 0 ? Original : -Original;
+        BYTE B0 = (BYTE)((Original >= 0 ? 0 : 0x80) + (V < 0x40 ? V : (V & 0x3f) + 0x40));
+        I.Value = 0;
+        Ar << B0;
+        if (B0 & 0x40) {
+            V >>= 6;
+            BYTE B1 = (BYTE)(V < 0x80 ? V : (V & 0x7f) + 0x80);
+            Ar << B1;
+            if (B1 & 0x80) {
+                V >>= 7;
+                BYTE B2 = (BYTE)(V < 0x80 ? V : (V & 0x7f) + 0x80);
+                Ar << B2;
+                if (B2 & 0x80) {
                     V >>= 7;
-                    BYTE B2 = (BYTE)(V < 0x80 ? V : (V & 0x7f) + 0x80);
-                    Ar << B2;
-                    if (B2 & 0x80) {
+                    BYTE B3 = (BYTE)(V < 0x80 ? V : (V & 0x7f) + 0x80);
+                    Ar << B3;
+                    if (B3 & 0x80) {
                         V >>= 7;
-                        BYTE B3 = (BYTE)(V < 0x80 ? V : (V & 0x7f) + 0x80);
-                        Ar << B3;
-                        if (B3 & 0x80) {
-                            V >>= 7;
-                            BYTE B4 = (BYTE)V;
-                            Ar << B4;
-                            I.Value = B4;
-                        }
-                        I.Value = (I.Value << 7) + (B3 & 0x7f);
+                        BYTE B4 = (BYTE)V;
+                        Ar << B4;
+                        I.Value = B4;
                     }
-                    I.Value = (I.Value << 7) + (B2 & 0x7f);
+                    I.Value = (I.Value << 7) + (B3 & 0x7f);
                 }
-                I.Value = (I.Value << 7) + (B1 & 0x7f);
+                I.Value = (I.Value << 7) + (B2 & 0x7f);
             }
-            I.Value = (I.Value << 6) + (B0 & 0x3f);
-            if (B0 & 0x80)
-                I.Value = -I.Value;
-            if (Ar.ArIsSaving && I.Value != Original)
-                I.Value = Original;
+            I.Value = (I.Value << 7) + (B1 & 0x7f);
         }
-        return Ar;
+        I.Value = (I.Value << 6) + (B0 & 0x3f);
+        if (B0 & 0x80)
+            I.Value = -I.Value;
+        if (Ar.ArIsSaving && I.Value != Original)
+            I.Value = Original;
     }
-};
+    return Ar;
+}
+
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 class FArray {

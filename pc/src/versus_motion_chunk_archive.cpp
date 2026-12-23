@@ -11,12 +11,6 @@ inline FArchive &operator<<(FArchive &Ar, FVector &V)
     return Ar << V.X << V.Y << V.Z;
 }
 
-inline FArchive &operator<<(FArchive &Ar, DWORD &V)
-{
-    Ar.Serialize(&V, sizeof(V));
-    return Ar;
-}
-
 FArchive &operator<<(FArchive &Ar, AnalogTrack &Track);
 FArchive &operator<<(FArchive &Ar, TArray<DWORD> &Array);
 FArchive &operator<<(FArchive &Ar, MotionChunk &Move);

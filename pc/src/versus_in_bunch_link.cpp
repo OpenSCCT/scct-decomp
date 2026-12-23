@@ -28,8 +28,8 @@ __declspec(noinline) FArchive::FArchive(const FArchive &Other)
       ArIsLoading(Other.ArIsLoading), ArIsSaving(Other.ArIsSaving), ArIsTrans(Other.ArIsTrans),
       ArIsPersistent(Other.ArIsPersistent), ArForEdit(Other.ArForEdit),
       ArForClient(Other.ArForClient), ArForServer(Other.ArForServer), ArIsError(Other.ArIsError),
-      ArIsCriticalError(Other.ArIsCriticalError), unk_34(Other.unk_34), unk_38(Other.unk_38),
-      unk_3c(Other.unk_3c)
+      ArIsCriticalError(Other.ArIsCriticalError), unk_34(Other.unk_34), MaxTextLength(Other.MaxTextLength),
+      Limit(Other.Limit)
 {
 }
 

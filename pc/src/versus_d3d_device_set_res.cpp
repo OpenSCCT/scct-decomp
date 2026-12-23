@@ -31,7 +31,7 @@ extern INT GShadowMapSize;
 extern INT GShadowBlurSize;
 extern INT GShadowDetail;
 extern INT GShadowMapPitch;
-extern D3DFORMAT GShadowMapFormat;
+extern INT GShadowMapFormat;
 
 // Widths and heights of the glow targets: twice the base size, the base size, and the halves.
 extern INT unk_10c78bc0, unk_10c78b5c, unk_10c78b6c, unk_10c78b54, unk_10c78b7c;
@@ -281,7 +281,7 @@ UBOOL UD3DRenderDevice::SetRes(UViewport *Viewport, INT NewX, INT NewY, UBOOL Fu
     if (GShadowMapFormat == D3DFMT_A8R8G8B8) {
         for (INT i = 0; i < 4; i++)
             if (FAILED(GetDevice()->CreateTexture(GShadowMapSize, GShadowBlurSize, 1,
-                    D3DUSAGE_RENDERTARGET, GShadowMapFormat, D3DPOOL_DEFAULT, &ShadowMaps[i])))
+                    D3DUSAGE_RENDERTARGET, static_cast<D3DFORMAT>(GShadowMapFormat), D3DPOOL_DEFAULT, &ShadowMaps[i])))
                 return 0;
         if (FAILED(GetDevice()->CreateTexture(2048, 1, 1, 0, D3DFMT_X8R8G8B8, D3DPOOL_MANAGED,
                 &ShadowDepthRamp)))
@@ -489,7 +489,7 @@ UBOOL UD3DRenderDevice::SetRes(UViewport *Viewport, INT NewX, INT NewY, UBOOL Fu
     } else {
         for (INT i = 0; i < 4; i++)
             if (FAILED(GetDevice()->CreateTexture(GShadowMapSize, GShadowBlurSize, 1,
-                    D3DUSAGE_DEPTHSTENCIL, GShadowMapFormat, D3DPOOL_DEFAULT, &ShadowMaps[i])))
+                    D3DUSAGE_DEPTHSTENCIL, static_cast<D3DFORMAT>(GShadowMapFormat), D3DPOOL_DEFAULT, &ShadowMaps[i])))
                 return 0;
         ShadowDepthRamp = 0;
         D3DFORMAT ColorFormat = GShadowMapPitch == GShadowMapSize * 2

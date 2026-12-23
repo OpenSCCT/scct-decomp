@@ -16,6 +16,7 @@
 #include "versus_core_unknown.h"
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 enum { INDEX_NONE = -1 };
 enum ENoInit { E_NoInit };
@@ -96,32 +97,6 @@ extern FOutputDevice *GError;
 class UObject;
 class UClass;
 class UFunction;
-
-class FArchive {
-public:
-    FArchive();
-    virtual ~FArchive() {}
-    virtual void Serialize(void *Data, INT Count);
-    virtual void SerializeBits(void *Data, INT CountBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(DWORD Num, DWORD Max);
-    // The compiler lays the overloads out in reverse: slot 6 takes the object, slot 7 the name.
-    virtual FArchive &operator<<(FName &Name);
-    virtual FArchive &operator<<(UObject *&Object);
-    virtual INT MapName(FName *Name);
-    virtual INT MapObject(UObject *Object);
-    virtual INT Tell();
-    virtual INT TotalSize();
-    virtual UBOOL AtEnd();
-
-    BYTE  unk_04[0x28];
-    UBOOL ArIsError;                    // +0x2c
-    UBOOL ArIsCriticalError;
-    INT   unk_34;
-    INT   unk_38;                       // +0x38
-    INT   unk_3c;
-};
 
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
 
@@ -328,7 +303,7 @@ class FInBunch : public FBitReader {
 public:
     FInBunch(UNetConnection *InConnection) : Next(0), Connection(InConnection)
     {
-        unk_38 = 10000;
+        MaxTextLength = 10000;
     }
     FInBunch(const FInBunch &Other);
 

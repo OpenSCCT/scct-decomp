@@ -1,14 +1,9 @@
 // versus_magma_file_reader.cpp -- the menus' file reader over the engine's file manager
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 class FOutputDevice;
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *Data, INT Count);
-};
 
 class FFileManager {
 public:

@@ -1,6 +1,7 @@
 // Work item 0193: Versus RVA 0xe30b0 and 0xe3130.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_memory_operators.h"
 
 
 enum { INDEX_NONE = -1 };

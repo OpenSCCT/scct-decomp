@@ -11,33 +11,7 @@ extern const TCHAR MemChunk_Tag[]; // L"MemChunk"
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-struct FTaggedMemory
-{
-    FTaggedMemory *Next;
-    INT DataSize;
-    BYTE Data[1];
-};
-class FMemStack
-{
-public:
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-    static FTaggedMemory *UnusedChunks;
-    BYTE *AllocateNewChunk(INT MinSize);        // RVA 0x577c0 (size in EAX, this in EDI)
-    BYTE *PushBytes(INT AllocSize, INT Align)
-    {
-        BYTE *Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-        Top = Result + AllocSize;
-        if (Top > End) {
-            AllocateNewChunk(AllocSize + Align);
-            Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-            Top = Result + AllocSize;
-        }
-        return Result;
-    }
-};
+#include "versus_core_memory.h"
 
 // RVA 0x577c0, defined here only so LTCG gives it its retail convention.
 __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)

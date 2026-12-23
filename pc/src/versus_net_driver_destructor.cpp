@@ -3,6 +3,7 @@
 // The class is identified by the member it owns: the client connections at +0x2c.
 #include "versus_member_array_types.h"
 #include "versus_core_exec.h"
+#include "versus_memory_operators.h"
 
 // Engine.Subsystem; its destructor is at RVA 0xcac0.
 class USubsystem : public UObject, public FExec {

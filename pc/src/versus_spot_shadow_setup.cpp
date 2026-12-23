@@ -63,7 +63,7 @@ void FSpotShadowLight::SetupMatrices(FSceneNode *SceneNode)
         LightToScreen = Projection;
         WorldToLight = LightView;
         Actor->bInversZTest = 0;
-        if (GVersusGameMode == 21)
+        if (GShadowMapFormat == 21)
             Bias = 0.f;
         else
             Bias = Actor->EchelonBias;
@@ -93,7 +93,7 @@ void FSpotShadowLight::SetupMatrices(FSceneNode *SceneNode)
                             FPlane(0.f, 0.f, DepthRange, 0.f),
                             FPlane(0.5f / unk_10c78b68 + 0.5f, 0.5f / unk_10c78b8c + 0.5f,
                                    DepthBias, GUnnamedOne_114b90));
-    if (GVersusGameMode == 21) {
+    if (GShadowMapFormat == 21) {
         TexMatrix.M[2][2] = 1.f;
         TexMatrix.M[3][2] = DepthBias / unk_10c78b90;
     }

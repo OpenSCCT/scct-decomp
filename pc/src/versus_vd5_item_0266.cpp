@@ -11,40 +11,10 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_guid.h"
+#include "versus_core_archive.h"
 
 
 class UObject;
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(INT InNum, INT InMax);
-    virtual FArchive &operator<<(UObject *&Res);
-    virtual void v1c(); virtual void v20(); virtual void v24();
-    virtual INT GetStringKey(); // slot 0x28; Versus string obfuscation key (by use)
-
-    INT Ver() { return ArVer; }
-    UBOOL IsLoading() { return ArIsLoading; }
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    BYTE unk_18[0x14];
-    UBOOL ArIsError;
-    UBOOL ArIsCriticalError;
-    INT unk_34;
-    INT ArMaxSerializeSize;
-
-    friend FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, _WORD &W) { Ar.Serialize(&W, 2); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, DWORD &D) { Ar.Serialize(&D, 4); return Ar; }
-};
 
 class FString
 {
@@ -59,10 +29,6 @@ public:
 
 inline INT Abs(INT A) { return A >= 0 ? A : -A; }
 
-struct FCompactIndex
-{
-    INT Value;
-};
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 // RVA 0x1ea40 (not part of this item; defined for its register convention).

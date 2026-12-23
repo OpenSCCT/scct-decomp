@@ -3,41 +3,9 @@
 //
 // The element types are not identified; each is described by what its serializer reads.
 #include "versus_object_construction.h"
+#include "versus_core_archive.h"
 
-struct FCompactIndex { INT Value; };
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive &operator<<(FName &Name);
-    virtual FArchive &operator<<(UObject *&Object);
-
-    INT Ver() const { return ArVer; }
-    UBOOL IsLoading() const { return ArIsLoading; }
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-};
-
-FArchive &operator<<(FArchive &Ar, FCompactIndex &I);       // RVA 0x1ea40
-inline FArchive &operator<<(FArchive &Ar, INT &I)
-{
-    Ar.Serialize(&I, 4);
-    return Ar;
-}
-inline FArchive &operator<<(FArchive &Ar, FLOAT &F)
-{
-    Ar.Serialize(&F, 4);
-    return Ar;
-}
+       // RVA 0x1ea40
 inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
     return Ar << V.X << V.Y << V.Z;

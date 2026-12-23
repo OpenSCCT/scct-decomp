@@ -10,6 +10,7 @@
 #include "versus_malloc.h"
 #include "versus_core_guid.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -169,15 +170,6 @@ template <class T> T *Cast(UObject *Src)
 {
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
 }
-
-class FArchive {
-public:
-    virtual void VirtualSlot0(); virtual void VirtualSlot1(); virtual void VirtualSlot2();
-    virtual void VirtualSlot3(); virtual void VirtualSlot4(); virtual void VirtualSlot5();
-    virtual void VirtualSlot6(); virtual void VirtualSlot7(); virtual void VirtualSlot8();
-    virtual void VirtualSlot9(); virtual void VirtualSlot10();
-    virtual INT TotalSize();        // +0x2c
-};
 
 // An open package file.
 class ULinkerLoad : public UObject {

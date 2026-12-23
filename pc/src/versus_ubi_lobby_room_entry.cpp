@@ -96,16 +96,24 @@ inline char* NewBlock( int Size )
     return Block;
 }
 
-// FAKEMATCH: the original is an earlier function of the lobby client that owns clDataLists. The
-// compiler lays out the first function of a file that destroys them differently from all later
-// ones. This empty one takes that place, with enough lists that a destructor is called and not
-// expanded. No unit is recorded from it.
+// FAKEMATCH: the originals are earlier functions of the lobby client that own clDataLists and
+// clDataBins. The compiler keeps more exception states until it has compiled the constructors and
+// destructors they call. These empty ones take that place, with enough objects that the calls are
+// not expanded. No unit is recorded from them.
 void UseDataLists()
 {
     clDataList First;
     clDataList Second;
     clDataList Third;
     clDataList Fourth;
+    clDataList Fifth;
+    clDataList Sixth;
+}
+
+void UseDataBins()
+{
+    clDataBin First;
+    clDataBin Second;
 }
 
 // LobbyClient::OnMessage35: the client entered a room. Tells about the room, the rooms in it and

@@ -3,33 +3,8 @@
 // The link derives the registers a function takes its arguments in from its body.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-
-    INT   ArVer;
-    INT   ArNetVer;
-    INT   ArLicenseeVer;
-    UBOOL ArIsLoading;                  // 0x10
-
-    INT Ver() const { return ArVer; }
-    UBOOL IsLoading() const { return ArIsLoading; }
-};
-
-inline FArchive &operator<<(FArchive &Ar, FLOAT &F)
-{
-    Ar.Serialize(&F, sizeof(F));
-    return Ar;
-}
-
-inline FArchive &operator<<(FArchive &Ar, BYTE &B)
-{
-    Ar.Serialize(&B, 1);
-    return Ar;
-}
 
 struct FBox {
     FLOAT Min[3];

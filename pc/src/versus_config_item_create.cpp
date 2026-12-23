@@ -1,5 +1,6 @@
 // versus_config_item_create.cpp -- how the configuration window's class item begins and ends
 #include "versus_property_items.h"
+#include "versus_memory_operators.h"
 
 // FObjectConfigItem::FObjectConfigItem
 FObjectConfigItem::FObjectConfigItem(WPropertiesBase *InOwnerProperties, FTreeItem *InParent,

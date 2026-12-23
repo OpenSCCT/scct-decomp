@@ -6,6 +6,7 @@
 // /GL and linked with /LTCG: both array destructors take `this` on the stack.
 // Lights uses the 20-byte record read by UpdateStaticMeshLighting.
 #include "versus_static_mesh_arrays.h"
+#include "versus_memory_operators.h"
 
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };

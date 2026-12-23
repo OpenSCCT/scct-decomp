@@ -14,6 +14,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 
 class FArray
@@ -68,24 +69,6 @@ enum EObjectFlags
 {
     RF_Unreachable = 0x00000002,
     RF_TagGarbage = 0x00000040,
-};
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);            // +0x04
-    virtual void Slot08(); virtual void Slot0c(); virtual void Slot10();
-    virtual void CountBytes(DWORD InNum, DWORD InMax);      // +0x14
-    virtual FArchive &operator<<(UObject *&Res);            // +0x18
-    FArchive()
-        : ArVer(0xaf), ArNetVer(2000), ArLicenseeVer(0), ArIsLoading(0), ArIsSaving(0),
-          ArIsTrans(0), ArIsPersistent(0), ArForEdit(1), ArForClient(1), ArForServer(1),
-          ArIsError(0), ArIsCriticalError(0), ArContainsCode(3), ArFlags3(0), ArMaxSerializeSize(-1)
-    {}
-    INT ArVer, ArNetVer, ArLicenseeVer, ArIsLoading, ArIsSaving, ArIsTrans, ArIsPersistent;
-    INT ArForEdit, ArForClient, ArForServer, ArIsError, ArIsCriticalError, ArContainsCode;
-    INT ArFlags3, ArMaxSerializeSize;
 };
 
 FArchive &operator<<(FArchive &Ar, TArray<UObject *> &A);   // RVA 0xf85a0

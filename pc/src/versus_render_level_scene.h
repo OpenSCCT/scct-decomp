@@ -20,7 +20,6 @@ __declspec(noreturn) void FailAssert(const char *Expression, const char *File, I
 // build compiled them out is not established; the dead call stands for it, and the bytes need it.
 #define check(Expression) { if (0) FailAssert(#Expression, __FILE__, 0); }
 
-
 #include "versus_app_memzero.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
@@ -47,42 +46,8 @@ inline DWORD GetCycles()
 #define StopTimer(Timer) { if (0) GTimers[Timer] += GetCycles() - 12; }
 
 // The frame memory stack.
-inline BYTE *AlignPointer(BYTE *Pointer, INT Alignment)
-{
-    return (BYTE *)(((INT)Pointer + (Alignment - 1)) & ~(Alignment - 1));
-}
-
-class FMemStack {
-public:
-    struct FTaggedMemory {
-        FTaggedMemory *Next;
-        INT DataSize;
-        BYTE Data[1];
-    };
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    static FTaggedMemory *UnusedChunks;
-
-    BYTE *AllocateNewChunk(INT MinSize);
-
-    BYTE *PushBytes(INT AllocSize, INT Align)
-    {
-        BYTE *Result = AlignPointer(Top, Align);
-        Top = Result + AllocSize;
-        if (Top > End) {
-            AllocateNewChunk(AllocSize + Align);
-            Result = AlignPointer(Top, Align);
-            Top = Result + AllocSize;
-        }
-        return Result;
-    }
-};
-
-extern FMemStack GSceneMem;
+#include "versus_core_memory.h"
+#include "versus_scene_list.h"
 
 inline void *operator new(size_t Size, FMemStack &Mem, INT Count = 1, INT Align = 8)
 {
@@ -176,13 +141,6 @@ public:
         (*this)(Index) = Item;
         return Index;
     }
-};
-
-template <class T> struct TList {
-    T Element;
-    TList *Next;
-
-    __forceinline TList(T InElement, TList *InNext) : Element(InElement), Next(InNext) {}
 };
 
 template <class T> inline TList<T> *RemoveNext(TList<T> *Previous)
@@ -381,7 +339,6 @@ public:
     void Detach(ULevel *Level, UBOOL Force, UBOOL bDynamicAttach);
 };
 #pragma pack(pop)
-
 
 class FProjectorRenderBatch {
 public:

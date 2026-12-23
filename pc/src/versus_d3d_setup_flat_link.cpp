@@ -4,7 +4,7 @@
 
 #include "versus_d3d_setup_classes.h"
 
-extern INT GVersusGameMode;
+extern INT GShadowMapFormat;
 
 UBOOL __stdcall SetFlatBitmapStage(FD3DSetup50 *Setup, FD3DRenderInterface *RI, UMaterial *Material,
     INT &PassIndex, INT &StageIndex, INT &ExtraStages, FModifierInfo ModifierInfo,
@@ -14,7 +14,7 @@ UBOOL __stdcall SetFlatBitmapStage(FD3DSetup50 *Setup, FD3DRenderInterface *RI, 
 void __stdcall SetFlatStage(FD3DSetup50 *Setup, FD3DRenderInterface *RI, UMaterial *Material,
     FModifierInfo ModifierInfo)
 {
-    INT Stage = GVersusGameMode == 0x15 ? 5 : 3;
+    INT Stage = GShadowMapFormat == 0x15 ? 5 : 3;
     INT PassIndex = 0;
     INT StageIndex = Stage;
     INT ExtraStages = 0;

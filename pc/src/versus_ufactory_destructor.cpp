@@ -1,5 +1,6 @@
 // versus_ufactory_destructor.cpp -- UFactory's destructor
 #include "versus_core_class.h"
+#include "versus_memory_operators.h"
 
 enum {
     RF_Destroyed = 0x800000,

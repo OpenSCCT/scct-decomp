@@ -4,17 +4,12 @@
 // (0xe07c0) overrides it. The bunch, channel and connection offsets come from the code.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 
 enum EConnectionState { USOCK_Invalid, USOCK_Closed, USOCK_Pending, USOCK_Open };
 
 class UChannel;
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    BYTE unk_04[0x3c];
-};
 
 class FBitWriter : public FArchive {
 public:

@@ -10,6 +10,7 @@
 // the nine produces the same bytes.
 #include "versus_build.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 
 inline void operator delete(void *Ptr)
@@ -19,18 +20,6 @@ inline void operator delete(void *Ptr)
 inline void *operator new(unsigned int, void *Mem)
 {
     return Mem;
-}
-
-class FArchive
-{
-public:
-    FArchive();
-    virtual ~FArchive();
-};
-
-// RVA 0xc9c0
-FArchive::~FArchive()
-{
 }
 
 // Neutral name; one of the FArchive subclasses with an implicit destructor.

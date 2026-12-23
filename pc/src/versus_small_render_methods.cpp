@@ -2,21 +2,7 @@
 // serializer of the vertex stream base class
 #include "versus_build.h"
 #include "unreal_object.h"
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-
-    INT Ver() const { return ArVer; }
-    INT ArVer;
-};
-
-inline FArchive &operator<<(FArchive &Ar, INT &I)
-{
-    Ar.Serialize(&I, 4);
-    return Ar;
-}
+#include "versus_core_archive.h"
 
 // The root's Serialize, which every class calls first (RVA 0x15f50).
 class USerializedObject : public UObject {

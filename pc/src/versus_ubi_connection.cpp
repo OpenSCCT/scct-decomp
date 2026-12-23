@@ -88,7 +88,7 @@ bool CConnection::Send( int Type, int Priority, const clDataList* Data )
 // CConnection::SendSecure
 bool CConnection::SendSecure( int Type, int Priority, const clDataList* Data )
 {
-    if ( Element == 0 || Data == 0 || !Element->bSecure ) {
+    if ( Element == 0 || Data == 0 || !Element->IsSecure() ) {
         return false;
     }
     return Element->SendSecure( Type, 4, Priority, Data );
@@ -98,7 +98,7 @@ bool CConnection::SendSecure( int Type, int Priority, const clDataList* Data )
 CCurMessage* CConnection::GetMessage()
 {
     if ( Element != 0 ) {
-        clGSMessage* Received = Element->GetMessage();
+        clGSMessage* Received = (clGSMessage*)Element->TakeServiceMessage();
 
         if ( Received != 0 ) {
             CCurMessage* Message = new CCurMessage( Received->Type, Received->Data, GetId() );

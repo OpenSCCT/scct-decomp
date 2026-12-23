@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_core_archive.h"
 
 enum { CLASS_IsAUProperty = 0x8000 };
 enum { PPF_Delimited = 2 };
@@ -45,18 +46,6 @@ struct FName
 	void SetFlags( DWORD F ) const { Names( Index )->Flags |= F; }
 	INT GetIndex() const { return Index; }
 	const TCHAR* operator*() const { return Names( Index )->Name; }
-};
-
-class FArchive
-{
-public:
-	virtual ~FArchive();
-	virtual void Virtual01();
-	virtual void Virtual02();
-	virtual void Virtual03();
-	virtual void Virtual04();
-	virtual void Virtual05();
-	virtual FArchive& operator<<( UObject*& Res );
 };
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscat( TCHAR* D, const TCHAR* S );

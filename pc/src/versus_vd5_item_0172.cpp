@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_memory_operators.h"
 
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }

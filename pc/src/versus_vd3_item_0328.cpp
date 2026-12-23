@@ -28,42 +28,16 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 typedef unsigned __int64 QWORD;
 
 #define INDEX_NONE -1
 
 class UObject;
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive &operator<<(UObject *&Res);
 
-    INT Ver() { return ArVer; }
-    UBOOL IsLoading() { return ArIsLoading; }
-    UBOOL IsSaving() { return ArIsSaving; }
-
-    INT ArVer;              // 0x04
-    INT ArNetVer;           // 0x08
-    INT ArLicenseeVer;      // 0x0c
-    UBOOL ArIsLoading;      // 0x10
-    UBOOL ArIsSaving;       // 0x14
-};
-
-class FCompactIndex
-{
-public:
-    INT Value;
-};
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-inline FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
 inline INT Abs(INT A) { return A >= 0 ? A : -A; }
 
 // Core's compact-index serializer (retail 0x1ea40), defined here so the link

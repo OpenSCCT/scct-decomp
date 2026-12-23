@@ -4,6 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 typedef unsigned long uLong;
 
@@ -35,37 +36,6 @@ public:
 
 class FOutputDevice;
 extern FOutputDevice *GNull;
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void Vtbl08();
-    virtual void Vtbl0C();
-    virtual void Vtbl10();
-    virtual void Vtbl14();
-    virtual void Vtbl18();
-    virtual void Vtbl1C();
-    virtual void Vtbl20();
-    virtual void Vtbl24();
-    virtual INT Tell();
-    virtual INT TotalSize();
-    virtual UBOOL AtEnd();
-    virtual void Vtbl34();
-    virtual void Vtbl38();
-    virtual void Vtbl3C();
-    virtual void Vtbl40();
-    virtual void Vtbl44();
-    virtual void Vtbl48();
-    virtual void Vtbl4C();
-    virtual UBOOL Close();
-
-    UBOOL IsError() { return ArIsError; }
-
-    INT ArPad[10];
-    UBOOL ArIsError; // 0x2c
-};
 
 class FCopyProgress
 {

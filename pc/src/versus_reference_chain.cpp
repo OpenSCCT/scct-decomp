@@ -5,24 +5,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 typedef unsigned int size_t;
 
 inline void *operator new(size_t, void *Mem) { return Mem; }
-
-class FArchive
-{
-public:
-    INT ArVer, ArNetVer, ArLicenseeVer, ArIsLoading, ArIsSaving, ArIsTrans, ArIsPersistent;
-    INT ArForEdit, ArForClient, ArForServer, ArIsError, ArIsCriticalError, ArContainsCode;
-    INT ArFlags3, ArMaxSerializeSize;
-    FArchive()
-        : ArVer(0xaf), ArNetVer(2000), ArLicenseeVer(0), ArIsLoading(0), ArIsSaving(0),
-          ArIsTrans(0), ArIsPersistent(0), ArForEdit(1), ArForClient(1), ArForServer(1),
-          ArIsError(0), ArIsCriticalError(0), ArContainsCode(3), ArFlags3(0), ArMaxSerializeSize(-1)
-    {}
-    virtual ~FArchive() {}
-};
 
 class UObject
 {

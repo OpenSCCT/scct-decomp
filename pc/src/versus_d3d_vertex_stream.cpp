@@ -1,4 +1,5 @@
 #include "versus_d3d_vertex_stream.h"
+#include "versus_memory_operators.h"
 
 enum { D3DUSAGE_WRITEONLY = 8, D3DUSAGE_SOFTWAREPROCESSING = 0x10, D3DUSAGE_DYNAMIC = 0x200 };
 

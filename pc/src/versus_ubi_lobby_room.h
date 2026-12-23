@@ -6,7 +6,7 @@
 #ifndef VERSUS_UBI_LOBBY_ROOM_H
 #define VERSUS_UBI_LOBBY_ROOM_H
 
-#include "versus_ubi_data.h"
+#include "versus_ubi_message_data.h"
 
 // A message taken from the lobby client's queue.
 class LobbyMessage {

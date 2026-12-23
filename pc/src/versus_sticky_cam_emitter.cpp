@@ -26,7 +26,7 @@ inline UFunction *CastFunction(UObject *Found)
 // only where the event is sent from the inner loop
 __forceinline UFunction *FindFunctionHere(UObject *Object, FName InName, INT Global)
 {
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     return CastFunction(Object->FindInStateOrClass(InName, Global));
 }

@@ -4,6 +4,7 @@
 // helpers and locals are invented.
 #include "versus_array_storage.h"
 #include "versus_core_guid_text.h"
+#include "versus_core_archive.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -75,11 +76,6 @@ public:
 
 class FOutputDevice;
 extern FOutputDevice *GNull;
-
-class FArchive {
-public:
-    virtual ~FArchive() = 0;
-};
 
 class FFileManager {
 public:

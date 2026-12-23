@@ -881,79 +881,10 @@ public:
     TArray<FBspSurf> Surfs;
 };
 
-// The memory stack of short-lived arrays.
-class FMemStack {
-public:
-    struct FTaggedMemory {
-        FTaggedMemory *Next;
-        INT            DataSize;
-        BYTE           Data[1];
-    };
-
-    BYTE          *Top;
-    BYTE          *End;
-    INT            DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    static FTaggedMemory *UnusedChunks;
-
-    BYTE *AllocateNewChunk(INT MinSize);
-    void FreeChunks(FTaggedMemory *NewTopChunk);
-    BYTE *PushBytes(INT AllocSize, INT Align)
-    {
-        BYTE *Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-        Top = Result + AllocSize;
-        if (Top > End) {
-            AllocateNewChunk(AllocSize + Align);
-            Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-            Top = Result + AllocSize;
-        }
-        return Result;
-    }
-};
-
-extern FMemStack GMem;
+#include "versus_mem_mark.h"
 
 inline void *operator new(unsigned int Size, FMemStack &Mem) { return Mem.PushBytes(Size, 8); }
 void *operator new(unsigned int Size, FMemStack &Mem, INT Count, INT Align);    // 0x9e4d0
-
-// Remembers the top of a memory stack.
-class FMemMark {
-public:
-    FMemMark(FMemStack &InMem) : Mem(&InMem), Top(InMem.Top), SavedChunk(InMem.TopChunk) {}
-    void Pop()
-    {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
-        Mem->Top = Top;
-    }
-    // FAKEMATCH: Pop with the body of FMemStack::FreeChunks (0x57830). The link expands both at
-    // some of a function's exits and only Pop at the others.
-    __forceinline void PopExpanded()
-    {
-        if (SavedChunk != Mem->TopChunk) {
-            while (Mem->TopChunk != SavedChunk) {
-                FMemStack::FTaggedMemory *RemoveChunk = Mem->TopChunk;
-                Mem->TopChunk = Mem->TopChunk->Next;
-                RemoveChunk->Next = FMemStack::UnusedChunks;
-                FMemStack::UnusedChunks = RemoveChunk;
-            }
-            if (Mem->TopChunk) {
-                Mem->Top = Mem->TopChunk->Data;
-                Mem->End = Mem->Top + Mem->TopChunk->DataSize;
-            } else {
-                Mem->Top = 0;
-                Mem->End = 0;
-            }
-        }
-        Mem->Top = Top;
-    }
-
-private:
-    FMemStack                *Mem;
-    BYTE                     *Top;
-    FMemStack::FTaggedMemory *SavedChunk;
-};
 
 // The bits of a trace's flags. The names are invented: what the checks below test them for.
 enum {

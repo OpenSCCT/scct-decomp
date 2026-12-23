@@ -13,12 +13,6 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B)
     return _wcsicmp(A, B);
 }
 
-inline FArchive &operator<<(FArchive &Ar, BYTE &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
-
 // UProperty::ShouldSerializeValue
 inline UBOOL ShouldSerializeValue(const UProperty *Property, const FArchive &Ar)
 {

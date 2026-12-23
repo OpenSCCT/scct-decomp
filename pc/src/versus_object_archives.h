@@ -5,11 +5,11 @@
 #define VERSUS_OBJECT_ARCHIVES_H
 
 #include "versus_core_base.h"
+#include "versus_core_archive.h"
 
 enum { RF_Unvisited = 0x10 };       // set on every object before the reference walk; name invented
 
 class UClass;
-class FArchive;
 
 class UObject {
 public:
@@ -45,23 +45,6 @@ public:
     UClass *Class;
 };
 class UClass : public UObject {
-};
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive &operator<<(UObject *&Object);
-
-    INT ArVer, ArNetVer, ArLicenseeVer;
-    UBOOL ArIsLoading, ArIsSaving, ArIsTrans, ArIsPersistent;
-    UBOOL ArForEdit, ArForClient, ArForServer;
-    UBOOL ArIsError, ArIsCriticalError;
-    INT ArContainsCode, unk_38, ArMaxSerializeSize;
 };
 
 // Adds up the memory an object holds.

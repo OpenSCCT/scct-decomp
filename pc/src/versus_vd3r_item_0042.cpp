@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 // Work item 0042 (LTCG retry): FFileManagerWindows::CreateFileReader (RVA 0xa170)
 // and CreateFileWriter (RVA 0xa230), UE2 FFileManagerWindows.h with the SCCT
@@ -63,24 +64,6 @@ extern const TCHAR Text_WindowsFileWriter[]; // L"WindowsFileWriter"
 extern const TCHAR Text_CompressedArchive[]; // allocation tag of the compressed wrappers (0x10c109d8)
 
 class FOutputDevice;
-
-class FArchive
-{
-public:
-    FArchive()
-    :   ArVer(175), ArNetVer(2000), ArLicenseeVer(0), ArIsLoading(0), ArIsSaving(0),
-        ArIsTrans(0), ArIsPersistent(0), ArForEdit(1), ArForClient(1), ArForServer(1),
-        ArIsError(0), ArIsCriticalError(0), Ar34(3), Ar38(0), Ar3C(-1)
-    {}
-    virtual ~FArchive() {}
-    virtual void Serialize(void *V, INT Length);
-
-    INT ArVer, ArNetVer, ArLicenseeVer;
-    UBOOL ArIsLoading, ArIsSaving, ArIsTrans, ArIsPersistent;
-    UBOOL ArForEdit, ArForClient, ArForServer;
-    UBOOL ArIsError, ArIsCriticalError;
-    INT Ar34, Ar38, Ar3C;   // SCCT additions, names unknown
-};
 
 #pragma auto_inline(off)
 

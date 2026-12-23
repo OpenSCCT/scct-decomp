@@ -1,9 +1,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_memory.h"
 
 typedef unsigned int UINT;
 
-struct FMemStack;
+class FMemStack;
 struct FCheckResult;
 class AActor;
 class UPrimitive;
@@ -233,7 +234,6 @@ FCheckResult *FCollisionOctree::ActorOverlapCheck(FMemStack &Mem, AActor *Actor,
 
 // Scaffolding for the link, not part of the unit.
 extern void Escape(void *);
-extern FMemStack GMem;
 
 FCheckResult *Driver_11a0a0(FCollisionOctree *O, FMemStack *Mem, const FVector *Loc, const FVector *Ext, DWORD TraceFlags, DWORD ExtraFlags, UBOOL bSingle)
 {

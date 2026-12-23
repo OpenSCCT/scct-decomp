@@ -16,42 +16,14 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 
 class UObject;
 
 extern const TCHAR TEXT_operator_TArray[];   // L"operator<<(TArray)"
 
-struct FCompactIndex
-{
-    INT Value;
-};
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);            // +0x04
-    virtual void SerializeBits(void *V, INT LengthBits);    // +0x08
-    virtual void SerializeInt(DWORD &Value, DWORD Max);     // +0x0c
-    virtual void Preload(UObject *Object);                  // +0x10
-    virtual void CountBytes(DWORD InNum, DWORD InMax);      // +0x14
-
-    UBOOL IsLoading() { return ArIsLoading; }
-    UBOOL IsSaving() { return ArIsSaving; }
-    INT LicenseeVer() { return ArLicenseeVer; }
-
-    friend FArchive &operator<<(FArchive &Ar, INT &I) { Ar.Serialize(&I, 4); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, FLOAT &F) { Ar.Serialize(&F, 4); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, FCompactIndex &I);   // 0x1ea40
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-};
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 

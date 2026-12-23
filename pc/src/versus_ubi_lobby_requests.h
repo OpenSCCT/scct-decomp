@@ -3,7 +3,7 @@
 #ifndef VERSUS_UBI_LOBBY_REQUESTS_H
 #define VERSUS_UBI_LOBBY_REQUESTS_H
 
-#include "versus_ubi_data.h"
+#include "versus_ubi_message_data.h"
 
 // A message taken from the lobby client's queue. Every member name is invented.
 class LobbyMessage {

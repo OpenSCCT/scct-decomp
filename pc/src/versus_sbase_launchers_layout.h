@@ -3415,7 +3415,7 @@ struct FGlobalContext {
 extern FGlobalContext *GGlobalContext;
 
 // Whether CallScriptFunc and the events look functions up by name. Name invented.
-extern UBOOL GScriptFunctionLookupEnabled;
+extern UBOOL GIsScriptable;
 
 // The skeletal mesh and the instance that shows it.
 class UMesh : public UPrimitive {

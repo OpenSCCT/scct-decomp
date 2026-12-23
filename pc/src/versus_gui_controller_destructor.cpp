@@ -7,6 +7,7 @@
 #include "unreal_object.h"
 #include "unreal_interaction.h"
 #include "versus_ltcg.h"
+#include "versus_memory_operators.h"
 
 class UGUIPage;
 

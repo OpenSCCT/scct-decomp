@@ -9,6 +9,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -36,44 +37,6 @@ struct FVector {
 extern const FVector &GMath_Zero;
 #define GEOMETRIC_ELEMENT_ZERO GMath_Zero
 #endif
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void CountBytes(unsigned int Num, unsigned int Max);
-
-    INT ArVer;
-    unsigned char unk_8[0x10 - 0x8];
-    INT ArIsLoading;
-    INT ArIsSaving;
-
-    FArchive &ByteOrderSerialize(void *V, INT Length)
-    {
-        Serialize(V, Length);
-        return *this;
-    }
-    friend FArchive &operator<<(FArchive &Ar, INT &Value)
-    {
-        return Ar.ByteOrderSerialize(&Value, sizeof(Value));
-    }
-    friend FArchive &operator<<(FArchive &Ar, DWORD &Value)
-    {
-        return Ar.ByteOrderSerialize(&Value, sizeof(Value));
-    }
-    friend FArchive &operator<<(FArchive &Ar, FLOAT &Value)
-    {
-        return Ar.ByteOrderSerialize(&Value, sizeof(Value));
-    }
-    friend FArchive &operator<<(FArchive &Ar, BYTE &Value)
-    {
-        Ar.Serialize(&Value, sizeof(Value));
-        return Ar;
-    }
-};
 
 class FOutputDevice {
 public:

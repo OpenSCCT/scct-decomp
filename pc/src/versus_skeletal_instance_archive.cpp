@@ -97,12 +97,6 @@ FArchive &operator<<(FArchive &, TArray<FVector> &);
 FArchive &operator<<(FArchive &, TArray<DWORD> &);
 FArchive &operator<<(FArchive &, TArray<FCoords> &);
 
-inline FArchive &operator<<(FArchive &Ar, DWORD &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
-
 inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
     return Ar << V.X << V.Y << V.Z;

@@ -14,6 +14,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 
 enum
@@ -24,37 +25,6 @@ enum
 };
 
 class UObject;
-
-class FArchive
-{
-public:
-    virtual ~FArchive() {}
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(INT InNum, INT InMax);
-    virtual FArchive &operator<<(UObject *&Res);
-    virtual void v1c(); virtual void v20(); virtual void v24();
-    virtual INT GetStringKey(); // slot 0x28; Versus string obfuscation key (by use)
-
-    INT Ver() { return ArVer; }
-    UBOOL IsLoading() { return ArIsLoading; }
-    UBOOL IsError() { return ArIsError; }
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    BYTE unk_18[0x14];
-    UBOOL ArIsError;          // +0x2c
-    UBOOL ArIsCriticalError;  // +0x30
-    INT unk_34[2];
-    INT ArMaxSerializeSize;   // +0x3c (by layout; FArchive is 0x40 bytes)
-
-    friend FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
-};
 
 template <class T> class TArray
 {
@@ -84,7 +54,6 @@ public:
 void FArray_Realloc(FString &S, INT ElementSize);
 extern const TCHAR FArray_Tag[]; // L"FArray"
 inline INT Abs(INT A) { return A >= 0 ? A : -A; }
-struct FCompactIndex { INT Value; };
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 // RVA 0x1ea40 (body approximated, not a match; defined so LINK /LTCG assigns its convention).
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)

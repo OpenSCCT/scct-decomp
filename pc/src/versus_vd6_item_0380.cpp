@@ -108,35 +108,7 @@ extern const TCHAR MemChunk_Tag[];
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-struct FTaggedMemory
-{
-    FTaggedMemory *Next;
-    INT DataSize;
-    BYTE Data[1];
-};
-
-class FMemStack
-{
-public:
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-    static FTaggedMemory *UnusedChunks;
-    BYTE *AllocateNewChunk(INT MinSize);
-    BYTE *PushBytes(INT AllocSize, INT Align)
-    {
-        BYTE *Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-        Top = Result + AllocSize;
-        if (Top > End) {
-            AllocateNewChunk(AllocSize + Align);
-            Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-            Top = Result + AllocSize;
-        }
-        return Result;
-    }
-};
-extern FMemStack GMem; // 0x10c8bbe0
+#include "versus_core_memory.h"
 
 void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT Align = 8);
 
@@ -696,7 +668,7 @@ __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     return Top;
 }
 
-__declspec(noinline) void *operator new(unsigned int Size, FMemStack &Mem, INT Count, INT Align)
+__declspec(noinline) inline void *operator new(unsigned int Size, FMemStack &Mem, INT Count, INT Align)
 {
     return Mem.PushBytes(Size * Count, Align);
 }

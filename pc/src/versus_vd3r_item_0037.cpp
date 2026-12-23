@@ -7,6 +7,8 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_memory_operators.h"
+#include "versus_core_archive.h"
 
 typedef void *HANDLE;
 typedef unsigned int size_t;
@@ -129,42 +131,13 @@ UBOOL FFileManagerWindows::IsDrive(const TCHAR *Path)
         return 0;
 }
 
-class FArchive
-{
-public:
-    FArchive()
-    : ArVer(175), ArNetVer(2000), ArLicenseeVer(0), ArIsLoading(0), ArIsSaving(0), ArIsTrans(0),
-      ArIsPersistent(0), ArForEdit(1), ArForClient(1), ArForServer(1), ArIsError(0), ArIsCriticalError(0),
-      ArUnknown34(3), ArUnknown38(0), ArUnknown3C(-1)
-    {}
-    virtual ~FArchive() {}
-    virtual void Precache(INT HintCount);
-    virtual void Close();
-
-    INT ArVer;              // 0x04
-    INT ArNetVer;           // 0x08
-    INT ArLicenseeVer;      // 0x0c
-    UBOOL ArIsLoading;      // 0x10
-    UBOOL ArIsSaving;       // 0x14
-    UBOOL ArIsTrans;        // 0x18
-    UBOOL ArIsPersistent;   // 0x1c
-    UBOOL ArForEdit;        // 0x20
-    UBOOL ArForClient;      // 0x24
-    UBOOL ArForServer;      // 0x28
-    UBOOL ArIsError;        // 0x2c
-    UBOOL ArIsCriticalError;// 0x30
-    INT ArUnknown34;        // 0x34 (neutral name)
-    INT ArUnknown38;        // 0x38 (neutral name)
-    INT ArUnknown3C;        // 0x3c (neutral name)
-};
-
 class FArchiveFileReader : public FArchive
 {
 public:
     FArchiveFileReader(HANDLE InHandle, FOutputDevice *InError, INT InSize);
     ~FArchiveFileReader();
     virtual void Precache(INT HintCount);
-    void Close();
+    UBOOL Close();
 
     HANDLE Handle;          // 0x40
     FOutputDevice *Error;   // 0x44

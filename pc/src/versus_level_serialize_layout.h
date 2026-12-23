@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 
@@ -65,39 +66,6 @@ public:
 };
 
 class UObject;
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(INT Num, INT Max);
-    virtual FArchive &operator<<(UObject *&Object);
-
-    INT Ver() const { return ArVer; }
-    UBOOL IsLoading() const { return ArIsLoading; }
-    UBOOL IsTrans() const { return ArIsTrans; }
-
-    INT   ArVer;
-    INT   ArNetVer;
-    INT   ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    UBOOL ArIsTrans;
-
-    friend FArchive &operator<<(FArchive &Ar, FLOAT &F)
-    {
-        Ar.Serialize(&F, sizeof(F));
-        return Ar;
-    }
-    friend FArchive &operator<<(FArchive &Ar, UBOOL &B)
-    {
-        Ar.Serialize(&B, sizeof(B));
-        return Ar;
-    }
-};
 
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &Array);
 

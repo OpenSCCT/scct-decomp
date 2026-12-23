@@ -1,0 +1,18 @@
+// versus_name_users.cpp -- an ordinary caller of FName's small constructors, linked in as context
+//
+// Compiled without /GL. Retail has such callers too, and one is enough to hold the two constructors
+// to the ordinary member convention when everything else is generated at link time.
+#include "versus_core_names.h"
+
+void Escape(void *);
+
+#pragma optimize("", off)
+// The addresses of new names go where the link cannot follow them.
+void EscapeNames(EName Name)
+{
+    FName Empty;
+    FName Known(Name);
+    Escape(&Empty);
+    Escape(&Known);
+}
+#pragma optimize("", on)

@@ -8,6 +8,7 @@
 #include "unreal_object.h"
 #include "unreal_math.h"
 #include "versus_ltcg.h"
+#include "versus_memory_operators.h"
 
 class UMaterial;
 class UGUIController;

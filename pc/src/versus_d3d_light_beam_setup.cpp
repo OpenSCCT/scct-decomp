@@ -156,7 +156,7 @@ void FD3DLightBeamSetup::SetMaterial(FD3DRenderInterface *RI, UMaterial *Materia
     }
     // Stage 3: a texture of the device, looked up with the depth in the shadow map. The pixel
     // shader reads all four stages. A white dot stands for a missing texture.
-    if (Flags & LBF_Shadow && GVersusGameMode == 0x15) {
+    if (Flags & LBF_Shadow && GShadowMapFormat == 0x15) {
         if (!(Source->unk_34 & SUF_ShapeMask)) {
             Pass->PixelShader = RI->RenDev->unk_30e54;
         } else {
@@ -267,7 +267,7 @@ void Escape(const void *Pointer);
 void Driver_light_beam(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
-    Escape(&GVersusGameMode);
+    Escape(&GShadowMapFormat);
     Escape(&FMatrix::Identity);
     Setups[0] = new(D3DMaterialStateTag) FD3DLightBeamSetup;
 }

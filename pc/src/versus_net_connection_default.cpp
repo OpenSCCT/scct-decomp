@@ -2,15 +2,7 @@
 //
 // Offsets are those of versus_net_connection_types.h, which has the other constructor.
 #include "versus_viewport_classes.h"
-
-typedef unsigned short _WORD;
-
-class FArchive {
-public:
-    virtual ~FArchive() {}
-
-    BYTE unk_4[0x40 - 0x4];
-};
+#include "versus_core_archive.h"
 
 #pragma pack(push, 4)
 // An archive that packs fields of any bit width into a buffer.

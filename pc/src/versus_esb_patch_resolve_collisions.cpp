@@ -80,7 +80,7 @@ class UObject;
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 
 // Set while script functions may be looked up. The name is invented.
-extern UBOOL GScriptFunctionLookupEnabled;
+extern UBOOL GIsScriptable;
 
 class UFunction;
 struct FStateFrame;
@@ -134,7 +134,7 @@ inline UFunction *CastFunction(UObject *Found)
 
 inline UFunction *UObject::FindFunctionChecked(FName InName, INT Global)
 {
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     return CastFunction(FindInStateOrClass(InName, Global));
 }

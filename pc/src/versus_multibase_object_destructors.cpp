@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_object.h"
 #include "unreal_containers.h"
+#include "versus_memory_operators.h"
 
 // A second base: one vtable pointer and no destructor. Not identified.
 class FObjectBase_c0d18c {

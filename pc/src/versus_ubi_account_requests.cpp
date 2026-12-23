@@ -1,13 +1,12 @@
 // versus_ubi_account_requests.cpp -- account requests to a ubi.com server and their replies
 
-#include "versus_ubi_service_bytes.h"
 #include "versus_ubi_service_clients.h"
 
 extern "C" char* __cdecl strcpy( char* Target, const char* Source );
 #pragma intrinsic( strcpy )
 
 // UbiAccountClient::TakeMessage: replaces the held message by the next one of a type
-void UbiAccountClient::TakeMessage( unsigned char Type )
+void UbiAccountClient::TakeMessage( unsigned short Type )
 {
     if ( Message ) {
         delete Message;
@@ -52,7 +51,7 @@ bool UbiAccountClient::ReadResult( unsigned char Type, unsigned char* Result, in
 // UbiAccountClient::Open: connects and starts the secure transmission
 bool UbiAccountClient::Open( const char* Address, unsigned short Port )
 {
-    if ( Connection && Connection->Open( Address, Port, 1, 30, 0, 0 ) ) {
+    if ( Connection && Connection->Connect( Address, Port, 1, 30, 0, 0 ) ) {
         return Connection->InitializeSecureTransmission();
     }
     return false;
@@ -71,7 +70,7 @@ bool UbiAccountClient::SendRequest66( const char* First, const char* Second, con
     Data.Add( First );
     Data.Add( Second );
     Data.Add( Third );
-    Data.AddBinary( &Fourth, 1 );
+    Data.Add( (const char*)&Fourth, 1 );
     Connection->SendSecure( 0x66, 1, &Data );
     return true;
 }
@@ -225,7 +224,7 @@ bool UbiAccountClient::ReadReply5d( unsigned char* Result, char* Text, int* Numb
     if ( !Message->Data->GetList( &Details, 1 ) ) {
         return false;
     }
-    if ( !Details.GetString( &String, 0 ) ) {
+    if ( !Details.GetTextData( &String, 0 ) ) {
         return false;
     }
     CopyText( Text, String->c_str() );
@@ -250,7 +249,7 @@ bool UbiAccountClient::ReadMessageb5( int* Number, char* Text )
     if ( !Message->Data->GetBytes( Number, 4, 0 ) ) {
         return false;
     }
-    if ( !Message->Data->GetString( &String, 1 ) ) {
+    if ( !Message->Data->GetTextData( &String, 1 ) ) {
         return false;
     }
     CopyText( Text, String->c_str() );

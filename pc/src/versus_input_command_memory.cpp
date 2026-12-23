@@ -1,19 +1,9 @@
 // versus_input_command_memory.cpp -- the memory a key binding's text command takes
 #include "versus_core_base.h"
+#include "versus_core_archive.h"
 
 class UInput;
 class UObject;
-
-// The archive's first slots.
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *Data, INT Length);
-    virtual void SerializeBits(void *Data, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(DWORD Num, DWORD Max);
-};
 
 // A step of a compiled binding that holds a line of text: "OnRelease" and "Console". Retail
 // names neither class and uses one copy of this function for both; the names are invented.

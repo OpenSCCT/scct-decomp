@@ -1,6 +1,7 @@
 // versus_esb_patch_gather_colliders.cpp -- the soft body patch looks for actors that touch it
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_mem_mark.h"
 
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
@@ -88,35 +89,6 @@ struct FBox {
                         FVector(GetExtrema(i).X, GetExtrema(j).Y, GetExtrema(k).Z)));
         return NewBox;
     }
-};
-
-struct FMemStack {
-    struct FTaggedMemory;
-
-    void FreeChunks(FTaggedMemory *NewTopChunk);
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-};
-extern FMemStack GMem;
-
-// The position of a memory stack at one moment.
-class FMemMark {
-public:
-    FMemMark(FMemStack &InMem) : Mem(&InMem), Top(InMem.Top), SavedChunk(InMem.TopChunk) {}
-    void Pop()
-    {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
-        Mem->Top = Top;
-    }
-
-private:
-    FMemStack *Mem;
-    BYTE *Top;
-    FMemStack::FTaggedMemory *SavedChunk;
 };
 
 class AActor;

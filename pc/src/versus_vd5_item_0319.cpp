@@ -1,23 +1,14 @@
 /*
- * Work item 0319 (wave 3): Versus RVA 0x10a6c0-0x10a839.
+ * Work item 0319 (wave 3): Versus RVA 0x10a730-0x10a839.
  *
- * All four functions come from an object compiled with /GL and linked with
+ * All three functions come from an object compiled with /GL and linked with
  * /LTCG (register or stack-this calling conventions, no prologue on the
  * thiscall ones). Class names are neutral: no vtable labels or strings tie
  * them to a known Unreal class.
  *
- *  0x10a6c0  operator<<(FArchive&, UnnamedMip_a6c0&)   Ar in ESI, struct in EDI
  *  0x10a730  UnnamedResource_a730 constructor           this on stack, ret 0x14
  *  0x10a7c0  UnnamedStrings_a7c0 constructor            this in EAX
  *  0x10a7e0  UnnamedStrings_a7c0 destructor             this on stack, ret 4
- *
- * Status (try_ltcg.py, /O2 /Gy /GX): 0x10a730, 0x10a7c0, 0x10a7e0 match.
- * 0x10a6c0 is a near miss: every instruction from the third Serialize call
- * on matches, but this link passes Ar in EAX (saved into ESI) instead of ESI
- * and gives the 0x9e5b80 TLazyArray serializer Ar in ESI instead of ECX.
- * Retail's choice probably depends on the real 0x9e5b80 body (TLazyArray
- * operator<<, about 490 bytes) and its other callers; the stand-in body
- * here only gives the linker something to choose a convention for.
  */
 #include "versus_build.h"
 #include "unreal_types.h"
@@ -28,21 +19,6 @@
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-class FArchive
-{
-public:
-	virtual ~FArchive();
-	virtual void Serialize(void *V, INT Length);      /* vtable +0x04 */
-	virtual void V08(); virtual void V0c(); virtual void V10(); virtual void V14();
-	virtual void V18(); virtual void V1c(); virtual void V20(); virtual void V24();
-	virtual void V28(); virtual void V2c(); virtual void V30(); virtual void V34();
-	virtual void V38(); virtual void V3c();
-	virtual void V40(void *P);                         /* vtable +0x40 */
-	INT ArVer;                                         /* +0x04 */
-	INT ArPad[2];
-	INT ArIsLoading;                                   /* +0x10 */
-};
-
 class FString
 {
 public:
@@ -52,69 +28,6 @@ public:
 	FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
 	~FString();                                       /* 0x48b0 */
 };
-
-/* 0x9e5b80: LTCG convention, Ar in ECX, object in EAX. Defined so the
- * linker picks a register convention; its body is not part of this unit. */
-struct UnnamedPair_a6c0 { DWORD Data; INT Num; INT Max; BYTE unk_c[12]; };
-__declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedPair_a6c0 &P)
-{
-	INT SeekPos = 0;
-	if (Ar.ArIsLoading)
-	{
-		if (Ar.ArVer <= 0x3d)
-		{
-			Ar.V40(&P);
-			Ar.Serialize(&SeekPos, 4);
-			Ar.V28();
-			return Ar;
-		}
-		Ar.Serialize(&SeekPos, 4);
-		Ar.V40(&P);
-		Ar.V3c();
-		return Ar;
-	}
-	Ar.V28();
-	Ar.Serialize(&P.Num, 4);
-	Ar.V3c();
-	return Ar;
-}
-
-/* 0x12050 (published as CeilLog2_12050). */
-__declspec(noinline) BYTE CeilLog2_12050(DWORD N)
-{
-	BYTE Bits = 0;
-	while ((1u << Bits) < N)
-		Bits++;
-	return Bits;
-}
-
-struct UnnamedMip_a6c0
-{
-	DWORD             Unknown00;
-	UnnamedPair_a6c0  A;          /* +0x04 */
-	UnnamedPair_a6c0  B;          /* +0x1c */
-	BYTE              Format;     /* +0x34 */
-	INT               USize;      /* +0x38 */
-	INT               VSize;      /* +0x3c */
-	DWORD             Unknown40[2];
-	INT               Unknown48;  /* +0x48 */
-	BYTE              UBits;      /* +0x4c */
-	BYTE              VBits;      /* +0x4d */
-};
-
-/* 0x10a6c0 */
-__declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedMip_a6c0 &M)
-{
-	Ar << M.A;
-	Ar << M.B;
-	Ar.Serialize(&M.Format, 1);
-	Ar.Serialize(&M.USize, 4);
-	Ar.Serialize(&M.VSize, 4);
-	Ar.Serialize(&M.Unknown48, 4);
-	M.UBits = CeilLog2_12050(M.USize);
-	M.VBits = CeilLog2_12050(M.VSize);
-	return Ar;
-}
 
 class FArray
 {
@@ -225,7 +138,6 @@ public:
 
 /* Scaffolding for the link, not part of the unit. */
 void Escape(void *);
-void Driver_10a6c0(FArchive &Ar, UnnamedMip_a6c0 &M) { Ar << M; }
 void Driver_10a730(void *Mem, UnnamedObject_a730 *O, DWORD F, INT A, INT B)
 {
 	new (Mem) UnnamedResource_a730(O, F, A, B);

@@ -2,39 +2,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 class UObject;
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *Data, INT Length);
-    virtual void SerializeBits(void *Data, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(DWORD Num, DWORD Max);
-    // The compiler lays overloaded virtual functions out in reverse order of declaration.
-    virtual FArchive &operator<<(FName &Name);
-    virtual FArchive &operator<<(UObject *&Object);
-};
-
-inline FArchive &operator<<(FArchive &Ar, BYTE &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
-
-inline FArchive &operator<<(FArchive &Ar, _WORD &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
-
-inline FArchive &operator<<(FArchive &Ar, INT &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
 
 // One entry of a state's label table.
 struct FLabelEntry {

@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_memory.h"
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -392,16 +393,6 @@ public:
 
 struct FLevelSceneNode : public FSceneNode {
 };
-
-class FMemStack {
-public:
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    void *TopChunk;
-};
-
-extern FMemStack GSceneMem;
 
 void *operator new(unsigned int Size, FMemStack &Mem, INT Count, INT Align);
 

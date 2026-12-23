@@ -542,6 +542,23 @@
     "id": "versus-cl-data-list-copy-constructor-2706c0",
     "offset": 2557632,
     "size": 864,
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "Members of clDataList, the list of data the ubi.com library's messages are made of, and of the STLport string and vector it uses. The class names, the bases and the slots come from the type information and the virtual tables of the image (clDataList : clData, clPointerList<clData*>); the names of the members are invented. The string and vector members are written after STLport 4.5. The library was built with a precompiled header, so the source is compiled with /Yc on its own header.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz",
+        "/Ycversus_ubi_data_list.h",
+        "/Fplocal/u10_list.pch"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "703fc62044175a89bdfa81a1f9a4bb01d2721bf13d529900eac9c8ce8c13a72f",
+      "inputs_sha256": "b31ccbb3865fdf769a4e5bbbac583f0ca6d2dbb04b5fc672c156110d502d799a"
+    },
     "inputs": [
       "src/versus_ubi_data_list.cpp",
       "src/versus_ubi_data_list.h",
@@ -549,27 +566,13 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "??0clDataList@@QAE@ABV0@@Z",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
-    "identification": "Members of clDataList, the list of data the ubi.com library's messages are made of, and of the STLport string and vector it uses. The class names, the bases and the slots come from the type information and the virtual tables of the image (clDataList : clData, clPointerList<clData*>); the names of the members are invented. The string and vector members are written after STLport 4.5. The library was built with a precompiled header, so the source is compiled with /Yc on its own header.",
-    "system_headers": {
-      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
-      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
-      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
-      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
-      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
-      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
-      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
-      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
-      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
-      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    },
     "link_bindings": {
-      "$L5398": {
+      "$L5400": {
         "va": 280794989,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -613,7 +616,7 @@
         "va": 280895304,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "??0clData@@QAE@W4Kind@0@@Z": {
+      "??0clData@@QAE@H@Z": {
         "va": 280205840,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -686,39 +689,6 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz",
-        "/Ycversus_ubi_data_list.h",
-        "/Fplocal/u10_list.pch"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "703fc62044175a89bdfa81a1f9a4bb01d2721bf13d529900eac9c8ce8c13a72f",
-      "inputs_sha256": "133fcb21faac71ffc471e8b4a37bd1df095f580d7cfb5b7c2708b255aa6be0e3"
-    }
-  },
-  {
-    "id": "versus-cl-data-list-assign-270a20",
-    "offset": 2558496,
-    "size": 816,
-    "inputs": [
-      "src/versus_ubi_data_list.cpp",
-      "src/versus_ubi_data_list.h",
-      "src/versus_ubi_data_text.h",
-      "src/versus_ubi_stl.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_ubi_pointer_list.h",
-      "src/versus_ubi_data_serialize.h"
-    ],
-    "rebuilt_symbol": "?Assign@clDataList@@QAEXABV1@@Z",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
-    "identification": "Members of clDataList, the list of data the ubi.com library's messages are made of, and of the STLport string and vector it uses. The class names, the bases and the slots come from the type information and the virtual tables of the image (clDataList : clData, clPointerList<clData*>); the names of the members are invented. The string and vector members are written after STLport 4.5. The library was built with a precompiled header, so the source is compiled with /Yc on its own header.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -731,9 +701,43 @@
       "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
       "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    }
+  },
+  {
+    "id": "versus-cl-data-list-assign-270a20",
+    "offset": 2558496,
+    "size": 816,
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "Members of clDataList, the list of data the ubi.com library's messages are made of, and of the STLport string and vector it uses. The class names, the bases and the slots come from the type information and the virtual tables of the image (clDataList : clData, clPointerList<clData*>); the names of the members are invented. The string and vector members are written after STLport 4.5. The library was built with a precompiled header, so the source is compiled with /Yc on its own header.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz",
+        "/Ycversus_ubi_data_list.h",
+        "/Fplocal/u10_list.pch"
+      ]
     },
+    "match": {
+      "bytes_sha256": "d937252a82a7b17a090110c9d325eeb959b6fe7593fd5991754b3ceb708e6c7f",
+      "inputs_sha256": "1cc27468b3bfd2d8b13c41dc331ad8db815b4979e7ac85912c686aa2af022810"
+    },
+    "inputs": [
+      "src/versus_ubi_data_list.cpp",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_data_serialize.h"
+    ],
+    "rebuilt_symbol": "?Assign@clDataList@@QAEXABV1@@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
     "link_bindings": {
-      "$L5678": {
+      "$L5680": {
         "va": 280795200,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -749,7 +753,7 @@
         "va": 280895304,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "??0clData@@QAE@W4Kind@0@@Z": {
+      "??0clData@@QAE@H@Z": {
         "va": 280205840,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -822,20 +826,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz",
-        "/Ycversus_ubi_data_list.h",
-        "/Fplocal/u10_list.pch"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "d937252a82a7b17a090110c9d325eeb959b6fe7593fd5991754b3ceb708e6c7f",
-      "inputs_sha256": "4cc9af9ceea4e9fc1176509004b80ba52f2a2f467f918f29601f68a4fa48da1a"
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -849,6 +851,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?FormatAll@clDataList@@UBEXAAV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@I@Z",
@@ -870,7 +873,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6079": {
+      "$L6081": {
         "va": 280795240,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -920,7 +923,7 @@
     },
     "match": {
       "bytes_sha256": "67faacdef48d998a6c529c8d8917cfd028a15e2512ae02948d9131dd7396be4a",
-      "inputs_sha256": "51f8d33805ee27c16a01c61a64e1df79618e5403fc41e628edabd1915fd56a55"
+      "inputs_sha256": "f56c1dc8d7cf11934e2a50937bf68020e98936e733768719bcd5996a466ff0aa"
     }
   },
   {
@@ -934,6 +937,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?Format@clDataList@@UBEXAAV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@I@Z",
@@ -955,7 +959,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6450": {
+      "$L6452": {
         "va": 280795240,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1009,7 +1013,7 @@
     },
     "match": {
       "bytes_sha256": "2e6fc912f7cb8f4c967b1fc3ddd20c305dc692f6d20cfb6b2e505137bab5f02c",
-      "inputs_sha256": "4789147a3aaa62a613442992b9528090649ec9be2c0c4c7c236e7d790e90b10f"
+      "inputs_sha256": "6e6b153eb06ea4ce8f1dc74385dad043a14cc2d0534937929a7063475dc4f19f"
     }
   },
   {
@@ -1023,6 +1027,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?AppendText@clDataList@@UBEXAAV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@Z",
@@ -1062,7 +1067,7 @@
     },
     "match": {
       "bytes_sha256": "34cb6fc55f7651d383a7b11120c714780005198312b1056251c688f86ab2cfe6",
-      "inputs_sha256": "39d9de92c0e4f4d2df538ebca0f632c735b8e8a019a44fbbcabac30923271c73"
+      "inputs_sha256": "8f33164fec7be39cfa036c4f09a7b8de231df3fa925cad0c1f92fdd08c7e2081"
     }
   },
   {
@@ -1076,6 +1081,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?Print@clDataList@@UBEXXZ",
@@ -1123,7 +1129,7 @@
     },
     "match": {
       "bytes_sha256": "4d3ce9ad42c5e32eedfee3dc5758d981153942ac25555e3e831ede76f5d9f490",
-      "inputs_sha256": "13ee4f4635df526c3ef710ff308ab45558b7923cefabe9c830088cab510d943d"
+      "inputs_sha256": "c70e4357dbbf90e70b218b5530cf05ae41e10e7256e6f8c97d7ccc503d899410"
     }
   },
   {
@@ -1137,6 +1143,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?ByteSize@clDataList@@UBEIXZ",
@@ -1170,7 +1177,7 @@
     },
     "match": {
       "bytes_sha256": "4a26addb00fb8348a9078bf0f52ad6a27c6147362e6faa5664676b4d327c1fcd",
-      "inputs_sha256": "392261be26f0f487c332a8398f68daa544ffb5e7880cba67cc40349cd632a27e"
+      "inputs_sha256": "c82040a46ab8aa185431ab488a8bead6698998e6a4237ed0de8e250ebb7d28dd"
     }
   },
   {
@@ -1184,6 +1191,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?Count@clDataList@@UBEIXZ",
@@ -1217,7 +1225,7 @@
     },
     "match": {
       "bytes_sha256": "c3814273d864cdb29123bdf22f39e34d0c3bf57c148c9531416d19afd480c78a",
-      "inputs_sha256": "3ab03dc5e4030acd16058d38befdebc9ffe72ad1a141bad5cd971489e9aee79b"
+      "inputs_sha256": "48a325245409a6e7914f725a4d3911eaa025ed3b0162f61534944205fe283748"
     }
   },
   {
@@ -1231,6 +1239,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?Add@clDataList@@QAEXPBD@Z",
@@ -1252,7 +1261,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6937": {
+      "$L6939": {
         "va": 280795298,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1306,7 +1315,7 @@
     },
     "match": {
       "bytes_sha256": "1c45d69095d69c711e1c196b9b6b8a1fc837716db4a2ad6c882a8da0db1eb73c",
-      "inputs_sha256": "549fc7de78b6ecb5178eca0f3b7f7343ee001098f4f1b6c62d98dd845a59b314"
+      "inputs_sha256": "9193cda08beb470501bf7a23e4aa48083d435a456c04b439c04fff592b3fe1a7"
     }
   },
   {
@@ -1320,6 +1329,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?Add@clDataList@@QAEXABV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@Z",
@@ -1341,7 +1351,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L7161": {
+      "$L7163": {
         "va": 280795338,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1399,7 +1409,7 @@
     },
     "match": {
       "bytes_sha256": "d25fd9cae6f82cbdf64ab070c1b3750d4fd1a3b14234a6509b325935770e8f16",
-      "inputs_sha256": "ab35c38fbceb2bdf45cb2496582b0bdbf480e6497853cc5e729ea24a94570005"
+      "inputs_sha256": "6ee9b1678ca088434bd4aaecab1b3bed81ae9cf47270c2a8df9e913e73681cbb"
     }
   },
   {
@@ -1413,6 +1423,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?Add@clDataList@@QAEXPBDI@Z",
@@ -1434,7 +1445,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L7298": {
+      "$L7300": {
         "va": 280795386,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1488,7 +1499,7 @@
     },
     "match": {
       "bytes_sha256": "4526ccfea7b03042bf6d8e5e15ab030ebe272b3c580a1743393e272d26e5c0a5",
-      "inputs_sha256": "e50f8f46b8e464e361246f3085aab8d32b857cc422465d3fd92e8bfe093e205e"
+      "inputs_sha256": "d19b5b964d254b02f82bd7bfedc2feb5392144fd6918b371f4c393db5560fc6a"
     }
   },
   {
@@ -1502,6 +1513,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?Add@clDataList@@QAEXABVclDataBin@@@Z",
@@ -1523,7 +1535,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L7431": {
+      "$L7433": {
         "va": 280795386,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1581,7 +1593,7 @@
     },
     "match": {
       "bytes_sha256": "6f4310d1a1064fdcaa02fbdfe70c236462e817952f2a3618167ebba9cc73fae6",
-      "inputs_sha256": "abaadcf2ee2f73c7107e79ec0a5a14cdd5f74b22a00402fe0fdde557c37d6d5d"
+      "inputs_sha256": "fbf320aecb90a09ee3422656a25ce6e4e2f9cf03f45f571c032f8e4e7577447c"
     }
   },
   {
@@ -1595,6 +1607,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?Add@clDataList@@QAEXABV1@@Z",
@@ -1616,7 +1629,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L7585": {
+      "$L7587": {
         "va": 280795386,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1682,7 +1695,7 @@
     },
     "match": {
       "bytes_sha256": "50590dece2bcc09423dd4f54d36fe6853ac8aa7a77589cbee19ac47aaa7514a5",
-      "inputs_sha256": "32244449e7b7d5846b8f5a185898f62ac0e0b9a821fc09f147496098462943af"
+      "inputs_sha256": "057fbd84a8191066123bfd6fe1a3aae49018498c6339990d70dc228eeb3e57d1"
     }
   },
   {
@@ -1696,6 +1709,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?Add@clDataList@@QAEXABH@Z",
@@ -1743,7 +1757,7 @@
     },
     "match": {
       "bytes_sha256": "b72c96bb62e84f5dc172367cacd32c93c1cba1fb17aec6606342313332263735",
-      "inputs_sha256": "c31965b26042a64f9b656a5cf96c760db09460619993de305ef6740342ad65ae"
+      "inputs_sha256": "acf28ad2cd679cc7b39aa2dbb95df2837d326e26337fba91ed9b2667337cd2e7"
     }
   },
   {
@@ -1757,6 +1771,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?GetText@clDataList@@QBE_NPAVclDataStr@@I@Z",
@@ -1800,7 +1815,7 @@
     },
     "match": {
       "bytes_sha256": "b5bdea273fbf77dc779c5d2834be3b31c4991e307ed07edd2f728da415ebafd7",
-      "inputs_sha256": "e48223eabd3fb546310b84fab9f79e54b211e1200bc8b3564746dcc9cad00ba3"
+      "inputs_sha256": "e3d92f06aac7c1151a9bb75952e42e80a3ea8c6dbbca7a33907fb1a4afedf6e1"
     }
   },
   {
@@ -1814,6 +1829,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?GetBinary@clDataList@@QBE_NPAVclDataBin@@I@Z",
@@ -1853,7 +1869,7 @@
     },
     "match": {
       "bytes_sha256": "dba5c8fdb1e2192b31ae562d61f335f3f92914a7bb482b924a562e8314aec31c",
-      "inputs_sha256": "6d16b2cc59d868bd9a0cf265c8a9408dd4af24b7788a2e3e5446934d2826c0de"
+      "inputs_sha256": "c8ce524b51d5ac70c95390d89889e6ebb6bf82b872cfcd1034cc46215658a396"
     }
   },
   {
@@ -1867,6 +1883,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?GetBinary@clDataList@@QBE_NPAPAVclDataBin@@I@Z",
@@ -1900,7 +1917,7 @@
     },
     "match": {
       "bytes_sha256": "393d04b0009d787afbcb7e131a84f44a2b4922e172e97bfb49894cdc1c219615",
-      "inputs_sha256": "493c2243385b862d56ea4bf563ba4c0456fa5a35af169e028dd4d7ec512dd950"
+      "inputs_sha256": "c95e681d932883deb6b5b86630c3b7b4ad064dbedd613ccd3da0004446d61605"
     }
   },
   {
@@ -1914,6 +1931,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?GetList@clDataList@@QBE_NPAV1@I@Z",
@@ -1952,7 +1970,7 @@
     },
     "match": {
       "bytes_sha256": "ab036d014c8619a88798ce7a001720eae6a19c8abf5115c59bb3387296a3696c",
-      "inputs_sha256": "1e21c59708e09861d5db674092939905bd05f4266c4acd23d7efa449de347c93"
+      "inputs_sha256": "208e3f2a38943e08ada9fdac43a0cdd7e719382cac3678a42e4a4bc7d8efce10"
     }
   },
   {
@@ -1966,6 +1984,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?GetList@clDataList@@QBE_NPAPAV1@I@Z",
@@ -1999,7 +2018,7 @@
     },
     "match": {
       "bytes_sha256": "d67ea1dce09abbf0150eedac3f4ec8a409955847c02f8288d79c1598d54f0cab",
-      "inputs_sha256": "ed5d3d0ce3ea279d222b958a53fcfbe43688f928ee5a310d1982bdcba6ec7e3e"
+      "inputs_sha256": "d090fbc26848c2f1447e11777564e95797e2083a0dbde3396b58257f915a995c"
     }
   },
   {
@@ -2013,6 +2032,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?TakeList@clDataList@@QAE_NPAPAV1@I@Z",
@@ -2046,7 +2066,7 @@
     },
     "match": {
       "bytes_sha256": "8ba7f0c7b22b3dab1f37130cf8bbc7fc2edc55361b2eb25eff0b2d6a68305808",
-      "inputs_sha256": "f6babd82c3bf458048cd242f6b0dcacc00577c41e6e12ff171e7278d4982f76e"
+      "inputs_sha256": "e13a9731bd90bce19f41176bbf38874e4fbef5112849adab046c947961808f11"
     }
   },
   {
@@ -2060,6 +2080,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?GetText@clDataList@@QBE_NPADI@Z",
@@ -2081,7 +2102,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L8732": {
+      "$L8995": {
         "va": 280795451,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2131,7 +2152,7 @@
     },
     "match": {
       "bytes_sha256": "f91e571a69b3ef4d442d84aa0512efe8d97b6980e4a1fc61ffaebc26da727f66",
-      "inputs_sha256": "fde486fb0db654c386198a72256a17f5478c6cf342aab44f9590d03ea423fe04"
+      "inputs_sha256": "230867d820bfbee8d27e8c26fb41e0ca99cced60d5e7318f584a96551f291bde"
     }
   },
   {
@@ -2145,6 +2166,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?GetText@clDataList@@QBE_NPADII@Z",
@@ -2166,7 +2188,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L9171": {
+      "$L9173": {
         "va": 280795515,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2220,7 +2242,7 @@
     },
     "match": {
       "bytes_sha256": "3484e89ebdb0234f5e43ba05f8be6cdab40a0173c91c02e3c8fe8d09a7425433",
-      "inputs_sha256": "0858ff6304c59179aa2d17f2f3e8f050adefff656afdd1b93b2adbb00834c2d4"
+      "inputs_sha256": "3af051fa3ed05d7fedd0003f7840f7c90a5ea10c20e8df802bab80941a6a9380"
     }
   },
   {
@@ -2234,6 +2256,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?GetNumber@clDataList@@QBE_NPAHI@Z",
@@ -2254,7 +2277,7 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "link_bindings": {
-      "$L9364": {
+      "$L9366": {
         "va": 280795451,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2308,7 +2331,7 @@
     },
     "match": {
       "bytes_sha256": "ec3b89feceb6c4a5b60888d326d8ebcd47f00e5d8788e27cb4d9838acbad03c1",
-      "inputs_sha256": "ba3643df34c4df7d47dbc577361124433be4c94eb8af2ef6daa87b4fbead038f"
+      "inputs_sha256": "15ec93a968a2f68a3faa97c8c464ca21941d3a4b15ee6ecebb5a876f8298ec73"
     }
   },
   {
@@ -2322,6 +2345,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?GetNumber@clDataList@@QBE_NPAGI@Z",
@@ -2343,7 +2367,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L9571": {
+      "$L9573": {
         "va": 280795451,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2397,7 +2421,7 @@
     },
     "match": {
       "bytes_sha256": "a95cb2ef8f1b2eecd335f10094a3d8355a9d556b4b63a04938c53768a305988b",
-      "inputs_sha256": "9ac9bf21fd54528782edaca2697ca8b2291e760c35b3470f1a46fa4380ec5285"
+      "inputs_sha256": "7b373cab685789389b44de2d6e86a1c7e818bdd64037a1f3ade529cf36f901ba"
     }
   },
   {
@@ -2411,6 +2435,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?GetNumber@clDataList@@QBE_NPAEI@Z",
@@ -2431,7 +2456,7 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "link_bindings": {
-      "$L9770": {
+      "$L9772": {
         "va": 280795451,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2485,7 +2510,7 @@
     },
     "match": {
       "bytes_sha256": "5e2b7bc839119f06ffb0defc97af8d317af1f5b24e32fc03c773c3e3025024ad",
-      "inputs_sha256": "e8d4bbe4eee959fd7d7df046b47f440a1d4f04030a73381e7f0dd78f18c694f9"
+      "inputs_sha256": "c8e10782297adb96541fe3bd7fbf707563b1494d31ef626baa47d7d4fe469d47"
     }
   },
   {
@@ -2499,6 +2524,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?GetBytes@clDataList@@QBE_NPAXII@Z",
@@ -2520,7 +2546,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L10084": {
+      "$L10086": {
         "va": 280795571,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2574,7 +2600,7 @@
     },
     "match": {
       "bytes_sha256": "755cb9e7d9cdc8912bc02e5e1f8ff686540b70001269ce73c6622cf8ba94787c",
-      "inputs_sha256": "34dd88d7419f132ae982881f1b52baf9c6de2e25e0f48065c5b8e43600736cf4"
+      "inputs_sha256": "525130ae0312d5f2f489f788be3e50db3b606919720a1868e45ad750921cccfc"
     }
   },
   {
@@ -2588,6 +2614,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?Find@clDataList@@QBEPAVclData@@I@Z",
@@ -2621,7 +2648,7 @@
     },
     "match": {
       "bytes_sha256": "bc9faf7309a1d3fd6e04da455d0c322500a00f627852d7a8f8e7793fcf5e54d4",
-      "inputs_sha256": "c51128da5bf54d0c579945dbb5dee6357ab9df053f816c23aeb00ee17134d4ef"
+      "inputs_sha256": "ca243abaa20ecdddd48660a7cb0729571bc28e7812f557c1f41832fcbb28e71c"
     }
   },
   {
@@ -2635,6 +2662,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?GetTextData@clDataList@@QBE_NPAPAVclDataStr@@I@Z",
@@ -2674,7 +2702,7 @@
     },
     "match": {
       "bytes_sha256": "e298a54dc2bb793c28c37d9c45b06d766642a301b83c9d319da5cdca198e4b7f",
-      "inputs_sha256": "3b9098cb9c7db94bbaf8e85810df69d4de42d755ac1c7d9e0313e568e8a26127"
+      "inputs_sha256": "3467ea86e3dce83ac4b1b9b126731d8e15f0bec13a45a98fe9a66fe8e6e9b8a7"
     }
   },
   {
@@ -2688,6 +2716,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?Serialize@clDataList@@QBE_NPADPAI@Z",
@@ -2709,7 +2738,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L10342": {
+      "$L10344": {
         "va": 280795640,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2771,13 +2800,30 @@
     },
     "match": {
       "bytes_sha256": "4a20ad1b70811486012d4940e1f37a0c734992133c81a285a1c47114dac848a3",
-      "inputs_sha256": "3bbd6f0011c8083f0ad679c3540e6f6f6a777d841e7711c26e52da41c19a57f5"
+      "inputs_sha256": "50b0e50564d227f35d919e2062c5c1e4f3f08219ed7cdb24b3dd89a1afb1ed79"
     }
   },
   {
     "id": "versus-cl-data-list-deserialize-272180",
     "offset": 2564480,
     "size": 242,
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "Members of clDataList, the list of data the ubi.com library's messages are made of. The class names, the bases and the slots come from the type information and the virtual tables of the image; the names of the members are invented. The string and vector members are written after STLport 4.5. The library was built with a precompiled header, so the source is compiled with /Yc on its own header.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz",
+        "/Ycversus_ubi_data_list.h",
+        "/Fplocal/u10_list.pch"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5faae76a9ac6c5369be0f2b28a7e94e2ff7382e6a328286222da1039c60a41de",
+      "inputs_sha256": "4ba375adea25eb0e5fe6b0c7210800e91f794f31ceb353fe9dd4cf307313fe09"
+    },
     "inputs": [
       "src/versus_ubi_data_list.cpp",
       "src/versus_ubi_data_list.h",
@@ -2785,28 +2831,13 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?Deserialize@clDataList@@QAE_NPBDI@Z",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
-    "identification": "Members of clDataList, the list of data the ubi.com library's messages are made of. The class names, the bases and the slots come from the type information and the virtual tables of the image; the names of the members are invented. The string and vector members are written after STLport 4.5. The library was built with a precompiled header, so the source is compiled with /Yc on its own header.",
-    "system_headers": {
-      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
-      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
-      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
-      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
-      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
-      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
-      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
-      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
-      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
-      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    },
-    "coff_alignment": 16,
     "link_bindings": {
-      "$L10505": {
+      "$L10507": {
         "va": 280795704,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2834,7 +2865,7 @@
         "va": 280893064,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?Set@clDataBin@@UAEXPBDI@Z": {
+      "?Set@clDataBin@@UAEXPBXI@Z": {
         "va": 280440560,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2855,20 +2886,19 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz",
-        "/Ycversus_ubi_data_list.h",
-        "/Fplocal/u10_list.pch"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "5faae76a9ac6c5369be0f2b28a7e94e2ff7382e6a328286222da1039c60a41de",
-      "inputs_sha256": "2ffb46cf561091e67b0904cc53cc82572601608361eb94fd77516a5cc0772ccc"
+    "coff_alignment": 16,
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -2882,6 +2912,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "??0?$_String_base@DV?$Allocator@D@ExtAlloc@@@_STL@@QAE@ABV?$Allocator@D@ExtAlloc@@I@Z",
@@ -2903,7 +2934,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L11591": {
+      "$L11593": {
         "va": 280795775,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2966,7 +2997,7 @@
     },
     "match": {
       "bytes_sha256": "b56c237759c79a774a12f48fd43189876be5f9179b1dbb27e0ac2e5c5de14254",
-      "inputs_sha256": "7272372be733f2a30dd732994b30c78139ac423aecccf40e6e7b9ab1249d145a"
+      "inputs_sha256": "da2363e9e42a0a3478f04fe8c8aa1e6c2dd556a2dfcf405d4d6cb01761640e3e"
     }
   },
   {
@@ -3042,6 +3073,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?move@?$char_traits@D@_STL@@SAPADPADPBDI@Z",
@@ -3081,7 +3113,7 @@
     },
     "match": {
       "bytes_sha256": "5f45b28c2377a3707b3f111ae8b6f62635c13b2913104dfdc8462eddb2db5f12",
-      "inputs_sha256": "695e2b00337c8f9be8ff6e49509c68aae06980a152f7dfffad66201c93cc2ca5"
+      "inputs_sha256": "ea1c0cff9430ce123d206d3c1c51313869f8a5d77b5ecaaa142e49edce820159"
     }
   },
   {
@@ -3095,6 +3127,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "??0?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@QAE@XZ",
@@ -3133,7 +3166,7 @@
     },
     "match": {
       "bytes_sha256": "db75e11128e6a2a1a0cabc8c8052ab5b26218dff43d8187d713ae2f02253577c",
-      "inputs_sha256": "827c321e0ee0e2d31fb78667fb0ec996cab95418044af989ad097de1903cefab"
+      "inputs_sha256": "b3477eb5138c8a0323e9624eee941e402d65525154416787837026cadc502674"
     }
   },
   {
@@ -3147,6 +3180,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?reserve@?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@QAEXI@Z",
@@ -3172,7 +3206,7 @@
         "va": 0,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "$L12521": {
+      "$L12523": {
         "va": 280795803,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -3223,7 +3257,7 @@
     },
     "match": {
       "bytes_sha256": "130c3462ce2cd69c3ae1827fe8fb420d0aecc32c3049ce9c869536f3e1c0460a",
-      "inputs_sha256": "1ad39fd40535db071639698643974e98c05cd02549ac8b40422ea44f7f10cff8"
+      "inputs_sha256": "cf67810274fe11c7ad57c495cab879d921bf4cecd11610efa3f6c3b8da04b8a9"
     }
   },
   {
@@ -3236,7 +3270,8 @@
       "src/versus_ubi_data_text.h",
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
-      "src/versus_ubi_pointer_list.h"
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h"
     ],
     "rebuilt_symbol": "?AppendText@clDataStr@@UBEXAAV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -3284,7 +3319,7 @@
     },
     "match": {
       "bytes_sha256": "35be38925336f04c9bd67fb93a4fbf8aee8dd96135b489e38771b8ac4cc17980",
-      "inputs_sha256": "dccfbdefb20dff21f3652d27d4968baec86464f7b8169d05fca982cd327a6c14"
+      "inputs_sha256": "99a0349ecb3b4ab1be98120b86a134604ab490a30369cbaf96c8b85bf6280a97"
     }
   },
   {
@@ -3292,34 +3327,57 @@
     "offset": 2565584,
     "size": 27,
     "inputs": [
-      "src/versus_record_deletion.c",
-      "src/record_deletion.h"
+      "src/versus_ubi_data_list.cpp",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_data_serialize.h"
     ],
-    "rebuilt_symbol": "@delete_record_2725d0@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_record_deletion.obj src/versus_record_deletion.c",
+    "rebuilt_symbol": "??_GclDataStr@@UAEPAXI@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
+    "identification": "The read-only pointer at RVA 0x2e1f30 resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
     "link_bindings": {
-      "@destroy_2725f0@4": {
+      "??1clDataStr@@UAE@XZ": {
         "va": 280438256,
-        "basis": "Unconditional cleanup of the receiver before testing the deletion flag."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_release_record@4": {
+      "?UbiRelease@@YGXPAX@Z": {
         "va": 279385360,
-        "basis": "Stock deallocation wrapper dispatching to the heap release operation."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "The read-only pointer at RVA 0x2e1f30 resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz",
+        "/Ycversus_ubi_data_list.h",
+        "/Fplocal/u10_list.pch"
+      ]
+    },
     "match": {
       "bytes_sha256": "802ed563b0da291f9c64c4b12859e51ec84b20453ee7555efc34a3b310e81c1b",
-      "inputs_sha256": "000df5bf6cb526d66a162e0ae159756b2aa42acf8d61ca54e3155e2809bef8ea"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "228b4108c804d31f4a603c8df9223e3c0a05ce25503986798f0a6dda9b5512bd"
     }
   },
   {
@@ -3333,6 +3391,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "??1clDataStr@@UAE@XZ",
@@ -3380,7 +3439,7 @@
     },
     "match": {
       "bytes_sha256": "dae1b9bccfd857f866bf6f55e1998cd12e36cd7e0f833031e1f5c0a0625e0ad3",
-      "inputs_sha256": "4ade1b5da33d757eda30acd44656298409ddaa863375df9955366522c03509de"
+      "inputs_sha256": "084891ca0d410972852bae1fa852e3f22cd834076327c01729897d050f34f3b2"
     }
   },
   {
@@ -3390,23 +3449,24 @@
     "inputs": [
       "src/versus_d3d_vertex_stream.cpp",
       "src/versus_d3d_vertex_stream.h",
+      "src/versus_d3d_render_device.h",
+      "src/versus_native_subsystem.h",
       "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
       "src/versus_name.h",
+      "src/unreal_types.h",
       "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_texture_format.h",
       "src/versus_d3d8_interfaces.h",
       "src/versus_d3d8_format.h",
-      "src/versus_native_subsystem.h",
-      "src/versus_d3d_render_device.h",
       "src/windows_dispatch_types.h",
-      "src/versus_arrays.h",
       "src/windows_iunknown.h",
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
-      "src/versus_native_class_types.h",
-      "src/versus_texture_format.h",
-      "src/versus_malloc.h"
+      "src/versus_memory_operators.h"
     ],
     "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3429,7 +3489,7 @@
     },
     "match": {
       "bytes_sha256": "1112e6f999beb333c0875ac9d54ad149a6691db37eba764d560e1c928d058b1a",
-      "inputs_sha256": "455204524fe54a717b11c007d27fafc7fdf4ea7ccf21389ae8abf2a23eb0a1be"
+      "inputs_sha256": "ff003c604d37546760216f5a6af5292fc80253f3e38c4902e5f2abe2e854730d"
     }
   },
   {
@@ -3482,7 +3542,8 @@
       "src/versus_ubi_data_text.h",
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
-      "src/versus_ubi_pointer_list.h"
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h"
     ],
     "rebuilt_symbol": "?AppendText@clDataStrRef@@UBEXAAV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -3526,7 +3587,7 @@
     },
     "match": {
       "bytes_sha256": "c74d76d4b02e1e828413819f1e7f86fa08b61f4c633b3cbcc4cb4d4d76d6c79d",
-      "inputs_sha256": "2e58f0752a015839ed504169027b034be170e948c4d32e0fe3be4b26cb18499c"
+      "inputs_sha256": "04699972495934ad0c21ae054beb05d12a19d39f7cf5bf4c3e630a6e11a44a5a"
     }
   },
   {
@@ -3641,7 +3702,8 @@
       "src/versus_ubi_data_text.h",
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
-      "src/versus_ubi_pointer_list.h"
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h"
     ],
     "rebuilt_symbol": "?AppendText@clDataLong@@UBEXAAV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -3693,7 +3755,7 @@
     },
     "match": {
       "bytes_sha256": "357c95ea6e8646541c92fe1d3d0fc1a9b33a6b6a9825cf32bc737d5634c62b04",
-      "inputs_sha256": "f6ddbb6fbb9cf635996b55f06625de39509974222ee41fcbdee482e25f2b996c"
+      "inputs_sha256": "b2eddd570f6173c043c23d49a9f4f7ff71a7392acce8e8e135846d8a1a7aaa2b"
     }
   },
   {
@@ -3892,6 +3954,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?_M_insert_dispatch@?$vector@DV?$Allocator@D@ExtAlloc@@@_STL@@QAEXPADPBD1ABUfalse_type@2@@Z",
@@ -3931,7 +3994,7 @@
     },
     "match": {
       "bytes_sha256": "5909c9d2cc73ab0ef5a0f5e6eb60cff2d4993e5687d3db207564d149fe586945",
-      "inputs_sha256": "8f112b4518faada0bf6dbaf58c68323088c0ad83ee3c4a7fec5bedb99c25204c"
+      "inputs_sha256": "f9603f68f2a481973e5b5f27124384c24fcaa623a5a7211138b4ff4cee378bac"
     }
   },
   {
@@ -3992,7 +4055,7 @@
     },
     "match": {
       "bytes_sha256": "650c9014cbfee97bf7686808a1a96326c59893252164c16f205819f236bad858",
-      "inputs_sha256": "936dec01d563fab77e3d2790fed058da95a4a12c5a24483cadfff3f0e0f5d7d1"
+      "inputs_sha256": "c239ffd0f62505e54bc197bbcb87ed34896c94379f7597848a2eefd1175dc4cf"
     }
   },
   {
@@ -4006,6 +4069,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?_M_range_insert@?$vector@DV?$Allocator@D@ExtAlloc@@@_STL@@QAEXPADPBD1ABUforward_iterator_tag@2@@Z",
@@ -4057,7 +4121,7 @@
     },
     "match": {
       "bytes_sha256": "beea4119658296ef25fda53c81bddfde6238d1124e43c179bffd12d0aead208f",
-      "inputs_sha256": "6d7c6346fb3ac2dcc1deaf490f39e282ff41863176b532a19e1bd507570dfe58"
+      "inputs_sha256": "7be25482a4e12bbd53cba341b767ab140c7739d1825f308cace1037907d571e4"
     }
   },
   {
@@ -4071,6 +4135,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?fill_n@_STL@@YGPADPADIABD@Z",
@@ -4104,7 +4169,7 @@
     },
     "match": {
       "bytes_sha256": "4df753655dcba2d7f32179d7768a39e3025bcd2168299b7059bf61284ec1a597",
-      "inputs_sha256": "dfa18f8e538a6a9f3ad28e08dce50e242e7313c2367fbda598b50f4472a24c59"
+      "inputs_sha256": "f89e70352a48a2ddc0ce29b42d3227353066bc2fbd966cbbb7201e73fffa2650"
     }
   },
   {
@@ -4117,7 +4182,8 @@
       "src/versus_ubi_data_text.h",
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
-      "src/versus_ubi_pointer_list.h"
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h"
     ],
     "rebuilt_symbol": "?Assign@clDataBin@@QAEXABV?$vector@DV?$Allocator@D@ExtAlloc@@@_STL@@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -4161,7 +4227,7 @@
     },
     "match": {
       "bytes_sha256": "2fd27f8c265551b06bb7cece0897489cb1b82efd3bc305a1196f311935acedfc",
-      "inputs_sha256": "3d9a5c6311acceb75fce4ea9098a2a098a0d16efc571a0e22f31fca462b23245"
+      "inputs_sha256": "512421f22861950cf92d31e3af69a1c629f99d9a84318cd3433c38588373c30e"
     }
   },
   {
@@ -4174,7 +4240,8 @@
       "src/versus_ubi_data_text.h",
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
-      "src/versus_ubi_pointer_list.h"
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h"
     ],
     "rebuilt_symbol": "?AppendText@clDataBin@@UBEXAAV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -4250,7 +4317,7 @@
     },
     "match": {
       "bytes_sha256": "ca47acf7383e904224fae36355d540385b6253bda99692bd5afe4b5305fd9374",
-      "inputs_sha256": "95a8ecbfe31a4e8956ad3d83ea45a49efde3822c875559234f9813d46adf101b"
+      "inputs_sha256": "8e8c4b41c722c381cb8954e01c0d34663fb09f62bea59b73a4a8d7439d3cb8a2"
     }
   },
   {
@@ -4263,7 +4330,8 @@
       "src/versus_ubi_data_text.h",
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
-      "src/versus_ubi_pointer_list.h"
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h"
     ],
     "rebuilt_symbol": "?Print@clDataBin@@UBEXXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -4311,7 +4379,7 @@
     },
     "match": {
       "bytes_sha256": "eb58665396acae6fb3ac642128c6a7d501ba1755c84ac19bd0cc25cedc0e20d9",
-      "inputs_sha256": "00115fb7cfb515ac23adb6a03a243afbcd1dd0e7499c7a8bcf0b02d0d74b9c15"
+      "inputs_sha256": "b1762048ec33ab25a35fce7bdacbb27279649f0bb17e84e19c7c940d1a1fb713"
     }
   },
   {
@@ -4324,9 +4392,10 @@
       "src/versus_ubi_data_text.h",
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
-      "src/versus_ubi_pointer_list.h"
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h"
     ],
-    "rebuilt_symbol": "?Set@clDataBin@@UAEXPBDI@Z",
+    "rebuilt_symbol": "?Set@clDataBin@@UAEXPBXI@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_data_values_6xgz.obj src/versus_ubi_data_values.cpp",
     "identification": "The AppendText, Print, Get and Set slots of the ubi.com library's data classes; class names and slots come from the type information and the virtual tables of the image, the names of the members are invented. The string and vector members are written after STLport 4.5.",
@@ -4368,7 +4437,7 @@
     },
     "match": {
       "bytes_sha256": "42c79f8026df81e7ea324d5879aefbf9d2c2954c86f0c7a57a19b62ade0df909",
-      "inputs_sha256": "fb3c1f41326e758778b81de31afb44f0161a108ec8141b8fe615af5edb720e2d"
+      "inputs_sha256": "103cf076460fa2c5b2c2a687efa2fcb019c2eb6bf7fa4455f709d4c16a4a76ff"
     }
   },
   {
@@ -4381,7 +4450,8 @@
       "src/versus_ubi_data_text.h",
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
-      "src/versus_ubi_pointer_list.h"
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h"
     ],
     "rebuilt_symbol": "?Get@clDataBin@@UBE_NPAEPAI@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -4411,7 +4481,7 @@
     },
     "match": {
       "bytes_sha256": "c1e018c3d83bde1116fe2fbc771d6101dc686b09918de27ab6367b2ae6012412",
-      "inputs_sha256": "86aa59bc87a3542e235729efadb0ace15d9af878c0a4ab0ea17fcc9671f60391"
+      "inputs_sha256": "c0ebb21ff9b49dd51b64415e109128f744cd6b92ed2f481842a02b7b035a16dd"
     }
   },
   {
@@ -4424,7 +4494,8 @@
       "src/versus_ubi_data_text.h",
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
-      "src/versus_ubi_pointer_list.h"
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h"
     ],
     "rebuilt_symbol": "?_M_allocate_and_copy@?$vector@DV?$Allocator@D@ExtAlloc@@@_STL@@QAEPADIPBD0@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -4464,7 +4535,7 @@
     },
     "match": {
       "bytes_sha256": "a2641a5727dd337ad01491a61ed2d83afa47d69d57a11b4f39bd0a4baa8553cc",
-      "inputs_sha256": "c33938247c6915845d1fbda5d9708e08f7b49f2a5a8a41bce33ae7697b7f0f53"
+      "inputs_sha256": "27be6c0fc345e63d4661fd4de5d3cbd4a50b9e3b1763df6d7ac50c20e6ef14cd"
     }
   },
   {
@@ -4478,6 +4549,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?copy_aux@_STL@@YGPADPAD00ABUtrue_type@1@@Z",
@@ -4513,7 +4585,7 @@
     },
     "match": {
       "bytes_sha256": "c4a4eeecb3c470f71043bd46752396fd07b5d8dfe2ddcd67302df286baeedbc8",
-      "inputs_sha256": "b92fd6228b73589b7df9f908d4218d99e5b1eccb639d5c8925bff448ca565218"
+      "inputs_sha256": "a4266731b647eaceec3a0cd9cac8d961ad25a6d4265818c79f5d3c7c63d4d381"
     }
   },
   {
@@ -4634,6 +4706,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?Load@clDataSerialize@@QAE_NPBVclDataBin@@PAVclDataList@@@Z",
@@ -4682,7 +4755,7 @@
     },
     "match": {
       "bytes_sha256": "827431864ea9ff9ea38880b260e31768c6f49840301a32826af3e5eeb521bcbe",
-      "inputs_sha256": "4c7594164250d5424eb401ab7758678256ff916a72cc50b3517c653b226ce7f6"
+      "inputs_sha256": "530aa30d83ed6ece00dd66340fc50c88b5886497bf2ee65a7f4d6471ad32bd78"
     }
   },
   {
@@ -4696,6 +4769,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?LoadList@clDataSerialize@@AAE_NPBVclDataBin@@PAPBDPAVclDataList@@@Z",
@@ -4714,7 +4788,7 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "link_bindings": {
-      "$L4296": {
+      "$L4298": {
         "va": 280795876,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -4792,7 +4866,7 @@
     },
     "match": {
       "bytes_sha256": "2d39e3bc11ed504a606041454d5912635c3cf655817f431403ffc380c6c65691",
-      "inputs_sha256": "bfd0b5346fb02a17ef4032af5d2f7e1fbfb15e12174643edb1e44c64cb2e45dd"
+      "inputs_sha256": "981d6faf4a438d5839065e7d1f152e97a6c9f5cee9a8fbba9cdfc0ffc8359f14"
     }
   },
   {
@@ -4806,6 +4880,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?LoadText@clDataSerialize@@AAE_NPBVclDataBin@@PAPBDPAVclDataList@@@Z",
@@ -4825,7 +4900,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L4166": {
+      "$L4168": {
         "va": 280795940,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -4877,7 +4952,7 @@
     },
     "match": {
       "bytes_sha256": "cfbf763cd7272e62a45df4de264133f13bb2d3c11efea57ff05651ef5e4c3bed",
-      "inputs_sha256": "fba2670a61dbc6195de5bd635005a733c8265905ed03bdedac53ae04281c9a2f"
+      "inputs_sha256": "dbaead706ddeaba6422c87d7af8fddf5bc2376d2a3ce50b2f82d9ea8de5661bb"
     }
   },
   {
@@ -4891,6 +4966,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?LoadLong@clDataSerialize@@AAE_NPBVclDataBin@@PAPBDPAVclDataList@@@Z",
@@ -4948,7 +5024,7 @@
     },
     "match": {
       "bytes_sha256": "aed60ae5cbcdc452c576e4be9b070796d7eb9bc5e23a9c88eadaad186e5d7eac",
-      "inputs_sha256": "f6c1ee1b2b8e1c081ebce8a4fb9c309d72d905c491dbbb332e9b17ebe09bf200"
+      "inputs_sha256": "237666e6f5a9ccccdbe162893849e5c2f0818aa9d26585a82f1a320d4c15097b"
     }
   },
   {
@@ -4962,6 +5038,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?LoadBinary@clDataSerialize@@AAE_NPBVclDataBin@@PAPBDPAVclDataList@@@Z",
@@ -4981,7 +5058,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L4073": {
+      "$L4075": {
         "va": 280796004,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -5041,7 +5118,7 @@
     },
     "match": {
       "bytes_sha256": "49f477abe335cb974d88797bf9dcc858509250e7617a8bea9108bb900bd5ad50",
-      "inputs_sha256": "b0a0a4f9caf17b99afeba5fc8eb4d78f87c6b4fae45e5d8202e85d1438fbec25"
+      "inputs_sha256": "83d27beacf88b6b789d6624bf2ba9c96dea750d662782c0cdff6c36fbef0c6cb"
     }
   },
   {
@@ -5055,6 +5132,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?Save@clDataSerialize@@QAE_NPBVclDataList@@PAVclDataBin@@@Z",
@@ -5096,7 +5174,7 @@
     },
     "match": {
       "bytes_sha256": "182eae518fda10745c7ac24a0cee3b631749feb120fa72d8a28940c3676f6992",
-      "inputs_sha256": "f81b218ab5d9dd7535e5b2353fb9a8199c73c02ed70949cddc5adf545b1e1016"
+      "inputs_sha256": "d0d13369cc1a451e7954ffa50c63276fabe0b0a565161f46a0acce610e05a102"
     }
   },
   {
@@ -5110,6 +5188,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?SaveList@clDataSerialize@@AAE_NPBVclDataList@@PAVclDataBin@@@Z",
@@ -5176,7 +5255,7 @@
     },
     "match": {
       "bytes_sha256": "eb41e842933bc0aed7c151cf71ec97a498c6c406a1cf09d9ef476382d1cb349a",
-      "inputs_sha256": "da7396f8020a1270f30b79cf6c79ade83144d718525cd506954a3f1b26a09c19"
+      "inputs_sha256": "9c415c027b51f5867a2998e3a9f9974c5502a356a35bf9402c3f489ed2730ca0"
     }
   },
   {
@@ -5190,6 +5269,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?SaveText@clDataSerialize@@AAE_NPBVclDataStr@@PAVclDataBin@@@Z",
@@ -5247,7 +5327,7 @@
     },
     "match": {
       "bytes_sha256": "127d0946b961d50028b6b5467c676ab4ad003012d63fa00136bbf887ea17d546",
-      "inputs_sha256": "d7a645f4e1c9278a0ea3cb70fed5081468d30177ab2493402890cf586921cb81"
+      "inputs_sha256": "fb0202f837689e385342386c792fc2ab2a29fe1ea91655db3b17880493d43e29"
     }
   },
   {
@@ -5261,6 +5341,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?SaveTextReference@clDataSerialize@@AAE_NPBVclDataStrRef@@PAVclDataBin@@@Z",
@@ -5314,7 +5395,7 @@
     },
     "match": {
       "bytes_sha256": "35b24f9f5022a65afcf60cfe6067558252910fe6772e49eec817b2450287254a",
-      "inputs_sha256": "a7eac5b320c487bcdb4c40dbdd107806bda8d342bb21f633c891bbda12ee5c7b"
+      "inputs_sha256": "357c798530a422dc8c98664ae8e4b1a9894b7cb1a77c818970cad24adfa0858d"
     }
   },
   {
@@ -5328,6 +5409,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?SaveLong@clDataSerialize@@AAE_NPBVclDataLong@@PAVclDataBin@@@Z",
@@ -5389,7 +5471,7 @@
     },
     "match": {
       "bytes_sha256": "8cb9dea0f7297075487d2ac0adee569bba75364d9a3feb9986d01900f18b3dcb",
-      "inputs_sha256": "bac6f618c5cf9fcda9c70c5954f666dfdb94f3468509111f8d9841db6693d37e"
+      "inputs_sha256": "3bfb903d197f9c606bfee3206a33c990c74a76c8c71936c8640d56db1c16b130"
     }
   },
   {
@@ -5403,6 +5485,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?SaveBinary@clDataSerialize@@AAE_NPBVclDataBin@@PAV2@@Z",
@@ -5452,7 +5535,7 @@
     },
     "match": {
       "bytes_sha256": "c6361110f0195879b482e5d9723f6d7d3f048e8f677b68befa4f502847771457",
-      "inputs_sha256": "ecb5319f52240e05ffd48cabf143a8bc3b39d7e765242880cc6d2af5c0cba004"
+      "inputs_sha256": "855b17cf1cf7db118a538a9efd148d0fe70ffe5ee1795786ace62c2fed3663e5"
     }
   },
   {
@@ -5466,6 +5549,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?SaveData@clDataSerialize@@AAE_NPBVclData@@PAVclDataBin@@@Z",
@@ -5550,7 +5634,7 @@
     },
     "match": {
       "bytes_sha256": "1b1442b4e6a0c1b613ff08692ee493d44bf762ae672cec39d4615e76889085b3",
-      "inputs_sha256": "582fd1d4406b154d310e013fd39af645a6c899b8f31c516c05a34cb3a3feec15"
+      "inputs_sha256": "1beee1aacecab39fcb378caa5f4f5fb553d102980116c8a1920f88ee784e7515"
     }
   },
   {
@@ -5564,6 +5648,7 @@
       "src/versus_ubi_stl.h",
       "src/versus_ubi_allocation.h",
       "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
       "src/versus_ubi_data_serialize.h"
     ],
     "rebuilt_symbol": "?_M_insert_overflow@?$vector@DV?$Allocator@D@ExtAlloc@@@_STL@@QAEXPADABDABUtrue_type@2@I_N@Z",
@@ -5608,7 +5693,7 @@
     },
     "match": {
       "bytes_sha256": "055a0c2feb9e8a52263dc3534fe4c64b3b39669a5193f7963d125cbfe6e15062",
-      "inputs_sha256": "c2f8e45755425acdc92d9cd3a5708e9ee8d576484d52ad60fa883a4b3be2dc39"
+      "inputs_sha256": "34203d2aec98e007b1ec12e3cfefa0d9ba771daf397d611fb2e06bf5ef2e3541"
     }
   },
   {
@@ -5971,7 +6056,7 @@
     ],
     "rebuilt_symbol": "??0clConfigFile@@QAE@PAPBD@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_config_file_6gxgz.obj src/versus_ubi_config_file.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /GF- /c /Folocal/versus_ubi_config_file_6gxgzgf.obj src/versus_ubi_config_file.cpp",
     "identification": "The classes clConfigFile, clSection, clElement and clPointerMap come from the type information of the image. The template members are written after STLport 4.5, which the ubi.com library uses. The member names of the config classes are invented.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -6082,12 +6167,13 @@
       "flags": [
         "/O2",
         "/GX",
-        "/Gz"
+        "/Gz",
+        "/GF-"
       ]
     },
     "match": {
       "bytes_sha256": "42b8f5522c20772c9255b556f4ca1c68ae785d4ef5c0ad443da9020cab8308d7",
-      "inputs_sha256": "2c958fd9f574bcc97f512477cfd5d5dda9f7fdcc884830484cdc68081b801456"
+      "inputs_sha256": "b1db487f6d29035576c42285c284044fa9a31bb8ad499dd85fdc5966b3056abe"
     }
   },
   {
@@ -6419,7 +6505,7 @@
     ],
     "rebuilt_symbol": "?ParseSection@clConfigFile@@AAE_NPBDPAD@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_config_file_6xgz.obj src/versus_ubi_config_file.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /GF- /c /Folocal/versus_ubi_config_file_6gxgzgf.obj src/versus_ubi_config_file.cpp",
     "identification": "The classes clConfigFile, clSection, clElement and clPointerMap come from the type information of the image. The template members are written after STLport 4.5, which the ubi.com library uses. The member names of the config classes are invented.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -6446,12 +6532,13 @@
       "flags": [
         "/O2",
         "/GX",
-        "/Gz"
+        "/Gz",
+        "/GF-"
       ]
     },
     "match": {
       "bytes_sha256": "77c6e76ec57a5dab531185412c922f6744b535d64fbd6be7a0b8b89f8bc123df",
-      "inputs_sha256": "4d01e74cb44a1be5070551bb2ea8c44adc381044089a1bd5c05ab9bb30289d41"
+      "inputs_sha256": "dc4a907487c4fd78f60b1615872126ac1995fdada1d44c7444b59a1c55e26b94"
     }
   },
   {
@@ -6468,7 +6555,7 @@
     ],
     "rebuilt_symbol": "?ParseEntry@clConfigFile@@AAE_NPBDPAD1@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_config_file_6xgz.obj src/versus_ubi_config_file.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /GF- /c /Folocal/versus_ubi_config_file_6gxgzgf.obj src/versus_ubi_config_file.cpp",
     "identification": "The classes clConfigFile, clSection, clElement and clPointerMap come from the type information of the image. The template members are written after STLport 4.5, which the ubi.com library uses. The member names of the config classes are invented.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -6494,12 +6581,13 @@
       "flags": [
         "/O2",
         "/GX",
-        "/Gz"
+        "/Gz",
+        "/GF-"
       ]
     },
     "match": {
       "bytes_sha256": "58fa52c4d6ef40857f35c42dd423912c6c0db285da85c32e6ec56134ac1e41dd",
-      "inputs_sha256": "6c27d1aedb62e0608227c0905dd16b2d2d3db3b2b83c73cb2c44bc6c394ea62b"
+      "inputs_sha256": "e07b66a5791ce911743c30e4cd7a650f8746159f01b09732e4545a737b5effd5"
     }
   },
   {
@@ -6647,34 +6735,52 @@
     "offset": 2576208,
     "size": 27,
     "inputs": [
-      "src/versus_record_deletion.c",
-      "src/record_deletion.h"
+      "src/versus_ubi_config_file.cpp",
+      "src/versus_ubi_config_file.h",
+      "src/versus_ubi_config_stl.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h"
     ],
-    "rebuilt_symbol": "@delete_record_274f50@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_record_deletion.obj src/versus_record_deletion.c",
+    "rebuilt_symbol": "??_G?$clPointerMap@V?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@@UAEPAXI@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_config_file_6gxgz.obj src/versus_ubi_config_file.cpp",
+    "identification": "The read-only pointer at RVA 0x2e1f94 resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
     "link_bindings": {
-      "@destroy_2754e0@4": {
+      "??1?$clPointerMap@V?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@@UAE@XZ": {
         "va": 280450272,
-        "basis": "Unconditional cleanup of the receiver before testing the deletion flag."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_release_record@4": {
+      "?UbiRelease@@YGXPAX@Z": {
         "va": 279385360,
-        "basis": "Stock deallocation wrapper dispatching to the heap release operation."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "The read-only pointer at RVA 0x2e1f94 resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
     "match": {
       "bytes_sha256": "9be81814b26c43ab2d462da13f8ef174e0b8bf1be3d17ce05ce219b16566cfc4",
-      "inputs_sha256": "1ca3612f5780279698df6c6b21a8e64b1919f8b18473d74f029822b525aa1acb"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "3debb170a248605476007733615c600401c9bbd04cd4ae87544306845a8fd547"
     }
   },
   {
@@ -6930,34 +7036,52 @@
     "offset": 2577088,
     "size": 27,
     "inputs": [
-      "src/versus_record_deletion.c",
-      "src/record_deletion.h"
+      "src/versus_ubi_config_file.cpp",
+      "src/versus_ubi_config_file.h",
+      "src/versus_ubi_config_stl.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h"
     ],
-    "rebuilt_symbol": "@delete_record_2752c0@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_record_deletion.obj src/versus_record_deletion.c",
+    "rebuilt_symbol": "??_G?$clPointerMap@V?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclElement@@@@UAEPAXI@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_config_file_6gxgz.obj src/versus_ubi_config_file.cpp",
+    "identification": "The read-only pointer at RVA 0x2e1f6c resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
     "link_bindings": {
-      "@destroy_275370@4": {
+      "??1?$clPointerMap@V?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclElement@@@@UAE@XZ": {
         "va": 280449904,
-        "basis": "Unconditional cleanup of the receiver before testing the deletion flag."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_release_record@4": {
+      "?UbiRelease@@YGXPAX@Z": {
         "va": 279385360,
-        "basis": "Stock deallocation wrapper dispatching to the heap release operation."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "The read-only pointer at RVA 0x2e1f6c resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
     "match": {
       "bytes_sha256": "24d96de2e6d54dc339c99be4b47ee7d34cae87d334080d77c92e530a7c3fb9cc",
-      "inputs_sha256": "7012e3088043a0ac8654912ab08c9b50ac24e539c96482472122fd7e5159daf4"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "ae22e285d9cd7ad821a48d6c15a63927a24b32dfaa1e8122c6a8bfcf660a52d6"
     }
   },
   {
@@ -9730,23 +9854,24 @@
     "inputs": [
       "src/versus_d3d_vertex_stream.cpp",
       "src/versus_d3d_vertex_stream.h",
+      "src/versus_d3d_render_device.h",
+      "src/versus_native_subsystem.h",
       "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
       "src/versus_name.h",
+      "src/unreal_types.h",
       "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_texture_format.h",
       "src/versus_d3d8_interfaces.h",
       "src/versus_d3d8_format.h",
-      "src/versus_native_subsystem.h",
-      "src/versus_d3d_render_device.h",
       "src/windows_dispatch_types.h",
-      "src/versus_arrays.h",
       "src/windows_iunknown.h",
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
-      "src/versus_native_class_types.h",
-      "src/versus_texture_format.h",
-      "src/versus_malloc.h"
+      "src/versus_memory_operators.h"
     ],
     "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9769,7 +9894,7 @@
     },
     "match": {
       "bytes_sha256": "660dd1d365a2a1ec9ec0b73bfa9bb34aa2a85b652f5ee148a25c818f92808c6e",
-      "inputs_sha256": "822363ceb5326e88418cbcf8488d84aed3c5e79ccff593cd5dd811e61afc3684"
+      "inputs_sha256": "bb3db6439ad62869458ba52a414734ced19f83d23a816e4e7e106e17a59a8fed"
     }
   },
   {
@@ -9779,23 +9904,24 @@
     "inputs": [
       "src/versus_d3d_vertex_stream.cpp",
       "src/versus_d3d_vertex_stream.h",
+      "src/versus_d3d_render_device.h",
+      "src/versus_native_subsystem.h",
       "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
       "src/versus_name.h",
+      "src/unreal_types.h",
       "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_texture_format.h",
       "src/versus_d3d8_interfaces.h",
       "src/versus_d3d8_format.h",
-      "src/versus_native_subsystem.h",
-      "src/versus_d3d_render_device.h",
       "src/windows_dispatch_types.h",
-      "src/versus_arrays.h",
       "src/windows_iunknown.h",
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
-      "src/versus_native_class_types.h",
-      "src/versus_texture_format.h",
-      "src/versus_malloc.h"
+      "src/versus_memory_operators.h"
     ],
     "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9818,7 +9944,7 @@
     },
     "match": {
       "bytes_sha256": "0725195ef2f57968f9dc8452b477cd6ef3d316fb7ad2a0b9361cd3b44b08727d",
-      "inputs_sha256": "de26f5ec9e50484cb812ba8ae3082de41da0a3b305566b01b380b12fbd944276"
+      "inputs_sha256": "f9aa9ded5685f8fcb6a9ee58943a6c6c366b499d306aae1e43b0808eeb2004a1"
     }
   },
   {
@@ -9828,23 +9954,24 @@
     "inputs": [
       "src/versus_d3d_vertex_stream.cpp",
       "src/versus_d3d_vertex_stream.h",
+      "src/versus_d3d_render_device.h",
+      "src/versus_native_subsystem.h",
       "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
       "src/versus_name.h",
+      "src/unreal_types.h",
       "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_texture_format.h",
       "src/versus_d3d8_interfaces.h",
       "src/versus_d3d8_format.h",
-      "src/versus_native_subsystem.h",
-      "src/versus_d3d_render_device.h",
       "src/windows_dispatch_types.h",
-      "src/versus_arrays.h",
       "src/windows_iunknown.h",
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
-      "src/versus_native_class_types.h",
-      "src/versus_texture_format.h",
-      "src/versus_malloc.h"
+      "src/versus_memory_operators.h"
     ],
     "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9867,7 +9994,7 @@
     },
     "match": {
       "bytes_sha256": "a0cba9b94dd87370d722e1c58e9f43708788be149ffed7ba9147f7c257ca13d3",
-      "inputs_sha256": "1663448fdae8f3e3231edf75436633de52117fbd1ef7682a5ee035ab88a08a10"
+      "inputs_sha256": "ed9741185f5a163d9bb05e65bb8a9100dc558d1c8f35d65677cd1e14037aad1f"
     }
   },
   {

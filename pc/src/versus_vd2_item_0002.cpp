@@ -4,31 +4,9 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 enum { INDEX_NONE = -1 };
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void* V, INT Length);
-    virtual void SerializeBits(void* V, INT LengthBits);
-    virtual void SerializeInt(DWORD& Value, DWORD Max);
-    virtual void Preload(void* Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual void SerializeName(void* N);
-    virtual void SerializeObject(void* Res);
-    virtual INT MapName(void* Name);
-    virtual INT MapObject(void* Object);
-    virtual INT Tell();
-    virtual INT TotalSize();
-    virtual UBOOL AtEnd();
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-};
 
 // RVA 0x4310: FArchive::SerializeBits
 void FArchive::SerializeBits(void* V, INT LengthBits)
@@ -45,18 +23,9 @@ UBOOL FArchive::AtEnd()
     return Pos != INDEX_NONE && Pos >= TotalSize();
 }
 
-// RVA 0x43c0: an FArchive subclass whose AtEnd compares Tell() with a cached
-// size at +0x3c. Class and member names are neutral guesses.
-class FArchiveSized_43c0 : public FArchive
-{
-public:
-    UBOOL AtEnd();
-    BYTE unk_14[0x3c - 0x14];
-    INT Size;
-};
-
-UBOOL FArchiveSized_43c0::AtEnd()
+// RVA 0x43c0: FArchive::AtLimit, slot 13
+UBOOL FArchive::AtLimit()
 {
     INT Pos = Tell();
-    return Pos != INDEX_NONE && Size != INDEX_NONE && Pos >= Size;
+    return Pos != INDEX_NONE && Limit != INDEX_NONE && Pos >= Limit;
 }

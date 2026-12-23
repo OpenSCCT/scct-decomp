@@ -8,7 +8,7 @@ extern "C" void *__cdecl memset(void *, int, unsigned int);
 inline FLOAT appFrand() { return rand() * InvRandMax; }
 
 // Set while script functions may be looked up. Descriptive name.
-extern UBOOL GScriptFunctionLookupEnabled;
+extern UBOOL GIsScriptable;
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 
@@ -32,7 +32,7 @@ inline UFunction *CastFunction(UObject *Found)
 // UObject::FindFunctionChecked in line. Name invented.
 inline UFunction *FindFunctionInline(UObject *Object, FName InName, INT Global)
 {
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     return CastFunction(Object->FindInStateOrClass(InName, Global));
 }

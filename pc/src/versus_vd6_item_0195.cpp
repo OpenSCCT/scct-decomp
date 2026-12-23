@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_mem_mark.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }
@@ -18,47 +19,6 @@ struct FMatrix { FLOAT M[4][4]; };
 
 // Memory stack. The layout follows the retail code of FreeChunks (0x57830).
 // No evidence is on file for the names of the types and their members.
-class FMemStack
-{
-public:
-    struct FTaggedMemory
-    {
-        FTaggedMemory *Next;
-        INT DataSize;
-        BYTE Data[1];
-    };
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    static FTaggedMemory *UnusedChunks;
-
-    __declspec(noinline) void FreeChunks(FTaggedMemory *NewTopChunk);
-};
-extern FMemStack GMem;
-
-class FMemMark
-{
-public:
-    FMemMark(FMemStack &InMem)
-    {
-        Mem = &InMem;
-        Top = Mem->Top;
-        MarkedChunk = Mem->TopChunk;
-    }
-    void Pop()
-    {
-        if (MarkedChunk != Mem->TopChunk)
-            Mem->FreeChunks(MarkedChunk);
-        Mem->Top = Top;
-    }
-private:
-    FMemStack *Mem;
-    BYTE *Top;
-    FMemStack::FTaggedMemory *MarkedChunk;
-};
 
 enum ETransformType
 {

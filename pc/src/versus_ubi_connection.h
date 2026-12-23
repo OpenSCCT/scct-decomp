@@ -6,7 +6,7 @@
 #ifndef VERSUS_UBI_CONNECTION_H
 #define VERSUS_UBI_CONNECTION_H
 
-#include "versus_ubi_message_data.h"
+#include "versus_ubi_connect_elem.h"
 
 extern "C" {
     __declspec( dllimport ) void* __stdcall CreateMutexA( void* Attributes, int bInitialOwner,
@@ -38,35 +38,6 @@ inline void UbiCopyText( char* Target, const char* Source )
 {
     strcpy( Target, Source );
 }
-
-// clGSMessage: a message as it came from the connection.
-class clGSMessage {
-public:
-    virtual ~clGSMessage();
-
-    unsigned char unk_04[9];
-    unsigned char Type;
-    unsigned char unk_0e[6];
-    clDataList* Data;
-};
-
-// clConnectElem: the socket below a connection, with its queues of messages.
-class clConnectElem : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    clConnectElem( int unk_a0, int unk_a1, int unk_a2, int unk_a3, int unk_a4, int unk_a5,
-        int unk_a6 );
-    virtual ~clConnectElem();
-    virtual bool Connect( const char* Address, unsigned short Port, int LocalPort );
-
-    bool Update();
-    bool Send( int Type, int Receiver, int Priority, const clDataList* Data );
-    bool SendSecure( int Type, int Receiver, int Priority, const clDataList* Data );
-    clGSMessage* GetMessage();
-
-    unsigned char unk_08[0x4c];
-    bool bSecure;
-    unsigned char unk_55[0x17];
-};
 
 // CCurMessage: a received message, its type and its data.
 class CCurMessage : public virtual ExtAlloc::OverrideAllocOperators {
@@ -115,6 +86,11 @@ public:
     bool Send( int Type, int Priority, const clDataList* Data );
     bool SendSecure( int Type, int Priority, const clDataList* Data );
     CCurMessage* GetMessage();
+
+    bool InitializeSecureTransmission()
+    {
+        return Element->InitializeSecureTransmission();
+    }
 
     int GetId() const
     {

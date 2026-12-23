@@ -3,40 +3,7 @@
 // Never a unit of its own: the function's unit is versus_actor_set_collision.cpp. This copy is on
 // the pawn header's classes, whose IsA has no body in sight. Retail calls IsA.
 #include "versus_pawn_action_layout.h"
-
-// Memory handed out from chunks and given back all at once.
-struct FMemStack {
-    struct FTaggedMemory {
-        FTaggedMemory *Next;
-        INT DataSize;
-        BYTE Data[1];
-    };
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    void FreeChunks(FTaggedMemory *NewTopChunk);
-};
-extern FMemStack GMem;
-
-// Remembers the top of a memory stack.
-class FMemMark {
-public:
-    FMemMark(FMemStack &InMem) : Mem(&InMem), Top(InMem.Top), SavedChunk(InMem.TopChunk) {}
-    void Pop()
-    {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
-        Mem->Top = Top;
-    }
-
-private:
-    FMemStack *Mem;
-    BYTE *Top;
-    FMemStack::FTaggedMemory *SavedChunk;
-};
+#include "versus_mem_mark.h"
 
 enum { TRACE_AllColliding = 0x9f };
 

@@ -5,6 +5,7 @@
 #include "unreal_types.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
+#include "versus_memory_operators.h"
 
 
 enum { INDEX_NONE = -1 };

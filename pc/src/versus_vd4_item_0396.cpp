@@ -4,29 +4,13 @@
 // (TArray<FVector>) lives at offset 0x38.
 #include "versus_build.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
 
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, int Length);
-    virtual void SerializeBits(void *V, int LengthBits);
-    virtual void SerializeInt(unsigned long &Value, unsigned long Max);
-    virtual void Preload(void *Object);
-    virtual void CountBytes(unsigned long InNum, unsigned long InMax);
-    int ArVer;
-    int ArNetVer;
-    int ArLicenseeVer;
-    int ArIsLoading;
-    int ArIsSaving;
-};
-
 extern const unsigned short TArray_SerializeTag[];
 
-struct FCompactIndex { int Value; };
-FArchive &operator<<(FArchive &Ar, unsigned char &B) { Ar.Serialize(&B, 1); return Ar; }
 struct FVector { float X, Y, Z; };
 
 template<class T> class TArray {

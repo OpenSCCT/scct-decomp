@@ -3,14 +3,7 @@
 #define VERSUS_CORE_LINKERS_H
 
 #include "versus_member_array_types.h"
-
-// The archive half of a linker: one vtable pointer and the archive's state.
-class FArchive {
-public:
-    virtual ~FArchive() {}
-
-    BYTE unk_4[0x40 - 0x4];
-};
+#include "versus_core_archive.h"
 
 // The parent of both linkers; its destructor is at RVA 0x3e450.
 class ULinker : public UObject {

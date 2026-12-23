@@ -1,5 +1,6 @@
 // versus_menu_manager.cpp -- UMenuManager: menu packages and the screens on display
 #include "versus_menu_manager.h"
+#include "versus_memory_operators.h"
 
 ANSICHAR *appToAnsi(const TCHAR *Source, ANSICHAR *Destination);
 

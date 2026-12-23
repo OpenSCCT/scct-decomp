@@ -7,11 +7,8 @@
 #define VERSUS_GEOMETRIC_INDEX_H
 
 #include "versus_geometric_tree.h"
+#include "versus_core_archive.h"
 
-struct FCompactIndex {
-    INT Value;
-};
-FArchive &operator<<(FArchive &Ar, FCompactIndex &Index);
 FArchive &operator<<(FArchive &Ar, FGeometricElement *&Element);
 
 void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);

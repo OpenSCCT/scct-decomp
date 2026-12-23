@@ -1,37 +1,9 @@
 // Work item 0114: UObject::CollectGarbage (RVA 0x1db10).
 // LTCG unit: FArchiveTagUsed's constructor (0x1d8d0) takes `this` in EAX.
 
-typedef unsigned long DWORD;
-typedef int INT;
+#include "versus_core_archive.h"
 
 class UObject;
-
-class FArchive
-{
-public:
-	virtual ~FArchive() {}
-	virtual void Serialize( void* V, INT Length ) {}
-	virtual void SerializeBits( void* V, INT LengthBits ) {}
-	virtual void SerializeInt( DWORD& Value, DWORD Max ) {}
-	virtual void Preload( UObject* Object ) {}
-	virtual void CountBytes( INT InNum, INT InMax ) {}
-	virtual FArchive& operator<<( UObject*& Res ) { return *this; }
-	INT ArVer;
-	INT ArNetVer;
-	INT ArLicenseeVer;
-	INT ArIsLoading;
-	INT ArIsSaving;
-	INT ArIsTrans;
-	INT ArIsPersistent;
-	INT ArForEdit;
-	INT ArForClient;
-	INT ArForServer;
-	INT ArIsError;
-	INT ArIsCriticalError;
-	INT ArUnknown34;
-	INT ArUnknown38;
-	INT ArUnknown3C;
-};
 
 class UObject
 {
@@ -76,7 +48,7 @@ __declspec(noinline) FArchiveTagUsed::FArchiveTagUsed()
 	ArIsLoading = ArIsSaving = ArIsTrans = ArIsPersistent = 0;
 	ArForEdit = ArForClient = ArForServer = 1;
 	ArIsError = ArIsCriticalError = 0;
-	ArUnknown34 = 3; ArUnknown38 = 0; ArUnknown3C = -1;
+	unk_34 = 3; MaxTextLength = 0; Limit = -1;
 	GSerializedObject_10c925fc = 0;
 	for( INT i = 0; i < GObjObjects_Num; i++ )
 		if( GObjObjects_Data[i] )

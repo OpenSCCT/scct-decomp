@@ -75,7 +75,7 @@ public:
     void Remove(INT Index, INT Count, INT ElementSize);
 };
 
-extern INT GVersusGameMode;
+extern INT GShadowMapFormat;
 extern const TCHAR D3DMaterialStateTag[];       // L"D3DMaterialState"
 
 enum D3DTEXTUREOP {

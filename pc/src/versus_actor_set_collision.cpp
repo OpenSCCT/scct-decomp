@@ -1,40 +1,7 @@
 // versus_actor_set_collision.cpp -- AActor::SetCollision
 #include "versus_engine_math.h"
 #include "versus_actor_touching.h"
-
-// Memory handed out from chunks and given back all at once.
-struct FMemStack {
-    struct FTaggedMemory {
-        FTaggedMemory *Next;
-        INT DataSize;
-        BYTE Data[1];
-    };
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    void FreeChunks(FTaggedMemory *NewTopChunk);
-};
-extern FMemStack GMem;
-
-// Remembers the top of a memory stack.
-class FMemMark {
-public:
-    FMemMark(FMemStack &InMem) : Mem(&InMem), Top(InMem.Top), SavedChunk(InMem.TopChunk) {}
-    void Pop()
-    {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
-        Mem->Top = Top;
-    }
-
-private:
-    FMemStack *Mem;
-    BYTE *Top;
-    FMemStack::FTaggedMemory *SavedChunk;
-};
+#include "versus_mem_mark.h"
 
 struct FCheckResult {
     FCheckResult *Next;

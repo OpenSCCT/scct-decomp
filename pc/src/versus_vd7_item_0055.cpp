@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
@@ -23,33 +24,6 @@ public:
                                 const TCHAR *Filename = 0) = 0;
 };
 extern FConfigCache *GConfig;
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(void *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-
-    UBOOL IsLoading() const { return ArIsLoading; }
-    FArchive &ByteOrderSerialize(void *V, INT Length)
-    {
-        Serialize(V, Length);
-        return *this;
-    }
-    friend FArchive &operator<<(FArchive &Ar, INT &I)
-    {
-        Ar.ByteOrderSerialize(&I, sizeof(I));
-        return Ar;
-    }
-};
 
 class FArray {
 public:
@@ -229,10 +203,6 @@ __declspec(noinline) FString &FString::operator=(const TCHAR *Other)
     return *this;
 }
 
-class FCompactIndex {
-public:
-    INT Value;
-};
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 // 0x1ea40 (body approximated, not a match; defined so LINK /LTCG assigns its convention).

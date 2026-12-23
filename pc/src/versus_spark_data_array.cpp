@@ -3,6 +3,7 @@
 #include "unreal_math.h"
 
 #include "versus_owning_arrays.h"
+#include "versus_memory_operators.h"
 
 // The Versus Engine package serializes this struct as two floats followed by two vectors.
 struct FParticleSparkData {

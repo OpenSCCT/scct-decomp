@@ -10,12 +10,6 @@
 // Plain element arrays are serialized as one block, allocated under this label.
 extern const TCHAR ArrayArchiveTag[];
 
-inline FArchive &operator<<(FArchive &Ar, DWORD &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
-
 inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
     return Ar << V.X << V.Y << V.Z;

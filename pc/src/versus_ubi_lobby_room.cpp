@@ -13,7 +13,7 @@ unsigned short LobbyClient::ReadLeft()
     unsigned short MessageType;
     unsigned short Kind;
 
-    Message->Data->GetShort( &MessageType, 0 );
+    Message->Data->GetNumber( &MessageType, 0 );
     Message->Data->GetList( &Values, 1 );
     if ( Message == 0 ) {
         return 0;
@@ -21,7 +21,7 @@ unsigned short LobbyClient::ReadLeft()
     if ( MessageType != 0x36 ) {
         return 0;
     }
-    Values.GetShort( &Kind, 0 );
+    Values.GetNumber( &Kind, 0 );
     return Kind;
 }
 
@@ -54,7 +54,7 @@ bool LobbyClient::OnMessage36()
     char Field_13[129];
 
     WaitFor( 0x36 );
-    Message->Data->GetShort( &MessageType, 0 );
+    Message->Data->GetNumber( &MessageType, 0 );
     Message->Data->GetList( &Values, 1 );
     if ( Message == 0 ) {
         return false;

@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_memory.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -29,31 +30,6 @@ struct FTaggedMemory
     INT DataSize;
     BYTE Data[1];
 };
-
-class FMemStack
-{
-public:
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-    static FTaggedMemory *UnusedChunks;
-
-    __declspec(noinline) BYTE *AllocateNewChunk(INT MinSize);
-    BYTE *PushBytes(INT AllocSize, INT Align)
-    {
-        BYTE *Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-        Top = Result + AllocSize;
-        if (Top > End)
-        {
-            AllocateNewChunk(AllocSize + Align);
-            Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-            Top = Result + AllocSize;
-        }
-        return Result;
-    }
-};
-extern FMemStack GMem; // retail 0x10c8bbe0
 
 inline void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT Align = 8)
 {

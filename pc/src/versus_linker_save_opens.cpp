@@ -5,7 +5,7 @@
 ULinkerSave::ULinkerSave(UObject *InParent, const TCHAR *InFilename, DWORD unk_3)
     : ULinker(InParent, InFilename), Saver(0)
 {
-    Saver = GFileManager->CreateFileWriter(InFilename, 0, GNull, unk_3);
+    Saver = GFileManager->CreateFileWriter(InFilename, 0, GThrow, unk_3);
     if (!Saver)
         appThrowf(L"Error opening file");
 

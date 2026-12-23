@@ -2,7 +2,6 @@
 #include "versus_level_tick_layout.h"
 #include "versus_mem_mark.h"
 
-extern FMemStack GMem;          // the game's memory stack, 0x10c78bb0
 extern FMemStack GEngineMem;    // the engine's memory stack, 0x10c8bbe0; name invented
 
 void appSystemTime(INT &Year, INT &Month, INT &DayOfWeek, INT &Day, INT &Hour, INT &Min, INT &Sec,

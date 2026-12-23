@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 extern "C" {
 unsigned int __cdecl strlen(const char *Text);
@@ -98,7 +99,6 @@ extern FOutputDevice *GNull;
 class UClass;
 class UStruct;
 class UProperty;
-class FArchive;
 
 class UObject {
 public:
@@ -244,25 +244,6 @@ public:
     FString Filename;
     INT unk_a0[275];
     TArray<INT> LazyLoaders;
-};
-
-class FArchive {
-public:
-    FArchive()
-        : ArVer(0xaf), ArNetVer(2000), ArLicenseeVer(0), ArIsLoading(0), ArIsSaving(0),
-          ArIsTrans(0), ArIsPersistent(0), ArForEdit(1), ArForClient(1), ArForServer(1),
-          ArIsError(0), ArIsCriticalError(0), ArContainsCode(3), unk_38(0),
-          ArMaxSerializeSize(-1)
-    {
-    }
-    virtual ~FArchive() {}
-    virtual void Serialize(void *Data, INT Num) {}
-
-    INT ArVer, ArNetVer, ArLicenseeVer;
-    UBOOL ArIsLoading, ArIsSaving, ArIsTrans, ArIsPersistent;
-    UBOOL ArForEdit, ArForClient, ArForServer;
-    UBOOL ArIsError, ArIsCriticalError;
-    INT ArContainsCode, unk_38, ArMaxSerializeSize;
 };
 
 // Counts the memory an object holds. Name invented.

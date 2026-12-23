@@ -6,6 +6,8 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_memory_operators.h"
+#include "versus_core_archive.h"
 
 typedef void* HANDLE;
 typedef long LONG;
@@ -32,42 +34,6 @@ public:
     virtual void Serialize(const TCHAR* V, EName Event);
     virtual void Flush();
     void Logf(const TCHAR* Fmt, ...);
-};
-
-class FArchive
-{
-public:
-    FArchive()
-    :   ArVer(175), ArNetVer(2000), ArLicenseeVer(0), ArIsLoading(0), ArIsSaving(0),
-        ArIsTrans(0), ArIsPersistent(0), ArForEdit(1), ArForClient(1), ArForServer(1),
-        ArIsError(0), ArIsCriticalError(0), Ar34(3), Ar38(0), Ar3C(-1)
-    {}
-    virtual ~FArchive() {}
-    virtual void Serialize(void* V, INT Length);
-    virtual void SerializeBits(void* V, INT LengthBits);
-    virtual void SerializeInt(DWORD& Value, DWORD Max);
-    virtual void Preload(void* Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive& operator<<(class FName& N);
-    virtual FArchive& operator<<(class UObject*& Res);
-    virtual INT MapName(class FName* Name);
-    virtual INT MapObject(class UObject* Object);
-    virtual INT Tell();
-    virtual INT TotalSize();
-    virtual UBOOL AtEnd();
-    virtual void Seek(INT InPos);
-    virtual void AttachLazyLoader(class FLazyLoader* LazyLoader);
-    virtual void DetachLazyLoader(class FLazyLoader* LazyLoader);
-    virtual void Precache(INT HintCount);
-    virtual void Unused1();
-    virtual UBOOL Close();
-    virtual void Flush();
-
-    INT ArVer, ArNetVer, ArLicenseeVer;
-    UBOOL ArIsLoading, ArIsSaving, ArIsTrans, ArIsPersistent;
-    UBOOL ArForEdit, ArForClient, ArForServer;
-    UBOOL ArIsError, ArIsCriticalError;
-    INT Ar34, Ar38, Ar3C;
 };
 
 class FArchiveFileWriter : public FArchive

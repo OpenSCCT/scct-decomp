@@ -7,18 +7,6 @@
 
 #include "versus_skeletal_archive_types.h"
 
-inline FArchive &operator<<(FArchive &Ar, _WORD &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
-
-inline FArchive &operator<<(FArchive &Ar, DWORD &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
-
 struct FSkeletalVertexInfluence { BYTE unk_0[0x8]; };
 struct FMeshFace { _WORD unk_0[5]; };
 struct FElement_14 { _WORD unk_0[10]; };

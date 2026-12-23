@@ -9,9 +9,6 @@
 #include "versus_archive.h"
 #include "versus_core_unknown.h"
 
-inline FArchive &operator<<(FArchive &Ar, _WORD &Value) { Ar.Serialize(&Value, sizeof(Value)); return Ar; }
-inline FArchive &operator<<(FArchive &Ar, DWORD &Value) { Ar.Serialize(&Value, sizeof(Value)); return Ar; }
-
 struct FBox { FVector Min, Max; };
 struct FSphere { FVector Center; FLOAT Radius; };
 FArchive &operator<<(FArchive &Ar, FBox &Bound);            // 0x860d0

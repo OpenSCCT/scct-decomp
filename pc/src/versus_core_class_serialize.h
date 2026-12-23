@@ -6,6 +6,7 @@
 #include "versus_app_memzero.h"
 #include "versus_core_guid.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -16,54 +17,6 @@ enum { INDEX_NONE = -1 };
 
 // UObject::ObjectFlags bits that a class of an old package gets.
 enum { ObjectFlags_80004 = 0x80004 };
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *Data, INT Length);
-    virtual void SerializeBits(void *Data, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(DWORD Num, DWORD Max);
-    // The compiler lays overloaded virtual functions out in reverse order of declaration.
-    virtual FArchive &operator<<(FName &Name);
-    virtual FArchive &operator<<(UObject *&Object);
-
-    void ByteOrderSerialize(void *Data, INT Length) { Serialize(Data, Length); }
-    INT Ver() const { return ArVer; }
-    UBOOL IsLoading() const { return ArIsLoading; }
-    UBOOL IsSaving() const { return ArIsSaving; }
-
-    INT   ArVer;
-    INT   ArNetVer;
-    INT   ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-};
-
-inline FArchive &operator<<(FArchive &Ar, QWORD &Value)
-{
-    Ar.ByteOrderSerialize(&Value, sizeof(Value));
-    return Ar;
-}
-
-inline FArchive &operator<<(FArchive &Ar, DWORD &Value)
-{
-    Ar.ByteOrderSerialize(&Value, sizeof(Value));
-    return Ar;
-}
-
-inline FArchive &operator<<(FArchive &Ar, INT &Value)
-{
-    Ar.ByteOrderSerialize(&Value, sizeof(Value));
-    return Ar;
-}
-
-inline FArchive &operator<<(FArchive &Ar, _WORD &Value)
-{
-    Ar.ByteOrderSerialize(&Value, sizeof(Value));
-    return Ar;
-}
 
 inline FArchive &operator<<(FArchive &Ar, FGuid &Guid)
 {

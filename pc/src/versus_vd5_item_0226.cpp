@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
+#include "versus_core_archive.h"
 
 
 class UObject;
@@ -25,17 +26,6 @@ template<class T> class TArray : public FArray
 public:
     INT Num() const { return ArrayNum; }
     T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);            // +0x04
-    virtual void Slot08(); virtual void Slot0c(); virtual void Slot10();
-    virtual void CountBytes(DWORD InNum, DWORD InMax);      // +0x14
-    virtual FArchive &operator<<(UObject *&Res);            // +0x18
-    INT ArVer, ArNetVer, ArLicenseeVer, ArIsLoading, ArIsSaving;
 };
 
 FArchive &operator<<(FArchive &Ar, TArray<UObject *> &A);   // RVA 0xf85a0

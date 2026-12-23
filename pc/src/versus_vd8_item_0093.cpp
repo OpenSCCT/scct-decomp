@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_memory.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -19,40 +20,8 @@ template <class T> inline T Max(const T A, const T B)
 // Memory stack. The layout follows the retail code of FreeChunks (0x57830)
 // and AllocateNewChunk (0x577c0).
 // No evidence is on file for the names of the types and their members.
-class FMemStack
-{
-public:
-    struct FTaggedMemory
-    {
-        FTaggedMemory *Next;
-        INT DataSize;
-        BYTE Data[1];
-    };
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    static FTaggedMemory *UnusedChunks;
-
-    BYTE *AllocateNewChunk(INT MinSize);
-    BYTE *PushBytes(INT AllocSize, INT Align)
-    {
-        BYTE *Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-        Top = Result + AllocSize;
-        if (Top > End)
-        {
-            AllocateNewChunk(AllocSize + Align);
-            Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-            Top = Result + AllocSize;
-        }
-        return Result;
-    }
-};
 
 // Scene memory stack at retail 0x10c73cac (GSceneMem).
-extern FMemStack GSceneMem;
 
 template <class T> inline T *New(FMemStack &Mem, INT Count = 1)
 {

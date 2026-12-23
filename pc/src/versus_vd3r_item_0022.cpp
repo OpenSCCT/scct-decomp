@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_memory_operators.h"
 
 
 // FArray from Unreal Engine 2; Add is the published add_array (RVA 0x44e0),
@@ -52,13 +53,13 @@ struct FNameTable
 extern FNameTable FName_Names;
 
 // The configuration cache (GConfig); slot 1 reads one integer value.
-class UnnamedConfig
+class FConfigCache
 {
 public:
     virtual void Slot0();
     virtual INT GetValue(const TCHAR* Section, INT Reserved, const TCHAR* Key, INT& Value, const TCHAR* Filename);
 };
-extern UnnamedConfig* GConfig;
+extern FConfigCache* GConfig;
 
 extern const TCHAR WindowPositionsSection[];    // TEXT("WindowPositions")
 extern const TCHAR SplitKeySuffix[];            // TEXT(".Split")

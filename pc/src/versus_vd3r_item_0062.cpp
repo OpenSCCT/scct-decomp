@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr(const TCHAR*, const TCHAR*);
@@ -272,18 +273,6 @@ extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR*, const TCHAR*
 extern const TCHAR ConfigParseTag[];          // 0x10c71080
 class FOutputDevice;
 extern FOutputDevice* GNull;
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void* V, INT Length);
-    virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6();
-    virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10();
-    virtual INT TotalSize();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16();
-    virtual void s17(); virtual void s18(); virtual void s19();
-    virtual UBOOL Close();
-};
 class FFileManager
 {
 public:

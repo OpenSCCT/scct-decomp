@@ -14,31 +14,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 typedef unsigned __int64 QWORD;
-
-class FArchive
-{
-public:
-    virtual ~FArchive() {}
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(void *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive &operator<<(class FName &N);
-    virtual FArchive &operator<<(class UObject *&Res);
-
-    INT ArVer, ArNetVer, ArLicenseeVer;
-    UBOOL ArIsLoading, ArIsSaving, ArIsTrans, ArIsPersistent;
-    UBOOL ArForEdit, ArForClient, ArForServer;
-    UBOOL ArIsError, ArIsCriticalError;
-    INT Ar34, Ar38, Ar3C;
-
-    void ByteOrderSerialize(void *V, INT Length) { Serialize(V, Length); }
-    friend FArchive &operator<<(FArchive &Ar, INT &I) { Ar.ByteOrderSerialize(&I, sizeof(I)); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, FLOAT &F) { Ar.ByteOrderSerialize(&F, sizeof(F)); return Ar; }
-};
 
 class FArray
 {

@@ -13,35 +13,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 
 class FLazyLoader;
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);            // +0x04
-    virtual void Slot08(); virtual void Slot0c(); virtual void Slot10();
-    virtual void CountBytes(DWORD InNum, DWORD InMax);      // +0x14
-    virtual void Slot18(); virtual void Slot1c(); virtual void Slot20(); virtual void Slot24();
-    virtual INT Tell();                                     // +0x28
-    virtual void Slot2c(); virtual void Slot30(); virtual void Slot34(); virtual void Slot38();
-    virtual void Seek(INT InPos);                           // +0x3c
-    virtual void AttachLazyLoader(FLazyLoader *LazyLoader); // +0x40
-    virtual void DetachLazyLoader(FLazyLoader *LazyLoader); // +0x44
-    void ByteOrderSerialize(void *V, INT Length) { Serialize(V, Length); }
-    UBOOL IsLoading() { return ArIsLoading; }
-    INT ArVer, ArNetVer, ArLicenseeVer;
-    UBOOL ArIsLoading;                                      // +0x10
-    UBOOL ArIsSaving;                                       // +0x14
-};
-
-inline FArchive &operator<<(FArchive &Ar, _WORD &W)
-{
-    Ar.ByteOrderSerialize(&W, sizeof(W));
-    return Ar;
-}
 
 FArchive &SerializeIndex(FArchive &Ar, INT &Value);   // AR_INDEX, RVA 0x1ea40
 

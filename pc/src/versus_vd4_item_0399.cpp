@@ -13,6 +13,7 @@
 // dllimport declaration so the verifier binds that address by name.
 #include "versus_build.h"
 #include "versus_malloc.h"
+#include "versus_memory_operators.h"
 
 
 class FString

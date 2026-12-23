@@ -14,6 +14,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
@@ -64,37 +65,12 @@ template<class T> TArray<T>::TArray(const TArray &Other)
     appMemcpy(Data, Other.Data, ArrayNum * sizeof(T));
 }
 
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    INT ArIsLoading;
-    INT ArIsSaving;
-    INT ArIsTrans;
-    INT ArIsPersistent;
-    INT ArForEdit;
-    INT ArForClient;
-    INT ArForServer;
-    INT ArIsError;          // 0x2c
-    INT ArIsCriticalError;
-    INT ArMaxSerializeSize;
-    INT ArPad0;
-    INT ArPad1;
-    FArchive(const FArchive &Other);
-    FArchive &operator=(const FArchive &) { return *this; }
-};
-
 FArchive::FArchive(const FArchive &Other)
 :   ArVer(Other.ArVer), ArNetVer(Other.ArNetVer), ArLicenseeVer(Other.ArLicenseeVer),
     ArIsLoading(Other.ArIsLoading), ArIsSaving(Other.ArIsSaving), ArIsTrans(Other.ArIsTrans),
     ArIsPersistent(Other.ArIsPersistent), ArForEdit(Other.ArForEdit), ArForClient(Other.ArForClient),
     ArForServer(Other.ArForServer), ArIsError(Other.ArIsError), ArIsCriticalError(Other.ArIsCriticalError),
-    ArMaxSerializeSize(Other.ArMaxSerializeSize), ArPad0(Other.ArPad0), ArPad1(Other.ArPad1)
+    unk_34(Other.unk_34), MaxTextLength(Other.MaxTextLength), Limit(Other.Limit)
 {
 }
 

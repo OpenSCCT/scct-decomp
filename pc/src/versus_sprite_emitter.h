@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_scene_list.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -161,12 +162,6 @@ template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer)
 
 class UMaterial;
 class FDynamicLight;
-
-template <class T> class TList {
-public:
-    T Element;
-    TList<T> *Next;
-};
 
 class APawnController {
 public:

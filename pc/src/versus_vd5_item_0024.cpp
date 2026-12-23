@@ -8,44 +8,13 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 extern const TCHAR FArray_ProtectedCstorTag[]; // L"Farray::protectedcstor" 0x10c10944
 extern const TCHAR FArray_EmptyTag[];          // L"FArray::Empty" 0x10c10984
 extern const TCHAR FArray_ReallocTag[];        // L"FArray" 0x10c10974
 
 void *appMemcpy(void *Dest, const void *Src, INT Count); // 0x40a0
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);   // slot 1
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual INT Tell();                            // slot 10 (+0x28)
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Seek(INT InPos);                  // slot 15 (+0x3c)
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;  // 0x10
-};
-
-inline FArchive &operator<<(FArchive &Ar, INT &V)
-{
-    Ar.Serialize(&V, sizeof(V));
-    return Ar;
-}
 
 class FArray
 {

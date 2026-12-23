@@ -1,5 +1,6 @@
 // versus_esb_rope_destructor.cpp -- destroying the soft body of a rope
 #include "versus_esb_classes.h"
+#include "versus_memory_operators.h"
 
 // UESBRope::~UESBRope
 UESBRope::~UESBRope() { ConditionalDestroy(); }

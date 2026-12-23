@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_memory.h"
 
 class UClass;
 class UFunction;
@@ -97,26 +98,6 @@ struct FColor {
 
     FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
 };
-
-class FMemStack {
-public:
-    BYTE                 *Top;
-    BYTE                 *End;
-    INT                   DefaultChunkSize;
-    struct FTaggedMemory *TopChunk;
-
-    static struct FTaggedMemory *UnusedChunks;
-
-    void Exit();
-    void Init(INT InDefaultChunkSize)
-    {
-        DefaultChunkSize = InDefaultChunkSize;
-        TopChunk = 0;
-        End = 0;
-        Top = 0;
-    }
-};
-extern FMemStack GSceneMem;
 
 #define SLOT(n) virtual void VirtualSlot##n();
 

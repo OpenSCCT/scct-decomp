@@ -5,6 +5,7 @@
 // and the parent class.
 #include "versus_mesh_class_members.h"
 #include "versus_level_class_members.h"
+#include "versus_memory_operators.h"
 
 // Destroys one object of each class, so that this object file holds their destructors.
 void DestroyArrayOwners(UERainPrimitive *Rain, ULodMeshInstance_c0a830 *LodInstance,

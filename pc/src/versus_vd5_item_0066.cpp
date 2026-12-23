@@ -5,43 +5,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void* V, INT Length);
-    virtual void SerializeBits(void* V, INT LengthBits);
-    virtual void SerializeInt(DWORD& Value, DWORD Max);
-    virtual void Preload(class UObject* Object);
-    virtual void CountBytes(INT InNum, INT InMax);
-    // MSVC lays overloaded virtuals out in reverse order of declaration,
-    // so this order puts operator<<(FName&) at slot 6 (0x18) as in retail.
-    virtual FArchive& operator<<(class UObject*& Res);
-    virtual FArchive& operator<<(FName& N);
-
-    INT Ver() { return ArVer; }
-    UBOOL IsLoading() { return ArIsLoading; }
-    UBOOL IsSaving() { return ArIsSaving; }
-
-    void ByteOrderSerialize(void* V, INT Length) { Serialize(V, Length); }
-
-    friend FArchive& operator<<(FArchive& Ar, BYTE& B) { Ar.Serialize(&B, 1); return Ar; }
-    friend FArchive& operator<<(FArchive& Ar, INT& I) { Ar.ByteOrderSerialize(&I, sizeof(I)); return Ar; }
-    friend FArchive& operator<<(FArchive& Ar, DWORD& D) { Ar.ByteOrderSerialize(&D, sizeof(D)); return Ar; }
-    friend FArchive& operator<<(FArchive& Ar, FLOAT& F) { Ar.ByteOrderSerialize(&F, sizeof(F)); return Ar; }
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    UBOOL ArIsTrans;
-};
-
-class FCompactIndex { public: INT Value; };
-FArchive& operator<<(FArchive& Ar, FCompactIndex& I); // RVA 0x1ea40
+ // RVA 0x1ea40
 #define AR_INDEX(intref) (*(FCompactIndex*)&(intref))
 
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
@@ -189,7 +156,7 @@ public:
     FESBTransform Transform;      // 0x28
     FESBQuat Rotation;            // 0x40
     INT Version;                  // 0x50
-    FName PatchName;              // 0x54
+    UObject *PatchObject;         // 0x54
     FESBTransform Transform2;     // 0x58
     TArray<FESBPatchPoint> Points;      // 0x70
     TArray<FVector> Vectors;            // 0x7c
@@ -223,7 +190,7 @@ void UESBPatch::Serialize(FArchive& Ar)
     UObject::Serialize(Ar);
     Ar << Transform << Rotation;
     Ar << I100 << I104;
-    Ar << PatchName << Version
+    Ar << PatchObject << Version
        << Points << Vectors << Planes << Named
        << Vec0 << Vec1 << Vec2
        << FDC << FE0 << FE4 << FE8 << FEC << FF8 << F114 << F118 << FFC

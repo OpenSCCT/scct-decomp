@@ -5,6 +5,7 @@
 // destroyed. Names, element types and offsets come from the script packages; a range named
 // unk_<offset> holds members the destructors do not touch.
 #include "versus_member_array_types.h"
+#include "versus_memory_operators.h"
 
 // The array and string members of a script class. The class object gives them their values, so the
 // C++ types have no constructor work of their own; the destructor is the parent's.

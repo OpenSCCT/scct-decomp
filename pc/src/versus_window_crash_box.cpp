@@ -1,5 +1,6 @@
 // versus_window_crash_box.cpp -- constructor and destructor of the critical error dialog
 #include "versus_window_controls.h"
+#include "versus_memory_operators.h"
 
 // WControl::WControl: registers the control with its owner, under the next free id when none is given.
 __declspec(noinline) WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)

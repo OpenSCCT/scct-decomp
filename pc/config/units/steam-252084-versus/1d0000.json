@@ -2402,9 +2402,9 @@
         "?SetDrawType@AActor@@QAEXW4EDrawType@@@Z": 268444736,
         "?eventBump@AActor@@QAEXPAV1@@Z": 268444832,
         "?GMath_UnitZ@@3PBUFVector@@B": 268445425,
-        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": 268445433,
-        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c": 268445701,
-        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A": 268445434,
+        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": 268445432,
+        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c": 268445700,
+        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A": 268445433,
         "?IsA@UObject@@QBEKPAVUClass@@@Z": 268443920,
         "?GMath_Zero@@3PBUFVector@@B": 268445426,
         "??9FVector@@QBEKABU0@@Z": 268439552,
@@ -2476,7 +2476,7 @@
     },
     "match": {
       "bytes_sha256": "98ffe67fe319460bb1e4781d558a7c9671c05bfa901b33a41cabdfa5961679a5",
-      "inputs_sha256": "1d05206df9d258aecc1fed28f400528610aa32099905bf88d2b33cccff8d2b23"
+      "inputs_sha256": "02484dd8ff819d3987b7d86056811a191861959f4dacd640083e007cb95499a9"
     }
   },
   {
@@ -4638,6 +4638,8 @@
       "src/versus_pawn_action_link.cpp",
       "src/versus_pawn_execute_action_link.cpp",
       "src/versus_pawn_set_collision_link.cpp",
+      "src/versus_mem_mark.h",
+      "src/versus_core_memory.h",
       "src/versus_pawn_action_callees_link.cpp",
       "src/versus_pawn_action_users.cpp",
       "src/versus_check_result.cpp",
@@ -4989,7 +4991,7 @@
         "?GMath_UnitZ@@3PBUFVector@@B",
         "?GMath_Zero@@3ABUFVector@@B",
         "?GMath_Zero@@3PBUFVector@@B",
-        "?GMem@@3UFMemStack@@A",
+        "?GMem@@3VFMemStack@@A",
         "?GZeroVector_10ccacc0@@3PAUFVector@@A",
         "?GrowChannels@@YAXPAX@Z",
         "?InvRandMax@@3MB",
@@ -8308,7 +8310,9 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_mem_mark.h",
+          "src/versus_core_memory.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_set_collision_link_ctx.obj src/versus_pawn_set_collision_link.cpp"
       },
@@ -8373,7 +8377,7 @@
     },
     "match": {
       "bytes_sha256": "f9bd1954f21bb1ee240e2b540139a544c4520307cee918628733003982d9be46",
-      "inputs_sha256": "af987fbb990f280236476d287161b43045067b20c7a22726cc8a70bc3affd836"
+      "inputs_sha256": "4d6e1aa34949aade8ec20988a1c9d9cf0000fe523d1e9498675f7dc34ed882ef"
     }
   },
   {
@@ -8606,6 +8610,8 @@
       "src/versus_sbase_pawn_actions.h",
       "src/versus_pawn_set_collision_link.cpp",
       "src/versus_pawn_action_layout.h",
+      "src/versus_mem_mark.h",
+      "src/versus_core_memory.h",
       "src/versus_sbase_pawn_basic_actions_link.cpp"
     ],
     "rebuilt_symbol": "?PlayWalkingAction@ASBasePawn@@QAEXH@Z",
@@ -8648,7 +8654,7 @@
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z",
         "?GMath_UnitZPtr@@3PBUFVector@@B",
-        "?GMem@@3UFMemStack@@A",
+        "?GMem@@3VFMemStack@@A",
         "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
         "?RemoveActor@FCollisionOctreeA@@QAEXPAVAActor@@@Z",
         "?RootNodeBounds@@3UFOctreeNodeBounds@@A",
@@ -8720,7 +8726,9 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_mem_mark.h",
+          "src/versus_core_memory.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_set_collision_link_ctx.obj src/versus_pawn_set_collision_link.cpp"
       },
@@ -8749,7 +8757,7 @@
     },
     "match": {
       "bytes_sha256": "7f3cbbdc6dc0c16355965319f9e397d2263eaac91a320f66d6303b61a30946a8",
-      "inputs_sha256": "402b329f0d583589065936ea8f55bb84f0a168105c1ea94c88fa42d16cf51086"
+      "inputs_sha256": "cb8dd27dc8fabba1b019f99ed4308ebd88cf40b12c57621979a7e37bb99e11a6"
     }
   },
   {
@@ -8820,7 +8828,7 @@
     },
     "match": {
       "bytes_sha256": "3fa8c88fd9dd8561fc7350972312e026772f30af90bbce40a437486aa639edd1",
-      "inputs_sha256": "6618d5eaab70a320ccf0cdfc3ccb5faada361e33e5cdf277e8c0275a7cb9857f"
+      "inputs_sha256": "6e413625df58ad0e6757685a625e198cf291d608031408320efdac3a116b35f5"
     }
   },
   {
@@ -9013,7 +9021,7 @@
     },
     "match": {
       "bytes_sha256": "12e3df191dcf66ce28f026ac51b2c249a515e09d6a8658195f9d239bb9d2ffb5",
-      "inputs_sha256": "7d61130d4a357dbcbce3bdc53589ae3ad3a0b54913276565db7cbba01c90b8ee"
+      "inputs_sha256": "768dc25d606e8a328f7aa6cebc89eb3b488070fc207619ce42b20520a89ba24a"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -9097,7 +9105,7 @@
     },
     "match": {
       "bytes_sha256": "d6fedd32a5efbacdd35b0364c4e8bac34c7c09c118d4c2b1b779e2b7bede82da",
-      "inputs_sha256": "69afe574d95ef1a14753284959efd3e1e751d5a547875ee0252beed553fb0542"
+      "inputs_sha256": "8f3dcba822828c83016ad6f16f788b70a3139da09683237a6acb8100ad4f7417"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -9364,7 +9372,7 @@
     },
     "match": {
       "bytes_sha256": "839ff3a7dca845f6b535a0dfb623d32f3bd6e2e7a19fab989505a1aeb4d54a33",
-      "inputs_sha256": "5bfb9bb9b3d58d3b7a111efcc8ad34b6fbfb79b6b6bf68bb330c3307e24d140b"
+      "inputs_sha256": "66edca378aedb656fe21a7d03b258246de9c4149b06e46a04654bb449ed25105"
     }
   }
 ]

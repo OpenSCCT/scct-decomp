@@ -1,6 +1,7 @@
 // versus_d3d_resource_destructor.cpp -- taking a resource out of the lists of the Direct3D device
 #include "versus_build.h"
 #include "versus_d3d_interface.h"
+#include "versus_memory_operators.h"
 
 // FD3DResource::~FD3DResource
 // Unlinks the resource from the list of all resources and from the list of its hash.

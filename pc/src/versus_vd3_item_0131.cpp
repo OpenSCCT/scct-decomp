@@ -1,8 +1,7 @@
 // Work item 0131: Versus RVA 0x3be40-0x3bf4a (UObject/UField/UStruct metadata).
 // 0x3bec0 UStruct native constructor is LTCG (this in ESI, InFlags in EAX); near miss.
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned short TCHAR;
+#include "versus_core_archive.h"
+
 enum ENativeConstructor { EC_NativeConstructor };
 
 extern DWORD GObjInitialized;   // 0x10c9259c
@@ -10,17 +9,6 @@ class UObject;
 extern UObject *GAutoRegister;  // 0x10c925b0
 
 class UClass;
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(INT InNum, INT InMax);
-    virtual FArchive &operator<<(UObject *&Res);
-};
 
 // Called with no arguments from the routine at 0x3be40; name unknown.
 void ConditionalCleanup_16f70();

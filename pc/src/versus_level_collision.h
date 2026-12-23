@@ -7,25 +7,6 @@
 #include "versus_scene_model_types.h"
 
 #include "versus_mem_stack.h"
-
-extern FMemStack GMem;
-
-class FMemMark {
-public:
-    FMemMark(FMemStack &InMem)
-        : Mem(&InMem), Top(InMem.Top), SavedChunk(InMem.TopChunk) {}
-
-    void Pop()
-    {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
-        Mem->Top = Top;
-    }
-
-private:
-    FMemStack *Mem;
-    BYTE *Top;
-    FMemStack::FTaggedMemory *SavedChunk;
-};
+#include "versus_mem_mark.h"
 
 #endif

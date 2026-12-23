@@ -4,30 +4,9 @@
 // whose files name the element types otherwise. The unwind code of the USkeletalMesh constructor
 // calls them.
 #include "versus_primitive_construction.h"
+#include "versus_core_archive.h"
 
 class FLazyLoader;
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void AttachLazyLoader(FLazyLoader *LazyLoader);
-    virtual void DetachLazyLoader(FLazyLoader *LazyLoader);
-};
 
 class FLazyLoader {
 public:

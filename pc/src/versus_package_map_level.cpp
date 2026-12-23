@@ -1,6 +1,7 @@
 // versus_package_map_level.cpp -- how a level's package map sends objects over a connection
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 
 enum { INDEX_NONE = -1 };
@@ -11,24 +12,6 @@ enum { CHTYPE_Actor = 2 };
 class UClass;
 class UObject;
 class UNetConnection;
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-
-    INT   ArVer;
-    INT   ArNetVer;
-    INT   ArLicenseeVer;
-    UBOOL ArIsLoading;          // +0x10
-    BYTE  unk_14[0x2c - 0x14];
-    UBOOL ArIsError;            // +0x2c
-
-    UBOOL IsLoading() const { return ArIsLoading; }
-    UBOOL IsError() const { return ArIsError; }
-};
 
 #define SLOT(n) virtual void VirtualSlot##n();
 

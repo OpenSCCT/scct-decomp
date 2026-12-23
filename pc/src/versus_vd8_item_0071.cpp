@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_memory.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl tan(double);
@@ -27,39 +28,6 @@ template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B;
 extern const TCHAR MemChunk_Tag[];
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
-
-class FMemStack
-{
-public:
-    struct FTaggedMemory
-    {
-        FTaggedMemory *Next;
-        INT DataSize;
-        BYTE Data[1];
-    };
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    static FTaggedMemory *UnusedChunks;
-
-    __declspec(noinline) BYTE *AllocateNewChunk(INT MinSize);
-
-    inline BYTE *PushBytes(INT AllocSize, INT Align)
-    {
-        BYTE *Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-        Top = Result + AllocSize;
-        if (Top > End)
-        {
-            AllocateNewChunk(AllocSize + Align);
-            Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-            Top = Result + AllocSize;
-        }
-        return Result;
-    }
-};
 
 // Retail 0x577c0, reproduced so LTCG uses its custom calling convention (edi=this, eax=MinSize).
 BYTE *FMemStack::AllocateNewChunk(INT MinSize)

@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 enum EName { NAME_None = 0 };
 enum EFindName { FNAME_Find = 0, FNAME_Add = 1, FNAME_Intrinsic = 2 };
@@ -28,7 +29,6 @@ class UObject;
 class UClass;
 class UPackageMap;
 class USound;
-class FArchive;
 
 struct FNameEntry
 {
@@ -38,12 +38,6 @@ struct FNameEntry
     TCHAR Name[1];
 };
 
-class FCompactIndex
-{
-public:
-    INT Value;
-    friend FArchive &operator<<(FArchive &Ar, FCompactIndex &I);
-};
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 class FArray
@@ -86,67 +80,6 @@ public:
 };
 
 class FLazyLoader;
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(INT InNum, INT InMax);
-    virtual FArchive &operator<<(struct FName &N);
-    virtual FArchive &operator<<(UObject *&Res);
-    virtual INT MapName(struct FName *Name);
-    virtual INT MapObject(UObject *Object);
-    virtual INT Tell();
-    virtual INT TotalSize();
-    virtual UBOOL AtEnd();
-    virtual UBOOL AtStopper();
-    virtual void SetStopper(INT InStopper);
-    virtual void Seek(INT InPos);
-    virtual void AttachLazyLoader(FLazyLoader *LazyLoader);
-
-    INT ArVer;          // +0x04
-    INT ArNetVer;       // +0x08
-    INT ArLicenseeVer;  // +0x0c
-    UBOOL ArIsLoading;  // +0x10
-    UBOOL ArIsSaving;   // +0x14
-    INT unk_18[5];      // +0x18..+0x2b
-    UBOOL ArIsError;    // +0x2c
-    UBOOL ArIsCriticalError; // +0x30
-    INT unk_34;         // +0x34
-    INT ArMaxSerializeSize; // +0x38
-
-    UBOOL IsLoading() const { return ArIsLoading; }
-    UBOOL IsSaving() const { return ArIsSaving; }
-    INT Ver() const { return ArVer; }
-};
-
-inline FArchive &operator<<(FArchive &Ar, BYTE &B)
-{
-    Ar.Serialize(&B, 1);
-    return Ar;
-}
-
-inline FArchive &operator<<(FArchive &Ar, INT &I)
-{
-    Ar.Serialize(&I, sizeof(I));
-    return Ar;
-}
-
-inline FArchive &operator<<(FArchive &Ar, DWORD &D)
-{
-    Ar.Serialize(&D, sizeof(D));
-    return Ar;
-}
-
-inline FArchive &operator<<(FArchive &Ar, FLOAT &F)
-{
-    Ar.Serialize(&F, sizeof(F));
-    return Ar;
-}
 
 // RVA 0x1ea40: FCompactIndex serializer (Ar in ESI, &I in EDI).
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
@@ -351,7 +284,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FString &A)
     Ar << AR_INDEX(SaveNum);
     if (Ar.IsLoading())
     {
-        if (Ar.ArMaxSerializeSize && (SaveNum < 0 ? -SaveNum : SaveNum) > Ar.ArMaxSerializeSize)
+        if (Ar.MaxTextLength && (SaveNum < 0 ? -SaveNum : SaveNum) > Ar.MaxTextLength)
         {
             Ar.ArIsError = 1;
             Ar.ArIsCriticalError = 1;

@@ -1,17 +1,6 @@
 // versus_render_resource_serialize.cpp -- URenderResource::Serialize
 #include "versus_script_object_types.h"
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *Data, INT Length);
-};
-
-inline FArchive &operator<<(FArchive &Ar, INT &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
+#include "versus_core_archive.h"
 
 // Engine.RenderResource: 0x2c bytes
 class URenderResource : public UObject {

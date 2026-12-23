@@ -6,35 +6,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 #pragma pack(push, 4)
 typedef unsigned int size_t;
 
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);                  // slot 1
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void CountBytes(size_t InNum, size_t InMax);          // slot 5
-    UBOOL IsLoading() { return ArIsLoading; }
-    FArchive &ByteOrderSerialize(void *V, INT Length) { Serialize(V, Length); return *this; }
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    UBOOL ArIsTrans;
-    UBOOL ArIsPersistent;
-};
-inline FArchive &operator<<(FArchive &Ar, _WORD &W) { return Ar.ByteOrderSerialize(&W, sizeof(W)); }
-inline FArchive &operator<<(FArchive &Ar, DWORD &D) { return Ar.ByteOrderSerialize(&D, sizeof(D)); }
-inline FArchive &operator<<(FArchive &Ar, INT &I) { return Ar.ByteOrderSerialize(&I, sizeof(I)); }
-inline FArchive &operator<<(FArchive &Ar, FLOAT &F) { return Ar.ByteOrderSerialize(&F, sizeof(F)); }
-
-class FCompactIndex { public: INT Value; };
-FArchive &operator<<(FArchive &Ar, FCompactIndex &I);
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 class FArray {
@@ -196,7 +172,6 @@ FArchive &operator<<(FArchive &Ar, FSmoothSection &S)
 // Scaffolding for the link, not part of the unit. These bodies are units of other files; they are
 // repeated so that the link gives them the conventions they have in retail.
 extern const TCHAR ArrayTag[];
-inline FArchive &operator<<(FArchive &Ar, BYTE &B) { return Ar.ByteOrderSerialize(&B, 1); }
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.ArIsSaving)

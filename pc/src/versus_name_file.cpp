@@ -4,27 +4,10 @@
 
 #include "versus_name_registry.h"
 #include "versus_app_memzero.h"
+#include "versus_core_archive.h"
 
 class FOutputDevice;
 extern FOutputDevice *GNull;
-
-// The file archive, as far as these functions use it.
-class FArchive {
-public:
-    virtual ~FArchive() = 0;
-    virtual void Serialize(void *Data, INT Num) = 0;
-    virtual void VirtualSlot2() = 0;
-    virtual void VirtualSlot3() = 0;
-    virtual void VirtualSlot4() = 0;
-    virtual void VirtualSlot5() = 0;
-    virtual void VirtualSlot6() = 0;
-    virtual void VirtualSlot7() = 0;
-    virtual void VirtualSlot8() = 0;
-    virtual void VirtualSlot9() = 0;
-    virtual INT Tell() = 0;
-    virtual INT TotalSize() = 0;
-    virtual UBOOL AtEnd() = 0;
-};
 
 class FFileManager {
 public:
@@ -37,7 +20,6 @@ public:
 };
 extern FFileManager *GFileManager;
 
-typedef char ANSICHAR;
 extern "C" __declspec(dllimport) char *__cdecl strchr(const char *Text, int Find);
 extern "C" __declspec(dllimport) int __cdecl atoi(const char *Text);
 extern "C" __declspec(dllimport) int __cdecl sprintf(char *Dest, const char *Format, ...);

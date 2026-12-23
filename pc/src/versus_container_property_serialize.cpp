@@ -1,12 +1,6 @@
 // versus_container_property_serialize.cpp -- storing what a fixed array or a map property holds
 #include "versus_linker_tables.h"
 
-inline FArchive &operator<<(FArchive &Ar, INT &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
-
 class UProperty : public UField {
 public:
     virtual void Serialize(FArchive &Ar);

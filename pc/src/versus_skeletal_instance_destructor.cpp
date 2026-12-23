@@ -3,6 +3,7 @@
 // Offsets are those of versus_mesh_class_members.h. Here the array at 0x9c is the last member of
 // the vertex stream at 0x7c, as the unwind code destroys it.
 #include "versus_member_array_types.h"
+#include "versus_memory_operators.h"
 
 // Hands the skinned vertices of an instance to the renderer (versus_skeletal_render_types.h). The
 // compiler writes its destructor.

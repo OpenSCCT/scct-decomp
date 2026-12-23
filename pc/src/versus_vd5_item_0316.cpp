@@ -6,37 +6,12 @@
 // custom register conventions.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 
 class UObject;
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void* V, INT Length);
-    virtual void SerializeBits(void* V, INT LengthBits);
-    virtual void SerializeInt(DWORD& Value, DWORD Max);
-    virtual void Preload(UObject* Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive& operator<<(UObject*& Res);
-    INT ArVer, ArNetVer, ArLicenseeVer;
-    UBOOL ArIsLoading, ArIsSaving;
-    INT Ver() { return ArVer; }
-    UBOOL IsLoading() { return ArIsLoading; }
-    UBOOL IsSaving() { return ArIsSaving; }
-    void ByteOrderSerialize(void* V, INT Length) { Serialize(V, Length); }
-    friend FArchive& operator<<(FArchive& Ar, unsigned char& B) { Ar.Serialize(&B, 1); return Ar; }
-    friend FArchive& operator<<(FArchive& Ar, INT& I) { Ar.ByteOrderSerialize(&I, sizeof(I)); return Ar; }
-    friend FArchive& operator<<(FArchive& Ar, FLOAT& F) { Ar.ByteOrderSerialize(&F, sizeof(F)); return Ar; }
-};
 
 // UE2 FCompactIndex (UnArc.h); operator<< is RVA 0x1ea40 (Ar in ESI, index in EDI).
-class FCompactIndex
-{
-public:
-    INT Value;
-    friend FArchive& operator<<(FArchive& Ar, FCompactIndex& I);
-};
 #define AR_INDEX(intref) (*(FCompactIndex*)&(intref))
 
 class FVector

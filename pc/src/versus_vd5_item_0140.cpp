@@ -1,11 +1,13 @@
 // Work item w3 0140: Versus RVA 0xc1f20 and 0xc2040 (LTCG object).
 // Both are operator<<(FArchive&, TArray<T>&) instantiations. Element types
 // are not recovered, so they carry neutral names:
-//   FElement_c1f20 (0x3c bytes): INT, object reference, INT, then a 0x30-byte
+//   FElement_c1f20 (0x3c bytes): INT, name, INT, then a 0x30-byte
 //     sub-record serialized by 0xc2d50.
 //   FElement_c2040 (0x44 bytes): serialized as a whole by 0xc23e0.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 
 class UObject;
@@ -24,22 +26,6 @@ template<class T> class TArray : public FArray
 public:
     INT Num() const { return ArrayNum; }
     T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);            // +0x04
-    virtual void SerializeBits(void *V, INT LengthBits);    // +0x08
-    virtual void SerializeInt(DWORD &Value, DWORD Max);     // +0x0c
-    virtual void Preload(UObject *Object);                  // +0x10
-    virtual void CountBytes(DWORD InNum, DWORD InMax);      // +0x14
-    virtual FArchive &SerializeName(INT &N);                // +0x18 (FName)
-    virtual FArchive &operator<<(UObject *&Res);            // +0x1c
-    FArchive &operator<<(INT &V) { Serialize(&V, sizeof(V)); return *this; }
-    FArchive &operator<<(FLOAT &V) { Serialize(&V, sizeof(V)); return *this; }
-    INT ArVer, ArNetVer, ArLicenseeVer, ArIsLoading, ArIsSaving;
 };
 
 FArchive &SerializeIndex(FArchive &Ar, INT &Value);   // RVA 0x1ea40
@@ -63,21 +49,21 @@ FArchive &operator<<(FArchive &Ar, FCoords &F);   // RVA 0xc2d50
 struct FElement_c1f20
 {
     INT A;
-    UObject *Object;
+    FName Name;
     INT B;
     FCoords Coords;
     friend FArchive &operator<<(FArchive &Ar, FElement_c1f20 &E)
     {
-        return Ar << E.A << E.Object << E.B << E.Coords;
+        return Ar << E.A << E.Name << E.B << E.Coords;
     }
 };
 
 // Neutral name: 0x44-byte element serialized by RVA 0xc23e0 (an INT, an
-// object reference, two vectors and nine floats, by that function's reads).
+// name, two vectors and nine floats, by that function's reads).
 struct FElement_c2040
 {
     INT A;
-    UObject *Object;
+    FName Name;
     FVector V1, V2;
     FLOAT F[9];
 };
@@ -122,7 +108,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCoords &F)
 }
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FElement_c2040 &E)
 {
-    return Ar << E.A << E.Object << E.V1 << E.V2 << E.F[0] << E.F[1] << E.F[2]
+    return Ar << E.A << E.Name << E.V1 << E.V2 << E.F[0] << E.F[1] << E.F[2]
               << E.F[3] << E.F[4] << E.F[5] << E.F[6] << E.F[7] << E.F[8];
 }
 struct FDriverOwner

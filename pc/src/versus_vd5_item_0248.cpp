@@ -2,29 +2,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(class UObject *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    INT Ver() { return ArVer; }
-    UBOOL IsLoading() { return ArIsLoading; }
-    UBOOL IsSaving() { return ArIsSaving; }
-    FArchive &operator<<(BYTE &B) { Serialize(&B, 1); return *this; }
-};
-
-struct FCompactIndex { INT Value; };
-FArchive &operator<<(FArchive &Ar, FCompactIndex &I); // 0x1ea40, defined in the scaffolding
+ // 0x1ea40, defined in the scaffolding
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 class FArray {

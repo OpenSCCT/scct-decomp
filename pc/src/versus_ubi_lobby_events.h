@@ -7,7 +7,23 @@
 #ifndef VERSUS_UBI_LOBBY_EVENTS_H
 #define VERSUS_UBI_LOBBY_EVENTS_H
 
-#include "versus_ubi_lobby_data.h"
+#include "versus_ubi_connection.h"
+
+namespace _STL {
+    template <class T, class A>
+    inline vector<T, A>::~vector()
+    {
+    }
+}
+
+// FAKEMATCH: the original makes this constructor from the template. The compiler tracks which of the
+// functions it has compiled can throw. A member of a template waits for the end of the file, a
+// member written out for one type follows its first use, and the image shows that the constructor
+// was compiled before these messages. How the original got it there is open.
+template <>
+inline clPointerList<clData*>::clPointerList()
+{
+}
 
 // The numbers a member is given with, in message 0x47.
 struct LobbyNumberList {

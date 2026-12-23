@@ -3,7 +3,7 @@
 // - 0x10a480: operator<< for a 40-byte record (archive in ESI, record in EAX).
 //   Versions before 171 stored the vector at 0x0c after the four dwords.
 // - 0x10a3d0: operator<< for TArray of those records (archive in EAX, array in EBX).
-// - 0x10a350: operator<< for a struct holding the array, a name and four dwords
+// - 0x10a350: operator<< for a struct holding the array, an object and four dwords
 //   (archive on the stack, struct in EAX); before version 107 the last dword
 //   is reset to INDEX_NONE on load.
 // - 0x10a550: constructor of a class (vtable 0x10c03b18) with a TArray and an
@@ -12,6 +12,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -19,39 +20,7 @@ typedef unsigned __int64 QWORD;
 
 class UObject;
 
-struct FCompactIndex
-{
-    INT Value;
-};
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);            // +0x04
-    virtual void SerializeBits(void *V, INT LengthBits);    // +0x08
-    virtual void SerializeInt(DWORD &Value, DWORD Max);     // +0x0c
-    virtual void Preload(UObject *Object);                  // +0x10
-    virtual void CountBytes(DWORD InNum, DWORD InMax);      // +0x14
-    virtual FArchive &operator<<(FName &N);                 // +0x18
-
-    INT Ver() { return ArVer; }
-    UBOOL IsLoading() { return ArIsLoading; }
-    UBOOL IsSaving() { return ArIsSaving; }
-
-    friend FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, INT &I) { Ar.Serialize(&I, 4); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, FLOAT &F) { Ar.Serialize(&F, 4); return Ar; }
-    friend FArchive &operator<<(FArchive &Ar, FCompactIndex &I);
-
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    UBOOL ArIsTrans;
-};
 
 class FArray
 {
@@ -135,7 +104,7 @@ struct UnnamedStruct_10a350
     INT unk_14;
     INT A;          // 0x18
     INT B;          // 0x1c
-    FName Name;     // 0x20
+    UObject *Object; // 0x20
     INT C;          // 0x24
     INT D;          // 0x28
 };
@@ -144,7 +113,7 @@ struct UnnamedStruct_10a350
 FArchive &operator<<(FArchive &Ar, UnnamedStruct_10a350 &S)
 {
     Ar << S.Records << S.A;
-    Ar << S.Name << S.B << S.C << S.D;
+    Ar << S.Object << S.B << S.C << S.D;
     if (Ar.Ver() < 107 && Ar.IsLoading())
         S.D = INDEX_NONE;
     return Ar;

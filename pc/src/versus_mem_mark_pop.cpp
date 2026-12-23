@@ -1,16 +1,5 @@
 // versus_mem_mark_pop.cpp -- FMemMark::Pop
-#include "versus_mem_stack.h"
-
-// The position of a memory stack at one moment.
-class FMemMark {
-public:
-    void Pop();
-
-private:
-    FMemStack *Mem;
-    BYTE *Top;
-    FMemStack::FTaggedMemory *SavedChunk;
-};
+#include "versus_core_memory.h"
 
 // FMemMark::Pop: frees the chunks added since the mark and restores the stack's top.
 void FMemMark::Pop()

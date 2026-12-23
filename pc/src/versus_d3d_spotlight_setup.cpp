@@ -158,7 +158,7 @@ void FD3DSetup4c::Set(FD3DRenderInterface *Interface)
 
     // Stage 2: the attenuation, looked up with the depth in the light.
     UBOOL HasAttenuation = Material->unk_4c != 0;
-    if (GVersusGameMode == 0x15 || HasAttenuation || Source->unk_34 & 0xc) {
+    if (GShadowMapFormat == 0x15 || HasAttenuation || Source->unk_34 & 0xc) {
         if (HasAttenuation) {
             RI->SetStageTexture(Material->unk_4c == 2 ?
                 RI->LockedViewport->Actor->Level->pLateAttenuationTexture :
@@ -209,7 +209,7 @@ void FD3DSetup4c::Set(FD3DRenderInterface *Interface)
         Pass->StagesUsed = 2;
     }
 
-    if (GVersusGameMode == 0x15) {
+    if (GShadowMapFormat == 0x15) {
         Pass->StagesUsed = 5;
 
         // Stage 3: a texture of the device, looked up with the depth in the shadow map.
@@ -301,7 +301,7 @@ void Escape(const void *Pointer);
 void Driver_spotlight_setup(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
-    Escape(&GVersusGameMode);
+    Escape(&GShadowMapFormat);
     Escape(&GShadowDetail);
     Escape(&FMatrix::Identity);
     Setups[0] = new(D3DMaterialStateTag) FD3DSetup4c;

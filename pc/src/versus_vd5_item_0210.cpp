@@ -208,7 +208,7 @@ UBOOL ParseToken(const TCHAR *&Str, TCHAR *Result, INT MaxLen, UBOOL UseEscape)
 
 extern TCHAR GCmdLine[];                 // 0x10c92680
 inline const TCHAR *appCmdLine() { return GCmdLine; }
-extern UBOOL GIsBrowsingInitialMap_e7880; // 0x10c925f8 (neutral name)
+extern UBOOL GIsLoadingGameMap; // 0x10c925f8, 0 only while the entry map loads; the name is invented
 extern const TCHAR Empty_10c92484[];     // L"" in writable .data
 extern const TCHAR Empty_10c92488[];     // L"" in writable .data
 // Retail keeps two unpooled copies of L"PLATFORM=" (0x10c495bc for the compare, 0x10c495a8 for the length).
@@ -301,7 +301,7 @@ void UGameEngine::BrowseInitialMap_e7880()
 {
     FString Error;
     FURL DefaultURL;
-    GIsBrowsingInitialMap_e7880 = 1;
+    GIsLoadingGameMap = 1;
     TCHAR Parm[4096] = { Empty_10c92484[0] };
     const TCHAR *Tmp = appCmdLine();
     if (!ParseToken(Tmp, Parm, 4096, 0)

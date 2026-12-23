@@ -4,20 +4,11 @@
 // bodies. The array serializers follow the units at RVA 0x3e260 and 0x1fd80; InitProperties
 // follows RVA 0x177e0 as far as its parameters are read.
 #include "versus_core_class_serialize.h"
+#include "versus_core_archive.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
-// A count or an index that takes one to five bytes in the file.
-struct FCompactIndex {
-    INT Value;
-};
 #define AR_INDEX(Value) (*(FCompactIndex *)&(Value))
-
-inline FArchive &operator<<(FArchive &Ar, BYTE &Value)
-{
-    Ar.Serialize(&Value, 1);
-    return Ar;
-}
 
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &Index)
 {

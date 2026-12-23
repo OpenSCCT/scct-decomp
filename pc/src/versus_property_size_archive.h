@@ -3,13 +3,7 @@
 #define VERSUS_PROPERTY_SIZE_ARCHIVE_H
 
 #include "versus_object_archive.h"
-
-// An index stored in one to five bytes.
-struct FCompactIndex {
-    INT Value;
-
-    friend FArchive &operator<<(FArchive &Ar, FCompactIndex &Index);
-};
+#include "versus_core_archive.h"
 
 // Counts what is written and keeps none of it. The class name is ours.
 class FArchivePropertySize : public FArchive {

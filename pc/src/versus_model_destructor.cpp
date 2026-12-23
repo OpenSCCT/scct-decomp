@@ -3,6 +3,7 @@
 // The record types are not identified. Each is named after its size; its members are the ones
 // its destructor destroys.
 #include "versus_member_array_types.h"
+#include "versus_memory_operators.h"
 
 // An array without a capacity field.
 class FSimpleArray {

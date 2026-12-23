@@ -13,39 +13,8 @@ enum { INDEX_NONE = -1 };
 
 #include "versus_app_memzero.h"
 #include "versus_malloc.h"
-
-// The frame memory stack.
-class FMemStack {
-public:
-    struct FTaggedMemory {
-        FTaggedMemory *Next;
-        INT DataSize;
-        BYTE Data[1];
-    };
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    static FTaggedMemory *UnusedChunks;
-
-    BYTE *AllocateNewChunk(INT MinSize);
-
-    BYTE *PushBytes(INT AllocSize, INT Align)
-    {
-        BYTE *Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-        Top = Result + AllocSize;
-        if (Top > End) {
-            AllocateNewChunk(AllocSize + Align);
-            Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-            Top = Result + AllocSize;
-        }
-        return Result;
-    }
-};
-
-extern FMemStack GSceneMem;
+#include "versus_core_memory.h"
+#include "versus_scene_list.h"
 
 // Retail expands this at every use in 0x137f70, also at the rarely reached ones.
 __forceinline void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT Align = 8)
@@ -99,13 +68,6 @@ public:
         (*this)(Index) = Item;
         return Index;
     }
-};
-
-template <class T> struct TList {
-    T Element;
-    TList *Next;
-
-    TList(T InElement, TList *InNext) : Element(InElement), Next(InNext) {}
 };
 
 class FVector {

@@ -3,6 +3,7 @@
 // FESBParticle from item_0354; member names past Location are neutral guesses.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 
 extern "C" double sqrt(double);
@@ -16,16 +17,6 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
     return X < Min ? Min : X < Max ? X : Max;
 }
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    FArchive &ByteOrderSerialize(void *V, INT Length) { Serialize(V, Length); return *this; }
-    friend FArchive &operator<<(FArchive &Ar, FLOAT &F) { return Ar.ByteOrderSerialize(&F, sizeof(F)); }
-    friend FArchive &operator<<(FArchive &Ar, DWORD &D) { return Ar.ByteOrderSerialize(&D, sizeof(D)); }
-};
 
 struct FVector
 {

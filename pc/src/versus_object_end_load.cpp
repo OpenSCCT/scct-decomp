@@ -5,6 +5,7 @@
 
 #include "versus_build.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -51,15 +52,6 @@ public:
 };
 
 class UObject;
-
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void Preload(UObject *Object);
-};
 
 struct FObjectImport {
     unsigned char unk_0[0x10];

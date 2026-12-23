@@ -5,19 +5,13 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 typedef unsigned short UNICHAR;
 #define UNICODE_BOM 0xfeff
 
 class FOutputDevice;
 extern FOutputDevice *GNull;
-
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-};
 
 class FFileManager
 {

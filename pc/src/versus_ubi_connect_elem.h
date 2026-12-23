@@ -195,7 +195,15 @@ public:
         const unsigned char* Bytes, unsigned Size );
     bool InitializeSecureTransmission();
     clMessage* TakeServiceMessage();
+
+    // TakeMessage: the next message, and where it came from.
+    clMessage* TakeMessage( unsigned char* Source );
     clMessage* ReceiveDatagram();
+
+    bool IsSecure() const
+    {
+        return bSecure;
+    }
 
 private:
     // SeedRandom: seeds the random numbers once in a run.

@@ -3,7 +3,6 @@
 #include "versus_level_tick_layout.h"
 #include "versus_mem_mark.h"
 
-extern FMemStack GMem;          // the game's memory stack, 0x10c78bb0
 extern FLOAT appFrand();
 
 // ULevel::ServerTickClient, 0x130730

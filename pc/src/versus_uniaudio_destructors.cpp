@@ -7,6 +7,7 @@
 #include "unreal_math.h"
 #include "versus_static_mesh_arrays.h"
 #include "versus_core_exec.h"
+#include "versus_memory_operators.h"
 
 class FOutputDevice;
 

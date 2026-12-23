@@ -20,11 +20,6 @@ struct FMeshBone
     INT ParentIndex, NumChildren, Depth;
 };
 
-inline FArchive &operator<<(FArchive &Ar, DWORD &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
 inline FArchive &operator<<(FArchive &Ar, FQuat &Q)
 {
     return Ar << Q.X << Q.Y << Q.Z << Q.W;

@@ -3,8 +3,6 @@
 #include "versus_level_tick_layout.h"
 #include "versus_mem_stack.h"
 
-extern FMemStack GMem;          // the engine's memory stack, 0x10c8bbe0
-
 // FAKEMATCH: the original has one inline operator new. The inliner expands its first use here and
 // calls the ordinary copy (0x9e4d0) for the second.
 void *operator new(unsigned int Size, FMemStack &Mem, INT Count, INT Align);

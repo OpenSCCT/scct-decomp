@@ -33,8 +33,8 @@ public:
     }
 };
 
-class UObject;
-extern UObject *GLog_10c71aa4; // 0x10c71aa4
+class FOutputDevice;
+extern FOutputDevice *GLog;
 
 class UnnamedTarget_fc1d0 {
 public:
@@ -44,7 +44,7 @@ public:
     virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
     virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
     virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
-    virtual void Notify(UObject *Source, INT Code, INT A, INT B); // slot 25 (+0x64)
+    virtual void Notify(FOutputDevice *Source, INT Code, INT A, INT B); // slot 25 (+0x64)
     BYTE unk_4[0xe40];
     BYTE Active[4];     // 0xe44
     BYTE unk_e48[0x27];
@@ -78,14 +78,14 @@ void UnnamedThreshold_fc1a0::Update(UnnamedTarget_fc1d0 *T)
                 && FUN_1094f020(Scale * A) > Limit) {
                 T->Latched[1] = 1;
                 T->Active[1] = 1;
-                T->Notify(GLog_10c71aa4, 0xd5, 1, 0);
+                T->Notify(GLog, 0xd5, 1, 0);
             }
         } else if (B + A < 0.0f) {
             if (!T->Latched[0] && !T->Latched[2] && !T->Latched[3]
                 && FUN_1094f020(Scale * A) > Limit) {
                 T->Latched[3] = 1;
                 T->Active[3] = 1;
-                T->Notify(GLog_10c71aa4, 0xd7, 1, 0);
+                T->Notify(GLog, 0xd7, 1, 0);
             }
         } else {
             T->Latched[1] = 0;
@@ -99,14 +99,14 @@ void UnnamedThreshold_fc1a0::Update(UnnamedTarget_fc1d0 *T)
                 && FUN_1094f020(Scale * A) > Limit) {
                 T->Latched[0] = 1;
                 T->Active[0] = 1;
-                T->Notify(GLog_10c71aa4, 0xd4, 1, 0);
+                T->Notify(GLog, 0xd4, 1, 0);
             }
         } else if (A - B > 0.0f) {
             if (!T->Latched[1] && !T->Latched[3] && !T->Latched[2]
                 && FUN_1094f020(Scale * A) > Limit) {
                 T->Latched[2] = 1;
                 T->Active[2] = 1;
-                T->Notify(GLog_10c71aa4, 0xd6, 1, 0);
+                T->Notify(GLog, 0xd6, 1, 0);
             }
         } else {
             T->Latched[0] = 0;

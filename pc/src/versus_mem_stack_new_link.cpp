@@ -2,8 +2,6 @@
 // context for its callers
 #include "versus_mem_stack.h"
 
-extern FMemStack GMem;
-
 // operator new, 0x9e4d0
 __declspec(noinline) void *operator new(unsigned int Size, FMemStack &Mem, INT Count, INT Align)
 {

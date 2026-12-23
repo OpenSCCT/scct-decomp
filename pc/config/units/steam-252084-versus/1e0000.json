@@ -50,7 +50,7 @@
     },
     "match": {
       "bytes_sha256": "68300cd2eb1d30e411bfd90c46df30fc8f53e9f025497bb4582d5a467b06671e",
-      "inputs_sha256": "9e0a87f0fff380b7324cd9f3d61283eea322d3c686c480cb1daee658e93be115"
+      "inputs_sha256": "6764a62902409f6fd8052e2aa599a16ec874d360f03a074b2d9a05b4570d6b63"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -126,7 +126,7 @@
     },
     "match": {
       "bytes_sha256": "5c9960766fe5f922b1cdb2037f1d41312c7fe77edadedbac059dd3c4745fd40a",
-      "inputs_sha256": "a916a68cb6bd3abb3c2c24bf27838e629319c280d8b4cac892b1af881e9c5206"
+      "inputs_sha256": "88b153428ac28029d14e0ab80bdf4f5b2086da26d54eaedc4ffcf10ce9a05f4d"
     }
   },
   {
@@ -184,7 +184,7 @@
     "link_bindings": {},
     "match": {
       "bytes_sha256": "72454fd7532abb50ad7ceee5b2dd605097f31bec48912ff74ee360ae5aa36eca",
-      "inputs_sha256": "4de71348de7be16892ed31dcf95b791f9221b93a65e090e6f510e82ca5f1d005"
+      "inputs_sha256": "243e4325e44e6a71f4b70cb8256618218f078b979701927358709dd6f9534449"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -296,7 +296,7 @@
     },
     "match": {
       "bytes_sha256": "9f133c1301c3777d7516a16c50f205dd0a5e6a22fa74f592093f8053a38ffe11",
-      "inputs_sha256": "99cf462793fe215bf8bbe25dde684d65069f48b5ff96307a5951ae857d77687c"
+      "inputs_sha256": "3df2156178437dd259acd15b3976b10db2f3befe52b4d72ebcb194e2eca9524c"
     }
   },
   {
@@ -400,7 +400,7 @@
     },
     "match": {
       "bytes_sha256": "94b38cb57efd30e81b1978ffc941b289c9b94d58cea02ceb8e9d6243ad0b0484",
-      "inputs_sha256": "5cc946534ad269741ce0f8b19deaa85f668e438978da774cd9056177227da0d6"
+      "inputs_sha256": "ae5a7f11c6f4a53b55ab4ddf330a54e0e6e9a985cff0c7b8c512362b95a49eb2"
     }
   },
   {
@@ -483,7 +483,7 @@
     },
     "match": {
       "bytes_sha256": "fec9da9b3a76f65fffa7d90b8a0d0eb831dbf67ce6f59a1a195cd0d19781eb63",
-      "inputs_sha256": "5d0a4cd645c03ee87c42952b7f2b82bb576b4c602bb30417dfd2d3eb447ef636"
+      "inputs_sha256": "493e7d4f682f982eca612b9be96afc9aa75a43aec3a0c8acca1408d7d37b8627"
     }
   },
   {
@@ -550,7 +550,7 @@
     },
     "match": {
       "bytes_sha256": "4bf9791f338fdd236a565c9094d0228ddf6b0f32379c49fbb310b0984f3fe3e9",
-      "inputs_sha256": "aadec64cc14b139a9cee7fc2f35580c718e896b4e17b6c82c6ba5467462e7870"
+      "inputs_sha256": "387576f5be8d840403cbe8033446f6b4642873eb4824e72bae8d457bfcfef29b"
     }
   },
   {
@@ -617,7 +617,7 @@
     },
     "match": {
       "bytes_sha256": "ef25d7616ba4db41273d8c39f83b19677110a0c8f6096c075d6f3f800fd97b3d",
-      "inputs_sha256": "1f1cc947d7cba6da0cd7e9379b4a9abd2ed3360f4040a5b48f9fe4126b27e196"
+      "inputs_sha256": "5d028258bb34ce8d2fffda69aca1e6a77b7556912dbf1ff44be584ee5634f103"
     }
   },
   {
@@ -6423,6 +6423,8 @@
       "src/versus_sbase_pawn_actions.h",
       "src/versus_pawn_set_collision_link.cpp",
       "src/versus_pawn_action_layout.h",
+      "src/versus_mem_mark.h",
+      "src/versus_core_memory.h",
       "src/versus_sbase_pawn_basic_actions_link.cpp"
     ],
     "rebuilt_symbol": "?execInitializeBasicActions@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
@@ -6473,7 +6475,7 @@
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z",
         "?GMath_UnitZPtr@@3PBUFVector@@B",
-        "?GMem@@3UFMemStack@@A",
+        "?GMem@@3VFMemStack@@A",
         "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
         "?RemoveActor@FCollisionOctreeA@@QAEXPAVAActor@@@Z",
         "?RootNodeBounds@@3UFOctreeNodeBounds@@A",
@@ -6576,7 +6578,9 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_mem_mark.h",
+          "src/versus_core_memory.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_set_collision_link_ctx.obj src/versus_pawn_set_collision_link.cpp"
       },
@@ -6605,7 +6609,7 @@
     },
     "match": {
       "bytes_sha256": "772b73dc591b5be3f44fe0b946e96f945a6c97b4ed56e6438e2bd71753f99fb5",
-      "inputs_sha256": "4ae442df921e6fc8e42792e8137c115db2d223a31b3436dab3df93411671b5d9"
+      "inputs_sha256": "c36a45b016136dbaa9d4443f0fb97557ec16fdf54cf5975301d34ed35cfb739a"
     }
   },
   {
@@ -6684,7 +6688,7 @@
         ]
       ],
       "symbols": {
-        "__imp_?GMath_UnitZ@@3UFVector@@B": 268442742,
+        "__imp_?GMath_UnitZ@@3UFVector@@B": 268442741,
         "?SetCollision@AActor@@QAEXKKK@Z": 268439696
       }
     },
@@ -6701,7 +6705,7 @@
     },
     "match": {
       "bytes_sha256": "68ef67dc3cc56e9dab2dac875507328c855c8196393c35cff546c081e34e9c4d",
-      "inputs_sha256": "654c687eb787ad2f97b9919a536b917ab9a21b30a3bda59c1ffd69ea9166463e"
+      "inputs_sha256": "5104c158bff81df72d22f02fb8782a64034d13c8cca797144353f9f11ae894c3"
     }
   },
   {
@@ -6884,7 +6888,7 @@
         ]
       ],
       "symbols": {
-        "__imp_?GMath_UnitZ@@3UFVector@@B": 268444843,
+        "__imp_?GMath_UnitZ@@3UFVector@@B": 268444842,
         "?UnkFunc_109b04d0@AActor@@QAEXHHM@Z": 268441072,
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268444822,
         "?PlayWalkingAction@ASBasePawn@@QAEXH@Z": 268443264,
@@ -6924,7 +6928,7 @@
     },
     "match": {
       "bytes_sha256": "6c9bb28092bb4079213c7afffd79487a9baf17a203251427d553f3166b518f71",
-      "inputs_sha256": "8c5499c6c927880101b0dd46ffb693e8b345b57dcea9f1c84b8c45faf77cfa61"
+      "inputs_sha256": "0ab88864cdc6f4b29f82529d8924c660102a94ba9892b1972ba20e0edc32fb45"
     }
   },
   {
@@ -6957,7 +6961,7 @@
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
       ],
       "stubs": [
-        "?GScriptFunctionLookupEnabled@@3KA",
+        "?GIsScriptable@@3KA",
         "?GMath_UnitZ@@3ABUFVector@@B",
         "?FadeChannels@AActor@@QAEXHHM@Z",
         "?SetCollision@AActor@@QAEXKKK@Z",
@@ -6991,7 +6995,7 @@
     },
     "match": {
       "bytes_sha256": "6abb553773aad2611ac81f7f4020012bea903571aa8bb8dde24f4f6259f6878a",
-      "inputs_sha256": "5d8af83c2a955e507c05701a094ddcabd20b5e0a28e0bde00a7385d3a2a639af"
+      "inputs_sha256": "b03efd7721b7d6e17fb01d96a3ea05ad10db89702a6605e5c3228f9531b15da1"
     }
   },
   {
@@ -9588,7 +9592,7 @@
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
       ],
       "stubs": [
-        "?GScriptFunctionLookupEnabled@@3KA",
+        "?GIsScriptable@@3KA",
         "?GMath_UnitZ@@3ABUFVector@@B",
         "?FadeChannels@AActor@@QAEXHHM@Z",
         "?SetCollision@AActor@@QAEXKKK@Z",
@@ -9613,7 +9617,7 @@
     },
     "match": {
       "bytes_sha256": "7d25bb97a35978b855e4d8896f6c5ede8f954b0be4375b88332fe29ad2e231e2",
-      "inputs_sha256": "0a97e390b036a551a6a00d4c962e20924886a789bf04ebf715043aac73f75ed9"
+      "inputs_sha256": "cc079805ea123154562eccb540fd67b38a8a84bbcf2d2f85dc2694e54779dffa"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -9678,7 +9682,7 @@
     },
     "match": {
       "bytes_sha256": "ec3584bab6ca19db266ed96947ea1869859cf9a0fafdef8e8fa1cf964043e343",
-      "inputs_sha256": "81694a349df919b2aab026d6fd8e1b7c13d764f9f9dba3a8572d2d9f9daa4e27"
+      "inputs_sha256": "a8693d617b798b50d483af46c38f7e0014360c6d88a0127aaded52323c0a4d2b"
     }
   },
   {
@@ -9735,7 +9739,7 @@
     },
     "match": {
       "bytes_sha256": "a5b1691346af54cd340c05051e0777b1570ced0108d3f2d4c43cb91abc06fb42",
-      "inputs_sha256": "6419bf6e39e1253fdd9d967418eb2ef6e5947c199322d25076e3769d7ff95653"
+      "inputs_sha256": "dd855fdd0f99181ef6069314d488b45564b34bbf1f8b6e9caddc9df3d50a4500"
     }
   },
   {
@@ -9792,7 +9796,7 @@
     },
     "match": {
       "bytes_sha256": "271d5dbde0cd6bc097fe889511080ab81025fd2d2ad15ee1226976c4a81ab0f8",
-      "inputs_sha256": "b4b648811434efdbef2f16fd3d0f1dc7c1635c8047bd728f43fb030ec465a418"
+      "inputs_sha256": "c8802c5b06cf56ca95a634d794a27c29850f71ee5415e77279f8b37bf9230e68"
     }
   },
   {
@@ -9849,7 +9853,7 @@
     },
     "match": {
       "bytes_sha256": "3b92d8345af95804e98f354dcc4eed19b85c9a6b026ee6d0aebc4b254598bc53",
-      "inputs_sha256": "3857e7e8106eb0fb034696bc2df290596d47fd5229e40fe457b7f0ca95676361"
+      "inputs_sha256": "759b6815dd2b3023a90f410e960896fe766df3b462e913268115b510b6d34b4c"
     }
   },
   {
@@ -9905,7 +9909,7 @@
     },
     "match": {
       "bytes_sha256": "5451d2c00d46753d4cb967a08dac0d4029705f7bed5a222c2b1602c31b10cf81",
-      "inputs_sha256": "0d7e7421137711f09aae712d68f8cadab797bfba0d05417a0f47c7512f7d4618"
+      "inputs_sha256": "86b2b4f76a06135fdccc29e62289141079130dd561ee10e3630baa2e50c8f78d"
     }
   },
   {
@@ -9961,7 +9965,7 @@
     },
     "match": {
       "bytes_sha256": "fccbd19af6687988e7245b7d0156b31f87b099beee60202503b0fd74af83e713",
-      "inputs_sha256": "242ff44a07034dba02b46cec4759156af75790c61457b6416c2c2362a5aa4311"
+      "inputs_sha256": "ea51b5ddd34698252cd2a0d12118f2981ff1a97ba4d09e689d7db74e12e959e0"
     }
   },
   {
@@ -10021,7 +10025,7 @@
     },
     "match": {
       "bytes_sha256": "36d044bbda1f4857bf3e3e9158fa5a73f19963e15a7645891d37227fbda64536",
-      "inputs_sha256": "a47a4372a0dd80b1ebfdaad09470c676518152cb3be6d24bc7932da990c67093"
+      "inputs_sha256": "c26a16e01a57c2f5a2c691a45613fffb5338692e9896f6535366d9e317dae5de"
     }
   },
   {
@@ -10074,7 +10078,7 @@
     },
     "match": {
       "bytes_sha256": "68765cec09b755abbc1f99980c4b00c5b43affc9f5085a75dc17b31405dd8563",
-      "inputs_sha256": "9e8694e5c06a9e82ef6faca5db3b9da4a1bba2a11a18405828055df70a89bd9d"
+      "inputs_sha256": "888fa6dd926eef7163d842b9120faf4a20bf233472934cab1bdca0f767446a49"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -10136,7 +10140,7 @@
     },
     "match": {
       "bytes_sha256": "3e3b52d72d035aee24a6ef0550c6b2bd47f40d751e74477f992db1976c785a8b",
-      "inputs_sha256": "9aa1533f14f13178a6a6e97d7082527bf181fa7ebd3ffef6b3d3db00984b8990"
+      "inputs_sha256": "7219b6074a75678a4a96ccb3f16dc6b47a18de95af903db37c0148c97905e20e"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -10201,7 +10205,7 @@
     },
     "match": {
       "bytes_sha256": "562af016429fc8fcde629013371d491837594ed4689de74c8885c24971348b53",
-      "inputs_sha256": "93f22fa7128a252d3075256aa4fd96451c62de53b70dcc1ff18e56ecec5f10e6"
+      "inputs_sha256": "fce91e6edf69d1479c6236fc792cc257a04675a1afa121c56e3c50dededf2229"
     }
   },
   {
@@ -10234,7 +10238,7 @@
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
       ],
       "stubs": [
-        "?GScriptFunctionLookupEnabled@@3KA",
+        "?GIsScriptable@@3KA",
         "?GMath_UnitZ@@3ABUFVector@@B",
         "?FadeChannels@AActor@@QAEXHHM@Z",
         "?SetCollision@AActor@@QAEXKKK@Z",
@@ -10268,7 +10272,7 @@
     },
     "match": {
       "bytes_sha256": "843f92c7da3e6b36c3375c125cf0e1546559ca190dd5b95d32f8801ba262f303",
-      "inputs_sha256": "ec6994186950cd75d463db7d302e1c3663ecf6dd61d4666a8b3bf0e5fef4b81a"
+      "inputs_sha256": "365bdf674c10b4ac30e7416d2118a1f65a49c4bdfe311bdedfa3f56adc44da05"
     }
   },
   {
@@ -10324,7 +10328,7 @@
     },
     "match": {
       "bytes_sha256": "664010f7f0b49d76ab55391f2511bfc6f602460e47c70b40a9e9575835b35693",
-      "inputs_sha256": "4c20403b0d810c263413021d143898a1467b3d856dfbc187cab3dc9a1025fd55"
+      "inputs_sha256": "08ec719c0ec776eb3d9456582c5587bdd2e10ad7409ddf0cc9fb18d9223336a3"
     }
   },
   {
@@ -10380,7 +10384,7 @@
     },
     "match": {
       "bytes_sha256": "8d66057c7bae3f979f7aac468989f36a1c3ca2edbc727b894518296f19724e0f",
-      "inputs_sha256": "0555f0fe6b893c5afe84c4650a22b0a94a53112b87446e48804c4108f1a1342c"
+      "inputs_sha256": "269656b88700083e97a4fa7a7210a7dee99f1b1d3486323bb11b78eb70c8355d"
     }
   },
   {
@@ -10436,7 +10440,7 @@
     },
     "match": {
       "bytes_sha256": "8b474a8107a5f32c65be9b44dba3c72c6f69c149a80112af05fffe9e8a278bb2",
-      "inputs_sha256": "1d6a25bedca269907bdf4d0faae5ddfea2cf9afade5a3a67e069ca0dc1158db1"
+      "inputs_sha256": "f388c5e6dae864f1953461817d6c87e2429da6e6121c8db38dfe2ddbae2418d4"
     }
   },
   {
@@ -10493,7 +10497,7 @@
     },
     "match": {
       "bytes_sha256": "1e58e647cc93ffebaec5fb5a5d44737d4243ee04081a24ee7ab27a2b9c416e70",
-      "inputs_sha256": "d2a8a79b68eb6b4dbe205b29e03d123b7ec133c9ca0bae2dd79af07cf6461345"
+      "inputs_sha256": "45a046c0d6e2def94d62507f649fa5066ee7c25181d3a815cf9558065add2d1f"
     }
   },
   {
@@ -10550,7 +10554,7 @@
     },
     "match": {
       "bytes_sha256": "23bcd9660e4a15e79093ad944e7382ed298da97b4beabdfa413731e686bdb211",
-      "inputs_sha256": "2212ddf344b036b7175cdffc396d3238849139a0c141e9ba2dfb7a333513d455"
+      "inputs_sha256": "107549497640d803621b0ed7fade25e71a7e399757509d27110e2d055d5b4362"
     }
   },
   {
@@ -10606,7 +10610,7 @@
     },
     "match": {
       "bytes_sha256": "584b3e964bf81ff99315cae53c229fd659ab7d479810b79eed54a407f5164a74",
-      "inputs_sha256": "de88e15a1dc2043f97c4d0d0f2d5ed63878dfeb78639545401bf581d7b545d04"
+      "inputs_sha256": "d4d0d9009854d9a591ecc988d0614862ae1394a332a71d53f3a61efcfac63280"
     }
   },
   {
@@ -10662,7 +10666,7 @@
     },
     "match": {
       "bytes_sha256": "9c853167575cd9f30604097d7bb3fa86e33d49efddae22197c43dfef83715eee",
-      "inputs_sha256": "c817be6b825dd4c73a12bbe28d6fb0562c79d8e34b3af33981da5af679768833"
+      "inputs_sha256": "b42f18222649c0cb07a3d0c767c95346eb36d2f3eba1813d0a77d5071d63bbdc"
     }
   },
   {
@@ -10720,7 +10724,7 @@
     },
     "match": {
       "bytes_sha256": "f145d0e4100f5f96233d14e24170c8a2b4b297b4ef1b275bf6a6cff2935d6a5c",
-      "inputs_sha256": "3bc00c7852b28be6420c9c38ae224ecf6471527172ca921d90f9132491d72db8"
+      "inputs_sha256": "6750c0db30a56e0a8665b29f20983fb10ff662f5da4aa5339ce403f78fd1ce27"
     }
   },
   {
@@ -10778,7 +10782,7 @@
     },
     "match": {
       "bytes_sha256": "c01532419fe935d0d65900d627b1f53858f0929198e2b9b4579297a9b0240b69",
-      "inputs_sha256": "37298bc76b347fc9e8cad696aab33accbaeae6661abfa65598825646998ba2e1"
+      "inputs_sha256": "7727b430f5cab038b672d382537b3ebcabdedc5f1f328ff29e89208755363c29"
     }
   },
   {
@@ -10834,7 +10838,7 @@
     },
     "match": {
       "bytes_sha256": "00fcc6eec521c521ff63ff8a1f4b339b8deabc7f38d467bf25c982cb0c82cd77",
-      "inputs_sha256": "d0995424bb5e7606975c3e67ce329c1e025e33eb3c4c8fdb9275da6e92884e24"
+      "inputs_sha256": "5004341a34b4aae29915199158988e23c3dd3fc8e5da9f3f7370b42f4c8a2dd0"
     }
   },
   {
@@ -10890,7 +10894,7 @@
     },
     "match": {
       "bytes_sha256": "b16376979fbd6f66a0d06326835d0c22d4dc48807bc6d26eaf6b282644d6cb20",
-      "inputs_sha256": "28d1cb19857b40cd9d354d31dd6e9cd6ccb9ed0998dea9bc48d196da971df792"
+      "inputs_sha256": "7ecd2ed22daffcebc2bd26d78f79628f642526e9d794865184b3ae365c87b684"
     }
   },
   {
@@ -10948,7 +10952,7 @@
     },
     "match": {
       "bytes_sha256": "99c91d879831e0183e92fb87288380227d827010e6d337dbbd6513e7ccd93300",
-      "inputs_sha256": "d7324964fa7095ea630f07e6c6d8f60e1726497448abef77feef021f018978a7"
+      "inputs_sha256": "934c4cd536d18a85cd6321787fdb133de807cc88e0f420988e377b7edfe27eb3"
     }
   },
   {
@@ -11099,7 +11103,7 @@
     },
     "match": {
       "bytes_sha256": "003c473996ddfef0ed4a811f57ced24242117b3d0c349ed379eb19501dea1ec9",
-      "inputs_sha256": "eb68e12a0110980b1daeaae133a17dd83e192e5191f912593f063edb374cd502"
+      "inputs_sha256": "4dd18e194b87fdfa0c250ad6dc5ec2b3facf8f191df63926b88255836c465cc6"
     }
   },
   {
@@ -11189,7 +11193,7 @@
         ]
       ],
       "symbols": {
-        "__imp_?GMath_Zero@@3UFVector@@B": 268443630,
+        "__imp_?GMath_Zero@@3UFVector@@B": 268443629,
         "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z": 268443602
       }
     },
@@ -11225,7 +11229,7 @@
     },
     "match": {
       "bytes_sha256": "9f6478bebfd847fda45162cbd60cab3369f63d482cc12e373cdfaab03052a14c",
-      "inputs_sha256": "c7ae0d11d16f07317ce17706ea8ae7694a4a4069bf5d1edf4ce202274c67b773"
+      "inputs_sha256": "8b12cf8a34ee0972128342aa9c15de39fc7a5c4d9a6eec36a10c53fe2e3e5cd8"
     }
   },
   {
@@ -11405,7 +11409,7 @@
     },
     "match": {
       "bytes_sha256": "1b7d08bb77ddfa57b60f736f9d9282b6469f6d5b9b361cd3f3cb63fb8a571b9b",
-      "inputs_sha256": "53ef1908c2b954360128c4f39e21ea1f51256c63eed41043fb2aa531b343467f"
+      "inputs_sha256": "2bc3928a1863e0fa51c4f58c4b7b8eb6420a81db28abb69c0465990e69aa3521"
     }
   },
   {
@@ -13233,8 +13237,8 @@
         ]
       ],
       "symbols": {
-        "__ftol2": 268440622,
-        "?Normalize@FVector@@QAEKXZ": 268440613,
+        "__ftol2": 268440685,
+        "?Normalize@FVector@@QAEKXZ": 268440676,
         "?CallScriptFunc@ASProjGrenade@@QAEXPAVUObject@@VFName@@PAX@Z": 268440240
       }
     },
@@ -13251,7 +13255,7 @@
     },
     "match": {
       "bytes_sha256": "b6bc8375e0b08d5a19a082ff7f97752e165d48f44a63aec64feb62a94d446589",
-      "inputs_sha256": "bb8fa2d74d2dc6bf30727f9ecd5b2a7d9e1abd90a54b4cb739182be62e0342e1"
+      "inputs_sha256": "4754f832a78d778ac0848600c110ad163510c1e50ce1732ab186ddb56f048ce1"
     }
   },
   {
@@ -13339,7 +13343,7 @@
     },
     "match": {
       "bytes_sha256": "61e340a19ccd15c5e13031326d1e2f750b70a7fd4b7b5e76ebd997b497a56107",
-      "inputs_sha256": "96dba48b212453eee44933bcf4e8345b026745a1506ae45471c560fa5c7a59bd"
+      "inputs_sha256": "5e99d6ad0167487f5f61fe305d32dd9919c12c45c3ac07075bf20e49470d2bf5"
     }
   },
   {
@@ -13516,7 +13520,7 @@
     },
     "match": {
       "bytes_sha256": "150473380f32aea5df4680182e3d4cbf1da450fc05ff6c09e84b3e710872686d",
-      "inputs_sha256": "20ec335f496db8a316b2b9c39273062b4b0119481585202fc4982ac3601a3219"
+      "inputs_sha256": "63437d58c3a4532b870071ce3f0980488ed2f7359e0583de0d86a20370069e09"
     }
   },
   {
@@ -14081,7 +14085,7 @@
     },
     "match": {
       "bytes_sha256": "07b1b45b9afc0177a32073b7a4f8c945b5c2d8930e0f709d23d88295e937cfa9",
-      "inputs_sha256": "8c19ef6cb26031f37511041284d0c65863ced2c303b5845a8635063787fc7b52"
+      "inputs_sha256": "884e03b469f9b8dad76607fc1c697cc5c85219e89aa6574007933aae084b1f3d"
     }
   },
   {
@@ -17428,33 +17432,80 @@
     "offset": 2022048,
     "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASFlagDropZoneInteraction@8",
+    "rebuilt_symbol": "??_GASFlagDropZoneInteraction@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
     "identification": "Stock ASFlagDropZoneInteraction vtable at RVA 0x2fde68, slot 3, points to entry RVA 0x1edaa0. Calls the class destructor, conditionally frees the receiver through the engine allocator, returns the receiver and pops the stack flag. Both branches converge before the final return.",
     "link_bindings": {
-      "@destroy_ASFlagDropZoneInteraction@4": {
+      "??1ASFlagDropZoneInteraction@@UAE@XZ": {
         "va": 279894736,
-        "basis": "Direct destructor call on the receiver before inspecting the deletion flag. Destination is in the stock .text section at RVA 0x1edad0."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_engine_allocator": {
+      "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Global allocator loaded on the conditional release path. Its virtual slot 2 receives the original object pointer."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "31d08018ee3e48c6a78c4aa985ddae9d0e859e9371d79e209719e513d7758df4"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "04cb102c87e962a8dc5c6650f75bb81da1feca222b950231e975d7413f470bad"
     }
   },
   {
@@ -17748,36 +17799,83 @@
   },
   {
     "id": "delete-asmines",
-    "size": 33,
     "offset": 2022416,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASMines@8",
+    "rebuilt_symbol": "??_GASMines@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASMines vtable at RVA 0x2fdbf8, slot 3, points to entry RVA 0x1edc10. Registration at RVA 0x1ec60d passes placement callback RVA 0x1f1330, which installs the table at RVA 0x1f133d. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASMines@4": {
+      "??1ASMines@@UAE@XZ": {
         "va": 279895104,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1edc13."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASMines vtable at RVA 0x2fdbf8, slot 3, points to entry RVA 0x1edc10. Registration at RVA 0x1ec60d passes placement callback RVA 0x1f1330, which installs the table at RVA 0x1f133d. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "f5958dce4e97e841be2c6a41c38ecb4c2c1ae1d0c1719764cd5ce1a45539c76d"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "30590f3ce9cde0fb58c6d097fa7188c28fdf2e8334465b9147527d8f11a96f99"
     }
   },
   {
@@ -17871,36 +17969,83 @@
   },
   {
     "id": "delete-aspresdetector",
-    "size": 33,
     "offset": 2022576,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASPresDetector@8",
+    "rebuilt_symbol": "??_GASPresDetector@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASPresDetector vtable at RVA 0x2fdab8, slot 3, points to entry RVA 0x1edcb0. Registration at RVA 0x1ed96b passes placement callback RVA 0x1edb40, which installs the table at RVA 0x1edb4d. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASPresDetector@4": {
+      "??1ASPresDetector@@UAE@XZ": {
         "va": 279895264,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1edcb3."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASPresDetector vtable at RVA 0x2fdab8, slot 3, points to entry RVA 0x1edcb0. Registration at RVA 0x1ed96b passes placement callback RVA 0x1edb40, which installs the table at RVA 0x1edb4d. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "6a38302ee9f917c5a2d0013c24dbfc8f16652e96507d484135aefc9ece214185"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "3b82b05b2a6924d59fb417a8030a2fdf76d1f349841556fee5aef8026786b581"
     }
   },
   {
@@ -18028,36 +18173,83 @@
   },
   {
     "id": "delete-asnotifynoise",
-    "size": 33,
     "offset": 2022768,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASNotifyNoise@8",
+    "rebuilt_symbol": "??_GASNotifyNoise@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASNotifyNoise vtable at RVA 0x2fd980, slot 3, points to entry RVA 0x1edd70. Registration at RVA 0x1ed912 passes placement callback RVA 0x1edd50, which installs the table at RVA 0x1edd5d. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASNotifyNoise@4": {
+      "??1ASNotifyNoise@@UAE@XZ": {
         "va": 279895456,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1edd73."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASNotifyNoise vtable at RVA 0x2fd980, slot 3, points to entry RVA 0x1edd70. Registration at RVA 0x1ed912 passes placement callback RVA 0x1edd50, which installs the table at RVA 0x1edd5d. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "0530faf56eddaab24ac63750d507c95b5ae5b16e505c1a4af9f22818de4713bf"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "8257e7bcbc0aae912ba7b8ac3a5ad9ef78e37b70267b4beb4059d0db15c74b7b"
     }
   },
   {
@@ -18188,33 +18380,80 @@
     "offset": 2022960,
     "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASDamageVolume@8",
+    "rebuilt_symbol": "??_GASDamageVolume@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
     "identification": "Stock ASDamageVolume vtable at RVA 0x2fd848, slot 3, points to entry RVA 0x1ede30. Calls the class destructor, conditionally frees the receiver through the engine allocator, returns the receiver and pops the stack flag. Both branches converge before the final return.",
     "link_bindings": {
-      "@destroy_ASDamageVolume@4": {
+      "??1ASDamageVolume@@UAE@XZ": {
         "va": 279895648,
-        "basis": "Direct destructor call on the receiver before inspecting the deletion flag. Destination is in the stock .text section at RVA 0x1ede60."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_engine_allocator": {
+      "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Global allocator loaded on the conditional release path. Its virtual slot 2 receives the original object pointer."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "5517f920c86a9401811c6693855df9969911927e33e4b8b7d41e4c1d899f7eae"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "3354f7ac390b1a99dfc6bdee02c3648515a7e9321c8d9b945069e8ee852e7687"
     }
   },
   {
@@ -18773,33 +19012,80 @@
     "offset": 2023696,
     "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASDisk@8",
+    "rebuilt_symbol": "??_GASDisk@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
     "identification": "Stock ASDisk vtable at RVA 0x2fd490, slot 3, points to entry RVA 0x1ee110. Calls the class destructor, conditionally frees the receiver through the engine allocator, returns the receiver and pops the stack flag. Both branches converge before the final return.",
     "link_bindings": {
-      "@destroy_ASDisk@4": {
+      "??1ASDisk@@UAE@XZ": {
         "va": 279896384,
-        "basis": "Direct destructor call on the receiver before inspecting the deletion flag. Destination is in the stock .text section at RVA 0x1ee140."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_engine_allocator": {
+      "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Global allocator loaded on the conditional release path. Its virtual slot 2 receives the original object pointer."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "473e4e42019f805502c082922c207e3516e7be0ff3937bb5cca7c24f7fdce424"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "f0b686d996341907c6d04ad3e25b5d4a21b92b2d894f34d87c1cec0dba9042b8"
     }
   },
   {
@@ -18927,36 +19213,83 @@
   },
   {
     "id": "delete-asflaque",
-    "size": 33,
     "offset": 2023888,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASFlaque@8",
+    "rebuilt_symbol": "??_GASFlaque@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASFlaque vtable at RVA 0x2fd358, slot 3, points to entry RVA 0x1ee1d0. Registration at RVA 0x1ed802 passes placement callback RVA 0x1ee1b0, which installs the table at RVA 0x1ee1bd. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASFlaque@4": {
+      "??1ASFlaque@@UAE@XZ": {
         "va": 279896576,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1ee1d3."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASFlaque vtable at RVA 0x2fd358, slot 3, points to entry RVA 0x1ee1d0. Registration at RVA 0x1ed802 passes placement callback RVA 0x1ee1b0, which installs the table at RVA 0x1ee1bd. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "88999d14410068b54412c02b0d0654149b32612b5fbdab882c924200a321b319"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "6594a0c4208a4e909dca4bad6e909901d4047dd2a2621288918bfc3474bdaaa3"
     }
   },
   {
@@ -19087,33 +19420,80 @@
     "offset": 2024080,
     "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASSprinkler@8",
+    "rebuilt_symbol": "??_GASSprinkler@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
     "identification": "Stock ASSprinkler vtable at RVA 0x2fd220, slot 3, points to entry RVA 0x1ee290. Calls the class destructor, conditionally frees the receiver through the engine allocator, returns the receiver and pops the stack flag. Both branches converge before the final return.",
     "link_bindings": {
-      "@destroy_ASSprinkler@4": {
+      "??1ASSprinkler@@UAE@XZ": {
         "va": 279896768,
-        "basis": "Direct destructor call on the receiver before inspecting the deletion flag. Destination is in the stock .text section at RVA 0x1ee2c0."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_engine_allocator": {
+      "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Global allocator loaded on the conditional release path. Its virtual slot 2 receives the original object pointer."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "ca2d67710220a753eb3becb6703bde82e04e4f837e6ae1e13a11213a379a658e"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "73d2e1b1902f760549c3913712ecf0569412ec47f2395ae532c88cc98033c79f"
     }
   },
   {
@@ -19618,6 +19998,21 @@
     "id": "versus-array-particle-spark-data-destructor",
     "offset": 2024720,
     "size": 100,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "TArray<FParticleSparkData>::~TArray. USparkEmitter::~USparkEmitter calls it at RVA 0xa48ba for the SparkData member at +0x400. The shipped Engine package records its two FLOAT fields and two FVectors. USkeletalMeshInstance::GetMeshVerts calls this same 32-byte-element implementation on its temporary skinned vertex array. UBeamEmitter::BeamEndPoints and USMapSettings::Modes independently reuse it. The VC7.1 optimized LTCG control differs in 27 bytes after resolving the same three operands. VC7.0 /O1 produces 56 bytes and /Od produces 116. Ordinary VC7.0 COFF takes this in ECX, while retail takes this on the stack. Without /GX the linked specialization is eliminated.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "ce3cc80a5638df3ce669e28c4e21372a5aee3d06fea059ec496db82f73536477",
+      "inputs_sha256": "46b026bd52448dafc798c1755e6fee7f681d3a980d44b392a15c8a22387326fe"
+    },
     "inputs": [
       "src/versus_spark_data_array.cpp",
       "src/versus_build.h",
@@ -19626,18 +20021,31 @@
       "src/unreal_name.h",
       "src/unreal_math.h",
       "src/versus_owning_arrays.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_memory_operators.h"
     ],
     "rebuilt_symbol": "??1?$TArray@UFParticleSparkData@@@@QAE@XZ",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_spark_data_array.obj src/versus_spark_data_array.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_spark_data_array_70lgx.obj src/versus_spark_data_array.cpp",
+    "link_bindings": {
+      "__ehhandler$??1?$TArray@UFParticleSparkData@@@@QAE@XZ": {
+        "va": 280807400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "ltcg_link": {
       "roots": [
         "??1USparkEmitter@@UAE@XZ"
       ],
       "stubs": [
         "??1UParticleEmitter@@UAE@XZ",
-        "??3@YAXPAX@Z",
         "?AddRef@FUnknown@@UAGKXZ",
         "?CleanUp@UBeamEmitter@@UAEXXZ",
         "?CleanUp@UParticleEmitter@@UAEXXZ",
@@ -19682,8 +20090,8 @@
         "___CxxFrameHandler",
         "__except_list"
       ],
-      "rebuilt_offset": 1232,
-      "rebuilt_address": 268439760,
+      "rebuilt_offset": 1248,
+      "rebuilt_address": 268439776,
       "fields": [
         [
           9,
@@ -19702,38 +20110,10 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$??1?$TArray@UFParticleSparkData@@@@QAE@XZ": 268439928,
-        "?Remove@FArray@@QAEXHHH@Z": 268439883,
-        "?GMalloc@@3PAVFMalloc@@A": 268439878
+        "__ehhandler$??1?$TArray@UFParticleSparkData@@@@QAE@XZ": 268439944,
+        "?Remove@FArray@@QAEXHHH@Z": 268439898,
+        "?GMalloc@@3PAVFMalloc@@A": 268439893
       }
-    },
-    "link_bindings": {
-      "__ehhandler$??1?$TArray@UFParticleSparkData@@@@QAE@XZ": {
-        "va": 280807400,
-        "basis": "Function-specific C++ EH handler, pushed before installing the x86 exception frame. Both handlers load their C++ exception descriptor and tail-jump to the runtime."
-      },
-      "?Remove@FArray@@QAEXHHH@Z": {
-        "va": 277944768,
-        "basis": "FArray::Remove at RVA 0x119c0 receives index zero, ArrayNum, and sizeof(FParticleSparkData)."
-      },
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 281492464,
-        "basis": "Retail allocator global, followed by virtual FMalloc::Free."
-      }
-    },
-    "identification": "TArray<FParticleSparkData>::~TArray. USparkEmitter::~USparkEmitter calls it at RVA 0xa48ba for the SparkData member at +0x400. The shipped Engine package records its two FLOAT fields and two FVectors. USkeletalMeshInstance::GetMeshVerts calls this same 32-byte-element implementation on its temporary skinned vertex array. UBeamEmitter::BeamEndPoints and USMapSettings::Modes independently reuse it. The VC7.1 optimized LTCG control differs in 27 bytes after resolving the same three operands. VC7.0 /O1 produces 56 bytes and /Od produces 116. Ordinary VC7.0 COFF takes this in ECX, while retail takes this on the stack. Without /GX the linked specialization is eliminated.",
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/GL"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
-    },
-    "match": {
-      "bytes_sha256": "ce3cc80a5638df3ce669e28c4e21372a5aee3d06fea059ec496db82f73536477",
-      "inputs_sha256": "e22f61aba842103309c5d9ec74c54eea37e184fd07a1aa63ba2290451d3d66f2"
     }
   },
   {
@@ -20185,33 +20565,117 @@
     "offset": 2025200,
     "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_sbase_event_actor_destructors.cpp",
+      "src/versus_member_array_types.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_malloc.h",
+      "src/versus_memory_operators.h",
+      "src/versus_engine_array_member_users.cpp"
     ],
-    "rebuilt_symbol": "@delete_ASAnimatedMesh@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "rebuilt_symbol": "??_GASAnimatedMesh@@UAEPAXI@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /c /Folocal/versus_sbase_event_actor_destructors_70lgxob1.obj src/versus_sbase_event_actor_destructors.cpp",
     "identification": "Stock ASAnimatedMesh vtable at RVA 0x2fcf50, slot 3, points to entry RVA 0x1ee6f0. Calls the class destructor, conditionally frees the receiver through the engine allocator, returns the receiver and pops the stack flag. Both branches converge before the final return.",
     "link_bindings": {
-      "@destroy_ASAnimatedMesh@4": {
+      "??1ASAnimatedMesh@@UAE@XZ": {
         "va": 279897888,
-        "basis": "Direct destructor call on the receiver before inspecting the deletion flag. Destination is in the stock .text section at RVA 0x1ee720."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_engine_allocator": {
+      "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Global allocator loaded on the conditional release path. Its virtual slot 2 receives the original object pointer."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "ltcg_link": {
+      "roots": [
+        "??_GASAnimatedMesh@@UAEPAXI@Z",
+        "??_GASAlarm@@UAEPAXI@Z"
+      ],
+      "stubs": [
+        "??1AActor@@UAE@XZ",
+        "??1FString@@QAE@XZ",
+        "?AddRef@FUnknown@@UAGKXZ",
+        "?Destroy@UObject@@UAEXXZ",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
+        "?Release@FUnknown@@UAGKXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?VirtualSlot10@UObject@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot12@UObject@@UAEXXZ",
+        "?VirtualSlot13@UObject@@UAEXXZ",
+        "?VirtualSlot14@UObject@@UAEXXZ",
+        "?VirtualSlot15@UObject@@UAEXXZ",
+        "?VirtualSlot16@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot18@UObject@@UAEXXZ",
+        "?VirtualSlot19@UObject@@UAEXXZ",
+        "?VirtualSlot20@UObject@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?VirtualSlot8@UObject@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1232,
+      "rebuilt_address": 268439760,
+      "fields": [
+        [
+          4,
+          "rel32",
+          "??1ASAnimatedMesh@@UAE@XZ"
+        ],
+        [
+          17,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "??1ASAnimatedMesh@@UAE@XZ": 268439600,
+        "?GMalloc@@3PAVFMalloc@@A": 268440532
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-engine-array-member-users",
+        "inputs": [
+          "src/versus_engine_array_member_users.cpp",
+          "src/versus_member_array_types.h",
+          "src/versus_build.h",
+          "src/unreal_object.h",
+          "src/unreal_types.h",
+          "src/unreal_name.h",
+          "src/unreal_math.h",
+          "src/versus_static_mesh_arrays.h",
+          "src/versus_array_storage.h",
+          "src/versus_malloc.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /Ob1 /c /Folocal/versus_engine_array_member_users_ctx.obj src/versus_engine_array_member_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX",
+        "/Ob1"
+      ]
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "ce95e5220e2d88794b0bb964b696a50275707ac08377cad8521d9d80b5c2baa5"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "daa5ef4c80858d554f7f88584848658ee3e67341709cd06ae46ab6b7f9ef1a6f"
     }
   },
   {
@@ -20229,6 +20693,7 @@
       "src/versus_static_mesh_arrays.h",
       "src/versus_array_storage.h",
       "src/versus_malloc.h",
+      "src/versus_memory_operators.h",
       "src/versus_engine_array_member_users.cpp"
     ],
     "rebuilt_symbol": "??1ASAnimatedMesh@@UAE@XZ",
@@ -20335,11 +20800,11 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$??1ASAnimatedMesh@@UAE@XZ": 268440241,
+        "__ehhandler$??1ASAnimatedMesh@@UAE@XZ": 268440257,
         "??_7ASAnimatedMesh@@6B@+0x24": 268443684,
-        "??1?$TArray@UFAttachActor@@@@QAE@XZ": 268439936,
-        "??1?$TArray@VFName@@@@QAE@XZ": 268439824,
-        "??1AActor@@UAE@XZ": 268440096
+        "??1?$TArray@UFAttachActor@@@@QAE@XZ": 268439952,
+        "??1?$TArray@VFName@@@@QAE@XZ": 268439840,
+        "??1AActor@@UAE@XZ": 268440112
       },
       "exported_vtables": [
         "??_7ASAnimatedMesh@@6B@"
@@ -20375,7 +20840,7 @@
     },
     "match": {
       "bytes_sha256": "5a1cc5c3e304a8eabb116323892583b254e18d6b8970041c944aa5245db4e5e4",
-      "inputs_sha256": "d97e8c12240f8daca7f77d4d8123c2ad9d83173b8c1bdf15fe04991f10220af8"
+      "inputs_sha256": "0f2465230cc0990f9fcb567a5bb8d95eaf6891c50f85bf052e6897f2fe926d3c"
     }
   },
   {
@@ -20414,36 +20879,83 @@
   },
   {
     "id": "delete-asorientableobject",
-    "size": 33,
     "offset": 2025440,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASOrientableObject@8",
+    "rebuilt_symbol": "??_GASOrientableObject@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASOrientableObject vtable at RVA 0x2fce18, slot 3, points to entry RVA 0x1ee7e0. Registration at RVA 0x1ec8de passes placement callback RVA 0x1f0e10, which installs the table at RVA 0x1f0e1d. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASOrientableObject@4": {
+      "??1ASOrientableObject@@UAE@XZ": {
         "va": 279898128,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1ee7e3."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASOrientableObject vtable at RVA 0x2fce18, slot 3, points to entry RVA 0x1ee7e0. Registration at RVA 0x1ec8de passes placement callback RVA 0x1f0e10, which installs the table at RVA 0x1f0e1d. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "de1500f0fe23ae82e06fb0174481818e9e576cc544e5c733214cee22e98af61b"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "5eac7107e9863cef16e6146b2db5e656dcb7b6c7d3f4a454d569e2e5065834e8"
     }
   },
   {
@@ -20537,36 +21049,83 @@
   },
   {
     "id": "delete-asprojofixe",
-    "size": 33,
     "offset": 2025600,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASProjoFixe@8",
+    "rebuilt_symbol": "??_GASProjoFixe@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASProjoFixe vtable at RVA 0x2fcce0, slot 3, points to entry RVA 0x1ee880. Registration at RVA 0x1ed63a passes placement callback RVA 0x1ee7c0, which installs the table at RVA 0x1ee7cd. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASProjoFixe@4": {
+      "??1ASProjoFixe@@UAE@XZ": {
         "va": 279898288,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1ee883."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASProjoFixe vtable at RVA 0x2fcce0, slot 3, points to entry RVA 0x1ee880. Registration at RVA 0x1ed63a passes placement callback RVA 0x1ee7c0, which installs the table at RVA 0x1ee7cd. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "0f1c75da86d82a408f15c5e48d4be6a3c7d1a8ddc4158868eaa3c172b754140d"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "6ad36d13e08080c08a703dd8acb16319f1c6f1ab5847fc272d002f907d51f523"
     }
   },
   {
@@ -20662,6 +21221,21 @@
     "id": "versus-ucommandlet-internal-constructor-copy-1ee920",
     "offset": 2025760,
     "size": 63,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Another copy of the Versus function at RVA 0x3e3a0 (unit versus-ucommandlet-internal-constructor): the retail bytes at RVA 0x1ee920 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "efeeccbb8b7f4968610472a24c3a3a66c9a09f4d008ffa311f6975598c2a060a",
+      "inputs_sha256": "d1c9996f1036c70357098a5b02dc316b43b210a2a031f66ccd6f393849f64a20"
+    },
     "inputs": [
       "src/versus_commandlet_polys_placement.cpp",
       "src/versus_build.h",
@@ -20670,12 +21244,21 @@
       "src/unreal_name.h",
       "src/unreal_math.h",
       "src/versus_poly.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_memory_operators.h"
     ],
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_commandlet_polys_placement.obj src/versus_commandlet_polys_placement.cpp",
     "rebuilt_symbol": "?InternalConstructor@UCommandlet@@SAXPAX@Z",
-    "identification": "Another copy of the Versus function at RVA 0x3e3a0 (unit versus-ucommandlet-internal-constructor): the retail bytes at RVA 0x1ee920 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_commandlet_polys_placement_70lgx.obj src/versus_commandlet_polys_placement.cpp",
+    "link_bindings": {
+      "__ehhandler$?InternalConstructor@UCommandlet@@SAXPAX@Z": {
+        "va": 280842561,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0UCommandlet@@QAE@XZ": {
+        "va": 279898464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "ltcg_link": {
       "roots": [
         "?InternalConstructor@UServerCommandlet@@SAXPAX@Z",
@@ -20689,7 +21272,6 @@
         "??1UCommandlet@@UAE@XZ",
         "??1UObject@@UAE@XZ",
         "??1UServerCommandlet@@UAE@XZ",
-        "??3@YAXPAX@Z",
         "??_L@YGXPAXIHP6EX0@Z1@Z",
         "??_M@YGXPAXIHP6EX0@Z@Z",
         "?AddRef@FUnknown@@UAGKXZ",
@@ -20721,8 +21303,8 @@
         "___CxxFrameHandler",
         "__except_list"
       ],
-      "rebuilt_offset": 1280,
-      "rebuilt_address": 268439808,
+      "rebuilt_offset": 1296,
+      "rebuilt_address": 268439824,
       "fields": [
         [
           3,
@@ -20736,32 +21318,9 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?InternalConstructor@UCommandlet@@SAXPAX@Z": 268440609,
+        "__ehhandler$?InternalConstructor@UCommandlet@@SAXPAX@Z": 268440657,
         "??0UCommandlet@@QAE@XZ": 268439632
       }
-    },
-    "link_bindings": {
-      "__ehhandler$?InternalConstructor@UCommandlet@@SAXPAX@Z": {
-        "va": 280842561,
-        "basis": "Function-specific x86 unwind frame. The state transitions and actions match the registered placement callback in the locked image."
-      },
-      "??0UCommandlet@@QAE@XZ": {
-        "va": 279898464,
-        "basis": "The previously receipted UCommandlet base constructor, also emitted by this translation unit."
-      }
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/GL"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
-    },
-    "match": {
-      "bytes_sha256": "efeeccbb8b7f4968610472a24c3a3a66c9a09f4d008ffa311f6975598c2a060a",
-      "inputs_sha256": "f792551770c277d8cd3f457154fbb6fb6699927d224ee7b67a024e5285d359bf"
     }
   },
   {
@@ -20938,33 +21497,44 @@
     "offset": 2025984,
     "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_sbase_string_destructors.cpp",
+      "src/versus_member_array_types.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_malloc.h",
+      "src/versus_memory_operators.h"
     ],
-    "rebuilt_symbol": "@delete_USPersistentData@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "rebuilt_symbol": "??_GUSPersistentData@@UAEPAXI@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_sbase_string_destructors_70gx.obj src/versus_sbase_string_destructors.cpp",
     "identification": "Stock USPersistentData vtable at RVA 0x2fcc88, slot 3, points to entry RVA 0x1eea00. Calls the class destructor, conditionally frees the receiver through the engine allocator, returns the receiver and pops the stack flag. Both branches converge before the final return.",
+    "coff_alignment": 16,
     "link_bindings": {
-      "@destroy_USPersistentData@4": {
+      "??1USPersistentData@@UAE@XZ": {
         "va": 279898672,
-        "basis": "Direct destructor call on the receiver before inspecting the deletion flag. Destination is in the stock .text section at RVA 0x1eea30."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_engine_allocator": {
+      "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Global allocator loaded on the conditional release path. Its virtual slot 2 receives the original object pointer."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "a1f198eb0a1a35403e84a145e410859147e5482e0f9bb950337a7361eb443726"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "04521fa0a40e3b17e98aae405aaea40425ec17d785aa885cc2945343b274d903"
     }
   },
   {
@@ -20981,7 +21551,8 @@
       "src/unreal_math.h",
       "src/versus_static_mesh_arrays.h",
       "src/versus_array_storage.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_memory_operators.h"
     ],
     "rebuilt_symbol": "??1USPersistentData@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -20989,7 +21560,7 @@
     "identification": "Destructor of an SBase script class, called by the scalar deleting destructor in the class's vtable. The members it destroys are the string and array members the retail script package declares at those offsets",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L1821": {
+      "$L1834": {
         "va": 280826460,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -21032,7 +21603,7 @@
     },
     "match": {
       "bytes_sha256": "ff1769d8bf5a1c1808fe921ccaeda7bcf7f260d401ee561882fdaa4a10ead381",
-      "inputs_sha256": "028ea2124f890c8cb18e5d224c42c1a11efc80a0ed87cc25a6af37307e3d6d98"
+      "inputs_sha256": "439eeeb5f91acca811cd0e4dd00247f7dd1023aceeaa402e54521ee6cc6b84f8"
     }
   },
   {
@@ -21074,39 +21645,120 @@
     "offset": 2026288,
     "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_sbase_event_actor_destructors.cpp",
+      "src/versus_member_array_types.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_malloc.h",
+      "src/versus_memory_operators.h"
     ],
-    "rebuilt_symbol": "@delete_ASMagicEvent@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "rebuilt_symbol": "??_GASMagicEvent@@UAEPAXI@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /c /Folocal/versus_sbase_event_actor_destructors_70lgxob1.obj src/versus_sbase_event_actor_destructors.cpp",
     "identification": "Stock ASMagicEvent vtable at RVA 0x2fcb50, slot 3, points to entry RVA 0x1eeb30. Calls the class destructor, conditionally frees the receiver through the engine allocator, returns the receiver and pops the stack flag. Both branches converge before the final return.",
     "link_bindings": {
-      "@destroy_ASMagicEvent@4": {
+      "??1ASMagicEvent@@UAE@XZ": {
         "va": 279898976,
-        "basis": "Direct destructor call on the receiver before inspecting the deletion flag. Destination is in the stock .text section at RVA 0x1eeb60."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_engine_allocator": {
+      "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Global allocator loaded on the conditional release path. Its virtual slot 2 receives the original object pointer."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "ltcg_link": {
+      "roots": [
+        "??_GASMagicEvent@@UAEPAXI@Z",
+        "??_GASObjective@@UAEPAXI@Z"
+      ],
+      "stubs": [
+        "??1AActor@@UAE@XZ",
+        "??1FString@@QAE@XZ",
+        "?AddRef@FUnknown@@UAGKXZ",
+        "?Destroy@UObject@@UAEXXZ",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
+        "?Release@FUnknown@@UAGKXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?VirtualSlot10@UObject@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot12@UObject@@UAEXXZ",
+        "?VirtualSlot13@UObject@@UAEXXZ",
+        "?VirtualSlot14@UObject@@UAEXXZ",
+        "?VirtualSlot15@UObject@@UAEXXZ",
+        "?VirtualSlot16@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot18@UObject@@UAEXXZ",
+        "?VirtualSlot19@UObject@@UAEXXZ",
+        "?VirtualSlot20@UObject@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?VirtualSlot8@UObject@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1200,
+      "rebuilt_address": 268439728,
+      "fields": [
+        [
+          4,
+          "rel32",
+          "??1ASMagicEvent@@UAE@XZ"
+        ],
+        [
+          17,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "??1ASMagicEvent@@UAE@XZ": 268439584,
+        "?GMalloc@@3PAVFMalloc@@A": 268440676
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX",
+        "/Ob1"
+      ]
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "9343367cf5bd2db80190fbbe4d1c06224a5b2b242851a5aae0cacb882df00c39"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "e21c46b4741543cdeda57522380f4ca6fac8e3010818fae2971ad8a3e35b82cf"
     }
   },
   {
     "id": "versus-multi-member-destructors-1eeb60",
     "offset": 2026336,
     "size": 143,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "ASMagicEvent::~ASMagicEvent runs UObject::ConditionalDestroy, then destroys its array and string members and calls the parent's destructor. The class comes from the vtable it installs and its placement constructor or deleting destructor; member names, element types and offsets come from the script package.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8cd1872a2cb13ab48b968b9d0e926f28119887f33fdf9cb500c0fb4271c140cb",
+      "inputs_sha256": "80518d7e128782dd152861025195cc99ac05f760a537885ef119ffbf3f3dd0c5"
+    },
     "inputs": [
       "src/versus_sbase_event_actor_destructors.cpp",
       "src/versus_member_array_types.h",
@@ -21117,12 +21769,11 @@
       "src/unreal_math.h",
       "src/versus_static_mesh_arrays.h",
       "src/versus_array_storage.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_memory_operators.h"
     ],
     "rebuilt_symbol": "??1ASMagicEvent@@UAE@XZ",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_sbase_event_actor_destructors_70lxob1.obj src/versus_sbase_event_actor_destructors.cpp",
-    "identification": "ASMagicEvent::~ASMagicEvent runs UObject::ConditionalDestroy, then destroys its array and string members and calls the parent's destructor. The class comes from the vtable it installs and its placement constructor or deleting destructor; member names, element types and offsets come from the script package.",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /c /Folocal/versus_sbase_event_actor_destructors_70lgxob1.obj src/versus_sbase_event_actor_destructors.cpp",
     "link_bindings": {
       "__ehhandler$??1ASMagicEvent@@UAE@XZ": {
         "va": 280817698,
@@ -21156,7 +21807,6 @@
       "stubs": [
         "??1AActor@@UAE@XZ",
         "??1FString@@QAE@XZ",
-        "??3@YAXPAX@Z",
         "?AddRef@FUnknown@@UAGKXZ",
         "?Destroy@UObject@@UAEXXZ",
         "?GMalloc@@3PAVFMalloc@@A",
@@ -21218,29 +21868,15 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$??1ASMagicEvent@@UAE@XZ": 268440354,
+        "__ehhandler$??1ASMagicEvent@@UAE@XZ": 268440370,
         "??_7ASMagicEvent@@6B@+0x24": 268443684,
-        "??1?$TArray@UFWaitingEvent@@@@QAE@XZ": 268439904,
-        "??1?$TArray@UFEventGroup@@@@QAE@XZ": 268439792,
-        "??1AActor@@UAE@XZ": 268440256
+        "??1?$TArray@UFWaitingEvent@@@@QAE@XZ": 268439920,
+        "??1?$TArray@UFEventGroup@@@@QAE@XZ": 268439808,
+        "??1AActor@@UAE@XZ": 268440272
       },
       "exported_vtables": [
         "??_7ASMagicEvent@@6B@"
       ]
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/GL",
-        "/Ob1"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "8cd1872a2cb13ab48b968b9d0e926f28119887f33fdf9cb500c0fb4271c140cb",
-      "inputs_sha256": "ccc25473fa72e0858ae32d1e0b30831d4b7da26bb44b9accf2fe7263679e1eb4"
     }
   },
   {
@@ -21470,6 +22106,24 @@
     }
   },
   {
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "id": "versus-mesh-animation-named-bone-array-destructor",
+    "offset": 2026688,
+    "size": 100,
+    "identification": "TArray<FNamedBone> destructor, folded with TArray<FMeshAnimNotify>. UMeshAnimation releases RefBones at +0x2c through this body, and FMeshAnimSeq releases its Notifys at +0x1c through the same body. Both have trivial 12-byte elements, remove all elements via FArray::Remove, and release the storage through GMalloc. Controls in order: VC7.1 speed (27 non-address bytes differ), VC7.0 size (57 bytes), VC7.0 ordinary COFF (99 bytes), and VC7.0 without exception handling (absent).",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "a2bf06828b45aeccc5c4fa9d8003c5ceacff9e7b30eec90570f98c9156632bfa",
+      "inputs_sha256": "6a0f045aa63c6830502fea8407bc689a5d223c01799856f1582856512bf81cbe"
+    },
     "inputs": [
       "src/versus_mesh_animation_destructor.cpp",
       "src/versus_build.h",
@@ -21481,22 +22135,31 @@
       "src/versus_animation_sequence.h",
       "src/versus_static_mesh_arrays.h",
       "src/versus_array_storage.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_memory_operators.h"
     ],
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_mesh_animation_destructor.obj src/versus_mesh_animation_destructor.cpp",
-    "id": "versus-mesh-animation-named-bone-array-destructor",
-    "offset": 2026688,
-    "size": 100,
     "rebuilt_symbol": "??1?$TArray@UFNamedBone@@@@QAE@XZ",
-    "identification": "TArray<FNamedBone> destructor, folded with TArray<FMeshAnimNotify>. UMeshAnimation releases RefBones at +0x2c through this body, and FMeshAnimSeq releases its Notifys at +0x1c through the same body. Both have trivial 12-byte elements, remove all elements via FArray::Remove, and release the storage through GMalloc. Controls in order: VC7.1 speed (27 non-address bytes differ), VC7.0 size (57 bytes), VC7.0 ordinary COFF (99 bytes), and VC7.0 without exception handling (absent).",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_mesh_animation_destructor_70lgx.obj src/versus_mesh_animation_destructor.cpp",
+    "link_bindings": {
+      "__ehhandler$??1?$TArray@UFNamedBone@@@@QAE@XZ": {
+        "va": 280807400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "ltcg_link": {
       "roots": [
         "??1UMeshAnimation@@UAE@XZ"
       ],
       "stubs": [
         "??1UObject@@UAE@XZ",
-        "??3@YAXPAX@Z",
         "?AddRef@FUnknown@@UAGKXZ",
         "?Destroy@UObject@@UAEXXZ",
         "?FindAnimSeq@UMeshAnimation@@UAEPAUFMeshAnimSeq@@VFName@@@Z",
@@ -21526,8 +22189,8 @@
         "___CxxFrameHandler",
         "__except_list"
       ],
-      "rebuilt_offset": 1248,
-      "rebuilt_address": 268439776,
+      "rebuilt_offset": 1264,
+      "rebuilt_address": 268439792,
       "fields": [
         [
           9,
@@ -21546,37 +22209,10 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$??1?$TArray@UFNamedBone@@@@QAE@XZ": 268440520,
-        "?Remove@FArray@@QAEXHHH@Z": 268440491,
-        "?GMalloc@@3PAVFMalloc@@A": 268440486
+        "__ehhandler$??1?$TArray@UFNamedBone@@@@QAE@XZ": 268440536,
+        "?Remove@FArray@@QAEXHHH@Z": 268440506,
+        "?GMalloc@@3PAVFMalloc@@A": 268440501
       }
-    },
-    "link_bindings": {
-      "__ehhandler$??1?$TArray@UFNamedBone@@@@QAE@XZ": {
-        "va": 280807400,
-        "basis": "Function-specific one-state MSVC x86 unwind handler, independently checked for each image."
-      },
-      "?Remove@FArray@@QAEXHHH@Z": {
-        "va": 277944768,
-        "basis": "The verified FArray::Remove receives zero, array size and element size."
-      },
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 281492464,
-        "basis": "The engine GMalloc global supplies its established Free method."
-      }
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/GL"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
-    },
-    "match": {
-      "bytes_sha256": "a2bf06828b45aeccc5c4fa9d8003c5ceacff9e7b30eec90570f98c9156632bfa",
-      "inputs_sha256": "b3e9c2992cee31062a0f51719057f7fe8d40558e6d1e6a206fab85b456b76589"
     }
   },
   {
@@ -21837,36 +22473,83 @@
   },
   {
     "id": "delete-asliftdoor",
-    "size": 33,
     "offset": 2026864,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASLiftDoor@8",
+    "rebuilt_symbol": "??_GASLiftDoor@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASLiftDoor vtable at RVA 0x2fca10, slot 3, points to entry RVA 0x1eed70. Registration at RVA 0x1ed52d passes placement callback RVA 0x1eed50, which installs the table at RVA 0x1eed5d. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASLiftDoor@4": {
+      "??1ASLiftDoor@@UAE@XZ": {
         "va": 279899552,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1eed73."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASLiftDoor vtable at RVA 0x2fca10, slot 3, points to entry RVA 0x1eed70. Registration at RVA 0x1ed52d passes placement callback RVA 0x1eed50, which installs the table at RVA 0x1eed5d. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "9003bb64e89df7e5dd7e877a39a9341ee4a3cdc34f0858262b2b338d27a517a6"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "f9e8a665c8815a19efe7b12704d5859743ffa0a0890c1fcf8fcfe79fdb3a1f80"
     }
   },
   {
@@ -22561,33 +23244,80 @@
     "offset": 2027568,
     "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASInfirmary@8",
+    "rebuilt_symbol": "??_GASInfirmary@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
     "identification": "Stock ASInfirmary vtable at RVA 0x2fc798, slot 3, points to entry RVA 0x1ef030. Calls the class destructor, conditionally frees the receiver through the engine allocator, returns the receiver and pops the stack flag. Both branches converge before the final return.",
     "link_bindings": {
-      "@destroy_ASInfirmary@4": {
+      "??1ASInfirmary@@UAE@XZ": {
         "va": 279900256,
-        "basis": "Direct destructor call on the receiver before inspecting the deletion flag. Destination is in the stock .text section at RVA 0x1ef060."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_engine_allocator": {
+      "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Global allocator loaded on the conditional release path. Its virtual slot 2 receives the original object pointer."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "f88ea08636431e929f0907319be2766e2bf6d9402ac6228b77b9838c3d84730b"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "a0fee0428e59ea1085112a27551eca8cb1bdbd2347e6848a09bff4d816b837a4"
     }
   },
   {
@@ -22683,6 +23413,21 @@
     "id": "versus-ucommandlet-internal-constructor-copy-1ef0d0",
     "offset": 2027728,
     "size": 63,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Another copy of the Versus function at RVA 0x3e3a0 (unit versus-ucommandlet-internal-constructor): the retail bytes at RVA 0x1ef0d0 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "efeeccbb8b7f4968610472a24c3a3a66c9a09f4d008ffa311f6975598c2a060a",
+      "inputs_sha256": "121cca95ce6e8da18280e861cc9ecd17e0ef4eb552715a0b699621d957f65162"
+    },
     "inputs": [
       "src/versus_commandlet_polys_placement.cpp",
       "src/versus_build.h",
@@ -22691,12 +23436,21 @@
       "src/unreal_name.h",
       "src/unreal_math.h",
       "src/versus_poly.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_memory_operators.h"
     ],
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_commandlet_polys_placement.obj src/versus_commandlet_polys_placement.cpp",
     "rebuilt_symbol": "?InternalConstructor@UCommandlet@@SAXPAX@Z",
-    "identification": "Another copy of the Versus function at RVA 0x3e3a0 (unit versus-ucommandlet-internal-constructor): the retail bytes at RVA 0x1ef0d0 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_commandlet_polys_placement_70lgx.obj src/versus_commandlet_polys_placement.cpp",
+    "link_bindings": {
+      "__ehhandler$?InternalConstructor@UCommandlet@@SAXPAX@Z": {
+        "va": 280842561,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0UCommandlet@@QAE@XZ": {
+        "va": 279900432,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "ltcg_link": {
       "roots": [
         "?InternalConstructor@UServerCommandlet@@SAXPAX@Z",
@@ -22710,7 +23464,6 @@
         "??1UCommandlet@@UAE@XZ",
         "??1UObject@@UAE@XZ",
         "??1UServerCommandlet@@UAE@XZ",
-        "??3@YAXPAX@Z",
         "??_L@YGXPAXIHP6EX0@Z1@Z",
         "??_M@YGXPAXIHP6EX0@Z@Z",
         "?AddRef@FUnknown@@UAGKXZ",
@@ -22742,8 +23495,8 @@
         "___CxxFrameHandler",
         "__except_list"
       ],
-      "rebuilt_offset": 1280,
-      "rebuilt_address": 268439808,
+      "rebuilt_offset": 1296,
+      "rebuilt_address": 268439824,
       "fields": [
         [
           3,
@@ -22757,32 +23510,9 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?InternalConstructor@UCommandlet@@SAXPAX@Z": 268440609,
+        "__ehhandler$?InternalConstructor@UCommandlet@@SAXPAX@Z": 268440657,
         "??0UCommandlet@@QAE@XZ": 268439632
       }
-    },
-    "link_bindings": {
-      "__ehhandler$?InternalConstructor@UCommandlet@@SAXPAX@Z": {
-        "va": 280842561,
-        "basis": "Function-specific x86 unwind frame. The state transitions and actions match the registered placement callback in the locked image."
-      },
-      "??0UCommandlet@@QAE@XZ": {
-        "va": 279900432,
-        "basis": "The previously receipted UCommandlet base constructor, also emitted by this translation unit."
-      }
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/GL"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
-    },
-    "match": {
-      "bytes_sha256": "efeeccbb8b7f4968610472a24c3a3a66c9a09f4d008ffa311f6975598c2a060a",
-      "inputs_sha256": "b926c0c4d416213dcccc3f08371b6c02c8a97da0a61b18422083b76d06e579a0"
     }
   },
   {
@@ -22954,33 +23684,45 @@
     "offset": 2027920,
     "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_szone_tips_destructor.cpp",
+      "src/versus_build.h",
+      "src/versus_szone_tips.h",
+      "src/unreal_actor.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/unreal_object.h",
+      "src/unreal_name.h",
+      "src/versus_ltcg.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASZoneTips@8",
+    "rebuilt_symbol": "??_GASZoneTips@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_szone_tips_destructor_71gx.obj src/versus_szone_tips_destructor.cpp",
     "identification": "Stock ASZoneTips vtable at RVA 0x2fc660, slot 3, points to entry RVA 0x1ef190. Calls the class destructor, conditionally frees the receiver through the engine allocator, returns the receiver and pops the stack flag. Both branches converge before the final return.",
     "link_bindings": {
-      "@destroy_ASZoneTips@4": {
+      "??1ASZoneTips@@UAE@XZ": {
         "va": 279900608,
-        "basis": "Direct destructor call on the receiver before inspecting the deletion flag. Destination is in the stock .text section at RVA 0x1ef1c0."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_engine_allocator": {
+      "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Global allocator loaded on the conditional release path. Its virtual slot 2 receives the original object pointer."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "50a3ffaf3b5812a1bfb138fbcd3504055c45fd11c0a2ba6775fc918d54b593b6"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "0a9caab6e1dfab8650a199a7328b0fe098a91d0430c0e2b3f9cb5cf531a8b7c4"
     }
   },
   {
@@ -22989,15 +23731,17 @@
     "size": 161,
     "inputs": [
       "src/versus_szone_tips_destructor.cpp",
+      "src/versus_build.h",
+      "src/versus_szone_tips.h",
       "src/unreal_actor.h",
       "src/unreal_containers.h",
-      "src/unreal_math.h",
-      "src/unreal_name.h",
-      "src/unreal_object.h",
       "src/unreal_types.h",
-      "src/versus_build.h",
+      "src/unreal_math.h",
+      "src/unreal_object.h",
+      "src/unreal_name.h",
       "src/versus_ltcg.h",
-      "src/versus_szone_tips.h"
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "??1ASZoneTips@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -23040,7 +23784,7 @@
     },
     "match": {
       "bytes_sha256": "1666ff228acb52f69ef39969836a594e23a518e33777ed3d0bd8576885e0614f",
-      "inputs_sha256": "a84b54afcce4669b552fc27b4170e5ca90d4d08b22bda4148e37018fa8e8ce07"
+      "inputs_sha256": "0587d568916db2bafb8122bfeae09ff0734caf6df0e4b01ce2bb67ab888312a1"
     }
   },
   {
@@ -23079,36 +23823,83 @@
   },
   {
     "id": "delete-asflashgen",
-    "size": 33,
     "offset": 2028176,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASFlashGen@8",
+    "rebuilt_symbol": "??_GASFlashGen@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASFlashGen vtable at RVA 0x2fc528, slot 3, points to entry RVA 0x1ef290. Registration at RVA 0x1ed3c5 passes placement callback RVA 0x1ef270, which installs the table at RVA 0x1ef27d. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASFlashGen@4": {
+      "??1ASFlashGen@@UAE@XZ": {
         "va": 279900864,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1ef293."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASFlashGen vtable at RVA 0x2fc528, slot 3, points to entry RVA 0x1ef290. Registration at RVA 0x1ed3c5 passes placement callback RVA 0x1ef270, which installs the table at RVA 0x1ef27d. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "cb9a78ae30a0397ccc5f84287d90438c6d437c0d584afa225605a003f12089df"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "04b768639ca2af1a1a5301c3caa3140a3b5249270cc98f79005426ef1ab20775"
     }
   },
   {
@@ -23977,36 +24768,83 @@
   },
   {
     "id": "delete-asweapon",
-    "size": 33,
     "offset": 2029136,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASWeapon@8",
+    "rebuilt_symbol": "??_GASWeapon@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASWeapon vtable at RVA 0x2fc208, slot 3, points to entry RVA 0x1ef650. Registration at RVA 0x1ed1a7 passes placement callback RVA 0x1ef880, which installs the table at RVA 0x1ef88d. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASWeapon@4": {
+      "??1ASWeapon@@UAE@XZ": {
         "va": 279901824,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1ef653."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASWeapon vtable at RVA 0x2fc208, slot 3, points to entry RVA 0x1ef650. Registration at RVA 0x1ed1a7 passes placement callback RVA 0x1ef880, which installs the table at RVA 0x1ef88d. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "c16d70b350ebc2598f6a972d36b177449206a102484135e289d70b05be2e60e2"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "674596e1059a3d61c39457bbc1b2396b01671989981b3cf62ad5e1efc0f4aa7a"
     }
   },
   {
@@ -24307,33 +25145,80 @@
     "offset": 2029536,
     "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASWeaponAttaque@8",
+    "rebuilt_symbol": "??_GASWeaponAttaque@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
     "identification": "Stock ASWeaponAttaque vtable at RVA 0x2fbf98, slot 3, points to entry RVA 0x1ef7e0. Calls the class destructor, conditionally frees the receiver through the engine allocator, returns the receiver and pops the stack flag. Both branches converge before the final return.",
     "link_bindings": {
-      "@destroy_ASWeaponAttaque@4": {
+      "??1ASWeaponAttaque@@UAE@XZ": {
         "va": 279902224,
-        "basis": "Direct destructor call on the receiver before inspecting the deletion flag. Destination is in the stock .text section at RVA 0x1ef810."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_engine_allocator": {
+      "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Global allocator loaded on the conditional release path. Its virtual slot 2 receives the original object pointer."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "e64c029e1f4e56d7f9758ebf9a6add9a1b12d4a06520e4407021b86d1ec1eaf6"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "9dd42aa3073ac161d0ada59b5c640291e3345e70bbfec25dc596a0b04ffcb386"
     }
   },
   {
@@ -24495,36 +25380,83 @@
   },
   {
     "id": "delete-asweapondefensedummy",
-    "size": 33,
     "offset": 2029760,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASWeaponDefenseDummy@8",
+    "rebuilt_symbol": "??_GASWeaponDefenseDummy@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASWeaponDefenseDummy vtable at RVA 0x2fbe60, slot 3, points to entry RVA 0x1ef8c0. Registration at RVA 0x1ed14b passes placement callback RVA 0x1ef8a0, which installs the table at RVA 0x1ef8ad. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASWeaponDefenseDummy@4": {
+      "??1ASWeaponDefenseDummy@@UAE@XZ": {
         "va": 279902448,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1ef8c3."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASWeaponDefenseDummy vtable at RVA 0x2fbe60, slot 3, points to entry RVA 0x1ef8c0. Registration at RVA 0x1ed14b passes placement callback RVA 0x1ef8a0, which installs the table at RVA 0x1ef8ad. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "41b0732c8d85ea8ec0a69cc951e334be7313026ea4ede8eee1bfb2234c442abc"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "5ae5efb24afa15735ecc48b9f113ad2f7b4a1af86df815072af330405f235e9a"
     }
   },
   {
@@ -25055,33 +25987,80 @@
     "offset": 2030368,
     "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASTriggerInteraction@8",
+    "rebuilt_symbol": "??_GASTriggerInteraction@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
     "identification": "Stock ASTriggerInteraction vtable at RVA 0x2fbab0, slot 3, points to entry RVA 0x1efb20. Calls the class destructor, conditionally frees the receiver through the engine allocator, returns the receiver and pops the stack flag. Both branches converge before the final return.",
     "link_bindings": {
-      "@destroy_ASTriggerInteraction@4": {
+      "??1ASTriggerInteraction@@UAE@XZ": {
         "va": 279903056,
-        "basis": "Direct destructor call on the receiver before inspecting the deletion flag. Destination is in the stock .text section at RVA 0x1efb50."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_engine_allocator": {
+      "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Global allocator loaded on the conditional release path. Its virtual slot 2 receives the original object pointer."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "6b9f6e8143cf216eecde27435607135d3011a119d9677b57caeb3a06c8638562"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "d14c9bdc9a9d1812c8c4fd4173daa9c9d5a469823b9aff913dff1156d43de8bc"
     }
   },
   {
@@ -25209,36 +26188,83 @@
   },
   {
     "id": "delete-asstickycamemitter",
-    "size": 33,
     "offset": 2030576,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASStickyCamEmitter@8",
+    "rebuilt_symbol": "??_GASStickyCamEmitter@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASStickyCamEmitter vtable at RVA 0x2fb968, slot 3, points to entry RVA 0x1efbf0. Registration at RVA 0x1ecfdb passes placement callback RVA 0x1efbc0, which installs the table at RVA 0x1efbe1. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASStickyCamEmitter@4": {
+      "??1ASStickyCamEmitter@@UAE@XZ": {
         "va": 279903264,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1efbf3."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASStickyCamEmitter vtable at RVA 0x2fb968, slot 3, points to entry RVA 0x1efbf0. Registration at RVA 0x1ecfdb passes placement callback RVA 0x1efbc0, which installs the table at RVA 0x1efbe1. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "7ea30339624d16f8b8716c93fe4bce4297fb4fe850f2354594eefb998d67d37e"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "535be43ab42b0c98601b7cdcf66c9904f9b09c971cc8fec8d1621b6aef9a3dcb"
     }
   },
   {
@@ -25366,36 +26392,83 @@
   },
   {
     "id": "delete-asgadget",
-    "size": 33,
     "offset": 2030768,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASGadget@8",
+    "rebuilt_symbol": "??_GASGadget@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASGadget vtable at RVA 0x2fb830, slot 3, points to entry RVA 0x1efcb0. Registration at RVA 0x1ebbcd passes placement callback RVA 0x1f2fb0, which installs the table at RVA 0x1f2fbd. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASGadget@4": {
+      "??1ASGadget@@UAE@XZ": {
         "va": 279903456,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1efcb3."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASGadget vtable at RVA 0x2fb830, slot 3, points to entry RVA 0x1efcb0. Registration at RVA 0x1ebbcd passes placement callback RVA 0x1f2fb0, which installs the table at RVA 0x1f2fbd. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "471f0c118fad3b079dc43eeb40e06504c3f118f7f0f65580c38b70aaefc59386"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "19356d968e33d5c47fcb0564f78979e0825f258b04bae8a72eec20744a34ecad"
     }
   },
   {
@@ -25689,36 +26762,83 @@
   },
   {
     "id": "delete-assmokelaunchemitter",
-    "size": 33,
     "offset": 2031152,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASSmokeLaunchEmitter@8",
+    "rebuilt_symbol": "??_GASSmokeLaunchEmitter@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASSmokeLaunchEmitter vtable at RVA 0x2fb5b0, slot 3, points to entry RVA 0x1efe30. Registration at RVA 0x1ecf26 passes placement callback RVA 0x1efe00, which installs the table at RVA 0x1efe21. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASSmokeLaunchEmitter@4": {
+      "??1ASSmokeLaunchEmitter@@UAE@XZ": {
         "va": 279903840,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1efe33."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASSmokeLaunchEmitter vtable at RVA 0x2fb5b0, slot 3, points to entry RVA 0x1efe30. Registration at RVA 0x1ecf26 passes placement callback RVA 0x1efe00, which installs the table at RVA 0x1efe21. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "bb273966eb5485838803312f69ec119a93a93e302107fee24f431033bf9b16d5"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "4ab4e8103eaa1c8baf1e33e199b125c2a6ac6bc106cbaa00852f8a2d37af945c"
     }
   },
   {
@@ -25846,36 +26966,83 @@
   },
   {
     "id": "delete-assmokeemitter",
-    "size": 33,
     "offset": 2031360,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASSmokeEmitter@8",
+    "rebuilt_symbol": "??_GASSmokeEmitter@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASSmokeEmitter vtable at RVA 0x2fb468, slot 3, points to entry RVA 0x1eff00. Registration at RVA 0x1ecece passes placement callback RVA 0x1efed0, which installs the table at RVA 0x1efef1. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASSmokeEmitter@4": {
+      "??1ASSmokeEmitter@@UAE@XZ": {
         "va": 279904048,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1eff03."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASSmokeEmitter vtable at RVA 0x2fb468, slot 3, points to entry RVA 0x1eff00. Registration at RVA 0x1ecece passes placement callback RVA 0x1efed0, which installs the table at RVA 0x1efef1. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "d8287a8c617367b9bf2f8ae0608f721b1b0d13247e486f91c532ab52030a38a0"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "a3e2a8fd230a5ede7aeebcd6b78698511b3e5bbf6aa562995f8585af49ba90df"
     }
   },
   {
@@ -26003,36 +27170,83 @@
   },
   {
     "id": "delete-assavedmove",
-    "size": 33,
     "offset": 2031552,
+    "size": 33,
     "inputs": [
-      "src/versus_deleting_destructors.c"
+      "src/versus_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_field.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_function.h",
+      "src/unreal_interaction.h",
+      "src/unreal_property.h",
+      "src/versus_core_classes.h",
+      "src/versus_net_channel.h",
+      "src/versus_engine_classes.h",
+      "src/unreal_actor.h",
+      "src/versus_ltcg.h",
+      "src/versus_commandlet.h",
+      "src/unreal_pawn.h",
+      "src/versus_canvas.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_texture_format.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_cubemap.h",
+      "src/versus_softbody.h",
+      "src/versus_magma_interaction.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_gui_classes.h",
+      "src/versus_gui_list_types.h",
+      "src/versus_script_delegate.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_player_camera.h",
+      "src/versus_player_profile.h",
+      "src/versus_softbody_classes.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_ASSavedMove@8",
+    "rebuilt_symbol": "??_GASSavedMove@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_deleting_destructors.obj src/versus_deleting_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_object_destructors_71gx.obj src/versus_object_destructors.cpp",
+    "identification": "Stock ASSavedMove vtable at RVA 0x2fb330, slot 3, points to entry RVA 0x1effc0. Registration at RVA 0x1ece76 passes placement callback RVA 0x1effa0, which installs the table at RVA 0x1effad. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "_engine_allocator": {
-        "va": 281492464,
-        "basis": "Conditional free passes the original receiver to slot 2 of the shared engine allocator."
-      },
-      "@destroy_ASSavedMove@4": {
+      "??1ASSavedMove@@UAE@XZ": {
         "va": 279904240,
-        "basis": "Direct call to the class destructor before testing the deletion flag, at RVA 0x1effc3."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Stock ASSavedMove vtable at RVA 0x2fb330, slot 3, points to entry RVA 0x1effc0. Registration at RVA 0x1ece76 passes placement callback RVA 0x1effa0, which installs the table at RVA 0x1effad. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "464278a52a4715613973614de3b3d5f6ec339ceaacfdd2d2320c551e89abe0bc"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "d98e81a21a2f40addc1cbb1d710ef194e748c5918ca73dc8babd47121c4d9591"
     }
   },
   {

@@ -13,7 +13,7 @@ inline FVector FVector::operator-=(const FVector &V)
 }
 
 // 0x57830 (versus_scene_render_memory.cpp)
-__declspec(noinline) void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
+__declspec(noinline) inline void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 {
     while (TopChunk != NewTopChunk) {
         FTaggedMemory *RemoveChunk = TopChunk;

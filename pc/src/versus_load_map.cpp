@@ -2,7 +2,7 @@
 #include "versus_load_map_layout.h"
 
 // Globals of the engine; names inferred from their use.
-extern UBOOL GIsRunning;
+extern UBOOL GIsLoadingGameMap;
 extern INT GPendingFlushCount;              // 0x10c92470
 extern double GTravelStartTime;             // 0x10c92478
 extern TCHAR LocalizeDefaultLanguage[];
@@ -20,7 +20,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
     {
         INT Result = 0;
 
-        GIsRunning = appStricmp(*URL.Map, L"Entry") && appStricmp(*URL.Map, L"Entry.sdc")
+        GIsLoadingGameMap = appStricmp(*URL.Map, L"Entry") && appStricmp(*URL.Map, L"Entry.sdc")
             && appStricmp(*URL.Map, L"Entry.sds");
         appSeconds();
         Error = L"";
@@ -475,7 +475,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
             INT i;
             for (i = 0; i < Client->Viewports.Num(); i++) {
                 UViewport *Viewport = Client->Viewports(i);
-                GIsRunning = 1;
+                GIsLoadingGameMap = 1;
                 if (GLevel == GEntry)
                     Viewport->Controller->eventLoadMenuClasses(0);
                 else if (GLevel->GetOuter()->GetFName() == NAME_Lobby)

@@ -5,7 +5,6 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 
-
 class FArray
 {
 public:
@@ -72,44 +71,7 @@ struct FRotator { INT Pitch, Yaw, Roll; };
 
 class AActor;
 
-// FMemStack / FMemMark (UE2).
-struct FTaggedMemory
-{
-    FTaggedMemory *Next;
-    INT DataSize;
-    BYTE Data[1];
-};
-class FMemStack
-{
-public:
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-    static FTaggedMemory *UnusedChunks;     // retail 0x10c92574
-    void FreeChunks(FTaggedMemory *NewTopChunk);    // RVA 0x57830
-};
-extern FMemStack GMem;                      // retail 0x10c78bb0
-class FMemMark
-{
-public:
-    FMemMark(FMemStack &InMem)
-    {
-        Mem = &InMem;
-        Top = Mem->Top;
-        SavedChunk = Mem->TopChunk;
-    }
-    void Pop()
-    {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
-        Mem->Top = Top;
-    }
-private:
-    FMemStack *Mem;
-    BYTE *Top;
-    FTaggedMemory *SavedChunk;
-};
+#include "versus_mem_mark.h"
 
 struct FCheckResult
 {
@@ -402,7 +364,7 @@ void Driver_90130(AActor *A, UBOOL C, UBOOL B, UBOOL P) { Escape(&GMem); A->SetC
 // Other retail callers of the helpers, so the linker neither folds their
 // constant arguments nor inlines them.
 #pragma inline_depth(0)
-void Driver_Helpers(AActor *A, AActor *B, FMemStack *M, DWORD F, DWORD X, FVector *V, FTaggedMemory *T)
+void Driver_Helpers(AActor *A, AActor *B, FMemStack *M, DWORD F, DWORD X, FVector *V, FMemStack::FTaggedMemory *T)
 {
     Escape(A->XLevel->Hash->ActorEncroachmentCheck(*M, A, *V, A->Rotation, F, X));
     A->EndTouch(B, F);

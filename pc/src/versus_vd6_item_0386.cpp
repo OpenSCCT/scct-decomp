@@ -32,66 +32,12 @@ extern const TCHAR MemChunk_Tag[];
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-struct FTaggedMemory
-{
-    FTaggedMemory *Next;
-    INT DataSize;
-    BYTE Data[1];
-};
-extern FTaggedMemory *FMemStack_UnusedChunks;
-
-class FMemStack
-{
-public:
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    FTaggedMemory *TopChunk;
-
-    BYTE *AllocateNewChunk(INT MinSize);
-    void FreeChunks(FTaggedMemory *NewTopChunk);
-
-    BYTE *PushBytes(INT AllocSize, INT Align)
-    {
-        BYTE *Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-        Top = Result + AllocSize;
-        if (Top > End)
-        {
-            AllocateNewChunk(AllocSize + Align);
-            Result = (BYTE *)(((INT)Top + (Align - 1)) & ~(Align - 1));
-            Top = Result + AllocSize;
-        }
-        return Result;
-    }
-};
-
-extern FMemStack GMem;
+#include "versus_mem_mark.h"
 
 inline void *operator new(unsigned int Size, FMemStack &Mem)
 {
     return Mem.PushBytes(Size, 8);
 }
-
-class FMemMark
-{
-public:
-    FMemMark(FMemStack &InMem)
-    {
-        Mem = &InMem;
-        Top = Mem->Top;
-        MarkedChunk = Mem->TopChunk;
-    }
-    void Pop()
-    {
-        if (MarkedChunk != Mem->TopChunk)
-            Mem->FreeChunks(MarkedChunk);
-        Mem->Top = Top;
-    }
-private:
-    FMemStack *Mem;
-    BYTE *Top;
-    FTaggedMemory *MarkedChunk;
-};
 
 class AActor;
 class ALevelInfo;
@@ -343,7 +289,7 @@ extern FVector *GZeroVector_10ccacc0;
 __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
 {
     FTaggedMemory *Chunk = 0;
-    for (FTaggedMemory **Link = &FMemStack_UnusedChunks; *Link; Link = &(*Link)->Next)
+    for (FTaggedMemory **Link = &UnusedChunks; *Link; Link = &(*Link)->Next)
     {
         if ((*Link)->DataSize >= MinSize)
         {
@@ -365,14 +311,14 @@ __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     return Top;
 }
 
-void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
+inline void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 {
     while (TopChunk != NewTopChunk)
     {
         FTaggedMemory *Released = TopChunk;
         TopChunk = TopChunk->Next;
-        Released->Next = FMemStack_UnusedChunks;
-        FMemStack_UnusedChunks = Released;
+        Released->Next = UnusedChunks;
+        UnusedChunks = Released;
     }
     if (TopChunk)
     {
@@ -468,11 +414,11 @@ __declspec(noinline) FCheckResult *ULevel::MultiLineCheck(
 
 #pragma inline_depth(0)
 void Driver_11cf80(ULevel *L, FCheckResult *Hit, const FVector *Loc, const FVector *Ext,
-                   DWORD Flags, ALevelInfo *Info, UBOOL bActors, FMemStack *M, FTaggedMemory *Chunk)
+                   DWORD Flags, ALevelInfo *Info, UBOOL bActors, FMemStack *M, FMemStack::FTaggedMemory *Chunk)
 {
     Escape(&GMem);
     Escape(&GMalloc);
-    Escape(&FMemStack_UnusedChunks);
+    Escape(&FMemStack::UnusedChunks);
     M->FreeChunks(Chunk);
     Escape((void *)L->SinglePointCheck(*Hit, *Loc, *Ext, Flags, Info, bActors));
     Escape((void *)L->EncroachingWorldGeometry(*Hit, *Loc, *Ext, Flags, Info));
@@ -484,7 +430,7 @@ void Driver_11d200(ULevel *L, FCheckResult *Hit, AActor *Src, const FVector *End
 {
     Escape(&GMem);
     Escape(&GMalloc);
-    Escape(&FMemStack_UnusedChunks);
+    Escape(&FMemStack::UnusedChunks);
     Escape(&GZeroVector_10ccacc0);
     typedef UBOOL (ULevel::*SingleLineCheckFn)(FCheckResult &, AActor *, const FVector &,
                                                const FVector &, DWORD, const FVector &);

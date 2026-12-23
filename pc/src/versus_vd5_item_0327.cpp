@@ -1,6 +1,7 @@
 // Work item 0327: Versus RVA 0x10c250-0x10c3e0.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_memory_operators.h"
 
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };

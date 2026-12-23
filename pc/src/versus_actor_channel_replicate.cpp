@@ -2,8 +2,6 @@
 #include "versus_actor_channel.h"
 #include "versus_mem_mark.h"
 
-extern FMemStack GMem;
-
 // UActorChannel::ReplicateActor
 void UActorChannel::ReplicateActor()
 {

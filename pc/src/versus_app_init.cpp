@@ -1,5 +1,6 @@
 // versus_app_init.cpp -- the engine core's start-up
 #include "versus_core_misc.h"
+#include "versus_core_memory.h"
 
 // The parts of the core this start-up brings up in turn.
 class FFileManager {
@@ -36,21 +37,6 @@ public:
 };
 FConfigCacheIni *CreateConfigCache();
 
-struct FMemStack {
-    void Init(INT InDefaultChunkSize)
-    {
-        DefaultChunkSize = InDefaultChunkSize;
-        TopChunk = 0;
-        End = 0;
-        Top = 0;
-    }
-
-    BYTE *Top;
-    BYTE *End;
-    INT DefaultChunkSize;
-    void *TopChunk;
-};
-
 class FSharedTable {
 public:
     static FSharedTable *Create(INT Count);
@@ -79,7 +65,6 @@ extern TCHAR GErrorHist[];
 extern TCHAR GIni[1024];
 extern TCHAR GUserIni[];
 extern UBOOL GIsStrict;
-extern FMemStack GMem;
 extern FSharedTable *GSharedTable;
 
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);

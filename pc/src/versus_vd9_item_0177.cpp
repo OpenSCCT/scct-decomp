@@ -1,24 +1,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
-
-// FArchive from Unreal Engine 2 (only the slots used here).
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void* V, INT Length);            // slot 1
-    virtual void SerializeBits(void* V, INT LengthBits);    // slot 2
-    virtual void SerializeInt(DWORD& Value, DWORD Max);     // slot 3
-    INT ArVer;                                              // +0x04
-    INT ArNetVer;                                           // +0x08
-    INT ArLicenseeVer;                                      // +0x0c
-    UBOOL ArIsLoading;                                      // +0x10
-    UBOOL IsLoading() { return ArIsLoading; }
-    FArchive& operator<<(BYTE& B) { Serialize(&B, 1); return *this; }
-};
 
 inline INT appRound(FLOAT F) { return (INT)floor(F + 0.5f); }
 template<class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }

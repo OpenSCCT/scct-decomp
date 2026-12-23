@@ -1,12 +1,6 @@
 // versus_analog_track_archive.cpp -- archiving one bone's animation keys
 #include "versus_analog_track_types.h"
 
-inline FArchive &operator<<(FArchive &Ar, DWORD &Value)
-{
-    Ar.Serialize(&Value, sizeof(Value));
-    return Ar;
-}
-
 // AnalogTrack's serializer. Packages before version 152 hold uncompressed keys.
 FArchive &operator<<(FArchive &Ar, AnalogTrack &Track)
 {

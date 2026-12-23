@@ -406,7 +406,7 @@ public:
 
 UProperty *FindObjectProperty(UStruct *Struct, const TCHAR *Name);  // name invented
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
-extern UBOOL GScriptFunctionLookupEnabled;
+extern UBOOL GIsScriptable;
 extern UBOOL GNoGarbageCollection_10c97144;     // name invented
 
 class UProperty : public UField {
@@ -523,7 +523,7 @@ inline UFunction *CastFunction(UObject *Found)
 // Finds a function in the object's state, then in its class.
 inline UFunction *UObject::FindFunction(FName InName, UBOOL bGlobal)
 {
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     return CastFunction(FindObjectField(InName, bGlobal));
 }

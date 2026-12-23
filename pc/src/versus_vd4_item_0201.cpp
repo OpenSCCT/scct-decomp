@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 
 extern "C" double __cdecl sqrt(double);
@@ -164,28 +165,7 @@ FLOAT FDistSquared(const FVector &V1, const FVector &V2)
 // linker gives it the retail calling convention.
 
 // ---- 0x4f6c0: operator<<(FArchive&, TArray<FUnnamedArray_4f6c0>&) ----
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    UBOOL IsLoading() const { return ArIsLoading; }
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-};
 
-class FCompactIndex
-{
-public:
-    INT Value;
-};
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 // 0x1ea40 (body approximated, not a match; defined so the linker picks its

@@ -131,7 +131,7 @@ struct FStateFrame : public FFrame {
     UStruct *StateNode;             // +0x18
 };
 
-extern UBOOL GScriptFunctionLookupEnabled;
+extern UBOOL GIsScriptable;
 
 // Finds a field in the object's state, then in its class.
 inline UObject *UObject::FindObjectField(FName InName, UBOOL bGlobal)
@@ -152,7 +152,7 @@ inline UFunction *CastFunction(UObject *Found)
 // Finds a function in the object's state, then in its class.
 inline UFunction *UObject::FindFunction(FName InName, UBOOL bGlobal)
 {
-    if (!GScriptFunctionLookupEnabled)
+    if (!GIsScriptable)
         return 0;
     return CastFunction(FindObjectField(InName, bGlobal));
 }

@@ -14,6 +14,7 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
+#include "versus_core_archive.h"
 
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -69,35 +70,6 @@ public:
 
 class FOutputDevice;
 extern FOutputDevice *GError;
-
-// The local archive in StaticInitInput is a plain FArchive; fields after
-// ArIsPersistent are named after UE2 where the constructor values fit.
-class FArchive {
-public:
-    virtual ~FArchive() {}
-    INT ArVer;
-    INT ArNetVer;
-    INT ArLicenseeVer;
-    UBOOL ArIsLoading;
-    UBOOL ArIsSaving;
-    UBOOL ArIsTrans;
-    UBOOL ArIsPersistent;
-    UBOOL ArForEdit;
-    UBOOL ArForClient;
-    UBOOL ArForServer;
-    UBOOL ArIsError;
-    UBOOL ArIsCriticalError;
-    INT Unknown34;
-    INT Unknown38;
-    INT Unknown3c;
-    FArchive()
-        : ArVer(0xaf), ArNetVer(2000), ArLicenseeVer(0)
-        , ArIsLoading(0), ArIsSaving(0), ArIsTrans(0), ArIsPersistent(0)
-        , ArForEdit(1), ArForClient(1), ArForServer(1)
-        , ArIsError(0), ArIsCriticalError(0)
-        , Unknown34(3), Unknown38(0), Unknown3c(-1)
-    {}
-};
 
 class UObject;
 inline void *operator new(unsigned int, void *P) { return P; }

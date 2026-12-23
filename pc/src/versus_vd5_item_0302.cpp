@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_archive.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -17,33 +18,6 @@ inline FLOAT appFrand() { return rand() * (1.f / 32767.f); }
 class UObject;
 class FName;
 
-class FArchive
-{
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void* V, INT Length);
-    virtual void SerializeBits(void* V, INT LengthBits);
-    virtual void SerializeInt(DWORD& Value, DWORD Max);
-    virtual void Preload(UObject* Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive& operator<<(FName& N);
-    virtual FArchive& operator<<(UObject*& Res);
-    INT Ver() { return ArVer; }
-    UBOOL IsLoading() { return ArIsLoading; }
-    UBOOL IsSaving()  { return ArIsSaving; }
-    friend FArchive& operator<<(FArchive& Ar, FLOAT& F) { Ar.Serialize(&F, 4); return Ar; }
-    friend FArchive& operator<<(FArchive& Ar, INT& I)   { Ar.Serialize(&I, 4); return Ar; }
-    friend FArchive& operator<<(FArchive& Ar, BYTE& B)  { Ar.Serialize(&B, 1); return Ar; }
-    INT ArVer, ArNetVer, ArLicenseeVer;
-    UBOOL ArIsLoading, ArIsSaving;
-};
-
-class FCompactIndex
-{
-public:
-    INT Value;
-    friend FArchive& operator<<(FArchive& Ar, FCompactIndex& I);   // 0x1ea40
-};
 #define AR_INDEX(intref) (*(FCompactIndex*)&(intref))
 
 class FArray

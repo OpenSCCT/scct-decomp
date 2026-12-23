@@ -3,22 +3,13 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_archive.h"
 
 #define CPF_Native        0x00001000
 #define CPF_NeedCtorLink  0x00400000
 
 class UObject;
 class UProperty;
-
-class FArchive
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Preload(UObject *Object);
-};
 
 class UObject
 {
