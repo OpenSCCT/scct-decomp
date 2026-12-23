@@ -245,7 +245,8 @@ static int sLParen, sRParen, sLBrace, sRBrace, sLBracket, sRBracket, sSemi, sCom
 	sStruct, sClass, sUnion, sEnum, sTypedef, sExtern, sStatic, sInline, sInline2, sForceInline,
 	sVolatile, sConst, sVirtual, sIf, sElse, sFor, sWhile, sDo, sThis, sOperator, sDeclspec,
 	sAttribute, sFastcall, sNamespace, sUnsigned, sSigned, sVoid, sReturn, sRegister, sPublic,
-	sPrivate, sProtected, sFriend, sTemplate, sSwitch, sCase, sDefault, sGoto, sSizeof;
+	sPrivate, sProtected, sFriend, sTemplate, sSwitch, sCase, sDefault, sGoto, sSizeof, sShiftRight, sUsing,
+	sMscVer, sWin32, sIx86, sCplusplus;
 
 static void InternKeywords( void ) {
 	sLParen = InternString( "(" );		sRParen = InternString( ")" );
@@ -278,7 +279,10 @@ static void InternKeywords( void ) {
 	sFriend = InternString( "friend" );	sTemplate = InternString( "template" );
 	sSwitch = InternString( "switch" );	sCase = InternString( "case" );
 	sDefault = InternString( "default" );	sGoto = InternString( "goto" );
-	sSizeof = InternString( "sizeof" );
+	sSizeof = InternString( "sizeof" );	sShiftRight = InternString( ">>" );
+	sUsing = InternString( "using" );		sCplusplus = InternString( "__cplusplus" );
+	sMscVer = InternString( "_MSC_VER" );	sWin32 = InternString( "_WIN32" );
+	sIx86 = InternString( "_M_IX86" );
 }
 
 /*
@@ -306,6 +310,7 @@ typedef struct {
 #define LF_PROBE			0x10	/* marked as a probe */
 #define LF_SDK_NOTE			0x20	/* names the SDK or file format */
 #define LF_CODE				0x40	/* a code token sits on this line */
+#define LF_DIRECTIVE		0x80	/* a #pragma or a conditional: a comment above it is about what follows */
 
 typedef struct {
 	int name;				/* symbol */
@@ -316,11 +321,25 @@ typedef struct {
 	int node;
 } macro_t;
 
+/* A conditional directive that sits between two code tokens. */
+enum { BRANCH_IF, BRANCH_ELSE, BRANCH_ENDIF };
+
+typedef struct {
+	int kind;
+	int token;				/* the first code token behind the directive */
+	int line;
+} branch_t;
+
 typedef struct {
 	char *path;				/* edition-relative, forward slashes: "src/unit.c" */
 	int isHeader;
 	token_t *tokens;		/* code outside macro definitions */
 	int *mates;				/* matching bracket for each code token, or -1 */
+	int *alternates;		/* for a bracket one branch opens, the one the other branch opens instead, or 0 */
+	branch_t *branches;		/* the #if, #else and #endif lines among the code tokens */
+	int numBranches, branchCapacity;
+	token_t *deadNames;		/* the names under "#if 0": a local used only there is not unused */
+	int numDeadNames, deadNameCapacity;
 	int numTokens, tokenCapacity, mateCapacity;
 	token_t *macroTokens;	/* replacement lists of every #define */
 	int *macroMates;
@@ -328,7 +347,9 @@ typedef struct {
 	macro_t *macros;
 	int numMacros, macroCapacity;
 	int *includes;			/* file indices */
-	int numIncludes, includeCapacity;
+	int *includeAt;			/* for each include, the code token it stands in front of */
+	int numIncludes, includeCapacity, includeAtCapacity;
+	int fragment;			/* only ever included inside a class (1) or a function body (2) */
 	unsigned char *lineFlags;
 	int numLines;
 	unsigned char *reach;	/* reach[f]: this file sees file f through its includes */
@@ -343,7 +364,8 @@ typedef enum {
 	N_GLOBAL,
 	N_FUNCTION,
 	N_PROTOTYPE,
-	N_MACRO
+	N_MACRO,
+	N_FRAGMENT		/* a file included inside a class or a function body, named by its path */
 } nodeKind_t;
 
 #define NF_STATIC		0x01
@@ -362,13 +384,23 @@ typedef struct {
 	int begin, end;			/* token range, in code or macro tokens (NF_IN_MACRO) */
 	int flags;
 	int keyword;			/* struct, class, union or enum symbol, for types */
+	unsigned specialHash;	/* the arguments a template specialisation is for, or 0 */
 	unsigned bodyHash;		/* types and globals: hash of the declaration's spelling */
+	int hashBegin, hashEnd;	/* the tokens that spelling covers */
+	int skipBegin, skipEnd;	/* ... except the declarators before this one: "typedef int BOOL, INT;" */
+	int nameToken;			/* the declared name of a variable, not part of its type */
+	int typeKeyword;		/* 1 for "class T *name", 2 for "struct T *name", 0 for "T *name" */
+	unsigned fragmentHash;	/* the members it includes from other files */
+	int conditional;		/* the macro whose #ifdef divides the declaration, or 0 */
+	unsigned variantHash[2];	/* its spelling where that macro is not defined, and where it is */
+	unsigned variantTargets[2];	/* the executables that compile each of the two */
 	unsigned matchMask;		/* [match] rules this node itself breaks */
 	unsigned r1Targets;		/* executables in which another declaration conflicts with this type */
 	unsigned r2Targets;		/* the same, for a global */
 	int nextSameName;
 	int stamp;				/* closure visit marker */
-	int *refs;				/* names a macro invocation builds by pasting */
+	int numParams;			/* functions: the length of the parameter list, or -1 */
+	int *refs;				/* names a macro invocation builds by pasting, and included fragments */
 	int numRefs, refCapacity;
 } node_t;
 
@@ -486,6 +518,12 @@ static int AddNode( int kind, int name, int file, int line, int begin, int end, 
 	return numNodes++;
 }
 
+/* Records a name a node refers to that is not one of its own tokens. */
+static void AddRef( int node, int name ) {
+	nodes[node].refs = Grow( nodes[node].refs, &nodes[node].refCapacity, nodes[node].numRefs + 1, sizeof( int ) );
+	nodes[node].refs[nodes[node].numRefs++] = name;
+}
+
 /*
 ===============================================================================
 
@@ -516,6 +554,15 @@ static void PushToken( file_t *file, int toMacro, int kind, const char *text, in
 	token->line = line;
 	token->condition = file->condition;
 	file->lineFlags[line] |= LF_CODE;
+}
+
+/* Notes where a conditional branch opens, changes or ends among the code tokens. */
+static void PushBranch( file_t *file, int kind, int line ) {
+	file->branches = Grow( file->branches, &file->branchCapacity, file->numBranches + 1, sizeof( branch_t ) );
+	file->branches[file->numBranches].kind = kind;
+	file->branches[file->numBranches].line = line;
+	file->lineFlags[line] |= kind == BRANCH_IF ? LF_DIRECTIVE : 0;
+	file->branches[file->numBranches++].token = file->numTokens;
 }
 
 /* Marks the lines a comment covers with what the comment says. */
@@ -569,6 +616,8 @@ static void AddInclude( const char *editionDir, int fileIndex, const char *name,
 	}
 	file = &files[fileIndex];
 	file->includes = Grow( file->includes, &file->includeCapacity, file->numIncludes + 1, sizeof( int ) );
+	file->includeAt = Grow( file->includeAt, &file->includeAtCapacity, file->numIncludes + 1, sizeof( int ) );
+	file->includeAt[file->numIncludes] = file->numTokens;
 	file->includes[file->numIncludes++] = target;
 }
 
@@ -606,6 +655,8 @@ static void LexFile( const char *editionDir, int fileIndex, const char *text, in
 	int lineStart = 1;		/* only blanks since the last newline */
 	int inDefine = 0;		/* tokens go to the macro stream until the line ends */
 	int conditions[64];		/* open #if blocks: +symbol, -symbol, or 0 when not a plain #ifdef */
+	int dead[64];			/* ... 1 while no build compiles the branch, -1 where #else will be dead */
+	int numDead = 0;
 	int numConditions = 0;
 	int i;
 
@@ -620,6 +671,42 @@ static void LexFile( const char *editionDir, int fileIndex, const char *text, in
 	while ( p < end ) {
 		char c = *p;
 
+		if ( numDead && c != '\n' && !( c == '#' && lineStart ) ) {
+			/* text under "#if 0" is not source: only its lines and comments are followed */
+			if ( c == '/' && p + 1 < end && p[1] == '*' ) {
+				for ( p += 2; p < end && !( p[0] == '*' && p + 1 < end && p[1] == '/' ); p++ ) {
+					line += *p == '\n';
+				}
+				p = p < end ? p + 2 : end;
+			} else if ( c == '/' && p + 1 < end && p[1] == '/' ) {
+				while ( p < end && *p != '\n' ) {
+					p++;
+				}
+			} else if ( c == '"' ) {
+				/* a string may hold what looks like a comment */
+				for ( p++; p < end && *p != '"' && *p != '\n'; p++ ) {
+					p += *p == '\\' && p + 1 < end && p[1] != '\n' && p[1] != '\r';
+				}
+				p += p < end && *p == '"';
+				lineStart = 0;
+			} else if ( isalpha( (unsigned char)c ) || c == '_' ) {
+				const char *start = p;
+
+				while ( p < end && ( isalnum( (unsigned char)*p ) || *p == '_' ) ) {
+					p++;
+				}
+				file->deadNames = Grow( file->deadNames, &file->deadNameCapacity, file->numDeadNames + 1, sizeof( token_t ) );
+				file->deadNames[file->numDeadNames].symbol = Intern( start, (int)( p - start ) );
+				file->deadNames[file->numDeadNames++].line = line;
+				lineStart = 0;
+			} else {
+				if ( !isspace( (unsigned char)c ) ) {
+					lineStart = 0;
+				}
+				p++;
+			}
+			continue;
+		}
 		if ( c == '\\' && p + 1 < end && ( p[1] == '\n' || ( p[1] == '\r' && p + 2 < end && p[2] == '\n' ) ) ) {
 			p += p[1] == '\n' ? 2 : 3;		/* line continuation */
 			line++;
@@ -677,7 +764,7 @@ static void LexFile( const char *editionDir, int fileIndex, const char *text, in
 			}
 			wordLength = (int)( p - word );
 			lineStart = 0;
-			if ( wordLength == 6 && !memcmp( word, "define", 6 ) ) {
+			if ( !numDead && wordLength == 6 && !memcmp( word, "define", 6 ) ) {
 				macro_t *macro;
 				const char *name;
 
@@ -719,7 +806,10 @@ static void LexFile( const char *editionDir, int fileIndex, const char *text, in
 				inDefine = 1;
 				continue;
 			}
-			if ( wordLength == 7 && !memcmp( word, "include", 7 ) ) {
+			if ( wordLength == 6 && !memcmp( word, "pragma", 6 ) ) {
+				file->lineFlags[line] |= LF_DIRECTIVE;
+			}
+			if ( !numDead && wordLength == 7 && !memcmp( word, "include", 7 ) ) {
 				while ( p < end && ( *p == ' ' || *p == '\t' ) ) {
 					p++;
 				}
@@ -751,24 +841,46 @@ static void LexFile( const char *editionDir, int fileIndex, const char *text, in
 					symbol = 0;		/* an include guard is not a build variant */
 				}
 				if ( numConditions < 64 ) {
+					dead[numConditions] = 0;
 					conditions[numConditions++] = wordLength == 5 ? symbol : -symbol;
 				}
+				PushBranch( file, BRANCH_IF, line );
 			} else if ( wordLength == 4 && !memcmp( word, "else", 4 ) ) {
 				if ( numConditions ) {
 					conditions[numConditions - 1] = -conditions[numConditions - 1];
+					numDead -= dead[numConditions - 1] == 1;
+					dead[numConditions - 1] = dead[numConditions - 1] == -1;
+					numDead += dead[numConditions - 1];
 				}
+				PushBranch( file, BRANCH_ELSE, line );
 			} else if ( wordLength == 4 && !memcmp( word, "elif", 4 ) ) {
 				if ( numConditions ) {
 					conditions[numConditions - 1] = 0;
+					numDead -= dead[numConditions - 1] == 1;
+					dead[numConditions - 1] = 0;
 				}
+				PushBranch( file, BRANCH_ELSE, line );
 			} else if ( wordLength == 5 && !memcmp( word, "endif", 5 ) ) {
 				if ( numConditions ) {
 					numConditions--;
+					numDead -= dead[numConditions] == 1;
 				}
+				PushBranch( file, BRANCH_ENDIF, line );
 			} else if ( wordLength == 2 && !memcmp( word, "if", 2 ) ) {
+				const char *q = p;
+				int never, always;
+
+				while ( q < end && ( *q == ' ' || *q == '\t' ) ) {
+					q++;
+				}
+				never = q < end && *q == '0' && ( q + 1 == end || isspace( (unsigned char)q[1] ) );
+				always = q < end && *q == '1' && ( q + 1 == end || isspace( (unsigned char)q[1] ) );
 				if ( numConditions < 64 ) {
+					dead[numConditions] = never - always;
+					numDead += never;
 					conditions[numConditions++] = 0;
 				}
+				PushBranch( file, BRANCH_IF, line );
 			}
 			if ( wordLength == 2 && !memcmp( word, "if", 2 ) ) {
 				const char *q = p;
@@ -851,15 +963,62 @@ static void LexFile( const char *editionDir, int fileIndex, const char *text, in
 	}
 }
 
-/* Pairs every bracket in [begin, end) with its mate; unpaired ones get -1. */
-static void MatchBrackets( const token_t *tokens, int *mates, int begin, int end ) {
+/* Pairs every bracket in [begin, end) with its mate; unpaired ones get -1. The branches
+   of a conditional are alternatives: each starts from the brackets open at its #if, and
+   where both open one ("class A {" or "struct A {") the closing bracket pairs with both. */
+static void MatchBrackets( const token_t *tokens, int *mates, int begin, int end, file_t *file ) {
+	typedef struct {
+		int *atIf, *atElse;		/* the open brackets at the #if and at the end of its first branch */
+		int ifDepth, elseDepth;
+	} saved_t;
+	saved_t saved[64];
 	int *stack = Alloc( sizeof( int ) * (size_t)( end - begin + 1 ) );
-	int depth = 0;
-	int i;
+	int depth = 0, numSaved = 0, branch = 0;
+	int i, j;
 
-	for ( i = begin; i < end; i++ ) {
-		int symbol = tokens[i].symbol;
+	for ( i = begin; i <= end; i++ ) {
+		int symbol;
 
+		for ( ; file && branch < file->numBranches && file->branches[branch].token <= i; branch++ ) {
+			saved_t *top = numSaved && numSaved <= 64 ? &saved[numSaved - 1] : NULL;
+
+			if ( file->branches[branch].kind == BRANCH_IF ) {
+				if ( numSaved++ < 64 ) {
+					top = &saved[numSaved - 1];
+					top->atIf = Alloc( sizeof( int ) * (size_t)( depth + 1 ) );
+					memcpy( top->atIf, stack, sizeof( int ) * (size_t)depth );
+					top->ifDepth = depth;
+					top->atElse = NULL;
+				}
+			} else if ( file->branches[branch].kind == BRANCH_ELSE && top ) {
+				if ( !top->atElse ) {
+					top->atElse = Alloc( sizeof( int ) * (size_t)( depth + 1 ) );
+					memcpy( top->atElse, stack, sizeof( int ) * (size_t)depth );
+					top->elseDepth = depth;
+				}
+				memcpy( stack, top->atIf, sizeof( int ) * (size_t)top->ifDepth );
+				depth = top->ifDepth;
+			} else if ( file->branches[branch].kind == BRANCH_ENDIF && numSaved ) {
+				if ( top ) {
+					if ( top->atElse && top->elseDepth == depth ) {
+						for ( j = 0; j < depth; j++ ) {
+							if ( stack[j] > top->atElse[j] ) {
+								/* always the later bracket: a chain of alternates ends */
+								file->alternates[top->atElse[j]] = stack[j];
+							}
+							stack[j] = top->atElse[j];
+						}
+					}
+					free( top->atIf );
+					free( top->atElse );
+				}
+				numSaved--;
+			}
+		}
+		if ( i == end ) {
+			break;
+		}
+		symbol = tokens[i].symbol;
 		mates[i] = -1;
 		if ( tokens[i].kind != T_PUNCT ) {
 			continue;
@@ -873,6 +1032,10 @@ static void MatchBrackets( const token_t *tokens, int *mates, int begin, int end
 				depth--;
 				mates[i] = stack[depth];
 				mates[stack[depth]] = i;
+				for ( j = stack[depth]; file && file->alternates[j]; ) {
+					j = file->alternates[j];
+					mates[j] = i;
+				}
 			}
 		}
 	}
@@ -911,12 +1074,13 @@ static int LoadFile( const char *editionDir, const char *path ) {
 	LexFile( editionDir, index, text, length );
 	i = 0;
 	files[index].mates = Grow( NULL, &i, files[index].numTokens + 1, sizeof( int ) );
-	MatchBrackets( files[index].tokens, files[index].mates, 0, files[index].numTokens );
+	files[index].alternates = Alloc( sizeof( int ) * (size_t)( files[index].numTokens + 1 ) );
+	MatchBrackets( files[index].tokens, files[index].mates, 0, files[index].numTokens, &files[index] );
 	i = 0;
 	files[index].macroMates = Grow( NULL, &i, files[index].numMacroTokens + 1, sizeof( int ) );
 	for ( i = 0; i < files[index].numMacros; i++ ) {
 		MatchBrackets( files[index].macroTokens, files[index].macroMates, files[index].macros[i].begin,
-			files[index].macros[i].end );
+			files[index].macros[i].end, NULL );
 	}
 	return index;
 }
@@ -972,6 +1136,10 @@ static int IsPointerCast( const token_t *tokens, const int *mates, int close ) {
 }
 
 static int DeclaratorParen( const token_t *tokens, const int *mates, int begin, int end );
+static int FindMacro( int name, int fromFile, macro_t **macro, int *macroFile );
+static int SkipAttributes( const token_t *tokens, const int *mates, int i, int end );
+static void ScanMembers( int fileIndex, const token_t *tokens, const int *mates, int begin, int end, int node,
+	int isLocal );
 
 /* Tests one code range for the token patterns of R4, R17, R18 and the advisories. */
 static void ScanCode( int fileIndex, const token_t *tokens, const int *mates, int begin, int end, int node,
@@ -997,11 +1165,17 @@ static void ScanCode( int fileIndex, const token_t *tokens, const int *mates, in
 			}
 			if ( symbol == sExtern && ( inMacro || i > begin ) && next && next->kind != T_STR ) {
 				int semi = i + 1;
+				int k, words = 0;
 
 				while ( semi < end && tokens[semi].symbol != sSemi && tokens[semi].symbol != sLBrace ) {
 					semi++;
 				}
-				if ( DeclaratorParen( tokens, mates, i + 1, semi ) < 0 ) {
+				for ( k = SkipAttributes( tokens, mates, i + 1, semi ); k < semi; k++ ) {
+					words += tokens[k].kind == T_ID;
+				}
+				if ( words < 2 ) {
+					/* "#define ZEXTERN extern __declspec(dllimport)" declares nothing itself */
+				} else if ( DeclaratorParen( tokens, mates, i + 1, semi ) < 0 ) {
 					Report( fileIndex, token->line, RULE_R2, node,
 						"`extern` global declared inside a macro or a function: declare it once, in a header" );
 				} else {
@@ -1309,9 +1483,14 @@ static int IsTypeKeyword( const token_t *token ) {
 	return token->kind == T_ID && ( InList( Text( token ), words ) || IsTypeName( token->symbol ) );
 }
 
-/* Hashes the spelling of [begin, end), skipping one symbol (the declared name). */
-static unsigned HashTokens( const token_t *tokens, int begin, int end, int skipSymbol ) {
-	unsigned hash = 2166136261u;
+/* True when the token can end the type in front of a declared name. */
+static int EndsType( const token_t *token ) {
+	return token->symbol == sStar || token->symbol == sAmp || token->symbol == sGreater
+		|| ( IsTypeKeyword( token ) && token->symbol != sStatic && token->symbol != sRegister );
+}
+
+/* Adds the spelling of [begin, end) to a hash, skipping one symbol (the declared name). */
+static unsigned HashMore( unsigned hash, const token_t *tokens, int begin, int end, int skipSymbol ) {
 	int i;
 
 	for ( i = begin; i < end; i++ ) {
@@ -1328,6 +1507,39 @@ static unsigned HashTokens( const token_t *tokens, int begin, int end, int skipS
 	return hash;
 }
 
+/* Hashes the spelling of [begin, end), skipping one symbol (the declared name). */
+static unsigned HashTokens( const token_t *tokens, int begin, int end, int skipSymbol ) {
+	return HashMore( 2166136261u, tokens, begin, end, skipSymbol );
+}
+
+/* True for a token that spells a variable's declaration but is not part of its type:
+   `static`, and the keyword of "class FMalloc *GMalloc", which declares the same type
+   as "FMalloc *GMalloc". */
+static int IsTypeNoise( const token_t *tokens, int i, int end ) {
+	int symbol = tokens[i].symbol;
+
+	return symbol == sStatic || ( ( symbol == sStruct || symbol == sClass || symbol == sUnion || symbol == sEnum )
+		&& i + 1 < end && tokens[i + 1].kind == T_ID );
+}
+
+/* Hashes the spelling of a type or of a variable's type, leaving out the tokens under the
+   build conditional `absent`. */
+static unsigned DeclarationHash( const node_t *node, const token_t *tokens, int absent ) {
+	unsigned hash = 2166136261u;
+	int i;
+
+	for ( i = node->hashBegin; i < node->hashEnd; i++ ) {
+		if ( ( i >= node->skipBegin && i < node->skipEnd ) || ( absent && tokens[i].condition == absent ) ) {
+			continue;
+		}
+		if ( node->kind == N_GLOBAL && ( i == node->nameToken || IsTypeNoise( tokens, i, node->hashEnd ) ) ) {
+			continue;
+		}
+		hash = HashMore( hash, tokens, i, i + 1, 0 );
+	}
+	return hash ^ node->fragmentHash;
+}
+
 /* Counts the code tokens in [begin, end) that spell `symbol`. */
 static int CountUses( const token_t *tokens, int begin, int end, int symbol ) {
 	int i, count = 0;
@@ -1338,6 +1550,64 @@ static int CountUses( const token_t *tokens, int begin, int end, int symbol ) {
 		}
 	}
 	return count;
+}
+
+/* True when text under "#if 0" between two lines names `symbol`. */
+static int UsedInDeadText( const file_t *file, int symbol, int first, int last ) {
+	int i;
+
+	for ( i = 0; i < file->numDeadNames; i++ ) {
+		if ( file->deadNames[i].symbol == symbol && file->deadNames[i].line >= first && file->deadNames[i].line <= last ) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+/* True when a macro's replacement list names a variable `symbol`: not its own parameter of
+   that name, and not a member ("(p)->symbol"). */
+static int MacroNames( const macro_t *macro, const token_t *body, int symbol ) {
+	int i;
+
+	for ( i = 0; i < macro->numParams; i++ ) {
+		if ( macro->params[i] == symbol ) {
+			return 0;
+		}
+	}
+	for ( i = macro->begin; i < macro->end; i++ ) {
+		if ( body[i].symbol == symbol && ( i == macro->begin
+			|| ( body[i - 1].symbol != sArrow && strcmp( Text( &body[i - 1] ), "." ) ) ) ) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+/* True when a macro named in [begin, end) uses `symbol` in its replacement list, itself
+   or through another macro. */
+static int UsedByMacro( int fileIndex, const token_t *tokens, int begin, int end, int symbol, int depth ) {
+	int i;
+
+	for ( i = begin; i < end; i++ ) {
+		macro_t *macro;
+		int macroFile, node, isMacro = 0;
+
+		if ( tokens[i].kind != T_ID ) {
+			continue;
+		}
+		for ( node = symbolFirstNode[tokens[i].symbol]; node >= 0; node = nodes[node].nextSameName ) {
+			isMacro |= nodes[node].kind == N_MACRO;
+		}
+		if ( !isMacro || !FindMacro( tokens[i].symbol, fileIndex, &macro, &macroFile ) ) {
+			continue;
+		}
+		if ( MacroNames( macro, files[macroFile].macroTokens, symbol )
+			|| ( depth < 8 && UsedByMacro( fileIndex, files[macroFile].macroTokens, macro->begin, macro->end,
+				symbol, depth + 1 ) ) ) {
+			return 1;
+		}
+	}
+	return 0;
 }
 
 /* Finds the locals a function body declares: reports `volatile` locals and locals
@@ -1356,6 +1626,18 @@ static void ScanLocals( int fileIndex, const token_t *tokens, const int *mates, 
 			|| tokens[i - 1].symbol == sSemi ) ) {
 			i++;
 			continue;
+		}
+		if ( tokens[i].symbol == sStruct || tokens[i].symbol == sClass || tokens[i].symbol == sUnion ) {
+			while ( j < end && ( tokens[j].kind == T_ID || tokens[j].symbol == sColon || tokens[j].symbol == sScope ) ) {
+				j++;
+			}
+			if ( j < end && tokens[j].symbol == sLBrace && mates[j] > 0 ) {
+				/* the members of a local type are not locals */
+				ScanMembers( fileIndex, tokens, mates, j + 1, mates[j], node, 1 );
+				i = mates[j] + 1;
+				continue;
+			}
+			j = i;
 		}
 		while ( j < end && IsTypeKeyword( &tokens[j] ) ) {
 			int symbol = tokens[j].symbol;
@@ -1401,6 +1683,8 @@ static void ScanLocals( int fileIndex, const token_t *tokens, const int *mates, 
 				break;		/* not a declaration after all: a call, a cast, an expression */
 			}
 			if ( CountUses( tokens, begin, end, tokens[name].symbol ) == 1
+				&& !UsedInDeadText( file, tokens[name].symbol, tokens[name].line, tokens[end].line )
+				&& !UsedByMacro( fileIndex, tokens, begin, end, tokens[name].symbol, 0 )
 				&& !( file->lineFlags[tokens[name].line] & LF_QUIRK ) ) {
 				Report( fileIndex, tokens[name].line, RULE_R17, node,
 					Format( "local `%s` is declared and never used", Text( &tokens[name] ) ) );
@@ -1415,14 +1699,41 @@ static void ScanLocals( int fileIndex, const token_t *tokens, const int *mates, 
 	}
 }
 
-/* Tests the members of a struct, class or union body in [begin, end). */
-static void ScanMembers( int fileIndex, const token_t *tokens, const int *mates, int begin, int end, int node ) {
+/* Tests the name and the qualifiers of one data member. */
+static void CheckMember( int fileIndex, const token_t *tokens, int name, int isVolatile, int node ) {
 	const file_t *file = &files[fileIndex];
+	const char *text = Text( &tokens[name] );
+	int line = tokens[name].line;
+
+	if ( IsPaddingName( text ) && !( file->lineFlags[line] & LF_SDK_NOTE ) ) {
+		Report( fileIndex, line, RULE_R17, node, Format( "padding member `%s`", text ) );
+	} else if ( IsFillerName( text ) ) {
+		Report( fileIndex, line, RULE_R27, node,
+			Format( "filler member `%s` names no offset: use `unk_<offset>` for an untouched range", text ) );
+	} else {
+		CheckName( fileIndex, line, node, "member", text );
+	}
+	if ( isVolatile && !( ( file->lineFlags[line] | file->lineFlags[line - 1] ) & LF_VOLATILE_NOTE ) ) {
+		Report( fileIndex, line, RULE_R17, node,
+			Format( "`volatile` member `%s` without a `// volatile: <evidence>` note", text ) );
+	}
+}
+
+/* Tests the members of a struct, class or union body in [begin, end). The body of a type
+   local to a function (isLocal) is checked as code with the function it sits in. */
+static void ScanMembers( int fileIndex, const token_t *tokens, const int *mates, int begin, int end, int node,
+	int isLocal ) {
+	int condition = tokens[nodes[node].begin].condition;
 	int i = begin;
 
 	while ( i < end ) {
 		int start = i;
-		int name = -1, paren = -1, isVirtual = 0, isVolatile = 0;
+		int name = -1, paren = -1, isVirtual = 0, isVolatile = 0, angle = 0;
+
+		if ( condition && tokens[i].condition == -condition ) {
+			i++;		/* the other branch's spelling of this type's head */
+			continue;
+		}
 
 		/* one member runs to its ";"; an inline method body is checked as code */
 		while ( i < end && tokens[i].symbol != sSemi ) {
@@ -1430,7 +1741,9 @@ static void ScanMembers( int fileIndex, const token_t *tokens, const int *mates,
 
 			if ( symbol == sLBrace && mates[i] > 0 ) {
 				if ( paren >= 0 ) {
-					ScanCode( fileIndex, tokens, mates, i + 1, mates[i], node, 0 );
+					if ( !isLocal ) {
+						ScanCode( fileIndex, tokens, mates, i + 1, mates[i], node, 0 );
+					}
 					ScanLocals( fileIndex, tokens, mates, i + 1, mates[i], node );
 					i = mates[i] + 1;
 					if ( i < end && tokens[i].symbol != sSemi ) {
@@ -1438,7 +1751,7 @@ static void ScanMembers( int fileIndex, const token_t *tokens, const int *mates,
 					}
 					break;
 				}
-				ScanMembers( fileIndex, tokens, mates, i + 1, mates[i], node );		/* nested type */
+				ScanMembers( fileIndex, tokens, mates, i + 1, mates[i], node, isLocal );		/* nested type */
 				i = mates[i] + 1;
 				continue;
 			}
@@ -1456,7 +1769,7 @@ static void ScanMembers( int fileIndex, const token_t *tokens, const int *mates,
 				isVirtual = 1;
 			}
 			if ( symbol == sVolatile ) {
-				isVolatile = 1;
+				isVolatile = !isLocal;
 			}
 			if ( tokens[i].kind == T_ID && paren < 0 && ( i + 1 >= end || tokens[i + 1].symbol != sScope ) ) {
 				name = i;
@@ -1464,6 +1777,13 @@ static void ScanMembers( int fileIndex, const token_t *tokens, const int *mates,
 			if ( symbol == sLBracket && mates[i] > 0 ) {
 				i = mates[i] + 1;
 				continue;
+			}
+			if ( symbol == sComma && paren < 0 && name >= 0 && !angle && !IsTypeKeyword( &tokens[name] ) ) {
+				CheckMember( fileIndex, tokens, name, isVolatile, node );	/* "BYTE A[4], B;" */
+				name = -1;
+			}
+			if ( paren < 0 && ( symbol == sLess || symbol == sGreater ) ) {
+				angle += symbol == sLess ? 1 : -1;
 			}
 			if ( symbol == sColon && name >= 0 && i > start + 1 ) {
 				while ( i < end && tokens[i].symbol != sSemi && tokens[i].symbol != sComma ) {
@@ -1490,19 +1810,14 @@ static void ScanMembers( int fileIndex, const token_t *tokens, const int *mates,
 				}
 				CheckName( fileIndex, line, node, "method", text );
 			} else if ( paren < 0 ) {
-				if ( IsPaddingName( text ) && !( file->lineFlags[line] & LF_SDK_NOTE ) ) {
-					Report( fileIndex, line, RULE_R17, node, Format( "padding member `%s`", text ) );
-				} else if ( IsFillerName( text ) ) {
-					Report( fileIndex, line, RULE_R27, node,
-						Format( "filler member `%s` names no offset: use `unk_<offset>` for an untouched range", text ) );
-				} else {
-					CheckName( fileIndex, line, node, "member", text );
-				}
-				if ( isVolatile && !( ( file->lineFlags[line] | file->lineFlags[line - 1] ) & LF_VOLATILE_NOTE ) ) {
-					Report( fileIndex, line, RULE_R17, node,
-						Format( "`volatile` member `%s` without a `// volatile: <evidence>` note", text ) );
-				}
+				CheckMember( fileIndex, tokens, name, isVolatile, node );
 			}
+		}
+		/* "void (*Name)( INT )", "void (__stdcall *Name)( INT )" */
+		if ( paren >= 0 && mates[paren] >= paren + 3 && tokens[mates[paren] - 1].kind == T_ID
+			&& tokens[mates[paren] - 2].symbol == sStar && mates[paren] <= paren + 4
+			&& mates[paren] + 1 < end && tokens[mates[paren] + 1].symbol == sLParen ) {
+			CheckMember( fileIndex, tokens, mates[paren] - 1, isVolatile, node );
 		}
 		i++;
 	}
@@ -1514,46 +1829,170 @@ static int HasHeaderComment( const file_t *file, int line ) {
 		| file->lineFlags[line > 2 ? line - 2 : line] ) & LF_COMMENT;
 }
 
-/* Finds the name of the function whose parameter list opens at `paren`; joins a
-   "Class::" qualifier and a destructor's "~". Returns a symbol, or 0. */
+/* The "<" that opens the template argument list closing at `close`, or -1. */
+static int TemplateArgsOpen( const token_t *tokens, int begin, int close ) {
+	int depth = 0;
+	int i;
+
+	for ( i = close; i >= begin; i-- ) {
+		if ( tokens[i].symbol == sGreater ) {
+			depth++;
+		} else if ( tokens[i].symbol == sShiftRight ) {
+			depth += 2;
+		} else if ( tokens[i].symbol == sLess && --depth <= 0 ) {
+			return i;
+		} else if ( tokens[i].symbol == sSemi || tokens[i].symbol == sLBrace || tokens[i].symbol == sRBrace ) {
+			return -1;
+		}
+	}
+	return -1;
+}
+
+/* Steps back over one "Class::" or "Class<T>::" qualifier that ends before `first`.
+   Returns the index of the class name, or -1 when none is there. */
+static int QualifierBefore( const token_t *tokens, int begin, int first ) {
+	int name = first - 2;
+
+	if ( name < begin || tokens[first - 1].symbol != sScope ) {
+		return -1;
+	}
+	if ( tokens[name].symbol == sGreater || tokens[name].symbol == sShiftRight ) {
+		name = TemplateArgsOpen( tokens, begin, name ) - 1;
+	}
+	return name >= begin && tokens[name].kind == T_ID ? name : -1;
+}
+
+/* Finds the name of the function whose parameter list opens at `paren`; joins the
+   "Class::" qualifiers and a destructor's "~". Template arguments are left out:
+   TArray<T>::Empty is TArray::Empty. An operator keeps its spelling, and every
+   conversion function is "operator conversion". Returns a symbol, or 0. */
 static int FunctionName( const token_t *tokens, int begin, int paren ) {
 	char name[512];
-	int i = paren - 1;
-	int first;
+	const char *text;
+	int qualifiers[8];
+	int numQualifiers = 0;
+	int last = paren - 1;
+	int first, i;
 
-	if ( i < begin || tokens[i].kind != T_ID ) {
-		return 0;
+	if ( last - 2 >= begin && tokens[last].symbol == sLParen ) {
+		last -= 2;		/* a macro around the parameters: "Name OF((int))" */
 	}
-	first = i;
-	if ( first - 1 >= begin && tokens[first - 1].symbol == sTilde ) {
-		first--;
+	for ( i = last; i >= begin && tokens[i].symbol != sOperator; i-- ) {
 	}
-	while ( first - 2 >= begin && tokens[first - 1].symbol == sScope && tokens[first - 2].kind == T_ID ) {
-		first -= 2;
-	}
-	name[0] = 0;
-	for ( i = first; i < paren; i++ ) {
-		if ( strlen( name ) + strlen( Text( &tokens[i] ) ) + 1 >= sizeof( name ) ) {
+	if ( i >= begin ) {
+		first = i;
+	} else {
+		if ( last >= begin && ( tokens[last].symbol == sGreater || tokens[last].symbol == sShiftRight ) ) {
+			last = TemplateArgsOpen( tokens, begin, last ) - 1;		/* Name<int>( */
+		}
+		if ( last < begin || tokens[last].kind != T_ID ) {
 			return 0;
 		}
-		strcat( name, Text( &tokens[i] ) );
+		first = last;
+		if ( first - 1 >= begin && tokens[first - 1].symbol == sTilde ) {
+			first--;
+		}
+	}
+	for ( i = QualifierBefore( tokens, begin, first ); i >= 0 && numQualifiers < 8;
+		i = QualifierBefore( tokens, begin, i ) ) {
+		qualifiers[numQualifiers++] = i;
+	}
+	name[0] = 0;
+	for ( i = numQualifiers - 1; i >= 0; i-- ) {
+		text = Text( &tokens[qualifiers[i]] );
+		if ( strlen( name ) + strlen( text ) + 3 >= sizeof( name ) ) {
+			return 0;
+		}
+		strcat( name, text );
+		strcat( name, "::" );
+	}
+	if ( tokens[first].symbol == sOperator && first + 1 < paren && tokens[first + 1].kind == T_ID
+		&& strcmp( Text( &tokens[first + 1] ), "new" ) && strcmp( Text( &tokens[first + 1] ), "delete" ) ) {
+		if ( strlen( name ) + 20 >= sizeof( name ) ) {
+			return 0;
+		}
+		strcat( name, "operator conversion" );
+		return InternString( name );
+	}
+	for ( i = first; i <= last; i++ ) {
+		text = Text( &tokens[i] );
+		if ( strlen( name ) + strlen( text ) + 2 >= sizeof( name ) ) {
+			return 0;
+		}
+		if ( i > first && tokens[i].kind == T_ID && tokens[i - 1].symbol == sOperator ) {
+			strcat( name, " " );
+		}
+		strcat( name, text );
 	}
 	return InternString( name );
 }
 
+/* True when the "(" at `i` belongs to a macro between "class" and the class's name. */
+static int IsTagAttribute( const token_t *tokens, const int *mates, int begin, int i, int end ) {
+	return i - 2 >= begin && mates[i] > 0 && mates[i] + 1 < end && tokens[mates[i] + 1].kind == T_ID
+		&& ( tokens[i - 2].symbol == sClass || tokens[i - 2].symbol == sStruct || tokens[i - 2].symbol == sUnion );
+}
+
+/* True when the "(" at `i` opens a macro around the parameter list of the name before it:
+   "int inflate OF((z_streamp strm));". */
+static int IsMacroAroundParameters( const token_t *tokens, const int *mates, int begin, int i, int end ) {
+	int node;
+
+	if ( i - 3 < begin || i + 1 >= end || tokens[i + 1].symbol != sLParen || mates[i] < 0
+		|| mates[i + 1] != mates[i] - 1 || tokens[i - 1].kind != T_ID || tokens[i - 2].kind != T_ID ) {
+		return 0;
+	}
+	for ( node = symbolFirstNode[tokens[i - 1].symbol]; node >= 0; node = nodes[node].nextSameName ) {
+		if ( nodes[node].kind == N_MACRO ) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
 /* Finds the parameter list of a declarator in [begin, end): the first "(" that
-   follows a plain name. Returns its index, or -1. */
+   follows a plain name, a name with template arguments or an operator. Returns its
+   index, or -1. */
 static int DeclaratorParen( const token_t *tokens, const int *mates, int begin, int end ) {
 	int i;
 
 	for ( i = begin; i < end; i++ ) {
+		if ( tokens[i].symbol == sOperator ) {
+			/* operator()( INT i ): the first pair is the operator's own spelling */
+			i++;
+			if ( i + 1 < end && tokens[i].symbol == sLParen && tokens[i + 1].symbol == sRParen ) {
+				i += 2;
+			}
+			while ( i < end && tokens[i].symbol != sLParen ) {
+				i++;
+			}
+			return i < end ? i : -1;
+		}
 		if ( tokens[i].symbol == sLParen ) {
-			/* a constructor or destructor is named after its class: Class::Class(, ~Class( */
-			if ( i > begin && tokens[i - 1].kind == T_ID && tokens[i - 1].symbol != sDeclspec
-				&& tokens[i - 1].symbol != sAttribute
-				&& ( !IsTypeKeyword( &tokens[i - 1] ) || ( i >= begin + 2
-					&& ( tokens[i - 2].symbol == sScope || tokens[i - 2].symbol == sTilde ) ) ) ) {
+			int previous = i > begin ? i - 1 : i;
+			/* "(*name)(", "(__stdcall *name)(": a pointer to function, not a parameter list */
+			int isPointer = mates[i] > 0 && mates[i] + 1 < end && tokens[mates[i] + 1].symbol == sLParen;
+
+			if ( IsMacroAroundParameters( tokens, mates, begin, i, end ) ) {
+				return i + 1;
+			}
+			/* a constructor or destructor is named after its class: Class::Class(, ~Class(;
+			   a function may share its name with a type of another file: void Where( */
+			if ( tokens[previous].kind == T_ID && tokens[previous].symbol != sDeclspec
+				&& tokens[previous].symbol != sAttribute && !IsTagAttribute( tokens, mates, begin, i, end )
+				&& ( !IsTypeKeyword( &tokens[previous] ) || ( previous > begin
+					&& ( tokens[previous - 1].symbol == sScope || tokens[previous - 1].symbol == sTilde
+						|| ( !isPointer && IsTypeName( tokens[previous].symbol ) && EndsType( &tokens[previous - 1] ) ) ) ) ) ) {
 				return i;
+			}
+			if ( !isPointer && ( tokens[previous].symbol == sGreater || tokens[previous].symbol == sShiftRight ) ) {
+				int open = TemplateArgsOpen( tokens, begin, previous );
+
+				/* Name<int>( is a function; std::allocator<int> ( is a type */
+				if ( open - 1 > begin && tokens[open - 1].kind == T_ID && !IsTypeKeyword( &tokens[open - 1] )
+					&& EndsType( &tokens[open - 2] ) ) {
+					return i;
+				}
 			}
 			if ( mates[i] < 0 ) {
 				return -1;
@@ -1600,6 +2039,59 @@ static void CheckDummyEdx( int fileIndex, const token_t *tokens, const int *mate
 	}
 }
 
+/* Skips what may stand between "class" and the name it defines: attributes, and a macro that
+   stands for one ("class ENGINE_API UObject {", "struct ALIGN(16) FPlane {"). */
+static int SkipToTag( const token_t *tokens, const int *mates, int i, int end ) {
+	for ( ;; ) {
+		i = SkipAttributes( tokens, mates, i, end );
+		if ( i + 1 < end && tokens[i].kind == T_ID && tokens[i + 1].kind == T_ID ) {
+			i++;
+		} else if ( i + 1 < end && tokens[i].kind == T_ID && tokens[i + 1].symbol == sLParen && mates[i + 1] > 0
+			&& mates[i + 1] + 1 < end && tokens[mates[i + 1] + 1].kind == T_ID ) {
+			i = mates[i + 1] + 1;
+		} else {
+			return i;
+		}
+	}
+}
+
+/* Skips "__declspec( ... )" and "__attribute__( ... )" at `i`. */
+static int SkipAttributes( const token_t *tokens, const int *mates, int i, int end ) {
+	while ( i + 1 < end && ( tokens[i].symbol == sDeclspec || tokens[i].symbol == sAttribute )
+		&& tokens[i + 1].symbol == sLParen && mates[i + 1] > 0 ) {
+		i = mates[i + 1] + 1;
+	}
+	return i;
+}
+
+/* Counts the parameters between `paren` and its mate; "..." is not one. */
+static int CountParams( const token_t *tokens, const int *mates, int paren ) {
+	int count = 0, depth = 0, empty = 1;
+	int i;
+
+	if ( mates[paren] == paren + 2 && tokens[paren + 1].symbol == sVoid ) {
+		return 0;
+	}
+	for ( i = paren + 1; i < mates[paren]; i++ ) {
+		int symbol = tokens[i].symbol;
+
+		if ( symbol == sComma && depth <= 0 ) {
+			count += !empty;
+			empty = 1;
+			continue;
+		}
+		depth += symbol == sLess;
+		depth -= symbol == sGreater ? 1 : symbol == sShiftRight ? 2 : 0;
+		if ( strcmp( Text( &tokens[i] ), "..." ) ) {
+			empty = 0;
+		}
+		if ( symbol == sLParen && mates[i] > 0 ) {
+			i = mates[i];
+		}
+	}
+	return count + !empty;
+}
+
 /* Adds a function node for a definition and runs the code checks on its body. */
 static void AddFunction( int fileIndex, int begin, int paren, int bodyOpen ) {
 	file_t *file = &files[fileIndex];
@@ -1621,6 +2113,7 @@ static void AddFunction( int fileIndex, int begin, int paren, int bodyOpen ) {
 		}
 	}
 	node = AddNode( N_FUNCTION, name, fileIndex, tokens[begin].line, begin, file->mates[bodyOpen] + 1, flags );
+	nodes[node].numParams = file->mates[paren] > 0 ? CountParams( tokens, file->mates, paren ) : -1;
 	ScanCode( fileIndex, tokens, file->mates, begin, file->mates[bodyOpen] + 1, node, 0 );
 	ScanLocals( fileIndex, tokens, file->mates, bodyOpen + 1, file->mates[bodyOpen], node );
 	CheckDummyEdx( fileIndex, tokens, file->mates, begin, paren, bodyOpen + 1, file->mates[bodyOpen], node );
@@ -1631,123 +2124,134 @@ static void AddFunction( int fileIndex, int begin, int paren, int bodyOpen ) {
 	}
 }
 
-/* Adds the nodes of one file-scope declaration in [begin, end) that ends in ";". */
-static void AddDeclaration( int fileIndex, int begin, int end ) {
+/* Adds a type node for every name a typedef declares. The declared name is the last
+   one of its declarator outside brackets, or the one behind the star in "(*name)",
+   "(__stdcall *name)" and "(Class::*name)". Array bounds and parameters name nothing. */
+static void AddTypedef( int fileIndex, int begin, int end ) {
 	file_t *file = &files[fileIndex];
 	const token_t *tokens = file->tokens;
-	int isExtern = 0, isTypedef = 0, isStatic = 0;
-	int paren, i, node;
+	int name = -1, depth = 0;
+	int first = begin;		/* where the current declarator starts */
+	int base = -1;			/* the end of the type the declarators share */
+	int i, node;
 
-	if ( begin >= end ) {
-		return;
-	}
-	for ( i = begin; i < end; i++ ) {
-		if ( tokens[i].symbol == sExtern ) {
-			isExtern = 1;
-		} else if ( tokens[i].symbol == sTypedef ) {
-			isTypedef = 1;
-		} else if ( tokens[i].symbol == sStatic ) {
-			isStatic = 1;
+	for ( i = begin; i <= end; i++ ) {
+		int symbol = i < end ? tokens[i].symbol : sComma;
+
+		if ( i == end || ( symbol == sComma && depth <= 0 ) ) {
+			if ( name >= 0 && tokens[name].symbol != sTypedef ) {
+				node = AddNode( N_TYPE, tokens[name].symbol, fileIndex, tokens[name].line, begin, end, 0 );
+				nodes[node].keyword = sTypedef;
+				/* "typedef int BOOL, INT;" declares INT as "typedef int INT;" does */
+				nodes[node].hashBegin = begin;
+				nodes[node].hashEnd = i;
+				if ( first != begin ) {
+					nodes[node].skipBegin = base;
+					nodes[node].skipEnd = first;
+				}
+				nodes[node].bodyHash = DeclarationHash( &nodes[node], tokens, 0 );
+				MarkTypeName( tokens[name].symbol, file->scope );
+			}
+			if ( base < 0 ) {
+				base = name;
+				while ( base > begin && ( tokens[base - 1].symbol == sStar || tokens[base - 1].symbol == sConst ) ) {
+					base--;
+				}
+			}
+			first = i + 1;
+			name = -1;
+		} else if ( symbol == sLess ) {
+			depth++;
+		} else if ( symbol == sGreater ) {
+			depth--;
+		} else if ( symbol == sShiftRight ) {
+			depth -= 2;
+		} else if ( symbol == sLBracket && file->mates[i] > 0 ) {
+			i = file->mates[i];
+		} else if ( symbol == sLParen && file->mates[i] > 0 ) {
+			int k = i + 1;
+			int after = file->mates[i] + 1;		/* the parameters, or a macro around them: "(*name) OF((int))" */
+
+			while ( k < file->mates[i] && ( tokens[k].kind == T_ID || tokens[k].symbol == sScope ) ) {
+				k++;
+			}
+			after += after + 1 < end && tokens[after].kind == T_ID && tokens[after + 1].symbol == sLParen;
+			if ( k < file->mates[i] && tokens[k].symbol == sStar && i > begin && tokens[i - 1].symbol != sDeclspec
+				&& after < end && ( tokens[after].symbol == sLParen || tokens[after].symbol == sLBracket ) ) {
+				for ( ; k < file->mates[i]; k++ ) {
+					if ( tokens[k].kind == T_ID && tokens[k].symbol != sConst ) {
+						name = k;
+						break;
+					}
+				}
+				i = file->mates[after] > 0 ? file->mates[after] : after;
+			} else {
+				i = file->mates[i];
+			}
+		} else if ( i < end && tokens[i].kind == T_ID && symbol != sConst && symbol != sVolatile ) {
+			name = i;
 		}
 	}
-	if ( isExtern && begin + 1 < end && tokens[begin + 1].kind == T_STR ) {
-		begin += 2;		/* extern "C" declaration */
-	}
-	if ( isTypedef ) {
-		/* the typedef name is the last name, or the one inside "(*name)" */
-		int name = -1;
+}
 
-		for ( i = begin; i < end; i++ ) {
-			if ( tokens[i].kind == T_ID ) {
-				name = i;
-			}
-			if ( tokens[i].symbol == sLParen && i + 2 < end && tokens[i + 2].kind == T_ID
-				&& tokens[i + 1].symbol == sStar ) {
-				name = i + 2;
-				break;
-			}
-			/* "(__fastcall *name)": a calling convention keyword sits between the parenthesis and the star */
-			if ( tokens[i].symbol == sLParen && i + 3 < end && tokens[i + 1].kind == T_ID
-				&& tokens[i + 2].symbol == sStar && tokens[i + 3].kind == T_ID ) {
-				name = i + 3;
-				break;
-			}
-			/* "(Class::*name)": a pointer to member; the name follows the star before the closing parenthesis */
-			if ( tokens[i].symbol == sLParen ) {
+/* Adds a node for every variable declared in [begin, end). `body` is the "{" of a type
+   defined by the same declaration, or -1. */
+static void AddVariables( int fileIndex, int begin, int body, int end, int isExtern, int isStatic ) {
+	file_t *file = &files[fileIndex];
+	const token_t *tokens = file->tokens;
+	int i = body >= 0 ? file->mates[body] + 1 : begin;
+	int base = -1;			/* the end of the type the declarators share */
+	int node;
+
+	while ( i < end ) {
+		int first = i;
+		int name = -1;
+		int declEnd, symbol, t;
+
+		/* each declarator's name is the last name before "=", "[", "," or the end */
+		while ( i < end && tokens[i].symbol != sComma && tokens[i].symbol != sAssign ) {
+			if ( tokens[i].symbol == sLParen && i > begin && tokens[i - 1].symbol != sDeclspec && file->mates[i] > 0 ) {
 				int k = i + 1;
 
-				while ( k < end && ( tokens[k].kind == T_ID || tokens[k].symbol == sScope ) ) {
+				/* (*name)(...), (__cdecl *name)(...), (Class::*name)(...) */
+				while ( k < file->mates[i] && ( tokens[k].kind == T_ID || tokens[k].symbol == sScope ) ) {
 					k++;
 				}
-				if ( k > i + 1 && k + 2 < end && tokens[k].symbol == sStar && tokens[k + 1].kind == T_ID
-					&& tokens[k + 2].symbol == sRParen ) {
-					name = k + 1;
+				if ( k + 1 < end && tokens[k].symbol == sStar ) {
+					while ( k < file->mates[i] && ( tokens[k].symbol == sStar || tokens[k].symbol == sConst
+						|| tokens[k].symbol == sVolatile ) ) {
+						k++;
+					}
+					if ( tokens[k].kind == T_ID ) {
+						name = k;
+					}
+					i = file->mates[i] + 1;
+					while ( i < end && tokens[i].symbol != sComma && tokens[i].symbol != sAssign ) {
+						i = tokens[i].symbol == sLParen && file->mates[i] > 0 ? file->mates[i] + 1 : i + 1;
+					}
 					break;
 				}
-			}
-		}
-		if ( name >= 0 ) {
-			node = AddNode( N_TYPE, tokens[name].symbol, fileIndex, tokens[name].line, begin, end, 0 );
-			nodes[node].keyword = sTypedef;
-			nodes[node].bodyHash = HashTokens( tokens, begin, end, 0 );
-			MarkTypeName( tokens[name].symbol, file->scope );
-		}
-		return;
-	}
-	if ( end - begin == 2 && tokens[begin + 1].kind == T_ID
-		&& ( tokens[begin].symbol == sStruct || tokens[begin].symbol == sClass || tokens[begin].symbol == sUnion ) ) {
-		node = AddNode( N_FORWARD, tokens[begin + 1].symbol, fileIndex, tokens[begin].line, begin, end, 0 );
-		nodes[node].keyword = tokens[begin].symbol;
-		MarkTypeName( tokens[begin + 1].symbol, file->scope );
-		return;
-	}
-	paren = DeclaratorParen( tokens, file->mates, begin, end );
-	if ( paren >= 0 ) {
-		int name = FunctionName( tokens, begin, paren );
-
-		if ( name ) {
-			node = AddNode( N_PROTOTYPE, name, fileIndex, tokens[begin].line, begin, end,
-				( isExtern ? NF_EXTERN : 0 ) | ( isStatic ? NF_STATIC : 0 ) );
-			nodes[node].bodyHash = HashTokens( tokens, begin, end, 0 );
-		}
-		return;
-	}
-	/* an operator function (`T& C::operator=( ... )`) is never a variable, though its "=" hides the paren */
-	for ( i = begin; i < end; i++ ) {
-		if ( tokens[i].symbol == sOperator ) {
-			return;
-		}
-	}
-	/* variables: each declarator's name is the last name before "=", "[", "," or the end */
-	i = begin;
-	while ( i < end ) {
-		int name = -1;
-		int declEnd;
-
-		while ( i < end && tokens[i].symbol != sComma && tokens[i].symbol != sAssign ) {
-			if ( tokens[i].symbol == sLParen && i + 2 < end && tokens[i + 1].kind == T_ID
-				&& tokens[i + 2].symbol == sStar && i + 3 < end && tokens[i + 3].kind == T_ID ) {
-				name = i + 3;		/* (__cdecl *name)(...) */
-				i = file->mates[i] > 0 ? file->mates[i] + 1 : i + 1;
-				while ( i < end && tokens[i].symbol != sComma && tokens[i].symbol != sAssign ) {
-					i++;
-				}
-				break;
-			}
-			if ( tokens[i].symbol == sLParen && i + 2 < end && tokens[i + 1].symbol == sStar
-				&& tokens[i + 2].kind == T_ID ) {
-				name = i + 2;		/* (*name)(...) */
-				i = file->mates[i] > 0 ? file->mates[i] + 1 : i + 1;
-				while ( i < end && tokens[i].symbol != sComma && tokens[i].symbol != sAssign ) {
-					i++;
-				}
-				break;
 			}
 			if ( ( tokens[i].symbol == sLParen || tokens[i].symbol == sLBracket ) && file->mates[i] > 0 ) {
 				i = file->mates[i] + 1;
 				continue;
 			}
-			if ( tokens[i].kind == T_ID ) {
+			if ( tokens[i].symbol == sLess && i > begin && tokens[i - 1].kind == T_ID ) {
+				int depth = 0;		/* the arguments of a template: TMap<A, B> name */
+
+				for ( ; i < end; i++ ) {
+					if ( tokens[i].symbol == sLess ) {
+						depth++;
+					} else if ( tokens[i].symbol == sGreater ) {
+						depth--;
+					} else if ( tokens[i].symbol == sShiftRight ) {
+						depth -= 2;
+					}
+					if ( depth <= 0 ) {
+						break;
+					}
+				}
+			} else if ( tokens[i].kind == T_ID ) {
 				name = i;
 			}
 			i++;
@@ -1758,14 +2262,42 @@ static void AddDeclaration( int fileIndex, int begin, int end ) {
 				&& file->mates[i] > 0 ? file->mates[i] + 1 : i + 1;
 		}
 		i++;
-		if ( name < 0 || IsTypeKeyword( &tokens[name] ) ) {
+		if ( name < 0 || ( IsTypeKeyword( &tokens[name] ) && !IsTypeName( tokens[name].symbol ) )
+			|| ( IsTypeName( tokens[name].symbol ) && ( name == begin || !EndsType( &tokens[name - 1] ) ) ) ) {
 			continue;
 		}
-		node = AddNode( N_GLOBAL, tokens[name].symbol, fileIndex, tokens[name].line, begin, end,
+		symbol = tokens[name].symbol;
+		if ( QualifierBefore( tokens, begin, name ) >= 0 ) {
+			symbol = FunctionName( tokens, begin, name + 1 );	/* a static member: UObject::GObjObjects */
+			if ( !symbol ) {
+				continue;
+			}
+		}
+		node = AddNode( N_GLOBAL, symbol, fileIndex, tokens[name].line, begin, end,
 			( isExtern ? NF_EXTERN : 0 ) | ( isStatic ? NF_STATIC : 0 ) );
-		nodes[node].bodyHash = HashTokens( tokens, begin, declEnd, tokens[name].symbol );
+		nodes[node].hashBegin = begin;
+		nodes[node].hashEnd = declEnd;
+		nodes[node].nameToken = name;
+		for ( t = begin; t + 1 < name && body < 0 && !nodes[node].typeKeyword; t++ ) {
+			if ( tokens[t + 1].kind == T_ID ) {
+				nodes[node].typeKeyword = tokens[t].symbol == sClass ? 1
+					: tokens[t].symbol == sStruct || tokens[t].symbol == sUnion ? 2 : 0;
+			}
+		}
+		if ( base < 0 ) {
+			base = name;
+			while ( base > begin && ( tokens[base - 1].symbol == sStar || tokens[base - 1].symbol == sConst
+				|| tokens[base - 1].symbol == sLParen || tokens[base - 1].symbol == sAmp ) ) {
+				base--;
+			}
+		} else {
+			nodes[node].skipBegin = base;
+			nodes[node].skipEnd = first;
+		}
+		nodes[node].bodyHash = DeclarationHash( &nodes[node], tokens, 0 );
 		CheckName( fileIndex, tokens[name].line, node, "global", Text( &tokens[name] ) );
-		if ( isExtern && !file->isHeader ) {
+		/* with an initialiser it is the definition: a const has external linkage only so */
+		if ( isExtern && !file->isHeader && !( declEnd < end && tokens[declEnd].symbol == sAssign ) ) {
 			Report( fileIndex, tokens[name].line, RULE_R2, node,
 				Format( "`extern` of global `%s` in a source file: declare it once, in a header", Text( &tokens[name] ) ) );
 		}
@@ -1780,6 +2312,69 @@ static void AddDeclaration( int fileIndex, int begin, int end ) {
 	}
 }
 
+/* True for a macro that spells the start of an extern declaration: "#define API extern". */
+static int IsExternMacro( int fileIndex, const token_t *token ) {
+	macro_t *macro;
+	int macroFile, node;
+
+	for ( node = symbolFirstNode[token->symbol]; node >= 0 && nodes[node].kind != N_MACRO; node = nodes[node].nextSameName ) {
+	}
+	return token->kind == T_ID && node >= 0 && FindMacro( token->symbol, fileIndex, &macro, &macroFile )
+		&& macro->numParams < 0 && macro->begin < macro->end
+		&& files[macroFile].macroTokens[macro->begin].symbol == sExtern;
+}
+
+/* Adds the nodes of one file-scope declaration in [begin, end) that ends in ";". */
+static void AddDeclaration( int fileIndex, int begin, int end ) {
+	file_t *file = &files[fileIndex];
+	const token_t *tokens = file->tokens;
+	int isExtern = 0, isTypedef = 0, isStatic = 0;
+	int paren, i, node;
+
+	if ( begin >= end ) {
+		return;
+	}
+	for ( i = begin; i < end; i++ ) {
+		if ( tokens[i].symbol == sExtern || IsExternMacro( fileIndex, &tokens[i] ) ) {
+			isExtern = 1;
+		} else if ( tokens[i].symbol == sTypedef ) {
+			isTypedef = 1;
+		} else if ( tokens[i].symbol == sStatic ) {
+			isStatic = 1;
+		}
+	}
+	if ( isExtern && begin + 1 < end && tokens[begin + 1].kind == T_STR ) {
+		begin += 2;		/* extern "C" declaration */
+	}
+	if ( isTypedef ) {
+		AddTypedef( fileIndex, begin, end );
+		return;
+	}
+	/* "using namespace N" and "extern template class T<int>" declare no name of their own */
+	if ( tokens[begin].symbol == sUsing || ( isExtern && begin + 1 < end && tokens[begin + 1].symbol == sTemplate ) ) {
+		return;
+	}
+	if ( ( tokens[begin].symbol == sStruct || tokens[begin].symbol == sClass || tokens[begin].symbol == sUnion )
+		&& SkipAttributes( tokens, file->mates, begin + 1, end ) == end - 1 && tokens[end - 1].kind == T_ID ) {
+		node = AddNode( N_FORWARD, tokens[end - 1].symbol, fileIndex, tokens[begin].line, begin, end, 0 );
+		nodes[node].keyword = tokens[begin].symbol;
+		MarkTypeName( tokens[end - 1].symbol, file->scope );
+		return;
+	}
+	paren = DeclaratorParen( tokens, file->mates, begin, end );
+	if ( paren >= 0 ) {
+		int name = FunctionName( tokens, begin, paren );
+
+		if ( name ) {
+			node = AddNode( N_PROTOTYPE, name, fileIndex, tokens[begin].line, begin, end,
+				( isExtern ? NF_EXTERN : 0 ) | ( isStatic ? NF_STATIC : 0 ) );
+			nodes[node].bodyHash = HashTokens( tokens, begin, end, 0 );
+		}
+		return;
+	}
+	AddVariables( fileIndex, begin, -1, end, isExtern, isStatic );
+}
+
 /* Adds a type node for "struct name { ... }" whose body opens at `open`. */
 static void AddType( int fileIndex, int begin, int open, int end ) {
 	file_t *file = &files[fileIndex];
@@ -1787,12 +2382,14 @@ static void AddType( int fileIndex, int begin, int open, int end ) {
 	int keyword = 0, name = 0, i, node;
 	int close = file->mates[open];
 	int qualifier = 0;
+	unsigned specialHash = 0;
 
 	for ( i = begin; i < open; i++ ) {
 		int symbol = tokens[i].symbol;
 
 		if ( symbol == sStruct || symbol == sClass || symbol == sUnion || symbol == sEnum ) {
 			keyword = symbol;
+			i = SkipToTag( tokens, file->mates, i + 1, open ) - 1;
 			if ( i + 1 < open && tokens[i + 1].kind == T_ID ) {
 				int last = i + 1;
 
@@ -1803,11 +2400,33 @@ static void AddType( int fileIndex, int begin, int open, int end ) {
 					qualifier = i + 1;
 				}
 				name = tokens[last].symbol;
+				if ( last + 1 < open && tokens[last + 1].symbol == sLess ) {
+					/* template <> class TArray<BYTE>: a type of its own, not another TArray */
+					int depth = 0, to = last + 1;
+
+					for ( ; to < open; to++ ) {
+						depth += tokens[to].symbol == sLess;
+						depth -= tokens[to].symbol == sGreater ? 1 : tokens[to].symbol == sShiftRight ? 2 : 0;
+						if ( depth <= 0 ) {
+							break;
+						}
+					}
+					specialHash = HashTokens( tokens, last + 1, to + 1, 0 );
+				}
 			}
 			break;
 		}
 	}
-	if ( !name ) {
+	if ( tokens[begin].symbol != sTypedef && close + 1 < end ) {
+		/* struct tag { } name; also declares the variable */
+		int isStatic = 0;
+
+		for ( i = begin; i < open; i++ ) {
+			isStatic |= tokens[i].symbol == sStatic;
+		}
+		AddVariables( fileIndex, begin, open, end, 0, isStatic );
+	}
+	if ( !name && tokens[begin].symbol == sTypedef ) {
 		/* an anonymous body takes the name declared after it: typedef struct { } name_t; */
 		for ( i = close + 1; i < end; i++ ) {
 			if ( tokens[i].kind == T_ID ) {
@@ -1821,11 +2440,21 @@ static void AddType( int fileIndex, int begin, int open, int end ) {
 	node = AddNode( N_TYPE, name, fileIndex, tokens[begin].line, begin, end, 0 );
 	nodes[node].qualifier = qualifier;
 	nodes[node].keyword = keyword;
-	nodes[node].bodyHash = HashTokens( tokens, open, close + 1, 0 );
+	nodes[node].specialHash = specialHash;
+	nodes[node].hashBegin = open;
+	nodes[node].hashEnd = close + 1;
+	/* members spelled in a file of their own are part of the body */
+	for ( i = 0; i < file->numIncludes; i++ ) {
+		if ( file->includeAt[i] > open && file->includeAt[i] <= close ) {
+			nodes[node].fragmentHash = ( nodes[node].fragmentHash ^ (unsigned)( file->includeAt[i] - open ) ) * 16777619u;
+			nodes[node].fragmentHash = ( nodes[node].fragmentHash ^ (unsigned)file->includes[i] ) * 16777619u;
+		}
+	}
+	nodes[node].bodyHash = DeclarationHash( &nodes[node], tokens, 0 );
 	MarkTypeName( name, file->scope || qualifier );
 	CheckName( fileIndex, tokens[begin].line, node, "type", symbolText[name] );
 	if ( keyword != sEnum ) {
-		ScanMembers( fileIndex, tokens, file->mates, open + 1, close, node );
+		ScanMembers( fileIndex, tokens, file->mates, open + 1, close, node, 0 );
 	}
 	/* typedef struct tag { } name_t; also declares name_t */
 	if ( tokens[begin].symbol == sTypedef ) {
@@ -1835,13 +2464,63 @@ static void AddType( int fileIndex, int begin, int open, int end ) {
 
 				nodes[alias].keyword = sTypedef;
 				nodes[alias].bodyHash = nodes[node].bodyHash;
+				nodes[alias].hashBegin = nodes[node].hashBegin;
+				nodes[alias].hashEnd = nodes[node].hashEnd;
+				nodes[alias].fragmentHash = nodes[node].fragmentHash;
 				MarkTypeName( tokens[i].symbol, file->scope );
 			}
 		}
 	}
 }
 
-static int FindMacro( int name, int fromFile, macro_t **macro, int *macroFile );
+/* True when a function-like macro expands to whole declarations, so that its
+   invocation at file scope needs no ";". A macro that ends in another macro's
+   invocation is as complete as that one. */
+static int MacroEndsDeclaration( const macro_t *macro, int macroFile, int fromFile, int depth ) {
+	const token_t *body = files[macroFile].macroTokens;
+	const int *mates = files[macroFile].macroMates;
+	int last = macro->end - 1;
+	macro_t *inner;
+	int innerFile;
+
+	if ( last < macro->begin || body[last].symbol == sSemi || body[last].symbol == sRBrace ) {
+		return 1;
+	}
+	if ( body[last].symbol != sRParen || mates[last] <= macro->begin || depth > 8 ) {
+		return 0;
+	}
+	last = mates[last] - 1;
+	return body[last].kind == T_ID && FindMacro( body[last].symbol, fromFile, &inner, &innerFile )
+		&& inner->numParams >= 0 && MacroEndsDeclaration( inner, innerFile, fromFile, depth + 1 );
+}
+
+/* An old-style definition puts the parameter types between ")" and "{":
+   int f( a, b ) int a; char *b; {. Returns the "{" when the declaration that ends at
+   `semi` is the start of one, or -1. */
+static int OldStyleBody( const token_t *tokens, const int *mates, int begin, int semi, int count ) {
+	int paren = DeclaratorParen( tokens, mates, begin, semi );
+	int i;
+
+	if ( paren < 0 || mates[paren] < 0 || mates[paren] + 1 >= semi || tokens[mates[paren] + 1].kind != T_ID
+		|| tokens[mates[paren] + 1].symbol == sConst || tokens[begin].symbol == sTypedef ) {
+		return -1;
+	}
+	for ( i = paren + 1; i < mates[paren]; i++ ) {
+		/* only the bare parameter names, separated by commas */
+		if ( ( i - paren ) % 2 ? tokens[i].kind != T_ID : tokens[i].symbol != sComma ) {
+			return -1;
+		}
+	}
+	if ( i == paren + 1 ) {
+		return -1;
+	}
+	for ( i = semi; i < count && tokens[i].symbol != sLBrace; i++ ) {
+		if ( tokens[i].symbol == sSemi && i + 1 < count && tokens[i + 1].kind != T_ID && tokens[i + 1].symbol != sLBrace ) {
+			return -1;
+		}
+	}
+	return i < count && mates[i] > 0 && tokens[i - 1].symbol == sSemi ? i : -1;
+}
 
 /* Spells the name a macro builds from body tokens [first, last]: parameters are
    replaced by their arguments and "##" joins the pieces. */
@@ -1955,6 +2634,7 @@ static void AddGenerated( int fileIndex, int begin, int end, const macro_t *macr
 			name = PastedName( body, first, i - 1, macro, tokens, args, numArgs );
 			if ( name && numCreated < 64 ) {
 				j = AddNode( N_FUNCTION, name, fileIndex, tokens[begin].line, begin, end, NF_GENERATED );
+				nodes[j].numParams = -1;
 				CheckName( fileIndex, tokens[begin].line, j, "function", symbolText[name] );
 				created[numCreated++] = j;
 			}
@@ -1974,13 +2654,154 @@ static void AddGenerated( int fileIndex, int begin, int end, const macro_t *macr
 		}
 		name = PastedName( body, i, last, macro, tokens, args, numArgs );
 		for ( j = 0; name && j < numCreated; j++ ) {
-			node_t *node = &nodes[created[j]];
-
-			node->refs = Grow( node->refs, &node->refCapacity, node->numRefs + 1, sizeof( int ) );
-			node->refs[node->numRefs++] = name;
+			AddRef( created[j], name );
 		}
 		i = last;
 	}
+}
+
+/* Finds the files that are only ever included inside braces: a class whose members sit
+   in a file of their own, or shared statements of a function body. Nothing in such a
+   file is a file-scope declaration. */
+static void FindFragments( int firstFile ) {
+	unsigned char *atFileScope = Alloc( (size_t)numFiles + 1 );
+	int i, j;
+
+	for ( i = firstFile; i < numFiles; i++ ) {
+		const file_t *file = &files[i];
+		const token_t *tokens = file->tokens;
+
+		for ( j = 0; j < file->numIncludes; j++ ) {
+			int k = file->includeAt[j] - 1;
+			int kind = 0;
+
+			while ( k >= 0 && !kind ) {
+				if ( tokens[k].symbol == sRBrace && file->mates[k] >= 0 ) {
+					k = file->mates[k];		/* a closed block */
+				} else if ( tokens[k].symbol == sLBrace ) {
+					int head = k - 1;
+					int isType = 0, isScope = 0, hasParen = 0;
+
+					while ( head >= 0 && tokens[head].symbol != sSemi && tokens[head].symbol != sLBrace
+						&& tokens[head].symbol != sRBrace ) {
+						isType |= tokens[head].symbol == sStruct || tokens[head].symbol == sClass
+							|| tokens[head].symbol == sUnion;
+						isScope |= tokens[head].symbol == sNamespace || tokens[head].symbol == sExtern;
+						hasParen |= tokens[head].symbol == sLParen;
+						head--;
+					}
+					if ( isType && !hasParen ) {
+						kind = 1;
+					} else if ( !isScope ) {
+						kind = 2;
+					}
+				}
+				k--;
+			}
+			if ( kind ) {
+				files[file->includes[j]].fragment = kind;
+			} else {
+				atFileScope[file->includes[j]] = 1;
+			}
+		}
+	}
+	for ( i = firstFile; i < numFiles; i++ ) {
+		if ( atFileScope[i] ) {
+			files[i].fragment = 0;
+		}
+	}
+	free( atFileScope );
+}
+
+/* Checks a fragment as the members or statements it holds. */
+static void ParseFragment( int fileIndex ) {
+	file_t *file = &files[fileIndex];
+	int node = AddNode( N_FRAGMENT, InternString( file->path ), fileIndex, 1, 0, file->numTokens, 0 );
+
+	if ( file->fragment == 1 ) {
+		ScanMembers( fileIndex, file->tokens, file->mates, 0, file->numTokens, node, 0 );
+	} else {
+		ScanCode( fileIndex, file->tokens, file->mates, 0, file->numTokens, node, 0 );
+	}
+}
+
+/* A type or function refers to the fragments included between its braces. */
+static void LinkFragments( int firstNode ) {
+	int i, j;
+
+	for ( i = firstNode; i < numNodes; i++ ) {
+		const file_t *file = &files[nodes[i].file];
+
+		if ( nodes[i].flags & ( NF_IN_MACRO | NF_GENERATED ) ) {
+			continue;
+		}
+		for ( j = 0; j < file->numIncludes; j++ ) {
+			if ( files[file->includes[j]].fragment && file->includeAt[j] > nodes[i].begin
+				&& file->includeAt[j] < nodes[i].end ) {
+				AddRef( i, InternString( files[file->includes[j]].path ) );
+			}
+		}
+	}
+}
+
+static void ParseScope( int fileIndex, int i, int count, int scope );
+
+/* Adds the declaration in [begin, count) whose first "{" is at `j`: a namespace, a
+   function, a type or an initialised variable. Returns the token behind it. */
+static int AddBraced( int fileIndex, int begin, int j, int count, int scope ) {
+	file_t *file = &files[fileIndex];
+	const token_t *tokens = file->tokens;
+	int paren = DeclaratorParen( tokens, file->mates, begin, j );
+	int hasAssign = 0, hasTag = 0;
+	int end, k;
+
+	for ( k = begin; k < j; k++ ) {
+		int symbol = tokens[k].symbol;
+
+		if ( symbol == sAssign ) {
+			hasAssign = 1;
+		} else if ( symbol == sStruct || symbol == sClass || symbol == sUnion || symbol == sEnum ) {
+			hasTag = 1;
+		}
+	}
+	if ( tokens[begin].symbol == sNamespace ) {
+		int child = scope;
+
+		if ( begin + 1 == j ) {
+			child = EnterNamespace( scope, 0 );
+		} else {
+			for ( k = begin + 1; k < j; k++ ) {
+				if ( tokens[k].kind == T_ID ) {
+					child = EnterNamespace( child, tokens[k].symbol );
+				}
+			}
+		}
+		ParseScope( fileIndex, j + 1, file->mates[j], child );
+		return file->mates[j] + 1;
+	}
+	if ( tokens[begin].symbol == sExtern && j == begin + 2 && tokens[begin + 1].kind == T_STR ) {
+		ParseScope( fileIndex, j + 1, file->mates[j], scope );
+		return file->mates[j] + 1;
+	}
+	if ( paren >= 0 ) {
+		/* DeclaratorParen stops at a "=", so one seen later is a default argument */
+		AddFunction( fileIndex, begin, paren, j );
+		return file->mates[j] + 1;
+	}
+	end = file->mates[j] + 1;
+	if ( hasTag && !hasAssign ) {
+		while ( end < count && tokens[end].symbol != sSemi ) {
+			end++;
+		}
+		AddType( fileIndex, begin, j, end );
+		return end + 1;
+	}
+	/* an initialised global: skip the braces, then declare it */
+	while ( end < count && tokens[end].symbol != sSemi ) {
+		end = tokens[end].symbol == sLBrace && file->mates[end] > 0 ? file->mates[end] + 1 : end + 1;
+	}
+	AddDeclaration( fileIndex, begin, end < count ? end : count );
+	return end + 1;
 }
 
 /* Adds the declarations in a file, a namespace block or an extern "C" block. */
@@ -2035,7 +2856,7 @@ static void ParseScope( int fileIndex, int i, int count, int scope ) {
 		}
 		/* a macro invocation that defines functions needs no ";" */
 		if ( tokens[i].kind == T_ID && i + 1 < count && tokens[i + 1].symbol == sLParen && file->mates[i + 1] > 0
-			&& FindMacro( tokens[i].symbol, fileIndex, &macro, &macroFile ) ) {
+			&& FindMacro( tokens[i].symbol, fileIndex, &macro, &macroFile ) && macro->numParams >= 0 ) {
 			int close = file->mates[i + 1];
 			int k, defines = 0;
 
@@ -2052,6 +2873,10 @@ static void ParseScope( int fileIndex, int i, int count, int scope ) {
 				}
 				continue;
 			}
+			if ( MacroEndsDeclaration( macro, macroFile, fileIndex, 0 ) ) {
+				i = close + 1;
+				continue;
+			}
 		}
 		while ( j < count && tokens[j].symbol != sSemi && tokens[j].symbol != sLBrace ) {
 			j = ( tokens[j].symbol == sLParen || tokens[j].symbol == sLBracket ) && file->mates[j] > 0
@@ -2061,6 +2886,13 @@ static void ParseScope( int fileIndex, int i, int count, int scope ) {
 			break;
 		}
 		if ( tokens[j].symbol == sSemi ) {
+			int body = OldStyleBody( tokens, file->mates, begin, j, count );
+
+			if ( body >= 0 ) {
+				AddFunction( fileIndex, begin, DeclaratorParen( tokens, file->mates, begin, j ), body );
+				i = file->mates[body] + 1;
+				continue;
+			}
 			AddDeclaration( fileIndex, begin, j );
 			i = j + 1;
 			continue;
@@ -2068,57 +2900,20 @@ static void ParseScope( int fileIndex, int i, int count, int scope ) {
 		if ( file->mates[j] < 0 ) {
 			break;		/* unbalanced: stop rather than guess */
 		}
-		{
-			int paren = DeclaratorParen( tokens, file->mates, begin, j );
-			int hasAssign = 0, hasTag = 0, k;
+		if ( j - 2 > begin && tokens[j].symbol == sLBrace && tokens[j - 1].kind == T_STR && tokens[j - 2].symbol == sExtern ) {
+			begin = j - 2;		/* text no build compiles may stand before extern "C" { */
+		}
+		i = AddBraced( fileIndex, begin, j, count, scope );
+		/* "#ifdef V", "class A {", "#else", "struct A {", "#endif": the second head has the same body */
+		for ( ; file->alternates[j]; j = file->alternates[j] ) {
+			int k, second = file->alternates[j];
 
-			for ( k = begin; k < j; k++ ) {
-				int symbol = tokens[k].symbol;
-
-				if ( symbol == sAssign ) {
-					hasAssign = 1;
-				} else if ( symbol == sStruct || symbol == sClass || symbol == sUnion || symbol == sEnum ) {
-					hasTag = 1;
+			for ( k = 0; k < file->numBranches && file->branches[k].token <= file->alternates[j]; k++ ) {
+				if ( file->branches[k].kind == BRANCH_ELSE ) {
+					second = file->branches[k].token;
 				}
 			}
-			if ( tokens[begin].symbol == sNamespace ) {
-				int child = scope;
-
-				if ( begin + 1 == j ) {
-					child = EnterNamespace( scope, 0 );
-				} else {
-					for ( k = begin + 1; k < j; k++ ) {
-						if ( tokens[k].kind == T_ID ) {
-							child = EnterNamespace( child, tokens[k].symbol );
-						}
-					}
-				}
-				ParseScope( fileIndex, j + 1, file->mates[j], child );
-				i = file->mates[j] + 1;
-			} else if ( tokens[begin].symbol == sExtern && j == begin + 2 && tokens[begin + 1].kind == T_STR ) {
-				ParseScope( fileIndex, j + 1, file->mates[j], scope );
-				i = file->mates[j] + 1;
-			} else if ( paren >= 0 && !hasAssign ) {
-				AddFunction( fileIndex, begin, paren, j );
-				i = file->mates[j] + 1;
-			} else if ( hasTag && !hasAssign ) {
-				int end = file->mates[j] + 1;
-
-				while ( end < count && tokens[end].symbol != sSemi ) {
-					end++;
-				}
-				AddType( fileIndex, begin, j, end );
-				i = end + 1;
-			} else {
-				/* an initialised global: skip the braces, then declare it */
-				int end = file->mates[j] + 1;
-
-				while ( end < count && tokens[end].symbol != sSemi ) {
-					end = tokens[end].symbol == sLBrace && file->mates[end] > 0 ? file->mates[end] + 1 : end + 1;
-				}
-				AddDeclaration( fileIndex, begin, end < count ? end : count );
-				i = end + 1;
-			}
+			AddBraced( fileIndex, second, file->alternates[j], count, scope );
 		}
 	}
 	file->scope = outerScope;
@@ -2175,7 +2970,8 @@ static void ParseMacros( int fileIndex ) {
 				open++;
 			}
 			if ( open < macro->end && file->macroTokens[open].symbol == sLBrace && file->macroMates[open] > 0 ) {
-				ScanMembers( fileIndex, file->macroTokens, file->macroMates, open + 1, file->macroMates[open], macro->node );
+				ScanMembers( fileIndex, file->macroTokens, file->macroMates, open + 1, file->macroMates[open],
+					macro->node, 0 );
 				j = file->macroMates[open];
 			}
 		}
@@ -2216,6 +3012,8 @@ static int FindMacro( int name, int fromFile, macro_t **macro, int *macroFile ) 
 	unsigned char *seen = Alloc( (size_t)numFiles + 1 );
 	int depth = 0, found = 0;
 
+	*macro = NULL;
+	*macroFile = fromFile;
 	stack[depth++] = fromFile;
 	seen[fromFile] = 1;
 	while ( depth && !found ) {
@@ -2224,7 +3022,7 @@ static int FindMacro( int name, int fromFile, macro_t **macro, int *macroFile ) 
 		int i;
 
 		for ( i = 0; i < file->numMacros; i++ ) {
-			if ( file->macros[i].name == name && file->macros[i].numParams >= 0 ) {
+			if ( file->macros[i].name == name ) {
 				*macro = &file->macros[i];
 				*macroFile = fileIndex;
 				found = 1;
@@ -2249,9 +3047,97 @@ CROSS-FILE CHECKS
 ===============================================================================
 */
 
+/* True for a macro the compiler defines itself, so that no source has to. */
+static int CompilerDefines( int macro, int isCpp ) {
+	return macro == sMscVer || macro == sWin32 || macro == sIx86 || ( isCpp && macro == sCplusplus );
+}
+
+/* The executables that compile a file with `macro` defined, or without it. */
+static unsigned TargetsWithMacro( int fileIndex, int macro, int defined ) {
+	static int lastFile = -1, lastMacro;
+	static unsigned masks[2];
+	int i, node;
+
+	if ( fileIndex != lastFile || macro != lastMacro ) {
+		masks[0] = masks[1] = 0;
+		for ( i = currentEditionFirstFile; i < numFiles; i++ ) {
+			int isDefined;
+
+			if ( files[i].isHeader || files[i].fragment || !files[i].reach[fileIndex] ) {
+				continue;
+			}
+			isDefined = CompilerDefines( macro, EndsWith( files[i].path, ".cpp" ) );
+			for ( node = symbolFirstNode[macro]; node >= 0; node = nodes[node].nextSameName ) {
+				isDefined |= nodes[node].kind == N_MACRO && nodes[node].file >= currentEditionFirstFile
+					&& files[i].reach[nodes[node].file];
+			}
+			masks[isDefined] |= files[i].targets;
+		}
+		lastFile = fileIndex;
+		lastMacro = macro;
+	}
+	return masks[defined];
+}
+
+/* Works out which spelling of each declaration each executable compiles. A shared header
+   declares both programs' variant of a class; they are not each other's conflict. */
+static void ResolveVariants( int firstNode ) {
+	int i, j, defined;
+
+	for ( i = firstNode; i < numNodes; i++ ) {
+		node_t *node = &nodes[i];
+		const file_t *file = &files[node->file];
+		const token_t *tokens = file->tokens;
+
+		node->variantHash[0] = node->variantHash[1] = node->bodyHash;
+		node->variantTargets[0] = file->targets;
+		if ( ( node->flags & ( NF_IN_MACRO | NF_GENERATED ) ) || node->end <= node->begin
+			|| ( node->kind != N_TYPE && node->kind != N_FORWARD && node->kind != N_GLOBAL ) ) {
+			continue;
+		}
+		for ( j = node->begin; j < node->end && !node->conditional; j++ ) {
+			node->conditional = tokens[j].condition < 0 ? -tokens[j].condition : tokens[j].condition;
+		}
+		if ( !node->conditional ) {
+			continue;
+		}
+		for ( defined = 0; defined < 2; defined++ ) {
+			int absent = defined ? -node->conditional : node->conditional;
+
+			node->variantHash[defined] = DeclarationHash( node, tokens, absent );
+			node->variantTargets[defined] = tokens[node->begin].condition == absent ? 0
+				: TargetsWithMacro( node->file, node->conditional, defined ) & file->targets;
+		}
+	}
+}
+
+/* The executables that compile both declarations; with `differing`, only those where the
+   two spell the declaration differently. */
+static unsigned CommonTargets( const node_t *a, const node_t *b, int differing ) {
+	unsigned common = 0;
+	int i, j;
+
+	for ( i = 0; i < 2; i++ ) {
+		for ( j = 0; j < 2; j++ ) {
+			if ( !differing || a->variantHash[i] != b->variantHash[j] ) {
+				common |= a->variantTargets[i] & b->variantTargets[j];
+			}
+		}
+	}
+	return common;
+}
+
+/* True when two declarations of one name can only be two variables: a `static` one and
+   one in an unnamed namespace belong to their own translation unit, and a name in one
+   namespace is not the same name in another. */
+static int AreSeparateGlobals( const node_t *a, const node_t *b ) {
+	return ( ( a->flags | b->flags ) & NF_STATIC ) || a->scope != b->scope
+		|| ( a->scope && namespaces[a->scope].internal );
+}
+
 /* Unnamed namespaces are shared only in a translation unit that includes both files. */
 static unsigned SharedDeclarationTargets( const node_t *a, const node_t *b ) {
-	unsigned shared = files[a->file].targets & files[b->file].targets;
+	unsigned shared = CommonTargets( a, b, 0 );
 	int i;
 
 	if ( shared && a->kind != N_GLOBAL && a->scope && namespaces[a->scope].internal ) {
@@ -2286,8 +3172,9 @@ static void CheckDuplicates( int firstNode ) {
 			for ( other = symbolFirstNode[symbol]; other >= 0; other = nodes[other].nextSameName ) {
 				unsigned common;
 
-				if ( other < firstNode || other == node || nodes[other].file == nodes[node].file
-					|| ( nodes[node].kind != N_GLOBAL && nodes[other].scope != nodes[node].scope ) ) {
+				if ( other < firstNode || other == node
+					|| ( nodes[other].file == nodes[node].file && nodes[other].kind == nodes[node].kind )
+					|| nodes[other].scope != nodes[node].scope ) {
 					continue;
 				}
 				/* two executables are two programs: a declaration conflicts only with
@@ -2297,8 +3184,12 @@ static void CheckDuplicates( int firstNode ) {
 					continue;
 				}
 				if ( nodes[node].kind == N_TYPE && nodes[other].kind == N_TYPE ) {
+					if ( nodes[node].specialHash != nodes[other].specialHash ) {
+						continue;
+					}
 					definitions++;
-					if ( nodes[other].bodyHash != nodes[node].bodyHash ) {
+					common &= CommonTargets( &nodes[node], &nodes[other], 1 );
+					if ( common ) {
 						distinct++;
 						conflict = other;
 						shared |= common;
@@ -2309,17 +3200,27 @@ static void CheckDuplicates( int firstNode ) {
 					conflict = other;
 					distinct = -1;
 					shared |= common;
-				} else if ( nodes[node].kind == N_GLOBAL && nodes[other].kind == N_GLOBAL
-					&& nodes[other].bodyHash != nodes[node].bodyHash ) {
-					distinct++;
-					conflict = other;
-					shared |= common;
+				} else if ( nodes[node].kind == N_GLOBAL && nodes[other].kind == N_GLOBAL ) {
+					if ( AreSeparateGlobals( &nodes[node], &nodes[other] ) ) {
+						continue;
+					}
+					/* two stated keywords must agree as well: the compiler decorates
+					   "class T *name" and "struct T *name" differently */
+					if ( !nodes[node].typeKeyword || !nodes[other].typeKeyword
+						|| nodes[node].typeKeyword == nodes[other].typeKeyword ) {
+						common &= CommonTargets( &nodes[node], &nodes[other], 1 );
+					}
+					if ( common ) {
+						distinct++;
+						conflict = other;
+						shared |= common;
+					}
 				}
 			}
 			if ( conflict < 0 ) {
 				continue;
 			}
-			name = nodes[node].kind != N_GLOBAL && nodes[node].scope
+			name = nodes[node].scope
 				? Format( "%s::%s", namespaces[nodes[node].scope].qualified, symbolText[symbol] )
 				: symbolText[symbol];
 			/* the finding holds only in the executables where both declarations are compiled */
@@ -2565,90 +3466,378 @@ static void CountSharedSource( targetTotals_t *totals, const char *source, const
 	}
 }
 
-/* Reduces a decorated x86 symbol to the name the source spells:
-   _name, _name@8, @name@8, ?name@Class@@..., ??1Class@@... */
-static int SourceName( const char *symbol, char *out, size_t size ) {
-	const char *p = symbol;
-	char parts[8][128];
-	int numParts = 0;
-	int special = 0;
-	size_t length;
+/* A decorated name while it is read. */
+typedef struct {
+	const char *at;
+	char keys[10][256];			/* the names a digit refers back to, as the symbol spells them */
+	char names[10][128];		/* ... and as the source does */
+	int numNames;
+	int types[32];				/* the types its arguments and parameters name, qualified */
+	int numTypes;
+	int depth;
+} mangled_t;
+
+static int ReadQualified( mangled_t *m, char *out, size_t size );
+static int SkipType( mangled_t *m );
+
+/* Takes one character; a symbol that ends too early gives 0 again and again. */
+static char NextChar( mangled_t *m ) {
+	return *m->at ? *m->at++ : 0;
+}
+
+/* Skips a number: 0 to 9 for 1 to 10, or hexadecimal digits A to P up to "@". */
+static int SkipNumber( mangled_t *m ) {
+	if ( *m->at == '?' ) {
+		NextChar( m );
+	}
+	if ( isdigit( (unsigned char)*m->at ) ) {
+		NextChar( m );
+		return 1;
+	}
+	while ( *m->at >= 'A' && *m->at <= 'P' ) {
+		NextChar( m );
+	}
+	return NextChar( m ) == '@';
+}
+
+/* Skips a calling convention, a return type and a parameter list. Returns the number
+   of parameters, or -1. */
+static int SkipFunction( mangled_t *m ) {
+	int count = 0;
+
+	if ( !*m->at ) {
+		return -1;
+	}
+	NextChar( m );
+	if ( *m->at == '@' ) {
+		NextChar( m );		/* a constructor or a destructor returns nothing */
+	} else if ( !SkipType( m ) ) {
+		return -1;
+	}
+	if ( *m->at == 'X' ) {
+		NextChar( m );
+	} else {
+		while ( *m->at != '@' && *m->at != 'Z' ) {
+			if ( !SkipType( m ) ) {
+				return -1;
+			}
+			count++;
+		}
+		NextChar( m );
+	}
+	if ( *m->at == 'Z' ) {
+		NextChar( m );
+	}
+	return count;
+}
+
+/* Reads the name of a type and keeps it: what a template is built for shows in its
+   arguments, and with a compiler that leaves those out of the symbol, in its parameters. */
+static int ReadType( mangled_t *m ) {
+	char name[512];
+
+	if ( !ReadQualified( m, name, sizeof( name ) ) ) {
+		return 0;
+	}
+	if ( m->numTypes < 32 ) {
+		m->types[m->numTypes++] = InternString( name );
+	}
+	return 1;
+}
+
+/* Skips one encoded type. Returns 0 on a form this reader does not know. */
+static int SkipType( mangled_t *m ) {
+	char c = *m->at;
+	int count;
+
+	if ( !c || m->depth > 32 ) {
+		return 0;
+	}
+	NextChar( m );
+	if ( isdigit( (unsigned char)c ) || ( c >= 'C' && c <= 'O' && c != 'L' ) || c == 'X' ) {
+		return 1;
+	}
+	switch ( c ) {
+	case '_':
+		return NextChar( m ) != 0;
+	case '?':		/* a class returned by value, with its const bits */
+		NextChar( m );
+		return SkipType( m );
+	case 'W':		/* an enum, with its size */
+		NextChar( m );
+		return ReadType( m );
+	case 'T':
+	case 'U':
+	case 'V':
+		return ReadType( m );
+	case 'Y':
+		count = isdigit( (unsigned char)*m->at ) ? *m->at - '0' + 1 : 0;
+		if ( !count || !SkipNumber( m ) ) {
+			return 0;
+		}
+		while ( count-- ) {
+			if ( !SkipNumber( m ) ) {
+				return 0;
+			}
+		}
+		return SkipType( m );
+	case 'A':
+	case 'B':
+	case 'P':
+	case 'Q':
+	case 'R':
+	case 'S':
+		c = NextChar( m );
+		if ( c == '6' ) {
+			return SkipFunction( m ) >= 0;
+		}
+		if ( c == '8' ) {
+			if ( !ReadType( m ) || !*m->at ) {
+				return 0;
+			}
+			NextChar( m );
+			return SkipFunction( m ) >= 0;
+		}
+		if ( c >= 'Q' && c <= 'T' && !ReadType( m ) ) {
+			return 0;
+		}
+		return ( ( c >= 'A' && c <= 'D' ) || ( c >= 'Q' && c <= 'T' ) ) && SkipType( m );
+	}
+	return 0;
+}
+
+/* Enters a name into the table digits refer to. */
+static void KeepName( mangled_t *m, const char *key, size_t length, const char *name ) {
 	int i;
 
+	if ( m->numNames == 10 || length >= sizeof( m->keys[0] ) ) {
+		return;
+	}
+	for ( i = 0; i < m->numNames; i++ ) {
+		if ( strlen( m->keys[i] ) == length && !memcmp( m->keys[i], key, length ) ) {
+			return;
+		}
+	}
+	memcpy( m->keys[m->numNames], key, length );
+	m->keys[m->numNames][length] = 0;
+	strcpy( m->names[m->numNames++], name );
+}
+
+/* Reads one part of a qualified name into `part`, without template arguments. */
+static int ReadPart( mangled_t *m, char *part, size_t size ) {
+	const char *start = m->at;
+	const char *end;
+
+	if ( isdigit( (unsigned char)*start ) ) {
+		NextChar( m );
+		if ( *start - '0' >= m->numNames ) {
+			return 0;
+		}
+		strcpy( part, m->names[*start - '0'] );
+		return 1;
+	}
+	if ( start[0] == '?' && start[1] == '$' ) {
+		mangled_t *inner = Alloc( sizeof( *inner ) );		/* the arguments count their own names */
+		int ok;
+
+		inner->at = start + 2;
+		inner->depth = m->depth + 1;
+		inner->numTypes = m->numTypes;
+		memcpy( inner->types, m->types, sizeof( m->types ) );
+		if ( *inner->at == '@' ) {
+			inner->at++;		/* "name@?$@args@@": a compiler's other spelling of "?$name@args@" */
+			part[0] = 0;
+			ok = 1;
+		} else {
+			ok = m->depth < 16 && ReadPart( inner, part, size );
+		}
+		while ( ok && *inner->at != '@' ) {
+			if ( inner->at[0] == '$' && inner->at[1] == '0' ) {
+				inner->at += 2;
+				ok = SkipNumber( inner );
+			} else if ( inner->at[0] == '$' && inner->at[1] == '1' && inner->at[2] == '?' ) {
+				char object[512];		/* the address of a variable: its name, "3", its type and const bits */
+
+				inner->at += 3;
+				ok = ReadQualified( inner, object, sizeof( object ) ) && NextChar( inner ) == '3'
+					&& SkipType( inner ) && NextChar( inner );
+			} else {
+				ok = SkipType( inner );
+			}
+		}
+		if ( ok ) {
+			m->at = inner->at + 1;
+			m->numTypes = inner->numTypes;
+			memcpy( m->types, inner->types, sizeof( m->types ) );
+			KeepName( m, start, (size_t)( m->at - start ), part );
+		}
+		free( inner );
+		return ok;
+	}
+	end = strchr( start, '@' );
+	if ( !end || end == start || (size_t)( end - start ) >= size || ( *start == '?' && start[1] != 'A' ) ) {
+		return 0;
+	}
+	memcpy( part, start, (size_t)( end - start ) );
+	part[end - start] = 0;
+	m->at = end + 1;
+	KeepName( m, start, (size_t)( end - start ), part );
+	return 1;
+}
+
+/* Reads "Inner@Outer@@" as "Outer::Inner". */
+static int ReadQualified( mangled_t *m, char *out, size_t size ) {
+	char part[128], joined[512];
+
 	out[0] = 0;
+	while ( *m->at != '@' ) {
+		if ( !*m->at || !ReadPart( m, part, sizeof( part ) ) || strlen( part ) + strlen( out ) + 3 >= size
+			|| strlen( part ) + strlen( out ) + 3 >= sizeof( joined ) ) {
+			return 0;
+		}
+		if ( !part[0] ) {
+			continue;
+		}
+		strcpy( joined, part );
+		if ( out[0] ) {
+			strcat( joined, "::" );
+			strcat( joined, out );
+		}
+		strcpy( out, joined );
+	}
+	NextChar( m );
+	return 1;
+}
+
+/* What a decorated symbol says about its function. */
+typedef struct {
+	char name[1024];			/* the name the source spells, as FunctionName builds it */
+	int isC;					/* a C name: extern "C" leaves out the namespace */
+	int numParams;				/* -1 when the symbol does not say */
+	int types[32];				/* the types its template arguments and parameters name */
+	int numTypes;
+} sourceName_t;
+
+/* Reads a decorated C++ symbol: ?name@Class@@..., ??1Class@@..., ??4Class@@...,
+   ?name@?$Class@Args@@... */
+static int CppSourceName( const char *symbol, sourceName_t *source ) {
+	static const char *const operators[] = {
+		"2new", "3delete", "4=", "5>>", "6<<", "7!", "8==", "9!=", "A[]", "B conversion", "C->", "D*", "E++",
+		"F--", "G-", "H+", "I&", "J->*", "K/", "L%", "M<", "N<=", "O>", "P>=", "Q,", "R()", "S~", "T^", "U|",
+		"V&&", "W||", "X*=", "Y+=", "Z-=", NULL
+	};
+	static const char *const underscored[] = {
+		"0/=", "1%=", "2>>=", "3<<=", "4&=", "5|=", "6^=", "Unew[]", "Vdelete[]", NULL
+	};
+	mangled_t *m = Alloc( sizeof( *m ) );
+	char part[128] = "", scope[384];
+	const char *last;
+	int structor = 0, i;
+
+	m->at = symbol + 1;
+	if ( m->at[0] == '?' && m->at[1] != '$' ) {
+		const char *const *table = operators;
+
+		NextChar( m );
+		if ( *m->at == '_' ) {
+			table = underscored;
+			NextChar( m );
+		}
+		if ( table == operators && ( *m->at == '0' || *m->at == '1' ) ) {
+			structor = *m->at;
+		} else if ( table == underscored && strchr( "GED", *m->at ) && *m->at ) {
+			structor = '1';		/* a deleting destructor belongs with the destructor */
+		} else if ( table == underscored && *m->at == 'F' ) {
+			structor = '0';		/* the closure that calls the constructor with its default arguments */
+		} else {
+			for ( i = 0; table[i] && table[i][0] != *m->at; i++ ) {
+			}
+			if ( !table[i] || !*m->at ) {
+				free( m );
+				return 0;
+			}
+			snprintf( part, sizeof( part ), "operator%s%s", isalpha( (unsigned char)table[i][1] ) ? " " : "", table[i] + 1 );
+		}
+		NextChar( m );
+	} else if ( !ReadPart( m, part, sizeof( part ) ) ) {
+		free( m );
+		return 0;
+	}
+	if ( !ReadQualified( m, scope, sizeof( scope ) ) || ( structor && !scope[0] ) ) {
+		free( m );
+		return 0;
+	}
+	if ( structor ) {
+		last = scope;
+		for ( i = 0; scope[i]; i++ ) {
+			if ( scope[i] == ':' ) {
+				last = scope + i + 1;
+			}
+		}
+		snprintf( part, sizeof( part ), "%s%.120s", structor == '1' ? "~" : "", last );
+	}
+	snprintf( source->name, sizeof( source->name ), "%s%s%s", scope, scope[0] ? "::" : "", part );
+	/* the access letter, then for a non-static member the const bits of `this` */
+	if ( *m->at == 'Y' || ( *m->at && strchr( "CDKLST", *m->at ) ) ) {
+		NextChar( m );
+		source->numParams = SkipFunction( m );
+	} else if ( *m->at && strchr( "ABEFIJMNQRUV", *m->at ) ) {
+		NextChar( m );
+		NextChar( m );
+		source->numParams = SkipFunction( m );
+	}
+	source->numTypes = m->numTypes;
+	memcpy( source->types, m->types, sizeof( m->types ) );
+	if ( structor && strncmp( symbol, "??0", 3 ) ) {
+		source->numParams = -1;
+	}
+	free( m );
+	return 1;
+}
+
+/* Reduces a decorated x86 symbol to the name the source spells: _name, _name@8, @name@8
+   and the C++ forms. */
+static int SourceName( const char *symbol, sourceName_t *source ) {
+	const char *p = symbol;
+	char *at;
+
+	memset( source, 0, sizeof( *source ) );
+	source->numParams = -1;
 	if ( !strncmp( p, "__ehhandler$", 12 ) ) {
 		p += 12;
 	}
 	if ( *p == '?' ) {
-		p++;
-		if ( *p == '?' ) {
-			p++;
-			if ( *p == '0' || *p == '1' ) {
-				special = *p++;
-			} else if ( p[0] == '_' && ( p[1] == 'G' || p[1] == 'E' ) ) {
-				special = '1';		/* a deleting destructor belongs with the destructor */
-				p += 2;
-			} else {
-				return 0;
-			}
-		}
-		while ( *p && *p != '@' && numParts < 8 ) {
-			const char *end = strchr( p, '@' );
-
-			if ( !end || *p == '?' || (size_t)( end - p ) >= sizeof( parts[0] ) ) {
-				return 0;
-			}
-			memcpy( parts[numParts], p, (size_t)( end - p ) );
-			parts[numParts++][end - p] = 0;
-			p = end + 1;
-		}
-		if ( !numParts ) {
-			return 0;
-		}
-		for ( i = numParts - 1; i >= ( special ? 0 : 1 ); i-- ) {
-			if ( strlen( out ) + strlen( parts[i] ) + 3 >= size ) {
-				return 0;
-			}
-			strcat( out, parts[i] );
-			strcat( out, "::" );
-		}
-		if ( strlen( out ) + strlen( parts[0] ) + 2 >= size ) {
-			return 0;
-		}
-		if ( special == '1' ) {
-			strcat( out, "~" );
-		}
-		strcat( out, parts[0] );
-		return 1;
+		return CppSourceName( p, source );
 	}
+	source->isC = 1;
 	if ( *p == '_' || *p == '@' ) {
 		p++;
 	}
-	length = strlen( p );
-	if ( length >= size ) {
+	if ( strlen( p ) >= sizeof( source->name ) ) {
 		return 0;
 	}
-	strcpy( out, p );
-	{
-		char *at = strrchr( out, '@' );
-
-		if ( at && at[1] && strspn( at + 1, "0123456789" ) == strlen( at + 1 ) ) {
-			*at = 0;
-		}
+	strcpy( source->name, p );
+	at = strrchr( source->name, '@' );
+	if ( at && at[1] && strspn( at + 1, "0123456789" ) == strlen( at + 1 ) ) {
+		*at = 0;
 	}
-	return out[0] != 0;
+	return source->name[0] != 0;
 }
 
 /* True when a unit that sees the `visible` files compiles a token or node under
    this build conditional: the macro is defined in a file the unit includes, or not. */
 static int Compiled( int condition, const unsigned char *visible ) {
 	int symbol = condition < 0 ? -condition : condition;
-	int defined = 0;
-	int node;
+	int defined, isCpp = 0;
+	int node, i;
 
 	if ( !condition ) {
 		return 1;
 	}
+	for ( i = currentEditionFirstFile; symbol == sCplusplus && i < numFiles && !isCpp; i++ ) {
+		isCpp = visible[i] && EndsWith( files[i].path, ".cpp" );
+	}
+	defined = CompilerDefines( symbol, isCpp );
 	for ( node = symbolFirstNode[symbol]; node >= 0; node = nodes[node].nextSameName ) {
 		if ( nodes[node].kind == N_MACRO && visible[nodes[node].file] ) {
 			defined = 1;
@@ -2704,6 +3893,175 @@ static int TypeReferenceScope( const token_t *tokens, int begin, int pos, int sc
 	return -1;
 }
 
+/* True when the name at `pos` cannot be a type or a global variable: it names a member
+   ("Actor->Level", "FBox::Min") or is being declared ("AActor *Level", "INT Level").
+   In a function's body "( Flags & Mask )" is an expression, whatever else Flags names. */
+static int NamesMember( const token_t *tokens, int begin, int end, int pos, int inBody ) {
+	static const char *const keywords[] = {
+		"return", "else", "case", "goto", "throw", "new", "delete", "sizeof", "typedef", "extern", "static",
+		"inline", "__inline", "__forceinline", "const", "volatile", "register", "virtual", "friend", "struct", "class",
+		"union", "enum", "typename", "using", "namespace", "operator", "public", "private", "protected", "mutable",
+		"explicit", "do", "__cdecl", "__stdcall", "__fastcall", "__thiscall", "template", "unsigned", "signed", "and", "or",
+		"not", NULL
+	};
+	int before = pos - 1;
+	int next = pos + 1 < end ? tokens[pos + 1].symbol : 0;
+	int start;
+
+	if ( pos == begin || next == sScope ) {
+		return 0;
+	}
+	if ( tokens[before].symbol == sArrow || !strcmp( Text( &tokens[before] ), "." ) ) {
+		return 1;
+	}
+	/* a declared name stands behind its type and in front of one of these */
+	if ( next != sSemi && next != sComma && next != sAssign && next != sRParen && next != sLBracket && next != sColon ) {
+		return 0;
+	}
+	if ( tokens[before].kind == T_ID ) {
+		return !InList( Text( &tokens[before] ), keywords );
+	}
+	while ( before > begin && ( tokens[before].symbol == sStar || tokens[before].symbol == sAmp ) ) {
+		before--;
+	}
+	/* "T *Name": behind a statement's start or in a parameter list, and only when T is a type */
+	if ( before == pos - 1 || before <= begin || tokens[before].kind != T_ID || !IsTypeName( tokens[before].symbol ) ) {
+		return 0;
+	}
+	start = tokens[before - 1].symbol;
+	return start == sSemi || start == sLBrace || start == sRBrace || start == sColon || start == sConst
+		|| start == sStruct || start == sClass || ( !inBody && ( start == sLParen || start == sComma ) );
+}
+
+/* A member defined outside its class ("inline void FArray::Remove(...)", or a static
+   member's variable) is a node of its own, listed under the class and under its name. */
+typedef struct {
+	int node;
+	int owner, member;		/* symbols; member is the class's own for constructors and operators */
+	int nextOfOwner, nextOfMember;
+} member_t;
+
+static member_t *members;
+static int numMembers, memberCapacity;
+static int *ownerFirst, *memberFirst;		/* by symbol, one past the index into `members` */
+static int *ownerStamp, *mentionStamp;		/* the closure that reached the class, or the name */
+static int numMemberSymbols;
+
+/* Lists the members defined outside their class. */
+static void IndexMembers( int firstNode ) {
+	int i;
+
+	numMembers = 0;
+	for ( i = firstNode; i < numNodes; i++ ) {
+		const char *name = symbolText[nodes[i].name];
+		const char *last = NULL, *p;
+		char owner[512];
+
+		if ( nodes[i].kind != N_FUNCTION && nodes[i].kind != N_GLOBAL ) {
+			continue;
+		}
+		for ( p = strstr( name, "::" ); p; p = strstr( p + 2, "::" ) ) {
+			last = p;
+		}
+		if ( !last || (size_t)( last - name ) >= sizeof( owner ) ) {
+			continue;
+		}
+		memcpy( owner, name, (size_t)( last - name ) );
+		owner[last - name] = 0;
+		p = strstr( owner, "::" );
+		if ( p ) {
+			owner[p - owner] = 0;		/* a nested class is part of the class around it */
+		}
+		members = Grow( members, &memberCapacity, numMembers + 1, sizeof( member_t ) );
+		members[numMembers].node = i;
+		members[numMembers].owner = InternString( owner );
+		members[numMembers].member = last[2] == '~' || !strncmp( last + 2, "operator", 8 )
+			? members[numMembers].owner : InternString( last + 2 );
+		numMembers++;
+	}
+	free( ownerFirst );
+	free( memberFirst );
+	free( ownerStamp );
+	free( mentionStamp );
+	numMemberSymbols = numSymbols;
+	ownerFirst = Alloc( sizeof( int ) * (size_t)numSymbols );
+	memberFirst = Alloc( sizeof( int ) * (size_t)numSymbols );
+	ownerStamp = Alloc( sizeof( int ) * (size_t)numSymbols );
+	mentionStamp = Alloc( sizeof( int ) * (size_t)numSymbols );
+	for ( i = 0; i < numMembers; i++ ) {
+		members[i].nextOfOwner = ownerFirst[members[i].owner];
+		ownerFirst[members[i].owner] = i + 1;
+		members[i].nextOfMember = memberFirst[members[i].member];
+		memberFirst[members[i].member] = i + 1;
+	}
+}
+
+/* True when the class named at `pos` in a function body is constructed there. */
+static int MakesObject( const token_t *tokens, const node_t *node, int pos ) {
+	int next = pos + 1;
+
+	if ( node->kind != N_FUNCTION || next >= node->end ) {
+		return 0;
+	}
+	if ( tokens[next].symbol == sLess ) {
+		int depth = 0;
+
+		for ( ; next < node->end; next++ ) {
+			depth += tokens[next].symbol == sLess;
+			depth -= tokens[next].symbol == sGreater ? 1 : tokens[next].symbol == sShiftRight ? 2 : 0;
+			if ( depth <= 0 ) {
+				break;
+			}
+		}
+		next++;
+	}
+	return next < node->end && ( tokens[next].kind == T_ID || tokens[next].symbol == sLParen );
+}
+
+/* True when the name at `pos` can be a use of a member: in a function's body or a macro's
+   text, not in the declarations of a class or as the name of the function itself. */
+static int UsesMember( const file_t *file, const token_t *tokens, const node_t *node, int pos, int isRoot ) {
+	int i;
+
+	if ( pos < node->begin || node->kind == N_MACRO ) {
+		return 1;
+	}
+	if ( node->kind != N_FUNCTION && !( node->kind == N_TYPE && isRoot ) ) {
+		return 0;
+	}
+	if ( node->flags & NF_IN_MACRO ) {
+		return 1;
+	}
+	for ( i = node->begin; i < pos; i++ ) {
+		if ( tokens[i].symbol != sLBrace || file->mates[i] < pos ) {
+			if ( tokens[i].symbol == sLBrace && file->mates[i] > 0 ) {
+				i = file->mates[i];
+			}
+			continue;
+		}
+		if ( node->kind == N_FUNCTION || i > node->hashBegin ) {
+			return 1;		/* inside the body, or inside a method's body in a class */
+		}
+	}
+	/* constructor initialisers stand between the parameters and the body */
+	return node->kind == N_FUNCTION && pos > node->begin && pos + 1 < node->end
+		&& ( tokens[pos - 1].symbol == sColon || tokens[pos - 1].symbol == sComma ) && tokens[pos + 1].symbol == sLParen;
+}
+
+/* Adds a node to the closure when it is compiled into this function: an out-of-class
+   member that is inline, static or defined in a header, as for any other helper. */
+static void PushMember( int node, const unsigned char *visible, int **stack, int *capacity, int *depth ) {
+	if ( nodes[node].stamp == closureStamp || !visible[nodes[node].file]
+		|| !Compiled( NodeCondition( &nodes[node] ), visible )
+		|| ( nodes[node].kind == N_FUNCTION && !( nodes[node].flags & ( NF_STATIC | NF_INLINE ) )
+			&& !files[nodes[node].file].isHeader ) ) {
+		return;
+	}
+	nodes[node].stamp = closureStamp;
+	*stack = Grow( *stack, capacity, *depth + 1, sizeof( int ) );
+	( *stack )[( *depth )++] = node;
+}
+
 /* Collects the [match] rules a node breaks, with those of everything it names. */
 static unsigned Closure( int start, const unsigned char *visible, int explain, unsigned targetBit ) {
 	int *stack = NULL;
@@ -2717,6 +4075,7 @@ static unsigned Closure( int start, const unsigned char *visible, int explain, u
 		const node_t *node = &nodes[--depth >= 0 ? stack[depth] : 0];
 		const file_t *file = &files[node->file];
 		const token_t *tokens = ( node->flags & NF_IN_MACRO ) ? file->macroTokens : file->tokens;
+		int bodyEnd = -1;
 		int i;
 
 		unsigned own = node->matchMask | ( ( node->r1Targets & targetBit ) ? 1u << RULE_R1 : 0 )
@@ -2732,25 +4091,69 @@ static unsigned Closure( int start, const unsigned char *visible, int explain, u
 				}
 			}
 		}
+		if ( node->kind == N_TYPE && node->keyword != sTypedef && ownerStamp[node->name] != closureStamp ) {
+			ownerStamp[node->name] = closureStamp;
+			for ( i = ownerFirst[node->name]; i; i = members[i - 1].nextOfOwner ) {
+				if ( mentionStamp[members[i - 1].member] == closureStamp ) {
+					PushMember( members[i - 1].node, visible, &stack, &capacity, &depth );
+				}
+			}
+		}
 		for ( i = node->begin - node->numRefs; i < node->end; i++ ) {
-			int other, symbol, typeScope = -1;
+			int other, symbol, typeScope = -1, isMember = 0;
 
+			/* a function's own body, or that of a method inside a class */
+			if ( i > node->begin && i > bodyEnd && tokens[i].symbol == sLBrace && !( node->flags & NF_IN_MACRO )
+				&& file->mates[i] > 0 && ( node->kind == N_FUNCTION || tokens[i - 1].symbol == sRParen
+					|| ( tokens[i - 1].symbol == sConst && tokens[i - 2].symbol == sRParen ) ) ) {
+				bodyEnd = file->mates[i];
+			}
+
+			/* the macro that chose this text is part of what it says */
+			if ( i >= node->begin && tokens[i].condition && Compiled( tokens[i].condition, visible )
+				&& ( i == node->begin || tokens[i].condition != tokens[i - 1].condition ) ) {
+				int macro = tokens[i].condition < 0 ? -tokens[i].condition : tokens[i].condition;
+
+				for ( other = symbolFirstNode[macro]; other >= 0; other = nodes[other].nextSameName ) {
+					if ( nodes[other].kind == N_MACRO ) {
+						PushMember( other, visible, &stack, &capacity, &depth );
+					}
+				}
+			}
 			/* the pasted names first, then the node's own tokens */
 			if ( i < node->begin ) {
 				symbol = node->refs[i - ( node->begin - node->numRefs )];
 			} else if ( tokens[i].kind == T_ID && Compiled( tokens[i].condition, visible ) ) {
 				symbol = tokens[i].symbol;
+				isMember = node->kind != N_MACRO && symbolFirstNode[symbol] >= 0
+					&& NamesMember( tokens, node->begin, node->end, i, i < bodyEnd );
 				if ( symbol < typeNameCapacity && ( typeNameSeen[symbol] & TYPE_NAMESPACED ) ) {
 					typeScope = TypeReferenceScope( tokens, node->begin, i, node->scope, visible );
 				}
 			} else {
 				continue;
 			}
+			/* Naming a member uses it. Naming the class itself uses its constructors and
+			   operators only where an object is made: "FString Text", "FString( Text )". */
+			if ( symbol < numMemberSymbols && mentionStamp[symbol] != closureStamp && memberFirst[symbol]
+				&& UsesMember( file, tokens, node, i, node == &nodes[start] )
+				&& ( !ownerFirst[symbol] || i < node->begin || MakesObject( tokens, node, i ) ) ) {
+				mentionStamp[symbol] = closureStamp;
+				for ( other = memberFirst[symbol]; other; other = members[other - 1].nextOfMember ) {
+					if ( ownerStamp[members[other - 1].owner] == closureStamp ) {
+						PushMember( members[other - 1].node, visible, &stack, &capacity, &depth );
+					}
+				}
+			}
 			for ( other = symbolFirstNode[symbol]; other >= 0; other = nodes[other].nextSameName ) {
 				const node_t *candidate = &nodes[other];
 
 				if ( candidate->stamp == closureStamp || !visible[candidate->file]
 					|| !Compiled( NodeCondition( candidate ), visible ) ) {
+					continue;
+				}
+				if ( isMember && ( candidate->kind == N_TYPE || candidate->kind == N_FORWARD
+					|| candidate->kind == N_GLOBAL ) ) {
 					continue;
 				}
 				if ( typeScope >= 0 && ( candidate->kind == N_TYPE || candidate->kind == N_FORWARD )
@@ -2773,6 +4176,124 @@ static unsigned Closure( int start, const unsigned char *visible, int explain, u
 	return mask;
 }
 
+/* Finds the nodes a unit is rebuilt from: its function, or the class a method is defined
+   in, and the types a template is instantiated for. Overloads the symbol's parameter
+   count cannot tell apart are all charged. Returns how many there are. */
+static int FindSource( const sourceName_t *source, const json_t *inputs, const unsigned char *visible,
+	int *roots, int maxRoots, const char **how ) {
+	char text[1024];
+	const char *rest = source->name;
+	int first = inputs->child && inputs->child->kind == J_STRING ? FindFile( inputs->child->string ) : -1;
+	int scope = 0, numRoots = 0;
+	int node, i;
+
+	while ( scope >= 0 && rest ) {
+		int symbol = InternString( rest );
+		int best = 0;
+
+		/* the unit's own source file before the files linked with it, then the parameter count */
+		for ( node = symbolFirstNode[symbol]; node >= 0; node = nodes[node].nextSameName ) {
+			int rank = 1;
+
+			if ( nodes[node].kind != N_FUNCTION || ( nodes[node].scope != scope && !source->isC ) || !visible[nodes[node].file]
+				|| !Compiled( NodeCondition( &nodes[node] ), visible ) ) {
+				continue;
+			}
+			rank += nodes[node].file == first ? 4 : 0;
+			rank += source->numParams < 0 || nodes[node].numParams < 0 || nodes[node].numParams == source->numParams ? 2 : 0;
+			if ( rank > best ) {
+				best = rank;
+				numRoots = 0;
+			}
+			if ( rank == best && numRoots < maxRoots ) {
+				roots[numRoots++] = node;
+			}
+		}
+		if ( numRoots ) {
+			*how = "function";
+			break;
+		}
+		/* a method defined inside its class is charged to the class */
+		strcpy( text, rest );
+		if ( strstr( text, "::" ) ) {
+			*strstr( text, "::" ) = 0;
+			for ( node = symbolFirstNode[InternString( text )]; node >= 0; node = nodes[node].nextSameName ) {
+				if ( nodes[node].kind == N_TYPE && nodes[node].keyword != sTypedef && nodes[node].scope == scope
+					&& visible[nodes[node].file] && Compiled( NodeCondition( &nodes[node] ), visible ) ) {
+					int rank = nodes[node].file == first ? 2 : 1;
+
+					if ( rank > best ) {
+						best = rank;
+						numRoots = 0;
+					}
+					if ( rank == best && numRoots < maxRoots ) {
+						roots[numRoots++] = node;
+					}
+				}
+			}
+		}
+		if ( numRoots ) {
+			*how = "class";
+			break;
+		}
+		/* X::name may be the function `name` of the namespace X */
+		rest = strstr( rest, "::" ) ? strstr( rest, "::" ) + 2 : NULL;
+		scope = rest ? FindNamespace( scope, InternString( text ) ) : -1;
+	}
+	for ( i = 0; numRoots && i < source->numTypes; i++ ) {
+		/* the first part that is not a namespace is the type, or the class around it */
+		for ( rest = symbolText[source->types[i]], scope = 0; rest && scope >= 0; ) {
+			int symbol, next;
+
+			strcpy( text, rest );
+			if ( strstr( text, "::" ) ) {
+				*strstr( text, "::" ) = 0;
+			}
+			symbol = InternString( text );
+			next = -1;
+			for ( node = symbolFirstNode[symbol]; node >= 0; node = nodes[node].nextSameName ) {
+				if ( ( nodes[node].kind == N_TYPE || nodes[node].kind == N_FORWARD ) && nodes[node].scope == scope
+					&& visible[nodes[node].file] && Compiled( NodeCondition( &nodes[node] ), visible ) && numRoots < maxRoots ) {
+					roots[numRoots++] = node;
+				}
+			}
+			next = FindNamespace( scope, symbol );
+			rest = strstr( rest, "::" ) ? strstr( rest, "::" ) + 2 : NULL;
+			scope = next;
+		}
+	}
+	return numRoots;
+}
+
+/* Marks the files compiled together with `fileIndex`: what the unit's sources that include
+   it (or are it) include. A name in one source file never means a declaration that only
+   another source file of the unit sees. */
+static unsigned char *TranslationUnit( const json_t *inputs, int fileIndex, const unsigned char *visible,
+	unsigned char *seen ) {
+	const json_t *input;
+	int i, any = 0;
+
+	if ( !seen ) {
+		seen = Alloc( (size_t)numFiles + 1 );
+	}
+	memset( seen, 0, (size_t)numFiles );
+	for ( input = inputs->child; input; input = input->next ) {
+		int source = input->kind == J_STRING ? FindFile( input->string ) : -1;
+
+		if ( source < 0 || files[source].isHeader || !files[source].reach[fileIndex] ) {
+			continue;
+		}
+		any = 1;
+		for ( i = currentEditionFirstFile; i < numFiles; i++ ) {
+			seen[i] |= files[source].reach[i];
+		}
+	}
+	if ( !any ) {
+		memcpy( seen, visible, (size_t)numFiles );
+	}
+	return seen;
+}
+
 /* Judges one unit: finds its function in its inputs and totals its rule status. */
 static void JudgeUnit( targetTotals_t *totals, const json_t *unit, unsigned targetBit ) {
 	const json_t *id = JsonMember( unit, "id" );
@@ -2782,9 +4303,11 @@ static void JudgeUnit( targetTotals_t *totals, const json_t *unit, unsigned targ
 	const json_t *input;
 	unsigned char *visible;
 	unsigned mask = 0;
-	char name[512];
+	sourceName_t source;
 	const char *how = "file";
 	int bytes, verified, i, node, found = -1;
+	int roots[64], numRoots = 0;
+	unsigned char *seen = NULL;		/* the files compiled together with the function */
 	int explain;
 
 	if ( !id || !size || !inputs || !JsonMember( unit, "match" ) ) {
@@ -2805,35 +4328,22 @@ static void JudgeUnit( targetTotals_t *totals, const json_t *unit, unsigned targ
 		}
 	}
 	closureStamp++;
-	if ( symbol && symbol->kind == J_STRING && SourceName( symbol->string, name, sizeof( name ) ) ) {
-		int nameSymbol = InternString( name );
-		char *scope;
-
-		for ( node = symbolFirstNode[nameSymbol]; node >= 0; node = nodes[node].nextSameName ) {
-			if ( nodes[node].kind == N_FUNCTION && visible[nodes[node].file]
-				&& Compiled( NodeCondition( &nodes[node] ), visible ) ) {
-				found = node;
-				how = "function";
-			}
-		}
-		/* a method defined inside its class is charged to the class */
-		scope = strstr( name, "::" );
-		if ( found < 0 && scope ) {
-			*scope = 0;
-			for ( node = symbolFirstNode[InternString( name )]; node >= 0; node = nodes[node].nextSameName ) {
-				if ( nodes[node].kind == N_TYPE && nodes[node].keyword != sTypedef && visible[nodes[node].file]
-					&& Compiled( NodeCondition( &nodes[node] ), visible ) ) {
-					found = node;
-					how = "class";
-				}
-			}
-		}
+	if ( symbol && symbol->kind == J_STRING && SourceName( symbol->string, &source ) ) {
+		numRoots = FindSource( &source, inputs, visible, roots, 64, &how );
+		found = numRoots ? roots[0] : -1;
 	}
 	if ( explain ) {
 		printf( "%s: %s, %d bytes, source found by %s\n", id->string, verified ? "verified" : "candidate", bytes, how );
 	}
 	if ( found >= 0 ) {
-		mask = Closure( found, visible, explain, targetBit );
+		for ( i = 0; i < numRoots; i++ ) {
+			if ( nodes[roots[i]].kind == N_FUNCTION || !i ) {
+				seen = TranslationUnit( inputs, nodes[roots[i]].file, visible, seen );
+			}
+			if ( nodes[roots[i]].stamp != closureStamp && seen[nodes[roots[i]].file] ) {
+				mask |= Closure( roots[i], seen, explain, targetBit );
+			}
+		}
 	} else {
 		/* the function was not found by name: charge everything its source files hold */
 		for ( input = inputs->child; input; input = input->next ) {
@@ -2850,6 +4360,7 @@ static void JudgeUnit( targetTotals_t *totals, const json_t *unit, unsigned targ
 		}
 	}
 	free( visible );
+	free( seen );
 
 	if ( symbol && symbol->kind == J_STRING && inputs->child && inputs->child->kind == J_STRING ) {
 		CountSharedSource( totals, inputs->child->string, symbol->string, bytes );
@@ -2982,6 +4493,61 @@ static void MarkTargetFiles( const json_t *units, unsigned bit ) {
 	}
 }
 
+/* The marked line of the comment that stands above `line`, or 0. A #pragma or an #ifdef may
+   stand between the two, and a comment above an #ifdef is about both of its branches. */
+static int MarkedLineAbove( const file_t *file, int line ) {
+	while ( line > 1 && !( file->lineFlags[line - 1] & LF_CODE ) ) {
+		int i, open = -1;
+
+		if ( file->lineFlags[line - 1] & ( LF_COMMENT | LF_DIRECTIVE ) ) {
+			line--;
+			if ( file->lineFlags[line] & LF_PROBE ) {
+				return line;
+			}
+			continue;
+		}
+		/* behind the #else: go to its #if */
+		for ( i = 0; i < file->numBranches && file->branches[i].line < line; i++ ) {
+			if ( file->branches[i].line == line - 1 && file->branches[i].kind == BRANCH_ELSE ) {
+				open = i;
+			}
+		}
+		if ( open >= 0 ) {
+			int nested = 0;
+
+			for ( i = open - 1; i >= 0 && ( nested || file->branches[i].kind != BRANCH_IF ); i-- ) {
+				nested += file->branches[i].kind == BRANCH_ENDIF;
+				nested -= file->branches[i].kind == BRANCH_IF;
+			}
+			open = i;
+		}
+		if ( open < 0 ) {
+			break;
+		}
+		line = file->branches[open].line;
+	}
+	return 0;
+}
+
+/* The start of the "template <...>" in front of `begin`, or `begin`. */
+static int TemplateHead( const token_t *tokens, int begin ) {
+	int depth = 0;
+	int i;
+
+	for ( i = begin - 1; i >= 0; i-- ) {
+		depth += tokens[i].symbol == sGreater;
+		depth += tokens[i].symbol == sShiftRight ? 2 : 0;
+		depth -= tokens[i].symbol == sLess;
+		if ( tokens[i].symbol == sSemi || tokens[i].symbol == sRBrace || tokens[i].symbol == sLBrace ) {
+			break;
+		}
+		if ( depth <= 0 ) {
+			return i > 0 && !strcmp( Text( &tokens[i - 1] ), "template" ) ? i - 1 : begin;
+		}
+	}
+	return begin;
+}
+
 /* R17: a declaration or function whose own comment marks it as a probe or a
    fakematch. The marker sits on the node's lines or in the comment just above. */
 static void CheckMarkers( int firstNode ) {
@@ -2990,21 +4556,29 @@ static void CheckMarkers( int firstNode ) {
 	for ( node = firstNode; node < numNodes; node++ ) {
 		const file_t *file = &files[nodes[node].file];
 		const token_t *tokens = ( nodes[node].flags & NF_IN_MACRO ) ? file->macroTokens : file->tokens;
-		int first, last, line;
+		int first, last, line, marked;
 
-		if ( ( nodes[node].flags & NF_GENERATED ) || nodes[node].end <= nodes[node].begin ) {
+		if ( nodes[node].flags & NF_GENERATED ) {
 			continue;
 		}
-		first = tokens[nodes[node].begin].line;
-		last = tokens[nodes[node].end - 1].line;
-		while ( first > 1 && ( file->lineFlags[first - 1] & LF_COMMENT ) && !( file->lineFlags[first - 1] & LF_CODE ) ) {
-			first--;
-		}
-		for ( line = first; line <= last && line <= file->numLines; line++ ) {
-			if ( file->lineFlags[line] & LF_PROBE ) {
-				Report( nodes[node].file, line, RULE_R17, node, "marked as a probe or a fakematch" );
-				break;
+		first = last = nodes[node].line;
+		if ( nodes[node].end > nodes[node].begin ) {
+			int begin = nodes[node].begin;
+
+			last = tokens[nodes[node].end - 1].line;
+			if ( !( nodes[node].flags & NF_IN_MACRO ) && begin > 0 && tokens[begin - 1].symbol == sGreater ) {
+				begin = TemplateHead( tokens, begin );
 			}
+			first = nodes[node].kind == N_MACRO ? nodes[node].line : tokens[begin].line;
+		}
+		marked = MarkedLineAbove( file, first );
+		for ( line = first; !marked && line <= last && line <= file->numLines; line++ ) {
+			if ( file->lineFlags[line] & LF_PROBE ) {
+				marked = line;
+			}
+		}
+		if ( marked ) {
+			Report( nodes[node].file, marked, RULE_R17, node, "marked as a probe or a fakematch" );
 		}
 	}
 }
@@ -3042,9 +4616,15 @@ static void CheckEdition( const char *root, const char *edition ) {
 	for ( i = firstFile; i < numFiles; i++ ) {
 		ParseMacros( i );
 	}
+	FindFragments( firstFile );
 	for ( i = firstFile; i < numFiles; i++ ) {
-		ParseScope( i, 0, files[i].numTokens, 0 );
+		if ( files[i].fragment ) {
+			ParseFragment( i );
+		} else {
+			ParseScope( i, 0, files[i].numTokens, 0 );
+		}
 	}
+	LinkFragments( firstNode );
 	ResolveTypeScopes( firstNode );
 	ComputeReach( firstFile );
 	for ( i = 0; i < count; i++ ) {
@@ -3053,9 +4633,11 @@ static void CheckEdition( const char *root, const char *edition ) {
 			MarkTargetFiles( shards[i][j], 1u << ( i & 31 ) );
 		}
 	}
+	ResolveVariants( firstNode );
 	CheckDuplicates( firstNode );
 	CheckLocalPrototypes( firstNode );
 	CheckMarkers( firstNode );
+	IndexMembers( firstNode );
 
 	for ( i = 0; i < count; i++ ) {
 		targetTotals_t *totals;

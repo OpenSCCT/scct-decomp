@@ -18,14 +18,22 @@ sh tools/rules/test_rules.sh            # synthetic fixtures against a reviewed 
 ## How a unit is judged
 
 A finding belongs to the declaration or function it sits in. A unit's function is found in its
-inputs by its rebuilt symbol (`_name`, `_name@8`, `@name@8`, `?name@Class@@…`, `??1Class@@…`;
-a function that a macro invocation defines is found under its pasted name). The unit is charged
-with that function's findings and with those of everything the function names, followed
-transitively: types, globals, macros, and the `static` or inline helpers compiled into it. A
+inputs by its rebuilt symbol (`_name`, `_name@8`, `@name@8`, and the C++ forms with their
+namespaces, operators, templates and back references; a function that a macro invocation defines
+is found under its pasted name). Overloads are told apart by their parameter count; where that
+is not enough, all of them are charged. The unit is charged with that function's findings and
+with those of everything the function names, followed transitively: types, globals, macros, and
+the `static` or inline helpers compiled into it, including an inline member defined outside its
+class once the member is used. The types a template is built for are charged from the symbol. A
 function in the same file that names none of them is not charged.
 
-When the function cannot be found by name (a template instantiation, a nested macro), the unit
-is charged with everything in its source files. `source_found_by` in the report counts both.
+A name is looked up in the files compiled together with the function, not in every input of the
+unit. A member (`Actor->Level`) or a declared name (`INT Level`) is not a use of a type or a
+global with the same spelling.
+
+When the function cannot be found by name (a function of the compiler's own library, a nested
+macro), the unit is charged with everything in its source files. `source_found_by` in the report
+counts both.
 
 ## Scope
 
@@ -39,18 +47,31 @@ is charged with everything in its source files. `source_found_by` in the report 
   angle-bracket include (`#include <vector>`) is the toolchain's own header, which a unit
   whose record has `system_headers` compiles against; the checker never reads it, so nothing
   in it is a finding. The fixture `system_includes.cpp` keeps a decoy `src/vector` to prove it.
+- **What makes two declarations equal.** Two `static` globals, or two in different namespaces,
+  are two variables. `extern struct S *p` and `S *p` declare one type, but `class S *p` and
+  `struct S *p` do not: the compiler decorates them differently. An explicit specialisation of
+  a template is a type of its own. A name in a typedef list (`typedef int BOOL, INT;`) is
+  compared as if it were declared alone. Two aliases of one type (`INT` and `int`) still count
+  as different spellings, and so do `T a[]` and `T a[4]`.
+- **Files included inside a class or a function** are part of that body, not file-scope text.
 - **One side of a build conditional.** Tokens and declarations inside a plain `#ifdef NAME`
   or `#ifndef NAME` are followed only for units whose inputs define, or do not define,
-  `NAME`. Include guards and `#if` expressions are not treated as conditionals.
+  `NAME`. The names the compiler defines itself (`_MSC_VER`, `_WIN32`, `_M_IX86`, and
+  `__cplusplus` in a `.cpp` file) count as defined. R1 and R2 compare the text each executable
+  compiles. Text under `#if 0` is not source, but a use of a local there still counts as a use.
+  Include guards and other `#if` expressions are not treated as conditionals.
 - **Markers.** A comment directly above a declaration or function that says `FAKEMATCH` or
-  `PROBE` is an R17 finding on it, so every unit that names it is `MATCH-PENDING`.
+  `PROBE` is an R17 finding on it, so every unit that names it is `MATCH-PENDING`. A `template`
+  line, a `#pragma` or an `#ifdef` may stand between the two. A marked `#define` is charged to
+  the code its `#ifdef` selects. A mark at the head of a file belongs to no declaration and
+  charges nothing: put it above the thing that is fake.
 
 ## Rows implemented
 
 | rule | fires on |
 | --- | --- |
 | R1 | one type name defined in two files with different bodies, including types a macro defines; a `struct`/`class` keyword that differs between a forward declaration and the definition |
-| R2 | `extern` of a global in a source file, inside a function, or inside a macro; one global declared with different types |
+| R2 | `extern` of a global in a source file (without an initialiser, which makes it the definition), inside a function, or inside a macro; one global declared with different types |
 | R4 | a constant offset added to a `(char *)`/`(BYTE *)` cast, then a dereference cast; `this` cast to a byte pointer |
 | R13 | a virtual named `pad…` or `dummy…` |
 | R17 | `volatile` on a local, a parameter or a cast, or on a member or global, without a `// volatile: <evidence>` note; a local declared and never used; empty `if`/`else`; a bare `;` statement; `do { } while ( 0 )` outside a macro; self-assignment; the literals `+ 0` and `* 1`; padding members (`pad`, `_pad`, `padding…`) not marked as named by the SDK or file format |
@@ -74,8 +95,21 @@ maintainers rule on it.
 - **R13, slot comparison:** a declared virtual with no slot in the binary's vtable. This needs a
   table of the retail vtables, which the manifests do not carry yet.
 - **R4, offset macros** outside `offsetof` field tables.
+- **R17, objects used by their constructor and destructor alone** (`FCacheTickGuard Guard;`) are
+  reported as unused locals, as the rule's text says. An R36, `NOTE:` or `BUG:` label clears them.
 
 Until they exist, review covers them. The checker never licenses a match: it only blocks one.
+
+## Open questions for the owner
+
+The checker keeps its earlier answer to both until the owner rules.
+
+- **R2, an array without its bound.** `extern T a[]` and `T a[4]` are legal C++ for one variable,
+  and the compiler decorates them alike. The rule says "declared with different types", so the
+  checker reports the pair.
+- **R17, a local used only under `#if 0`.** The rule says "unused in every `#if` branch", and the
+  checker counts a use under `#if 0`, so such a local is not reported. R37 says that text is not
+  source, which would make the local unused.
 
 ## Changing a rule
 

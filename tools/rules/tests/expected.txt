@@ -1,3 +1,6 @@
+src/spelling_a.cpp:47: R37 advisory #if 0 block: no build compiles it
+src/spelling_b.cpp:17: R37 advisory #if 0 block: no build compiles it
+src/hidden.cpp:90: R37 advisory #if 0 block: no build compiles it
 src/generated.c:4: R2 [match] `extern` global declared inside a macro or a function: declare it once, in a header
 src/record_b.c:4: R2 [match] `extern` of global `frame_total` in a source file: declare it once, in a header
 src/offsets.c:4: R4 [match] fixed offset +0x58 through a byte-pointer cast, then a dereference cast
@@ -16,39 +19,64 @@ src/fakes.c:27: R12 advisory `__fastcall` with unused second parameter `reserved
 src/fakes.c:33: R18 [match] assembly token `__asm`
 src/vtable.cpp:5: R13 [match] padding virtual `pad1`
 src/generated.c:10: R7 advisory placeholder function name `get_sub_401000`: open naming work
+src/missed.cpp:5: R2 [match] `extern` of global `GBounded` in a source file: declare it once, in a header
+src/missed.h:15: R17 [match] `volatile` on a local, a parameter or a cast, without a `// volatile: <evidence>` note
+src/missed.h:26: R17 [match] padding member `pad1`
+src/missed.h:27: R17 [match] padding member `pad2`
+src/hidden.cpp:5: R2 [match] `extern` of global `GHiddenCount` in a source file: declare it once, in a header
+src/hidden.cpp:6: R2 [match] `extern` of global `GHiddenOwner` in a source file: declare it once, in a header
+src/hidden.cpp:7: R17 [match] `volatile` global `GHiddenMask` without a `// volatile: <evidence>` note
+src/hidden.cpp:16: R17 [match] padding member `pad3`
+src/hidden.cpp:52: R17 [match] local `Side` is declared and never used
+src/hidden.cpp:52: R17 [match] local `Width` is declared and never used
+src/hidden.cpp:60: R17 [match] padding member `pad4`
+src/hidden.h:21: R17 [match] padding member `pad1`
+src/hidden.h:31: R17 [match] padding member `pad2`
+src/hidden_other.cpp:23: R33 advisory function `HiddenBetween` has no header comment
 src/record_b.c:2: R1 [match] type `Record` has 1 other definitions, 1 with a different body (one in src/record_a.c)
 src/record_a.c:2: R1 [match] type `Record` has 1 other definitions, 1 with a different body (one in src/record_b.c)
 src/namespace_definitions.cpp:12: R1 [match] type `ExtAlloc::Detail::Entry` has 1 other definitions, 1 with a different body (one in src/namespace_types.h)
 src/namespace_types.h:8: R1 [match] type `ExtAlloc::Detail::Entry` has 1 other definitions, 1 with a different body (one in src/namespace_definitions.cpp)
 src/namespace_types.h:9: R1 [match] `class ExtAlloc::Detail::Handle` is declared with the other keyword in src/namespace_definitions.cpp
+src/missed_other.cpp:2: R2 [match] global `GBounded` is declared with a different type in src/missed.cpp
+src/missed.cpp:5: R2 [match] global `GBounded` is declared with a different type in src/missed_other.cpp
+src/hidden.h:24: R2 [match] global `GHiddenOwner` is declared with a different type in src/hidden.cpp
+src/hidden.cpp:6: R2 [match] global `GHiddenOwner` is declared with a different type in src/hidden.h
+src/hidden.h:27: R2 [match] global `GHiddenTable` is declared with a different type in src/hidden.cpp
+src/hidden.cpp:8: R2 [match] global `GHiddenTable` is declared with a different type in src/hidden.h
+src/hidden_other.cpp:3: R1 [match] type `FHiddenCompiler` has 1 other definitions, 1 with a different body (one in src/hidden.cpp)
+src/hidden.cpp:21: R1 [match] type `FHiddenCompiler` has 1 other definitions, 1 with a different body (one in src/hidden_other.cpp)
+src/hidden_other.cpp:10: R25 advisory prototype of `HiddenPrototype` in a source file: it belongs in a header
+src/missed_other.cpp:4: R17 [match] marked as a probe or a fakematch
 src/marked.cpp:24: R17 [match] marked as a probe or a fakematch
 src/variant.h:7: R17 [match] marked as a probe or a fakematch
-20 source files, 25 findings
-  R1   [match]       5
-  R2   [match]       2
+src/missed.cpp:17: R17 [match] marked as a probe or a fakematch
+30 source files, 53 findings
+  R1   [match]       7
+  R2   [match]      11
   R4   [match]       1
   R13  [match]       1
-  R17  [match]      10
+  R17  [match]      22
   R18  [match]       1
   R4   advisory      1
   R7   advisory      2
   R12  advisory      1
   R22  advisory      0
-  R25  advisory      0
+  R25  advisory      1
   R27  advisory      1
-  R33  advisory      0
+  R33  advisory      1
   R35  advisory      0
-  R37  advisory      0
+  R37  advisory      3
 synthetic
-  bytes matched:                25 functions       400 bytes
-  verified:                     23 functions       368 bytes
-  verified under the rules:     11 functions       176 bytes
-  MATCH-PENDING:                13 functions       208 bytes
-    R1        4 functions        64 bytes
-    R2        3 functions        48 bytes
+  bytes matched:                50 functions       800 bytes
+  verified:                     48 functions       768 bytes
+  verified under the rules:     21 functions       336 bytes
+  MATCH-PENDING:                28 functions       448 bytes
+    R1        6 functions        96 bytes
+    R2        7 functions       112 bytes
     R4        1 functions        16 bytes
     R13       1 functions        16 bytes
-    R17       4 functions        64 bytes
+    R17      14 functions       224 bytes
     R18       1 functions        16 bytes
 target	unit	bytes	evidence	status	source_found_by	rules
 synthetic	widget-count	16	verified	matched	function	
@@ -76,3 +104,28 @@ synthetic	namespace-distinct	16	verified	matched	function
 synthetic	namespace-reopened	16	verified	MATCH-PENDING	function	R1 
 synthetic	namespace-forward	16	verified	MATCH-PENDING	function	R1 
 synthetic	namespace-global	16	verified	matched	function	
+synthetic	spelling-operator	16	verified	matched	function	
+synthetic	spelling-conversion	16	verified	matched	function	
+synthetic	spelling-member-names	16	verified	matched	function	
+synthetic	spelling-locals	16	verified	matched	function	
+synthetic	spelling-table	16	verified	matched	function	
+synthetic	missed-inline-member	16	verified	MATCH-PENDING	function	R17 
+synthetic	missed-other-member	16	verified	matched	function	
+synthetic	missed-template-mark	16	verified	MATCH-PENDING	function	R17 
+synthetic	missed-template-parameter	16	verified	MATCH-PENDING	function	R17 
+synthetic	missed-switch	16	verified	MATCH-PENDING	function	R2 R17 
+synthetic	missed-pair	16	verified	matched	function	
+synthetic	hidden-extern-macro	16	verified	MATCH-PENDING	function	R2 
+synthetic	hidden-keyword	16	verified	MATCH-PENDING	function	R2 
+synthetic	hidden-expression	16	verified	MATCH-PENDING	function	R17 
+synthetic	hidden-macro-local	16	verified	MATCH-PENDING	function	R17 
+synthetic	hidden-local-type	16	verified	MATCH-PENDING	function	R17 
+synthetic	hidden-stray-text	16	verified	MATCH-PENDING	function	R17 
+synthetic	hidden-attribute-macro	16	verified	MATCH-PENDING	function	R17 
+synthetic	hidden-cplusplus	16	verified	MATCH-PENDING	function	R17 
+synthetic	hidden-compiler	16	verified	MATCH-PENDING	function	R1 
+synthetic	hidden-dead-string	16	verified	matched	function	
+synthetic	hidden-other-compiler	16	verified	MATCH-PENDING	function	R1 
+synthetic	hidden-branches	16	verified	matched	function	
+synthetic	hidden-short-symbol	16	verified	matched	function	
+synthetic	hidden-table-bound	16	verified	MATCH-PENDING	function	R2 
