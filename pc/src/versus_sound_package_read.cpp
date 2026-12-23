@@ -7,7 +7,7 @@ DWORD FSoundPackageFiles::Seek(INT Id, DWORD Offset)
     // A .wav file has a header of 0x2c bytes before its samples.
     if (Id > NUM_READERS)
         return SetFilePointer((HANDLE)(Id - FIRST_FILE_ID), Offset + 0x2c, 0, FILE_BEGIN);
-    if (IsVorbis(Id))
+    if (Sounds(Readers[Id - 1].SoundIndex).Format == SOUNDFORMAT_Vorbis)
         ov_raw_seek(Readers[Id - 1].Decoder, Offset);
     Readers[Id - 1].Position = Sounds(Readers[Id - 1].SoundIndex).DataStart + Offset;
     if (Readers[Id - 1].Position > Sounds(Readers[Id - 1].SoundIndex).DataEnd)
@@ -26,7 +26,8 @@ DWORD FSoundPackageFiles::ReadHeader(INT Id, TArray<BYTE> &Data)
         ReadFile(File, &Data(0), 0x2c, &BytesRead, 0);
         return BytesRead;
     }
-    if (!IsVorbis(Id) && SoundFile != INVALID_HANDLE_VALUE) {
+    if (Sounds(Readers[Id - 1].SoundIndex).Format != SOUNDFORMAT_Vorbis
+        && SoundFile != INVALID_HANDLE_VALUE) {
         EnterCriticalSection(&Section);
         SetFilePointer(SoundFile, Sounds(Readers[Id - 1].SoundIndex).Start, 0, FILE_BEGIN);
         INT Size = Sounds(Readers[Id - 1].SoundIndex).DataStart
@@ -60,7 +61,7 @@ DWORD FSoundPackageFiles::Read(INT Id, BYTE *Buffer, DWORD Count, BYTE Part, BYT
     }
     if (SoundFile == INVALID_HANDLE_VALUE)
         return 0;
-    if (IsVorbis(Id)) {
+    if (Sounds(Readers[Id - 1].SoundIndex).Format == SOUNDFORMAT_Vorbis) {
         DWORD Total = 0;
         while (Total < Count) {
             INT Bitstream;

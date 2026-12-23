@@ -3,8 +3,6 @@
 #include "versus_engine_globals.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *Object);
-#define INVALID_HANDLE_VALUE ((void *)-1)
 
 // The original wrote L"". The literal has an address of its own in the executable and no name the
 // link tool could use, so it is declared by address here.
@@ -21,27 +19,7 @@ public:
     virtual void LoadMapSounds(FString Map);
 };
 
-// The files that hold the streamed sounds of each package.
-class FSoundPackageFiles {
-public:
-    FString Path;
-    void   *SoundFile;
-    void   *HeaderFile;
-
-    UBOOL SetPath(FString InPath);                      // RVA 0x20dd30
-    // FAKEMATCH: the original is an ordinary member; __stdcall imitates the convention the link
-    // gives it, with `this` on the stack.
-    UBOOL __stdcall LoadPackage(const FString &Name);   // RVA 0x20de30
-    void Close()
-    {
-        if (HeaderFile != INVALID_HANDLE_VALUE)
-            CloseHandle(HeaderFile);
-        HeaderFile = INVALID_HANDLE_VALUE;
-        if (SoundFile != INVALID_HANDLE_VALUE)
-            CloseHandle(SoundFile);
-        SoundFile = INVALID_HANDLE_VALUE;
-    }
-};
+#include "versus_sound_packages.h"
 
 // Walks over every loaded sound. Its members stay calls in the executable.
 class FSoundIterator {

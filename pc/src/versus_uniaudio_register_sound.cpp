@@ -17,13 +17,7 @@ enum {
     SOUND_Sequence = 0x800
 };
 
-// The files that hold the streamed sounds of each package.
-class FSoundPackageFiles {
-public:
-    UBOOL LoadPackage(const FString &Name);             // RVA 0x20de30
-
-    FString Path;
-};
+#include "versus_sound_packages.h"
 
 class FSoundDevice {
 public:

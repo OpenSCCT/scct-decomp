@@ -6676,7 +6676,8 @@
     "rebuilt_symbol": "__ehhandler$?CreateSource@FSoundDevice@@QAEKPAUFSoundSource@@@Z",
     "inputs": [
       "src/versus_uniaudio_source_buffer.cpp",
-      "src/versus_uniaudio_subsystem.h",
+      "src/versus_uniaudio_packages.h",
+      "src/versus_uniaudio_playback.h",
       "src/versus_build.h",
       "src/versus_unreal_object.h",
       "src/unreal_types.h",
@@ -6691,13 +6692,18 @@
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
       "src/versus_core_exec.h",
+      "src/versus_sound_globals.h",
       "src/versus_directsound_buffer.h",
+      "src/versus_audio_stat_ids.h",
+      "src/versus_engine_globals.h",
+      "src/versus_sound_packages.h",
+      "src/versus_windows_critical_section.h",
       "src/versus_app_memzero.h",
       "src/versus_directsound_guids.h",
-      "src/versus_engine_globals.h",
       "src/versus_wave_mod_info.h",
       "src/versus_wave_format.h",
-      "src/versus_uniaudio_source_buffer_users.cpp"
+      "src/versus_uniaudio_source_buffer_users.cpp",
+      "src/versus_uniaudio_subsystem.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /Oi /GF- /c /Folocal/versus_uniaudio_source_buffer_70lgxob1oigf.obj src/versus_uniaudio_source_buffer.cpp",
@@ -6801,12 +6807,12 @@
         "_ov_read",
         "_ov_time_total"
       ],
-      "rebuilt_offset": 4720,
-      "rebuilt_address": 268443248,
+      "rebuilt_offset": 4704,
+      "rebuilt_address": 268443232,
       "symbols": {
         "??1?$TArray@E@@QAE@XZ": 268441120,
         "__ehfuncinfo$?CreateSource@FSoundDevice@@QAEKPAUFSoundSource@@@Z": 268443752,
-        "___CxxFrameHandler": 268443138
+        "___CxxFrameHandler": 268443122
       },
       "fields": [
         [
@@ -6828,7 +6834,7 @@
     },
     "match": {
       "bytes_sha256": "edd501252673e576f4a24430413ab32873f65c60a1a555d78fffee9d732e344d",
-      "inputs_sha256": "0d3f8ed57381029a285b3c1ac2fd7bf1f2749efcd3be9d4ccffa6d456c510ae1"
+      "inputs_sha256": "30725b0c69b11536c3181150ed055194c06ee2171413182f88e9771940a25547"
     }
   },
   {
@@ -73999,6 +74005,7 @@
       "src/versus_windows_critical_section.h",
       "src/versus_engine_globals.h",
       "src/versus_core_name_table.h",
+      "src/versus_sound_packages.h",
       "src/versus_app_memzero.h",
       "src/versus_sound_sort.cpp",
       "src/versus_uniaudio_start_sound_users.cpp",
@@ -74006,6 +74013,8 @@
       "src/versus_uniaudio_start_math.h",
       "src/versus_audio_stat_ids.h",
       "src/versus_uniaudio_source_buffer.cpp",
+      "src/versus_uniaudio_packages.h",
+      "src/versus_uniaudio_playback.h",
       "src/versus_wave_mod_info.h",
       "src/versus_camera_scene_node_viewpoint.cpp",
       "src/versus_game_engine_draw_layout.h",
@@ -74309,6 +74318,7 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_engine_globals.h",
           "src/versus_core_name_table.h",
+          "src/versus_sound_packages.h",
           "src/versus_app_memzero.h",
           "src/windows_iunknown.h",
           "src/campaign_import_GUID.h",
@@ -74356,7 +74366,8 @@
         "id": "ctx-versus-uniaudio-source-buffer",
         "inputs": [
           "src/versus_uniaudio_source_buffer.cpp",
-          "src/versus_uniaudio_subsystem.h",
+          "src/versus_uniaudio_packages.h",
+          "src/versus_uniaudio_playback.h",
           "src/versus_build.h",
           "src/versus_unreal_object.h",
           "src/unreal_types.h",
@@ -74371,10 +74382,14 @@
           "src/campaign_import_GUID.h",
           "src/campaign_import_HRESULT.h",
           "src/versus_core_exec.h",
+          "src/versus_sound_globals.h",
           "src/versus_directsound_buffer.h",
+          "src/versus_audio_stat_ids.h",
+          "src/versus_engine_globals.h",
+          "src/versus_sound_packages.h",
+          "src/versus_windows_critical_section.h",
           "src/versus_app_memzero.h",
           "src/versus_directsound_guids.h",
-          "src/versus_engine_globals.h",
           "src/versus_wave_mod_info.h",
           "src/versus_wave_format.h"
         ],
@@ -74621,13 +74636,13 @@
         "__purecall",
         "_ov_clear"
       ],
-      "rebuilt_offset": 20784,
-      "rebuilt_address": 268456240,
+      "rebuilt_offset": 20800,
+      "rebuilt_address": 268456256,
       "symbols": {
         "??1?$TSArray@UFSoundRequest@@@@QAE@XZ": 268444096,
         "??1FSArray@@QAE@XZ": 268439600,
         "__ehfuncinfo$?Update@UUNIAudioSubsystem@@UAEXPAVFSceneNode@@@Z": 268460516,
-        "___CxxFrameHandler": 268456059
+        "___CxxFrameHandler": 268456075
       },
       "fields": [
         [
@@ -74654,7 +74669,7 @@
     },
     "match": {
       "bytes_sha256": "9ab3e50aa6e8a7ed6429616d8173e86a64b2610c053c0301318c6106a213ccea",
-      "inputs_sha256": "463a6e3ded4ea310578d012e197e5821d36e307ff29014a3eb8e2008fff79b98"
+      "inputs_sha256": "6eb7a9bd9efefce9d9b708817788f8d2a3bd35e5585c42165a425e62297f1370"
     }
   },
   {
@@ -96919,7 +96934,9 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_malloc.h",
+      "src/versus_sound_packages.h",
       "src/versus_windows_critical_section.h",
+      "src/versus_engine_globals.h",
       "src/versus_unnamed_worker_397bf0_constructor.cpp",
       "src/versus_unnamed_worker_397bf0.cpp",
       "src/versus_member_array_types.h",
@@ -96933,11 +96950,11 @@
     "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sound_package_files_global_70lx.obj src/versus_sound_package_files_global.cpp",
     "identification": "Dynamic initializer of the sound package files at RVA 0x397bf0, reached through the C runtime initializer table at RVA 0x334040: calls the constructor at RVA 0x2086a0 and registers the destructor at 0x208590 with atexit. The object name is the one its recorded users declare.",
     "link_bindings": {
-      "?GSoundPackageFiles@@3VFUnnamedWorker_397bf0@@A": {
+      "?GSoundPackageFiles@@3VFSoundPackageFiles@@A": {
         "va": 281639920,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "??0FUnnamedWorker_397bf0@@QAE@XZ": {
+      "??0FSoundPackageFiles@@QAE@XZ": {
         "va": 280004256,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -96952,7 +96969,7 @@
     },
     "ltcg_link": {
       "roots": [
-        "?GSoundPackageFiles@@3VFUnnamedWorker_397bf0@@A"
+        "?GSoundPackageFiles@@3VFSoundPackageFiles@@A"
       ],
       "stubs": [
         "??1FString@@QAE@XZ",
@@ -96974,12 +96991,12 @@
         [
           1,
           "abs",
-          "?GSoundPackageFiles@@3VFUnnamedWorker_397bf0@@A"
+          "?GSoundPackageFiles@@3VFSoundPackageFiles@@A"
         ],
         [
           6,
           "rel32",
-          "??0FUnnamedWorker_397bf0@@QAE@XZ"
+          "??0FSoundPackageFiles@@QAE@XZ"
         ],
         [
           11,
@@ -96993,8 +97010,8 @@
         ]
       ],
       "symbols": {
-        "?GSoundPackageFiles@@3VFUnnamedWorker_397bf0@@A": 268447744,
-        "??0FUnnamedWorker_397bf0@@QAE@XZ": 268439584,
+        "?GSoundPackageFiles@@3VFSoundPackageFiles@@A": 268447744,
+        "??0FSoundPackageFiles@@QAE@XZ": 268439584,
         "_$E2": 268440464,
         "_atexit": 268440283
       }
@@ -97009,7 +97026,9 @@
           "src/versus_build.h",
           "src/unreal_types.h",
           "src/versus_malloc.h",
-          "src/versus_windows_critical_section.h"
+          "src/versus_windows_critical_section.h",
+          "src/versus_sound_packages.h",
+          "src/versus_engine_globals.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_unnamed_worker_397bf0_constructor_ctx.obj src/versus_unnamed_worker_397bf0_constructor.cpp"
       },
@@ -97027,7 +97046,9 @@
           "src/versus_static_mesh_arrays.h",
           "src/versus_array_storage.h",
           "src/versus_malloc.h",
-          "src/versus_windows_critical_section.h"
+          "src/versus_windows_critical_section.h",
+          "src/versus_sound_packages.h",
+          "src/versus_engine_globals.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_unnamed_worker_397bf0_ctx.obj src/versus_unnamed_worker_397bf0.cpp"
       }
@@ -97043,7 +97064,7 @@
     },
     "match": {
       "bytes_sha256": "d48bbb2f26ce10a2ad2af6a62b9cdbad162140f1dd9f956d04f9b817717982fc",
-      "inputs_sha256": "82d861e6f8fca92cfb7c38ecc8d9c3eb7077ae0a3efff24bd5af2e6340aca794"
+      "inputs_sha256": "a9814d3cc59e27f06b54c920ea241d1330e2b3b098397ca8291bab4c782a3d70"
     }
   },
   {

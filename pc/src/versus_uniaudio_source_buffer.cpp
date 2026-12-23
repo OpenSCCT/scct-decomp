@@ -1,5 +1,5 @@
 // versus_uniaudio_source_buffer.cpp -- giving a playing sound its DirectSound buffer
-#include "versus_uniaudio_subsystem.h"
+#include "versus_uniaudio_packages.h"
 #include "versus_app_memzero.h"
 #include "versus_directsound_guids.h"
 #include "versus_engine_globals.h"
@@ -46,44 +46,6 @@ struct DS3DBUFFER {
 
 void ReportSoundError(HRESULT Result);                  // RVA 0x20d170, invented name
 bool FillSoundBuffer(IDirectSoundBuffer *Buffer, DWORD Offset, const BYTE *Data, DWORD Bytes);
-
-// The files that hold the streamed sounds of each package, as versus_sound_package_files.h has
-// them.
-struct FPackagedSound {
-    USound *Sound;
-    DWORD   Start;
-    DWORD   DataStart;
-    DWORD   DataEnd;
-    INT     Format;
-};
-enum { SOUNDFORMAT_Vorbis = 1 };
-
-struct FSoundReader {
-    UBOOL bFree;
-    DWORD Position;
-    INT   SoundIndex;
-    void *Decoder;
-    void *Source;
-};
-enum { NUM_READERS = 13 };
-
-class FSoundPackageFiles {
-public:
-    INT Open(USound *Sound);                            // RVA 0x20e2d0
-    DWORD ReadHeader(INT Id, TArray<BYTE> &Data);       // RVA 0x20e570
-    void GetInfo(INT Id, _WORD *Channels, DWORD *Rate, FLOAT *Duration);    // RVA 0x20e660
-    UBOOL IsVorbis(INT Id)
-    {
-        if (Id > NUM_READERS)
-            return 0;
-        return Sounds(Readers[Id - 1].SoundIndex).Format == SOUNDFORMAT_Vorbis;
-    }
-
-    BYTE                   unk_0[0x20];
-    TArray<FPackagedSound> Sounds;
-    BYTE                   unk_2c[0xc];
-    FSoundReader           Readers[NUM_READERS];
-};
 
 #define STREAM_BUFFER_BYTES 0x10000
 #define STREAM_CHUNK_BYTES 0x4000
