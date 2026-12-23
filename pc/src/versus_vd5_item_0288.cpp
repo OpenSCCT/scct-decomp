@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_property_globals.h"
+#include "versus_kept_text.h"
 
 #define RESULT_DECL void *const Result
 
@@ -17,7 +18,6 @@ typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
 
 // The default end-of-line text of the optional parameter (shared literal).
-extern const TCHAR WrapStringToArray_DefaultEOL[];
 
 class FString {
 public:

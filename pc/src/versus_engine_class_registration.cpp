@@ -6,7 +6,6 @@
 
 // The Core registrar initializes all 256 entries before Engine selects the first key.
 BYTE GByteTable_10c814d8[256];
-extern TArray<const BYTE *> GEncryptionKeySources;
 
 static const DWORD NativeClassObjectFlags = 0x04084004;
 extern "C" void place_UObject(void *Storage);

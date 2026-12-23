@@ -1,13 +1,13 @@
 // versus_localized_package_name.cpp -- the file name a package goes by
 
 #include "versus_core_objects.h"
+#include "versus_object_globals.h"
 
 // The renamed packages: pairs of package name and file name, ended by NAME_None.
 struct FPackageFileName {
     INT Package;
     const TCHAR *Filename;
 };
-extern FPackageFileName GPackageFileNames[];
 
 // GetLocalizedPackageName
 const TCHAR *GetLocalizedPackageName(FName Package)

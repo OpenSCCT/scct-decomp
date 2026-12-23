@@ -219,7 +219,6 @@ struct FPackageFileName {
     INT          Package;
     const TCHAR *Filename;
 };
-extern FPackageFileName GPackageFileNames[];
 
 // The file name a package goes by.
 inline const TCHAR *GetLocalizedPackageName(FName Package)

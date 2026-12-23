@@ -10,7 +10,7 @@
 #include "versus_core_output_device.h"
 #include "versus_engine_globals.h"
 #include "versus_core_math.h"
-
+#include "versus_render_proxy_materials.h"
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
@@ -195,8 +195,6 @@ public:
 
 // Static pointers of SetMaterial in the original (0x10ccad84 and 0x10ccad80). They are named here
 // because the build binds public symbols only.
-extern UConstantColor *ShadowColor;
-extern UShader *ShadowShader;
 
 // FShadowRenderInterface::FShadowRenderInterface
 FShadowRenderInterface::FShadowRenderInterface(FRenderInterface *InTarget, BYTE InDarkness)

@@ -5,6 +5,7 @@
 #include "unreal_types.h"
 #include "versus_object_globals.h"
 #include "versus_core_math.h"
+#include "versus_engine_globals.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR __cdecl towupper(TCHAR);
@@ -201,8 +202,6 @@ void FStatGraph::AddDataPoint(FString LineName, FLOAT Data, UBOOL bAutoAdd)
         Line->YRange[1] = Max(Line->YRange[1], Data);
     }
 }
-
-extern TArray<FString> GStatGraphFilters;   // 0x10cbf698
 
 // RVA 0x134b00: FindStatGraphFilter (inferred name).
 INT FindStatGraphFilter(FString FilterName)

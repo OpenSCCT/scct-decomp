@@ -1,8 +1,6 @@
 // versus_array_property_text.cpp -- comparing dynamic arrays and converting them to and from text
 #include "versus_property_text.h"
-
-extern const TCHAR FSArrayAddTag[];     // "FSArray::Add"
-extern const TCHAR FSArrayTag[];        // "FSArray"
+#include "versus_kept_text.h"
 
 // FSArray::Add: the unit's own copy is versus-vd-3b5e0; the property code expands it.
 inline INT FSArray::Add(INT Count, INT ElementSize)

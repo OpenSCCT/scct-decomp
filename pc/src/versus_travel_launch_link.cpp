@@ -3,6 +3,7 @@
 // The bodies follow the retail functions at the addresses given; the marked ones are stand-ins.
 // They give the constructor retail's register conventions. Never a unit of its own.
 #include "versus_travel_launch.h"
+#include "versus_engine_globals.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 extern "C" __declspec(dllimport) int __cdecl _wcsnicmp(const TCHAR *A, const TCHAR *B,
@@ -75,8 +76,6 @@ __declspec(noinline) UClass *StaticLoadClass(UClass *BaseClass, UObject *InOuter
 }
 
 enum { MAX_CHANNELS = 0x1ff };
-
-extern UClass *ChannelClasses[];    // by channel type
 
 class UChannel : public UObject {
 public:

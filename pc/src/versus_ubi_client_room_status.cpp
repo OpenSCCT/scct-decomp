@@ -5,9 +5,7 @@
 #include "versus_ubi_client.h"
 #include "versus_known_match.h"
 #include "versus_ubi_globals.h"
-
-extern INT _server_locked;
-extern INT _server_punkbuster;
+#include "versus_travel_globals.h"
 
 // FUbiClient::ReadRoomStatus
 void FUbiClient::ReadRoomStatus()

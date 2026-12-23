@@ -6,6 +6,7 @@
 #include "versus_core_objects.h"
 #include "versus_core_archive.h"
 #include "versus_core_name_table.h"
+#include "versus_engine_globals.h"
 
 // Walks every live object; expanded in place by the constructor below.
 class FRawObjectIterator {
@@ -24,8 +25,6 @@ protected:
     TArray<UObject *> *Objects;
     INT Index;
 };
-
-extern UObject *GSerializedObject_10c925fc;     // name invented; at 0x10c925fc
 
 class FArchiveTagUsed : public FArchive {
 public:

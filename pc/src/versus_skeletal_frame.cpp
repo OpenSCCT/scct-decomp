@@ -3,6 +3,7 @@
 #include "versus_app_memzero.h"
 #include "versus_timing.h"
 #include "versus_windows_system_types.h"
+#include "versus_render_globals.h"
 
 FQuat RotatorToQuat(const FRotator &Rotation);              // 0x52df0
 FQuat FMatrixToQuat(const FMatrix &Matrix);                 // 0x530c0
@@ -16,8 +17,6 @@ void ComposeBonePose(USkeletalMesh *Mesh, FCoords *OutCoords, INT BoneIndex,
                      MeshAnimLinkup *Linkup, FLOAT Time, USkeletalMeshInstance *Instance);
 
 extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
-
-extern DWORD GFrameCycles;
 
 // The processor clock. Its result is left in EAX by rdtsc.
 inline DWORD appCycles()

@@ -26,7 +26,6 @@ inline void appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
 
 enum { TRAVEL_VERSION = 167 };      // both sides send it as "pandoraversion"
 
-
 // Why travelling failed or what the host answered.
 enum ETravelNotice {
     TRAVELNOTICE_Refused = 0,
@@ -230,8 +229,6 @@ public:
 };
 
 // What the host announces about itself.
-extern INT     _server_locked;
-extern INT     _server_punkbuster;
 
 // One player who asked to be let in; 0xc0 bytes.
 struct FTravelRequest {

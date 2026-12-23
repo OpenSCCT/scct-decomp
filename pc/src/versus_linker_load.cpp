@@ -1,8 +1,6 @@
 // versus_linker_load.cpp -- the package loader: finding, importing and creating objects
 #include "versus_linker_tables.h"
-
-extern UPackage *CorePackage;
-extern UClass *MaterialClass;
+#include "versus_object_globals.h"
 
 // Whether two class names mean the same class or one derives from the other by name.
 UBOOL IsSameOrDerivedClassName(FName ChildName, FName ParentName)

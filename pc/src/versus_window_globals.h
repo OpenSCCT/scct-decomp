@@ -17,4 +17,15 @@ extern struct HWND__ *hWndSplash;
 class FString;
 extern FString GLastNewObjectClass;
 
+template<class T> class TArray;
+class WManagedWindow;
+class WPropertiesBase;
+class WProperties;
+
+extern unsigned long CustomColors[16];
+extern ANSICHAR NotifyIconTipAnsi[64];
+extern TArray<WManagedWindow *> GManagedWindows;
+extern TArray<WPropertiesBase *> DeletedPropertyWindows;
+extern TArray<WProperties *> PropertyWindows;
+
 #endif

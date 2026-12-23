@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_message_box.h"
 #include "versus_windows_system_types.h"
+#include "versus_kept_text.h"
 
 typedef unsigned short WORD;
 typedef char* va_list;
@@ -22,11 +23,7 @@ extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR* Dest, unsigned i
 #define IDYES       6
 
 // TEXT("") was not folded: retail reads the empty literal's first character.
-extern const TCHAR appMsgf_Empty[];
 // Retail keeps one "Message" caption literal per call site.
-extern const TCHAR appMsgf_MessageYesNo[];
-extern const TCHAR appMsgf_MessageOkCancel[];
-extern const TCHAR appMsgf_MessageOk[];
 
 UBOOL appMsgf( INT Type, const TCHAR* Fmt, ... )
 {

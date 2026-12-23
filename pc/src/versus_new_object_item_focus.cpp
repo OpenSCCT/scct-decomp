@@ -1,8 +1,7 @@
 // versus_new_object_item_focus.cpp -- the controls of the line that offers a new object
 #include "versus_property_items.h"
 #include "versus_property_sort.h"
-
-extern const TCHAR NewTag[];         // L"new", the tag of every allocation here
+#include "versus_kept_text.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {

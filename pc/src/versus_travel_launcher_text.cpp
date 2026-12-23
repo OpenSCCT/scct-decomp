@@ -1,5 +1,6 @@
 // versus_travel_launcher_text.cpp -- what the host answers to a player who wants to travel there
 #include "versus_travel.h"
+#include "versus_travel_globals.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 
@@ -19,8 +20,6 @@ inline void ParseNumber(const TCHAR *Stream, const TCHAR *Match, INT &Value)
     if (Found)
         Value = appAtoi(Found + appStrlen(Match));
 }
-
-extern INT _server_version;
 
 // FTravelLauncher::ReceivedText: true if the text was meant for the launcher.
 bool FTravelLauncher::ReceivedText(UNetConnection *From, const TCHAR *Text)

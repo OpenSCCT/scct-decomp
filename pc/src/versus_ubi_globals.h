@@ -31,4 +31,7 @@ extern FString GKnownMapName;
 extern FString GKnownServerName;
 extern FLanServerList GLanServers;
 
+extern const FLOAT GStandingsInterval;
+extern INT GMatchAfterLobby;
+
 #endif

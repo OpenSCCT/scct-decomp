@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_model_leaf_nodes.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -80,7 +81,6 @@ public:
 };
 
 // Nodes still to visit. The array is kept between calls (invented name).
-extern TArray<INT> GLeafNodeStack;
 
 // GatherLeaves: add to Leaves every leaf below iRoot that a box around Center reaches. A box that
 // is nearly a cube is tested as its bounding sphere, any other by its extent along each normal.

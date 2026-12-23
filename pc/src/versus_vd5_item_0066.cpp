@@ -7,7 +7,7 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 #include "versus_core_math.h"
-
+#include "versus_render_globals.h"
 
  // RVA 0x1ea40
 #define AR_INDEX(intref) (*(FCompactIndex*)&(intref))
@@ -137,8 +137,6 @@ public:
     FName Name;
     class UClass* Class;
 };
-
-extern INT UESBPatch_CurrentVersion; // 0x10c4da0c
 
 // Field names are neutral: only their sizes and archive order are known.
 class UESBPatch : public UObject

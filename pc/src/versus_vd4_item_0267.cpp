@@ -6,7 +6,7 @@
 // textures at 0x30e68 and three pixel shader handles at 0x30f6c.
 #include "versus_build.h"
 #include "unreal_types.h"
-
+#include "versus_render_globals.h"
 
 struct D3DSURFACE_DESC
 {
@@ -78,7 +78,6 @@ struct FUVRect { FLOAT U0, V0, U1, V1; };
 
 void DrawQuads(UnnamedDevice_67740* Device, INT* DstRect, INT* SrcRect, INT NumTaps, FLOAT* Offsets);
 void CommitState(void* RenderState);    // retail 0x1096c1d0
-extern FLOAT GlowWeights[4];             // retail 0x10bff1b8
 
 class UnnamedRender_67740
 {

@@ -30,4 +30,15 @@ extern UFinalBlend *BlendMaterial;
 extern FPlane PositiveAxisPlanes[3];
 extern FPlane NegativeAxisPlanes[3];
 
+class UObject;
+
+extern DWORD GFrameCycles;
+extern DOUBLE UD3DRenderDevice_Present_LastPresentTime;
+extern FLOAT FDynamicLight_Update_LastUpdateTime;
+extern INT FDynamicLight_Update_Toggle;
+extern UObject *GProjectorPrimitive;  // name invented
+extern INT UESBPatch_CurrentVersion;
+extern FLOAT AERainVolume_RandomTable[16];
+extern const FLOAT GlowWeights[4];  // one for each of the mixed textures
+
 #endif

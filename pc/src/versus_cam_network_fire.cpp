@@ -1,8 +1,8 @@
 // versus_cam_network_fire.cpp -- the shot of a network camera's shocker
 #include "versus_cam_network_fire.h"
+#include "versus_core_random.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand();
-extern const FLOAT InvRandMax;    // 1 / 32768, kept in a variable; name invented
 
 // appFrand: a random number from 0 to 1.
 inline FLOAT appFrand()

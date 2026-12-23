@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"
+#include "versus_render_globals.h"
 
 #define PI (3.1415926535897932f)
 
@@ -176,8 +177,6 @@ enum ELightEffect
 FPlane FGetHSV(BYTE H, BYTE S, BYTE V); // 0x109f22d0
 
 // Local statics in FDynamicLight::Update (LT_Strobe case)
-extern FLOAT FDynamicLight_Update_LastUpdateTime; // 0x10ccad2c
-extern INT FDynamicLight_Update_Toggle;           // 0x10ccad28
 
 class FDynamicLight
 {

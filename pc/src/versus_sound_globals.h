@@ -9,4 +9,6 @@ class UUNIAudioSubsystem;
 extern UUNIAudioSubsystem *GVoiceEngine;    // the sound subsystem in use
 extern INT GNextSoundId;
 
+extern FLOAT GAudioMaxRadiusMultiplier;
+
 #endif

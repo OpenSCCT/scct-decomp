@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_render_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -189,7 +190,6 @@ public:
 };
 
 // The random texture offsets of the rain planes, filled in by the constructor of AERainVolume.
-extern FLOAT AERainVolume_RandomTable[16];
 
 class FSceneNode {
 public:

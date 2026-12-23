@@ -2,6 +2,7 @@
 #include "versus_property_items.h"
 #include "versus_app_memzero.h"
 #include "versus_core_math.h"
+#include "versus_window_globals.h"
 
 typedef DWORD COLORREF;
 
@@ -27,8 +28,6 @@ struct tagCHOOSECOLORW {
 
 extern "C" __declspec(dllimport) INT __stdcall ChooseColorW(tagCHOOSECOLORW *Choose);
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-
-extern COLORREF CustomColors[16];
 
 // FPropertyItem::OnChooseColor: the colour dialog opens on the property's colour, and its
 // choice becomes the property's value.

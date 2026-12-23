@@ -3,7 +3,7 @@
 // The channel type numbers are the array indices; the names of the enumerators are descriptive.
 #include "versus_build.h"
 #include "unreal_types.h"
-
+#include "versus_engine_globals.h"
 
 enum EChannelType {
     CHTYPE_Control = 1,
@@ -55,8 +55,6 @@ public:
     void StaticConstructor();
     static UClass PrivateStaticClass;
 };
-
-extern UClass *ChannelClasses[];    // by channel type
 
 template <class T> T *GetDefault()
 {

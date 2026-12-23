@@ -1,10 +1,9 @@
 // versus_sbase_sprinkler_tick.cpp -- tells the pawns under a sprinkler that they stand in its rain
 #include "versus_sbase_defense_layout.h"
+#include "versus_sbase_globals.h"
 
 extern "C" int __cdecl abs(int);
 #pragma intrinsic(abs)
-
-extern UBOOL GSprinklerRaining;    // set while pawns may have a rain volume (name invented)
 
 // ASSprinkler::Tick
 UBOOL ASSprinkler::Tick(FLOAT DeltaTime, ELevelTick TickType)

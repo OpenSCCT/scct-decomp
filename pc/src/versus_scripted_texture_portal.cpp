@@ -14,6 +14,7 @@
 
 #include "versus_object_factory.h"
 #include "versus_engine_globals.h"
+#include "versus_render_proxy_materials.h"
 extern UObject *GObjTransientPkg;
 
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
@@ -54,8 +55,6 @@ enum { FB_Invisible = 7 };                  // of UFinalBlend::FrameBufferBlendi
 
 // Static pointers of execDrawPortal in the original. They are named here because the build binds
 // public symbols only.
-extern UProxyBitmapMaterial *PortalProxy;   // 0x10ccad74, invented name
-extern UFinalBlend *PortalBlend;            // 0x10ccad70, invented name
 
 // UScriptedTexture::execDrawPortal, 0xe6bf0: draws what an actor at the given place sees into a
 // rectangle of the texture. The rectangle is first filled with a material that writes depth only.

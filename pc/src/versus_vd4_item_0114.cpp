@@ -3,6 +3,7 @@
 
 #include "versus_core_archive.h"
 #include "versus_object_globals.h"
+#include "versus_engine_globals.h"
 
 class UObject;
 
@@ -28,7 +29,6 @@ extern UObject** GObjObjects_Data;
 extern INT GObjObjects_Num;
 extern DWORD** GObjRoots_Data;
 extern INT GObjRoots_Num;
-extern UObject* GSerializedObject_10c925fc;
 // Unnamed global at 0x10c97144: garbage collection is skipped while it is set.
 
 enum { RF_Unreachable = 0x02, RF_TagGarbage = 0x40 };

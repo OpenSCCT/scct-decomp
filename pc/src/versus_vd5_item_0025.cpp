@@ -4,6 +4,7 @@
 #include "versus_integer_types.h"
 #include "versus_core_names.h"
 #include "versus_object_globals.h"
+#include "versus_kept_text.h"
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscat(TCHAR* Dest, const TCHAR* Src);
 INT appSprintf(TCHAR* Dest, const TCHAR* Fmt, ...);
@@ -33,7 +34,6 @@ protected:
     INT ArrayMax;
 };
 
-
 class UObject {
 public:
     void GetPathName(UObject* StopOuter, TCHAR* Str) const;   // RVA 0x15d90
@@ -51,12 +51,6 @@ public:
 };
 
 // Was a function-local static result buffer.
-extern const TCHAR Str_Dot[];          // 0x10c6f8e8
-extern const TCHAR Str_None[];         // 0x10c6f8ec
-extern const TCHAR Str_58130_A[];      // 0x10c92568
-extern const TCHAR Str_58130_B[];      // 0x10c51378
-extern const TCHAR Str_58130_C[];      // 0x10c5137c
-extern const TCHAR Str_58130_D[];      // 0x10c51380
 
 __forceinline const TCHAR* GetObjectPath(UObject* Obj)
 {

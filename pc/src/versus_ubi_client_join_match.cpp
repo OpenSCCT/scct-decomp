@@ -8,8 +8,6 @@
 #include "versus_lan_settings.h"
 #include "versus_ubi_globals.h"
 
-extern INT GMatchAfterLobby;
-
 // FUbiClient::JoinMatch
 void FUbiClient::JoinMatch(INT Group, INT Lobby, INT Match, INT bKnown)
 {

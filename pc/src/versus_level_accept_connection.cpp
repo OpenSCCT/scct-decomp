@@ -1,8 +1,8 @@
 // versus_level_accept_connection.cpp -- what a level answers to a new connection or channel
 #include "versus_level_received_text.h"
+#include "versus_kept_text.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
-extern const TCHAR GNoTravelText[];     // 0x10c92450, name invented
 
 // A channel of a connection.
 class UChannel : public UObject {

@@ -2,14 +2,13 @@
 //
 // Class and method names are ours, taken from the message each method sends.
 #include "versus_window_objects.h"
+#include "versus_kept_text.h"
 
 #define appAlloca(size) ((size == 0) ? 0 : _alloca((size + 7) & ~7))
 
 #define CB_ERR (-1)
 #define CB_GETLBTEXT 0x0148
 #define CB_GETLBTEXTLEN 0x0149
-
-extern const TCHAR NoEntryText[];       // L"", retail keeps this copy for this use
 
 // The combo box; its own virtual functions follow WWindow's 57.
 class WComboBox : public WControl {

@@ -1,8 +1,7 @@
 // versus_player_hud_messages.cpp -- the four message areas and the stacks they show
 #include "versus_hud_page_actors.h"
 #include "versus_player_hud_classes.h"
-
-extern const TCHAR EmptyText[];    // 0x10c10928: the pooled empty string FString shows when it is empty
+#include "versus_kept_text.h"
 
 static inline const TCHAR *GetText(const FString &Text)
 {

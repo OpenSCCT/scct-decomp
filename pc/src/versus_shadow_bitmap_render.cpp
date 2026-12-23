@@ -5,11 +5,10 @@
 // one UShadowBitmapMaterial::GetRenderInterface returns.
 #define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
 #include "versus_shadow_bitmap_render.h"
+#include "versus_render_proxy_materials.h"
 
 // Static pointers of UShadowBitmapMaterial::Get in the original (0x10ccad7c and 0x10ccad78). They
 // are named here because the build binds public symbols only.
-extern UProxyBitmapMaterial *ShadowMaterial;
-extern UFinalBlend *FilterMaterial;
 
 // UShadowBitmapMaterial::Get (0xe3dc0)
 UBitmapMaterial *UShadowBitmapMaterial::Get(DOUBLE Time, UViewport *Viewport)

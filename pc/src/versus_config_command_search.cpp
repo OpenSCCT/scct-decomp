@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_config_cache.h"
+#include "versus_kept_text.h"
 
 extern "C" {
 void *__cdecl _alloca(unsigned int Size);
@@ -30,10 +31,8 @@ inline TCHAR *winToUNICODE(TCHAR *Dest, const ANSICHAR *Source, INT Count)
 
 ANSICHAR *appToAnsi(const TCHAR *Text, ANSICHAR *Buffer);
 // " ", which retail keeps in writable data.
-extern const ANSICHAR SpaceText[];
 
 ANSICHAR *appStrfindAnsi(ANSICHAR *Text, const ANSICHAR *Find);
-
 
 class FArray {
 public:

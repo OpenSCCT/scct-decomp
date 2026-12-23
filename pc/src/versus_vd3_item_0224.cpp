@@ -6,6 +6,7 @@
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_kept_text.h"
 
 #define PPF_Delimited 2
 #define CPF_Native    0x00001000
@@ -21,9 +22,6 @@ void* appMemcpy( void* Dest, const void* Src, INT Count );
 const TCHAR* ReadToken( const TCHAR* Buffer, TCHAR* String, INT MaxLen, UBOOL DottedNames );
 
 // Retail VC7.0 keeps these literals in writable .data.
-extern const TCHAR Text_FStringEmpty[];   // L"" used by FString::operator*, VA 0x10c10928
-extern const TCHAR Text_IdenticalEmpty[]; // L"" in UStrProperty::Identical, VA 0x10c92578
-extern const TCHAR Text_QuotedFmt[];      // L"\"%s\"", VA 0x10c5194c
 extern const TCHAR Text_FStringAssign[];  // L"FString::="
 extern const TCHAR Text_FArray[];         // L"FArray"
 

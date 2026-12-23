@@ -4,10 +4,9 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_kept_text.h"
 
 #define RESULT_DECL void *const Result
-
-extern TCHAR AddressUrlFormat[];            // 0x10c479d8, L"%s:%i", kept in writable data
 
 class FString {
 public:

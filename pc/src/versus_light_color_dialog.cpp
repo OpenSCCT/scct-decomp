@@ -1,6 +1,7 @@
 // versus_light_color_dialog.cpp -- the colour dialog of a light in a property window
 #include "versus_light_color.h"
 #include "versus_app_memzero.h"
+#include "versus_window_globals.h"
 
 typedef DWORD COLORREF;
 
@@ -25,8 +26,6 @@ struct tagCHOOSECOLORW {
 #define GetBValue(rgb) ((BYTE)((rgb) >> 16))
 
 extern "C" __declspec(dllimport) INT __stdcall ChooseColorW(tagCHOOSECOLORW *Choose);
-
-extern COLORREF CustomColors[16];
 
 // FTreeItem::OnChooseColor: the colour dialog opens on the light's colour and its choice goes
 // to the item's children. Retail gives LightSaturation the lightness (Z) that RGBToHSV returns and

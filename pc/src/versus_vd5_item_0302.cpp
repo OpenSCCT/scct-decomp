@@ -8,6 +8,7 @@
 #include "versus_core_archive.h"
 #include "versus_cache_ids.h"
 #include "versus_core_math.h"
+#include "versus_render_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -96,7 +97,6 @@ public:
 };
 
 // Was a function-local static of the AERainVolume constructor (0x10c480a8).
-extern FLOAT AERainVolume_RandomTable[16];
 
 class AERainVolume : public AActor
 {

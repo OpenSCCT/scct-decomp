@@ -5,6 +5,7 @@
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
 #include "versus_magma_font.h"
+#include "versus_kept_text.h"
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
@@ -61,11 +62,6 @@ public:
 };
 
 // Retail keeps these literals in writable .data/.bss (unpooled VC7.0 literals).
-extern const TCHAR KeyNameInitEmpty[];     // 0x10c92284, L""
-extern const TCHAR KeyNameCmpEmpty[];      // 0x10c92288, L""
-extern const TCHAR KeyBindingInitEmpty[];  // 0x10c9228c, L""
-extern const TCHAR KeyNameFmt[];           // 0x10c46ddc, L"KEYNAME %i"
-extern const TCHAR KeyBindingFmt[];        // 0x10c46df4, L"KEYBINDING %s"
 
 // FMagmaFont::FindKeyForBinding: the number of the key, or -1. It asks the console for the name of each
 // key and for what that name is bound to.

@@ -5,6 +5,7 @@
 #include "versus_mem_stack.h"
 #include "versus_app_memzero.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
 
 // AActor::FindChannel, 0x92150 (name invented)
 __declspec(noinline) UActorChannel *AActor::FindChannel(UNetConnection *Connection)
@@ -50,7 +51,6 @@ void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
     }
 }
 
-extern UClass  *ChannelClasses[];       // by channel type
 extern UObject *GObjTransientPkg;
 
 inline UObject *StaticConstructObject(UClass *ObjectClass, UObject *Outer, FName Name = NAME_None,

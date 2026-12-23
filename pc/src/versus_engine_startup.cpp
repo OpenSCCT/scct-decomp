@@ -9,6 +9,7 @@
 #include "versus_app_instance.h"
 #include "versus_core_file_manager.h"
 #include "versus_object_globals.h"
+#include "versus_kept_text.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -36,7 +37,6 @@ UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen);
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 void InitSplash(const TCHAR *Filename);
 
-extern const TCHAR Text_Empty[];        // L"", kept in writable data
 extern UObject *GObjTransientPkg;
 
 // Its destructor is a recorded unit of its own, which this function calls.
@@ -129,7 +129,6 @@ public:
 
 void CreatePersistentData(UGameEngine *Engine);
 void MakeProfileDirectory();
-
 
 inline UObject *StaticConstructObject(UClass *Class, UObject *InOuter, FName InName,
                                       DWORD SetFlags, UObject *Template, FOutputDevice *Error,

@@ -4,13 +4,10 @@
 // Members of script classes carry their script names. The other names are placeholders or invented
 // from the role.
 #include "versus_bsp_light_draw_lists.h"
+#include "versus_render_proxy_materials.h"
 
 // The materials each function makes once. guess: function statics in the original; here they have
 // names of their own because the link gives a local static none.
-extern UFinalBlend *Stencil_FinalBlend;     // 0x10ccacf8
-extern UProxyBitmapMaterial *Stencil_Proxy; // 0x10ccacfc
-extern UCombiner *Light_Combiner;           // 0x10ccad00
-extern UFinalBlend *Light_FinalBlend;       // 0x10ccad04
 
 // FBspProjectorDrawList::Render
 // Adds one dynamic light to the nodes it reaches, with a material made from the section's own.

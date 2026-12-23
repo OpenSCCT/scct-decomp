@@ -24,4 +24,8 @@ extern AActor *GAttacker2;
 extern AActor *GDefender1;
 extern AActor *GDefender2;
 
+extern INT _server_version;
+extern INT _server_locked;
+extern INT _server_punkbuster;
+
 #endif

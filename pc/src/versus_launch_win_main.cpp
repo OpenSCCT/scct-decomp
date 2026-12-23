@@ -17,6 +17,7 @@
 #include "versus_object_globals.h"
 #include "versus_travel_globals.h"
 #include "versus_core_names.h"
+#include "versus_launch_globals.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -172,18 +173,11 @@ struct FPlatformInfo_46cc {
 };
 extern FPlatformInfo_46cc *GPlatformInfo;
 
-extern FMalloc Malloc;
-extern FOutputDeviceFile GLogFile;
-extern FOutputDevice Error;
-extern FOutputDevice Warn;
-extern FFileManager FileManager;
-
 extern FFileManager *GFileManager;
 extern WLog *GLogWindow;
 extern UBOOL unk_10c92328;
 extern UBOOL unk_10c923b0;
 extern UBOOL unk_10c96908;
-extern BYTE *unk_10c9775c;
 
 // Settings that later code overwrites. What the unnamed ones are for is not known.
 

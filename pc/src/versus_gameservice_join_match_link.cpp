@@ -8,8 +8,6 @@
 #include "versus_lan_settings.h"
 #include "versus_ubi_globals.h"
 
-extern INT GMatchAfterLobby;                     // 0x10d519f0
-
 // FGameServiceClient::FindLobbyEntry (0x1747a0)
 INT FGameServiceClient::FindLobbyEntry(INT LobbyId, INT GroupId)
 {

@@ -1,8 +1,8 @@
 // versus_property_window_focus.cpp -- a property window's focused item and its end
 #include "versus_property_items.h"
+#include "versus_window_globals.h"
 
 // The property windows waiting to be deleted; the name is ours.
-extern TArray<WPropertiesBase *> DeletedPropertyWindows;
 
 // WPropertiesBase::SetItemFocus: moves the focus to the current line of the list, or drops it.
 void WPropertiesBase::SetItemFocus(UBOOL bFocus)

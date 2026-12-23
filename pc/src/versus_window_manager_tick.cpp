@@ -1,5 +1,6 @@
 // versus_window_manager_tick.cpp -- what the window manager does with the existing windows
 #include "versus_window_registration.h"
+#include "versus_window_globals.h"
 
 class WManagedWindow {
 public:
@@ -9,7 +10,6 @@ public:
     virtual void Serialize(FArchive &Ar);
 };
 
-extern TArray<WManagedWindow *> GManagedWindows;
 extern TArray<WManagedWindow *> GWindowsToDelete;
 
 // UWindowManager::Serialize: the windows refer to objects the collector must keep.

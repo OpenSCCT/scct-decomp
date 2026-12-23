@@ -2,13 +2,12 @@
 #define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #include "versus_level_scene_node.h"
 #include "versus_clipping_planes.h"
+#include "versus_render_proxy_materials.h"
 
 // The distance, 32765, that fog ends at in a zone without distance fog.
 
 // Static pointers of the function below in the original. They are named here because the build
 // binds public symbols only.
-extern UFinalBlend *StencilFillMaterial;         // 0x10ccad38
-extern UProxyBitmapMaterial *StencilFillTexture; // 0x10ccad3c
 
 // FLevelSceneNode::Render, 0x115da0
 void FLevelSceneNode::Render(FRenderInterface *RI, UBOOL Nested)

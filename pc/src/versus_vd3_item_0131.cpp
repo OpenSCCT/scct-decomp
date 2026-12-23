@@ -1,10 +1,10 @@
 // Work item 0131: Versus RVA 0x3be40-0x3bf4a (UObject/UField/UStruct metadata).
 // 0x3bec0 UStruct native constructor is LTCG (this in ESI, InFlags in EAX); near miss.
 #include "versus_core_archive.h"
+#include "versus_object_globals.h"
 
 enum ENativeConstructor { EC_NativeConstructor };
 
-extern DWORD GObjInitialized;   // 0x10c9259c
 class UObject;
 extern UObject *GAutoRegister;  // 0x10c925b0
 

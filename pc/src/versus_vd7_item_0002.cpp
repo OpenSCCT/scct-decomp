@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_unknown.h"
+#include "versus_kept_text.h"
 
 struct FGuid;
 
@@ -189,7 +190,6 @@ public:
 };
 
 // Empty wide string literal placed in writable .data/.bss by VC7.0 in retail.
-extern const TCHAR EmptyMeshName[];
 
 // AActor::execPollFinishAnim (RVA 0x1234a0)
 // Polls CheckAnimFinished for the latent animation channel stored in LatentFloat.

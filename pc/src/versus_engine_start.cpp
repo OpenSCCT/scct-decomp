@@ -201,7 +201,6 @@ public:
 };
 
 // Globals of the engine. The names are invented except GEngineStats.
-extern FMemStack GEngineMem;
 extern FEngineStats GEngineStats;
 
 class UEngine : public UObject, public FExec {

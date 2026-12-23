@@ -4,6 +4,7 @@
 // callers' headers use; only the methods defined here and the members they touch are declared.
 #include "versus_texture_layout.h"
 #include "versus_engine_globals.h"
+#include "versus_render_globals.h"
 
 class FDynamicActor;
 class FLevelSceneNode;
@@ -14,7 +15,6 @@ class UProjectorPrimitive : public UObject {
 public:
     virtual void Destroy();
 };
-extern UObject *GProjectorPrimitive;    // name invented
 
 class UClient : public UObject {
 public:

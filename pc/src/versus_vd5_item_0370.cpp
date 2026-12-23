@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_core_perspective_matrix.h"
 #include "versus_cache_ids.h"
+#include "versus_kept_text.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -62,12 +63,10 @@ FSphere FSphere::TransformBy(const FMatrix &M) const
 
 // 0x117ef0: hit proxy type checks.
 // Retail literals bound as data (shared with longer strings).
-extern const TCHAR HHitProxy_Name[];  // L"HHitProxy"
 struct HHitProxy {
     virtual UBOOL IsA(const TCHAR *Str) { return !_wcsicmp(HHitProxy_Name, Str); }
 };
 // Retail shares this literal with a longer string, so it is bound as data.
-extern const TCHAR HActor_Name[];  // L"HActor"
 struct HActor : HHitProxy {
     virtual UBOOL IsA(const TCHAR *Str);
 };

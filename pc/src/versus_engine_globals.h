@@ -23,4 +23,17 @@ extern INT GSerializedCount;
 extern FStatGraph *GStatGraph;
 extern UGUIList *GSortingList;
 
+template<class T> class TArray;
+class FMemStack;
+class FString;
+class UObject;
+class UClass;
+
+extern FMemStack GEngineMem;  // the engine's memory stack; name invented
+extern TArray<BYTE> GArray_cbcdcc;
+extern TArray<const BYTE *> GEncryptionKeySources;
+extern TArray<FString> GStatGraphFilters;
+extern UObject *GSerializedObject_10c925fc;  // name invented;
+extern UClass *ChannelClasses[];  // by channel type
+
 #endif

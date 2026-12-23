@@ -31,4 +31,13 @@ extern TCHAR GErrorHist[4096];
 extern FSharedTable *GSharedTable;
 extern DWORD GSharedTableThreadId;
 
+class UPackage;
+struct FPackageFileName;
+
+extern DWORD GObjInitialized;
+extern UClass *MaterialClass;
+extern UPackage *CorePackage;
+extern FPackageFileName GPackageFileNames[];
+extern INT SortDirection;
+
 #endif

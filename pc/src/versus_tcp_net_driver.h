@@ -14,6 +14,7 @@
 #include "versus_core_class_flags.h"
 #include "versus_windows_sockets.h"
 #include "versus_core_output_device.h"
+#include "versus_engine_globals.h"
 
 typedef unsigned int SOCKET;
 
@@ -123,7 +124,6 @@ struct FStateFrame {
     UStruct *StateNode;
 };
 
-
 class UObject {
 public:
     virtual void VirtualSlot0();
@@ -199,7 +199,6 @@ struct UnnamedSlot_1048 {
 void LoadSlot(UnnamedSlot_1048 *Slot, const void *Key, INT KeyLength);
 // Decrypts a packet in place; name invented.
 void DecryptPacket(BYTE *Data, INT Count, UnnamedSlot_1048 *Slot);
-extern TArray<const BYTE *> GEncryptionKeySources;
 
 // One of the eight objects that hear a connection's voice data.
 class UVoiceListener : public UObject {

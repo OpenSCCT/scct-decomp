@@ -6,7 +6,6 @@
 #include "versus_ubi_globals.h"
 
 // Seconds to wait for each type of request.
-extern const FLOAT GStandingsInterval;
 
 // FUbiClient::AddCreateRoomRequest
 void FUbiClient::AddCreateRoomRequest(INT Query)

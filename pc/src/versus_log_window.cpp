@@ -34,7 +34,6 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
 
 // The icon in the notification area, whether it is there, and what takes it away at the end. The
 // names are ours.
-extern ANSICHAR NotifyIconTipAnsi[64];
 void __cdecl RemoveNotifyIcon();
 
 // A window whose last line takes commands. The names of the members are ours.

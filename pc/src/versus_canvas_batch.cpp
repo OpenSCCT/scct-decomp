@@ -1,13 +1,10 @@
 // versus_canvas_batch.cpp -- FCanvasUtil and FLineBatcher: lines, quads and the start of a batch
 #include "versus_canvas_batch.h"
 #include "versus_render_globals.h"
+#include "versus_render_proxy_materials.h"
 
 // Static pointers of the functions below in the original (0x10ccad54, 0x10ccad50, 0x10ccad4c,
 // 0x10ccad48 and 0x10c9231c). They are named here because the build binds public symbols only.
-extern UProxyBitmapMaterial *GreyMaterial;
-extern UFinalBlend *GreyLineMaterial;
-extern UProxyBitmapMaterial *WhiteMaterial;
-extern UFinalBlend *WhiteLineMaterial;
 
 // 0x111790: FLineBatcher::Flush draws the collected lines through a grey blend material
 void FLineBatcher::Flush(DWORD Flags)

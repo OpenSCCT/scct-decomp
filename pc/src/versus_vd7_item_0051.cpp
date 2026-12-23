@@ -7,8 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"
-
-extern FLOAT GAudioMaxRadiusMultiplier;
+#include "versus_sound_globals.h"
 
 #pragma auto_inline(off)
 FLOAT FVector::SizeSquared() const

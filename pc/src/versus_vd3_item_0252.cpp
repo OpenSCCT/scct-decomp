@@ -11,6 +11,7 @@
 #include "versus_windows_gdi_types.h"
 #include "versus_windows_system_types.h"
 #include "versus_core_math.h"
+#include "versus_render_globals.h"
 
 typedef unsigned int UINT;
 typedef unsigned short WORD;
@@ -180,7 +181,6 @@ public:
 };
 
 // Was a local static in Present: time of the last Present.
-extern DOUBLE UD3DRenderDevice_Present_LastPresentTime;
 
 void FD3DRenderInterface::Locked(UViewport *InViewport, BYTE *InHitData, INT *InHitSize)
 {

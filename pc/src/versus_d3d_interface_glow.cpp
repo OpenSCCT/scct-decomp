@@ -2,6 +2,7 @@
 // glow around bright parts of the picture
 #include "versus_build.h"
 #include "versus_d3d_interface.h"
+#include "versus_render_globals.h"
 
 // A corner of a rectangle with one set of texture coordinates.
 struct FGlowVertex {
@@ -130,8 +131,6 @@ __forceinline void SetTextureRect(FBlendVertex *Vertices, INT Stage, const FScre
     Vertices[3].UV[Stage].X = U1;
     Vertices[3].UV[Stage].Y = V1;
 }
-
-extern const FLOAT GlowWeights[4];      // 0x10bff1b8, one for each of the mixed textures
 
 // Mixes four textures into Dest. The pixel shader multiplies each with its weight.
 void FD3DRenderInterface::CombineGlow(IDirect3DTexture8 *Dest, IDirect3DTexture8 *Source0,

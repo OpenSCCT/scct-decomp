@@ -3,10 +3,9 @@
 #include "versus_core_globals.h"
 #include "versus_localize_globals.h"
 #include "versus_travel_globals.h"
+#include "versus_engine_globals.h"
 
 // Globals of the engine; names inferred from their use.
-extern INT GPendingFlushCount;              // 0x10c92470
-extern TArray<BYTE> GArray_cbcdcc;          // 0x10cbcdcc
 extern UClass *GSortedClass_c92424;
 extern UClass *GSortedClass_c9242c;
 

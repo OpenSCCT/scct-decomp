@@ -2,6 +2,7 @@
 // with a secondary interface) and 0xef7d0 (AFileLog::execOpenLog).
 #include "versus_build.h"
 #include "versus_unreal_object.h"
+#include "versus_kept_text.h"
 
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
@@ -110,7 +111,6 @@ struct FFrame : public FOutputDevice {
 };
 
 // File extension appended to log names (retail 0x10c49558, L".txt").
-extern TCHAR FileLog_Extension[];
 
 class AFileLog : public UObject {
 public:

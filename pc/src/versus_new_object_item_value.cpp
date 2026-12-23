@@ -1,5 +1,6 @@
 // versus_new_object_item_value.cpp -- what the line that offers a new object does with its choice
 #include "versus_property_items.h"
+#include "versus_kept_text.h"
 
 // FNewObjectItem::OnItemKillFocus: remembers the chosen class.
 void FNewObjectItem::OnItemKillFocus(UBOOL bAbort)
@@ -28,7 +29,6 @@ void FNewObjectItem::OnNew()
 
 // The original is the literal L"", which the executable keeps in its zero-filled data. The name is
 // ours.
-extern const TCHAR NewObjectItemCaption[];
 
 // FNewObjectItem::GetCaption
 FString FNewObjectItem::GetCaption()

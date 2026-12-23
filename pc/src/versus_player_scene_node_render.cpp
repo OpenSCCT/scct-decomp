@@ -18,6 +18,7 @@
 #include "versus_object_factory.h"
 #include "versus_core_globals.h"
 #include "versus_engine_globals.h"
+#include "versus_render_proxy_materials.h"
 extern UObject *GObjTransientPkg;
 extern const FVector &GMath_One;
 extern const FVector &GMath_Zero;
@@ -25,8 +26,6 @@ void UpdateVertexPools(UViewport *Viewport);
 
 // Static pointers of Render in the original. They are named here because the build binds public
 // symbols only.
-extern UProxyBitmapMaterial *FlashProxy;    // 0x10ccad34, invented name
-extern UFinalBlend *FlashBlend;             // 0x10ccad30, invented name
 
 // Indices of the two script events in the name table.
 

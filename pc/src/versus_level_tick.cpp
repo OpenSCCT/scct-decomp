@@ -1,8 +1,7 @@
 // versus_level_tick.cpp -- ULevel::Tick (0x130cc0): advances a level by one frame.
 #include "versus_level_tick_layout.h"
 #include "versus_mem_mark.h"
-
-extern FMemStack GEngineMem;    // the engine's memory stack, 0x10c8bbe0; name invented
+#include "versus_engine_globals.h"
 
 void appSystemTime(INT &Year, INT &Month, INT &DayOfWeek, INT &Day, INT &Hour, INT &Min, INT &Sec,
                    INT &MSec);

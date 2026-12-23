@@ -8,6 +8,7 @@
 #include "versus_cache_ids.h"
 #include "versus_core_output_device.h"
 #include "versus_core_math.h"
+#include "versus_kept_text.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -323,8 +324,6 @@ void UProxyBitmapMaterial::SetTextureInterface(FBaseTexture *InTextureInterface)
 
 // RVA 0x150820: HBspSurf::IsA
 // Retail keeps these literals in writable .data, so bind them as extern data.
-extern const TCHAR HHitProxy_Name[];   // L"HHitProxy"
-extern const TCHAR HBspSurf_Name[];    // L"HBspSurf"
 
 struct HHitProxy
 {

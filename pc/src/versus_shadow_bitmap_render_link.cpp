@@ -6,6 +6,7 @@
 // its registers a little differently here.
 #define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
 #include "versus_shadow_bitmap_render.h"
+#include "versus_render_proxy_materials.h"
 
 BYTE appCeilLogTwo(DWORD Value);                            // 0x12050
 
@@ -47,8 +48,6 @@ FShadowRenderInterface::FShadowRenderInterface(FRenderInterface *InRI, BYTE InDa
 }
 
 // Static pointers of FShadowRenderState::SetMaterial in the original (0x10ccad84 and 0x10ccad80)
-extern UConstantColor *ShadowColor;
-extern UShader *ShadowShader;
 
 // The state's calls carry the shadow interface; they go on with the interface behind it.
 // FShadowRenderState::SetTransform (0xe3ab0)
