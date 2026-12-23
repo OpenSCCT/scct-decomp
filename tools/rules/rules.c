@@ -254,7 +254,7 @@ static int sLParen, sRParen, sLBrace, sRBrace, sLBracket, sRBracket, sSemi, sCom
 	sVolatile, sConst, sVirtual, sIf, sElse, sFor, sWhile, sDo, sThis, sOperator, sDeclspec,
 	sAttribute, sFastcall, sNamespace, sUnsigned, sSigned, sVoid, sReturn, sRegister, sPublic,
 	sPrivate, sProtected, sFriend, sTemplate, sSwitch, sCase, sDefault, sGoto, sSizeof, sShiftRight, sUsing,
-	sMscVer, sWin32, sIx86, sCplusplus;
+	sMscVer, sWin32, sIx86, sCplusplus, sNoInline, sProgramSelector;
 
 static void InternKeywords( void ) {
 	sLParen = InternString( "(" );		sRParen = InternString( ")" );
@@ -290,7 +290,9 @@ static void InternKeywords( void ) {
 	sSizeof = InternString( "sizeof" );	sShiftRight = InternString( ">>" );
 	sUsing = InternString( "using" );		sCplusplus = InternString( "__cplusplus" );
 	sMscVer = InternString( "_MSC_VER" );	sWin32 = InternString( "_WIN32" );
-	sIx86 = InternString( "_M_IX86" );
+	sIx86 = InternString( "_M_IX86" );	sNoInline = InternString( "noinline" );
+	/* the one macro that says which program is compiled: AGENTS.md, "Rule changes" */
+	sProgramSelector = InternString( "SCCT_VERSUS" );
 }
 
 /*
@@ -338,6 +340,40 @@ typedef struct {
 	int line;
 } branch_t;
 
+/* An #if with everything up to its #endif. Whether a line in it is compiled can depend on each
+   name that one of its conditions spells. */
+typedef struct {
+	int *names;				/* symbols of the #if and #elif lines */
+	int numNames, nameCapacity;
+	int line;
+	int tokenBegin, tokenEnd;
+	int macroBegin, macroEnd;		/* the #defines in it */
+	int includeBegin, includeEnd;	/* the #includes in it */
+} region_t;
+
+/* A function that a file's text declares or defines, for the switches a source sets (R17). */
+typedef struct {
+	int begin, end;			/* code tokens; a `template <...>` in front is left out */
+	int bodyOpen, bodyClose;	/* the braces of its body, or -1 */
+	int isWritten;			/* a constructor, destructor or assignment the compiler writes when undeclared,
+							   or an explicit specialisation */
+	int *owners;			/* the names a use of the function shows: its class, or its own; none: unknown */
+	int numOwners, ownerCapacity;
+	const char *name;
+} declared_t;
+
+/* A macro one source sets that changes which function bodies a header gives it. */
+typedef struct {
+	int symbol;
+	int finding;			/* index into `findings` */
+	int isCommandLine;		/* set by /D: it counts for the units that have the option */
+	int isAnyUnit;			/* a function whose uses cannot be told: every unit of the source */
+	int *owners;			/* a unit that names one of these is charged */
+	int numOwners, ownerCapacity;
+	int numFunctions;
+	const char *first;		/* the first of the functions, for the message */
+} switch_t;
+
 typedef struct {
 	char *path;				/* edition-relative, forward slashes: "src/unit.c" */
 	int isHeader;
@@ -356,7 +392,18 @@ typedef struct {
 	int numMacros, macroCapacity;
 	int *includes;			/* file indices */
 	int *includeAt;			/* for each include, the code token it stands in front of */
-	int numIncludes, includeCapacity, includeAtCapacity;
+	int *includeLines;
+	int numIncludes, includeCapacity, includeAtCapacity, includeLineCapacity;
+	region_t *regions;		/* every conditional, outer ones first */
+	int numRegions, regionCapacity;
+	token_t *undefs;		/* the names of the #undef lines */
+	int numUndefs, undefCapacity;
+	declared_t *declared;	/* the functions of the text, once ListDeclared has run */
+	int numDeclared, declaredCapacity, isDeclaredListed;
+	switch_t *switches;		/* sources: the switches the file sets for the headers it includes */
+	int numSwitches, switchCapacity;
+	int *markedDefines;		/* sources: the findings of its #defines marked as a fakematch */
+	int numMarkedDefines, markedDefineCapacity;
 	int fragment;			/* only ever included inside a class (1) or a function body (2) */
 	unsigned char *lineFlags;
 	int numLines;
@@ -608,7 +655,7 @@ static int FindFile( const char *path );
 static int LoadFile( const char *editionDir, const char *path );
 
 /* Resolves `name` beside the including file and records the include edge. */
-static void AddInclude( const char *editionDir, int fileIndex, const char *name, int length ) {
+static void AddInclude( const char *editionDir, int fileIndex, const char *name, int length, int line ) {
 	char path[1024];
 	const char *slash = strrchr( files[fileIndex].path, '/' );
 	int dirLength = slash ? (int)( slash - files[fileIndex].path ) + 1 : 0;
@@ -628,7 +675,9 @@ static void AddInclude( const char *editionDir, int fileIndex, const char *name,
 	file = &files[fileIndex];
 	file->includes = Grow( file->includes, &file->includeCapacity, file->numIncludes + 1, sizeof( int ) );
 	file->includeAt = Grow( file->includeAt, &file->includeAtCapacity, file->numIncludes + 1, sizeof( int ) );
+	file->includeLines = Grow( file->includeLines, &file->includeLineCapacity, file->numIncludes + 1, sizeof( int ) );
 	file->includeAt[file->numIncludes] = file->numTokens;
+	file->includeLines[file->numIncludes] = line;
 	file->includes[file->numIncludes++] = target;
 }
 
@@ -657,6 +706,79 @@ static int IsIncludeGuard( const char *p, const char *end, const char *name, int
 	return end - p > length && !memcmp( p, name, (size_t)length ) && !isalnum( (unsigned char)p[length] ) && p[length] != '_';
 }
 
+/* Skips what may stand between the words of a directive: blanks, comments, continued lines. */
+static const char *SkipDirectiveBlanks( const char *p, const char *end, int *line ) {
+	while ( p < end ) {
+		if ( *p == ' ' || *p == '\t' ) {
+			p++;
+		} else if ( *p == '\\' && p + 1 < end && ( p[1] == '\n' || ( p[1] == '\r' && p + 2 < end && p[2] == '\n' ) ) ) {
+			p += p[1] == '\n' ? 2 : 3;
+			( *line )++;
+		} else if ( *p == '/' && p + 1 < end && p[1] == '*' ) {
+			for ( p += 2; p < end && !( *p == '*' && p + 1 < end && p[1] == '/' ); p++ ) {
+				*line += *p == '\n';
+			}
+			p = p < end ? p + 2 : end;
+		} else {
+			break;
+		}
+	}
+	return p;
+}
+
+/* Adds the names that the condition at `p` spells, up to the end of its line, to a region. */
+static void AddConditionNames( region_t *region, const char *p, const char *end ) {
+	int line = 0;
+
+	for ( p = SkipDirectiveBlanks( p, end, &line ); p < end && *p != '\n'; p = SkipDirectiveBlanks( p, end, &line ) ) {
+		const char *start = p;
+
+		if ( *p == '/' && p + 1 < end && p[1] == '/' ) {
+			return;
+		}
+		while ( p < end && ( isalnum( (unsigned char)*p ) || *p == '_' || *p == '$' ) ) {
+			p++;
+		}
+		if ( p == start ) {
+			p++;
+		} else if ( !isdigit( (unsigned char)*start ) && !( p - start == 7 && !memcmp( start, "defined", 7 ) ) ) {
+			region->names = Grow( region->names, &region->nameCapacity, region->numNames + 1, sizeof( int ) );
+			region->names[region->numNames++] = Intern( start, (int)( p - start ) );
+		}
+	}
+}
+
+/* Follows the #if ... #endif regions. `open` holds the regions still open. */
+static void NoteRegion( file_t *file, int *open, int *numOpen, const char *word, int length, const char *p,
+	const char *end, int line ) {
+	region_t *region;
+
+	if ( length >= 2 && !memcmp( word, "if", 2 ) ) {
+		file->regions = Grow( file->regions, &file->regionCapacity, file->numRegions + 1, sizeof( region_t ) );
+		region = &file->regions[file->numRegions];
+		region->line = line;
+		region->tokenBegin = file->numTokens;
+		region->macroBegin = file->numMacros;
+		region->includeBegin = file->numIncludes;
+		region->tokenEnd = -1;		/* until its #endif */
+		AddConditionNames( region, p, end );
+		if ( *numOpen < 64 ) {
+			open[*numOpen] = file->numRegions;
+		}
+		( *numOpen )++;
+		file->numRegions++;
+	} else if ( length == 4 && !memcmp( word, "elif", 4 ) && *numOpen && *numOpen <= 64 ) {
+		AddConditionNames( &file->regions[open[*numOpen - 1]], p, end );
+	} else if ( length == 5 && !memcmp( word, "endif", 5 ) && *numOpen ) {
+		if ( --( *numOpen ) < 64 ) {
+			region = &file->regions[open[*numOpen]];
+			region->tokenEnd = file->numTokens;
+			region->macroEnd = file->numMacros;
+			region->includeEnd = file->numIncludes;
+		}
+	}
+}
+
 /* Splits a file into code tokens, macro replacement lists and line notes. */
 static void LexFile( const char *editionDir, int fileIndex, const char *text, int length ) {
 	file_t *file = &files[fileIndex];
@@ -669,6 +791,8 @@ static void LexFile( const char *editionDir, int fileIndex, const char *text, in
 	int dead[64];			/* ... 1 while no build compiles the branch, -1 where #else will be dead */
 	int numDead = 0;
 	int numConditions = 0;
+	int openRegions[64];
+	int numOpenRegions = 0;
 	int i;
 
 	for ( i = 0; i < length; i++ ) {
@@ -765,24 +889,19 @@ static void LexFile( const char *editionDir, int fileIndex, const char *text, in
 			const char *word;
 			int wordLength;
 
-			p++;
-			while ( p < end && ( *p == ' ' || *p == '\t' ) ) {
-				p++;
-			}
+			p = SkipDirectiveBlanks( p + 1, end, &line );
 			word = p;
 			while ( p < end && isalpha( (unsigned char)*p ) ) {
 				p++;
 			}
 			wordLength = (int)( p - word );
 			lineStart = 0;
+			NoteRegion( file, openRegions, &numOpenRegions, word, wordLength, p, end, line );
 			if ( !numDead && wordLength == 6 && !memcmp( word, "define", 6 ) ) {
 				macro_t *macro;
 				const char *name;
 
-				while ( p < end && ( *p == ' ' || *p == '\t' ) ) {
-					p++;
-				}
-				name = p;
+				name = p = SkipDirectiveBlanks( p, end, &line );
 				while ( p < end && ( isalnum( (unsigned char)*p ) || *p == '_' ) ) {
 					p++;
 				}
@@ -820,10 +939,18 @@ static void LexFile( const char *editionDir, int fileIndex, const char *text, in
 			if ( wordLength == 6 && !memcmp( word, "pragma", 6 ) ) {
 				file->lineFlags[line] |= LF_DIRECTIVE;
 			}
-			if ( !numDead && wordLength == 7 && !memcmp( word, "include", 7 ) ) {
-				while ( p < end && ( *p == ' ' || *p == '\t' ) ) {
+			if ( !numDead && wordLength == 5 && !memcmp( word, "undef", 5 ) ) {
+				const char *name = p = SkipDirectiveBlanks( p, end, &line );
+
+				while ( p < end && ( isalnum( (unsigned char)*p ) || *p == '_' ) ) {
 					p++;
 				}
+				file->undefs = Grow( file->undefs, &file->undefCapacity, file->numUndefs + 1, sizeof( token_t ) );
+				file->undefs[file->numUndefs].symbol = Intern( name, (int)( p - name ) );
+				file->undefs[file->numUndefs++].line = line;
+			}
+			if ( !numDead && wordLength == 7 && !memcmp( word, "include", 7 ) ) {
+				p = SkipDirectiveBlanks( p, end, &line );
 				/* Only a quoted include can name a project file. An angle-bracket include
 				   (<vector>) is the toolchain's own header, which a unit with system_headers
 				   compiles against; it is never read, so nothing in it becomes a finding. */
@@ -833,17 +960,14 @@ static void LexFile( const char *editionDir, int fileIndex, const char *text, in
 					while ( p < end && *p != '"' && *p != '\n' ) {
 						p++;
 					}
-					AddInclude( editionDir, fileIndex, name, (int)( p - name ) );
+					AddInclude( editionDir, fileIndex, name, (int)( p - name ), line );
 					file = &files[fileIndex];		/* the file table may have moved */
 				}
 			} else if ( ( wordLength == 5 && !memcmp( word, "ifdef", 5 ) ) || ( wordLength == 6 && !memcmp( word, "ifndef", 6 ) ) ) {
 				const char *name;
 				int symbol;
 
-				while ( p < end && ( *p == ' ' || *p == '\t' ) ) {
-					p++;
-				}
-				name = p;
+				name = p = SkipDirectiveBlanks( p, end, &line );
 				while ( p < end && ( isalnum( (unsigned char)*p ) || *p == '_' ) ) {
 					p++;
 				}
@@ -971,6 +1095,13 @@ static void LexFile( const char *editionDir, int fileIndex, const char *text, in
 	}
 	if ( inDefine ) {
 		file->macros[file->numMacros - 1].end = file->numMacroTokens;
+	}
+	for ( i = 0; i < file->numRegions; i++ ) {
+		if ( file->regions[i].tokenEnd < 0 ) {
+			file->regions[i].tokenEnd = file->numTokens;		/* no #endif */
+			file->regions[i].macroEnd = file->numMacros;
+			file->regions[i].includeEnd = file->numIncludes;
+		}
 	}
 }
 
@@ -3973,6 +4104,7 @@ static member_t *members;
 static int numMembers, memberCapacity;
 static int *ownerFirst, *memberFirst;		/* by symbol, one past the index into `members` */
 static int *ownerStamp, *mentionStamp;		/* the closure that reached the class, or the name */
+static int *namedStamp;						/* the closure whose text names a type or a function so */
 static int numMemberSymbols;
 
 /* Lists the members defined outside their class. */
@@ -4011,11 +4143,13 @@ static void IndexMembers( int firstNode ) {
 	free( memberFirst );
 	free( ownerStamp );
 	free( mentionStamp );
+	free( namedStamp );
 	numMemberSymbols = numSymbols;
 	ownerFirst = Alloc( sizeof( int ) * (size_t)numSymbols );
 	memberFirst = Alloc( sizeof( int ) * (size_t)numSymbols );
 	ownerStamp = Alloc( sizeof( int ) * (size_t)numSymbols );
 	mentionStamp = Alloc( sizeof( int ) * (size_t)numSymbols );
+	namedStamp = Alloc( sizeof( int ) * (size_t)numSymbols );
 	for ( i = 0; i < numMembers; i++ ) {
 		members[i].nextOfOwner = ownerFirst[members[i].owner];
 		ownerFirst[members[i].owner] = i + 1;
@@ -4549,6 +4683,9 @@ static unsigned Closure( int start, const unsigned char *visible, int explain, u
 			} else {
 				continue;
 			}
+			if ( symbol < numMemberSymbols && !isMember ) {
+				namedStamp[symbol] = closureStamp;		/* for the switches: see NamesSwitchedFunction */
+			}
 			/* Naming a member uses it. Naming the class itself uses its constructors and
 			   operators only where an object is made: "FString Text", "FString( Text )". */
 			if ( symbol < numMemberSymbols && mentionStamp[symbol] != closureStamp && memberFirst[symbol]
@@ -4783,6 +4920,927 @@ static void CountHelperUse( targetTotals_t *totals, const char *unit, int bytes,
 	}
 }
 
+/*
+===============================================================================
+
+SWITCHES
+
+R17: a macro that one source sets, and that a header it includes tests, can take the inline
+body of a function away from that source alone, or give it one. The compiler then calls the
+function there and expands it elsewhere: a called and an expanded twin under one name. What
+counts is the effect on function bodies. No list says which macros are switches, and only the
+program selector is excused.
+
+===============================================================================
+*/
+
+/* What the text of a macro can do to a function that uses it. */
+#define TEXT_INLINING	0x01	/* says whether calls are expanded: `inline`, `noinline` */
+#define TEXT_BODY		0x02	/* holds a function body */
+#define TEXT_STATEMENT	0x04	/* holds statements */
+
+static int IsInliningWord( int symbol ) {
+	return symbol == sInline || symbol == sInline2 || symbol == sForceInline || symbol == sNoInline;
+}
+
+static void AddSymbol( int **list, int *count, int *capacity, int symbol ) {
+	int i;
+
+	for ( i = 0; i < *count; i++ ) {
+		if ( ( *list )[i] == symbol ) {
+			return;
+		}
+	}
+	*list = Grow( *list, capacity, *count + 1, sizeof( int ) );
+	( *list )[( *count )++] = symbol;
+}
+
+/* True when `symbol` names a class, not an alias of one. */
+static int IsClassName( int symbol ) {
+	int node;
+
+	for ( node = symbolFirstNode[symbol]; node >= 0; node = nodes[node].nextSameName ) {
+		if ( nodes[node].kind == N_FORWARD || ( nodes[node].kind == N_TYPE && nodes[node].keyword != sTypedef ) ) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+/* The "(" of a function's parameter list in [begin, end), or -1. */
+static int ParameterList( const token_t *tokens, const int *mates, int begin, int end ) {
+	int i;
+
+	for ( i = begin; i < end && tokens[i].symbol != sAssign; i++ ) {
+		if ( tokens[i].symbol == sOperator ) {
+			i += i + 2 < end && tokens[i + 1].symbol == sLParen && tokens[i + 2].symbol == sRParen ? 3 : 1;
+			while ( i < end && tokens[i].symbol != sLParen ) {
+				i++;
+			}
+			return i < end ? i : -1;
+		}
+		if ( tokens[i].symbol == sLParen ) {
+			if ( i > begin && ( tokens[i - 1].symbol == sGreater || ( tokens[i - 1].kind == T_ID
+				&& tokens[i - 1].symbol != sDeclspec && tokens[i - 1].symbol != sAttribute ) ) ) {
+				return i;
+			}
+			if ( mates[i] < 0 ) {
+				return -1;
+			}
+			i = mates[i];
+		}
+	}
+	return -1;
+}
+
+/* Lists the function declared in [begin, end), whose body opens at `open` when it has one. `outer`
+   is the class around it, `tag` the innermost one; `before` is the declaration in front, for a body
+   that an #if cut off from its head. */
+static void AddDeclared( int fileIndex, int begin, int end, int open, int outer, int tag, int before ) {
+	file_t *file = &files[fileIndex];
+	const token_t *tokens = file->tokens;
+	int head = open >= 0 ? open : end;
+	int isSpecialised = 0;
+	int paren, name, first, i;
+	declared_t *function;
+
+	if ( begin == open && before >= 0 ) {
+		begin = file->declared[before].begin;
+		head = file->declared[before].end;
+	}
+	while ( begin + 1 < head && tokens[begin].symbol == sTemplate && tokens[begin + 1].symbol == sLess ) {
+		int depth = 0;
+
+		isSpecialised = begin + 2 < head && tokens[begin + 2].symbol == sGreater;
+		for ( begin++; begin < head; begin++ ) {
+			depth += tokens[begin].symbol == sLess;
+			depth -= tokens[begin].symbol == sGreater ? 1 : tokens[begin].symbol == sShiftRight ? 2 : 0;
+			if ( depth <= 0 ) {
+				begin++;
+				break;
+			}
+		}
+	}
+	paren = ParameterList( tokens, file->mates, begin, head );
+	if ( paren < 0 && open < 0 ) {
+		return;		/* a variable or a type */
+	}
+	file->declared = Grow( file->declared, &file->declaredCapacity, file->numDeclared + 1, sizeof( declared_t ) );
+	function = &file->declared[file->numDeclared++];
+	function->begin = begin;
+	function->end = end;
+	function->bodyOpen = open;
+	function->bodyClose = open >= 0 ? end - 1 : -1;
+	function->isWritten = isSpecialised;
+	name = paren >= 0 ? FunctionName( tokens, begin, paren ) : 0;
+	function->name = !name ? "a function" : tag ? Format( "%s::%s", symbolText[tag], symbolText[name] ) : symbolText[name];
+	if ( name && tag ) {
+		const char *text = symbolText[name];
+
+		function->isWritten |= !strcmp( text, "operator=" ) || !strcmp( text[0] == '~' ? text + 1 : text, symbolText[tag] );
+	}
+	if ( outer ) {
+		AddSymbol( &function->owners, &function->numOwners, &function->ownerCapacity, outer );
+		return;
+	}
+	if ( !name || file->fragment ) {
+		return;			/* the members of a file included inside a class: the class is elsewhere */
+	}
+	for ( first = paren - 1; first > begin && tokens[first].symbol != sOperator; first-- ) {
+	}
+	if ( tokens[first].symbol != sOperator ) {
+		first = paren - 1;
+		if ( tokens[first].symbol == sGreater ) {
+			first = TemplateArgsOpen( tokens, begin, first ) - 1;
+		}
+		if ( first < begin ) {
+			return;
+		}
+		first -= first > begin && tokens[first - 1].symbol == sTilde;
+	}
+	for ( i = QualifierBefore( tokens, begin, first ); i >= 0; i = QualifierBefore( tokens, begin, i ) ) {
+		AddSymbol( &function->owners, &function->numOwners, &function->ownerCapacity, tokens[i].symbol );
+	}
+	if ( function->numOwners ) {
+		return;
+	}
+	if ( tokens[first].symbol != sOperator ) {
+		AddSymbol( &function->owners, &function->numOwners, &function->ownerCapacity, tokens[first].symbol );
+		return;
+	}
+	/* "A + B" does not name its operator: the classes of its operands stand for it */
+	for ( i = paren + 1; i < file->mates[paren]; i++ ) {
+		if ( tokens[i].kind == T_ID && IsClassName( tokens[i].symbol ) ) {
+			AddSymbol( &function->owners, &function->numOwners, &function->ownerCapacity, tokens[i].symbol );
+		}
+	}
+}
+
+/* Lists the functions declared in [i, end): a file, a namespace or a class. */
+static void ListDeclarations( int fileIndex, int i, int end, int outer, int tag ) {
+	const file_t *file = &files[fileIndex];
+	const token_t *tokens = file->tokens;
+	const int *mates = file->mates;
+	int begin = i;
+	int before = -1;
+
+	for ( ; i < end; i++ ) {
+		int symbol = tokens[i].symbol;
+		int close, j, type = 0, isInitialiser = 0;
+
+		if ( ( symbol == sLParen || symbol == sLBracket ) && mates[i] > 0 ) {
+			i = mates[i];
+			continue;
+		}
+		if ( symbol == sColon && i > begin && ( tokens[i - 1].symbol == sPublic || tokens[i - 1].symbol == sPrivate
+			|| tokens[i - 1].symbol == sProtected ) ) {
+			begin = i + 1;
+			continue;
+		}
+		if ( symbol == sSemi ) {
+			int count = file->numDeclared;
+
+			AddDeclared( fileIndex, begin, i, -1, outer, tag, -1 );
+			before = file->numDeclared > count ? count : -1;
+		}
+		if ( symbol == sSemi || symbol == sRBrace ) {
+			begin = i + 1;
+			continue;
+		}
+		if ( symbol != sLBrace ) {
+			continue;
+		}
+		close = mates[i] > 0 && mates[i] < end ? mates[i] : end;
+		if ( begin < i && ( tokens[begin].symbol == sNamespace || ( tokens[i - 1].kind == T_STR && i - 2 >= begin
+			&& tokens[i - 2].symbol == sExtern ) ) ) {
+			ListDeclarations( fileIndex, i + 1, close, outer, tag );
+			begin = close + 1;
+			i = close;
+			continue;
+		}
+		for ( j = begin; j < i && !type; j++ ) {
+			if ( tokens[j].symbol == sLParen && mates[j] > 0 ) {
+				j = mates[j];		/* "f( const struct S *p ) {" */
+			} else if ( tokens[j].symbol == sTemplate && j + 1 < i && tokens[j + 1].symbol == sLess ) {
+				int depth = 0;
+
+				for ( j++; j < i; j++ ) {
+					depth += tokens[j].symbol == sLess;
+					depth -= tokens[j].symbol == sGreater ? 1 : tokens[j].symbol == sShiftRight ? 2 : 0;
+					if ( depth <= 0 ) {
+						break;
+					}
+				}
+			} else if ( tokens[j].symbol == sStruct || tokens[j].symbol == sClass || tokens[j].symbol == sUnion ) {
+				type = j + 1;
+			}
+			isInitialiser |= tokens[j].symbol == sAssign || tokens[j].symbol == sEnum;
+		}
+		if ( type ) {
+			j = SkipToTag( tokens, mates, type, i );
+			if ( ParameterList( tokens, mates, j, i ) < 0 ) {
+				int name = j < i && tokens[j].kind == T_ID ? tokens[j].symbol
+					: close + 1 < file->numTokens && tokens[close + 1].kind == T_ID ? tokens[close + 1].symbol : 0;
+
+				if ( !isInitialiser ) {
+					ListDeclarations( fileIndex, i + 1, close, outer ? outer : name, name ? name : tag );
+				}
+				begin = close + 1;
+				i = close;
+				continue;
+			}
+		}
+		if ( begin == i || ParameterList( tokens, mates, begin, i ) >= 0 || tokens[i - 1].symbol == sRParen ) {
+			AddDeclared( fileIndex, begin, close + 1, i, outer, tag, before );
+			begin = close + 1;
+		}
+		i = close;
+	}
+	if ( begin < end ) {
+		AddDeclared( fileIndex, begin, end, -1, outer, tag, -1 );		/* a macro stands for its body or its ";" */
+	}
+}
+
+/* Lists the functions of a file once. */
+static file_t *Declared( int fileIndex ) {
+	file_t *file = &files[fileIndex];
+
+	if ( !file->isDeclaredListed ) {
+		file->isDeclaredListed = 1;
+		if ( file->fragment == 2 && file->numTokens ) {
+			/* statements of a body that opens in another file */
+			file->declared = Grow( file->declared, &file->declaredCapacity, 1, sizeof( declared_t ) );
+			file->declared[0].end = file->numTokens;
+			file->declared[0].bodyClose = file->numTokens - 1;
+			file->declared[0].name = "the function around it";
+			file->numDeclared = 1;
+		} else {
+			ListDeclarations( fileIndex, 0, file->numTokens, 0, 0 );
+		}
+	}
+	return file;
+}
+
+static int RegionNames( const region_t *region, int symbol ) {
+	int i;
+
+	for ( i = 0; i < region->numNames; i++ ) {
+		if ( region->names[i] == symbol ) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+/* True when a file defines `symbol` around text of its own: an include guard, by any spelling. The
+   common "#ifndef X", "#define X <default>", "#endif" has no text and is none. */
+static int IsGuard( const file_t *file, int symbol ) {
+	int i, j;
+
+	for ( i = 0; i < file->numRegions; i++ ) {
+		const region_t *region = &file->regions[i];
+
+		if ( RegionNames( region, symbol )
+			&& ( region->tokenEnd > region->tokenBegin || region->includeEnd > region->includeBegin ) ) {
+			for ( j = region->macroBegin; j < region->macroEnd; j++ ) {
+				if ( file->macros[j].name == symbol ) {
+					return 1;
+				}
+			}
+		}
+	}
+	return 0;
+}
+
+/* True when a second #include of the file adds nothing: a guard stands around all of it. */
+static int IsGuarded( const file_t *file ) {
+	int i, j, k;
+
+	for ( i = 0; i < file->numRegions; i++ ) {
+		const region_t *region = &file->regions[i];
+
+		if ( region->tokenBegin || region->tokenEnd < file->numTokens || region->includeBegin
+			|| region->includeEnd < file->numIncludes ) {
+			continue;
+		}
+		for ( j = 0; j < region->numNames; j++ ) {
+			for ( k = region->macroBegin; k < region->macroEnd; k++ ) {
+				if ( file->macros[k].name == region->names[j] ) {
+					return 1;
+				}
+			}
+		}
+	}
+	return 0;
+}
+
+/* True when a file that `reach` holds, other than `except`, defines the macro. */
+static int IsDefinedIn( const unsigned char *reach, int symbol, int except ) {
+	int node;
+
+	for ( node = symbolFirstNode[symbol]; node >= 0; node = nodes[node].nextSameName ) {
+		if ( nodes[node].kind == N_MACRO && nodes[node].file >= currentEditionFirstFile && nodes[node].file != except
+			&& reach[nodes[node].file] ) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+/* True when the #include at `index` sits in a conditional of its file. */
+static int IsConditionalInclude( const file_t *file, int index ) {
+	int i;
+
+	for ( i = 0; i < file->numRegions; i++ ) {
+		if ( index >= file->regions[i].includeBegin && index < file->regions[i].includeEnd ) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+/* The line on which `source` sets the macro, by #define or by #undef of a header's definition, for
+   the first time it reads `header`; 0 when it does not, or only behind the #include. */
+static int SetsFor( int source, int symbol, int header ) {
+	const file_t *file = &files[source];
+	int i, j;
+
+	for ( i = 0; i < file->numIncludes; i++ ) {
+		int line = 0, isUndef = 0;
+
+		if ( !files[file->includes[i]].reach[header] ) {
+			continue;
+		}
+		for ( j = 0; j < file->numMacros; j++ ) {
+			if ( file->macros[j].name == symbol && file->macros[j].line < file->includeLines[i] && file->macros[j].line > line ) {
+				line = file->macros[j].line;
+			}
+		}
+		for ( j = 0; j < file->numUndefs; j++ ) {
+			if ( file->undefs[j].symbol == symbol && file->undefs[j].line < file->includeLines[i] && file->undefs[j].line > line ) {
+				line = file->undefs[j].line;
+				isUndef = 1;
+			}
+		}
+		for ( j = 0; isUndef && j < file->numIncludes && file->includeLines[j] < line; j++ ) {
+			if ( IsDefinedIn( files[file->includes[j]].reach, symbol, -1 ) ) {
+				return line;
+			}
+		}
+		if ( line && !isUndef ) {
+			return line;
+		}
+		if ( IsGuarded( &files[header] ) && !IsConditionalInclude( file, i ) ) {
+			return 0;
+		}
+	}
+	return 0;
+}
+
+/* What the text of a macro can do, over all definitions that `reach` holds. When a header gives a
+   default and the source sets the same text, nothing changes. */
+static int MacroText( const unsigned char *reach, int symbol ) {
+	unsigned hash = 0;
+	int node, i, text = 0, count = 0, differs = 0;
+
+	for ( node = symbolFirstNode[symbol]; node >= 0; node = nodes[node].nextSameName ) {
+		const token_t *tokens = files[nodes[node].file].macroTokens;
+		unsigned own;
+
+		if ( nodes[node].kind != N_MACRO || nodes[node].file < currentEditionFirstFile || !reach[nodes[node].file] ) {
+			continue;
+		}
+		own = HashTokens( tokens, nodes[node].begin, nodes[node].end, 0 );
+		differs |= count++ && own != hash;
+		hash = own;
+		for ( i = nodes[node].begin; i < nodes[node].end; i++ ) {
+			if ( IsInliningWord( tokens[i].symbol ) ) {
+				text |= TEXT_INLINING;
+			} else if ( tokens[i].symbol == sSemi || tokens[i].symbol == sReturn ) {
+				text |= TEXT_STATEMENT;
+			} else if ( tokens[i].symbol == sLBrace && ( i == nodes[node].begin || tokens[i - 1].symbol == sRParen
+				|| tokens[i - 1].symbol == sConst ) ) {
+				text |= TEXT_BODY | TEXT_STATEMENT;
+			}
+		}
+	}
+	return count < 2 || differs ? text : 0;
+}
+
+/* The functions a switch changes, while they are collected. */
+typedef struct {
+	switch_t *into;
+	int isGuard;			/* the macro is the include guard of the file that sets it */
+	int *seen;				/* pairs: file, index into `declared` */
+	int numSeen, seenCapacity;
+	int *names, *texts;		/* the macro, then those that follow from it */
+	int numNames, nameCapacity, textCapacity;
+} collect_t;
+
+/* The class whose text holds a code token, or 0. */
+static int ClassAround( int fileIndex, int token ) {
+	int node;
+
+	for ( node = 0; node < numNodes; node++ ) {
+		if ( nodes[node].file == fileIndex && nodes[node].kind == N_TYPE && !( nodes[node].flags & NF_IN_MACRO )
+			&& token >= nodes[node].begin && token < nodes[node].end ) {
+			return nodes[node].name;
+		}
+	}
+	return 0;
+}
+
+/* The listed function whose text holds a code token, or -1. */
+static int FunctionAround( const file_t *file, int token ) {
+	int i;
+
+	for ( i = 0; i < file->numDeclared; i++ ) {
+		if ( token >= file->declared[i].begin && token < file->declared[i].end ) {
+			return i;
+		}
+	}
+	return -1;
+}
+
+/* Adds one function; `function` is -1 for one that only a macro spells, in the class `outer` or in
+   none. `name` is what the finding calls it, or NULL for its own name. */
+static void AddSwitched( collect_t *collect, int fileIndex, int function, int outer, int line, const char *name ) {
+	switch_t *into = collect->into;
+	const declared_t *declared = function >= 0 ? &files[fileIndex].declared[function] : NULL;
+	int i;
+
+	for ( i = 0; declared && i < collect->numSeen; i += 2 ) {
+		if ( collect->seen[i] == fileIndex && collect->seen[i + 1] == function ) {
+			return;
+		}
+	}
+	collect->seen = Grow( collect->seen, &collect->seenCapacity, collect->numSeen + 2, sizeof( int ) );
+	collect->seen[collect->numSeen++] = fileIndex;
+	collect->seen[collect->numSeen++] = function;
+	if ( !into->numFunctions++ ) {
+		into->first = Format( "%s (%s:%d)", name ? name : declared->name, files[fileIndex].path, line );
+	}
+	into->isAnyUnit |= declared ? !declared->numOwners : !outer;
+	if ( !declared && outer ) {
+		AddSymbol( &into->owners, &into->numOwners, &into->ownerCapacity, outer );
+	}
+	for ( i = 0; declared && i < declared->numOwners; i++ ) {
+		AddSymbol( &into->owners, &into->numOwners, &into->ownerCapacity, declared->owners[i] );
+	}
+}
+
+/* Adds a macro whose text or presence follows from the switch. */
+static void AddFollowing( collect_t *collect, int symbol, int text ) {
+	int i;
+
+	for ( i = 0; i < collect->numNames; i++ ) {
+		if ( collect->names[i] == symbol ) {
+			return;
+		}
+	}
+	collect->names = Grow( collect->names, &collect->nameCapacity, collect->numNames + 1, sizeof( int ) );
+	collect->texts = Grow( collect->texts, &collect->textCapacity, collect->numNames + 1, sizeof( int ) );
+	collect->names[collect->numNames] = symbol;
+	collect->texts[collect->numNames++] = text;
+}
+
+/* True when a region has no class, #define or #include. "#ifndef ARRAYS_H" around one of those asks
+   whether a header was read already; around a function alone it is a switch like any other. */
+static int HoldsOnlyFunctions( const file_t *file, const region_t *region ) {
+	int i;
+
+	for ( i = region->tokenBegin; i < region->tokenEnd; i++ ) {
+		if ( ( file->tokens[i].symbol == sStruct || file->tokens[i].symbol == sClass ) && i + 2 < region->tokenEnd
+			&& ( file->tokens[i + 2].symbol == sLBrace || file->tokens[i + 2].symbol == sColon ) ) {
+			return 0;
+		}
+	}
+	return region->macroBegin == region->macroEnd && region->includeBegin == region->includeEnd;
+}
+
+/* Adds the function whose body the macro at `token` spells: "INT Num() const NUM_BODY", or a macro
+   that holds a whole function. */
+static void AddMacroBody( collect_t *collect, int fileIndex, int token ) {
+	const file_t *file = Declared( fileIndex );
+	int function = FunctionAround( file, token );
+	int isWhole = function < 0 || file->declared[function].begin == token;
+
+	AddSwitched( collect, fileIndex, function, ClassAround( fileIndex, token ), file->tokens[token].line,
+		isWhole ? Format( "the functions that %s holds", Text( &file->tokens[token] ) ) : NULL );
+}
+
+/* Adds what one #if ... #endif holds: function bodies, parts of them, inlining words, macros and
+   files that hold bodies. */
+static void SwitchRegion( collect_t *collect, int fileIndex, const region_t *region, int source ) {
+	const file_t *file = Declared( fileIndex );
+	int i, j;
+
+	if ( collect->isGuard && !HoldsOnlyFunctions( file, region ) ) {
+		return;
+	}
+	for ( i = 0; i < file->numDeclared; i++ ) {
+		const declared_t *function = &file->declared[i];
+		int isIn;
+
+		if ( region->tokenEnd <= function->begin || region->tokenBegin >= function->end ) {
+			continue;
+		}
+		isIn = function->bodyOpen >= 0 && region->tokenBegin <= function->bodyClose && region->tokenEnd > function->bodyOpen;
+		isIn |= function->isWritten && region->tokenBegin <= function->begin;
+		for ( j = function->begin; !isIn && j < ( function->bodyOpen >= 0 ? function->bodyOpen : function->end ); j++ ) {
+			isIn = j >= region->tokenBegin && j < region->tokenEnd && IsInliningWord( file->tokens[j].symbol );
+		}
+		if ( isIn ) {
+			AddSwitched( collect, fileIndex, i, 0, file->tokens[function->begin].line, NULL );
+		}
+	}
+	for ( i = region->tokenBegin; i < region->tokenEnd; i++ ) {
+		if ( file->tokens[i].kind == T_ID && ( MacroText( files[source].reach, file->tokens[i].symbol ) & TEXT_BODY ) ) {
+			AddMacroBody( collect, fileIndex, i );
+		}
+	}
+	for ( i = region->includeBegin; i < region->includeEnd; i++ ) {
+		for ( j = currentEditionFirstFile; j < numFiles; j++ ) {
+			int k;
+
+			if ( j == source || j == fileIndex || !files[file->includes[i]].reach[j] ) {
+				continue;
+			}
+			for ( k = 0; k < Declared( j )->numDeclared; k++ ) {
+				if ( files[j].declared[k].bodyOpen >= 0 ) {
+					AddSwitched( collect, j, k, 0, files[j].tokens[files[j].declared[k].begin].line, NULL );
+				}
+			}
+		}
+	}
+	for ( i = region->macroBegin; i < region->macroEnd; i++ ) {
+		AddFollowing( collect, file->macros[i].name, 0 );
+	}
+}
+
+/* Adds the functions of one header that use a macro whose text says how they are compiled. */
+static void SwitchUses( collect_t *collect, int fileIndex, int symbol, int text ) {
+	const file_t *file = &files[fileIndex];
+	int i;
+
+	for ( i = 0; i < file->numTokens; i++ ) {
+		int function;
+
+		if ( file->tokens[i].symbol != symbol ) {
+			continue;
+		}
+		function = FunctionAround( Declared( fileIndex ), i );
+		if ( function >= 0 && file->declared[function].bodyOpen >= 0 && i > file->declared[function].bodyOpen ) {
+			if ( text & TEXT_STATEMENT ) {
+				AddSwitched( collect, fileIndex, function, 0, file->tokens[i].line, NULL );
+			}
+		} else if ( text & TEXT_BODY ) {
+			AddMacroBody( collect, fileIndex, i );
+		} else if ( text & TEXT_INLINING ) {
+			AddSwitched( collect, fileIndex, function, ClassAround( fileIndex, i ), file->tokens[i].line,
+				function < 0 ? "a function" : NULL );
+		}
+	}
+	for ( i = 0; i < file->numMacros; i++ ) {
+		if ( CountUses( file->macroTokens, file->macros[i].begin, file->macros[i].end, symbol ) ) {
+			AddFollowing( collect, file->macros[i].name, text );
+		}
+	}
+}
+
+/* Collects the functions whose bodies change with `symbol` in the headers marked in `affected`,
+   and in all others through the macros that follow from it. */
+static void CollectSwitched( switch_t *into, int source, int symbol, const unsigned char *affected, int isGuard ) {
+	collect_t collect;
+	int i, j, k;
+
+	memset( &collect, 0, sizeof( collect ) );
+	collect.into = into;
+	collect.isGuard = isGuard;
+	AddFollowing( &collect, symbol, 0 );
+	for ( i = 0; i < collect.numNames; i++ ) {
+		int name = collect.names[i];
+		int text = collect.texts[i] | MacroText( files[source].reach, name );
+		int isTested = i > 0;
+
+		for ( j = currentEditionFirstFile; j < numFiles; j++ ) {
+			if ( j == source || !files[source].reach[j] || ( !i && !affected[j] ) ) {
+				continue;
+			}
+			for ( k = 0; k < files[j].numRegions; k++ ) {
+				if ( RegionNames( &files[j].regions[k], name ) ) {
+					isTested = 1;
+					SwitchRegion( &collect, j, &files[j].regions[k], source );
+				}
+			}
+		}
+		/* a list macro the header never tests is a way to share declarations, not a switch */
+		text &= isTested ? ~0 : TEXT_INLINING;
+		for ( j = currentEditionFirstFile; text && j < numFiles; j++ ) {
+			if ( j != source && files[source].reach[j] && ( i || affected[j] ) ) {
+				SwitchUses( &collect, j, name, text );
+			}
+		}
+	}
+	free( collect.seen );
+	free( collect.names );
+	free( collect.texts );
+}
+
+/* True when the macro only says which header declares a class: a header in `affected` declares it, and
+   so does the file that sets the macro, or one it includes. Two declarations of one class are R1's
+   business; no function is a twin. */
+static int StandsIn( int definer, const unsigned char *affected, const switch_t *found ) {
+	int i, node;
+
+	for ( i = 0; i < found->numOwners; i++ ) {
+		int isInAffected = 0, isInDefiner = 0;
+
+		for ( node = symbolFirstNode[found->owners[i]]; node >= 0; node = nodes[node].nextSameName ) {
+			if ( nodes[node].kind == N_TYPE && nodes[node].file >= currentEditionFirstFile ) {
+				isInAffected |= affected[nodes[node].file];
+				isInDefiner |= files[definer].reach[nodes[node].file] && !affected[nodes[node].file];
+			}
+		}
+		if ( isInAffected && isInDefiner ) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+/* Records the switch when it changes a function, with its finding. Returns it, or NULL.
+   `definer` is the file that sets the macro for the source, or -1. */
+static switch_t *AddSwitch( int source, int symbol, int line, const unsigned char *affected, const char *setBy,
+	int definer ) {
+	file_t *file = &files[source];
+	switch_t found;
+
+	memset( &found, 0, sizeof( found ) );
+	CollectSwitched( &found, source, symbol, affected, definer >= 0 && IsGuard( &files[definer], symbol ) );
+	if ( !found.numFunctions || ( definer >= 0 && StandsIn( definer, affected, &found ) ) ) {
+		return NULL;
+	}
+	Report( source, line, RULE_R17, -1, Format( "`%s`%s switches the body of %s%s for this source alone, as a called "
+		"and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the "
+		"context in which the compiler calls or expands it as retail does", symbolText[symbol], setBy, found.first,
+		found.numFunctions > 1 ? Format( " and of %d more", found.numFunctions - 1 ) : "" ) );
+	found.symbol = symbol;
+	found.finding = numFindings - 1;
+	file->switches = Grow( file->switches, &file->switchCapacity, file->numSwitches + 1, sizeof( switch_t ) );
+	file->switches[file->numSwitches] = found;
+	return &file->switches[file->numSwitches++];
+}
+
+static int HasSwitch( const file_t *file, int symbol ) {
+	int i;
+
+	for ( i = 0; i < file->numSwitches; i++ ) {
+		if ( file->switches[i].symbol == symbol ) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+/* The switches a source sets itself, for the headers it reads afterwards. */
+static void CheckOwnSwitches( int source, const unsigned char *isTested, unsigned char *affected ) {
+	const file_t *file = &files[source];
+	int i, j;
+
+	for ( i = 0; i < file->numMacros + file->numUndefs; i++ ) {
+		int symbol = i < file->numMacros ? file->macros[i].name : file->undefs[i - file->numMacros].symbol;
+		int first = 0;
+
+		if ( symbol == sProgramSelector || HasSwitch( file, symbol )
+			|| ( !isTested[symbol] && !( MacroText( file->reach, symbol ) & TEXT_INLINING ) ) ) {
+			continue;
+		}
+		memset( affected, 0, (size_t)numFiles );
+		for ( j = currentEditionFirstFile; j < numFiles; j++ ) {
+			int line = j != source && file->reach[j] ? SetsFor( source, symbol, j ) : 0;
+
+			affected[j] = line > 0;
+			first = line && ( !first || line < first ) ? line : first;
+		}
+		if ( first ) {
+			AddSwitch( source, symbol, first, affected, "", -1 );
+		}
+	}
+}
+
+/* True when another source of the same program reads `header` without the macro. A macro that every
+   source of a program sets describes the program: it makes no twin. */
+static int VariesInProgram( int header, int symbol, unsigned programs ) {
+	int i;
+
+	for ( i = currentEditionFirstFile; i < numFiles; i++ ) {
+		if ( !files[i].isHeader && ( files[i].targets & programs ) && files[i].reach[header]
+			&& !IsDefinedIn( files[i].reach, symbol, header ) ) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+/* The switches a source sets by including another file that defines them. */
+static void CheckIncludedSwitches( int definer, const unsigned char *isTested, unsigned char *affected ) {
+	const file_t *file = &files[definer];
+	int source, i, j, k;
+
+	for ( i = 0; i < file->numMacros; i++ ) {
+		int symbol = file->macros[i].name;
+
+		if ( symbol == sProgramSelector || !isTested[symbol] ) {
+			continue;
+		}
+		for ( source = currentEditionFirstFile; source < numFiles; source++ ) {
+			const file_t *user = &files[source];
+			int first = -1, any = 0;
+
+			if ( user->isHeader || source == definer || !user->targets || !user->reach[definer] || HasSwitch( user, symbol ) ) {
+				continue;
+			}
+			for ( k = 0; k < user->numIncludes && first < 0; k++ ) {
+				first = files[user->includes[k]].reach[definer] ? k : -1;
+			}
+			memset( affected, 0, (size_t)numFiles );
+			for ( j = currentEditionFirstFile; j < numFiles; j++ ) {
+				if ( j == source || j == definer || !user->reach[j] ) {
+					continue;
+				}
+				for ( k = 0; k < files[j].numRegions && !RegionNames( &files[j].regions[k], symbol ); k++ ) {
+				}
+				if ( k == files[j].numRegions || !VariesInProgram( j, symbol, user->targets ) ) {
+					continue;
+				}
+				/* the header must be read behind the definition */
+				for ( k = 0; k < user->numIncludes; k++ ) {
+					if ( !files[user->includes[k]].reach[j] ) {
+						continue;
+					}
+					if ( k >= first ) {
+						affected[j] = 1;
+						any = 1;
+						break;
+					}
+					if ( IsGuarded( &files[j] ) && !IsConditionalInclude( user, k ) ) {
+						break;
+					}
+				}
+			}
+			if ( any ) {
+				AddSwitch( source, symbol, user->includeLines[first], affected, Format( ", set in %s,", file->path ), definer );
+			}
+		}
+	}
+}
+
+/* Finds the switches of every source that some unit compiles. */
+static void CheckSwitches( int firstFile ) {
+	unsigned char *isTested = Alloc( (size_t)numSymbols + 1 );		/* by symbol: some #if asks for it */
+	unsigned char *affected = Alloc( (size_t)numFiles + 1 );
+	int i, j, k;
+
+	for ( i = firstFile; i < numFiles; i++ ) {
+		for ( j = 0; j < files[i].numRegions; j++ ) {
+			for ( k = 0; k < files[i].regions[j].numNames; k++ ) {
+				isTested[files[i].regions[j].names[k]] = 1;
+			}
+		}
+	}
+	for ( i = firstFile; i < numFiles; i++ ) {
+		if ( !files[i].isHeader && files[i].targets ) {
+			CheckOwnSwitches( i, isTested, affected );
+		}
+	}
+	for ( i = firstFile; i < numFiles; i++ ) {
+		CheckIncludedSwitches( i, isTested, affected );
+	}
+	free( isTested );
+	free( affected );
+}
+
+/* The compiler options of a unit in one string, for the /D options among them. */
+static const char *UnitOptions( const json_t *unit ) {
+	const json_t *command = JsonMember( unit, "build_command" );
+	const json_t *evidence = JsonMember( unit, "recipe_evidence" );
+	const json_t *flag = evidence ? JsonMember( evidence, "flags" ) : NULL;
+	const char *text = command && command->kind == J_STRING ? command->string : "";
+
+	for ( flag = flag && flag->kind == J_ARRAY ? flag->child : NULL; flag; flag = flag->next ) {
+		if ( flag->kind == J_STRING && ( strstr( flag->string, "D" ) || strstr( text, "D " ) ) ) {
+			text = Format( "%s %s", text, flag->string );
+		}
+	}
+	return text;
+}
+
+/* Reads the next macro that a /D option sets; returns its symbol, or 0 at the end. */
+static int NextOptionMacro( const char **at ) {
+	const char *p;
+
+	for ( p = *at; *p; p++ ) {
+		const char *name;
+
+		if ( ( *p != '/' && *p != '-' ) || p[1] != 'D' || ( p > *at && !isspace( (unsigned char)p[-1] ) && p[-1] != '"' ) ) {
+			continue;
+		}
+		for ( name = p + 2; isspace( (unsigned char)*name ) || *name == '"' || *name == '\\'; name++ ) {
+		}
+		for ( p = name; isalnum( (unsigned char)*p ) || *p == '_'; p++ ) {
+		}
+		if ( p > name ) {
+			*at = p;
+			return Intern( name, (int)( p - name ) );
+		}
+		p = name - 1;
+	}
+	return 0;
+}
+
+/* True when the closure just computed names a function of the switch: its class, or the function
+   itself when it has none. Constructors, operators and conversions are used without their
+   name, so the class stands for every member. */
+static int NamesSwitchedFunction( const switch_t *found ) {
+	int i;
+
+	for ( i = 0; i < found->numOwners; i++ ) {
+		if ( found->owners[i] < numMemberSymbols && namedStamp[found->owners[i]] == closureStamp ) {
+			return 1;
+		}
+	}
+	return found->isAnyUnit;
+}
+
+static void ExplainFinding( int index ) {
+	printf( "  %s:%d: %s [match] %s\n", files[findings[index].file].path, findings[index].line,
+		ruleNames[findings[index].rule], findings[index].message );
+}
+
+/* The rules a unit breaks through the #defines of its source, not through what its function
+   names: a #define marked as a fakematch, and a switch. Call it behind the unit's closure. */
+static unsigned ChargeSwitches( const json_t *unit, const json_t *inputs, const int *roots, int numRoots, int explain ) {
+	const char *options = UnitOptions( unit );
+	const json_t *input;
+	int sources[65], numSources = 0;
+	unsigned mask = 0;
+	int i, j;
+
+	/* the unit's own source file, and the one that holds its function when that is another */
+	for ( input = inputs->child; input && !numSources; input = input->next ) {
+		int source = input->kind == J_STRING ? FindFile( input->string ) : -1;
+
+		if ( source >= 0 && !files[source].isHeader ) {
+			sources[numSources++] = source;
+		}
+	}
+	for ( i = 0; i < numRoots; i++ ) {
+		for ( j = 0; j < numSources && sources[j] != nodes[roots[i]].file; j++ ) {
+		}
+		if ( j == numSources && !files[nodes[roots[i]].file].isHeader ) {
+			sources[numSources++] = nodes[roots[i]].file;
+		}
+	}
+	for ( i = 0; i < numSources; i++ ) {
+		const char *at = options;
+		int symbol;
+
+		while ( ( symbol = NextOptionMacro( &at ) ) != 0 ) {
+			if ( symbol != sProgramSelector && !HasSwitch( &files[sources[i]], symbol ) ) {
+				switch_t *found = AddSwitch( sources[i], symbol, 1, files[sources[i]].reach, ", set on the command line,", -1 );
+
+				if ( found ) {
+					found->isCommandLine = 1;
+				}
+			}
+		}
+		for ( j = 0; j < files[sources[i]].numMarkedDefines; j++ ) {
+			int finding = files[sources[i]].markedDefines[j];
+
+			mask |= 1u << RULE_R17;
+			if ( explain && nodes[findings[finding].node].stamp != closureStamp ) {
+				ExplainFinding( finding );
+			}
+		}
+		for ( j = 0; j < files[sources[i]].numSwitches; j++ ) {
+			const switch_t *found = &files[sources[i]].switches[j];
+			int isSet = !found->isCommandLine;
+
+			for ( at = options; !isSet && ( symbol = NextOptionMacro( &at ) ) != 0; ) {
+				isSet = symbol == found->symbol;
+			}
+			if ( isSet && NamesSwitchedFunction( found ) ) {
+				mask |= 1u << RULE_R17;
+				if ( explain ) {
+					ExplainFinding( found->finding );
+				}
+			}
+		}
+	}
+	return mask;
+}
+
 /* Judges one unit: finds its function in its inputs and totals its rule status. */
 static void JudgeUnit( targetTotals_t *totals, const json_t *unit, unsigned targetBit ) {
 	const json_t *id = JsonMember( unit, "id" );
@@ -4849,6 +5907,7 @@ static void JudgeUnit( targetTotals_t *totals, const json_t *unit, unsigned targ
 			}
 		}
 	}
+	mask |= ChargeSwitches( unit, inputs, roots, numRoots, explain );
 	free( visible );
 	free( seen );
 
@@ -5070,6 +6129,14 @@ static void CheckMarkers( int firstNode ) {
 		}
 		if ( marked ) {
 			Report( nodes[node].file, marked, RULE_R17, node, "marked as a probe or a fakematch" );
+			if ( nodes[node].kind == N_MACRO && !file->isHeader ) {
+				/* a #define reaches the headers behind it: the mark is about the whole source */
+				file_t *source = &files[nodes[node].file];
+
+				source->markedDefines = Grow( source->markedDefines, &source->markedDefineCapacity,
+					source->numMarkedDefines + 1, sizeof( int ) );
+				source->markedDefines[source->numMarkedDefines++] = numFindings - 1;
+			}
 		}
 	}
 }
@@ -5128,6 +6195,7 @@ static void CheckEdition( const char *root, const char *edition ) {
 	CheckDuplicates( firstNode );
 	CheckLocalPrototypes( firstNode );
 	CheckMarkers( firstNode );
+	CheckSwitches( firstFile );
 	IndexMembers( firstNode );
 	MarkAsmHelpers( editionDir, firstNode, configs, count );
 

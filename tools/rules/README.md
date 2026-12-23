@@ -63,9 +63,11 @@ counts both.
   Include guards and other `#if` expressions are not treated as conditionals.
 - **Markers.** A comment directly above a declaration or function that says `FAKEMATCH` or
   `PROBE` is an R17 finding on it, so every unit that names it is `MATCH-PENDING`. A `template`
-  line, a `#pragma` or an `#ifdef` may stand between the two. A marked `#define` is charged to
-  the code its `#ifdef` selects. A mark at the head of a file belongs to no declaration and
-  charges nothing: put it above the thing that is fake.
+  line, a `#pragma` or an `#ifdef` may stand between the two. A marked `#define` in a header is
+  charged to the units that name it, and to the code its `#ifdef` selects. A marked `#define` in a
+  `.c` or `.cpp` file is charged to every unit of that source file, because it reaches every header
+  behind it. A mark at the head of a file belongs to no declaration and charges nothing: put it above
+  the thing that is fake.
 
 ## Rows implemented
 
@@ -75,7 +77,7 @@ counts both.
 | R2 | `extern` of a global in a source file (without an initialiser, which makes it the definition), inside a function, or inside a macro; one global declared with different types |
 | R4 | a constant offset added to a `(char *)`/`(BYTE *)` cast, then a dereference cast; `this` cast to a byte pointer |
 | R13 | a virtual named `pad…` or `dummy…` |
-| R17 | `volatile` on a local, a parameter or a cast, or on a member or global, without a `// volatile: <evidence>` note; a local declared and never used; empty `if`/`else`; a bare `;` statement; `do { } while ( 0 )` outside a macro; self-assignment; the literals `+ 0` and `* 1`; padding members (`pad`, `_pad`, `padding…`) not marked as named by the SDK or file format |
+| R17 | `volatile` on a local, a parameter or a cast, or on a member or global, without a `// volatile: <evidence>` note; a local declared and never used; empty `if`/`else`; a bare `;` statement; `do { } while ( 0 )` outside a macro; self-assignment; the literals `+ 0` and `* 1`; padding members (`pad`, `_pad`, `padding…`) not marked as named by the SDK or file format; a macro that switches the body of a header's function for one source file (section "Switches") |
 | R18 | `__asm`, `_asm`, `__emit`, `_emit`, `naked`, `INCLUDE_ASM`, outside the listed helpers (next section) |
 
 Advisory findings never change a count: placeholder and address-like names (R7), `__fastcall`
@@ -116,6 +118,52 @@ Each function that reaches a listed helper is counted, and listed by `--helpers`
 `--units`, by `--explain`, and under `reaches_original_assembly_helper` in `reports/rules.json`. "Reaches"
 follows the same names as every other finding. The list therefore also holds functions that only name
 a class with a method that calls the helper.
+
+## Switches
+
+A source file can define a macro in front of an `#include` and so take the inline body of one function
+out of a shared header, for itself alone. The compiler then calls the function in that file and expands
+it in the others: a called and an expanded twin under one name, which R17 does not allow. The checker
+finds these switches without a mark. The way out is one definition in the header for every source, and
+the context in which the compiler calls or expands it as retail does.
+
+**What is a switch.** The effect on function bodies decides, not the macro's name. A macro that a
+source sets (`#define`, or `#undef` of a header's definition) is a switch when a header it includes
+afterwards does one of these things with it:
+
+- An `#if`, `#ifdef`, `#ifndef` or `#elif` that names the macro holds a function body, a part of one, an
+  inlining word (`inline`, `__forceinline`, `noinline`) of a function, or an `#include` of a file with
+  function bodies. A declaration of a constructor, a destructor or `operator=` counts too: without it
+  the compiler writes the body.
+- The header writes the macro in a function's declaration. The macro's text holds an inlining word
+  (`#define VECTOR_CALL __declspec(noinline)`) or, where the header has a default for it, a body.
+- Another macro follows from it and does one of the above.
+
+A macro that only selects types, numbers or declarations is no switch, so `UNICODE`,
+`WIN32_LEAN_AND_MEAN` and the like need no list. The one name the checker knows is the program selector,
+`SCCT_VERSUS`. Setting the include guard of a header empties it and is a switch when the header holds
+function bodies.
+
+**Set elsewhere.** The macro may also come from another included file, or from a `/D` option in the
+unit's build command or recipe. One that an included file sets is a switch only when another source of the
+same program reads the header without it: what every source sets describes the program. It is none when it
+only says which of two headers declares a class (R1 compares those), and an included file's own include
+guard counts only where it stands around functions alone.
+
+**Who is charged.** The units of that source file whose function names the switched function's class, or
+the function itself when it has no class, followed transitively like every other finding. For an operator
+outside a class, the classes of its operands count. The class stands for all its members because
+constructors, conversions and operators are used without their name. A unit that names neither cannot
+compile a call of the function and is not charged. When the checker cannot tell the class, it charges
+every unit of the source.
+
+**What still gets through:**
+
+- A switch in a source that is only linked with the unit (`…_link.cpp`), not in the unit's own.
+- A macro that changes only an expression in a body (`return VECTOR_SUM;`), or that renames a function
+  (`#define Size SizeCalled`).
+- A `#pragma` that governs inlining, inside the header's `#if`.
+- A computed `#include NAME`, `/FI`, `#pragma include_alias`, and a name put together with `##`.
 
 ## Rows not implemented yet
 

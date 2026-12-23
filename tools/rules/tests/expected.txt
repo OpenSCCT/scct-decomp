@@ -70,38 +70,57 @@ src/hidden.cpp:8: R2 [match] global `GHiddenTable` is declared with a different 
 src/hidden_other.cpp:3: R1 [match] type `FHiddenCompiler` has 1 other definitions, 1 with a different body (one in src/hidden.cpp)
 src/hidden.cpp:21: R1 [match] type `FHiddenCompiler` has 1 other definitions, 1 with a different body (one in src/hidden_other.cpp)
 src/hidden_other.cpp:10: R25 advisory prototype of `HiddenPrototype` in a source file: it belongs in a header
+src/switch_guard.cpp:5: R25 advisory prototype of `Twice` in a source file: it belongs in a header
+src/switch_half.cpp:6: R25 advisory prototype of `Twice` in a source file: it belongs in a header
 src/missed_other.cpp:4: R17 [match] marked as a probe or a fakematch
+src/switch_marked.cpp:3: R17 [match] marked as a probe or a fakematch
+src/switch_marked.h:5: R17 [match] marked as a probe or a fakematch
 src/marked.cpp:24: R17 [match] marked as a probe or a fakematch
 src/variant.h:7: R17 [match] marked as a probe or a fakematch
 src/missed.cpp:17: R17 [match] marked as a probe or a fakematch
 src/asm_helpers.h:49: R17 [match] marked as a probe or a fakematch
-37 source files, 77 findings
+src/switch_called.cpp:2: R17 [match] `SWITCH_IS_ZERO_CALLED` switches the body of FSwitchVector::IsZero (src/switch_math.h:35) for this source alone, as a called and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the context in which the compiler calls or expands it as retail does
+src/switch_spelled.cpp:3: R17 [match] `SWITCH_LIKE_FUNCTION` switches the body of FSwitchVector::Scaled (src/switch_math.h:41) for this source alone, as a called and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the context in which the compiler calls or expands it as retail does
+src/switch_undone_late.cpp:2: R17 [match] `SWITCH_IS_ZERO_CALLED` switches the body of FSwitchVector::IsZero (src/switch_math.h:35) for this source alone, as a called and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the context in which the compiler calls or expands it as retail does
+src/switch_dropped.cpp:3: R17 [match] `SWITCH_IS_ZERO_CALLED` switches the body of FSwitchVector::IsZero (src/switch_math.h:35) for this source alone, as a called and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the context in which the compiler calls or expands it as retail does
+src/switch_word.cpp:2: R17 [match] `SWITCH_ADD_CALL` switches the body of operator+ (src/switch_math.h:67) for this source alone, as a called and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the context in which the compiler calls or expands it as retail does
+src/switch_body.cpp:2: R17 [match] `SWITCH_MIRROR_BODY` switches the body of FSwitchVector::Mirror (src/switch_math.h:63) for this source alone, as a called and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the context in which the compiler calls or expands it as retail does
+src/switch_follows.cpp:2: R17 [match] `SWITCH_NO_LENGTH` switches the body of FSwitchVector::Length (src/switch_math.h:44) for this source alone, as a called and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the context in which the compiler calls or expands it as retail does
+src/switch_statement.cpp:2: R17 [match] `SWITCH_SUM_OTHER` switches the body of FSwitchVector::Sum (src/switch_math.h:53) for this source alone, as a called and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the context in which the compiler calls or expands it as retail does
+src/switch_copy.cpp:2: R17 [match] `SWITCH_COPY_CALLED` switches the body of FSwitchVector::FSwitchVector (src/switch_math.h:30) for this source alone, as a called and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the context in which the compiler calls or expands it as retail does
+src/switch_guard.cpp:2: R17 [match] `SWITCH_TWICE_H` switches the body of Twice (src/switch_twice.h:6) for this source alone, as a called and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the context in which the compiler calls or expands it as retail does
+src/switch_half.cpp:2: R17 [match] `SWITCH_HALF_CALLED` switches the body of Half (src/switch_math.h:74) for this source alone, as a called and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the context in which the compiler calls or expands it as retail does
+src/switch_half.cpp:3: R17 [match] `SWITCH_NO_TWICE` switches the body of Twice (src/switch_twice.h:6) for this source alone, as a called and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the context in which the compiler calls or expands it as retail does
+src/switch_other_file.cpp:2: R17 [match] `SWITCH_IS_ZERO_CALLED`, set in src/switch_set.h, switches the body of FSwitchVector::IsZero (src/switch_math.h:35) for this source alone, as a called and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the context in which the compiler calls or expands it as retail does
+src/switch_option.cpp:1: R17 [match] `SWITCH_IS_ZERO_CALLED`, set on the command line, switches the body of FSwitchVector::IsZero (src/switch_math.h:35) for this source alone, as a called and an expanded twin would: drop the switch, keep one definition in the header for every source, and find the context in which the compiler calls or expands it as retail does
+61 source files, 95 findings
   R1   [match]       7
   R2   [match]      11
   R4   [match]       1
   R13  [match]       1
-  R17  [match]      23
+  R17  [match]      39
   R18  [match]      23
   R4   advisory      1
   R7   advisory      2
   R12  advisory      1
   R22  advisory      0
-  R25  advisory      1
+  R25  advisory      3
   R27  advisory      1
   R33  advisory      1
   R35  advisory      1
   R37  advisory      3
 synthetic
-  bytes matched:                88 functions      1408 bytes
-  verified:                     86 functions      1376 bytes
-  verified under the rules:     30 functions       480 bytes
-  MATCH-PENDING:                57 functions       912 bytes
+  bytes matched:               129 functions      2064 bytes
+  verified:                    127 functions      2032 bytes
+  verified under the rules:     54 functions       864 bytes
+  MATCH-PENDING:                74 functions      1184 bytes
     R1        6 functions        96 bytes
     R2        7 functions       112 bytes
     R4        1 functions        16 bytes
     R13       1 functions        16 bytes
-    R17      16 functions       256 bytes
+    R17      33 functions       528 bytes
     R18      29 functions       464 bytes
+  R34 review: 1 source functions are each matched at several addresses (3 units, 48 bytes)
   R18 list: 14 functions reach an original assembly helper (224 bytes; --helpers names them)
 synthetic-other
   bytes matched:                 2 functions        32 bytes
@@ -199,6 +218,47 @@ synthetic	asm-overloaded-method	16	verified	MATCH-PENDING	class	R18
 synthetic	asm-behind-condition	16	verified	matched	function		src/asm_helpers.h:AsmFill
 synthetic	asm-member-store	16	verified	matched	function		src/asm_helpers.h:AsmClock src/asm_helpers.h:AsmFill
 synthetic	asm-with-product	16	verified	matched	function		src/asm_helpers.h:AsmFill
+synthetic	switch-none-class	16	verified	matched	function		
+synthetic	switch-none-number	16	verified	matched	function		
+synthetic	switch-called-class	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-called-number	16	verified	matched	function		
+synthetic	switch-spelled-class	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-spelled-number	16	verified	matched	function		
+synthetic	switch-undone-late-class	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-undone-late-number	16	verified	matched	function		
+synthetic	switch-undone-class	16	verified	matched	function		
+synthetic	switch-undone-number	16	verified	matched	function		
+synthetic	switch-behind-class	16	verified	matched	function		
+synthetic	switch-behind-number	16	verified	matched	function		
+synthetic	switch-other-file-class	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-other-file-number	16	verified	matched	function		
+synthetic	switch-dropped-class	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-dropped-number	16	verified	matched	function		
+synthetic	switch-word-class	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-word-number	16	verified	matched	function		
+synthetic	switch-body-class	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-body-number	16	verified	matched	function		
+synthetic	switch-follows-class	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-follows-number	16	verified	matched	function		
+synthetic	switch-statement-class	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-statement-number	16	verified	matched	function		
+synthetic	switch-copy-class	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-copy-number	16	verified	matched	function		
+synthetic	switch-guard-twice	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-guard-class	16	verified	matched	function		
+synthetic	switch-settings-class	16	verified	matched	function		
+synthetic	switch-settings-number	16	verified	matched	function		
+synthetic	switch-half-half	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-half-twice	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-half-class	16	verified	matched	function		
+synthetic	switch-option-class-plain	16	verified	matched	function		
+synthetic	switch-option-class-set	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-option-number-set	16	verified	matched	function		
+synthetic	switch-option-class-harmless	16	verified	matched	function		
+synthetic	switch-marked-bias	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-marked-no-bias	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-marked-header-bias	16	verified	MATCH-PENDING	function	R17 	
+synthetic	switch-marked-header-no-bias	16	verified	matched	function		
 synthetic-other	other-fill	16	verified	MATCH-PENDING	function	R18 	
 synthetic-other	other-clock	16	verified	matched	function		src/asm_helpers.h:AsmClock
 rules: tools/rules/tests/pc/config/asm_helpers.tsv:4: src/asm_helpers.h has no inline function `AsmOutOfLine` with an __asm block; the row allows nothing
