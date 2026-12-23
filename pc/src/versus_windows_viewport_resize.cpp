@@ -1,5 +1,6 @@
 // versus_windows_viewport_resize.cpp -- changes a viewport's size and its window or full screen
 #include "versus_windows_viewport.h"
+#include "versus_core_name_table.h"
 
 extern "C" {
 __declspec(dllimport) BOOL __stdcall AdjustWindowRect(RECT *Rect, DWORD Style, BOOL bMenu);
@@ -18,16 +19,11 @@ enum { GWL_STYLE = -16, WS_CAPTION = 0x00c00000, WS_THICKFRAME = 0x00040000 };
 enum { MOD_ALT = 1, MOD_CONTROL = 2, VK_TAB = 9, VK_ESCAPE = 0x1b };
 enum { SHOW_ChildWindow = 0x200 };
 
-// An entry of the name table with its text, which unreal_name.h leaves out for Versus.
-struct FNameEntryText : public FNameEntry {
-    FNameEntry *HashNext;
-    TCHAR Text[64];
-};
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
 class UClass : public UObject {
 public:
-    const TCHAR *GetName() const { return ((FNameEntryText *)FName::Names[Name.Index])->Text; }
+    const TCHAR *GetName() const { return *Name; }
 };
 
 // UWindowsViewport::ResizeViewport: takes the size asked for, or the configured one for -1, and

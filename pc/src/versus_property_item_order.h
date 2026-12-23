@@ -12,14 +12,12 @@
 #include "versus_property_classes.h"
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_windows_gdi_types.h"
 
 typedef unsigned __int64 QWORD;
 typedef unsigned int UINT;
 typedef long LONG;
 typedef struct HWND__ *HWND;
-typedef struct HDC__ *HDC;
-typedef struct HBRUSH__ *HBRUSH;
-typedef LONG (__stdcall *WNDPROC)(HWND, UINT, UINT, LONG);
 struct tagCOPYDATASTRUCT;
 typedef tagCOPYDATASTRUCT COPYDATASTRUCT;
 

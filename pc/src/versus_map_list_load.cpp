@@ -1,5 +1,6 @@
 // versus_map_list_load.cpp -- the list of maps on disk, in the order the menus show them
 #include "versus_array_storage.h"
+#include "versus_core_file_manager.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Source);
@@ -40,24 +41,6 @@ public:
     INT Len() const { return Num() ? Num() - 1 : 0; }
     FString Left(INT Count) const;
 };
-
-class FFileManager {
-public:
-    virtual void Virtual0() = 0;
-    virtual void Virtual1() = 0;
-    virtual void Virtual2() = 0;
-    virtual void Virtual3() = 0;
-    virtual void Virtual4() = 0;
-    virtual void Virtual5() = 0;
-    virtual void Virtual6() = 0;
-    virtual void Virtual7() = 0;
-    virtual void Virtual8() = 0;
-    virtual void Virtual9() = 0;
-    virtual void Virtual10() = 0;
-    virtual void Virtual11() = 0;
-    virtual TArray<FString> FindFiles(const TCHAR *Pattern, UBOOL bFiles, UBOOL bDirectories) = 0;
-};
-extern FFileManager *GFileManager;
 
 // The part of the platform's settings that says where packages live.
 struct FPlatformInfo_46cc {

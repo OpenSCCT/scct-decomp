@@ -34,7 +34,6 @@ extern const ANSICHAR SpaceText[];
 
 ANSICHAR *appStrfindAnsi(ANSICHAR *Text, const ANSICHAR *Find);
 
-extern const TCHAR EmptyText[];     // L""
 
 class FArray {
 public:
@@ -54,7 +53,7 @@ class FString : public TArray<TCHAR> {
 public:
     FString(const TCHAR *In);
     ~FString();
-    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : EmptyText; }
+    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
 };
 
 template <class TK, class TI> class TMapBase {

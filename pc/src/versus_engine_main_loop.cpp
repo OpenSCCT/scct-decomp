@@ -13,14 +13,13 @@
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
 #include "versus_timing.h"
+#include "versus_core_output_device.h"
+#include "versus_windows_gdi_types.h"
 
 #pragma pack(push, 4)
 typedef void *HANDLE;
 
 struct LARGE_INTEGER { DWORD LowPart; INT HighPart; };
-struct POINT { INT x, y; };
-struct MSG { HANDLE hwnd; DWORD message; DWORD wParam; INT lParam; DWORD time; POINT pt; };
-
 extern "C" __declspec(dllimport) DWORD __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) HANDLE __stdcall GetCurrentThread();
 extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *);
@@ -51,7 +50,6 @@ inline INT DispatchMessageX(const MSG *Msg)
 }
 
 class FOutputDevice;
-extern FOutputDevice *GLog;
 
 class FArray
 {

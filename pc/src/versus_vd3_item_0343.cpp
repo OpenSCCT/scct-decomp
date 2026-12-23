@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_globals.h"
+#include "versus_core_output_device.h"
 
 
 class FArray
@@ -73,7 +74,6 @@ enum EInputKey {};
 enum EInputAction { IST_None = 0, IST_Press = 1, IST_Hold = 2, IST_Release = 3 };
 
 class FOutputDevice;
-extern FOutputDevice* GLog;
 
 class UInput : public UObject
 {

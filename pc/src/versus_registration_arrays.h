@@ -6,7 +6,6 @@
 #include "versus_malloc.h"
 
 extern const TCHAR FArrayAddTag[];      // L"FArray::Add"
-extern const TCHAR FArrayTag[];         // L"FArray"
 
 #include "versus_arrays.h"
 

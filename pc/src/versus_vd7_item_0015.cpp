@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
+#include "versus_core_output_device.h"
 
 struct FGuid;
 struct FFrame;
@@ -101,11 +102,6 @@ class ULevel : public UObject {
 public:
     BYTE     unk_28[0xc8];
     UEngine *Engine;
-};
-
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
 };
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);

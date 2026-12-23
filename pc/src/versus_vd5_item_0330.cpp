@@ -8,6 +8,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
+#include "versus_core_output_device.h"
 
 class FArray
 {
@@ -192,15 +193,6 @@ inline UBOOL appIsAlnum(TCHAR c)
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
 }
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-    virtual void Flush();
-    void Logf(const TCHAR *Fmt, ...);              // RVA 0x118d0 (this in EBX)
-};
-
 
 class UnnamedExecBase_10d010
 {

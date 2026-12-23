@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_windows_sockets.h"
 
 typedef unsigned short WORD;
 typedef unsigned int SOCKET;
@@ -17,32 +18,7 @@ struct FRotator {
     INT Pitch, Yaw, Roll;
 };
 
-struct in_addr {
-    union {
-        struct { BYTE s_b1, s_b2, s_b3, s_b4; } S_un_b;
-        struct { WORD s_w1, s_w2; } S_un_w;
-        DWORD S_addr;
-    } S_un;
-};
-
-struct sockaddr_in {
-    short   sin_family;
-    WORD    sin_port;
-    in_addr sin_addr;
-    char    sin_zero[8];
-};
-
 struct sockaddr;
-
-struct timeval {
-    long tv_sec;
-    long tv_usec;
-};
-
-struct fd_set {
-    unsigned int fd_count;
-    SOCKET       fd_array[64];
-};
 
 class UStruct;
 class UClass;

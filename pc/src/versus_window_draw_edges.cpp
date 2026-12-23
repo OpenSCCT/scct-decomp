@@ -1,7 +1,7 @@
 // versus_window_draw_edges.cpp -- a one-pixel raised or sunken frame in a window
 #include "versus_window_control_events.h"
+#include "versus_windows_gdi_types.h"
 
-typedef HANDLE HGDIOBJ;
 typedef HANDLE HPEN;
 typedef DWORD COLORREF;
 #define PS_SOLID 0

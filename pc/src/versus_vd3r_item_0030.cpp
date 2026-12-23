@@ -12,13 +12,13 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_app_instance.h"
+#include "versus_windows_gdi_types.h"
 
 typedef int BOOL, INT, INT_PTR;
 typedef unsigned short WORD;
 typedef struct HWND__ *HWND;
 typedef unsigned int UINT, WPARAM;
 typedef long LONG, LPARAM, LRESULT;
-typedef LRESULT (__stdcall *WNDPROC)(HWND, UINT, WPARAM, LPARAM);
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
@@ -200,12 +200,9 @@ WCheckBox::~WCheckBox() { MaybeDestroy(); }
 __declspec(noinline) WLabel::~WLabel() { MaybeDestroy(); }
 
 
-typedef void *HGDIOBJ;
-typedef void *HBITMAP;
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(HGDIOBJ ho);
 
 typedef struct HINSTANCE__ *HINSTANCE;
-typedef INT_PTR (__stdcall *DLGPROC)(HWND, UINT, WPARAM, LPARAM);
 HBITMAP LoadFileToBitmap(const TCHAR *Filename, INT &SizeX, INT &SizeY);
 
 // Unreal Window.h bitmap holder.

@@ -5,6 +5,7 @@
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -28,11 +29,6 @@ protected:
     TCHAR *Data;
     INT    ArrayNum;
     INT    ArrayMax;
-};
-
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
 };
 
 struct FGuid;

@@ -4,17 +4,13 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 struct FGuid;
 struct FFrame;
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
 
 // Core.Object (Versus): 0x28 bytes, 22 virtual functions
 class UObject : public FUnknown {

@@ -2,12 +2,7 @@
 
 #include "versus_name_registry.h"
 #include "versus_core_name_table.h"
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    void __cdecl Logf(const TCHAR *Format, ...);
-};
+#include "versus_core_output_device.h"
 
 // The run's mode; the names file is written in modes 1 and 6.
 extern DWORD GUnknown_96910;

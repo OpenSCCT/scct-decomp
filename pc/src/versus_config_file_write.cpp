@@ -1,8 +1,8 @@
 // versus_config_file_write.cpp -- writing a configuration file back to disk
 #include "versus_config_text.h"
+#include "versus_core_file_manager.h"
 
 class FFileManager;
-extern FFileManager *GFileManager;
 
 UBOOL appSaveStringToFile(const FString &Text, const TCHAR *Filename, FFileManager *Manager);
 

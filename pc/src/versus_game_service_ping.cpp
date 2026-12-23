@@ -5,29 +5,9 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_game_service_room.h"
+#include "versus_windows_sockets.h"
 
 typedef unsigned int SOCKET;
-
-struct in_addr {
-    DWORD s_addr;
-};
-
-struct sockaddr_in {
-    short sin_family;
-    _WORD sin_port;
-    in_addr sin_addr;
-    char sin_zero[8];
-};
-
-struct WSADATA {
-    _WORD wVersion;
-    _WORD wHighVersion;
-    char szDescription[257];
-    char szSystemStatus[129];
-    _WORD iMaxSockets;
-    _WORD iMaxUdpDg;
-    char *lpVendorInfo;
-};
 
 #define AF_INET 2
 #define SOCK_RAW 3

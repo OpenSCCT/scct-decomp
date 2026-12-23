@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -117,7 +118,6 @@ template <class T> inline T *GetDefault()
     return CastCalled<T>(T::PrivateStaticClass.GetDefaultObject());
 }
 
-extern FOutputDevice *GError;
 extern UObject *GObjTransientPkg;
 
 __forceinline UObject *ConstructObject(UClass *Class, UObject *Outer, FName Name = 0,

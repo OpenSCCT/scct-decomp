@@ -78,7 +78,6 @@ UnnamedClass_4bc0* UnnamedCast_e5b30(UnnamedClass_4bc0* Src)
 
 class FLazyLoader;
 
-extern const TCHAR TArrayBYTE_Tag[];
 
 class FArray
 {
@@ -157,7 +156,7 @@ FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A)
         if (!A.Data) {
             if (!A.ArrayNum)
                 return Ar;
-            A.Data = GMalloc->Malloc(A.ArrayNum, TArrayBYTE_Tag);
+            A.Data = GMalloc->Malloc(A.ArrayNum, L"TArray<BYTE>");
         } else if (A.ArrayNum) {
             A.Realloc(1);
         } else {

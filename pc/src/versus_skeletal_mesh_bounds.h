@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_feedback_context.h"
 
 typedef unsigned int size_t;
 
@@ -170,17 +171,6 @@ class USkeletalMeshInstance : public UMeshInstance {
 public:
     void MeshBuildBounds();
 };
-
-class FOutputDevice {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void __cdecl StatusUpdatef(INT Numerator, INT Denominator, const TCHAR *Format, ...);
-};
-extern FOutputDevice *GWarn;
 
 #pragma pack(pop)
 

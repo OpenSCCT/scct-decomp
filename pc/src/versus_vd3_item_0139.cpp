@@ -14,7 +14,24 @@ class UObject;
 class UClass;
 struct FFrame;
 
-extern FNameEntry **FName_Names; // FName::Names.Data
+class FArray
+{
+public:
+    void *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    INT Add(INT Count, INT ElementSize);
+    INT Num() { return ArrayNum; }
+};
+
+template <class T> class TArray : public FArray
+{
+public:
+    T &operator()(INT i) { return ((T *)Data)[i]; }
+};
+
+#include "versus_core_name_table.h"
+
 
 class UObject
 {
@@ -43,7 +60,7 @@ public:
     INT Name;
     UClass *Class;
 
-    const TCHAR *GetName() { return FName_Names[Name]->Name; }
+    const TCHAR *GetName() { return FName::Names(Name)->Name; }
     inline UBOOL IsA(UClass *SomeBase);
 };
 
@@ -435,22 +452,6 @@ INT FSArray::Add(INT Count)
         Data = GMalloc->Realloc(Data, ArrayNum, L"FSArray");
     return Index;
 }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);
-    INT Num() { return ArrayNum; }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
 
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {

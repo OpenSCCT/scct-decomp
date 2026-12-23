@@ -2,15 +2,9 @@
 #include "versus_build.h"
 #include "versus_malloc.h"
 #include "versus_core_config_cache.h"
+#include "versus_core_file_manager.h"
 
 
-class FFileManager
-{
-public:
-    virtual void Slot00();
-    virtual void Shutdown();                   // +0x04
-};
-extern FFileManager *GFileManager;
 void UnnamedExit_13dc0();
 void UnnamedExit_3b3b0();
 

@@ -7,8 +7,8 @@
 
 #include "versus_ipdrv_links.h"
 #include "versus_core_exec.h"
+#include "versus_core_output_device.h"
 
-extern FOutputDevice *GError;
 double appSeconds();
 
 

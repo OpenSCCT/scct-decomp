@@ -10,6 +10,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_output_device.h"
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -37,14 +38,6 @@ struct FVector {
 extern const FVector &GMath_Zero;
 #define GEOMETRIC_ELEMENT_ZERO GMath_Zero
 #endif
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, INT Event) = 0;
-    virtual void Flush();
-    void Logf(const TCHAR *Format, ...);
-};
-
 
 // The interface an element draws itself with.
 class FGeometricCanvas;

@@ -3,7 +3,7 @@
 #define VERSUS_STATIC_MESH_TRIANGLE_H
 
 #include "unreal_math.h"
-#include "unreal_name.h"
+#include "versus_core_names.h"
 
 class UObject;
 

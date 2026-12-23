@@ -9,6 +9,7 @@
 #include "versus_core_unknown.h"
 #include "versus_sound_radius.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 #define RESULT_DECL void *const Result
 
@@ -54,11 +55,6 @@ class ULevel;
 class UEngine;
 class UClient;
 class UViewport;
-
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
 
 class UObject : public FUnknown {
 public:

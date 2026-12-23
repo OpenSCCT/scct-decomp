@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 
 #define SLOT(n) virtual void VirtualSlot##n();
@@ -43,7 +44,6 @@ struct FColor {
 };
 
 class FOutputDevice;
-extern FOutputDevice *GError;
 
 class FArray {
 public:

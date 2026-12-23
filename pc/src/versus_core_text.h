@@ -52,6 +52,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_output_device.h"
 
 class FString : public FArray {
 public:
@@ -73,19 +74,6 @@ public:
     UBOOL Split(const FString &Separator, FString *LeftPart, FString *RightPart,
         UBOOL bRight = 0) const;
 };
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    virtual void Flush() = 0;
-
-    void Log(EName Event, const TCHAR *Text);
-    void Log(const TCHAR *Text);
-    void Log(const FString &Text);
-    void Logf(EName Event, const TCHAR *Format, ...);
-    void Logf(const TCHAR *Format, ...);
-};
-extern FOutputDevice *GNull;
 
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen);

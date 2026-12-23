@@ -4,8 +4,9 @@
 #include "versus_window_control_events.h"
 #include "versus_core_exec.h"
 #include "versus_app_instance.h"
+#include "versus_core_output_device.h"
+#include "versus_windows_gdi_types.h"
 
-typedef HANDLE HGDIOBJ;
 #define WM_SETFONT 0x0030
 #define EM_SETSEL 0x00b1
 #define EM_SCROLLCARET 0x00b7
@@ -37,13 +38,6 @@ inline void appStrncat(TCHAR *Dest, const TCHAR *Source, INT MaxLen)
         End[MaxLen - 1] = 0;
     }
 }
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, INT Event);
-    void Log(const TCHAR *Text);
-};
-extern FOutputDevice *GLog;
 
 class WTerminal;
 

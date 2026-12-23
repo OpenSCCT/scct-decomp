@@ -8,7 +8,7 @@
 // _Linker 0x10, _LinkerIndex 0x14, Outer 0x18, ObjectFlags 0x1c, Name 0x20,
 // Class 0x24).
 #include "versus_build.h"
-#include "unreal_name.h"
+#include "versus_core_names.h"
 #include "versus_malloc.h"
 #include "versus_core_unknown.h"
 #include "versus_core_archive.h"

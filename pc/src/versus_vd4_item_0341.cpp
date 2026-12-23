@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
+#include "versus_core_output_device.h"
 
 class FOutputDevice;
 class UClass;
@@ -53,7 +54,6 @@ public:
 
 extern UClass UAudioSubsystem_PrivateStaticClass; // UAudioSubsystem::StaticClass()
 extern UObject *GTransientPackage;  // inlined UObject::GetTransientPackage()
-extern FOutputDevice *GError;
 
 extern UClass UClass_PrivateStaticClass; // UClass::StaticClass()
 // Retail 0x1afe0: SCCT's object loader (neutral parameter names).

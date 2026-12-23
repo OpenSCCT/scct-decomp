@@ -5,11 +5,11 @@
 // plain dword push, which the event thunks' FName (with a copy constructor)
 // cannot produce.
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 
 class UClass;
 class FOutputDevice;
-extern FOutputDevice *GError;
 
 class UObject {
 public:

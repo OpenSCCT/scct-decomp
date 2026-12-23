@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 #ifndef VERSUS_PAWN_COLLISION_MATH_H
 #include "unreal_math.h"
 #endif
@@ -17,10 +18,6 @@ class AActor;
 class AController;
 struct FGuid;
 
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-};
 struct FFrame : public FOutputDevice {
     class UStruct *Node;
     class UObject *Object;

@@ -2,19 +2,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_file_manager.h"
 
 class FOutputDevice;
-
-class FFileManager {
-public:
-    virtual void Init(UBOOL bStartup);
-    virtual void unk_vf04();
-    virtual FArchive *CreateFileReader(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error,
-        INT unk_10);
-};
-
-extern FFileManager *GFileManager;
-extern FOutputDevice *GNull;
 
 TCHAR *appFromAnsi(const ANSICHAR *Str, TCHAR *UCh = 0);
 

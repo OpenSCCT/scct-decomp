@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 #define NULL 0
 
@@ -260,7 +261,6 @@ FProjectorRenderInfo::FProjectorRenderInfo(AProjector *InProjector, FLOAT InExpi
 extern UObject *GetSingleton_c65b0_Result;
 extern UClass Singleton_c65b0_Class;
 extern UObject *GSingletonOuter_c925b4;
-extern FOutputDevice *GError;
 extern void (*GSingletonInit_cc03d4)(UObject *Obj);
 UObject *StaticConstructObject(UClass *Class, UObject *InOuter, INT Name, DWORD SetFlags,
                                UObject *Template, FOutputDevice *Error, UObject *Extra1, UObject *Extra2);

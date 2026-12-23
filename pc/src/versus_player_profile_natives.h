@@ -4,6 +4,7 @@
 #pragma once
 #include "versus_core_natives.h"
 #include "versus_profile_directory.h"
+#include "versus_core_file_manager.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR *Src);
@@ -13,18 +14,6 @@ double __cdecl pow(double Base, double Exponent);
 }
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-
-class FFileManager {
-public:
-    virtual void VirtualSlot00(); virtual void VirtualSlot01(); virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual INT FileSize(const TCHAR *Filename);        // +0x10
-    virtual UBOOL Delete(const TCHAR *Filename, UBOOL bRequireExists, UBOOL bEvenReadOnly);
-    virtual void VirtualSlot06(); virtual void VirtualSlot07(); virtual void VirtualSlot08();
-    virtual void VirtualSlot09(); virtual void VirtualSlot10(); virtual void VirtualSlot11();
-    virtual TArray<FString> FindFiles(const TCHAR *Filename, UBOOL bFiles, UBOOL bDirectories);
-};
-extern FFileManager *GFileManager;
 
 // SBase.SPlayerProfile
 class USPlayerProfile : public UObject {

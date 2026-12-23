@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *String1, const TCHAR *String2);
 extern "C" __declspec(dllimport) void __cdecl qsort(
@@ -42,11 +43,6 @@ public:
 struct FScriptDelegate {
     UObject *Object;
     FName FunctionName;
-};
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
 };
 
 struct FFrame : public FOutputDevice {

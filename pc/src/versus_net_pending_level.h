@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 class FArray {
 public:
@@ -64,14 +65,6 @@ public:
     FString         Portal;         // +0x34
     INT             Valid;          // +0x40
 };
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    virtual void Flush();
-    void Logf(const TCHAR *Format, ...);                    // 0x118d0
-};
-extern FOutputDevice *GError;
 
 class UClass;
 class UPackageMap;

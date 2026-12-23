@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned long uLong;
 
@@ -32,7 +33,6 @@ public:
 };
 
 class FOutputDevice;
-extern FOutputDevice *GNull;
 
 class FCopyProgress
 {
@@ -58,11 +58,15 @@ class FFileManagerGeneric
 public:
     virtual void Vtbl00();
     virtual void Vtbl04();
-    virtual FArchive *CreateFileReader(const TCHAR *Filename, DWORD ReadFlags, FOutputDevice *Error, INT Unknown);
-    virtual FArchive *CreateFileWriter(const TCHAR *Filename, DWORD WriteFlags, FOutputDevice *Error, INT Unknown);
+    virtual FArchive *CreateFileReader(const TCHAR *Filename, DWORD Flags = 0,
+        FOutputDevice *Error = GNull, UBOOL Compressed = 0);
+    virtual FArchive *CreateFileWriter(const TCHAR *Filename, DWORD Flags = 0,
+        FOutputDevice *Error = GNull, UBOOL Compressed = 0);
     virtual INT FileSize(const TCHAR *Filename);
     virtual UBOOL Delete(const TCHAR *Filename, UBOOL RequireExists, UBOOL EvenReadOnly);
-    virtual DWORD Copy(const TCHAR *InDestFile, const TCHAR *InSrcFile, UBOOL ReplaceExisting, UBOOL EvenIfReadOnly, UBOOL Attributes, DWORD Compress, FCopyProgress *Progress);
+    virtual DWORD Copy(const TCHAR *Dest, const TCHAR *Src, UBOOL Replace = 1,
+        UBOOL EvenIfReadOnly = 0, UBOOL Attributes = 0, UBOOL Unknown = 0,
+        FCopyProgress *Progress = 0);
 };
 
 // 0x8bd0

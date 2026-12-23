@@ -1,24 +1,15 @@
 // versus_game_packet_send_link.cpp -- the raw packet functions, linked in as context
 //
 // The units are in versus_game_packet_send.cpp, which retail built without /GS. This copy is for
-// links that build every file with /GS: without a character array in the socket address no cookie
-// is added, so both functions keep retail's calling conventions. Never a unit of its own.
+// links that build every file with /GS: SendTo keeps the socket address in words, since its
+// character array would add a cookie, and both functions keep retail's calling conventions. Never a
+// unit of its own.
 #include "versus_build.h"
 #include "versus_ubi_client.h"
 #include "versus_ubi_globals.h"
+#include "versus_windows_sockets.h"
 
 typedef unsigned int SOCKET;
-
-struct in_addr {
-    DWORD s_addr;
-};
-
-struct sockaddr_in {
-    short sin_family;
-    _WORD sin_port;
-    in_addr sin_addr;
-    DWORD sin_zero[2];
-};
 
 #define AF_INET 2
 
@@ -57,7 +48,8 @@ extern UnkType_3923C0 *unk_3923c0;
 // UNetDriver::SendTo: through a spare socket, or through the driver's when Spare is -1.
 INT UNetDriver::SendTo(const void *Data, INT Size, DWORD Address, _WORD Port, INT Spare)
 {
-    sockaddr_in To;
+    DWORD Words[sizeof(sockaddr_in) / sizeof(DWORD)];
+    sockaddr_in &To = *(sockaddr_in *)Words;
     To.sin_family = AF_INET;
     To.sin_port = Port;
     To.sin_addr.s_addr = Address;

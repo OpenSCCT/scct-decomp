@@ -12,12 +12,19 @@
 #include "versus_core_globals.h"
 #include "versus_ubi_globals.h"
 #include "versus_core_class_flags.h"
+#include "versus_windows_sockets.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned int SOCKET;
 
+inline UBOOL operator==(const sockaddr_in &A, const sockaddr_in &B)
+{
+    return A.sin_addr.s_addr == B.sin_addr.s_addr && A.sin_port == B.sin_port
+        && A.sin_family == B.sin_family;
+}
+
 class UClass;
 class FOutputDevice;
-extern FOutputDevice *GError;
 
 double appSeconds();
 
@@ -92,23 +99,6 @@ public:
     FString(const TCHAR *Text);
     ~FString() { Empty(); }
     FString &operator=(const FString &Other);
-};
-
-struct in_addr {
-    DWORD s_addr;
-};
-
-struct sockaddr_in {
-    short   sin_family;
-    _WORD   sin_port;
-    in_addr sin_addr;
-    char    sin_zero[8];
-
-    UBOOL operator==(const sockaddr_in &Other) const
-    {
-        return sin_addr.s_addr == Other.sin_addr.s_addr && sin_port == Other.sin_port
-            && sin_family == Other.sin_family;
-    }
 };
 
 struct sockaddr;

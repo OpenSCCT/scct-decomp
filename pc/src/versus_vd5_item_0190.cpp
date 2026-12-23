@@ -2,6 +2,7 @@
 // native function SBExplosionHit(vector HitLocation, vector Momentum);
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 
 struct FFrame;
@@ -13,10 +14,6 @@ typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
 extern Native GNatives[];
 
 struct FVector { FLOAT X, Y, Z; };
-
-struct FOutputDevice {
-    virtual void Serialize(const unsigned short *V, int Event);
-};
 
 struct FFrame : public FOutputDevice {
     void *Node;

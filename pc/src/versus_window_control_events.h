@@ -12,6 +12,7 @@
 #include "unreal_types.h"
 #include "windows_dispatch_types.h"
 #include "versus_stats_arrays.h"
+#include "versus_windows_gdi_types.h"
 
 #define WM_KEYDOWN 0x0100
 #define WM_COMMAND 0x0111
@@ -22,23 +23,6 @@
 #define LOWORD(Value) ((_WORD)(Value))
 #define HIWORD(Value) ((_WORD)(((DWORD)(Value) >> 16) & 0xffff))
 
-struct tagRECT {
-    LONG left, top, right, bottom;
-};
-typedef tagRECT RECT;
-struct tagPOINT {
-    LONG x, y;
-};
-typedef tagPOINT POINT;
-typedef struct HBRUSH__ *HBRUSH;
-// A request to draw a control, as the owner window receives it.
-struct tagDRAWITEMSTRUCT {
-    UINT CtlType, CtlID, itemID, itemAction, itemState;
-    HWND hwndItem;
-    HDC hDC;
-    RECT rcItem;
-};
-typedef tagDRAWITEMSTRUCT DRAWITEMSTRUCT;
 
 extern "C" {
 __declspec(dllimport) BOOL __stdcall MoveWindow(HWND Window, INT X, INT Y, INT Width, INT Height,

@@ -8,6 +8,7 @@
 #include "versus_d3d8_format.h"
 #include "windows_dispatch_types.h"
 #include "windows_iunknown.h"
+#include "versus_windows_gdi_types.h"
 
 #define D3D_SDK_VERSION 220
 #define D3DENUM_NO_WHQL_LEVEL 2
@@ -15,8 +16,6 @@
 #define FAILED(Result) ((HRESULT)(Result) < 0)
 
 typedef DWORD D3DCOLOR;
-typedef struct tagRECT RECT;
-typedef struct tagPOINT POINT;
 typedef struct tagPALETTEENTRY PALETTEENTRY;
 typedef struct _RGNDATA RGNDATA;
 

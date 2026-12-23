@@ -1,16 +1,6 @@
 // versus_vertex_mesh_bounds.cpp -- bounding volumes of every animation frame of a vertex mesh
 #include "versus_vertex_mesh.h"
-
-class FOutputDevice {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void __cdecl StatusUpdatef(INT Numerator, INT Denominator, const TCHAR *Format, ...);
-};
-extern FOutputDevice *GWarn;
+#include "versus_core_feedback_context.h"
 
 // UVertMeshInstance::MeshBuildBounds
 void UVertMeshInstance::MeshBuildBounds()

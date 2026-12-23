@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -208,7 +209,6 @@ template <class T> inline T *Cast(UObject *Object)
     return Object && Object->IsA(&T::PrivateStaticClass) ? (T *)Object : 0;
 }
 
-extern FOutputDevice *GError;
 extern UObject *GObjTransientPkg;
 
 inline UObject *ConstructObject(UClass *Type, UObject *Outer, FName Name = 0, DWORD Flags = 0,

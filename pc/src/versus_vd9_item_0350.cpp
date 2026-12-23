@@ -8,6 +8,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned __int64 QWORD;
 #define NULL 0
@@ -112,7 +113,6 @@ public:
 class UMaterial : public UObject {};
 
 class FOutputDevice;
-extern FOutputDevice *GError;                                      // 0x10c71aa8
 extern UObject *GTransientPackage;                                 // 0x10c925b4 (neutral name)
 UObject *StaticAllocateObject(UClass *Class, UObject *InOuter, FName Name, DWORD SetFlags,
                               UObject *Template, FOutputDevice *Error, UObject *Ptr, UObject *SubobjectRoot); // 0x1d380

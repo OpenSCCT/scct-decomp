@@ -2,26 +2,10 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 #include "versus_core_unknown.h"
 
 struct FGuid;
-
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[1];
-};
-
-struct FName
-{
-    INT Index;
-
-    static FNameEntry **Names;
-
-    const TCHAR *operator*() const { return Names[Index]->Name; }
-};
 
 class FArray
 {
@@ -30,6 +14,14 @@ public:
     INT ArrayNum;
     INT ArrayMax;
 };
+
+template<class T> class TArray : public FArray
+{
+public:
+    T &operator()(INT i) { return ((T *)Data)[i]; }
+};
+
+#include "versus_core_name_table.h"
 
 class FString : public FArray
 {

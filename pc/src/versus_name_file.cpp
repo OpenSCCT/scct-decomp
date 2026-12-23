@@ -6,20 +6,9 @@
 #include "versus_app_memzero.h"
 #include "versus_core_archive.h"
 #include "versus_core_name_table.h"
+#include "versus_core_file_manager.h"
 
 class FOutputDevice;
-extern FOutputDevice *GNull;
-
-class FFileManager {
-public:
-    virtual void VirtualSlot0() = 0;
-    virtual void VirtualSlot1() = 0;
-    virtual FArchive *CreateFileReader(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error,
-                                       DWORD unk_4) = 0;
-    virtual FArchive *CreateFileWriter(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error,
-                                       DWORD unk_4) = 0;
-};
-extern FFileManager *GFileManager;
 
 extern "C" __declspec(dllimport) char *__cdecl strchr(const char *Text, int Find);
 extern "C" __declspec(dllimport) int __cdecl atoi(const char *Text);

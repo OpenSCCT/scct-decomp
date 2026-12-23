@@ -9,6 +9,7 @@
 #include "versus_core_names.h"
 #include "versus_memory_operators.h"
 #include "versus_core_archive.h"
+#include "versus_core_output_device.h"
 
 typedef void *HANDLE;
 typedef unsigned int size_t;
@@ -52,14 +53,6 @@ const TCHAR *appGetSystemErrorMessage(INT Error = 0)
 
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Dest, size_t Count, const TCHAR *Fmt, va_list Args);
 extern const TCHAR Text_Logf[]; // allocation tag
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-    virtual void Flush();
-    void Logf(const TCHAR *Fmt, ...);
-};
 
 // Neutral stand-ins for the SCCT log filter state Logf reads.
 struct FLogFilter { INT unk_0[1]; DWORD Flags; };

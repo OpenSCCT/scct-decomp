@@ -6,8 +6,8 @@
 //   0x4a10 FString::operator*(const TCHAR*) const  - this passed on the stack
 //   0x4ab0 FString::operator*(const FString&) const - args in EAX/ESI
 //   0x4af0 FString::FString(INT, const TCHAR*)       - args in EAX/ESI
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_core_output_device.h"
+
 
 class FString {
 public:
@@ -28,13 +28,6 @@ FString FString::operator+(const TCHAR* Str) const
 {
     return FString(*this) += Str;
 }
-
-// Output device base (Core/UnBuild.h / UnFile.h): interface only.
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR* V, INT Event) = 0;
-    virtual void Flush() {}
-};
 
 // String output device: FString is laid out after FOutputDevice's vtable
 // pointer, so its constructor runs on this+4 before the vtable is stored.

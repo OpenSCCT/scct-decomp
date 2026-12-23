@@ -13,6 +13,7 @@
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
 #include "versus_core_class_flags.h"
+#include "versus_windows_sockets.h"
 
 class UObject;
 class UClass;
@@ -186,19 +187,6 @@ public:
 struct FIpAddr {
     INT Addr;
     INT Port;
-};
-
-struct in_addr {
-    union {
-        ULONG S_addr;
-    } S_un;
-};
-
-struct sockaddr_in {
-    short   sin_family;
-    USHORT  sin_port;
-    in_addr sin_addr;
-    char    sin_zero[8];
 };
 
 struct sockaddr;

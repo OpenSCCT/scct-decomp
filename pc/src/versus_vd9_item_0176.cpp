@@ -16,12 +16,12 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_output_device.h"
 
 
 class UObject;
 class UClass;
 class FOutputDevice;
-extern FOutputDevice *GError;            // 0x10c71aa8
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 

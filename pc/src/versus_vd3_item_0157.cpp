@@ -45,6 +45,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_output_device.h"
 
 class UObject;
 class UField;
@@ -52,14 +53,6 @@ class UStruct;
 class UState;
 class UClass;
 class UFunction;
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, EName Event);
-    virtual void Flush();
-    void Logf(EName Event, const TCHAR *Fmt, ...);
-};
 
 struct FFrame : public FOutputDevice
 {

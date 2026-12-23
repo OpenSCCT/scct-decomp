@@ -7,15 +7,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_output_device.h"
 
 typedef void *HANDLE;
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, INT Event) = 0;
-    virtual void Flush() = 0;
-    void Logf(const TCHAR *Format, ...);
-};
 
 const TCHAR *appGetSystemErrorMessage(INT Error = 0);
 void __cdecl appMemcpy(void *Dest, const void *Source, INT Count);

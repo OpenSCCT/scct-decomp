@@ -8,7 +8,6 @@
 
 
 extern const TCHAR FArrayAddTag[];      // L"FArray::Add"
-extern const TCHAR FArrayTag[];         // L"FArray"
 
 class FArray {
 public:
@@ -21,7 +20,7 @@ public:
             if (!Data)
                 Data = GMalloc->Malloc(ArrayMax * ElementSize, FArrayAddTag);
             else
-                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, FArrayTag);
+                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
         }
         return Index;
     }

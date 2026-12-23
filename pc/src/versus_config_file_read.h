@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_file_manager.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -105,7 +106,6 @@ public:
 };
 
 class FFileManager;
-extern FFileManager *GFileManager;
 
 UBOOL appLoadFileToString(FString &Result, const TCHAR *Filename, FFileManager *FileManager);
 INT ExtractNumberMarker_11960(TCHAR *Text);

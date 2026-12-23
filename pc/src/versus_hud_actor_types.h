@@ -10,15 +10,11 @@
 #include "versus_core_exec.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 class UClass;
 class UFunction;
 class USound;
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-};
 
 class UObject : public FUnknown {
 public:

@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_file_manager.h"
 
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr(const TCHAR*, const TCHAR*);
@@ -77,8 +78,6 @@ public:
     void Shrink(INT ElementSize);
 };
 
-class FFileManager;
-extern FFileManager* GFileManager;            // 0x10c71ab4
 UBOOL appLoadFileToString(FString& Result, const TCHAR* Filename, FFileManager* FileManager = GFileManager); // RVA 0x12b10
 INT appParseConfigLine(TCHAR* Str);           // RVA 0x11960
 
@@ -268,13 +267,6 @@ extern "C" __declspec(dllimport) void* __cdecl memmove(void*, const void*, unsig
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR*, const TCHAR*);
 extern const TCHAR ConfigParseTag[];          // 0x10c71080
 class FOutputDevice;
-extern FOutputDevice* GNull;
-class FFileManager
-{
-public:
-    virtual void s0(); virtual void s1();
-    virtual FArchive* CreateFileReader(const TCHAR* Filename, DWORD Flags, FOutputDevice* Error);
-};
 extern DWORD GCRCTable[256];                  // 0x10c78cd0
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c - ('a' - 'A')); }
 #pragma auto_inline(off)

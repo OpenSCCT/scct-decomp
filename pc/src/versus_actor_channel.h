@@ -11,6 +11,7 @@
 #include "versus_malloc.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
+#include "versus_core_feedback_context.h"
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
@@ -30,12 +31,6 @@ struct FFrame;
 
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
 extern Native GNatives[];       // indexed by bytecode token
-
-class FOutputDevice {
-public:
-    void Logf(const TCHAR *Format, ...);
-};
-extern FOutputDevice *GWarn;
 
 class FArray {
 public:
@@ -296,7 +291,7 @@ struct FFrame {
     FFrame(UObject *InObject, UStruct *InNode, INT CodeOffset, void *InLocals)
         : Node(InNode), Object(InObject), Code(&InNode->Script(CodeOffset)),
           Locals((BYTE *)InLocals) {}
-    virtual void Serialize(const TCHAR *Text, DWORD Event);
+    virtual void Serialize(const TCHAR *Text, EName Event);
 
     UStruct *Node;
     UObject *Object;

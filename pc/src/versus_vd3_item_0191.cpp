@@ -13,25 +13,17 @@
 // conventions; their bodies are simplified and are not part of this unit.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 #include "versus_malloc.h"
 #include "versus_core_globals.h"
 #include "versus_core_config_cache.h"
 
 typedef char *va_list;
 
-enum EName { NAME_None = 0 };
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) INT __cdecl _vsnwprintf(TCHAR *, unsigned int, const TCHAR *, va_list);
 void appMemcpy(void *Dest, const void *Src, INT Count);
-
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[1];
-};
 
 class FArray
 {
@@ -42,15 +34,14 @@ public:
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
 };
 
-extern FArray FName_Names;               // 0x10cc9e5c: FName::Names (TArray<FNameEntry*>)
-
-class FName
+template<class T> class TArray : public FArray
 {
 public:
-    INT Index;
-    const TCHAR *operator*() const { return ((FNameEntry **)FName_Names.Data)[Index]->Name; }
-    UBOOL operator==(EName N) const { return Index == N; }
+    T &operator()(INT i) { return ((T *)Data)[i]; }
 };
+
+#include "versus_core_name_table.h"
+
 
 class FString : public FArray
 {
@@ -93,7 +84,7 @@ struct FFrame : public FOutputDevice
 };
 
 #define P_GET_STR(Var) FString Var; Stack.Step(Stack.Object, &Var)
-#define P_GET_NAME(Var) FName Var; Var.Index = 0; Stack.Step(Stack.Object, &Var)
+#define P_GET_NAME(Var) FName Var = NAME_None; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
 
 INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);   // 0xf4f0
@@ -200,7 +191,7 @@ void Escape(void *);
 extern Native Driver_Table[];
 void Driver_49250()
 {
-    Escape(&FName_Names);
+    Escape(&FName::Names);
     Escape(&GIsStarted);
     Escape(&GConfig);
     Escape(&GMalloc);

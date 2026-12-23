@@ -1,15 +1,11 @@
 // versus_flag_drop_zone_can_use.cpp -- SBase.SFlagDropZoneInteraction CanUse script native
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 
 class UObject;
 struct FFrame;
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
-};
 
 class UObject {
 };

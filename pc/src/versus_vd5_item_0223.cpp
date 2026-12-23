@@ -8,6 +8,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
+#include "versus_core_output_device.h"
 
 class FOutputDevice;
 class UClass;
@@ -59,7 +60,6 @@ public:
     virtual ~USubsystem();
 };
 
-extern FOutputDevice *GError;            // 0x10c71aa8
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
 
 // UE2 ParseParam (retail 0x121c0, its own unit; Stream in EDI, Param in ESI).

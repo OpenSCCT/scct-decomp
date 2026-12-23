@@ -1,20 +1,10 @@
 // versus_log_window_show.cpp -- the log window shows the end of the log file when it opens
 #include "versus_property_items.h"
+#include "versus_core_file_manager.h"
 
 #define EM_SCROLLCARET 0x00b7
 #define FILEWRITE_Append 0x08
 #define FILEWRITE_AllowRead 0x10
-
-class FFileManager {
-public:
-    virtual void Virtual00() = 0;
-    virtual void Virtual01() = 0;
-    virtual FArchive *CreateFileReader(const TCHAR *Filename, DWORD Flags = 0,
-        FOutputDevice *Error = GNull, DWORD Unknown = 0) = 0;
-    virtual FArchive *CreateFileWriter(const TCHAR *Filename, DWORD Flags = 0,
-        FOutputDevice *Error = GNull, DWORD Unknown = 0) = 0;
-};
-extern FFileManager *GFileManager;
 
 // FAKEMATCH: the original is FArray, whose shared header lacks the constructor with a count.
 class FCountedArray {

@@ -3,8 +3,8 @@
 #include "unreal_types.h"
 #include "windows_dispatch_types.h"
 #include "versus_app_memzero.h"
+#include "versus_windows_gdi_types.h"
 
-typedef struct HBITMAP__ *HBITMAP;
 struct tagMENUITEMINFOW {
     UINT cbSize, fMask, fType, fState, wID;
     HMENU hSubMenu;

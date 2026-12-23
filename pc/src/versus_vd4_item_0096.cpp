@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -27,12 +28,6 @@ class UClass;
 class UStruct;
 class UState;
 
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, INT Event);
-};
-
 struct FFrame : public FOutputDevice
 {
     UStruct *Node;
@@ -41,7 +36,7 @@ struct FFrame : public FOutputDevice
     BYTE *Locals;
 
     FFrame(UObject *InObject);
-    virtual void Serialize(const TCHAR *V, INT Event);
+    virtual void Serialize(const TCHAR *Text, EName Event);
 };
 
 struct FStateFrame : public FFrame
@@ -52,7 +47,7 @@ struct FStateFrame : public FFrame
     INT LatentAction;
 
     FStateFrame(UObject *InObject);
-    virtual void Serialize(const TCHAR *V, INT Event);
+    virtual void Serialize(const TCHAR *Text, EName Event);
 };
 
 class UObject

@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_file_manager.h"
 
 enum { CPF_Config = 0x4000 };
 enum EFileWrite { FILEWRITE_EvenIfReadOnly = 0x04, FILEWRITE_Append = 0x10 };
@@ -35,26 +36,7 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
-};
-
-extern FOutputDevice *GNull;
-
 class FArchive;
-
-class FFileManager {
-public:
-    virtual ~FFileManager();
-    virtual void Init(UBOOL Startup);
-    virtual FArchive *CreateFileReader(const TCHAR *Filename, DWORD ReadFlags = 0,
-                                       FOutputDevice *Error = GNull);
-    virtual FArchive *CreateFileWriter(const TCHAR *Filename, DWORD WriteFlags = 0,
-                                       FOutputDevice *Error = GNull, INT MaxFileSize = 0);
-};
-
-extern FFileManager *GFileManager;
 
 struct FFrame;
 class UClass;

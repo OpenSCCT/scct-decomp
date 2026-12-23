@@ -12,6 +12,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
@@ -42,11 +43,6 @@ class AActor;
 class APlayerController;
 class UGUIComponent;
 class UGUIPage;
-
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
 
 class UObject : public FUnknown {
 public:
@@ -228,7 +224,6 @@ public:
     DECLARE_NATIVE(execSetEAXStatus)
 };
 
-extern FOutputDevice *GLog;          // 0x10c71aa4
 extern const FVector &GMath_Zero;    // 0x10ccacc0
 
 // UGUIController::MousePressed (RVA 0x156dc0)

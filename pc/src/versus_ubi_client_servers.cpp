@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "versus_ubi_client.h"
 #include "versus_ubi_array_inlines.h"
+#include "versus_windows_sockets.h"
 
 #define UBI_START_PAGE "http://gsconnect.ubisoft.com/gsinit.php?dp=%s&user=%s"
 #define UBI_START_PAGE_GAME "SPLINTERCELL3PCADVERS"
@@ -14,21 +15,6 @@ typedef unsigned int SOCKET;
 typedef void *WSAEVENT;
 
 struct sockaddr;
-struct sockaddr_in {
-    short sin_family;
-    _WORD sin_port;
-    DWORD sin_addr;
-    char sin_zero[8];
-};
-
-struct hostent {
-    char *h_name;
-    char **h_aliases;
-    short h_addrtype;
-    short h_length;
-    char **h_addr_list;
-};
-
 struct WSANETWORKEVENTS {
     long lNetworkEvents;
     int iErrorCode[10];
@@ -84,7 +70,7 @@ INT FUbiClient::DownloadServers(const TCHAR *UserName, ANSICHAR *Answer, INT Siz
     }
     sockaddr_in Addr;
     Addr.sin_family = AF_INET;
-    Addr.sin_addr = *(DWORD *)Host->h_addr_list[0];
+    Addr.sin_addr.s_addr = *(DWORD *)Host->h_addr_list[0];
     Addr.sin_port = htons(HTTP_PORT);
     SOCKET Socket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
     if (Socket == INVALID_SOCKET) {

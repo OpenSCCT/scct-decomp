@@ -72,6 +72,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_output_device.h"
 
 // Most members of the string are recorded units of their own.
 class FString : public TArray<TCHAR> {
@@ -87,14 +88,6 @@ public:
     FString Mid(INT Start, INT Count = 0x7fffffff) const;
 };
 
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    virtual void Flush();
-    void __cdecl Logf(const TCHAR *Format, ...);
-};
-extern FOutputDevice *GError;
 
 class UObject;
 class UClass;

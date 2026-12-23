@@ -12,6 +12,7 @@
 #include "versus_core_exec.h"
 #include "versus_travel_globals.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned int UINT;
 
@@ -89,13 +90,6 @@ UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, INT &Value);
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen);
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FGuid &Guid);
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event);
-    virtual void Flush();
-    void __cdecl Logf(const TCHAR *Format, ...);
-};
 
 // The root of the object classes: 0x28 bytes, 22 virtual functions.
 class UObject {

@@ -8,7 +8,7 @@ inline INT FArray::Add(INT Count, INT ElementSize)
         if (Data == 0)
             Data = GMalloc->Malloc(ArrayMax * ElementSize, FArrayAddTag);
         else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, FArrayTag);
+            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
     }
     return Index;
 }

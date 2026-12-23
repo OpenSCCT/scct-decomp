@@ -4,6 +4,7 @@
 #include "versus_esb_chain_render.h"
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
+#include "versus_core_output_device.h"
 
 // 0x1116c0. This body and the two below follow versus_vd5_item_0349.cpp.
 __declspec(noinline) FLineBatcher::FLineBatcher(FRenderInterface *InRI, UBOOL InZTest)
@@ -14,7 +15,6 @@ __declspec(noinline) FLineBatcher::FLineBatcher(FRenderInterface *InRI, UBOOL In
 }
 
 class FOutputDevice;
-extern FOutputDevice *GError;
 enum EWhere { WHERE_Here };
 inline void *operator new(unsigned int, EWhere *Where) { return Where; }
 

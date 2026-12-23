@@ -1,5 +1,6 @@
 // versus_property_window_keys.cpp -- the focus and the keys of a property window
 #include "versus_property_items.h"
+#include "versus_windows_gdi_types.h"
 
 #define WM_KEYDOWN 0x0100
 #define VK_TAB 0x09
@@ -8,15 +9,6 @@
 #define VK_DOWN 0x28
 #define COLOR_BTNFACE 15
 
-struct tagPAINTSTRUCT {
-    HDC hdc;
-    INT fErase;
-    RECT rcPaint;
-    INT fRestore;
-    INT fIncUpdate;
-    BYTE rgbReserved[32];
-};
-typedef tagPAINTSTRUCT PAINTSTRUCT;
 
 extern "C" {
 __declspec(dllimport) short __stdcall GetKeyState(INT Key);

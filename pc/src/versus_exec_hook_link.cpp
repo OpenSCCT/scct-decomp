@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_feedback_context.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -26,13 +27,6 @@ __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR *Src);
 double __cdecl sqrt(double Value);
 }
 #pragma intrinsic(sqrt)
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, INT Event);
-    void Logf(const TCHAR *Format, ...);
-};
-extern FOutputDevice *GWarn;
 
 extern FNameEntry **NameTable;
 extern TCHAR PathResult[];

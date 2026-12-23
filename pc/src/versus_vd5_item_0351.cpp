@@ -11,6 +11,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 struct FColor
 {
@@ -69,7 +70,6 @@ UObject *StaticConstructObject(UClass *Class, UObject *Outer, INT Name, DWORD Fl
                                UObject *Template, FOutputDevice *Error, UObject *A, UObject *B);
 extern UClass UnnamedBlend_1122a0_Class;    // 0x10cc4470
 extern UObject *GTransientPackage;          // 0x10c925b4
-extern FOutputDevice *GError;               // 0x10c71aa8
 extern void (*GUnnamedHook_cc4574)(UObject *);  // 0x10cc4574
 extern UnnamedBlend_1122a0 *FCanvasUtil_BlendMaterial;  // 0x10c9231c, was a local static
 

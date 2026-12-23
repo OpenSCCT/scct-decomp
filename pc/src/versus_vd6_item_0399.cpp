@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 #pragma pack(push, 4)
 
@@ -55,12 +56,6 @@ class ULevel;
 class UPackageMap;
 class APlayerController;
 struct FFrame;
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR* V, INT Event);
-};
 
 struct FFrame : public FOutputDevice
 {

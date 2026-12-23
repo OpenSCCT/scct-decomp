@@ -16,7 +16,6 @@ extern "C" double sqrt(double);
 
 inline void operator delete(void* Ptr) { GMalloc->Free(Ptr); }
 extern const TCHAR FArrayAddTag[];   // TEXT("FArray::Add")
-extern const TCHAR FArrayTag[];      // TEXT("FArray")
 
 // FArray from Unreal Engine 2; Add is the published add_array (0x44e0),
 // Remove is 0x119c0.
@@ -54,7 +53,7 @@ public:
             if (Data == 0)
                 Data = GMalloc->Malloc(ArrayMax * sizeof(T), FArrayAddTag);
             else
-                Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), FArrayTag);
+                Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
         }
         return Index;
     }

@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_memory_operators.h"
+#include "versus_core_output_device.h"
 
 
 enum { INDEX_NONE = -1 };
@@ -35,11 +36,6 @@ class UChannel : public UObject {
 public:
     virtual ~UChannel();
     BYTE unk_28[0x30];
-};
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const void *Data, INT MsgType);
 };
 
 class UControlChannel : public UChannel, public FOutputDevice {

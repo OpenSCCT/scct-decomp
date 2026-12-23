@@ -1,8 +1,8 @@
 // versus_windows_viewport_open.cpp -- opens a viewport's window and gives it a render device
 #include "versus_windows_viewport.h"
+#include "versus_core_name_table.h"
+#include "versus_windows_gdi_types.h"
 
-struct HDC__;
-typedef HDC__ *HDC;
 struct HIMC__;
 typedef HIMC__ *HIMC;
 
@@ -53,16 +53,6 @@ inline UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, DWORD &Value)
         return 1;
     }
     return 0;
-}
-
-// An entry of the name table with its text, which unreal_name.h leaves out for Versus.
-struct FNameEntryText : public FNameEntry {
-    FNameEntry *HashNext;
-    TCHAR Text[64];
-};
-inline const TCHAR *GetText(FName Name)
-{
-    return ((FNameEntryText *)FName::Names[Name.Index])->Text;
 }
 
 // Reports a failed DirectInput call; only the text's construction is left in this build.
@@ -119,7 +109,7 @@ void UWindowsViewport::OpenWindow(DWORD InParentWindow, UBOOL bTemporary, INT Ne
         ShowWindow(Window->hWnd, SW_SHOWNOACTIVATE);
     }
 
-    if (!RenDev && appStrcmp(GetText(Name), L"VisibiltyViewport") == 0)
+    if (!RenDev && appStrcmp(*Name, L"VisibiltyViewport") == 0)
         TryRenderDevice((EName)0x16, (EName)0xd2, NewX, NewY, 0);
     if (!RenDev)
         TryRenderDevice((EName)0xbf, (EName)0xc8, NewX, NewY, 1);

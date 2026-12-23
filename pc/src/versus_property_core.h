@@ -102,6 +102,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_output_device.h"
 
 // What an empty FString reads as: the pooled L"" of the whole program. The window code's own
 // literals are not pooled, so its units cannot spell this one as a literal.
@@ -131,19 +132,6 @@ public:
     UBOOL Split(const FString &Separator, FString *LeftPart, FString *RightPart,
         UBOOL bRight = 0) const;
 };
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    virtual void Flush() = 0;
-
-    void Log(EName Event, const TCHAR *Text);
-    void Log(const TCHAR *Text);
-    void Log(const FString &Text);
-    void Logf(EName Event, const TCHAR *Format, ...);
-    void Logf(const TCHAR *Format, ...);
-};
-extern FOutputDevice *GNull;
 
 // One section of a configuration file: its keys may repeat.
 class TMultiMap_FString {

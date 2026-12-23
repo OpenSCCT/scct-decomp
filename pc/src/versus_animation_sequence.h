@@ -2,7 +2,7 @@
 #ifndef VERSUS_ANIMATION_SEQUENCE_H
 #define VERSUS_ANIMATION_SEQUENCE_H
 #include "versus_build.h"
-#include "unreal_name.h"
+#include "versus_core_names.h"
 #include "versus_static_mesh_arrays.h"
 class UObject;
 class UAnimNotify;

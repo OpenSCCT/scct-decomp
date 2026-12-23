@@ -1,24 +1,24 @@
 // Work item 0219: UDelegateProperty virtuals (RVA 0x54940-0x54c58).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 #include "versus_integer_types.h"
 #include "versus_core_archive.h"
 
 class UObject;
 class UPackageMap;
 
-struct FNameEntry
+template<class T> class TArray
 {
-    BYTE unk_0[0xc];
-    TCHAR Name[1];
+public:
+    T *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    T &operator()(INT i) { return Data[i]; }
 };
-extern FNameEntry **GNames_Data;     // FName::Names.Data
 
-struct FName
-{
-    INT Index;
-    const TCHAR *operator*() const { return GNames_Data[Index]->Name; }
-};
+#include "versus_core_name_table.h"
+
 
 class UObject
 {

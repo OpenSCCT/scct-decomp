@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -46,11 +47,6 @@ public:
 
 class UObject;
 class UStruct;
-
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
 
 struct FFrame : public FOutputDevice {
     UStruct *Node;

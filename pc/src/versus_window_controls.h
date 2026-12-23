@@ -13,12 +13,12 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_windows_gdi_types.h"
 
 typedef unsigned short WORD;
 typedef struct HWND__ *HWND;
 typedef unsigned int UINT, WPARAM;
 typedef long LONG, LPARAM, LRESULT;
-typedef LRESULT (__stdcall *WNDPROC)(HWND, UINT, WPARAM, LPARAM);
 
 #if defined(WINDOW_PROPERTIES) || defined(WINDOW_WIZARD)
 

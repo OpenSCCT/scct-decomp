@@ -5,6 +5,7 @@
 // follows RVA 0x177e0 as far as its parameters are read.
 #include "versus_core_class_serialize.h"
 #include "versus_core_archive.h"
+#include "versus_core_field_iterator.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -60,8 +61,6 @@ SERIALIZE_ARRAY(FName)
 
 class UField : public UObject {
 public:
-    virtual UStruct *GetInheritanceSuper();
-
     UField *SuperField;
     UField *Next;
 };
@@ -100,46 +99,20 @@ inline UBOOL IsA(UObject *Object, UClass *Base)
     return 0;
 }
 
-struct FStructLinks {
-    BYTE       unk_0[0x30];
-    UField    *Children;                    // +0x30
-    BYTE       unk_34[0x64 - 0x34];
-    UProperty *ConstructorLink;             // +0x64
-};
-#define GetLinks(Struct) ((FStructLinks *)(Struct))
-
-template<class T> class TFieldIterator {
-public:
-    TFieldIterator(UStruct *InStruct)
-        : Struct(InStruct), Field(InStruct ? GetLinks(InStruct)->Children : 0)
-    {
-        IterateToNext();
-    }
-    operator UBOOL() { return Field != 0; }
-    void operator++()
-    {
-        Field = Field->Next;
-        IterateToNext();
-    }
-    T *operator*() { return (T *)Field; }
-    T *operator->() { return (T *)Field; }
-    __declspec(noinline) void IterateToNext()
-    {
-        while (Struct) {
-            while (Field) {
-                if (IsA(Field, T::StaticClass()))
-                    return;
-                Field = Field->Next;
-            }
-            Struct = ((UField *)Struct)->GetInheritanceSuper();
-            if (Struct)
-                Field = GetLinks(Struct)->Children;
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
+{
+    while (Struct) {
+        while (Field) {
+            if (IsA(Field, T::StaticClass()))
+                return;
+            Field = Field->Next;
         }
+        Struct = Struct->GetInheritanceSuper();
+        if (Struct)
+            Field = Struct->Children;
     }
-
-    UStruct *Struct;
-    UField  *Field;
-};
+}
 
 // UObject::InitProperties
 __declspec(noinline) void UObject::InitProperties(BYTE *Data, INT DataCount,
@@ -170,7 +143,7 @@ __declspec(noinline) void UObject::InitProperties(BYTE *Data, INT DataCount,
         }
     }
     if (DefaultsClass) {
-        for (UProperty *It = GetLinks(DefaultsClass)->ConstructorLink; It;
+        for (UProperty *It = DefaultsClass->ConstructorLink; It;
              It = It->ConstructorLinkNext) {
             if (It->Offset < DefaultsCount) {
                 appMemzero(Data + It->Offset, It->GetSize());

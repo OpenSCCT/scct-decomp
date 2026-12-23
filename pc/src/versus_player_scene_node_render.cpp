@@ -13,8 +13,8 @@
 #include "versus_solid_color_texture.h"
 #include "versus_global_temp_objects.h"
 #include "versus_stats_data.h"
+#include "versus_core_output_device.h"
 
-extern FOutputDevice *GError;
 #include "versus_object_factory.h"
 #include "versus_core_globals.h"
 extern UObject *GObjTransientPkg;

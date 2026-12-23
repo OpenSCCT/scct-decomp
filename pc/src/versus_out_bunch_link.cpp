@@ -11,7 +11,6 @@
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
-extern const TCHAR FArrayTag[];    // L"FArray"
 
 class FArray
 {
@@ -26,7 +25,7 @@ public:
         if (!ArrayMax)
             Data = 0;
         else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArrayTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray");
     }
     ~FArray();
 };

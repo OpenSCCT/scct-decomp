@@ -3,7 +3,7 @@
 #define VERSUS_VERTEX_MESH_ARCHIVE_TYPES_H
 
 #include "versus_build.h"
-#include "unreal_name.h"
+#include "versus_core_names.h"
 #include "unreal_math.h"
 #include "versus_static_mesh_arrays.h"
 #include "versus_archive.h"

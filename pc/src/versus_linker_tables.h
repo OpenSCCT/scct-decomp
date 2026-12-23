@@ -9,6 +9,7 @@
 #include "versus_app_memzero.h"
 #include "versus_core_archive.h"
 #include "versus_core_globals.h"
+#include "versus_core_file_manager.h"
 
 class FLazyLoader;
 
@@ -92,18 +93,6 @@ FArchive &operator<<(FArchive &Ar, FObjectExport &Export);
 
 extern INT GObjBeginLoadCount;
 extern INT GImportCount;
-
-class FFileManager {
-public:
-    virtual void VirtualSlot0() = 0;
-    virtual void VirtualSlot1() = 0;
-    virtual FArchive *CreateFileReader(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error,
-                                       DWORD unk_3) = 0;
-    virtual FArchive *CreateFileWriter(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error,
-                                       DWORD unk_3) = 0;
-};
-extern FFileManager *GFileManager;
-extern FOutputDevice *GThrow;       // throws the text it is given; the name is invented
 
 class ULinker : public UObject {
 public:

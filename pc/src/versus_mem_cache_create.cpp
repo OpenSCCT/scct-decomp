@@ -1,7 +1,6 @@
 // versus_mem_cache_create.cpp -- FMemCache: finding and claiming room for a block
 #include "versus_mem_cache.h"
-
-extern FOutputDevice *GLog;
+#include "versus_core_output_device.h"
 
 // FMemCache::CreateNewFreeSpace: noinline because retail calls it from Create
 __declspec(noinline) inline void FMemCache::CreateNewFreeSpace(BYTE *Start, BYTE *End, FCacheItem *Prev, FCacheItem *Next, INT Segment)

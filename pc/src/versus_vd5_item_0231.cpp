@@ -6,6 +6,7 @@
 // is absent in this build).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 
 #pragma pack(push, 4)
@@ -27,12 +28,6 @@ public:
     FString operator+(const TCHAR *Text) const;         // 0x4990
     FString operator+(const FString &Str) const;        // 0xca00
     const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, INT Event);
 };
 
 struct FFrame;

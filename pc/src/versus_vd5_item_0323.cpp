@@ -3,19 +3,12 @@
 // in ECX, Ar in EAX, this on the stack (ret 4).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
+#include "versus_core_feedback_context.h"
 
-
-enum EName { NAME_ExecWarning = 0x238 };
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR* V, EName Event) = 0;
-    virtual void Flush() = 0;
-    void Logf(EName Event, const TCHAR* Fmt, ...);     // RVA 0x11850 (this in EBX, Event in EAX)
-};
 
 class FArray
 {
@@ -69,10 +62,7 @@ class FFeedbackContext;
 class AActor { public: BYTE unk_0[0x1a4]; ULevel* XLevel; };
 
 extern UClass UTextBuffer_PrivateStaticClass;          // 0x10cc9ff0
-class FName { public: INT Index; FName(INT N) : Index(N) {} };
-enum { NAME_None = 0 };
 extern UObject* GObjTransientPkg;                      // UObject::GObjTransientPkg, 0x10c925b4
-extern FFeedbackContext* GWarn;                        // 0x10c946bc
 extern UObjectArray GObjRoot;                          // UObject::GObjRoot, 0x10cc9ea4
 
 class UFactory;
@@ -116,39 +106,6 @@ void UViewport::ExecMacro(const TCHAR* Filename, FOutputDevice& Ar)
 }
 
 // ---- Stand-in bodies for LTCG callees (so the linker picks retail conventions) ----
-extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR*, unsigned int, const TCHAR*, char*);
-struct FNameEntry { INT Index; DWORD Flags; };
-extern FNameEntry** FName_Names;
-extern INT FName_Initialized;
-const TCHAR* appStrfind(const TCHAR* Str, const TCHAR* Find);
-extern const TCHAR Text_Logf[];
-extern const TCHAR Text_NOFLUSH[];
-// UE2 ParseParam (retail 0x121c0: Stream in EDI, Param in ESI).
-__declspec(noinline) UBOOL ParseParam(const TCHAR* Stream, const TCHAR* Param)
-{
-    const TCHAR* Start = Stream;
-    if (*Stream)
-    {
-        while ((Start = appStrfind(Start + 1, Param)) != 0)
-        {
-            if (Start > Stream && (Start[-1] == '-' || Start[-1] == '/'))
-                return 1;
-        }
-    }
-    return 0;
-}
-__declspec(noinline) void FOutputDevice::Logf(EName Event, const TCHAR* Fmt, ...)
-{
-    if (!FName_Initialized || !(FName_Names[Event]->Flags & 0x1000))
-    {
-        TCHAR* Buffer = (TCHAR*)GMalloc->Malloc(0x10000, Text_Logf);
-        _vsnwprintf(Buffer, 0x8000, Fmt, (char*)(&Fmt + 1));
-        Serialize(Buffer, Event);
-        GMalloc->Free(Buffer);
-    }
-    if (!ParseParam(GCmdLine, Text_NOFLUSH))
-        Flush();
-}
 
 __declspec(noinline) UBOOL ParseLine(const TCHAR** Stream, TCHAR* Result, INT MaxLen, UBOOL Exact)
 {
@@ -222,7 +179,7 @@ __declspec(noinline) UBOOL ParseToken(const TCHAR *&Str, TCHAR *Result, INT MaxL
 // Scaffolding: the EXEC branch of UViewport::Exec (0x10b3b0), the retail caller.
 UBOOL Driver_10bb40(UViewport* V, const TCHAR* Cmd, FOutputDevice* Ar)
 {
-    Escape(&GWarn); Escape(&GObjRoot); Escape(&GObjTransientPkg); Escape(&GMalloc); Escape(&FName_Names); Escape(&FName_Initialized);
+    Escape(&GWarn); Escape(&GObjRoot); Escape(&GObjTransientPkg); Escape(&GMalloc);
     TCHAR Filename[1024];
     if (ParseToken(Cmd, Filename, 1024, 0))
         V->ExecMacro(Filename, *Ar);

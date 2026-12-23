@@ -10,17 +10,9 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
+#include "versus_core_output_device.h"
 
 typedef char *va_list;
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-    virtual void Flush();
-    void Log(const TCHAR *S);
-    void Logf(const TCHAR *Fmt, ...);
-};
 
 // Neutral stand-ins for the SCCT log filter state Log reads.
 struct FLogFilter { INT unk_0[1]; DWORD Flags; };

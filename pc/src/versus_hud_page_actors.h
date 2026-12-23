@@ -10,6 +10,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 // The untyped storage of every dynamic array.
 class FArray {
@@ -62,11 +63,6 @@ class UFunction;
 class USound;
 class UPrimitive;
 class UMaterial;
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-};
 
 class UObject : public FUnknown {
 public:

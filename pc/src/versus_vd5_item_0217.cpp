@@ -14,6 +14,7 @@
 #include "versus_core_globals.h"
 #include "versus_travel_globals.h"
 #include "versus_core_field_iterator.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned int size_t;
 typedef char *va_list;
@@ -92,21 +93,6 @@ FString &FString::operator=(const TCHAR *Other)
     return *this;
 }
 #pragma auto_inline(on)
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-    virtual void Flush();
-    void Log(const TCHAR *S)
-    {
-        if (!FName::SafeSuppressed(NAME_Log))
-            Serialize(S, NAME_Log);
-        if (!ParseParam(GCmdLine, Text_LogFlushParam))
-            Flush();
-    }
-    void Logf(const TCHAR *Fmt, ...);
-};
 
 // Stand-in for retail 0x118d0 (SCCT's Logf with a heap buffer), shaped like
 // retail so the link gives it the same convention (`this` in EBX).

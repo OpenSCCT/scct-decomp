@@ -14,6 +14,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
+#include "versus_core_output_device.h"
 
 typedef char *va_list;
 typedef unsigned int size_t;
@@ -145,14 +146,6 @@ public:
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result = 0);
     BYTE PadObj[0x24];
     UFunction *FindFunctionChecked(FName InName, INT Global = 0); // retail 0x16830
-};
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-    virtual void Flush();
-    void Logf(const TCHAR *Fmt, ...);
 };
 
 extern UBOOL GLogFilterActive;

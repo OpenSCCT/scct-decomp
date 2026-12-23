@@ -10,8 +10,8 @@
 #include "versus_canvas_materials.h"
 #include "versus_solid_color_texture.h"
 #include "versus_global_temp_objects.h"
+#include "versus_core_output_device.h"
 
-extern FOutputDevice *GError;
 #include "versus_object_factory.h"
 extern UObject *GObjTransientPkg;
 extern UGlobalTempObjects *GGlobalTempObjects;

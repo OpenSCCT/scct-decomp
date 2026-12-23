@@ -13,6 +13,7 @@
 #include "unreal_types.h"
 #include "versus_core_notify_hook.h"
 #include "versus_app_instance.h"
+#include "versus_windows_gdi_types.h"
 
 class UClass;
 class UStruct;
@@ -231,11 +232,8 @@ typedef unsigned int UINT;
 typedef long LONG;
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
-typedef struct HDC__ *HDC;
-typedef struct HBRUSH__ *HBRUSH;
 typedef struct HMENU__ *HMENU;
 typedef struct HINSTANCE__ *HINSTANCE;
-typedef LONG (__stdcall *WNDPROC)(HWND, UINT, UINT, LONG);
 struct tagCOPYDATASTRUCT;
 typedef tagCOPYDATASTRUCT COPYDATASTRUCT;
 

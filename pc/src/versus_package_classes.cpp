@@ -1,7 +1,7 @@
 // Construct each package's stock UClass objects in the order used by its native registrar.
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "unreal_name.h"
+#include "versus_core_names.h"
 #include "versus_core_guid.h"
 
 enum ENativeConstructor { EC_NativeConstructor };
@@ -19,36 +19,6 @@ public:
 
 inline void *operator new(unsigned int, void *Storage) { return Storage; }
 
-static const EName NAME_WindowManager = (EName)16;
-static const EName NAME_WindowsViewport = (EName)18;
-static const EName NAME_IpDrv = (EName)25;
-static const EName NAME_ESBChainActor = (EName)26;
-static const EName NAME_ESBPatchActor = (EName)27;
-static const EName NAME_ESBRopeActor = (EName)28;
-static const EName NAME_ESBStripDoorActor = (EName)29;
-static const EName NAME_ESBPatch = (EName)30;
-static const EName NAME_ESBRope = (EName)31;
-static const EName NAME_ESBStripDoor = (EName)32;
-static const EName NAME_ESBChain = (EName)33;
-static const EName NAME_SoftBody = (EName)179;
-static const EName NAME_GameService = (EName)184;
-static const EName NAME_GameServiceSubsystem = (EName)185;
-static const EName NAME_Window = (EName)190;
-static const EName NAME_D3DDrv = (EName)191;
-static const EName NAME_UNIAudio = (EName)192;
-static const EName NAME_WinDrv = (EName)193;
-static const EName NAME_WindowsClient = (EName)198;
-static const EName NAME_D3DRenderDevice = (EName)200;
-static const EName NAME_PCSaveGameDevice = (EName)202;
-static const EName NAME_UNIAudioSubsystem = (EName)207;
-static const EName NAME_TcpNetDriver = (EName)209;
-static const EName NAME_System = (EName)598;
-static const EName NAME_Menus = (EName)2002;
-static const EName NAME_MenuManager = (EName)2029;
-static const EName NAME_UdpLink = (EName)40164;
-static const EName NAME_InternetLink = (EName)40165;
-static const EName NAME_TcpLink = (EName)40198;
-static const EName NAME_TcpipConnection = (EName)134199;
 
 enum { NativeClassObjectFlags = 0x04084004 };
 

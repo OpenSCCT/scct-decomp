@@ -1,24 +1,19 @@
 // versus_uniaudio_playing_sounds.cpp -- listing the sounds that are playing for the script
+#include "versus_build.h"
+#include "versus_core_names.h"
 #include "versus_uniaudio_subsystem.h"
+#include "versus_core_name_table.h"
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *A, const TCHAR *B);
 extern "C" double log(double X);
 extern "C" double sqrt(double X);
 FLOAT FDistSquared(const FVector &V1, const FVector &V2);
 
-// An entry of the name table, with the text the shared header leaves out for this executable.
-struct FNameEntryText : public FNameEntry {
-    INT   unk_8;
-    TCHAR Name[1];                      // +0xc
-};
-
-extern TArray<FNameEntry *> FName_Names;
-
 // UObject::GetName. The name is the unnamed member at +0x20 of the shared header.
 inline const TCHAR *UObject::GetName() const
 {
     const FName &Name = *(const FName *)unk_20;
-    FNameEntryText *Entry = (FNameEntryText *)FName_Names(Name.Index);
+    FNameEntry *Entry = FName::Names(Name.Index);
     return Entry->Name;
 }
 

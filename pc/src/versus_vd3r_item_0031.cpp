@@ -19,6 +19,7 @@
 #include "versus_core_names.h"
 #include "versus_memory_operators.h"
 #include "versus_app_instance.h"
+#include "versus_core_file_manager.h"
 
 typedef unsigned short WORD;
 typedef struct HWND__ *HWND;
@@ -229,18 +230,6 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
-class FFileManager
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Flush(const TCHAR *Filename, INT A, INT B);   // slot 5
-};
-extern FFileManager *GFileManager;       // retail 0x10c71ab4
-
 const TCHAR *appPackage();          // RVA 0xe6d0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameX(void *, TCHAR *, unsigned long);  // 0x10c74b98
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -318,7 +307,7 @@ INT UnnamedDialog_6d90::OnOk()
     if (DefaultResCheck.IsChecked())
         Params += L" -defaultres";
     if (IniCheck.IsChecked())
-        GFileManager->Flush(*(FString(appPackage()) + L".ini"), 0, 0);
+        GFileManager->Delete(*(FString(appPackage()) + L".ini"), 0, 0);
     if (NoMMXCheck.IsChecked())
         Params += L" -nommx -nokni -nok6";
     if (NoJoyCheck.IsChecked())

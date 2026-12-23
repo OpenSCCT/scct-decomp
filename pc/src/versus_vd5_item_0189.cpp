@@ -3,6 +3,7 @@
 // not recovered, so it is named USoftBodyObject_e1ee0 (neutral name).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 
 #define SLOT(n) virtual void Slot##n();
@@ -16,11 +17,6 @@ public:
 };
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
 extern Native GNatives[];
-
-struct FOutputDevice {
-    void *vtbl;
-    // This build has no bSuppressEventTag: FFrame::Object sits at +8.
-};
 
 struct FFrame : public FOutputDevice {
     void *Node;

@@ -1,17 +1,13 @@
 // versus_hud_remove_objective.cpp -- SBase.SHud RemoveObjective script native
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 
 enum { INDEX_NONE = -1 };
 
 class UObject;
 struct FFrame;
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
-};
 
 class UObject {
 };

@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "versus_file_manager.h"
 #include "versus_core_globals.h"
+#include "versus_core_file_manager.h"
 
 struct SYSTEMTIME {
     _WORD wYear;
@@ -30,7 +31,6 @@ const TCHAR *appTimestamp();
 
 #define ARRAY_COUNT(Array) (sizeof(Array) / sizeof((Array)[0]))
 
-extern FFileManager *GFileManager;
 extern UBOOL GInCriticalLog;                // the function's own guard
 extern FOutputDevice *GLogHook;             // a second device that gets every line
 

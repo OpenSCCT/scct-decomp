@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 class __single_inheritance UObject;
 class UStruct;
@@ -23,12 +24,6 @@ struct FVector
 };
 
 FLOAT appSqrt(FLOAT F);
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, INT Event);
-};
 
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
 extern Native GNatives[];

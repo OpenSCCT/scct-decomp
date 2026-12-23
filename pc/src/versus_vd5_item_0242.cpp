@@ -2,6 +2,7 @@
 // AController::execGotoState and five script event thunks (LTCG, this in ESI).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -10,30 +11,18 @@ class UState;
 class UClass;
 class UFunction;
 
-enum EName { NAME_None = 0, NAME_Begin = 100, NAME_PROBEMIN = 300, NAME_Auto = 690 };
 enum EGotoState { GOTO_Abort = 0, GOTO_Success = 1 };
 
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[64];
-};
-
-class FName
+template<class T> class TArray
 {
 public:
-    INT Index;
-    static FNameEntry **Names;   // FName::Names.Data, 0x10cc9e5c
-    FName() {}
-    FName(EName N) : Index(N) {}
-    FName(const FName &O) : Index(O.Index) {}
-    INT GetIndex() const { return Index; }
-    const TCHAR *operator*() const { return Names[Index]->Name; }
-    UBOOL operator==(const FName &O) const { return Index == O.Index; }
-    UBOOL operator!=(const FName &O) const { return Index != O.Index; }
+    T *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    T &operator()(INT i) { return Data[i]; }
 };
+
+#include "versus_core_name_table.h"
 
 struct FFrame
 {
@@ -95,9 +84,7 @@ void debugf(const TCHAR *Fmt, ...);   // 0x118d0
 #define P_GET_UBOOL_OPTX(v, def) UBOOL v = def; Stack.Step(Stack.Object, &v);
 #define P_FINISH Stack.Code++;
 
-// Event names: probe names 340..344 and name 0xf29; the real names are not
-// recovered, so they are named by index.
-#define PROBE_BIT(N) ((QWORD)1 << ((N) - NAME_PROBEMIN))
+#define PROBE_BIT(N) ((QWORD)1 << ((N) - NAME_ProbeFirst))
 
 class AController : public UObject
 {
@@ -107,11 +94,11 @@ public:
 
     void execGotoState(FFrame &Stack, void *Result);
     UBOOL IsProbing(INT N) { return !StateFrame || (StateFrame->ProbeMask & PROBE_BIT(N)); }
-    void eventProbe344(INT A);
-    void eventProbe340(INT A);
-    void eventProbe341();
-    void eventProbe342(INT A, INT B);
-    void eventEvent_f29(INT A);
+    void eventSeeMonster(INT A);
+    void eventSeePlayer(INT A);
+    void eventEnemyNotVisible();
+    void eventHearNoise(INT A, INT B);
+    void eventClientSetViewTarget(INT A);
 };
 
 // RVA 0xf1f20
@@ -140,58 +127,58 @@ void AController::execGotoState(FFrame &Stack, void *Result)
 
 #pragma auto_inline(off)
 // RVA 0xf2070 (LTCG: this in ESI)
-void AController::eventProbe344(INT A)
+void AController::eventSeeMonster(INT A)
 {
-    if (IsProbing(344)) {
+    if (IsProbing(NAME_SeeMonster)) {
         struct { INT A; } Parms;
         Parms.A = A;
-        ProcessEvent(FindFunctionChecked(FName((EName)344)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_SeeMonster), &Parms);
     }
 }
 
 // RVA 0xf20c0 (LTCG: this in ESI)
-void AController::eventProbe340(INT A)
+void AController::eventSeePlayer(INT A)
 {
-    if (IsProbing(340)) {
+    if (IsProbing(NAME_SeePlayer)) {
         struct { INT A; } Parms;
         Parms.A = A;
-        ProcessEvent(FindFunctionChecked(FName((EName)340)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_SeePlayer), &Parms);
     }
 }
 
 // RVA 0xf2110 (LTCG: this in ESI)
-void AController::eventProbe341()
+void AController::eventEnemyNotVisible()
 {
-    if (IsProbing(341))
-        ProcessEvent(FindFunctionChecked(FName((EName)341)), 0);
+    if (IsProbing(NAME_EnemyNotVisible))
+        ProcessEvent(FindFunctionChecked(NAME_EnemyNotVisible), 0);
 }
 
 // RVA 0xf2150 (LTCG: this in ESI)
-void AController::eventProbe342(INT A, INT B)
+void AController::eventHearNoise(INT A, INT B)
 {
-    if (IsProbing(342)) {
+    if (IsProbing(NAME_HearNoise)) {
         struct { INT A; INT B; } Parms;
         Parms.A = A;
         Parms.B = B;
-        ProcessEvent(FindFunctionChecked(FName((EName)342)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_HearNoise), &Parms);
     }
 }
 
 // RVA 0xf21a0 (LTCG: this in ESI, A in EAX)
-void AController::eventEvent_f29(INT A)
+void AController::eventClientSetViewTarget(INT A)
 {
     struct { INT A; } Parms;
     Parms.A = A;
-    ProcessEvent(FindFunctionChecked(FName((EName)0xf29)), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_ClientSetViewTarget), &Parms);
 }
 
 #pragma auto_inline(on)
 
 // ---- Scaffolding for the LTCG link, not part of the unit ----
-void Driver_f2070(AController *C, INT A) { C->eventProbe344(A); }
-void Driver_f20c0(AController *C, INT A) { C->eventProbe340(A); }
-void Driver_f2110(AController *C) { C->eventProbe341(); }
-void Driver_f2150(AController *C, INT A, INT B) { C->eventProbe342(A, B); }
-void Driver_f21a0(AController *C, INT A) { C->eventEvent_f29(A); }
+void Driver_f2070(AController *C, INT A) { C->eventSeeMonster(A); }
+void Driver_f20c0(AController *C, INT A) { C->eventSeePlayer(A); }
+void Driver_f2110(AController *C) { C->eventEnemyNotVisible(); }
+void Driver_f2150(AController *C, INT A, INT B) { C->eventHearNoise(A, B); }
+void Driver_f21a0(AController *C, INT A) { C->eventClientSetViewTarget(A); }
 void Escape(void *);
 void Driver_f1f20() { Escape(&FName::Names); GNatives[0] = (Native)&AController::execGotoState; }

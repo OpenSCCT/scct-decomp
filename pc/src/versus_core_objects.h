@@ -59,6 +59,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_feedback_context.h"
 
 // The dynamic string; its members are recorded units of their own.
 class FString {
@@ -79,15 +80,6 @@ public:
     INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
 };
 
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    virtual void Flush();
-    void Logf(const TCHAR *Format, ...);
-};
-extern FOutputDevice *GError;
-extern FOutputDevice *GWarn;
 
 class UObject;
 class UClass;

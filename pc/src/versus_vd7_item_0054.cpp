@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
+#include "versus_core_output_device.h"
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
@@ -17,11 +18,6 @@ struct FVector {
     FVector() {}
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
     UBOOL IsZero() const { return X == 0.0f && Y == 0.0f && Z == 0.0f; }
-};
-
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
 };
 
 class UObject : public FUnknown {

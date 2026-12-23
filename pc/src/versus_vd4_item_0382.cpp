@@ -22,7 +22,6 @@ class FLazyLoader;
 // AR_INDEX serialization (retail 0x1ea40).
 FArchive& SerializeCompactIndex(FArchive& Ar, INT& Value);
 
-extern const TCHAR FArrayTag[];
 class FArray
 {
 public:
@@ -33,7 +32,7 @@ public:
         if (Data == 0)
         {
             if (ArrayMax)
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, FArrayTag);
+                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray");
         }
         else if (ArrayMax)
             Realloc(ElementSize);

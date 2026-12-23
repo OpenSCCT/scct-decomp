@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_output_device.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -53,11 +54,6 @@ public:
     BYTE unk_04[0x24];
 
     class UFunction *FindFunctionChecked(INT NameIndex, INT Strict = 0);
-};
-
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
 };
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);

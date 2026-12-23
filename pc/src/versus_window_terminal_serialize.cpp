@@ -1,17 +1,12 @@
 // versus_window_terminal_serialize.cpp -- how a terminal window shows the lines of a log
 #include "versus_window_objects.h"
+#include "versus_core_output_device.h"
 
 #define WM_SETREDRAW 0x000b
 #define EM_SETSEL 0x00b1
 #define EM_SCROLLCARET 0x00b7
 #define EM_GETLINECOUNT 0x00ba
 #define EM_LINEINDEX 0x00bb
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    virtual void Flush();
-};
 
 class WEdit : public WControl {
 public:

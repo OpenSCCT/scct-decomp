@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -87,7 +88,6 @@ template <class T> T *Cast(UObject *Object)
     return 0;
 }
 
-extern FOutputDevice *GError;
 extern UObject *GObjTransientPkg;
 
 // versus_construct_object.h declares the same helper force-inline.

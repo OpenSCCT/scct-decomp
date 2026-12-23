@@ -3,6 +3,7 @@
 #define VERSUS_SKELETAL_ANIMATION_INSTANCE_H
 
 #include "versus_build.h"
+#include "versus_core_names.h"
 #include "versus_mesh_instance.h"
 #include "versus_registration_arrays.h"
 #include "versus_mesh_animation_channels.h"

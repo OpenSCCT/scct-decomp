@@ -30,8 +30,8 @@ void FStats::Clear()
 #include "versus_commandlet.h"
 #include "versus_core_globals.h"
 #include "versus_core_config_cache.h"
+#include "versus_core_output_device.h"
 
-extern FOutputDevice* GError;
 extern UObject* GObjTransientPkg;
 extern DWORD GUnknown_96910;
 

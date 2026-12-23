@@ -15,6 +15,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
 #include "versus_core_class_flags.h"
+#include "versus_core_output_device.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl fabs(double Value);
@@ -2606,7 +2607,6 @@ public:
 };
 
 class FOutputDevice;
-extern FOutputDevice *GLog;
 
 class UAudioSubsystem : public UObject, public FExec {
 };

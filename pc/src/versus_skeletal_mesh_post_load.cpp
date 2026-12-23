@@ -1,6 +1,6 @@
 // versus_skeletal_mesh_post_load.cpp -- finishing a skeletal mesh once its package is loaded
 #include "versus_build.h"
-#include "unreal_name.h"
+#include "versus_core_names.h"
 
 // UObject::ObjectFlags bits, by the names their tests and error messages suggest.
 enum {

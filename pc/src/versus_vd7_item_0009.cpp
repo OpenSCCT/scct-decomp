@@ -10,6 +10,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 #define INDEX_NONE -1
 #define RESULT_DECL void *const Result
@@ -48,12 +49,6 @@ public:
     void *Data;
     INT ArrayNum;
     INT ArrayMax;
-};
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, INT Event);
 };
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);

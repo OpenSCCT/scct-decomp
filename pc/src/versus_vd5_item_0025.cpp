@@ -7,6 +7,17 @@
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscat(TCHAR* Dest, const TCHAR* Src);
 INT appSprintf(TCHAR* Dest, const TCHAR* Fmt, ...);
 
+template<class T> class TArray
+{
+public:
+    T *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    T &operator()(INT i) { return Data[i]; }
+};
+
+#include "versus_core_name_table.h"
+
 class FString {
 public:
     FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
@@ -21,12 +32,11 @@ protected:
     INT ArrayMax;
 };
 
-extern FNameEntry** FName_Names;                     // FName::Names.Data
 
 class UObject {
 public:
     void GetPathName(UObject* StopOuter, TCHAR* Str) const;   // RVA 0x15d90
-    const TCHAR* GetName() const { return FName_Names[Name]->Name; }
+    const TCHAR* GetName() const { return FName::Names(Name)->Name; }
     void* VTable;
     INT Index;
     UObject* HashNext;
@@ -101,7 +111,7 @@ FString UnnamedClass_58130::GetEntryPath(INT Index, const TCHAR* Prefix)
     {
         if (i != Index + 1)
             Result = FString(Str_58130_A) + Str_58130_B + Result;
-        Result = FString(FName_Names[Entries[i - 1].Name]->Name) + Result;
+        Result = FString(FName::Names(Entries[i - 1].Name)->Name) + Result;
     }
     INT Type = Entries[Index].Type;
     INT* NamePtr;
@@ -111,11 +121,11 @@ FString UnnamedClass_58130::GetEntryPath(INT Index, const TCHAR* Prefix)
         NamePtr = &Array78[-Type - 1].Name;
     else
     {
-        Index = 0x2a5;
+        Index = NAME_Class;
         NamePtr = &Index;
     }
     INT TypeName = *NamePtr;
     if (!Prefix)
         Prefix = GetObjectPath(Owner);
-    return FString(FName_Names[TypeName]->Name) + Str_58130_C + Prefix + Str_58130_D + Result;
+    return FString(FName::Names(TypeName)->Name) + Str_58130_C + Prefix + Str_58130_D + Result;
 }

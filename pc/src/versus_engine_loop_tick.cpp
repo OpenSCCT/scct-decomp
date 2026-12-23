@@ -9,26 +9,13 @@
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
 #include "versus_timing.h"
+#include "versus_windows_gdi_types.h"
 
 typedef void *HANDLE;
 
 struct LARGE_INTEGER {
     DWORD LowPart;
     INT HighPart;
-};
-
-struct POINT {
-    INT x;
-    INT y;
-};
-
-struct MSG {
-    HANDLE hwnd;
-    DWORD message;
-    DWORD wParam;
-    INT lParam;
-    DWORD time;
-    POINT pt;
 };
 
 enum { WM_QUIT = 0x12, PM_REMOVE = 1 };

@@ -2,8 +2,7 @@
 #include "versus_build.h"
 #include "versus_native_class_init.h"
 #include "versus_output_device.h"
-
-extern FOutputDevice *GWarn;
+#include "versus_core_feedback_context.h"
 
 enum { TEXT_Marker = 0xa7 };        // the section sign that opens an object's "(index)" mark
 

@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -84,11 +85,6 @@ struct FFrame;
 struct FStateFrame;
 
 #define RESULT_DECL void *const Result
-
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
 
 struct FCheckResult {
     FCheckResult *Next;

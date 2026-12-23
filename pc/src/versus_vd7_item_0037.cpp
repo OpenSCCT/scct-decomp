@@ -11,6 +11,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -222,12 +223,6 @@ template <class T> inline T *Cast(UObject *Src)
 {
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
 }
-
-class __declspec(novtable) FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];

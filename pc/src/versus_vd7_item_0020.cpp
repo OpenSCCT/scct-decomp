@@ -4,16 +4,12 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 struct FGuid;
 struct FFrame;
 
 #define RESULT_DECL void *const Result
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
 
 class UObject : public FUnknown {
 public:

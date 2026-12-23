@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
+#include "versus_core_file_manager.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -22,7 +23,6 @@ __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
 extern const TCHAR FArrayAddTag[];      // L"FArray::Add"
-extern const TCHAR FArrayTag[];         // L"FArray"
 
 class FArray {
 public:
@@ -41,7 +41,7 @@ public:
     void Realloc(INT ElementSize)
     {
         Data = !Data ? GMalloc->Malloc(ArrayMax * ElementSize, FArrayAddTag)
-                     : GMalloc->Realloc(Data, ArrayMax * ElementSize, FArrayTag);
+                     : GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
     }
     void Empty(INT ElementSize, INT Slack);
     void Remove(INT Index, INT Count, INT ElementSize);
@@ -89,24 +89,6 @@ public:
 
     const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
 };
-
-class FFileManager {
-public:
-    virtual void Virtual00() = 0;
-    virtual void Virtual01() = 0;
-    virtual void Virtual02() = 0;
-    virtual void Virtual03() = 0;
-    virtual void Virtual04() = 0;
-    virtual UBOOL Delete(const TCHAR *Filename, UBOOL bRequireExists, UBOOL bEvenReadOnly) = 0;
-    virtual void Virtual06() = 0;
-    virtual void Virtual07() = 0;
-    virtual void Virtual08() = 0;
-    virtual void Virtual09() = 0;
-    virtual void Virtual10() = 0;
-    virtual void Virtual11() = 0;
-    virtual TArray<FString> FindFiles(const TCHAR *Filename, UBOOL bFiles, UBOOL bDirs) = 0;
-};
-extern FFileManager *GFileManager;
 
 struct FPlatformInfo {
     INT unk_0[13];

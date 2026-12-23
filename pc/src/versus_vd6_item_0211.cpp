@@ -8,6 +8,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
+#include "versus_core_output_device.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -681,7 +682,6 @@ struct FManager
 
 extern FManager *GManager;                   // 0x10c75e94
 extern UObject *GTransientPackage;           // 0x10c925b4
-extern FOutputDevice *GError;                // 0x10c71aa8
 extern UGameEngine *GEngine;                 // 0x10c923c4
 extern UInteraction *GGUIController;         // 0x10c923c8
 extern UViewport *GViewport;                 // 0x10c92250

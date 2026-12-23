@@ -1,15 +1,11 @@
 // versus_player_controller_rumble_pad_time.cpp -- SBase.SPlayerController RumblePadTime native
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 
 class UClass;
 struct FFrame;
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
-};
 
 // UObject as far as this native reads it: 27 unnamed virtual slots and the class pointer.
 class UObject {

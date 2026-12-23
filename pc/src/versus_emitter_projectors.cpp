@@ -1,7 +1,7 @@
 // versus_emitter_projectors.cpp -- the projectors that touch an emitter's particles
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "unreal_name.h"
+#include "versus_core_names.h"
 #include "unreal_math.h"
 #include "versus_mem_mark.h"
 

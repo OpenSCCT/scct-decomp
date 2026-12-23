@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_timing.h"
+#include "versus_windows_gdi_types.h"
 
 typedef unsigned int UINT;
 typedef unsigned short WORD;
@@ -21,7 +22,6 @@ typedef struct HWND__ *HWND;
 #define D3DFMT_R5G6B5   23
 #define D3DLOCK_READONLY 0x10
 
-struct RECT { INT left, top, right, bottom; };
 union LARGE_INTEGER { struct { DWORD LowPart; INT HighPart; }; __int64 QuadPart; };
 
 extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *);

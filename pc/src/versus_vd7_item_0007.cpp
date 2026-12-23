@@ -3,6 +3,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_timing.h"
+#include "versus_core_output_device.h"
 
 typedef __int64 SQWORD;
 
@@ -67,11 +68,6 @@ class UStruct;
 class UObject;
 class AActor;
 class UMeshInstance;
-
-struct FOutputDevice
-{
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
-};
 
 struct FFrame;
 

@@ -12,6 +12,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_output_device.h"
 
 
 #pragma pack(push, 4)
@@ -78,12 +79,6 @@ class FStringNoInit : public FString
 {
 public:
     FStringNoInit() : FString(E_NoInit) {}
-};
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, INT Event);
 };
 
 class UObject

@@ -1,6 +1,7 @@
 // versus_core_not_equal_str.cpp -- UObject string != script native (Core)
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *, const TCHAR *);
@@ -33,12 +34,6 @@ class UObject;
 struct FFrame;
 typedef void (UObject::*Native)(FFrame &TheStack, void *Result);
 extern Native GNatives[];
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, INT Event);
-};
 
 struct FFrame : public FOutputDevice
 {

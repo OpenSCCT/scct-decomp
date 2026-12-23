@@ -24,9 +24,9 @@ public:
     INT Num() const { return ArrayNum; }
 };
 
+#include "versus_core_name_table.h"
+
 inline INT appStrlen(const TCHAR *String) { return (INT)wcslen(String); }
-extern TArray<FNameEntry *> FName_Names;         // 0x10cc9e5c, FName::Names
-inline const TCHAR *FName::operator*() const { return FName_Names(Index)->Name; }
 
 enum EInputKey { IK_None = 0, IK_MAX = 255 };
 
@@ -370,110 +370,13 @@ typedef TMap<DWORD, DWORD> FUnnamedMap_fee90;
 
 // ---- Scaffolding for the LTCG link, not part of the unit. ----
 void Escape(void *);
-const TCHAR *Driver_feba0(UInput *I, EInputKey K) { Escape(&FName_Names); return I->UInput::GetKeyName(K); }
-UBOOL Driver_fedf0(UInput *I, const TCHAR *K, EInputKey *Out) { Escape(&FName_Names); return I->UInput::FindKeyName(K, *Out); }
+const TCHAR *Driver_feba0(UInput *I, EInputKey K) { Escape(&FName::Names); return I->UInput::GetKeyName(K); }
+UBOOL Driver_fedf0(UInput *I, const TCHAR *K, EInputKey *Out) { Escape(&FName::Names); return I->UInput::FindKeyName(K, *Out); }
 
-// FName::FName (0x1ff70) and ExtractNumberMarker_11960 (0x11960) are separate
-// retail functions; these /GL stand-ins (copied from item 0223) only let the
-// linker pick the retail register conventions.
-extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr( const TCHAR*, const TCHAR* );
-extern "C" __declspec(dllimport) TCHAR* __cdecl wcschr( const TCHAR*, TCHAR );
-extern "C" __declspec(dllimport) int __cdecl _wtoi( const TCHAR* S );
-extern "C" void* __cdecl memmove( void*, const void*, unsigned int );
-extern const TCHAR Text_NumberMarker[];
-__declspec(noinline) INT ExtractNumberMarker_11960( TCHAR* Str )
-{
-	TCHAR* Marker = wcsstr( Str, Text_NumberMarker );
-	INT Result = 0;
-	if( Marker )
-	{
-		*Marker = 0;
-		Marker += 2;
-		TCHAR* Close = wcschr( Marker, ')' );
-		*Close = 0;
-		Result = _wtoi( Marker );
-		Close++;
-		memmove( Marker - 2, Close, (wcslen( Close ) + 1) * sizeof(TCHAR) );
-	}
-	return Result;
-}
-extern FNameEntry *FName_NameHash[4096]; // 0x10c7d4d8: FName::NameHash
-struct FArrayStandIn
-{
-	void* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	INT Add( INT Count, INT ElementSize );
-	void Remove( INT Index, INT Count, INT ElementSize );
-};
-extern FArrayStandIn FName_NamesArray;   // 0x10cc9e5c, FName::Names as an array
-extern FArrayStandIn FName_Available;    // 0x10cc9e68
-extern DWORD GCRCTable[256];
-__declspec(noinline) DWORD appStrihash( const TCHAR* Data )
-{
-	DWORD Hash = 0;
-	while( *Data )
-	{
-		TCHAR Ch = *Data++;
-		if( Ch >= 'a' && Ch <= 'z' )
-			Ch -= 'a' - 'A';
-		BYTE B = (BYTE)Ch;
-		Hash = ((Hash >> 8) & 0x00FFFFFF) ^ GCRCTable[(Hash ^ B) & 0x000000FF];
-		B = (BYTE)(Ch >> 8);
-		Hash = ((Hash >> 8) & 0x00FFFFFF) ^ GCRCTable[(Hash ^ B) & 0x000000FF];
-	}
-	return Hash;
-}
-extern const TCHAR Text_NameEntry[];
-__declspec(noinline) FNameEntry* AllocateNameEntry( const TCHAR* Name, INT Index, DWORD Flags, FNameEntry* HashNext )
-{
-	FNameEntry* NameEntry = (FNameEntry*)GMalloc->Malloc( sizeof(FNameEntry) + wcslen( Name ) * sizeof(TCHAR), Text_NameEntry );
-	NameEntry->Index = Index;
-	NameEntry->Flags = Flags;
-	NameEntry->HashNext = HashNext;
-	wcscpy( NameEntry->Name, Name );
-	return NameEntry;
-}
-__declspec(noinline) FName::FName( const TCHAR* Name, EFindName FindType )
-{
-	if( !*Name )
-	{
-		Index = NAME_None;
-		return;
-	}
-	INT iHash = appStrihash( Name ) & 4095;
-	for( FNameEntry* Hash = FName_NameHash[iHash]; Hash; Hash = Hash->HashNext )
-	{
-		if( _wcsicmp( Name, Hash->Name ) == 0 )
-		{
-			Index = Hash->Index;
-			if( FindType == 2 )
-				((FNameEntry**)FName_NamesArray.Data)[Index]->Flags |= 0x4000000;
-			return;
-		}
-	}
-	if( FindType == FNAME_Find )
-	{
-		Index = NAME_None;
-		return;
-	}
-	if( FName_Available.ArrayNum )
-	{
-		Index = ((INT*)FName_Available.Data)[FName_Available.ArrayNum - 1];
-		FName_Available.Remove( FName_Available.ArrayNum - 1, 1, 4 );
-	}
-	else
-	{
-		Index = FName_NamesArray.Add( 1, 4 );
-	}
-	((FNameEntry**)FName_NamesArray.Data)[Index] = FName_NameHash[iHash] = AllocateNameEntry( Name, Index, 0, FName_NameHash[iHash] );
-	if( FindType == 2 )
-		((FNameEntry**)FName_NamesArray.Data)[Index]->Flags |= 0x4000000;
-}
 FUnnamedMap_fee90 *Driver_fee90(void *Mem) { Escape(&GMalloc); return new (Mem) FUnnamedMap_fee90; }
 void Driver_feee0(FUnnamedMap_fee90 *M, DWORD &K, DWORD &V) { Escape(&GMalloc); M->Set(K, V); }
 void Driver_fea90(UInput *I) { I->UInput::ResetInput(); }
-void Driver_fec10(UInput *I, EInputKey K, FString &R) { Escape(&GMalloc); Escape(&FName_Names); I->UInput::GetLocalizedKeyName(K, R); }
+void Driver_fec10(UInput *I, EInputKey K, FString &R) { Escape(&GMalloc); Escape(&FName::Names); I->UInput::GetLocalizedKeyName(K, R); }
 
 // FString::operator= (0x4750), FString::Caps (0x40370) and Localize (0x128b0)
 // are separate retail functions; these /GL stand-ins only let the linker pick

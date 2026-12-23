@@ -3,6 +3,7 @@
 #define VERSUS_MESH_ANIMATION_H
 
 #include "versus_build.h"
+#include "versus_core_names.h"
 #include "unreal_object.h"
 #include "unreal_math.h"
 #include "versus_animation_sequence.h"

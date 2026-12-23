@@ -24,18 +24,12 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_feedback_context.h"
 
 
 class FString : public TArray<TCHAR> {
 public:
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, INT Event) = 0;
-    virtual void Flush();
-    void Logf(const TCHAR *Format, ...);
 };
 
 typedef char *va_list;
@@ -74,9 +68,6 @@ void FOutputDevice::Logf(const TCHAR *Format, ...)
     if (!ParseParam(GCmdLine, L"NOFLUSH"))
         Flush();
 }
-
-extern FOutputDevice *GWarn;
-extern FOutputDevice *GError;
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);

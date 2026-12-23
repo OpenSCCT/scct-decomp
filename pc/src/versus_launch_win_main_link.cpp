@@ -9,6 +9,7 @@
 #include "versus_core_globals.h"
 #include "versus_app_instance.h"
 #include "versus_timing.h"
+#include "versus_windows_gdi_types.h"
 
 typedef unsigned int UINT;
 typedef struct HWND__ *HWND;
@@ -98,7 +99,6 @@ void MainLoop(UEngine *Engine)
 }
 
 typedef struct HINSTANCE__ *HINSTANCE;
-typedef struct HICON__ *HICON;
 typedef struct HMENU__ *HMENU;
 
 struct NOTIFYICONDATAW {

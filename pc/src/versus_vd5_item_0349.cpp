@@ -11,6 +11,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -18,7 +19,6 @@ typedef unsigned __int64 QWORD;
 inline void *operator new(size_t, void *Mem) { return Mem; }
 
 class FOutputDevice;
-extern FOutputDevice *GError;
 
 class FArray
 {

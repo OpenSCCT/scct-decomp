@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcschr(const TCHAR *Text, TCHAR Find);
@@ -28,16 +29,6 @@ public:
     TCHAR *Data;
     INT ArrayNum;
     INT ArrayMax;
-};
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event);
-    virtual void Flush();
-
-    void Log(const TCHAR *Text);
-    void Log(const FString &Text);
-    void Logf(const TCHAR *Format, ...);
 };
 
 class UObject {

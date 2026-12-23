@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 DWORD appStrihash(const TCHAR *Data);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -92,7 +93,6 @@ FString &TMapBaseStringString::Set(const TCHAR *InKey, const TCHAR *InValue)
 
 // ---- Objects ----
 class FOutputDevice;
-extern FOutputDevice *GError;
 class UClass;
 
 class UObject

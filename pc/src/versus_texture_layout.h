@@ -7,7 +7,7 @@
 #include "versus_build.h"
 #include "versus_archive.h"
 #include "versus_malloc.h"
-#include "unreal_name.h"
+#include "versus_core_names.h"
 #include "versus_base_texture.h"
 #include "versus_app_memzero.h"
 #include "versus_core_unknown.h"

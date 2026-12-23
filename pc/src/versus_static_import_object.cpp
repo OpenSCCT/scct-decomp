@@ -1,6 +1,8 @@
 // versus_static_import_object.cpp -- finds a factory for a file and lets it make an object
 #include "versus_array_storage.h"
 #include "versus_core_names.h"
+#include "versus_core_feedback_context.h"
+#include "versus_core_file_manager.h"
 
 class UObject;
 class UClass;
@@ -44,16 +46,7 @@ public:
     INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
 };
 
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, INT Event) = 0;
-    void Logf(const TCHAR *Format, ...);
-};
-class FFeedbackContext : public FOutputDevice {};
 class FFileManager;
-
-extern FOutputDevice *GError;
-extern FFileManager *GFileManager;
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 extern "C" __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Count,

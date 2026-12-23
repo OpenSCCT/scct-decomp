@@ -12,6 +12,7 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -30,8 +31,6 @@ public:
     BYTE unk_0;
 };
 class UObject;
-
-extern FOutputDevice *GError;
 
 class FArray {
 public:

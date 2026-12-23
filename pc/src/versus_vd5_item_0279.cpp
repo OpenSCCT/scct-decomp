@@ -9,8 +9,6 @@
 #include "versus_core_names.h"
 
 
-extern const TCHAR FArrayTag[];     // L"FArray" at 0x10c10974
-
 // Element owned by the pointer arrays; slot 0 is the deleting destructor.
 class UnnamedItem_fd230 {
 public:
@@ -36,7 +34,7 @@ struct UnnamedItemArray_fd230 {
     {
         if (ArrayMax != ArrayNum) {
             ArrayMax = ArrayNum;
-            Data = (UnnamedItem_fd230 **)GMalloc->Realloc(Data, ArrayMax * sizeof(void *), FArrayTag);
+            Data = (UnnamedItem_fd230 **)GMalloc->Realloc(Data, ArrayMax * sizeof(void *), L"FArray");
         }
     }
     void DeleteAll()
@@ -76,7 +74,6 @@ struct UnnamedNameRecord_fd230 {      // 16 bytes, at +0x2c
 };
 
 
-
 // ---- Types for 0xfd420 ----
 enum { NAME_SIZE = 64 };
 
@@ -106,7 +103,7 @@ public:
 };
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);  // 0x158d0
 UBOOL ParseToken(const TCHAR *&Str, TCHAR *Result, INT MaxLen, UBOOL UseQuotes);     // 0x126c0
-INT StripNameNumber_11960(TCHAR *Str);                                               // 0x11960
+INT ExtractNumberMarker_11960(TCHAR *Str);                                               // 0x11960
 
 struct UnnamedContext_fd420 {
     INT Reserved[12];
@@ -184,7 +181,7 @@ UBOOL UnnamedOwner_fd230::ParseFunctionName(const TCHAR *&Str, FName &OutName)
     if (Object) {
         TCHAR Token[NAME_SIZE];
         if (ParseToken(Str, Token, NAME_SIZE, 1)) {
-            StripNameNumber_11960(Token);
+            ExtractNumberMarker_11960(Token);
             FName Name(Token, FNAME_Add);
             OutName = Name;
             if (Name.GetIndex()) {
@@ -211,109 +208,16 @@ void Driver_fd3b0(UnnamedOwner_fd230 *O) { Escape(&GMalloc); O->LoadSlots(); }
 
 
 // Scaffolding for the LTCG link of 0xfd420, not part of the unit.
-// ParseToken (0x126c0), StripNameNumber_11960, FName::FName (0x1ff70) and
-// FindFieldInHash (0x158d0) are separate retail functions; these /GL
-// stand-ins (FName and the strip helper adapted from published item 0217,
-// FindFieldInHash from item 0091) only let the linker pick the retail register
-// conventions (ParseToken: Str EAX, Result EBX; FName::FName: this EBX, Name
-// EAX; FindFieldInHash: Struct EAX, Hash ECX). Only 0xfd420 is compared.
+// ParseToken (0x126c0) and FindFieldInHash (0x158d0) are separate retail
+// functions; these /GL stand-ins (FindFieldInHash's from item 0091) only let the
+// linker pick the retail register conventions (ParseToken: Str EAX, Result EBX;
+// FindFieldInHash: Struct EAX, Hash ECX). Only 0xfd420 is compared.
 extern "C" __declspec(dllimport) int __cdecl _wtoi( const TCHAR* S );
-// bytes are compared.
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCHAR* B );
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr( const TCHAR*, const TCHAR* );
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcschr( const TCHAR*, TCHAR );
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen( const TCHAR* S );
-extern "C" void* __cdecl memmove( void*, const void*, unsigned int );
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscpy( TCHAR* D, const TCHAR* S );
-extern const TCHAR Text_NumberMarker[];
-__declspec(noinline) INT StripNameNumber_11960( TCHAR* Str )
-{
-	TCHAR* Marker = wcsstr( Str, Text_NumberMarker );
-	INT Result = 0;
-	if( Marker )
-	{
-		*Marker = 0;
-		Marker += 2;
-		TCHAR* Close = wcschr( Marker, ')' );
-		*Close = 0;
-		Result = _wtoi( Marker );
-		Close++;
-		memmove( Marker - 2, Close, (wcslen( Close ) + 1) * sizeof(TCHAR) );
-	}
-	return Result;
-}
-struct FArrayStandIn
-{
-	void* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	INT Add( INT Count, INT ElementSize );
-	void Remove( INT Index, INT Count, INT ElementSize );
-};
-extern FArrayStandIn FName_NamesArray;   // 0x10cc9e5c, FName::Names as an array
-extern FArrayStandIn FName_Available;    // 0x10cc9e68
-extern DWORD GCRCTable[256];
-__declspec(noinline) DWORD appStrihash( const TCHAR* Data )
-{
-	DWORD Hash = 0;
-	while( *Data )
-	{
-		TCHAR Ch = *Data++;
-		if( Ch >= 'a' && Ch <= 'z' )
-			Ch -= 'a' - 'A';
-		BYTE B = (BYTE)Ch;
-		Hash = ((Hash >> 8) & 0x00FFFFFF) ^ GCRCTable[(Hash ^ B) & 0x000000FF];
-		B = (BYTE)(Ch >> 8);
-		Hash = ((Hash >> 8) & 0x00FFFFFF) ^ GCRCTable[(Hash ^ B) & 0x000000FF];
-	}
-	return Hash;
-}
-extern const TCHAR Text_NameEntry[];
-__declspec(noinline) FNameEntry* AllocateNameEntry( const TCHAR* Name, INT Index, DWORD Flags, FNameEntry* HashNext )
-{
-	FNameEntry* NameEntry = (FNameEntry*)GMalloc->Malloc( sizeof(FNameEntry) + wcslen( Name ) * sizeof(TCHAR), Text_NameEntry );
-	NameEntry->Index = Index;
-	NameEntry->Flags = Flags;
-	NameEntry->HashNext = HashNext;
-	wcscpy( NameEntry->Name, Name );
-	return NameEntry;
-}
-__declspec(noinline) FName::FName( const TCHAR* Name, EFindName FindType )
-{
-	if( !*Name )
-	{
-		Index = 0;
-		return;
-	}
-	INT iHash = appStrihash( Name ) & 4095;
-	for( FNameEntry* Hash = NameHash[iHash]; Hash; Hash = Hash->HashNext )
-	{
-		if( _wcsicmp( Name, Hash->Name ) == 0 )
-		{
-			Index = Hash->Index;
-			if( FindType == 2 )
-				((FNameEntry**)FName_NamesArray.Data)[Index]->Flags |= 0x4000000;
-			return;
-		}
-	}
-	if( FindType == FNAME_Find )
-	{
-		Index = 0;
-		return;
-	}
-	if( FName_Available.ArrayNum )
-	{
-		Index = ((INT*)FName_Available.Data)[FName_Available.ArrayNum - 1];
-		FName_Available.Remove( FName_Available.ArrayNum - 1, 1, 4 );
-	}
-	else
-	{
-		Index = FName_NamesArray.Add( 1, 4 );
-	}
-	((FNameEntry**)FName_NamesArray.Data)[Index] = NameHash[iHash] = AllocateNameEntry( Name, Index, 0, NameHash[iHash] );
-	if( FindType == 2 )
-		((FNameEntry**)FName_NamesArray.Data)[Index]->Flags |= 0x4000000;
-}
 __declspec(noinline) UBOOL ParseToken(const TCHAR *&Str, TCHAR *Result, INT MaxLen, UBOOL UseQuotes)
 {
     INT Len = 0;

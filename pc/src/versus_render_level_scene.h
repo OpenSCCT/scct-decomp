@@ -50,6 +50,7 @@ inline DWORD GetCycles()
 #include "versus_core_memory.h"
 #include "versus_scene_list.h"
 #include "versus_core_globals.h"
+#include "versus_core_output_device.h"
 
 inline void *operator new(size_t Size, FMemStack &Mem, INT Count = 1, INT Align = 8)
 {
@@ -847,7 +848,6 @@ public:
     UBOOL IsChildOf(const UClass *Base) const;
 };
 
-extern FOutputDevice *GError;
 extern UObject *GObjTransientPkg;
 
 class UObject {

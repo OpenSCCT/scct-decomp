@@ -6,6 +6,7 @@
 #include "versus_core_guid_text.h"
 #include "versus_core_archive.h"
 #include "versus_localize_globals.h"
+#include "versus_core_file_manager.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -72,27 +73,6 @@ public:
 
 
 class FOutputDevice;
-extern FOutputDevice *GNull;
-
-class FFileManager {
-public:
-    virtual void Virtual0() = 0;
-    virtual void Virtual1() = 0;
-    virtual FArchive *CreateFileReader(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error,
-        DWORD unk_4) = 0;
-    virtual FArchive *CreateFileWriter(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error,
-        DWORD unk_4) = 0;
-    virtual INT FileSize(const TCHAR *Filename) = 0;
-    virtual void Virtual5() = 0;
-    virtual void Virtual6() = 0;
-    virtual void Virtual7() = 0;
-    virtual void Virtual8() = 0;
-    virtual void Virtual9() = 0;
-    virtual void Virtual10() = 0;
-    virtual void Virtual11() = 0;
-    virtual TArray<FString> FindFiles(const TCHAR *Pattern, UBOOL bFiles, UBOOL bDirectories) = 0;
-};
-extern FFileManager *GFileManager;
 
 // The part of the engine's settings that says where packages live.
 struct FPlatformInfo_46cc {

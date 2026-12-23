@@ -127,6 +127,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_output_device.h"
 
 class FString : public TArray<TCHAR> {
 public:
@@ -260,14 +261,6 @@ struct FPointRegion {
 };
 
 #define SLOT(n) virtual void VirtualSlot##n();
-
-class FOutputDevice {
-public:
-    SLOT(0)
-
-    void Logf(const TCHAR *Format, ...);
-};
-extern FOutputDevice *GLog;
 
 class FArchive {
 public:

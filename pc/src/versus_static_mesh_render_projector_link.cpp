@@ -3,6 +3,7 @@
 // Never a unit of its own. The body follows the recorded unit at 0xc5360
 // (versus_vd5_item_0152.cpp) under the class names of versus_static_mesh_render_types.h.
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 inline void *operator new(unsigned int, void *P) { return P; }
 
@@ -84,7 +85,6 @@ UObject *ResolveOwner_c52d0(UObject *Obj)
 // 0xc5360 (LTCG: this on the stack and unused, Info in EBX, Obj on the stack,
 // ret 8): build or refresh a chain of three cached projector materials.
 class FOutputDevice;
-extern FOutputDevice *GError;
 extern UObject *GTransientPackage_Unnamed;  // UObject::GetTransientPackage() inlined
 
 struct FArray {

@@ -11,6 +11,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_scene_list.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -116,7 +117,6 @@ struct FBox {
 class UClass;
 
 class FOutputDevice;
-extern FOutputDevice *GError;
 
 class UObject {
 public:

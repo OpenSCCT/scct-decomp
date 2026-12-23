@@ -3,37 +3,24 @@
 // ImportText, UStrProperty::Link. Names follow Unreal Engine 2 (vtable labels).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 #include "versus_core_archive.h"
 
 
-enum EName { NAME_None = 0 };
-enum EFindName { FNAME_Find = 0, FNAME_Add = 1 };
 enum { CPF_Native = 0x1000, CPF_NeedCtorLink = 0x400000 };
 enum { RF_TagExp = 0x20000000 };  // neutral: retail sets name flag 0x20000000 on export/import
 enum { PPF_Delimited = 2 };
 
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[1];
-};
-
-extern FNameEntry **FName_Names; // 0x10cc9e5c: FName::Names.Data
-
-class FName
+template<class T> class TArray
 {
 public:
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    FName(const TCHAR *Name, EFindName FindType);
-    const TCHAR *operator*() const { return FName_Names[Index]->Name; }
-    FNameEntry *GetEntry() const { return FName_Names[Index]; }
-    void SetFlags(DWORD F) const { FName_Names[Index]->Flags |= F; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
+    T *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    T &operator()(INT i) { return Data[i]; }
 };
+
+#include "versus_core_name_table.h"
 
 class UObject;
 
@@ -204,15 +191,13 @@ INT UStrProperty::Link(FArchive &Ar, UProperty *Prev)
 }
 
 // Scaffolding for the LTCG link of UNameProperty::ImportText, not part of the unit.
-// ReadToken (0x53ec0), ExtractNumberMarker_11960 and FName::FName (0x1ff70) are
-// separate retail functions; these /GL stand-ins (copied from item 0217) only let
-// the linker pick the retail register conventions.
+// ReadToken (0x53ec0) is a separate retail function; this /GL stand-in (copied
+// from item 0217) only lets the linker pick the retail register convention.
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCHAR* B );
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr( const TCHAR*, const TCHAR* );
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcschr( const TCHAR*, TCHAR );
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen( const TCHAR* S );
 extern "C" __declspec(dllimport) int __cdecl _wtoi( const TCHAR* S );
-extern "C" void* __cdecl memmove( void*, const void*, unsigned int );
 __declspec(noinline) const TCHAR* CopyColorCode( const TCHAR* Buffer, TCHAR* String, INT& Count, INT MaxLength )
 {
 	TCHAR C = *Buffer;
@@ -252,102 +237,12 @@ __declspec(noinline) const TCHAR* ReadToken( const TCHAR* Buffer, TCHAR* String,
 	String[Count] = 0;
 	return Buffer;
 }
-extern const TCHAR Text_NumberMarker[];
-__declspec(noinline) INT ExtractNumberMarker_11960( TCHAR* Str )
-{
-	TCHAR* Marker = wcsstr( Str, Text_NumberMarker );
-	INT Result = 0;
-	if( Marker )
-	{
-		*Marker = 0;
-		Marker += 2;
-		TCHAR* Close = wcschr( Marker, ')' );
-		*Close = 0;
-		Result = _wtoi( Marker );
-		Close++;
-		memmove( Marker - 2, Close, (wcslen( Close ) + 1) * sizeof(TCHAR) );
-	}
-	return Result;
-}
-extern FNameEntry *FName_NameHash[4096]; // 0x10c7d4d8: FName::NameHash
-struct FArrayStandIn
-{
-	void* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	INT Add( INT Count, INT ElementSize );
-	void Remove( INT Index, INT Count, INT ElementSize );
-};
-extern FArrayStandIn FName_NamesArray;   // 0x10cc9e5c, FName::Names as an array
-extern FArrayStandIn FName_Available;    // 0x10cc9e68
-extern DWORD GCRCTable[256];
-__declspec(noinline) DWORD appStrihash( const TCHAR* Data )
-{
-	DWORD Hash = 0;
-	while( *Data )
-	{
-		TCHAR Ch = *Data++;
-		if( Ch >= 'a' && Ch <= 'z' )
-			Ch -= 'a' - 'A';
-		BYTE B = (BYTE)Ch;
-		Hash = ((Hash >> 8) & 0x00FFFFFF) ^ GCRCTable[(Hash ^ B) & 0x000000FF];
-		B = (BYTE)(Ch >> 8);
-		Hash = ((Hash >> 8) & 0x00FFFFFF) ^ GCRCTable[(Hash ^ B) & 0x000000FF];
-	}
-	return Hash;
-}
 #include "versus_malloc.h"
-extern const TCHAR Text_NameEntry[];
-__declspec(noinline) FNameEntry* AllocateNameEntry( const TCHAR* Name, INT Index, DWORD Flags, FNameEntry* HashNext )
-{
-	FNameEntry* NameEntry = (FNameEntry*)GMalloc->Malloc( sizeof(FNameEntry) + wcslen( Name ) * sizeof(TCHAR), Text_NameEntry );
-	NameEntry->Index = Index;
-	NameEntry->Flags = Flags;
-	NameEntry->HashNext = HashNext;
-	wcscpy( NameEntry->Name, Name );
-	return NameEntry;
-}
-__declspec(noinline) FName::FName( const TCHAR* Name, EFindName FindType )
-{
-	if( !*Name )
-	{
-		Index = NAME_None;
-		return;
-	}
-	INT iHash = appStrihash( Name ) & 4095;
-	for( FNameEntry* Hash = FName_NameHash[iHash]; Hash; Hash = Hash->HashNext )
-	{
-		if( _wcsicmp( Name, Hash->Name ) == 0 )
-		{
-			Index = Hash->Index;
-			if( FindType == 2 )
-				((FNameEntry**)FName_NamesArray.Data)[Index]->Flags |= 0x4000000;
-			return;
-		}
-	}
-	if( FindType == FNAME_Find )
-	{
-		Index = NAME_None;
-		return;
-	}
-	if( FName_Available.ArrayNum )
-	{
-		Index = ((INT*)FName_Available.Data)[FName_Available.ArrayNum - 1];
-		FName_Available.Remove( FName_Available.ArrayNum - 1, 1, 4 );
-	}
-	else
-	{
-		Index = FName_NamesArray.Add( 1, 4 );
-	}
-	((FNameEntry**)FName_NamesArray.Data)[Index] = FName_NameHash[iHash] = AllocateNameEntry( Name, Index, 0, FName_NameHash[iHash] );
-	if( FindType == 2 )
-		((FNameEntry**)FName_NamesArray.Data)[Index]->Flags |= 0x4000000;
-}
 void Escape( void* );
 typedef const TCHAR* (UNameProperty::*ImportTextFn)( const TCHAR*, BYTE*, INT ) const;
 void Driver_556b0( UNameProperty* P, const TCHAR* Buffer, BYTE* Data, INT PortFlags, TCHAR* S, INT N, UBOOL D )
 {
-	Escape( &FName_Names );
+	Escape( &FName::Names );
 	ImportTextFn F = &UNameProperty::ImportText;
 	Escape( &F );
 	(P->*F)( Buffer, Data, PortFlags );

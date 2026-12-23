@@ -12,6 +12,7 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 #include "versus_core_globals.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -93,8 +94,6 @@ struct FRainDrop
     FLOAT Param1;
 };
 
-extern FOutputDevice *GError;
-
 class UObject
 {
 public:
@@ -121,8 +120,6 @@ public:
                                          DWORD SetFlags = 0, UObject *Template = 0, FOutputDevice *Error = GError,
                                          UObject *Ptr = 0, UObject *SubobjectRoot = 0);
 };
-
-extern FOutputDevice *GError;
 
 class USubsystem : public UObject, public FExec
 {

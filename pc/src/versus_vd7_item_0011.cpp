@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_sound_radius.h"
+#include "versus_core_output_device.h"
 
 #pragma pack(push, 4)
 
@@ -67,11 +68,6 @@ public:
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
-
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
 
 struct FFrame : public FOutputDevice {
     UStruct *Node;

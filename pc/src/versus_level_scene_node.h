@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_mem_mark.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -60,7 +61,6 @@ INT LerpByte(const BYTE &A, const BYTE &B, FLOAT Alpha);
 
 class UClass;
 class FOutputDevice;
-extern FOutputDevice *GError;
 
 class UObject {
 public:

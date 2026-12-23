@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 
@@ -28,8 +29,6 @@ public:
     BYTE unk_0;
 };
 class UObject;
-
-extern FOutputDevice *GError;
 
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 

@@ -3,11 +3,11 @@
 
 #include "versus_core_names.h"
 #include "versus_registration_arrays.h"
+#include "versus_core_output_device.h"
 
 class FArchive;
 class FOutputDevice;
 struct FFrame;
-extern FOutputDevice *GError;
 class UObject;
 class UClass;
 class UProperty;

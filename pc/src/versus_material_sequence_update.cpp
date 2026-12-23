@@ -1,5 +1,6 @@
 // versus_material_sequence_update.cpp -- UMaterialSequence chooses the material of the moment
 #include "versus_script_object_types.h"
+#include "versus_core_output_device.h"
 
 extern "C" __declspec(dllimport) double floor(double);
 
@@ -7,7 +8,6 @@ inline INT appTrunc(FLOAT F) { return (INT)F; }
 inline INT appFloor(FLOAT F) { return appTrunc((FLOAT)floor(F)); }
 inline INT appRound(FLOAT F) { return appFloor(F + 0.5f); }
 
-extern FOutputDevice *GError;
 extern UObject *GObjTransientPkg;
 
 // The element of an array whose storage unreal_containers.h leaves untyped.

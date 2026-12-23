@@ -13,17 +13,13 @@
 #include "unreal_containers.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 #pragma pack(push, 4)
 
 typedef unsigned __int64 QWORD;
 
 #define RESULT_DECL void *const Result
 #define P_FINISH Stack.Code++
-
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
 
 struct FGuid;
 class UObject;

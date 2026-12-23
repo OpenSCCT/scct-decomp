@@ -1,10 +1,12 @@
 // Legacy name-based animation notifications in skeletal and vertex mesh packages.
 #include "versus_build.h"
+#include "versus_core_names.h"
 #include "versus_animation_sequence.h"
+#include "versus_core_name_table.h"
+#include "versus_core_output_device.h"
 
 class UClass;
 class FOutputDevice;
-extern FOutputDevice *GError;
 extern UObject *GObjTransientPkg;
 enum { RF_Public = 4, RF_PerObjectLocalized = 0x100, RF_DebugPostLoad = 0x20000000 };
 enum { CLASS_Localized = 0x20 };
@@ -158,14 +160,6 @@ void UVertMesh::PostLoad()
         AnimSeqs(i).UpdateOldNotifies(Outer);
 }
 
-// Complete Versus name-table record. The shared FNameEntry declaration contains its prefix.
-struct FStoredNameEntry {
-    FNameEntry Header;
-    FStoredNameEntry *HashNext;
-    TCHAR Name[1];
-};
-extern TArray<FStoredNameEntry *> FName_Names;
-
 struct FLocalizedPackageRemap {
     INT Name;
     const TCHAR *FileName;
@@ -177,5 +171,5 @@ const TCHAR *GetLocalizedPackageName(FName Name)
     for (FLocalizedPackageRemap *Remap = GLocalizedPackageRemaps; Remap->Name; ++Remap)
         if (Remap->Name == Name.Index)
             return Remap->FileName;
-    return FName_Names(Name.Index)->Name;
+    return *Name;
 }

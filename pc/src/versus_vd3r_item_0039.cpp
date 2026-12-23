@@ -8,6 +8,7 @@
 #include "versus_core_names.h"
 #include "versus_memory_operators.h"
 #include "versus_core_archive.h"
+#include "versus_core_output_device.h"
 
 typedef void* HANDLE;
 typedef long LONG;
@@ -23,14 +24,6 @@ inline void* operator new(unsigned int, void* Mem) { return Mem; }
 typedef char* va_list;
 #define va_start(ap, v) (ap = (va_list)&v + sizeof(v))
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR*, unsigned int, const TCHAR*, va_list);
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR* V, EName Event);
-    virtual void Flush();
-    void Logf(const TCHAR* Fmt, ...);
-};
 
 class FArchiveFileWriter : public FArchive
 {

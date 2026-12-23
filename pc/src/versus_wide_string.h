@@ -9,10 +9,10 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_windows_gdi_types.h"
 
 typedef unsigned int UINT;
 typedef struct HINSTANCE__ *HINSTANCE;
-typedef void *HRSRC;
 typedef void *HGLOBAL;
 
 typedef unsigned int size_t;

@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_output_device.h"
 
 // Work item 0120 (vwork4): Versus RVA 0x155e30-0x155f17, 1 function, 231 bytes.
 //   0x155e30 UGUIController::execLaunchURL
@@ -54,12 +55,6 @@ public:
     }
     ~FString();
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
-
-class __declspec(novtable) FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
 };
 
 struct FFrame;

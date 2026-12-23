@@ -17,22 +17,12 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_config_cache.h"
+#include "versus_core_file_manager.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
-
-class FFileManager
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual INT FileSize(const TCHAR *Filename);
-};
-extern FFileManager *GFileManager;
 
 // Unnamed global at 0x10c946cc; field 0x68 selects the target platform
 // (1 PSX2, 2 XBOX, 3 PC).

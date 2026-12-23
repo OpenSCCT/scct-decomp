@@ -11,6 +11,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
+#include "versus_core_output_device.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
@@ -59,14 +60,6 @@ public:
     INT Num() const { return ArrayNum; }
     const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
     UBOOL operator!=(const TCHAR *Other) const { return appStricmp(**this, Other) != 0; }
-};
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    virtual void Flush();
-    void Log(const TCHAR *Text);
-    void Logf(const TCHAR *Format, ...);
 };
 
 // Script and command text.

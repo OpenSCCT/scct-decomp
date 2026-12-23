@@ -32,6 +32,14 @@ public:
     void Remove(INT Index, INT Count, INT ElementSize);
 };
 
+template<class T> class TArray : public FArray
+{
+public:
+    T &operator()(INT i) { return ((T *)Data)[i]; }
+};
+
+#include "versus_core_name_table.h"
+
 // FString from Unreal Engine 2 (constructor 0x109046c0, destructor
 // 0x109048b0, operator+ 0x10904990).
 class FString : public FArray
@@ -42,14 +50,6 @@ public:
     FString operator+(const TCHAR* Str) const;
     const TCHAR* operator*() const { return ArrayNum ? (const TCHAR*)Data : L""; }
 };
-
-struct FNameTable
-{
-    FNameEntry** Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-extern FNameTable FName_Names;
 
 // The configuration cache (GConfig); slot 1 reads one integer value.
 class FConfigCache
@@ -211,7 +211,7 @@ UnnamedClass_5c20::UnnamedClass_5c20(DWORD InName, UnnamedRoot_5c20* InOuter)
     Field100 = 0;
     if (Name)
         GConfig->GetValue(L"WindowPositions", 0,
-                          *(FString(FName_Names.Data[Name]->Name) + L".Split"),
+                          *(FString(FName::Names(Name)->Name) + L".Split"),
                           SplitPosition, 0);
     ((UnnamedClass_5c20**)GUnnamedWindows.Data)[GUnnamedWindows.Add(1, sizeof(UnnamedClass_5c20*))] = this;
     Member44.Callbacks[0].Bind(this, static_cast<UnnamedCallback>(&UnnamedClass_5c20::OnCallback0));
@@ -236,7 +236,7 @@ void Driver_5c20(UnnamedClass_5c20* A) { Escape(&GMalloc); A->UnnamedClass_5c20:
 void Driver_5ca0(void* MemA, void* MemB, DWORD InName, UnnamedRoot_5c20* InOuter)
 {
     Escape(&GConfig);
-    Escape(&FName_Names);
+    Escape(&FName::Names);
     Escape(&GUnnamedWindows);
     new (MemA) UnnamedClass_5c20(InName, InOuter);
     new (MemB) UnnamedClass_5c20(InName, 0);

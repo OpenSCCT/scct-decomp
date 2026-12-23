@@ -4,19 +4,9 @@
 #include "versus_build.h"
 #include "versus_ubi_client.h"
 #include "versus_ubi_globals.h"
+#include "versus_windows_sockets.h"
 
 typedef unsigned int SOCKET;
-
-struct in_addr {
-    DWORD s_addr;
-};
-
-struct sockaddr_in {
-    short sin_family;
-    _WORD sin_port;
-    in_addr sin_addr;
-    char sin_zero[8];
-};
 
 #define AF_INET 2
 

@@ -8,7 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "unreal_name.h"
+#include "versus_core_names.h"
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_unknown.h"

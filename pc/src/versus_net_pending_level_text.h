@@ -63,6 +63,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_file_manager.h"
 
 template <class T> void TArray<T>::Remove(INT Index, INT Count)
 {
@@ -113,13 +114,6 @@ public:
     FString String(UBOOL bFullyQualified = 0) const;
 };
 
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    virtual void Flush();
-    void Logf(const TCHAR *Format, ...);
-};
 
 class UClass;
 class UFunction;
@@ -316,14 +310,6 @@ class FTravelListener {
 public:
     bool ReceivedText(const TCHAR *ServerURL, UNetConnection *From, const TCHAR *Text);
 };
-
-class FFileManager {
-public:
-    virtual void VirtualSlot0(); virtual void VirtualSlot1(); virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual INT FileSize(const TCHAR *Filename);    // +0x10
-};
-extern FFileManager *GFileManager;
 
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen);

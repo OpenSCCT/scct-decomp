@@ -11,6 +11,7 @@
 #include "versus_malloc.h"
 #include "versus_app_memzero.h"
 #include "versus_core_field_iterator.h"
+#include "versus_core_output_device.h"
 
 class UClass;
 class UStruct;
@@ -193,12 +194,6 @@ public:
     DWORD ClassFlags;
 };
 
-// A sink for text.
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, INT Event);
-};
-
 // The state of one executing script function.
 struct FFrame : public FOutputDevice {
     UStruct *Node;                  // the function or class whose code runs
@@ -211,7 +206,7 @@ struct FFrame : public FOutputDevice {
           Locals((BYTE *)InLocals)
     {
     }
-    virtual void Serialize(const TCHAR *Text, INT Event);
+    virtual void Serialize(const TCHAR *Text, EName Event);
     // Executes one bytecode expression and stores its value in Result.
     void Step(UObject *Context, RESULT_DECL)
     {

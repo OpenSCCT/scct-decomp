@@ -62,11 +62,11 @@ int AseStart(int Port, int bHeartbeat, const char *Address, int QueryPort, const
 
     memset(&Local, 0, sizeof(Local));
     Local.sin_family = AF_INET;
-    Local.sin_addr = INADDR_ANY;
+    Local.sin_addr.s_addr = INADDR_ANY;
     if (Address) {
         unsigned long Given = inet_addr(Address);
         if (Given != INADDR_NONE) {
-            Local.sin_addr = Given;
+            Local.sin_addr.s_addr = Given;
         }
     }
     GAsePort = Port;
@@ -106,9 +106,9 @@ int AseStart(int Port, int bHeartbeat, const char *Address, int QueryPort, const
     while (bind(GAseSocket, (sockaddr *)&Local, sizeof(Local))) {
         GAseQueryPort++;
         Local.sin_port = htons(GAseQueryPort);
-        if (BindTries == ASE_BIND_TRIES / 2 && Local.sin_addr) {
+        if (BindTries == ASE_BIND_TRIES / 2 && Local.sin_addr.s_addr) {
             GAseQueryPort = Port + ASE_PORT_OFFSET;
-            Local.sin_addr = INADDR_ANY;
+            Local.sin_addr.s_addr = INADDR_ANY;
         }
         if (!--BindTries) {
             closesocket(GAseSocket);
@@ -130,15 +130,15 @@ int AseStart(int Port, int bHeartbeat, const char *Address, int QueryPort, const
         GAseMaster.sin_family = GAseMaster2.sin_family = AF_INET;
         GAseMaster.sin_port = GAseMaster2.sin_port = htons(ASE_MASTER_PORT);
         for (Index = 0; !bFound && Index < ASE_RESOLVE_TRIES; Index++) {
-            GAseMaster.sin_addr = AseResolve("master.udpsoft.com");
-            bFound = GAseMaster.sin_addr != INADDR_NONE;
+            GAseMaster.sin_addr.s_addr = AseResolve("master.udpsoft.com");
+            bFound = GAseMaster.sin_addr.s_addr != INADDR_NONE;
         }
-        GAseMaster2.sin_addr = AseResolve("master2.udpsoft.com");
+        GAseMaster2.sin_addr.s_addr = AseResolve("master2.udpsoft.com");
         GAseFallback = 0;
         if (!bFound) {
             bFound = 1;
             GAseFallback = 1;
-            GAseMaster.sin_addr = inet_addr("195.156.109.234");
+            GAseMaster.sin_addr.s_addr = inet_addr("195.156.109.234");
         }
         GAseHeartbeatDelay = ASE_FIRST_HEARTBEAT;
         // NOTE: never true since the fixed address above counts as found.
@@ -402,7 +402,7 @@ inline void AseSendHeartbeat(SOCKET Socket, int Port)
     if (GAseFallback && GAseHeartbeatDelay == ASE_FALLBACK_DELAY) {
         GAseNextHeartbeat = Now + ASE_DAY;
     }
-    if (GAseMaster2.sin_addr != INADDR_NONE) {
+    if (GAseMaster2.sin_addr.s_addr != INADDR_NONE) {
         sendto(Socket, Text, Length, 0, (sockaddr *)&GAseMaster2, sizeof(GAseMaster2));
     }
     sendto(Socket, Text, Length, 0, (sockaddr *)&GAseMaster, sizeof(GAseMaster));
@@ -463,7 +463,7 @@ int AseUpdate()
                 // The sequence number takes the place of the bytes behind a part while it is sent.
                 // The next part's header goes over the end of the part just sent.
                 char *Part = GAsePacket;
-                GAseSequence += From.sin_addr + GAseNextHeartbeat + 11;
+                GAseSequence += From.sin_addr.s_addr + GAseNextHeartbeat + 11;
                 int Left = Size;
                 while (Left > ASE_HEADER_SIZE) {
                     int Length = Left < ASE_PART_LIMIT ? Left : ASE_PART_LIMIT;

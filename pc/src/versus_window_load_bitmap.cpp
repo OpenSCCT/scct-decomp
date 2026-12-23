@@ -1,8 +1,9 @@
 // versus_window_load_bitmap.cpp -- reads a bitmap file into a device bitmap
 #include "versus_core_misc.h"
 #include "windows_dispatch_types.h"
+#include "versus_core_file_manager.h"
+#include "versus_windows_gdi_types.h"
 
-typedef struct HBITMAP__ *HBITMAP;
 #pragma pack(push, 2)
 struct BITMAPFILEHEADER {
     WORD bfType;
@@ -47,7 +48,6 @@ public:
 };
 
 class FFileManager;
-extern FFileManager *GFileManager;
 UBOOL appLoadFileToArray(TArray<BYTE> &Result, const TCHAR *Filename, FFileManager *FileManager);
 
 // LoadFileToBitmap: returns the bitmap and its size, or no bitmap when the file cannot be read.

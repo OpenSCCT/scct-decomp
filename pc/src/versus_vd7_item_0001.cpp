@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 #define RESULT_DECL void *const Result
 #define EPOLL_FinishAnim 386
@@ -28,12 +29,6 @@ class AActor;
 class APawn;
 class UMesh;
 class UMeshInstance;
-
-class __declspec(novtable) FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
 
 // Core.Object: 0x28 bytes, 22 virtual functions (Versus)
 class UObject : public FUnknown

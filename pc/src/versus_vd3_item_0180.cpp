@@ -1,6 +1,7 @@
 // Versus UObject vector/rotator script natives, RVA 0x46100-0x46450.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 
 class UObject;
@@ -33,11 +34,6 @@ public:
     ~FString();
     FString &operator=(const FString &Other);
     static FString Printf(const TCHAR *Fmt, ...);
-};
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
 };
 
 class UObject {

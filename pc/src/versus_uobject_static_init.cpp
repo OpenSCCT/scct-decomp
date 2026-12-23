@@ -1,6 +1,7 @@
 // versus_uobject_static_init.cpp -- the object system's start-up
 #include "versus_core_misc.h"
 #include "versus_object_globals.h"
+#include "versus_core_output_device.h"
 
 // Names the engine registers in a fixed order.
 
@@ -27,7 +28,6 @@ public:
 };
 
 class UClass;
-extern FOutputDevice *GError;
 
 class UObject {
 public:

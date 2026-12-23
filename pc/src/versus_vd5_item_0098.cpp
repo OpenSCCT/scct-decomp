@@ -36,6 +36,7 @@ FVector FRangeVector::GetRand() const
 }
 
 #include "versus_mem_mark.h"
+#include "versus_core_output_device.h"
 // 0x57830; defined here for its LTCG convention (this in EAX, argument in EDX).
 void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 {
@@ -79,7 +80,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
 }
 
 class FOutputDevice;
-extern FOutputDevice *GError;
 extern UObject *GOuter_10c925b4;      // neutral: outer passed when the helper is created
 extern UClass HelperClass_10cc1bf8;   // neutral: class of the emitter helper object
 // 0x1d380: this build's object constructor (eight arguments, cdecl).

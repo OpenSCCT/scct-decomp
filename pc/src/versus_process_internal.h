@@ -4,6 +4,7 @@
 
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 #define RESULT_DECL void *const Result
 
@@ -154,12 +155,6 @@ public:
     BYTE       unk_70[0x4];
     _WORD      ParmsSize;
     _WORD      ReturnValueOffset;
-};
-
-// A sink for text; FFrame is one.
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, EName Event);
 };
 
 // The state of one executing script function.

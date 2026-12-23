@@ -13,6 +13,7 @@
 // constructor on FName gives the in-place form, and that breaks every other copy).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 #include "versus_malloc.h"
 #include "versus_core_config_cache.h"
 #include "versus_core_globals.h"
@@ -20,20 +21,10 @@
 
 
 enum { INDEX_NONE = -1 };
-enum EName { NAME_None = 0 };
-enum EFindName { FNAME_Find = 0, FNAME_Add = 1, FNAME_Intrinsic = 2 };
 enum { CLASS_Localized = 0x20 };
 enum { CPF_Localized = 0x8000 };
 enum { RF_PerObjectLocalized = 0x100 };   // neutral name; retail tests ObjectFlags & 0x100
 enum { RF_Native = 0x4000000 };
-
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[1];
-};
 
 class FArray
 {
@@ -45,19 +36,14 @@ public:
     void Remove(INT Index, INT Count, INT ElementSize);
 };
 
-extern FArray FName_Names;               // 0x10cc9e5c: FName::Names (TArray<FNameEntry*>)
-extern FArray FName_Available;           // 0x10cc9e68: FName::Available (TArray<INT>)
-extern FNameEntry *FName_NameHash[4096]; // 0x10c7d4d8: FName::NameHash
-
-class FName
+template<class T> class TArray : public FArray
 {
 public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const TCHAR *Name, EFindName FindType);
-    const TCHAR *operator*() const { return ((FNameEntry **)FName_Names.Data)[Index]->Name; }
-    UBOOL operator!=(EName N) const { return Index != N; }
+    T &operator()(INT i) { return ((T *)Data)[i]; }
 };
+
+#include "versus_core_name_table.h"
+
 
 class UClass;
 class UStruct;
@@ -281,74 +267,12 @@ const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Packa
     return Optional ? GEmptyLocalized : Key;
 }
 
-extern DWORD GCRCTable[256];             // 0x10c78cd0
-extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
-extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
-
-inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
-
-// RVA 0xf6b0 (from item 0080).
-DWORD appStrihash(const TCHAR *Data)
-{
-    DWORD Hash = 0;
-    while (*Data)
-    {
-        TCHAR Ch = appToUpper(*Data++);
-        BYTE B = (BYTE)Ch;
-        Hash = ((Hash >> 8) & 0x00FFFFFF) ^ GCRCTable[(Hash ^ B) & 0x000000FF];
-        B = (BYTE)(Ch >> 8);
-        Hash = ((Hash >> 8) & 0x00FFFFFF) ^ GCRCTable[(Hash ^ B) & 0x000000FF];
-    }
-    return Hash;
-}
-
-// RVA 0x3b590: AllocateNameEntry (Name in EDI).
-FNameEntry *AllocateNameEntry(const TCHAR *Name, DWORD Index, DWORD Flags, FNameEntry *HashNext)
-{
-    FNameEntry *NameEntry = (FNameEntry *)GMalloc->Malloc(sizeof(FNameEntry) - sizeof(TCHAR) + (wcslen(Name) + 1) * sizeof(TCHAR), L"NameEntry");
-    NameEntry->Index = Index;
-    NameEntry->Flags = Flags;
-    NameEntry->HashNext = HashNext;
-    wcscpy(NameEntry->Name, Name);
-    return NameEntry;
-}
-
-// RVA 0x1ff70: FName::FName(const TCHAR*, EFindName) (this in EBX, Name in EAX).
-FName::FName(const TCHAR *Name, EFindName FindType)
-{
-    if (!Name[0]) {
-        Index = NAME_None;
-        return;
-    }
-    INT iHash = appStrihash(Name) & 4095;
-    for (FNameEntry *Hash = FName_NameHash[iHash]; Hash; Hash = Hash->HashNext) {
-        if (_wcsicmp(Name, Hash->Name) == 0) {
-            Index = Hash->Index;
-            if (FindType == FNAME_Intrinsic)
-                ((FNameEntry **)FName_Names.Data)[Index]->Flags |= RF_Native;
-            return;
-        }
-    }
-    if (FindType == FNAME_Find) {
-        Index = NAME_None;
-        return;
-    }
-    if (FName_Available.ArrayNum) {
-        Index = ((INT *)FName_Available.Data)[FName_Available.ArrayNum - 1];
-        FName_Available.Remove(FName_Available.ArrayNum - 1, 1, 4);
-    } else {
-        Index = FName_Names.Add(1, 4);
-    }
-    ((FNameEntry **)FName_Names.Data)[Index] = FName_NameHash[iHash] = AllocateNameEntry(Name, Index, 0, FName_NameHash[iHash]);
-    if (FindType == FNAME_Intrinsic)
-        ((FNameEntry **)FName_Names.Data)[Index]->Flags |= RF_Native;
-}
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
 void Driver_16f70(UObject *A, UObject *B)
 {
-    Escape(&FName_Names);
+    Escape(&FName::Names);
     Escape(&GIsStarted);
     Escape(&GConfig);
     Escape((void *)&GetLocalizedPackageName);

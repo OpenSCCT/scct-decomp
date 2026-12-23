@@ -17,7 +17,6 @@ class UClass;
 class UFunction;
 class UProperty;
 class UStruct;
-class FOutputDevice;
 struct FFrame;
 
 #define RESULT_DECL void *const Result
@@ -56,6 +55,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_output_device.h"
 
 class FString : public FArray {
 public:
@@ -208,13 +208,6 @@ template <class T> inline T *Cast(UObject *Object)
 {
     return Object && Object->IsA(&T::PrivateStaticClass) ? (T *)Object : 0;
 }
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    virtual void Flush();
-    void Logf(const TCHAR *Format, ...);
-};
 
 // The state of one executing script function.
 struct FFrame : public FOutputDevice {

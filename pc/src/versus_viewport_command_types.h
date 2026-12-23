@@ -42,6 +42,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_file_manager.h"
 
 class FString : public TArray<TCHAR> {
 public:
@@ -84,15 +85,6 @@ struct FPointRegion {
     INT              ZoneNumber;
 };
 
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    virtual void Flush();
-
-    void Log(const TCHAR *Text);
-    void __cdecl Logf(const TCHAR *Format, ...);
-};
-
 // An output device that collects its text in a string.
 class FStringOutputDevice : public FString, public FOutputDevice {
 public:
@@ -105,7 +97,6 @@ public:
 void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT Align = 8);
 
 class FFileManager;
-extern FFileManager *GFileManager;
 
 #define SLOT(n) virtual void VirtualSlot##n();
 

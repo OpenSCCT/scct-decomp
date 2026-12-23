@@ -7,21 +7,12 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 #include "versus_object_globals.h"
+#include "versus_core_file_manager.h"
 
 typedef unsigned short UNICHAR;
 #define UNICODE_BOM 0xfeff
 
 class FOutputDevice;
-extern FOutputDevice *GNull;
-
-class FFileManager
-{
-public:
-    virtual ~FFileManager();
-    virtual void Init(UBOOL Startup);
-    virtual FArchive *CreateFileReader(const TCHAR *Filename, DWORD ReadFlags = 0, FOutputDevice *Error = GNull);
-    virtual FArchive *CreateFileWriter(const TCHAR *Filename, DWORD WriteFlags = 0, FOutputDevice *Error = GNull, INT MaxFileSize = 0);
-};
 
 class FArray
 {

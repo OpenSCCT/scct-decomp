@@ -54,6 +54,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_output_device.h"
 
 // A loop over the items of an array.
 template <class T> class TArrayIterator {
@@ -80,12 +81,6 @@ public:
         return Found ? Found - **this : -1;
     }
     FString Mid(INT Start, INT Count = 0x7fffffff) const;
-};
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    void __cdecl Logf(const TCHAR *Format, ...);
 };
 
 class UObject {

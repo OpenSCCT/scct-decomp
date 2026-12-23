@@ -13,7 +13,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "unreal_name.h"
+#include "versus_core_names.h"
 #include "windows_dispatch_types.h"
 #include "versus_stats_arrays.h"
 #include "versus_core_exec.h"
@@ -21,6 +21,7 @@
 #include "versus_core_notify_hook.h"
 #include "versus_core_globals.h"
 #include "versus_app_instance.h"
+#include "versus_windows_gdi_types.h"
 
 struct FGuid;
 class UClass;
@@ -29,14 +30,6 @@ class AActor;
 class UViewport;
 class UWindowsViewport;
 
-struct tagRECT {
-    LONG left, top, right, bottom;
-};
-typedef tagRECT RECT;
-struct tagPOINT {
-    LONG x, y;
-};
-typedef tagPOINT POINT;
 
 extern "C" {
 __declspec(dllimport) HWND __stdcall GetForegroundWindow();

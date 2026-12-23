@@ -5,7 +5,7 @@
 #include "versus_build.h"
 #include "unreal_math.h"
 #if !defined(VERSUS_PAWN_ACTION_EVENTS_H)
-#include "unreal_name.h"
+#include "versus_core_names.h"
 #endif
 
 struct FBoneScaler

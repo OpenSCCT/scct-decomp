@@ -6,10 +6,9 @@
 #include "versus_d3d8_format.h"
 #include "windows_dispatch_types.h"
 #include "windows_iunknown.h"
+#include "versus_windows_gdi_types.h"
 
 typedef DWORD D3DCOLOR;
-typedef struct tagRECT RECT;
-typedef struct tagPOINT POINT;
 typedef struct tagPALETTEENTRY PALETTEENTRY;
 typedef struct _RGNDATA RGNDATA;
 

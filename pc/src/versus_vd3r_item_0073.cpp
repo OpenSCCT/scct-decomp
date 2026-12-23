@@ -449,7 +449,6 @@ public:
 };
 
 extern const TCHAR Text_FStringTag[];  // L"FString::="
-extern const TCHAR Text_FArrayTag[];   // L"FArray"
 extern const TCHAR Text_NameNumber[];  // marker searched by 0x11960
 
 #pragma auto_inline(off)
@@ -512,7 +511,7 @@ FString &FString::operator=(const TCHAR *Other)
                 Data = (TCHAR *)GMalloc->Malloc(ArrayMax * sizeof(TCHAR), Text_FStringTag);
             } else {
                 ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
-                Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), Text_FArrayTag);
+                Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), L"FArray");
             }
             appMemcpy(Data, Other, ArrayNum * sizeof(TCHAR));
         }

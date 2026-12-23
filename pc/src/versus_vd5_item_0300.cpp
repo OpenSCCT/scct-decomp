@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 
 class UFont;
@@ -85,7 +86,6 @@ extern UClass UnnamedMaterialClass_30c0;            // 0x10cc30c0
 extern UClass UFinalBlend_PrivateStaticClass;       // 0x10cc4470
 
 class FOutputDevice;
-extern FOutputDevice* GError;                       // 0x10c71aa8
 extern UObject* GTransientPackage;                  // 0x10c925b4 (neutral name)
 UObject* StaticConstructObject(UClass* Class, UObject* InOuter, FName Name, DWORD SetFlags,
                                UObject* Template, FOutputDevice* Error, UObject* SubobjectRoot, UObject* Extra);

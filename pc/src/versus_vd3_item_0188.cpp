@@ -2,6 +2,7 @@
 // execConcat_StrStr, execAt_StrStr, execLess/Greater/LessEqual/GreaterEqual_StrStr.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *, const TCHAR *);
@@ -37,12 +38,6 @@ class UObject;
 struct FFrame;
 typedef void (UObject::*Native)(FFrame &TheStack, void *Result);
 extern Native GNatives[];                           // 0x10c819d8
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, INT Event);
-};
 
 struct FFrame : public FOutputDevice
 {

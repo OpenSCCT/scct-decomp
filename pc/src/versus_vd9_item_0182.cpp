@@ -15,6 +15,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_output_device.h"
 
 
 enum
@@ -149,15 +150,6 @@ public:
     BYTE unk_6c[0x54];
     INT MaxPacketBits;        // +0xc0 (by use)
     INT SendRawBunch(class FOutBunch &Bunch, UBOOL InAllowMerge); // RVA 0x10e140
-};
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-    virtual void Flush();
-    UBOOL bSuppressEventTag;
-    UBOOL bAutoEmitLineTerminator;
 };
 
 class FBitWriter : public FArchive

@@ -7,6 +7,7 @@
 #include "versus_stat_graph.h"
 #include "versus_core_names.h"
 #include "versus_timing.h"
+#include "versus_core_output_device.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *Text, const TCHAR *Find);
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
@@ -16,7 +17,6 @@ template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B;
 
 class UClass;
 class FOutputDevice;
-extern FOutputDevice *GError;
 
 class UObject {
 public:

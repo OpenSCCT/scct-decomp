@@ -87,11 +87,11 @@ inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
 #include "versus_core_memory.h"
+#include "versus_core_output_device.h"
 
 void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT Align = 8);
 
 class FOutputDevice;
-extern FOutputDevice *GError; // 0x10c71aa8
 
 class UFunction;
 class UClass;

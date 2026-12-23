@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
+#include "versus_core_output_device.h"
 
 #define NULL 0
 #define MAX_CONST_SIZE 32
@@ -81,11 +82,6 @@ public:
     UClass *Class;
 
     UBOOL IsA(UClass *SomeBase) const;
-};
-
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
 };
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);

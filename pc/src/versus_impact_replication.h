@@ -9,6 +9,7 @@
 #include "versus_core_unknown.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 // The declarations down to UClass repeat versus_pawn_action_events.h, which this header cannot
 // include: its AActor leaves bit 12 of the flags at +0x2e8 unnamed. Engine.Actor.bHidden is that
@@ -22,10 +23,6 @@ class AActor;
 class AController;
 struct FGuid;
 
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-};
 struct FFrame : public FOutputDevice {
     class UStruct *Node;
     class UObject *Object;

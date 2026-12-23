@@ -5,17 +5,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_globals.h"
+#include "versus_windows_gdi_types.h"
 
 typedef struct HWND__ *HWND;
-struct POINT { INT x, y; };
-struct MSG {
-    HWND hwnd;
-    DWORD message;
-    DWORD wParam;
-    INT lParam;
-    DWORD time;
-    POINT pt;
-};
 enum { SW_SHOW = 5, PM_REMOVE = 1, WM_SETTEXT = 0xc, PBM_SETRANGE = 0x401, PBM_SETPOS = 0x402 };
 #define MAKELONG(Low, High) ((INT)((_WORD)(Low) | ((DWORD)(_WORD)(High) << 16)))
 

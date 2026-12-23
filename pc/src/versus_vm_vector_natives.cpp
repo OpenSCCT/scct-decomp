@@ -1,6 +1,7 @@
 // versus_vm_vector_natives.cpp -- Core.Object vector and quaternion script natives
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 
 class UObject;
@@ -20,11 +21,6 @@ struct FQuat {
     FLOAT X, Y, Z, W;
     FQuat() {}
     FQuat(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
-};
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
 };
 
 class UObject {

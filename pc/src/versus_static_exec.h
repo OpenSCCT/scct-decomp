@@ -58,6 +58,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_file_manager.h"
 
 inline void *operator new(unsigned int Size, FArray &Array)
 {
@@ -69,14 +70,6 @@ class FString : public FArray {
 public:
     const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
 };
-
-class FOutputDevice {
-public:
-    void Log(const TCHAR *Text);
-    void Logf(EName Event, const TCHAR *Format, ...);
-    void Logf(const TCHAR *Format, ...);
-};
-extern FOutputDevice *GNull;
 
 class UClass;
 class UStruct;
@@ -289,16 +282,6 @@ struct FClassUsage {
     INT Count;
     DWORD Num, Max;
 };
-
-class FFileManager {
-public:
-    virtual void Virtual0() = 0;
-    virtual void Virtual1() = 0;
-    virtual void Virtual2() = 0;
-    virtual FArchive *CreateFileWriter(const TCHAR *Filename, DWORD Flags = 0,
-        FOutputDevice *Error = GNull, DWORD Unknown = 0) = 0;
-};
-extern FFileManager *GFileManager;
 
 // Walks every object, stepping over the gaps that destroyed objects leave.
 class FObjectIterator {

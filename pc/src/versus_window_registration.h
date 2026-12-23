@@ -4,11 +4,8 @@
 #include "versus_native_subsystem.h"
 #include "windows_dispatch_types.h"
 #include "versus_app_instance.h"
+#include "versus_windows_gdi_types.h"
 
-struct HBRUSH__;
-typedef HBRUSH__ *HBRUSH;
-typedef HANDLE HGDIOBJ;
-typedef HANDLE HFONT;
 typedef DWORD COLORREF;
 struct tagWNDCLASSEXW {
     UINT cbSize, style;

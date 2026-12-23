@@ -3,6 +3,7 @@
 // names follow Unreal Engine 2 (UT2004 UnParticleSystem) where the shape fits.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 
 extern "C" double __cdecl sqrt(double);
@@ -61,10 +62,6 @@ public:
 };
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
 extern Native GNatives[];
-
-struct FOutputDevice {
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
-};
 
 struct FFrame : public FOutputDevice {
     void *Node;

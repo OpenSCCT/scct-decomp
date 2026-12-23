@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -14,12 +15,6 @@ class UObject;
 class UStruct;
 class UState;
 class UFunction;
-
-class __declspec(novtable) FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-};
 
 #pragma pack(push, 4)
 struct FFrame : public FOutputDevice

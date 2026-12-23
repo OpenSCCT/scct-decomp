@@ -7,6 +7,7 @@
 #include "versus_core_notify_hook.h"
 #include "versus_core_globals.h"
 #include "versus_app_instance.h"
+#include "versus_core_file_manager.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -35,7 +36,6 @@ const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 void InitSplash(const TCHAR *Filename);
 
 extern const TCHAR Text_Empty[];        // L"", kept in writable data
-extern FOutputDevice *GLog;
 extern UObject *GObjTransientPkg;
 
 // Its destructor is a recorded unit of its own, which this function calls.
@@ -77,24 +77,6 @@ public:
                            const TCHAR *Filename);
 };
 #define GConfig ((FConfigFiles *)GConfig)
-
-class FFileManager {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual TArray<FString> FindFiles(const TCHAR *Filename, UBOOL Files, UBOOL Directories);
-};
-extern FFileManager *GFileManager;
 
 class FExecHook : public FExec, public FNotifyHook {
 public:

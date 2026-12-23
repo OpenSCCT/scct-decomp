@@ -6,6 +6,7 @@
 #include "versus_core_memory.h"
 #include "versus_timing.h"
 #include "versus_travel_globals.h"
+#include "versus_core_output_device.h"
 
 struct LARGE_INTEGER {
     DWORD LowPart;
@@ -14,7 +15,6 @@ struct LARGE_INTEGER {
 extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
 extern "C" __declspec(dllimport) void __cdecl srand(unsigned int Seed);
 
-extern FOutputDevice *GError;
 extern UObject *GObjTransientPkg;
 // The array of all live objects, with the accessors the iterator uses.
 class FObjectArray : public TArray<UObject *> {

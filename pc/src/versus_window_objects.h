@@ -14,19 +14,8 @@
 #include "versus_core_config_cache.h"
 #include "versus_app_instance.h"
 #include "versus_core_names.h"
+#include "versus_windows_gdi_types.h"
 
-struct tagRECT {
-    LONG left, top, right, bottom;
-};
-typedef tagRECT RECT;
-struct tagPOINT {
-    LONG x, y;
-};
-typedef tagPOINT POINT;
-struct HBITMAP__;
-typedef HBITMAP__ *HBITMAP;
-struct HBRUSH__;
-typedef HBRUSH__ *HBRUSH;
 
 extern "C" {
 __declspec(dllimport) BOOL __stdcall GetWindowRect(HWND Window, RECT *Rect);
@@ -121,7 +110,6 @@ template<class T> INT TArray<T>::RemoveItem(const T &Item)
     return OriginalNum - ArrayNum;
 }
 
-extern const TCHAR EmptyText[];
 
 class FString : public TArray<TCHAR> {
 public:

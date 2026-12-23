@@ -13,8 +13,6 @@
 #include "versus_core_archive.h"
 
 
-extern const TCHAR FArrayTag[];              // 0x10c10974, TEXT("FArray")
-
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 inline void* operator new(unsigned int Size, const TCHAR* Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void* operator new[](unsigned int Size, const TCHAR* Tag) { return GMalloc->Malloc(Size, Tag); }
@@ -59,7 +57,7 @@ public:
     INT Add(INT Count, INT ElementSize);                 // RVA 0x44e0
     void Empty(INT ElementSize, INT Slack);              // RVA 0x4550
     void Remove(INT Index, INT Count, INT ElementSize);  // RVA 0x119c0
-    void Realloc(INT ElementSize) { Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, FArrayTag); }
+    void Realloc(INT ElementSize) { Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray"); }
     void Shrink(INT ElementSize)
     {
         if (ArrayMax != ArrayNum)

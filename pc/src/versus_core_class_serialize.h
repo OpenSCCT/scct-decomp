@@ -65,6 +65,9 @@ public:
     UClass *Class;
 };
 
+class UField;
+class UProperty;
+
 class UStruct : public UObject {
 public:
     virtual void VirtualSlot2();
@@ -92,14 +95,17 @@ public:
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
     virtual INT GetPropertiesSize();                                                // +0x68
-    virtual void VirtualSlot27();
+    virtual UStruct *GetInheritanceSuper();                                         // +0x6c
     virtual void VirtualSlot28();
     virtual void SerializeBin(FArchive &Ar, BYTE *Data, INT MaxReadBytes);          // +0x74
     virtual void SerializeTaggedProperties(FArchive &Ar, BYTE *Data, UClass *DefaultsClass);
     virtual void Serialize(FArchive &Ar);
 
     UStruct *SuperField;                    // +0x28
-    BYTE     unk_2c[0x68 - 0x2c];
+    BYTE     unk_2c[0x30 - 0x2c];
+    UField  *Children;                      // +0x30
+    BYTE     unk_34[0x64 - 0x34];
+    UProperty *ConstructorLink;             // +0x64
 };
 
 class UClass : public UStruct {

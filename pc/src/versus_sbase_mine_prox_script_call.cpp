@@ -2,6 +2,7 @@
 #include "versus_sbase_mission_types.h"
 #include "versus_core_names.h"
 #include "versus_core_name_table.h"
+#include "versus_core_output_device.h"
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 
@@ -22,15 +23,6 @@ inline UFunction *CastFunction(UObject *Found)
         return (UFunction *)Found;
     return 0;
 }
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, INT Event) = 0;
-    virtual void Flush() = 0;
-    void Logf(const TCHAR *Format, ...);
-};
-extern FOutputDevice *GLog;
-
 
 inline const TCHAR *GetNameText(FName Name) { return FName::Names(Name.Index)->Name; }
 

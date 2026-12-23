@@ -77,7 +77,6 @@ FArchiveUnnamed_18480::FArchiveUnnamed_18480(void *InMap)
 
 // Engine containers used by RVA 0x18330.
 void *appMemcpy(void *Dest, const void *Src, INT Count);
-extern const TCHAR FArrayTag[]; // L"FArray" (shared literal)
 
 class FArray
 {
@@ -88,7 +87,7 @@ public:
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
     FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
     {
-        Data = ArrayMax ? GMalloc->Malloc(ArrayMax * ElementSize, FArrayTag) : 0;
+        Data = ArrayMax ? GMalloc->Malloc(ArrayMax * ElementSize, L"FArray") : 0;
     }
     ~FArray()
     {

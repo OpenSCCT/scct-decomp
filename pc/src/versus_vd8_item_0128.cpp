@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_travel_globals.h"
+#include "versus_core_output_device.h"
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
@@ -45,12 +46,6 @@ public:
     ~FString();
     FString &operator=(const FString &Other);
     static FString __cdecl Printf(const TCHAR *Fmt, ...);
-};
-
-class __declspec(novtable) FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
 };
 
 struct FFrame : public FOutputDevice

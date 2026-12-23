@@ -94,6 +94,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_file_manager.h"
 
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
@@ -168,24 +169,6 @@ struct FRegistryObjectInfo {
 
 extern TArray<FPreferencesInfo> GObjPreferences;    // 0x10cc9eb0
 extern TArray<FRegistryObjectInfo> GObjDrivers;     // 0x10cc9ebc
-
-class FFileManager {
-public:
-    virtual void Virtual00() = 0;
-    virtual void Virtual01() = 0;
-    virtual void Virtual02() = 0;
-    virtual void Virtual03() = 0;
-    virtual void Virtual04() = 0;
-    virtual void Virtual05() = 0;
-    virtual void Virtual06() = 0;
-    virtual void Virtual07() = 0;
-    virtual void Virtual08() = 0;
-    virtual void Virtual09() = 0;
-    virtual void Virtual10() = 0;
-    virtual void Virtual11() = 0;
-    virtual TArray<FString> FindFiles(const TCHAR *Filename, UBOOL bFiles, UBOOL bDirectories) = 0;
-};
-extern FFileManager *GFileManager;
 
 struct FPlatformInfo {
     BYTE unk_0[0x5c];

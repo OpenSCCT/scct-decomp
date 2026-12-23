@@ -75,6 +75,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_output_device.h"
 
 
 // A dynamic string: an array of TCHAR that includes the terminating zero.
@@ -409,14 +410,6 @@ public:
     DWORD  ClassFlags;          // +0x88
     BYTE   unk_8c[0x20];
     FArray Defaults;            // +0xac: the default property values
-};
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    virtual void Flush();
-    void Logf(const TCHAR *Format, ...);
-    void Logf(EName Event, const TCHAR *Format, ...);
 };
 
 // The state of one executing script function.

@@ -1,5 +1,6 @@
 // Stop the skeletal animation channels and optionally clear bone controllers and extra blends.
 #include "versus_build.h"
+#include "versus_core_names.h"
 #include "unreal_script.h"
 #include "versus_skeletal_animation_instance.h"
 

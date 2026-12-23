@@ -10,6 +10,8 @@
 #include "unreal_types.h"
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
+#include "versus_core_feedback_context.h"
+#include "versus_core_file_manager.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -90,7 +92,6 @@ struct FURL {
     FString __stdcall String(UBOOL bFullyQualified = 0) const;
 };
 
-extern FOutputDevice *GLog;
 extern UObject *GObjTransientPkg;
 inline UObject *GetTransientPackage() { return GObjTransientPkg; }
 
@@ -101,32 +102,8 @@ void appLaunchURL(const TCHAR *URL, const TCHAR *Parms, FString *Error);
 UBOOL __cdecl SavePackage(UObject *InOuter, UObject *Base, DWORD TopLevelFlags,
                           const TCHAR *Filename, FOutputDevice *Error, ULinkerLoad *Conform);
 
-// The device that shows slow work; only the slots the engine calls are named.
-class FFeedbackContext {
-public:
-    virtual void VirtualSlot00(); virtual void VirtualSlot01(); virtual void VirtualSlot02();
-    virtual void BeginSlowTask(const TCHAR *Task, UBOOL bStatusWindow);     // +0x0c
-    virtual void EndSlowTask();                                             // +0x10
-};
-
 // The warning device is one.
 inline FFeedbackContext *SlowTasks() { return (FFeedbackContext *)GWarn; }
-
-class FFileManager {
-public:
-    virtual void VirtualSlot00(); virtual void VirtualSlot01(); virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual INT FileSize(const TCHAR *Filename);                            // +0x10
-    virtual UBOOL Delete(const TCHAR *Filename, UBOOL bRequireExists = 0,
-                         UBOOL bEvenReadOnly = 0);                          // +0x14
-    virtual UBOOL Copy(const TCHAR *Dest, const TCHAR *Src, UBOOL bReplace = 1,
-                       UBOOL bEvenReadOnly = 0, UBOOL bAttributes = 0, UBOOL unk_5 = 0,
-                       UBOOL unk_6 = 0);                                    // +0x18
-    virtual void VirtualSlot07(); virtual void VirtualSlot08(); virtual void VirtualSlot09();
-    virtual UBOOL MakeDirectory(const TCHAR *Path, UBOOL bTree = 0);        // +0x28
-};
-
-extern FFileManager *GFileManager;
 
 // Machine facts; only the folder that saved games go to is used here.
 struct FPlatformInfo_46cc {

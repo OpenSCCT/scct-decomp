@@ -181,6 +181,8 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_feedback_context.h"
+#include "versus_core_file_manager.h"
 
 // FName::GetMaxNames
 inline INT FName::GetMaxNames() { return Names.Num(); }
@@ -233,43 +235,6 @@ protected:
 template <class TK, class TI> class TMap : public TMapBase<TK, TI> {
 };
 
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    virtual void Flush();
-    void __cdecl Logf(const TCHAR *Format, ...);
-    void __cdecl Logf(EName Event, const TCHAR *Format, ...);
-};
-extern FOutputDevice *GError;
-extern FOutputDevice *GLog;
-
-// The device that also shows progress.
-class FFeedbackContext : public FOutputDevice {
-public:
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual UBOOL __cdecl StatusUpdatef(INT Numerator, INT Denominator, const TCHAR *Format, ...);
-};
-extern FFeedbackContext *GWarn;
-
-class FFileManager {
-public:
-    virtual void VirtualSlot0() = 0;
-    virtual void VirtualSlot1() = 0;
-    virtual void VirtualSlot2() = 0;
-    virtual void VirtualSlot3() = 0;
-    virtual void VirtualSlot4() = 0;
-    virtual UBOOL Delete(const TCHAR *Filename, UBOOL RequireExists, UBOOL EvenReadOnly) = 0;
-    virtual void VirtualSlot6() = 0;
-    virtual UBOOL Move(const TCHAR *Dest, const TCHAR *Src, UBOOL Replace, UBOOL EvenReadOnly,
-                       UBOOL Attributes) = 0;
-    virtual void VirtualSlot8() = 0;
-    virtual void VirtualSlot9() = 0;
-    virtual UBOOL MakeDirectory(const TCHAR *Path, UBOOL Tree) = 0;
-};
-extern FFileManager *GFileManager;
 
 struct FPlatformInfo {
     BYTE unk_0[0x68];

@@ -68,6 +68,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_feedback_context.h"
 
 template<class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
@@ -111,25 +112,6 @@ public:
 
 enum { NAME_SIZE = 64 };
 
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    virtual void Flush();
-    void Logf(const TCHAR *Format, ...);
-};
-extern FOutputDevice *GError;
-extern FOutputDevice *GNull;
-
-// The device that shows progress to the user.
-class FFeedbackContext : public FOutputDevice {
-public:
-    virtual UBOOL YesNof(const TCHAR *Format, ...);
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void StatusUpdatef(INT Numerator, INT Denominator, const TCHAR *Format, ...);
-};
-extern FFeedbackContext *GWarn;
 
 class UObject;
 class UClass;

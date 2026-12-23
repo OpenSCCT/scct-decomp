@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_app_instance.h"
+#include "versus_windows_gdi_types.h"
 
 typedef int BOOL, INT, INT_PTR;
 typedef unsigned int UINT, WPARAM;
@@ -12,12 +13,8 @@ extern "C" __declspec(dllimport) TCHAR* __cdecl wcscpy(TCHAR*, const TCHAR*);
 
 typedef struct HWND__ *HWND;
 typedef struct HINSTANCE__ *HINSTANCE;
-typedef void* HBITMAP;
-typedef void* HICON;
-typedef void* HGDIOBJ;
 typedef long LONG;
 typedef long LPARAM;
-typedef INT_PTR (__stdcall *DLGPROC)(HWND, UINT, WPARAM, LPARAM);
 
 extern "C" __declspec(dllimport) HWND __stdcall GetDlgItem(HWND hDlg, INT nIDDlgItem);
 extern "C" __declspec(dllimport) INT __stdcall GetSystemMetrics(INT nIndex);

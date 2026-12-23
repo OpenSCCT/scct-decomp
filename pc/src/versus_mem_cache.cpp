@@ -1,7 +1,7 @@
 // versus_mem_cache.cpp -- FMemCache, the engine's cache of variable-size blocks
 #include "versus_mem_cache.h"
+#include "versus_core_output_device.h"
 
-extern FOutputDevice *GLog;
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 
 // FMemCache::Init

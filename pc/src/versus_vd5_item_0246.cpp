@@ -3,14 +3,14 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 #pragma pack(push, 4)
 
 class UObject;
 class UClass;
-struct FOutputDevice;
+class FOutputDevice;
 
-extern FOutputDevice *GError;
 DOUBLE appSeconds();
 
 class FArray {

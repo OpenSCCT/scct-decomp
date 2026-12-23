@@ -7,34 +7,9 @@
 #define VERSUS_UBI_SOCKET_H
 
 #include "versus_ubi_allocation.h"
+#include "versus_windows_sockets.h"
 
 typedef unsigned int SOCKET;
-
-struct in_addr {
-    unsigned long s_addr;
-};
-
-struct sockaddr {
-    unsigned short sa_family;
-    char sa_data[14];
-};
-
-struct sockaddr_in {
-    short sin_family;
-    unsigned short sin_port;
-    in_addr sin_addr;
-    char sin_zero[8];
-};
-
-struct fd_set {
-    unsigned int fd_count;
-    SOCKET fd_array[64];
-};
-
-struct timeval {
-    long tv_sec;
-    long tv_usec;
-};
 
 enum { INVALID_SOCKET = -1, SOCKET_ERROR = -1 };
 enum { AF_INET = 2, SOCK_STREAM = 1, SOCK_DGRAM = 2, IPPROTO_TCP = 6, TCP_NODELAY = 1 };

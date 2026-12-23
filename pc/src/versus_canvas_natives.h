@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 #define RESULT_DECL void *const Result
 
@@ -34,13 +35,6 @@ public:
     ~FString();
     FString Left(INT Count) const;
     const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    void Logf(const TCHAR *Format, ...);
-    void Logf(EName Event, const TCHAR *Format, ...);
 };
 
 class UObject {

@@ -6,24 +6,7 @@
 #define VERSUS_UBI_HOST_ADDRESS_H
 
 #include "versus_ubi_socket.h"
-
-struct hostent {
-    char* h_name;
-    char** h_aliases;
-    short h_addrtype;
-    short h_length;
-    char** h_addr_list;
-};
-
-struct WSADATA {
-    unsigned short wVersion;
-    unsigned short wHighVersion;
-    char szDescription[257];
-    char szSystemStatus[129];
-    unsigned short iMaxSockets;
-    unsigned short iMaxUdpDg;
-    char* lpVendorInfo;
-};
+#include "versus_windows_sockets.h"
 
 // The address of one interface, with room for the longer addresses of version 6.
 union sockaddr_gen {

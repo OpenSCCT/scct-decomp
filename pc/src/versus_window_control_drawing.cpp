@@ -1,7 +1,7 @@
 // versus_window_control_drawing.cpp -- how the Window package's own-drawn controls look
 #include "versus_window_control_events.h"
+#include "versus_windows_gdi_types.h"
 
-typedef HANDLE HGDIOBJ;
 typedef HANDLE HPEN;
 typedef DWORD COLORREF;
 struct tagBITMAP {

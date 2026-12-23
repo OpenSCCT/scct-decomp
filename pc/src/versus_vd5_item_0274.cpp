@@ -12,6 +12,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_output_device.h"
 
 
 class FString {
@@ -34,7 +35,6 @@ public:
 };
 
 class FOutputDevice;
-extern FOutputDevice *GLog;
 
 class UnnamedTarget_fc1d0 {
 public:

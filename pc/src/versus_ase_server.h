@@ -6,40 +6,12 @@
 #ifndef VERSUS_ASE_SERVER_H
 #define VERSUS_ASE_SERVER_H
 
+#include "versus_windows_sockets.h"
+
 enum { ASE_PACKET_SIZE = 4096, ASE_BUFFER_SIZE = 8192, ASE_MAX_TEXT = 254 };
 enum { ASE_KEYS = 256, ASE_KEY_SIZE = 8 };
 
 typedef unsigned int SOCKET;
-
-struct sockaddr {
-    unsigned short sa_family;
-    char sa_data[14];
-};
-
-struct sockaddr_in {
-    short sin_family;
-    unsigned short sin_port;
-    unsigned long sin_addr;
-    char sin_zero[8];
-};
-
-struct hostent {
-    char *h_name;
-    char **h_aliases;
-    short h_addrtype;
-    short h_length;
-    char **h_addr_list;
-};
-
-struct fd_set {
-    unsigned int fd_count;
-    SOCKET fd_array[64];
-};
-
-struct timeval {
-    long tv_sec;
-    long tv_usec;
-};
 
 enum { INVALID_SOCKET = -1, INADDR_NONE = -1 };
 enum { AF_INET = 2, SOCK_DGRAM = 2, INADDR_ANY = 0 };

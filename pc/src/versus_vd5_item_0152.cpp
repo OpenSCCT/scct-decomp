@@ -1,6 +1,7 @@
 // Work item 0152: Versus RVA 0xc5270-0xc56d0.
 #include "versus_cache_ids.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 inline void *operator new(unsigned int, void *P) { return P; }
 
@@ -170,7 +171,6 @@ void Driver_c52d0(UObject **Out, UObject *Obj)
 // The material layout matches UE2's UMaterial (FallbackMaterial, UseFallback)
 // but the classes are unlabelled, so names are neutral.
 class FOutputDevice;
-extern FOutputDevice *GError;
 extern UObject *GTransientPackage_Unnamed;  // UObject::GetTransientPackage() inlined
 
 struct FArray {

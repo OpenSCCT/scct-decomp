@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
@@ -31,12 +32,6 @@ public:
     ~FString();
 
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *Data, EName Event) = 0;
 };
 
 class FStringOutputDevice : public FString, public FOutputDevice

@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_file_manager.h"
 
 // guess: assertions that this build compiles out. They emit nothing, but the link still sees a
 // branch that never returns, and that decides which calls after it are expanded: retail expands
@@ -75,25 +76,6 @@ public:
     FString CacheExt;
 };
 extern USystem *GSys;
-
-class FFileManager {
-public:
-    virtual void VirtualSlot0() = 0;
-    virtual void VirtualSlot1() = 0;
-    virtual void VirtualSlot2() = 0;
-    virtual void VirtualSlot3() = 0;
-    virtual void VirtualSlot4() = 0;
-    virtual UBOOL Delete(const TCHAR *Filename, UBOOL RequireExists = 0,
-        UBOOL EvenReadOnly = 0) = 0;
-    virtual void VirtualSlot6() = 0;
-    virtual void VirtualSlot7() = 0;
-    virtual void VirtualSlot8() = 0;
-    virtual void VirtualSlot9() = 0;
-    virtual void VirtualSlot10() = 0;
-    virtual void VirtualSlot11() = 0;
-    virtual TArray<FString> FindFiles(const TCHAR *Filename, UBOOL Files, UBOOL Directories) = 0;
-};
-extern FFileManager *GFileManager;
 
 INT GetFileAgeDays(const TCHAR *Filename);
 

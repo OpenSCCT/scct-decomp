@@ -14,6 +14,7 @@ typedef unsigned __int64 QWORD;
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
+#include "versus_core_output_device.h"
 
 extern "C" double __cdecl tan(double);
 extern "C" double __cdecl pow(double, double);
@@ -124,7 +125,6 @@ public:
 };
 
 class FOutputDevice;
-extern FOutputDevice *GError;
 
 class UClass;
 class UObject;

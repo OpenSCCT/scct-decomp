@@ -6,6 +6,7 @@
 #include "versus_malloc.h"
 #include "versus_profile_directory.h"
 #include "versus_core_config_cache.h"
+#include "versus_windows_sockets.h"
 
 #define AF_INET 2
 #define SOCK_DGRAM 2
@@ -16,13 +17,6 @@
 typedef unsigned int SOCKET;
 
 struct sockaddr;
-struct sockaddr_in {
-    short          sin_family;
-    unsigned short sin_port;
-    unsigned long  sin_addr;
-    char           sin_zero[8];
-};
-
 struct FILE;
 struct _timeb {
     long           time;
@@ -319,7 +313,7 @@ void UGUIController::execLANParty_MatchFinished(FFrame &Stack, void *const Resul
     if (Address && Port) {
         SOCKET Socket = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
         sockaddr_in To;
-        To.sin_addr = inet_addr(TCHAR_TO_ANSI(Address));
+        To.sin_addr.s_addr = inet_addr(TCHAR_TO_ANSI(Address));
         To.sin_family = AF_INET;
         To.sin_port = htons(Port);
         const char *Data = (const char *)LANPartyPacket;

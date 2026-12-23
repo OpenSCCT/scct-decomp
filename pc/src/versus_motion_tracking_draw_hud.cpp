@@ -1,16 +1,12 @@
 // versus_motion_tracking_draw_hud.cpp -- SBase.SMotionTrackingVision DrawHUD script native
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_output_device.h"
 
 
 class UObject;
 struct FFrame;
 class ASMotionTrackingVision;
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, INT Event) = 0;
-};
 
 class UObject {
 };

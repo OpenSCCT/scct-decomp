@@ -14,6 +14,7 @@
 #include "unreal_types.h"
 #include "windows_dispatch_types.h"
 #include "versus_stats_arrays.h"
+#include "versus_windows_gdi_types.h"
 
 #define WM_CREATE 0x0001
 #define WM_DESTROY 0x0002
@@ -82,21 +83,6 @@ ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);
 #define LOWORD(Value) ((_WORD)(Value))
 #define HIWORD(Value) ((_WORD)(((DWORD)(Value) >> 16) & 0xffff))
 
-struct tagDRAWITEMSTRUCT {
-    UINT CtlType, CtlID, itemID, itemAction, itemState;
-    HWND hwndItem;
-};
-typedef tagDRAWITEMSTRUCT DRAWITEMSTRUCT;
-struct tagMEASUREITEMSTRUCT {
-    UINT CtlType, CtlID, itemID, itemWidth, itemHeight;
-};
-typedef tagMEASUREITEMSTRUCT MEASUREITEMSTRUCT;
-struct tagWINDOWPOS {
-    HWND hwnd, hwndInsertAfter;
-    INT x, y, cx, cy;
-    UINT flags;
-};
-typedef tagWINDOWPOS WINDOWPOS;
 struct tagCOPYDATASTRUCT;
 typedef tagCOPYDATASTRUCT COPYDATASTRUCT;
 
@@ -108,7 +94,6 @@ __declspec(dllimport) BOOL __stdcall IsWindow(HWND Window);
 __declspec(dllimport) BOOL __stdcall IsIconic(HWND Window);
 __declspec(dllimport) BOOL __stdcall ShowWindow(HWND Window, INT Command);
 __declspec(dllimport) BOOL __stdcall DestroyWindow(HWND Window);
-struct tagRECT;
 __declspec(dllimport) BOOL __stdcall InvalidateRect(HWND Window, const tagRECT *Rect, BOOL Erase);
 void *__cdecl _alloca(unsigned int Size);
 }

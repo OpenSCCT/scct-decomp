@@ -6,59 +6,11 @@
 #define VERSUS_IPDRV_SOCKETS_H
 
 #include "versus_core_natives.h"
+#include "versus_windows_sockets.h"
 
 typedef unsigned int   SOCKET;
 typedef unsigned short USHORT;
 typedef unsigned long  ULONG;
-
-struct in_addr {
-    union {
-        struct {
-            BYTE s_b1, s_b2, s_b3, s_b4;
-        } S_un_b;
-        ULONG S_addr;
-    } S_un;
-};
-
-struct sockaddr {
-    USHORT sa_family;
-    char   sa_data[14];
-};
-
-struct sockaddr_in {
-    short   sin_family;
-    USHORT  sin_port;
-    in_addr sin_addr;
-    char    sin_zero[8];
-};
-
-struct hostent {
-    char  *h_name;
-    char **h_aliases;
-    short  h_addrtype;
-    short  h_length;
-    char **h_addr_list;
-};
-
-struct fd_set {
-    unsigned int fd_count;
-    SOCKET       fd_array[64];
-};
-
-struct timeval {
-    long tv_sec;
-    long tv_usec;
-};
-
-struct WSADATA {
-    _WORD  wVersion;
-    _WORD  wHighVersion;
-    char   szDescription[257];
-    char   szSystemStatus[129];
-    USHORT iMaxSockets;
-    USHORT iMaxUdpDg;
-    char  *lpVendorInfo;
-};
 
 enum { INVALID_SOCKET = -1, SOCKET_ERROR = -1 };
 enum { AF_INET = 2, SOCK_STREAM = 1, SOCK_DGRAM = 2, IPPROTO_TCP = 6, IPPROTO_UDP = 17 };

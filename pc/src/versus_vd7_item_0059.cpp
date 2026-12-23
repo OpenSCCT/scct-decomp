@@ -10,6 +10,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_output_device.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -32,15 +33,7 @@ inline UBOOL appIsAlnum(TCHAR c)
 }
 
 extern const TCHAR Text_FStringTag[];   // L"FString::="
-extern const TCHAR Text_FArrayTag[];    // L"FArray"
 extern const TCHAR Text_NullString[];   // L""
-
-class FOutputDevice
-{
-public:
-    virtual void Serialize(const TCHAR *V, INT Event);
-    virtual void Flush();
-};
 
 class FArray
 {
@@ -116,7 +109,7 @@ public:
                 else
                 {
                     ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
-                    Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), Text_FArrayTag);
+                    Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), L"FArray");
                 }
                 appMemcpy(Data, Other, ArrayNum * sizeof(TCHAR));
             }

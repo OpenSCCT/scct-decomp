@@ -3,6 +3,7 @@
 // The slot names are those of versus_vertex_mesh_instance.h, IsAnimLooping excepted: that name is
 // invented from the member it returns.
 #include "versus_build.h"
+#include "versus_core_names.h"
 #include "unreal_object.h"
 #include "versus_animation_sequence.h"
 

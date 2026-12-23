@@ -3,6 +3,7 @@
 #include "unreal_types.h"
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 class FArray {
 public:
@@ -19,11 +20,6 @@ public:
     FString(const TCHAR *In);
     ~FString();
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : GEmptyString; }
-};
-
-class FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
 };
 
 // Collects what a console command prints.

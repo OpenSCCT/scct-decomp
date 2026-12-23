@@ -9,10 +9,10 @@ class FURL;             // before versus_travel.h, which first names it as a str
 #include "versus_travel.h"
 #include "versus_ipdrv_sockets.h"
 #include "versus_core_names.h"
+#include "versus_core_output_device.h"
 
 class UPackageMap;
 
-extern FOutputDevice *GError;
 extern UObject       *GObjTransientPkg;
 extern SOCKET         GSpareSockets[];
 

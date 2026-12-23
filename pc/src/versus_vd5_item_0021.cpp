@@ -1,30 +1,19 @@
 // Work item w3 0021: UObjectProperty::ImportText (RVA 0x55300), UnProp.cpp.
 // vtable UObjectProperty@30c808 slot 33. Built /GL in retail: the callees it
-// reaches (ReadToken, the number-marker helper, StaticFindObject,
-// UStruct::IsChildOf, UObject::GetFullName and FOutputDevice::Logf) use
-// link-time register conventions; their stand-in bodies sit at the end.
+// reaches use link-time register conventions. ReadToken and UStruct::IsChildOf
+// have stand-in bodies at the end; the others are linked in from their own sources.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 #include "versus_malloc.h"
 #include "versus_core_globals.h"
+#include "versus_core_feedback_context.h"
 
 
-// Event names passed to Logf; the FName indices 0x237 / 0x246 are not
-// identified, so the enumerator names are neutral.
-enum EName { NAME_Error = 0x237, NAME_Warning = 0x246 };   // (names unconfirmed)
 enum { PPF_CheckReferences = 4 };
 enum { LOAD_NoWarn = 2 };
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCHAR* B );
-
-class FOutputDevice
-{
-public:
-	virtual void Serialize( const TCHAR* V, EName Event ) = 0;
-	virtual void Flush();
-	void Logf( EName Event, const TCHAR* Fmt, ... );      // RVA 0x11850
-};
-extern FOutputDevice* GWarn;                              // VA 0x10c946bc
 
 class UClass;
 class UStruct;
@@ -120,7 +109,7 @@ const TCHAR* UObjectProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 			if( !*(UObject**)Data )
 			{
 				if( PortFlags & PPF_CheckReferences )
-					GWarn->Logf( NAME_Error, L"%s: unresolved reference to '%s'", GetFullName(), InBuffer );
+					GWarn->Logf( NAME_Warning, L"%s: unresolved reference to '%s'", GetFullName(), InBuffer );
 				return 0;
 			}
 		}
@@ -135,7 +124,7 @@ const TCHAR* UObjectProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 			if( !ObjectClass )
 			{
 				if( PortFlags & PPF_CheckReferences )
-					GWarn->Logf( NAME_Warning, L"%s: unresolved cast in '%s'", GetFullName(), InBuffer );
+					GWarn->Logf( NAME_Error, L"%s: unresolved cast in '%s'", GetFullName(), InBuffer );
 				return 0;
 			}
 			ExtractNumberMarker_11960( Other );
@@ -144,11 +133,11 @@ const TCHAR* UObjectProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 			if( !Obj )
 				Obj = StaticLoadObject( ObjectClass, 0, Other, 0, LOAD_NoWarn, 0 );
 			if( Obj && (PortFlags & PPF_CheckReferences) && !Obj->GetClass()->IsChildOf( PropertyClass ) )
-				GWarn->Logf( NAME_Warning, L"%s: bad cast in '%s'", GetFullName(), InBuffer );
+				GWarn->Logf( NAME_Error, L"%s: bad cast in '%s'", GetFullName(), InBuffer );
 			if( !Obj )
 			{
 				if( PortFlags & PPF_CheckReferences )
-					GWarn->Logf( NAME_Error, L"%s: unresolved reference to '%s'", GetFullName(), InBuffer );
+					GWarn->Logf( NAME_Warning, L"%s: unresolved reference to '%s'", GetFullName(), InBuffer );
 				*(UObject**)Data = Obj;
 				return 0;
 			}
@@ -162,14 +151,11 @@ const TCHAR* UObjectProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 // Scaffolding for the LTCG link, not part of the unit. These /GL stand-ins for
 // separate retail functions only let the linker pick the retail register
 // conventions (ReadToken: Buffer EAX, MaxLen EDX, DottedNames ECX, String on
-// the stack; ExtractNumberMarker: Str EAX; StaticFindObject: Name EDX;
-// IsChildOf: this EAX, base ECX; GetFullName: this EDI, Str EAX; Logf: this
-// EBX, Event EAX). Only ImportText's bytes are compared.
+// the stack; IsChildOf: this EAX, base ECX). Only ImportText's bytes are compared.
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr( const TCHAR*, const TCHAR* );
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcschr( const TCHAR*, TCHAR );
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen( const TCHAR* S );
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscpy( TCHAR* D, const TCHAR* S );
-extern "C" void* __cdecl memmove( void*, const void*, unsigned int );
 extern "C" __declspec(dllimport) int __cdecl _wtoi( const TCHAR* S );
 __declspec(noinline) const TCHAR* CopyColorCode( const TCHAR* Buffer, TCHAR* String, INT& Count, INT MaxLength )
 {
@@ -210,221 +196,12 @@ __declspec(noinline) const TCHAR* ReadToken( const TCHAR* Buffer, TCHAR* String,
 	String[Count] = 0;
 	return Buffer;
 }
-extern const TCHAR Text_NumberMarker[];
-__declspec(noinline) INT ExtractNumberMarker_11960( TCHAR* Str )
-{
-	TCHAR* Marker = wcsstr( Str, Text_NumberMarker );
-	INT Result = 0;
-	if( Marker )
-	{
-		*Marker = 0;
-		Marker += 2;
-		TCHAR* Close = wcschr( Marker, ')' );
-		*Close = 0;
-		Result = _wtoi( Marker );
-		Close++;
-		memmove( Marker - 2, Close, (wcslen( Close ) + 1) * sizeof(TCHAR) );
-	}
-	return Result;
-}
 __declspec(noinline) UBOOL UStruct::IsChildOf( const UStruct* SomeBase ) const
 {
 	for( const UStruct* Struct = this; Struct; Struct = (const UStruct*)Struct->SuperField )
 		if( Struct == SomeBase )
 			return 1;
 	return 0;
-}
-struct FNameEntry { INT Index; DWORD Flags; void* HashNext; TCHAR Name[64]; };
-extern FNameEntry** FName_Names;
-extern TCHAR appStaticString1024_Result[1024];   // local static of appStaticString1024
-TCHAR* __cdecl appSprintf( TCHAR* Dest, const TCHAR* Fmt, ... );
-extern const TCHAR Text_FullNameFmt[];
-extern const TCHAR Text_FullNameNone[];
-__declspec(noinline) const TCHAR* UObject::GetFullName( TCHAR* Str ) const
-{
-	TCHAR* Result = Str ? Str : appStaticString1024_Result;
-	if( this )
-	{
-		appSprintf( Result, Text_FullNameFmt, FName_Names[((UObject*)Class)->Name]->Name );
-		GetPathName( 0, Result + wcslen( Result ) );
-	}
-	else
-		wcscpy( Result, Text_FullNameNone );
-	return Result;
-}
-struct FArrayStandIn
-{
-	void* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	INT Add( INT Count, INT ElementSize );
-	void Remove( INT Index, INT Count, INT ElementSize );
-};
-extern FArrayStandIn FName_NamesArray;   // FName::Names
-extern FArrayStandIn FName_Available;    // FName::Available
-extern FNameEntry* FName_NameHash[4096];
-extern DWORD GCRCTable[256];
-__declspec(noinline) DWORD appStrihash( const TCHAR* Data )
-{
-	DWORD Hash = 0;
-	while( *Data )
-	{
-		TCHAR Ch = *Data++;
-		if( Ch >= 'a' && Ch <= 'z' )
-			Ch -= 'a' - 'A';
-		BYTE B = (BYTE)Ch;
-		Hash = ((Hash >> 8) & 0x00FFFFFF) ^ GCRCTable[(Hash ^ B) & 0x000000FF];
-		B = (BYTE)(Ch >> 8);
-		Hash = ((Hash >> 8) & 0x00FFFFFF) ^ GCRCTable[(Hash ^ B) & 0x000000FF];
-	}
-	return Hash;
-}
-extern const TCHAR Text_NameEntry[];
-__declspec(noinline) FNameEntry* AllocateNameEntry( const TCHAR* Name, INT Index, DWORD Flags, FNameEntry* HashNext )
-{
-	FNameEntry* NameEntry = (FNameEntry*)GMalloc->Malloc( sizeof(FNameEntry) + wcslen( Name ) * sizeof(TCHAR), Text_NameEntry );
-	NameEntry->Index = Index;
-	NameEntry->Flags = Flags;
-	NameEntry->HashNext = HashNext;
-	wcscpy( NameEntry->Name, Name );
-	return NameEntry;
-}
-struct FName
-{
-	INT Index;
-	FName( const TCHAR* Name, INT FindType );   // RVA 0x1ff70
-};
-__declspec(noinline) FName::FName( const TCHAR* Name, INT FindType )
-{
-	if( !*Name )
-	{
-		Index = 0;
-		return;
-	}
-	INT iHash = appStrihash( Name ) & 4095;
-	for( FNameEntry* Hash = FName_NameHash[iHash]; Hash; Hash = (FNameEntry*)Hash->HashNext )
-	{
-		if( _wcsicmp( Name, Hash->Name ) == 0 )
-		{
-			Index = Hash->Index;
-			if( FindType == 2 )
-				((FNameEntry**)FName_NamesArray.Data)[Index]->Flags |= 0x4000000;
-			return;
-		}
-	}
-	if( FindType == 0 )
-	{
-		Index = 0;
-		return;
-	}
-	if( FName_Available.ArrayNum )
-	{
-		Index = ((INT*)FName_Available.Data)[FName_Available.ArrayNum - 1];
-		FName_Available.Remove( FName_Available.ArrayNum - 1, 1, 4 );
-	}
-	else
-		Index = FName_NamesArray.Add( 1, 4 );
-	((FNameEntry**)FName_NamesArray.Data)[Index] = FName_NameHash[iHash] = AllocateNameEntry( Name, Index, 0, FName_NameHash[iHash] );
-	if( FindType == 2 )
-		((FNameEntry**)FName_NamesArray.Data)[Index]->Flags |= 0x4000000;
-}
-__declspec(noinline) UBOOL UObject::IsIn( UObject* SomeOuter ) const
-{
-	for( UObject* It = Outer; It; It = It->Outer )
-		if( It == SomeOuter )
-			return 1;
-	return SomeOuter == 0;
-}
-extern UClass PackageClass_ResolveName;
-UObject* StaticFindObjectByFName_17720( UClass* ObjectClass, UObject* InObjectPackage, INT A, INT B, INT ObjectName, UBOOL ExactClass );
-// Approximate body of UObject::ResolveName (RVA 0x1ab80); scaffolding only.
-UBOOL UObject::ResolveName( UObject*& InPackage, const TCHAR* InName, TCHAR* OutName, UBOOL Create, UBOOL Throw )
-{
-	const TCHAR* Dot;
-	while( (Dot = wcschr( InName, '.' )) != 0 )
-	{
-		TCHAR PartialName[256];
-		INT i;
-		for( i = 0; InName + i < Dot && i < 255; i++ )
-			PartialName[i] = InName[i];
-		PartialName[i] = 0;
-		InPackage = StaticFindObjectByFName_17720( &PackageClass_ResolveName, InPackage, 0, 0, FName( PartialName, 0 ).Index, 0 );
-		if( !InPackage )
-			return 0;
-		InName = Dot + 1;
-	}
-	wcscpy( OutName, InName );
-	return 1;
-}
-__declspec(noinline) UObject* UObject::StaticFindObject( UClass* ObjectClass, UObject* InObjectPackage, const TCHAR* OrigInName, UBOOL ExactClass )
-{
-	UObject* ObjectPackage = InObjectPackage != ANY_PACKAGE ? InObjectPackage : 0;
-	TCHAR InName[256];
-	if( !ResolveName( ObjectPackage, OrigInName, InName, 0, 0 ) )
-		return 0;
-	FName ObjectName( InName, 0 );
-	if( ObjectName.Index != 0 )
-	{
-		for( UObject* Hash = GObjHash[ObjectName.Index & 4095]; Hash; Hash = Hash->HashNext )
-		{
-			if
-			(	Hash->Name == ObjectName.Index
-			&&	(	(ObjectPackage == 0 && InObjectPackage == ANY_PACKAGE)
-				||	Hash->Outer == ObjectPackage
-				||	(InObjectPackage == ANY_PACKAGE && ObjectPackage && Hash->IsIn( ObjectPackage )) )
-			&&	(	ObjectClass == 0
-				||	(ExactClass ? Hash->Class == ObjectClass : Hash->IsA( ObjectClass )) ) )
-				return Hash;
-		}
-	}
-	return 0;
-}
-typedef char* va_list;
-extern "C" __declspec(dllimport) int __cdecl _vsnwprintf( TCHAR*, unsigned int, const TCHAR*, va_list );
-extern "C" __declspec(dllimport) int __cdecl _wcsnicmp( const TCHAR*, const TCHAR*, unsigned int );
-extern DWORD FName_Initialized;
-extern const TCHAR Logf_Tag[];
-extern const TCHAR Text_LogFlush_11850[];
-__declspec(noinline) const TCHAR* appStrfind( const TCHAR* Str, const TCHAR* Find )
-{
-	UBOOL Alnum  = 0;
-	TCHAR f      = (*Find < 'a' || *Find > 'z') ? (*Find) : (TCHAR)(*Find + 'A' - 'a');
-	INT   Length = (INT)wcslen( Find++ ) - 1;
-	TCHAR c      = *Str++;
-	while( c )
-	{
-		if( c >= 'a' && c <= 'z' ) c += 'A' - 'a';
-		if( !Alnum && c == f && !_wcsnicmp( Str, Find, Length ) )
-			return Str - 1;
-		Alnum = (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
-		c = *Str++;
-	}
-	return 0;
-}
-__declspec(noinline) UBOOL ParseParam( const TCHAR* Stream, const TCHAR* Param )
-{
-	const TCHAR* Start = Stream;
-	if( *Stream )
-	{
-		while( (Start = appStrfind( Start + 1, Param )) != 0 )
-		{
-			if( Start > Stream && (Start[-1] == '-' || Start[-1] == '/') )
-				return 1;
-		}
-	}
-	return 0;
-}
-__declspec(noinline) void FOutputDevice::Logf( EName Event, const TCHAR* Fmt, ... )
-{
-	if( !(FName_Initialized && (FName_Names[Event]->Flags & 0x1000)) )
-	{
-		TCHAR* Buffer = (TCHAR*)GMalloc->Malloc( 0x10000, Logf_Tag );
-		_vsnwprintf( Buffer, 0x8000, Fmt, (va_list)&Fmt + sizeof(Fmt) );
-		Serialize( Buffer, Event );
-		GMalloc->Free( Buffer );
-	}
-	if( !ParseParam( GCmdLine, Text_LogFlush_11850 ) )
-		Flush();
 }
 void Escape( void* );
 extern UClass DriverClassB;

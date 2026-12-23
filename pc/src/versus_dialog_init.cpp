@@ -12,7 +12,6 @@ __declspec(dllimport) LONG __stdcall SetWindowLongW(HWND Window, INT Index, LONG
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
 extern const TCHAR FArrayAddTag[];          // L"FArray::Add"
-extern const TCHAR FArrayTag[];             // L"FArray"
 
 // Every window that exists.
 extern TArray<WWindow *> GWindows;
@@ -27,7 +26,7 @@ inline void AddWindow(TArray<WWindow *> &A, WWindow *Window)
         if (!A.Data)
             A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(WWindow *), FArrayAddTag);
         else
-            A.Data = GMalloc->Realloc(A.Data, A.ArrayMax * sizeof(WWindow *), FArrayTag);
+            A.Data = GMalloc->Realloc(A.Data, A.ArrayMax * sizeof(WWindow *), L"FArray");
     }
     A(Index) = Window;
 }

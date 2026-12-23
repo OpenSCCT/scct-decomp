@@ -15,6 +15,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_output_device.h"
 
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -69,7 +70,6 @@ public:
 // "RawKeys", 0x2be.. the input key names) and are otherwise unknown.
 
 class FOutputDevice;
-extern FOutputDevice *GError;
 
 class UObject;
 inline void *operator new(unsigned int, void *P) { return P; }
