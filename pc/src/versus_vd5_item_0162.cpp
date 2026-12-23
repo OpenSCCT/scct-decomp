@@ -12,6 +12,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_globals.h"
+#include "versus_core_exec.h"
 
 typedef char *va_list;
 
@@ -34,14 +36,12 @@ public:
     T &operator()(INT i) { return ((T *)Data)[i]; }
 };
 
-extern const TCHAR FString_Empty[];      // 0x10c10928: L""
-
 class FString : public FArray
 {
 public:
     FString() {}
     ~FString();                          // 0x48b0
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : FString_Empty; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
 class FOutputDevice
@@ -53,12 +53,6 @@ public:
 };
 extern FOutputDevice *GLog;              // 0x10c71aa4
 extern FOutputDevice *GWarn;
-
-class FExec
-{
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
-};
 
 class UObject
 {
@@ -122,19 +116,16 @@ struct FFrame : public FOutputDevice
 #define P_GET_STR(Var) FString Var; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
 
-extern const TCHAR execConsoleCommand_NoMaster[];  // 0x10c4d8d0: L"Attempt to execute a console command through an Interaction that is without a master"
-extern const TCHAR execConsoleCommand_InLog[];     // 0x10c4d97c: L"in_log"
-
 // RVA 0xc9e30
 void UInteraction::execConsoleCommand(FFrame &Stack, void *const Result)
 {
     P_GET_STR(S);
     P_FINISH;
     if (!Master) {
-        GWarn->Logf(execConsoleCommand_NoMaster);
+        GWarn->Logf(L"Attempt to execute a console command through an Interaction that is without a master");
         return;
     }
-    if (wcsstr(*S, execConsoleCommand_InLog))
+    if (wcsstr(*S, L"in_log"))
         *(UBOOL *)Result = Master->ExecViewport(*S, *GLog);
     else if (ViewportOwner)
         *(UBOOL *)Result = Master->ExecViewport(*S, *ViewportOwner);
@@ -143,7 +134,6 @@ void UInteraction::execConsoleCommand(FFrame &Stack, void *const Result)
 }
 
 // ---- Callees defined only for their link-time conventions (not part of the unit).
-extern TCHAR GCmdLine[];
 extern const TCHAR Logf_LogFlushParam[];
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
 void FOutputDevice::Logf(const TCHAR *Fmt, ...)

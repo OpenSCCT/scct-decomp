@@ -8,11 +8,10 @@
 
 extern TCHAR GTrue[];                // localized "True"
 extern TCHAR GFalse[];               // localized "False"
-extern const TCHAR NewTag[];         // L"new", the tag of every allocation here
 
 inline void *operator new(unsigned int Size)
 {
-    return GMalloc->Malloc(Size, NewTag);
+    return GMalloc->Malloc(Size, L"new");
 }
 void operator delete(void *Object);
 

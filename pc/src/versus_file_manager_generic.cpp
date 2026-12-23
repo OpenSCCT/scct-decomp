@@ -31,7 +31,6 @@ public:
     UBOOL IsDrive(const TCHAR *Path);
 };
 
-extern const TCHAR EmptyText[];             // ""
 extern const TCHAR BackslashText[];         // "\\"
 extern const TCHAR NetworkRootText[];       // "\\\\"
 
@@ -60,7 +59,7 @@ UBOOL FFileManagerGeneric::MakeDirectory(const TCHAR *Path, UBOOL Tree)
 // Whether a path names a drive, a network share or a root; recorded from versus_vd3r_item_0037.cpp.
 __declspec(noinline) UBOOL FFileManagerGeneric::IsDrive(const TCHAR *Path)
 {
-    if (appStricmp(Path, EmptyText) == 0)
+    if (appStricmp(Path, TEXT("")) == 0)
         return 1;
     else if (appToUpper(Path[0]) != appToLower(Path[0]) && Path[1] == ':' && Path[2] == 0)
         return 1;

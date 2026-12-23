@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 class UObject;
 class UClass;
@@ -253,7 +254,6 @@ struct FFrame : public FOutputDevice {
 };
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
-extern UBOOL GIsScriptable;
 
 #pragma pack(push, 4)
 // The frame of an object that runs state code.

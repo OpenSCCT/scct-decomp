@@ -1,6 +1,7 @@
 // versus_output_device_file.cpp -- the output device that writes the log file
 #include "versus_build.h"
 #include "versus_file_manager.h"
+#include "versus_core_globals.h"
 
 struct SYSTEMTIME {
     _WORD wYear;
@@ -30,11 +31,8 @@ const TCHAR *appTimestamp();
 #define ARRAY_COUNT(Array) (sizeof(Array) / sizeof((Array)[0]))
 
 extern FFileManager *GFileManager;
-extern UBOOL GIsCriticalError;
 extern UBOOL GInCriticalLog;                // the function's own guard
 extern FOutputDevice *GLogHook;             // a second device that gets every line
-
-extern const TCHAR LineTerminator[];        // "\r\n"
 
 // Event 0x245 goes to the window's title, not to the file.
 static const EName NAME_Title = static_cast<EName>(0x245);
@@ -90,7 +88,7 @@ void FOutputDeviceFile::Serialize(const TCHAR *Data, EName Event)
             if (LogAr && Event != NAME_Title) {
                 TCHAR Raw[1024];
                 ANSICHAR Ansi[1024];
-                appSprintf(Raw, L"%s: %s%s", SafeString(Event), Data, LineTerminator);
+                appSprintf(Raw, L"%s: %s%s", SafeString(Event), Data, L"\r\n");
                 INT i;
                 for (i = 0; Raw[i]; i++)
                     Ansi[i] = ToAnsi(Raw[i]);

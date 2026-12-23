@@ -288,8 +288,6 @@ public:
     FD3DMaterialState();
 };
 
-extern const TCHAR D3DMaterialStateTag[];       // L"D3DMaterialState"
-
 template <class T> class TArray : public FArray {
 public:
     T &operator()(INT Index) { return ((T *)Data)[Index]; }
@@ -322,7 +320,7 @@ public:
             State = (*this)(ArrayNum - 1);
             Remove(ArrayNum - 1);
         } else {
-            State = new(D3DMaterialStateTag) FD3DMaterialState;
+            State = new(L"D3DMaterialState") FD3DMaterialState;
         }
         if (Template) {
             appMemcpy(State, Template, sizeof(FD3DMaterialState));

@@ -6,6 +6,7 @@
 #ifndef VERSUS_UBI_CD_KEY_DATA_H
 #define VERSUS_UBI_CD_KEY_DATA_H
 
+#include "versus_cl_extalloc.h"
 #include "versus_stlport_containers.h"
 
 // clData: the base of every piece of data.
@@ -65,18 +66,6 @@ public:
     bool GetShort( unsigned short& Value, unsigned Index ) const;
     bool GetByte( unsigned char& Value, unsigned Index ) const;
     bool GetBytes( void* Value, unsigned Size, unsigned Index ) const;
-};
-
-// clExtalloc_Override_Baseclass: a base that only sends new and delete to the allocator.
-class clExtalloc_Override_Baseclass : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    clExtalloc_Override_Baseclass()
-    {
-    }
-
-    virtual ~clExtalloc_Override_Baseclass()
-    {
-    }
 };
 
 #endif

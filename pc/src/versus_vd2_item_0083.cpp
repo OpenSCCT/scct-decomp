@@ -11,8 +11,6 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 
-extern const TCHAR EmptyString[]; // 0x10c10928, TEXT("")
-
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 extern DWORD GCRCTable[256];
@@ -62,7 +60,7 @@ public:
     INT ArrayMax;
     FString(const FString &Other);
     ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? Data : EmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
 };
 
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }

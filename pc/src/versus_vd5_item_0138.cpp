@@ -21,8 +21,6 @@
 
 class UObject;
 
-extern const TCHAR TEXT_operator_TArray[];   // L"operator<<(TArray)"
-
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
@@ -88,7 +86,8 @@ FArchive &operator<<(FArchive &Ar, TArray<UnnamedStruct48_c14e0> &A)
         if (A.Data == 0) {
             if (A.ArrayMax == 0)
                 return Ar;
-            A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(UnnamedStruct48_c14e0), TEXT_operator_TArray);
+            A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(UnnamedStruct48_c14e0),
+                L"operator<<(TArray)");
         } else if (A.ArrayMax) {
             A.Realloc(sizeof(UnnamedStruct48_c14e0));
         } else {

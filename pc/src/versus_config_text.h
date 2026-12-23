@@ -97,6 +97,4 @@ public:
     UBOOL Quotes;
 };
 
-extern const TCHAR LineTerminator[];        // "\r\n"
-
 #endif

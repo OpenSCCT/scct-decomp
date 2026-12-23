@@ -13,8 +13,6 @@ void *appMemcpy(void *Dest, const void *Src, INT Count);
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 
-extern const TCHAR FArray_ProtectedCstorTag[]; // L"Farray::protectedcstor" (0x10c10944)
-
 class FArray
 {
 public:
@@ -29,7 +27,7 @@ public:
         if (ArrayMax == 0)
             Data = 0;
         else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCstorTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
     }
     void Empty(INT ElementSize, INT Slack);
 };

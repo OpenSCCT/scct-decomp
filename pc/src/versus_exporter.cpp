@@ -1,5 +1,6 @@
 // versus_exporter.cpp -- UExporter: finds the exporter of an object and writes the object with it
 #include "versus_array_storage.h"
+#include "versus_core_globals.h"
 
 class UObject;
 class UClass;
@@ -60,7 +61,6 @@ typedef char *va_list;
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Buffer, unsigned int Count,
                                                          const TCHAR *Format, va_list Args);
 extern UBOOL GNamesInitialized;
-extern TCHAR GCmdLine[];
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 
 // ParseParam (0x121c0), here for the same reason as Logf.

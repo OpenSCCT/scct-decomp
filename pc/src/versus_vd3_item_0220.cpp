@@ -15,15 +15,6 @@ extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCH
 // (Buffer in EAX, MaxLen in EDX, DottedNames in ECX, String on the stack).
 const TCHAR* ReadToken( const TCHAR* Buffer, TCHAR* String, INT MaxLen, UBOOL DottedNames );
 
-// Retail VC7.0 keeps these literals in writable .data, one copy per function.
-extern const TCHAR Text_ExportTrue[];   // L"True",  VA 0x10c51788
-extern const TCHAR Text_ExportFalse[];  // L"False", VA 0x10c51794
-extern const TCHAR Text_ExportFmt[];    // L"%s",    VA 0x10c517a0
-extern const TCHAR Text_Import1[];      // L"1",     VA 0x10c517a8
-extern const TCHAR Text_ImportTrue[];   // L"True",  VA 0x10c517ac
-extern const TCHAR Text_Import0[];      // L"0",     VA 0x10c517b8
-extern const TCHAR Text_ImportFalse[];  // L"False", VA 0x10c517bc
-
 class UClass;
 
 // Outer of a property: a UStruct. Only the two virtuals used here are named.
@@ -136,8 +127,8 @@ void UBoolProperty::ExportTextItem( TCHAR* ValueStr, BYTE* PropertyValue, BYTE* 
 	if( PortFlags & 1 )
 		Temp = (*(BITFIELD*)PropertyValue & BitMask) ? GTrue : GFalse;
 	else
-		Temp = (*(BITFIELD*)PropertyValue & BitMask) ? Text_ExportTrue : Text_ExportFalse;
-	appSprintf( ValueStr, Text_ExportFmt, Temp );
+		Temp = (*(BITFIELD*)PropertyValue & BitMask) ? L"True" : L"False";
+	appSprintf( ValueStr, L"%s", Temp );
 }
 
 const TCHAR* UBoolProperty::ImportText( const TCHAR* Buffer, BYTE* Data, INT PortFlags ) const
@@ -146,9 +137,9 @@ const TCHAR* UBoolProperty::ImportText( const TCHAR* Buffer, BYTE* Data, INT Por
 	Buffer = ReadToken( Buffer, Temp, 1024, 0 );
 	if( !Buffer )
 		return 0;
-	if( _wcsicmp(Temp,Text_Import1)==0 || _wcsicmp(Temp,Text_ImportTrue)==0 || _wcsicmp(Temp,GTrue)==0 )
+	if( _wcsicmp(Temp,L"1")==0 || _wcsicmp(Temp,L"True")==0 || _wcsicmp(Temp,GTrue)==0 )
 		*(BITFIELD*)Data |= BitMask;
-	else if( _wcsicmp(Temp,Text_Import0)==0 || _wcsicmp(Temp,Text_ImportFalse)==0 || _wcsicmp(Temp,GFalse)==0 )
+	else if( _wcsicmp(Temp,L"0")==0 || _wcsicmp(Temp,L"False")==0 || _wcsicmp(Temp,GFalse)==0 )
 		*(BITFIELD*)Data &= ~BitMask;
 	else
 		return 0;

@@ -10,6 +10,7 @@
 #include "versus_malloc.h"
 #include "versus_core_guid.h"
 #include "versus_core_exec.h"
+#include "versus_core_config_cache.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -247,8 +248,6 @@ inline const TCHAR *GetLocalizedPackageName(FName Package)
     return *Package;
 }
 
-extern const TCHAR GuidFormat[];     // 0x10c74ab8: L"%08X%08X%08X%08X"
-
 struct FColor {
     BYTE B, G, R, A;
 };
@@ -292,14 +291,6 @@ public:
     void Logf(const TCHAR *Format, ...);
 };
 extern FOutputDevice *GLog;
-
-class FConfigCache {
-public:
-    SLOT(0) SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9) SLOT(10)
-    SLOT(11)
-    virtual void UnloadFile(const TCHAR *Filename);     // +0x30, name inferred
-};
-extern FConfigCache *GConfig;
 
 class FArchive {
 public:

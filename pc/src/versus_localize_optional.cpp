@@ -1,7 +1,7 @@
 // versus_localize.cpp -- look a text up in the localization files without a stand-in
 #include "versus_core_misc.h"
+#include "versus_core_globals.h"
 
-extern UBOOL GIsStarted;
 extern TCHAR GLanguage[];
 
 // Retail keeps each use of these texts in its own writable copy.

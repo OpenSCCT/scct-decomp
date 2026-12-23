@@ -8,7 +8,6 @@
 #include "versus_malloc.h"
 
 DWORD appStrihash(const TCHAR *Data);
-extern const TCHAR EmptyString[];   // L"" shared in retail
 
 inline void *operator new(unsigned int Size, void *Mem) { return Mem; }
 
@@ -38,7 +37,7 @@ class FString : public FArray
 public:
     FString(const TCHAR *In);
     ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : EmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }

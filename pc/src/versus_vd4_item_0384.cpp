@@ -15,9 +15,6 @@
 #include "versus_core_archive.h"
 
 
-// Retail keeps this literal in writable data (0x10c748fc).
-extern const TCHAR OperatorShlTArray[];  // L"operator<<(TArray)"
-
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 class FLazyLoader;
@@ -143,7 +140,7 @@ FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
         if (!A.Data) {
             if (!A.ArrayNum)
                 return Ar;
-            A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(_WORD), OperatorShlTArray);
+            A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(_WORD), L"operator<<(TArray)");
         } else if (A.ArrayNum) {
             A.Realloc(sizeof(_WORD));
         } else {

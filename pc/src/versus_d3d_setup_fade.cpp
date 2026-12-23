@@ -81,7 +81,7 @@ public:
 void Driver_setup_fade(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
-    Setups[0] = new(D3DMaterialStateTag) FD3DSetup58;
+    Setups[0] = new(L"D3DMaterialState") FD3DSetup58;
     void (FD3DFadeInterface::*Fade)(BYTE, const FPlane &, const FVector &) =
         &FD3DFadeInterface::CallFade;
     Escape(&Fade);

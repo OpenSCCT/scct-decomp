@@ -11,18 +11,14 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_globals.h"
 
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 class FLazyLoader;
 
-// Retail keeps these literals in writable data.
-extern const TCHAR OperatorShlTArray[];  // L"operator<<(TArray)", 0x10c748fc
-extern const TCHAR FSArray_Tag[];        // L"FSArray"
-
 extern UBOOL GLazyLoad;          // 0xc96924
-extern DWORD GUglyHackFlags;     // 0xc968ec
 
 class FArray
 {
@@ -128,7 +124,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)   // R
 
 __declspec(noinline) void FSArray::Realloc(INT ElementSize)                  // RVA 0x11a70
 {
-    Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, FSArray_Tag);
+    Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
 }
 
 template <class T> __forceinline FArchive &BulkSerialize(FArchive &Ar, TArray<T> &A)
@@ -140,7 +136,7 @@ template <class T> __forceinline FArchive &BulkSerialize(FArchive &Ar, TArray<T>
         if (!A.Data) {
             if (!A.ArrayNum)
                 return Ar;
-            A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(T), OperatorShlTArray);
+            A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(T), L"operator<<(TArray)");
         } else if (A.ArrayNum) {
             A.Realloc(sizeof(T));
         } else {
@@ -196,7 +192,8 @@ FArchive &operator<<(FArchive &Ar, TSArray<FUnnamedStruct_c1de0> &A)
     if (A.ArrayNum > 0) {
         if (Ar.IsLoading()) {
             if (!A.Data)
-                A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(FUnnamedStruct_c1de0), OperatorShlTArray);
+                A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(FUnnamedStruct_c1de0),
+                    L"operator<<(TArray)");
             else
                 A.Realloc(sizeof(FUnnamedStruct_c1de0));
         }

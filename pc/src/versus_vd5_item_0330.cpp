@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 class FArray
 {
@@ -108,7 +109,6 @@ public:
 };
 
 extern INT GDAT_10c8bbf4;
-extern UBOOL GIsRunning;
 void __stdcall FUN_10a1a790(void *Owner, UnnamedTarget_10cd80 *Target, INT Flag);
 
 void UnnamedPlayer_10cd80::Destroy()
@@ -201,11 +201,6 @@ public:
     void Logf(const TCHAR *Fmt, ...);              // RVA 0x118d0 (this in EBX)
 };
 
-extern const TCHAR TEXT_GETPING[];                 // 0x10c47b78 "GETPING"
-extern const TCHAR TEXT_Fmt_47b88[];               // 0x10c47b88 " %i"
-extern const TCHAR TEXT_GETLOSS[];                 // 0x10c47b90 "GETLOSS"
-extern const TCHAR TEXT_Fmt_47ba0[];               // 0x10c47ba0 " %i"
-
 
 class UnnamedExecBase_10d010
 {
@@ -251,7 +246,6 @@ extern UBOOL GLogFilterActive;
 struct FLogFilter { INT unk_0[1]; DWORD Flags; };
 struct FLogOwner { char unk_0[0x930]; FLogFilter *Filter; };
 extern FLogOwner *GLogOwner;
-extern TCHAR GCmdLine[];
 extern const TCHAR Text_LogFlushParam[];
 extern const TCHAR Text_Logf[];
 typedef char *va_list;
@@ -283,14 +277,14 @@ void FOutputDevice::Logf(const TCHAR *Fmt, ...)
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 UBOOL UnnamedExec_10d010::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
 {
-    if (ParseCommand(&Cmd, TEXT_GETPING))
+    if (ParseCommand(&Cmd, L"GETPING"))
     {
-        Ar.Logf(TEXT_Fmt_47b88, Max(5, (INT)(Field1a4 * 1000.f)));
+        Ar.Logf(L" %i", Max(5, (INT)(Field1a4 * 1000.f)));
         return 1;
     }
-    else if (ParseCommand(&Cmd, TEXT_GETLOSS))
+    else if (ParseCommand(&Cmd, L"GETLOSS"))
     {
-        Ar.Logf(TEXT_Fmt_47ba0, (INT)Field18c);
+        Ar.Logf(L" %i", (INT)Field18c);
         return 1;
     }
     else return UnnamedExecBase_10d010::Exec(Cmd, Ar) ? 1 : 0;

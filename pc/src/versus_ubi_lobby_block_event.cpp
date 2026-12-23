@@ -4,7 +4,7 @@
 // OnMessage38, and then keeps the block size in a register across the calls. Their own units are
 // recorded from versus_ubi_lobby_client.cpp and versus_ubi_lobby_answers.cpp.
 
-#include "versus_ubi_lobby_block_event.h"
+#include "versus_ubi_lobby_client.h"
 
 extern "C" void* __cdecl memset( void* Target, int Value, unsigned int Size );
 #pragma intrinsic( memset )

@@ -3,6 +3,8 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_config_cache.h"
+#include "versus_core_globals.h"
 
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -53,9 +55,6 @@ public:
 // 0x109128b0 (LangExt in EAX, Package in EBX, Key in EDI).
 const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt, UBOOL Optional);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
-extern const TCHAR Text_KeyNames[];        // 0x10c48c4c, localization section
-extern const TCHAR Text_KeyNamesPackage[]; // 0x10c48c3c, localization package
-extern const TCHAR Text_UnknownKey[];      // 0x10c48c60, compared case-insensitively
 
 // ---- Core field reflection (minimal layout) ----
 class UClass;
@@ -239,10 +238,10 @@ void UInput::GetLocalizedKeyName(EInputKey Key, FString &Result)
             || (Key >= 0xc8 && Key <= 0xd7) || (Key >= 0xe4 && Key <= 0xed)
             || (Key >= 0xf0 && Key <= 0xf3) || (Key >= 0x60 && Key <= 0x6f)
             || (Key >= 0x20 && Key <= 0x2f))
-            Name = Localize(Text_KeyNames, GetKeyName(Key), Text_KeyNamesPackage, 0, 0);
+            Name = Localize(L"KeyNames", GetKeyName(Key), L"Engine", 0, 0);
         else
             Viewport->GetKeyText_c8(Key, Name);
-        if (_wcsicmp(*Name, Text_UnknownKey) == 0)
+        if (_wcsicmp(*Name, L"UNKNOWN") == 0)
             Name = GetKeyName(Key);
         Result = Name.Caps();
     } else {
@@ -254,13 +253,12 @@ extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *, const TCHAR *);
 // 0x11960: strips a numeric marker out of Str and returns it (neutral name, see item 0069).
 INT ExtractNumberMarker_11960(TCHAR *Str);
-extern const TCHAR Text_IK_[];   // 0x10c48c70, L"IK_"
 
 // RVA 0xfedf0: UInput::FindKeyName (UInput vtable slot 31).
 UBOOL UInput::FindKeyName(const TCHAR *KeyName, EInputKey &iKey) const
 {
     TCHAR Temp[256];
-    wcscpy(Temp, Text_IK_);
+    wcscpy(Temp, L"IK_");
     wcscat(Temp, KeyName);
     ExtractNumberMarker_11960(Temp);
     FName N(Temp, FNAME_Find);
@@ -307,7 +305,6 @@ template <class T> inline void *operator new(unsigned int Size, TArrayM<T> &Arra
     return &Array(Index);
 }
 inline DWORD GetTypeHash(DWORD A) { return A; }
-extern const TCHAR Text_HashMapHash[];
 
 template <class TK, class TI> class TMapBase
 {
@@ -329,7 +326,7 @@ public:
     // link gives them their retail conventions.
     __declspec(noinline) void Rehash()
     {
-        INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), Text_HashMapHash);
+        INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), L"HashMapHash");
         for (INT i = 0; i < HashCount; i++)
             NewHash[i] = -1;
         for (INT i = 0; i < Pairs.Num(); i++)
@@ -518,16 +515,6 @@ FString FString::Caps() const
         New[i] = appToUpper(New[i]);
     return New;
 }
-class FConfigCache
-{
-public:
-    virtual void Slot00();
-    virtual void Slot04();
-    virtual void Slot08();
-    virtual const TCHAR *GetStr(const TCHAR *Section, INT Unknown, const TCHAR *Key, const TCHAR *Filename);
-};
-extern UBOOL GIsStarted;
-extern FConfigCache *GConfig;
 extern TCHAR GLanguage[];
 extern TCHAR GEmptyLocalized[];
 extern const TCHAR Text_FilenameFmt[];

@@ -8,10 +8,6 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 
-extern const TCHAR FArray_EmptyTag[];   // L"FArray::Empty" 0x10c10984
-extern const TCHAR FArray_ReallocTag[]; // L"FArray"        0x10c10974
-extern const TCHAR D3DMaterialStateTag[]; // L"D3DMaterialState" 0x10c74858
-
 void *appMemcpy(void *Dest, const void *Src, INT Count); // 0x40a0
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
@@ -29,9 +25,9 @@ public:
     void Realloc(INT ElementSize)
     {
         if (Data == 0)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_EmptyTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Empty");
         else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, FArray_ReallocTag);
+            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
     }
     void Empty(INT ElementSize, INT Slack)
     {
@@ -115,7 +111,7 @@ __declspec(noinline) FD3DMaterialState *FD3DMaterialStateArray::Get(FD3DMaterial
     }
     else
     {
-        State = new(D3DMaterialStateTag) FD3DMaterialState;
+        State = new(L"D3DMaterialState") FD3DMaterialState;
     }
     if (Template)
         appMemcpy(State, Template, sizeof(FD3DMaterialState));

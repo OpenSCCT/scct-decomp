@@ -75,8 +75,6 @@ void ComputeLightSortKey(FDynamicLight *Light, FDynamicActor *DynamicActor, FSph
 
 void Escape(void *);
 
-extern const TCHAR MemChunk_Tag[];
-
 // 0x577c0 (versus_scene_render_memory.cpp)
 __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
 {
@@ -90,7 +88,7 @@ __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     }
     if (!Chunk) {
         INT DataSize = Max(MinSize, DefaultChunkSize - (INT)sizeof(FTaggedMemory));
-        Chunk = (FTaggedMemory *)GMalloc->Malloc(DataSize + sizeof(FTaggedMemory), MemChunk_Tag);
+        Chunk = (FTaggedMemory *)GMalloc->Malloc(DataSize + sizeof(FTaggedMemory), L"MemChunk");
         Chunk->DataSize = DataSize;
     }
     Chunk->Next = TopChunk;

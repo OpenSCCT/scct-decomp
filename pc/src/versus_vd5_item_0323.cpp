@@ -5,6 +5,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
+#include "versus_core_globals.h"
 
 
 enum EName { NAME_ExecWarning = 0x238 };
@@ -73,7 +74,6 @@ enum { NAME_None = 0 };
 extern UObject* GObjTransientPkg;                      // UObject::GObjTransientPkg, 0x10c925b4
 extern FFeedbackContext* GWarn;                        // 0x10c946bc
 extern UObjectArray GObjRoot;                          // UObject::GObjRoot, 0x10cc9ea4
-extern const TCHAR Text_CantFindFile[];                // L"Can't find file '%s'", 0x10c47f2c
 
 class UFactory;
 class UPackage;
@@ -112,7 +112,7 @@ void UViewport::ExecMacro(const TCHAR* Filename, FOutputDevice& Ar)
         delete Text;
     }
     else
-        Ar.Logf(NAME_ExecWarning, Text_CantFindFile, Filename);
+        Ar.Logf(NAME_ExecWarning, L"Can't find file '%s'", Filename);
 }
 
 // ---- Stand-in bodies for LTCG callees (so the linker picks retail conventions) ----
@@ -120,7 +120,6 @@ extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR*, unsigned int, c
 struct FNameEntry { INT Index; DWORD Flags; };
 extern FNameEntry** FName_Names;
 extern INT FName_Initialized;
-extern TCHAR GCmdLine[];
 const TCHAR* appStrfind(const TCHAR* Str, const TCHAR* Find);
 extern const TCHAR Text_Logf[];
 extern const TCHAR Text_NOFLUSH[];

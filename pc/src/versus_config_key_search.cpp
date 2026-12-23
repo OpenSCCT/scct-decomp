@@ -1,6 +1,7 @@
 // versus_config_key_search.cpp -- looking through every configuration file for one key
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_config_cache.h"
 
 extern "C" {
 void *__cdecl _alloca(unsigned int Size);
@@ -28,12 +29,6 @@ inline TCHAR *winToUNICODE(TCHAR *Dest, const ANSICHAR *Source, INT Count)
 
 ANSICHAR *appToAnsi(const TCHAR *Text, ANSICHAR *Buffer);
 
-// Retail keeps these texts in writable data.
-extern const ANSICHAR OpeningQuote[];   // "
-extern const ANSICHAR ClosingQuote[];   // " and a space
-
-extern const TCHAR EmptyText[];     // L""
-
 class FArray {
 public:
     INT Num() const { return ArrayNum; }
@@ -52,7 +47,7 @@ class FString : public TArray<TCHAR> {
 public:
     FString(const TCHAR *In);
     ~FString();
-    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : EmptyText; }
+    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
 };
 
 template <class TK, class TI> class TMapBase {
@@ -95,22 +90,16 @@ public:
     UBOOL Quotes;
 };
 
-class FConfigCache {
-public:
-    virtual void VirtualSlot0() = 0;
-    virtual void FindKeyFiles(ANSICHAR *Section, ANSICHAR *Key, ANSICHAR *Result) = 0;
-};
-
 class FConfigCacheIni : public FConfigCache, public TMapBase<FString, FConfigFile> {
 public:
-    virtual void FindKeyFiles(ANSICHAR *Section, ANSICHAR *Key, ANSICHAR *Result);
+    virtual void GetInt(ANSICHAR *Section, ANSICHAR *Key, ANSICHAR *Result);
 };
 
 enum { MAX_ResultLength = 255 };
 
 // FConfigCacheIni::FindKeyFiles: adds to the result the quoted name of every file that has the
 // key in the section. The name is invented from that role.
-void FConfigCacheIni::FindKeyFiles(ANSICHAR *Section, ANSICHAR *Key, ANSICHAR *Result)
+void FConfigCacheIni::GetInt(ANSICHAR *Section, ANSICHAR *Key, ANSICHAR *Result)
 {
     for (TMapBase<FString, FConfigFile>::TIterator File(this); File; ++File) {
         FConfigFile &Config = File.Value();
@@ -120,9 +109,9 @@ void FConfigCacheIni::FindKeyFiles(ANSICHAR *Section, ANSICHAR *Key, ANSICHAR *R
             while (*FileName == ' ' || *FileName == '\t')
                 FileName++;
             if (strlen(FileName) + strlen(Result) + 3 < MAX_ResultLength) {
-                strcat(Result, OpeningQuote);
+                strcat(Result, "\"");
                 strcat(Result, FileName);
-                strcat(Result, ClosingQuote);
+                strcat(Result, "\" ");
             }
         }
     }

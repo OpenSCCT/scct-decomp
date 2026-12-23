@@ -1,11 +1,9 @@
 // versus_pawn_tick.cpp -- what a pawn does each frame
 #include "versus_pawn_tick.h"
+#include "versus_core_globals.h"
 
 enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
 enum { MAX_CARRIED_GADGETS = 4 };       // name invented
-
-// Set while script functions may be looked up. Descriptive name.
-extern UBOOL GIsScriptable;
 
 // SBase.SGadTorche: a flashlight. Its own members are not needed here.
 class ASGadTorche : public ASGadget {

@@ -310,7 +310,6 @@ inline FActorObjectIterator_f56d0::~FActorObjectIterator_f56d0()
 }
 
 extern const TCHAR FArray_Add_Tag[];   // L"FArray::Add"
-extern const TCHAR FArray_Tag[];       // L"FArray"
 
 // Array of AActor pointers at ULevel +0x4a68; AddUniqueItem is retail
 // 0x109c9bb0 (this in ESI, item in EBX).
@@ -327,7 +326,7 @@ public:
         {
             ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
             if (Data)
-                Data = GMalloc->Realloc(Data, ArrayMax * sizeof(AActor_f5660 *), FArray_Tag);
+                Data = GMalloc->Realloc(Data, ArrayMax * sizeof(AActor_f5660 *), L"FArray");
             else
             {
                 Data = GMalloc->Malloc(ArrayMax * sizeof(AActor_f5660 *), FArray_Add_Tag);

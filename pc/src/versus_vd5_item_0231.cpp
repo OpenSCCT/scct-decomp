@@ -85,8 +85,6 @@ public:
     void execUpdateURL(FFrame &Stack, RESULT_DECL);
 };
 
-extern const TCHAR UpdateURL_Equals[];   // L"="
-
 void APlayerController::execUpdateURL(FFrame &Stack, RESULT_DECL)
 {
     P_GET_STR(NV);
@@ -96,7 +94,7 @@ void APlayerController::execUpdateURL(FFrame &Stack, RESULT_DECL)
 
     ULevel *Level = XLevel;
     UGameEngine *GameEngine = Level->Engine;
-    GameEngine->LastURL.AddOption(*(NV + UpdateURL_Equals + NewValue));
+    GameEngine->LastURL.AddOption(*(NV + L"=" + NewValue));
 }
 
 // FURL::AddOption stays out of line; its real body is large. A stand-in body

@@ -111,5 +111,5 @@ void Escape(const void *Pointer);
 void Driver_setup_projected_light(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
-    Setups[0] = new(D3DMaterialStateTag) FD3DSetup7c;
+    Setups[0] = new(L"D3DMaterialState") FD3DSetup7c;
 }

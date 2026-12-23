@@ -7,6 +7,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_memory.h"
+#include "versus_core_globals.h"
 
 class UClass;
 class UFunction;
@@ -15,7 +16,6 @@ class FRenderTarget;
 class FRenderInterface;
 class UMaterial;
 
-extern DWORD GIsRunning;
 DOUBLE appSeconds();
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 

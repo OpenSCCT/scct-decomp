@@ -11,7 +11,7 @@ bool clConnectElem::ReceiveMessages()
 
     for ( ;; ) {
         if ( Tcp != 0 ) {
-            Available = Tcp->Incoming.Used;
+            Available = Tcp->Received.Used;
         }
         if ( Available < UBI_SERVICE_HEADER_SIZE ) {
             break;
@@ -22,7 +22,7 @@ bool clConnectElem::ReceiveMessages()
 
         unsigned char Header[8];
 
-        if ( Tcp != 0 && !Tcp->Incoming.Peek( Available, (char*)Header ) ) {
+        if ( Tcp != 0 && !Tcp->Received.Peek( Available, (char*)Header ) ) {
             break;
         }
 
@@ -32,13 +32,13 @@ bool clConnectElem::ReceiveMessages()
             UbiDebugPrint( "The Message format is not correct\n" );
             return false;
         }
-        if ( Tcp != 0 && Tcp->Incoming.Used < Size ) {
+        if ( Tcp != 0 && Tcp->Received.Used < Size ) {
             break;
         }
 
         unsigned char* Bytes = (unsigned char*)UbiAllocate( Size );
 
-        if ( Tcp != 0 && !Tcp->Incoming.Read( Size, (char*)Bytes ) ) {
+        if ( Tcp != 0 && !Tcp->Received.Read( Size, (char*)Bytes ) ) {
             UbiDebugPrint( "Error: could not read the fifo.\n" );
             UbiRelease( Bytes );
             return false;

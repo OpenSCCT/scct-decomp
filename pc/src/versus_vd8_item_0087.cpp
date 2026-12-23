@@ -19,9 +19,6 @@ inline void appMemzero(void *Dest, INT Count)
     memset(Dest, 0, Count);
 }
 
-extern const TCHAR FArray_ProtectedCstorTag[]; // L"Farray::protectedcstor" (0x10c10944)
-extern const TCHAR Text_Magma[];               // L"Magma" (0x10c47428)
-
 class FArray
 {
 public:
@@ -36,7 +33,7 @@ public:
         if (ArrayMax == 0)
             Data = 0;
         else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCstorTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
     }
     void Empty(INT ElementSize, INT Slack);
 };
@@ -249,7 +246,7 @@ public:
 
     static void *operator new(unsigned int Size)
     {
-        return GMalloc->Malloc(Size, Text_Magma);
+        return GMalloc->Malloc(Size, L"Magma");
     }
     static void operator delete(void *Ptr);
 

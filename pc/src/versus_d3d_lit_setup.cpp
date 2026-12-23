@@ -59,5 +59,5 @@ void Driver_lit_setup(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
     Escape(&GMath_Zero);
-    Setups[0] = new(D3DMaterialStateTag) FD3DUnlitSetup;
+    Setups[0] = new(L"D3DMaterialState") FD3DUnlitSetup;
 }

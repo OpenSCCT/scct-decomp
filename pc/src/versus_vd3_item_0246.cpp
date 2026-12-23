@@ -8,7 +8,6 @@
 
 inline void* appMalloc(DWORD Count, const TCHAR* Tag) { return GMalloc->Malloc(Count, Tag); }
 inline void appFree(void* Original) { GMalloc->Free(Original); }
-extern const TCHAR HashMapHashTag[];          // 0x10c7495c, TEXT("HashMapHash")
 
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 
@@ -94,7 +93,7 @@ INT* FObjectMap::Find(UObject* const& Key)
 // RVA 0x5aca0
 void FObjectMap::Rehash()
 {
-    INT* NewHash = (INT*)appMalloc(HashCount * sizeof(INT), HashMapHashTag);
+    INT* NewHash = (INT*)appMalloc(HashCount * sizeof(INT), L"HashMapHash");
     INT i;
     for (i = 0; i < HashCount; i++)
         NewHash[i] = -1;

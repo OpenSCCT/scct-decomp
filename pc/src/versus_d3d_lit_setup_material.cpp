@@ -85,5 +85,5 @@ void Escape(const void *Pointer);
 void Driver_lit_opacity_setup(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
-    Setups[0] = new(D3DMaterialStateTag) FD3DLitOpacitySetup;
+    Setups[0] = new(L"D3DMaterialState") FD3DLitOpacitySetup;
 }

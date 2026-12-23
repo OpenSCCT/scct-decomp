@@ -574,8 +574,6 @@ FArchive &operator<<(FArchive &Ar, FUnnamedPair_860d0 &P)
 void Escape(void *);
 void ExtA(void *, int);
 void Touch(void *);
-extern const TCHAR TEXT_operator_TArray[];
-extern const TCHAR TEXT_FArray[];
 
 // 0x86bb0 (item 0318).
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<FVector> &A)
@@ -587,7 +585,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<FVector> &A)
         if (A.Data == 0) {
             if (A.ArrayMax == 0)
                 return Ar;
-            A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(FVector), TEXT_operator_TArray);
+            A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(FVector), L"FSArray::Add");
         } else if (A.ArrayMax) {
             A.Realloc(sizeof(FVector));
         } else {
@@ -720,9 +718,10 @@ __declspec(noinline) INT FZoneArray::AddExact(INT Count)
     INT Index = ArrayNum;
     ArrayNum += Count;
     if (Data == 0)
-        Data = ArrayNum * (INT)sizeof(FZoneProperties) > 0 ? GMalloc->Malloc(ArrayNum * sizeof(FZoneProperties), TEXT_operator_TArray) : 0;
+        Data = ArrayNum * (INT)sizeof(FZoneProperties) > 0 ?
+            GMalloc->Malloc(ArrayNum * sizeof(FZoneProperties), L"FSArray::Add") : 0;
     else
-        Data = GMalloc->Realloc(Data, ArrayNum * sizeof(FZoneProperties), TEXT_FArray);
+        Data = GMalloc->Realloc(Data, ArrayNum * sizeof(FZoneProperties), L"FSArray");
     return Index;
 }
 void Driver_107bd0(void *Mem) { Escape(&GMalloc); Escape(&GUnnamed_c946cc); Escape(new(Mem) UModel); }

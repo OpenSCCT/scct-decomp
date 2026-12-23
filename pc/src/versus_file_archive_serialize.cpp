@@ -17,8 +17,6 @@ enum { FILE_BEGIN = 0, FILE_BUFFER_SIZE = 4096 };
 
 inline INT Min(INT A, INT B) { return A <= B ? A : B; }
 
-extern const TCHAR ErrorWritingToFile[];    // "Error writing to file"
-
 class FArchiveFileReader : public FArchive {
 public:
     void Seek(INT InPos);
@@ -98,7 +96,7 @@ void FArchiveFileWriter::Flush()
         INT Result = 0;
         if (!WriteFile(Handle, Buffer, BufferCount, (DWORD *)&Result, 0)) {
             ArIsError = 1;
-            Error->Logf(ErrorWritingToFile);
+            Error->Logf(L"Error writing to file");
         }
     }
     BufferCount = 0;

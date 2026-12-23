@@ -11,6 +11,7 @@
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 typedef unsigned int size_t;
 typedef char *va_list;
@@ -41,7 +42,6 @@ const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find)
     return 0;
 }
 
-extern TCHAR GCmdLine[];                  // the command line buffer
 extern const TCHAR Text_LogFlushParam[];  // the switch Log tests before flushing
 extern const TCHAR Text_Logf[];           // Logf allocation tag
 
@@ -335,11 +335,7 @@ public:
     UBOOL bTravelItems;      // 0x12c
 };
 
-extern UBOOL GIsClient;
 extern UBOOL GTravelPending;  // 0x10c924a8, set when a client travel is queued (neutral name)
-extern const TCHAR Text_LanPlay[]; // L"lanplay"
-extern FLOAT GetMaxTickRate_NetSpeedScale; // 0x10c10cc4
-extern FLOAT GetMaxTickRate_ClientMax;     // 0x10c10d30
 
 template<class T> inline T Clamp(T X, T Min, T Max) { return X < Min ? Min : X < Max ? X : Max; }
 template<class T> inline T Min(T A, T B) { return A <= B ? A : B; }
@@ -391,12 +387,12 @@ FLOAT UGameEngine::GetMaxTickRate()
     if (!(GetMaxTickRate_Guard & 1))
     {
         GetMaxTickRate_Guard |= 1;
-        GetMaxTickRate_LanPlay = ParseParam(GCmdLine, Text_LanPlay);
+        GetMaxTickRate_LanPlay = ParseParam(GCmdLine, L"lanplay");
     }
     if (GLevel && GLevel->NetDriver && !GIsClient)
         return (FLOAT)Clamp(GetMaxTickRate_LanPlay ? GLevel->NetDriver->LanServerMaxTickRate : GLevel->NetDriver->NetServerMaxTickRate, 10, 120);
     else if (GLevel && GLevel->NetDriver && GLevel->NetDriver->ServerConnection && (GLevel->Actors[0]->ActorFlags434 & 0x40))
-        return Min(GetMaxTickRate_ClientMax, GLevel->NetDriver->ServerConnection->CurrentNetSpeed * GetMaxTickRate_NetSpeedScale);
+        return Min(90.0f, GLevel->NetDriver->ServerConnection->CurrentNetSpeed * 0.015625f);
     else
         return 0.f;
 }

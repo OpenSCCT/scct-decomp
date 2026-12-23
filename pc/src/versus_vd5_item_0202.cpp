@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_globals.h"
 
 class UnnamedClass_4bc0
 {
@@ -102,7 +103,6 @@ public:
 template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {};
 
 extern UBOOL GLazyLoad;          // 0xc96924
-extern DWORD GUglyHackFlags;     // 0xc968ec
 
 // Retail callees given register conventions by LTCG; defined here so the
 // linker can choose them (scaffolding, matched elsewhere).

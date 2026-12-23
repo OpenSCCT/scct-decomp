@@ -4,9 +4,6 @@
 
 typedef unsigned short TCHAR;
 
-extern const TCHAR HActor_Name[];       // L"HActor"
-extern const TCHAR HBspSurf_Name[];     // L"HBspSurf"
-
 struct HHitProxy {
     virtual const TCHAR *GetName() const;
 };
@@ -22,11 +19,11 @@ struct HBspSurf : public HHitProxy {
 // 0x117ee0: HActor::GetName
 const TCHAR *HActor::GetName() const
 {
-    return HActor_Name;
+    return L"HActor";
 }
 
 // 0x150810: HBspSurf::GetName
 const TCHAR *HBspSurf::GetName() const
 {
-    return HBspSurf_Name;
+    return L"HBspSurf";
 }

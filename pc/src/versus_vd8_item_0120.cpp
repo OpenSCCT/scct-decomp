@@ -25,11 +25,6 @@ void *__cdecl _alloca(unsigned int);
 
 // Dispatch slots for wide Win32 entry points (unicows.lib).
 
-// Literals retail keeps in writable .data (one per call site, unpooled).
-extern const TCHAR Text_MyFileHtml1[];   // L"MYFILE.html" (0x10c461ac)
-extern const TCHAR Text_MyFileHtml2[];   // L"MYFILE.html" (0x10c461c4)
-extern const TCHAR Text_MyFileHtml3[];   // L"MYFILE.html" (0x10c461dc)
-
 inline void *operator new[](unsigned int Size)
 {
     return GMalloc->Malloc(Size, L"new");
@@ -106,12 +101,11 @@ ANSICHAR *winToANSI(ANSICHAR *ACh, const TCHAR *InUCh, INT Count);
 extern "C" __declspec(dllimport) int __stdcall CreateProcessA(const ANSICHAR *, ANSICHAR *, SECURITY_ATTRIBUTES *, SECURITY_ATTRIBUTES *, UBOOL, DWORD,
                                                               void *, const ANSICHAR *, void *, PROCESS_INFORMATION *);
 INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
-extern const TCHAR appCreateProc_Fmt[];
 
 __declspec(noinline) void *appCreateProc(const TCHAR *URL, const TCHAR *Parms)
 {
     TCHAR CommandLine[1024];
-    appSprintf(CommandLine, appCreateProc_Fmt, URL, Parms);
+    appSprintf(CommandLine, L"%s %s", URL, Parms);
     PROCESS_INFORMATION ProcInfo;
     SECURITY_ATTRIBUTES Attr;
     Attr.nLength = sizeof(SECURITY_ATTRIBUTES);
@@ -140,12 +134,12 @@ void UGUIController::execLaunchURL(FFrame &Stack, RESULT_DECL)
     P_FINISH;
 
     TCHAR *ResultExe = new TCHAR[255];
-    HANDLE hFile = slot_CreateFileW(Text_MyFileHtml1, GENERIC_READ, FILE_SHARE_READ,
+    HANDLE hFile = slot_CreateFileW(L"MYFILE.html", GENERIC_READ, FILE_SHARE_READ,
                                     NULL, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, NULL);
-    slot_FindExecutableW(Text_MyFileHtml2, NULL, ResultExe);
+    slot_FindExecutableW(L"MYFILE.html", NULL, ResultExe);
     appCreateProc(ResultExe, *URL);
     CloseHandle(hFile);
-    slot_DeleteFileW(Text_MyFileHtml3);
+    slot_DeleteFileW(L"MYFILE.html");
     delete[] ResultExe;
 }
 

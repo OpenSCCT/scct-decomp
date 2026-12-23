@@ -141,8 +141,8 @@ bool CLobbySrvConnectionList::Connect( int ServerId, const char* InAddress,
 
     Data.Add( UserName );
     Data.Add( Flag != 0 );
-    Data.Add( unk_cc );
-    Data.Add( unk_14d );
+    Data.Add( Password );
+    Data.Add( Version );
     Data.Add( LocalPort );
     if ( !Connection->Send( 0xd2, 2, &Data ) ) {
         ( *Found ).second.unk_84 = ServerUnknown;

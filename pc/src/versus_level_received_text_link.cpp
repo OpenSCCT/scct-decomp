@@ -4,6 +4,7 @@
 // Never a unit of its own.
 #include "versus_level_received_text.h"
 #include "versus_malloc.h"
+#include "versus_core_globals.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
 
@@ -38,7 +39,6 @@ struct FNameEntry {
 };
 extern TArray<FNameEntry *> FName_Names;
 extern UBOOL GNamesInitialized;
-extern TCHAR GCmdLine[];
 
 enum { NAME_Log = 588, NameFlag_Suppressed = 0x1000 };
 

@@ -36,8 +36,6 @@ public:
     INT Field8;
 };
 
-extern const TCHAR UnnamedBuffer_ac280_Tag[];
-
 class __declspec(novtable) UnnamedMid_ac280 : public UnnamedBase_ac280 {
 public:
     UnnamedMid_ac280(INT InSize)
@@ -47,7 +45,7 @@ public:
         if (InSize == 0)
             Data = 0;
         else
-            Data = GMalloc->Malloc(InSize, UnnamedBuffer_ac280_Tag);
+            Data = GMalloc->Malloc(InSize, L"Farray::protectedcstor");
     }
     void *Data;  // +0xc
     INT Size;    // +0x10

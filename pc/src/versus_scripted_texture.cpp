@@ -1,10 +1,6 @@
 // versus_scripted_texture.cpp -- when a scripted texture is drawn, and what without a script
 #include "versus_scripted_texture.h"
 
-// The text L"new", which every allocation of the program shares in the original. It is named here
-// because this file's own literals are kept apart (/GF-).
-extern const TCHAR NewTag[];
-
 // Finds a loaded object by the names of its package, its group and itself.
 template <class T>
 __forceinline T *FindObject(UObject *Outer, FName Package, FName Group, FName Name,
@@ -26,7 +22,7 @@ void UScriptedTexture::PostEditChange()
 UBitmapMaterial *UScriptedTexture::Get(DOUBLE Time, UViewport *Viewport)
 {
     if (!RenderTarget)
-        RenderTarget = new (NewTag) FScriptedTextureTarget(this);
+        RenderTarget = new (L"new") FScriptedTextureTarget(this);
     if (!Viewport->RenDev->ResourceCached(RenderTarget->CacheId))
         Revision++;
     if (Revision != OldRevision && USize > 0 && VSize > 0) {

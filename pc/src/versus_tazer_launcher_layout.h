@@ -10,6 +10,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_field_hash.h"
+#include "versus_core_globals.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl cos(double Value);
@@ -91,9 +92,6 @@ public:
     T &operator()(INT Index) { return Data[Index]; }
     INT Num() const { return ArrayNum; }
 };
-
-// Whether the events look functions up by name. Name invented.
-extern UBOOL GIsScriptable;
 
 struct FStateFrame;
 

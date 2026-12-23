@@ -1,29 +1,15 @@
 // Work item 0079: Versus RVA 0x140e0-0x1433c.
 #include "versus_build.h"
 #include "versus_malloc.h"
+#include "versus_core_config_cache.h"
 
 
-// Neutral names: subsystem objects reached through globals; only the
-// vtable slots used here are known.
-class FConfigCache
-{
-public:
-    virtual void Slot00(); virtual void Slot04(); virtual void Slot08(); virtual void Slot0c();
-    virtual void Slot10(); virtual void Slot14(); virtual void Slot18(); virtual void Slot1c();
-    virtual void Slot20(); virtual void Slot24(); virtual void Slot28(); virtual void Slot2c();
-    virtual void Slot30(); virtual void Slot34(); virtual void Slot38();
-    virtual void Exit();                       // +0x3c
-    virtual void Slot40(); virtual void Slot44(); virtual void Slot48(); virtual void Slot4c();
-    virtual void Slot50();
-    virtual void Destroy(INT Flags);           // +0x54 (scalar deleting destructor)
-};
 class FFileManager
 {
 public:
     virtual void Slot00();
     virtual void Shutdown();                   // +0x04
 };
-extern FConfigCache *GConfig;
 extern FFileManager *GFileManager;
 void UnnamedExit_13dc0();
 void UnnamedExit_3b3b0();
@@ -34,8 +20,7 @@ void UnnamedShutdown_140e0()
     UnnamedExit_13dc0();
     if (GConfig) {
         GConfig->Exit();
-        if (GConfig)
-            GConfig->Destroy(1);
+        delete GConfig;
         GConfig = 0;
     }
     GFileManager->Shutdown();

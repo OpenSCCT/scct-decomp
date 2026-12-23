@@ -3,9 +3,9 @@
 #define VERSUS_LAZY_ARCHIVE_H
 
 #include "versus_archive.h"
+#include "versus_core_globals.h"
 
 extern UBOOL GLazyLoad;
-extern DWORD GUglyHackFlags;
 
 template<class T> class TArray;
 

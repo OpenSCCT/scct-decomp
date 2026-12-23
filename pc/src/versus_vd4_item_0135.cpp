@@ -30,7 +30,6 @@ public:
     FString &operator=(const TCHAR *Other);
 };
 
-extern const TCHAR EmptyString[]; // TEXT("")
 extern "C" unsigned int wcslen(const TCHAR *);
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -138,7 +137,7 @@ void UClass::Destroy()
             P->DestroyValue(Data + P->Offset);
         Defaults.Empty();
     }
-    DefaultPropText = EmptyString;
+    DefaultPropText = L"";
     UState::Destroy();
 }
 

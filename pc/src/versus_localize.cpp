@@ -1,9 +1,8 @@
 // versus_localize.cpp -- look a text up in the localization files
 #include "versus_core_misc.h"
+#include "versus_core_globals.h"
 
-extern UBOOL GIsStarted;
 extern TCHAR GLanguage[];
-extern TCHAR GEmptyText[];
 
 // Retail keeps each use of these texts in its own writable copy.
 TCHAR LocalizeFilenameFormat[] = L"%s.%s";
@@ -29,7 +28,7 @@ __declspec(noinline) const TCHAR *Localize(const TCHAR *Section, const TCHAR *Ke
             break;
         LangExt = LocalizeFallbackLanguage;
     }
-    return bOptional ? GEmptyText : Key;
+    return bOptional ? L"" : Key;
 }
 
 // Scaffolding for the link, not part of the unit.

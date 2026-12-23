@@ -5,6 +5,8 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_config_cache.h"
+#include "versus_core_globals.h"
 
 
 extern "C" double pow(double, double);
@@ -207,8 +209,6 @@ public:
 };
 
 __declspec(noinline) const TCHAR* Localize(const TCHAR* Section, const TCHAR* Key, const TCHAR* Package, const TCHAR* LangExt, UBOOL Optional);
-extern const TCHAR TEXT_LevelInfo0[]; // L"LevelInfo0"
-extern const TCHAR TEXT_Title[];      // L"Title"
 
 class ULevelSummary : public UObjectPL
 {
@@ -220,7 +220,7 @@ public:
 void ULevelSummary::PostLoad()
 {
     UObjectPL::PostLoad();
-    const TCHAR* Text = Localize(TEXT_LevelInfo0, TEXT_Title, GetOuter()->GetName(), 0, 1);
+    const TCHAR* Text = Localize(L"LevelInfo0", L"Title", GetOuter()->GetName(), 0, 1);
     if (*Text)
         Title = Text;
 }
@@ -373,20 +373,9 @@ FString& FString::operator=(const TCHAR* Other)
     }
     return *this;
 }
-class FConfigCache
-{
-public:
-    virtual void S0();
-    virtual void S1();
-    virtual void S2();
-    virtual const TCHAR* Get(const TCHAR* Section, INT Flags, const TCHAR* Key, const TCHAR* Filename);
-};
-extern DWORD GIsStarted;
-extern FConfigCache* GConfig;
 extern const TCHAR TEXT_DefaultLang[];
 extern const TCHAR TEXT_Fmt[];
 extern const TCHAR TEXT_int[];
-extern const TCHAR TEXT_Empty[];
 int appSprintf(TCHAR*, const TCHAR*, ...);
 extern "C" int _wcsicmp(const TCHAR*, const TCHAR*);
 const TCHAR* Localize(const TCHAR* Section, const TCHAR* Key, const TCHAR* Package, const TCHAR* LangExt, UBOOL Optional)
@@ -399,13 +388,13 @@ const TCHAR* Localize(const TCHAR* Section, const TCHAR* Key, const TCHAR* Packa
     for (;;)
     {
         appSprintf(Filename, TEXT_Fmt, Package, LangExt);
-        if (const TCHAR* R = GConfig->Get(Section, 0, Key, Filename))
+        if (const TCHAR* R = GConfig->GetStr(Section, 0, Key, Filename))
             return R;
         if (_wcsicmp(LangExt, TEXT_int) == 0)
             break;
         LangExt = TEXT_int;
     }
-    return Optional ? TEXT_Empty : Key;
+    return Optional ? L"" : Key;
 }
 void UObjectPL::UnnamedPostLoadHelper_16f70()
 {
@@ -421,7 +410,7 @@ void Driver_f8390()
     Escape(&FName_Names);
     new (GetPtr(9)) ULevelSummary;
     ((UObject*)GetSummary(0))->PostLoad();
-    UseI((INT)Localize(TEXT_Fmt, TEXT_int, TEXT_Empty, (const TCHAR*)GetPtr(1), 0));
+    UseI((INT)Localize(TEXT_Fmt, TEXT_int, L"", (const TCHAR*)GetPtr(1), 0));
     FString S; S = (const TCHAR*)GetPtr(2); FString T; T = (const TCHAR*)GetPtr(3);
     UseArr(*(TArray<INT>*)&S); UseArr(*(TArray<INT>*)&T);
 }

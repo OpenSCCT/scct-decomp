@@ -57,8 +57,6 @@ struct FElement16
     FLOAT X, Y, Z, W;
 };
 
-extern const TCHAR OperatorShlTArray_Tag[];   // L"operator<<(TArray)"
-
 // RVA 0x85f30.
 FArchive &operator<<(FArchive &Ar, TArray<FElement16> &A)
 {
@@ -68,7 +66,7 @@ FArchive &operator<<(FArchive &Ar, TArray<FElement16> &A)
         A.ArrayMax = A.ArrayNum;
         if (A.Data == 0) {
             if (A.ArrayNum)
-                A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(FElement16), OperatorShlTArray_Tag);
+                A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(FElement16), L"operator<<(TArray)");
             else
                 return Ar;
         } else {

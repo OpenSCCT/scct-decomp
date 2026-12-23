@@ -2,8 +2,8 @@
 // end the simple screen effects
 #include "versus_build.h"
 #include "versus_d3d_interface.h"
+#include "versus_d3d_shadow_globals.h"
 
-extern INT GShadowMapFormat;
 extern INT dat_10c78ba8;
 extern INT dat_10c78bc0;
 

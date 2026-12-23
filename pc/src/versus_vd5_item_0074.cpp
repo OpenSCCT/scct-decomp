@@ -78,8 +78,6 @@ public:
     void Unload();
 };
 
-extern const TCHAR OperatorShlTArray_Tag[];   // L"operator<<(TArray)"
-
 // RVA 0xa8ea0.
 FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A)
 {
@@ -89,7 +87,7 @@ FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A)
         A.ArrayMax = A.ArrayNum;
         if (A.Data == 0) {
             if (A.ArrayNum)
-                A.Data = GMalloc->Malloc(A.ArrayNum, OperatorShlTArray_Tag);
+                A.Data = GMalloc->Malloc(A.ArrayNum, L"operator<<(TArray)");
             else
                 return Ar;
         } else {

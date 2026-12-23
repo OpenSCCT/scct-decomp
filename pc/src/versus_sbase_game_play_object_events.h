@@ -4,9 +4,7 @@
 #define VERSUS_SBASE_GAME_PLAY_OBJECT_EVENTS_H
 
 #include "versus_sbase_hud_layout.h"
-
-// Set while script functions may be looked up. Descriptive name.
-extern UBOOL GIsScriptable;
+#include "versus_core_globals.h"
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 

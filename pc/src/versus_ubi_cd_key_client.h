@@ -9,21 +9,10 @@
 
 #include <string.h>
 
+#include "versus_cl_extalloc.h"
 #include "versus_ubi_message_data.h"
 
 class HashAlgorithm;
-
-// clExtalloc_Override_Baseclass: a base that only sends new and delete to the allocator.
-class clExtalloc_Override_Baseclass : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    clExtalloc_Override_Baseclass()
-    {
-    }
-
-    virtual ~clExtalloc_Override_Baseclass()
-    {
-    }
-};
 
 // A host name with a port.
 struct UbiAddress {

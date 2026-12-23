@@ -24,10 +24,6 @@ typedef char* va_list;
 #define va_start(ap, v) (ap = (va_list)&v + sizeof(v))
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR*, unsigned int, const TCHAR*, va_list);
 
-// Retail keeps these literals in writable data.
-extern const TCHAR ErrorSeekingFile[];   // L"Error seeking file"
-extern const TCHAR ErrorWritingToFile[]; // L"Error writing to file"
-
 class FOutputDevice
 {
 public:
@@ -70,7 +66,7 @@ void FArchiveFileWriter::Seek(INT InPos)
     if (SetFilePointer(Handle, InPos, 0, FILE_BEGIN) == INVALID_SET_FILE_POINTER)
     {
         ArIsError = 1;
-        Error->Logf(ErrorSeekingFile);
+        Error->Logf(L"Error seeking file");
     }
     Pos = InPos;
 }
@@ -81,7 +77,7 @@ UBOOL FArchiveFileWriter::Close()
     if (Handle && !CloseHandle(Handle))
     {
         ArIsError = 1;
-        Error->Logf(ErrorWritingToFile);
+        Error->Logf(L"Error writing to file");
     }
     Handle = 0;
     return !ArIsError;

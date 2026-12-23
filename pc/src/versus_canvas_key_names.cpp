@@ -40,11 +40,6 @@ public:
     APlayerController *Actor;   // 0x30
 };
 
-// The empty texts are zeroed data of this file in retail.
-extern const TCHAR KeyNameInitEmpty[];      // 0x10c923f0, L""
-extern const TCHAR KeyNameCompareEmpty[];   // 0x10c923f4, L""
-extern const TCHAR KeyBindingInitEmpty[];   // 0x10c923f8, L""
-
 // Scaffolding for the link, not part of the unit. Its text comes first in the file's data, as the
 // texts of the canvas functions before these do in retail; a long literal is aligned from there.
 void Driver_KeyNames(UCanvas **Canvas, TCHAR *Text, INT *Keys, APlayerController *PC)
@@ -189,11 +184,11 @@ INT UCanvas::FindKeyForBinding(const TCHAR *Binding, APlayerController *PC)
     INT Result = -1;
     TCHAR Command[256];
     for (INT i = 0; i < 255 && Result == -1; i++) {
-        FStringOutputDevice KeyName(KeyNameInitEmpty);
+        FStringOutputDevice KeyName(L"");
         appSprintf(Command, L"KEYNAME %i", i);
         PC->Player->Exec(Command, KeyName);
-        if (wcscmp(*KeyName, KeyNameCompareEmpty)) {
-            FStringOutputDevice KeyBinding(KeyBindingInitEmpty);
+        if (wcscmp(*KeyName, L"")) {
+            FStringOutputDevice KeyBinding(L"");
             appSprintf(Command, L"KEYBINDING %s", *KeyName);
             PC->Player->Exec(Command, KeyBinding);
             if (!_wcsicmp(*KeyBinding, Binding))

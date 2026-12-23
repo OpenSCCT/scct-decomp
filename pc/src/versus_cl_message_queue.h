@@ -35,11 +35,11 @@ public:
     int Size;
 };
 
-// clRcvMsgQueue
+// clRcvMsgQueue: the messages that arrived. The compiler makes its destructor, as the bytes of
+// ~clConnectElem ask for.
 class clRcvMsgQueue : public clPointerList<clRcvElement*> {
 public:
     clRcvMsgQueue();
-    virtual ~clRcvMsgQueue();
 
     bool Insert( short Id, clMessage* Message );
     bool Append( clMessage* Message );
@@ -48,11 +48,10 @@ public:
     short Total;
 };
 
-// clSendMsgQueue
+// clSendMsgQueue: the messages that wait to be sent.
 class clSendMsgQueue : public clPointerList<clSendElement*> {
 public:
     clSendMsgQueue();
-    virtual ~clSendMsgQueue();
 
     bool Insert( short Id, clMessage* Message );
     bool Append( clMessage* Message );

@@ -10,9 +10,6 @@
 
 typedef unsigned int size_t;
 
-extern const TCHAR FArray_ProtectedCstorTag[]; // 0x10c10944
-extern const TCHAR FOctreeNode_Tag[];          // 0x10c47b1c L"FOctreeNode"
-
 inline void *operator new(size_t Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void *operator new[](size_t Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 
@@ -29,7 +26,7 @@ public:
         if (!ArrayMax)
             Data = 0;
         else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCstorTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
     }
     ~FArray()
     {
@@ -128,7 +125,7 @@ void FOctreeNode::StoreActor(AActor *Actor, FCollisionOctree *o, const FPlane *N
     // A full leaf that is still big enough splits and re-filters its actors.
     if (Actors.Num() >= MAX_ACTORS_PER_NODE && Children == 0 && NodeBox->W * 0.5f > MIN_NODE_SIZE)
     {
-        Children = new (FOctreeNode_Tag) FOctreeNode[8];
+        Children = new (L"FOctreeNode") FOctreeNode[8];
         TArray<AActor *> PendingActors = Actors;
         PendingActors.AddItem(Actor);
         Actors.Empty();

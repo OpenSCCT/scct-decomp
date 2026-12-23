@@ -5,272 +5,12 @@
 // their bases come from the type information; every other name is invented, and a function is known
 // by its slot.
 
-#include "versus_ubi_allocation.h"
-
-void* __stdcall UbiAllocate( unsigned int Size ) throw();
-void __stdcall UbiRelease( void* Memory ) throw();
-
-namespace ExtAlloc {
-}
-
-// clExtalloc_Override_Baseclass: gives an object a virtual destructor and the library's allocator.
-class clExtalloc_Override_Baseclass : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    virtual ~clExtalloc_Override_Baseclass()
-    {
-    }
-};
-
-// clLadderQueryCallbacks: what the ladder service reports.
-class clLadderQueryCallbacks {
-public:
-    virtual void OnLadder00( unsigned char Result, int Error, int First ) = 0;
-};
-
-// clLadderQueryCB: the ladder callbacks as functions, each of which may be missing.
-class clLadderQueryCB : public clLadderQueryCallbacks,
-                 public virtual clExtalloc_Override_Baseclass {
-public:
-    clLadderQueryCB();
-    virtual ~clLadderQueryCB();
-
-    virtual void OnLadder00( unsigned char Result, int Error, int First );
-
-    void ( __stdcall* Ladder00 )( unsigned char, int, int );
-};
-
-// clPersistentCallbacks: what the storage service reports.
-class clPersistentCallbacks {
-public:
-    virtual void OnPersistent00( unsigned char Result, int Error ) = 0;
-    virtual void OnPersistent01() = 0;
-    virtual void OnPersistent02( unsigned char Result, int Error, int First, int Second,
-        int Third ) = 0;
-    virtual void OnPersistent03( unsigned char Result, int Error, int First ) = 0;
-};
-
-// clPersistentCB: the storage callbacks as functions, each of which may be missing.
-class clPersistentCB : public clPersistentCallbacks,
-                 public virtual clExtalloc_Override_Baseclass {
-public:
-    clPersistentCB();
-    virtual ~clPersistentCB();
-
-    virtual void OnPersistent00( unsigned char Result, int Error );
-    virtual void OnPersistent01();
-    virtual void OnPersistent02( unsigned char Result, int Error, int First, int Second,
-        int Third );
-    virtual void OnPersistent03( unsigned char Result, int Error, int First );
-
-    void ( __stdcall* Persistent00 )( unsigned char, int );
-    void ( __stdcall* Persistent01 )();
-    void ( __stdcall* Persistent03 )( unsigned char, int, int );
-    void ( __stdcall* Persistent02 )( unsigned char, int, int, int, int );
-};
-
-struct LobbyNumberList;
-
-// clLobbyCallbacks: what the lobby reports.
-class clLobbyCallbacks {
-public:
-    virtual void OnLobby00( unsigned short Result, int Error ) = 0;
-    virtual void OnLobby01( int First ) = 0;
-    virtual void OnLobby02() = 0;
-    virtual void OnLobby03( unsigned short Result, int Error, int First, int Second,
-        int Third ) = 0;
-    virtual void OnLobby04( unsigned short Result, int Error, int First, int Second,
-        int Third ) = 0;
-    virtual void OnLobby05( unsigned short Result, int Error, int First, int Second,
-        int Third ) = 0;
-    virtual void OnChildRoomEx( unsigned short Kind, const char* Name, int RoomId, int ServerId,
-        int unk_a4, int unk_a5, unsigned short unk_a6, const char* Address, const char* unk_a8,
-        const char* unk_a9, const char* unk_a10, const char* unk_a11, char* Block, int BlockSize,
-        int unk_a14, int unk_a15, int unk_a16, int unk_a17, const char* unk_a18,
-        const char* unk_a19, int unk_a20 ) = 0;
-    virtual void OnChildRoom( unsigned short Kind, const char* Name, int RoomId, int ServerId,
-        int unk_a4, int unk_a5, unsigned short unk_a6, const char* Address, const char* unk_a8,
-        const char* unk_a9, char* Block, int BlockSize, int unk_a12, int unk_a13, int unk_a14 ) = 0;
-    virtual void OnRoomEx( unsigned short Kind, const char* Name, int RoomId, int ServerId,
-        int unk_a4, int unk_a5, unsigned short unk_a6, const char* Address, const char* unk_a8,
-        const char* unk_a9, const char* unk_a10, const char* unk_a11, char* Block, int BlockSize,
-        int unk_a14, int unk_a15, int unk_a16, int unk_a17, const char* unk_a18,
-        const char* unk_a19, int unk_a20 ) = 0;
-    virtual void OnRoom( unsigned short Kind, const char* Name, int RoomId, int ServerId,
-        int unk_a4, int unk_a5, unsigned short unk_a6, const char* Address, const char* unk_a8,
-        const char* unk_a9, char* Block, int BlockSize, int unk_a12, int unk_a13, int unk_a14 ) = 0;
-    virtual void OnLobby10( unsigned short Result, int Error, int First ) = 0;
-    virtual void OnLobby11( int First, int Second ) = 0;
-    virtual void OnGroup( const char* Name, bool bFlag, int* Rooms, unsigned short Count,
-        int ServerId, const char* First, const char* Second, unsigned short unk_a7, char* Block,
-        int BlockSize, bool bSingle, unsigned short unk_ab ) = 0;
-    virtual void OnMember( const char* Name, int RoomId, int ServerId ) = 0;
-    virtual void OnLobby14( unsigned short Result, int Error, int First, int Second ) = 0;
-    virtual void OnLobby15( unsigned short Result, int Error, int First, int Second,
-        int Third ) = 0;
-    virtual void OnLobby16( int First, int Second, int Third, int Fourth, int Fifth ) = 0;
-    virtual void OnAnswer2d( unsigned short Result, int First, int Second, int ServerId ) = 0;
-    virtual void OnLobby18( int First, int Second, int Third ) = 0;
-    virtual void OnLobby19( unsigned short Result, int Error, int First, int Second,
-        int Third ) = 0;
-    virtual void OnLobby20( unsigned short Result, int Error, int First, int Second,
-        int Third ) = 0;
-    virtual void OnAnswer2e( unsigned short Result, int First, char* Block, int BlockSize,
-        int Second, int ServerId ) = 0;
-    virtual void OnLobby22( unsigned short Result, int Error, int First, int Second ) = 0;
-    virtual void OnLobby23( int First, int Second, int Third ) = 0;
-    virtual void OnLobby24( int First, int Second, int Third ) = 0;
-    virtual void OnLobby25( unsigned short Result, int Error, int First, int Second ) = 0;
-    virtual void OnLobby26( unsigned short Result, int Error, int First ) = 0;
-    virtual void OnLobby27( int First, int Second, int Third, unsigned short Fourth ) = 0;
-    virtual void OnLobby28( unsigned short Result, int Error, int First, int Second ) = 0;
-    virtual void OnLobby29( unsigned short Result, int Error, int First, int Second ) = 0;
-    virtual void OnBlock( int Number, int ServerId, char* Block, int BlockSize, const char* First,
-        const char* Second, unsigned short Kind ) = 0;
-    virtual void OnMemberFlag( int RoomId, int ServerId, const char* Name, bool bFlag ) = 0;
-    virtual void OnLobby32( unsigned short Result, int Error, int First, int Second ) = 0;
-    virtual void OnLobby33( unsigned short Result, int Error, int First, int Second,
-        int Third ) = 0;
-    virtual void OnLobby34( unsigned short Result, int Error, int First, int Second,
-        int Third ) = 0;
-    virtual void OnMemberName( int RoomId, int ServerId, const char* Name ) = 0;
-    virtual void OnLobby36( int First, int Second, int Third ) = 0;
-    virtual void OnLobby37( int First, int Second ) = 0;
-    virtual void OnLobby38( int First ) = 0;
-    virtual void OnLobby39( unsigned short Result, int Error ) = 0;
-    virtual void OnNamedBlock( const char* Name, char* Block, int BlockSize ) = 0;
-    virtual void OnNameEntry( const char* Name, int First, int Second ) = 0;
-    virtual void OnNameNumber( const char* Name, unsigned short Number ) = 0;
-    virtual void OnNumberLists( int Number, unsigned char Result, int Error, LobbyNumberList* Lists,
-        int Count ) = 0;
-};
-
-// clLobbyCB: the lobby callbacks as functions, each of which may be missing.
-class clLobbyCB : public clLobbyCallbacks,
-                 public virtual clExtalloc_Override_Baseclass {
-public:
-    clLobbyCB();
-    virtual ~clLobbyCB();
-
-    virtual void OnLobby00( unsigned short Result, int Error );
-    virtual void OnLobby01( int First );
-    virtual void OnLobby02();
-    virtual void OnLobby03( unsigned short Result, int Error, int First, int Second, int Third );
-    virtual void OnLobby04( unsigned short Result, int Error, int First, int Second, int Third );
-    virtual void OnLobby05( unsigned short Result, int Error, int First, int Second, int Third );
-    virtual void OnChildRoomEx( unsigned short Kind, const char* Name, int RoomId, int ServerId,
-        int unk_a4, int unk_a5, unsigned short unk_a6, const char* Address, const char* unk_a8,
-        const char* unk_a9, const char* unk_a10, const char* unk_a11, char* Block, int BlockSize,
-        int unk_a14, int unk_a15, int unk_a16, int unk_a17, const char* unk_a18,
-        const char* unk_a19, int unk_a20 );
-    virtual void OnChildRoom( unsigned short Kind, const char* Name, int RoomId, int ServerId,
-        int unk_a4, int unk_a5, unsigned short unk_a6, const char* Address, const char* unk_a8,
-        const char* unk_a9, char* Block, int BlockSize, int unk_a12, int unk_a13, int unk_a14 );
-    virtual void OnRoomEx( unsigned short Kind, const char* Name, int RoomId, int ServerId,
-        int unk_a4, int unk_a5, unsigned short unk_a6, const char* Address, const char* unk_a8,
-        const char* unk_a9, const char* unk_a10, const char* unk_a11, char* Block, int BlockSize,
-        int unk_a14, int unk_a15, int unk_a16, int unk_a17, const char* unk_a18,
-        const char* unk_a19, int unk_a20 );
-    virtual void OnRoom( unsigned short Kind, const char* Name, int RoomId, int ServerId,
-        int unk_a4, int unk_a5, unsigned short unk_a6, const char* Address, const char* unk_a8,
-        const char* unk_a9, char* Block, int BlockSize, int unk_a12, int unk_a13, int unk_a14 );
-    virtual void OnLobby10( unsigned short Result, int Error, int First );
-    virtual void OnLobby11( int First, int Second );
-    virtual void OnGroup( const char* Name, bool bFlag, int* Rooms, unsigned short Count,
-        int ServerId, const char* First, const char* Second, unsigned short unk_a7, char* Block,
-        int BlockSize, bool bSingle, unsigned short unk_ab );
-    virtual void OnMember( const char* Name, int RoomId, int ServerId );
-    virtual void OnLobby14( unsigned short Result, int Error, int First, int Second );
-    virtual void OnLobby15( unsigned short Result, int Error, int First, int Second, int Third );
-    virtual void OnLobby16( int First, int Second, int Third, int Fourth, int Fifth );
-    virtual void OnAnswer2d( unsigned short Result, int First, int Second, int ServerId );
-    virtual void OnLobby18( int First, int Second, int Third );
-    virtual void OnLobby19( unsigned short Result, int Error, int First, int Second, int Third );
-    virtual void OnLobby20( unsigned short Result, int Error, int First, int Second, int Third );
-    virtual void OnAnswer2e( unsigned short Result, int First, char* Block, int BlockSize,
-        int Second, int ServerId );
-    virtual void OnLobby22( unsigned short Result, int Error, int First, int Second );
-    virtual void OnLobby23( int First, int Second, int Third );
-    virtual void OnLobby24( int First, int Second, int Third );
-    virtual void OnLobby25( unsigned short Result, int Error, int First, int Second );
-    virtual void OnLobby26( unsigned short Result, int Error, int First );
-    virtual void OnLobby27( int First, int Second, int Third, unsigned short Fourth );
-    virtual void OnLobby28( unsigned short Result, int Error, int First, int Second );
-    virtual void OnLobby29( unsigned short Result, int Error, int First, int Second );
-    virtual void OnBlock( int Number, int ServerId, char* Block, int BlockSize, const char* First,
-        const char* Second, unsigned short Kind );
-    virtual void OnMemberFlag( int RoomId, int ServerId, const char* Name, bool bFlag );
-    virtual void OnLobby32( unsigned short Result, int Error, int First, int Second );
-    virtual void OnLobby33( unsigned short Result, int Error, int First, int Second, int Third );
-    virtual void OnLobby34( unsigned short Result, int Error, int First, int Second, int Third );
-    virtual void OnMemberName( int RoomId, int ServerId, const char* Name );
-    virtual void OnLobby36( int First, int Second, int Third );
-    virtual void OnLobby37( int First, int Second );
-    virtual void OnLobby38( int First );
-    virtual void OnLobby39( unsigned short Result, int Error );
-    virtual void OnNamedBlock( const char* Name, char* Block, int BlockSize );
-    virtual void OnNameEntry( const char* Name, int First, int Second );
-    virtual void OnNameNumber( const char* Name, unsigned short Number );
-    virtual void OnNumberLists( int Number, unsigned char Result, int Error, LobbyNumberList* Lists,
-        int Count );
-
-    void ( __stdcall* Lobby00 )( unsigned short, int );
-    void ( __stdcall* Lobby01 )( int );
-    void ( __stdcall* Lobby02 )();
-    void ( __stdcall* ChildRoomCallback )( unsigned short, const char*, int, int, int, int,
-        unsigned short, const char*, const char*, const char*, char*, int, int, int, int );
-    void ( __stdcall* ChildRoomExCallback )( unsigned short, const char*, int, int, int, int,
-        unsigned short, const char*, const char*, const char*, const char*, const char*, char*, int,
-        int, int, int, int, const char*, const char*, int );
-    void ( __stdcall* RoomCallback )( unsigned short, const char*, int, int, int, int,
-        unsigned short, const char*, const char*, const char*, char*, int, int, int, int );
-    void ( __stdcall* RoomExCallback )( unsigned short, const char*, int, int, int, int,
-        unsigned short, const char*, const char*, const char*, const char*, const char*, char*, int,
-        int, int, int, int, const char*, const char*, int );
-    void ( __stdcall* Lobby10 )( unsigned short, int, int );
-    void ( __stdcall* Lobby03 )( unsigned short, int, int, int, int );
-    void ( __stdcall* Lobby04 )( unsigned short, int, int, int, int );
-    void ( __stdcall* Lobby05 )( unsigned short, int, int, int, int );
-    void ( __stdcall* GroupCallback )( const char*, bool, int*, unsigned short, int, const char*,
-        const char*, unsigned short, char*, int, bool, unsigned short );
-    void ( __stdcall* MemberCallback )( const char*, int, int );
-    void ( __stdcall* Lobby11 )( int, int );
-    void ( __stdcall* Lobby14 )( unsigned short, int, int, int );
-    void ( __stdcall* Lobby16 )( int, int, int, int, int );
-    void ( __stdcall* Lobby15 )( unsigned short, int, int, int, int );
-    void ( __stdcall* Answer2dCallback )( unsigned short, int, int, int );
-    void ( __stdcall* Lobby19 )( unsigned short, int, int, int, int );
-    void ( __stdcall* Lobby18 )( int, int, int );
-    void ( __stdcall* Lobby20 )( unsigned short, int, int, int, int );
-    void ( __stdcall* Answer2eCallback )( unsigned short, int, char*, int, int, int );
-    void ( __stdcall* Lobby22 )( unsigned short, int, int, int );
-    void ( __stdcall* Lobby23 )( int, int, int );
-    void ( __stdcall* Lobby24 )( int, int, int );
-    void ( __stdcall* Lobby25 )( unsigned short, int, int, int );
-    void ( __stdcall* Lobby26 )( unsigned short, int, int );
-    void ( __stdcall* Lobby27 )( int, int, int, unsigned short );
-    void ( __stdcall* Lobby28 )( unsigned short, int, int, int );
-    void ( __stdcall* Lobby29 )( unsigned short, int, int, int );
-    void ( __stdcall* BlockCallback )( int, int, char*, int, const char*, const char*,
-        unsigned short );
-    void ( __stdcall* MemberFlagCallback )( int, int, const char*, bool );
-    void ( __stdcall* Lobby32 )( unsigned short, int, int, int );
-    void ( __stdcall* Lobby33 )( unsigned short, int, int, int, int );
-    void ( __stdcall* Lobby34 )( unsigned short, int, int, int, int );
-    void ( __stdcall* MemberNameCallback )( int, int, const char* );
-    void ( __stdcall* Lobby36 )( int, int, int );
-    void ( __stdcall* Lobby37 )( int, int );
-    void ( __stdcall* Lobby38 )( int );
-    void ( __stdcall* Lobby39 )( unsigned short, int );
-    void ( __stdcall* NamedBlockCallback )( const char*, char*, int );
-    void ( __stdcall* NameEntryCallback )( const char*, int, int );
-    void ( __stdcall* NameNumberCallback )( const char*, unsigned short );
-    void ( __stdcall* NumberListsCallback )( int, unsigned char, int, LobbyNumberList*, int );
-};
+#include "versus_ubi_callbacks.h"
 
 // clLadderQueryCB::clLadderQueryCB: no function is given yet.
 clLadderQueryCB::clLadderQueryCB()
 {
-    Ladder00 = 0;
+    AnswerCallback = 0;
 }
 
 // clLadderQueryCB::~clLadderQueryCB: nothing of its own to release.
@@ -278,21 +18,21 @@ clLadderQueryCB::~clLadderQueryCB()
 {
 }
 
-// clLadderQueryCB::OnLadder00: slot 0.
-void clLadderQueryCB::OnLadder00( unsigned char Result, int Error, int First )
+// clLadderQueryCB::OnAnswer: slot 0.
+void clLadderQueryCB::OnAnswer( unsigned char Result, int Error, int RequestId )
 {
-    if ( Ladder00 != 0 ) {
-        Ladder00( Result, Error, First );
+    if ( AnswerCallback != 0 ) {
+        AnswerCallback( Result, Error, RequestId );
     }
 }
 
 // clPersistentCB::clPersistentCB: no function is given yet.
 clPersistentCB::clPersistentCB()
 {
-    Persistent00 = 0;
-    Persistent01 = 0;
-    Persistent03 = 0;
-    Persistent02 = 0;
+    ReadyCallback = 0;
+    LostCallback = 0;
+    StoredCallback = 0;
+    ReadCallback = 0;
 }
 
 // clPersistentCB::~clPersistentCB: nothing of its own to release.
@@ -300,20 +40,28 @@ clPersistentCB::~clPersistentCB()
 {
 }
 
-// clPersistentCB::OnPersistent02: slot 2.
-void clPersistentCB::OnPersistent02( unsigned char Result, int Error, int First, int Second,
-    int Third )
+// clPersistentCB::OnLost: slot 1.
+void clPersistentCB::OnLost()
 {
-    if ( Persistent02 != 0 ) {
-        Persistent02( Result, Error, First, Second, Third );
+    if ( LostCallback != 0 ) {
+        LostCallback();
     }
 }
 
-// clPersistentCB::OnPersistent03: slot 3.
-void clPersistentCB::OnPersistent03( unsigned char Result, int Error, int First )
+// clPersistentCB::OnRead: slot 2.
+void clPersistentCB::OnRead( unsigned char Result, int Error, int RequestId, char* Data,
+    int Size )
 {
-    if ( Persistent03 != 0 ) {
-        Persistent03( Result, Error, First );
+    if ( ReadCallback != 0 ) {
+        ReadCallback( Result, Error, RequestId, Data, Size );
+    }
+}
+
+// clPersistentCB::OnStored: slot 3.
+void clPersistentCB::OnStored( unsigned char Result, int Error, int RequestId )
+{
+    if ( StoredCallback != 0 ) {
+        StoredCallback( Result, Error, RequestId );
     }
 }
 
@@ -321,8 +69,8 @@ void clPersistentCB::OnPersistent03( unsigned char Result, int Error, int First 
 clLobbyCB::clLobbyCB()
 {
     Lobby00 = 0;
-    Lobby01 = 0;
-    Lobby02 = 0;
+    ServerLeftCallback = 0;
+    DisconnectedCallback = 0;
     ChildRoomCallback = 0;
     ChildRoomExCallback = 0;
     RoomCallback = 0;
@@ -346,7 +94,7 @@ clLobbyCB::clLobbyCB()
     Lobby24 = 0;
     Lobby25 = 0;
     Lobby26 = 0;
-    Lobby27 = 0;
+    PeerAddressCallback = 0;
     Lobby28 = 0;
     Lobby29 = 0;
     BlockCallback = 0;
@@ -399,6 +147,22 @@ void clLobbyCB::OnLobby05( unsigned short Result, int Error, int First, int Seco
 {
     if ( Lobby05 != 0 ) {
         Lobby05( Result, Error, First, Second, Third );
+    }
+}
+
+// clLobbyCB::OnLobbyServerLeft: slot 1.
+void clLobbyCB::OnLobbyServerLeft( int ServerId )
+{
+    if ( ServerLeftCallback != 0 ) {
+        ServerLeftCallback( ServerId );
+    }
+}
+
+// clLobbyCB::OnDisconnected: slot 2.
+void clLobbyCB::OnDisconnected()
+{
+    if ( DisconnectedCallback != 0 ) {
+        DisconnectedCallback();
     }
 }
 
@@ -471,11 +235,35 @@ void clLobbyCB::OnGroup( const char* Name, bool bFlag, int* Rooms, unsigned shor
     }
 }
 
+// clLobbyCB::OnMember: slot 13.
+void clLobbyCB::OnMember( const char* Name, int RoomId, int ServerId )
+{
+    if ( MemberCallback != 0 ) {
+        MemberCallback( Name, RoomId, ServerId );
+    }
+}
+
+// clLobbyCB::OnLobby11: slot 11.
+void clLobbyCB::OnLobby11( int First, int Second )
+{
+    if ( Lobby11 != 0 ) {
+        Lobby11( First, Second );
+    }
+}
+
 // clLobbyCB::OnLobby14: slot 14.
 void clLobbyCB::OnLobby14( unsigned short Result, int Error, int First, int Second )
 {
     if ( Lobby14 != 0 ) {
         Lobby14( Result, Error, First, Second );
+    }
+}
+
+// clLobbyCB::OnLobby16: slot 16.
+void clLobbyCB::OnLobby16( int First, int Second, int Third, int Fourth, int Fifth )
+{
+    if ( Lobby16 != 0 ) {
+        Lobby16( First, Second, Third, Fourth, Fifth );
     }
 }
 
@@ -500,6 +288,14 @@ void clLobbyCB::OnLobby19( unsigned short Result, int Error, int First, int Seco
 {
     if ( Lobby19 != 0 ) {
         Lobby19( Result, Error, First, Second, Third );
+    }
+}
+
+// clLobbyCB::OnLobby18: slot 18.
+void clLobbyCB::OnLobby18( int First, int Second, int Third )
+{
+    if ( Lobby18 != 0 ) {
+        Lobby18( First, Second, Third );
     }
 }
 
@@ -528,6 +324,22 @@ void clLobbyCB::OnLobby22( unsigned short Result, int Error, int First, int Seco
     }
 }
 
+// clLobbyCB::OnLobby23: slot 23.
+void clLobbyCB::OnLobby23( int First, int Second, int Third )
+{
+    if ( Lobby23 != 0 ) {
+        Lobby23( First, Second, Third );
+    }
+}
+
+// clLobbyCB::OnLobby24: slot 24.
+void clLobbyCB::OnLobby24( int First, int Second, int Third )
+{
+    if ( Lobby24 != 0 ) {
+        Lobby24( First, Second, Third );
+    }
+}
+
 // clLobbyCB::OnLobby25: slot 25.
 void clLobbyCB::OnLobby25( unsigned short Result, int Error, int First, int Second )
 {
@@ -544,11 +356,12 @@ void clLobbyCB::OnLobby26( unsigned short Result, int Error, int First )
     }
 }
 
-// clLobbyCB::OnLobby27: slot 27.
-void clLobbyCB::OnLobby27( int First, int Second, int Third, unsigned short Fourth )
+// clLobbyCB::OnPeerAddress: slot 27.
+void clLobbyCB::OnPeerAddress( int RoomId, int ServerId, const char* Address,
+        unsigned short Port )
 {
-    if ( Lobby27 != 0 ) {
-        Lobby27( First, Second, Third, Fourth );
+    if ( PeerAddressCallback != 0 ) {
+        PeerAddressCallback( RoomId, ServerId, Address, Port );
     }
 }
 
@@ -609,11 +422,59 @@ void clLobbyCB::OnLobby34( unsigned short Result, int Error, int First, int Seco
     }
 }
 
+// clLobbyCB::OnMemberName: slot 35.
+void clLobbyCB::OnMemberName( int RoomId, int ServerId, const char* Name )
+{
+    if ( MemberNameCallback != 0 ) {
+        MemberNameCallback( RoomId, ServerId, Name );
+    }
+}
+
+// clLobbyCB::OnLobby36: slot 36.
+void clLobbyCB::OnLobby36( int First, int Second, int Third )
+{
+    if ( Lobby36 != 0 ) {
+        Lobby36( First, Second, Third );
+    }
+}
+
+// clLobbyCB::OnLobby37: slot 37.
+void clLobbyCB::OnLobby37( int First, int Second )
+{
+    if ( Lobby37 != 0 ) {
+        Lobby37( First, Second );
+    }
+}
+
+// clLobbyCB::OnLobby38: slot 38.
+void clLobbyCB::OnLobby38( int First )
+{
+    if ( Lobby38 != 0 ) {
+        Lobby38( First );
+    }
+}
+
 // clLobbyCB::OnLobby39: slot 39.
 void clLobbyCB::OnLobby39( unsigned short Result, int Error )
 {
     if ( Lobby39 != 0 ) {
         Lobby39( Result, Error );
+    }
+}
+
+// clLobbyCB::OnNamedBlock: slot 40.
+void clLobbyCB::OnNamedBlock( const char* Name, char* Block, int BlockSize )
+{
+    if ( NamedBlockCallback != 0 ) {
+        NamedBlockCallback( Name, Block, BlockSize );
+    }
+}
+
+// clLobbyCB::OnNameEntry: slot 41.
+void clLobbyCB::OnNameEntry( const char* Name, int First, int Second )
+{
+    if ( NameEntryCallback != 0 ) {
+        NameEntryCallback( Name, First, Second );
     }
 }
 

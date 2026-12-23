@@ -4,6 +4,7 @@
 // are named; the class is not named in the program.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_globals.h"
 
 typedef struct HWND__ *HWND;
 struct POINT { INT x, y; };
@@ -44,8 +45,6 @@ inline INT SendMessageLX(HWND Window, DWORD Message, DWORD wParam, const TCHAR *
     return TCHAR_CALL_OS(SendMessageW(Window, Message, wParam, (INT)lParam),
                          SendMessageA(Window, Message, wParam, (INT)TCHAR_TO_ANSI(lParam)));
 }
-
-extern UBOOL GIsSlowTask;
 
 class FProgressWindow {
 public:

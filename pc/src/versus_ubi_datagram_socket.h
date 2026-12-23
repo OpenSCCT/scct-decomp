@@ -14,6 +14,10 @@ public:
     ~UbiDatagramSocket();
 
     bool Open( unsigned int Address, unsigned short Port, bool bBroadcast, bool bReuseAddress );
+    bool Close();
+    bool SendTo( const unsigned char* Data, int Size, unsigned int Address,
+        unsigned short Port );
+    unsigned char* Receive( unsigned int* Address, unsigned short* Port, int* Size );
 
     int SendBufferSize;                         // the system's own size when zero
     int ReceiveBufferSize;

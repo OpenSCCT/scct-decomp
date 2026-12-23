@@ -18,7 +18,6 @@
 #define D3DTOP_DISABLE 1
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
-extern const FLOAT InvRandMax;          // 1 / 32768, kept in a variable
 
 // The size of the smallest blur textures. Names invented.
 extern INT GBlurWidth;                  // 0x10c78bc0
@@ -56,7 +55,7 @@ extern "C" D3DXVECTOR4 *__stdcall D3DXVec2Transform(D3DXVECTOR4 *Out, const D3DX
 
 inline FLOAT appFrand()
 {
-    return rand() * InvRandMax;
+    return rand() / 32768.0f;
 }
 
 inline FLOAT appSqrt(FLOAT Value)

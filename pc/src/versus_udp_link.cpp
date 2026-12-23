@@ -3,8 +3,6 @@
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
-extern TCHAR GEmptyText[];          // name invented
-
 // An array out parameter; only a variable that is an array can be passed for one.
 #define P_GET_ARRAY_REF(Type, Var, Count) Type Var##T[Count]; \
     GPropAddr = 0; Stack.Step(Stack.Object, Var##T); \
@@ -149,7 +147,7 @@ void AUdpLink::execReadText(FFrame &Stack, RESULT_DECL)
     P_GET_STRUCT_REF(FString, Str);
     P_FINISH;
 
-    *Str = GEmptyText;
+    *Str = L"";
     if (GetSocket() != INVALID_SOCKET) {
         BYTE Buffer[0x1000];
         sockaddr_in From;

@@ -468,7 +468,7 @@ void RenderLevelScene(FLevelSceneNode *SceneNode, FRenderInterface *RI)
                 State->LightBeamActors = new(GSceneMem)
                     TList<FDynamicActor *>(DynamicActor, State->LightBeamActors);
             if (State->SceneNode->Viewport->Actor->RendMap == REN_EMF) {
-                if (DynamicActor->Actor->EMFOpacity < GUnnamedLimit_114b90) {
+                if (DynamicActor->Actor->EMFOpacity < 0.99f) {
                     if (DynamicActor->Actor->EMFOpacity != 0.f)
                         State->FadedActors = new(GSceneMem)
                             TList<FDynamicActor *>(DynamicActor, State->FadedActors);
@@ -477,7 +477,7 @@ void RenderLevelScene(FLevelSceneNode *SceneNode, FRenderInterface *RI)
                         TList<FDynamicActor *>(DynamicActor, State->Actors);
                 }
             } else if (SceneNode->Viewport->Actor->RendMap == REN_Heat &&
-                       DynamicActor->Actor->HeatOpacity < GUnnamedLimit_114b90) {
+                       DynamicActor->Actor->HeatOpacity < 0.99f) {
                 if (DynamicActor->Actor->HeatOpacity != 0.f)
                     State->FadedActors = new(GSceneMem)
                         TList<FDynamicActor *>(DynamicActor, State->FadedActors);

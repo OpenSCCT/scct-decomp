@@ -14,4 +14,4 @@ static __forceinline void resize_storage(struct Array *array, struct ArraySize e
     void __fastcall resize_array_##Entry(struct Array *array, struct ArraySize element) \
     { resize_storage(array, element, Tag); }
 
-RESIZE_ARRAY(r004600, array_tag)
+RESIZE_ARRAY(r004600, L"FArray")

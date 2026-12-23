@@ -13,24 +13,6 @@ unsigned int GetElapsedTime();
 
 bool __stdcall UnkFunc_10b6eae0( char* unk_a0, char* unk_a1, int unk_a2, int unk_a3 );
 
-// clLoginCB: hears of the log-on when the game does not.
-class clLoginCB : public clExtalloc_Override_Baseclass {
-public:
-    clLoginCB();
-
-private:
-    unsigned char unk_08[0x34 - 8];
-};
-
-// clFriendsCB: hears of the friends when the game does not.
-class clFriendsCB : public clExtalloc_Override_Baseclass {
-public:
-    clFriendsCB();
-
-private:
-    unsigned char unk_08[0x50 - 8];
-};
-
 // AccountClient: logging on, and the player's account.
 class AccountClient : public virtual ExtAlloc::OverrideAllocOperators {
 public:
@@ -232,26 +214,36 @@ public:
     void OnLobbyMessage( CCurMessage* Message );
     void OnServiceMessage( CCurMessage* Message );
     bool TickAccounts( unsigned int Limit, unsigned int DispatchLimit );
-    bool OpenRouter( const char* Address, unsigned short Port );
+    bool OpenRouter( const char* Address, int Port );
     bool SendAccountRequest4d( const char* InName );
+    bool SendAccountRequest66( const char* InName, const char* InPassword, const char* InVersion,
+        bool bFlag );
     bool TickQueries( unsigned int Limit, unsigned int DispatchLimit );
     bool OpenQueries( const char* InName, int Flag );
     int SendQueryRequest54();
     bool TickLobby( unsigned int Limit, unsigned int DispatchLimit );
     bool OpenLobby( const char* InName, signed char Flag, unsigned short LocalPort );
-    bool SendLobbyRequest18( int ServerId, int RoomId, const char* InText, bool bFlag,
+    bool SendLobbyRequest18( int RoomId, int ServerId, const char* InText, bool bFlag,
         const char* Second, int Number );
-    bool SendLobbyRequest0c( int ServerId, int RoomId, const char* InName,
+    bool SendLobbyRequest0c( int RoomId, int ServerId, const char* InName,
         const char* InPassword, unsigned short Kind, unsigned short First,
         unsigned short Second, const char* Block, int BlockSize, const char* SecondBlock,
         int SecondBlockSize, const char* Third, const char* Fourth, const char* Fifth );
-    bool SendLobbyRequest1f( int ServerId, int RoomId, signed char unk_a2, signed char unk_a3,
+    bool SendLobbyRequest1f( int RoomId, int ServerId, signed char unk_a2, signed char unk_a3,
         signed char unk_a4, int unk_a5, int unk_a6, const char* InText, const void* Block,
         int BlockSize, const void* SecondBlock, int SecondBlockSize );
+    bool SetLoginCallbacks( clLoginCallbacks* Callbacks );
+    bool SetFriendsCallbacks( clFriendsCallbacks* Callbacks );
+    bool SetLobbyCallbacks( clLobbyCallbacks* Callbacks );
+    bool SetPersistentCallbacks( clPersistentCallbacks* Callbacks );
+    bool SetLadderCallbacks( clLadderQueryCallbacks* Callbacks );
+    int SendQueryRequest4f( const char* InName );
+    int SendQueryRequest50( const char* InName );
+    bool AskPlayers( const char** Names, unsigned Count, bool bInfo );
     bool SetResult( const char* InName, int Key, int Value );
-    bool SendResults( int ServerId, int RoomId );
+    bool SendResults( int RoomId, int ServerId );
     bool CloseResults();
-    bool SendLobbyRequest21( int ServerId, int RoomId, const void* Block, int BlockSize,
+    bool SendLobbyRequest21( int RoomId, int ServerId, const void* Block, int BlockSize,
         unsigned short Kind, const char* InText );
     bool TickServices( unsigned int Limit, unsigned int DispatchLimit );
     bool CloseLadders();

@@ -20,29 +20,16 @@ inline INT appStrlen(const TCHAR *String) { return (INT)wcslen(String); }
 inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen) { return wcsncpy(Dest, Src, MaxLen); }
 inline INT appStrnicmp(const TCHAR *A, const TCHAR *B, INT Count) { return _wcsnicmp(A, B, Count); }
 
-extern const TCHAR Text_Colon_1[];   // ":"  0x10c710c0
-extern const TCHAR Text_Colon_2[];   // ":"  0x10c710c4
-extern const TCHAR Text_Slash_1[];   // "/"  0x10c710c8
-extern const TCHAR Text_Slash_2[];   // "/"  0x10c710cc
-extern const TCHAR Text_Dot_1[];     // "."  0x10c710d0
-extern const TCHAR Text_Dot_2[];     // "."  0x10c710d4
-extern const TCHAR Text_Quote[];     // "\"" 0x10c710d8
-extern const TCHAR Text_Space[];     // " "  0x10c710dc
-extern const TCHAR Text_CR[];        // "\r" 0x10c710e0
-extern const TCHAR Text_LF[];        // "\n" 0x10c710e4
-extern const TCHAR Text_Tab[];       // "\t" 0x10c710e8
-extern const TCHAR Text_Comma[];     // ","  0x10c710ec
-
 // RVA 0x11ec0: skips past a "xxx:" prefix, then past every '/' and '.'.
 // Neutral name (no string or caller names it).
 const TCHAR *UnnamedStripPath_11ec0(const TCHAR *Str)
 {
-    if (appStrstr(Str, Text_Colon_1))
-        Str = appStrstr(Str, Text_Colon_2) + 1;
-    while (appStrstr(Str, Text_Slash_1))
-        Str = appStrstr(Str, Text_Slash_2) + 1;
-    while (appStrstr(Str, Text_Dot_1))
-        Str = appStrstr(Str, Text_Dot_2) + 1;
+    if (appStrstr(Str, L":"))
+        Str = appStrstr(Str, L":") + 1;
+    while (appStrstr(Str, L"/"))
+        Str = appStrstr(Str, L"/") + 1;
+    while (appStrstr(Str, L"."))
+        Str = appStrstr(Str, L".") + 1;
     return Str;
 }
 
@@ -92,7 +79,7 @@ UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen)
             // Quoted string with spaces.
             appStrncpy(Value, Start + 1, MaxLen);
             Value[MaxLen - 1] = 0;
-            TCHAR *Temp = appStrstr(Value, Text_Quote);
+            TCHAR *Temp = appStrstr(Value, L"\"");
             if (Temp != 0)
                 *Temp = 0;
         }
@@ -102,11 +89,11 @@ UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen)
             appStrncpy(Value, Start, MaxLen);
             Value[MaxLen - 1] = 0;
             TCHAR *Temp;
-            Temp = appStrstr(Value, Text_Space); if (Temp) *Temp = 0;
-            Temp = appStrstr(Value, Text_CR);    if (Temp) *Temp = 0;
-            Temp = appStrstr(Value, Text_LF);    if (Temp) *Temp = 0;
-            Temp = appStrstr(Value, Text_Tab);   if (Temp) *Temp = 0;
-            Temp = appStrstr(Value, Text_Comma); if (Temp) *Temp = 0;
+            Temp = appStrstr(Value, L" "); if (Temp) *Temp = 0;
+            Temp = appStrstr(Value, L"\r");    if (Temp) *Temp = 0;
+            Temp = appStrstr(Value, L"\n");    if (Temp) *Temp = 0;
+            Temp = appStrstr(Value, L"\t");   if (Temp) *Temp = 0;
+            Temp = appStrstr(Value, L","); if (Temp) *Temp = 0;
         }
         return 1;
     }

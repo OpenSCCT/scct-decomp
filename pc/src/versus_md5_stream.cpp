@@ -4,7 +4,7 @@ extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memcpy, memset)
 
-static BYTE Padding[64] = {0x80};
+static unsigned char Padding[64] = {0x80};
 
 MD5::MD5()
 {
@@ -24,18 +24,18 @@ void MD5::Init()
     State[3] = 0x10325476;
 }
 
-void MD5::Update(const BYTE *Input, DWORD Length)
+void MD5::Update(const unsigned char *Input, unsigned long Length)
 {
     if (Finalized)
         return;
 
-    DWORD Used = (Count[0] >> 3) & (BlockSize - 1);
+    unsigned long Used = (Count[0] >> 3) & (BlockSize - 1);
     if ((Count[0] += Length << 3) < (Length << 3))
         ++Count[1];
     Count[1] += Length >> 29;
 
-    DWORD Free = BlockSize - Used;
-    DWORD Consumed;
+    unsigned long Free = BlockSize - Used;
+    unsigned long Consumed;
     if (Length >= Free) {
         memcpy(Buffer + Used, Input, Free);
         Transform(Buffer);
@@ -48,15 +48,15 @@ void MD5::Update(const BYTE *Input, DWORD Length)
     memcpy(Buffer + Used, Input + Consumed, Length - Consumed);
 }
 
-void MD5::Final(BYTE *Output)
+void MD5::Final(unsigned char *Output)
 {
     if (Finalized)
         return;
 
-    BYTE LengthBytes[8];
+    unsigned char LengthBytes[8];
     Encode(LengthBytes, Count, sizeof(LengthBytes));
-    DWORD Used = (Count[0] >> 3) & (BlockSize - 1);
-    DWORD PaddingLength = (Used < 56) ? (56 - Used) : (120 - Used);
+    unsigned long Used = (Count[0] >> 3) & (BlockSize - 1);
+    unsigned long PaddingLength = (Used < 56) ? (56 - Used) : (120 - Used);
     Update(Padding, PaddingLength);
     Update(LengthBytes, sizeof(LengthBytes));
     Encode(Digest, State, DigestSize);
@@ -67,22 +67,22 @@ void MD5::Final(BYTE *Output)
     memset(Digest, 0, sizeof(*Digest));
 }
 
-void __stdcall MD5::Encode(BYTE *Output, const DWORD *Input, DWORD Length)
+void __stdcall MD5::Encode(unsigned char *Output, const unsigned long *Input, unsigned long Length)
 {
-    for (DWORD Word = 0, Byte = 0; Byte < Length; ++Word, Byte += 4) {
-        Output[Byte] = (BYTE)(Input[Word] & 0xff);
-        Output[Byte + 1] = (BYTE)((Input[Word] >> 8) & 0xff);
-        Output[Byte + 2] = (BYTE)((Input[Word] >> 16) & 0xff);
-        Output[Byte + 3] = (BYTE)((Input[Word] >> 24) & 0xff);
+    for (unsigned long Word = 0, Byte = 0; Byte < Length; ++Word, Byte += 4) {
+        Output[Byte] = (unsigned char)(Input[Word] & 0xff);
+        Output[Byte + 1] = (unsigned char)((Input[Word] >> 8) & 0xff);
+        Output[Byte + 2] = (unsigned char)((Input[Word] >> 16) & 0xff);
+        Output[Byte + 3] = (unsigned char)((Input[Word] >> 24) & 0xff);
     }
 }
 
-void __stdcall MD5::Decode(DWORD *Output, const BYTE *Input, DWORD Length)
+void __stdcall MD5::Decode(unsigned long *Output, const unsigned char *Input, unsigned long Length)
 {
-    for (DWORD Word = 0, Byte = 0; Byte < Length; ++Word, Byte += 4) {
-        Output[Word] = (DWORD)Input[Byte] |
-                       ((DWORD)Input[Byte + 1] << 8) |
-                       ((DWORD)Input[Byte + 2] << 16) |
-                       ((DWORD)Input[Byte + 3] << 24);
+    for (unsigned long Word = 0, Byte = 0; Byte < Length; ++Word, Byte += 4) {
+        Output[Word] = (unsigned long)Input[Byte] |
+                       ((unsigned long)Input[Byte + 1] << 8) |
+                       ((unsigned long)Input[Byte + 2] << 16) |
+                       ((unsigned long)Input[Byte + 3] << 24);
     }
 }

@@ -13,8 +13,6 @@
 
 typedef unsigned __int64 QWORD;
 
-extern const TCHAR FArray_ProtectedCtorTag[]; // L"Farray::protectedcstor"
-
 class FVector
 {
 public:
@@ -62,7 +60,7 @@ public:
         if (!ArrayMax)
             Data = 0;
         else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCtorTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
     }
     ~FArray();
     void *Data;

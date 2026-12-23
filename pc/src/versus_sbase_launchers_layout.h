@@ -13,6 +13,7 @@
 #include "versus_malloc.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl fabs(double Value);
@@ -3413,9 +3414,6 @@ struct FGlobalContext {
     USPersistentData *PersistentData;
 };
 extern FGlobalContext *GGlobalContext;
-
-// Whether CallScriptFunc and the events look functions up by name. Name invented.
-extern UBOOL GIsScriptable;
 
 // The skeletal mesh and the instance that shows it.
 class UMesh : public UPrimitive {

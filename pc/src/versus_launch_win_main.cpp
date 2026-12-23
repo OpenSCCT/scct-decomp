@@ -10,6 +10,9 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_memory.h"
+#include "versus_core_config_cache.h"
+#include "versus_core_globals.h"
+#include "versus_d3d_shadow_globals.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -152,13 +155,6 @@ public:
     virtual INT FileSize(const TCHAR *Filename);
 };
 
-class FConfigCache {
-public:
-    virtual void Virtual0();
-    virtual UBOOL GetInt(const TCHAR *Section, UBOOL unk_1, const TCHAR *Key, INT &Value,
-        const TCHAR *Filename);
-};
-
 class UObject {
 public:
     static void StaticExit();
@@ -190,29 +186,23 @@ extern FOutputDevice Warn;
 extern FFileManager FileManager;
 
 extern FFileManager *GFileManager;
-extern FConfigCache *GConfig;
 extern WLog *GLogWindow;
-extern TCHAR GPackage[64];
-extern TCHAR GCmdLine[];
 extern TCHAR GJoinIpAddress[64];
 extern INT GJoinIpPort;
 extern UBOOL unk_10c92328;
 extern UBOOL unk_10c923b0;
-extern UBOOL GIsStarted;
 extern UBOOL unk_10c96908;
-extern UBOOL GIsClient;
-extern UBOOL GIsServer;
-extern UBOOL GIsScriptable;
 extern UBOOL GLazyLoad;
-extern UBOOL GIsRequestingExit;
 extern HANDLE hInstance;
 extern HINSTANCE hInstanceWindow;
 extern HWND hWndSplash;
 extern BYTE *unk_10c9775c;
-extern TCHAR SoundFolder[];
 
 // Settings that later code overwrites. What the unnamed ones are for is not known.
-extern INT GShadowMapSize, GShadowMapPitch, GShadowBlurSize, GShadowDetail, GShadowMapFormat;
+extern INT GShadowMapSize;
+extern INT GShadowMapPitch;
+extern INT GShadowBlurSize;
+extern INT GShadowDetail;
 extern INT dat_10c78b5c, dat_10c78ba8, dat_10c78bc0, unk_10c78b54, unk_10c78b58, unk_10c78b60;
 extern INT unk_10c78b6c, unk_10c78b70, unk_10c78b78, unk_10c78b7c, unk_10c78b80, unk_10c78ba0;
 extern FLOAT GShadowDepthScale;
@@ -326,7 +316,7 @@ extern "C" INT __stdcall WinMain(HINSTANCE hInInstance, HINSTANCE hPrevInstance,
     hInstance = hInInstance;
     hInstanceWindow = hInInstance;
     const TCHAR *CmdLine = GetCommandLineW();
-    appStrcpy(GPackage, appPackage());
+    appStrcpy(L"Launch", appPackage());
 
     unk_10c92328 = 0;
     if (Parse(CmdLine, L"-connect ", GJoinIpAddress, 64)) {
@@ -369,7 +359,7 @@ extern "C" INT __stdcall WinMain(HINSTANCE hInInstance, HINSTANCE hPrevInstance,
     GUnnamed_10c92434 = (UnnamedPeriodic *)&AMover::PrivateStaticClass;
     GUnnamed_10c92438 = (UnnamedPeriodic *)&ASObjective::PrivateStaticClass;
 
-    appInit(GPackage, CmdLine, &Malloc, &GLogFile, &Error, &Warn, &FileManager);
+    appInit(L"Launch", CmdLine, &Malloc, &GLogFile, &Error, &Warn, &FileManager);
 
     GPlatformInfo->Platform = PLATFORM_PC;
     GPlatformInfo->unk_78 = PLATFORM_PC;
@@ -404,7 +394,7 @@ extern "C" INT __stdcall WinMain(HINSTANCE hInInstance, HINSTANCE hPrevInstance,
         break;
     }
     if (GPlatformInfo->Platform == PLATFORM_PC) {
-        wcscpy(SoundFolder, L"..\\packages\\soundsPC\\");
+        wcscpy(L"..\\packages\\sounds\\", L"..\\packages\\soundsPC\\");
         new (GPlatformInfo->Paths, 0) FString(L"../packages/soundsPC/*.uax");
     }
 
@@ -413,10 +403,10 @@ extern "C" INT __stdcall WinMain(HINSTANCE hInInstance, HINSTANCE hPrevInstance,
     GIsScriptable = 1;
     GLazyLoad = !GIsClient || ParseParam(appCmdLine(), L"LAZY");
 
-    FString Splash = FString(L"") * GPackage + L"SCCT_Versus.bmp";
+    FString Splash = FString(L"") * L"Launch" + L"SCCT_Versus.bmp";
     if (GFileManager->FileSize(*Splash) < 0)
         Splash = L"SCCT_Versus.bmp";
-    wcscpy(GPackage, appPackage());
+    wcscpy(L"Launch", appPackage());
     if (!ParseParam(appCmdLine(), L"server"))
         InitSplash(*Splash);
 

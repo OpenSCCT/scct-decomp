@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_d3d_shadow_globals.h"
 
 extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 #pragma intrinsic(sqrt)
@@ -188,7 +189,6 @@ public:
 FLOAT BuildPerspectiveShadow(FMatrix &LightToScreen, FMatrix &WorldToLight, AActor *Actor,
                              FVector Origin, FSceneNode *SceneNode);
 
-extern INT GShadowMapFormat;
 extern DWORD unk_10c78b68; // shadow buffer width, 1024
 extern DWORD unk_10c78b8c; // shadow buffer height, 512
 extern FLOAT unk_10c78b90; // deepest depth buffer value, 65535

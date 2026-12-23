@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 typedef char *va_list;
 
@@ -26,7 +27,6 @@ struct FLogFilter { INT unk_0[1]; DWORD Flags; };
 struct FLogOwner { unsigned char unk_0[0x930]; FLogFilter *Filter; };
 extern UBOOL GLogFilterActive;
 extern FLogOwner *GLogOwner;
-extern TCHAR GCmdLine[];
 extern const TCHAR Text_LogFlushParam[];
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
 typedef unsigned int size_t;
@@ -34,7 +34,6 @@ typedef unsigned int size_t;
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Dest, size_t Count, const TCHAR *Fmt, va_list Args);
 extern const TCHAR Text_Logf[]; // allocation tag
 
-extern const TCHAR Text_FilesMap[];      // L"Files map..." at 0x10c749f4
 extern const TCHAR Text_TMapDump[];      // TMapBase::Dump header format
 extern const TCHAR Text_TMapHashSlot[];  // TMapBase::Dump per-slot format
 
@@ -114,7 +113,7 @@ public:
 // 0x10c60
 void UnnamedClass_10c60::Dump(FOutputDevice &Ar)
 {
-    Ar.Log(Text_FilesMap);
+    Ar.Log(L"Files map:");
     FileMap.Dump(Ar);
 }
 #pragma auto_inline(on)
@@ -127,5 +126,5 @@ void Driver_10c60(UnnamedClass_10c60 *C, FOutputDevice *Ar, TMapBase *M, FOutput
     Escape(&Local);
     C->Dump(*Ar);
     M->Dump(*Ar2);
-    Ar2->Log(Text_FilesMap);
+    Ar2->Log(L"Files map:");
 }

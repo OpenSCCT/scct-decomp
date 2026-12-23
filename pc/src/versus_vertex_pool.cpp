@@ -66,7 +66,6 @@ public:
 #pragma pack(pop)
 
 extern FVertexPool *GFirstVertexPool;
-extern const TCHAR GVertexPoolTag[]; // retail 0x10c47610: L"VertexPool"
 
 // FVertexPool::FVertexPool -- starts an unused pool of InSize bytes in front of InNextPool.
 FVertexPool::FVertexPool(INT InSize, FVertexPool *InNextPool)
@@ -118,7 +117,7 @@ __declspec(noinline) FVertexPool *GetVertexPool(FVertexStream *Stream)
 
     if (!BestPool)
     {
-        GFirstVertexPool = new(GVertexPoolTag) FVertexPool(Size, GFirstVertexPool);
+        GFirstVertexPool = new(L"VertexPool") FVertexPool(Size, GFirstVertexPool);
         return GFirstVertexPool;
     }
 

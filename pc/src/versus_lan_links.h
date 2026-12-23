@@ -11,6 +11,7 @@
 #include "versus_malloc.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 class UObject;
 class UClass;
@@ -130,8 +131,6 @@ struct FStateFrame : public FFrame {
     BYTE     unk_14[0x4];
     UStruct *StateNode;             // +0x18
 };
-
-extern UBOOL GIsScriptable;
 
 // Finds a field in the object's state, then in its class.
 inline UObject *UObject::FindObjectField(FName InName, UBOOL bGlobal)

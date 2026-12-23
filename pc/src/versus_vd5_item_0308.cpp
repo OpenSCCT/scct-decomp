@@ -177,8 +177,6 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FUnnamedShape_1077c0 *S)
     return Ar;
 }
 
-extern const TCHAR Tag_10c109d8[];   // allocation tag at 0x10c109d8
-
 struct FUnnamedRecord_107560
 {
     DWORD   Data[4];                // 0x00
@@ -238,7 +236,7 @@ FArchive &operator<<(FArchive &Ar, FUnnamedRecord_107560 &R)
     }
     else if (Ar.IsLoading())
     {
-        R.Shape = (FUnnamedShape_1077c0 *)GMalloc->Malloc(sizeof(FUnnamedShape_1077c0), Tag_10c109d8);
+        R.Shape = (FUnnamedShape_1077c0 *)GMalloc->Malloc(sizeof(FUnnamedShape_1077c0), L"new");
         if (Ar.Ver() >= 0xa5)
             Ar << R.Shape;
     }
@@ -347,8 +345,6 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-extern const TCHAR OperatorShlTArray_Tag[];   // L"operator<<(TArray)"
-
 // 0xa8ea0 (archive in EAX, array in EBX in retail), from w3 item 0074.
 FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A)
 {
@@ -358,7 +354,7 @@ FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A)
         A.ArrayMax = A.ArrayNum;
         if (A.Data == 0) {
             if (A.ArrayNum)
-                A.Data = GMalloc->Malloc(A.ArrayNum, OperatorShlTArray_Tag);
+                A.Data = GMalloc->Malloc(A.ArrayNum, L"operator<<(TArray)");
             else
                 return Ar;
         } else {

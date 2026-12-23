@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_globals.h"
 
 class UObject;
 
@@ -133,7 +134,6 @@ public:
     INT Field4a4;                  // 0x4a4
 };
 
-extern UBOOL GIsRunning;          // 0x10c9690c
 void __stdcall DestroyActorLike_10a1a790(void *Level, AActorLike *Actor, INT bNetForce);
 
 class FArray

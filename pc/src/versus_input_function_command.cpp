@@ -6,9 +6,6 @@ extern "C" void *__cdecl _alloca(unsigned int Size);
 
 #define appAlloca(Size) ((Size) == 0 ? 0 : _alloca(((Size) + 7) & ~7))
 
-// An empty text that retail keeps in zeroed data, apart from the pooled literals.
-extern const TCHAR EmptyText[];
-
 // FAKEMATCH: UObject::IsA. This call goes to a copy of it that retail compiled on its own, which
 // the inline member in versus_core_class.h cannot stand for.
 class FClassMember : public UObject {
@@ -72,7 +69,7 @@ void FFunctionCommand::Execute(UInput *Input)
             ParseNext(&Text);
             Argument = Text;
         } else {
-            Argument = EmptyText;
+            Argument = L"";
         }
         Text = It->ImportText(Argument, Parms + It->Offset, 1);
         if (!Text) {

@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "versus_engine_stats.h"
 #include "versus_core_exec.h"
+#include "versus_core_globals.h"
 
 typedef void *HANDLE;
 
@@ -119,8 +120,6 @@ class UWindowManager : public USubsystem {
 
 extern UWindowManager *GWindowManager;
 extern FOutputDevice *GLog;
-extern UBOOL GIsRunning;
-extern UBOOL GIsRequestingExit;
 extern UBOOL GTimestamp;        // non-zero when the performance counter stands in for rdtsc
 extern INT GFrameCounter;       // 0x10ccb43c, an invented name: goes up by one with every frame
 

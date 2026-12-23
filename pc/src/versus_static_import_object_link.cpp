@@ -4,6 +4,7 @@
 // versus-array-add and versus-array-remove. The link needs them to see which registers they take and that the array
 // functions keep no pointer to the array.
 #include "versus_core_misc.h"
+#include "versus_core_globals.h"
 
 typedef char *va_list;
 #define va_start(List, Last) (List = (va_list)&Last + sizeof(Last))
@@ -11,7 +12,6 @@ typedef char *va_list;
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Buffer, unsigned int Count,
                                                          const TCHAR *Format, va_list Args);
 extern UBOOL GNamesInitialized;
-extern TCHAR GCmdLine[];
 extern FNameEntry **FName_Names;
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 

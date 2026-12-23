@@ -7,6 +7,7 @@
 #ifndef VERSUS_UBI_SERVICES_H
 #define VERSUS_UBI_SERVICES_H
 
+#include "versus_ubi_callbacks.h"
 #include "versus_ubi_group_data.h"
 
 extern "C" void* __cdecl memset( void* Memory, int Value, size_t Count );
@@ -111,45 +112,6 @@ public:
 class CLadderResults : public virtual ExtAlloc::OverrideAllocOperators {
 public:
     virtual ~CLadderResults();
-};
-
-// clExtalloc_Override_Baseclass: gives an object a virtual destructor and the library's
-// allocator.
-class clExtalloc_Override_Baseclass : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    virtual ~clExtalloc_Override_Baseclass()
-    {
-    }
-};
-
-// clPersistentCB: the library's own callbacks for the store of persistent data.
-class clPersistentCallbacks {
-public:
-    virtual void UnkCallback_00() = 0;
-};
-
-class clPersistentCB : public clPersistentCallbacks,
-    public virtual clExtalloc_Override_Baseclass {
-public:
-    clPersistentCB();
-    virtual void UnkCallback_00();
-
-    unsigned char unk_08[0x10];
-};
-
-// clLadderQueryCB: the library's own callbacks for the ladders.
-class clLadderQueryCallbacks {
-public:
-    virtual void UnkCallback_00() = 0;
-};
-
-class clLadderQueryCB : public clLadderQueryCallbacks,
-    public virtual clExtalloc_Override_Baseclass {
-public:
-    clLadderQueryCB();
-    virtual void UnkCallback_00();
-
-    unsigned char unk_08[4];
 };
 
 class CConnection;

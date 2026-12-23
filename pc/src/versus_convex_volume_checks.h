@@ -5,8 +5,7 @@
 #include <xmmintrin.h>
 #include "versus_build.h"
 #include "unreal_types.h"
-
-extern UBOOL GIsSSE;
+#include "versus_core_globals.h"
 
 struct FVector {
     FLOAT X, Y, Z;

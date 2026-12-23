@@ -224,14 +224,6 @@ double appAtof(const TCHAR *String);
 
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 
-// Retail keeps these literals in writable .data.
-extern const TCHAR TEXT_BRIGHTNESS[];
-extern const TCHAR TEXT_BrightnessFmt[];
-extern const TCHAR TEXT_CONTRAST[];
-extern const TCHAR TEXT_ContrastFmt[];
-extern const TCHAR TEXT_GAMMA[];
-extern const TCHAR TEXT_GammaFmt[];
-
 // RVA 0xe2ea0
 void UClient::Flush(UBOOL AllowPrecache)
 {
@@ -268,7 +260,7 @@ void UClient::Serialize(FArchive &Ar)
 // BRIGHTNESS and CONTRAST call sites and left the GAMMA site out of line.
 UBOOL UClient::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
 {
-    if (ParseCommand(&Cmd, TEXT_BRIGHTNESS))
+    if (ParseCommand(&Cmd, L"BRIGHTNESS"))
     {
         if (*Cmd == '+')
             Brightness = Brightness >= 0.9f ? 0.0f : Brightness + 0.1f;
@@ -279,10 +271,11 @@ UBOOL UClient::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
         Engine->UpdateGamma();
         SaveConfig();
         if (Viewports.Num() && Viewports(0)->Actor)
-            Viewports(0)->Actor->eventClientMessage(*FString::Printf(TEXT_BrightnessFmt, (INT)(Brightness * 10)));
+            Viewports(0)->Actor->eventClientMessage(*FString::Printf(L"Brightness %i",
+                (INT)(Brightness * 10)));
         return 1;
     }
-    else if (ParseCommand(&Cmd, TEXT_CONTRAST))
+    else if (ParseCommand(&Cmd, L"CONTRAST"))
     {
         if (*Cmd == '+')
             Contrast = Contrast >= 1.9f ? 0.0f : Contrast + 0.1f;
@@ -293,10 +286,11 @@ UBOOL UClient::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
         Engine->UpdateGamma();
         SaveConfig();
         if (Viewports.Num() && Viewports(0)->Actor)
-            Viewports(0)->Actor->eventClientMessage(*FString::Printf(TEXT_ContrastFmt, (INT)(Contrast * 10)));
+            Viewports(0)->Actor->eventClientMessage(*FString::Printf(L"Contrast %i",
+                (INT)(Contrast * 10)));
         return 1;
     }
-    else if (ParseCommand(&Cmd, TEXT_GAMMA))
+    else if (ParseCommand(&Cmd, L"GAMMA"))
     {
         if (*Cmd == '+')
             Gamma = Gamma >= 2.4f ? 0.5f : Gamma + 0.1f;
@@ -307,7 +301,7 @@ UBOOL UClient::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
         Engine->UpdateGamma();
         SaveConfig();
         if (Viewports.Num() && Viewports(0)->Actor)
-            Viewports(0)->Actor->eventClientMessage(*FString::Printf(TEXT_GammaFmt, Gamma));
+            Viewports(0)->Actor->eventClientMessage(*FString::Printf(L"Gamma %1.1f", Gamma));
         return 1;
     }
     else return 0;
@@ -424,11 +418,11 @@ void Driver_e2f80(TObjectIterator<UTexture> *It)
 
 UBOOL Driver_e2ab0(UClient *C, const TCHAR *Cmd, FOutputDevice &Ar)
 {
-    Escape((void *)&TEXT_BRIGHTNESS);
-    Escape((void *)&TEXT_BrightnessFmt);
-    Escape((void *)&TEXT_CONTRAST);
-    Escape((void *)&TEXT_ContrastFmt);
-    Escape((void *)&TEXT_GAMMA);
-    Escape((void *)&TEXT_GammaFmt);
+    Escape((void *)&L"BRIGHTNESS");
+    Escape((void *)&L"Brightness %i");
+    Escape((void *)&L"CONTRAST");
+    Escape((void *)&L"Contrast %i");
+    Escape((void *)&L"GAMMA");
+    Escape((void *)&L"Gamma %1.1f");
     return C->Exec(Cmd, Ar);
 }

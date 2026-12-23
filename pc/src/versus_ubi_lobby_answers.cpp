@@ -3,12 +3,9 @@
 // Each waits for a message type, takes the answer apart and gives its values back. The names are
 // invented: a reader is named after the number of its message type.
 
-#include "versus_ubi_lobby_requests.h"
+#include "versus_ubi_lobby_client.h"
 
 extern "C" char* __cdecl strcpy( char* To, const char* From );
-
-// The empty text the library shares, at 0x374eec. The name is invented.
-extern char EmptyText[];
 
 namespace _STL {
     // copy_aux: moves bytes. The tag says that nothing has to be constructed.
@@ -85,7 +82,7 @@ bool LobbyClient::EnterRoom( const clDataList* Data, unsigned short* Kind, char*
              Field_8, Field_9, Block, BlockSize, Field_b, Field_c, Field_d ) ) {
         return false;
     }
-    Connection->SetRoomServer( *RoomId, *ServerId );
+    Connection->AddRoom( *RoomId, *ServerId );
     return true;
 }
 
@@ -104,7 +101,7 @@ bool LobbyClient::EnterRoom( const clDataList* Data, unsigned short* Kind, char*
              Field_f, Field_12, Field_13, Field_b ) ) {
         return false;
     }
-    Connection->SetRoomServer( *RoomId, *ServerId );
+    Connection->AddRoom( *RoomId, *ServerId );
     return true;
 }
 
@@ -159,7 +156,7 @@ bool LobbyClient::ReadAnswer17( unsigned char* Result, int* Error, char* Text, i
         return false;
     }
     if ( !Answer.GetText( Text, Index ) ) {
-        strcpy( Text, EmptyText );
+        strcpy( Text, unk_10c74eec );
     }
     return true;
 }
@@ -189,7 +186,7 @@ bool LobbyClient::ReadAnswer18( unsigned char* Result, int* Error, char* Text, i
         return false;
     }
     if ( !Answer.GetText( Text, Index ) ) {
-        strcpy( Text, EmptyText );
+        strcpy( Text, unk_10c74eec );
     }
     return true;
 }
@@ -212,7 +209,7 @@ bool LobbyClient::ReadLeave()
         if ( !Values.GetNumber( &LobbyId, 0 ) ) {
             return false;
         }
-        Connection->RemoveServer( LobbyId );
+        Connection->CloseWhenEmpty( LobbyId );
         SetConnected( true );
         break;
     case 0x27:
@@ -222,7 +219,7 @@ bool LobbyClient::ReadLeave()
         if ( !Values.GetNumber( &LobbyId, 1 ) ) {
             return false;
         }
-        Connection->AddServer( LobbyId, ServerId );
+        Connection->FailMessages( LobbyId, ServerId );
         break;
     }
     return true;
@@ -251,7 +248,7 @@ bool LobbyClient::ReadAnswer03( unsigned char* Result, int* Error )
         if ( !Answer.GetNumber( &LobbyId, 1 ) ) {
             return false;
         }
-        Connection->AddServer( LobbyId, *Error );
+        Connection->FailMessages( LobbyId, *Error );
     } else {
         if ( !Answer.GetNumber( &LobbyId, 0 ) ) {
             return false;
@@ -287,7 +284,7 @@ bool LobbyClient::ReadAnswer37( int* LobbyId, int* ServerId )
     if ( !Values.GetNumber( LobbyId, 0 ) ) {
         return false;
     }
-    Connection->SetLobbyServer( *LobbyId, Message->ServerId );
+    Connection->RemoveRoom( *LobbyId, Message->ServerId );
     return true;
 }
 
@@ -325,7 +322,7 @@ bool LobbyClient::ReadAnswer0c( unsigned char* Result, int* Error, char* Text, i
         if ( !Answer.GetNumber( Second, 2 ) ) {
             return false;
         }
-        Connection->SetRoomServer( *Number, *Second );
+        Connection->AddRoom( *Number, *Second );
     }
     return true;
 }
@@ -953,7 +950,7 @@ bool LobbyClient::SetCallbacks( clLobbyCB* InCallbacks )
 // LobbyClient::CheckIdle: tells the game when the last lobby server is gone.
 bool LobbyClient::CheckIdle()
 {
-    if ( Connection != 0 && Connection->Servers.size() == 0 && Connection->unk_b0 == 0 ) {
+    if ( Connection != 0 && Connection->Received.size() == 0 && Connection->Addresses.size() == 0 ) {
         Callbacks->OnDisconnected();
         SetConnected( false );
     }

@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_config_cache.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -201,17 +202,6 @@ public:
     virtual TArray<FString> FindFiles(const TCHAR *Filename, UBOOL bFiles, UBOOL bDirectories) = 0;
 };
 extern FFileManager *GFileManager;
-
-class FConfigCache {
-public:
-    virtual void Virtual00() = 0;
-    virtual void Virtual01() = 0;
-    virtual void Virtual02() = 0;
-    virtual void Virtual03() = 0;
-    virtual UBOOL GetSection(const TCHAR *Section, UBOOL bForce, TCHAR *Result, INT Size,
-        const TCHAR *Filename) = 0;
-};
-extern FConfigCache *GConfig;
 
 struct FPlatformInfo {
     BYTE unk_0[0x5c];

@@ -10,6 +10,7 @@
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
 #include "versus_core_unknown.h"
+#include "versus_core_globals.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);         // 0x40a0
 
@@ -139,7 +140,6 @@ public:
 };
 
 extern UBOOL GLazyLoad;
-extern DWORD GUglyHackFlags;
 
 // An array read from its package only when it is needed.
 class FLazyLoader {

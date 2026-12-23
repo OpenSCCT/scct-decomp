@@ -25,7 +25,6 @@ void LoadSlot(UnnamedSlot_1048 *Slot, const void *Source, INT Size)
 
 extern void **GSlotSources;   // DAT_10cbc5dc
 extern INT GSlotSourceCount;  // DAT_10cbc5e0
-extern const FLOAT GRandScale; // 0x10c10a88, 1/32767
 
 class UnnamedClass_10c760
 {
@@ -60,7 +59,7 @@ void UnnamedClass_10c760::Tick()
     if (--Countdown < 0)
     {
         Countdown = rand() * 999 / 0x7fff;
-        FLOAT R = rand() * GRandScale;
+        FLOAT R = rand() / 32768.0f;
         BYTE Key = (BYTE)(INT)(GSlotSourceCount * R);
         if (Key == SlotKeys[0])
             CurrentSlot = 0;

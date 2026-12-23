@@ -6,6 +6,7 @@
 #ifndef VERSUS_UBI_ROUTER_SERVICES_H
 #define VERSUS_UBI_ROUTER_SERVICES_H
 
+#include "versus_ubi_callbacks.h"
 #include "versus_ubi_message_data.h"
 
 // clPointerMap: a map from a key to an object it deletes. The overloads of Erase stand here in
@@ -38,11 +39,6 @@ struct clGSMessage {
     int unk_00;
     unsigned char Type;
     clDataList* Data;
-};
-
-class clExtalloc_Override_Baseclass : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    virtual ~clExtalloc_Override_Baseclass();
 };
 
 // The router connection the services are reached through.

@@ -1,6 +1,6 @@
 // versus_ubi_lobby_room.cpp -- the ubi.com lobby client hands the description of a room to the game
 
-#include "versus_ubi_lobby_room.h"
+#include "versus_ubi_lobby_client.h"
 
 extern "C" void* __cdecl memset( void* To, int Value, unsigned int Size );
 

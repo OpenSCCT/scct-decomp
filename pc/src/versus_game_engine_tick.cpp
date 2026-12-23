@@ -1,5 +1,6 @@
 // versus_game_engine_tick.cpp -- UGameEngine::Tick
 #include "versus_game_engine_layout.h"
+#include "versus_core_globals.h"
 
 #define TRAVEL_DELAY 0.75           // seconds between asking for a level and leaving for it
 #define JOIN_DELAY 0.25
@@ -29,7 +30,6 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 // FAKEMATCH: the original is FString::operator!=, RVA 0x15460.
 UBOOL __stdcall TextDiffers(const FString &Text, const TCHAR *Other);
 
-extern UBOOL GIsRequestingExit;
 extern UBOOL GTravelPending;
 extern INT   GUnk_10ccad68;         // cleared while no level is pending
 extern __int64 GFrameCounter;       // name inferred

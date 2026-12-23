@@ -9,11 +9,6 @@ FLOAT ClampFloat(FLOAT X, FLOAT Min, FLOAT Max);                // RVA 0x4f040
 
 extern FLOAT GAudioDefaultRadius;
 
-// The original wrote L"" twice. Each literal has its own address in the executable, and the link
-// tool cannot tell two unnamed empty literals apart, so they are declared by address here.
-extern const TCHAR EmptyRadius[];                               // RVA 0x391d20
-extern const TCHAR EmptyRollOff[];                              // RVA 0x391d24
-
 // UUNIAudioSubsystem::Exec
 UBOOL UUNIAudioSubsystem::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
 {
@@ -56,11 +51,11 @@ UBOOL UUNIAudioSubsystem::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
         Mute();
         return 1;
     } else if (ParseCommand(&Cmd, L"WEAPONRADIUS")) {
-        if (wcscmp(Cmd, EmptyRadius))
+        if (wcscmp(Cmd, L""))
             GAudioDefaultRadius = appAtof(Cmd);
         return 1;
     } else if (ParseCommand(&Cmd, L"ROLLOFF")) {
-        if (wcscmp(Cmd, EmptyRollOff)) {
+        if (wcscmp(Cmd, L"")) {
             RollOff = appAtof(Cmd);
             Device.SetRolloffFactor(RollOff);
             StopSound(0, 0);

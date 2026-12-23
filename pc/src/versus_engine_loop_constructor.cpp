@@ -6,6 +6,7 @@
 #include "versus_malloc.h"
 #include "versus_build.h"
 #include "versus_core_exec.h"
+#include "versus_core_globals.h"
 
 typedef void *HANDLE;
 
@@ -96,9 +97,7 @@ public:
 };
 
 extern WLog *GLogWindow;
-extern UBOOL GIsRunning;
 extern UBOOL GTimestamp;        // non-zero when the performance counter stands in for rdtsc
-extern TCHAR GCmdLine[];
 
 DOUBLE appSeconds();
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);

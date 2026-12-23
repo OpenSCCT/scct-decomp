@@ -3,10 +3,9 @@
 // The start-up function is unoptimised and calls these out of line. Never a unit of its own.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_globals.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
-
-extern TCHAR GCmdLine[];
 
 // appCmdLine
 const TCHAR *appCmdLine()

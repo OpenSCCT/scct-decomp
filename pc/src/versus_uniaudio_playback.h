@@ -67,7 +67,6 @@ public:
     }
 };
 
-extern const TCHAR FSArray_Tag[];                           // L"FSArray"
 extern const TCHAR FSArrayAddTag[];                         // L"FSArray::Add"
 extern "C" void *__cdecl memset(void *Dest, int Value, size_t Count);
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, size_t Count);
@@ -87,7 +86,7 @@ public:
         if (!Data)
             Data = Bytes > 0 ? GMalloc->Malloc(Bytes, FSArrayAddTag) : 0;
         else
-            Data = GMalloc->Realloc(Data, Bytes, FSArray_Tag);
+            Data = GMalloc->Realloc(Data, Bytes, L"FSArray");
         return Index;
     }
     // FAKEMATCH: the original is a plain inline member. FSoundDevice::AllocateStream (0x20d110)
@@ -100,7 +99,7 @@ public:
             GMalloc->Free(Data);
             Data = 0;
         } else {
-            Data = GMalloc->Realloc(Data, ArrayNum * sizeof(T), FSArray_Tag);
+            Data = GMalloc->Realloc(Data, ArrayNum * sizeof(T), L"FSArray");
         }
     }
 };

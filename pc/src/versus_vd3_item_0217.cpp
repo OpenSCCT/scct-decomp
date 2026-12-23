@@ -122,8 +122,6 @@ const TCHAR* ReadToken( const TCHAR* Buffer, TCHAR* String, INT MaxLen, UBOOL Do
 
 extern const TCHAR Text_EnumExportFmt[];     // 0x10c51738
 extern const TCHAR Text_EnumBadFmt[];        // 0x10c5175c
-extern const TCHAR Text_EnumBadArg[];        // 0x10c51748
-extern const TCHAR Text_ByteExportFmt[];     // 0x10c5176c
 
 // RVA 0x543b0
 INT UByteProperty::Link( FArchive& Ar, UProperty* Prev )
@@ -172,10 +170,10 @@ void UByteProperty::ExportTextItem( TCHAR* ValueStr, BYTE* PropertyValue, BYTE* 
 			N.SetFlags( 0x20000000 );
 		}
 		else
-			appSprintf( ValueStr, Text_EnumBadFmt, Text_EnumBadArg, 0 );
+			appSprintf( ValueStr, Text_EnumBadFmt, L"(INVALID)", 0 );
 	}
 	else
-		appSprintf( ValueStr, Text_ByteExportFmt, *PropertyValue );
+		appSprintf( ValueStr, L"%i", *PropertyValue );
 }
 
 // RVA 0x54560

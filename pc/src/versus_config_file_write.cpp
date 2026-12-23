@@ -31,12 +31,12 @@ UBOOL FConfigFile::Write(const TCHAR *Filename)
     Dirty = 0;
     FString Text;
     for (TIterator It(*this); It; ++It) {
-        Text += FString::Printf(L"[%s]%s", *It.Key(), LineTerminator);
+        Text += FString::Printf(L"[%s]%s", *It.Key(), L"\r\n");
         for (FConfigSection::TIterator It2(It.Value()); It2; ++It2)
             AppendExpanded(Text, FString::Printf(L"%s=%s%s%s%s", *It2.Key(), Quotes ? L"\"" : L"",
                                                  *It2.Value(), Quotes ? L"\"" : L"",
-                                                 LineTerminator));
-        AppendExpanded(Text, FString::Printf(LineTerminator));
+                                                 L"\r\n"));
+        AppendExpanded(Text, FString::Printf(L"\r\n"));
     }
     return appSaveStringToFile(Text, Filename, GFileManager);
 }

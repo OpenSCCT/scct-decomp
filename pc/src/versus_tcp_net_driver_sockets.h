@@ -4,11 +4,11 @@
 // are ours.
 #pragma once
 #include "versus_ipdrv_sockets.h"
+#include "versus_core_globals.h"
 
 enum { SPARE_SOCKET_COUNT = 3 };
 
 extern FOutputDevice *GLog;
-extern TCHAR GCmdLine[];
 extern SOCKET GSpareSockets[SPARE_SOCKET_COUNT];
 extern sockaddr_in GSpareAddresses[SPARE_SOCKET_COUNT];
 extern INT GNextSpareSocket;

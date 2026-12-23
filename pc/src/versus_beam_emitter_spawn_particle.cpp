@@ -5,8 +5,7 @@
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
-extern const FLOAT InvRandMax;    // 1 / 32768, kept in a variable; name invented
-inline FLOAT appFrand() { return rand() * InvRandMax; }
+inline FLOAT appFrand() { return rand() / 32768.0f; }
 inline INT appFloor(FLOAT Value) { return (INT)floor(Value); }
 inline FLOAT appFractional(FLOAT Value) { return Value - appFloor(Value); }
 

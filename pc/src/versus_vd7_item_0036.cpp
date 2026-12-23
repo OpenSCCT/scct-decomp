@@ -27,8 +27,6 @@ template<class T> inline T Clamp(T X, T Min, T Max)
 
 // Writable .data literals in retail Versus
 extern const TCHAR GEmptyString[];        // 0x10c92310: L""
-extern const TCHAR GKillMsgKillerToken[]; // 0x10c47b00: L"%k"
-extern const TCHAR GKillMsgVictimToken[]; // 0x10c47b08: L"%o"
 
 class FArray
 {
@@ -201,7 +199,7 @@ void AGameInfo::execParseKillMessage(FFrame &Stack, void *const Result)
     FString Msg;
     Msg = DeathMessage;
 
-    INT Offset = Msg.InStr(GKillMsgKillerToken);
+    INT Offset = Msg.InStr(L"%k");
     if (Offset != -1)
     {
         OutMsg = Msg.Left(Offset);
@@ -210,7 +208,7 @@ void AGameInfo::execParseKillMessage(FFrame &Stack, void *const Result)
         Msg = OutMsg;
     }
 
-    Offset = Msg.InStr(GKillMsgVictimToken);
+    Offset = Msg.InStr(L"%o");
     if (Offset != -1)
     {
         OutMsg = Msg.Left(Offset);

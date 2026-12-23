@@ -16,10 +16,9 @@ extern "C" __declspec(dllimport) int __cdecl rand(void);
 
 #define SMALL_NUMBER 1.e-8f
 
-extern FLOAT InvRandMax_41260;
 
 inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
-inline FLOAT appFrand() { return rand() * InvRandMax_41260; }
+inline FLOAT appFrand() { return rand() / 32768.0f; }
 
 template <class T> T Min(const T A, const T B) { return (A <= B) ? A : B; }
 

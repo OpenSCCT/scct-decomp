@@ -5,12 +5,10 @@
 
 typedef unsigned int UINT;
 
-extern const TCHAR GMagmaAllocTag[];
-
 // The base of the Magma system's objects, named as in versus_vd8_item_0090.cpp.
 class FMagmaAllocBase_14c100 {
 public:
-    static void *operator new(UINT Size) { return GMalloc->Malloc(Size, GMagmaAllocTag); }
+    static void *operator new(UINT Size) { return GMalloc->Malloc(Size, L"Magma"); }
     static void operator delete(void *Ptr);
 };
 

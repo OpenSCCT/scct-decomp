@@ -7,6 +7,7 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 class FOutputDevice;
 class UClass;
@@ -59,8 +60,6 @@ public:
 };
 
 extern FOutputDevice *GError;            // 0x10c71aa8
-extern TCHAR GCmdLine[];                 // 0x10c92680
-extern const TCHAR Text_Switch_ee520[];  // 0x10c4956c, the command-line switch tested
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
 
 // UE2 ParseParam (retail 0x121c0, its own unit; Stream in EDI, Param in ESI).
@@ -150,7 +149,7 @@ UnnamedSubsystem_ee520::UnnamedSubsystem_ee520()
     Found78 = FindObjectFast<UFound_ee520>(&Object_10cc52a8, FName(0), FName(0), FName(0x254), 0);
     Found7C = FindObjectFast<UFound_ee520>(&Object_10cc52a8, FName(0), FName(0), FName(0x255), 0);
     Helper = new UHelper_ee520;
-    bSwitch = ParseParam(GCmdLine, Text_Switch_ee520);
+    bSwitch = ParseParam(GCmdLine, L"profilestats");
 }
 
 // Scaffolding for the link, not part of the unit.

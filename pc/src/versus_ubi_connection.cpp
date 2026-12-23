@@ -77,7 +77,8 @@ bool CConnection::Update()
 }
 
 // CConnection::Send
-bool CConnection::Send( int Type, int Priority, const clDataList* Data )
+bool CConnection::Send( unsigned char Type, unsigned char Priority,
+    const clDataList* Data )
 {
     if ( Element == 0 || Data == 0 ) {
         return false;
@@ -86,7 +87,8 @@ bool CConnection::Send( int Type, int Priority, const clDataList* Data )
 }
 
 // CConnection::SendSecure
-bool CConnection::SendSecure( int Type, int Priority, const clDataList* Data )
+bool CConnection::SendSecure( unsigned char Type, unsigned char Priority,
+    const clDataList* Data )
 {
     if ( Element == 0 || Data == 0 || !Element->IsSecure() ) {
         return false;
@@ -176,7 +178,8 @@ int CConnectionList::Update()
 }
 
 // CConnectionList::Send: sends data to one server.
-bool CConnectionList::Send( int Id, int Type, int Priority, const clDataList* Data )
+bool CConnectionList::Send( int Id, unsigned char Type, unsigned char Priority,
+    const clDataList* Data )
 {
     CConnection* Connection = FindConnection( Id );
 
@@ -187,7 +190,8 @@ bool CConnectionList::Send( int Id, int Type, int Priority, const clDataList* Da
 }
 
 // CConnectionList::SendToAll: sends data to every server until one refuses it.
-bool CConnectionList::SendToAll( int Type, int Priority, const clDataList* Data )
+bool CConnectionList::SendToAll( unsigned char Type, unsigned char Priority,
+    const clDataList* Data )
 {
     for ( iterator It = begin(); It != end(); ++It ) {
         if ( !( *It )->Send( Type, Priority, Data ) ) {

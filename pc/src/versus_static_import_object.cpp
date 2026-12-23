@@ -192,10 +192,6 @@ public:
     INT AutoPriority;               // factories below zero are not tried on their own
 };
 
-// The two empty names the executable compares the file name with. It keeps a copy for each use.
-extern const TCHAR EmptyFilename_1[];
-extern const TCHAR EmptyFilename_2[];
-
 // CompareFactories: the order in which StaticImportObject tries the factories.
 INT __cdecl CompareFactories(const void *A, const void *B)
 {
@@ -225,11 +221,11 @@ __declspec(noinline) UObject *StaticImportObject(ULevel *InLevel, UClass *Class,
         UFactory *Factory = Factories(i);
         UObject *Result = 0;
         if (Factory->bCreateNew) {
-            if (appStricmp(Filename, EmptyFilename_1) == 0) {
+            if (appStricmp(Filename, L"") == 0) {
                 ParseParms(Factory, Parms);
                 Result = Factory->FactoryCreateNew(Class, InOuter, Name, Flags, 0, Warn);
             }
-        } else if (appStricmp(Filename, EmptyFilename_2) != 0) {
+        } else if (appStricmp(Filename, L"") != 0) {
             if (Factory->bText) {
                 FString Data;
                 if (appLoadFileToString(Data, Filename)) {

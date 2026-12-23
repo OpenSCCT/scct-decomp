@@ -57,9 +57,7 @@ ANSICHAR *winToANSI(ANSICHAR *ACh, const TCHAR *InUCh, INT Count);
 #define TCHAR_TO_ANSI(str) winToANSI((ANSICHAR *)_alloca(winGetSizeANSI(str)), str, winGetSizeANSI(str))
 #define TCHAR_CALL_OS(funcW, funcA) (GUnicodeOS ? (funcW) : (funcA))
 
-extern const TCHAR FArray_ProtectedCstorTag[]; // 0x10c10944
 extern const TCHAR FString_AssignTag[];        // L"FString::=" 0x10c1092c
-extern const TCHAR FArray_ReallocTag[];        // L"FArray"
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 
 class FArray
@@ -75,7 +73,7 @@ public:
         if (!ArrayMax)
             Data = 0;
         else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCstorTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
     }
     ~FArray()
     {
@@ -165,7 +163,7 @@ FString &FString::operator=(const TCHAR *Other)
                 Data = (TCHAR *)GMalloc->Malloc(ArrayMax * sizeof(TCHAR), FString_AssignTag);
             } else {
                 ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
-                Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), FArray_ReallocTag);
+                Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), L"FArray");
             }
             appMemcpy(Data, Other, ArrayNum * sizeof(TCHAR));
         }
@@ -203,9 +201,6 @@ public:
     FString &GetDefaultDirectory(FString &Result);
 };
 
-extern const TCHAR Text_Dot[];    // L"."  at 0x10c0ffe8
-extern const TCHAR Text_DotDot[]; // L".." at 0x10c0ffe0
-
 // RVA 0xa4f0
 UBOOL FFileManagerWindows::MakeDirectory(const TCHAR *Path, UBOOL Tree)
 {
@@ -235,8 +230,8 @@ TArray<FString> FFileManagerWindows::FindFiles(const TCHAR *Filename, UBOOL File
         Handle = slot_FindFirstFileW(Filename, &Data);
         if (Handle != INVALID_HANDLE_VALUE)
             do
-                if (appStricmp(Data.cFileName, Text_Dot)
-                &&  appStricmp(Data.cFileName, Text_DotDot)
+                if (appStricmp(Data.cFileName, L".")
+                &&  appStricmp(Data.cFileName, L"..")
                 &&  ((Data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ? Directories : Files))
                     new(Result) FString(Data.cFileName);
             while (slot_FindNextFileW(Handle, &Data));

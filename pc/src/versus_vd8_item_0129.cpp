@@ -291,9 +291,6 @@ struct UGUIStyles_eventOnDrawText_Parms
 
 #include "versus_gui_style_types.h"
 
-// Retail keeps L"Warning: %s could not load font %s" at 0x10c46730 in writable .data.
-extern const TCHAR WarnFontLoadFmt[];
-
 // RVA 0x158550: UGUIController::execGetDedicatedServerLobby
 void UGUIController::execGetDedicatedServerLobby(FFrame &Stack, RESULT_DECL)
 {
@@ -340,7 +337,7 @@ void UGUIFont::execGetFont(FFrame &Stack, RESULT_DECL)
             UObject::StaticLoadObject(UFont::StaticClass(), 0, FontPackageName, NAME_None,
                                       FontArrayNames(Index), 0, LOAD_NoWarn, 0));
         if (!FontArrayFonts(Index))
-            GWarn->Logf(WarnFontLoadFmt, GetName(), *FontArrayNames(Index));
+            GWarn->Logf(L"Warning: %s could not load font %s", GetName(), *FontArrayNames(Index));
     }
 
     *(UFont **)Result = FontArrayFonts(Index);
@@ -376,6 +373,7 @@ void UGUIStyles::execDrawText(FFrame &Stack, RESULT_DECL)
 
 // RVA 0x1589e0: UGUIStyles::Draw
 #include "versus_gui_style_draw.inl"
+#include "versus_core_globals.h"
 
 // ---------------------------------------------------------------------------
 // Scaffolding for LTCG links, not part of the units.
@@ -384,7 +382,6 @@ void SinkTile(void *, void *, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, F
 void SinkJustified(UCanvas *, BYTE, FLOAT, FLOAT, FLOAT, FLOAT, const TCHAR *);
 UFont *SinkGetFont(UGUIFont *, INT);
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
-extern TCHAR GCmdLine[];
 extern const TCHAR Logf_LogFlushParam[];
 
 #pragma auto_inline(off)

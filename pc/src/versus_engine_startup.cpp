@@ -5,6 +5,7 @@
 #include "versus_core_objects.h"
 #include "versus_core_exec.h"
 #include "versus_core_notify_hook.h"
+#include "versus_core_globals.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -32,9 +33,7 @@ UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen);
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 void InitSplash(const TCHAR *Filename);
 
-extern TCHAR GCmdLine[];
 extern const TCHAR Text_Empty[];        // L"", kept in writable data
-extern UBOOL GIsClient;
 extern HWND hWndSplash;
 extern HINSTANCE hInstanceWindow;
 extern FOutputDevice *GLog;

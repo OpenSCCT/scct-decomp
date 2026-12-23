@@ -192,8 +192,6 @@ public:
 };
 
 extern QWORD GCacheCounter;
-extern const TCHAR CanvasUtil_AllocTag[];
-extern const TCHAR CanvasUtil_ReallocTag[];
 extern const FLOAT GOne;
 
 class FCanvasUtil : public FVertexStream
@@ -227,9 +225,10 @@ FCanvasUtil::FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI)
     if (Vertices.ArrayMax != 1362) {
         Vertices.ArrayMax = 1362;
         if (Vertices.Data)
-            Vertices.Data = GMalloc->Realloc(Vertices.Data, 1362 * sizeof(FCanvasVertex), CanvasUtil_ReallocTag);
+            Vertices.Data = GMalloc->Realloc(Vertices.Data, 1362 * sizeof(FCanvasVertex),
+                L"FArray");
         else
-            Vertices.Data = GMalloc->Malloc(1362 * sizeof(FCanvasVertex), CanvasUtil_AllocTag);
+            Vertices.Data = GMalloc->Malloc(1362 * sizeof(FCanvasVertex), L"FArray::Empty");
     }
     Init(InRI, (FLOAT)RenderTarget->GetWidth(), (FLOAT)RenderTarget->GetHeight());
 }

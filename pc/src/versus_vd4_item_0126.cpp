@@ -10,7 +10,6 @@
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *wcscpy(TCHAR *, const TCHAR *);
 
-extern const TCHAR Tag_NameEntry[];   // L"NameEntry"
 extern const TCHAR Tag_FSArray[];     // L"FSArray"
 extern const TCHAR Tag_FSArray_Add[]; // L"FSArray::Add"
 extern const TCHAR EmptyString[];     // L""
@@ -58,7 +57,7 @@ FArchive &operator<<(FArchive &Ar, FNameEntry &E)
 FNameEntry *AllocateNameEntry(const TCHAR *Name, DWORD Index, DWORD Flags, FNameEntry *HashNext)
 {
     FNameEntry *NameEntry = (FNameEntry *)GMalloc->Malloc(
-        sizeof(FNameEntry) - (NAME_SIZE - wcslen(Name) - 1) * sizeof(TCHAR), Tag_NameEntry);
+        sizeof(FNameEntry) - (NAME_SIZE - wcslen(Name) - 1) * sizeof(TCHAR), L"NameEntry");
     NameEntry->Index = Index;
     NameEntry->Flags = Flags;
     NameEntry->HashNext = HashNext;

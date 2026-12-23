@@ -4,6 +4,7 @@
 #define VERSUS_HARDWARE_CONFIG_DEFAULTS_H
 
 #include "campaign_import_GUID.h"
+#include "versus_core_config_cache.h"
 
 typedef long HRESULT;
 
@@ -199,25 +200,6 @@ struct IDirect3D8 {
 
 extern "C" IDirect3D8 *__stdcall Direct3DCreate8(DWORD SDKVersion);
 
-// Engine. Only the config method this unit calls (vtable +0x28) is declared by name.
-class FConfigCache {
-public:
-    virtual void VirtualSlot0() = 0;
-    virtual void VirtualSlot1() = 0;
-    virtual void VirtualSlot2() = 0;
-    virtual void VirtualSlot3() = 0;
-    virtual void VirtualSlot4() = 0;
-    virtual void VirtualSlot5() = 0;
-    virtual void VirtualSlot6() = 0;
-    virtual void VirtualSlot7() = 0;
-    virtual void VirtualSlot8() = 0;
-    virtual void VirtualSlot9() = 0;
-    // guess: the second and last arguments are always null here; their meaning is not known
-    virtual void SetString(const TCHAR *Section, const TCHAR *arg1, const TCHAR *Key,
-        const TCHAR *Value, const TCHAR *arg4) = 0;
-};
-
-extern FConfigCache *GConfig;
 extern DOUBLE GSecondsPerCycle;
 
 #endif // VERSUS_HARDWARE_CONFIG_DEFAULTS_H

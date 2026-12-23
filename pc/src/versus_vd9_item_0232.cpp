@@ -13,12 +13,6 @@
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
-// Empty TEXT("") literals; retail keeps these in writable data, so they are
-// declared rather than written as literals.
-extern const TCHAR FString_Empty[];               // 0x10c10928, FString::operator*
-extern const TCHAR FStringOutputDevice_Empty[];   // 0x10c92468, constructor default
-extern const TCHAR ConsoleCommand_Empty[];        // 0x10c92464, execConsoleCommand
-
 class FString {
 public:
     TCHAR *Data;
@@ -28,7 +22,7 @@ public:
     FString(const TCHAR *In);
     ~FString();
     FString &operator=(const TCHAR *Other);
-    const TCHAR *operator*() const { return ArrayNum ? Data : FString_Empty; }
+    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
 };
 
 // RVA 0x4750 (published separately); defined here so the LTCG link gives
@@ -64,7 +58,7 @@ public:
 
 class FStringOutputDevice : public FString, public FOutputDevice {
 public:
-    FStringOutputDevice(const TCHAR *InStr = FStringOutputDevice_Empty) : FString(InStr) {}
+    FStringOutputDevice(const TCHAR *InStr = L"") : FString(InStr) {}
     void Serialize(const TCHAR *V, INT Event);
 };
 
@@ -232,7 +226,7 @@ void APlayerController::execConsoleCommand(FFrame &Stack, void *Result)
 {
     P_GET_STR(Command);
     P_FINISH;
-    *(FString *)Result = ConsoleCommand_Empty;
+    *(FString *)Result = L"";
     FStringOutputDevice StrOut;
     if (Player)
         Player->Exec(*Command, StrOut);

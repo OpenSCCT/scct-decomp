@@ -8,19 +8,12 @@
 extern "C" __declspec(dllimport) const TCHAR *__cdecl wcsstr(const TCHAR *Str, const TCHAR *SubStr);
 extern const TCHAR *__cdecl Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package);
 
-// Writable .data string literals in Versus retail.
-extern const TCHAR GMagmaAllocTag[];          // L"Magma"
-extern const TCHAR GCommonTagPrefix[];        // L"CMN_"
-extern const TCHAR GCommonTagsSection[];      // L"CommonTags"
-extern const TCHAR GMagmaPackageNameCommon[]; // L"Magma"
-extern const TCHAR GMagmaPackageName[];       // L"Magma"
-
 // Magma allocation base (custom operator new/delete using GMalloc with tag L"Magma").
 class FMagmaAllocBase {
 public:
     static void *operator new(unsigned int Size)
     {
-        return GMalloc->Malloc(Size, GMagmaAllocTag);
+        return GMalloc->Malloc(Size, L"Magma");
     }
     static void operator delete(void *Ptr);
 };
@@ -97,9 +90,9 @@ FMagmaStreamBase *FMagmaInterface::CreateStream_1541a0()
 // RVA 0x154220
 const TCHAR *FMagmaInterface::LocalizeText(const TCHAR *Section, const TCHAR *Key)
 {
-    if (wcsstr(Key, GCommonTagPrefix) == Key)
-        return Localize(GCommonTagsSection, Key, GMagmaPackageNameCommon);
-    return Localize(Section, Key, GMagmaPackageName);
+    if (wcsstr(Key, L"CMN_") == Key)
+        return Localize(L"CommonTags", Key, L"Magma");
+    return Localize(Section, Key, L"Magma");
 }
 
 // RVA 0x154290

@@ -417,7 +417,7 @@ void Escape(const void *Pointer);
 void Driver_setup_heat(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
-    Setups[0] = new(D3DMaterialStateTag) FD3DSetup2c;
-    Setups[1] = new(D3DMaterialStateTag) FD3DSetup30;
-    Setups[2] = new(D3DMaterialStateTag) FD3DSetup34;
+    Setups[0] = new(L"D3DMaterialState") FD3DSetup2c;
+    Setups[1] = new(L"D3DMaterialState") FD3DSetup30;
+    Setups[2] = new(L"D3DMaterialState") FD3DSetup34;
 }

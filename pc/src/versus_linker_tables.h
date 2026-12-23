@@ -8,6 +8,7 @@
 #include "versus_linker_objects.h"
 #include "versus_app_memzero.h"
 #include "versus_core_archive.h"
+#include "versus_core_globals.h"
 
 class FLazyLoader;
 
@@ -102,9 +103,6 @@ public:
                                        DWORD unk_3) = 0;
 };
 extern FFileManager *GFileManager;
-extern UBOOL GIsClient;
-extern UBOOL GIsServer;
-extern UBOOL GIsLoadingGameMap;     // 0 only while the entry map loads; the name is invented
 extern FOutputDevice *GThrow;       // throws the text it is given; the name is invented
 
 class ULinker : public UObject {

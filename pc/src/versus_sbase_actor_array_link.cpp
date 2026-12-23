@@ -3,8 +3,6 @@
 #include "versus_sbase_hud_layout.h"
 #include "versus_malloc.h"
 
-extern const TCHAR FArray_ProtectedCstorTag[];
-
 inline FArray::~FArray()
 {
     if (Data) {
@@ -19,7 +17,7 @@ inline FArray::FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(In
     if (!ArrayMax)
         Data = 0;
     else
-        Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCstorTag);
+        Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
 }
 
 inline void *operator new(size_t Size, void *Place) { return Place; }

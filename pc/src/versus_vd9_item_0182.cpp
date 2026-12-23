@@ -52,7 +52,6 @@ public:
 // FString serialiser, RVA 0x11b80 (not part of this item; body from work item
 // 0139, defined so the linker gives it the retail convention: Ar in EAX, S in EBX).
 void FArray_Realloc(FString &S, INT ElementSize);
-extern const TCHAR FArray_Tag[]; // L"FArray"
 inline INT Abs(INT A) { return A >= 0 ? A : -A; }
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 // RVA 0x1ea40 (body approximated, not a match; defined so LINK /LTCG assigns its convention).

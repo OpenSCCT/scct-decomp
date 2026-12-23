@@ -9,9 +9,6 @@ __declspec(dllimport) int __cdecl rand();
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 UBOOL ParseToken(const TCHAR *&Stream, TCHAR *Result, INT MaxLen, UBOOL UseEscape);
 
-// "INVALIDCDKEY". Retail keeps the text with the strings of another file.
-extern const TCHAR GInvalidCDKeyMessage[];
-
 // FTravelListener::FTravelListener
 FTravelListener::FTravelListener(bool bInLetIn)
 {
@@ -52,7 +49,7 @@ bool FTravelListener::ReceivedText(const TCHAR *ServerURL, UNetConnection *From,
                     }
                 }
                 if (!Text) {
-                    From->Out().Logf(GInvalidCDKeyMessage);
+                    From->Out().Logf(L"INVALIDCDKEY");
                     From->Destroy();
                     return true;
                 }

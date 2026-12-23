@@ -37,8 +37,6 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-extern const TCHAR TArraySerialize_Tag[]; // L"operator<<(TArray)"
-
 class FArray
 {
 public:
@@ -70,7 +68,7 @@ template<class T> FArchive &operator<<(FArchive &Ar, TBulkArray<T> &A)
             {
                 if (A.ArrayMax == 0)
                     return Ar;
-                A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(T), TArraySerialize_Tag);
+                A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(T), L"operator<<(TArray)");
             }
             else if (A.ArrayMax)
                 A.Realloc(sizeof(T));

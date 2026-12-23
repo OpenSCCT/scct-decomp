@@ -46,7 +46,6 @@ struct FScriptDelegate
 };
 
 int appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
-extern const TCHAR DelegateExportFmt[]; // "%s.%s"
 
 class UDelegateProperty
 {
@@ -99,5 +98,5 @@ UBOOL UDelegateProperty::NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *
 void UDelegateProperty::ExportTextItem(TCHAR *ValueStr, BYTE *PropertyValue, BYTE *DefaultValue, INT PortFlags) const
 {
     FScriptDelegate *D = (FScriptDelegate *)PropertyValue;
-    appSprintf(ValueStr, DelegateExportFmt, D->Object->GetName(), *D->FunctionName);
+    appSprintf(ValueStr, L"%s.%s", D->Object->GetName(), *D->FunctionName);
 }

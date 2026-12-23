@@ -12,7 +12,7 @@ inline void FSArray::Remove(INT Index, INT Count, INT ElementSize)
             GMalloc->Free(Data);
             Data = 0;
         } else {
-            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, FSArray_Tag);
+            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
         }
     }
 }

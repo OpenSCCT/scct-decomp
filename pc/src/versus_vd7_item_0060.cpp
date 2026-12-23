@@ -199,7 +199,6 @@ FUnnamedContext_135a10::FUnnamedContext_135a10(FUnnamedOwner_135a10 *InOwner, IN
 // ---- Scaffolding for LTCG link, not part of the unit ----
 extern DWORD GCRCTable[256];
 extern const TCHAR HashMapHash_Tag[];
-extern const TCHAR MemChunk_Tag[];
 TCHAR appToUpper(TCHAR c);
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
@@ -243,7 +242,7 @@ BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     }
     if (!Chunk) {
         INT DataSize = Max(MinSize, DefaultChunkSize - (INT)sizeof(FTaggedMemory));
-        Chunk = (FTaggedMemory *)GMalloc->Malloc(DataSize + sizeof(FTaggedMemory), MemChunk_Tag);
+        Chunk = (FTaggedMemory *)GMalloc->Malloc(DataSize + sizeof(FTaggedMemory), L"MemChunk");
         Chunk->DataSize = DataSize;
     }
     Chunk->Next = TopChunk;

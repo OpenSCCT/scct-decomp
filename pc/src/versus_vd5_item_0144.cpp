@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_globals.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -218,8 +219,6 @@ template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
     return Ar;
 }
 
-extern const TCHAR TArraySerializeTag[];    // L"operator<<(TArray)"
-
 // RVA 0xc3280 (LTCG: archive in EAX, array in EBX). Four-byte elements are
 // serialized as one block.
 template <> FArchive &operator<<(FArchive &Ar, TArray<DWORD> &A)
@@ -231,7 +230,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<DWORD> &A)
         if (A.Data == 0) {
             if (A.ArrayMax == 0)
                 return Ar;
-            A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(DWORD), TArraySerializeTag);
+            A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(DWORD), L"operator<<(TArray)");
         } else if (A.ArrayMax) {
             A.Realloc(sizeof(DWORD));
         } else {
@@ -263,7 +262,6 @@ public:
     virtual void Unload() = 0;
 };
 
-extern DWORD GUglyHackFlags;
 extern UBOOL GLazyLoad;
 
 template <class T> class TLazyArray : public TArray<T>, public FLazyLoader

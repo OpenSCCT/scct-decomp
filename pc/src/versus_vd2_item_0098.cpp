@@ -14,6 +14,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_config_cache.h"
+#include "versus_core_globals.h"
 
 
 enum { INDEX_NONE = -1 };
@@ -168,7 +170,6 @@ extern FLocalizedPackageRemap GLocalizedPackageRemaps[];   // 0x10c54018
 const TCHAR *GetLocalizedPackageName(FName Name);
 
 // Format strings: retail keeps these TEXT() literals in writable data.
-extern const TCHAR LocalizedSectionFmt[];       // 0x10c6fa60 L"%s.%s"
 extern const TCHAR LocalizedArrayKeyFmt[];      // 0x10c6fa6c L"%s.%s[%d]"
 extern const TCHAR LocalizedKeyFmt[];           // 0x10c6fa80 L"%s.%s"
 extern const TCHAR LocalizedArrayFmt[];         // 0x10c6fa8c L"%s[%d]"
@@ -180,7 +181,7 @@ void LoadLocalizedProp(UProperty *Prop, const TCHAR *IntName, const TCHAR *KeyNa
         const TCHAR *Value;
         if (Prefix != NAME_None) {
             TCHAR Section[128];
-            appSprintf(Section, LocalizedSectionFmt, Prefix, SectionName);
+            appSprintf(Section, L"%s.%s", Prefix, SectionName);
             Value = Localize(Section, KeyName, IntName, 0, 1);
         } else {
             Value = Localize(*SectionName, KeyName, IntName, 0, 1);
@@ -267,16 +268,6 @@ void TFieldIterator_UProperty::IterateToNext()
     }
 }
 
-class FConfigCache
-{
-public:
-    virtual void Slot00();
-    virtual void Slot04();
-    virtual void Slot08();
-    virtual const TCHAR *GetStr(const TCHAR *Section, INT Unknown, const TCHAR *Key, const TCHAR *Filename); // +0x0c
-};
-extern UBOOL GIsStarted;                 // 0x10c96904
-extern FConfigCache *GConfig;            // 0x10c946c0
 extern TCHAR GLanguage[];                // 0x10c6f868
 extern TCHAR GEmptyLocalized[];          // 0x10c92658
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);

@@ -13,7 +13,6 @@
 
 DWORD appStrihash(const TCHAR *Data);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
-extern const TCHAR EmptyString[];   // L"" shared in retail
 
 class FArray
 {
@@ -32,7 +31,7 @@ public:
     FString(const FString &Other);                       // RVA 0x4640
     ~FString();                                          // RVA 0x48b0
     FString &operator=(const TCHAR *Other);              // RVA 0x4750
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : EmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
     UBOOL operator==(const TCHAR *Other) const { return _wcsicmp(**this, Other) == 0; }
 };
 

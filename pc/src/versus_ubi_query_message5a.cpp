@@ -4,22 +4,7 @@
 // function carries the number of its message type. versus_ubi_clients.h has the class as its owner
 // sees it, without the reader.
 
-#include "versus_ubi_allocation.h"
-
-// clFriendsCallbacks: what the service reports; a function is known by its slot.
-class clFriendsCallbacks {
-public:
-    virtual void OnFriends00() = 0;
-    virtual void OnFriends01() = 0;
-    virtual void OnFriends02() = 0;
-    virtual void OnFriends03() = 0;
-    virtual void OnFriends04() = 0;
-    virtual void OnFriends05() = 0;
-    virtual void OnFriends06() = 0;
-    virtual void OnFriends07() = 0;
-    virtual void OnFriends08() = 0;
-    virtual void OnFriends09( char* Name, void* Block, unsigned int BlockSize ) = 0;
-};
+#include "versus_ubi_callbacks.h"
 
 // QueryClient: questions about other players and the messages that answer them.
 class QueryClient {

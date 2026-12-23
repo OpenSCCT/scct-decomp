@@ -41,8 +41,8 @@ FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItem
     Level = 0;
 
     FURL Target(&((UGameEngine *)InEngine)->LastURL, *InURL, InTravelType);
-    FString AuthID = Target.GetOption(L"AUTHID=", NoAuthIDText);
-    if (appStrcmp(*Target.Host, NoHostText) == 0) {
+    FString AuthID = Target.GetOption(L"AUTHID=", L"");
+    if (appStrcmp(*Target.Host, L"") == 0) {
         Launch(0, 0);
         bAnswered = true;
         return;
@@ -117,7 +117,7 @@ FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItem
             else if (Target.HasOption(L"INFOREQUEST"))
                 Conn->Out().Logf(L"%s %s", L"TRAVELLAUNCHER", L"INFOREQUEST");
             else {
-                FString Name = Target.GetOption(L"Name=", NoNameText);
+                FString Name = Target.GetOption(L"Name=", L"");
                 Conn->Out().Logf(L"%s %s %s %s", L"TRAVELLAUNCHER", L"REQUEST", *Name, AuthID);
             }
             Conn->FlushNet();

@@ -8,6 +8,7 @@
 
 #include "versus_zone_visibility.h"
 #include "versus_malloc.h"
+#include "versus_core_globals.h"
 
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(tan)
@@ -243,7 +244,6 @@ void FBox::GetCenterAndExtents(FVector &Center, FVector &Extents) const
     Center.Z = Min.Z + Extents.Z;
 }
 
-extern UBOOL GIsSSE;
 extern INT GDummy0, GDummy1, GDummy2;
 BYTE FConvexVolume::BoxCheck(const FVector &Origin, const FVector &Extent) const
 {

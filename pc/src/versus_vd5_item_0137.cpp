@@ -130,8 +130,6 @@ struct FUnnamedRecord_c1140
     BYTE Bytes[6];
 };
 
-extern const TCHAR OperatorShlTArray_Tag[];   // L"operator<<(TArray)"
-
 // RVA 0xc1140: the bulk serializer for plain-data elements.
 FArchive &operator<<(FArchive &Ar, TArray<FUnnamedRecord_c1140> &A)
 {
@@ -141,7 +139,8 @@ FArchive &operator<<(FArchive &Ar, TArray<FUnnamedRecord_c1140> &A)
         A.ArrayMax = A.ArrayNum;
         if (A.Data == 0) {
             if (A.ArrayNum)
-                A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(FUnnamedRecord_c1140), OperatorShlTArray_Tag);
+                A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(FUnnamedRecord_c1140),
+                    L"operator<<(TArray)");
             else
                 return Ar;
         } else {

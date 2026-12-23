@@ -14,7 +14,6 @@
 
 
 extern const TCHAR FArrayTag[];              // 0x10c10974, TEXT("FArray")
-extern const TCHAR HashMapHashTag[];         // 0x10c7495c, TEXT("HashMapHash")
 
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 inline void* operator new(unsigned int Size, const TCHAR* Tag) { return GMalloc->Malloc(Size, Tag); }
@@ -154,7 +153,7 @@ public:
     // RVA 0x5aca0 (this in ESI).
     void Rehash()
     {
-        INT* NewHash = new(HashMapHashTag) INT[HashCount];
+        INT* NewHash = new(L"HashMapHash") INT[HashCount];
         INT i;
         for (i = 0; i < HashCount; i++)
             NewHash[i] = -1;

@@ -269,10 +269,10 @@ void Escape(const void *Pointer);
 void Driver_setup_sets(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
-    Setups[0] = new(D3DMaterialStateTag) FD3DSetup58;
-    Setups[1] = new(D3DMaterialStateTag) FD3DSetup30;
-    Setups[2] = new(D3DMaterialStateTag) FD3DSetup68;
-    Setups[3] = new(D3DMaterialStateTag) FD3DSetup70;
-    Setups[4] = new(D3DMaterialStateTag) FD3DSetup2c;
-    Setups[5] = new(D3DMaterialStateTag) FD3DSetup34;
+    Setups[0] = new(L"D3DMaterialState") FD3DSetup58;
+    Setups[1] = new(L"D3DMaterialState") FD3DSetup30;
+    Setups[2] = new(L"D3DMaterialState") FD3DSetup68;
+    Setups[3] = new(L"D3DMaterialState") FD3DSetup70;
+    Setups[4] = new(L"D3DMaterialState") FD3DSetup2c;
+    Setups[5] = new(L"D3DMaterialState") FD3DSetup34;
 }

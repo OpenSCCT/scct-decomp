@@ -7,10 +7,6 @@
 #include "versus_malloc.h"
 
 
-// String constants shared with other array code.
-extern const TCHAR FArrayAdd_Tag[];  // L"FArray::Add"
-extern const TCHAR FArray_Tag[];     // L"FArray"
-
 template<class T> class TArray
 {
 public:
@@ -21,9 +17,9 @@ public:
     void Realloc()
     {
         if (Data == 0)
-            Data = (T *)GMalloc->Malloc(ArrayMax * sizeof(T), FArrayAdd_Tag);
+            Data = (T *)GMalloc->Malloc(ArrayMax * sizeof(T), L"FArray::Add");
         else
-            Data = (T *)GMalloc->Realloc(Data, ArrayMax * sizeof(T), FArray_Tag);
+            Data = (T *)GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
     }
     INT Add(INT Count)
     {

@@ -1,5 +1,6 @@
 // versus_game_engine_dump_actor.cpp -- writes the exported properties of an actor to a log
 #include "versus_core_objects.h"
+#include "versus_core_globals.h"
 
 #define MAX_VALUE_TEXT 1024
 #define ACTOR_DUMP 4                // bit of AActor::unk_2f0 that asks for the dump
@@ -7,9 +8,7 @@
 #define NAME_Log ((EName)0x24c)
 #define RF_Suppress 0x00001000
 
-extern TCHAR GCmdLine[];
 extern UBOOL FName_Initialized;
-extern const TCHAR ObjectNameFormat[];      // L"%s\r\n", retail keeps a second copy of it
 
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
 
@@ -108,7 +107,7 @@ __forceinline void DumpProperty(FOutputDevice &Ar, AActor *Actor, UProperty *Pro
                 ((UObjectProperty *)Property)->PropertyClass->IsChildOf(AActor::StaticClass())) {
                 UObject *Object =
                     *(UObject **)((BYTE *)Actor + Property->Offset + i * Property->ElementSize);
-                Ar.Logf(ObjectNameFormat, Object ? Object->GetName() : L"None");
+                Ar.Logf(L"%s\r\n", Object ? Object->GetName() : L"None");
             }
             Ar.Logf(L"%s\r\n", Value);
         }

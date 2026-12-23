@@ -23,7 +23,6 @@ struct AllocatorOps {
 };
 struct Allocator { const struct AllocatorOps *ops; };
 extern struct Allocator *engine_allocator;
-extern const unsigned short array_tag[], simple_tag[];
 __declspec(dllimport) void *__cdecl memmove(void *dest, const void *src, unsigned size);
 
 static __forceinline void *reallocate(const struct BufferArg *data, int size, const unsigned short *tag)
@@ -75,7 +74,8 @@ void __fastcall remove_array(struct Array *array, struct SizeArg index, struct S
                 release(&array->data.block);
                 array->data.bytes = 0;
             } else
-                array->data.bytes = reallocate(&array->data.block, array->capacity * element.value, array_tag);
+                array->data.bytes = reallocate(&array->data.block, array->capacity * element.value,
+                    L"FArray");
         }
     }
 }
@@ -91,6 +91,7 @@ void __fastcall remove_simple_array(struct SimpleArray *array, struct SizeArg in
             release(&array->data.block);
             array->data.bytes = 0;
         } else
-            array->data.bytes = reallocate(&array->data.block, array->count * element.value, simple_tag);
+            array->data.bytes = reallocate(&array->data.block, array->count * element.value,
+                L"FSArray");
     }
 }

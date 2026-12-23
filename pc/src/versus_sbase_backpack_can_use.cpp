@@ -2,13 +2,12 @@
 #define VERSUS_ROTATOR_VECTOR_CALLED
 #include "versus_sbase_defense_engine.h"
 
-extern const FLOAT SMALL_NUMBER_Value;
 
 // FVector::Normalize (retail also holds it out of line at 0x4f7a0)
 inline UBOOL FVector::Normalize()
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
-    if (SquareSum >= SMALL_NUMBER_Value) {
+    if (SquareSum >= 1e-8f) {
         FLOAT Scale = 1.0f / (FLOAT)sqrt(SquareSum);
         X *= Scale;
         Y *= Scale;

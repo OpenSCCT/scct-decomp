@@ -221,9 +221,6 @@ public:
     BYTE unk_1d0[0x1c];
 };
 
-// Retail keeps the literal L"WQ,2" in writable .data (0x10c467d8).
-extern const TCHAR GListMeasureSample[];
-
 // UGUIList::PreDraw (RVA 0x15d390)
 void UGUIList::PreDraw(UCanvas *Canvas)
 {
@@ -237,7 +234,7 @@ void UGUIList::PreDraw(UCanvas *Canvas)
         return;
 
     INT XL, YL;
-    Canvas->ClippedStrLen(Canvas->Font, 1.0f, 1.0f, XL, YL, GListMeasureSample);
+    Canvas->ClippedStrLen(Canvas->Font, 1.0f, 1.0f, XL, YL, L"WQ,2");
     ItemHeight = YL;
     ItemsPerPage = appFloor((ClientBounds[3] - ClientBounds[1]) / YL);
 }

@@ -1,21 +1,21 @@
 #include "versus_secure_hash_algorithm_1.h"
 
-static inline DWORD RotateLeft(DWORD Value, unsigned Count)
+static inline unsigned long RotateLeft(unsigned long Value, unsigned Count)
 {
     return (Value << Count) | (Value >> (32 - Count));
 }
 
-static inline DWORD Choose(DWORD B, DWORD C, DWORD D)
+static inline unsigned long Choose(unsigned long B, unsigned long C, unsigned long D)
 {
     return (B & (C ^ D)) ^ D;
 }
 
-static inline DWORD Parity(DWORD B, DWORD C, DWORD D)
+static inline unsigned long Parity(unsigned long B, unsigned long C, unsigned long D)
 {
     return B ^ C ^ D;
 }
 
-static inline DWORD Majority(DWORD B, DWORD C, DWORD D)
+static inline unsigned long Majority(unsigned long B, unsigned long C, unsigned long D)
 {
     return (B & C) | ((B | C) & D);
 }
@@ -41,22 +41,22 @@ static inline DWORD Majority(DWORD B, DWORD C, DWORD D)
         SHA1_ROUND(Mix, K, A, B, C, D, E, Words[(I) & 15]); \
     } while (0)
 
-void SecureHashAlgorithm1::Transform(DWORD *State, const DWORD *Data)
+void SecureHashAlgorithm1::Transform(unsigned long *State, const unsigned long *Data)
 {
-    DWORD A = State[0];
-    DWORD B = State[1];
-    DWORD C = State[2];
-    DWORD D = State[3];
-    DWORD E = State[4];
+    unsigned long A = State[0];
+    unsigned long B = State[1];
+    unsigned long C = State[2];
+    unsigned long D = State[3];
+    unsigned long E = State[4];
 
     Block Schedule;
-    DWORD *Words = Schedule.Words;
-    DWORD Expanded;
+    unsigned long *Words = Schedule.Words;
+    unsigned long Expanded;
 
-    const DWORD ChooseConstant = 0x5a827999;
-    const DWORD ParityConstant = 0x6ed9eba1;
-    const DWORD MajorityConstant = 0x8f1bbcdc;
-    const DWORD FinalConstant = 0xca62c1d6;
+    const unsigned long ChooseConstant = 0x5a827999;
+    const unsigned long ParityConstant = 0x6ed9eba1;
+    const unsigned long MajorityConstant = 0x8f1bbcdc;
+    const unsigned long FinalConstant = 0xca62c1d6;
 
     INPUT_ROUND(Choose, ChooseConstant, A, B, C, D, E, 0);
     INPUT_ROUND(Choose, ChooseConstant, E, A, B, C, D, 1);

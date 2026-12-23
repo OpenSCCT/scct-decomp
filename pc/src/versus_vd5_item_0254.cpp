@@ -167,8 +167,6 @@ public:
     BYTE ObjectData[0x2c];
 };
 
-extern const TCHAR UnnamedTag_47a0[];       // 0x10c109d8, the allocation tag
-
 // 0x14-byte helper with vtable 0x10c040d8; constructor at RVA 0xf4460
 // (object in ESI, owner in EAX). Defined here only so the LTCG link gives
 // its callers the retail convention; it is published with work item 0253.
@@ -208,7 +206,7 @@ public:
 // RVA 0xf47a0.
 UnnamedClass_47a0::UnnamedClass_47a0()
 {
-    HelperD8 = new(UnnamedTag_47a0) UnnamedHelper_4460(this);
+    HelperD8 = new(L"new") UnnamedHelper_4460(this);
 }
 
 // RVA 0xf4820.
@@ -237,7 +235,7 @@ void Driver_4860(TLazyArray<BYTE> *A, TLazyArray<BYTE> *B, TLazyArray<BYTE> *C, 
 }
 UnnamedBase_26e0::UnnamedBase_26e0()
 {
-    Helper6c = new(UnnamedTag_47a0) UnnamedHelper_4460(this);
+    Helper6c = new(L"new") UnnamedHelper_4460(this);
 }
 void Driver_47a0(void *Mem, void *Mem2)
 {

@@ -10,7 +10,7 @@ CLobbySrvConnectionList::CLobbySrvConnectionList( CConnection* InRouter )
     Router = InRouter;
     bClosing = false;
     memset( UserName, 0, sizeof( UserName ) );
-    memset( unk_cc, 0, sizeof( unk_cc ) );
-    memset( unk_14d, 0, sizeof( unk_14d ) );
+    memset( Password, 0, sizeof( Password ) );
+    memset( Version, 0, sizeof( Version ) );
     EmptyTime = 0;
 }

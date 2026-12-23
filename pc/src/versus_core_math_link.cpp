@@ -19,7 +19,6 @@ void ASMTransformPoint(const FCoords &Coords, const FVector &InVector, FVector &
 extern const FVector &GMath_UnitX;
 extern const FVector &GMath_UnitY;
 extern const FVector &GMath_UnitZ;
-extern const FLOAT InvRandMax;
 
 inline FVector TransformPointBy(const FVector &V, const FCoords &Coords)
 {
@@ -94,7 +93,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
-inline FLOAT appFrand() { return rand() * InvRandMax; }
+inline FLOAT appFrand() { return rand() / 32768.0f; }
 
 __declspec(noinline) FVector VRand()
 {

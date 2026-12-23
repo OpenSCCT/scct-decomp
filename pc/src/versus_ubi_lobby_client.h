@@ -1,4 +1,4 @@
-// versus_ubi_lobby_client.h -- the first half of the lobby client of the ubi.com library
+// versus_ubi_lobby_client.h -- the lobby client of the ubi.com library
 //
 // The class has no type information: its name and the names of its members are invented. A
 // request and a reader carry the number of their message type.
@@ -8,7 +8,9 @@
 
 #include "versus_ubi_string.h"
 
+#include "versus_ubi_callbacks.h"
 #include "versus_ubi_connection.h"
+#include "versus_ubi_lobby_servers.h"
 
 namespace _STL {
     // Identity: what a set takes its keys with.
@@ -48,44 +50,6 @@ namespace ExtAlloc {
         }
     };
 }
-
-// The connection to a lobby server.
-class LobbyConnection : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    LobbyConnection( CConnection* InRouter );
-    virtual ~LobbyConnection();
-    bool Send( int ServerId, int RoomId, int MessageType, int Priority, clDataList Data );
-    bool ConfirmServer( int ServerId );
-
-    unsigned char unk_08[0xbc - 8];
-    char Name[0x10];
-    char Password[0x81];
-    char Version[0x81];
-    unsigned char unk_1ce[0x1dc - 0x1ce];
-};
-
-// clExtalloc_Override_Baseclass: gives an object a virtual destructor and the library's
-// allocator.
-class clExtalloc_Override_Baseclass : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    virtual ~clExtalloc_Override_Baseclass()
-    {
-    }
-};
-
-// clLobbyCallbacks, clLobbyCB: what hears from the lobby, and the library's own version of it.
-class clLobbyCallbacks {
-public:
-    virtual void UnkCallback_00() = 0;
-};
-
-class clLobbyCB : public clLobbyCallbacks, public virtual clExtalloc_Override_Baseclass {
-public:
-    clLobbyCB();
-    virtual void UnkCallback_00();
-
-    unsigned char unk_08[0xc0 - 0x10];
-};
 
 namespace _STL {
     // The tree of a set of strings. Two of its members differ from the general ones in
@@ -136,7 +100,7 @@ public:
     ~LobbyClient();
     void WaitFor( int MessageType );
     bool CheckReply( unsigned short MessageType, unsigned char* Result, int* Error );
-    bool ReadJoined( int* ServerId, unsigned short* Kind, int* LobbyId );
+    bool ReadJoined( int* Parts, unsigned short* Kind, int* RoomId );
     unsigned short ReadLeft();
     int GetBlockSize( const clDataList* Data );
     bool ReadBlockSize( int* Size );
@@ -156,17 +120,17 @@ public:
     bool ConfirmServer( int ServerId );
     void ForgetName( const char* Name );
 
-    bool SendRequest17( int ServerId, int RoomId, const char* Text, int Number );
-    bool SendRequest18( int ServerId, int RoomId, const char* Text, bool bFlag,
+    bool SendRequest17( int RoomId, int ServerId, const char* Text, int Number );
+    bool SendRequest18( int RoomId, int ServerId, const char* Text, bool bFlag,
         const char* Second, int Number );
-    bool SendRequest08( int ServerId, int RoomId );
-    bool SendRequest0c( int ServerId, int RoomId, const char* Name, const char* Password,
+    bool SendRequest08( int RoomId, int ServerId );
+    bool SendRequest0c( int RoomId, int ServerId, const char* Name, const char* Password,
         unsigned short Kind, unsigned short First, unsigned short Second, const char* Block,
         int BlockSize, const char* SecondBlock, int SecondBlockSize, const char* Third,
         const char* Fourth, const char* Fifth );
-    bool SendRequest11( int ServerId, int RoomId, int Number );
-    bool SendRequest2d( int ServerId, int RoomId );
-    bool SendRequest2c( int ServerId, int RoomId );
+    bool SendRequest11( int RoomId, int ServerId, int Number );
+    bool SendRequest2d( int RoomId, int ServerId );
+    bool SendRequest2c( int RoomId, int ServerId );
 
     bool CloseConnection();
     bool IsConnected();
@@ -175,11 +139,75 @@ public:
     bool OnConnectionLost();
     bool OnMessaged2();
     bool OnMessage03( unsigned char* Result, int* Error );
-    bool SendRequest1e( int ServerId, int RoomId, const clDataList* Data );
-    bool SendRequest1f( int ServerId, int RoomId, signed char, signed char, signed char, int, int,
+    bool SendRequest1e( int RoomId, int ServerId, const clDataList* Data );
+    bool SendRequest1f( int RoomId, int ServerId, signed char, signed char, signed char, int, int,
         const char*, const void*, int, const void*, int );
-    bool SendRequest21( int ServerId, int RoomId, const void* Block, int BlockSize,
+    bool SendRequest21( int RoomId, int ServerId, const void* Block, int BlockSize,
         const char* Name, unsigned short Kind );
+
+    bool SendRequest46( int RoomId, int ServerId );
+    bool SendRequest0a( int RoomId, int ServerId, const char* First, const char* Second );
+    bool SendRequest23( int RoomId, int ServerId );
+    bool SendRequest22( int RoomId, int ServerId );
+    bool SendRequest0f( int RoomId, int ServerId );
+    bool SendRequest09( int RoomId, int ServerId, int Number );
+    bool SendRequest24( int RoomId, int ServerId, const char* First, const char* Second );
+    bool SendRequest28( int RoomId, int ServerId, const char* Text );
+    bool SendRequest2a( const void* Block, int BlockSize );
+    bool SendRequest6a( const char* Text );
+    bool SendRequest6d( const char* Text );
+    // EnterRoom: reads the description of a room and makes its server the room server.
+    bool EnterRoom( const clDataList* Data, unsigned short* Kind, char* Name, int* RoomId,
+        int* ServerId, int* Field_4, int* Field_5, unsigned short* Field_6, char* Address,
+        char* Field_8, char* Field_9, void* Block, int BlockSize, int* Field_b, int* Field_c,
+        int* Field_d );
+    bool EnterRoom( const clDataList* Data, unsigned short* Kind, char* Name, int* RoomId,
+        int* ServerId, int* Field_4, int* Field_5, unsigned short* Field_6, char* Address,
+        char* Field_8, char* Field_9, char* Field_10, char* Field_11, void* Block,
+        int BlockSize, int* Field_c, int* Field_d, int* Field_e, int* Field_f, char* Field_12,
+        char* Field_13, int* Field_b );
+    bool ReadAnswer09( unsigned char* Result, int* Number, int* Second );
+    bool ReadBinary( int* Number, int* ServerId, char* Buffer, const int* Size, char* Text,
+        char* Second, unsigned short* Kind );
+    bool SetCallbacks( clLobbyCB* InCallbacks );
+    bool CheckIdle();
+    bool HandleAnswer12();
+    bool HandleDisconnect();
+    void SetConnected( bool bInConnected )
+    {
+        bConnected = bInConnected;
+    }
+    bool ReadAnswer17( unsigned char* Result, int* Error, char* Text, int* Number, int* ServerId );
+    bool ReadAnswer18( unsigned char* Result, int* Error, char* Text, int* Number, int* ServerId );
+    bool ReadLeave();
+    bool ReadAnswer03( unsigned char* Result, int* Error );
+    bool ReadAnswer37( int* LobbyId, int* ServerId );
+    bool ReadAnswer0c( unsigned char* Result, int* Error, char* Text, int* Number, int* Second );
+    bool ReadAnswer11( unsigned char* Result, int* Error, int* Number, int* ServerId );
+    bool ReadAnswer3b( int* Number, int* ServerId, char* Text, char* Second, char* Third );
+    bool ReadAnswer1b( unsigned char* Result, int* Error, char* Text, int* Number, int* ServerId );
+    bool ReadAnswer0a( unsigned char* Result, int* Error, char* Text, int* Number, int* ServerId );
+    bool ReadAnswer3d( int* Number, int* ServerId, char* Text );
+    bool ReadAnswer39( int* Number, int* ServerId, int* Second );
+    bool ReadAnswer0e( unsigned char* Result, int* Error, int* Number, int* ServerId, int* Second );
+    bool ReadAnswer08( unsigned char* Result, int* Error, int* Number, int* ServerId );
+    bool ReadAnswer3e( int* Number, int* ServerId, int* Second );
+    bool ReadAnswer1f( unsigned char* Result, int* Error, int* Number, int* ServerId );
+    bool ReadAnswer1e( unsigned char* Result, int* Error, int* Number );
+    bool ReadAnswer20();
+    bool ReadAnswer0f( unsigned char* Result, int* Error, int* Number, int* ServerId );
+    bool ReadAnswer21( unsigned char* Result, int* Error, int* Number, int* ServerId );
+    bool ReadAnswer29( unsigned char* Result, int* Error, int* Number, int* ServerId );
+    bool ReadAnswer24( unsigned char* Result, int* Error, int* Number, int* ServerId, char* Text );
+    bool ReadAnswer28( unsigned char* Result, int* Error, int* Number, int* ServerId, char* Text );
+    bool ReadAnswer3f( int* Number, int* ServerId, char* Text );
+    bool ReadAnswer41( int* Number, int* ServerId );
+    bool ReadAnswer12( int* ServerId );
+    bool ReadAnswer06( int* ServerId );
+    bool ReadAnswer2a( unsigned char* Result, int* Error );
+
+    // HasName: whether the names asked for hold a name, or there are none.
+    bool HasName( const char* Name );
 
     // OnMessage<number>: hands a message of one type to the callbacks.
     bool OnMessage06();
@@ -228,7 +256,7 @@ public:
     unsigned char unk_04[4];
     CCurMessage* Message;
     CConnection* Router;
-    LobbyConnection* Connection;
+    CLobbySrvConnectionList* Connection;
     clLobbyCB* Callbacks;
     bool bUserCallbacks;
     bool bConnected;

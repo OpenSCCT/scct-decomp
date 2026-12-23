@@ -1,8 +1,8 @@
 // versus_window_manager_destroy.cpp -- what the window manager releases when it goes away
 #include "versus_window_registration.h"
+#include "versus_core_globals.h"
 
 extern "C" __declspec(dllimport) BOOL __stdcall DeleteObject(HGDIOBJ Object);
-extern UBOOL GIsCriticalError;
 
 class WManagedWindow;
 extern TArray<WManagedWindow *> GManagedWindows;

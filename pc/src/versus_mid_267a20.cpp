@@ -1,46 +1,50 @@
 #include "versus_md5.h"
 
-static inline DWORD FourthRoundMix(DWORD B, DWORD C, DWORD D)
+static inline unsigned long FourthRoundMix(unsigned long B, unsigned long C, unsigned long D)
 {
     return C ^ (B | ~D);
 }
 
-static inline DWORD RotateLeft(DWORD A, DWORD N)
+static inline unsigned long RotateLeft(unsigned long A, unsigned long N)
 {
     return (A << N) | (A >> (32 - N));
 }
 
-static inline void __stdcall FF(DWORD &A, DWORD B, DWORD C, DWORD D, DWORD Word, DWORD Shift, DWORD Constant)
+static inline void __stdcall FF(unsigned long &A, unsigned long B, unsigned long C,
+    unsigned long D, unsigned long Word, unsigned long Shift, unsigned long Constant)
 {
     A += ((B & C) | (~B & D)) + Word + Constant;
     A = RotateLeft(A, Shift) + B;
 }
 
-static inline void __stdcall GG(DWORD &A, DWORD B, DWORD C, DWORD D, DWORD Word, DWORD Shift, DWORD Constant)
+static inline void __stdcall GG(unsigned long &A, unsigned long B, unsigned long C,
+    unsigned long D, unsigned long Word, unsigned long Shift, unsigned long Constant)
 {
     A += ((B & D) | (C & ~D)) + Word + Constant;
     A = RotateLeft(A, Shift) + B;
 }
 
-static inline void __stdcall HH(DWORD &A, DWORD B, DWORD C, DWORD D, DWORD Word, DWORD Shift, DWORD Constant)
+static inline void __stdcall HH(unsigned long &A, unsigned long B, unsigned long C,
+    unsigned long D, unsigned long Word, unsigned long Shift, unsigned long Constant)
 {
     A += (B ^ C ^ D) + Word + Constant;
     A = RotateLeft(A, Shift) + B;
 }
 
-inline void __stdcall MD5::II(DWORD &A, DWORD B, DWORD C, DWORD D, DWORD Word, DWORD Shift, DWORD Constant)
+inline void __stdcall MD5::II(unsigned long &A, unsigned long B, unsigned long C, unsigned long D,
+    unsigned long Word, unsigned long Shift, unsigned long Constant)
 {
     A += FourthRoundMix(B, C, D) + Word + Constant;
     A = RotateLeft(A, Shift) + B;
 }
 
-void MD5::Transform(const BYTE *Block)
+void MD5::Transform(const unsigned char *Block)
 {
-    DWORD a = State[0];
-    DWORD b = State[1];
-    DWORD c = State[2];
-    DWORD d = State[3];
-    DWORD x[16];
+    unsigned long a = State[0];
+    unsigned long b = State[1];
+    unsigned long c = State[2];
+    unsigned long d = State[3];
+    unsigned long x[16];
     Decode(x, Block, 64);
 
     // Round 1

@@ -9,8 +9,6 @@
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr(const TCHAR*, const TCHAR*);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR*);
 
-extern const TCHAR EmptyString[]; // 0x10c10928, TEXT("")
-
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
     return X < Min ? Min : X < Max ? X : Max;
@@ -30,7 +28,7 @@ public:
     INT Num() const { return ArrayNum; }
     INT Len() const { return Num() ? Num() - 1 : 0; }
     const TCHAR& operator()(INT i) const { return Data[i]; }
-    const TCHAR* operator*() const { return Num() ? Data : EmptyString; }
+    const TCHAR* operator*() const { return Num() ? Data : L""; }
 
     FString Mid(INT Start, INT Count) const;
     INT InStr(const TCHAR* SubStr, UBOOL Right) const;
@@ -151,8 +149,6 @@ FConfigSection::FConfigSection()
     Rehash();
 }
 
-extern const TCHAR ConfigEquals[];            // 0x10c74ab4, TEXT("=")
-
 // RVA 0xf930
 void FConfigFile::ProcessInputFileContents(FString& Contents)
 {
@@ -187,7 +183,7 @@ void FConfigFile::ProcessInputFileContents(FString& Contents)
         }
         else if (CurrentSection && *Start)
         {
-            TCHAR* Value = wcsstr(Start, ConfigEquals);
+            TCHAR* Value = wcsstr(Start, L"=");
             if (Value)
             {
                 *Value++ = 0;
@@ -241,7 +237,7 @@ void FConfigFile::Read(const TCHAR* Filename)
             }
             else if (CurrentSection && *Start)
             {
-                TCHAR* Value = wcsstr(Start, ConfigEquals);
+                TCHAR* Value = wcsstr(Start, L"=");
                 if (Value)
                 {
                     *Value++ = 0;

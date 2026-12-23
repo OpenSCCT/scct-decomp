@@ -201,8 +201,6 @@ void UnnamedState_114ad0::Init(void *InOwner)
 }
 
 // 0x114b90: returns a bounding box from scaled extents (LTCG: this in ECX, result in EAX).
-extern const FLOAT GUnnamedLimit_114b90;   // 0x10c10a40
-extern const FLOAT GUnnamedOne_114b90;     // 0x10c109fc
 
 // Bounding box. The constructor (0x81ad0) and operator+= (0x4f820) live in other
 // LTCG objects; they are defined here only so the linker gives them the retail
@@ -220,7 +218,7 @@ inline FLOAT MaxF(FLOAT A, FLOAT B) { return (A >= B) ? A : B; }
 
 FBox &FBox::operator+=(const FVector &Other)
 {
-    if (Min.X - Max.X == GUnnamedOne_114b90)
+    if (Min.X - Max.X == 1.0f)
     {
         Min.X = MinF(Min.X, Other.X);
         Min.Y = MinF(Min.Y, Other.Y);
@@ -264,9 +262,9 @@ FBox UnnamedActor_114b90::GetBox()
 {
     FVector Ext;
     Ext.X = Base * Scale;
-    if (Type == 0x16 && Blend < GUnnamedLimit_114b90)
+    if (Type == 0x16 && Blend < 0.99f)
     {
-        FLOAT F = (GUnnamedOne_114b90 - Blend) * Scale + Blend;
+        FLOAT F = (1.0f - Blend) * Scale + Blend;
         Ext.Y = F * ExtentA;
         Ext.Z = F * ExtentB;
     }

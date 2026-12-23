@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_globals.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern DWORD GCRCTable[256];
@@ -350,7 +351,6 @@ __declspec(noinline) FConfigSectionMap::~FConfigSectionMap()
 }
 
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
-extern TCHAR GCmdLine[];                    // 0x10c92680
 extern const TCHAR Logf_LogFlushParam[];    // 0x10c71070
 
 // ParseParam (RVA 0x121c0; defined so the link gives it its retail register

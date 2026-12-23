@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_field_hash.h"
+#include "versus_core_globals.h"
 
 class UObject;
 class UClass;
@@ -406,7 +407,6 @@ public:
 
 UProperty *FindObjectProperty(UStruct *Struct, const TCHAR *Name);  // name invented
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
-extern UBOOL GIsScriptable;
 extern UBOOL GNoGarbageCollection_10c97144;     // name invented
 
 class UProperty : public UField {

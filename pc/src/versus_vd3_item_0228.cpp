@@ -185,12 +185,6 @@ void UArrayProperty::DestroyValue(void *Dest)
     }
 }
 
-// ---- CopyCompleteValue (0x562d0) ----
-// FSArray: the array form used when the property has flag 0x80000000
-// (name from the retail tag string "FSArray::Add").
-extern const TCHAR FSArray_Add_Tag[];   // L"FSArray::Add"
-extern const TCHAR FArray_Tag[];        // L"FArray"
-
 struct FSArray
 {
     BYTE *Data;
@@ -216,10 +210,10 @@ __declspec(noinline) INT FSArray::Add(INT Count, INT ElementSize)
     INT Bytes = ArrayNum * ElementSize;
     if (Data == 0)
     {
-        Data = Bytes > 0 ? (BYTE *)GMalloc->Malloc(Bytes, FSArray_Add_Tag) : 0;
+        Data = Bytes > 0 ? (BYTE *)GMalloc->Malloc(Bytes, L"FSArray::Add") : 0;
     }
     else
-        Data = (BYTE *)GMalloc->Realloc(Data, Bytes, FArray_Tag);
+        Data = (BYTE *)GMalloc->Realloc(Data, Bytes, L"FArray");
     return Index;
 }
 

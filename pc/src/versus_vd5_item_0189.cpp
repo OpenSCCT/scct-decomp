@@ -94,11 +94,6 @@ public:
     void execSBBulletHit(FFrame &Stack, void *const Result);
 };
 
-// Literals passed to Build; retail keeps them in data next to each other.
-extern const TCHAR SBBuildReason_e1f60[];
-extern const TCHAR SBBuildReason_e1f90[];
-extern const TCHAR SBBuildReason_e1fc0[];
-
 // 0xe1ee0
 void AESBPatchActor::Slot29(INT A, INT B)
 {
@@ -122,7 +117,7 @@ void AESBPatchActor::PostLoad()
 {
     AActor::PostLoad();
     if (!SoftBody)
-        Build(SBBuildReason_e1f60);
+        Build(L"BUILD");
     SoftBody->Update();
 }
 
@@ -130,14 +125,14 @@ void AESBPatchActor::PostLoad()
 void AESBPatchActor::Slot30()
 {
     if (!SoftBody)
-        Build(SBBuildReason_e1f90);
+        Build(L"BUILD");
     SoftBody->Update();
 }
 
 // 0xe1fc0
 void AESBPatchActor::Slot34()
 {
-    Build(SBBuildReason_e1fc0);
+    Build(L"BUILD");
     SoftBody->Update();
 }
 

@@ -8,7 +8,6 @@
 #include "versus_malloc.h"
 
 
-extern const TCHAR FArray_Tag[];   // malloc tag at 0x10c10944
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
 class FArray
@@ -18,7 +17,7 @@ public:
         : Data(0), ArrayNum(InNum), ArrayMax(InNum)
     {
         if (ArrayMax)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_Tag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray");
         else
             Data = 0;
     }

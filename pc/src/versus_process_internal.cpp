@@ -2,14 +2,12 @@
 #include "versus_build.h"
 #include "versus_process_internal.h"
 #include "versus_app_memzero.h"
+#include "versus_core_globals.h"
 
 extern "C" void *__cdecl _alloca(unsigned int Size);
 #define appAlloca(Size) (((Size) == 0) ? 0 : _alloca(((Size) + 7) & ~7))
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
-
-// guess: cleared while script calls are not allowed.
-extern UBOOL GIsScriptable;
 
 // guess: UObject::execStructMember. Evaluates a structure expression into a stack buffer and
 // copies one member of it into Result.

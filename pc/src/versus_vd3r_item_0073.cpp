@@ -491,16 +491,8 @@ public:
     FString &operator=(const TCHAR *Other);
 };
 
-extern const TCHAR Text_None[];        // L"NONE"
 extern const TCHAR Text_FStringTag[];  // L"FString::="
 extern const TCHAR Text_FArrayTag[];   // L"FArray"
-extern const TCHAR Text_Quote[];       // double quote
-extern const TCHAR Text_Space[];       // L" "
-extern const TCHAR Text_CR[];          // carriage return
-extern const TCHAR Text_LF[];          // line feed
-extern const TCHAR Text_Tab[];         // tab
-extern const TCHAR Text_Comma[];       // L","
-extern const TCHAR Text_Empty[];       // L""
 extern const TCHAR Text_NameNumber[];  // marker searched by 0x11960
 
 #pragma auto_inline(off)
@@ -535,18 +527,18 @@ UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen)
     if (*Start == 0x22)
     {
         appStrncpy(Value, Start + 1, MaxLen);
-        TCHAR *Temp = wcsstr(Value, Text_Quote);
+        TCHAR *Temp = wcsstr(Value, L"\"");
         if (Temp) *Temp = 0;
     }
     else
     {
         appStrncpy(Value, Start, MaxLen);
         TCHAR *Temp;
-        Temp = wcsstr(Value, Text_Space);   if (Temp) *Temp = 0;
-        Temp = wcsstr(Value, Text_CR);      if (Temp) *Temp = 0;
-        Temp = wcsstr(Value, Text_LF);      if (Temp) *Temp = 0;
-        Temp = wcsstr(Value, Text_Tab);     if (Temp) *Temp = 0;
-        Temp = wcsstr(Value, Text_Comma);   if (Temp) *Temp = 0;
+        Temp = wcsstr(Value, L" ");   if (Temp) *Temp = 0;
+        Temp = wcsstr(Value, L"\r");      if (Temp) *Temp = 0;
+        Temp = wcsstr(Value, L"\n");      if (Temp) *Temp = 0;
+        Temp = wcsstr(Value, L"\t");     if (Temp) *Temp = 0;
+        Temp = wcsstr(Value, L",");   if (Temp) *Temp = 0;
     }
     return 1;
 }
@@ -608,7 +600,7 @@ UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
 // 0x12210: Parse into an FString.
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FString &Value)
 {
-    TCHAR Temp[4096] = { Text_Empty[0] }; // TEXT(""), kept in writable data
+    TCHAR Temp[4096] = { L""[0] }; // TEXT(""), kept in writable data
     if (Parse(Stream, Match, Temp, 4096))
     {
         Value = Temp;
@@ -623,7 +615,7 @@ UBOOL ParseObject(const TCHAR *Stream, const TCHAR *Match, UClass *Class, UObjec
     TCHAR TempStr[512];
     if (!Parse(Stream, Match, TempStr, NAME_SIZE))
         return 0;
-    else if (appStricmp(TempStr, Text_None) == 0)
+    else if (appStricmp(TempStr, L"NONE") == 0)
     {
         DestRes = 0;
         return 1;

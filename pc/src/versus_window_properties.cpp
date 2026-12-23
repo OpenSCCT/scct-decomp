@@ -1,5 +1,6 @@
 // versus_window_properties.cpp -- the property windows and the items they show
 #include "versus_window_properties.h"
+#include "versus_core_config_cache.h"
 
 struct FNameEntry
 {
@@ -10,14 +11,6 @@ struct FNameEntry
 };
 extern TArray<FNameEntry *> FName_Names;
 
-class FConfigCache
-{
-public:
-    virtual void ConfigSlot0();
-    virtual UBOOL GetInt(const TCHAR *Section, INT unk, const TCHAR *Key, INT &Value,
-        const TCHAR *Filename);
-};
-extern FConfigCache *GConfig;
 extern TArray<WProperties *> PropertiesWindows;
 
 // WControl::WControl: registers the control with its owner, under the next free id when none is given.

@@ -48,6 +48,7 @@ inline DWORD GetCycles()
 // The frame memory stack.
 #include "versus_core_memory.h"
 #include "versus_scene_list.h"
+#include "versus_core_globals.h"
 
 inline void *operator new(size_t Size, FMemStack &Mem, INT Count = 1, INT Align = 8)
 {
@@ -832,10 +833,8 @@ extern FProjectorRenderInfo **GSceneProjectors; // 0x10c922a4
 extern INT GNumSceneLights;                     // 0x10c8bc00
 extern INT GNumSceneProjectors;                 // 0x10c8bbfc
 extern INT GVisibilityTag;                      // 0x10c92298
-extern UBOOL GIsSSE;                            // 0x10c9713c
 extern BYTE unk_10ca766c[0x100];
 extern INT unk_10ca777c;
-extern const FLOAT GUnnamedLimit_114b90;
 
 class FOutputDevice;
 class UObject;

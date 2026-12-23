@@ -9,7 +9,6 @@
 #include "versus_core_names.h"
 
 
-extern const TCHAR EmptyString[];   // L"" at 0x10c10928
 extern const TCHAR FArrayTag[];     // L"FArray" at 0x10c10974
 
 // Element owned by the pointer arrays; slot 0 is the deleting destructor.
@@ -58,7 +57,7 @@ struct UnnamedString_fd230 {
     TCHAR *Data;
     INT ArrayNum;
     INT ArrayMax;
-    const TCHAR *operator*() const { return ArrayNum ? Data : EmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
     INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
     void Empty()
     {

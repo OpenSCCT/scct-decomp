@@ -11,8 +11,6 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 
-extern const TCHAR TEXT_operator_TArray[];   // L"operator<<(TArray)"
-
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 class FArray
@@ -94,7 +92,7 @@ FArchive &operator<<(FArchive &Ar, TArray<FVector> &A)
         if (A.Data == 0) {
             if (A.ArrayMax == 0)
                 return Ar;
-            A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(FVector), TEXT_operator_TArray);
+            A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(FVector), L"operator<<(TArray)");
         } else if (A.ArrayMax) {
             A.Realloc(sizeof(FVector));
         } else {

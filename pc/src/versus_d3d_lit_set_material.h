@@ -248,8 +248,6 @@ public:
     void Remove(INT Index, INT Count, INT ElementSize);
 };
 
-extern const TCHAR D3DMaterialStateTag[];       // L"D3DMaterialState"
-
 enum D3DTEXTUREOP {
     D3DTOP_DISABLE = 1,
     D3DTOP_SELECTARG1 = 2,

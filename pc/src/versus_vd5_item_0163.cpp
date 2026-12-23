@@ -13,6 +13,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 typedef char *va_list;
 typedef unsigned int size_t;
@@ -24,10 +25,8 @@ extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHA
 extern "C" size_t __cdecl wcslen(const TCHAR *S);
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
-extern const TCHAR FArray_ProtectedCstorTag[];
 extern const TCHAR Text_FStringAssign[];  // L"FString::="
 extern const TCHAR Text_FArray[];         // L"FArray"
-extern const TCHAR Text_Empty[];          // L"" (0x10c10928)
 
 class FArray
 {
@@ -42,7 +41,7 @@ public:
         if (!ArrayMax)
             Data = 0;
         else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCstorTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
     }
     ~FArray()
     {
@@ -96,7 +95,7 @@ public:
     FString(const FString &Other); // RVA 0x4640
     ~FString();                    // RVA 0x48b0
     FString &operator=(const TCHAR *Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : Text_Empty; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
 #pragma auto_inline(off)
@@ -160,7 +159,6 @@ extern UBOOL GLogFilterActive;
 struct FLogFilter { INT unk_0[1]; DWORD Flags; };
 struct FLogOwner { unsigned char unk_0[0x930]; FLogFilter *Filter; };
 extern FLogOwner *GLogOwner;
-extern TCHAR GCmdLine[];
 extern const TCHAR Text_LogFlushParam[];
 extern const TCHAR Text_Logf[];
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
@@ -233,10 +231,6 @@ public:
     UNetConnection *ServerConnection; // 0x38
 };
 
-extern const TCHAR Text_c92534[];  // compared string (retail 0x10c92534)
-extern const TCHAR Text_c4d89c[];  // replacement string (retail 0x10c4d89c)
-extern const TCHAR Text_JOIN[];    // L"JOIN" (retail 0x10c4d8c0)
-
 // Pending level; layout by offsets (neutral name for the methods).
 class UNetPendingLevel
 {
@@ -255,8 +249,8 @@ public:
 void UNetPendingLevel::Unnamed_caa40(void *Arg)
 {
     INT State = NetDriver->ServerConnection->State;
-    if ((State == 1 || State == 4) && _wcsicmp(*ConnectionError, Text_c92534) == 0) {
-        ConnectionError = Text_c4d89c;
+    if ((State == 1 || State == 4) && _wcsicmp(*ConnectionError, L"") == 0) {
+        ConnectionError = L"Connection failed";
         return;
     }
     NetDriver->Vf70(Arg);
@@ -267,7 +261,7 @@ void UNetPendingLevel::Unnamed_caa40(void *Arg)
 void UNetPendingLevel::SendJoin()
 {
     bSentJoin = 1;
-    NetDriver->ServerConnection->Logf(Text_JOIN);
+    NetDriver->ServerConnection->Logf(L"JOIN");
     NetDriver->ServerConnection->FlushNet();
 }
 

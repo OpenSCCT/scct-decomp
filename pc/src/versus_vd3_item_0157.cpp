@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -392,7 +393,6 @@ extern "C" int _vsnwprintf(TCHAR *, unsigned int, const TCHAR *, va_list);
 extern const TCHAR Logf_Tag[];
 extern UBOOL GNamesInitialized;
 extern FNameEntry **GNameTable;
-extern TCHAR GCmdLine[];
 extern const TCHAR Logf_FlushParam[];
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)

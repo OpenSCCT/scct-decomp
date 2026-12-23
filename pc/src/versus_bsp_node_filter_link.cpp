@@ -4,10 +4,9 @@
 // versus_global_math_sincos.cpp, versus_scene_render_memory.cpp and the _matrix, _volume and
 // _section files next to this one.
 #include "versus_bsp_node_filter.h"
+#include "versus_core_globals.h"
 
 INT Sink(INT A, INT B, INT C, INT D);
-
-extern UBOOL GIsSSE;
 
 enum { OUTCODE_Inside = 1, OUTCODE_Outside = 2 };
 

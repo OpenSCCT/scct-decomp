@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 class FOutputDevice;
 class UClass;
@@ -51,11 +52,8 @@ public:
 };
 
 extern UClass UAudioSubsystem_PrivateStaticClass; // UAudioSubsystem::StaticClass()
-extern UBOOL GIsClient;
 extern UObject *GTransientPackage;  // inlined UObject::GetTransientPackage()
 extern FOutputDevice *GError;
-extern TCHAR GCmdLine[];             // appCmdLine() buffer
-extern const TCHAR Text_nosound[];   // L"nosound"
 
 extern UClass UClass_PrivateStaticClass; // UClass::StaticClass()
 // Retail 0x1afe0: SCCT's object loader (neutral parameter names).
@@ -124,7 +122,7 @@ public:
 // 0x96830
 void UEngine::InitAudio()
 {
-    if (UseSound && GIsClient && !ParseParam(appCmdLine(), Text_nosound))
+    if (UseSound && GIsClient && !ParseParam(appCmdLine(), L"nosound"))
     {
         UClass *AudioClass = StaticLoadClass(&UAudioSubsystem_PrivateStaticClass, 0, NAME_UNIAudio, NAME_None, NAME_UNIAudioSubsystem, 1, 0, 0);
         Audio = ConstructObject<UAudioSubsystem>(AudioClass, GTransientPackage);

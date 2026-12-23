@@ -30,5 +30,5 @@ void Escape(const void *Pointer);
 void Driver_lit_setup_ambient(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
-    Setups[0] = new(D3DMaterialStateTag) FD3DLitSetup;
+    Setups[0] = new(L"D3DMaterialState") FD3DLitSetup;
 }

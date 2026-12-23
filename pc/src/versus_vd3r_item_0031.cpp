@@ -217,8 +217,6 @@ public:
     virtual void SetDialog(UnnamedObject *Dialog);   // slot 60
 };
 
-extern const TCHAR DialogName_6d90[];   // retail 0x10c10618
-
 class FString : public FArray
 {
 public:
@@ -263,13 +261,6 @@ __declspec(noinline) const TCHAR *appBaseDir()
     }
     return appBaseDir_Result;
 }
-extern const TCHAR LauncherGameExe[];   // retail 0x10c97558
-extern const TCHAR Str_NoSound[];       // L" -nosound", 0x10c105f8
-extern const TCHAR Str_DefaultRes[];    // L" -defaultres", 0x10c105dc
-extern const TCHAR Str_Ini[];           // L".ini", 0x10c108f4
-extern const TCHAR Str_NoMMX[];         // L" -nommx -nokni -nok6", 0x10c105b0
-extern const TCHAR Str_NoJoy[];         // L" -nojoy", 0x10c105a0
-extern const TCHAR Str_Open[];          // L"open", 0x10c10594
 
 // Check box control: the 0x4ed0/0x4e70 class used directly (size 0x94).
 typedef UnnamedBase_4e70 UnnamedCheckBox;
@@ -297,7 +288,7 @@ public:
 
 // RVA 0x6d90
 UnnamedDialog_6d90::UnnamedDialog_6d90(UnnamedObject *InOwner)
-    : UnnamedDialogBase_64d0(DialogName_6d90, InOwner, 0x7e5), OwnerWindow(InOwner),
+    : UnnamedDialogBase_64d0(L"ConfigPageSafeOptions", InOwner, 0x7e5), OwnerWindow(InOwner),
       NoSoundCheck(this, 0x454, UnnamedDelegate()), DefaultResCheck(this, 0x457, UnnamedDelegate()),
       IniCheck(this, 0x459, UnnamedDelegate()), NoMMXCheck(this, 0x45a, UnnamedDelegate()),
       NoJoyCheck(this, 0x45b, UnnamedDelegate())
@@ -323,17 +314,18 @@ INT UnnamedDialog_6d90::OnOk()
 {
     FString Params;
     if (NoSoundCheck.IsChecked())
-        Params += Str_NoSound;
+        Params += L" -nosound";
     if (DefaultResCheck.IsChecked())
-        Params += Str_DefaultRes;
+        Params += L" -defaultres";
     if (IniCheck.IsChecked())
-        GFileManager->Flush(*(FString(appPackage()) + Str_Ini), 0, 0);
+        GFileManager->Flush(*(FString(appPackage()) + L".ini"), 0, 0);
     if (NoMMXCheck.IsChecked())
-        Params += Str_NoMMX;
+        Params += L" -nommx -nokni -nok6";
     if (NoJoyCheck.IsChecked())
-        Params += Str_NoJoy;
-    TCHAR_CALL_OS(ShellExecuteX(0, Str_Open, LauncherGameExe, *Params, appBaseDir(), SW_SHOWNORMAL),
-                  ShellExecuteA(0, "open", TCHAR_TO_ANSI(LauncherGameExe), TCHAR_TO_ANSI(*Params), TCHAR_TO_ANSI(appBaseDir()), SW_SHOWNORMAL));
+        Params += L" -nojoy";
+    TCHAR_CALL_OS(ShellExecuteX(0, L"open", L"", *Params, appBaseDir(), SW_SHOWNORMAL),
+                  ShellExecuteA(0, "open", TCHAR_TO_ANSI(L""), TCHAR_TO_ANSI(*Params),
+                      TCHAR_TO_ANSI(appBaseDir()), SW_SHOWNORMAL));
     UnnamedObject *Owner = OwnerWindow;
     EndDialog((HWND)Owner->Field4, 0);
     return 0;
@@ -371,13 +363,15 @@ void Driver_6530(void **Memory, const TCHAR *Name, UnnamedObject *Owner)
 class Driver_DialogA : public UnnamedDialogBase_64d0
 {
 public:
-    Driver_DialogA(UnnamedObject *InOwner) : UnnamedDialogBase_64d0(DialogName_6d90, InOwner, 0x7e4) {}
+    Driver_DialogA(UnnamedObject *InOwner) : UnnamedDialogBase_64d0(L"ConfigPageSafeOptions",
+        InOwner, 0x7e4) {}
     ~Driver_DialogA() { ConditionalDestroy(); }
 };
 class Driver_DialogB : public UnnamedDialogBase_64d0
 {
 public:
-    Driver_DialogB(UnnamedObject *InOwner) : UnnamedDialogBase_64d0(DialogName_6d90, InOwner, 0x7e3) {}
+    Driver_DialogB(UnnamedObject *InOwner) : UnnamedDialogBase_64d0(L"ConfigPageSafeOptions",
+        InOwner, 0x7e3) {}
     ~Driver_DialogB() { ConditionalDestroy(); }
 };
 void Driver_64d0(void **Memory, UnnamedObject *Owner)

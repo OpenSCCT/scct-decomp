@@ -15,12 +15,6 @@ extern FOutputDevice *GError;
 extern UObject       *GObjTransientPkg;
 extern SOCKET         GSpareSockets[];
 
-// Three empty texts of the constructor: retail does not pool its literals, and these lie in the
-// zeroed data (0x10c92208, 0x10c9220c, 0x10c92210).
-extern const TCHAR NoAuthIDText[];
-extern const TCHAR NoHostText[];
-extern const TCHAR NoNameText[];
-
 // Guessed from the class they load: the package and the name of the configured driver.
 #define NAME_NetDriverPackage ((EName)0x19)
 #define NAME_NetDriverClass ((EName)0xd1)

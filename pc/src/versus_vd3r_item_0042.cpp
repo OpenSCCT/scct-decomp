@@ -58,11 +58,6 @@ ANSICHAR *winToANSI(ANSICHAR *ACh, const TCHAR *InUCh, INT Count);
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }
 
-// Retail keeps these literals in writable data.
-extern const TCHAR Text_WindowsFileReader[]; // L"WindowsFileReader"
-extern const TCHAR Text_WindowsFileWriter[]; // L"WindowsFileWriter"
-extern const TCHAR Text_CompressedArchive[]; // allocation tag of the compressed wrappers (0x10c109d8)
-
 class FOutputDevice;
 
 #pragma auto_inline(off)
@@ -107,8 +102,8 @@ FArchiveCompressedReader_9be0::FArchiveCompressedReader_9be0(FArchive *InInner)
     ArIsLoading = ArIsPersistent = 1;
     DWORD Sizes[2];
     Inner->Serialize(Sizes, sizeof(Sizes));
-    Buffer = (BYTE *)GMalloc->Malloc(Sizes[0], Text_CompressedArchive);
-    CompressedBuffer = (BYTE *)GMalloc->Malloc(Sizes[1], Text_CompressedArchive);
+    Buffer = (BYTE *)GMalloc->Malloc(Sizes[0], L"new");
+    CompressedBuffer = (BYTE *)GMalloc->Malloc(Sizes[1], L"new");
     Inner->Serialize(CompressedBuffer, Sizes[1]);
     Size = Total = Sizes[0];
     GMalloc->Free(CompressedBuffer);
@@ -158,9 +153,10 @@ FArchive *FFileManagerWindows::CreateFileReader(const TCHAR *Filename, DWORD Fla
         CreateFileA(TCHAR_TO_ANSI(Filename), GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL));
     if (Handle == INVALID_HANDLE_VALUE)
         return NULL;
-    FArchive *Reader = new(Text_WindowsFileReader) FArchiveFileReader(Handle, Error, GetFileSize(Handle, NULL));
+    FArchive *Reader = new(L"WindowsFileReader") FArchiveFileReader(Handle, Error,
+        GetFileSize(Handle, NULL));
     if (Compressed)
-        return new(Text_CompressedArchive) FArchiveCompressedReader_9be0(Reader);
+        return new(L"new") FArchiveCompressedReader_9be0(Reader);
     return Reader;
 }
 
@@ -180,9 +176,9 @@ FArchive *FFileManagerWindows::CreateFileWriter(const TCHAR *Filename, DWORD Fla
         return NULL;
     if (Flags & FILEWRITE_Append)
         Pos = SetFilePointer(Handle, 0, 0, FILE_END);
-    FArchive *Writer = new(Text_WindowsFileWriter) FArchiveFileWriter(Handle, Error, Pos);
+    FArchive *Writer = new(L"WindowsFileWriter") FArchiveFileWriter(Handle, Error, Pos);
     if (Compressed)
-        return new(Text_CompressedArchive) FArchiveCompressedWriter_9ee0(Writer);
+        return new(L"new") FArchiveCompressedWriter_9ee0(Writer);
     return Writer;
 }
 

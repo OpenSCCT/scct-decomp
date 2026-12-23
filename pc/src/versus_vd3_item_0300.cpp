@@ -61,7 +61,7 @@ inline void ShaderAppend(const char *Text) { while (*Text) *GShaderCursor++ = *T
 extern char GShaderLine[];
 extern char GShaderBuffer[];
 extern const char GShaderFmt0[], GShaderFmt1[], GShaderFmt2[], GShaderFmt3[], GShaderFmt4[];
-extern const char GShaderA[], GShaderB[], GShaderC[], GShaderD[], GShaderE[];
+extern const char GShaderA[], GShaderB[], GShaderC[], GShaderD[];
 extern DWORD GShaderVersion;
 long __stdcall UnnamedAssembleShader(char *Source, DWORD Usage, DWORD Version, DWORD *Handle);
 // RVA 0x5f7e0 (not part of this item); stand-in body.

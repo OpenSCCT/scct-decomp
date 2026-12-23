@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_globals.h"
 
 class FExec;
 
@@ -59,7 +60,6 @@ public:
 
 extern WLog *GLogWindow;
 extern FExec *GExec;
-extern UBOOL GIsRunning;
 
 // The loop object: the layout is that of its recorded constructor, 0x7c70.
 class FEngineLoop {

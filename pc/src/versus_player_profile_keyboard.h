@@ -1,6 +1,7 @@
 // versus_player_profile_keyboard.h -- what a keyboard configuration is read into and written from
 #pragma once
 #include "versus_player_profile_natives.h"
+#include "versus_core_config_cache.h"
 
 typedef unsigned int UINT;
 
@@ -27,17 +28,6 @@ inline TCHAR *winToUNICODE(TCHAR *Dest, const ANSICHAR *Text, INT Count)
 #define ANSI_TO_TCHAR(str) \
     winToUNICODE((TCHAR *)appAlloca(winGetSizeUNICODE(str) * sizeof(TCHAR)), str, \
                  winGetSizeUNICODE(str))
-
-class FConfigCache {
-public:
-    virtual void VirtualSlot00(); virtual void VirtualSlot01(); virtual void VirtualSlot02();
-    virtual void VirtualSlot03(); virtual void VirtualSlot04(); virtual void VirtualSlot05();
-    virtual void VirtualSlot06(); virtual void VirtualSlot07(); virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void SetString(const TCHAR *Section, INT unk_1, const TCHAR *Key, const TCHAR *Value,
-                           const TCHAR *Filename);      // +0x28
-};
-extern FConfigCache *GConfig;
 
 enum EFindName { FNAME_Find, FNAME_Add };
 

@@ -20,8 +20,6 @@ extern BYTE *GPropAddr;
 extern UObject *GPropObject;
 extern UProperty *GProperty;
 
-extern const TCHAR EmptyString[];                     // L"" (VA 0x10c10928)
-
 class FString {
 public:
     TCHAR *Data;
@@ -29,7 +27,7 @@ public:
     INT ArrayMax;
     FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
     ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? Data : EmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
 };
 
 class UObject {

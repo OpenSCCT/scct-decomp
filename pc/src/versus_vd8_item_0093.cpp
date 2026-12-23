@@ -10,8 +10,6 @@
 
 enum { INDEX_NONE = -1 };
 
-extern const TCHAR MemChunk_Tag[]; // L"MemChunk"
-
 template <class T> inline T Max(const T A, const T B)
 {
     return (A >= B) ? A : B;
@@ -283,7 +281,7 @@ BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     if (!Chunk)
     {
         INT DataSize = Max(MinSize, DefaultChunkSize - (INT)sizeof(FTaggedMemory));
-        Chunk = (FTaggedMemory *)GMalloc->Malloc(DataSize + sizeof(FTaggedMemory), MemChunk_Tag);
+        Chunk = (FTaggedMemory *)GMalloc->Malloc(DataSize + sizeof(FTaggedMemory), L"MemChunk");
         Chunk->DataSize = DataSize;
     }
     Chunk->Next = TopChunk;

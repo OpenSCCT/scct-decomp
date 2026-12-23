@@ -1,7 +1,6 @@
 // versus_windows_viewport_cursor.cpp -- the mouse cursor an editor viewport shows
 #include "versus_windows_viewport.h"
-
-extern UBOOL GIsSlowTask;
+#include "versus_core_globals.h"
 
 #define MAKEINTRESOURCE(Id) ((const TCHAR *)(Id))
 #define IDC_ARROW MAKEINTRESOURCE(32512)

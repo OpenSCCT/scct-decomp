@@ -3,10 +3,6 @@
 
 enum { ENGINE_MIN_NET_VERSION = 2000, ENGINE_VERSION = 2110 };
 
-// An empty text: retail does not pool its literals, and this one lies in the zeroed data
-// (0x10c92520).
-extern const TCHAR NoErrorText[];
-
 #define GAME_SERVICE_TIMEOUT 45.0f      // in seconds; the name is ours
 
 // UNetPendingLevel::UNetPendingLevel: takes over the driver the game service has a connection on,
@@ -14,7 +10,7 @@ extern const TCHAR NoErrorText[];
 UNetPendingLevel::UNetPendingLevel(UEngine *InEngine, const FURL &InURL)
     : UPendingLevel(InEngine, InURL)
 {
-    Error = NoErrorText;
+    Error = L"";
     NetDriver = 0;
 
     if (Engine->GameService && Engine->GameService->Client) {

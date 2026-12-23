@@ -19,8 +19,6 @@ struct FVector
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
 };
 
-extern const TCHAR MemChunk_Tag[];
-
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
@@ -205,7 +203,7 @@ BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     if (!Chunk)
     {
         INT DataSize = Max(MinSize, DefaultChunkSize - (INT)sizeof(FTaggedMemory));
-        Chunk = (FTaggedMemory *)appMalloc(DataSize + sizeof(FTaggedMemory), MemChunk_Tag);
+        Chunk = (FTaggedMemory *)appMalloc(DataSize + sizeof(FTaggedMemory), L"MemChunk");
         Chunk->DataSize = DataSize;
     }
     Chunk->Next = TopChunk;

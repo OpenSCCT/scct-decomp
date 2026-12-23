@@ -6,8 +6,7 @@
 #define SMALL_NUMBER (1.e-8f)
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
-extern const FLOAT InvRandMax;    // 1 / 32768, kept in a variable; name invented
-inline FLOAT appFrand() { return rand() * InvRandMax; }
+inline FLOAT appFrand() { return rand() / 32768.0f; }
 inline FLOAT appFmod(FLOAT A, FLOAT B) { return (FLOAT)fmod(A, B); }
 inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 

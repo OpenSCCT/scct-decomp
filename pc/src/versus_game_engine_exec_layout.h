@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
@@ -18,10 +19,6 @@ extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(int ExitCode);
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 inline INT appAtoi(const TCHAR *Text) { return _wtoi(Text); }
 inline INT appIsDigit(TCHAR c) { return c >= '0' && c <= '9'; }
-
-extern UBOOL GIsClient;
-extern UBOOL GIsServer;
-extern UBOOL GIsRequestingExit;
 
 // Asks the program to end.
 inline void appRequestExit()

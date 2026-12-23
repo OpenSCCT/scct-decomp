@@ -95,13 +95,6 @@ inline void FFrame::Step(UObject* Context, void* const Result)
 extern UClass GLoadingTextureClass;       // 0x10cbd8c8
 extern UClass GMapSettingsClass;          // 0x10cc9ed8
 
-extern const TCHAR GStrErrSuffixLoading[];  // 0x10c47a2c, L"_ERR"
-extern const TCHAR GStrLoadingTrue[];       // 0x10c47a38
-extern const TCHAR GStrLoadingFalse[];      // 0x10c47a40
-extern const TCHAR GStrLoadingFormat[];     // 0x10c47a48
-extern const TCHAR GStrErrSuffixSettings[]; // 0x10c47a6c, L"_ERR"
-extern const TCHAR GStrSettingsFormat[];    // 0x10c47a78
-
 class AActor : public UObject
 {
 public:
@@ -135,12 +128,12 @@ void ALevelInfo::execGetLevelLoading(FFrame& Stack, void* const Result)
 // ALevelInfo::GetLevelLoading (RVA 0x122b90)
 UObject* ALevelInfo::GetLevelLoading(FString MapName, BYTE bFlag, BYTE Index)
 {
-    if (appStricmp(*MapName.Right(4), GStrErrSuffixLoading) == 0)
+    if (appStricmp(*MapName.Right(4), L"?ERR") == 0)
         return NULL;
     if (XLevel)
     {
         TCHAR Buf[256];
-        appSprintf(Buf, GStrLoadingFormat, *MapName, bFlag ? GStrLoadingTrue : GStrLoadingFalse, Index);
+        appSprintf(Buf, L"%s-i.Loading%s%d", *MapName, bFlag ? L"DEF" : L"ATT", Index);
         return UObject::StaticLoadObject(&GLoadingTextureClass, NULL, Buf, NULL, 0x2002, NULL);
     }
     return NULL;
@@ -151,7 +144,7 @@ void ALevelInfo::execGetLevelSettings(FFrame& Stack, void* const Result)
 {
     P_GET_STR(MapName);
     P_FINISH;
-    if (appStricmp(*MapName.Right(4), GStrErrSuffixSettings) == 0)
+    if (appStricmp(*MapName.Right(4), L"?ERR") == 0)
     {
         *(UObject**)Result = NULL;
         return;
@@ -159,7 +152,7 @@ void ALevelInfo::execGetLevelSettings(FFrame& Stack, void* const Result)
     if (XLevel)
     {
         TCHAR Buf[256];
-        appSprintf(Buf, GStrSettingsFormat, *MapName);
+        appSprintf(Buf, L"%s-i.MapSettings", *MapName);
         *(UObject**)Result = UObject::StaticLoadObject(&GMapSettingsClass, NULL, Buf, NULL, 0x2002, NULL);
     }
     else

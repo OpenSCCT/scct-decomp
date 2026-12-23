@@ -1,8 +1,6 @@
 // versus_sbase_mission_disks.cpp -- how a mission picks the disks that are in play
 #include "versus_sbase_mission_types.h"
-
-// Set while script functions may be looked up. Descriptive name.
-extern UBOOL GIsScriptable;
+#include "versus_core_globals.h"
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 

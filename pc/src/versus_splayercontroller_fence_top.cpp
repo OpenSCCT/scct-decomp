@@ -2,8 +2,6 @@
 #include "versus_pawn_physics_layout.h"
 
 // How far above the pawn and below the fence top there has to be room. Names invented.
-extern const FLOAT GFenceTopRise;
-extern const FLOAT GFenceTopDrop;
 
 // The angles as the network sends them, without their two low bits. Name invented.
 inline FRotator RoundTurn(const FRotator &R)
@@ -38,7 +36,7 @@ UBOOL AController::TryFenceTop(FGeometricElement *Fence, const FVector &Arms,
         FCheckResult Hit(1.f);
         FVector Start = Pawn->Location;
         FVector End = Start;
-        End.Z += GFenceTopRise;
+        End.Z += 127.5f;
         FVector Extent(35.f, 35.f, 20.f);
         GetLevel()->SingleLineCheck(Hit, Pawn, End, Start, 0x2df, Extent);
         if (Hit.Time == 1.f) {
@@ -46,7 +44,7 @@ UBOOL AController::TryFenceTop(FGeometricElement *Fence, const FVector &Arms,
             GetLevel()->SingleLineCheck(Hit, Pawn, Start, End, 0x2df, Extent);
             if (Hit.Time == 1.f) {
                 End = Start;
-                End.Z -= GFenceTopDrop;
+                End.Z -= 198.25f;
                 GetLevel()->SingleLineCheck(Hit, Pawn, End, Start, 0x2df, Extent);
                 if (Hit.Time == 1.f) {
                     eventFenceTop(Top, Turn);

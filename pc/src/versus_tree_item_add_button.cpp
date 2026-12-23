@@ -11,8 +11,6 @@ extern "C" __declspec(dllimport) INT __stdcall GetTextExtentPoint32A(HDC DC, con
     TCHAR_CALL_OS(GetTextExtentPoint32W(DC, Text, Count, Size), \
         GetTextExtentPoint32A(DC, TCHAR_TO_ANSI(Text), Count, Size))
 
-extern const TCHAR NewTag[];         // L"new", the tag of every allocation here
-
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);
@@ -33,7 +31,7 @@ void FTreeItem::AddButton(const TCHAR *Text, FDelegate Action)
     GetTextExtentPoint32X(DC, Text, appStrlen(Text), &Size);
     ReleaseDC(*OwnerProperties, DC);
     INT Width = Size.cx + 2;
-    WCoolButton *Button = new(NewTag) WCoolButton(&OwnerProperties->List, 0, Action,
+    WCoolButton *Button = new(L"new") WCoolButton(&OwnerProperties->List, 0, Action,
         CBFF_ShowOver | CBFF_NoCenter);
     Buttons.AddItem(Button);
     Button->OpenWindow(1, Rect.Max.X - Width, Rect.Min.Y, Width, Rect.Height(), Text);

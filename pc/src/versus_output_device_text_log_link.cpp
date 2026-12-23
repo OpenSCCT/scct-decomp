@@ -5,6 +5,7 @@
 // Never a unit of its own.
 #include "versus_core_natives.h"
 #include "versus_malloc.h"
+#include "versus_core_globals.h"
 
 typedef char *va_list;
 #define va_start(List, Last) (List = (va_list)&Last + sizeof(Last))
@@ -13,7 +14,6 @@ extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Buffer, unsigned
                                                          const TCHAR *Format, va_list Args);
 
 extern UBOOL GNamesInitialized;
-extern TCHAR GCmdLine[];
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 
 // 0x121c0

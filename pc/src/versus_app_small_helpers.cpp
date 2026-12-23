@@ -11,7 +11,6 @@ __declspec(dllimport) int __cdecl rand();
 }
 #define RAND_MAX 0x7fff
 
-extern const TCHAR TimestampSeparator[];
 extern "C" __declspec(dllimport) INT __stdcall GetComputerNameW(TCHAR *Buffer, DWORD *Size);
 
 // appTimestamp: the date and the time in a buffer of its own.
@@ -20,7 +19,7 @@ const TCHAR *appTimestamp()
     static TCHAR Result[1024];
     *Result = 0;
     _wstrdate(Result);
-    wcscat(Result, TimestampSeparator);
+    wcscat(Result, L" ");
     _wstrtime(Result + wcslen(Result));
     return Result;
 }

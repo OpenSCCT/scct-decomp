@@ -30,7 +30,6 @@ ANSICHAR *appToAnsi(const TCHAR *Str, ANSICHAR *ACh);
 inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
 
-extern const TCHAR Tag_NameEntry[];     // L"NameEntry"
 extern const ANSICHAR NameLineFormat[]; // "%s \xa7 %i \xa7 %i\r\n", at 0x10c6f800
 
 enum { NAME_SIZE = 64, NAME_SEPARATOR = 0xa7 };
@@ -39,7 +38,7 @@ enum { NAME_SIZE = 64, NAME_SEPARATOR = 0xa7 };
 inline FNameEntry *NewNameEntry(const TCHAR *Name, DWORD Index, DWORD Flags, FNameEntry *HashNext)
 {
     FNameEntry *NameEntry = (FNameEntry *)GMalloc->Malloc(
-        sizeof(FNameEntry) - (NAME_SIZE - appStrlen(Name) - 1) * sizeof(TCHAR), Tag_NameEntry);
+        sizeof(FNameEntry) - (NAME_SIZE - appStrlen(Name) - 1) * sizeof(TCHAR), L"NameEntry");
     NameEntry->Index = Index;
     NameEntry->Flags = Flags;
     NameEntry->HashNext = HashNext;

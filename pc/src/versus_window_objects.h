@@ -11,6 +11,7 @@
 #include "windows_dispatch_types.h"
 #include "versus_malloc.h"
 #include "versus_core_notify_hook.h"
+#include "versus_core_config_cache.h"
 
 struct tagRECT {
     LONG left, top, right, bottom;
@@ -148,24 +149,6 @@ public:
     UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
     static TArray<FNameEntry *> Names;
 };
-
-class FConfigCache {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual const TCHAR *GetStr(const TCHAR *Section, UBOOL unk, const TCHAR *Key,
-        const TCHAR *Filename);
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void SetString(const TCHAR *Section, UBOOL unk, const TCHAR *Key, const TCHAR *Value,
-        const TCHAR *Filename);
-};
-extern FConfigCache *GConfig;
 
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }

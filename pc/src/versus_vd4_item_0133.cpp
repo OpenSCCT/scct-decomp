@@ -31,18 +31,15 @@ struct FSArray
     INT Add(INT Count);
 };
 
-extern const TCHAR FSArray_Tag[];      // L"FSArray"
-extern const TCHAR FSArray_AddTag[];   // L"FSArray::Add"
-
 // RVA 0x3e040 (work item 0139; defined here so the LTCG link sees it).
 __declspec(noinline) INT FSArray::Add(INT Count)
 {
     INT Index = Num;
     Num += Count;
     if (Data == 0) {
-        Data = Num > 0 ? (BYTE*)GMalloc->Malloc(Num, FSArray_AddTag) : 0;
+        Data = Num > 0 ? (BYTE*)GMalloc->Malloc(Num, L"FSArray::Add") : 0;
     } else {
-        Data = (BYTE*)GMalloc->Realloc(Data, Num, FSArray_Tag);
+        Data = (BYTE*)GMalloc->Realloc(Data, Num, L"FSArray");
     }
     return Index;
 }

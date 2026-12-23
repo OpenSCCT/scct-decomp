@@ -7,9 +7,6 @@
 #include "versus_malloc.h"
 
 
-// Allocation tag at 0x10c10984 (kept in writable .data by VC7.0).
-extern const TCHAR UnnamedArray_10bda0_Tag[];
-
 class FArray
 {
 public:
@@ -55,7 +52,7 @@ class UnnamedArray_10bda0 : public FArray
 public:
     UnnamedArray_10bda0() : FArray(4)
     {
-        Data = GMalloc->Malloc(ArrayMax * sizeof(FElement16_10bda0), UnnamedArray_10bda0_Tag);
+        Data = GMalloc->Malloc(ArrayMax * sizeof(FElement16_10bda0), L"FArray::Empty");
     }
 };
 

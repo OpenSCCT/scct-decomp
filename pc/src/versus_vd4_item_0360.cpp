@@ -37,7 +37,6 @@ __declspec(noinline) FUnnamed_9e370::FUnnamed_9e370(INT InA, const FVector &InB,
 {
 }
 
-extern const TCHAR MemChunk_Tag[]; // L"MemChunk"
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
@@ -64,7 +63,7 @@ __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     }
     if (!Chunk) {
         INT DataSize = Max(MinSize, DefaultChunkSize - (INT)sizeof(FTaggedMemory));
-        Chunk = (FTaggedMemory *)appMalloc(DataSize + sizeof(FTaggedMemory), MemChunk_Tag);
+        Chunk = (FTaggedMemory *)appMalloc(DataSize + sizeof(FTaggedMemory), L"MemChunk");
         Chunk->DataSize = DataSize;
     }
     Chunk->Next = TopChunk;

@@ -1,16 +1,17 @@
 // versus_ubi_lobby_connection.cpp -- the ubi.com library's connections to its lobby servers
-#include "versus_ubi_lobby_connection.h"
+#include "versus_ubi_connection.h"
+#include "versus_ubi_lobby_servers.h"
 
-// LobbyConnection::SetRoomServer: notes that a server has a room; an unknown server is added.
-bool LobbyConnection::SetRoomServer( int RoomId, int ServerId )
+// CLobbySrvConnectionList::AddRoom: notes that a server has a room; an unknown server is added.
+bool CLobbySrvConnectionList::AddRoom( int RoomId, int ServerId )
 {
     if ( !HasServer( ServerId ) ) {
-        AddServerAddress( ServerId, unk_10c74eec, 0 );
+        AddServer( ServerId, unk_10c74eec, 0 );
     }
 
-    UbiAddressMap::iterator Server = Servers.find( ServerId );
+    UbiAddressMap::iterator Server = Addresses.find( ServerId );
 
-    if ( Server == Servers.end() ) {
+    if ( Server == Addresses.end() ) {
         return false;
     }
 
@@ -25,12 +26,12 @@ bool LobbyConnection::SetRoomServer( int RoomId, int ServerId )
     return true;
 }
 
-// LobbyConnection::SetLobbyServer: takes a room from a server.
-bool LobbyConnection::SetLobbyServer( int RoomId, int ServerId )
+// CLobbySrvConnectionList::RemoveRoom: takes a room from a server.
+bool CLobbySrvConnectionList::RemoveRoom( int RoomId, int ServerId )
 {
-    UbiAddressMap::iterator Server = Servers.find( ServerId );
+    UbiAddressMap::iterator Server = Addresses.find( ServerId );
 
-    if ( Server != Servers.end() ) {
+    if ( Server != Addresses.end() ) {
         for ( ExtAlloc::list<int>::iterator Room = ( *Server ).second.Users.begin();
               Room != ( *Server ).second.Users.end(); ++Room ) {
             if ( *Room == RoomId ) {
@@ -42,49 +43,49 @@ bool LobbyConnection::SetLobbyServer( int RoomId, int ServerId )
     return false;
 }
 
-// LobbyConnection::RemoveServer: guess: confirms a known server.
-bool LobbyConnection::RemoveServer( int ServerId )
+// CLobbySrvConnectionList::CloseWhenEmpty: a known server is to be closed once its rooms are gone.
+bool CLobbySrvConnectionList::CloseWhenEmpty( int ServerId )
 {
-    UbiAddressMap::iterator Server = Servers.find( ServerId );
+    UbiAddressMap::iterator Server = Addresses.find( ServerId );
 
-    if ( Server == Servers.end() ) {
+    if ( Server == Addresses.end() ) {
         return false;
     }
     SendWaiting( ServerId );
-    bServerConfirmed = true;
-    ( *Server ).second.unk_84 = SERVER_CONFIRMED;
+    bClosing = true;
+    ( *Server ).second.unk_84 = ServerClosing;
     return true;
 }
 
-// LobbyConnection::CloseServer: closes the connection to a known server.
-bool LobbyConnection::CloseServer( int ServerId )
+// CLobbySrvConnectionList::Disconnect: closes the connection to a known server.
+bool CLobbySrvConnectionList::Disconnect( int ServerId )
 {
-    UbiAddressMap::iterator Server = Servers.find( ServerId );
+    UbiAddressMap::iterator Server = Addresses.find( ServerId );
 
-    if ( Server == Servers.end() ) {
+    if ( Server == Addresses.end() ) {
         return false;
     }
-    ( *Server ).second.unk_84 = SERVER_CLOSED;
+    ( *Server ).second.unk_84 = ServerUnknown;
     ( *Server ).second.unk_90 = 0;
     return RemoveConnection( ServerId );
 }
 
-// LobbyConnection::RemoveWaiting: deletes every message of the first list.
-void LobbyConnection::RemoveWaiting()
+// CLobbySrvConnectionList::ClearSent: deletes every message of the first list.
+void CLobbySrvConnectionList::ClearSent()
 {
-    ServerMessageList::iterator Message = Waiting.begin();
+    PendingMessages::iterator Message = Sent.begin();
 
-    while ( Message != Waiting.end() ) {
+    while ( Message != Sent.end() ) {
         delete ( *Message )->Data;
         delete *Message;
-        Message = Waiting.erase( Message );
+        Message = Sent.erase( Message );
     }
 }
 
-// LobbyConnection::RemoveReceived: deletes every message of the second list.
-void LobbyConnection::RemoveReceived()
+// CLobbySrvConnectionList::ClearReceived: deletes every message of the second list.
+void CLobbySrvConnectionList::ClearReceived()
 {
-    ServerMessageList::iterator Message = Received.begin();
+    PendingMessages::iterator Message = Received.begin();
 
     while ( Message != Received.end() ) {
         delete ( *Message )->Data;
@@ -93,29 +94,29 @@ void LobbyConnection::RemoveReceived()
     }
 }
 
-// LobbyConnection::HasServer
-bool LobbyConnection::HasServer( int ServerId )
+// CLobbySrvConnectionList::HasServer
+bool CLobbySrvConnectionList::HasServer( int ServerId )
 {
-    UbiAddressMap::iterator Server = Servers.find( ServerId );
+    UbiAddressMap::iterator Server = Addresses.find( ServerId );
 
-    return Server != Servers.end() ? true : false;
+    return Server != Addresses.end() ? true : false;
 }
 
-// LobbyConnection::IsConfirmed
-bool LobbyConnection::IsConfirmed( int ServerId )
+// CLobbySrvConnectionList::IsClosing
+bool CLobbySrvConnectionList::IsClosing( int ServerId )
 {
-    UbiAddressMap::iterator Server = Servers.find( ServerId );
+    UbiAddressMap::iterator Server = Addresses.find( ServerId );
 
-    if ( Server != Servers.end() && ( *Server ).second.unk_84 == SERVER_CONFIRMED ) {
+    if ( Server != Addresses.end() && ( *Server ).second.unk_84 == ServerClosing ) {
         return true;
     }
     return false;
 }
 
-// LobbyConnection::RemoveReceived: deletes the messages of one server.
-void LobbyConnection::RemoveReceived( int ServerId )
+// CLobbySrvConnectionList::RemoveReceived: deletes the messages of one server.
+void CLobbySrvConnectionList::RemoveReceived( int ServerId )
 {
-    ServerMessageList::iterator Message = Received.begin();
+    PendingMessages::iterator Message = Received.begin();
 
     while ( Message != Received.end() ) {
         if ( ( *Message )->ServerId == ServerId ) {
@@ -128,13 +129,13 @@ void LobbyConnection::RemoveReceived( int ServerId )
     }
 }
 
-// LobbyConnection::RemoveReceived: deletes the messages of one room of a server.
-void LobbyConnection::RemoveReceived( int ServerId, int RoomId )
+// CLobbySrvConnectionList::RemoveReceived: deletes the messages of one room of a server.
+void CLobbySrvConnectionList::RemoveReceived( int ServerId, int RoomId )
 {
-    ServerMessageList::iterator Message = Received.begin();
+    PendingMessages::iterator Message = Received.begin();
 
     while ( Message != Received.end() ) {
-        ServerMessageList::iterator Current = Message++;
+        PendingMessages::iterator Current = Message++;
 
         if ( ( *Current )->ServerId == ServerId && ( *Current )->RoomId == RoomId ) {
             delete ( *Current )->Data;

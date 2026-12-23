@@ -15,8 +15,6 @@
 enum { INDEX_NONE = -1 };
 enum { CLASS_IsAUProperty = 0x8000 };
 
-extern const TCHAR EmptyString[]; // 0x10c10928, TEXT("")
-
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 extern DWORD GCRCTable[256];
@@ -76,7 +74,7 @@ public:
     INT ArrayMax;
     FString(const FString &Other);
     ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? Data : EmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
     UBOOL operator==(const FString &Other) const { return appStricmp(**this, *Other) == 0; }
 };
 

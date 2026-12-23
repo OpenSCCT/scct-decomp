@@ -3,6 +3,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_d3d_shadow_globals.h"
 
 struct UnnamedSettings_7ebc0 {
     char unk_0[0x30e48];
@@ -31,7 +32,6 @@ struct UnnamedOwner_7ebc0 {
     UnnamedMenu_7ebc0 *Menu;        // 0x2af10
 };
 
-extern INT GShadowMapFormat;     // 0x10c78b74
 void __stdcall Unnamed_7dbd0(UnnamedOwner_7ebc0 *Owner);
 
 void __stdcall Unnamed_7ebc0(UnnamedOwner_7ebc0 *Owner)

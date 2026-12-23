@@ -18,9 +18,6 @@ template <class T> __declspec(noinline) T *Cast(UObject *Src)
 template USkeletalMesh *Cast<USkeletalMesh>(UObject *Src);
 template AEmitter *Cast<AEmitter>(UObject *Src);
 
-// 0x90de0
-extern const TCHAR NewTag[];
-
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 
 template <class T> __declspec(noinline) INT RemoveItem(TArray<T> &Array, const T &Item)
@@ -65,7 +62,7 @@ __declspec(noinline) void AActor::Invalidate()
 __declspec(noinline) FDynamicActor *AActor::GetDynamicActor()
 {
     if (!DynamicActor)
-        DynamicActor = new (NewTag) FDynamicActor(this);
+        DynamicActor = new (L"new") FDynamicActor(this);
     if (DynamicActor->Revision != RenderRevision)
         UpdateRenderLeaves();
     return DynamicActor;

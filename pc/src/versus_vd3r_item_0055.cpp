@@ -26,11 +26,6 @@ inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 inline TCHAR *appStrcpy(TCHAR *D, const TCHAR *S) { return wcscpy(D, S); }
 inline TCHAR FromAnsi(ANSICHAR In) { return (BYTE)In; }
 
-// Literals retail keeps in writable .data.
-extern const TCHAR FArray_ProtectedCstor[];   // "Farray::protectedcstor"
-extern const TCHAR appClipboardPaste_Empty1[]; // TEXT("") (no clipboard data)
-extern const TCHAR appClipboardPaste_Empty2[]; // TEXT("") (clipboard not opened)
-
 template<class T> class TArray {
 public:
     T *Data;
@@ -41,7 +36,7 @@ public:
         if (ArrayMax == 0)
             Data = 0;
         else
-            Data = (T *)GMalloc->Malloc(ArrayMax * sizeof(T), FArray_ProtectedCstor);
+            Data = (T *)GMalloc->Malloc(ArrayMax * sizeof(T), L"Farray::protectedcstor");
     }
     ~TArray();
     INT Num() const { return ArrayNum; }
@@ -117,12 +112,12 @@ __declspec(noinline) FString appClipboardPaste()
                     Ch(i) = FromAnsi(ACh[i]);
                 Result = &Ch(0);
             } else {
-                Result = appClipboardPaste_Empty1;
+                Result = L"";
             }
         }
         CloseClipboard();
     } else {
-        Result = appClipboardPaste_Empty2;
+        Result = L"";
     }
     return Result;
 }
@@ -138,30 +133,24 @@ ANSICHAR *winToANSI(ANSICHAR *ACh, const TCHAR *InUCh, INT Count);
 
 // Dispatch slot for the wide entry point.
 extern "C" __declspec(dllimport) HINSTANCE __stdcall ShellExecuteA(HWND, const ANSICHAR *, const ANSICHAR *, const ANSICHAR *, const ANSICHAR *, INT);
-extern const TCHAR appLaunchURL_Empty1[]; // TEXT("") for missing Parms
-extern const TCHAR appLaunchURL_Empty2[]; // TEXT("") directory
-extern const TCHAR appLaunchURL_Open[];   // TEXT("open")
-extern const TCHAR appLaunchURL_Failed[]; // error message
-extern const TCHAR appLaunchURL_Empty3[]; // TEXT("") success
 
 __declspec(noinline) void appLaunchURL(const TCHAR *URL, const TCHAR *Parms, FString *Error)
 {
     INT Code = (INT)TCHAR_CALL_OS(
-        slot_ShellExecuteW(0, appLaunchURL_Open, URL, Parms ? Parms : appLaunchURL_Empty1, appLaunchURL_Empty2, 1),
+        slot_ShellExecuteW(0, L"open", URL, Parms ? Parms : L"", L"", 1),
         ShellExecuteA(0, "open", TCHAR_TO_ANSI(URL), Parms ? TCHAR_TO_ANSI(Parms) : "", "", 1));
     if (Error)
-        *Error = Code <= 32 ? appLaunchURL_Failed : appLaunchURL_Empty3;
+        *Error = Code <= 32 ? L"Failed launching URL" : L"";
 }
 
 extern "C" __declspec(dllimport) int __stdcall CreateProcessA(const ANSICHAR *, ANSICHAR *, SECURITY_ATTRIBUTES *, SECURITY_ATTRIBUTES *, UBOOL, DWORD,
                                                           void *, const ANSICHAR *, void *, PROCESS_INFORMATION *);
 INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
-extern const TCHAR appCreateProc_Fmt[]; // TEXT("%s %s")
 
 __declspec(noinline) void *appCreateProc(const TCHAR *URL, const TCHAR *Parms)
 {
     TCHAR CommandLine[1024];
-    appSprintf(CommandLine, appCreateProc_Fmt, URL, Parms);
+    appSprintf(CommandLine, L"%s %s", URL, Parms);
     PROCESS_INFORMATION ProcInfo;
     SECURITY_ATTRIBUTES Attr;
     Attr.nLength = sizeof(SECURITY_ATTRIBUTES);

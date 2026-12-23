@@ -16,13 +16,12 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_config_cache.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
-
-extern const TCHAR EmptyString[]; // 0x10c10928, TEXT("")
 
 class FFileManager
 {
@@ -53,7 +52,7 @@ public:
     FString(const TCHAR *In); // 0x46c0
     FString(const FString &Other); // 0x4640
     ~FString();               // 0x48b0
-    const TCHAR *operator*() const { return ArrayNum ? Data : EmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
     UBOOL operator==(const TCHAR *Other) const { return _wcsicmp(**this, Other) == 0; }
     UBOOL operator==(const FString &Other) const { return _wcsicmp(**this, *Other) == 0; }
 };
@@ -286,12 +285,6 @@ public:
     };
 };
 
-class FConfigCache
-{
-public:
-    virtual void VirtualSlot0();
-};
-
 class FConfigCacheIni : public FConfigCache, public TMapBase
 {
 public:
@@ -299,6 +292,7 @@ public:
     FString UserIni;   // 0x24
     FConfigFile *Find(const TCHAR *InFilename, UBOOL CreateIfNotFound);
     void Flush(UBOOL Read, const TCHAR *Filename);
+    ~FConfigCacheIni();
 };
 
 FConfigFile *FConfigCacheIni::Find(const TCHAR *InFilename, UBOOL CreateIfNotFound)
@@ -327,7 +321,7 @@ FConfigFile *FConfigCacheIni::Find(const TCHAR *InFilename, UBOOL CreateIfNotFou
         case 1: wcscpy(PlatformFilename, L"PSX2\\"); break;
         case 2: wcscpy(PlatformFilename, L"XBOX\\"); break;
         case 3: wcscpy(PlatformFilename, L"_PC_\\"); break;
-        default: wcscpy(PlatformFilename, EmptyString); break;
+        default: wcscpy(PlatformFilename, L""); break;
         }
         wcscat(PlatformFilename, Filename);
         if (GFileManager->FileSize(PlatformFilename) >= 0)
@@ -365,9 +359,12 @@ void FConfigCacheIni::Flush(UBOOL Read, const TCHAR *Filename)
 }
 
 // Scaffolding for the link, not part of the unit.
+// FConfigCacheIni::~FConfigCacheIni, RVA 0x10480
+FConfigCacheIni::~FConfigCacheIni()
+{
+    Flush(1, 0);
+}
 void Escape(void *);
-// Retail reaches Flush through the FConfigCache vtable, so its address is taken.
-void EscapeFlush(void (FConfigCacheIni::*)(UBOOL, const TCHAR *));
 void EscapeFind(FConfigFile *(FConfigCacheIni::*)(const TCHAR *, UBOOL));
 void Driver_10540()
 {
@@ -379,5 +376,6 @@ void Driver_10540()
 void Driver_10770()
 {
     Escape(&GMalloc);
-    EscapeFlush(&FConfigCacheIni::Flush);
+    // Retail reaches Flush through the table too, which the destructor refers to.
+    static_cast<FConfigCacheIni *>(GConfig)->FConfigCacheIni::~FConfigCacheIni();
 }

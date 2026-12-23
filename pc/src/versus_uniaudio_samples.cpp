@@ -40,7 +40,7 @@ __forceinline INT FSArray::Add(INT Count, INT ElementSize)
         Data = ArrayNum * ElementSize > 0 ? GMalloc->Malloc(ArrayNum * ElementSize, FSArrayAddTag)
                                           : 0;
     else
-        Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, FSArray_Tag);
+        Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
     return Index;
 }
 

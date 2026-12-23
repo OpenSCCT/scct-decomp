@@ -25,8 +25,6 @@ template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B;
 
 // ---- FMemStack (from pc/src/versus_vd3_item_0234.cpp) ----
 
-extern const TCHAR MemChunk_Tag[];
-
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 
 // Retail 0x577c0, reproduced so LTCG uses its custom calling convention (edi=this, eax=MinSize).
@@ -45,7 +43,7 @@ BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     if (!Chunk)
     {
         INT DataSize = Max(MinSize, DefaultChunkSize - (INT)sizeof(FTaggedMemory));
-        Chunk = (FTaggedMemory *)appMalloc(DataSize + sizeof(FTaggedMemory), MemChunk_Tag);
+        Chunk = (FTaggedMemory *)appMalloc(DataSize + sizeof(FTaggedMemory), L"MemChunk");
         Chunk->DataSize = DataSize;
     }
     Chunk->Next = TopChunk;

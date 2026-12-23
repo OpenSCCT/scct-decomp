@@ -1,10 +1,6 @@
 // versus_object_dependency_archive.cpp -- listing the objects that an object needs from elsewhere
 #include "versus_object_archives.h"
 
-// Texts that retail keeps in writable data.
-extern const TCHAR ReferencesFormatText[];      // "   %s references:"
-extern const TCHAR ReferenceFormatText[];       // "      %s"
-
 extern const TCHAR FullNameClassFormat[];       // "%s "
 extern const TCHAR FullNameNone[];              // "None"
 extern TCHAR PathResult[];
@@ -31,8 +27,8 @@ FArchive &FDependencyArchive::operator<<(UObject *&Object)
                 break;
         if (i == Excluded.Num()) {
             if (!bListed)
-                Output.Logf(ReferencesFormatText, Object->GetFullName());
-            Output.Logf(ReferenceFormatText, Object->GetFullName());
+                Output.Logf(L"   %s references:", Object->GetFullName());
+            Output.Logf(L"      %s", Object->GetFullName());
             bListed = 1;
         }
     }

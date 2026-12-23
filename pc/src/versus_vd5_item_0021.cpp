@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_globals.h"
 
 
 // Event names passed to Logf; the FName indices 0x237 / 0x246 are not
@@ -96,12 +97,6 @@ public:
 const TCHAR* ReadToken( const TCHAR* Buffer, TCHAR* String, INT MaxLen, UBOOL DottedNames ); // RVA 0x53ec0
 INT ExtractNumberMarker_11960( TCHAR* Str );               // RVA 0x11960
 
-extern const TCHAR Text_None[];                  // 0x10c5183c "None"
-extern const TCHAR Text_UnresolvedRef[];         // 0x10c51848 "%s: unresolved reference to '%s'"
-extern const TCHAR Text_UnresolvedCast[];        // 0x10c5188c "%s: unresolved cast in '%s'"
-extern const TCHAR Text_BadCast[];               // 0x10c518c4 "%s: bad cast in '%s'"
-extern const TCHAR Text_UnresolvedRef2[];        // 0x10c518f0 "%s: unresolved reference to '%s'"
-
 // RVA 0x55300
 const TCHAR* UObjectProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT PortFlags ) const
 {
@@ -110,7 +105,7 @@ const TCHAR* UObjectProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 	if( !Buffer )
 		return 0;
 	ExtractNumberMarker_11960( Temp );
-	if( _wcsicmp( Temp, Text_None ) == 0 )
+	if( _wcsicmp( Temp, L"None" ) == 0 )
 	{
 		*(UObject**)Data = 0;
 	}
@@ -125,7 +120,7 @@ const TCHAR* UObjectProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 			if( !*(UObject**)Data )
 			{
 				if( PortFlags & PPF_CheckReferences )
-					GWarn->Logf( NAME_Error, Text_UnresolvedRef, GetFullName(), InBuffer );
+					GWarn->Logf( NAME_Error, L"%s: unresolved reference to '%s'", GetFullName(), InBuffer );
 				return 0;
 			}
 		}
@@ -140,7 +135,7 @@ const TCHAR* UObjectProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 			if( !ObjectClass )
 			{
 				if( PortFlags & PPF_CheckReferences )
-					GWarn->Logf( NAME_Warning, Text_UnresolvedCast, GetFullName(), InBuffer );
+					GWarn->Logf( NAME_Warning, L"%s: unresolved cast in '%s'", GetFullName(), InBuffer );
 				return 0;
 			}
 			ExtractNumberMarker_11960( Other );
@@ -149,11 +144,11 @@ const TCHAR* UObjectProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 			if( !Obj )
 				Obj = StaticLoadObject( ObjectClass, 0, Other, 0, LOAD_NoWarn, 0 );
 			if( Obj && (PortFlags & PPF_CheckReferences) && !Obj->GetClass()->IsChildOf( PropertyClass ) )
-				GWarn->Logf( NAME_Warning, Text_BadCast, GetFullName(), InBuffer );
+				GWarn->Logf( NAME_Warning, L"%s: bad cast in '%s'", GetFullName(), InBuffer );
 			if( !Obj )
 			{
 				if( PortFlags & PPF_CheckReferences )
-					GWarn->Logf( NAME_Error, Text_UnresolvedRef2, GetFullName(), InBuffer );
+					GWarn->Logf( NAME_Error, L"%s: unresolved reference to '%s'", GetFullName(), InBuffer );
 				*(UObject**)Data = Obj;
 				return 0;
 			}
@@ -389,7 +384,6 @@ extern "C" __declspec(dllimport) int __cdecl _vsnwprintf( TCHAR*, unsigned int, 
 extern "C" __declspec(dllimport) int __cdecl _wcsnicmp( const TCHAR*, const TCHAR*, unsigned int );
 extern DWORD FName_Initialized;
 extern const TCHAR Logf_Tag[];
-extern TCHAR GCmdLine[];
 extern const TCHAR Text_LogFlush_11850[];
 __declspec(noinline) const TCHAR* appStrfind( const TCHAR* Str, const TCHAR* Find )
 {

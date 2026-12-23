@@ -12,7 +12,7 @@ void FConfigFile::WriteToText(FString &Text)
         Text += FString::Printf(L"[%s]\r\n", *It.Key());
         for (FConfigSection::TIterator It2(It.Value()); It2; ++It2)
             Text += FString::Printf(L"%s=%s\r\n", *It2.Key(), *It2.Value());
-        Text += FString::Printf(LineTerminator);
+        Text += FString::Printf(L"\r\n");
     }
 }
 

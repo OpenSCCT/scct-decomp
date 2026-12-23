@@ -102,7 +102,6 @@ class UI3DL2Listener;
 class FSceneNode;
 struct FListenerProperties;
 
-extern const TCHAR FSArray_Tag[];                           // L"FSArray"
 extern const TCHAR FSArrayAddTag[];                         // L"FSArray::Add"
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, size_t Count);
 
@@ -133,7 +132,7 @@ public:
                 GMalloc->Free(Data);
                 Data = 0;
             } else {
-                Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, FSArray_Tag);
+                Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
             }
         }
     }
@@ -145,7 +144,7 @@ public:
             Data = ArrayNum * ElementSize > 0
                 ? GMalloc->Malloc(ArrayNum * ElementSize, FSArrayAddTag) : 0;
         else
-            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, FSArray_Tag);
+            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
         return Index;
     }
     INT __stdcall AddZeroed(INT ElementSize, INT Count);    // RVA 0x53e20
@@ -186,7 +185,7 @@ public:
             GMalloc->Free(Data);
             Data = 0;
         } else {
-            Data = GMalloc->Realloc(Data, ArrayNum * sizeof(T), FSArray_Tag);
+            Data = GMalloc->Realloc(Data, ArrayNum * sizeof(T), L"FSArray");
         }
     }
 };

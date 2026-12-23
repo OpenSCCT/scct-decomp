@@ -29,8 +29,6 @@ inline void appFree(void *Ptr) { GMalloc->Free(Ptr); }
 
 BYTE appCeilLogTwo(DWORD Arg);                        // RVA 0x12050
 
-extern const TCHAR EmptyString[];                     // L"" (VA 0x10c10928)
-
 class FString {
 public:
     TCHAR *Data;
@@ -38,7 +36,7 @@ public:
     INT ArrayMax;
     FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
     ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? Data : EmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
 };
 
 struct FColor {

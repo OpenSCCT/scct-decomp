@@ -8,6 +8,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_config_cache.h"
+#include "versus_core_globals.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -129,20 +131,6 @@ public:
 class FConfigSection : public TMultiMap_FString {
 };
 
-class FConfigCache {
-public:
-    virtual void Virtual0() = 0;
-    virtual void Virtual1() = 0;
-    virtual void Virtual2() = 0;
-    virtual const TCHAR *GetStr(const TCHAR *Section, UBOOL bUnknown, const TCHAR *Key,
-        const TCHAR *Filename) = 0;
-    virtual void Virtual4() = 0;
-    virtual FConfigSection *GetSection(const TCHAR *Section, INT unk_1, UBOOL bForce,
-        UBOOL bConst, const TCHAR *Filename) = 0;
-};
-extern FConfigCache *GConfig;
-
-extern TCHAR GCmdLine[];
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen);
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FString &Value);

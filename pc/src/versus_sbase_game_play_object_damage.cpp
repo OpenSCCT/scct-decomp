@@ -13,8 +13,7 @@ extern "C" int __cdecl abs(int);
 
 inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 extern "C" __declspec(dllimport) int __cdecl rand();
-extern const FLOAT InvRandMax;      // 1 / 32768, kept in a variable; name invented
-inline FLOAT appFrand() { return rand() * InvRandMax; }
+inline FLOAT appFrand() { return rand() / 32768.0f; }
 inline INT Square(INT A) { return A * A; }
 inline FLOAT Square(FLOAT A) { return A * A; }
 

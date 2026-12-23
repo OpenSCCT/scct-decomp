@@ -1,6 +1,7 @@
 // versus_config_cache_find.cpp -- finding a configuration file in the cache, or loading it
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_config_cache.h"
 
 extern "C" {
 __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -12,14 +13,6 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
 inline TCHAR *appStrcat(TCHAR *Dest, const TCHAR *Src) { return wcscat(Dest, Src); }
 inline INT appStrlen(const TCHAR *Text) { return (INT)wcslen(Text); }
-
-// Literals that retail keeps in writable data, one copy for each use.
-extern const TCHAR IniExtensionText[];      // ".ini"
-extern const TCHAR UserIniText[];           // "User.ini"
-extern const TCHAR SystemIniText[];         // "System.ini"
-extern const TCHAR PS2FolderText[];         // "PSX2\\"
-extern const TCHAR XboxFolderText[];        // "XBOX\\"
-extern const TCHAR PCFolderText[];          // "_PC_\\"
 
 class FFileManager {
 public:
@@ -87,11 +80,6 @@ public:
     INT HashCount;
 };
 
-class FConfigCache {
-public:
-    virtual void VirtualSlot0() = 0;
-};
-
 class FConfigCacheIni : public FConfigCache, public TMapFConfigFile {
 public:
     FConfigFile *Find(const TCHAR *InFilename, UBOOL CreateIfNotFound);
@@ -108,24 +96,24 @@ FConfigFile *FConfigCacheIni::Find(const TCHAR *InFilename, UBOOL CreateIfNotFou
     appStrcpy(Filename, InFilename ? InFilename : *SystemIni);
     INT Length = appStrlen(Filename);
     if (Length < 5 || (Filename[Length - 4] != '.' && Filename[Length - 5] != '.'))
-        appStrcat(Filename, IniExtensionText);
+        appStrcat(Filename, L".ini");
 
-    if (appStricmp(Filename, UserIniText) == 0)
+    if (appStricmp(Filename, L"User.ini") == 0)
         appStrcpy(Filename, *UserIni);
-    else if (appStricmp(Filename, SystemIniText) == 0)
+    else if (appStricmp(Filename, L"System.ini") == 0)
         appStrcpy(Filename, *SystemIni);
 
     if (GSys) {
         TCHAR PlatformFilename[256];
         switch (GSys->Platform) {
         case PLATFORM_PS2:
-            appStrcpy(PlatformFilename, PS2FolderText);
+            appStrcpy(PlatformFilename, L"PSX2\\");
             break;
         case PLATFORM_Xbox:
-            appStrcpy(PlatformFilename, XboxFolderText);
+            appStrcpy(PlatformFilename, L"XBOX\\");
             break;
         case PLATFORM_PC:
-            appStrcpy(PlatformFilename, PCFolderText);
+            appStrcpy(PlatformFilename, L"_PC_\\");
             break;
         default:
             appStrcpy(PlatformFilename, L"");

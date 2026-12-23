@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_message_box.h"
+#include "versus_core_globals.h"
 
 typedef struct HWND__ *HWND;
 enum { SW_HIDE = 0, WM_COMMAND = 0x111, IDYES = 6 };
@@ -17,8 +18,6 @@ __declspec(dllimport) INT __cdecl _vsnwprintf(TCHAR *Dest, unsigned int Count,
 }
 __declspec(dllimport) long __stdcall SendMessageX(struct HWND__ *Window, unsigned int Message,
                                                   unsigned int wParam, long lParam);
-extern UBOOL GIsClient;
-extern UBOOL GIsSlowTask;
 
 class FProgressWindow {
 public:

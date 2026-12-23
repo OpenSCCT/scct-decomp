@@ -156,9 +156,9 @@ void Escape(const void *Pointer);
 void Driver_setup_small(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
-    Setups[0] = new(D3DMaterialStateTag) FD3DSetup58;
-    Setups[1] = new(D3DMaterialStateTag) FD3DSetup64;
-    Setups[2] = new(D3DMaterialStateTag) FD3DSetup7c;
-    Setups[3] = new(D3DMaterialStateTag) FD3DSetup4c;
-    Setups[4] = new(D3DMaterialStateTag) FD3DSetup50;
+    Setups[0] = new(L"D3DMaterialState") FD3DSetup58;
+    Setups[1] = new(L"D3DMaterialState") FD3DSetup64;
+    Setups[2] = new(L"D3DMaterialState") FD3DSetup7c;
+    Setups[3] = new(L"D3DMaterialState") FD3DSetup4c;
+    Setups[4] = new(L"D3DMaterialState") FD3DSetup50;
 }

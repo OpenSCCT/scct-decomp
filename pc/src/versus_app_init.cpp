@@ -1,6 +1,7 @@
 // versus_app_init.cpp -- the engine core's start-up
 #include "versus_core_misc.h"
 #include "versus_core_memory.h"
+#include "versus_core_globals.h"
 
 // The parts of the core this start-up brings up in turn.
 class FFileManager {
@@ -21,21 +22,7 @@ public:
     virtual UBOOL SetDefaultDirectory(const TCHAR *Directory) = 0;
 };
 
-class FConfigCacheIni : public FConfigCache {
-public:
-    virtual void Virtual4() = 0;
-    virtual void Virtual5() = 0;
-    virtual void Virtual6() = 0;
-    virtual void Virtual7() = 0;
-    virtual void Virtual8() = 0;
-    virtual void Virtual9() = 0;
-    virtual void Virtual10() = 0;
-    virtual void Virtual11() = 0;
-    virtual void Virtual12() = 0;
-    virtual void Virtual13() = 0;
-    virtual void Init(const TCHAR *System, const TCHAR *User, UBOOL bRequire) = 0;
-};
-FConfigCacheIni *CreateConfigCache();
+FConfigCache *CreateConfigCache();
 
 class FSharedTable {
 public:
@@ -55,7 +42,6 @@ public:
 void SetLanguage(const TCHAR *Language);
 
 extern FFileManager *GFileManager;
-extern FConfigCacheIni *GConfigCache;
 extern FOutputDevice *GLog;
 extern FOutputDevice *GError;
 extern FOutputDevice *GWarn;
@@ -64,7 +50,6 @@ extern BYTE GCeilLogTable[257];
 extern TCHAR GErrorHist[];
 extern TCHAR GIni[1024];
 extern TCHAR GUserIni[];
-extern UBOOL GIsStrict;
 extern FSharedTable *GSharedTable;
 
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
@@ -132,9 +117,9 @@ void appInit(const TCHAR *Package, const TCHAR *CmdLine, FMalloc *Malloc,
     if (!Parse(GCmdLine, L"INI=", GIni, 1024))
         wcscpy(GIni, L"Default.ini");
     GFileManager->FileSize(GIni);
-    GConfigCache = CreateConfigCache();
-    GConfigCache->Init(GIni, GUserIni, 1);
-    const TCHAR *Language = GConfigCache->GetStr(L"Engine.Engine", 0, L"Language", 0);
+    GConfig = CreateConfigCache();
+    GConfig->Init(GIni, GUserIni, 1);
+    const TCHAR *Language = GConfig->GetStr(L"Engine.Engine", 0, L"Language", 0);
     if (Language)
         SetLanguage(Language);
     UObject::StaticInit();

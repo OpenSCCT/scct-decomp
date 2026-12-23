@@ -41,8 +41,6 @@ struct FColor {
     };
 };
 
-extern const TCHAR D3DMaterialStateTag[];       // L"D3DMaterialState"
-
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);

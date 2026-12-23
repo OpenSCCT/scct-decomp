@@ -10,7 +10,7 @@ clGLClient::clGLClient()
     if ( !bClientExists ) {
         bClientExists = true;
     }
-    Clients = static_cast<UbiClientsWithSetters*>( new UbiClients );
+    Clients = new UbiClients;
     Clients->SetLoginCallbacks( this );
     Clients->SetFriendsCallbacks( this );
     Clients->SetLobbyCallbacks( this );
@@ -69,21 +69,21 @@ bool clGLClient::OpenLobby( const char* Name, signed char Flag, unsigned short L
 }
 
 // clGLClient::SendLobbyRequest0c: asks the lobby for a new room.
-bool clGLClient::SendLobbyRequest0c( int ServerId, int RoomId, const char* Name,
+bool clGLClient::SendLobbyRequest0c( int RoomId, int ServerId, const char* Name,
     const char* Password, unsigned short Kind, unsigned short First, unsigned short Second,
     const char* Block, int BlockSize, const char* SecondBlock, int SecondBlockSize,
     const char* Third, const char* Fourth, const char* Fifth )
 {
-    return Clients->SendLobbyRequest0c( ServerId, RoomId, Name, Password, Kind, First, Second,
+    return Clients->SendLobbyRequest0c( RoomId, ServerId, Name, Password, Kind, First, Second,
         Block, BlockSize, SecondBlock, SecondBlockSize, Third, Fourth, Fifth );
 }
 
 // clGLClient::SendLobbyRequest1f: changes the settings of a room.
-bool clGLClient::SendLobbyRequest1f( int ServerId, int RoomId, signed char unk_a2,
+bool clGLClient::SendLobbyRequest1f( int RoomId, int ServerId, signed char unk_a2,
     signed char unk_a3, signed char unk_a4, int unk_a5, int unk_a6, const char* Text,
     const void* Block, int BlockSize, const void* SecondBlock, int SecondBlockSize )
 {
-    return Clients->SendLobbyRequest1f( ServerId, RoomId, unk_a2, unk_a3, unk_a4, unk_a5,
+    return Clients->SendLobbyRequest1f( RoomId, ServerId, unk_a2, unk_a3, unk_a4, unk_a5,
         unk_a6, Text, Block, BlockSize, SecondBlock, SecondBlockSize );
 }
 

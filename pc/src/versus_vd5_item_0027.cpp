@@ -58,115 +58,6 @@ public:
 };
 extern FStats GStats;
 
-// Retail keeps these literals in writable .data, so they are declared here.
-
-extern const TCHAR D3DStatsSection_NumPrimitives[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_NumPrimitives[]; // L"NumPrimitives"
-extern const TCHAR D3DStatsSection_NumSVPVertices[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_NumSVPVertices[]; // L"NumSVPVertices"
-extern const TCHAR D3DStatsSection_NumTextures[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_NumTextures[]; // L"NumTextures"
-extern const TCHAR D3DStatsSection_Textures[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_Textures[]; // L"Textures"
-extern const TCHAR D3DStatsSection_TotalResources[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_TotalResources[]; // L"Total Resources"
-extern const TCHAR D3DStatsSection_PushState_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_PushState_Count[]; // L"PushState"
-extern const TCHAR D3DStatsSection_PushState_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_PushState_Cycles[]; // L"PushState"
-extern const TCHAR D3DStatsSection_PopState_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_PopState_Count[]; // L"PopState"
-extern const TCHAR D3DStatsSection_PopState_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_PopState_Cycles[]; // L"PopState"
-extern const TCHAR D3DStatsSection_SetRenderTarget_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_SetRenderTarget_Count[]; // L"SetRenderTarget"
-extern const TCHAR D3DStatsSection_SetRenderTarget_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_SetRenderTarget_Cycles[]; // L"SetRenderTarget"
-extern const TCHAR D3DStatsSection_SetMaterial_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_SetMaterial_Count[]; // L"SetMaterial"
-extern const TCHAR D3DStatsSection_SetMaterial_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_SetMaterial_Cycles[]; // L"SetMaterial"
-extern const TCHAR D3DStatsSection_SetMaterialBlending_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_SetMaterialBlending_Count[]; // L"SetMaterialBlending"
-extern const TCHAR D3DStatsSection_SetMaterialBlending_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_SetMaterialBlending_Cycles[]; // L"SetMaterialBlending"
-extern const TCHAR D3DStatsSection_SetVertexStream_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_SetVertexStream_Count[]; // L"SetVertexStream"
-extern const TCHAR D3DStatsSection_SetVertexStream_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_SetVertexStream_Cycles[]; // L"SetVertexStream"
-extern const TCHAR D3DStatsSection_SetDynStream_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_SetDynStream_Count[]; // L"SetDynStream"
-extern const TCHAR D3DStatsSection_SetDynStream_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_SetDynStream_Cycles[]; // L"SetDynStream"
-extern const TCHAR D3DStatsSection_SetIB_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_SetIB_Count[]; // L"SetIB"
-extern const TCHAR D3DStatsSection_SetIB_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_SetIB_Cycles[]; // L"SetIB"
-extern const TCHAR D3DStatsSection_SetDynIB_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_SetDynIB_Count[]; // L"SetDynIB"
-extern const TCHAR D3DStatsSection_SetDynIB_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_SetDynIB_Cycles[]; // L"SetDynIB"
-extern const TCHAR D3DStatsSection_DrawPrimitive_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_DrawPrimitive_Count[]; // L"DrawPrimitive"
-extern const TCHAR D3DStatsSection_DrawPrimitive_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_DrawPrimitive_Cycles[]; // L"DrawPrimitive"
-extern const TCHAR D3DStatsSection_Lock_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_Lock_Count[]; // L"Lock"
-extern const TCHAR D3DStatsSection_Lock_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_Lock_Cycles[]; // L"Lock"
-extern const TCHAR D3DStatsSection_Unlock_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_Unlock_Count[]; // L"Unlock"
-extern const TCHAR D3DStatsSection_Unlock_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_Unlock_Cycles[]; // L"Unlock"
-extern const TCHAR D3DStatsSection_Present_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_Present_Count[]; // L"Present"
-extern const TCHAR D3DStatsSection_Present_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_Present_Cycles[]; // L"Present"
-extern const TCHAR D3DStatsSection_StateChanges_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_StateChanges_Count[]; // L"StateChanges"
-extern const TCHAR D3DStatsSection_StateChanges_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_StateChanges_Cycles[]; // L"StateChanges"
-extern const TCHAR D3DStatsSection_TextureChanges_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_TextureChanges_Count[]; // L"TextureChanges"
-extern const TCHAR D3DStatsSection_TextureChanges_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_TextureChanges_Cycles[]; // L"TextureChanges"
-extern const TCHAR D3DStatsSection_TransformChanges_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_TransformChanges_Count[]; // L"TransformChanges"
-extern const TCHAR D3DStatsSection_TransformChanges_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_TransformChanges_Cycles[]; // L"TransformChanges"
-extern const TCHAR D3DStatsSection_LightChanges_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_LightChanges_Count[]; // L"LightChanges"
-extern const TCHAR D3DStatsSection_LightChanges_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_LightChanges_Cycles[]; // L"LightChanges"
-extern const TCHAR D3DStatsSection_LightSet_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_LightSet_Count[]; // L"LightSet"
-extern const TCHAR D3DStatsSection_LightSet_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_LightSet_Cycles[]; // L"LightSet"
-extern const TCHAR D3DStatsSection_Clear_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_Clear_Count[]; // L"Clear"
-extern const TCHAR D3DStatsSection_Clear_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_Clear_Cycles[]; // L"Clear"
-extern const TCHAR D3DStatsSection_DynVBLock_Count[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_DynVBLock_Count[]; // L"DynVBLock"
-extern const TCHAR D3DStatsSection_DynVBLock_Cycles[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_DynVBLock_Cycles[]; // L"DynVBLock"
-extern const TCHAR D3DStatsSection_DynVBDiscards[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_DynVBDiscards[]; // L"DynVBDiscards"
-extern const TCHAR D3DStatsSection_DynVBBytes[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_DynVBBytes[]; // L"DynVBBytes"
-extern const TCHAR D3DStatsSection_DynIBBytes[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_DynIBBytes[]; // L"DynIBBytes"
-extern const TCHAR D3DStatsSection_NumVertexStreams[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_NumVertexStreams[]; // L"NumVertexStreams"
-extern const TCHAR D3DStatsSection_NumIndexBuffers[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_NumIndexBuffers[]; // L"NumIndexBuffers"
-extern const TCHAR D3DStatsSection_VertexStreamBytes[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_VertexStreamBytes[]; // L"VertexStreamBytes"
-extern const TCHAR D3DStatsSection_IndexBufferBytes[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_IndexBufferBytes[]; // L"IndexBufferBytes"
-extern const TCHAR D3DStatsSection_StreamSourceChanges[]; // L"Hardware"
-extern const TCHAR D3DStatsDesc_StreamSourceChanges[]; // L"StreamSourceChanges"
-
 class FD3DStats
 {
 public:
@@ -239,59 +130,112 @@ void FD3DStats::Init()
         return;
     }
 
-    NumPrimitives = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_NumPrimitives, D3DStatsSection_NumPrimitives, STATSUNIT_Default);
-    NumSVPVertices = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_NumSVPVertices, D3DStatsSection_NumSVPVertices, STATSUNIT_Default);
-    NumTextures = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_NumTextures, D3DStatsSection_NumTextures, STATSUNIT_Default);
-    Textures = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_Textures, D3DStatsSection_Textures, STATSUNIT_KByte);
-    TotalResources = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_TotalResources, D3DStatsSection_TotalResources, STATSUNIT_KByte);
-    PushState_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_PushState_Count, D3DStatsSection_PushState_Count, STATSUNIT_Combined_Default_MSec);
-    PushState_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_PushState_Cycles, D3DStatsSection_PushState_Cycles, STATSUNIT_MSec);
-    PopState_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_PopState_Count, D3DStatsSection_PopState_Count, STATSUNIT_Combined_Default_MSec);
-    PopState_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_PopState_Cycles, D3DStatsSection_PopState_Cycles, STATSUNIT_MSec);
-    SetRenderTarget_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_SetRenderTarget_Count, D3DStatsSection_SetRenderTarget_Count, STATSUNIT_Combined_Default_MSec);
-    SetRenderTarget_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_SetRenderTarget_Cycles, D3DStatsSection_SetRenderTarget_Cycles, STATSUNIT_MSec);
-    SetMaterial_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_SetMaterial_Count, D3DStatsSection_SetMaterial_Count, STATSUNIT_Combined_Default_MSec);
-    SetMaterial_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_SetMaterial_Cycles, D3DStatsSection_SetMaterial_Cycles, STATSUNIT_MSec);
-    SetMaterialBlending_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_SetMaterialBlending_Count, D3DStatsSection_SetMaterialBlending_Count, STATSUNIT_Combined_Default_MSec);
-    SetMaterialBlending_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_SetMaterialBlending_Cycles, D3DStatsSection_SetMaterialBlending_Cycles, STATSUNIT_MSec);
-    SetVertexStream_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_SetVertexStream_Count, D3DStatsSection_SetVertexStream_Count, STATSUNIT_Combined_Default_MSec);
-    SetVertexStream_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_SetVertexStream_Cycles, D3DStatsSection_SetVertexStream_Cycles, STATSUNIT_MSec);
-    SetDynStream_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_SetDynStream_Count, D3DStatsSection_SetDynStream_Count, STATSUNIT_Combined_Default_MSec);
-    SetDynStream_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_SetDynStream_Cycles, D3DStatsSection_SetDynStream_Cycles, STATSUNIT_MSec);
-    SetIB_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_SetIB_Count, D3DStatsSection_SetIB_Count, STATSUNIT_Combined_Default_MSec);
-    SetIB_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_SetIB_Cycles, D3DStatsSection_SetIB_Cycles, STATSUNIT_MSec);
-    SetDynIB_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_SetDynIB_Count, D3DStatsSection_SetDynIB_Count, STATSUNIT_Combined_Default_MSec);
-    SetDynIB_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_SetDynIB_Cycles, D3DStatsSection_SetDynIB_Cycles, STATSUNIT_MSec);
-    DrawPrimitive_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_DrawPrimitive_Count, D3DStatsSection_DrawPrimitive_Count, STATSUNIT_Combined_Default_MSec);
-    DrawPrimitive_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_DrawPrimitive_Cycles, D3DStatsSection_DrawPrimitive_Cycles, STATSUNIT_MSec);
-    Lock_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_Lock_Count, D3DStatsSection_Lock_Count, STATSUNIT_Combined_Default_MSec);
-    Lock_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_Lock_Cycles, D3DStatsSection_Lock_Cycles, STATSUNIT_MSec);
-    Unlock_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_Unlock_Count, D3DStatsSection_Unlock_Count, STATSUNIT_Combined_Default_MSec);
-    Unlock_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_Unlock_Cycles, D3DStatsSection_Unlock_Cycles, STATSUNIT_MSec);
-    Present_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_Present_Count, D3DStatsSection_Present_Count, STATSUNIT_Combined_Default_MSec);
-    Present_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_Present_Cycles, D3DStatsSection_Present_Cycles, STATSUNIT_MSec);
-    StateChanges_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_StateChanges_Count, D3DStatsSection_StateChanges_Count, STATSUNIT_Combined_Default_MSec);
-    StateChanges_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_StateChanges_Cycles, D3DStatsSection_StateChanges_Cycles, STATSUNIT_MSec);
-    TextureChanges_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_TextureChanges_Count, D3DStatsSection_TextureChanges_Count, STATSUNIT_Combined_Default_MSec);
-    TextureChanges_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_TextureChanges_Cycles, D3DStatsSection_TextureChanges_Cycles, STATSUNIT_MSec);
-    TransformChanges_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_TransformChanges_Count, D3DStatsSection_TransformChanges_Count, STATSUNIT_Combined_Default_MSec);
-    TransformChanges_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_TransformChanges_Cycles, D3DStatsSection_TransformChanges_Cycles, STATSUNIT_MSec);
-    LightChanges_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_LightChanges_Count, D3DStatsSection_LightChanges_Count, STATSUNIT_Combined_Default_MSec);
-    LightChanges_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_LightChanges_Cycles, D3DStatsSection_LightChanges_Cycles, STATSUNIT_MSec);
-    LightSet_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_LightSet_Count, D3DStatsSection_LightSet_Count, STATSUNIT_Combined_Default_MSec);
-    LightSet_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_LightSet_Cycles, D3DStatsSection_LightSet_Cycles, STATSUNIT_MSec);
-    Clear_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_Clear_Count, D3DStatsSection_Clear_Count, STATSUNIT_Combined_Default_MSec);
-    Clear_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_Clear_Cycles, D3DStatsSection_Clear_Cycles, STATSUNIT_MSec);
-    DynVBLock_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_DynVBLock_Count, D3DStatsSection_DynVBLock_Count, STATSUNIT_Combined_Default_MSec);
-    DynVBLock_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_DynVBLock_Cycles, D3DStatsSection_DynVBLock_Cycles, STATSUNIT_MSec);
-    DynVBDiscards = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_DynVBDiscards, D3DStatsSection_DynVBDiscards, STATSUNIT_Default);
-    DynVBBytes = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_DynVBBytes, D3DStatsSection_DynVBBytes, STATSUNIT_KByte);
-    DynIBBytes = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_DynIBBytes, D3DStatsSection_DynIBBytes, STATSUNIT_KByte);
-    NumVertexStreams = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_NumVertexStreams, D3DStatsSection_NumVertexStreams, STATSUNIT_Default);
-    NumIndexBuffers = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_NumIndexBuffers, D3DStatsSection_NumIndexBuffers, STATSUNIT_Default);
-    VertexStreamBytes = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_VertexStreamBytes, D3DStatsSection_VertexStreamBytes, STATSUNIT_KByte);
-    IndexBufferBytes = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_IndexBufferBytes, D3DStatsSection_IndexBufferBytes, STATSUNIT_KByte);
-    StreamSourceChanges = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, D3DStatsDesc_StreamSourceChanges, D3DStatsSection_StreamSourceChanges, STATSUNIT_Default);
+    NumPrimitives = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"NumPrimitives",
+        L"Hardware", STATSUNIT_Default);
+    NumSVPVertices = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"NumSVPVertices", L"Hardware", STATSUNIT_Default);
+    NumTextures = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"NumTextures",
+        L"Hardware", STATSUNIT_Default);
+    Textures = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"Textures",
+        L"Hardware", STATSUNIT_KByte);
+    TotalResources = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"Total Resources", L"Hardware", STATSUNIT_KByte);
+    PushState_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"PushState",
+        L"Hardware", STATSUNIT_Combined_Default_MSec);
+    PushState_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"PushState",
+        L"Hardware", STATSUNIT_MSec);
+    PopState_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"PopState",
+        L"Hardware", STATSUNIT_Combined_Default_MSec);
+    PopState_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"PopState",
+        L"Hardware", STATSUNIT_MSec);
+    SetRenderTarget_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"SetRenderTarget", L"Hardware", STATSUNIT_Combined_Default_MSec);
+    SetRenderTarget_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"SetRenderTarget", L"Hardware", STATSUNIT_MSec);
+    SetMaterial_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"SetMaterial", L"Hardware", STATSUNIT_Combined_Default_MSec);
+    SetMaterial_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"SetMaterial", L"Hardware", STATSUNIT_MSec);
+    SetMaterialBlending_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"SetMaterialBlending", L"Hardware", STATSUNIT_Combined_Default_MSec);
+    SetMaterialBlending_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"SetMaterialBlending", L"Hardware", STATSUNIT_MSec);
+    SetVertexStream_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"SetVertexStream", L"Hardware", STATSUNIT_Combined_Default_MSec);
+    SetVertexStream_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"SetVertexStream", L"Hardware", STATSUNIT_MSec);
+    SetDynStream_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"SetDynStream", L"Hardware", STATSUNIT_Combined_Default_MSec);
+    SetDynStream_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"SetDynStream", L"Hardware", STATSUNIT_MSec);
+    SetIB_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"SetIB",
+        L"Hardware", STATSUNIT_Combined_Default_MSec);
+    SetIB_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"SetIB",
+        L"Hardware", STATSUNIT_MSec);
+    SetDynIB_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"SetDynIB",
+        L"Hardware", STATSUNIT_Combined_Default_MSec);
+    SetDynIB_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"SetDynIB",
+        L"Hardware", STATSUNIT_MSec);
+    DrawPrimitive_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"DrawPrimitive", L"Hardware", STATSUNIT_Combined_Default_MSec);
+    DrawPrimitive_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"DrawPrimitive", L"Hardware", STATSUNIT_MSec);
+    Lock_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"Lock",
+        L"Hardware", STATSUNIT_Combined_Default_MSec);
+    Lock_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"Lock",
+        L"Hardware", STATSUNIT_MSec);
+    Unlock_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"Unlock",
+        L"Hardware", STATSUNIT_Combined_Default_MSec);
+    Unlock_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"Unlock",
+        L"Hardware", STATSUNIT_MSec);
+    Present_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"Present",
+        L"Hardware", STATSUNIT_Combined_Default_MSec);
+    Present_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"Present",
+        L"Hardware", STATSUNIT_MSec);
+    StateChanges_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"StateChanges", L"Hardware", STATSUNIT_Combined_Default_MSec);
+    StateChanges_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"StateChanges", L"Hardware", STATSUNIT_MSec);
+    TextureChanges_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"TextureChanges", L"Hardware", STATSUNIT_Combined_Default_MSec);
+    TextureChanges_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"TextureChanges", L"Hardware", STATSUNIT_MSec);
+    TransformChanges_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"TransformChanges", L"Hardware", STATSUNIT_Combined_Default_MSec);
+    TransformChanges_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"TransformChanges", L"Hardware", STATSUNIT_MSec);
+    LightChanges_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"LightChanges", L"Hardware", STATSUNIT_Combined_Default_MSec);
+    LightChanges_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"LightChanges", L"Hardware", STATSUNIT_MSec);
+    LightSet_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"LightSet",
+        L"Hardware", STATSUNIT_Combined_Default_MSec);
+    LightSet_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"LightSet",
+        L"Hardware", STATSUNIT_MSec);
+    Clear_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"Clear",
+        L"Hardware", STATSUNIT_Combined_Default_MSec);
+    Clear_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"Clear",
+        L"Hardware", STATSUNIT_MSec);
+    DynVBLock_Count = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"DynVBLock",
+        L"Hardware", STATSUNIT_Combined_Default_MSec);
+    DynVBLock_Cycles = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"DynVBLock",
+        L"Hardware", STATSUNIT_MSec);
+    DynVBDiscards = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"DynVBDiscards",
+        L"Hardware", STATSUNIT_Default);
+    DynVBBytes = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"DynVBBytes",
+        L"Hardware", STATSUNIT_KByte);
+    DynIBBytes = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer, L"DynIBBytes",
+        L"Hardware", STATSUNIT_KByte);
+    NumVertexStreams = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"NumVertexStreams", L"Hardware", STATSUNIT_Default);
+    NumIndexBuffers = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"NumIndexBuffers", L"Hardware", STATSUNIT_Default);
+    VertexStreamBytes = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"VertexStreamBytes", L"Hardware", STATSUNIT_KByte);
+    IndexBufferBytes = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"IndexBufferBytes", L"Hardware", STATSUNIT_KByte);
+    StreamSourceChanges = GStats.RegisterStats(STATSTYPE_Render, STATSDATATYPE_Integer,
+        L"StreamSourceChanges", L"Hardware", STATSUNIT_Default);
 
     GStats.Registered[STATSTYPE_Render] = 1;
 }

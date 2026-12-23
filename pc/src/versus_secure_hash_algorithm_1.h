@@ -2,34 +2,34 @@
 #ifndef VERSUS_SECURE_HASH_ALGORITHM_1_H
 #define VERSUS_SECURE_HASH_ALGORITHM_1_H
 
-#include "versus_build.h"
-#include "unreal_types.h"
-
 #include "versus_cl_extalloc.h"
 
+// SecureHashAlgorithm1: the SHA-1 digest.
 class SecureHashAlgorithm1 : public clExtalloc_Override_Baseclass {
 public:
+    enum { DigestSize = 20 };
+
     SecureHashAlgorithm1();
     virtual ~SecureHashAlgorithm1();
     void Init();
-    void Update(const BYTE *Input, DWORD Length);
-    void Final(BYTE *Digest);
+    void Update(const unsigned char *Input, unsigned long Length);
+    void Final(unsigned char *Digest);
 
 private:
     union Block {
         enum { Size = 64 };
-        BYTE Bytes[Size];
-        DWORD Words[Size / sizeof(DWORD)];
+        unsigned char Bytes[Size];
+        unsigned long Words[Size / sizeof(unsigned long)];
     };
-    enum { BlockSize = sizeof(Block), DigestSize = 20 };
+    enum { BlockSize = sizeof(Block) };
     struct {
-        DWORD State[5];
-        DWORD Count[2];
+        unsigned long State[5];
+        unsigned long Count[2];
         Block Buffer;
     } Context;
 
-    void Transform(DWORD *State, const DWORD *Data);
-    void ByteReverse(DWORD *Data, DWORD Length);
-    void CopyDigest(BYTE *Output, const DWORD *Words, DWORD Length);
+    void Transform(unsigned long *State, const unsigned long *Data);
+    void ByteReverse(unsigned long *Data, unsigned long Length);
+    void CopyDigest(unsigned char *Output, const unsigned long *Words, unsigned long Length);
 };
 #endif

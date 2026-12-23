@@ -69,11 +69,9 @@ UnnamedClass_10420::UnnamedClass_10420()
 }
 #pragma auto_inline(on)
 
-extern const TCHAR UnnamedClass_10420_Tag[];
-
 UnnamedClass_10420* CreateUnnamedClass_10420()
 {
-    return new(UnnamedClass_10420_Tag) UnnamedClass_10420;
+    return new(L"new") UnnamedClass_10420;
 }
 
 // Scaffolding for the link, not part of the unit.

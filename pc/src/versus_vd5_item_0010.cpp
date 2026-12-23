@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
+#include "versus_core_config_cache.h"
 
 enum { INDEX_NONE = -1 };
 enum { CPF_Config = 0x4000, CPF_GlobalConfig = 0x40000 };
@@ -191,29 +192,10 @@ public:
 	INT __stdcall Remove( const TCHAR* Key );
 };
 
-class FConfigCache
-{
-public:
-	virtual void C00(); virtual void C01(); virtual void C02(); virtual void C03(); virtual void C04();
-	virtual FConfigSection* GetSectionPrivate( const TCHAR* Section, INT Unknown, UBOOL Force, UBOOL Const, const TCHAR* Filename ); // +0x14
-	virtual void C06(); virtual void C07(); virtual void C08(); virtual void C09();
-	virtual void SetString( const TCHAR* Section, INT Unknown, const TCHAR* Key, const TCHAR* Value, const TCHAR* Filename ); // +0x28
-	virtual void Flush( UBOOL Read, const TCHAR* Filename = 0 );                                                       // +0x2c
-};
-extern FConfigCache* GConfig;             // 0x10c946c0
-
 // RVA 0x20080: maps a package name to its file name (published with item 0098).
 const TCHAR* GetLocalizedPackageName( FName Name );
 
-// Retail keeps these TEXT() literals in writable data.
-extern const TCHAR UbiAccountsText[];     // 0x10c6fa9c L"UbiAccounts"
-extern const TCHAR UbiAccountsPathFmt[];  // 0x10c6fab4 L"%s\\UbiAccounts"
-extern const TCHAR ArrayKeyFmt[];         // 0x10c6fad4 L"%s[%i]"
 extern TCHAR GUbiAccountsDir[];           // 0x10c91f98
-// The two TEXT("") initialisers of the value buffers (separate literals in
-// writable data, 0x10c92600 and 0x10c92604).
-extern const TCHAR EmptyValueText[];
-extern const TCHAR EmptyBufferText[];
 
 class FObjectIterator
 {
@@ -299,8 +281,8 @@ void __stdcall UObject::SaveConfig( DWORD Flags, const TCHAR* InFilename, UBOOL 
 
 	TCHAR FilenameBuf[400];
 	appSprintf( FilenameBuf, Filename );
-	if( wcsstr( FilenameBuf, UbiAccountsText ) )
-		appSprintf( FilenameBuf, UbiAccountsPathFmt, GUbiAccountsDir );
+	if( wcsstr( FilenameBuf, L"UbiAccounts" ) )
+		appSprintf( FilenameBuf, L"%s\\UbiAccounts", GUbiAccountsDir );
 
 	for( TFieldIterator<UProperty> It( GetClass() ); It; ++It )
 	{
@@ -317,7 +299,7 @@ void __stdcall UObject::SaveConfig( DWORD Flags, const TCHAR* InFilename, UBOOL 
 			const TCHAR* Key = It->GetName();
 			TCHAR SectionBuf[256];
 			wcscpy( SectionBuf, Section );
-			TCHAR Value[1024] = { EmptyValueText[0] };   // TEXT("")
+			TCHAR Value[1024] = { L""[0] };   // TEXT("")
 			if( IsAInline( *It, UArrayProperty::StaticClass() ) )
 			{
 				FConfigSection* Sec = GConfig->GetSectionPrivate( SectionBuf, 0, 1, 0, FilenameBuf );
@@ -326,7 +308,7 @@ void __stdcall UObject::SaveConfig( DWORD Flags, const TCHAR* InFilename, UBOOL 
 				INT ElementSize = ((UArrayProperty*)*It)->Inner->ElementSize;
 				for( INT i = 0; i < Array->Num(); i++ )
 				{
-					TCHAR Buffer[1024] = { EmptyBufferText[0] };   // TEXT("")
+					TCHAR Buffer[1024] = { L""[0] };   // TEXT("")
 					BYTE* Elem = (BYTE*)Array->GetData() + i * ElementSize;
 					((UArrayProperty*)*It)->Inner->ExportTextItem( Buffer, Elem, Elem, 0 );
 					Sec->Add( Key, Buffer );
@@ -339,7 +321,7 @@ void __stdcall UObject::SaveConfig( DWORD Flags, const TCHAR* InFilename, UBOOL 
 				{
 					if( It->ArrayDim != 1 )
 					{
-						appSprintf( TempKey, ArrayKeyFmt, It->GetName(), Index );
+						appSprintf( TempKey, L"%s[%i]", It->GetName(), Index );
 						Key = TempKey;
 					}
 					It->ExportText( Index, Value, (BYTE*)this, (BYTE*)this, 0 );

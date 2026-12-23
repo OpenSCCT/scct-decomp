@@ -9,10 +9,6 @@ inline INT appAtoi(const TCHAR *Text) { return _wtoi(Text); }
 ANSICHAR *appToAnsi(const TCHAR *Text, ANSICHAR *Buffer);
 inline FLOAT appAtof(const TCHAR *Text) { return (FLOAT)atof(appToAnsi(Text, 0)); }
 
-// Literals that retail keeps in writable data.
-extern const TCHAR IntegerFormatText[];     // "%i"
-extern const TCHAR FloatFormatText[];       // "%f"
-
 // The second argument of every member is not read here; its meaning is not known.
 class FConfigCacheBase {
 public:
@@ -99,7 +95,7 @@ void FConfigCacheIni::SetInt(const TCHAR *Section, UBOOL bUnknown, const TCHAR *
     const TCHAR *Filename)
 {
     TCHAR Text[30];
-    appSprintf(Text, IntegerFormatText, Value);
+    appSprintf(Text, L"%i", Value);
     SetString(Section, bUnknown, Key, Text, Filename);
 }
 
@@ -108,7 +104,7 @@ void FConfigCacheIni::SetFloat(const TCHAR *Section, UBOOL bUnknown, const TCHAR
     FLOAT Value, const TCHAR *Filename)
 {
     TCHAR Text[30];
-    appSprintf(Text, FloatFormatText, Value);
+    appSprintf(Text, L"%f", Value);
     SetString(Section, bUnknown, Key, Text, Filename);
 }
 

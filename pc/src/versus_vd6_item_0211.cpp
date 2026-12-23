@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -679,14 +680,11 @@ struct FManager
 };
 
 extern FManager *GManager;                   // 0x10c75e94
-extern UBOOL GIsClient;                      // 0x10c968f8
 extern UObject *GTransientPackage;           // 0x10c925b4
 extern FOutputDevice *GError;                // 0x10c71aa8
 extern UGameEngine *GEngine;                 // 0x10c923c4
 extern UInteraction *GGUIController;         // 0x10c923c8
-extern UBOOL GIsLoadingGameMap;                     // 0x10c925f8
 extern UViewport *GViewport;                 // 0x10c92250
-extern TCHAR GCmdLine[];                     // 0x10c92680
 
 extern UClass UClass_PrivateStaticClass;
 extern UClass UClient_PrivateStaticClass;    // 0x10cbec78
@@ -696,16 +694,6 @@ extern UClass UObject44_PrivateStaticClass;  // 0x10cbcba0
 extern UClass UObject3C_PrivateStaticClass;  // 0x10cbe5e8
 extern UClass UInteractionMaster_PrivateStaticClass; // 0x10cbc298
 extern UClass UAudioSubsystem_PrivateStaticClass;
-
-extern const TCHAR Text_Entry[];             // 0x10c495d0 L"Entry"
-extern const TCHAR Text_SERVER[];            // 0x10c495dc L"SERVER"
-extern const TCHAR Text_PLATFORM1[];         // 0x10c495ec L"PLATFORM="
-extern const TCHAR Text_PLATFORM2[];         // 0x10c49600 L"PLATFORM="
-extern const TCHAR Text_EmptyInit[];         // 0x10c9248c L""
-extern const TCHAR Text_EmptyCmp[];          // 0x10c92490 L""
-extern const TCHAR Text_nosound[];
-extern const ANSICHAR Text_OptionsMgm[];     // 0x10c49614 "Options.mgm"
-extern const ANSICHAR Text_HudMgm[];         // 0x10c49620 "hud.mgm"
 
 extern void InitGlobal1();                   // 0x1090e080
 extern FManager *CreateManager();            // 0x10a4a800
@@ -866,7 +854,7 @@ public:
 #pragma auto_inline(off)
 void UEngine::InitAudio()
 {
-    if (UseSound && GIsClient && !ParseParam(appCmdLine(), Text_nosound))
+    if (UseSound && GIsClient && !ParseParam(appCmdLine(), L"nosound"))
     {
         UClass *AudioClass = StaticLoadClass(&UAudioSubsystem_PrivateStaticClass, 0, NAME_UNIAudio, NAME_None, NAME_UNIAudioSubsystem, 1, 0, 0);
         Audio = ConstructObject<UAudioSubsystem>(AudioClass, GTransientPackage);
@@ -935,23 +923,25 @@ void UGameEngine::Init()
     FString Error;
     if (Client)
     {
-        LoadMap(FURL(Text_Entry), 0, 0, Error, 0);
+        LoadMap(FURL(L"Entry"), 0, 0, Error, 0);
         Exchange(GLevel, GEntry);
     }
 
     FURL DefaultURL;
-    TCHAR Temp[4096] = { Text_EmptyInit[0] };
+    TCHAR Temp[4096] = { L""[0] };
     const TCHAR *Stream = appCmdLine();
     if (!ParseToken(Stream, Temp, 4096, 0)
-        || (appStricmp(Temp, Text_SERVER) == 0 && !ParseToken(Stream, Temp, 4096, 0))
-        || (appStrncmp(Temp, Text_PLATFORM1, appStrlen(Text_PLATFORM2)) == 0 && !ParseToken(Stream, Temp, 4096, 0))
+        || (appStricmp(Temp, L"SERVER") == 0 && !ParseToken(Stream, Temp, 4096, 0))
+        || (appStrncmp(Temp, L"PLATFORM=", appStrlen(L"PLATFORM=")) == 0 && !ParseToken(Stream,
+            Temp, 4096, 0))
         || Temp[0] == '-')
     {
         appStrcpy(Temp, *FURL::DefaultLocalMap);
     }
 
     FURL URL(&DefaultURL, Temp, TRAVEL_Partial);
-    if (!Browse(URL, 0, Error) && appStricmp(*Error, Text_EmptyCmp) == 0 && appStricmp(Temp, *FURL::DefaultLocalMap) != 0)
+    if (!Browse(URL, 0, Error) && appStricmp(*Error, L"") == 0 && appStricmp(Temp,
+        *FURL::DefaultLocalMap) != 0)
     {
         Browse(FURL(&DefaultURL, *FURL::DefaultLocalMap, TRAVEL_Partial), 0, Error);
     }
@@ -971,8 +961,8 @@ void UGameEngine::Init()
         GGUIController = Client->InteractionMaster->eventAddInteraction(NAME_Engine, NAME_MagmaInteraction, 0);
         if (GGUIController)
         {
-            { FString MenuName(Text_OptionsMgm); Field44->LoadMenu(MenuName); }
-            { FString MenuName(Text_HudMgm); Field44->LoadMenu(MenuName); }
+            { FString MenuName("Options.mgm"); Field44->LoadMenu(MenuName); }
+            { FString MenuName("hud.mgm"); Field44->LoadMenu(MenuName); }
             GGUIController->bNativeEvents = 1;
             GGUIController->bRequiresTick = 1;
             GGUIController->bVisible = 1;

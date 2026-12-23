@@ -10,9 +10,6 @@ struct FVector { FLOAT X, Y, Z; };
 // Unnamed float constants bound from retail.
 extern const FLOAT Const_10c4da04;
 extern const FLOAT Const_10c4da08;
-extern const FLOAT Const_10c10c30;
-extern const FLOAT Const_10c10a60;
-extern const FLOAT Const_10c109fc;
 
 struct UnnamedInner_1a0 { char unk_0[0x3b0]; FLOAT Limit; };
 
@@ -91,8 +88,8 @@ void UESBPatch::Slot35(INT A, INT B)
 // RVA 0x9a6f0
 void UESBPatch::SetLevel(FLOAT NewLevel)
 {
-    SmoothLevel = Level = Clamp(NewLevel, Const_10c10c30, Const_10c10a60) * Const_10c4da08
-        + (Const_10c109fc - Const_10c4da08) * SmoothLevel;
+    SmoothLevel = Level = Clamp(NewLevel, 0.005f, 0.05f) * Const_10c4da08
+        + (1.0f - Const_10c4da08) * SmoothLevel;
     Slot37();
     Slot38();
     Slot39();

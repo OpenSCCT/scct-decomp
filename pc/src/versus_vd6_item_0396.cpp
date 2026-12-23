@@ -97,17 +97,6 @@ struct FName {
     }
 };
 
-// Strings kept in writable .data in retail VC7.0 output.
-extern const TCHAR StrEmpty_DefaultOutput[];   // 0x10c922fc L""
-extern const TCHAR StrEmpty_NetAddr[];         // 0x10c92300 L""
-extern const TCHAR StrMap_entry[];             // 0x10c47974 L"entry"
-extern const TCHAR StrMap_Entry[];             // 0x10c47980 L"Entry"
-extern const TCHAR StrMap_Lobby[];             // 0x10c4798c L"Lobby"
-extern const TCHAR StrMap_TME30[];             // 0x10c47998 L"TME30"
-extern const TCHAR StrMap_TSP20[];             // 0x10c479a4 L"TSP20"
-extern const TCHAR StrMap_EntrySdc[];          // 0x10c479b0 L"Entry.sdc"
-extern const TCHAR StrMap_EntrySds[];          // 0x10c479c4 L"Entry.sds"
-
 class __declspec(novtable) FOutputDevice {
 public:
     virtual void Serialize(const TCHAR *V, EName Event) = 0;
@@ -117,7 +106,7 @@ public:
 
 class FStringOutputDevice : public FOutputDevice, public FString {
 public:
-    FStringOutputDevice(const TCHAR *InStr = StrEmpty_DefaultOutput) : FString(InStr) {}
+    FStringOutputDevice(const TCHAR *InStr = L"") : FString(InStr) {}
     void Serialize(const TCHAR *Data, EName Event);
 };
 
@@ -385,16 +374,16 @@ void APlayerController::execClientTravel(FFrame &Stack, RESULT_DECL)
     P_FINISH;
 
     FMapListManager *MapMgr = (FMapListManager *)GGlobalContext->unk_184;
-    if (Player && appStricmp(*MapMgr->CurrentMap, StrMap_entry) != 0)
+    if (Player && appStricmp(*MapMgr->CurrentMap, L"entry") != 0)
     {
         FURL TempURL(&GetLevel()->Engine->LastURL, *URL, (ETravelType)TravelType);
         bool bValidMap = true;
-        if (appStricmp(*TempURL.Map, StrMap_Entry) != 0 &&
-            appStricmp(*TempURL.Map, StrMap_Lobby) != 0 &&
-            TempURL.Map != StrMap_TME30 &&
-            TempURL.Map != StrMap_TSP20 &&
-            TempURL.Map != StrMap_EntrySdc &&
-            TempURL.Map != StrMap_EntrySds)
+        if (appStricmp(*TempURL.Map, L"Entry") != 0 &&
+            appStricmp(*TempURL.Map, L"Lobby") != 0 &&
+            TempURL.Map != L"TME30" &&
+            TempURL.Map != L"TSP20" &&
+            TempURL.Map != L"Entry.sdc" &&
+            TempURL.Map != L"Entry.sds")
         {
             if (MapMgr->Maps.Num() == 0)
                 MapMgr->LoadMaps();
@@ -433,7 +422,7 @@ FString APlayerController::GetPlayerNetworkAddress()
     if (Player && Player->IsA(UNetConnection::StaticClass()))
         Ret = Cast<UNetConnection>(Player)->LowLevelGetRemoteAddress();
     else
-        Ret = StrEmpty_NetAddr;
+        Ret = L"";
     return Ret;
 }
 

@@ -54,9 +54,6 @@ UnnamedClass_1e930::UnnamedClass_1e930(const TCHAR* Name)
     Member_Stand A, B, C;
 }
 
-// L"" in retail .rdata (shared literal).
-extern const TCHAR EmptyString_10928[];
-
 void InternalConstructor_1ebc0(void* X)
 {
     new((EInternal*)X) UnnamedClass_1ebc0;
@@ -64,7 +61,7 @@ void InternalConstructor_1ebc0(void* X)
 
 void InternalConstructor_1e930(void* X)
 {
-    new((EInternal*)X) UnnamedClass_1e930(EmptyString_10928);
+    new((EInternal*)X) UnnamedClass_1e930(L"");
 }
 
 // Scaffolding for the link, not part of the unit.

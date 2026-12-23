@@ -68,7 +68,6 @@ public:
 #pragma pack(pop)
 
 extern FVertexPool *GFirstVertexPool;
-extern const TCHAR GVertexPoolTag[]; // retail 0x10c47610: L"VertexPool"
 
 // GetVertexPool (RVA 0x146750; neutral name)
 // Finds a matching or best-fit unused FVertexPool for Stream, or allocates a new one.
@@ -103,7 +102,7 @@ __declspec(noinline) FVertexPool *GetVertexPool(FVertexStream *Stream)
 
     if (!BestPool)
     {
-        GFirstVertexPool = new(GVertexPoolTag) FVertexPool(Size, GFirstVertexPool);
+        GFirstVertexPool = new(L"VertexPool") FVertexPool(Size, GFirstVertexPool);
         return GFirstVertexPool;
     }
 

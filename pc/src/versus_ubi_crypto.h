@@ -8,14 +8,10 @@
 
 #include <stdio.h>
 
+#include "versus_cl_extalloc.h"
+#include "versus_md5.h"
+#include "versus_secure_hash_algorithm_1.h"
 #include "versus_ubi_stl.h"
-
-class clExtalloc_Override_Baseclass : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    virtual ~clExtalloc_Override_Baseclass()
-    {
-    }
-};
 
 // CBlowFish: the Blowfish block cipher.
 class CBlowFish : public clExtalloc_Override_Baseclass {
@@ -47,42 +43,6 @@ public:
     void Encrypt( unsigned char* Data, int Size );
     void Decrypt( unsigned char* Data, int Size );
     void Invert( unsigned char* Data, int Size );
-};
-
-// SecureHashAlgorithm1: the SHA-1 digest.
-class SecureHashAlgorithm1 : public clExtalloc_Override_Baseclass {
-public:
-    enum { DigestSize = 20 };
-
-    SecureHashAlgorithm1();
-    virtual ~SecureHashAlgorithm1();
-    void Init();
-    void Update( const unsigned char* Input, unsigned long Length );
-    void Final( unsigned char* Digest );
-
-private:
-    unsigned long State[5];
-    unsigned long Count[2];
-    unsigned char Buffer[64];
-};
-
-// MD5: the MD5 digest.
-class MD5 : public clExtalloc_Override_Baseclass {
-public:
-    enum { DigestSize = 16 };
-
-    MD5();
-    virtual ~MD5();
-    void Init();
-    void Update( const unsigned char* Input, unsigned long Length );
-    void Final( unsigned char* Output );
-
-private:
-    unsigned long State[4];
-    unsigned long Count[2];
-    unsigned char Buffer[64];
-    unsigned char Digest[DigestSize];
-    bool bFinal;
 };
 
 // CryptoAlgorithm: a cipher behind a common interface.

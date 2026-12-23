@@ -8,22 +8,10 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_config_cache.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FConfigCache {
-public:
-    virtual UBOOL GetBool(const TCHAR *Section, INT Unknown, const TCHAR *Key,
-                          UBOOL &Value, const TCHAR *Filename = 0) = 0;
-    virtual UBOOL GetInt(const TCHAR *Section, INT Unknown, const TCHAR *Key,
-                         INT &Value, const TCHAR *Filename = 0) = 0;
-    virtual UBOOL GetFloat(const TCHAR *Section, INT Unknown, const TCHAR *Key,
-                           float &Value, const TCHAR *Filename = 0) = 0;
-    virtual const TCHAR *GetStr(const TCHAR *Section, INT Unknown, const TCHAR *Key,
-                                const TCHAR *Filename = 0) = 0;
-};
-extern FConfigCache *GConfig;
 
 class FArray {
 public:
@@ -57,38 +45,6 @@ public:
 FArchive &operator<<(FArchive &Ar, FString &S);
 FArchive &operator<<(FArchive &Ar, TArray<FString> &A);
 
-// String literals retail keeps in writable .data (distinct unpooled copies).
-extern const TCHAR TEXT_URL_Protocol[];
-extern const TCHAR TEXT_Protocol[];
-extern const TCHAR TEXT_URL_ProtocolDescription[];
-extern const TCHAR TEXT_ProtocolDescription[];
-extern const TCHAR TEXT_URL_Name[];
-extern const TCHAR TEXT_Name[];
-extern const TCHAR TEXT_URL_Map[];
-extern const TCHAR TEXT_Map[];
-extern const TCHAR TEXT_URL_LocalMap[];
-extern const TCHAR TEXT_LocalMap[];
-extern const TCHAR TEXT_URL_Host[];
-extern const TCHAR TEXT_Host[];
-extern const TCHAR TEXT_URL_Portal[];
-extern const TCHAR TEXT_Portal[];
-extern const TCHAR TEXT_URL_MapExt[];
-extern const TCHAR TEXT_MapExt[];
-extern const TCHAR TEXT_URL_SaveExt[];
-extern const TCHAR TEXT_SaveExt[];
-extern const TCHAR TEXT_URL_Port[];
-extern const TCHAR TEXT_Port[];
-
-extern const TCHAR TEXT_Empty_DefaultProtocol[];
-extern const TCHAR TEXT_Empty_DefaultProtocolDescription[];
-extern const TCHAR TEXT_Empty_DefaultName[];
-extern const TCHAR TEXT_Empty_DefaultMap[];
-extern const TCHAR TEXT_Empty_DefaultLocalMap[];
-extern const TCHAR TEXT_Empty_DefaultHost[];
-extern const TCHAR TEXT_Empty_DefaultPortal[];
-extern const TCHAR TEXT_Empty_DefaultMapExt[];
-extern const TCHAR TEXT_Empty_DefaultSaveExt[];
-
 class FURL {
 public:
     FString Protocol;
@@ -120,39 +76,39 @@ public:
 void FURL::StaticInit()
 {
     const TCHAR *S;
-    if ((S = GConfig->GetStr(TEXT_URL_Protocol, 0, TEXT_Protocol, 0)) != 0)
+    if ((S = GConfig->GetStr(L"URL", 0, L"Protocol", 0)) != 0)
         DefaultProtocol = S;
-    if ((S = GConfig->GetStr(TEXT_URL_ProtocolDescription, 0, TEXT_ProtocolDescription, 0)) != 0)
+    if ((S = GConfig->GetStr(L"URL", 0, L"ProtocolDescription", 0)) != 0)
         DefaultProtocolDescription = S;
-    if ((S = GConfig->GetStr(TEXT_URL_Name, 0, TEXT_Name, 0)) != 0)
+    if ((S = GConfig->GetStr(L"URL", 0, L"Name", 0)) != 0)
         DefaultName = S;
-    if ((S = GConfig->GetStr(TEXT_URL_Map, 0, TEXT_Map, 0)) != 0)
+    if ((S = GConfig->GetStr(L"URL", 0, L"Map", 0)) != 0)
         DefaultMap = S;
-    if ((S = GConfig->GetStr(TEXT_URL_LocalMap, 0, TEXT_LocalMap, 0)) != 0)
+    if ((S = GConfig->GetStr(L"URL", 0, L"LocalMap", 0)) != 0)
         DefaultLocalMap = S;
-    if ((S = GConfig->GetStr(TEXT_URL_Host, 0, TEXT_Host, 0)) != 0)
+    if ((S = GConfig->GetStr(L"URL", 0, L"Host", 0)) != 0)
         DefaultHost = S;
-    if ((S = GConfig->GetStr(TEXT_URL_Portal, 0, TEXT_Portal, 0)) != 0)
+    if ((S = GConfig->GetStr(L"URL", 0, L"Portal", 0)) != 0)
         DefaultPortal = S;
-    if ((S = GConfig->GetStr(TEXT_URL_MapExt, 0, TEXT_MapExt, 0)) != 0)
+    if ((S = GConfig->GetStr(L"URL", 0, L"MapExt", 0)) != 0)
         DefaultMapExt = S;
-    if ((S = GConfig->GetStr(TEXT_URL_SaveExt, 0, TEXT_SaveExt, 0)) != 0)
+    if ((S = GConfig->GetStr(L"URL", 0, L"SaveExt", 0)) != 0)
         DefaultSaveExt = S;
-    GConfig->GetInt(TEXT_URL_Port, 0, TEXT_Port, DefaultPort, 0);
+    GConfig->GetInt(L"URL", 0, L"Port", DefaultPort, 0);
 }
 
 // 0x133390: FURL::StaticExit
 void FURL::StaticExit()
 {
-    DefaultProtocol = TEXT_Empty_DefaultProtocol;
-    DefaultProtocolDescription = TEXT_Empty_DefaultProtocolDescription;
-    DefaultName = TEXT_Empty_DefaultName;
-    DefaultMap = TEXT_Empty_DefaultMap;
-    DefaultLocalMap = TEXT_Empty_DefaultLocalMap;
-    DefaultHost = TEXT_Empty_DefaultHost;
-    DefaultPortal = TEXT_Empty_DefaultPortal;
-    DefaultMapExt = TEXT_Empty_DefaultMapExt;
-    DefaultSaveExt = TEXT_Empty_DefaultSaveExt;
+    DefaultProtocol = L"";
+    DefaultProtocolDescription = L"";
+    DefaultName = L"";
+    DefaultMap = L"";
+    DefaultLocalMap = L"";
+    DefaultHost = L"";
+    DefaultPortal = L"";
+    DefaultMapExt = L"";
+    DefaultSaveExt = L"";
 }
 
 // 0x133420: operator<<(FArchive &, FURL &)

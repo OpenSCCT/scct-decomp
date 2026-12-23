@@ -11,6 +11,7 @@
 #include "versus_malloc.h"
 #include "versus_core_guid.h"
 #include "versus_core_unknown.h"
+#include "versus_core_config_cache.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -165,16 +166,6 @@ public:
     virtual void StatusUpdatef(INT Numerator, INT Denominator, const TCHAR *Format, ...);
 };
 extern FFeedbackContext *GWarn;
-
-// The configuration files; slot 3 returns a string, or 0 when the key is missing.
-class FConfigCache {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual const TCHAR *GetStr(const TCHAR *Section, INT unk_1, const TCHAR *Key, const TCHAR *Filename);
-};
-extern FConfigCache *GConfig;
 
 class UObject;
 class UClass;

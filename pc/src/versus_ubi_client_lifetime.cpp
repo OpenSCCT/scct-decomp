@@ -3,6 +3,7 @@
 // Class, method and member names are ours, except those of the Windows calls.
 #include "versus_build.h"
 #include "versus_ubi_client.h"
+#include "versus_core_config_cache.h"
 
 extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 #pragma intrinsic(memset)
@@ -25,14 +26,6 @@ inline void FArray::Empty(INT ElementSize, INT Slack)
         ArrayMax = 0;
     }
 }
-
-class FConfigCache {
-public:
-    virtual void VirtualSlot0();
-    virtual UBOOL GetInt(const TCHAR *Section, INT unk_1, const TCHAR *Key, INT &Value,
-        const TCHAR *Filename);
-};
-extern FConfigCache *GConfig;
 
 // The CD key library: makes a client on a port, and takes the functions it calls.
 #define CD_KEY_PORT 8878

@@ -193,6 +193,6 @@ void Escape(const void *Pointer);
 void Driver_mask_setup(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
-    Setups[0] = new(D3DMaterialStateTag) FD3DSetup40;
-    Setups[1] = new(D3DMaterialStateTag) FD3DSetup3c;
+    Setups[0] = new(L"D3DMaterialState") FD3DSetup40;
+    Setups[1] = new(L"D3DMaterialState") FD3DSetup3c;
 }

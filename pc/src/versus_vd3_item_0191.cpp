@@ -14,6 +14,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_globals.h"
+#include "versus_core_config_cache.h"
 
 typedef char *va_list;
 
@@ -50,15 +52,13 @@ public:
     UBOOL operator==(EName N) const { return Index == N; }
 };
 
-extern const TCHAR FString_Empty[];      // 0x10c10928: L""
-
 class FString : public FArray
 {
 public:
     FString() {}
     ~FString();                          // 0x48b0
     FString &operator=(const TCHAR *Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : FString_Empty; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
 class FOutputDevice
@@ -99,15 +99,12 @@ struct FFrame : public FOutputDevice
 INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);   // 0xf4f0
 const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt = 0, UBOOL Optional = 0);
 
-extern const TCHAR execWarn_Format[];      // 0x10c525a8: L"%s"
-extern const TCHAR execLocalize_Format[];  // 0x10c525b0: L"%s.%s"
-
 // RVA 0x49250
 void UObject::execWarn(FFrame &Stack, void *const Result)
 {
     P_GET_STR(S);
     P_FINISH;
-    Stack.Logf(execWarn_Format, *S);
+    Stack.Logf(L"%s", *S);
 }
 
 // RVA 0x492f0
@@ -124,13 +121,12 @@ void UObject::execLocalize(FFrame &Stack, void *const Result)
         *(FString *)Result = Localize(*SectionPrefix, *KeyName, *PackageName);
     } else {
         TCHAR Section[128];
-        appSprintf(Section, execLocalize_Format, *SectionPrefix, *SectionName);
+        appSprintf(Section, L"%s.%s", *SectionPrefix, *SectionName);
         *(FString *)Result = Localize(Section, *KeyName, *PackageName);
     }
 }
 
 // ---- Callees defined only for their link-time conventions (not part of the unit).
-extern TCHAR GCmdLine[];
 extern const TCHAR Logf_LogFlushParam[];
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
 void FOutputDevice::Logf(const TCHAR *Fmt, ...)
@@ -144,16 +140,6 @@ void FOutputDevice::Logf(const TCHAR *Fmt, ...)
         Flush();
 }
 
-class FConfigCache
-{
-public:
-    virtual void Slot00();
-    virtual void Slot04();
-    virtual void Slot08();
-    virtual const TCHAR *GetStr(const TCHAR *Section, INT Unknown, const TCHAR *Key, const TCHAR *Filename);
-};
-extern UBOOL GIsStarted;
-extern FConfigCache *GConfig;
 extern TCHAR GLanguage[];
 extern TCHAR GEmptyLocalized[];
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);

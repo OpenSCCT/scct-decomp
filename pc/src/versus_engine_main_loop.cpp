@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
+#include "versus_core_globals.h"
 
 #pragma pack(push, 4)
 typedef void *HANDLE;
@@ -196,11 +197,7 @@ public:
 };
 extern WLog *GLogWindow;                              // 0x10c91c88
 extern UEngine *GWindowManager;                     // 0x10c966d8 (UE2 MainLoop ticks it too)
-extern UBOOL GIsRunning;                              // 0x10c9690c
-extern UBOOL GIsBenchmarking;                         // 0x10c946c8 (guess: cleared with the loop)
-extern UBOOL GIsRequestingExit;                       // 0x10c96918
 extern UBOOL GTimestamp;                              // 0x10c94688 (use QueryPerformanceCounter)
-extern TCHAR GCmdLine[];                              // 0x10c92680
 extern INT GFrameCounter;                             // 0x10ccb43c (unidentified)
 
 struct FStats

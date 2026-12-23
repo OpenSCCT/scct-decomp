@@ -265,8 +265,6 @@ public:
     FD3DMaterialState();
 };
 
-extern const TCHAR D3DMaterialStateTag[];       // L"D3DMaterialState"
-
 // The states that are free for reuse.
 class FD3DMaterialStateArray : public FArray {
 public:
@@ -286,7 +284,7 @@ public:
             State = ((FD3DMaterialState **)Data)[Index];
             Remove(Index, 1, sizeof(FD3DMaterialState *));
         } else {
-            State = new(D3DMaterialStateTag) FD3DMaterialState;
+            State = new(L"D3DMaterialState") FD3DMaterialState;
         }
         if (Template) {
             appMemcpy(State, Template, sizeof(FD3DMaterialState));

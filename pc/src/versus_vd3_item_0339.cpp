@@ -103,8 +103,6 @@ __declspec(noinline) UBOOL FVector::operator!=(const FVector &V) const
     return X != V.X || Y != V.Y || Z != V.Z;
 }
 
-extern const TCHAR EmptyString[]; // L""
-
 class FString
 {
 public:
@@ -112,7 +110,7 @@ public:
     INT ArrayNum;
     INT ArrayMax;
     ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? Data : EmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
 };
 
 // RVA 0x92ec0. Case-insensitive string inequality, strings passed by value.

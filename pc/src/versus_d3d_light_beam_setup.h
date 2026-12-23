@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_d3d_shadow_globals.h"
 
 // versus_d3d_light_beam_setup.h -- the material setup that draws the beam of a spotlight
 //
@@ -74,9 +75,6 @@ public:
     INT Add(INT Count, INT ElementSize);
     void Remove(INT Index, INT Count, INT ElementSize);
 };
-
-extern INT GShadowMapFormat;
-extern const TCHAR D3DMaterialStateTag[];       // L"D3DMaterialState"
 
 enum D3DTEXTUREOP {
     D3DTOP_SELECTARG1 = 2,

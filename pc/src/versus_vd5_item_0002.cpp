@@ -13,9 +13,6 @@ extern "C" int __cdecl uncompress(BYTE *dest, uLong *destLen, const BYTE *source
 
 template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 
-extern const TCHAR Text_Empty[];        // L""
-extern const TCHAR COMPRESSED_EXTENSION[]; // L".uz2"
-
 class FArray
 {
 public:
@@ -31,7 +28,7 @@ public:
     ~FString();
     FString &operator=(const FString &Other);
     FString operator+(const TCHAR *Str) const;
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : Text_Empty; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
 class FOutputDevice;
@@ -79,10 +76,10 @@ DWORD FFileManagerGeneric::Copy(const TCHAR *InDestFile, const TCHAR *InSrcFile,
     switch (Compress)
     {
     case FILECOPY_Compress:
-        DestFile = DestFile + COMPRESSED_EXTENSION;
+        DestFile = DestFile + L".uz2";
         break;
     case FILECOPY_Decompress:
-        SrcFile = SrcFile + COMPRESSED_EXTENSION;
+        SrcFile = SrcFile + L".uz2";
         break;
     }
     FArchive *Src = CreateFileReader(*SrcFile, 0, GNull, 0);

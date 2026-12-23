@@ -2,6 +2,7 @@
 // whose value holds a command
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_config_cache.h"
 
 extern "C" {
 void *__cdecl _alloca(unsigned int Size);
@@ -97,16 +98,9 @@ public:
     UBOOL Quotes;
 };
 
-class FConfigCache {
-public:
-    virtual void VirtualSlot0() = 0;
-    virtual void VirtualSlot1() = 0;
-    virtual void FindNextKey(ANSICHAR *Section, ANSICHAR *Command, ANSICHAR *Result) = 0;
-};
-
 class FConfigCacheIni : public FConfigCache, public TMapBase<FString, FConfigFile> {
 public:
-    virtual void FindNextKey(ANSICHAR *Section, ANSICHAR *Command, ANSICHAR *Result);
+    virtual void GetFloat(ANSICHAR *Section, ANSICHAR *Command, ANSICHAR *Result);
 };
 
 typedef TMapBase<FString, FConfigFile>::TIterator FFileIterator;
@@ -116,7 +110,7 @@ enum { MAX_ResultLength = 253 };
 
 // FConfigCacheIni::FindNextKey: each call answers the next key of the section whose value holds
 // the command, as "section key file". The search starts over after the last one.
-void FConfigCacheIni::FindNextKey(ANSICHAR *Section, ANSICHAR *Command, ANSICHAR *Result)
+void FConfigCacheIni::GetFloat(ANSICHAR *Section, ANSICHAR *Command, ANSICHAR *Result)
 {
     static FFileIterator File(this);
     UBOOL SectionChanged = 0;

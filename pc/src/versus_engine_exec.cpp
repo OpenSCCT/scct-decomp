@@ -8,6 +8,7 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_archive.h"
+#include "versus_core_globals.h"
 
 typedef unsigned __int64 QWORD;
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR* S);
@@ -46,7 +47,6 @@ extern DWORD GLogGate;                             // stand-in use only
 struct FUnnamedLogSettings { DWORD Field0; DWORD Flags; };
 struct FUnnamedLogOwner { unsigned char unk_0[0x930]; FUnnamedLogSettings* Settings; };
 extern FUnnamedLogOwner* GLogOwner;                // stand-in use only
-extern TCHAR GCmdLine[];                           // stand-in use only
 extern const TCHAR GUnnamedLogParam[];             // stand-in use only
 const TCHAR* appStrfind(const TCHAR* Str, const TCHAR* Find);
 // RVA 0x121c0 (Stream in EDI, Param in ESI), the function of the unit versus-vd-121c0.
@@ -233,12 +233,6 @@ public:
 };
 extern FStatGraph* GStatGraph;
 
-// Strings live in writable .data in retail.
-extern const TCHAR TEXT_VER[];                     // L"VER"
-extern const TCHAR TEXT_VerFormat[];               // L"Ver: %d"
-extern const TCHAR TEXT_FLUSH[];                   // L"FLUSH"
-extern const TCHAR TEXT_FlushedEngineCaches[];     // L"Flushed engine caches"
-
 class UGameEngine : public USubsystem
 {
 public:
@@ -279,7 +273,7 @@ UBOOL UGameEngine::Exec(const TCHAR* Cmd, FOutputDevice& Ar)
         return 1;
     if (GStatGraph && GStatGraph->Exec(Cmd, Ar))
         return 1;
-    if (ParseCommand(&Cmd, TEXT_VER))
+    if (ParseCommand(&Cmd, L"VER"))
     {
         if (Client)
         {
@@ -288,14 +282,14 @@ UBOOL UGameEngine::Exec(const TCHAR* Cmd, FOutputDevice& Ar)
             if (!Viewport)
                 Valid = 0;
             if (Viewport->Actor && Valid)
-                Client->Viewports[0]->Log(FString::Printf(TEXT_VerFormat, 167));
+                Client->Viewports[0]->Log(FString::Printf(L"Ver: %d", 167));
         }
         return 1;
     }
-    else if (ParseCommand(&Cmd, TEXT_FLUSH))
+    else if (ParseCommand(&Cmd, L"FLUSH"))
     {
         Flush(1);
-        Ar.Log(TEXT_FlushedEngineCaches);
+        Ar.Log(L"Flushed engine caches");
         return 1;
     }
     else

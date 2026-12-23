@@ -16,11 +16,6 @@ enum
     CPF_NoSaveTrans = 0x20000000,   // neutral name; skipped when saving or transacting
 };
 
-// These literals live in writable .data in retail (VC7.0 /GL), so they are bound as externs.
-extern const TCHAR Name_DecorationLayer[];          // 0x10c52f58 L"DecorationLayer"
-extern const TCHAR Name_LitDirectional[];           // 0x10c52f78 L"LitDirectional"
-extern const TCHAR Name_DisregardTerrainLighting[]; // 0x10c52f98 L"DisregardTerrainLighting"
-
 extern "C" __declspec(dllimport) INT __cdecl wcscmp(const TCHAR *, const TCHAR *);
 inline INT appStrcmp(const TCHAR *A, const TCHAR *B) { return wcscmp(A, B); }
 
@@ -134,14 +129,14 @@ void TFieldIterator_UProperty::IterateToNext()
 void UStruct::SerializeBin(FArchive &Ar, BYTE *Data, INT MaxReadBytes)
 {
     INT StartPos = Ar.Tell() + MaxReadBytes;
-    UBOOL OldDecorationLayer = Ar.Ver() < 0x73 && appStrcmp(GetName(), Name_DecorationLayer) == 0;
+    UBOOL OldDecorationLayer = Ar.Ver() < 0x73 && appStrcmp(GetName(), L"DecorationLayer") == 0;
     for (TFieldIterator_UProperty It(this); It; ++It)
     {
         UProperty *Property = *It;
         FName PropertyName = Property->Name;
         if (OldDecorationLayer
-            && (appStrcmp(*PropertyName, Name_LitDirectional) == 0
-                || appStrcmp(*PropertyName, Name_DisregardTerrainLighting) == 0))
+            && (appStrcmp(*PropertyName, L"LitDirectional") == 0
+                || appStrcmp(*PropertyName, L"DisregardTerrainLighting") == 0))
             continue;
         if (Property->PropertyFlags & CPF_Native)
             continue;

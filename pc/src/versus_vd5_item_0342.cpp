@@ -186,9 +186,6 @@ enum {
 };
 
 // Strings live in writable .data in retail.
-extern const TCHAR TEXT_KeyTypeFormat1[];          // L"%c" (retail 0x10c47b68)
-extern const TCHAR TEXT_KeyTypeFormat2[];          // L"%c" (retail 0x10c47b70)
-extern const FLOAT GAxisThreshold;                 // retail 0x10c109f8
 
 enum EInputKey { IK_Left = 0x25, IK_Up = 0x26, IK_Right = 0x27, IK_Down = 0x28,
                  IK_AxisHorizontal = 0xf0, IK_AxisVertical = 0xf1 }; // 0xf0/0xf1: names assumed
@@ -283,7 +280,7 @@ void UInteractionMaster::execTravel(FFrame& Stack, RESULT_DECL)
 UBOOL UInteractionMaster::MasterProcessKeyType(EInputKey iKey, TCHAR Unicode)
 {
     BYTE Key = iKey;
-    if (eventProcess_KeyType(GlobalInteractions, Key, FString::Printf(TEXT_KeyTypeFormat1, Unicode)))
+    if (eventProcess_KeyType(GlobalInteractions, Key, FString::Printf(L"%c", Unicode)))
         return 1;
     for (INT i = 0; i < GlobalInteractions.Num(); i++)
     {
@@ -293,7 +290,8 @@ UBOOL UInteractionMaster::MasterProcessKeyType(EInputKey iKey, TCHAR Unicode)
     }
     for (INT i = 0; i < Client->Viewports.Num(); i++)
     {
-        if (eventProcess_KeyType(Client->Viewports(i)->LocalInteractions, Key, FString::Printf(TEXT_KeyTypeFormat2, Unicode)))
+        if (eventProcess_KeyType(Client->Viewports(i)->LocalInteractions, Key,
+            FString::Printf(L"%c", Unicode)))
             return 1;
     }
     return 0;
@@ -306,9 +304,9 @@ UBOOL UInteractionMaster::MasterProcessKeyEvent(EInputKey iKey, EInputAction Sta
     BYTE Key = iKey;
     BYTE Action = State;
     if (Key == IK_AxisHorizontal)
-        Key = (Delta < GAxisThreshold) ? IK_Left : IK_Right;
+        Key = (Delta < 0.0f) ? IK_Left : IK_Right;
     else if (Key == IK_AxisVertical)
-        Key = (Delta < GAxisThreshold) ? IK_Down : IK_Up;
+        Key = (Delta < 0.0f) ? IK_Down : IK_Up;
     if (eventProcess_KeyEvent(GlobalInteractions, Key, Action, Delta))
         return 1;
     for (INT i = 0; i < GlobalInteractions.Num(); i++)

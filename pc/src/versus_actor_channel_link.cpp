@@ -2,6 +2,7 @@
 //
 // The link derives the registers a function takes its arguments in from its body.
 #include "versus_actor_channel.h"
+#include "versus_core_globals.h"
 
 // AActor::SetPair, 0x92200 (name invented)
 __declspec(noinline) void AActor::SetPair(UNetConnection *Connection, UActorChannel *Channel)
@@ -71,8 +72,6 @@ UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InNa
     }
     return 0;
 }
-
-extern UBOOL GIsScriptable;
 
 // UObject::FindFunctionChecked, 0x16830
 __declspec(noinline) UFunction *UObject::FindFunctionChecked(FName InName, INT Global)

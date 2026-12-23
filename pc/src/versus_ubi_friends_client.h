@@ -7,23 +7,8 @@
 #ifndef VERSUS_UBI_FRIENDS_CLIENT_H
 #define VERSUS_UBI_FRIENDS_CLIENT_H
 
+#include "versus_ubi_callbacks.h"
 #include "versus_ubi_connection.h"
-
-// clExtalloc_Override_Baseclass: gives an object a virtual destructor and the library's allocator.
-class clExtalloc_Override_Baseclass : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    virtual ~clExtalloc_Override_Baseclass();
-};
-
-// clFriendsCallbacks: what the friends service reports; the slots are not declared.
-class clFriendsCallbacks {
-public:
-    virtual void OnFriends00( unsigned char Result, int Error ) = 0;
-};
-
-// clFriendsCB: the callbacks the library falls back on, which it owns.
-class clFriendsCB : public clFriendsCallbacks, public virtual clExtalloc_Override_Baseclass {
-};
 
 // FriendsClient: sends the requests of the friends service and reads its messages.
 class FriendsClient {

@@ -16,9 +16,6 @@ extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr(const TCHAR*, const TCHAR
 char* appToAnsi(const TCHAR* Str, char* Buffer);               // 0x14120
 extern TCHAR GTrue[64];
 // Literals retail keeps in writable .data.
-extern const TCHAR TEXT_On[];      // L"On"   0x10c710fc
-extern const TCHAR TEXT_True[];    // L"True" 0x10c71104
-extern const TCHAR TEXT_1[];       // L"1"    0x10c71110
 extern const TCHAR TEXT_Quote[];
 extern const TCHAR TEXT_Space[];
 extern const TCHAR TEXT_CR[];
@@ -106,10 +103,10 @@ UBOOL ParseUBOOL(const TCHAR* Stream, const TCHAR* Match, UBOOL& OnOff)
     TCHAR TempStr[16];
     if (Parse(Stream, Match, TempStr, 16))
     {
-        OnOff = !_wcsicmp(TempStr, TEXT_On)
-             || !_wcsicmp(TempStr, TEXT_True)
+        OnOff = !_wcsicmp(TempStr, L"On")
+             || !_wcsicmp(TempStr, L"True")
              || !_wcsicmp(TempStr, GTrue)
-             || !_wcsicmp(TempStr, TEXT_1);
+             || !_wcsicmp(TempStr, L"1");
         return 1;
     }
     return 0;

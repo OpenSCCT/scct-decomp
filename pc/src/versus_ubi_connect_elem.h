@@ -10,9 +10,10 @@
 #include <stdlib.h>
 #include <time.h>
 
-#include "versus_cl_message.h"
-#include "versus_ubi_fifo.h"
+#include "versus_cl_message_queue.h"
+#include "versus_ubi_datagram_socket.h"
 #include "versus_ubi_rsa_keys.h"
+#include "versus_ubi_tcp_protocol.h"
 
 void __cdecl UbiDebugPrint( const char* Format, ... );
 void __stdcall ResolveAddress( const char* Name, unsigned int* Address );
@@ -21,59 +22,6 @@ void __stdcall ResolveAddress( const char* Name, unsigned int* Address );
 // Recorded by address, at 0x25f070 and 0x25f1a0.
 unsigned char __stdcall GetMessageKind( const unsigned char* Bytes );
 bool __stdcall IsMessageSizeValid( const unsigned char* Bytes, int Size );
-
-// clRcvElement: a message that was received.
-class clRcvElement : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    clRcvElement( unsigned char InKind, unsigned char InPriority, short InId,
-        clMessage* InMessage );
-    ~clRcvElement();
-
-    unsigned char Kind;
-    unsigned char Priority;                 // as in clMessage
-    short Id;
-    clMessage* Message;
-};
-
-// clSendElement: the bytes of a message that waits to be sent.
-class clSendElement : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    clSendElement( unsigned char InKind, unsigned char InPriority, short InId,
-        unsigned char* InBytes, int InSize );
-    ~clSendElement();
-
-    unsigned char Kind;
-    unsigned char Priority;                 // as in clMessage
-    short Id;
-    unsigned char* Bytes;
-    int Size;
-};
-
-// clRcvMsgQueue: the messages that arrived. The compiler makes its destructor, as the bytes of
-// ~clConnectElem ask for.
-class clRcvMsgQueue : public clPointerList<clRcvElement*> {
-public:
-    clRcvMsgQueue();
-
-    bool Insert( short Id, clMessage* Message );
-    bool Append( clMessage* Message );
-    clMessage* Take();
-
-    short Total;
-};
-
-// clSendMsgQueue: the messages that wait to be sent.
-class clSendMsgQueue : public clPointerList<clSendElement*> {
-public:
-    clSendMsgQueue();
-
-    bool Insert( short Id, clMessage* Message );
-    bool Append( clMessage* Message );
-    unsigned char* Gather( int MaxSize, int* GatheredSize );
-    bool RemoveSent( int SentSize );
-
-    short Total;
-};
 
 // UbiSessionKey: the bytes of the key both ends of a connection share.
 struct UbiSessionKey {
@@ -100,43 +48,6 @@ public:
     UbiSessionKey SessionKey;
 };
 
-// UbiSocketData: a socket with its last error, as versus_ubi_socket.h has it.
-class UbiSocketData : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    unsigned Handle;
-    int Error;
-    char Kind;
-};
-
-// clTCPProtocol: what arrived on a stream and what waits to be sent on it.
-class clTCPProtocol : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    clTCPProtocol();
-    virtual ~clTCPProtocol();
-
-    bool SetTimeout( int InTimeout );
-    bool Receive();
-    bool Send();
-    bool Write( const unsigned char* Bytes, int Size );
-    bool Disconnect();
-    bool GetAddress( unsigned* Address, unsigned short* Port );
-
-    // GetIdleTime: the seconds since something was sent.
-    unsigned GetIdleTime() const
-    {
-        return time( 0 ) - LastSent;
-    }
-
-    clFifo Incoming;
-    clFifo Outgoing;
-    UbiSocketData Socket;
-    int Error;
-    bool bConnected;
-    long LastSent;
-    long LastReceived;
-    unsigned Timeout;
-};
-
 // clTCPClient: a stream this program opens itself.
 class clTCPClient : public clTCPProtocol {
 public:
@@ -145,25 +56,6 @@ public:
     }
 
     virtual ~clTCPClient();
-
-    bool Connect( unsigned Address, unsigned short Port );
-};
-
-// UbiDatagramLink: the socket a connection sends datagrams with.
-class UbiDatagramLink : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    UbiDatagramLink( int InSendBufferSize, int InReceiveBufferSize );
-    ~UbiDatagramLink();
-
-    bool Open( unsigned Address, unsigned short Port, bool bReuseAddress, bool bBroadcast );
-    bool Close();
-    bool SendTo( const unsigned char* Bytes, int Size, unsigned Address, unsigned short Port );
-    unsigned char* Receive( unsigned* Address, unsigned short* Port, int* Size );
-
-    int SendBufferSize;
-    int ReceiveBufferSize;
-    UbiSocketData Socket;
-    int Error;
 };
 
 extern bool GRandomSeeded;                  // true once the random numbers were seeded
@@ -176,7 +68,7 @@ public:
 
     clConnectElem( int LinkFlags, unsigned InKeepAliveTime, unsigned char InSender,
         unsigned char InReceiver, int InTimeout, int SendBufferSize, int ReceiveBufferSize );
-    clConnectElem( clTCPClient* InStream, UbiDatagramLink* InSharedLink,
+    clConnectElem( clTCPClient* InStream, UbiDatagramSocket* InSharedLink,
         unsigned InKeepAliveTime, unsigned char InSender, unsigned char InReceiver,
         int InTimeout );
 
@@ -236,8 +128,8 @@ private:
     unsigned char Receiver;
     int Timeout;
     clTCPClient* Tcp;
-    UbiDatagramLink* Udp;
-    UbiDatagramLink* SharedUdp;
+    UbiDatagramSocket* Udp;
+    UbiDatagramSocket* SharedUdp;
     clPointerList<clGameMessage*> Unsent;
     clSendMsgQueue Outgoing;
     clRcvMsgQueue Incoming;

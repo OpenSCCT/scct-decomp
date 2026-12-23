@@ -1,8 +1,6 @@
 // versus_esb_patch_edited.cpp -- an ESBPatchActor builds its cloth again when its shape changed
 #include "versus_esb_classes.h"
 
-extern const TCHAR SBBuildReason_e1f60[];
-
 // AESBPatchActor::VirtualSlot16, after a property was edited
 void AESBPatchActor::VirtualSlot16()
 {
@@ -27,6 +25,6 @@ void AESBPatchActor::VirtualSlot16()
     }
     AActor::VirtualSlot16();
     if (!SoftBody)
-        Build(SBBuildReason_e1f60);
+        Build(L"BUILD");
     SoftBody->InitFromOwner();
 }

@@ -3,38 +3,10 @@
 #ifndef VERSUS_UBI_LADDER_RESULTS_H
 #define VERSUS_UBI_LADDER_RESULTS_H
 
+#include "versus_cl_extalloc.h"
 #include "versus_ubi_text_stl.h"
 
 typedef _STL::basic_string<char, _STL::char_traits<char>, ExtAlloc::Allocator<char> > clText;
-
-// The base that gives a library class the library's new and delete, and the forms the
-// containers build their elements with. The class names here are in the program's type
-// information; the names of the members are invented.
-class clExtalloc_Override_Baseclass : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    static void* __stdcall operator new( size_t Size )
-    {
-        return UbiAllocate( Size );
-    }
-
-    static void* __stdcall operator new( size_t, void* Where )
-    {
-        return Where;
-    }
-
-    static void __stdcall operator delete( void* Memory )
-    {
-        UbiRelease( Memory );
-    }
-
-    static void __stdcall operator delete( void*, void* )
-    {
-    }
-
-    virtual ~clExtalloc_Override_Baseclass()
-    {
-    }
-};
 
 // clData, clPointerList and clDataList: what every message of the service is made of. Their
 // members are defined in versus_ubi_data.h; here only their shapes are needed.

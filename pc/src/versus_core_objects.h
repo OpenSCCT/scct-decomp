@@ -10,6 +10,7 @@
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
 #include "versus_core_guid.h"
+#include "versus_core_config_cache.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -109,16 +110,6 @@ public:
 };
 extern FOutputDevice *GError;
 extern FOutputDevice *GWarn;
-
-// The configuration files; slot 3 returns a string, or 0 when the key is missing.
-class FConfigCache {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual const TCHAR *GetStr(const TCHAR *Section, INT unk_1, const TCHAR *Key, const TCHAR *Filename);
-};
-extern FConfigCache *GConfig;
 
 class UObject;
 class UClass;

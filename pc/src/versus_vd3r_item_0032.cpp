@@ -173,8 +173,6 @@ public:
     virtual void SetDialog(UnnamedObject *Dialog);   // slot 60
 };
 
-extern const TCHAR DialogName_6d90[];   // retail 0x10c10618
-
 // Check box control: the 0x4ed0 base plus one field (size 0x94).
 class UnnamedCheckBox : public UnnamedBase_4e70
 {
@@ -201,7 +199,7 @@ public:
 };
 
 UnnamedDialog_6d90::UnnamedDialog_6d90(UnnamedObject *InOwner)
-    : UnnamedDialogBase_64d0(DialogName_6d90, InOwner, 0x7e5), OwnerWindow(InOwner),
+    : UnnamedDialogBase_64d0(L"ConfigPageSafeOptions", InOwner, 0x7e5), OwnerWindow(InOwner),
       Check44(this, 0x454), CheckD8(this, 0x457), Check16C(this, 0x458),
       Check200(this, 0x459), Check294(this, 0x45a)
 {
@@ -211,9 +209,6 @@ UnnamedDialog_6d90::~UnnamedDialog_6d90()
 {
     ConditionalDestroy();
 }
-
-extern const TCHAR DialogName_71d0[];   // retail 0x10c10544
-extern const TCHAR NewTag_7300[];       // retail 0x10c109d8
 
 // Dialog with vtable 0x10c0ec08.
 class UnnamedDialog_71d0 : public UnnamedDialogBase_64d0
@@ -232,7 +227,7 @@ public:
 
 // RVA 0x71d0
 UnnamedDialog_71d0::UnnamedDialog_71d0(UnnamedOwnerWindow *InOwner)
-    : UnnamedDialogBase_64d0(DialogName_71d0, InOwner, 0x7e4),
+    : UnnamedDialogBase_64d0(L"ConfigPageSafeMode", InOwner, 0x7e4),
       OwnerWindow(InOwner),
       Button44(this, 0x454, UnnamedDelegate(this, (void (UnnamedObject::*)())&UnnamedDialog_71d0::OnButton44)),
       ButtonE0(this, 0x455, UnnamedDelegate(this, (void (UnnamedObject::*)())&UnnamedDialog_71d0::OnButtonE0)),
@@ -249,7 +244,7 @@ UnnamedDialog_71d0::~UnnamedDialog_71d0()
 // RVA 0x7300
 void UnnamedDialog_71d0::OnButtonE0()
 {
-    OwnerWindow->SetDialog(new(NewTag_7300) UnnamedDialog_6d90(OwnerWindow));
+    OwnerWindow->SetDialog(new(L"new") UnnamedDialog_6d90(OwnerWindow));
 }
 
 // Scaffolding for the link, not part of the unit.

@@ -1,6 +1,7 @@
 // versus_log_window_messages.cpp -- what the log window does with its messages
 #include "versus_property_items.h"
 #include "versus_core_exec.h"
+#include "versus_core_globals.h"
 
 #define WM_NULL 0x0000
 #define WM_LBUTTONDOWN 0x0201
@@ -43,7 +44,6 @@ __declspec(dllimport) INT __stdcall PostMessageX(HWND Window, UINT Message, UINT
 extern INT (__stdcall *ShellNotifyIconW)(DWORD Message, NOTIFYICONDATAW *Data);
 extern NOTIFYICONDATAW NotifyIcon;
 extern UBOOL bNotifyIconShown;
-extern UBOOL GIsRequestingExit;
 
 UBOOL ParseToken(const TCHAR *&Stream, TCHAR *Result, INT MaxLen, UBOOL UseEscape);
 void LocalizeSubMenu(HMENU Menu, const TCHAR *Name, const TCHAR *Package);

@@ -28,21 +28,11 @@ void FStats::Clear()
 }
 
 #include "versus_commandlet.h"
+#include "versus_core_globals.h"
+#include "versus_core_config_cache.h"
 
-extern UBOOL GIsRunning;
-class FConfigCache
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual const TCHAR* GetStr(const TCHAR* Section, INT Unknown1, const TCHAR* Key, INT Unknown2);
-};
-
-extern FConfigCache* GConfig;
 extern FOutputDevice* GError;
 extern UObject* GObjTransientPkg;
-extern UBOOL GIsRequestingExit;
 extern DWORD GUnknown_96910;
 
 DOUBLE appSeconds();

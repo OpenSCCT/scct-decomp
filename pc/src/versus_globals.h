@@ -678,7 +678,6 @@ extern const void *const vtable_UPrimitive[];
 extern const void *const vtable_UMeshInstance[];
 extern const void *const vtable_ULodMeshInstance[];
 extern const void *const vtable_UProjectorPrimitive[];
-extern const unsigned short array_tag[];
 extern struct RuntimeClass class_object_AActor;
 extern struct RuntimeClass class_object_AAntiPortalActor;
 extern struct RuntimeClass class_object_ABlockingVolume;

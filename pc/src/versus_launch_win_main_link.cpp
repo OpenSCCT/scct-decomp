@@ -6,6 +6,7 @@
 // decides that and what decides the calling conventions. Never a unit of its own.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_globals.h"
 
 typedef unsigned int UINT;
 typedef struct HWND__ *HWND;
@@ -15,9 +16,6 @@ extern "C" __declspec(dllimport) INT __stdcall UpdateWindow(HWND Window);
 class UEngine;
 class UGameEngine;
 
-extern TCHAR GCmdLine[];
-extern UBOOL GIsRunning;
-extern UBOOL GIsRequestingExit;
 extern DOUBLE GSecondsPerCycle;
 
 DOUBLE appSeconds();
@@ -117,7 +115,6 @@ extern INT (__stdcall *ShellNotifyIconW)(DWORD Message, NOTIFYICONDATAW *Data);
 extern "C" int __cdecl atexit(void (__cdecl *Function)());
 void __cdecl RemoveIcon();
 
-extern UBOOL GIsClient;
 extern HINSTANCE hInstance;
 extern HINSTANCE hInstanceWindow;
 extern NOTIFYICONDATAW NID;

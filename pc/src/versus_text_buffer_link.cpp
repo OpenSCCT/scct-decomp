@@ -5,8 +5,6 @@
 // The link passes the archive in eax and the string in ebx.
 FArchive &operator<<(FArchive &Ar, FString &String);
 
-extern const TCHAR Text_Empty[];        // L"", at 0x10c9263c
-
 // UTextBuffer::Serialize
 void UTextBuffer::Serialize(FArchive &Ar)
 {
@@ -22,7 +20,7 @@ UObject *UTextBufferFactory::FactoryCreateText(void *Level, UClass *Class, UObje
                                                const TCHAR *Type, const TCHAR *&Buffer,
                                                const TCHAR *BufferEnd, FOutputDevice *Warn)
 {
-    UTextBuffer *Result = new(InOuter, InName, InFlags) UTextBuffer(Text_Empty);
+    UTextBuffer *Result = new(InOuter, InName, InFlags) UTextBuffer(L"");
     Result->Text = Buffer;
     return Result;
 }

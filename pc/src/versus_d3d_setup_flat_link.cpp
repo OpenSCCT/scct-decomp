@@ -3,8 +3,7 @@
 // Linked as context of versus_d3d_setup_flat_materials.cpp. The recorded copy is elsewhere.
 
 #include "versus_d3d_setup_classes.h"
-
-extern INT GShadowMapFormat;
+#include "versus_d3d_shadow_globals.h"
 
 UBOOL __stdcall SetFlatBitmapStage(FD3DSetup50 *Setup, FD3DRenderInterface *RI, UMaterial *Material,
     INT &PassIndex, INT &StageIndex, INT &ExtraStages, FModifierInfo ModifierInfo,

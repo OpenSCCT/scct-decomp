@@ -2,15 +2,8 @@
 
 #include "versus_ubi_datagram_socket.h"
 
-// FAKEMATCH: the original is a member of UbiDatagramSocket itself, which its header does not
-// declare.
-class UbiDatagramSocketWithClose : public UbiDatagramSocket {
-public:
-    bool Close();
-};
-
 // UbiDatagramSocket::Close
-bool UbiDatagramSocketWithClose::Close()
+bool UbiDatagramSocket::Close()
 {
     Socket.Close();
     return true;

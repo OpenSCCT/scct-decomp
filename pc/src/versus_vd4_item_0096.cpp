@@ -20,9 +20,6 @@ inline void operator delete(void *Ptr)
     GMalloc->Free(Ptr);
 }
 
-// Retail shares this literal; bound as an extern array.
-extern const TCHAR ObjectStateFrameTag[];
-
 enum { RF_HasStack = 0x02000000 };
 
 class UObject;
@@ -93,7 +90,7 @@ void UObject::InitExecution()
 {
     if (StateFrame)
         delete StateFrame;
-    StateFrame = new(ObjectStateFrameTag) FStateFrame(this);
+    StateFrame = new(L"ObjectStateFrame") FStateFrame(this);
     SetFlags(RF_HasStack);
 }
 

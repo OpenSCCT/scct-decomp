@@ -9,6 +9,7 @@
 #include "versus_malloc.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 typedef unsigned int SOCKET;
 
@@ -165,7 +166,6 @@ public:
     DWORD ClassFlags;
 };
 
-extern UBOOL GIsScriptable;
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 
 inline UFunction *UObject::FindFunction(FName InName, UBOOL bGlobal)

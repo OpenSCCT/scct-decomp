@@ -59,5 +59,5 @@ void Escape(const void *Pointer);
 void Driver_setup_screen_texture(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
-    Setups[0] = new(D3DMaterialStateTag) FD3DSetup64;
+    Setups[0] = new(L"D3DMaterialState") FD3DSetup64;
 }

@@ -2,8 +2,8 @@
 //
 // The helper names are invented from what each does; retail keeps no name for them.
 #include "versus_ipdrv_sockets.h"
+#include "versus_core_globals.h"
 
-extern TCHAR GCmdLine[];
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen);
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);

@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_globals.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern DWORD GCRCTable[256];
@@ -28,7 +29,6 @@ DWORD appStrihash(const TCHAR *Data)
     }
     return Hash;
 }
-extern const TCHAR EmptyString[];   // L"" shared in retail
 
 typedef char *va_list;
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *, unsigned int, const TCHAR *, va_list);
@@ -73,7 +73,7 @@ class FString : public FArray
 public:
     FString(const TCHAR *In);
     FString(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : EmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
     UBOOL operator==(const TCHAR *Other) const { return _wcsicmp(**this, Other) == 0; }
     UBOOL operator==(const FString &Other) const { return _wcsicmp(**this, *Other) == 0; }
 };
@@ -314,7 +314,6 @@ __declspec(noinline) FConfigFile &TMapFConfigFile::Add(const TCHAR *InKey, const
 }
 
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
-extern TCHAR GCmdLine[];                    // 0x10c92680
 extern const TCHAR Logf_LogFlushParam[];    // 0x10c71070
 
 // ParseParam (RVA 0x121c0; defined so the link gives it its retail register

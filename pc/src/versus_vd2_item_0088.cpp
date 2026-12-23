@@ -11,7 +11,6 @@
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *, const TCHAR *);
-extern const TCHAR EmptyString[];   // L"" shared in retail
 
 template <class T> inline T Clamp(const T X, const T Min, const T Max)
 {
@@ -37,7 +36,7 @@ public:
     FString(INT InCount, const TCHAR *InSrc);
     ~FString();
     FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : EmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
     INT Len() const { return Num() ? Num() - 1 : 0; }
     UBOOL operator!=(const TCHAR *Other) const;
     INT InStr(const TCHAR *SubStr, UBOOL Right) const;

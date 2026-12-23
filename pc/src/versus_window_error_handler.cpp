@@ -2,6 +2,8 @@
 #define WINDOW_ERROR_HANDLER
 #include "versus_window_controls.h"
 #include "versus_message_box.h"
+#include "versus_core_globals.h"
+#include "versus_core_config_cache.h"
 
 struct HINSTANCE__;
 
@@ -13,11 +15,6 @@ class FConfigCache;
 class FOutputDevice;
 
 extern UBOOL unk_10c96908;              // cleared with GIsRunning; not identified
-extern UBOOL GIsRunning;
-extern UBOOL GIsCriticalError;
-extern UBOOL GIsClient;
-extern UBOOL GIsStarted;
-extern FConfigCache *GConfig;
 extern FOutputDevice *GLogHook;
 extern struct HINSTANCE__ *hInstanceWindow;
 extern TCHAR GErrorHist[4096];

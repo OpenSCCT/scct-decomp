@@ -5,13 +5,11 @@
 
 enum { STY_Normal = 1 };
 
-extern const TCHAR EmptyText[];     // L"", shared with the rest of the program
-
 // The characters of a string. FString::operator* of the header would place its own L"" among the
 // unpooled literals of this file. The name is invented.
 inline const TCHAR *TextOf(const FString &String)
 {
-    return String.Num() ? (const TCHAR *)String.Data : EmptyText;
+    return String.Num() ? (const TCHAR *)String.Data : L"";
 }
 
 // GUI.GUIProgressBar

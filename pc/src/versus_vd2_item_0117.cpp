@@ -93,12 +93,10 @@ template<class T> UBOOL TArray<T>::FindItem(const T &Item, INT &Index) const
     return 0;
 }
 
-extern TCHAR FString_Empty[];            // 0x10c10928, L""
-
 class FString : public TArray<TCHAR>
 {
 public:
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : FString_Empty; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
     UBOOL operator==(const FString &Other) const { return _wcsicmp(**this, *Other) == 0; }
 };
 

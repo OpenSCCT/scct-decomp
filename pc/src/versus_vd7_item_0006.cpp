@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 typedef void *HMeshAnim;
 
@@ -135,8 +136,6 @@ public:
     void execLinkSkelAnim(FFrame &Stack, RESULT_DECL);
 };
 
-extern const TCHAR Text_HasAnimNoMesh[]; // retail 0x10c47acc
-
 // RVA 0x123d00: AActor::execHasAnim
 void AActor::execHasAnim(FFrame &Stack, RESULT_DECL)
 {
@@ -150,7 +149,7 @@ void AActor::execHasAnim(FFrame &Stack, RESULT_DECL)
     }
     else
     {
-        Stack.Logf(Text_HasAnimNoMesh);
+        Stack.Logf(L"HasAnim: No mesh");
     }
 }
 
@@ -175,7 +174,6 @@ struct FLogFilter { INT unk_00; DWORD Flags; };
 struct FLogOwner { BYTE unk_00[0x930]; FLogFilter *Filter; };
 extern UBOOL GLogFilterActive;
 extern FLogOwner *GLogOwner;
-extern TCHAR GCmdLine[];
 extern const TCHAR Text_LogFlushParam[];
 extern const TCHAR Text_Logf[];
 

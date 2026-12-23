@@ -13,10 +13,6 @@
 
 extern "C" __declspec(dllimport) double floor(double);   // MSVCR70
 
-// Retail keeps these literals in writable data.
-extern const TCHAR OperatorShlTArray[];  // L"operator<<(TArray)", 0x10c748fc
-extern const TCHAR FSArray_Tag[];        // L"FSArray"
-
 class FArray
 {
 public:
@@ -107,7 +103,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<FVector> &A)
         if (!A.Data) {
             if (!A.ArrayNum)
                 return Ar;
-            A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(FVector), OperatorShlTArray);
+            A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(FVector), L"operator<<(TArray)");
         } else if (A.ArrayNum) {
             A.Realloc(sizeof(FVector));
         } else {

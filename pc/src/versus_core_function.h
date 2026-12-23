@@ -4,6 +4,7 @@
 
 #include "versus_core_class.h"
 #include "versus_core_field_hash.h"
+#include "versus_core_globals.h"
 
 struct FFieldHashEntry {
     UField *Field;
@@ -33,8 +34,6 @@ struct FStateFrame {
     INT unk_0[6];
     UState *StateNode;
 };
-
-extern UBOOL GIsScriptable;
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 

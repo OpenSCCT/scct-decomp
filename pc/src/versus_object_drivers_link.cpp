@@ -171,12 +171,10 @@ __declspec(noinline) INT ExtractNumberMarker_11960(TCHAR *Text)
     return Number;
 }
 
-extern const TCHAR Text_Empty[];        // L"", in writable data
-
 // Parse, for a string
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FString &Value)
 {
-    TCHAR Temp[4096] = { Text_Empty[0] };
+    TCHAR Temp[4096] = { L""[0] };
     if (Parse(Stream, Match, Temp, ARRAY_COUNT(Temp))) {
         Value = Temp;
         return 1;

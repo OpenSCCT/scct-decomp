@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 #define NULL 0
 typedef void *HANDLE;
@@ -140,12 +141,9 @@ __forceinline UObject *GetTransientPackage()
 }
 
 extern USystem *GSys;
-extern UBOOL GIsBenchmarking;
 extern DWORD GPageSize;
 extern DWORD GProcessorCount;
 extern TCHAR GMachineCPU[];
-extern UBOOL GIsMMX;
-extern UBOOL GIsSSE;
 extern UBOOL GHasCMov;
 extern UBOOL GTimestamp;
 extern DOUBLE GSecondsPerCycle;

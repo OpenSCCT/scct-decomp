@@ -42,7 +42,7 @@ __forceinline FD3DMaterialState *GetPass(FD3DMaterialStateArray &States,
         State = ((FD3DMaterialState **)States.Data)[Index];
         States.Remove(Index, 1, sizeof(FD3DMaterialState *));
     } else {
-        State = new(D3DMaterialStateTag) FD3DMaterialState;
+        State = new(L"D3DMaterialState") FD3DMaterialState;
     }
     if (Template) {
         appMemcpy(State, Template, sizeof(FD3DMaterialState));
@@ -269,5 +269,5 @@ void Driver_light_beam(FD3DMaterialSetup **Setups)
     Escape(&GMalloc);
     Escape(&GShadowMapFormat);
     Escape(&FMatrix::Identity);
-    Setups[0] = new(D3DMaterialStateTag) FD3DLightBeamSetup;
+    Setups[0] = new(L"D3DMaterialState") FD3DLightBeamSetup;
 }

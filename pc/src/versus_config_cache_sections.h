@@ -102,8 +102,8 @@ public:
         const TCHAR *Filename);
     virtual UBOOL GetInt(const TCHAR *Section, UBOOL bUnknown, const TCHAR *Key, INT &Value,
         const TCHAR *Filename);
-    virtual UBOOL GetFloat(const TCHAR *Section, UBOOL bUnknown, const TCHAR *Key, float &Value,
-        const TCHAR *Filename);
+    virtual UBOOL GetFloat(const TCHAR *Section, UBOOL bUnknown, const TCHAR *Key, FLOAT &Value,
+        const TCHAR *Filename = 0);
     virtual const TCHAR *GetStr(const TCHAR *Section, UBOOL bUnknown, const TCHAR *Key,
         const TCHAR *Filename);
     virtual UBOOL GetSection(const TCHAR *Section, UBOOL bUnknown, TCHAR *Result, INT Size,
@@ -115,8 +115,8 @@ public:
         const TCHAR *Filename);
     virtual void SetInt(const TCHAR *Section, UBOOL bUnknown, const TCHAR *Key, INT Value,
         const TCHAR *Filename);
-    virtual void SetFloat(const TCHAR *Section, UBOOL bUnknown, const TCHAR *Key, float Value,
-        const TCHAR *Filename);
+    virtual void SetFloat(const TCHAR *Section, UBOOL bUnknown, const TCHAR *Key, FLOAT Value,
+        const TCHAR *Filename = 0);
     virtual void SetString(const TCHAR *Section, UBOOL bUnknown, const TCHAR *Key,
         const TCHAR *Value, const TCHAR *Filename);
     virtual void Flush(UBOOL Read, const TCHAR *Filename);

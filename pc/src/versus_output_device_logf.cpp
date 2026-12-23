@@ -2,11 +2,11 @@
 #include "versus_native_class_init.h"
 #include "versus_output_device.h"
 #include <stdarg.h>
+#include "versus_core_globals.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _vsnwprintf(TCHAR *Buffer, unsigned int Count,
     const TCHAR *Format, va_list Args);
 extern TArray<FNameEntry *> FName_Names;
-extern TCHAR GCmdLine[];
 extern const TCHAR ObjectAllocationTag[] = L"new";
 TCHAR NoFlushParameter[] = L"NOFLUSH";
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);

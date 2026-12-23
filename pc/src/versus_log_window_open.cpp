@@ -8,8 +8,6 @@
 #define FILEWRITE_Append 0x08
 #define FILEWRITE_AllowRead 0x10
 
-extern const TCHAR FArray_ProtectedCstorTag[];     // L"Farray::protectedcstor"
-
 class FFileManager {
 public:
     virtual void Virtual00() = 0;
@@ -33,7 +31,7 @@ public:
         if (!ArrayMax)
             Data = 0;
         else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCstorTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
     }
     INT Num() const { return ArrayNum; }
     INT Add(INT Count, INT ElementSize) { return ((FArray *)this)->Add(Count, ElementSize); }

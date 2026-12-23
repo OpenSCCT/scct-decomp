@@ -231,11 +231,6 @@ public:
 extern FOutputDevice *GLog;          // 0x10c71aa4
 extern const FVector &GMath_Zero;    // 0x10ccacc0
 
-// Strings kept in writable .data in retail VC7.0 output.
-extern const TCHAR StrGetEAXStatus[];      // 0x10c462ac L"GETEAXSTATUS"
-extern const TCHAR StrSetEAXStatusTrue[];  // 0x10c462c8 L"SETEAXSTATUS TRUE"
-extern const TCHAR StrSetEAXStatusFalse[]; // 0x10c462ec L"SETEAXSTATUS FALSE"
-
 // UGUIController::MousePressed (RVA 0x156dc0)
 UBOOL UGUIController::MousePressed(UBOOL IsRepeat)
 {
@@ -302,7 +297,7 @@ void UGUIController::execGetEAXStatus(FFrame &Stack, RESULT_DECL)
     if (ViewportOwner->Actor && ViewportOwner->Actor->XLevel &&
         ViewportOwner->Actor->XLevel->Engine && ViewportOwner->Actor->XLevel->Engine->Audio) {
         *(UBOOL *)Result =
-            ViewportOwner->Actor->XLevel->Engine->Audio->Exec(StrGetEAXStatus, *GLog);
+            ViewportOwner->Actor->XLevel->Engine->Audio->Exec(L"GETEAXSTATUS", *GLog);
     }
 }
 
@@ -315,9 +310,9 @@ void UGUIController::execSetEAXStatus(FFrame &Stack, RESULT_DECL)
     if (ViewportOwner->Actor && ViewportOwner->Actor->XLevel &&
         ViewportOwner->Actor->XLevel->Engine && ViewportOwner->Actor->XLevel->Engine->Audio) {
         if (bEnable)
-            ViewportOwner->Actor->XLevel->Engine->Audio->Exec(StrSetEAXStatusTrue, *GLog);
+            ViewportOwner->Actor->XLevel->Engine->Audio->Exec(L"SETEAXSTATUS TRUE", *GLog);
         else
-            ViewportOwner->Actor->XLevel->Engine->Audio->Exec(StrSetEAXStatusFalse, *GLog);
+            ViewportOwner->Actor->XLevel->Engine->Audio->Exec(L"SETEAXSTATUS FALSE", *GLog);
     }
 }
 

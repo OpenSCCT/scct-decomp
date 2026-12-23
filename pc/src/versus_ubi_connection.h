@@ -83,8 +83,8 @@ public:
     bool Connect( const char* InAddress, unsigned short InPort, int unk_a2, int unk_a3, int InId,
         int InKind );
     bool Update();
-    bool Send( int Type, int Priority, const clDataList* Data );
-    bool SendSecure( int Type, int Priority, const clDataList* Data );
+    bool Send( unsigned char Type, unsigned char Priority, const clDataList* Data );
+    bool SendSecure( unsigned char Type, unsigned char Priority, const clDataList* Data );
     CCurMessage* GetMessage();
 
     bool InitializeSecureTransmission()
@@ -114,8 +114,9 @@ public:
         int Id, int Kind );
     bool RemoveConnection( int Id );
     int Update();
-    bool Send( int Id, int Type, int Priority, const clDataList* Data );
-    bool SendToAll( int Type, int Priority, const clDataList* Data );
+    bool Send( int Id, unsigned char Type, unsigned char Priority,
+        const clDataList* Data );
+    bool SendToAll( unsigned char Type, unsigned char Priority, const clDataList* Data );
     CCurMessage* GetMessage();
     CConnection* FindConnection( int Id );
 

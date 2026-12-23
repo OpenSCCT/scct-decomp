@@ -10,8 +10,6 @@
 
 typedef unsigned int size_t;
 
-extern const TCHAR FArray_ProtectedCstorTag[]; // 0x10c10944
-
 class FArray
 {
 public:
@@ -25,7 +23,7 @@ public:
         if (!ArrayMax)
             Data = 0;
         else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCstorTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
     }
     ~FArray()
     {

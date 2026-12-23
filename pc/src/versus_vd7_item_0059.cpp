@@ -35,25 +35,6 @@ extern const TCHAR Text_FStringTag[];   // L"FString::="
 extern const TCHAR Text_FArrayTag[];    // L"FArray"
 extern const TCHAR Text_NullString[];   // L""
 
-// Literals retail keeps in writable .data.
-extern const TCHAR TEXT_GRAPH[];        // L"GRAPH"
-extern const TCHAR TEXT_SHOW[];         // L"SHOW"
-extern const TCHAR TEXT_KEY[];          // L"KEY"
-extern const TCHAR TEXT_LOCKSCALE[];    // L"LOCKSCALE"
-extern const TCHAR TEXT_RESCALE[];      // L"RESCALE"
-extern const TCHAR TEXT_SHOWSTAT[];     // L"SHOWSTAT"
-extern const TCHAR TEXT_XRANGE[];       // L"XRANGE="
-extern const TCHAR TEXT_XSIZE[];        // L"XSIZE="
-extern const TCHAR TEXT_YSIZE[];        // L"YSIZE="
-extern const TCHAR TEXT_XPOS[];         // L"XPOS="
-extern const TCHAR TEXT_YPOS[];         // L"YPOS="
-extern const TCHAR TEXT_ALPHA[];        // L"ALPHA="
-extern const TCHAR TEXT_FILTER[];       // L"FILTER="
-extern const TCHAR TEXT_None[];         // L"None"
-extern const TCHAR TEXT_Empty[];        // L""
-extern const TCHAR TEXT_ADDSTAT[];      // L"ADDSTAT="
-extern const TCHAR TEXT_REMSTAT[];      // L"REMSTAT="
-
 class FOutputDevice
 {
 public:
@@ -281,47 +262,47 @@ public:
 // RVA 0x134dc0: FStatGraph::Exec
 UBOOL FStatGraph::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
 {
-    if (ParseCommand(&Cmd, TEXT_GRAPH))
+    if (ParseCommand(&Cmd, L"GRAPH"))
     {
-        if (ParseCommand(&Cmd, TEXT_SHOW))
+        if (ParseCommand(&Cmd, L"SHOW"))
         {
             bHideGraph = !bHideGraph;
             return 1;
         }
-        else if (ParseCommand(&Cmd, TEXT_KEY))
+        else if (ParseCommand(&Cmd, L"KEY"))
         {
             bHideKey = !bHideKey;
             return 1;
         }
-        else if (ParseCommand(&Cmd, TEXT_LOCKSCALE))
+        else if (ParseCommand(&Cmd, L"LOCKSCALE"))
         {
             bLockScale = !bLockScale;
             return 1;
         }
-        else if (ParseCommand(&Cmd, TEXT_RESCALE))
+        else if (ParseCommand(&Cmd, L"RESCALE"))
         {
             AutoScale();
             return 1;
         }
-        else if (ParseCommand(&Cmd, TEXT_SHOWSTAT))
+        else if (ParseCommand(&Cmd, L"SHOWSTAT"))
         {
             return 1;
         }
         else
         {
-            Parse(Cmd, TEXT_XRANGE, XRange);
-            Parse(Cmd, TEXT_XSIZE, XSize);
-            Parse(Cmd, TEXT_YSIZE, YSize);
-            Parse(Cmd, TEXT_XPOS, XPos);
-            Parse(Cmd, TEXT_YPOS, YPos);
-            Parse(Cmd, TEXT_ALPHA, BackgroundAlpha);
-            Parse(Cmd, TEXT_FILTER, FilterString);
+            Parse(Cmd, L"XRANGE=", XRange);
+            Parse(Cmd, L"XSIZE=", XSize);
+            Parse(Cmd, L"YSIZE=", YSize);
+            Parse(Cmd, L"XPOS=", XPos);
+            Parse(Cmd, L"YPOS=", YPos);
+            Parse(Cmd, L"ALPHA=", BackgroundAlpha);
+            Parse(Cmd, L"FILTER=", FilterString);
 
-            if (FilterString == FString(TEXT_None))
-                FilterString = TEXT_Empty;
+            if (FilterString == FString(L"None"))
+                FilterString = L"";
 
             FString StatName;
-            if (Parse(Cmd, TEXT_ADDSTAT, StatName))
+            if (Parse(Cmd, L"ADDSTAT=", StatName))
             {
                 INT StatIndex = FindStatIndex(StatName);
                 if (StatIndex != INDEX_NONE)
@@ -331,7 +312,7 @@ UBOOL FStatGraph::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
                 }
             }
 
-            if (Parse(Cmd, TEXT_REMSTAT, StatName))
+            if (Parse(Cmd, L"REMSTAT=", StatName))
             {
                 INT StatIndex = FindStatIndex(StatName);
                 if (StatIndex != INDEX_NONE)

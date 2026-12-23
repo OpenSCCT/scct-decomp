@@ -108,12 +108,10 @@ public:
     void __cdecl Logf(const TCHAR *Format, ...);
 };
 
-extern const TCHAR GEmptyText[];        // L"", name invented
-
 // An output device that collects its text in a string.
 class FStringOutputDevice : public FString, public FOutputDevice {
 public:
-    FStringOutputDevice(const TCHAR *InStr = GEmptyText);
+    FStringOutputDevice(const TCHAR *InStr = L"");
     const FString &GetText() const { return *this; }    // name invented
     virtual void Serialize(const TCHAR *Text, EName Event);
 };

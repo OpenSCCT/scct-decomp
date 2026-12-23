@@ -3,9 +3,7 @@
 #define VERSUS_SBASE_OBJECT_LOOKUP_H
 
 #include "versus_sbase_actor_layout.h"
-
-// Set while script functions may be looked up. Descriptive name.
-extern UBOOL GIsScriptable;
+#include "versus_core_globals.h"
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 

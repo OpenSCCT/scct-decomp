@@ -20,7 +20,6 @@ struct USkeletalMesh_Partial {
     char unk_1a8[0x2cc - 0x1a8]; TArray<INT> AliasFrom; TArray<INT> AliasTo;
 };
 
-extern const FLOAT GScaleConst_b5870;
 
 class USkeletalMeshInstance {
 public:
@@ -68,5 +67,5 @@ void USkeletalMeshInstance::SetMeshExtent(FVector Extent)
 {
     USkeletalMesh_Partial *Mesh = GetMesh();
     Mesh->Extent74 = Extent;
-    Mesh->Radius = Max(Abs(Mesh->Extent74.X), Max(Abs(Mesh->Extent74.Y), Abs(Mesh->Extent74.Z))) * Mesh->Scale4c * GScaleConst_b5870;
+    Mesh->Radius = Max(Abs(Mesh->Extent74.X), Max(Abs(Mesh->Extent74.Y), Abs(Mesh->Extent74.Z))) * Mesh->Scale4c * 0.0390625f;
 }

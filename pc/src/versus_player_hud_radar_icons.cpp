@@ -16,8 +16,6 @@ static inline FLOAT Abs(FLOAT Value) { return (FLOAT)fabs(Value); }
 
 #define PI (3.1415926535897932)
 
-extern const FLOAT RadarRadius;    // 0x10be0f94: 49, in radar texels
-extern const FLOAT RadarScale;     // 0x10be0f98: 1 / 44, radar texels per world unit
 
 // MgmPlayerHud::PositionRadarIcons
 bool MgmPlayerHud::PositionRadarIcons(MgmChild *Icon, MgmChild *Higher, MgmChild *Lower,
@@ -30,12 +28,12 @@ bool MgmPlayerHud::PositionRadarIcons(MgmChild *Icon, MgmChild *Higher, MgmChild
     Bounds.Top = 0;
     Bounds.Bottom = 0;
     if (Pawn) {
-        FLOAT DeltaX = (Location.X - Pawn->Location.X) * RadarScale;
-        FLOAT DeltaY = (Location.Y - Pawn->Location.Y) * RadarScale;
-        FLOAT DeltaZ = (Location.Z - Pawn->Location.Z) * RadarScale;
+        FLOAT DeltaX = (Location.X - Pawn->Location.X) * 0.022727273f;
+        FLOAT DeltaY = (Location.Y - Pawn->Location.Y) * 0.022727273f;
+        FLOAT DeltaZ = (Location.Z - Pawn->Location.Z) * 0.022727273f;
         FLOAT X = DeltaX * Cosine - DeltaY * Sine;
         FLOAT Y = DeltaX * Sine + DeltaY * Cosine;
-        if (Abs(X) > RadarRadius || Abs(Y) > RadarRadius || appSqrt(Y * Y + X * X) > RadarRadius) {
+        if (Abs(X) > 49.0f || Abs(Y) > 49.0f || appSqrt(Y * Y + X * X) > 49.0f) {
             Icon->Visible = 0;
             Higher->Visible = 0;
             Lower->Visible = 0;
@@ -52,7 +50,7 @@ bool MgmPlayerHud::PositionRadarIcons(MgmChild *Icon, MgmChild *Higher, MgmChild
                 Arrow->Visible = 1;
                 FLOAT Angle = appAtan(Abs(Y) / Abs(X));
                 INT SignX = X > 0.0f ? 1 : -1;
-                FLOAT ArrowX = appCos(Angle) * RadarRadius;
+                FLOAT ArrowX = appCos(Angle) * 49.0f;
                 ArrowX = ArrowX * SignX;
                 INT SignY = Y > 0.0f ? 1 : -1;
                 FLOAT Width = Abs(ArrowX);

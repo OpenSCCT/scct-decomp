@@ -15,9 +15,9 @@
 
 extern FOutputDevice *GError;
 #include "versus_object_factory.h"
+#include "versus_core_globals.h"
 extern UObject *GObjTransientPkg;
 extern UGlobalTempObjects *GGlobalTempObjects;
-extern DWORD GUglyHackFlags;
 extern const FVector &GMath_One;
 extern const FVector &GMath_Zero;
 void UpdateVertexPools(UViewport *Viewport);

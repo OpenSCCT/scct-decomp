@@ -3,13 +3,12 @@
 // Context for the link, never a unit of its own.
 #include "versus_trail_emitter_vertices.h"
 #include <math.h>
-extern const FLOAT SMALL_NUMBER_Value;
 
 // FVector::SafeNormal (0x50d30)
 FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
-    if (SquareSum < SMALL_NUMBER_Value)
+    if (SquareSum < 1e-8f)
         return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
@@ -20,7 +19,7 @@ FVector FVector::SafeNormal() const
 __declspec(noinline) FVector FVector::CalledSafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
-    if (SquareSum < SMALL_NUMBER_Value)
+    if (SquareSum < 1e-8f)
         return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);

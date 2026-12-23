@@ -160,18 +160,6 @@ public:
 
 INT ExtractNumberMarker_11960( TCHAR* Str );   // RVA 0x11960 (Str in EAX)
 
-extern const TCHAR Text_StructNoOpenParen[];     // 0x10c51c90
-extern const TCHAR Text_StructBadIndex[];        // 0x10c51988
-extern const TCHAR Text_StructNoEquals[];        // 0x10c519e0
-extern const TCHAR Text_StructNegIndex[];        // 0x10c51a28
-extern const TCHAR Text_StructIndexRange[];      // 0x10c51a78
-extern const TCHAR Text_StructImportFailed[];    // 0x10c51ad4
-extern const TCHAR Text_StructUnknownMember[];   // 0x10c51b08
-extern const TCHAR Text_StructBadQuote[];        // 0x10c51b38
-extern const TCHAR Text_StructBadParen[];        // 0x10c51b88
-extern const TCHAR Text_StructUnclosedParen[];   // 0x10c51be0
-extern const TCHAR Text_StructMissingClose[];    // 0x10c51c48
-
 // RVA 0x570c0
 const TCHAR* UStructProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT PortFlags ) const
 {
@@ -196,19 +184,19 @@ const TCHAR* UStructProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 					Buffer++;
 				if( *Buffer++ != ']' )
 				{
-					GWarn->Logf( NAME_Warning_246, Text_StructBadIndex, InBuffer );
+					GWarn->Logf( NAME_Warning_246, L"ImportText: Illegal array element in: %s", InBuffer );
 					return 0;
 				}
 				Index = _wtoi( Start );
 			}
 			if( *Buffer++ != '=' )
 			{
-				GWarn->Logf( NAME_Warning_246, Text_StructNoEquals, InBuffer );
+				GWarn->Logf( NAME_Warning_246, L"ImportText: Missing key name in: %s", InBuffer );
 				return 0;
 			}
 			if( Index < 0 )
 			{
-				GWarn->Logf( NAME_Warning_246, Text_StructNegIndex, InBuffer );
+				GWarn->Logf( NAME_Warning_246, L"ImportText: Negative array index in: %s", InBuffer );
 				return 0;
 			}
 
@@ -224,13 +212,13 @@ const TCHAR* UStructProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 					{
 						if( Index >= Property->ArrayDim )
 						{
-							GWarn->Logf( NAME_Warning_246, Text_StructIndexRange, InBuffer );
+							GWarn->Logf( NAME_Warning_246, L"ImportText: Array index out of bounds in: %s", InBuffer );
 							return 0;
 						}
 						Buffer = Property->ImportText( Buffer, Data + Property->Offset + Index*Property->ElementSize, PortFlags | PPF_Delimited );
 						if( !Buffer )
 						{
-							GWarn->Logf( NAME_Warning_246, Text_StructImportFailed, InBuffer );
+							GWarn->Logf( NAME_Warning_246, L"ImportText failed in: %s", InBuffer );
 							return 0;
 						}
 						goto Imported;
@@ -240,7 +228,7 @@ const TCHAR* UStructProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 
 			// Unknown member: skip its value.
 			{
-				GWarn->Logf( NAME_Warning_246, Text_StructUnknownMember, Name, GetName() );
+				GWarn->Logf( NAME_Warning_246, L"Unknown member %s in %s", Name, GetName() );
 				INT SubCount = 0;
 				while( *Buffer && *Buffer != 10 && *Buffer != 13 && (SubCount > 0 || (*Buffer != ')' && *Buffer != ',')) )
 				{
@@ -250,7 +238,7 @@ const TCHAR* UStructProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 							Buffer++;
 						if( *Buffer != '"' )
 						{
-							GWarn->Logf( NAME_Warning_246, Text_StructBadQuote, InBuffer );
+							GWarn->Logf( NAME_Warning_246, L"ImportText: Bad quoted string in: %s", InBuffer );
 							return 0;
 						}
 					}
@@ -260,7 +248,7 @@ const TCHAR* UStructProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 					{
 						if( --SubCount < 0 )
 						{
-							GWarn->Logf( NAME_Warning_246, Text_StructBadParen, InBuffer );
+							GWarn->Logf( NAME_Warning_246, L"ImportText: Bad parenthesised struct in: ", InBuffer );
 							return 0;
 						}
 					}
@@ -268,7 +256,7 @@ const TCHAR* UStructProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 				}
 				if( SubCount > 0 )
 				{
-					GWarn->Logf( NAME_Warning_246, Text_StructUnclosedParen, InBuffer );
+					GWarn->Logf( NAME_Warning_246, L"ImportText: Incomplete parenthesised struct in: ", InBuffer );
 					return 0;
 				}
 			}
@@ -277,13 +265,13 @@ const TCHAR* UStructProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 				Buffer++;
 			else if( *Buffer != ')' )
 			{
-				GWarn->Logf( NAME_Warning_246, Text_StructMissingClose, InBuffer );
+				GWarn->Logf( NAME_Warning_246, L"ImportText: Bad termination in: %s", InBuffer );
 				return 0;
 			}
 		}
 		return Buffer + 1;
 	}
-	GWarn->Logf( NAME_Error_237, Text_StructNoOpenParen, InBuffer );
+	GWarn->Logf( NAME_Error_237, L"ImportText: Struct missing '(' in: %s", InBuffer );
 	return 0;
 }
 
@@ -294,9 +282,9 @@ const TCHAR* UStructProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 typedef char* va_list;
 extern "C" int _vsnwprintf( TCHAR*, unsigned int, const TCHAR*, va_list );
 #include "versus_malloc.h"
+#include "versus_core_globals.h"
 extern const TCHAR Logf_Tag[];
 extern UBOOL GNamesInitialized;
-extern TCHAR GCmdLine[];
 extern const TCHAR Logf_FlushParam[];
 const TCHAR* appStrfind( const TCHAR* Str, const TCHAR* Find );
 UBOOL ParseParam( const TCHAR* Stream, const TCHAR* Param )

@@ -37,7 +37,7 @@ void UObject::LoadConfig(UBOOL bPropagate, UClass *InClass, const TCHAR *InFilen
         const TCHAR *Key = It->ArrayDim == 1 ? It->GetName() : ArrayKey;
         UArrayProperty *Array = Cast<UArrayProperty>(*It);
         if (Array) {
-            FConfigSection *Values = GConfig->GetSection(Section, 0, 0, 1, Filename);
+            FConfigSection *Values = GConfig->GetSectionPrivate(Section, 0, 0, 1, Filename);
             if (Values) {
                 TArray<FString> List;
                 Values->MultiFind(FString(Key), List);

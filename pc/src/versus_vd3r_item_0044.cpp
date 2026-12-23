@@ -11,9 +11,6 @@
 #include "versus_malloc.h"
 
 
-// Retail 0x10c10944.
-extern const TCHAR FArray_ProtectedCstorTag[]; // L"Farray::protectedcstor"
-
 class FArray
 {
 public:
@@ -27,7 +24,7 @@ public:
         if (!ArrayMax)
             Data = 0;
         else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCstorTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
     }
     ~FArray()
     {

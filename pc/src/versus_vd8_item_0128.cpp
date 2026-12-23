@@ -234,7 +234,6 @@ public:
 extern UnkType_3923C0 *unk_3923c0;       // 0x10c923c0 (versus_matchmaking.h)
 extern TCHAR GJoinIpAddress[];           // 0x10c9232c (name inferred from execGetJoinIpIp)
 extern INT GJoinIpPort;                  // 0x10c923ac (name inferred from execGetJoinIpPort)
-extern const TCHAR TEXT_JoinIpPortFmt[]; // L"%d" (retail 0x10c46724, writable .data)
 
 // UGUIController::execTryJoinIp (RVA 0x158320)
 void UGUIController::execTryJoinIp(FFrame &Stack, RESULT_DECL)
@@ -257,5 +256,5 @@ void UGUIController::execGetJoinIpIp(FFrame &Stack, RESULT_DECL)
 void UGUIController::execGetJoinIpPort(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
-    *(FString *)Result = FString::Printf(TEXT_JoinIpPortFmt, GJoinIpPort);
+    *(FString *)Result = FString::Printf(L"%d", GJoinIpPort);
 }

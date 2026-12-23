@@ -63,7 +63,7 @@ inline void ShaderAppend(const char *Text)
 extern char GShaderLine[];
 extern char GShaderBuffer[];
 extern const char GShaderFmt0[], GShaderFmt1[], GShaderFmt2[], GShaderFmt3[], GShaderFmt4[];
-extern const char GShaderA[], GShaderB[], GShaderC[], GShaderD[], GShaderE[];
+extern const char GShaderA[], GShaderB[], GShaderC[], GShaderD[];
 extern DWORD GShaderVersion;
 long __stdcall AssembleShader(char *Source, DWORD Usage, DWORD Version, DWORD *Handle);
 // FAKEMATCH: the original is the assembling of a vertex shader, 0x5f7e0.

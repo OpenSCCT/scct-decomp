@@ -4,131 +4,7 @@
 // slot passes its arguments on when the function was given. The class names and their bases come
 // from the type information; every other name is invented, and a function is known by its slot.
 
-#include "versus_ubi_allocation.h"
-
-void* __stdcall UbiAllocate( unsigned int Size ) throw();
-void __stdcall UbiRelease( void* Memory ) throw();
-
-namespace ExtAlloc {
-}
-
-// clExtalloc_Override_Baseclass: gives an object a virtual destructor and the library's allocator.
-class clExtalloc_Override_Baseclass : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    virtual ~clExtalloc_Override_Baseclass()
-    {
-    }
-};
-
-// clFriendsCallbacks: what the friends service reports.
-class clFriendsCallbacks {
-public:
-    virtual void OnFriends00( unsigned char Result, int Error ) = 0;
-    virtual void OnFriends01( unsigned char Result, int Error, const char* Name ) = 0;
-    virtual void OnFriends02( const char* Name, int Status, const char* Text, int Value ) = 0;
-    virtual void OnFriends03( int First, int Second ) = 0;
-    virtual void OnFriends04( int First, int Second ) = 0;
-    virtual void OnFriends05( int First ) = 0;
-    virtual void OnFriends06( int First ) = 0;
-    virtual void OnFriends07( int First, int Second, int Third ) = 0;
-    virtual void OnFriends08( unsigned char Result, int Error, const char* Name ) = 0;
-    virtual void OnFriends09( int First, int Second, int Third ) = 0;
-    virtual void OnFriends10( unsigned char Result, int Error, const char* Name ) = 0;
-    virtual void OnFriends11( unsigned char Result, int Error ) = 0;
-    virtual void OnFriends12( unsigned char Result, int Error ) = 0;
-    virtual void OnFriends13( int First, int Second, int Third, int Fourth, int Fifth,
-        int Sixth ) = 0;
-    virtual void OnFriends14( unsigned char Result, int Error, const char* First,
-        const char* Second, const char* Third ) = 0;
-    virtual void OnFriends15( unsigned char Result, int Error, const char* First,
-        const char* Second, const char* Third ) = 0;
-};
-
-// clFriendsCB: the friends callbacks as functions, each of which may be missing.
-class clFriendsCB : public clFriendsCallbacks, public virtual clExtalloc_Override_Baseclass {
-public:
-    clFriendsCB();
-    virtual ~clFriendsCB();
-
-    virtual void OnFriends00( unsigned char Result, int Error );
-    virtual void OnFriends01( unsigned char Result, int Error, const char* Name );
-    virtual void OnFriends02( const char* Name, int Status, const char* Text, int Value );
-    virtual void OnFriends03( int First, int Second );
-    virtual void OnFriends04( int First, int Second );
-    virtual void OnFriends05( int First );
-    virtual void OnFriends06( int First );
-    virtual void OnFriends07( int First, int Second, int Third );
-    virtual void OnFriends08( unsigned char Result, int Error, const char* Name );
-    virtual void OnFriends09( int First, int Second, int Third );
-    virtual void OnFriends10( unsigned char Result, int Error, const char* Name );
-    virtual void OnFriends11( unsigned char Result, int Error );
-    virtual void OnFriends12( unsigned char Result, int Error );
-    virtual void OnFriends13( int First, int Second, int Third, int Fourth, int Fifth, int Sixth );
-    virtual void OnFriends14( unsigned char Result, int Error, const char* First,
-        const char* Second, const char* Third );
-    virtual void OnFriends15( unsigned char Result, int Error, const char* First,
-        const char* Second, const char* Third );
-
-    void ( __stdcall* Friends00 )( unsigned char, int );
-    void ( __stdcall* Friends01 )( unsigned char, int, const char* );
-    void ( __stdcall* Friends02 )( const char*, int, const char*, int );
-    void ( __stdcall* Friends03 )( int, int );
-    void ( __stdcall* Friends04 )( int, int );
-    void ( __stdcall* Friends05 )( int );
-    void ( __stdcall* Friends06 )( int );
-    void ( __stdcall* Friends07 )( int, int, int );
-    void ( __stdcall* Friends08 )( unsigned char, int, const char* );
-    void ( __stdcall* Friends09 )( int, int, int );
-    void ( __stdcall* Friends10 )( unsigned char, int, const char* );
-    void ( __stdcall* Friends11 )( unsigned char, int );
-    void ( __stdcall* Friends12 )( unsigned char, int );
-    void ( __stdcall* Friends13 )( int, int, int, int, int, int );
-    void ( __stdcall* Friends14 )( unsigned char, int, const char*, const char*, const char* );
-    void ( __stdcall* Friends15 )( unsigned char, int, const char*, const char*, const char* );
-};
-
-// clLoginCallbacks: what the login service reports.
-class clLoginCallbacks {
-public:
-    virtual void OnLogin00( unsigned char Result, int Error, int First, int Second, int Third,
-        int Fourth, int Fifth, int Sixth, int Seventh ) = 0;
-    virtual void OnLogin01( unsigned char Result, int Error, unsigned char Flag, int Value ) = 0;
-    virtual void OnLogin02( unsigned char Result, int Error ) = 0;
-    virtual void OnLogin03( unsigned char Result, int Error ) = 0;
-    virtual void OnLogin04( int First, int Second ) = 0;
-    virtual void OnLogin05() = 0;
-    virtual void OnLogin06( unsigned char Result, int Error ) = 0;
-    virtual void OnLogin07( unsigned char Result, int Error ) = 0;
-    virtual void OnLogin08( unsigned char Result, int Error, int First, int Second ) = 0;
-};
-
-// clLoginCB: the login callbacks as functions, each of which may be missing.
-class clLoginCB : public clLoginCallbacks, public virtual clExtalloc_Override_Baseclass {
-public:
-    clLoginCB();
-    virtual ~clLoginCB();
-
-    virtual void OnLogin00( unsigned char Result, int Error, int First, int Second, int Third,
-        int Fourth, int Fifth, int Sixth, int Seventh );
-    virtual void OnLogin01( unsigned char Result, int Error, unsigned char Flag, int Value );
-    virtual void OnLogin02( unsigned char Result, int Error );
-    virtual void OnLogin03( unsigned char Result, int Error );
-    virtual void OnLogin04( int First, int Second );
-    virtual void OnLogin05();
-    virtual void OnLogin06( unsigned char Result, int Error );
-    virtual void OnLogin07( unsigned char Result, int Error );
-    virtual void OnLogin08( unsigned char Result, int Error, int First, int Second );
-
-    void ( __stdcall* Login00 )( unsigned char, int, int, int, int, int, int, int, int );
-    void ( __stdcall* Login01 )( unsigned char, int, unsigned char, int );
-    void ( __stdcall* Login02 )( unsigned char, int );
-    void ( __stdcall* Login03 )( unsigned char, int );
-    void ( __stdcall* Login04 )( int, int );
-    void ( __stdcall* Login05 )();
-    void ( __stdcall* Login06 )( unsigned char, int );
-    void ( __stdcall* Login07 )( unsigned char, int );
-    void ( __stdcall* Login08 )( unsigned char, int, int, int );
-};
+#include "versus_ubi_callbacks.h"
 
 // clFriendsCB::clFriendsCB: no function is given yet.
 clFriendsCB::clFriendsCB()
@@ -164,11 +40,59 @@ void clFriendsCB::OnFriends01( unsigned char Result, int Error, const char* Name
     }
 }
 
+// clFriendsCB::OnFriends03: slot 3.
+void clFriendsCB::OnFriends03( int First, int Second )
+{
+    if ( Friends03 != 0 ) {
+        Friends03( First, Second );
+    }
+}
+
+// clFriendsCB::OnFriends04: slot 4.
+void clFriendsCB::OnFriends04( int First, int Second )
+{
+    if ( Friends04 != 0 ) {
+        Friends04( First, Second );
+    }
+}
+
+// clFriendsCB::OnFriends05: slot 5.
+void clFriendsCB::OnFriends05( int First )
+{
+    if ( Friends05 != 0 ) {
+        Friends05( First );
+    }
+}
+
+// clFriendsCB::OnFriends06: slot 6.
+void clFriendsCB::OnFriends06( int First )
+{
+    if ( Friends06 != 0 ) {
+        Friends06( First );
+    }
+}
+
+// clFriendsCB::OnFriends07: slot 7.
+void clFriendsCB::OnFriends07( int First, int Second, int Third )
+{
+    if ( Friends07 != 0 ) {
+        Friends07( First, Second, Third );
+    }
+}
+
 // clFriendsCB::OnFriends08: slot 8.
 void clFriendsCB::OnFriends08( unsigned char Result, int Error, const char* Name )
 {
     if ( Friends08 != 0 ) {
         Friends08( Result, Error, Name );
+    }
+}
+
+// clFriendsCB::OnFriends09: slot 9.
+void clFriendsCB::OnFriends09( const char* Name, void* Block, unsigned int BlockSize )
+{
+    if ( Friends09 != 0 ) {
+        Friends09( Name, Block, BlockSize );
     }
 }
 
@@ -193,6 +117,14 @@ void clFriendsCB::OnFriends12( unsigned char Result, int Error )
 {
     if ( Friends12 != 0 ) {
         Friends12( Result, Error );
+    }
+}
+
+// clFriendsCB::OnFriends13: slot 13.
+void clFriendsCB::OnFriends13( int First, int Second, int Third, int Fourth, int Fifth, int Sixth )
+{
+    if ( Friends13 != 0 ) {
+        Friends13( First, Second, Third, Fourth, Fifth, Sixth );
     }
 }
 
@@ -263,6 +195,14 @@ void clLoginCB::OnLogin03( unsigned char Result, int Error )
 {
     if ( Login03 != 0 ) {
         Login03( Result, Error );
+    }
+}
+
+// clLoginCB::OnLogin05: slot 5.
+void clLoginCB::OnLogin05()
+{
+    if ( Login05 != 0 ) {
+        Login05();
     }
 }
 

@@ -22,6 +22,16 @@ namespace ExtAlloc {
             UbiRelease( Memory );
         }
 
+        // The forms the library's containers build their elements with.
+        static void* __stdcall operator new( unsigned int, void* Where )
+        {
+            return Where;
+        }
+
+        static void __stdcall operator delete( void*, void* )
+        {
+        }
+
     protected:
         OverrideAllocOperators()
         {

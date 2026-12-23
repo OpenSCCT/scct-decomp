@@ -9,8 +9,6 @@
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }
 
-extern const TCHAR NewTag_90c90[];   // retail 0x10c109d8
-
 class FArray
 {
 public:
@@ -141,9 +139,9 @@ UnnamedRender_130 *UnnamedOwner_90c90::GetRender()
 {
     if (!Cache130) {
         if (Kind2d2 == 0x16)
-            Cache130 = new(NewTag_90c90) UnnamedRenderLarge_130(this);
+            Cache130 = new(L"new") UnnamedRenderLarge_130(this);
         else
-            Cache130 = new(NewTag_90c90) UnnamedRender_130(this);
+            Cache130 = new(L"new") UnnamedRender_130(this);
     }
     if (Cache130->Revision != Revision)
         Cache130->Update();
@@ -162,7 +160,7 @@ void UnnamedOwner_90c90::Invalidate()
 UnnamedCache_12c *UnnamedOwner_90c90::GetCache()
 {
     if (!Cache)
-        Cache = new(NewTag_90c90) UnnamedCache_12c(this);
+        Cache = new(L"new") UnnamedCache_12c(this);
     if (Cache->Revision != Revision)
         RebuildCache();
     return Cache;

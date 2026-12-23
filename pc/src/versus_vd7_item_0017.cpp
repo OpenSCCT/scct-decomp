@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_globals.h"
 
 #define RESULT_DECL void *const Result
 
@@ -155,9 +156,7 @@ public:
 };
 
 // Command-line query helpers (Core UnMisc.cpp / appCmdLine).
-extern TCHAR GCmdLine[];
 inline const TCHAR *appCmdLine() { return GCmdLine; }
-extern const TCHAR Text_NoMusic[]; // L"nomusic"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *S);
 extern "C" __declspec(dllimport) int __cdecl _wcsnicmp(
@@ -268,7 +267,7 @@ void AActor::execPlayMusic(FFrame &Stack, RESULT_DECL)
     P_GET_FLOAT(FadeInTime);
     P_FINISH;
 
-    if (ParseParam(appCmdLine(), Text_NoMusic))
+    if (ParseParam(appCmdLine(), L"nomusic"))
     {
         *(INT *)Result = 0;
         return;

@@ -96,7 +96,7 @@ bool LobbyClient::CheckReply( unsigned short MessageType, unsigned char* Result,
 }
 
 // LobbyClient::ReadJoined: takes message 0x35 apart.
-bool LobbyClient::ReadJoined( int* ServerId, unsigned short* Kind, int* LobbyId )
+bool LobbyClient::ReadJoined( int* Parts, unsigned short* Kind, int* RoomId )
 {
     clDataList Values;
     clDataList Answer;
@@ -111,8 +111,8 @@ bool LobbyClient::ReadJoined( int* ServerId, unsigned short* Kind, int* LobbyId 
     if ( MessageType != 0x35 ) {
         return false;
     }
-    Values.GetNumber( LobbyId, 0 );
-    Values.GetNumber( ServerId, 1 );
+    Values.GetNumber( RoomId, 0 );
+    Values.GetNumber( Parts, 1 );
     Values.GetList( &Answer, 2 );
     Answer.GetNumber( Kind, 0 );
     return true;
@@ -300,8 +300,8 @@ bool LobbyClient::OpenConnection( CConnection* InRouter, CMsgQueue* InMessages,
     if ( Connection != 0 ) {
         return true;
     }
-    Connection = new LobbyConnection( InRouter );
-    strncpy( Connection->Name, Name, sizeof( Connection->Name ) );
+    Connection = new CLobbySrvConnectionList( InRouter );
+    strncpy( Connection->UserName, Name, sizeof( Connection->UserName ) );
     strncpy( Connection->Password, Password, sizeof( Connection->Password ) );
     strncpy( Connection->Version, Version, sizeof( Connection->Version ) );
     Router = InRouter;
@@ -328,7 +328,7 @@ bool LobbyClient::ReadConfirmation()
     if ( !Values.GetNumber( &ServerId, 0 ) ) {
         return false;
     }
-    if ( Connection->ConfirmServer( ServerId ) ) {
+    if ( Connection->RemoveServer( ServerId ) ) {
         return true;
     } else {
         return false;
@@ -362,20 +362,20 @@ bool LobbyClient::ConfirmServer( int ServerId )
     if ( Connection == 0 ) {
         return false;
     }
-    Connection->ConfirmServer( ServerId );
+    Connection->RemoveServer( ServerId );
     return true;
 }
 
 // LobbyClient::SendRequest17
-bool LobbyClient::SendRequest17( int ServerId, int RoomId, const char* Text, int Number )
+bool LobbyClient::SendRequest17( int RoomId, int ServerId, const char* Text, int Number )
 {
     if ( Connection != 0 ) {
         clDataList Data;
 
-        Data.Add( ServerId );
+        Data.Add( RoomId );
         Data.Add( Text );
         Data.Add( Number );
-        if ( Connection->Send( ServerId, RoomId, 0x17, 2, Data ) ) {
+        if ( Connection->Send( RoomId, ServerId, 0x17, 2, Data ) ) {
             return true;
         } else {
             return false;
@@ -385,18 +385,18 @@ bool LobbyClient::SendRequest17( int ServerId, int RoomId, const char* Text, int
 }
 
 // LobbyClient::SendRequest18
-bool LobbyClient::SendRequest18( int ServerId, int RoomId, const char* Text, bool bFlag,
+bool LobbyClient::SendRequest18( int RoomId, int ServerId, const char* Text, bool bFlag,
     const char* Second, int Number )
 {
     if ( Connection != 0 ) {
         clDataList Data;
 
-        Data.Add( ServerId );
+        Data.Add( RoomId );
         Data.Add( Text );
         Data.Add( Number );
         Data.Add( bFlag ? 1 : 0 );
         Data.Add( Second );
-        if ( Connection->Send( ServerId, RoomId, 0x18, 2, Data ) ) {
+        if ( Connection->Send( RoomId, ServerId, 0x18, 2, Data ) ) {
             return true;
         } else {
             return false;
@@ -406,13 +406,13 @@ bool LobbyClient::SendRequest18( int ServerId, int RoomId, const char* Text, boo
 }
 
 // LobbyClient::SendRequest08
-bool LobbyClient::SendRequest08( int ServerId, int RoomId )
+bool LobbyClient::SendRequest08( int RoomId, int ServerId )
 {
     if ( Connection != 0 ) {
         clDataList Data;
 
-        Data.Add( ServerId );
-        if ( Connection->Send( ServerId, RoomId, 8, 2, Data ) ) {
+        Data.Add( RoomId );
+        if ( Connection->Send( RoomId, ServerId, 8, 2, Data ) ) {
             return true;
         } else {
             return false;
@@ -422,7 +422,7 @@ bool LobbyClient::SendRequest08( int ServerId, int RoomId )
 }
 
 // LobbyClient::SendRequest0c
-bool LobbyClient::SendRequest0c( int ServerId, int RoomId, const char* Name,
+bool LobbyClient::SendRequest0c( int RoomId, int ServerId, const char* Name,
     const char* Password, unsigned short Kind, unsigned short First, unsigned short Second,
     const char* Block, int BlockSize, const char* SecondBlock, int SecondBlockSize,
     const char* Third, const char* Fourth, const char* Fifth )
@@ -437,7 +437,7 @@ bool LobbyClient::SendRequest0c( int ServerId, int RoomId, const char* Name,
 
     Bytes.Set( Block, BlockSize );
     SecondBytes.Set( SecondBlock, SecondBlockSize );
-    Data.Add( ServerId );
+    Data.Add( RoomId );
     Data.Add( Name );
     Data.Add( Password );
     Data.Add( Kind );
@@ -448,11 +448,11 @@ bool LobbyClient::SendRequest0c( int ServerId, int RoomId, const char* Name,
     Data.Add( Fourth );
     Data.Add( Fifth );
     Data.Add( SecondBytes );
-    return Connection->Send( ServerId, RoomId, 0xc, 2, Data );
+    return Connection->Send( RoomId, ServerId, 0xc, 2, Data );
 }
 
 // LobbyClient::SendRequest11
-bool LobbyClient::SendRequest11( int ServerId, int RoomId, int Number )
+bool LobbyClient::SendRequest11( int RoomId, int ServerId, int Number )
 {
     if ( Connection == 0 ) {
         return false;
@@ -460,13 +460,13 @@ bool LobbyClient::SendRequest11( int ServerId, int RoomId, int Number )
 
     clDataList Data;
 
-    Data.Add( ServerId );
+    Data.Add( RoomId );
     Data.Add( Number );
-    return Connection->Send( ServerId, RoomId, 0x11, 2, Data );
+    return Connection->Send( RoomId, ServerId, 0x11, 2, Data );
 }
 
 // LobbyClient::SendRequest2d
-bool LobbyClient::SendRequest2d( int ServerId, int RoomId )
+bool LobbyClient::SendRequest2d( int RoomId, int ServerId )
 {
     if ( Connection == 0 ) {
         return false;
@@ -474,12 +474,12 @@ bool LobbyClient::SendRequest2d( int ServerId, int RoomId )
 
     clDataList Data;
 
-    Data.Add( ServerId );
-    return Connection->Send( ServerId, RoomId, 0x2d, 2, Data );
+    Data.Add( RoomId );
+    return Connection->Send( RoomId, ServerId, 0x2d, 2, Data );
 }
 
 // LobbyClient::SendRequest2c
-bool LobbyClient::SendRequest2c( int ServerId, int RoomId )
+bool LobbyClient::SendRequest2c( int RoomId, int ServerId )
 {
     if ( Connection == 0 ) {
         return false;
@@ -487,6 +487,6 @@ bool LobbyClient::SendRequest2c( int ServerId, int RoomId )
 
     clDataList Data;
 
-    Data.Add( ServerId );
-    return Connection->Send( ServerId, RoomId, 0x2c, 2, Data );
+    Data.Add( RoomId );
+    return Connection->Send( RoomId, ServerId, 0x2c, 2, Data );
 }

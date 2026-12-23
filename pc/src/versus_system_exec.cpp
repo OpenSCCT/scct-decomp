@@ -3,6 +3,8 @@
 #include "versus_system_object.h"
 #include "versus_app_memzero.h"
 #include "versus_malloc.h"
+#include "versus_core_config_cache.h"
+#include "versus_core_globals.h"
 
 typedef struct HINSTANCE__ *HINSTANCE;
 typedef struct HWND__ *HWND;
@@ -58,30 +60,6 @@ public:
     virtual TArray<FString> FindFiles(const TCHAR *Filename, UBOOL Files, UBOOL Directories) = 0;
 };
 extern FFileManager *GFileManager;
-
-class FConfigCache {
-public:
-    virtual void VirtualSlot0() = 0;
-    virtual void VirtualSlot1() = 0;
-    virtual void VirtualSlot2() = 0;
-    virtual void VirtualSlot3() = 0;
-    virtual void VirtualSlot4() = 0;
-    virtual void VirtualSlot5() = 0;
-    virtual void VirtualSlot6() = 0;
-    virtual void VirtualSlot7() = 0;
-    virtual void VirtualSlot8() = 0;
-    virtual void VirtualSlot9() = 0;
-    virtual void VirtualSlot10() = 0;
-    virtual void Flush(UBOOL Read, const TCHAR *Filename = 0) = 0;
-    virtual void VirtualSlot12() = 0;
-    virtual void VirtualSlot13() = 0;
-    virtual void VirtualSlot14() = 0;
-    virtual void VirtualSlot15() = 0;
-    virtual void Dump(FOutputDevice &Ar) = 0;
-};
-extern FConfigCache *GConfig;
-
-extern UBOOL GIsRequestingExit;
 
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 const TCHAR *appBaseDir();

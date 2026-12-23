@@ -1,8 +1,6 @@
 // versus_sound_package_open_file.cpp -- opening a sound package file and reading its packages
 #include "versus_sound_package_files.h"
 
-extern const TCHAR DefaultPath[];
-
 // FSoundPackageFiles::OpenFile: opens the file of one kind in the first folder that has it and
 // reads its list of packages.
 UBOOL FSoundPackageFiles::OpenFile(HANDLE *File, UBOOL bHeader)
@@ -25,7 +23,7 @@ UBOOL FSoundPackageFiles::OpenFile(HANDLE *File, UBOOL bHeader)
         i++;
     }
     if (*File == INVALID_HANDLE_VALUE) {
-        if (_wcsicmp(*Path, DefaultPath) != 0) {
+        if (_wcsicmp(*Path, L"") != 0) {
             FString Missing(Path);
             if (bHeader)
                 Missing += L".hds";

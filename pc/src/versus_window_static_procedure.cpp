@@ -1,5 +1,6 @@
 // versus_window_static_procedure.cpp -- the Win32 procedure of every window class of the package
 #include "versus_window_message_dispatch.h"
+#include "versus_core_globals.h"
 
 #define WM_NCCREATE 0x0081
 #define DWL_MSGRESULT 0
@@ -25,7 +26,6 @@ __declspec(dllimport) LONG __stdcall SetWindowLongW(HWND Window, INT Index, LONG
 __declspec(dllimport) LONG __stdcall DefWindowProcW(HWND Window, UINT Message, UINT wParam,
     LONG lParam);
 }
-extern UBOOL GIsCriticalError;
 
 // WWindow::StaticProc: finds the window object of a handle and gives it the message. A new window
 // is known by the object its creation names.

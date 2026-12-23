@@ -8,12 +8,10 @@
 // the retail vtables (0x30be78 to 0x30c1c0).
 
 #include "versus_d3d_setups.h"
+#include "versus_d3d_shadow_globals.h"
 
-extern INT GShadowMapFormat;
 extern INT GShadowDetail;
 extern const FVector *GMath_Zero;
-extern const TCHAR D3DMaterialStateTag[];       // L"D3DMaterialState"
-extern const TCHAR FD3DVertexStreamTag[];       // L"FD3DVertexStream"
 
 // FAKEMATCH: the original has one constructor of FModifierInfo. The retail link expands the first use
 // in a function and calls the out-of-line copy from later ones; this twin stands for the called uses.
@@ -33,7 +31,7 @@ __forceinline FD3DMaterialState *GetPass(FD3DMaterialStateArray &States,
         State = ((FD3DMaterialState **)States.Data)[Index];
         States.Remove(Index, 1, sizeof(FD3DMaterialState *));
     } else {
-        State = new(D3DMaterialStateTag) FD3DMaterialState;
+        State = new(L"D3DMaterialState") FD3DMaterialState;
     }
     if (Template) {
         appMemcpy(State, Template, sizeof(FD3DMaterialState));

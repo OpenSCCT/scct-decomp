@@ -34,14 +34,13 @@ public:
 
 // FString from Unreal Engine 2 (constructor 0x109046c0, destructor
 // 0x109048b0, operator+ 0x10904990).
-extern const TCHAR EmptyString[];       // TEXT("") in writable data
 class FString : public FArray
 {
 public:
     FString(const TCHAR* In);
     ~FString();
     FString operator+(const TCHAR* Str) const;
-    const TCHAR* operator*() const { return ArrayNum ? (const TCHAR*)Data : EmptyString; }
+    const TCHAR* operator*() const { return ArrayNum ? (const TCHAR*)Data : L""; }
 };
 
 struct FNameTable
@@ -60,9 +59,6 @@ public:
     virtual INT GetValue(const TCHAR* Section, INT Reserved, const TCHAR* Key, INT& Value, const TCHAR* Filename);
 };
 extern FConfigCache* GConfig;
-
-extern const TCHAR WindowPositionsSection[];    // TEXT("WindowPositions")
-extern const TCHAR SplitKeySuffix[];            // TEXT(".Split")
 
 // The primary base: vtable at 0x00, object flags at 0x10, size 0x3c.
 class UnnamedRoot_5c20
@@ -214,8 +210,8 @@ UnnamedClass_5c20::UnnamedClass_5c20(DWORD InName, UnnamedRoot_5c20* InOuter)
     FieldFC = 0;
     Field100 = 0;
     if (Name)
-        GConfig->GetValue(WindowPositionsSection, 0,
-                          *(FString(FName_Names.Data[Name]->Name) + SplitKeySuffix),
+        GConfig->GetValue(L"WindowPositions", 0,
+                          *(FString(FName_Names.Data[Name]->Name) + L".Split"),
                           SplitPosition, 0);
     ((UnnamedClass_5c20**)GUnnamedWindows.Data)[GUnnamedWindows.Add(1, sizeof(UnnamedClass_5c20*))] = this;
     Member44.Callbacks[0].Bind(this, static_cast<UnnamedCallback>(&UnnamedClass_5c20::OnCallback0));

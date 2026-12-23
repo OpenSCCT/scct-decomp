@@ -1,5 +1,6 @@
 // versus_d3d_device_detail.cpp -- detail settings the Direct3D device picks for the video card
 #include "versus_d3d_device_detail.h"
+#include "versus_d3d_shadow_globals.h"
 
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
@@ -52,7 +53,6 @@ extern INT GShadowMapSize;
 extern INT GShadowBlurSize;
 extern INT GShadowDetail;
 extern INT GShadowMapPitch;
-extern INT GShadowMapFormat;
 
 // UD3DRenderDevice::GetVideoMemory: megabytes of texture or local video memory, whichever is
 // smaller, rounded up to a power of two.

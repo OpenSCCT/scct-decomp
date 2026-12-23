@@ -1,6 +1,7 @@
 // versus_window_error_text.cpp -- how the launcher takes in the text of a critical error
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_globals.h"
 
 
 extern "C" __declspec(dllimport) DWORD __stdcall GetLastError();
@@ -14,7 +15,6 @@ public:
 };
 
 extern UBOOL unk_10c96908;              // cleared with GIsRunning; not identified
-extern UBOOL GIsCriticalError;
 extern TCHAR GErrorHist[4096];
 
 inline INT appStrlen(const TCHAR *String)

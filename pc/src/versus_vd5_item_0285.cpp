@@ -12,8 +12,6 @@
 
 enum { INDEX_NONE = -1 };
 
-extern const TCHAR Text_HashMapHash[]; // TEXT("HashMapHash")
-
 class FArray
 {
 public:
@@ -56,7 +54,7 @@ public:
     // RVA 0xfef60
     __declspec(noinline) void Rehash()
     {
-        INT *NewHash = new(Text_HashMapHash) INT[HashCount];
+        INT *NewHash = new(L"HashMapHash") INT[HashCount];
         INT i;
         for (i = 0; i < HashCount; i++)
             NewHash[i] = INDEX_NONE;

@@ -94,19 +94,6 @@ public:
     int GetText( const clDataText& Name, clDataText& Value );
 };
 
-// clLadderQueryCallbacks: what the game implements to hear from the ladder service.
-class clLadderQueryCallbacks {
-public:
-    virtual void OnAnswer( unsigned char Result, int Error, int RequestId ) = 0;
-};
-
-// clLadderQueryCB: the callbacks the library falls back on, which it owns.
-class clLadderQueryCB : public clLadderQueryCallbacks,
-    public virtual clExtalloc_Override_Baseclass {
-public:
-    virtual void OnAnswer( unsigned char Result, int Error, int RequestId );
-};
-
 // LadderClient: sends the requests for ladders and hands out what is answered.
 class LadderClient : public ServiceClient {
 public:

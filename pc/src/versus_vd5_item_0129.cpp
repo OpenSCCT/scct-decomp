@@ -2,7 +2,6 @@
 // Owner class is unidentified; UnnamedClass_bdd60 is a neutral name.
 typedef float FLOAT;
 
-extern const FLOAT Zero_10c109f8;   // 0.0f constant in .rdata
 
 struct FVector
 {
@@ -41,18 +40,18 @@ struct UnnamedClass_bdd60
 // Moves *Value toward zero by Rate*Scale without overshooting.
 void __fastcall DecayToZero_bdd60(FLOAT *Value, UnnamedClass_bdd60 *Owner)
 {
-    if (*Value > Zero_10c109f8)
+    if (*Value > 0.0f)
     {
         FLOAT V = *Value - Owner->Rate354 * Owner->Scale308;
-        if (Zero_10c109f8 >= V)
-            V = Zero_10c109f8;
+        if (0.0f >= V)
+            V = 0.0f;
         *Value = V;
     }
-    else if (*Value < Zero_10c109f8)
+    else if (*Value < 0.0f)
     {
         FLOAT V = Owner->Rate354 * Owner->Scale308 + *Value;
-        if (Zero_10c109f8 <= V)
-            V = Zero_10c109f8;
+        if (0.0f <= V)
+            V = 0.0f;
         *Value = V;
     }
 }
@@ -74,23 +73,23 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
 
 inline FLOAT Abs(FLOAT A)
 {
-    return (A >= Zero_10c109f8) ? A : -A;
+    return (A >= 0.0f) ? A : -A;
 }
 
 inline void DecayToZero(FLOAT *Value, FLOAT Step)
 {
-    if (*Value > Zero_10c109f8)
+    if (*Value > 0.0f)
     {
         FLOAT V = *Value - Step;
-        if (Zero_10c109f8 >= V)
-            V = Zero_10c109f8;
+        if (0.0f >= V)
+            V = 0.0f;
         *Value = V;
     }
-    else if (*Value < Zero_10c109f8)
+    else if (*Value < 0.0f)
     {
         FLOAT V = Step + *Value;
-        if (Zero_10c109f8 <= V)
-            V = Zero_10c109f8;
+        if (0.0f <= V)
+            V = 0.0f;
         *Value = V;
     }
 }
@@ -101,7 +100,7 @@ __declspec(noinline) void UnnamedClass_bdd60::DecayPairToZero(FLOAT *X, FLOAT *Y
 {
     FLOAT RateX = Rate354;
     FLOAT RateY = Rate354;
-    if (*X != Zero_10c109f8 && *Y != Zero_10c109f8)
+    if (*X != 0.0f && *Y != 0.0f)
     {
         FLOAT Ratio = *X / *Y;
         if (Abs(Ratio) > One_10c109fc)
@@ -154,11 +153,11 @@ __declspec(noinline) void UnnamedClass_bdd60::ApproachDirection_be020(FLOAT *Yaw
 
     FLOAT CosAngle = Clamp(Base | Heading, -1.f, 1.f);
     FLOAT Angle = appAcos(CosAngle);
-    if ((Base ^ Heading).Z > Zero_10c109f8)
+    if ((Base ^ Heading).Z > 0.0f)
         Angle = -Angle;
     FLOAT DeltaYaw = Angle * Scale - *Yaw;
 
-    if (DeltaPitch != Zero_10c109f8 && DeltaYaw != Zero_10c109f8)
+    if (DeltaPitch != 0.0f && DeltaYaw != 0.0f)
     {
         FLOAT Ratio = DeltaYaw / DeltaPitch;
         if (Abs(Ratio) > One_10c109fc)

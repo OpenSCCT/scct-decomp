@@ -13,7 +13,6 @@
 typedef unsigned int size_t;
 
 extern "C" __declspec(dllimport) size_t __cdecl wcslen(const TCHAR *);
-extern const TCHAR EmptyString[];   // L"" shared in retail (0x10c10928)
 
 template <class T> inline T Clamp(const T X, const T Min, const T Max)
 {
@@ -45,7 +44,7 @@ public:
     ~FString();
     FString &operator=(const TCHAR *Other);
     FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : EmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
     TCHAR &operator[](INT i) { return ((TCHAR *)Data)[i]; }
     INT Len() const { return Num() ? Num() - 1 : 0; }
     FString Left(INT Count) const;

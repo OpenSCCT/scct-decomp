@@ -116,7 +116,6 @@ public:
 };
 
 INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
-extern const TCHAR UFunction_Bind_Format[]; // L"int%sexec%s"
 
 // RVA 0x3de40
 void UFunction::Serialize(FArchive &Ar)
@@ -171,7 +170,7 @@ void UFunction::Bind()
     {
         // Dynamic native lookup; the Versus build keeps only the name formatting.
         TCHAR Proc[256];
-        appSprintf(Proc, UFunction_Bind_Format, GetOwnerClass()->GetNameCPP(), GetName());
+        appSprintf(Proc, L"int%sexec%s", GetOwnerClass()->GetNameCPP(), GetName());
         GetOwnerClass();
     }
 }
@@ -193,7 +192,6 @@ void FString_Empty(FString &S);
 // RVA 0x11b80 (not part of this item; defined so the linker gives it the
 // retail register convention: Ar in EAX, S in EBX).
 void FArray_Realloc(FString &S, INT ElementSize);      // FArray::Realloc
-extern const TCHAR FArray_Tag[];                       // L"FArray"
 inline INT Abs(INT A) { return A >= 0 ? A : -A; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
@@ -273,7 +271,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
         if (!A.Data)
         {
             if (A.ArrayMax)
-                A.Data = (TCHAR *)GMalloc->Malloc(A.ArrayMax * sizeof(TCHAR), FArray_Tag);
+                A.Data = (TCHAR *)GMalloc->Malloc(A.ArrayMax * sizeof(TCHAR), L"FArray");
         }
         else if (!A.ArrayMax)
         {
@@ -424,8 +422,6 @@ public:
     INT ArrayNum;
     INT Add(INT Count);
 };
-extern const TCHAR FSArray_Tag[];     // L"FSArray"
-extern const TCHAR FSArray_Add_Tag[]; // L"FSArray::Add"
 
 // RVA 0x3e040
 INT FSArray::Add(INT Count)
@@ -433,9 +429,9 @@ INT FSArray::Add(INT Count)
     INT Index = ArrayNum;
     ArrayNum += Count;
     if (!Data)
-        Data = ArrayNum > 0 ? GMalloc->Malloc(ArrayNum, FSArray_Add_Tag) : 0;
+        Data = ArrayNum > 0 ? GMalloc->Malloc(ArrayNum, L"FSArray::Add") : 0;
     else
-        Data = GMalloc->Realloc(Data, ArrayNum, FSArray_Tag);
+        Data = GMalloc->Realloc(Data, ArrayNum, L"FSArray");
     return Index;
 }
 

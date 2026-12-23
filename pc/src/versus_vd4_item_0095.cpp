@@ -29,9 +29,6 @@ inline void operator delete(void *Ptr)
     GMalloc->Free(Ptr);
 }
 
-// Retail shares this literal; bound as an extern array.
-extern const TCHAR ObjectStateFrameTag[];
-
 class UObject;
 class UClass;
 class UStruct;
@@ -284,7 +281,7 @@ void UObject::Serialize(FArchive &Ar)
     if (!Ar.IsTrans()) {
         if (GetFlags() & RF_HasStack) {
             if (!StateFrame)
-                StateFrame = new(ObjectStateFrameTag) FStateFrame(this);
+                StateFrame = new(L"ObjectStateFrame") FStateFrame(this);
             Ar << *(UObject **)&StateFrame->Node << *(UObject **)&StateFrame->StateNode;
             Ar.Serialize(&StateFrame->ProbeMask, 8);
             Ar.Serialize(&StateFrame->LatentAction, 4);

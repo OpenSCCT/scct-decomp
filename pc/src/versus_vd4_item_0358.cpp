@@ -197,7 +197,6 @@ FArchive &operator<<(FArchive &Ar, FElement48_9db20 &E)
 }
 
 // RVA 0x577c0 (UE2 FMemStack::AllocateNewChunk), as matched in item 0234.
-extern const TCHAR MemChunk_Tag[]; // L"MemChunk"
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 BYTE *FMemStack::AllocateNewChunk(INT MinSize)
 {
@@ -211,7 +210,7 @@ BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     }
     if (!Chunk) {
         INT DataSize = Max(MinSize, DefaultChunkSize - (INT)sizeof(FTaggedMemory));
-        Chunk = (FTaggedMemory *)GMalloc->Malloc(DataSize + sizeof(FTaggedMemory), MemChunk_Tag);
+        Chunk = (FTaggedMemory *)GMalloc->Malloc(DataSize + sizeof(FTaggedMemory), L"MemChunk");
         Chunk->DataSize = DataSize;
     }
     Chunk->Next = TopChunk;

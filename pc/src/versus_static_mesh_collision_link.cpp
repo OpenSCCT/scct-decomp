@@ -10,13 +10,12 @@ inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
     PlaneCheck(1);
 }
 
-extern FLOAT SMALL_NUMBER;
 
 // FVector::Normalize (0x4f7a0).
 UBOOL FVector::Normalize()
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
-    if (SquareSum >= SMALL_NUMBER)
+    if (SquareSum >= 1e-8f)
     {
         FLOAT Scale = 1.f / appSqrt(SquareSum);
         X *= Scale;

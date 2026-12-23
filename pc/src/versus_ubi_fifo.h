@@ -25,9 +25,7 @@ public:
 class clFifo : public clPointerList<clMemoryElement*> {
 public:
     clFifo();
-    virtual ~clFifo()
-    {
-    }
+    virtual ~clFifo();
 
     bool Write( const char* Source, int Size );
     bool Read( int Size, char* Target );

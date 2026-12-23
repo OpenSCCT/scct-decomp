@@ -21,11 +21,10 @@ struct UnnamedOwner_c03c0
     INT NumEntries;               // +0x104
 };
 
-extern FLOAT UnnamedThreshold_c109f8;
 
 void __fastcall SetEntry_c03c0(INT Index, UnnamedOwner_c03c0 *Owner, INT Data, FLOAT Value)
 {
-    if ((Index >= 0 && Index < Owner->NumEntries) || !(Value >= UnnamedThreshold_c109f8))
+    if ((Index >= 0 && Index < Owner->NumEntries) || !(Value >= 0.0f))
     {
         UnnamedEntry_c03c0 *E = &Owner->Entries[Index];
         E->Data = Data;

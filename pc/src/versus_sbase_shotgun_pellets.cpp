@@ -1,14 +1,11 @@
 // versus_sbase_shotgun_pellets.cpp -- one shot of the shotgun: nine pellets in a fixed pattern
 #include "versus_sbase_defense_layout.h"
+#include "versus_core_globals.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
-extern const FLOAT InvRandMax;    // 1 / 32768, kept in a variable; name invented
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(sqrt, memset)
-inline FLOAT appFrand() { return rand() * InvRandMax; }
-
-// Set while script functions may be looked up. Descriptive name.
-extern UBOOL GIsScriptable;
+inline FLOAT appFrand() { return rand() / 32768.0f; }
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 

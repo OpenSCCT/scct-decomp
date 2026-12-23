@@ -22,10 +22,6 @@ public:
     virtual FArchive *CreateFileWriter(const TCHAR *Filename, DWORD WriteFlags = 0, FOutputDevice *Error = GNull, INT MaxFileSize = 0);
 };
 
-// Retail keeps these literals in writable data.
-extern const TCHAR Text_Empty[];          // L""
-extern const TCHAR Text_FArrayCstor[];    // L"Farray::protectedcstor"
-
 class FArray
 {
 public:
@@ -38,7 +34,7 @@ public:
         if (!ArrayMax)
             Data = 0;
         else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, Text_FArrayCstor);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
     }
     INT Num() const { return ArrayNum; }
     void Remove(INT Index, INT Count, INT ElementSize);
@@ -71,7 +67,7 @@ class FString : protected TArray<TCHAR>
 {
 public:
     INT Len() const { return Num() ? Num() - 1 : 0; }
-    const TCHAR *operator*() const { return Num() ? &(*this)(0) : Text_Empty; }
+    const TCHAR *operator*() const { return Num() ? &(*this)(0) : L""; }
 };
 
 inline ANSICHAR ToAnsi(TCHAR In) { return (_WORD)In < 0x100 ? In : 0x7f; }

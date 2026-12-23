@@ -159,7 +159,6 @@ UBOOL UNameProperty::Identical(const void *A, const void *B) const
     return *(const FName *)A == (B ? *(const FName *)B : FName(NAME_None));
 }
 
-extern const TCHAR UNameProperty_QuotedFmt[];  // 0x10c51934
 extern const TCHAR UNameProperty_NumberFmt[];  // 0x10c51940
 
 void UNameProperty::ExportTextItem(TCHAR *ValueStr, BYTE *PropertyValue, BYTE *DefaultValue, INT PortFlags) const
@@ -169,7 +168,7 @@ void UNameProperty::ExportTextItem(TCHAR *ValueStr, BYTE *PropertyValue, BYTE *D
     if (!(PortFlags & PPF_Delimited))
         wcscpy(ValueStr, *Temp);
     else
-        appSprintf(ValueStr, UNameProperty_QuotedFmt, *Temp);
+        appSprintf(ValueStr, L"\"%s\"", *Temp);
     TCHAR Num[32];
     appSprintf(Num, UNameProperty_NumberFmt, Temp.Index);
     wcscat(ValueStr, Num);

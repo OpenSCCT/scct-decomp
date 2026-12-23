@@ -15,12 +15,6 @@ inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Source) { return wcscpy(Dest, 
 inline TCHAR *appStrchr(const TCHAR *Text, INT Character) { return wcschr(Text, Character); }
 
 extern void *hInstance;
-extern const TCHAR GPackage[];              // "SplinterCell2"
-
-// The path separator: retail keeps one copy of the text for each use.
-extern const TCHAR BaseDirSeparator[2];     // "\\"
-extern const TCHAR PackageSeparator[];      // "\\"
-extern const TCHAR PackageSeparator2[];     // "\\"
 
 // The function's own buffer, declared outside it so that the link names it.
 extern TCHAR BaseDirResult[256];
@@ -33,7 +27,7 @@ const TCHAR *appBaseDir()
         GetModuleFileNameW(hInstance, Result, 256);
         INT i;
         for (i = appStrlen(Result) - 1; i > 0; i--)
-            if (Result[i - 1] == BaseDirSeparator[0] || Result[i - 1] == '/')
+            if (Result[i - 1] == L"\\"[0] || Result[i - 1] == '/')
                 break;
         Result[i] = 0;
     }
@@ -46,9 +40,9 @@ const TCHAR *appPackage()
     static TCHAR Result[256] = L"";
     if (!Result[0]) {
         TCHAR Tmp[256], *End = Tmp;
-        appStrcpy(Tmp, GPackage);
-        while (appStrchr(End, PackageSeparator[0]))
-            End = appStrchr(End, PackageSeparator2[0]) + 1;
+        appStrcpy(Tmp, L"SplinterCell2");
+        while (appStrchr(End, L"\\"[0]))
+            End = appStrchr(End, L"\\"[0]) + 1;
         while (appStrchr(End, '/'))
             End = appStrchr(End, '/') + 1;
         if (appStrchr(End, '.'))

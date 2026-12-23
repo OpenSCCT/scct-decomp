@@ -11,6 +11,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -314,7 +315,6 @@ public:
     AActor *SpawnedActor;               // +0x30
     void Destroy();
 };
-extern UBOOL GIsRunning;       // 0x10c9690c
 
 struct AActorWithField4a4 : public AActor
 {

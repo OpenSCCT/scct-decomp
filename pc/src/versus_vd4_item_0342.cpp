@@ -15,6 +15,7 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_archive.h"
+#include "versus_core_globals.h"
 
 typedef unsigned __int64 QWORD;
 extern "C" void* memset(void* Dest, int Value, unsigned int Count);
@@ -55,7 +56,6 @@ extern DWORD GLogGate;                             // stand-in use only
 struct FUnnamedLogSettings { DWORD Field0; DWORD Flags; };
 struct FUnnamedLogOwner { unsigned char unk_0[0x930]; FUnnamedLogSettings* Settings; };
 extern FUnnamedLogOwner* GLogOwner;                // stand-in use only
-extern TCHAR GCmdLine[];                           // stand-in use only
 extern const TCHAR GUnnamedLogParam[];             // stand-in use only
 const TCHAR* appStrfind(const TCHAR* Str, const TCHAR* Find);
 // RVA 0x121c0 (Stream in EDI, Param in ESI): stand-in body.
@@ -247,7 +247,6 @@ void __stdcall FMemCache_Flush(FMemCache* This, QWORD Id, DWORD Mask, UBOOL Igno
 
 extern FExec* GExec;                               // retail 0x10c946c8
 extern USubsystem* GUnnamedSubsystem_946cc;        // retail 0x10c946cc
-extern UBOOL GIsRunning;                         // retail 0x10c9690c
 
 // TArray<UObject*> (RVA 0x10bd60: RemoveItem, this in EDI).
 struct FObjectArray
@@ -302,12 +301,6 @@ public:
     }
 };
 extern UnnamedSingleton_c8bbf8* GUnnamedSingleton_c8bbf8;
-
-// Strings live in writable .data in retail.
-extern const TCHAR TEXT_VER[];                     // L"VER"
-extern const TCHAR TEXT_VerFormat[];               // L"Ver: %d"
-extern const TCHAR TEXT_FLUSH[];                   // L"FLUSH"
-extern const TCHAR TEXT_FlushedEngineCaches[];     // L"Flushed engine caches"
 
 class UGameEngine : public USubsystem
 {
@@ -399,21 +392,21 @@ UBOOL UGameEngine::Exec(const TCHAR* Cmd, FOutputDevice& Ar)
         return 1;
     if (GUnnamedSingleton_c8bbf8 && GUnnamedSingleton_c8bbf8->Exec(Cmd, Ar))
         return 1;
-    if (ParseCommand(&Cmd, TEXT_VER))
+    if (ParseCommand(&Cmd, L"VER"))
     {
         if (Client)
         {
             UViewport* Viewport = Client->Viewports[0];
             UBOOL Valid = Viewport != 0;
             if (Viewport->Actor && Valid)
-                Client->Viewports[0]->Log(FString::Printf(TEXT_VerFormat, 167));
+                Client->Viewports[0]->Log(FString::Printf(L"Ver: %d", 167));
         }
         return 1;
     }
-    else if (ParseCommand(&Cmd, TEXT_FLUSH))
+    else if (ParseCommand(&Cmd, L"FLUSH"))
     {
         Flush(1);
-        Ar.Log(TEXT_FlushedEngineCaches);
+        Ar.Log(L"Flushed engine caches");
         return 1;
     }
     return 0;

@@ -4,8 +4,6 @@
 #include "versus_malloc.h"
 
 
-extern const TCHAR FSArray_Tag[]; // L"FSArray"
-
 // Neutral name: a simple array with only Data and Num.
 class FSArray
 {
@@ -17,7 +15,7 @@ public:
 
 __declspec(noinline) void FSArray::Realloc(INT ElementSize)
 {
-    Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, FSArray_Tag);
+    Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
 }
 
 // Scaffolding for the link, not part of the unit.

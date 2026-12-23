@@ -5,11 +5,9 @@
 #include "versus_build.h"
 #include "versus_malloc.h"
 
-extern const TCHAR GMagmaAllocTag[];
-
 class MagmaObject {
 public:
-    static void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, GMagmaAllocTag); }
+    static void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"Magma"); }
     static void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 };
 

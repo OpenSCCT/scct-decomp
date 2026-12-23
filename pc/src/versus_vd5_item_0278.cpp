@@ -284,7 +284,6 @@ void __stdcall UInput_BuildAliasObjects_fd2f0(UInput *Input);
 void __stdcall UInput_ParseCommands_fd500(UInput *Input, const TCHAR *Cmd, TArray<UObject *> *Out, UBOOL Binding);
 // Was a function-local static flag in Slot32.
 extern UBOOL UInput_Slot32_Initialized;    // 0x10c92408
-extern const TCHAR UInput_EmptyString[];   // 0x10c9240c
 
 FString &FString::operator=(const TCHAR *Other)
 {
@@ -439,7 +438,7 @@ void UInput::ClearBindings()
 {
     for (INT i = 0; i < 255; i++)
         if (Bindings[i].Len())
-            Bindings[i] = UInput_EmptyString;
+            Bindings[i] = L"";
 }
 
 // Scaffolding for the link, not part of the unit. Destroy and Slot32 are

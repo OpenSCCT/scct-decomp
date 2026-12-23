@@ -57,7 +57,7 @@ INT FD3DFixedFunctionSetup::SetVertexStreams(FD3DRenderInterface *RI, INT Type,
         QWORD CacheId = Streams[i]->GetCacheId();
         FD3DVertexStream *Stream = (FD3DVertexStream *)RI->RenDev->GetCachedResource(CacheId);
         if (!Stream) {
-            Stream = new(FD3DVertexStreamTag) FD3DVertexStream(RI->RenDev, CacheId);
+            Stream = new(L"FD3DVertexStream") FD3DVertexStream(RI->RenDev, CacheId);
         }
         if (Stream->CachedRevision != Streams[i]->GetRevision()) {
             TotalSize += Streams[i]->GetSize();
@@ -156,6 +156,6 @@ void Escape(const void *Pointer);
 void Driver_setup_base(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
-    Setups[0] = new(D3DMaterialStateTag) FD3DUnlitSetup;
-    Setups[1] = new(D3DMaterialStateTag) FD3DSetup58;
+    Setups[0] = new(L"D3DMaterialState") FD3DUnlitSetup;
+    Setups[1] = new(L"D3DMaterialState") FD3DSetup58;
 }

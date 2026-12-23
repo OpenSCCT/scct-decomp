@@ -5,10 +5,6 @@ unsigned int __cdecl ReadVorbisSource(void *Ptr, unsigned int Size, unsigned int
     void *Source);
 extern ov_callbacks VorbisCallbacks;
 
-// Retail keeps these texts in writable data.
-extern const TCHAR SoundFolder[];       // L"..\\packages\\sounds\\"
-extern const TCHAR WaveExtension[];     // L".wav"
-
 // FSoundPackageFiles::Open: returns the reader of a packaged sound, or opens its own .wav file.
 INT FSoundPackageFiles::Open(USound *Sound)
 {
@@ -18,8 +14,8 @@ INT FSoundPackageFiles::Open(USound *Sound)
             break;
     }
     if (Index == Sounds.Num()) {
-        FString Filename(SoundFolder);
-        Filename = Filename + Sound->GetName() + WaveExtension;
+        FString Filename(L"..\\packages\\sounds\\");
+        Filename = Filename + Sound->GetName() + L".wav";
         HANDLE File = TCHAR_CALL_OS(CreateFileW(*Filename, GENERIC_READ, FILE_SHARE_READ, 0,
             OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0), CreateFileA(TCHAR_TO_ANSI(*Filename),
             GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0));

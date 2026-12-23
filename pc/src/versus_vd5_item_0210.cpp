@@ -3,6 +3,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
+#include "versus_core_globals.h"
 
 
 struct FVector {
@@ -206,14 +207,8 @@ UBOOL ParseToken(const TCHAR *&Str, TCHAR *Result, INT MaxLen, UBOOL UseEscape)
     return Len != 0;
 }
 
-extern TCHAR GCmdLine[];                 // 0x10c92680
 inline const TCHAR *appCmdLine() { return GCmdLine; }
-extern UBOOL GIsLoadingGameMap; // 0x10c925f8, 0 only while the entry map loads; the name is invented
-extern const TCHAR Empty_10c92484[];     // L"" in writable .data
-extern const TCHAR Empty_10c92488[];     // L"" in writable .data
 // Retail keeps two unpooled copies of L"PLATFORM=" (0x10c495bc for the compare, 0x10c495a8 for the length).
-extern const TCHAR PlatformPrefix_Cmp[];
-extern const TCHAR PlatformPrefix_Len[];
 
 class USubsystem : public UObject, public FExec {
 public:
@@ -228,8 +223,6 @@ public:
     BYTE EnginePad2C[0x30 - 0x2C];
     UClient *Client;                   // +0x30
 };
-
-extern const TCHAR UGameEngine_EmptyURL[];  // L"" in writable .data (0x10c92480)
 
 class UGameEngine : public UEngine {
 public:
@@ -251,7 +244,7 @@ public:
 };
 
 UGameEngine::UGameEngine()
-:   LastURL(UGameEngine_EmptyURL)
+:   LastURL(L"")
 {}
 
 
@@ -302,16 +295,17 @@ void UGameEngine::BrowseInitialMap_e7880()
     FString Error;
     FURL DefaultURL;
     GIsLoadingGameMap = 1;
-    TCHAR Parm[4096] = { Empty_10c92484[0] };
+    TCHAR Parm[4096] = { L""[0] };
     const TCHAR *Tmp = appCmdLine();
     if (!ParseToken(Tmp, Parm, 4096, 0)
      || (appStricmp(Parm, L"SERVER") == 0 && !ParseToken(Tmp, Parm, 4096, 0))
-     || (appStrncmp(Parm, PlatformPrefix_Cmp, appStrlen(PlatformPrefix_Len)) == 0 && !ParseToken(Tmp, Parm, 4096, 0))
+     || (appStrncmp(Parm, L"PLATFORM=", appStrlen(L"PLATFORM=")) == 0 && !ParseToken(Tmp, Parm,
+         4096, 0))
      || Parm[0] == '-')
         appStrcpy(Parm, *FURL::DefaultLocalMap);
     FURL URL(&DefaultURL, Parm, 1);
     if (!Browse(URL, 0, Error)) {
-        if (appStricmp(*Error, Empty_10c92488) == 0 && appStricmp(Parm, *FURL::DefaultLocalMap) != 0)
+        if (appStricmp(*Error, L"") == 0 && appStricmp(Parm, *FURL::DefaultLocalMap) != 0)
             Browse(FURL(&DefaultURL, *FURL::DefaultLocalMap, 1), 0, Error);
     }
 }

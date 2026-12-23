@@ -213,8 +213,6 @@ FVector UPrimitive::GetEncroachCenter(AActor *Owner)
 
 
 // A simple array with only Data and Num (neutral name, as in 0x11a70).
-extern const TCHAR FSArray_Tag[];      // L"FSArray"
-extern const TCHAR FSArray_Add_Tag[];  // L"FSArray::Add"
 class FSArray
 {
 public:
@@ -225,9 +223,10 @@ public:
         INT Index = ArrayNum;
         ArrayNum += Count;
         if (Data == 0)
-            Data = ArrayNum * ElementSize > 0 ? GMalloc->Malloc(ArrayNum * ElementSize, FSArray_Add_Tag) : 0;
+            Data = ArrayNum * ElementSize > 0 ? GMalloc->Malloc(ArrayNum * ElementSize,
+                L"FSArray::Add") : 0;
         else
-            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, FSArray_Tag);
+            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
         return Index;
     }
 };

@@ -7,8 +7,6 @@
 
 void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
-extern const TCHAR FArray_ProtectedCstor[]; // L"Farray::protectedcstor" (writable .data)
-
 class FArray {
 public:
     void *Data;
@@ -20,7 +18,7 @@ protected:
         if (ArrayMax == 0)
             Data = 0;
         else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCstor);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
     }
 public:
     ~FArray();

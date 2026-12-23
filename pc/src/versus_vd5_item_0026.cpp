@@ -11,6 +11,7 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 typedef long HRESULT;
 typedef unsigned int size_t;
@@ -121,18 +122,6 @@ public:
 
 extern FLOAT NEAR_CLIPPING_PLANE;                  // 0x10c73b08
 
-extern const TCHAR TEXT_DUMPRESOURCEHASH[];        // 0x10c508f0
-extern const TCHAR TEXT_FIRSTCOLOREDMIP[];         // 0x10c50914
-extern const TCHAR TEXT_NEARCLIP[];                // 0x10c50934
-extern const TCHAR TEXT_D3DRESOURCES[];            // 0x10c50948
-extern const TCHAR TEXT_SUPPORTEDRESOLUTION[];     // 0x10c50964
-extern const TCHAR TEXT_WIDTH[];                   // 0x10c5098c "WIDTH="
-extern const TCHAR TEXT_HEIGHT[];                  // 0x10c5099c "HEIGHT="
-extern const TCHAR TEXT_BITDEPTH[];                // 0x10c509ac "BITDEPTH="
-extern const TCHAR TEXT_PercentU[];                // 0x10c509c0 "%u"
-extern const TCHAR TEXT_Empty1[];                  // 0x10c9254c L""
-extern const TCHAR TEXT_Empty2[];                  // 0x10c92550 L""
-
 // ---- Stand-ins: callees from other /GL units, defined only for their
 // ---- link-time calling conventions. Not part of the unit.
 #pragma auto_inline(off)
@@ -194,7 +183,6 @@ extern UBOOL GLogFilterActive;
 struct FLogFilter { INT unk_0[1]; DWORD Flags; };
 struct FLogOwner { char unk_0[0x930]; FLogFilter *Filter; };
 extern FLogOwner *GLogOwner;
-extern TCHAR GCmdLine[];
 extern const TCHAR Text_LogFlushParam[];
 extern const TCHAR Text_Logf[];
 typedef char *va_list;
@@ -225,7 +213,7 @@ void FOutputDevice::Logf(const TCHAR *Fmt, ...)
 // ---- The unit: RVA 0x5dd90.
 UBOOL UD3DRenderDevice::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
 {
-    if (ParseCommand(&Cmd, TEXT_DUMPRESOURCEHASH))
+    if (ParseCommand(&Cmd, L"DUMPRESOURCEHASH"))
     {
         for (INT BucketIndex = 0; BucketIndex < 4096; BucketIndex++)
         {
@@ -235,22 +223,22 @@ UBOOL UD3DRenderDevice::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
         }
         return 1;
     }
-    else if (ParseCommand(&Cmd, TEXT_FIRSTCOLOREDMIP))
+    else if (ParseCommand(&Cmd, L"FIRSTCOLOREDMIP"))
     {
-        if (appStrcmp(Cmd, TEXT_Empty1) != 0)
+        if (appStrcmp(Cmd, L"") != 0)
             FirstColoredMip = appAtoi(Cmd);
         else
             FirstColoredMip = 255;
         Flush(0);
         return 1;
     }
-    else if (ParseCommand(&Cmd, TEXT_NEARCLIP))
+    else if (ParseCommand(&Cmd, L"NEARCLIP"))
     {
-        if (appStrcmp(Cmd, TEXT_Empty2) != 0)
+        if (appStrcmp(Cmd, L"") != 0)
             NEAR_CLIPPING_PLANE = appAtof(Cmd);
         return 1;
     }
-    else if (ParseCommand(&Cmd, TEXT_D3DRESOURCES))
+    else if (ParseCommand(&Cmd, L"D3DRESOURCES"))
     {
         INT TextureBytes = 0, VertexBytes = 0, IndexBytes = 0, OtherBytes = 0;
         for (FD3DResource *Resource = ResourceList; Resource; Resource = Resource->NextResource)
@@ -267,11 +255,12 @@ UBOOL UD3DRenderDevice::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
         Direct3DDevice8->GetAvailableTextureMem();
         return 1;
     }
-    else if (ParseCommand(&Cmd, TEXT_SUPPORTEDRESOLUTION))
+    else if (ParseCommand(&Cmd, L"SUPPORTEDRESOLUTION"))
     {
         DWORD Width = 0, Height = 0;
         INT BitDepth = 0, Supported = 0;
-        if (Parse(Cmd, TEXT_WIDTH, Width) && Parse(Cmd, TEXT_HEIGHT, Height) && Parse(Cmd, TEXT_BITDEPTH, BitDepth))
+        if (Parse(Cmd, L"WIDTH=", Width) && Parse(Cmd, L"HEIGHT=", Height) && Parse(Cmd,
+            L"BITDEPTH=", BitDepth))
         {
             for (INT ModeIndex = 0; ModeIndex < DisplayModes.Num(); ModeIndex++)
             {
@@ -283,7 +272,7 @@ UBOOL UD3DRenderDevice::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
                 }
             }
         }
-        Ar.Logf(TEXT_PercentU, Supported);
+        Ar.Logf(L"%u", Supported);
         return 1;
     }
     return 0;

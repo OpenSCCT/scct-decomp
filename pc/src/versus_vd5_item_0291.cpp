@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_globals.h"
 
 
 #define RESULT_DECL void *const Result
@@ -73,8 +74,6 @@ public:
     void execDrawTile(FFrame &Stack, RESULT_DECL);
 };
 
-extern const TCHAR Text_DrawTileMissingMaterial[];
-
 void UCanvas::execDrawTile(FFrame &Stack, RESULT_DECL)
 {
     P_GET_OBJECT(UMaterial, Mat);
@@ -87,7 +86,7 @@ void UCanvas::execDrawTile(FFrame &Stack, RESULT_DECL)
     P_FINISH;
     if (!Mat)
     {
-        Stack.Logf(Text_DrawTileMissingMaterial);
+        Stack.Logf(L"DrawTile: Missing Material");
         return;
     }
     if (Style)
@@ -105,7 +104,6 @@ struct FLogFilter { INT unk_0[1]; DWORD Flags; };
 struct FLogOwner { BYTE unk_0[0x930]; FLogFilter *Filter; };
 extern UBOOL GLogFilterActive;
 extern FLogOwner *GLogOwner;
-extern TCHAR GCmdLine[];
 extern const TCHAR Text_LogFlushParam[];
 extern const TCHAR Text_Logf[];
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Dest, size_t Count, const TCHAR *Fmt, va_list Args);

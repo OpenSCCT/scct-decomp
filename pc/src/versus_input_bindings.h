@@ -7,6 +7,7 @@
 
 #include "versus_core_function.h"
 #include "versus_core_exec.h"
+#include "versus_core_globals.h"
 
 enum EInputKey { IK_None = 0, IK_MAX = 255 };
 enum EInputAction { IST_None = 0, IST_Press = 1, IST_Hold = 2, IST_Release = 3 };
@@ -44,7 +45,6 @@ public:
 };
 
 extern FOutputDevice *GLog;
-extern UBOOL GIsRunning;
 
 // One step of a compiled binding.
 class FInputCommand {

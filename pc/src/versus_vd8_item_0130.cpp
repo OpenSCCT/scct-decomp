@@ -228,8 +228,6 @@ public:
     virtual void Draw(UCanvas *Canvas);
 };
 
-extern const TCHAR Text_W[];
-
 // 0x158b50: UGUIStyles::DrawText
 void UGUIStyles::DrawText(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height, BYTE Just, const TCHAR *Text)
 {
@@ -273,7 +271,7 @@ void UGUIStyles::TextSize(UCanvas *Canvas, BYTE State, const TCHAR *Test, INT &X
     {
         if (*Test == 0)
         {
-            Canvas->StrLen(Canvas->Font, 1.0f, 1.0f, XL, YL, Text_W);
+            Canvas->StrLen(Canvas->Font, 1.0f, 1.0f, XL, YL, L"W");
             XL = 0;
         }
         else

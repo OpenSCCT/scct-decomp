@@ -160,8 +160,6 @@ public:
     void execGetStatsIdentifier(FFrame &Stack, void *Result);
 };
 
-extern const TCHAR EmptyString[];   // L"" at 0x10c494b8
-
 // RVA 0xf21d0
 void AGameStats::execGetMapFileName(FFrame &Stack, void *Result)
 {
@@ -177,7 +175,7 @@ void AGameStats::execGetStatsIdentifier(FFrame &Stack, void *Result)
     APlayerController *PC = Cast<APlayerController>(Obj);
     if (PC && (Cast<UnnamedClass_cbc5e8>(PC->Player) || Cast<UnnamedClass_cbc930>(PC->Player)))
         return;
-    *(FString *)Result = EmptyString;
+    *(FString *)Result = L"\t\t";
 }
 
 struct FVector

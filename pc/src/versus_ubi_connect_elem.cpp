@@ -114,7 +114,7 @@ clConnectElem::clConnectElem( int LinkFlags, unsigned InKeepAliveTime, unsigned 
         Tcp = 0;
     }
     if ( LinkFlags & Datagrams ) {
-        Udp = new UbiDatagramLink( SendBufferSize, ReceiveBufferSize );
+        Udp = new UbiDatagramSocket( SendBufferSize, ReceiveBufferSize );
     } else {
         Udp = 0;
     }
@@ -122,7 +122,7 @@ clConnectElem::clConnectElem( int LinkFlags, unsigned InKeepAliveTime, unsigned 
 }
 
 // clConnectElem::clConnectElem: takes links that are open already.
-clConnectElem::clConnectElem( clTCPClient* InStream, UbiDatagramLink* InSharedLink,
+clConnectElem::clConnectElem( clTCPClient* InStream, UbiDatagramSocket* InSharedLink,
     unsigned InKeepAliveTime, unsigned char InSender, unsigned char InReceiver, int InTimeout )
 {
     unsigned short RemotePort;
@@ -216,7 +216,7 @@ bool clConnectElem::Disconnect()
 {
     Update();
     if ( Tcp != 0 ) {
-        if ( !Tcp->Disconnect() ) {
+        if ( !Tcp->Close() ) {
             return false;
         }
     }
@@ -237,7 +237,7 @@ bool clConnectElem::Update()
         if ( !Tcp->bConnected ) {
             return false;
         }
-        if ( !Tcp->Send() ) {
+        if ( !Tcp->SendQueued() ) {
             return false;
         }
         if ( !Tcp->Receive() ) {
@@ -270,7 +270,7 @@ bool clConnectElem::Update()
     clPointerList<clGameMessage*>::iterator Position = Unsent.begin();
 
     while ( Position != Unsent.end() ) {
-        UbiDatagramLink* Link;
+        UbiDatagramSocket* Link;
 
         if ( Udp != 0 ) {
             Link = Udp;
@@ -319,7 +319,7 @@ bool clConnectElem::SendMessages()
         unsigned char* Bytes = Outgoing.Gather( MAX_SEND_SIZE, &Size );
 
         if ( Tcp != 0 ) {
-            bSent = Tcp->Write( Bytes, Size );
+            bSent = Tcp->Send( (const char*)Bytes, Size );
         }
         if ( bSent ) {
             Outgoing.RemoveSent( Size );

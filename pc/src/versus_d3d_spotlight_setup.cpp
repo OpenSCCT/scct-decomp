@@ -304,5 +304,5 @@ void Driver_spotlight_setup(FD3DMaterialSetup **Setups)
     Escape(&GShadowMapFormat);
     Escape(&GShadowDetail);
     Escape(&FMatrix::Identity);
-    Setups[0] = new(D3DMaterialStateTag) FD3DSetup4c;
+    Setups[0] = new(L"D3DMaterialState") FD3DSetup4c;
 }

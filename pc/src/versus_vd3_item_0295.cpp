@@ -82,9 +82,6 @@ void __stdcall SetWorldViewProjectionConstant(UnnamedRenderInterface *RI)
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }
 
-extern const TCHAR FD3DVertexStream_Tag[];          // L"FD3DVertexStream"
-extern const TCHAR FD3DDynamicVertexStream_Tag[];   // L"FD3DDynamicVertexStream"
-
 class FVertexStream {
 public:
     virtual QWORD GetCacheId();                         // +0x00
@@ -278,7 +275,7 @@ INT __stdcall SetVertexStreams(FD3DRenderInterface *RI, INT Shader, FVertexStrea
         QWORD CacheId = Streams[StreamIndex]->GetCacheId();
         FD3DVertexStream *D3DStream = (FD3DVertexStream *)RI->RenDev->GetCachedResource(CacheId);
         if (!D3DStream)
-            D3DStream = new(FD3DVertexStream_Tag) FD3DVertexStream(RI->RenDev, CacheId);
+            D3DStream = new(L"FD3DVertexStream") FD3DVertexStream(RI->RenDev, CacheId);
         if (D3DStream->CachedRevision != Streams[StreamIndex]->GetRevision()) {
             TotalSize += Streams[StreamIndex]->GetSize();
             D3DStream->Cache(Streams[StreamIndex]);
@@ -299,7 +296,7 @@ INT __stdcall SetVertexStreams(FD3DRenderInterface *RI, INT Shader, FVertexStrea
 INT __stdcall SetDynamicStream(FD3DRenderInterface *RI, INT Shader, FVertexStream *Stream)
 {
     if (!RI->RenDev->DynamicVertexStream)
-        RI->RenDev->DynamicVertexStream = new(FD3DDynamicVertexStream_Tag) FD3DDynamicVertexStream(RI->RenDev);
+        RI->RenDev->DynamicVertexStream = new(L"new") FD3DDynamicVertexStream(RI->RenDev);
     INT BaseVertexIndex = RI->RenDev->DynamicVertexStream->AddVertices(Stream);
     INT Stride = Stream->GetStride();
     RI->RenDev->DeferredState.SetStreamSource(0, RI->RenDev->DynamicVertexStream->Direct3DVertexBuffer8, Stride);

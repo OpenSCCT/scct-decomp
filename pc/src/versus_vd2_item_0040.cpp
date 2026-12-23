@@ -11,9 +11,6 @@
 
 extern "C" int uncompress( BYTE* Dest, DWORD* DestLen, const BYTE* Source, DWORD SourceLen );
 
-// Allocation tag shared by both buffers (retail 0x10c109d8).
-extern const TCHAR FArchiveCompressedReader_Tag[];
-
 class FArchiveCompressedReader_9be0 : public FArchive
 {
 public:
@@ -26,8 +23,8 @@ public:
 		ArIsLoading = ArIsPersistent = 1;
 		DWORD Sizes[2];
 		Inner->Serialize( Sizes, sizeof(Sizes) );
-		Buffer = (BYTE*)GMalloc->Malloc( Sizes[0], FArchiveCompressedReader_Tag );
-		BYTE* Compressed = (BYTE*)GMalloc->Malloc( Sizes[1], FArchiveCompressedReader_Tag );
+		Buffer = (BYTE*)GMalloc->Malloc( Sizes[0], L"new" );
+		BYTE* Compressed = (BYTE*)GMalloc->Malloc( Sizes[1], L"new" );
 		Inner->Serialize( Compressed, Sizes[1] );
 		DWORD DestLen = Sizes[0];
 		uncompress( Buffer, &DestLen, Compressed, Sizes[1] );

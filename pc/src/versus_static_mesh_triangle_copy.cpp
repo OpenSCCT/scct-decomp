@@ -6,8 +6,6 @@
 #include "versus_malloc.h"
 
 
-extern const TCHAR FArray_ProtectedCstorTag[];  // L"Farray::protectedcstor"
-
 class FArray {
 public:
     FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
@@ -15,7 +13,7 @@ public:
         if (!ArrayMax)
             Data = 0;
         else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCstorTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
     }
     ~FArray();
     INT Add(INT Count, INT ElementSize);

@@ -48,8 +48,7 @@ struct FMatrix {
 };
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
-extern const FLOAT InvRandMax;
-inline FLOAT appFrand() { return rand() * InvRandMax; }
+inline FLOAT appFrand() { return rand() / 32768.0f; }
 
 template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }

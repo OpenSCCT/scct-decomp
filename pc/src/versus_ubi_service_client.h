@@ -11,6 +11,7 @@
 #ifndef VERSUS_UBI_SERVICE_CLIENT_H
 #define VERSUS_UBI_SERVICE_CLIENT_H
 
+#include "versus_ubi_callbacks.h"
 #include "versus_ubi_cd_key_data.h"
 
 // clPointerMap: a map from a key to an object it deletes.
@@ -105,34 +106,6 @@ public:
 class CLadderResults : public virtual ExtAlloc::OverrideAllocOperators {
 public:
     virtual ~CLadderResults();
-};
-
-// clPersistentCB: the library's own callbacks for the store of persistent data.
-class clPersistentCallbacks {
-public:
-    virtual void UnkCallback_00() = 0;
-};
-
-class clPersistentCB : public clPersistentCallbacks,
-    public virtual clExtalloc_Override_Baseclass {
-public:
-    virtual void UnkCallback_00();
-
-    unsigned char unk_08[0x10];
-};
-
-// clLadderQueryCB: the library's own callbacks for the ladders.
-class clLadderQueryCallbacks {
-public:
-    virtual void UnkCallback_00() = 0;
-};
-
-class clLadderQueryCB : public clLadderQueryCallbacks,
-    public virtual clExtalloc_Override_Baseclass {
-public:
-    virtual void UnkCallback_00();
-
-    unsigned char unk_08[4];
 };
 
 class CConnection;

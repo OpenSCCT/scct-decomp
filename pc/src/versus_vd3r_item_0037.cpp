@@ -26,11 +26,6 @@ inline const TCHAR *appStrchr(const TCHAR *S, INT C) { return wcschr(S, (TCHAR)C
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : c + 'A' - 'a'; }
 inline TCHAR appToLower(TCHAR c) { return (c < 'A' || c > 'Z') ? c : c + 'a' - 'A'; }
 
-extern const TCHAR Text_Empty[];     // L""
-extern const TCHAR Text_Backslash[]; // L"\\"
-extern const TCHAR Text_UNCRoot[];   // L"\\\\"
-extern const TCHAR Text_ReadFileFailed[]; // L"ReadFile failed: Count=%i BufferCount=%i Error=%s"
-
 typedef char *va_list;
 extern "C" __declspec(dllimport) DWORD __stdcall GetLastError();
 extern "C" __declspec(dllimport) DWORD __stdcall FormatMessageW(DWORD dwFlags, const void *lpSource, DWORD dwMessageId, DWORD dwLanguageId, TCHAR *lpBuffer, DWORD nSize, va_list *Arguments);
@@ -115,13 +110,13 @@ public:
 // 0x9550
 UBOOL FFileManagerWindows::IsDrive(const TCHAR *Path)
 {
-    if (appStricmp(Path, Text_Empty) == 0)
+    if (appStricmp(Path, L"") == 0)
         return 1;
     else if (appToUpper(Path[0]) != appToLower(Path[0]) && Path[1] == ':' && Path[2] == 0)
         return 1;
-    else if (appStricmp(Path, Text_Backslash) == 0)
+    else if (appStricmp(Path, L"\\") == 0)
         return 1;
-    else if (appStricmp(Path, Text_UNCRoot) == 0)
+    else if (appStricmp(Path, L"\\\\") == 0)
         return 1;
     else if (Path[0] == '\\' && Path[1] == '\\' && !appStrchr(Path + 2, '\\'))
         return 1;
@@ -181,7 +176,8 @@ void FArchiveFileReader::Precache(INT HintCount)
     if (Count != BufferCount)
     {
         ArIsError = 1;
-        Error->Logf(Text_ReadFileFailed, Count, BufferCount, appGetSystemErrorMessage());
+        Error->Logf(L"ReadFile failed: Count=%i BufferCount=%i Error=%s", Count, BufferCount,
+            appGetSystemErrorMessage());
     }
 }
 

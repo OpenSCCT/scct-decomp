@@ -11,6 +11,11 @@ clFifo::clFifo()
     Limit = 0x7fffffff;
 }
 
+// clFifo::~clFifo
+clFifo::~clFifo()
+{
+}
+
 // clFifo::Write: fills the last block, then as many new ones as it takes.
 bool clFifo::Write( const char* Source, int Size )
 {

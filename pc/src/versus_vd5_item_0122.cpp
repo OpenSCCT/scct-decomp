@@ -5,8 +5,6 @@
 
 typedef void *HMeshAnim;
 
-extern const TCHAR FArray_Tag[]; // 0x10c10974, TEXT("FArray")
-
 class FArray
 {
 public:
@@ -20,7 +18,7 @@ public:
         if (ArrayMax != ArrayNum)
         {
             ArrayMax = ArrayNum;
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, FArray_Tag);
+            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
         }
     }
 };
@@ -71,8 +69,6 @@ struct MeshAnimLinkup
     TArray<INT> BoneLinks;
 };
 
-extern const FLOAT GZeroFloat;       // 0x10c109f8, 0.0f
-extern const FLOAT DefaultAnimRate;  // 0x10c10e20, 30.0f
 
 #define DUMMY(n) virtual void Slot##n();
 
@@ -160,10 +156,10 @@ FLOAT USkeletalMeshInstance::GetActiveAnimRate(INT Channel)
     if (ValidateAnimChannel(Channel))
     {
         FLOAT Rate = AnimGetRate(GetAnimNamed(GetActiveAnimSequence(Channel)));
-        if (Rate != GZeroFloat)
+        if (Rate != 0.0f)
             return Rate;
     }
-    return DefaultAnimRate;
+    return 30.0f;
 }
 
 // RVA 0xb6fa0

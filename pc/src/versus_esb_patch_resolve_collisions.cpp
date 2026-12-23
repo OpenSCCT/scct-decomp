@@ -3,6 +3,7 @@
 #include "unreal_types.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
+#include "versus_core_globals.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
@@ -78,9 +79,6 @@ class UStruct;
 class UObject;
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
-
-// Set while script functions may be looked up. The name is invented.
-extern UBOOL GIsScriptable;
 
 class UFunction;
 struct FStateFrame;

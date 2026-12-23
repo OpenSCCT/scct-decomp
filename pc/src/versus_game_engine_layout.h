@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_exec.h"
+#include "versus_core_globals.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -99,7 +100,6 @@ void appLaunchURL(const TCHAR *URL, const TCHAR *Parms, FString *Error);
 // Writes the objects of a package that Base reaches to a file; RVA 0x1baa0.
 UBOOL __cdecl SavePackage(UObject *InOuter, UObject *Base, DWORD TopLevelFlags,
                           const TCHAR *Filename, FOutputDevice *Error, ULinkerLoad *Conform);
-extern UBOOL GIsClient;
 
 // The device that shows slow work; only the slots the engine calls are named.
 class FFeedbackContext {

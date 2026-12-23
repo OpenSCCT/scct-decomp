@@ -1,8 +1,8 @@
 // versus_load_map.cpp -- UGameEngine::LoadMap
 #include "versus_load_map_layout.h"
+#include "versus_core_globals.h"
 
 // Globals of the engine; names inferred from their use.
-extern UBOOL GIsLoadingGameMap;
 extern INT GPendingFlushCount;              // 0x10c92470
 extern double GTravelStartTime;             // 0x10c92478
 extern TCHAR LocalizeDefaultLanguage[];
@@ -154,7 +154,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
                 FPackageInfo &Info = PackageMap->List(i);
                 if (Info.LocalGeneration != Info.RemoteGeneration) {
                     TCHAR GuidText[40];
-                    appSprintf(GuidText, GuidFormat, Info.Guid.A, Info.Guid.B, Info.Guid.C,
+                    appSprintf(GuidText, L"%08X%08X%08X%08X", Info.Guid.A, Info.Guid.B, Info.Guid.C,
                                Info.Guid.D);
                     Pending->GetDriver()->ServerConnection->Logf(L"HAVE GUID=%s GEN=%i", GuidText,
                                                                  Info.LocalGeneration);

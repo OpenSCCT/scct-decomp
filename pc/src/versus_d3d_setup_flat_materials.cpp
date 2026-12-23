@@ -3,8 +3,7 @@
 // Class and member names are invented unless a comment says otherwise.
 
 #include "versus_d3d_setup_classes.h"
-
-extern INT GShadowMapFormat;
+#include "versus_d3d_shadow_globals.h"
 
 void __stdcall SetFlatStage(FD3DSetup50 *Setup, FD3DRenderInterface *RI, UMaterial *Material,
     FModifierInfo ModifierInfo);
@@ -112,5 +111,5 @@ void Escape(const void *Pointer);
 void Driver_setup_flat(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
-    Setups[0] = new(D3DMaterialStateTag) FD3DSetup50;
+    Setups[0] = new(L"D3DMaterialState") FD3DSetup50;
 }

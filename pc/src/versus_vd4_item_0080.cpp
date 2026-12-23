@@ -13,7 +13,6 @@
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 
-extern const TCHAR EmptyString[]; // 0x10c10928, TEXT("")
 extern DWORD GCRCTable[256];
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
@@ -87,7 +86,7 @@ class FString : public TArray<TCHAR>
 public:
     FString(const TCHAR *In);
     FString(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : EmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
     UBOOL operator==(const TCHAR *Other) const { return _wcsicmp(**this, Other) == 0; }
     UBOOL operator==(const FString &Other) const { return _wcsicmp(**this, *Other) == 0; }
 };

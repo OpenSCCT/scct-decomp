@@ -23,7 +23,7 @@ __forceinline FD3DMaterialState *GetPass(FD3DMaterialStateArray &States,
     if (States.ArrayNum) {
         State = PopState(States);
     } else {
-        State = new(D3DMaterialStateTag) FD3DMaterialState;
+        State = new(L"D3DMaterialState") FD3DMaterialState;
     }
     if (Template) {
         appMemcpy(State, Template, sizeof(FD3DMaterialState));
@@ -237,5 +237,5 @@ void Driver_unlit_setup(UnnamedMaterialSetup_10c0bec8 **Setups)
 {
     Escape(&GMalloc);
     Escape(&FMatrix::Identity);
-    Setups[0] = new(D3DMaterialStateTag) UnnamedMaterialSetup_10c0bec8;
+    Setups[0] = new(L"D3DMaterialState") UnnamedMaterialSetup_10c0bec8;
 }

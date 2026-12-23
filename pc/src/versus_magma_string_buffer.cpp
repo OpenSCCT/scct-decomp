@@ -7,13 +7,11 @@
 #include <sstream>
 #include "versus_magma_allocator.h"
 
-extern const TCHAR GMagmaAllocTag[];
-
 // The new storage is kept in a variable before it is returned: the frame that the constructor's
 // exception clean-up reads has a place for it.
 inline void *__cdecl operator new(unsigned int Size)
 {
-    void *Ptr = GMalloc->Malloc(Size, GMagmaAllocTag);
+    void *Ptr = GMalloc->Malloc(Size, L"Magma");
     return Ptr;
 }
 

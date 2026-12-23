@@ -19,8 +19,7 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 inline INT appTrunc(FLOAT F) { return (INT)F; }
 inline INT appFloor(FLOAT F) { return appTrunc((FLOAT)floor(F)); }
-extern const FLOAT InvRandMax_41260; // 0x10c10a88, 1/32768
-inline FLOAT appFrand() { return rand() * InvRandMax_41260; }
+inline FLOAT appFrand() { return rand() / 32768.0f; }
 
 template<class T> inline T Clamp(T X, T Min, T Max)
 {

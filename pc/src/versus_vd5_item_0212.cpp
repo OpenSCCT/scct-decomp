@@ -272,8 +272,6 @@ void UGameEngine::UnnamedVirtual41(const TCHAR *First, const TCHAR *Second, FLOA
 }
 
 /* Literals in writable .data (retail keeps a second copy of each). */
-extern const TCHAR FailedURL_c49638[];   /* L"?failed" */
-extern const TCHAR EmptyString_c92494[]; /* L"" */
 
 /* 0xe8580, vtable slot 26. */
 void UGameEngine::UnnamedVirtual26()
@@ -295,7 +293,7 @@ void UGameEngine::UnnamedVirtual26()
     }
     else
     {
-        if (!Browse(FURL(&LastURL, FailedURL_c49638, TRAVEL_Absolute), 0, Error) && Error != EmptyString_c92494)
+        if (!Browse(FURL(&LastURL, L"?failed", TRAVEL_Absolute), 0, Error) && Error != L"")
         {
         }
     }

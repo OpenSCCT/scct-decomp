@@ -29,11 +29,10 @@ extern "C" D3DXVECTOR4 *__stdcall D3DXVec2Transform(D3DXVECTOR4 *Out, const D3DX
 
 #define PI 3.1415926535897932f
 
-extern const FLOAT InvRandMax_41260;    // 1 / 32768, kept in a variable
 extern INT dat_10c78ba8;
 extern INT dat_10c78bc0;
 
-inline FLOAT appFrand() { return rand() * InvRandMax_41260; }
+inline FLOAT appFrand() { return rand() / 32768.0f; }
 
 inline FLOAT Sign(FLOAT X)
 {

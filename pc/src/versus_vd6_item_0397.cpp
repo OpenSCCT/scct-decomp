@@ -45,10 +45,6 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
 };
 
-// Literals retail keeps in writable .data.
-extern const TCHAR GPBConnectStatusEmpty[];      // TEXT("") at 0x10c92304
-extern const TCHAR GServerNetworkAddressEmpty[]; // TEXT("") at 0x10c92308
-
 struct FFrame;
 
 class UObject {
@@ -198,7 +194,7 @@ FString appClipboardPaste();
 void APlayerController::execGetPBConnectStatus(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
-    *(FString *)Result = GPBConnectStatusEmpty;
+    *(FString *)Result = L"";
 }
 
 // RVA 0x122380: APlayerController::execGetServerNetworkAddress
@@ -208,7 +204,7 @@ void APlayerController::execGetServerNetworkAddress(FFrame &Stack, RESULT_DECL)
     if (GetLevel() && GetLevel()->NetDriver && GetLevel()->NetDriver->ServerConnection)
         *(FString *)Result = GetLevel()->NetDriver->ServerConnection->LowLevelGetRemoteAddress();
     else
-        *(FString *)Result = GServerNetworkAddressEmpty;
+        *(FString *)Result = L"";
 }
 
 // RVA 0x122430: APlayerController::execCopyToClipboard

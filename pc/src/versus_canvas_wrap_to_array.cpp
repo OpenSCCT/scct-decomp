@@ -1,10 +1,6 @@
 // versus_canvas_wrap_to_array.cpp -- breaking a text into the lines that fit a width
 #include "versus_canvas_string_array.h"
 
-extern const TCHAR EmptyLine[];         // ""
-extern const TCHAR NoFitLine[];         // ""
-extern const TCHAR SingleCharFormat[];  // "%c"
-
 class UCanvas : public UObject {
 public:
     UFont *Font;
@@ -28,7 +24,7 @@ void UCanvas::WrapStringToArray(const TCHAR *Text, TArray<FString> *OutArray, FL
         if (HasEOL) {
             while (*Text == EOL) {
                 INT Index = OutArray->AddZeroedInPlace();
-                (*OutArray)(Index) = (FString)EmptyLine;
+                (*OutArray)(Index) = (FString)L"";
                 Text++;
             }
         }
@@ -56,10 +52,10 @@ void UCanvas::WrapStringToArray(const TCHAR *Text, TArray<FString> *OutArray, FL
             if (!Break) {
                 INT Index = OutArray->AddZeroed();
                 if (Text == Start) {
-                    (*OutArray)(Index) = FString::Printf(SingleCharFormat, Text);
+                    (*OutArray)(Index) = FString::Printf(L"%c", Text);
                     Text++;
                 } else
-                    (*OutArray)(Index) = (FString)NoFitLine;
+                    (*OutArray)(Index) = (FString)L"";
             } else {
                 FString Rest(Text);
                 INT Index = OutArray->AddZeroedByCall();

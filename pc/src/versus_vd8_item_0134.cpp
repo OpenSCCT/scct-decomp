@@ -116,7 +116,6 @@ public:
 
 extern DOUBLE __cdecl appSeconds();
 extern DOUBLE MouseReleased_LastClickTime; // static DOUBLE inside MouseReleased (0x10c91238)
-extern const TCHAR GFormatChar[]; // L"%c"
 extern INT GSoundParam_ccacc0;
 
 class UAudioSubsystem
@@ -657,7 +656,7 @@ UBOOL UGUIComponent::NativeKeyType(BYTE &iKey, TCHAR Unicode)
         }
     }
 
-    return delegateOnKeyType(iKey, FString::Printf(GFormatChar, Unicode));
+    return delegateOnKeyType(iKey, FString::Printf(L"%c", Unicode));
 }
 
 void UGUIComponent::delegateOnHitTest(FLOAT MouseX, FLOAT MouseY)
@@ -686,7 +685,7 @@ void Driver_0134(UGUIComponent *C, UBOOL IsRepeat, INT X, INT Y, BYTE &Key, BYTE
     Escape(&MouseReleased_LastClickTime);
     Escape(&UGUIMultiComponent::PrivateStaticClass);
     Escape(&UGUIPage::PrivateStaticClass);
-    Escape((void *)GFormatChar);
+    Escape((void *)L"%c");
     C->UGUIComponent::MousePressed(IsRepeat);
     C->UGUIComponent::MouseReleased();
     C->UGUIComponent::MouseMove(X, Y);

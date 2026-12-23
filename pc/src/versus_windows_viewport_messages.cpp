@@ -1,5 +1,6 @@
 // versus_windows_viewport_messages.cpp -- answers the messages of a viewport's window
 #include "versus_windows_viewport.h"
+#include "versus_core_globals.h"
 
 struct HIMC__;
 typedef HIMC__ *HIMC;
@@ -84,7 +85,6 @@ enum { BLIT_Fullscreen = 0x01, BLIT_NoWindowChange = 0x20 };
 enum { LAST_Cursor = 6 };
 
 extern UINT WindowMessageMouseWheel;
-extern DWORD GIsSlowTask;
 extern DWORD GFocusTime;                // when the window last got the input focus, until a key
 
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, DWORD &Value);

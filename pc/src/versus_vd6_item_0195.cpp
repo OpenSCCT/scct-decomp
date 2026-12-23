@@ -221,7 +221,6 @@ void FActorSceneNode::Render(FRenderInterface *RI, UBOOL bParam)
 // ---------------------------------------------------------------------------
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-extern const TCHAR NewTag_90c90[];
 
 FLevelSceneNode::FLevelSceneNode(UViewport *InViewport, FRenderTarget *InRenderTarget)
     : FSceneNode(InViewport, InRenderTarget)
@@ -257,7 +256,7 @@ void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 FDynamicActor *AActor::GetActorRenderData()
 {
     if (!ActorRenderData)
-        ActorRenderData = new(NewTag_90c90) FDynamicActor(this);
+        ActorRenderData = new(L"new") FDynamicActor(this);
     if (ActorRenderData->Revision != Revision)
         RebuildActorRenderData();
     return ActorRenderData;
@@ -311,7 +310,7 @@ void Driver_e3c80(
     Node.Render(RI, Flag);
     Escape(&Node);
 
-    FActorSceneNode *HeapNode = new(NewTag_90c90) FActorSceneNode(VP, RT, Act, CamAct, Loc, Rot, FOV);
+    FActorSceneNode *HeapNode = new(L"new") FActorSceneNode(VP, RT, Act, CamAct, Loc, Rot, FOV);
     delete HeapNode;
 }
 #pragma inline_depth()

@@ -350,7 +350,7 @@ bool UbiClients::TickAccounts( unsigned int Limit, unsigned int DispatchLimit )
 }
 
 // UbiClients::OpenRouter: connects to the router, or logs on again over the same connection.
-bool UbiClients::OpenRouter( const char* Address, unsigned short Port )
+bool UbiClients::OpenRouter( const char* Address, int Port )
 {
     if ( Router != 0 ) {
         return Accounts->Open( Address, Port );
@@ -641,28 +641,28 @@ bool UbiClients::OpenLobby( const char* InName, signed char Flag, unsigned short
 }
 
 // UbiClients::SendLobbyRequest18
-bool UbiClients::SendLobbyRequest18( int ServerId, int RoomId, const char* InText, bool bFlag,
+bool UbiClients::SendLobbyRequest18( int RoomId, int ServerId, const char* InText, bool bFlag,
     const char* Second, int Number )
 {
-    return Lobby->SendRequest18( ServerId, RoomId, InText, bFlag, Second, Number );
+    return Lobby->SendRequest18( RoomId, ServerId, InText, bFlag, Second, Number );
 }
 
 // UbiClients::SendLobbyRequest0c
-bool UbiClients::SendLobbyRequest0c( int ServerId, int RoomId, const char* InName,
+bool UbiClients::SendLobbyRequest0c( int RoomId, int ServerId, const char* InName,
     const char* InPassword, unsigned short Kind, unsigned short First, unsigned short Second,
     const char* Block, int BlockSize, const char* SecondBlock, int SecondBlockSize,
     const char* Third, const char* Fourth, const char* Fifth )
 {
-    return Lobby->SendRequest0c( ServerId, RoomId, InName, InPassword, Kind, First, Second, Block,
+    return Lobby->SendRequest0c( RoomId, ServerId, InName, InPassword, Kind, First, Second, Block,
         BlockSize, SecondBlock, SecondBlockSize, Third, Fourth, Fifth );
 }
 
 // UbiClients::SendLobbyRequest1f
-bool UbiClients::SendLobbyRequest1f( int ServerId, int RoomId, signed char unk_a2,
+bool UbiClients::SendLobbyRequest1f( int RoomId, int ServerId, signed char unk_a2,
     signed char unk_a3, signed char unk_a4, int unk_a5, int unk_a6, const char* InText,
     const void* Block, int BlockSize, const void* SecondBlock, int SecondBlockSize )
 {
-    return Lobby->SendRequest1f( ServerId, RoomId, unk_a2, unk_a3, unk_a4, unk_a5, unk_a6, InText,
+    return Lobby->SendRequest1f( RoomId, ServerId, unk_a2, unk_a3, unk_a4, unk_a5, unk_a6, InText,
         Block, BlockSize, SecondBlock, SecondBlockSize );
 }
 
@@ -677,7 +677,7 @@ bool UbiClients::SetResult( const char* InName, int Key, int Value )
 }
 
 // UbiClients::SendResults: sends the results to the lobby server.
-bool UbiClients::SendResults( int ServerId, int RoomId )
+bool UbiClients::SendResults( int RoomId, int ServerId )
 {
     if ( MatchResults == 0 ) {
         return false;
@@ -690,7 +690,7 @@ bool UbiClients::SendResults( int ServerId, int RoomId )
     }
     MatchResults->Write( Data );
 
-    bool bSent = Lobby->SendRequest1e( ServerId, RoomId, Data );
+    bool bSent = Lobby->SendRequest1e( RoomId, ServerId, Data );
 
     delete Data;
     return bSent;
@@ -709,13 +709,13 @@ bool UbiClients::CloseResults()
 }
 
 // UbiClients::SendLobbyRequest21: with a text of its own, or with the password of the player.
-bool UbiClients::SendLobbyRequest21( int ServerId, int RoomId, const void* Block, int BlockSize,
+bool UbiClients::SendLobbyRequest21( int RoomId, int ServerId, const void* Block, int BlockSize,
     unsigned short Kind, const char* InText )
 {
     if ( InText == 0 ) {
-        return Lobby->SendRequest21( ServerId, RoomId, Block, BlockSize, Password, Kind );
+        return Lobby->SendRequest21( RoomId, ServerId, Block, BlockSize, Password, Kind );
     }
-    return Lobby->SendRequest21( ServerId, RoomId, Block, BlockSize, InText, Kind );
+    return Lobby->SendRequest21( RoomId, ServerId, Block, BlockSize, InText, Kind );
 }
 
 // UbiClients::TickServices: receives from the services and hands out what they answered.

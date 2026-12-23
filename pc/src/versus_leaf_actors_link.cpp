@@ -1,6 +1,7 @@
 // versus_leaf_actors_link.cpp -- link context for versus_leaf_actors.cpp: the functions it calls,
 // so that link-time code generation gives them the retail register conventions
 #include "versus_leaf_actors.h"
+#include "versus_core_globals.h"
 
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(tan)
@@ -8,10 +9,8 @@ extern "C" double __cdecl tan(double);
 void Escape(void *);
 INT Sink(INT A, INT B, INT C, INT D, INT E, INT F);
 
-extern const TCHAR MemChunk_Tag[];
 extern const FVector &GMath_UnitX;
 extern const FVector &GMath_Zero;
-extern UBOOL GIsSSE;
 extern INT GDummy0, GDummy1, GDummy2;
 
 inline void *operator new(size_t Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
@@ -32,7 +31,7 @@ __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     }
     if (!Chunk) {
         INT DataSize = Max(MinSize, DefaultChunkSize - (INT)sizeof(FTaggedMemory));
-        Chunk = (FTaggedMemory *)GMalloc->Malloc(DataSize + sizeof(FTaggedMemory), MemChunk_Tag);
+        Chunk = (FTaggedMemory *)GMalloc->Malloc(DataSize + sizeof(FTaggedMemory), L"MemChunk");
         Chunk->DataSize = DataSize;
     }
     Chunk->Next = TopChunk;

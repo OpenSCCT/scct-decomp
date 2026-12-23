@@ -264,7 +264,6 @@ inline UBOOL IsConsolePlatform()
 {
     return GPlatformInfo->Platform == 1 || GPlatformInfo->Platform == 2 || GPlatformInfo->Platform == 3;
 }
-extern const TCHAR Tag_10c109d8[];
 FArchive &operator<<(FArchive &Ar, UnnamedElement_2c &R)
 {
     Ar << R.Object;
@@ -313,7 +312,7 @@ FArchive &operator<<(FArchive &Ar, UnnamedElement_2c &R)
     }
     else if (Ar.IsLoading())
     {
-        R.Shape = (FUnnamedShape_1077c0 *)GMalloc->Malloc(0xe4, Tag_10c109d8);
+        R.Shape = (FUnnamedShape_1077c0 *)GMalloc->Malloc(0xe4, L"new");
         if (Ar.Ver() >= 0xa5)
             Ar << R.Shape;
     }

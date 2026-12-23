@@ -306,8 +306,6 @@ public:
     FD3DMaterialState();
 };
 
-extern const TCHAR D3DMaterialStateTag[];
-
 // The states that are free for reuse.
 // Runs the destructor of one element of an array.
 template <class T> inline void DestroyElement(T *Element)
@@ -340,7 +338,7 @@ public:
             State = (*this)(ArrayNum - 1);
             Remove(ArrayNum - 1);
         } else {
-            State = new(D3DMaterialStateTag) FD3DMaterialState;
+            State = new(L"D3DMaterialState") FD3DMaterialState;
         }
         if (Template) {
             appMemcpy(State, Template, sizeof(FD3DMaterialState));

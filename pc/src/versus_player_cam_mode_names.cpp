@@ -39,8 +39,6 @@ enum ECamMode {
     ECM_SmoothTransitionCentered
 };
 
-extern const TCHAR EmptyText[];     // L""; its own copy in the retail data
-
 // ASPlayerCam::GetCamModeStringFromEnum: the name of a camera mode
 FString ASPlayerCam::GetCamModeStringFromEnum(INT Mode)
 {
@@ -114,7 +112,7 @@ FString ASPlayerCam::GetCamModeStringFromEnum(INT Mode)
         return FString(L"ECM_NoTargetCol");
     if (Mode == ECM_SmoothTransitionCentered)
         return FString(L"ECM_SmoothTransitionCentered");
-    return FString(EmptyText);
+    return FString(L"");
 }
 
 // ASPlayerCam::execSGetCamModeStringFromEnum

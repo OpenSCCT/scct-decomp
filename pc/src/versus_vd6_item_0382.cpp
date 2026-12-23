@@ -108,11 +108,6 @@ public:
     }
 };
 
-// External definitions for literals that retail keeps in writable .data.
-extern const TCHAR GEmptyString_11ac30[];
-extern const TCHAR GEmptyInit_11ac30[];
-extern const TCHAR GQuestionMark_11ac30[];
-
 template<class T>
 class TArray
 {
@@ -291,15 +286,15 @@ extern FCheckResult* __fastcall MultiLineCheck_Helper(ULevel* This, FMemStack* M
 // RVA 0x11ac30
 APlayerController* ULevel::SpawnPlayActor(UPlayer* Player, ENetRole RemoteRole, const FURL& URL, FString& Error)
 {
-    Error = GEmptyString_11ac30;
+    Error = L"";
 
     // Result only used by stripped debugf in non-final builds.
     Cast<UNetConnection>(Player);
 
-    TCHAR Options[1024] = { GEmptyInit_11ac30[0] };
+    TCHAR Options[1024] = { L""[0] };
     for (INT i = 0; i < URL.Op.Num(); i++)
     {
-        wcscat(Options, GQuestionMark_11ac30);
+        wcscat(Options, L"?");
         wcscat(Options, *URL.Op(i));
     }
 
@@ -475,9 +470,9 @@ void Escape(void*);
 APlayerController* Driver_11ac30(ULevel* L, UPlayer* P, ENetRole R, const FURL& U, FString& E, AGameInfo* G, const TCHAR* S)
 {
     Escape(&GMalloc);
-    Escape((void*)GEmptyString_11ac30);
-    Escape((void*)GEmptyInit_11ac30);
-    Escape((void*)GQuestionMark_11ac30);
+    Escape((void*)L"");
+    Escape((void*)L"");
+    Escape((void*)L"?");
     Escape(&UNetConnection::PrivateStaticClass);
     Escape(&UViewport::PrivateStaticClass);
     E = S;

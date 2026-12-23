@@ -129,8 +129,6 @@ template <class T> __forceinline T *ConstructObject(UClass *Class, UObject *Oute
     return (T *)StaticConstructObject(Class, Outer, Name);
 }
 
-extern const TCHAR CanvasUtil_AllocTag[];                          // L"FArray::Empty"
-extern const TCHAR CanvasUtil_ReallocTag[];                        // L"FArray"
 class FArray
 {
 public:
@@ -142,9 +140,9 @@ public:
     void Realloc(INT ElementSize)
     {
         if (Data == NULL)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, CanvasUtil_AllocTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Empty");
         else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, CanvasUtil_ReallocTag);
+            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
     }
     void Empty(INT ElementSize, INT Slack)
     {

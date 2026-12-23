@@ -10,10 +10,6 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 
-extern const TCHAR FArray_ProtectedCstorTag[]; // L"Farray::protectedcstor" 0x10c10944
-extern const TCHAR FArray_EmptyTag[];          // L"FArray::Empty" 0x10c10984
-extern const TCHAR FArray_ReallocTag[];        // L"FArray" 0x10c10974
-
 void *appMemcpy(void *Dest, const void *Src, INT Count); // 0x40a0
 
 class FArray
@@ -28,7 +24,7 @@ public:
         if (!ArrayMax)
             Data = 0;
         else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCstorTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
     }
     ~FArray()
     {
@@ -43,9 +39,9 @@ public:
     void Realloc(INT ElementSize)
     {
         if (Data == 0)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_EmptyTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Empty");
         else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, FArray_ReallocTag);
+            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
     }
 };
 

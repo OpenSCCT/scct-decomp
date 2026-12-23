@@ -6,6 +6,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_profile_directory.h"
+#include "versus_core_config_cache.h"
+#include "versus_core_exec.h"
 
 typedef unsigned int UINT;
 
@@ -62,29 +64,6 @@ public:
     FStringOutputDevice( const TCHAR* InStr = TEXT("") ) : FString( InStr ) {}
     void Serialize( const TCHAR* V, INT Event );
 };
-
-class FExec {
-public:
-    virtual INT Exec( const TCHAR* Cmd, FOutputDevice& Ar ) = 0;
-};
-
-class FConfigCache {
-public:
-    virtual void unk_vf00();
-    virtual void unk_vf04();
-    virtual void unk_vf08();
-    virtual void unk_vf0c();
-    virtual void unk_vf10();
-    virtual void unk_vf14();
-    virtual void unk_vf18();
-    virtual void unk_vf1c();
-    virtual void unk_vf20();
-    virtual void unk_vf24();
-    virtual void SetString( const TCHAR* Section, INT unk_arg, const TCHAR* Key,
-        const TCHAR* Value, const TCHAR* Filename );
-    virtual void Flush( INT Read, const TCHAR* Filename );
-};
-extern FConfigCache* GConfig;
 
 struct FFrame;
 

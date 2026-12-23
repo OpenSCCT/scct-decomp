@@ -5,6 +5,7 @@
 #include "versus_core_natives.h"
 #include "versus_malloc.h"
 #include "versus_profile_directory.h"
+#include "versus_core_config_cache.h"
 
 #define AF_INET 2
 #define SOCK_DGRAM 2
@@ -77,18 +78,6 @@ inline int winGetSizeANSI(const TCHAR *Src)
     winToANSI((char *)appAlloca(winGetSizeANSI(Text)), Text, winGetSizeANSI(Text))
 
 inline void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
-
-// The configuration files.
-class FConfigCache {
-public:
-    virtual void VirtualSlot0();
-    virtual UBOOL GetInt(const TCHAR *Section, INT unk_1, const TCHAR *Key, INT &Value,
-        const TCHAR *Filename);
-    virtual void VirtualSlot2();
-    virtual const TCHAR *GetStr(const TCHAR *Section, INT unk_1, const TCHAR *Key,
-        const TCHAR *Filename);
-};
-extern FConfigCache *GConfig;
 
 class UGUIController : public UObject {
 public:

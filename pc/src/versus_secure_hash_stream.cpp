@@ -15,17 +15,17 @@ void SecureHashAlgorithm1::Init()
     Context.Count[0] = Context.Count[1] = 0;
 }
 
-void SecureHashAlgorithm1::Update(const BYTE *Input, DWORD Length)
+void SecureHashAlgorithm1::Update(const unsigned char *Input, unsigned long Length)
 {
-    DWORD Bits = Context.Count[0];
+    unsigned long Bits = Context.Count[0];
     if ((Context.Count[0] = Bits + (Length << 3)) < Bits)
         ++Context.Count[1];
     Context.Count[1] += Length >> 29;
 
-    DWORD Used = (Bits >> 3) & (BlockSize - 1);
+    unsigned long Used = (Bits >> 3) & (BlockSize - 1);
     if (Used) {
-        DWORD Free = BlockSize - Used;
-        BYTE *Tail = Context.Buffer.Bytes + Used;
+        unsigned long Free = BlockSize - Used;
+        unsigned char *Tail = Context.Buffer.Bytes + Used;
         if (Length < Free) {
             memcpy(Tail, Input, Length);
             return;
@@ -47,13 +47,13 @@ void SecureHashAlgorithm1::Update(const BYTE *Input, DWORD Length)
     memcpy(Context.Buffer.Bytes, Input, Length);
 }
 
-void SecureHashAlgorithm1::Final(BYTE *Digest)
+void SecureHashAlgorithm1::Final(unsigned char *Digest)
 {
-    INT Used = ((INT)Context.Count[0] >> 3) & (BlockSize - 1);
-    BYTE *Tail = Context.Buffer.Bytes + Used;
+    int Used = ((int)Context.Count[0] >> 3) & (BlockSize - 1);
+    unsigned char *Tail = Context.Buffer.Bytes + Used;
     *Tail++ = 0x80;
 
-    INT Free = BlockSize - 1 - Used;
+    int Free = BlockSize - 1 - Used;
     if (Free < 8) {
         memset(Tail, 0, Free);
         ByteReverse(Context.Buffer.Words, BlockSize);
@@ -70,21 +70,22 @@ void SecureHashAlgorithm1::Final(BYTE *Digest)
     memset(&Context, 0, sizeof(Context));
 }
 
-void SecureHashAlgorithm1::ByteReverse(DWORD *Data, DWORD Length)
+void SecureHashAlgorithm1::ByteReverse(unsigned long *Data, unsigned long Length)
 {
-    for (DWORD Words = Length / sizeof(DWORD); Words; --Words) {
-        DWORD Word = *Data;
+    for (unsigned long Words = Length / sizeof(unsigned long); Words; --Words) {
+        unsigned long Word = *Data;
         Word = ((Word & 0xff00ff00) >> 8) | ((Word & 0x00ff00ff) << 8);
         *Data++ = (Word >> 16) | (Word << 16);
     }
 }
 
-void SecureHashAlgorithm1::CopyDigest(BYTE *Output, const DWORD *Words, DWORD Length)
+void SecureHashAlgorithm1::CopyDigest(unsigned char *Output, const unsigned long *Words,
+    unsigned long Length)
 {
-    for (DWORD Word = 0, Byte = 0; Byte < Length; ++Word, Byte += 4) {
-        Output[Byte + 3] = (BYTE)(Words[Word] & 0xff);
-        Output[Byte + 2] = (BYTE)((Words[Word] >> 8) & 0xff);
-        Output[Byte + 1] = (BYTE)((Words[Word] >> 16) & 0xff);
-        Output[Byte] = (BYTE)((Words[Word] >> 24) & 0xff);
+    for (unsigned long Word = 0, Byte = 0; Byte < Length; ++Word, Byte += 4) {
+        Output[Byte + 3] = (unsigned char)(Words[Word] & 0xff);
+        Output[Byte + 2] = (unsigned char)((Words[Word] >> 8) & 0xff);
+        Output[Byte + 1] = (unsigned char)((Words[Word] >> 16) & 0xff);
+        Output[Byte] = (unsigned char)((Words[Word] >> 24) & 0xff);
     }
 }

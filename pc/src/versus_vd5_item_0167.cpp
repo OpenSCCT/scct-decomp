@@ -14,19 +14,15 @@
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_globals.h"
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 class FLazyLoader;
 
-// Retail keeps these literals in writable data.
-extern const TCHAR OperatorShlTArray[];  // L"operator<<(TArray)", 0x10c748fc
-extern const TCHAR FSArray_Tag[];        // L"FSArray"
-
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 extern UBOOL GLazyLoad;          // 0xc96924
-extern DWORD GUglyHackFlags;     // 0xc968ec
 
 class FArray
 {
@@ -125,7 +121,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)   // R
 
 __declspec(noinline) void FSArray::Realloc(INT ElementSize)                  // RVA 0x11a70
 {
-    Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, FSArray_Tag);
+    Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
 }
 
 FUnnamedElem_a128d0::FUnnamedElem_a128d0()                                  // RVA 0x1128d0
@@ -240,7 +236,7 @@ template <class T> __forceinline FArchive &SimpleBulkSerialize(FArchive &Ar, TSA
     if (A.ArrayNum > 0) {
         if (Ar.IsLoading()) {
             if (!A.Data)
-                A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(T), OperatorShlTArray);
+                A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(T), L"operator<<(TArray)");
             else
                 A.Realloc(sizeof(T));
         }

@@ -22,7 +22,7 @@ __forceinline FD3DMaterialState *GetPass(FD3DMaterialStateArray &States,
     if (States.ArrayNum) {
         State = States.Pop();
     } else {
-        State = new(D3DMaterialStateTag) FD3DMaterialState;
+        State = new(L"D3DMaterialState") FD3DMaterialState;
     }
     if (Template) {
         appMemcpy(State, Template, sizeof(FD3DMaterialState));
@@ -215,5 +215,5 @@ void Escape(const void *Pointer);
 void Driver_lit_set_material(FD3DLitSetup **Setups)
 {
     Escape(&GMalloc);
-    Setups[0] = new(D3DMaterialStateTag) FD3DLitSetup;
+    Setups[0] = new(L"D3DMaterialState") FD3DLitSetup;
 }

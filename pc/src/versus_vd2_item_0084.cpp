@@ -8,7 +8,6 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 
-extern const TCHAR EmptyString[]; // 0x10c10928, TEXT("")
 extern DWORD GCRCTable[256];      // 0x10c78cd0
 
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c - ('a' - 'A')); }
@@ -76,7 +75,7 @@ class FString : public TArray<TCHAR>
 public:
     FString(const FString &Other);                      // 0x46c0
     ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : EmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }
 

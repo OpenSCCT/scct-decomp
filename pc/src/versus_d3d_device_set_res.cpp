@@ -2,6 +2,7 @@
 #include "versus_d3d_device_set_res.h"
 #include "versus_app_memzero.h"
 #include "d3dx_buffer.h"
+#include "versus_d3d_shadow_globals.h"
 
 extern "C" HRESULT __stdcall D3DXAssembleShader(const void *SrcData, UINT SrcDataLen, DWORD Flags,
     ID3DXBuffer **Constants, ID3DXBuffer **CompiledShader, ID3DXBuffer **CompilationErrors);
@@ -31,7 +32,6 @@ extern INT GShadowMapSize;
 extern INT GShadowBlurSize;
 extern INT GShadowDetail;
 extern INT GShadowMapPitch;
-extern INT GShadowMapFormat;
 
 // Widths and heights of the glow targets: twice the base size, the base size, and the halves.
 extern INT unk_10c78bc0, unk_10c78b5c, unk_10c78b6c, unk_10c78b54, unk_10c78b7c;
@@ -39,10 +39,6 @@ extern INT unk_10c78b70, unk_10c78ba8, unk_10c78b58, unk_10c78b60, unk_10c78b78;
 extern INT unk_10c78b80, unk_10c78ba0;
 extern INT unk_10c78b98;
 extern INT unk_10c78b94;
-
-// L"" (0x10c92548): an unpooled literal in zero-filled data, declared because it has no bytes to
-// compare in the file.
-extern const TCHAR EmptyText[];
 
 // Compiled shaders.
 extern const DWORD VertexShaderCode_10c4e018[];
@@ -120,7 +116,7 @@ UBOOL UD3DRenderDevice::SetRes(UViewport *Viewport, INT NewX, INT NewY, UBOOL Fu
     Flush(Viewport);
 
     DescFlags = 0;
-    Description = EmptyText;
+    Description = L"";
 
     UBOOL Want16bit;
     switch (ColorBytes) {

@@ -4,6 +4,7 @@
 // The section and key names are the file's. Class and method names are ours.
 #include "versus_build.h"
 #include "versus_ubi_client.h"
+#include "versus_core_config_cache.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 
@@ -11,24 +12,6 @@ extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 #define CIPHER_KEY "SomeMacAddress"
 #define CIPHER_KEY_LENGTH 4
 
-class FConfigCache {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual const TCHAR *GetStr(const TCHAR *Section, INT B, const TCHAR *Key, const TCHAR *File);
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void SetString(const TCHAR *Section, INT B, const TCHAR *Key, const TCHAR *Value,
-        const TCHAR *File);
-    virtual void Flush(INT A, const TCHAR *File);
-    virtual void VirtualSlot12(const TCHAR *File);
-};
-extern FConfigCache *GConfig;
 extern TCHAR GUbiAccountsDir[];
 
 // FUbiClient::Crypt: encrypts or decrypts data in place.
@@ -81,7 +64,7 @@ BYTE FUbiClient::LoadCDKey()
                 Crypt(&ActivationId, CIPHER_KEY, sizeof(ActivationId), CIPHER_KEY_LENGTH);
                 Owner->ParseAuthId(Global, (FAuthId *)&GlobalId);
                 Crypt(&GlobalId, CIPHER_KEY, sizeof(GlobalId), CIPHER_KEY_LENGTH);
-                GConfig->VirtualSlot12(*File);
+                GConfig->UnloadFile(*File);
                 return 1;
             }
         }

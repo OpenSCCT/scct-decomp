@@ -11,7 +11,6 @@
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
-extern const TCHAR FOutBunchTag[]; // L"FOutBunch"
 extern const TCHAR FArrayTag[];    // L"FArray"
 
 class FArray
@@ -231,7 +230,7 @@ INT UChannel::SendBunch(FOutBunch *Bunch, UBOOL Merge)
             Bunch->ChSequence = ++Connection->OutReliable[ChIndex];
             NumOutRec++;
             Connection->OutBunches++;
-            OutBunch = new(FOutBunchTag) FOutBunch(*Bunch);
+            OutBunch = new(L"FOutBunch") FOutBunch(*Bunch);
             FOutBunch **OutLink;
             for (OutLink = &OutRec; *OutLink; OutLink = &(*OutLink)->Next);
             *OutLink = OutBunch;

@@ -7,6 +7,7 @@
 #ifndef VERSUS_UBI_SERVICE_REPLIES_H
 #define VERSUS_UBI_SERVICE_REPLIES_H
 
+#include "versus_ubi_callbacks.h"
 #include "versus_ubi_message_data.h"
 
 extern "C" void* __cdecl memset( void* Memory, int Value, size_t Count );
@@ -33,13 +34,6 @@ public:
     int unk_10;
     int unk_14;
     int Source;
-};
-
-// clPersistentCB: what hears from the store of persistent data.
-class clPersistentCB {
-public:
-    virtual void OnReady( unsigned char Result, int Error ) = 0;
-    virtual void OnLost() = 0;
 };
 
 // ServiceProxy: the services behind the router, each found under its name.

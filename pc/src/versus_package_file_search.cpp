@@ -34,10 +34,6 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Source, INT MaxLen)
     return Dest;
 }
 
-extern const TCHAR EmptyText[];         // L"", the text of a string without characters
-extern const TCHAR NoPlatformName[];    // L"", a separate copy
-extern const TCHAR NoFolder[];          // L"", a separate copy
-
 template <class T> class TArray : public FArray {
 public:
     TArray() {}
@@ -69,7 +65,7 @@ public:
     }
     const TCHAR *operator*() const
     {
-        return Num() ? static_cast<const TCHAR *>(Data) : EmptyText;
+        return Num() ? static_cast<const TCHAR *>(Data) : L"";
     }
 };
 
@@ -146,12 +142,12 @@ UBOOL appFindPackageFile(const TCHAR *In, const FGuid *Guid, TCHAR *Out)
         appStrcpy(PlatformName, L"XBOX");
         break;
     default:
-        appStrcpy(PlatformName, NoPlatformName);
+        appStrcpy(PlatformName, L"");
         break;
     }
 
     TCHAR Folder[12];
-    appStrcpy(Folder, NoFolder);
+    appStrcpy(Folder, L"");
     TCHAR *Bracket = appStrchr(Name, '[');
     if (Bracket) {
         appStrncpy(Folder, Bracket + 1, appStrlen(Bracket) - 1);
