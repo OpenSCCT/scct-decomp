@@ -9,12 +9,13 @@ line is one routine, with three tab-separated fields:
 
 A routine belongs here only when the evidence shows that its whole body was assembly. That it is hard
 to match, or that no compiler at hand produces it, is not evidence. A function that mixes C++ statements
-with assembly stays in the total. The file holds addresses and short descriptions, never game bytes.
+with assembly stays in the total, unless the project owner put it on the list (AGENTS.md, "Ruling, 2026-12-23:
+assembly in a thin C++ shell"). The file holds addresses and short descriptions, never game bytes.
 
 A target may also have pc/library_maps/<target>.tsv, in the same format. It lists functions that came ready-made
 in a static library and that only a compiler without a clean copy at hand can build. They were not written in
 assembly, so they have a list and a report field of their own. The project owner decides what goes on it
-(AGENTS.md, "Ruling, 2026-12-23"). tools/evidence/libsections.c checks its rows against the library itself.
+(AGENTS.md, "Ruling, 2026-12-23: D3DX8 functions built with Intel C++"). tools/evidence/libsections.c checks its rows against the library itself.
 
 A counted unit takes its bytes back from either list, so nothing is both counted and left out.
 """

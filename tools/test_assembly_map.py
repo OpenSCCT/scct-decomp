@@ -130,6 +130,14 @@ class TotalTests(unittest.TestCase):
         self.assertLessEqual(len(rows), 48)
         self.assertLessEqual(sum(end - start for start, end, _, _ in rows), 10014)
 
+    def test_the_versus_assembly_list_is_closed(self):
+        """85 routines that two reviewers agreed on, and 26 that the owner added on 2026-12-23."""
+        path = Path(__file__).resolve().parent.parent / "pc/assembly_maps/steam-252084-versus.tsv"
+        rows = assembly_map.load(path, "e3da0a152a8152af0c912e42dac8ef5378279b2ceb4f335f4efab070d45c80f3")
+        listed = [line for line in path.read_text(encoding="utf-8").splitlines() if line and line[0] != "#"]
+        self.assertLessEqual(len(listed), 111)
+        self.assertLessEqual(sum(end - start for start, end, _, _ in rows), 28995 + 4375)
+
 
 if __name__ == "__main__":
     unittest.main()

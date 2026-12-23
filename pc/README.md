@@ -80,7 +80,7 @@ A two-level switch has a byte selector table directly behind its jump table. It 
 ## Assembly maps
 
 `assembly_maps/<target>.tsv` lists the routines that were written in assembly, with the evidence for each. The total of a target leaves them out.
-`tools/assembly_map.py` describes the format. The rule for adding one is in `AGENTS.md`, "Ruling, 2026-12-22: original assembly".
+`tools/assembly_map.py` describes the format. The rule for adding one is in `AGENTS.md`, "Ruling, 2026-12-22: original assembly". The second part of the Versus list is an owner's decision of its own, "Ruling, 2026-12-23: assembly in a thin C++ shell".
 
 ## Library maps
 

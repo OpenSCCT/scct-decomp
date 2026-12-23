@@ -59,7 +59,6 @@ counted unit takes its bytes back into the total.
 
 ## What stays in the total
 
-Every other compiled function of the library stays in the total. That includes the x87 and 3DNow! functions that wrap
-an assembly block in C++ and that a Microsoft compiler built. The library's pure assembly routines are outside the total
-under a ruling of their own ([assembly map](../assembly_maps/steam-252084-versus.tsv)): 72 of the 85 routines on that map
+The library's other compiled functions stay in the total, apart from 18 that are an assembly block in a thin C++ shell.
+Those 18 and the library's pure assembly routines are outside the total under rulings of their own ([assembly map](../assembly_maps/steam-252084-versus.tsv)): 94 of the 111 routines on that map
 lie in the library's address range.

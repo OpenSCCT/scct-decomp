@@ -373,9 +373,10 @@ Versus total.
   their size as `assembly_bytes`.
 - Adding a routine raises the percentage. It therefore needs evidence in the retail bytes, and two reviewers
   who judge separately must both find assembly. Being hard to match is not evidence. Neither is a missing compiler.
-- A C++ function that contains an assembly block stays in the total and counts when it matches as C++. So does
-  the output of any compiler. This first included the Intel C++ code in the Direct3D math library. The ruling of
-  2026-12-23 below reversed that for a named list.
+- A C++ function that contains an assembly block stays in the total and counts when it matches as C++, apart
+  from the 26 routines of the second ruling of 2026-12-23. The output of any compiler stays in too. This first
+  included the Intel C++ code in the Direct3D math library. The first ruling of 2026-12-23 reversed that for a
+  named list.
 - Of 125 candidates, 85 qualified (28,995 bytes). The other 40 stayed in the total or are not routines.
 
 ### Ruling, 2026-12-23: D3DX8 functions built with Intel C++
@@ -389,12 +390,34 @@ Made by the project owner: "Leave them out".
 - This raised the matched percentage from 99.27 to 99.62 without any new match.
 - They are not `ORIGINAL-ASM` and no report may call them that. Some are an assembly block in a C++ shell. They are on
   the list because Intel C++ made the shell.
-- The library's other functions follow the general rules. Its pure assembly routines are on the assembly map. The rest
-  stays in the total, matched or not. That includes the functions that mix C++ with an assembly block and that a
-  Microsoft compiler built. The question put to the owner covered those too and called them impossible to rebuild. That
-  was wrong: sources that build their exact bytes exist, so they stay in.
+- The library's other functions follow the general rules. Its assembly routines are on the assembly map. The rest stays in
+  the total, matched or not. That includes the functions that mix C++ with an assembly block and that a Microsoft
+  compiler built. The question put to the owner covered those too and called them impossible to rebuild. That was wrong:
+  sources that build their exact bytes exist. The next ruling settles which of them are assembly routines.
 - The list is closed. A missing compiler is still no evidence for anything else, and only the owner adds a row.
 - A row leaves the list when a counted unit rebuilds the function. The tools then return its bytes to the total.
+
+### Ruling, 2026-12-23: assembly in a thin C++ shell
+
+Made by the project owner: "yes, leave those 25 out as original assembly".
+
+- **26 more routines (4,375 bytes) are `ORIGINAL-ASM` and leave the Versus total.** They are the second part of
+  [`pc/assembly_maps/`](pc/assembly_maps/steam-252084-versus.tsv). 22 belong to the D3DX8 library and four to the engine.
+- Assembly does the work in each of them. What C++ there is comes to parameters, locals and a return. `appMemcpy` also
+  tests a global flag to choose between its two assembly blocks. R18 calls such a body verbatim, so the checker would
+  not pass these routines as clean.
+- None of the 26 met the two-reviewer rule of 2026-12-22. The reviewers both called 12 of them mixed, split on eight and
+  were unsure about four. Two were not judged that way (`0x28d730`, `0x28dc4c`). They are on the list by the owner's
+  decision alone.
+- The question named 25. It described 26: one of the two processor checks had been left out of the count.
+- Four of the 26 are 3DNow! leaves without any sign of C++. At least one of the two reviewers was unsure about each,
+  because intrinsics might have made them. Written with intrinsics, three of them get a stack frame that retail lacks.
+  `x3d_D3DXMatrixfDeterminant` was not tried that way.
+- This raised the matched percentage by 0.15 points without any new match. Sources that rebuild 20 of the 26 exist
+  as uncounted units and stay in the tree.
+- The list is closed. A function whose control flow, calls or calculations are partly C++ stays in the total and counts
+  when it matches. Six D3DX8 functions are of that kind: `0x28dd16`, `0x28ddf9`, `0x295593`, `0x295b6c`, `0x295cf4` and
+  `0x295f1a`.
 
 ## Tooling
 
