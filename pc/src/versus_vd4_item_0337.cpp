@@ -11,34 +11,16 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
-class FVector
+__declspec(noinline) inline void FBox::GetCenterAndExtents(FVector &Center, FVector &Extents) const
 {
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector &operator*=(FLOAT Scale) { X *= Scale; Y *= Scale; Z *= Scale; return *this; }
-};
-
-class FBox
-{
-public:
-    FVector Min;
-    FVector Max;
-    BYTE IsValid;
-
-    __declspec(noinline) void GetCenterAndExtents(FVector &Center, FVector &Extents) const
-    {
-        Extents = Max - Min;
-        Extents *= 0.5f;
-        Center = Min + Extents;
-    }
-};
+    Extents = Max - Min;
+    Extents *= 0.5f;
+    Center = Min + Extents;
+}
 
 // UE2 UnMath.h.
 __declspec(noinline) UBOOL FPointBoxIntersection(const FVector &Point, const FBox &Box)

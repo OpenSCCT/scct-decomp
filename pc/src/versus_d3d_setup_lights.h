@@ -1,3 +1,5 @@
+#include "versus_core_math.h"
+
 #ifndef VERSUS_D3D_SETUP_LIGHTS_H
 #define VERSUS_D3D_SETUP_LIGHTS_H
 
@@ -5,16 +7,6 @@
 // of AActor and the light effects have the script's names, FDynamicLight's names are invented.
 
 #include "versus_d3d_setup_classes.h"
-
-inline FPlane operator*(const FPlane &P, FLOAT Scale)
-{
-    return FPlane(P.X * Scale, P.Y * Scale, P.Z * Scale, P.W * Scale);
-}
-
-inline FVector operator-(const FVector &A, const FVector &B)
-{
-    return FVector(A.X - B.X, A.Y - B.Y, A.Z - B.Z);
-}
 
 enum ELightEffect {
     LE_None,

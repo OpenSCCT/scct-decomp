@@ -3,54 +3,16 @@
 // All three were link-time code generated: FSphere takes this in edi and
 // Count in eax, FBox takes this in esi and Count in eax, SafeNormal takes the
 // result in ecx and this in edx.
-typedef float FLOAT;
-typedef int INT;
+#include "versus_core_math.h"
+
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator/(FLOAT Scale) const { FLOAT RScale = 1.f / Scale; return FVector(X * RScale, Y * RScale, Z * RScale); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FVector SafeNormal() const;
-};
-
 // Retail reads these through pointers (imported data, locally defined):
 // 0x10ccacc0 is the zero vector SafeNormal returns, 0x10ccacc4 the vector
 // FBox starts Min from. Names are neutral.
-__declspec(dllimport) extern const FVector GZeroVector;
 __declspec(dllimport) extern const FVector GBoxStartMin;
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FBox
-{
-    FVector Min, Max;
-    FBox(const FVector *Points, INT Count);
-    FVector GetCenter() const { return FVector((Min + Max) * 0.5f); }
-    FBox &operator+=(const FVector &Other); // 0x4f820
-};
-
-struct FSphere : public FPlane
-{
-    FSphere() {}
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
-    FSphere(const FVector *Pts, INT Count);
-};
 
 inline FLOAT FDistSquared(const FVector &V1, const FVector &V2)
 {
@@ -58,7 +20,7 @@ inline FLOAT FDistSquared(const FVector &V1, const FVector &V2)
 }
 
 FBox::FBox(const FVector *Points, INT Count)
-    : Min(GBoxStartMin), Max(GZeroVector)
+    : Min(GBoxStartMin), Max(GMath_Zero)
 {
     for (INT i = 0; i < Count; i++)
         *this += Points[i];
@@ -85,7 +47,7 @@ FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return GZeroVector;
+        return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }

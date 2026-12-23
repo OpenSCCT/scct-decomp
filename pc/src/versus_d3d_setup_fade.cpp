@@ -2,17 +2,15 @@
 //
 // Class and member names are invented unless a comment says otherwise.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 #include "versus_d3d_setup_classes.h"
 
 extern "C" double sqrt(double Value);
 #pragma intrinsic(sqrt)
 extern "C" FMatrix *__stdcall D3DXMatrixMultiply(FMatrix *Out, const FMatrix *A, const FMatrix *B);
 extern "C" FMatrix *__stdcall D3DXMatrixTranspose(FMatrix *Out, const FMatrix *Matrix);
-
-inline FPlane operator-(const FPlane &A, const FPlane &B)
-{
-    return FPlane(A.X - B.X, A.Y - B.Y, A.Z - B.Z, A.W - B.W);
-}
 
 inline FLOAT GetSize(FVector V)
 {

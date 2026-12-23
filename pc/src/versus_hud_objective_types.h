@@ -5,14 +5,7 @@
 
 #include "versus_hud_types.h"
 
-struct FStackedMessage {
-    FString Message;
-    FLOAT StartedTime;
-    INT StayInStackTime;
-    BYTE prio;
-
-    void SetMessage(const FString &NewMessage) { Message = NewMessage; }
-};
+#include "versus_stacked_message.h"
 
 // SBase.SHud registers 0x898 bytes. Its three reflected arrays occur consecutively.
 class ASHud : public AHUD {

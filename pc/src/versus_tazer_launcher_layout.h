@@ -13,12 +13,12 @@
 #include "versus_core_globals.h"
 #include "versus_core_names.h"
 #include "versus_core_class_flags.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl cos(double Value);
 extern "C" double __cdecl atan2(double Y, double X);
 #pragma intrinsic(sqrt, cos, atan2)
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 inline DOUBLE appCos(DOUBLE Value) { return cos(Value); }
 
@@ -30,43 +30,6 @@ class ALevelInfo;
 class AActor;
 class APawn;
 class AController;
-
-struct FRotator;
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    friend FVector operator^(const FVector &A, const FVector &B)
-    {
-        return FVector(A.Y * B.Z - A.Z * B.Y, A.Z * B.X - A.X * B.Z, A.X * B.Y - A.Y * B.X);
-    }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    FVector SafeNormal() const;
-    FRotator Rotation();
-};
-
-__declspec(dllimport) extern const FVector GMath_Zero;   // the zero vector
-
-// Angles in units of 1/65536 of a turn.
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-};
 
 // A dynamic array of T.
 template<class T> class TArray {

@@ -1,5 +1,5 @@
 // versus_splayercontroller_send_player_move.cpp -- the client tells the server how the player moved
-#define VERSUS_VECTOR_SIZE_CALLED
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_splayer_moves.h"
 
 // How a pawn leans on a wall (SBasePawn.BTW_) and hangs from a pipe (SBasePawn.PipHFire_), with the

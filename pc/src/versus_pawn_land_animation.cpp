@@ -21,10 +21,10 @@ void ASBasePawn::PlayLandAnimation(INT Action)
         break;
     case SA_LAND_INERTE:
         iLockRootMotionType = 1;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 1;
         RootMotionAdditionnalPhysics = 1;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         TweenTime = .083333f;
         Sequence = NAME_LandStXxBk2;
@@ -66,7 +66,7 @@ void ASBasePawn::PlayLandAnimation(INT Action)
         break;
     }
     if (Action != SA_LAND_INERTE)
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
     if (Sequence != NAME_None)
         PlayAnim(0, Sequence, 1.f, TweenTime);
 }
@@ -75,8 +75,8 @@ void ASBasePawn::PlayLandAnimation(INT Action)
 void Escape(void *);
 void Driver_PlayLandAnimation(ASBasePawn *A, ASBasePawn *B, INT Action)
 {
-    Escape(&GMath_Zero);
-    Escape(&GMath_UnitZ);
+    Escape((void *)&GMath_Zero);
+    Escape((void *)&GMath_UnitZ);
     A->PlayLandAnimation(Action);
     B->PlayLandAnimation(Action);
     A->PlayLandAnimation(Action);

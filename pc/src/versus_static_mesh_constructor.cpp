@@ -11,8 +11,8 @@ UStaticMesh::UStaticMesh()
 void Escape(const void *);
 void Driver_StaticMesh(void **Storage)
 {
-    Escape(&GMath_UnitX);
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_UnitX);
+    Escape((void *)&GMath_Zero);
     new ((EInternal *)Storage[0]) UStaticMesh;
     new ((EInternal *)Storage[1]) UStaticMesh;
 }

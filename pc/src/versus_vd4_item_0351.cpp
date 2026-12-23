@@ -9,6 +9,7 @@
 //   0x99b10 actor constructor    8 bytes off: lea/load order in the Location copy
 //   0x99810 GetStreamData        159 bytes off: register choice and the
 //           scheduling of the FPlane argument build
+#include "versus_core_math.h"
 #include "versus_build.h"
 #include "unreal_containers.h"
 
@@ -26,59 +27,7 @@ template<class T> inline T Clamp(T X, T Min, T Max)
     return X < Min ? Min : X < Max ? X : Max;
 }
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-
-struct FColor
-{
-    BYTE B, G, R, A;
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
-};
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
-    {
-        M[0][0] = InX.X; M[0][1] = InX.Y; M[0][2] = InX.Z; M[0][3] = InX.W;
-        M[1][0] = InY.X; M[1][1] = InY.Y; M[1][2] = InY.Z; M[1][3] = InY.W;
-        M[2][0] = InZ.X; M[2][1] = InZ.Y; M[2][2] = InZ.Z; M[2][3] = InZ.W;
-        M[3][0] = InW.X; M[3][1] = InW.Y; M[3][2] = InW.Z; M[3][3] = InW.W;
-    }
-    FPlane TransformFPlane(const FPlane &P) const;
-    FPlane TransformFVector(const FVector &V) const { return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f)); }
-};
-
-struct FBox
-{
-    FVector Min, Max;
-    BYTE IsValid;
-    FBox() {}
-    FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax), IsValid(0) {}
-    const FVector &GetExtrema(INT i) const { return (&Min)[i]; }
-    FBox TransformBy(const FMatrix &M) const;
-    FBox &operator+=(const FVector &V);
-};
+inline FBox::FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax) {}
 
 class AActor
 {
@@ -94,12 +43,6 @@ public:
     FLOAT DrawScale;           // 0x23c
     FMatrix LocalToWorld() const;
 };
-
-struct FGlobalMath
-{
-    void SinCos(INT Angle, FLOAT *S, FLOAT *C);
-};
-extern FGlobalMath GMath;
 
 // Globals read through pointers by the base constructor.
 extern FVector *GVector_ccacc4;
@@ -307,7 +250,7 @@ FBox FBox::TransformBy(const FMatrix &M) const
 }
 FBox &FBox::operator+=(const FVector &V)
 {
-    if (IsValid)
+    if (IsValid())
     {
         if (V.X < Min.X) Min.X = V.X;
         if (V.Y < Min.Y) Min.Y = V.Y;
@@ -319,7 +262,6 @@ FBox &FBox::operator+=(const FVector &V)
     else
     {
         Min = Max = V;
-        IsValid = 1;
     }
     return *this;
 }

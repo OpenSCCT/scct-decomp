@@ -1,5 +1,7 @@
+#include "versus_core_math_functions.h"
+
 #include "versus_build.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl cos(double);

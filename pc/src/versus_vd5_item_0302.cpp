@@ -7,6 +7,7 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 #include "versus_cache_ids.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -32,34 +33,6 @@ public:
 
 inline FLOAT FMin(FLOAT A, FLOAT B) { return (A <= B) ? A : B; }
 inline FLOAT FMax(FLOAT A, FLOAT B) { return (A >= B) ? A : B; }
-
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-class FPlane : public FVector
-{
-public:
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-class FMatrix
-{
-public:
-    FPlane XPlane, YPlane, ZPlane, WPlane;
-    FPlane TransformFPlane(const FPlane& P) const;   // 0x4fe60
-    FMatrix operator*(const FMatrix& Other) const;   // 0x7b110
-    FVector TransformFVector(const FVector& V) const { return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f)); }
-};
-class FSphere : public FPlane
-{
-public:
-    friend FArchive& operator<<(FArchive& Ar, FSphere& S);   // 0x86060
-};
 
 // Two corner vectors; empty is Min.X - Max.X == 1 (serializer at 0x860d0).
 // Neutral name: SCCT's box without a stored IsValid byte.
@@ -178,6 +151,8 @@ public:
     FRainIndexBuffer  IndexBuffer;  // 0x70
 };
 
+FArchive& operator<<(FArchive& Ar, FSphere& S);   // 0x86060
+
 void UERainPrimitive::Serialize(FArchive& Ar)
 {
     UPrimitive::Serialize(Ar);
@@ -290,7 +265,6 @@ __declspec(noinline) FMatrix FScaleMatrix(const FVector& V)
     return MakeMatrix(FPlane(V.X, 0.f, 0.f, 0.f), FPlane(0.f, V.Y, 0.f, 0.f), FPlane(0.f, 0.f, V.Z, 0.f), FPlane(0.f, 0.f, 0.f, 1.f));
 }
 // 0x50ed0, result EBX, rotation on the stack.
-struct FRotator { INT Pitch, Yaw, Roll; };
 void SinCos(INT Angle, FLOAT* S, FLOAT* C);
 __declspec(noinline) FMatrix FInverseRotationMatrix(const FRotator& R)
 {
@@ -307,9 +281,9 @@ __declspec(noinline) FMatrix FInverseRotationMatrix(const FRotator& R)
 __declspec(noinline) FMatrix FMatrix::operator*(const FMatrix& Other) const
 {
     FMatrix Result;
-    const FLOAT* A = &XPlane.X;
-    const FLOAT* B = &Other.XPlane.X;
-    FLOAT* R = &Result.XPlane.X;
+    const FLOAT* A = &M[0][0];
+    const FLOAT* B = &Other.M[0][0];
+    FLOAT* R = &Result.M[0][0];
     for (INT i = 0; i < 4; i++)
         for (INT j = 0; j < 4; j++)
             R[i * 4 + j] = A[i * 4 + 0] * B[0 * 4 + j] + A[i * 4 + 1] * B[1 * 4 + j]

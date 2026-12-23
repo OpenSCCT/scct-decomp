@@ -1,39 +1,7 @@
 // Work item 0154: Versus RVA 0x40910-0x40b91.
 // Core math helpers for FRotator::operator+= and FVector transforms by FCoords.
 
-typedef int INT;
-typedef float FLOAT;
-
-
-struct FCoords;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector TransformPointBy(const FCoords &Coords) const;
-    FVector TransformVectorBy(const FCoords &Coords) const;
-};
-
-struct FCoords
-{
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-    FRotator operator+=(const FRotator &R)
-    {
-        Pitch += R.Pitch; Yaw += R.Yaw; Roll += R.Roll;
-        return *this;
-    }
-};
+#include "versus_core_math.h"
 
 // RVA 0x40a30 and 0x40ab0 are UnMath.h's ASMTransformPoint and
 // ASMTransformVector: their bodies are whole __asm blocks in the original

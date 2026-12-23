@@ -5,6 +5,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -40,24 +41,6 @@ enum EPhysics
 };
 
 enum { INDEX_NONE = -1 };
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-
-struct FBox
-{
-    FVector Min, Max;
-};
 
 template <class T> inline void Exchange(T &A, T &B)
 {

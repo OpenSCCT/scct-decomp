@@ -1,4 +1,5 @@
 // versus_actor_scene_node_render.cpp -- draws one actor through its own scene node (0x1172f0)
+#define VERSUS_BOX_CENTER_CALLED   // retail calls the copy out of line
 #include "versus_actor_scene_node_render.h"
 
 enum { MAX_CANDIDATE_LIGHTS = 256 };

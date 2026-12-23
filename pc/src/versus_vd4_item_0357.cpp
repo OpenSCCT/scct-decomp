@@ -12,6 +12,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 #define SMALL_NUMBER 1.e-8f
 
@@ -20,7 +21,6 @@ inline FLOAT appFrand() { return rand() / (FLOAT)32768; }
 inline FLOAT appSqrt(FLOAT F);
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 
 class FArray
 {
@@ -85,35 +85,6 @@ template<class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
     INT Index = Array.AddOutOfLine(1, sizeof(T));
     return &Array(Index);
 }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector &operator*=(FLOAT Scale) { X *= Scale; Y *= Scale; Z *= Scale; return *this; }
-    UBOOL operator==(const FVector &V) const { return X == V.X && Y == V.Y && Z == V.Z; }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    UBOOL operator==(const FPlane &V) const { return X == V.X && Y == V.Y && Z == V.Z && W == V.W; }
-};
-
-class FMatrix
-{
-public:
-    FPlane XPlane, YPlane, ZPlane, WPlane;
-    FPlane TransformFPlane(const FPlane &P) const;      // retail 0x4fe60
-    FMatrix operator*(const FMatrix &Other) const;
-    FVector TransformFVector(const FVector &V) const { return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.0f)); }
-};
 
 struct FESBLinkKey     // 12 bytes, equal when the first two fields match
 {
@@ -245,13 +216,13 @@ __declspec(noinline) FMatrix AActor::WorldToLocal() const
     FMatrix S, T, R, P;
     FLOAT *Out;
     INT i;
-    Out = &S.XPlane.X;
+    Out = &S.M[0][0];
     for (i = 0; i < 16; i++) Out[i] = A->Coeffs[i] / A->DrawScale3D.X;
-    Out = &T.XPlane.X;
+    Out = &T.M[0][0];
     for (i = 0; i < 16; i++) Out[i] = A->Coeffs[i] / A->DrawScale3D.Y;
-    Out = &R.XPlane.X;
+    Out = &R.M[0][0];
     for (i = 0; i < 16; i++) Out[i] = A->Coeffs[i] / A->DrawScale3D.Z;
-    Out = &P.XPlane.X;
+    Out = &P.M[0][0];
     for (i = 0; i < 16; i++) Out[i] = -A->Coeffs[i];
     return T * R * S * P;
 }
@@ -259,8 +230,8 @@ __declspec(noinline) FMatrix AActor::WorldToLocal() const
 __declspec(noinline) FMatrix FMatrix::operator*(const FMatrix &Other) const
 {
     FMatrix Result;
-    const FLOAT *A = &XPlane.X, *B = &Other.XPlane.X;
-    FLOAT *R = &Result.XPlane.X;
+    const FLOAT *A = &M[0][0], *B = &Other.M[0][0];
+    FLOAT *R = &Result.M[0][0];
     for (INT i = 0; i < 4; i++)
         for (INT j = 0; j < 4; j++)
             R[i * 4 + j] = A[i * 4 + 0] * B[0 * 4 + j] + A[i * 4 + 1] * B[1 * 4 + j] + A[i * 4 + 2] * B[2 * 4 + j] + A[i * 4 + 3] * B[3 * 4 + j];

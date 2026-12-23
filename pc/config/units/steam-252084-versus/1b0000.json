@@ -3,6 +3,20 @@
     "id": "versus-splayercontroller-get-base-view",
     "offset": 1769696,
     "size": 248,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Where the player looks from in one state of SBase.SPlayerController: with its pawn, through a camera it uses, from a watchtower or while it watches others. State and member names from the script packages; the function names are invented.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "62cbba1b97deb1186bab1c943ed3f47337001f9562fa4e26d66a836839b64df4",
+      "inputs_sha256": "96a07e80138eef9de6e2446915a1a24edc05accb4e4dbee994077ac1010114f8"
+    },
     "inputs": [
       "src/versus_splayercontroller_views.cpp",
       "src/versus_splayer_moves.h",
@@ -16,6 +30,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_output_device.h",
       "src/versus_core_property_globals.h",
+      "src/versus_core_math.h",
       "src/versus_splayer_events_link.cpp",
       "src/versus_splayer_view_link.cpp",
       "src/versus_coords_divided_link.cpp",
@@ -25,7 +40,6 @@
       "src/versus_player_cam_layout.h",
       "src/versus_player_cam_get_view.cpp",
       "src/versus_sbase_actor_layout.h",
-      "src/versus_vd3_item_0151.cpp",
       "src/versus_vd4_item_0204.cpp",
       "src/versus_sbase_weapon_laser.cpp",
       "src/versus_sbase_devices_layout.h",
@@ -34,9 +48,7 @@
       "src/versus_player_cam_level.h"
     ],
     "rebuilt_symbol": "?GetBaseView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_views_70l.obj src/versus_splayercontroller_views.cpp",
-    "identification": "Where the player looks from in one state of SBase.SPlayerController: with its pawn, through a camera it uses, from a watchtower or while it watches others. State and member names from the script packages; the function names are invented.",
     "link_bindings": {
       "?SetViewTarget@APlayerController@@QAEXPAVAActor@@@Z": {
         "va": 278855024,
@@ -66,7 +78,10 @@
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
         "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3UFConstantVector@@A",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetBoneCoords@UMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?IsZero@FVector@@QBEKXZ",
@@ -83,12 +98,9 @@
         "?SmoothAngle@ASPlayerCam@@QAEHHHMM@Z",
         "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
-        "?UnitX_Ref@@3ABUFVector@@B",
-        "?UnitZ_Ref@@3ABUFVector@@B",
         "?UpdateCamera@ASPlayerCam@@QAEXXZ",
         "?UpdateView@ASPlayerCam@@QAEXUFRotator@@@Z",
-        "__ftol2",
-        "__imp_?GMath_Zero@@3UFVector@@B"
+        "__ftol2"
       ],
       "rebuilt_offset": 1024,
       "rebuilt_address": 268439552,
@@ -130,7 +142,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_events_link_ctx.obj src/versus_splayer_events_link.cpp"
       },
@@ -148,7 +161,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_view_link_ctx.obj src/versus_splayer_view_link.cpp"
       },
@@ -171,7 +185,10 @@
       {
         "id": "ctx-versus-coords-over-rotator-users",
         "inputs": [
-          "src/versus_coords_over_rotator_users.cpp"
+          "src/versus_coords_over_rotator_users.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_coords_over_rotator_users_ctx.obj src/versus_coords_over_rotator_users.cpp"
       },
@@ -186,7 +203,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_debug_view_ctx.obj src/versus_player_cam_debug_view.cpp"
       },
@@ -201,21 +219,18 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_get_view_ctx.obj src/versus_player_cam_get_view.cpp"
       },
       {
-        "id": "ctx-versus-vd3-item-0151",
-        "inputs": [
-          "src/versus_vd3_item_0151.cpp"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vd3_item_0151_ctx.obj src/versus_vd3_item_0151.cpp"
-      },
-      {
         "id": "ctx-versus-vd4-item-0204",
         "inputs": [
-          "src/versus_vd4_item_0204.cpp"
+          "src/versus_vd4_item_0204.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd4_item_0204_ctx.obj src/versus_vd4_item_0204.cpp"
       },
@@ -247,11 +262,19 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_controller_view_ctx.obj src/versus_player_cam_controller_view.cpp"
       }
-    ],
+    ]
+  },
+  {
+    "id": "versus-splayercontroller-get-approach-cam-view",
+    "offset": 1769952,
+    "size": 780,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Where the player looks from while the camera flies to the sticky or network camera it uses, in one state of SBase.SPlayerController. State and member names from the script packages; the function's name is invented.",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -261,14 +284,9 @@
       ]
     },
     "match": {
-      "bytes_sha256": "62cbba1b97deb1186bab1c943ed3f47337001f9562fa4e26d66a836839b64df4",
-      "inputs_sha256": "ab3161ea3cc9c20ead64d7ad3d1e696445449c3abb3f620a8109e9ad9908771e"
-    }
-  },
-  {
-    "id": "versus-splayercontroller-get-approach-cam-view",
-    "offset": 1769952,
-    "size": 780,
+      "bytes_sha256": "878c053cfdc910215accc609745deed9f23e5f34d8c791607d12dd3a5b4017eb",
+      "inputs_sha256": "6595ac3ab095b151b35cdfb42ce30fc207860cf018f5e398d794d86cdfd54f03"
+    },
     "inputs": [
       "src/versus_splayercontroller_approach_view.cpp",
       "src/versus_splayer_moves.h",
@@ -282,6 +300,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_output_device.h",
       "src/versus_core_property_globals.h",
+      "src/versus_core_math.h",
       "src/versus_splayercontroller_views.cpp",
       "src/versus_splayer_events_link.cpp",
       "src/versus_splayer_view_link.cpp",
@@ -292,7 +311,6 @@
       "src/versus_player_cam_layout.h",
       "src/versus_player_cam_get_view.cpp",
       "src/versus_sbase_actor_layout.h",
-      "src/versus_vd3_item_0151.cpp",
       "src/versus_vd4_item_0204.cpp",
       "src/versus_sbase_weapon_laser.cpp",
       "src/versus_sbase_devices_layout.h",
@@ -301,9 +319,7 @@
       "src/versus_player_cam_level.h"
     ],
     "rebuilt_symbol": "?GetApproachCamView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_approach_view_70l.obj src/versus_splayercontroller_approach_view.cpp",
-    "identification": "Where the player looks from while the camera flies to the sticky or network camera it uses, in one state of SBase.SPlayerController. State and member names from the script packages; the function's name is invented.",
     "link_bindings": {
       "?SetViewTarget@APlayerController@@QAEXPAVAActor@@@Z": {
         "va": 278855024,
@@ -369,7 +385,10 @@
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
         "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3UFConstantVector@@A",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetBoneCoords@UMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?IsZero@FVector@@QBEKXZ",
@@ -386,12 +405,9 @@
         "?SmoothAngle@ASPlayerCam@@QAEHHHMM@Z",
         "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
-        "?UnitX_Ref@@3ABUFVector@@B",
-        "?UnitZ_Ref@@3ABUFVector@@B",
         "?UpdateCamera@ASPlayerCam@@QAEXXZ",
         "?UpdateView@ASPlayerCam@@QAEXUFRotator@@@Z",
-        "__ftol2",
-        "__imp_?GMath_Zero@@3UFVector@@B"
+        "__ftol2"
       ],
       "rebuilt_offset": 1024,
       "rebuilt_address": 268439552,
@@ -480,7 +496,7 @@
       "symbols": {
         "?SetViewTarget@APlayerController@@QAEXPAVAActor@@@Z": 268440736,
         "__real@4622f8e0": 268443648,
-        "__ftol2": 268442655,
+        "__ftol2": 268442656,
         "?GMath@@3UFGlobalMath@@A": 268442633,
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268440832,
         "__real@41f00000": 268443668,
@@ -514,7 +530,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_views_ctx.obj src/versus_splayercontroller_views.cpp"
       },
@@ -532,7 +549,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_events_link_ctx.obj src/versus_splayer_events_link.cpp"
       },
@@ -550,7 +568,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_view_link_ctx.obj src/versus_splayer_view_link.cpp"
       },
@@ -573,7 +592,10 @@
       {
         "id": "ctx-versus-coords-over-rotator-users",
         "inputs": [
-          "src/versus_coords_over_rotator_users.cpp"
+          "src/versus_coords_over_rotator_users.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_coords_over_rotator_users_ctx.obj src/versus_coords_over_rotator_users.cpp"
       },
@@ -588,7 +610,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_debug_view_ctx.obj src/versus_player_cam_debug_view.cpp"
       },
@@ -603,21 +626,18 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_get_view_ctx.obj src/versus_player_cam_get_view.cpp"
       },
       {
-        "id": "ctx-versus-vd3-item-0151",
-        "inputs": [
-          "src/versus_vd3_item_0151.cpp"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vd3_item_0151_ctx.obj src/versus_vd3_item_0151.cpp"
-      },
-      {
         "id": "ctx-versus-vd4-item-0204",
         "inputs": [
-          "src/versus_vd4_item_0204.cpp"
+          "src/versus_vd4_item_0204.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd4_item_0204_ctx.obj src/versus_vd4_item_0204.cpp"
       },
@@ -649,11 +669,19 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_controller_view_ctx.obj src/versus_player_cam_controller_view.cpp"
       }
-    ],
+    ]
+  },
+  {
+    "id": "versus-splayercontroller-get-used-cam-view",
+    "offset": 1770736,
+    "size": 506,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Where the player looks from in one state of SBase.SPlayerController: with its pawn, through a camera it uses, from a watchtower or while it watches others. State and member names from the script packages; the function names are invented.",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -663,14 +691,9 @@
       ]
     },
     "match": {
-      "bytes_sha256": "878c053cfdc910215accc609745deed9f23e5f34d8c791607d12dd3a5b4017eb",
-      "inputs_sha256": "f4f742a4885d1908cf482ca334b460734435130bb52ddf821decbeed3e4632d0"
-    }
-  },
-  {
-    "id": "versus-splayercontroller-get-used-cam-view",
-    "offset": 1770736,
-    "size": 506,
+      "bytes_sha256": "850f3bfe8662bad8cc790560c97595f44a140142d02edb530c5839a8da736ae8",
+      "inputs_sha256": "de89dff03e21b2b096da9bb953e854cccd41f4e57b647051e0eea9d9cbad845c"
+    },
     "inputs": [
       "src/versus_splayercontroller_views.cpp",
       "src/versus_splayer_moves.h",
@@ -684,6 +707,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_output_device.h",
       "src/versus_core_property_globals.h",
+      "src/versus_core_math.h",
       "src/versus_splayer_events_link.cpp",
       "src/versus_splayer_view_link.cpp",
       "src/versus_coords_divided_link.cpp",
@@ -693,7 +717,6 @@
       "src/versus_player_cam_layout.h",
       "src/versus_player_cam_get_view.cpp",
       "src/versus_sbase_actor_layout.h",
-      "src/versus_vd3_item_0151.cpp",
       "src/versus_vd4_item_0204.cpp",
       "src/versus_sbase_weapon_laser.cpp",
       "src/versus_sbase_devices_layout.h",
@@ -702,9 +725,7 @@
       "src/versus_player_cam_level.h"
     ],
     "rebuilt_symbol": "?GetUsedCamView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_views_70l.obj src/versus_splayercontroller_views.cpp",
-    "identification": "Where the player looks from in one state of SBase.SPlayerController: with its pawn, through a camera it uses, from a watchtower or while it watches others. State and member names from the script packages; the function names are invented.",
     "link_bindings": {
       "?SetViewTarget@APlayerController@@QAEXPAVAActor@@@Z": {
         "va": 278855024,
@@ -750,7 +771,10 @@
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
         "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3UFConstantVector@@A",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetBoneCoords@UMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?IsZero@FVector@@QBEKXZ",
@@ -767,12 +791,9 @@
         "?SmoothAngle@ASPlayerCam@@QAEHHHMM@Z",
         "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
-        "?UnitX_Ref@@3ABUFVector@@B",
-        "?UnitZ_Ref@@3ABUFVector@@B",
         "?UpdateCamera@ASPlayerCam@@QAEXXZ",
         "?UpdateView@ASPlayerCam@@QAEXUFRotator@@@Z",
-        "__ftol2",
-        "__imp_?GMath_Zero@@3UFVector@@B"
+        "__ftol2"
       ],
       "rebuilt_offset": 1280,
       "rebuilt_address": 268439808,
@@ -855,7 +876,7 @@
       ],
       "symbols": {
         "?SetViewTarget@APlayerController@@QAEXPAVAActor@@@Z": 268441104,
-        "__ftol2": 268442911,
+        "__ftol2": 268442912,
         "?GMath@@3UFGlobalMath@@A": 268442889,
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268441200,
         "__real@40400000": 268443664,
@@ -882,7 +903,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_events_link_ctx.obj src/versus_splayer_events_link.cpp"
       },
@@ -900,7 +922,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_view_link_ctx.obj src/versus_splayer_view_link.cpp"
       },
@@ -923,7 +946,10 @@
       {
         "id": "ctx-versus-coords-over-rotator-users",
         "inputs": [
-          "src/versus_coords_over_rotator_users.cpp"
+          "src/versus_coords_over_rotator_users.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_coords_over_rotator_users_ctx.obj src/versus_coords_over_rotator_users.cpp"
       },
@@ -938,7 +964,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_debug_view_ctx.obj src/versus_player_cam_debug_view.cpp"
       },
@@ -953,21 +980,18 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_get_view_ctx.obj src/versus_player_cam_get_view.cpp"
       },
       {
-        "id": "ctx-versus-vd3-item-0151",
-        "inputs": [
-          "src/versus_vd3_item_0151.cpp"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vd3_item_0151_ctx.obj src/versus_vd3_item_0151.cpp"
-      },
-      {
         "id": "ctx-versus-vd4-item-0204",
         "inputs": [
-          "src/versus_vd4_item_0204.cpp"
+          "src/versus_vd4_item_0204.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd4_item_0204_ctx.obj src/versus_vd4_item_0204.cpp"
       },
@@ -999,11 +1023,19 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_controller_view_ctx.obj src/versus_player_cam_controller_view.cpp"
       }
-    ],
+    ]
+  },
+  {
+    "id": "versus-splayercontroller-get-mirador-view",
+    "offset": 1771248,
+    "size": 471,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Where the player looks from in one state of SBase.SPlayerController: with its pawn, through a camera it uses, from a watchtower or while it watches others. State and member names from the script packages; the function names are invented.",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1013,14 +1045,9 @@
       ]
     },
     "match": {
-      "bytes_sha256": "850f3bfe8662bad8cc790560c97595f44a140142d02edb530c5839a8da736ae8",
-      "inputs_sha256": "8135fca43dd587e9383cd0feda1dc42507594a0698e2c098664bbca228d54c19"
-    }
-  },
-  {
-    "id": "versus-splayercontroller-get-mirador-view",
-    "offset": 1771248,
-    "size": 471,
+      "bytes_sha256": "f7d18fc3c4e754585fbd300875eb7a2b7481b1f4001ae630e3ca7d832e714b9e",
+      "inputs_sha256": "37062a589ad5e8b5831f673834da69816e77472fe8b10b00d8185c875262ccea"
+    },
     "inputs": [
       "src/versus_splayercontroller_views.cpp",
       "src/versus_splayer_moves.h",
@@ -1034,6 +1061,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_output_device.h",
       "src/versus_core_property_globals.h",
+      "src/versus_core_math.h",
       "src/versus_splayer_events_link.cpp",
       "src/versus_splayer_view_link.cpp",
       "src/versus_coords_divided_link.cpp",
@@ -1043,7 +1071,6 @@
       "src/versus_player_cam_layout.h",
       "src/versus_player_cam_get_view.cpp",
       "src/versus_sbase_actor_layout.h",
-      "src/versus_vd3_item_0151.cpp",
       "src/versus_vd4_item_0204.cpp",
       "src/versus_sbase_weapon_laser.cpp",
       "src/versus_sbase_devices_layout.h",
@@ -1052,9 +1079,7 @@
       "src/versus_player_cam_level.h"
     ],
     "rebuilt_symbol": "?GetMiradorView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_views_70l.obj src/versus_splayercontroller_views.cpp",
-    "identification": "Where the player looks from in one state of SBase.SPlayerController: with its pawn, through a camera it uses, from a watchtower or while it watches others. State and member names from the script packages; the function names are invented.",
     "link_bindings": {
       "?SetViewTarget@APlayerController@@QAEXPAVAActor@@@Z": {
         "va": 278855024,
@@ -1088,7 +1113,10 @@
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
         "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3UFConstantVector@@A",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetBoneCoords@UMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?IsZero@FVector@@QBEKXZ",
@@ -1105,12 +1133,9 @@
         "?SmoothAngle@ASPlayerCam@@QAEHHHMM@Z",
         "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
-        "?UnitX_Ref@@3ABUFVector@@B",
-        "?UnitZ_Ref@@3ABUFVector@@B",
         "?UpdateCamera@ASPlayerCam@@QAEXXZ",
         "?UpdateView@ASPlayerCam@@QAEXUFRotator@@@Z",
-        "__ftol2",
-        "__imp_?GMath_Zero@@3UFVector@@B"
+        "__ftol2"
       ],
       "rebuilt_offset": 1792,
       "rebuilt_address": 268440320,
@@ -1158,7 +1183,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_events_link_ctx.obj src/versus_splayer_events_link.cpp"
       },
@@ -1176,7 +1202,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_view_link_ctx.obj src/versus_splayer_view_link.cpp"
       },
@@ -1199,7 +1226,10 @@
       {
         "id": "ctx-versus-coords-over-rotator-users",
         "inputs": [
-          "src/versus_coords_over_rotator_users.cpp"
+          "src/versus_coords_over_rotator_users.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_coords_over_rotator_users_ctx.obj src/versus_coords_over_rotator_users.cpp"
       },
@@ -1214,7 +1244,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_debug_view_ctx.obj src/versus_player_cam_debug_view.cpp"
       },
@@ -1229,21 +1260,18 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_get_view_ctx.obj src/versus_player_cam_get_view.cpp"
       },
       {
-        "id": "ctx-versus-vd3-item-0151",
-        "inputs": [
-          "src/versus_vd3_item_0151.cpp"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vd3_item_0151_ctx.obj src/versus_vd3_item_0151.cpp"
-      },
-      {
         "id": "ctx-versus-vd4-item-0204",
         "inputs": [
-          "src/versus_vd4_item_0204.cpp"
+          "src/versus_vd4_item_0204.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd4_item_0204_ctx.obj src/versus_vd4_item_0204.cpp"
       },
@@ -1275,11 +1303,19 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_controller_view_ctx.obj src/versus_player_cam_controller_view.cpp"
       }
-    ],
+    ]
+  },
+  {
+    "id": "versus-splayercontroller-get-spectator-view",
+    "offset": 1771728,
+    "size": 178,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Where the player looks from in one state of SBase.SPlayerController: with its pawn, through a camera it uses, from a watchtower or while it watches others. State and member names from the script packages; the function names are invented.",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1289,14 +1325,9 @@
       ]
     },
     "match": {
-      "bytes_sha256": "f7d18fc3c4e754585fbd300875eb7a2b7481b1f4001ae630e3ca7d832e714b9e",
-      "inputs_sha256": "ab35ccff3b5777cf3f61060f42f0466985cb6feaf54114193479f1af47e6ac82"
-    }
-  },
-  {
-    "id": "versus-splayercontroller-get-spectator-view",
-    "offset": 1771728,
-    "size": 178,
+      "bytes_sha256": "e5dc768e64abb99d1ac31f8d48a797ef354e0b158da6259e39b76e8859b983af",
+      "inputs_sha256": "201e47ce1f044a571c5edb35a01a27bbd1f149e03a08d898cfe7317b94c6552a"
+    },
     "inputs": [
       "src/versus_splayercontroller_views.cpp",
       "src/versus_splayer_moves.h",
@@ -1310,6 +1341,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_output_device.h",
       "src/versus_core_property_globals.h",
+      "src/versus_core_math.h",
       "src/versus_splayer_events_link.cpp",
       "src/versus_splayer_view_link.cpp",
       "src/versus_coords_divided_link.cpp",
@@ -1319,7 +1351,6 @@
       "src/versus_player_cam_layout.h",
       "src/versus_player_cam_get_view.cpp",
       "src/versus_sbase_actor_layout.h",
-      "src/versus_vd3_item_0151.cpp",
       "src/versus_vd4_item_0204.cpp",
       "src/versus_sbase_weapon_laser.cpp",
       "src/versus_sbase_devices_layout.h",
@@ -1328,9 +1359,7 @@
       "src/versus_player_cam_level.h"
     ],
     "rebuilt_symbol": "?GetSpectatorView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_views_70l.obj src/versus_splayercontroller_views.cpp",
-    "identification": "Where the player looks from in one state of SBase.SPlayerController: with its pawn, through a camera it uses, from a watchtower or while it watches others. State and member names from the script packages; the function names are invented.",
     "link_bindings": {
       "?GetDebugView@ASPlayerCam@@QAEXKAAUFVector@@AAUFRotator@@K@Z": {
         "va": 279537040,
@@ -1352,7 +1381,10 @@
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
         "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3UFConstantVector@@A",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetBoneCoords@UMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?IsZero@FVector@@QBEKXZ",
@@ -1369,12 +1401,9 @@
         "?SmoothAngle@ASPlayerCam@@QAEHHHMM@Z",
         "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
-        "?UnitX_Ref@@3ABUFVector@@B",
-        "?UnitZ_Ref@@3ABUFVector@@B",
         "?UpdateCamera@ASPlayerCam@@QAEXXZ",
         "?UpdateView@ASPlayerCam@@QAEXUFRotator@@@Z",
-        "__ftol2",
-        "__imp_?GMath_Zero@@3UFVector@@B"
+        "__ftol2"
       ],
       "rebuilt_offset": 2272,
       "rebuilt_address": 268440800,
@@ -1404,7 +1433,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_events_link_ctx.obj src/versus_splayer_events_link.cpp"
       },
@@ -1422,7 +1452,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_view_link_ctx.obj src/versus_splayer_view_link.cpp"
       },
@@ -1445,7 +1476,10 @@
       {
         "id": "ctx-versus-coords-over-rotator-users",
         "inputs": [
-          "src/versus_coords_over_rotator_users.cpp"
+          "src/versus_coords_over_rotator_users.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_coords_over_rotator_users_ctx.obj src/versus_coords_over_rotator_users.cpp"
       },
@@ -1460,7 +1494,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_debug_view_ctx.obj src/versus_player_cam_debug_view.cpp"
       },
@@ -1475,21 +1510,18 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_get_view_ctx.obj src/versus_player_cam_get_view.cpp"
       },
       {
-        "id": "ctx-versus-vd3-item-0151",
-        "inputs": [
-          "src/versus_vd3_item_0151.cpp"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vd3_item_0151_ctx.obj src/versus_vd3_item_0151.cpp"
-      },
-      {
         "id": "ctx-versus-vd4-item-0204",
         "inputs": [
-          "src/versus_vd4_item_0204.cpp"
+          "src/versus_vd4_item_0204.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd4_item_0204_ctx.obj src/versus_vd4_item_0204.cpp"
       },
@@ -1521,23 +1553,12 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_player_cam_controller_view_ctx.obj src/versus_player_cam_controller_view.cpp"
       }
-    ],
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GL"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "e5dc768e64abb99d1ac31f8d48a797ef354e0b158da6259e39b76e8859b983af",
-      "inputs_sha256": "0f74e146d1e293c4db4883bf4542aad6896311fd98bf21a3e5fce70954a23447"
-    }
+    ]
   },
   {
     "id": "versus-splayercontroller-client-damage-hud-effect",
@@ -1555,6 +1576,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
+      "src/versus_stacked_message.h",
       "src/versus_sbase_damage_hud_calls_link.cpp"
     ],
     "rebuilt_symbol": "?ClientDamageHudEffect@ASPlayerControllerDamageHud@@QAEXH@Z",
@@ -1660,7 +1682,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_stacked_message.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_damage_hud_calls_link_ctx.obj src/versus_sbase_damage_hud_calls_link.cpp"
       }
@@ -1675,7 +1698,7 @@
     },
     "match": {
       "bytes_sha256": "72db7cd3fa6886316d73d25337493adf701be65cbf5fa823879fdce72ff51bfd",
-      "inputs_sha256": "3859259207dc74d803282a233ad1b6eef8e9939925d0f319058c82faad623101"
+      "inputs_sha256": "3147b09790a0629e865d60053bbc9d14ff4a00ee7b5a08d93721239a52e0fc9e"
     }
   },
   {
@@ -1695,10 +1718,12 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_output_device.h",
       "src/versus_core_property_globals.h",
+      "src/versus_core_math.h",
       "src/versus_sbase_damage_hud.cpp",
       "src/versus_sbase_damage_hud.h",
       "src/versus_sbase_effect_projectiles.h",
       "src/versus_sbase_hud_layout.h",
+      "src/versus_stacked_message.h",
       "src/versus_sbase_damage_hud_calls_link.cpp"
     ],
     "rebuilt_symbol": "?execClientDamageHudEffect@ASPlayerControllerDamageHud@@QAEXAAUFFrame@@QAX@Z",
@@ -1761,7 +1786,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_stacked_message.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_damage_hud_ctx.obj src/versus_sbase_damage_hud.cpp"
       },
@@ -1778,7 +1804,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_stacked_message.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_damage_hud_calls_link_ctx.obj src/versus_sbase_damage_hud_calls_link.cpp"
       }
@@ -1793,7 +1820,7 @@
     },
     "match": {
       "bytes_sha256": "bd685a5bcb7cae04a5699b777383116dc124e3d599c98dbbd35d68da10d5fad9",
-      "inputs_sha256": "a37d85ca850cd3dcb209d0c2612d660abba4ecdf9c437479ada0e962074ca8d4"
+      "inputs_sha256": "186d26806a44585376411faf2dc33996e89da3d4447bd8a4c2eac71f23a6c63a"
     }
   },
   {
@@ -1811,6 +1838,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
+      "src/versus_core_math.h",
       "src/versus_travel_globals.h",
       "src/versus_splayercontroller_tick_link.cpp",
       "src/versus_controller_tick_link.cpp",
@@ -2175,7 +2203,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_splayercontroller_tick_link_ctx.obj src/versus_splayercontroller_tick_link.cpp"
       },
@@ -2190,7 +2219,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_controller_tick_link_ctx.obj src/versus_controller_tick_link.cpp"
       },
@@ -2212,7 +2242,10 @@
       {
         "id": "ctx-versus-vector-users",
         "inputs": [
-          "src/versus_vector_users.cpp"
+          "src/versus_vector_users.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_vector_users_ctx.obj src/versus_vector_users.cpp"
       },
@@ -2220,10 +2253,11 @@
         "id": "ctx-versus-splayercontroller-hear-players",
         "inputs": [
           "src/versus_splayercontroller_hear_players.cpp",
-          "src/versus_splayercontroller_tick_layout.h",
-          "src/versus_actor_tick_layout.h",
+          "src/versus_core_math.h",
           "src/versus_build.h",
           "src/unreal_types.h",
+          "src/versus_splayercontroller_tick_layout.h",
+          "src/versus_actor_tick_layout.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
@@ -2271,7 +2305,7 @@
     },
     "match": {
       "bytes_sha256": "ab6a31afff936870ce1c59384529aef4394a4c59bc0c09b53a832c63854cf8ac",
-      "inputs_sha256": "487fe57850d913a99966a04ad953b8e5280b61276ce9faea2c1062b5accaa2e2"
+      "inputs_sha256": "fdeb731a5650b77d3603060b6a3a4fc0027544f2584e97bd92c03d3b3d163001"
     }
   },
   {
@@ -2291,6 +2325,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_output_device.h",
       "src/versus_core_property_globals.h",
+      "src/versus_core_math.h",
       "src/versus_sbase_pawn_ledge_link.cpp",
       "src/versus_sbase_pawn_moves.h",
       "src/versus_sbase_pawn_ledge_grab.cpp",
@@ -2500,7 +2535,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_trace_result_link_ctx.obj src/versus_level_trace_result_link.cpp"
       },
@@ -2515,7 +2551,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_coords_rotate_users_ctx.obj src/versus_coords_rotate_users.cpp"
       },
@@ -2530,7 +2567,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_trace_users_ctx.obj src/versus_level_trace_users.cpp"
       },
@@ -2548,7 +2586,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_moves_link_ctx.obj src/versus_splayer_moves_link.cpp"
       }
@@ -2563,7 +2602,7 @@
     },
     "match": {
       "bytes_sha256": "a0833d0cec2704757eb8345f7484368027a90a8ab90c47e164b53aac652e0b8e",
-      "inputs_sha256": "d1983682a4b70071b4648041cb5a7768532b7acad852c719347bcd111b018f9e"
+      "inputs_sha256": "7659ea8125ef0d51cfbf35f4e3c69bb092f991adae4676a51a4dfe636600676b"
     }
   },
   {
@@ -2583,6 +2622,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_output_device.h",
       "src/versus_core_property_globals.h",
+      "src/versus_core_math.h",
       "src/versus_sbase_pawn_ledge_link.cpp",
       "src/versus_sbase_pawn_moves.h",
       "src/versus_sbase_pawn_ledge_grab.cpp",
@@ -2740,7 +2780,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_trace_result_link_ctx.obj src/versus_level_trace_result_link.cpp"
       },
@@ -2755,7 +2796,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_coords_rotate_users_ctx.obj src/versus_coords_rotate_users.cpp"
       },
@@ -2770,7 +2812,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_trace_users_ctx.obj src/versus_level_trace_users.cpp"
       },
@@ -2788,7 +2831,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_moves_link_ctx.obj src/versus_splayer_moves_link.cpp"
       }
@@ -2803,7 +2847,7 @@
     },
     "match": {
       "bytes_sha256": "ed3a80d86c46ced5f02c1b807a6e8ddaef2c3286d935115c0ce30fba763ace37",
-      "inputs_sha256": "b60f0b24787d5a55eb88856708872dc84e098b1dc12fa7e50e4f9ec9582f232d"
+      "inputs_sha256": "2ea5658c908526d9c5dd40d9a56ac9d5aa2a54ed4ac11c8df09f0fde189e2ab3"
     }
   },
   {
@@ -2812,10 +2856,11 @@
     "size": 524,
     "inputs": [
       "src/versus_splayercontroller_hear_players.cpp",
-      "src/versus_splayercontroller_tick_layout.h",
-      "src/versus_actor_tick_layout.h",
+      "src/versus_core_math.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_splayercontroller_tick_layout.h",
+      "src/versus_actor_tick_layout.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
@@ -2868,7 +2913,7 @@
     },
     "match": {
       "bytes_sha256": "4b588104b439f1048f4de22aaafc76aa3cfb72acc56a4a4072cf45584eb672c2",
-      "inputs_sha256": "361ff509332de94bf5c60be7a7cdb2215e01ea2bddc606af145599624c7e1729"
+      "inputs_sha256": "47bb58e91fc4e91b93095a7a3b05885232fe65ccaf821c717393cae8d2c8e381"
     }
   },
   {
@@ -2887,7 +2932,8 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_class_flags.h",
       "src/versus_core_output_device.h",
-      "src/versus_core_property_globals.h"
+      "src/versus_core_property_globals.h",
+      "src/versus_core_math.h"
     ],
     "rebuilt_symbol": "?execMuteListCheck@USXBoxLiveRef@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2935,7 +2981,7 @@
     },
     "match": {
       "bytes_sha256": "d3e2de6cf828d5179a5d87882a6b4507f48c9a145eb0c28b43d68c397e126b38",
-      "inputs_sha256": "1dd8e24033413f3d793a0dc86fe6cb0f876ae1e406e8e572991f16a75d080be4"
+      "inputs_sha256": "1159c16c9482025af5b7ce3331144e182be2c8bb0766b495cd935c0b54050c5c"
     }
   },
   {
@@ -2955,6 +3001,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_output_device.h",
       "src/versus_core_property_globals.h",
+      "src/versus_core_math.h",
       "src/versus_travel_globals.h",
       "src/versus_travel_take_request.cpp",
       "src/versus_travel.h",
@@ -3095,6 +3142,7 @@
           "src/versus_core_property_globals.h",
           "src/versus_core_name_table.h",
           "src/versus_core_output_device.h",
+          "src/versus_core_math.h",
           "src/versus_malloc.h",
           "src/versus_known_match.h",
           "src/versus_travel_globals.h",
@@ -3124,7 +3172,7 @@
     },
     "match": {
       "bytes_sha256": "0e3f473d4d2e8fae34b9d55388389ad110799df6ea85a2f2fb460776b81b70c2",
-      "inputs_sha256": "7dc826d50f0f30fdea828a7bedb871282fd9229e2dc86c9d9679d990eac50385"
+      "inputs_sha256": "6947df8443e2b4238a5e08b211673ed88c5f0e3cd7c71a188fc96d585fd62430"
     }
   },
   {
@@ -3208,6 +3256,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_output_device.h",
       "src/versus_core_property_globals.h",
+      "src/versus_core_math.h",
       "src/versus_travel_globals.h",
       "src/versus_travel_take_request.cpp",
       "src/versus_travel.h",
@@ -3290,6 +3339,7 @@
           "src/versus_core_property_globals.h",
           "src/versus_core_name_table.h",
           "src/versus_core_output_device.h",
+          "src/versus_core_math.h",
           "src/versus_malloc.h",
           "src/versus_known_match.h",
           "src/versus_travel_globals.h",
@@ -3319,7 +3369,7 @@
     },
     "match": {
       "bytes_sha256": "5da7b9d2476ce4c4ad5f5eb1fdb1a826bcdfa4f6755d40ee700ec8af3132565d",
-      "inputs_sha256": "693ac2f75dca191391dda6c633934660586cf547d64aeb2cba82570ade5b2aca"
+      "inputs_sha256": "3c5da0c13a71374f821e5dd511a4f4522e1d03b6768bfe27c72f425b9e589eb8"
     }
   },
   {
@@ -3403,6 +3453,7 @@
       "src/versus_core_class_flags.h",
       "src/versus_core_output_device.h",
       "src/versus_core_property_globals.h",
+      "src/versus_core_math.h",
       "src/versus_splayercontroller_client_move_taken.cpp",
       "src/versus_sbase_pawn_uncompress_actions.cpp",
       "src/versus_sbase_pawn_received_actions.cpp",
@@ -3486,6 +3537,7 @@
         "?EscapeNative@@YAXP8ASPlayerController@@AEXAAUFFrame@@QAX@Z@Z",
         "?ExecuteAction@ASBasePawn@@QAEXH@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GMath_ZeroPtr@@3PAUFVector@@A",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GPropAddr@@3PAEA",
@@ -3668,7 +3720,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_client_move_taken_ctx.obj src/versus_splayercontroller_client_move_taken.cpp"
       },
@@ -3712,7 +3765,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_output_device.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_events_link_ctx.obj src/versus_splayer_events_link.cpp"
       },
@@ -3727,7 +3781,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_level_move_link_ctx.obj src/versus_splayercontroller_level_move_link.cpp"
       },
@@ -3736,7 +3791,8 @@
         "inputs": [
           "src/versus_level_move_users.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_move_users_ctx.obj src/versus_level_move_users.cpp"
       },
@@ -3751,7 +3807,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_check_result_call_link_ctx.obj src/versus_check_result_call_link.cpp"
       },
@@ -3766,7 +3823,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_check_result_call_users_ctx.obj src/versus_check_result_call_users.cpp"
       },
@@ -3775,7 +3833,8 @@
         "inputs": [
           "src/versus_vector_is_zero_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vector_is_zero_link_ctx.obj src/versus_vector_is_zero_link.cpp"
       },
@@ -3784,14 +3843,18 @@
         "inputs": [
           "src/versus_vector_size_link.cpp",
           "src/versus_build.h",
-          "src/unreal_types.h"
+          "src/unreal_types.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vector_size_link_ctx.obj src/versus_vector_size_link.cpp"
       },
       {
         "id": "ctx-versus-vector-users",
         "inputs": [
-          "src/versus_vector_users.cpp"
+          "src/versus_vector_users.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vector_users_ctx.obj src/versus_vector_users.cpp"
       },
@@ -3813,7 +3876,7 @@
     },
     "match": {
       "bytes_sha256": "f2dab488b0a81d6e10619495a42f4b352669f13bb00dfe95344024b89bafe6bf",
-      "inputs_sha256": "eaa77eb0a3b110fdba3a526e5b00b3248e9e187f345e6605db03d7055cf8a508"
+      "inputs_sha256": "4d01bb8292c2aa9353b8d107538f14b3f3e8cf752d69756ced6c6031e6c0e340"
     }
   },
   {
@@ -6662,7 +6725,8 @@
       "src/versus_localize_globals.h",
       "src/versus_object_globals.h",
       "src/versus_core_name_table.h",
-      "src/versus_core_output_device.h"
+      "src/versus_core_output_device.h",
+      "src/versus_core_math.h"
     ],
     "rebuilt_symbol": "?execPingServers@ASLANClientLink@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6950,6 +7014,7 @@
           "src/versus_core_property_globals.h",
           "src/versus_core_name_table.h",
           "src/versus_core_output_device.h",
+          "src/versus_core_math.h",
           "src/versus_windows_sockets.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_ipdrv_socket_helpers_ctx.obj src/versus_ipdrv_socket_helpers.cpp"
@@ -6967,7 +7032,7 @@
     },
     "match": {
       "bytes_sha256": "8902f3e6d6c424988a0ec8b9aee67cafb6e96ea31effd8e56e2ac3c0e9d5b470",
-      "inputs_sha256": "c2f422086e52e80fee9b650df57b50c415b02fa6b0e513d1f2b67d44b3331cc5"
+      "inputs_sha256": "b74ab6509ea2b8104e3ae326e197b1495200b382a236b7afe551e26f3bb8f878"
     }
   },
   {
@@ -7905,7 +7970,7 @@
     },
     "match": {
       "bytes_sha256": "ad3726e307a8b5fa718b3991216e46100be3faffff47c18a243185ab452ebc71",
-      "inputs_sha256": "1224454c5a9d5f90670c11ea4a45e59363e706d6599de65f8a473e5c265bbcdc"
+      "inputs_sha256": "a27e2a6a6e67ffd7a4c6479c8815ddbf41296c3645192f11b3b801c371337dcb"
     }
   },
   {
@@ -8063,7 +8128,7 @@
     },
     "match": {
       "bytes_sha256": "90f5f5c3a98ef743d85213ca7c18a475a9780b16c546f0bac7168120a766349c",
-      "inputs_sha256": "dc859a5c48ae01e9acf936d7072eb9b3ec48d4fcd044b00f961638eb34fd437e"
+      "inputs_sha256": "3ce20380e8b2ba08338dea00d9fcd9e73b259be7b090ffb3ed595dacb01ce32e"
     }
   },
   {
@@ -8300,7 +8365,7 @@
     },
     "match": {
       "bytes_sha256": "8a984a6fa6f06606f548f511e2e2f0d4fb4b53fa0b0345b1714e9bb7fa79fb76",
-      "inputs_sha256": "e3fa97aec063f184df871c52eb3ec2e20f6681b4ffa9890d9aeea288e08089eb"
+      "inputs_sha256": "e2c4a0d553e09359613d468a532ea894edc3dc3a2061e1034444b099d8662abc"
     }
   },
   {
@@ -8458,7 +8523,7 @@
     },
     "match": {
       "bytes_sha256": "f50075199b9688718ee0d34ab6f456de1bb6cacb92bf1ba6847264c8fccd40b2",
-      "inputs_sha256": "ca066f8d1ee2e7bc9542b8ea45d23934482a79125afa1ad06c3a8c90c11a8fe7"
+      "inputs_sha256": "f4a0a31c32b3c885c31fe4ac8b1d2a03693ea71e09691ddd927538824e8b8498"
     }
   },
   {
@@ -8616,7 +8681,7 @@
     },
     "match": {
       "bytes_sha256": "b530dda818e8b27d3c1c5436c153a3f956bc36200014edb1dc3bb6ca24323a5e",
-      "inputs_sha256": "e30b577868b695d16cf52b16506b92ce80af1980f6a10edd2c98d490d9326c36"
+      "inputs_sha256": "cae4a613903e4e1a6c914fc2e6aea10687596714d2e8edd0f0da5c5f183d8018"
     }
   },
   {
@@ -8988,6 +9053,7 @@
       "src/versus_actor_iterators.h",
       "src/versus_mem_mark.h",
       "src/versus_core_memory.h",
+      "src/versus_core_math.h",
       "src/versus_check_result.cpp",
       "src/versus_level_trace_vector.h",
       "src/versus_level_trace_types.h",
@@ -8995,7 +9061,8 @@
       "src/versus_player_cam_level.h",
       "src/versus_sbase_actor_layout.h",
       "src/versus_sbase_actor_array_link.cpp",
-      "src/versus_sbase_hud_layout.h"
+      "src/versus_sbase_hud_layout.h",
+      "src/versus_stacked_message.h"
     ],
     "rebuilt_symbol": "?Explode@ASProjFrag@@UAEXABUFVector@@0@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9552,7 +9619,8 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_mem_mark.h",
           "src/versus_core_memory.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_trace_link_ctx.obj src/versus_actor_trace_link.cpp"
       },
@@ -9579,7 +9647,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_check_result_users_ctx.obj src/versus_check_result_users.cpp"
       },
@@ -9595,6 +9664,7 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
+          "src/versus_stacked_message.h",
           "src/versus_malloc.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_actor_array_link_ctx.obj src/versus_sbase_actor_array_link.cpp"
@@ -9611,7 +9681,7 @@
     },
     "match": {
       "bytes_sha256": "bd1e26327e2daafa3132e65589a57a8e7aa2d0e677aa1c514a24f00214f38577",
-      "inputs_sha256": "c7c16e02f363360d4b337df84bb83f298ece4fe48cdd873304a5c1068512ab75"
+      "inputs_sha256": "edfe9e89c0bd046714e569e67cb9cb8aaa62bbbd95e6ce416f210389b5cc637d"
     }
   },
   {
@@ -11678,6 +11748,7 @@
       "src/versus_sbase_camera_tick_link.cpp",
       "src/versus_check_result_call_link.cpp",
       "src/versus_pawn_physics_layout.h",
+      "src/versus_core_math.h",
       "src/versus_check_result_call_users.cpp",
       "src/versus_vector_users.cpp"
     ],
@@ -11758,6 +11829,7 @@
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z",
         "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GMath_ZeroPtr@@3PAUFVector@@A",
         "?GMem@@3VFMemStack@@A",
         "?GModelFastLineCheckNodes@@3PAXA",
@@ -11905,7 +11977,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_check_result_call_link_ctx.obj src/versus_check_result_call_link.cpp"
       },
@@ -11920,14 +11993,18 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_check_result_call_users_ctx.obj src/versus_check_result_call_users.cpp"
       },
       {
         "id": "ctx-versus-vector-users",
         "inputs": [
-          "src/versus_vector_users.cpp"
+          "src/versus_vector_users.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vector_users_ctx.obj src/versus_vector_users.cpp"
       }
@@ -11942,7 +12019,7 @@
     },
     "match": {
       "bytes_sha256": "00ddb8eb8c95c81dcca4231da3cd7a1d21af623841c9c24b5a084df13b45fade",
-      "inputs_sha256": "136797b16617b7c04f22530f763e8b636914933026866f43fc4dedcac14aa41b"
+      "inputs_sha256": "1485a232a87fb830f20fc83d5fa66838362323839671e7bf988c625b777cc229"
     }
   },
   {
@@ -12409,7 +12486,7 @@
     },
     "match": {
       "bytes_sha256": "e15d1fc937b081c864f3b17414fe9a29495bcb8a1dd8c8e1db0db3fee69b98df",
-      "inputs_sha256": "d038a92f15f0b670e4e4b2499e4ad04241776f0a94428ad7888fbda70713f7fe"
+      "inputs_sha256": "49382caa10e9d5ad5921e9e1697bf20bb55197c05a2a62fdd4bcceaaf589cb7b"
     }
   },
   {
@@ -12527,7 +12604,7 @@
     },
     "match": {
       "bytes_sha256": "1d59f8498012f5e4315355c63fba435c8484e61ea97cc8f049cd5191d5420e00",
-      "inputs_sha256": "7c3b512fdf6deb13a8b64a2b161fa32022ad0cd94087b9387384c590230b9e78"
+      "inputs_sha256": "86e90599fed89629596e336b169a8db18e3c3ecde972d6762bbb22b0397359d4"
     }
   },
   {
@@ -12768,7 +12845,7 @@
     },
     "match": {
       "bytes_sha256": "06fd6ae05b7e16b1fb80e2a1be4187622a6c08ce598feba2667688745644189a",
-      "inputs_sha256": "62c63024107aecebc97503704308a75b2a93cb891fce46705d35b840b8381dfe"
+      "inputs_sha256": "dd86d97e77223e932170f7ef1916fdf3bfb5fa2935c48464218667fc8392f040"
     }
   },
   {
@@ -12879,7 +12956,7 @@
     },
     "match": {
       "bytes_sha256": "1cdcfb94ec8ffd29e7f4ca56dd441b35f31d7ca479e78c0d7658df521f732a1e",
-      "inputs_sha256": "349400b3bd26edc16ffc8730ce14053ff83bd0750d9a2a4fd68481e09d93bd83"
+      "inputs_sha256": "765cdf7cf83437a183052595266c7b91efe5a09415e5c0434c0f834fe58f771c"
     }
   },
   {
@@ -13715,7 +13792,7 @@
     },
     "match": {
       "bytes_sha256": "d4c8cbb9fde136d9cea9c2e40e1510341561eb67e543904b3504b944b83e9a1e",
-      "inputs_sha256": "3ce35d6c50518df61329f9fa5750fe7ca1b5149e042f8b0bde6b5b8976bfbb9e"
+      "inputs_sha256": "77c473476c723e06fbfd42083d3083280fdac24f4f51d6dcbf9c9bbe75812210"
     }
   },
   {
@@ -13919,14 +13996,14 @@
         ]
       ],
       "symbols": {
-        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A": 268441356,
+        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A": 268441355,
         "?GMathZero@@3PBUFVector@@B": 268441343,
-        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268441353,
-        "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A": 268441357,
-        "?LockRootMotion@USkeletalMeshInstance@@QAGKK@Z": 268441352,
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268441352,
+        "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A": 268441356,
+        "?LockRootMotion@USkeletalMeshInstance@@QAGKK@Z": 268441351,
         "__real@38d1b717": 268443652,
         "??0FCheckResult@@QAE@MPAU0@@Z": 268441328,
-        "?UpdateRootMotion@@YGXPAVUSkeletalMeshInstance@@PAVAActor@@K@Z": 268441364,
+        "?UpdateRootMotion@@YGXPAVUSkeletalMeshInstance@@PAVAActor@@K@Z": 268441363,
         "?ConsumeDelta@USkeletalMeshInstance@@QAE?AUFVector@@XZ": 268440320,
         "?ConsumeYawDelta@USkeletalMeshInstance@@QAE?AUFRotator@@XZ": 268440960,
         "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268441120,
@@ -13986,7 +14063,7 @@
     },
     "match": {
       "bytes_sha256": "aa3035586268464e7b7ba3b5a096c3177dc3dda14a717e5c7b4bd4a0a0875f41",
-      "inputs_sha256": "d53c554bff4a3d24cc8f939fc9916ccbc9c334c1b3ad53b1b1bebd03f741f48e"
+      "inputs_sha256": "1066a9a60dd14d14c77f791c9910879858090858436823523607c94395f6b922"
     }
   },
   {
@@ -14527,7 +14604,7 @@
     },
     "match": {
       "bytes_sha256": "cdb475c9e99b01c7034f37604b0437b22dfbeac11b0d6bf133a628df33ccdec2",
-      "inputs_sha256": "cbb3a712a4b6c7578d7ce455eb85e6e478bbbb6587f85ae466707bf7ebd35039"
+      "inputs_sha256": "544faa684710a6b9658f0727864c982cee0df0549ddd653e84ee22cfcae0c2c4"
     }
   },
   {
@@ -14548,6 +14625,7 @@
       "src/versus_check_result_users.cpp",
       "src/versus_player_cam_level.h",
       "src/versus_sbase_actor_layout.h",
+      "src/versus_core_math.h",
       "src/versus_sbase_weapon_laser_link.cpp",
       "src/versus_malloc.h",
       "src/versus_player_cam_math_link.cpp",
@@ -15086,7 +15164,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_check_result_users_ctx.obj src/versus_check_result_users.cpp"
       },
@@ -15118,7 +15197,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_player_cam_math_link_ctx.obj src/versus_player_cam_math_link.cpp"
       },
@@ -15134,7 +15214,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_trace_bone_ctx.obj src/versus_actor_trace_bone.cpp"
       },
@@ -15149,7 +15230,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_draw_scale_link_ctx.obj src/versus_actor_draw_scale_link.cpp"
       },
@@ -15164,7 +15246,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_skeletal_bone_users_ctx.obj src/versus_skeletal_bone_users.cpp"
       }
@@ -15180,7 +15263,7 @@
     },
     "match": {
       "bytes_sha256": "cee7bf3c673aab4bb3a5c20673937e31bca044c1b30d43bc140e47ebb6f46964",
-      "inputs_sha256": "5bb119f6ee65304fc29fe8dbbb9f9eb27f35ca95f749e43f8cd224e852e7046f"
+      "inputs_sha256": "294b60c184df88712d7af72443c44bc2df5710de5c9fb32372d013c3a1254e01"
     }
   },
   {
@@ -15266,8 +15349,10 @@
       "src/versus_check_result_users.cpp",
       "src/versus_player_cam_level.h",
       "src/versus_sbase_actor_layout.h",
+      "src/versus_core_math.h",
       "src/versus_sbase_actor_array_link.cpp",
       "src/versus_sbase_hud_layout.h",
+      "src/versus_stacked_message.h",
       "src/versus_malloc.h",
       "src/versus_sbase_flash_grenade_link.cpp"
     ],
@@ -15561,7 +15646,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_check_result_users_ctx.obj src/versus_check_result_users.cpp"
       },
@@ -15577,6 +15663,7 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
+          "src/versus_stacked_message.h",
           "src/versus_malloc.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_actor_array_link_ctx.obj src/versus_sbase_actor_array_link.cpp"
@@ -15608,7 +15695,7 @@
     },
     "match": {
       "bytes_sha256": "9a6cb84703d7321156a95250fe5e3887b0bba5282ef7a0f2ca1706d44e2365d4",
-      "inputs_sha256": "ae3369f5e67c1bc7fae9bd53b34a38fc3de79c3d42f168cc18971206952005c1"
+      "inputs_sha256": "07e2fe3d8e211b8db8ff96816afe2a921142992339d9e64ddbca4bd096b4b909"
     }
   },
   {
@@ -15683,8 +15770,10 @@
       "src/versus_check_result_users.cpp",
       "src/versus_player_cam_level.h",
       "src/versus_sbase_actor_layout.h",
+      "src/versus_core_math.h",
       "src/versus_sbase_actor_array_link.cpp",
       "src/versus_sbase_hud_layout.h",
+      "src/versus_stacked_message.h",
       "src/versus_malloc.h",
       "src/versus_sbase_flash_grenade_link.cpp"
     ],
@@ -15887,7 +15976,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_check_result_users_ctx.obj src/versus_check_result_users.cpp"
       },
@@ -15903,6 +15993,7 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
+          "src/versus_stacked_message.h",
           "src/versus_malloc.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_actor_array_link_ctx.obj src/versus_sbase_actor_array_link.cpp"
@@ -15934,7 +16025,7 @@
     },
     "match": {
       "bytes_sha256": "75ca80fc50f6f7a20e479483a7270a946e7e4b457de5b23091604122fb4141ee",
-      "inputs_sha256": "caf46b3e6d2b37bd0ffc8895abfacd224b23764fc642947c9544e9405926a3cd"
+      "inputs_sha256": "ceddea9f94592f35e7badfa6d9fee2abaea8baa0022938b73ed7b066541117f8"
     }
   },
   {
@@ -17998,6 +18089,7 @@
       "src/versus_object_globals.h",
       "src/versus_core_name_table.h",
       "src/versus_core_output_device.h",
+      "src/versus_core_math.h",
       "src/versus_sbase_shotgun_pellets_users.cpp",
       "src/versus_vector_iterator_link.cpp",
       "src/versus_vector_iterator_users.cpp"
@@ -18141,6 +18233,7 @@
         "??1Member30@UnnamedClass30CE60@@QAE@XZ",
         "??1UnnamedClass30D6A0@@UAE@XZ",
         "??3@YAXPAX@Z",
+        "?ASMTransformFVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?AnyMemory@@YAXUFCheckResult@@@Z",
@@ -18151,14 +18244,14 @@
         "?EscapeMember@@YAXP8FCoords@@BE?AU1@ABUFRotator@@@Z@Z",
         "?FindAnimIndex@USkeletalMeshInstance@@QAEHVFName@@@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
-        "?GMath@@3UFGlobalMath@@A",
-        "?GMath_UnitX@@3ABUFVector@@B",
-        "?GMath_UnitY@@3ABUFVector@@B",
-        "?GMath_UnitZ@@3ABUFVector@@B",
-        "?GMath_UnitZ@@3PBUFVector@@B",
-        "?GMath_Zero@@3ABUFVector@@B",
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GIsScriptable@@3KA",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3UFConstantVector@@A",
+        "?GMath_UnitY@@3UFConstantVector@@A",
+        "?GMath_UnitZ@@3PBUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
+        "?GMath_Zero@@3UFConstantVector@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?InvRandMax@@3MB",
         "?IsA@UObject@@QBEKPAVUClass@@@Z",
@@ -19097,8 +19190,8 @@
         ]
       ],
       "symbols": {
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268453043,
-        "?GMath@@3UFGlobalMath@@A": 268453037,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268453044,
+        "?GMath@@3UFGlobalMath@@A": 268453038,
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268452224,
         "?PrivateStaticClass@AMover@@2VUClass@@A": 268453048,
         "?IsA@UObject@@QBEKPAVUClass@@@Z": 268453046,
@@ -19106,7 +19199,7 @@
         "?GMath_UnitZ@@3PBUFVector@@B": 268453041,
         "__real@42400000": 268456004,
         "__real@425c0000": 268456000,
-        "__imp__rand": 268453065,
+        "__imp__rand": 268453064,
         "?InvRandMax@@3MB": 268455940,
         "__real@3fe0000000000000": 268455992,
         "__real@3d89374c": 268455988,
@@ -19126,7 +19219,7 @@
         "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c": 268453317,
         "__real@447a0000": 268455960,
         "?eventPawnTakeDamage@AControllerEvents@@QAEXHPAVAPawn@@UFVector@@1EHH@Z": 268451424,
-        "?GIsScriptable@@3KA": 268453044,
+        "?GIsScriptable@@3KA": 268453037,
         "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z": 268450896
       },
       "constants": {
@@ -19212,7 +19305,8 @@
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
           "src/versus_core_name_table.h",
-          "src/versus_core_output_device.h"
+          "src/versus_core_output_device.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_core_math_link_ctx.obj src/versus_core_math_link.cpp"
       },
@@ -19257,7 +19351,7 @@
     },
     "match": {
       "bytes_sha256": "a74bb69af0e70b9b18e809ebeca53a880c93b253689d88a1b6e929f9c32fcb64",
-      "inputs_sha256": "2c076fdeed9db9d371830a0d6ab05514266f2b1a8c109997e8cf29bc13f785ee"
+      "inputs_sha256": "70af46e3fae373b5028eead3db68164a83dd1ea3df486abf2a995cd5cf3ae153"
     }
   },
   {
@@ -20001,6 +20095,7 @@
       "src/versus_check_result_users.cpp",
       "src/versus_player_cam_level.h",
       "src/versus_sbase_actor_layout.h",
+      "src/versus_core_math.h",
       "src/versus_torch_laser_beam.cpp",
       "src/versus_actor_trace_bone.cpp",
       "src/versus_actor_draw_scale_link.cpp",
@@ -20060,6 +20155,7 @@
         "??1FString@@QAE@XZ",
         "??4FString@@QAEAAV0@ABV0@@Z",
         "??XFCoords@@QAEAAU0@ABU0@@Z",
+        "?ASMTransformFVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?Add@FArray@@QAEHHH@Z",
@@ -20069,7 +20165,11 @@
         "?GFrameCounter@@3_JA",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3UFConstantVector@@A",
+        "?GMath_UnitY@@3UFConstantVector@@A",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?InvRandMax_41260@@3MB",
         "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z",
@@ -20139,10 +20239,10 @@
         ]
       ],
       "symbols": {
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268444591,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268444595,
         "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": 268440832,
         "??0FCheckResult@@QAE@MPAU0@@Z": 268440384,
-        "?GMath_Zero@@3PBUFVector@@B": 268444590,
+        "?GMath_Zero@@3PBUFVector@@B": 268444593,
         "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268440480,
         "__real@3f947ae147ae147b": 268447792,
         "?eventEventLocalMessage@ASWeaponDefense@@QAEXABVFString@@ME@Z": 268439664,
@@ -20181,7 +20281,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_check_result_users_ctx.obj src/versus_check_result_users.cpp"
       },
@@ -20197,7 +20298,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_torch_laser_beam_ctx.obj src/versus_torch_laser_beam.cpp"
       },
@@ -20213,7 +20315,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_trace_bone_ctx.obj src/versus_actor_trace_bone.cpp"
       },
@@ -20228,7 +20331,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_draw_scale_link_ctx.obj src/versus_actor_draw_scale_link.cpp"
       },
@@ -20243,7 +20347,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_player_cam_math_link_ctx.obj src/versus_player_cam_math_link.cpp"
       },
@@ -20258,14 +20363,18 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_object_is_a_link_ctx.obj src/versus_object_is_a_link.cpp"
       },
       {
         "id": "ctx-versus-vd3-item-0156",
         "inputs": [
-          "src/versus_vd3_item_0156.cpp"
+          "src/versus_vd3_item_0156.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd3_item_0156_ctx.obj src/versus_vd3_item_0156.cpp"
       },
@@ -20296,7 +20405,7 @@
     },
     "match": {
       "bytes_sha256": "14bdc445cc40df3463d70e87f6c130df4c8add02d2fa1b661635230ff300d5ea",
-      "inputs_sha256": "efd445016de65a65ca6d285a9aaacb53bf692d8c83053a9cd2f629eddad3ccf0"
+      "inputs_sha256": "47b47da819972d04e2178bc0e7c1d674f8e10b2760ce4b558f54478ad2a375cd"
     }
   },
   {
@@ -20389,6 +20498,7 @@
       "src/versus_check_result_users.cpp",
       "src/versus_player_cam_level.h",
       "src/versus_sbase_actor_layout.h",
+      "src/versus_core_math.h",
       "src/versus_torch_laser_beam.cpp",
       "src/versus_actor_trace_bone.cpp",
       "src/versus_actor_draw_scale_link.cpp",
@@ -20424,6 +20534,7 @@
         "??1FString@@QAE@XZ",
         "??4FString@@QAEAAV0@ABV0@@Z",
         "??XFCoords@@QAEAAU0@ABU0@@Z",
+        "?ASMTransformFVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?Add@FArray@@QAEHHH@Z",
@@ -20433,7 +20544,11 @@
         "?GFrameCounter@@3_JA",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3UFConstantVector@@A",
+        "?GMath_UnitY@@3UFConstantVector@@A",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?InvRandMax_41260@@3MB",
         "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z",
@@ -20510,7 +20625,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_check_result_users_ctx.obj src/versus_check_result_users.cpp"
       },
@@ -20526,7 +20642,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_torch_laser_beam_ctx.obj src/versus_torch_laser_beam.cpp"
       },
@@ -20542,7 +20659,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_trace_bone_ctx.obj src/versus_actor_trace_bone.cpp"
       },
@@ -20557,7 +20675,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_draw_scale_link_ctx.obj src/versus_actor_draw_scale_link.cpp"
       },
@@ -20572,7 +20691,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_player_cam_math_link_ctx.obj src/versus_player_cam_math_link.cpp"
       },
@@ -20587,14 +20707,18 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_object_is_a_link_ctx.obj src/versus_object_is_a_link.cpp"
       },
       {
         "id": "ctx-versus-vd3-item-0156",
         "inputs": [
-          "src/versus_vd3_item_0156.cpp"
+          "src/versus_vd3_item_0156.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd3_item_0156_ctx.obj src/versus_vd3_item_0156.cpp"
       },
@@ -20625,7 +20749,7 @@
     },
     "match": {
       "bytes_sha256": "a9a6772a39885d2473761740bc12177445d2ff7163754af7e1afa4f65fa3e5f5",
-      "inputs_sha256": "9babbbf597093a8d61775a39a1b62c802cadc87621791e8645a03b947b8014af"
+      "inputs_sha256": "bf4dd00796b06733b868d859287602eab7a642c492de100536870384f2e00f33"
     }
   },
   {
@@ -20647,6 +20771,7 @@
       "src/versus_check_result_users.cpp",
       "src/versus_player_cam_level.h",
       "src/versus_sbase_actor_layout.h",
+      "src/versus_core_math.h",
       "src/versus_torch_laser_beam.cpp",
       "src/versus_actor_trace_bone.cpp",
       "src/versus_actor_draw_scale_link.cpp",
@@ -20690,6 +20815,7 @@
         "??1FString@@QAE@XZ",
         "??4FString@@QAEAAV0@ABV0@@Z",
         "??XFCoords@@QAEAAU0@ABU0@@Z",
+        "?ASMTransformFVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?Add@FArray@@QAEHHH@Z",
@@ -20699,7 +20825,11 @@
         "?GFrameCounter@@3_JA",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3UFConstantVector@@A",
+        "?GMath_UnitY@@3UFConstantVector@@A",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?InvRandMax_41260@@3MB",
         "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z",
@@ -20784,7 +20914,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_check_result_users_ctx.obj src/versus_check_result_users.cpp"
       },
@@ -20800,7 +20931,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_torch_laser_beam_ctx.obj src/versus_torch_laser_beam.cpp"
       },
@@ -20816,7 +20948,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_trace_bone_ctx.obj src/versus_actor_trace_bone.cpp"
       },
@@ -20831,7 +20964,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_draw_scale_link_ctx.obj src/versus_actor_draw_scale_link.cpp"
       },
@@ -20846,7 +20980,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_player_cam_math_link_ctx.obj src/versus_player_cam_math_link.cpp"
       },
@@ -20861,14 +20996,18 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_object_is_a_link_ctx.obj src/versus_object_is_a_link.cpp"
       },
       {
         "id": "ctx-versus-vd3-item-0156",
         "inputs": [
-          "src/versus_vd3_item_0156.cpp"
+          "src/versus_vd3_item_0156.cpp",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd3_item_0156_ctx.obj src/versus_vd3_item_0156.cpp"
       },
@@ -20899,7 +21038,7 @@
     },
     "match": {
       "bytes_sha256": "c29c24e820568a2e40e6751be595367b1fac4757754436526016cf42160482c4",
-      "inputs_sha256": "73082e3dbd70bf24b81f8e93f4bf5c93255cf63d00ba843077f9b0f58dbb2fbd"
+      "inputs_sha256": "c1c9d610991d2838b615a6f1cda4b75b130c08a0d4287dda367d4c1ff26d6d3c"
     }
   },
   {
@@ -20912,7 +21051,8 @@
       "src/unreal_types.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_core_output_device.h"
+      "src/versus_core_output_device.h",
+      "src/versus_core_math.h"
     ],
     "rebuilt_symbol": "?execCheckForPawn@ASGadHeartBeatSensor@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -20934,6 +21074,7 @@
       ],
       "stubs": [
         "?Escape@@YAXPAX@Z",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?Vector@FRotator@@QAE?AUFVector@@XZ",
         "__fltused",
         "__imp_?GZeroVector@@3UFVector@@B"
@@ -20953,7 +21094,7 @@
         ]
       ],
       "symbols": {
-        "?Vector@FRotator@@QAE?AUFVector@@XZ": 268440209,
+        "?Vector@FRotator@@QAE?AUFVector@@XZ": 268440210,
         "?SafeNormalInPlace@FVector@@QAE?AU1@XZ": 268439552
       }
     },
@@ -20967,7 +21108,7 @@
     },
     "match": {
       "bytes_sha256": "93a146565b064fa74c57fe8951be6a753583ffba0d1b0b8fb5a9150ee49ae598",
-      "inputs_sha256": "28bf3077a543d5452941dee2c175e22e7178a897de8ab0d92ef74f503abf038b"
+      "inputs_sha256": "fee99213a4ad1027ac07496867fd5ff15b211e28c4e1375f22470a030e7d352f"
     }
   },
   {
@@ -21044,7 +21185,7 @@
         ]
       ],
       "symbols": {
-        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z": 268440151,
+        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z": 268440167,
         "__real@406fe00000000000": 268443648
       },
       "constants": {
@@ -21065,7 +21206,7 @@
     },
     "match": {
       "bytes_sha256": "2c77e7cd5ddb0c1a1860c962b027cd61fd386e1d0655bc61cb5a140bbb939c43",
-      "inputs_sha256": "33ab720de7d91d0ba8fd68e80627f798e4134e4634fc2df7f802c7d841da8761"
+      "inputs_sha256": "4e051b5e97c15635205beef791aa3f105ac141564e0ebf29a95c7be7381f4fc8"
     }
   },
   {
@@ -21455,10 +21596,10 @@
         ]
       ],
       "symbols": {
-        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z": 268440151,
+        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z": 268440167,
         "__real@00000000": 268443656,
         "?SetB0@AActor@@QAEXUFVector@@@Z": 268439792,
-        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": 268440147
+        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": 268440163
       },
       "constants": {
         "__real@00000000": 4
@@ -21478,7 +21619,7 @@
     },
     "match": {
       "bytes_sha256": "273100267c3c4db52d8cbdc230d59b1f85f46d322211957cbe9a24a1036038f6",
-      "inputs_sha256": "90cfdb3e2943f7e3d8ddce190ef3919caa32ff48b6008b0ccdae497f5f4d46e1"
+      "inputs_sha256": "c00e8ebeae948a2329263ed7a62a291156cb3c5d7ef3a301f86760a7614ac0e3"
     }
   },
   {
@@ -21665,6 +21806,7 @@
       "src/versus_actor_trace_bone.cpp",
       "src/versus_player_cam_level.h",
       "src/versus_sbase_actor_layout.h",
+      "src/versus_core_math.h",
       "src/versus_check_result_link.cpp",
       "src/versus_check_result_users.cpp"
     ],
@@ -21700,6 +21842,7 @@
       ],
       "stubs": [
         "?AnyMemory@@YAXUFCheckResult@@@Z",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?PointSegmentDist_52270@@YAMABUFVector@@00@Z",
         "?PrivateStaticClass@ASPawnAttaque@@2VUClass@@A",
         "__imp_?GMath_Zero@@3UFVector@@B"
@@ -21734,8 +21877,8 @@
         ]
       ],
       "symbols": {
-        "?PrivateStaticClass@ASPawnAttaque@@2VUClass@@A": 268441250,
-        "?PrivateStaticClass@ASPawnAttaque@@2VUClass@@A+0x10c": 268441518,
+        "?PrivateStaticClass@ASPawnAttaque@@2VUClass@@A": 268441251,
+        "?PrivateStaticClass@ASPawnAttaque@@2VUClass@@A+0x10c": 268441519,
         "__real@00000000": 268443660,
         "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z": 268440192,
         "__real@3f800000": 268443656
@@ -21758,7 +21901,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_trace_bone_ctx.obj src/versus_actor_trace_bone.cpp"
       },
@@ -21774,7 +21918,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_check_result_link_ctx.obj src/versus_check_result_link.cpp"
       },
@@ -21790,7 +21935,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_check_result_users_ctx.obj src/versus_check_result_users.cpp"
       }
@@ -21806,7 +21952,7 @@
     },
     "match": {
       "bytes_sha256": "39ea738200490679ee9fa97382ab9a9f716ea42ab1055cce6eac1cc2c9e919c6",
-      "inputs_sha256": "bef9b86f8927f0c8ea48591985f9088d05142d7874617e542b798b8b678dd762"
+      "inputs_sha256": "878b4d372f7ff7decef74d46b2a848342d5001e5714182b4948c909205126032"
     }
   },
   {
@@ -23261,6 +23407,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_sbase_actor_array_link.cpp",
       "src/versus_sbase_hud_layout.h",
+      "src/versus_stacked_message.h",
       "src/versus_sbase_grenade_script_call.cpp",
       "src/versus_sbase_devices_layout.h",
       "src/versus_travel_globals.h"
@@ -23320,6 +23467,7 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
+          "src/versus_stacked_message.h",
           "src/versus_malloc.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_actor_array_link_ctx.obj src/versus_sbase_actor_array_link.cpp"
@@ -23352,7 +23500,7 @@
     },
     "match": {
       "bytes_sha256": "cc517fa60732c185b6c13ed0c6c8bd176a7874d8d7b6d818a2cffedccdd114f8",
-      "inputs_sha256": "cd1356060cc30e0192b004628f3da89b4b9341fc5fad12228853f5d203793d43"
+      "inputs_sha256": "90f1f84190cf234e7d74ce0c7041ea07162209f288357552c64cad912e0edb0b"
     }
   },
   {
@@ -23372,6 +23520,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_sbase_actor_array_link.cpp",
       "src/versus_sbase_hud_layout.h",
+      "src/versus_stacked_message.h",
       "src/versus_sbase_chaff_grenade_link.cpp",
       "src/versus_sbase_grenade_script_call.cpp",
       "src/versus_sbase_devices_layout.h",
@@ -23575,6 +23724,7 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
+          "src/versus_stacked_message.h",
           "src/versus_malloc.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_actor_array_link_ctx.obj src/versus_sbase_actor_array_link.cpp"
@@ -23637,7 +23787,7 @@
     },
     "match": {
       "bytes_sha256": "32789184cc7d59b1f6b7b197b4788d3b6bd4f9b2f5b0f259dbc68e829650f7a7",
-      "inputs_sha256": "428ba84a58cbc6a534a9504b584aa4ba66b6546ca10a03d9e1ff67c156b9fcc9"
+      "inputs_sha256": "0ccf6af49fc41c74ea54f455242b1fc14f6c4d2e27f4872b64c67fa4241395ea"
     }
   },
   {
@@ -23657,6 +23807,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_sbase_actor_array_link.cpp",
       "src/versus_sbase_hud_layout.h",
+      "src/versus_stacked_message.h",
       "src/versus_sbase_grenade_script_call.cpp",
       "src/versus_sbase_devices_layout.h",
       "src/versus_travel_globals.h",
@@ -23803,6 +23954,7 @@
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
           "src/versus_core_property_globals.h",
+          "src/versus_stacked_message.h",
           "src/versus_malloc.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_sbase_actor_array_link_ctx.obj src/versus_sbase_actor_array_link.cpp"
@@ -23842,7 +23994,7 @@
     },
     "match": {
       "bytes_sha256": "47322c148ecd3bad05adff5312fbdc05754c1beb3d678649a1d7b45e5832ffb4",
-      "inputs_sha256": "62cfd89bdcb8ccd023fdd17be28cc57509dc6e962e935d559854f745a29acffa"
+      "inputs_sha256": "e4eea53b7ebf615625e3dc5b5633959f714a6e99a4e0a3515d561af0f65ef359"
     }
   },
   {
@@ -24142,7 +24294,7 @@
     },
     "match": {
       "bytes_sha256": "c8dfe29795ac6f16638b14f5f71073dc804e3fa2f6d9ec6ea77d6dcc56a6d7f4",
-      "inputs_sha256": "cf10004773e804ee4cb6d4dbfce08ae9e4f79d325c5f807e85090249c6554863"
+      "inputs_sha256": "4910f1a0f94da2484d82c7221fdef8b4f24fe9e131e39ecdb518ff55f3478c83"
     }
   },
   {
@@ -24240,7 +24392,7 @@
     },
     "match": {
       "bytes_sha256": "dd1f13f01a0570c7def66d4f33c3ce6e210ee2b113732f704a519e93be9f46fb",
-      "inputs_sha256": "33e4413a92552b4f71061c7fe67f0eb44e85827a72d2f776208ce2fed90d1a90"
+      "inputs_sha256": "562f31b0a0ed6bd422671fc78ea038c9c9517598569b325067dd3ecbec3c3f97"
     }
   },
   {
@@ -24388,7 +24540,7 @@
     },
     "match": {
       "bytes_sha256": "5c912c6905f001e44d84fe0321e7d44dccc653a425c540197d4d3478edaa097f",
-      "inputs_sha256": "92335ef0592c9d72b00a3a9c7752e8df1090cf734046eb6fbcca2120e725a97d"
+      "inputs_sha256": "b62a645293a6600ef5d7dc00e2558f6e1a24e97f44cf506eec89c792b477b86f"
     }
   },
   {
@@ -24496,7 +24648,7 @@
     },
     "match": {
       "bytes_sha256": "9dedb13305aabf1cb339a87909547a9ebc5b5e8304e3cb2a29cd1ce5ac097872",
-      "inputs_sha256": "87129bf5289f4d21725fab848c8f08a309bd9d792024c4de48af1eb8541dbd0f"
+      "inputs_sha256": "7ae9f7998e9f10fb717e44008b5c94526eaf1af61378496c1e71c143e763e838"
     }
   },
   {
@@ -24594,7 +24746,7 @@
     },
     "match": {
       "bytes_sha256": "5c912c6905f001e44d84fe0321e7d44dccc653a425c540197d4d3478edaa097f",
-      "inputs_sha256": "d88ab0e65d3c7c8d3ebb71fd22a4771cbc61abc0e91d81e2f1d4c39941492d51"
+      "inputs_sha256": "6e4597bb886999468b217ea859841d09f3b40cd325be58b69f5b146d4d6c8ce9"
     }
   },
   {
@@ -24697,7 +24849,7 @@
     },
     "match": {
       "bytes_sha256": "53fc096150943816acf78ce0a79ff7bd607d29e36873d93f35813a9cc3c84d4a",
-      "inputs_sha256": "0e334dd8a2bad30fc695823d1c9db18df55f80407167c5f4803b9680d248e692"
+      "inputs_sha256": "9b253220bfa054db5c495def1eb6c3e317676d7eef58db643ff2b97a23bd54f2"
     }
   },
   {
@@ -24800,7 +24952,7 @@
     },
     "match": {
       "bytes_sha256": "2548a04991a8c21d3ea89ed6d95fb4e761109534c13c225812e1f5a5a1f84276",
-      "inputs_sha256": "e95bf665124e3b45f9f49ca5df04471e94777f5121b29fffbf9877b91105be8f"
+      "inputs_sha256": "1d72c43e318d8a339d25ce4b25a890a3674fc6641987e2c4aa9fe1c6342645df"
     }
   },
   {
@@ -25018,7 +25170,7 @@
     },
     "match": {
       "bytes_sha256": "b41e3fade0f5694a1f9bcc58363bbb94784247f7de1e3cefb4a29f0304dab51d",
-      "inputs_sha256": "43d452b2b5def5d1bae8ecd9aa51e63b3be46d58b5cbea652df2cbb7b1105630"
+      "inputs_sha256": "c54f4d27d2047098c2ad4c868cb30720dd3cf0c787ce76c4decaa803fa6afc25"
     }
   },
   {
@@ -25131,7 +25283,7 @@
     },
     "match": {
       "bytes_sha256": "3c6a5c8f8e24bdbc2182f09462cda804430c6cb377a72c7a5231c37e96bd3e7a",
-      "inputs_sha256": "5f68ab8d6d63a5a62a2a67b336bc38e184f6c76818cbec632b7b6d3c4d12ef57"
+      "inputs_sha256": "2c4dbb07e9055361fd77a9339a2b70146ec14b835afb645c4bd352d6106a9f3c"
     }
   },
   {
@@ -25216,7 +25368,7 @@
     },
     "match": {
       "bytes_sha256": "84caa1746cff144f190686500417b8a47f0a6049c16dd3ccb1252ed004cc40f9",
-      "inputs_sha256": "92f4c32473189f3d57d1b530d01610339a5126073d41a27167285f0fe74943c1"
+      "inputs_sha256": "1d8c7217c834b24d48f9ddc0509c3080f0b1fc5e3585d7ee191bbca5f20a6937"
     }
   },
   {
@@ -25324,7 +25476,7 @@
     },
     "match": {
       "bytes_sha256": "e7ff59fd09d71a03ef47c139fc73c9c58323374309914b4f9e9931e00cf014e0",
-      "inputs_sha256": "662b163017d12b2e0ada0997c9507838981b533347dba197b3d552f806b583b0"
+      "inputs_sha256": "be29599cead5a2b411518ac5a1af5e0932479ed3c92cfd6ef6c64a0846ded7a9"
     }
   },
   {
@@ -25452,7 +25604,7 @@
     },
     "match": {
       "bytes_sha256": "f6acb81206fe6debee3ff090e74020d6c4cd9bdd2e7b41079eecb7dcd40623fb",
-      "inputs_sha256": "cffba807c1f8044af6386e7dc4597416fdeef5c9ea016fa41e74112dfcdd04f9"
+      "inputs_sha256": "89107c77b8e71ebbd36efce669b863f31613f24efec186c596d2e085559c0f6e"
     }
   },
   {
@@ -25560,7 +25712,7 @@
     },
     "match": {
       "bytes_sha256": "ccf8fc4b334b7c23f7c79d31496c3f695234d49a44db2cf43177052cc4d91511",
-      "inputs_sha256": "252cf483d438e1a1979a0787aa8e6d18207fc1c0ea9329a75561747371389913"
+      "inputs_sha256": "91d8fc1aece12028a5eccba4eb735b57c52a93ea3afed5a28335ddaeb96f2dba"
     }
   },
   {
@@ -25645,7 +25797,7 @@
     },
     "match": {
       "bytes_sha256": "78d17f6bf890daadfc0683943fa030cb11697a477fb4cd419011432f62de472e",
-      "inputs_sha256": "d3c0e24d24ac66645c1367619245bf7d2a66a70cdcbb1e9b9587caabf84828a3"
+      "inputs_sha256": "042aa99ef8c2d20f9bef776e5c07fce80f5e365c48a01089c7e0a3e14ca6719c"
     }
   },
   {
@@ -25763,7 +25915,7 @@
     },
     "match": {
       "bytes_sha256": "4a00a811cbce45772a5caa754e72b68cb96dfe1c92fead68aba24fc500b2e22f",
-      "inputs_sha256": "9a8fbc2f7a170833943453f849834cfdd3259ca7c047349da732e0ac5fae3ffd"
+      "inputs_sha256": "3cc0ed5f37980211bf1dca2600ccd4443c621934f66adaa36b028f5d38c1469e"
     }
   },
   {
@@ -25926,7 +26078,7 @@
     },
     "match": {
       "bytes_sha256": "60c1b99dc828888fe006a00f07f8bab77414257146b4d403014f953eb5e7d7db",
-      "inputs_sha256": "dd75c3e451d03e503c0367e8b3e4714b53939e6ef2e162c7876da77dadbb1737"
+      "inputs_sha256": "3dac57d0d0266945f83ec1ad98ff1eda67817f3449d27730f0796d1048e2bbe3"
     }
   },
   {
@@ -25943,6 +26095,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_core_class_flags.h",
       "src/versus_core_property_globals.h",
+      "src/versus_core_math.h",
       "src/versus_sbase_interaction_manager_link.cpp"
     ],
     "rebuilt_symbol": "?execRemoveInteractionObj@ASInteractionManager@@QAEXAAUFFrame@@QAX@Z",
@@ -26079,7 +26232,8 @@
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
           "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h"
+          "src/versus_core_property_globals.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_interaction_manager_link_ctx.obj src/versus_sbase_interaction_manager_link.cpp"
       }
@@ -26094,7 +26248,7 @@
     },
     "match": {
       "bytes_sha256": "ac2f9edbf7418674653027864ea72ee2bf29abf8b4de07b6f955a4efdb8cd2cb",
-      "inputs_sha256": "62dcdabce497b00c4002a0840a4c3a9df66f314733b1e6bb55556bd678522372"
+      "inputs_sha256": "8873a1931316ae66b6c13a80132ba536ec3ddff7690ea2fb10bf586c3ca0a66b"
     }
   },
   {
@@ -26816,7 +26970,8 @@
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
       "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h"
+      "src/versus_core_property_globals.h",
+      "src/versus_core_math.h"
     ],
     "rebuilt_symbol": "?execNotifyChildTaken@ASMission@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -26931,7 +27086,7 @@
     },
     "match": {
       "bytes_sha256": "13d32550946d1ebb726b5adc1ec60b00497d29ede2f665627ece224af69a32de",
-      "inputs_sha256": "e71e4d8db74c1bce61f7373c5fbddccdf6da5780eda20c4980c92d5e44776ce1"
+      "inputs_sha256": "a218a785363f944058be56cbb3c7fc83837840aef748a6214b17158b1d6fc72d"
     }
   }
 ]

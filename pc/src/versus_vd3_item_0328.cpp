@@ -29,6 +29,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -170,15 +171,6 @@ public:
         }
         return Ar;
     }
-};
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
 };
 
 #pragma pack(push, 4)

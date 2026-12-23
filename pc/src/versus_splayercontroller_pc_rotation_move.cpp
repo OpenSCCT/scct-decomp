@@ -1,5 +1,6 @@
 // versus_splayercontroller_pc_rotation_move.cpp -- the server takes a client movement that has only
 // its position and the rotation of the player controller
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_server_move_layout.h"
 
 // SBase.SPlayerController.MyServerMoveWithPCRot

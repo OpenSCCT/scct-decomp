@@ -12,6 +12,7 @@
 #include "versus_core_archive.h"
 #include "versus_core_field_iterator.h"
 #include "versus_fast_math_tables.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -35,24 +36,6 @@ template<class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 template<class T> inline T Clamp(const T X, const T Min, const T Max) { return X < Min ? Min : X < Max ? X : Max; }
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
 struct FCompressedPosition
 {
     FVector Location;

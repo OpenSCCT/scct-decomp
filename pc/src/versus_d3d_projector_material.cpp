@@ -1,6 +1,7 @@
 // versus_d3d_projector_material.cpp -- the Direct3D render interface's setup of a projector: the
 // projected texture over the base material, with the mask, the gradient and the backface test.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_stages.h"
 #include "versus_d3d8_interfaces.h"
 

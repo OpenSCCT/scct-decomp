@@ -2,4 +2,4 @@
 
 #include "versus_srp_window.h"
 
-template class _STL::record_vector<SrpWindowSlot>;
+template class _STL::vector<SrpWindowSlot, ExtAlloc::Allocator<SrpWindowSlot> >;

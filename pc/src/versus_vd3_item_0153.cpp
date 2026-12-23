@@ -1,25 +1,16 @@
 // Work item 0153: FVector / FCoords inline helpers (Unreal Engine 2 UnMath.h),
 // RVA 0x40780-0x40903.
+#define VERSUS_COORDS_AXES_CALLED   // retail calls the copy out of line
+#define VERSUS_COORDS_COPY_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SIZE_SQUARED_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
-
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FLOAT SizeSquared() const;
-    UBOOL IsZero() const;
-    FVector UnsafeNormal() const;
-};
 
 #pragma auto_inline(off)
 // 0x40780 (LTCG: this in EAX)
@@ -40,17 +31,6 @@ FVector FVector::UnsafeNormal() const
     FLOAT Scale = 1.f / appSqrt(X * X + Y * Y + Z * Z);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
-
-class FCoords
-{
-public:
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ);
-    FCoords(const FCoords &Other);
-};
 
 // 0x40830
 FCoords::FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)

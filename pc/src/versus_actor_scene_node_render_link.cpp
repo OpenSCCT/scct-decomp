@@ -1,6 +1,7 @@
 // versus_actor_scene_node_render_link.cpp -- link context for versus_actor_scene_node_render.cpp:
 // the functions it calls, so that link-time code generation gives them the register conventions of
 // the executable. Nothing here is counted.
+#define VERSUS_BOX_CENTER_CALLED   // retail calls the copy out of line
 #include "versus_actor_scene_node_render.h"
 #include "versus_malloc.h"
 

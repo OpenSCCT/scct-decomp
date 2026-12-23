@@ -2,19 +2,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FLOAT PlaneDot(const FVector &P) const
-    {
-        return X * P.X + Y * P.Y + Z * P.Z - W;
-    }
-};
+#include "versus_core_math.h"
 
 inline FLOAT FBoxPushOut(const FVector &Normal, const FVector &Size)
 {

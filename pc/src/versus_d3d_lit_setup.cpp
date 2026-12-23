@@ -49,7 +49,7 @@ FD3DUnlitSetup::EnableLighting
 void FD3DUnlitSetup::EnableLighting(FD3DRenderInterface *RI, UBOOL UseDynamic, UBOOL UseStatic,
     FBaseTexture *Lightmap, UBOOL LightingOnly, FSphere LitSphere)
 {
-    FD3DLitSetup::EnableLighting(RI, 0, 0, 0, 0, FSphere(*GMath_Zero, 0.f));
+    FD3DLitSetup::EnableLighting(RI, 0, 0, 0, 0, FSphere(GMath_Zero, 0.f));
 }
 
 // Scaffolding for the link, not part of the unit.
@@ -58,6 +58,6 @@ void Escape(const void *Pointer);
 void Driver_lit_setup(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     Setups[0] = new(L"D3DMaterialState") FD3DUnlitSetup;
 }

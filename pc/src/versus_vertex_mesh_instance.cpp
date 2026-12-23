@@ -68,7 +68,7 @@ void UVertMeshInstance::SetScale(FVector NewScale)
     UVertMesh *VertMesh = GetVertMesh();
     VertMesh->Scale = NewScale;
     VertMesh->LODStrength = Max(Abs(VertMesh->Scale.X), Max(Abs(VertMesh->Scale.Y), Abs(VertMesh->Scale.Z)))
-                            * VertMesh->BoundingSphere.Radius * 0.0078125f;
+                            * VertMesh->BoundingSphere.W * 0.0078125f;
 }
 
 // UVertMeshInstance::IsAnimating

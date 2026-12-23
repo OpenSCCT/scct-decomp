@@ -7,29 +7,9 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector SafeNormal() const;                             // 0x50d30
-};
-extern const FVector &GMath_Zero;
-extern const FVector &GMath_UnitZ;
 __declspec(dllimport) extern const FVector GDownVector;
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &InNormal, FLOAT InW) : FVector(InNormal), W(InW) {}
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-};
 
 class FArray {
 public:

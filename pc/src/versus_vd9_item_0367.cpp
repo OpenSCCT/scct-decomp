@@ -16,20 +16,9 @@
 // that and the callee stand-in bodies are scaffolding.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 #define NULL 0
-
-struct FVector { FLOAT X, Y, Z; };
-
-class FMatrix
-{
-public:
-    FLOAT M[4][4];
-    static FMatrix Identity;
-    FLOAT Determinant() const throw();
-    FMatrix Inverse() const throw();
-    FMatrix operator*(const FMatrix &Other) const throw();
-};
 
 struct FPointRegion { void *Zone; INT iLeaf; BYTE ZoneNumber; };
 

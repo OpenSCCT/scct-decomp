@@ -5,24 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_render_globals.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-};
-
-struct FSphere : public FPlane {};
+#include "versus_core_math.h"
 
 inline FLOAT Square(FLOAT F) { return F * F; }
 

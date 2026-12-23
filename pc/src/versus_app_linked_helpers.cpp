@@ -1,7 +1,7 @@
 // versus_app_linked_helpers.cpp -- small helpers whose arguments the link passes in registers
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 
 extern "C" {
 __declspec(dllimport) double __cdecl atof(const char *Text);

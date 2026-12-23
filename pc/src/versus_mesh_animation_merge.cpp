@@ -3,34 +3,13 @@
 #include "versus_unreal_object.h"
 #include "versus_app_memzero.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 class FOutputDevice;
 extern FOutputDevice *GError;
 
 inline void *operator new(unsigned int, void *Memory) { return Memory; }
 inline void operator delete(void *, void *) {}
-
-class FVector {
-public:
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-
-    FVector() {}
-};
-
-// Set once at start-up.
-extern const FVector &GMath_Zero;
-
-struct FQuat {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-    FLOAT W;
-
-    FQuat() {}
-    FQuat(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
-};
 
 class FArray {
 public:
@@ -332,9 +311,9 @@ void UMeshAnimation::MergeBones(UMeshAnimation *Other, UMesh *Mesh)
             if (Old < 0) {
                 FVector Position;
                 FQuat Orientation(0.0f, 0.0f, 0.0f, 0.0f);
-                Position.X = GMath_Zero.X;
-                Position.Y = GMath_Zero.Y;
-                Position.Z = GMath_Zero.Z;
+                Position.X = GMath_Zero.Vector->X;
+                Position.Y = GMath_Zero.Vector->Y;
+                Position.Z = GMath_Zero.Vector->Z;
                 if (Mesh) {
                     USkeletalMeshInstance *Instance =
                         (USkeletalMeshInstance *)Mesh->MeshGetDefaultInstance();

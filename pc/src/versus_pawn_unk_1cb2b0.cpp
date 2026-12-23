@@ -2,10 +2,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
+#include "versus_core_math.h"
 
 // The virtual functions below the one this unit calls are not identified.
 class UObject {

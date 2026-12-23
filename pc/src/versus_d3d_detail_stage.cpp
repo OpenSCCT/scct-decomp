@@ -1,6 +1,7 @@
 // versus_d3d_detail_stage.cpp -- the detail texture of a material, as one more stage of the current
 // pass or as a pass of its own.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_stages.h"
 
 /*

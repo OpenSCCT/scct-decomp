@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double X);
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Buf, unsigned int Count,
@@ -15,9 +16,6 @@ inline INT appRound(FLOAT F)
 }
 
 struct FGuid;
-struct FColor {
-    BYTE B, G, R, A;
-};
 
 class FArray {
 public:

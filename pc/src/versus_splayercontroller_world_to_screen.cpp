@@ -1,4 +1,6 @@
 // versus_splayercontroller_world_to_screen.cpp -- where a player sees a point of the level
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_ADD_TO_CALLED   // retail calls the copy out of line
 #include "versus_splayercontroller_control_layout.h"
 
 // Finds where on the screen of the player a point of the level is drawn. Named after the native

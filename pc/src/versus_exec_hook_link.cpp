@@ -9,6 +9,7 @@
 #include "versus_core_names.h"
 #include "versus_core_feedback_context.h"
 #include "versus_object_globals.h"
+#include "versus_core_math.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -58,14 +59,6 @@ public:
 
 inline DOUBLE appSqrt(DOUBLE Value) { return sqrt(Value); }
 inline FLOAT Square(FLOAT A) { return A * A; }
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FLOAT Size() const { return appSqrt(SizeSquared()); }
-};
 
 void appFailAssert();
 

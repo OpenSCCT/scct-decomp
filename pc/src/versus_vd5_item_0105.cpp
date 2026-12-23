@@ -1,8 +1,13 @@
 // Work item 0105 (Versus RVA 0xb0150-0xb05f6).
 // 0xb0150 AActor::execMakeNoise (enhanced annotation). Field offsets follow
 // the retail code; names after Unreal Engine 2 where the role is evident.
+#define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_PLUS_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 struct FFrame;
@@ -101,14 +106,6 @@ void Driver_b0150()
 // 0xb03c0: ASPawnAttaque vtable slot 27 (reflected vtable 0x2f9ec8). Name not
 // recovered; it scales a delay by the distance between this pawn and Other
 // after extrapolating both along their velocities.
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector operator+(const FVector &V) const;      // 0x405a0
-    FVector operator-(const FVector &V) const;      // 0x405d0
-    FLOAT Size() const;                             // 0x40750
-    friend FVector operator*(FLOAT Scale, const FVector &V); // 0x40570
-};
 
 class AController_b03c0
 {
@@ -157,7 +154,6 @@ FLOAT ASPawnAttaque::Unnamed_b03c0(ASPawnAttaque *Other, FLOAT Delay, FLOAT Lead
 // Start in EAX, `this` (unused) on the stack, then the four floats.
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 
 struct FVec3
 {

@@ -5,6 +5,7 @@
 #define VERSUS_LIGHT_MAP_SAMPLES_H
 
 #include "versus_mem_stack.h"
+#include "versus_core_math.h"
 
 class AActor;
 
@@ -18,23 +19,6 @@ public:
 template <class T> class TArray : public FArray {
 public:
     T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    void operator+=(FColor C);              // 0x121880
-};
-
-struct FPlane {
-    FLOAT X, Y, Z, W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
-    FPlane operator*(FLOAT Scale) const
-    {
-        return FPlane(X * Scale, Y * Scale, Z * Scale, W * Scale);
-    }
 };
 
 // The samples of a light map one light reaches: a bit for each.

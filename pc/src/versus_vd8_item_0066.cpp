@@ -4,20 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-};
-
-struct FSphere : public FVector {
-    FLOAT W;
-};
+#include "versus_core_math.h"
 
 // Neutral name for the 8-byte element with non-trivial ctor/dtor at +0x24 of UnnamedStruct_138f90.
 struct UnnamedElem_138f90 {

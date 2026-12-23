@@ -7,6 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -15,35 +16,10 @@ typedef unsigned __int64 QWORD;
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-};
-
-struct FBox {
-    FVector Min, Max;
-
-    UBOOL IsValid() const { return Min.X - Max.X != 1.f; }
-    FBox ExpandBy(FLOAT W) const;                           // RVA 0x81a70
-};
-
 extern "C" __declspec(dllimport) int __cdecl rand();
 inline FLOAT appFrand() { return rand() * (1.f / 32768.f); }
 
-// A random range. This build stores the upper bound first.
-struct FRange {
-    FLOAT Max, Min;
-
-    FLOAT GetRand() const { return Min + (Max - Min) * appFrand(); }
-};
+inline FLOAT FRange::GetRand() const { return Max + (Min - Max) * appFrand(); }
 
 class FArray {
 public:

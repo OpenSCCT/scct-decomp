@@ -1,32 +1,20 @@
 // versus_primitive_line_check.cpp -- a line against an actor's collision cylinder
+#define VERSUS_VECTOR_PLUS_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_TIMES_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 
 template<class T> inline T Square(const T A) { return A * A; }
 template<class T> T Min(const T A, const T B);              // 0xc880
 template<class T> T Max(const T A, const T B);              // 0xc860
 template<class T> T Clamp(const T X, const T Low, const T High); // 0x4f040
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const;              // 0x405a0
-    FVector operator-(const FVector &V) const;              // 0x405d0
-    FVector operator*(FLOAT Scale) const;                   // 0x40600
-    FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    UBOOL Normalize();                                      // 0x4f7a0
-    FVector SafeNormal() const;                             // 0x50d30
-};
-
-__declspec(dllimport) extern const FVector GMath_UnitZ;     // (0, 0, 1)
 __declspec(dllimport) extern const FVector GDownVector;     // (0, 0, -1)
 
 class UMaterial;

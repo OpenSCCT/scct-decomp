@@ -3,6 +3,7 @@
 // by the script frame and result pointer on the stack.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 struct Frame;
@@ -23,17 +24,6 @@ static __forceinline void step(Frame *frame, void *result)
     unsigned int opcode = *frame->code++;
     DISPATCH[opcode](receiver, opcode, frame, result);
 }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector SafeNormal() const; // 0x50d30; LTCG passes the result in ecx, this in edx
-};
 
 HANDLER(execMirrorVectorByNormal, FVector)
 {

@@ -4,6 +4,7 @@
 // The bodies are those of 0x1ac370, 0x1b2b80, 0x1b2b10 and 0x1b2be0. MoveOnServer takes the button
 // before the time and the acceleration: only then do its callers evaluate their arguments the way
 // retail does. Never a unit of its own.
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_server_move_layout.h"
 
 // Moves the pawn for one step of the client's movement, then rounds its acceleration the way the

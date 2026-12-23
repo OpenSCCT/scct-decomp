@@ -1,4 +1,6 @@
-#include "versus_merc_hud.h"
+#include "versus_build.h"
+#include "versus_arrays.h"
+#include "versus_player_hud_classes.h"
 #include "versus_level_trace_vector.h"
 
 bool MercHud::UpdateRadarIcon(FVector Location, FLOAT Sine, FLOAT Cosine, INT Team, INT Index)

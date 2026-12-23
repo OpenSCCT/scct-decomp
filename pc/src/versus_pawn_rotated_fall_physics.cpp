@@ -1,4 +1,5 @@
 // versus_pawn_rotated_fall_physics.cpp -- falling of a pawn whose animation moves its root
+#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #include "versus_pawn_fall_layout.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
@@ -61,7 +62,7 @@ void ASBasePawn::physFallingRotated(FLOAT DeltaTime, INT Iterations, FRotator De
                         && Velocity.Z < -800.0) {
                         FCheckResult Hit(1.f);
                         GetLevel()->SingleLineCheck(Hit, this, Location, Other->Location, 0x29f,
-                                                    *GMath_Zero);
+                                                    GMath_Zero);
                         if (Hit.Time == 1.f || Hit.Actor == Other) {
                             if (Other->bStickySkinned)
                                 Controller->eventStickyBlast(Base);
@@ -92,11 +93,11 @@ void ASBasePawn::physFallingRotated(FLOAT DeltaTime, INT Iterations, FRotator De
         ((ASPlayerController *)Controller)->fZMaxFalling = Location.Z;
 }
 
-void Escape(const FVector **);
+void Escape(void *);
 
 // Scaffolding for the link, not part of the unit.
 void Driver_PhysFallingRotated(ASBasePawn *Pawn, FLOAT DeltaTime, FRotator *Turn)
 {
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     Pawn->physFallingRotated(DeltaTime, 0, *Turn);
 }

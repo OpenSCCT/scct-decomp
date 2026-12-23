@@ -1,6 +1,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_memory.h"
+#include "versus_core_math.h"
 
 typedef unsigned int UINT;
 
@@ -12,48 +13,8 @@ struct FOctreeNode;
 struct FOctreeNodeBounds;
 class FCollisionOctree;
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-
-    inline FVector() {}
-    inline FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    inline FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-
-    inline FVector operator+(const FVector &V) const
-    {
-        return FVector(X + V.X, Y + V.Y, Z + V.Z);
-    }
-
-    inline FVector operator-(const FVector &V) const
-    {
-        return FVector(X - V.X, Y - V.Y, Z - V.Z);
-    }
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-
 extern FVector *GBoxInitMin;
 extern FVector *GBoxInitMax;
-
-struct FBox
-{
-    FVector Min;
-    FVector Max;
-
-    FBox() {}
-    FBox(const FVector &InMin, const FVector &InMax);
-
-    FBox &operator+=(const FVector &Other);
-
-    inline UBOOL IsValid() const
-    {
-        return (Min.X - Max.X) != 1.0f;
-    }
-};
 
 template<class T> inline T MinVal(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T MaxVal(const T A, const T B) { return (A >= B) ? A : B; }

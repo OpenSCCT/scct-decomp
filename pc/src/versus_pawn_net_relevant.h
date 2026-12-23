@@ -8,22 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-(const FVector &V) const;
-    FLOAT Size() const;
-    FLOAT SizeSquared() const;
-};
-
-struct FSphere : public FVector {
-    FLOAT W;
-
-    FSphere() {}
-};
+#include "versus_core_math.h"
 
 class AActor;
 class APawn;

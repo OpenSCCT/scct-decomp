@@ -13,6 +13,7 @@
 #include "versus_scene_list.h"
 #include "versus_core_names.h"
 #include "versus_core_name_table.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -43,30 +44,7 @@ class FLevelSceneNode;
 class FDynamicActor;
 class FDynamicLight;
 class FRenderInterface;
-class FMatrix;
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
-};
-
-struct FBox {
-    FBox() {}
-    FBox(const FBox &Other)
-        : Min(Other.Min.X, Other.Min.Y, Other.Min.Z), Max(Other.Max.X, Other.Max.Y, Other.Max.Z)
-    {
-    }
-    FBox &operator+=(const FBox &Other);                    // 0x86830
-    FBox operator+(const FBox &Other) const;                // 0x867c0
-    FVector Min, Max;
-};
-struct FSphere {
-    FVector Center;
-    FLOAT Radius;
-};
 FArchive &operator<<(FArchive &Ar, FBox &Bound);            // 0x860d0
 FArchive &operator<<(FArchive &Ar, FSphere &Sphere);        // 0x86060
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &Array);

@@ -10,6 +10,7 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -45,23 +46,6 @@ public:
     FString(const TCHAR *Text);
     FString(const FString &Other);
     ~FString();
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-};
-extern const FVector &GMath_Zero;   // the zero vector
-
-// Angles in units of 1/65536 of a turn.
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
 };
 
 class FOutputDevice {

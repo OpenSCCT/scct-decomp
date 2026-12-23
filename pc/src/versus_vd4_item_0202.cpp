@@ -2,8 +2,10 @@
 // Core math (UnMath.h): FQuat::Normalize, AlignFQuatWith, SlerpQuat,
 // FMatrix plane constructor, FMatrix::operator*= and FMatrix::TransformFPlane.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -11,24 +13,9 @@ extern "C" double __cdecl sqrt(double);
 FLOAT appAcos(FLOAT A);   // RVA 0x40290
 FLOAT appSin(FLOAT A);    // RVA 0x402a0
 
-inline FLOAT appSqrt(FLOAT A) { return (FLOAT)sqrt(A); }
 inline FLOAT Square(FLOAT A) { return A * A; }
 
 #define DELTA (0.00001f)
-
-struct FPlane
-{
-    FLOAT X, Y, Z, W;
-    FPlane() {}
-    FPlane(const FPlane &P) : X(P.X), Y(P.Y), Z(P.Z), W(P.W) {}
-};
-
-struct FQuat
-{
-    FLOAT X, Y, Z, W;
-    FQuat() {}
-    UBOOL Normalize();
-};
 
 // RVA 0x4f940
 UBOOL FQuat::Normalize()
@@ -97,23 +84,25 @@ FQuat SlerpQuat(const FQuat &quat1, const FQuat &quat2, FLOAT slerp)
 
 #pragma optimize("", on)
 
-struct FMatrix
-{
-    union
-    {
-        struct { FPlane XPlane, YPlane, ZPlane, WPlane; };
-        FLOAT M[4][4];
-    };
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    void operator*=(const FMatrix &Other);
-    FPlane TransformFPlane(const FPlane &P) const;
-};
-
 // RVA 0x4fbc0 (LTCG: this in EAX, InZ in EDX, InW in ECX, InX and InY on the stack).
 FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
-    : XPlane(InX), YPlane(InY), ZPlane(InZ), WPlane(InW)
 {
+    M[0][0] = InX.X;
+    M[0][1] = InX.Y;
+    M[0][2] = InX.Z;
+    M[0][3] = InX.W;
+    M[1][0] = InY.X;
+    M[1][1] = InY.Y;
+    M[1][2] = InY.Z;
+    M[1][3] = InY.W;
+    M[2][0] = InZ.X;
+    M[2][1] = InZ.Y;
+    M[2][2] = InZ.Z;
+    M[2][3] = InZ.W;
+    M[3][0] = InW.X;
+    M[3][1] = InW.Y;
+    M[3][2] = InW.Z;
+    M[3][3] = InW.W;
 }
 
 // RVA 0x4fc30 (LTCG: this in ECX, Other in EAX).

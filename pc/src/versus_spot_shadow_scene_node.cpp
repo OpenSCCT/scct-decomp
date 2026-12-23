@@ -2,32 +2,14 @@
 // render pass (Versus)
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-};
 
 struct FConvexVolume {
     FPlane BoundingPlanes[32];
     INT NumPlanes;
 
     FConvexVolume() {}
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
 };
 
 class FRenderInterface {

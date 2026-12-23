@@ -2,6 +2,7 @@
 //
 // Link context: these bodies give the calls their register conventions. Each one is recorded in a
 // unit of its own at the RVA given above it.
+#define VERSUS_VECTOR_SCALE_BY_CALLED   // retail calls the copy out of line
 #include "versus_flicfloc_emitter_types.h"
 
 extern "C" double __cdecl sqrt(double);
@@ -46,13 +47,13 @@ __declspec(noinline) FLOAT appSRand()
 inline FLOAT InlineFrand() { return rand() * (1.0f / 32768.0f); }
 
 // RVA 0xaf020
-__declspec(noinline) FLOAT FRange::GetRand()
+__declspec(noinline) FLOAT FRange::GetRand() const
 {
     return Max + (Min - Max) * InlineFrand();
 }
 
 // RVA 0xaf050
-__declspec(noinline) FVector FRangeVector::GetRand()
+__declspec(noinline) FVector FRangeVector::GetRand() const
 {
     FLOAT RandomZ = InlineFrand();
     FLOAT RandomY = InlineFrand();
@@ -62,13 +63,13 @@ __declspec(noinline) FVector FRangeVector::GetRand()
 }
 
 // RVA 0xb2a00
-__declspec(noinline) inline FLOAT FRange::Size()
+__declspec(noinline) inline FLOAT FRange::Size() const
 {
     return ::Max(Min, Max) - ::Min(Min, Max);
 }
 
 // RVA 0xb2a40
-__declspec(noinline) FLOAT FRange::GetMin()
+__declspec(noinline) FLOAT FRange::GetMin() const
 {
     return ::Min(Min, Max);
 }

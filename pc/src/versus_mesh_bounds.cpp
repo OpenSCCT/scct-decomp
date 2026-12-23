@@ -4,23 +4,9 @@
 // versus_vd5_item_0125.cpp; the box and the sphere are told apart by the size copied.
 #include "versus_build.h"
 #include "versus_unreal_object.h"
+#include "versus_core_math.h"
 
 class AActor;
-
-struct FVector {
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FLOAT X, Y, Z;
-};
-struct FBox {
-    FBox() {}
-    FVector Min, Max;
-};
-struct FSphere {
-    FSphere() {}
-    FVector Center;
-    FLOAT Radius;
-};
 
 class UPrimitive : public UObject {
 public:

@@ -3,57 +3,32 @@
 // an inverse rotation matrix built from a rotator, and the projection
 // range of four points onto an axis.
 
-typedef int INT;
-typedef float FLOAT;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) { X = InX; Y = InY; Z = InZ; W = InW; }
-    FPlane(const FVector &V, FLOAT InW) { X = V.X; Y = V.Y; Z = V.Z; W = InW; }
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-
-struct FMatrix
-{
-    union
-    {
-        struct { FPlane XPlane, YPlane, ZPlane, WPlane; };
-        FLOAT M[4][4];
-    };
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    void operator*=(const FMatrix &Other);
-};
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
 
 // FGlobalMath at 0x10ccac00; its sine/cosine helper is RVA 0x40950.
-struct FGlobalMath
-{
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;
 
 // Constant vectors reached through references (0x10ccacb8..0x10ccacc4).
-extern const FVector &GMath_UnitY;  // 0x10ccacb8
-extern const FVector &GMath_UnitZ;  // 0x10ccacbc
-extern const FVector &GMath_Zero;   // 0x10ccacc0
-extern const FVector &GMath_UnitX;  // 0x10ccacc4
 
 // RVA 0x4fbc0 (item 0202).
 __declspec(noinline) FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
-    : XPlane(InX), YPlane(InY), ZPlane(InZ), WPlane(InW)
 {
+    M[0][0] = InX.X;
+    M[0][1] = InX.Y;
+    M[0][2] = InX.Z;
+    M[0][3] = InX.W;
+    M[1][0] = InY.X;
+    M[1][1] = InY.Y;
+    M[1][2] = InY.Z;
+    M[1][3] = InY.W;
+    M[2][0] = InZ.X;
+    M[2][1] = InZ.Y;
+    M[2][2] = InZ.Z;
+    M[2][3] = InZ.W;
+    M[3][0] = InW.X;
+    M[3][1] = InW.Y;
+    M[3][2] = InW.Z;
+    M[3][3] = InW.W;
 }
 
 // RVA 0x4fc30 (item 0202, copied so LTCG gives it its retail convention).
@@ -81,11 +56,6 @@ __declspec(noinline) void FMatrix::operator*=(const FMatrix &Other)
     Result.M[3][3] = M[3][0] * Other.M[0][3] + M[3][1] * Other.M[1][3] + M[3][2] * Other.M[2][3] + M[3][3] * Other.M[3][3];
     *this = Result;
 }
-
-struct FInverseRotationMatrix : public FMatrix
-{
-    FInverseRotationMatrix(const FRotator &Rot);
-};
 
 // RVA 0x50ed0 (LTCG: this in EBX, Rot on the stack). The W plane is one
 // local shared by the three matrices, as the retail code builds it once.

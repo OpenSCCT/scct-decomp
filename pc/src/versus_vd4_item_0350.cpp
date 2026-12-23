@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
 class FArray
@@ -32,10 +33,6 @@ public:
 
 FArchive &SerializeIndex(FArchive &Ar, INT &Value);   // RVA 0x1ea40
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-};
 inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
     return Ar << V.X << V.Y << V.Z;

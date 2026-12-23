@@ -5,13 +5,12 @@
 #include "versus_build.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
 
 extern const unsigned short TArray_SerializeTag[];
-
-struct FVector { float X, Y, Z; };
 
 template<class T> class TArray {
 public:

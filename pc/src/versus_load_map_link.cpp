@@ -154,8 +154,8 @@ void Driver_LoadMapCallees(FURL *A, const TCHAR *Text, ULevel *Level, AGameInfo 
                            AActor *Actor, FString *Strings)
 {
     Escape(&GMalloc);
-    Escape(&GMath_Zero);
-    Escape(&GMath_UnitZ);
+    Escape((void *)&GMath_Zero);
+    Escape((void *)&GMath_UnitZ);
     Escape(A->HasOption(Text) ? A->GetOption(Text, Text + 1) : A->GetOption(Text + 2, 0));
     if (A[1].HasOption(Text + 3))
         Game->eventInitGame(Strings[0], Strings[1]);

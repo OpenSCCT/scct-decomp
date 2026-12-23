@@ -7,17 +7,14 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
 class UObject;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    friend FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
-};
+inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 
 // Unnamed engine object at 0x10c946cc; Platform 1..3 selects the console
 // cooking targets (the same tests appear in items 0328 and w3 0011).

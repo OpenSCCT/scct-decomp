@@ -9,6 +9,7 @@
 #include "versus_timing.h"
 #include "versus_core_output_device.h"
 #include "versus_engine_globals.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *Text, const TCHAR *Find);
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
@@ -129,10 +130,6 @@ struct FCanvasVertex {
     FLOAT X, Y, Z;
     DWORD Color;
     FLOAT U, V;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
 };
 
 class FVertexStream {

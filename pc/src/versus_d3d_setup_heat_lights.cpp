@@ -2,12 +2,10 @@
 //
 // Class and member names are invented unless a comment says otherwise.
 
-#include "versus_d3d_setup_lights.h"
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
 
-inline FVector operator*(const FVector &V, FLOAT Scale)
-{
-    return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
-}
+#include "versus_d3d_setup_lights.h"
 
 inline FVector TransformFVector(const FMatrix &Matrix, const FVector &V)
 {

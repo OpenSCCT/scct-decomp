@@ -3,7 +3,7 @@
 #ifndef VERSUS_STLPORT_DEQUE_H
 #define VERSUS_STLPORT_DEQUE_H
 
-#include "versus_srp_memory.h"
+#include "versus_stlport_memory.h"
 
 namespace _STL {
     // deque_iterator_base: a position in a deque, which keeps its elements in blocks of
@@ -170,12 +170,6 @@ namespace _STL {
     }
 
     template <class T>
-    inline T* value_type( const T* )
-    {
-        return (T*)0;
-    }
-
-    template <class T>
     inline ptrdiff_t* distance_type( const deque_iterator<T>& )
     {
         return (ptrdiff_t*)0;
@@ -187,86 +181,16 @@ namespace _STL {
         return random_access_iterator_tag();
     }
 
-    // destroy: runs the destructors of a range; nothing to do for the types used here.
-    template <class I>
-    inline void destroy_aux( I, I, const true_type& )
-    {
-    }
-
-    template <class I, class T>
-    inline void destroy_range( I First, I Last, T* )
-    {
-        destroy_aux( First, Last, trivial_answer( (T*)0 ) );
-    }
-
-    template <class I>
-    inline void destroy( I First, I Last )
-    {
-        destroy_range( First, Last, value_type( First ) );
-    }
-
-    // copy and copy_backward between deques, which go element by element.
-    template <class I, class O, class D>
-    inline O copy_range( I First, I Last, O Result, const random_access_iterator_tag&, D* )
-    {
-        for ( D Count = Last - First; Count > 0; --Count ) {
-            *Result = *First;
-            ++First;
-            ++Result;
-        }
-        return Result;
-    }
-
-    template <class I, class O>
-    inline O copy_aux( I First, I Last, O Result, const false_type& )
-    {
-        return copy_range( First, Last, Result, iterator_category( First ),
-            distance_type( First ) );
-    }
-
-    template <class T>
-    inline deque_iterator<T> copy( deque_iterator<T> First, deque_iterator<T> Last,
-        deque_iterator<T> Result )
-    {
-        return copy_aux( First, Last, Result,
-            both_pointers<deque_iterator<T>, deque_iterator<T> >::answer() );
-    }
-
-    template <class I, class O, class D>
-    inline O copy_backward_range( I First, I Last, O Result, const random_access_iterator_tag&,
-        D* )
-    {
-        for ( D Count = Last - First; Count > 0; --Count ) {
-            *--Result = *--Last;
-        }
-        return Result;
-    }
-
-    template <class I, class O>
-    inline O copy_backward_aux( I First, I Last, O Result, const false_type& )
-    {
-        return copy_backward_range( First, Last, Result, iterator_category( First ),
-            distance_type( First ) );
-    }
-
-    template <class T>
-    inline deque_iterator<T> copy_backward( deque_iterator<T> First, deque_iterator<T> Last,
-        deque_iterator<T> Result )
-    {
-        return copy_backward_aux( First, Last, Result,
-            both_pointers<deque_iterator<T>, deque_iterator<T> >::answer() );
-    }
-
     template <class T, class A>
     class deque_base {
     public:
         typedef deque_iterator<T> iterator;
-        typedef allocator<T*> map_allocator;
+        typedef ExtAlloc::Allocator<T*> map_allocator;
 
         deque_base( const A& InAllocator, size_t Count )
             : Start()
             , Finish()
-            , Map( rebind_allocator( InAllocator, (T**)0 ), 0 )
+            , Map( __stl_alloc_rebind( InAllocator, (T**)0 ), 0 )
             , MapSize( InAllocator, 0 )
         {
             initialize_map( Count );
@@ -286,11 +210,11 @@ namespace _STL {
 
         iterator Start;
         iterator Finish;
-        alloc_proxy<T**, T*, map_allocator> Map;
-        alloc_proxy<size_t, T, A> MapSize;
+        _STLP_alloc_proxy<T**, T*, map_allocator> Map;
+        _STLP_alloc_proxy<size_t, T, A> MapSize;
     };
 
-    template <class T, class A = allocator<T> >
+    template <class T, class A = ExtAlloc::Allocator<T> >
     class deque : public deque_base<T, A> {
     public:
         explicit deque( const A& InAllocator = A() )
@@ -300,7 +224,7 @@ namespace _STL {
 
         ~deque()
         {
-            destroy( Start, Finish );
+            _Destroy( Start, Finish );
         }
 
         iterator begin()
@@ -326,7 +250,7 @@ namespace _STL {
         void push_back( const T& Value )
         {
             if ( Finish.Cur != Finish.Last - 1 ) {
-                construct( Finish.Cur, Value );
+                _Construct( Finish.Cur, Value );
                 ++Finish.Cur;
             } else {
                 push_back_aux( Value );
@@ -341,7 +265,7 @@ namespace _STL {
         void pop_front()
         {
             if ( Start.Cur != Start.Last - 1 ) {
-                destroy( Start.Cur );
+                _Destroy( Start.Cur );
                 ++Start.Cur;
             } else {
                 pop_front_aux();
@@ -355,7 +279,7 @@ namespace _STL {
 
         void reserve_map_at_back( size_t Count = 1 )
         {
-            if ( Count + 1 > MapSize.Data - ( Finish.Node - Map.Data ) ) {
+            if ( Count + 1 > MapSize._M_data - ( Finish.Node - Map._M_data ) ) {
                 reallocate_map( Count, false );
             }
         }
@@ -366,9 +290,9 @@ namespace _STL {
     template <class T, class A>
     deque_base<T, A>::~deque_base()
     {
-        if ( Map.Data != 0 ) {
+        if ( Map._M_data != 0 ) {
             destroy_nodes( Start.Node, Finish.Node + 1 );
-            Map.deallocate( Map.Data, MapSize.Data );
+            Map.deallocate( Map._M_data, MapSize._M_data );
         }
     }
 
@@ -377,18 +301,18 @@ namespace _STL {
     {
         size_t NodeCount = Count / iterator::BufferSize + 1;
 
-        MapSize.Data = max( (size_t)InitialMapSize, NodeCount + 2 );
-        Map.Data = Map.allocate( MapSize.Data );
+        MapSize._M_data = max( (size_t)InitialMapSize, NodeCount + 2 );
+        Map._M_data = Map.allocate( MapSize._M_data );
 
-        T** First = Map.Data + ( MapSize.Data - NodeCount ) / 2;
+        T** First = Map._M_data + ( MapSize._M_data - NodeCount ) / 2;
         T** Last = First + NodeCount;
 
         try {
             create_nodes( First, Last );
         } catch ( ... ) {
-            Map.deallocate( Map.Data, MapSize.Data );
-            Map.Data = 0;
-            MapSize.Data = 0;
+            Map.deallocate( Map._M_data, MapSize._M_data );
+            Map._M_data = 0;
+            MapSize._M_data = 0;
             throw;
         }
         Start.set_node( First );
@@ -424,14 +348,14 @@ namespace _STL {
     void deque<T, A>::clear()
     {
         for ( T** Node = Start.Node + 1; Node < Finish.Node; ++Node ) {
-            destroy( *Node, *Node + iterator::BufferSize );
+            _Destroy( *Node, *Node + iterator::BufferSize );
             MapSize.deallocate( *Node, iterator::BufferSize );
         }
         // The elements need no destructor, so only the last block is given back here.
         if ( Start.Node != Finish.Node ) {
             MapSize.deallocate( Finish.First, iterator::BufferSize );
         } else {
-            destroy( Start.Cur, Finish.Cur );
+            _Destroy( Start.Cur, Finish.Cur );
         }
         Finish = Start;
     }
@@ -451,7 +375,7 @@ namespace _STL {
 
                 iterator NewStart = Start + Count;
 
-                destroy( Start, NewStart );
+                _Destroy( Start, NewStart );
                 destroy_nodes( Start.Node, NewStart.Node );
                 Start = NewStart;
             } else {
@@ -459,7 +383,7 @@ namespace _STL {
 
                 iterator NewFinish = Finish - Count;
 
-                destroy( NewFinish, Finish );
+                _Destroy( NewFinish, Finish );
                 destroy_nodes( NewFinish.Node + 1, Finish.Node + 1 );
                 Finish = NewFinish;
             }
@@ -475,7 +399,7 @@ namespace _STL {
         reserve_map_at_back();
         *( Finish.Node + 1 ) = MapSize.allocate( iterator::BufferSize );
         try {
-            construct( Finish.Cur, Copy );
+            _Construct( Finish.Cur, Copy );
             Finish.set_node( Finish.Node + 1 );
             Finish.Cur = Finish.First;
         } catch ( ... ) {
@@ -487,7 +411,7 @@ namespace _STL {
     template <class T, class A>
     void deque<T, A>::pop_front_aux()
     {
-        destroy( Start.Cur );
+        _Destroy( Start.Cur );
         MapSize.deallocate( Start.First, iterator::BufferSize );
         Start.set_node( Start.Node + 1 );
         Start.Cur = Start.First;
@@ -500,26 +424,35 @@ namespace _STL {
         size_t NewNodeCount = OldNodeCount + Count;
         T** NewStart;
 
-        if ( MapSize.Data > 2 * NewNodeCount ) {
-            NewStart = Map.Data + ( MapSize.Data - NewNodeCount ) / 2 + ( AtFront ? Count : 0 );
+        if ( MapSize._M_data > 2 * NewNodeCount ) {
+            NewStart = Map._M_data + ( MapSize._M_data - NewNodeCount ) / 2
+                + ( AtFront ? Count : 0 );
             if ( NewStart < Start.Node ) {
                 copy( Start.Node, Finish.Node + 1, NewStart );
             } else {
                 copy_backward( Start.Node, Finish.Node + 1, NewStart + OldNodeCount );
             }
         } else {
-            size_t NewMapSize = MapSize.Data + max( MapSize.Data, Count ) + 2;
+            size_t NewMapSize = MapSize._M_data + max( MapSize._M_data, Count ) + 2;
             T** NewMap = Map.allocate( NewMapSize );
 
             NewStart = NewMap + ( NewMapSize - NewNodeCount ) / 2 + ( AtFront ? Count : 0 );
             copy( Start.Node, Finish.Node + 1, NewStart );
-            Map.deallocate( Map.Data, MapSize.Data );
-            Map.Data = NewMap;
-            MapSize.Data = NewMapSize;
+            Map.deallocate( Map._M_data, MapSize._M_data );
+            Map._M_data = NewMap;
+            MapSize._M_data = NewMapSize;
         }
         Start.set_node( NewStart );
         Finish.set_node( NewStart + OldNodeCount - 1 );
     }
+}
+
+namespace ExtAlloc {
+    // deque: STLport's, with the library's own new and delete.
+    template <class T>
+    class deque : public _STL::deque<T, Allocator<T> >, public virtual OverrideAllocOperators {
+    public:
+    };
 }
 
 #endif

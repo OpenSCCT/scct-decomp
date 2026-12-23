@@ -43,6 +43,7 @@ public:
 
 #include "versus_core_name_table.h"
 #include "versus_core_file_manager.h"
+#include "versus_core_math.h"
 
 class FString : public TArray<TCHAR> {
 public:
@@ -54,29 +55,6 @@ public:
     static FString __cdecl Printf(const TCHAR *Format, ...);
     UBOOL operator!=(const FString &Other) const;
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
-
-struct FColor {
-    FColor() {}
-
-    BYTE B, G, R, A;
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
-
-struct FBox {
-    FVector Min;
-    FVector Max;
 };
 
 struct FPointRegion {

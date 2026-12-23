@@ -6,22 +6,15 @@
 // LineOfSightTo takes this in EDI. The callee bodies at the end of the file are
 // approximate stand-ins (not matched) that give the linker those conventions.
 
+#define VERSUS_SQRT_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 class __single_inheritance UObject;
 class UStruct;
 struct FFrame;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-};
 
 FLOAT appSqrt(FLOAT F);
 

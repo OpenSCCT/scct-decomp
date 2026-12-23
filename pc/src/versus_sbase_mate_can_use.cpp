@@ -1,4 +1,5 @@
 // versus_sbase_mate_can_use.cpp -- when a player can interact with a teammate
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_sbase_mine_types.h"
 
 // ASMateInteraction::CanUse: a living teammate within 200 units whom the player faces and who

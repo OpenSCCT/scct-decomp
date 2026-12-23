@@ -3,6 +3,7 @@
 // Class, method and member names are ours, except those of the Windows calls.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_memory_operators.h"
 
 typedef void *HANDLE;
 typedef int BOOL;

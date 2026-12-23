@@ -130,6 +130,7 @@ public:
 
 #include "versus_core_name_table.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 class FString : public TArray<TCHAR> {
 public:
@@ -227,34 +228,6 @@ inline const TCHAR *GetLocalizedPackageName(FName Package)
             return Entry->Filename;
     return *Package;
 }
-
-struct FColor {
-    BYTE B, G, R, A;
-};
-
-struct FVector {
-    FVector() {}
-
-    FLOAT X, Y, Z;
-};
-extern const FVector *GMath_Zero;
-extern const FVector *GMath_UnitZ;
-
-struct FRotator {
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-
-    INT Pitch, Yaw, Roll;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
-
-struct FBox {
-    FVector Min;
-    FVector Max;
-};
 
 struct FPointRegion {
     class AZoneInfo *Zone;

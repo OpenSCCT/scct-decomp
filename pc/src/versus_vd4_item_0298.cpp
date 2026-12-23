@@ -2,20 +2,13 @@
 // hidden return pointer in ESI, argument by value on the stack).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
     return X < Min ? Min : X < Max ? X : Max;
 }
-
-struct FColor
-{
-    BYTE B, G, R, A;
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
-    FColor operator+(FColor C) const;
-};
 
 FColor FColor::operator+(FColor C) const
 {

@@ -10,38 +10,13 @@
 #include "unreal_types.h"
 
 #include "versus_app_memzero.h"
+#include "versus_core_math.h"
 
 #define SMALL_NUMBER (1.e-8f)
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl acos(double);
 #pragma intrinsic(sqrt, acos)
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FLOAT Size() const;
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane operator-(const FPlane &V) const
-    {
-        return FPlane(X - V.X, Y - V.Y, Z - V.Z, W - V.W);
-    }
-};
-
-// The radius is W.
-struct FSphere : public FPlane {
-    FSphere() {}
-};
 
 inline FLOAT appAcos(FLOAT Value) { return (FLOAT)acos(Value); }
 

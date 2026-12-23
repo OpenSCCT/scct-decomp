@@ -1,7 +1,7 @@
 // versus_emitter_methods.cpp -- setting up and drawing an emitter actor
 #include "versus_build.h"
 #include "versus_unreal_object.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 inline FLOAT appFrand() { return rand() / (FLOAT)32768; }
@@ -9,8 +9,6 @@ inline FLOAT appFrand() { return rand() / (FLOAT)32768; }
 class FOutputDevice;
 extern FOutputDevice *GError;
 extern UObject *GObjTransientPkg;
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_Zero;
 
 template<class T> class TArray {
 public:
@@ -22,32 +20,7 @@ public:
     T &operator()(INT Index) { return Data[Index]; }
 };
 
-struct FBox {
-    FVector Min;
-    FVector Max;
-
-    void Set(const FVector &InMin, const FVector &InMax)
-    {
-        Min = InMin;
-        Max = InMax;
-    }
-};
-
-// Core.Object.Range
-struct FRange {
-    FLOAT Min;
-    FLOAT Max;
-
-    FLOAT GetRand() const { return Max + (Min - Max) * appFrand(); }
-};
-
-struct FRangeVector {
-    FRange X;
-    FRange Y;
-    FRange Z;
-
-    FVector GetRand() const;
-};
+inline FLOAT FRange::GetRand() const { return Max + (Min - Max) * appFrand(); }
 
 class UClass : public UObject {
 public:
@@ -196,7 +169,7 @@ void AEmitter::Initialize()
         TimeTillReset = TimeTillResetRange.GetRand();
         Initialized = 1;
     }
-    BoundingBox.Set(GMath_UnitX, GMath_Zero);
+    BoundingBox.Init();
 }
 
 // AEmitter::Render

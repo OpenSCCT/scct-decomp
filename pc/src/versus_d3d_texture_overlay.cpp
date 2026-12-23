@@ -4,6 +4,8 @@
 // The names of the member function and of the inline helpers are invented. The script class
 // LevelInfo names the noise texture.
 
+#include "versus_core_math.h"
+
 #include "versus_build.h"
 #include "versus_d3d_texture_overlay.h"
 
@@ -25,11 +27,6 @@ extern "C" D3DXVECTOR4 *__stdcall D3DXVec2Transform(D3DXVECTOR4 *Out, const D3DX
 inline FLOAT appFrand()
 {
     return rand() / 32768.0f;
-}
-
-inline FLOAT appSqrt(FLOAT Value)
-{
-    return (FLOAT)sqrt(Value);
 }
 
 inline FLOAT appAbs(FLOAT Value)

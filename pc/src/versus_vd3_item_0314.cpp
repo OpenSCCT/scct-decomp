@@ -12,6 +12,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
 #pragma pack(push, 4)
@@ -123,15 +124,10 @@ FArchive &operator<<(FArchive &Ar, FUnnamedVec4_86060 &V)
         return Ar << V.X << V.Y << V.Z << V.W;
 }
 
-class FVector
+inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
-public:
-    FLOAT X, Y, Z;
-    friend FArchive &operator<<(FArchive &Ar, FVector &V)
-    {
-        return Ar << V.X << V.Y << V.Z;
-    }
-};
+    return Ar << V.X << V.Y << V.Z;
+}
 
 struct FUnnamedPair_860d0
 {

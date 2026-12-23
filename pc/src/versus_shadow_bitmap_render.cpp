@@ -3,6 +3,7 @@
 // The actor is drawn from the light's side into the second texture through a render interface that
 // paints everything in one colour. That texture is then blurred into the first one, which is the
 // one UShadowBitmapMaterial::GetRenderInterface returns.
+#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
 #include "versus_shadow_bitmap_render.h"
 
 // Static pointers of UShadowBitmapMaterial::Get in the original (0x10ccad7c and 0x10ccad78). They

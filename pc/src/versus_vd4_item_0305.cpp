@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_d3d_shadow_globals.h"
+#include "versus_core_math.h"
 
 struct UnnamedSettings_7ebc0 {
     char unk_0[0x30e48];
@@ -50,13 +51,6 @@ void __stdcall Unnamed_7ebc0(UnnamedOwner_7ebc0 *Owner)
 // conventions). The stage-state block follows item 0285; FD3DModifierInfo is
 // the 0x84-byte modifier block passed by value (FTexModifierInfo plus extras).
 // Other class and field names are neutral.
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    UBOOL operator==(const FMatrix &Other) const;   // retail 0x74860
-    static FMatrix Identity;                          // retail 0xcc9560
-};
 
 // Retail 0x74860 (another unit), defined so the link gives it its convention.
 __declspec(noinline) UBOOL FMatrix::operator==(const FMatrix &Other) const

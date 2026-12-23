@@ -1,4 +1,5 @@
 // versus_sbase_objective_natives.cpp -- script natives of SObjective
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_sbase_actor_layout.h"
 
 // ASObjective::execNotifyTriggering: the objective ends with the first of its triggers to complete

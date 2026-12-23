@@ -1,10 +1,12 @@
 // versus_analog_track_types.h -- one bone's animation keys and the arrays that hold them
+#include "versus_core_math_functions.h"
+
 #ifndef VERSUS_ANALOG_TRACK_TYPES_H
 #define VERSUS_ANALOG_TRACK_TYPES_H
 
 #include "versus_build.h"
 #include "versus_archive.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 #include "versus_app_memzero.h"
 #include "versus_malloc.h"
 

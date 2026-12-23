@@ -10,11 +10,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl atan2(double Y, double X);
 #pragma intrinsic(sqrt, atan2)
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 
 class AActor;
@@ -24,57 +24,11 @@ class UMeshInstance;
 class UObject;
 class USound;
 struct FFrame;
-struct FRotator;
 
 #define RESULT_DECL void *const Result
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];       // indexed by bytecode token
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FRotator Rotation();
-};
-
-// Angles in units of 1/65536 of a turn.
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FVector Vector();
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords &operator*=(const FCoords &Other);
-    FCoords &operator/=(const FRotator &Rot);
-    FCoords operator/(const FRotator &Rot) const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;
-extern const FVector &GMath_Zero;       // the zero vector
-extern const FVector &GMath_UnitZ;      // (0, 0, 1)
 
 // Core.Object: 0x28 bytes, 22 virtual functions
 class UObject {

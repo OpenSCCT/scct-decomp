@@ -3,14 +3,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
+#include "versus_core_math.h"
 
 struct FGuid;
-
-struct FVector {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-};
 
 class AActor;
 class UPrimitive;
@@ -86,8 +81,6 @@ public:
 
     UBOOL Encompasses(FVector Point);
 };
-
-__declspec(dllimport) extern const FVector GMath_Zero;
 
 // RVA 0x12eec0: AVolume::Encompasses
 UBOOL AVolume::Encompasses(FVector Point)

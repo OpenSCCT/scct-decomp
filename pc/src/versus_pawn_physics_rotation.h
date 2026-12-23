@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -21,50 +22,7 @@ template <class T> inline T Clamp(const T X, const T Low, const T High)
     return X < Low ? Low : X < High ? X : High;
 }
 
-struct FCoords;
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator/(FLOAT Scale) const
-    {
-        FLOAT RScale = 1.f / Scale;
-        return FVector(X * RScale, Y * RScale, Z * RScale);
-    }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    // Out of line, as retail calls it (0x40780).
-    __declspec(noinline) FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FVector TransformVectorBy(const FCoords &Coords) const;
-};
-
-extern const FVector &GMath_Zero;
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    UBOOL operator!=(const FRotator &R) const
-    {
-        return Pitch != R.Pitch || Yaw != R.Yaw || Roll != R.Roll;
-    }
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords operator/(const FRotator &Rot) const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-
-extern FGlobalMath GMath;
+__declspec(noinline) inline FLOAT FVector::SizeSquared() const { return X * X + Y * Y + Z * Z; }
 
 enum EPhysics {
     PHYS_Walking = 1,

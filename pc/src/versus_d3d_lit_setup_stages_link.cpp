@@ -4,6 +4,7 @@
 // Never units of their own: versus_vd3_item_0303.cpp has 0x7cd50, 0x7cda0 and 0x7cdc0 recorded, and
 // these are the same bodies as members.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_lit_setup_stages.h"
 
 /*

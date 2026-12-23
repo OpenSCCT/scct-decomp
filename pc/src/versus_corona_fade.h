@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 
 #include "versus_app_memzero.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" __declspec(dllimport) int __cdecl rand(void);
@@ -17,51 +18,22 @@ extern "C" __declspec(dllimport) int __cdecl rand(void);
 #define SMALL_NUMBER 1.e-8f
 
 
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 inline FLOAT appFrand() { return rand() / 32768.0f; }
 
 template <class T> T Min(const T A, const T B) { return (A <= B) ? A : B; }
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    UBOOL Normalize()
-    {
-        FLOAT SquareSum = X * X + Y * Y + Z * Z;
-        if (SquareSum >= SMALL_NUMBER) {
-            FLOAT Scale = 1.f / appSqrt(SquareSum);
-            X *= Scale;
-            Y *= Scale;
-            Z *= Scale;
-            return 1;
-        }
-        return 0;
+inline UBOOL FVector::Normalize()
+{
+    FLOAT SquareSum = X * X + Y * Y + Z * Z;
+    if (SquareSum >= SMALL_NUMBER) {
+        FLOAT Scale = 1.f / appSqrt(SquareSum);
+        X *= Scale;
+        Y *= Scale;
+        Z *= Scale;
+        return 1;
     }
-};
-
-extern const FVector &GMath_Zero;
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FCoords {
-    FVector Origin, XAxis, YAxis, ZAxis;
-
-    FCoords() {}
-    FCoords operator/(const FRotator &Rot) const; // 0x411a0
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;
+    return 0;
+}
 
 class FArray {
 public:

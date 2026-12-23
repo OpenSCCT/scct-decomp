@@ -15,6 +15,7 @@
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 typedef char *va_list;
 typedef unsigned int size_t;
@@ -278,7 +279,6 @@ void UnnamedObject_cab00::eventUnnamed_1411(BYTE B)
 // Classes not identified (neutral names, named after their vtables or
 // constructors). The handle-like members carry a 64-bit serial built from a
 // global counter (retail 0x10c96930) and a per-class tag.
-struct FVector { float X, Y, Z; };
 extern FVector *GUnnamedVector_ccacc4;
 extern FVector *GUnnamedVector_ccacc0;
 extern unsigned __int64 GUnnamedSerial_c96930;

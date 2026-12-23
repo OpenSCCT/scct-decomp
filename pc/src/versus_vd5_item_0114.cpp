@@ -1,9 +1,6 @@
 // Work item 0114: USkeletalMeshInstance helpers (RVA 0xb57b0, 0xb5870).
-typedef int INT;
-typedef float FLOAT;
-typedef unsigned long DWORD;
+#include "versus_core_math.h"
 
-struct FVector { FLOAT X, Y, Z; };
 
 inline FLOAT Abs(FLOAT A) { return (A >= 0.f) ? A : -A; }
 inline FLOAT Max(FLOAT A, FLOAT B) { return (A >= B) ? A : B; }

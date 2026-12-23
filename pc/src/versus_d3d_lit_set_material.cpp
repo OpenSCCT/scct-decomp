@@ -2,6 +2,7 @@
 //
 // Class, function and local names are invented unless a comment says otherwise.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_lit_set_material.h"
 
 // The setup that draws a material with its lighting. The vtable is at 0x30be78. Only what this file

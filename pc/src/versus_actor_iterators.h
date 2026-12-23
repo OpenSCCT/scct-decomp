@@ -10,6 +10,7 @@
 #include "versus_core_names.h"
 #include "versus_mem_mark.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 typedef unsigned short WORD;
 
@@ -27,23 +28,6 @@ enum ETraceFlags {
     TRACE_World        = 0x86,
     TRACE_VisibleWorld = 0x286,     // name invented: TRACE_World and bit 0x200
 };
-
-struct FVector {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector SafeNormal() const;
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-};
-
-extern const FVector *GMath_Zero;
 
 inline FLOAT Square(FLOAT Value) { return Value * Value; }
 

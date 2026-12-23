@@ -26,7 +26,7 @@ void SrpConnection::ReceivePacket( SrpPacket* Packet )
 // SrpConnection::Close: drops every packet and gives the identifier back to the endpoint.
 bool SrpConnection::Close()
 {
-    TSrpList<SrpPacket*>::iterator Position;
+    ExtAlloc::list<SrpPacket*>::iterator Position;
 
     for ( Position = Received.begin(); Position != Received.end(); ++Position ) {
         delete *Position;

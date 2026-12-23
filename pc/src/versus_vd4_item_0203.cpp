@@ -1,32 +1,7 @@
 // Item 0203: FMatrix helpers (UnMath.h), LTCG custom calling conventions.
-typedef float FLOAT;
+#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
 
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-class FPlane : public FVector
-{
-public:
-    FLOAT W;
-    FPlane() {}
-    FPlane(FVector V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-class FMatrix
-{
-public:
-    FLOAT M[4][4];
-
-    FPlane TransformFPlane(const FPlane &P) const;   // 0x4fe60, called
-    FVector TransformFVector(const FVector &V) const;
-};
 
 // RVA 0x4ff40: this on the stack (ret 4), V in EAX, result in ESI.
 // Matched with /O2 /Ob1 /Gy: at /Ob2 the LTCG inliner folds it into the driver.

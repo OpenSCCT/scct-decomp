@@ -35,8 +35,8 @@ UViewport::UViewport() : unk_74(0), RenderTarget(this), unk_120(E_NoInit), unk_1
 
     unk_94 = unk_130 = appSeconds();
     unk_e0 = 0;
-    unk_f4 = *GMath_Zero;
-    unk_100 = *GMath_Zero;
+    unk_f4 = GMath_Zero;
+    unk_100 = GMath_Zero;
     unk_a8 = 1.f;
     unk_ac = 1.f;
     unk_10c = 0;
@@ -88,6 +88,6 @@ void UViewport::ReadInput(FLOAT DeltaSeconds)
 void Escape(void *);
 void Driver_Viewport(void *Storage)
 {
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     Escape(new (Storage) UViewport);
 }

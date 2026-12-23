@@ -1,23 +1,14 @@
 // Work item 0051: AActor::UpdateTimers, AActor::CacheNetRelevant, AActor::IsNetRelevantFor
 // Versus RVA 0x130400-0x130721 (VC7.0 /GL /LTCG)
 
+#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SIZE_SQUARED_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern FLOAT GAudioMaxRadiusMultiplier;
-
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-
-    FVector operator-(const FVector &V) const;
-    FLOAT Size() const;
-    FLOAT SizeSquared() const;
-};
 
 #pragma auto_inline(off)
 FLOAT FVector::SizeSquared() const
@@ -25,13 +16,6 @@ FLOAT FVector::SizeSquared() const
     return X * X + Y * Y + Z * Z;
 }
 #pragma auto_inline(on)
-
-class FSphere : public FVector
-{
-public:
-    FLOAT W;
-    FSphere() {}
-};
 
 class AActor;
 class APawn;

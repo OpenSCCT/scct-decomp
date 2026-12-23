@@ -3,10 +3,7 @@
 // Link context, not a unit. With these two bodies the link knows all that FRotator::Vector does,
 // which gives its result a stack slot of its own in execNativeComputeControlVariables.
 #include "versus_core_natives.h"
-
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_UnitY;
-extern const FVector &GMath_UnitZ;
+#include "versus_core_math.h"
 
 // FCoords::operator/= (retail 0x40ff0)
 __declspec(noinline) FCoords &FCoords::operator/=(const FRotator &Rot)

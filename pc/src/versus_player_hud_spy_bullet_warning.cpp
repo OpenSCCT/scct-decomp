@@ -1,6 +1,7 @@
 // versus_player_hud_spy_bullet_warning.cpp -- warns that the weapon points at a tagged player
 #include "versus_engine_math.h"
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_player_hud_classes.h"
 
 // The members of a class that its class test reads; the HUD headers declare UClass without them.
 // Names invented.

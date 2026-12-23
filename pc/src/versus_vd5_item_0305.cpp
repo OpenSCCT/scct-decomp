@@ -13,6 +13,7 @@
 #include "versus_core_archive.h"
 #include "versus_core_globals.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -64,26 +65,15 @@ public:
     }
 };
 
-struct FVector
+inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector &operator=(const FVector &V) { X = V.X; Y = V.Y; Z = V.Z; return *this; }
-    friend FArchive &operator<<(FArchive &Ar, FVector &V)
-    {
-        return Ar << V.X << V.Y << V.Z;
-    }
-};
+    return Ar << V.X << V.Y << V.Z;
+}
 
-struct FColor
+inline FArchive &operator<<(FArchive &Ar, FColor &C)
 {
-    BYTE B, G, R, A;
-    friend FArchive &operator<<(FArchive &Ar, FColor &C)
-    {
-        return Ar << C.R << C.G << C.B << C.A;
-    }
-};
+    return Ar << C.R << C.G << C.B << C.A;
+}
 
 // 24-byte element of the rain object's array (neutral name).
 struct FRainDrop

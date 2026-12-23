@@ -10,19 +10,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    FMatrix() {}
-    void SetZero()
-    {
-        M[0][0] = 0; M[0][1] = 0; M[0][2] = 0; M[0][3] = 0;
-        M[1][0] = 0; M[1][1] = 0; M[1][2] = 0; M[1][3] = 0;
-        M[2][0] = 0; M[2][1] = 0; M[2][2] = 0; M[2][3] = 0;
-        M[3][0] = 0; M[3][1] = 0; M[3][2] = 0; M[3][3] = 0;
-    }
-};
+#include "versus_core_math.h"
 
 struct FUnnamedStage_75ce0                  // 0x7c bytes, neutral name
 {
@@ -144,8 +132,7 @@ FD3DTexture *__stdcall CacheTexture_620f0(FD3DRenderInterface *RI, FBaseTexture 
 void __fastcall ResetStage_75ce0(INT Index, FD3DRenderInterface *RI, INT Unused)
 {
     FUnnamedMaterialState_75ce0 *State = RI->CurrentState->MaterialState;
-    FMatrix Zero;
-    Zero.SetZero();
+    FMatrix Zero(0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f);
     State->Stages[Index].Matrix = Zero;
     State->Stages[Index].Enabled = 1;
     State->Stages[Index].Matrix.M[2][0] = State->Stages[Index].Matrix.M[2][1] =

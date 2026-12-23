@@ -13,6 +13,6 @@ void Driver_DestroyBuilder(FGeometricIndex *Indices, FGeometricBuildNode **Nodes
     delete Nodes[0];
     delete Nodes[1];
     Nodes[2]->FGeometricBuildNode::~FGeometricBuildNode();
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     Escape(&GMalloc);
 }

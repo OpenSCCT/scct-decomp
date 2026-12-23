@@ -3,4 +3,4 @@
 #include "versus_srp_packet.h"
 
 template class TUbiOwnedQueue<SrpPacket>;
-template class _STL::deque<SrpPacket*>;
+template class _STL::deque<SrpPacket*, ExtAlloc::Allocator<SrpPacket*> >;

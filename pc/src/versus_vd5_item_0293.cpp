@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_cache_ids.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 #define RESULT_DECL void *const Result
@@ -20,16 +21,6 @@ struct FFrame;
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
 
-struct FVector { FLOAT X, Y, Z; };
-struct FPlane { FLOAT X, Y, Z, W; FPlane() {} FPlane(FVector V, FLOAT InW) : X(V.X), Y(V.Y), Z(V.Z), W(InW) {} };
-struct FRotator { INT Pitch, Yaw, Roll; };
-struct FMatrix { FLOAT M[4][4]; };
-struct FColor
-{
-    BYTE R, G, B, A;
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : R(InR), G(InG), B(InB), A(InA) {}
-};
 extern FMatrix GIdentityMatrix;
 extern FVector *GAmbientLight;
 

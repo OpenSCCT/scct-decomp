@@ -3,6 +3,7 @@
 // helpers called here use custom LTCG register conventions.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
@@ -12,11 +13,6 @@ template<class T> inline T Min(const T A, const T B)
 {
     return (A <= B) ? A : B;
 }
-
-struct FColor
-{
-    BYTE B, G, R, A;
-};
 
 enum eMenuState
 {

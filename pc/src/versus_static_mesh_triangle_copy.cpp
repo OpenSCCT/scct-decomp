@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 
 class FArray {
@@ -44,19 +45,6 @@ template <class T> TArray<T>::TArray(const TArray &Other) : FArray(Other.ArrayNu
     for (INT i = 0; i < Other.ArrayNum; i++)
         new (*this) T(Other(i));
 }
-
-class FVector {
-public:
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-
-    FLOAT X, Y, Z;
-};
-
-class FColor {
-public:
-    BYTE B, G, R, A;
-};
 
 struct FStaticMeshUV {
     FLOAT U, V;

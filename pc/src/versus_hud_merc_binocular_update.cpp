@@ -1,5 +1,9 @@
 // versus_hud_merc_binocular_update.cpp -- the range, zoom, sights and breath gauge of the mercenary's sniper view
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_mgm_device_pages.h"
+#include "versus_mgm_files.h"
+#include "versus_mgm_children.h"
+#include "versus_mgm_contents.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -23,8 +27,8 @@ struct AxisPoint {
     short X, Y;
 };
 
-// MercBinocularHudPage::UpdateScreen
-bool MercBinocularHudPage::UpdateScreen(INT Message, INT Argument)
+// MercBinocularHudPage::OnTick
+bool MercBinocularHudPage::OnTick(MgmPage *Shown, FLOAT DeltaSeconds)
 {
     if (Controller->Pawn && static_cast<ASBasePawn *>(Controller->Pawn)->MyWeapon && static_cast<ASBasePawn *>(Controller->Pawn)->MyWeapon->Mesh) {
         static_cast<ASBasePawn *>(Controller->Pawn)->MyWeapon->Mesh->MeshGetInstance(static_cast<ASBasePawn *>(Controller->Pawn)->MyWeapon);

@@ -8,6 +8,7 @@
 #include "versus_registration_arrays.h"
 #include "versus_base_texture.h"
 #include "versus_mem_mark.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -51,32 +52,6 @@ public:
     FCacheItem *HashItems[HASH_COUNT];
 };
 extern FMemCache GCache;
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(FVector V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane operator*(FLOAT Scale) const { return FPlane(X * Scale, Y * Scale, Z * Scale, W * Scale); }
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(const FPlane &P);
-};
 
 FPlane FGetHSV(BYTE H, BYTE S, BYTE V);
 

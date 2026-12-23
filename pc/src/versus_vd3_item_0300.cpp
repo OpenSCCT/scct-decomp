@@ -1,9 +1,11 @@
 // Item 0300: RVA 0x7bc90-0x7bf9a. Direct3D render-interface helpers.
 // Names are neutral guesses (UnnamedRenderInterface etc.), following item 0295.
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_shader_source.h"
+#include "versus_core_math.h"
 
 
 struct UnnamedD3DDevice {
@@ -191,27 +193,7 @@ extern "C" double __cdecl acos(double);
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(acos, tan)
 
-struct FVector { FLOAT X, Y, Z; };
-struct FRotator { INT Pitch, Yaw, Roll; };
-struct FPlane : public FVector {
-    FLOAT W;
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) { X = InX; Y = InY; Z = InZ; W = InW; }
-};
 struct D3DXMATRIX;
-struct FMatrix {
-    FLOAT M[4][4];
-    static FMatrix Identity;
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    FMatrix operator*(const FMatrix &Other) const;
-    INT operator==(const FMatrix &Other) const;
-};
-struct FCoords {
-    FVector Origin, XAxis, YAxis, ZAxis;
-    FCoords operator/(const FRotator &R) const;     // RVA 0x411a0
-    FCoords operator/(const FVector &Point) const;
-    FMatrix Matrix() const;
-};
 extern const FCoords GMath_UnitCoords;              // GMath.UnitCoords
 
 D3DXMATRIX *__stdcall D3DXMatrixMultiply(D3DXMATRIX *Out, const D3DXMATRIX *M1, const D3DXMATRIX *M2);
@@ -270,7 +252,7 @@ __declspec(noinline) FMatrix FMatrix::operator*(const FMatrix &Other) const
     Result.M[3][3] = M[3][0] * Other.M[0][3] + M[3][1] * Other.M[1][3] + M[3][2] * Other.M[2][3] + M[3][3] * Other.M[3][3];
     return Result;
 }
-__declspec(noinline) INT FMatrix::operator==(const FMatrix &Other) const
+__declspec(noinline) UBOOL FMatrix::operator==(const FMatrix &Other) const
 {
     for (INT i = 0; i < 4; i++)
         for (INT j = 0; j < 4; j++)

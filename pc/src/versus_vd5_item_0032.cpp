@@ -5,10 +5,9 @@
 // (render device pointer at +0x108) and the rectangle type are not identified, so
 // they keep neutral names. D3D8 declarations copied from item_0265.
 
-typedef unsigned long DWORD;
+#include "versus_core_math.h"
+
 typedef unsigned int UINT;
-typedef int INT;
-typedef float FLOAT;
 
 extern "C" int memcmp(const void *, const void *, unsigned int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
@@ -152,12 +151,6 @@ public:
     IDirect3DDevice8 *Direct3DDevice8;   // +0x46a4
     char unk_46a8[0x2fb58 - 0x46a8];
     FD3DDeferredState DeferredState;     // +0x2fb58
-};
-
-struct FPlane {
-    FLOAT X, Y, Z, W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
 };
 
 struct FBlendVertex {

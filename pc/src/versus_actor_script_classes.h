@@ -7,19 +7,10 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 #include "unreal_containers.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
-
-struct FBox {
-    FVector Min;
-    FVector Max;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
 
 struct FPointRegion {
     class AZoneInfo *Zone;

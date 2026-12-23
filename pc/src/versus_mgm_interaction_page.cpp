@@ -1,18 +1,10 @@
 // versus_mgm_interaction_page.cpp -- the list of objects the player can use from where he stands
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_mgm_hud_pages.h"
+#include "versus_mgm_files.h"
+#include "versus_mgm_children.h"
 #include "versus_mgm_inline_lookups.h"
 #include "versus_mgm_contents.h"
-
-class MgmInteractionPage : public MgmHudPage {
-public:
-    virtual bool UpdateScreen(INT Message, INT Argument);
-    virtual void InitResources();
-
-    void RefreshList();
-
-    ASPlayerController *Controller;
-    MgmList *List;
-};
 
 __forceinline MgmArea *GetArea(MgmPackage *Package, MgmId Id)
 {
@@ -69,8 +61,8 @@ void MgmInteractionPage::InitResources()
     MgmHudPage::InitResources();
 }
 
-// MgmInteractionPage::UpdateScreen
-bool MgmInteractionPage::UpdateScreen(INT Message, INT Argument)
+// MgmInteractionPage::OnTick
+bool MgmInteractionPage::OnTick(MgmPage *Shown, FLOAT DeltaSeconds)
 {
     if (!Controller->IManager->HasUsableInteractions())
         return true;

@@ -1,9 +1,11 @@
 // Work item 0104 (wave 3): Versus RVA 0xafe30-0xb012e.
 // APawn-family ShouldTrace override, a probe-event forwarder, and
 // AActor::execPlayerCanSeeMe with its TestCanSeeMe helper (LTCG).
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -24,25 +26,7 @@ struct FFrame
     BYTE *Code;
 };
 
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-};
-
 inline FLOAT Square(FLOAT A) { return A * A; }
-
-class FRotator
-{
-public:
-    INT Pitch, Yaw, Roll;
-    FVector Vector();               // RVA 0x41330
-};
 
 class UFunction;
 class UClass;

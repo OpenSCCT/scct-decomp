@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 typedef unsigned int UINT;
 typedef char *va_list;
@@ -33,18 +34,6 @@ public:
     void Logf(const TCHAR *Fmt, ...);
 };
 extern FOutputDevice *GWarn;
-
-struct FColor
-{
-    union
-    {
-        struct { BYTE B, G, R, A; };
-        DWORD AlignmentDummy;
-    };
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255)
-        : R(InR), G(InG), B(InB), A(InA) {}
-};
 
 class FArray
 {

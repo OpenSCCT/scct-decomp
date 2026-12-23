@@ -1,4 +1,6 @@
 // versus_player_cam_debug_view.cpp -- ASPlayerCam::GetDebugView
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_layout.h"
 
 enum { DCM_Normal = 0, DCM_Fixed = 1 };     // SPlayerCam's DCMNormal and DCMFixed

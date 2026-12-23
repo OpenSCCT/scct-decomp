@@ -8,6 +8,7 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 #include "versus_cache_ids.h"
+#include "versus_core_math.h"
 
 #pragma pack(push, 4)
 typedef unsigned int size_t;
@@ -73,9 +74,6 @@ template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A) {
     return Ar;
 }
 
-struct FVector {
-    FLOAT X, Y, Z;
-};
 inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
     return Ar << V.X << V.Y << V.Z;

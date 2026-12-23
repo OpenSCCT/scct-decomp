@@ -6,6 +6,7 @@
 #include "versus_core_names.h"
 #include "versus_sound_radius.h"
 #include "versus_core_field_iterator.h"
+#include "versus_core_math.h"
 
 
 // FName::Names, a TArray<FNameEntry*> (0x10cc9e5c).
@@ -16,8 +17,6 @@ struct FNameEntryArray
     INT ArrayMax;
     FNameEntry *&operator()(INT i) { return Data[i]; }
 };
-
-struct FVector { FLOAT X, Y, Z; };
 
 class UObject;
 class UFunction;

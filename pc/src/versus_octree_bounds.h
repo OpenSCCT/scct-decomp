@@ -2,13 +2,7 @@
 #define VERSUS_OCTREE_BOUNDS_H
 
 #include "versus_build.h"
-#include "unreal_math.h"
-
-struct FBox {
-    FVector Min;
-    FVector Max;
-    FVector GetCenter() const { return (Min + Max) * 0.5f; }
-};
+#include "versus_core_math.h"
 
 struct FOctreeNodeBounds {
     FVector Center;

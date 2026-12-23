@@ -4,20 +4,8 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
+#include "versus_core_math.h"
 
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-};
-struct FPlane : FVector {
-    FLOAT W;
-};
 
 // UnMath.h: intersection of the line Point1-Point2 with Plane (an out-of-line copy, RVA 0xe7670).
 FVector FLinePlaneIntersection(const FVector &Point1, const FVector &Point2, const FPlane &Plane)

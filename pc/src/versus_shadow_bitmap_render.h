@@ -16,6 +16,7 @@ typedef unsigned __int64 QWORD;
 #include "versus_cache_ids.h"
 #include "versus_core_output_device.h"
 #include "versus_engine_globals.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl tan(double);
 extern "C" double __cdecl pow(double, double);
@@ -30,52 +31,6 @@ inline INT appTrunc(FLOAT Value) { return (INT)Value; }
 DOUBLE Clamp(DOUBLE X, DOUBLE Min, DOUBLE Max);             // 0xe4750, name inferred
 
 inline INT Clamp(INT X, INT Min, INT Max) { return X < Min ? Min : X < Max ? X : Max; }
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-
-    FLOAT Size() const;                                     // 0x40750
-    FRotator Rotation();                                    // 0x500c0
-};
-__declspec(dllimport) extern const FVector GMath_Zero;
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FSphere : public FPlane {
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
-};
-
-struct FCoords {
-    FVector Origin, XAxis, YAxis, ZAxis;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
 
 enum ECacheIDBase { CID_RenderTexture = 0xe0, CID_RenderVertices = 0xe1 };
 inline QWORD MakeCacheID(ECacheIDBase Base) { return GCacheIdCounter++ * 256 + Base; }

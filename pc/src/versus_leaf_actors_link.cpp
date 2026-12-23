@@ -2,6 +2,7 @@
 // so that link-time code generation gives them the retail register conventions
 #include "versus_leaf_actors.h"
 #include "versus_core_globals.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(tan)
@@ -9,8 +10,6 @@ extern "C" double __cdecl tan(double);
 void Escape(void *);
 INT Sink(INT A, INT B, INT C, INT D, INT E, INT F);
 
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_Zero;
 extern INT GDummy0, GDummy1, GDummy2;
 
 inline void *operator new(size_t Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }

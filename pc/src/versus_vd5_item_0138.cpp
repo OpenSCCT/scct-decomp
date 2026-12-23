@@ -17,6 +17,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
 class UObject;
@@ -105,11 +106,7 @@ FArchive &operator<<(FArchive &Ar, TArray<UnnamedStruct48_c14e0> &A)
 // ---------------------------------------------------------------------------
 // RVA 0xc1580: a 4-byte field followed by a vector (serialized through the
 // vector's own inline operator<<).
-struct FVector
-{
-    FLOAT X, Y, Z;
-    friend FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
-};
+inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 struct UnnamedStruct16_c1580
 {
     INT A;          // 0x00

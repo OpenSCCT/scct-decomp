@@ -1,55 +1,15 @@
 // versus_scene_node_matrices.cpp -- the view and projection matrices of a camera scene node
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
+#define VERSUS_PLANE_FLOATS_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_clipping_planes.h"
+#include "versus_core_math.h"
 
 class UViewport;
 class FRenderInterface;
 
 #define PI (3.1415926535897932)
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW);
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    void operator*=(const FMatrix &Other);
-    FMatrix operator*(const FMatrix &Other) const;
-    FPlane TransformFPlane(const FPlane &Plane) const;
-    FPlane TransformNormal(const FVector &Normal) const
-    {
-        return TransformFPlane(FPlane(Normal.X, Normal.Y, Normal.Z, 0.f));
-    }
-    FLOAT Determinant() const;
-    FMatrix Inverse() const;
-};
-
-struct FTranslationMatrix : public FMatrix {
-    FTranslationMatrix(const FVector &Delta);
-};
-
-struct FInverseRotationMatrix : public FMatrix {
-    FInverseRotationMatrix(const FRotator &Rotation);
-};
 
 struct FPerspectiveMatrix : public FMatrix {
     FPerspectiveMatrix(FLOAT FOVX, FLOAT FOVY, FLOAT MultFOVX, FLOAT MultFOVY, FLOAT MinZ,

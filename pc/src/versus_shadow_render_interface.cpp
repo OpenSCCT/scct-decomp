@@ -9,40 +9,13 @@
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
 #include "versus_engine_globals.h"
+#include "versus_core_math.h"
 
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-extern const FVector &GMath_Zero;
-
-struct FPlane : FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FSphere : public FPlane {
-    FSphere(const FVector &V, FLOAT Radius) : FPlane(V, Radius) {}
-};
-
-struct FMatrix;
 class FVertexStream;
 class FIndexBuffer;
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
 
 class FOutputDevice;
 

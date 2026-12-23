@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_globals.h"
+#include "versus_core_math.h"
 
 
 #define RESULT_DECL void *const Result
@@ -46,11 +47,6 @@ struct FFrame : public FOutputDevice
 #define P_FINISH Stack.Code++;
 
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
-
-struct FColor
-{
-    BYTE B, G, R, A;
-};
 
 class UMaterial;
 

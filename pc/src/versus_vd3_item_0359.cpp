@@ -1,14 +1,16 @@
 // ESB (soft-body) particle helpers and FVector/FBox inlines that were emitted
 // out of line in the ESB unit (0x9dee0-0x9e1e3). The particle layout matches
 // FESBParticle from item_0354; member names past Location are neutral guesses.
+#define VERSUS_BOX_EXTENT_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_EQUAL_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 
 extern const FLOAT SMALL_NUMBER_Value; // 0x10c10b64
 extern const FLOAT One_Value;          // 0x10c109fc
@@ -18,36 +20,10 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
     return X < Min ? Min : X < Max ? X : Max;
 }
 
-struct FVector
+inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-
-    // 0x9dfd0
-    UBOOL operator==(const FVector &V) const;
-    // 0x9e000
-    FVector &Normalize(FLOAT Scale);
-    // 0x9e130
-    FVector BoundToCube(FLOAT Radius) const;
-
-    friend FArchive &operator<<(FArchive &Ar, FVector &V)
-    {
-        return Ar << V.X << V.Y << V.Z;
-    }
-};
-
-extern FVector *GZeroVector; // 0x10ccacc0, pointer to a zero vector
-
-struct FBox
-{
-    FVector Min, Max;
-    // 0x9e0f0
-    FVector GetExtent() const;
-};
+    return Ar << V.X << V.Y << V.Z;
+}
 
 struct FESBParticle // 0x48 bytes
 {
@@ -90,12 +66,15 @@ FVector &FVector::Normalize(FLOAT Scale)
 }
 
 FESBParticle::FESBParticle(DWORD InFlags, const FVector &InLocation, FLOAT InInvMass, FLOAT InDamping)
-    : Flags(InFlags), Location(InLocation), OldLocation(InLocation),
-      InvMass(InInvMass), Damping(InDamping)
+    : Flags(InFlags)
 {
-    Accel = *GZeroVector;
-    Velocity = *GZeroVector;
-    Force = *GZeroVector;
+    Location = InLocation;
+    OldLocation = InLocation;
+    InvMass = InInvMass;
+    Damping = InDamping;
+    Accel = GMath_Zero;
+    Velocity = GMath_Zero;
+    Force = GMath_Zero;
 }
 
 FVector FBox::GetExtent() const
@@ -115,6 +94,6 @@ inline void *operator new(unsigned int, void *P) { return P; }
 void Escape(void *);
 void Driver_9dee0(FArchive &Ar, FESBParticle &P) { Ar << P; }
 INT Driver_9dfd0(FVector *A, FVector *B) { return *A == *B; }
-void Driver_9e060(FESBParticle *P, DWORD F, FVector *L, FLOAT a, FLOAT b) { Escape(&GZeroVector); new (P) FESBParticle(F, *L, a, b); }
+void Driver_9e060(FESBParticle *P, DWORD F, FVector *L, FLOAT a, FLOAT b) { Escape((void *)&GMath_Zero); new (P) FESBParticle(F, *L, a, b); }
 void Driver_9e0f0(FBox *B, FVector *Out) { *Out = B->GetExtent(); }
 void Driver_9e130(FVector *A, FVector *Out, FLOAT R) { *Out = A->BoundToCube(R); }

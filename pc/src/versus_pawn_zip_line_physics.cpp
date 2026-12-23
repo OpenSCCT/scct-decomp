@@ -110,6 +110,6 @@ void Escape(void *);
 
 void Driver_PhysLinear(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
-    Escape(&GMath_ZeroPtr);
+    Escape((void *)&GMath_Zero);
     Pawn->physLinear(DeltaTime, 0);
 }

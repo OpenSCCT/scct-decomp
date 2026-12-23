@@ -9,23 +9,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FVector
-{
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-};
-
-struct FSphere : public FVector
-{
-    FLOAT W;
-};
+#include "versus_core_math.h"
 
 class UViewport
 {

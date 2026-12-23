@@ -5,25 +5,12 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    UBOOL IsZero() const { return X == 0.f && Y == 0.f && Z == 0.f; }
-    FVector &operator*=(FLOAT Scale) { X *= Scale; Y *= Scale; Z *= Scale; return *this; }
-    FVector SafeNormal() const; // RVA 0x50d30
-};
-
 // Zero vector (retail 0x10ccacc0, read through a pointer).
-__declspec(dllimport) extern const FVector GZeroVector;
 
 class AActor
 {
@@ -54,7 +41,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return GZeroVector;
+        return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }

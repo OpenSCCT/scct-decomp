@@ -8,7 +8,7 @@
 #include "versus_mgm_files.h"
 #include "versus_mgm_children.h"
 
-bool EndGameHudPage::UpdateScreen(INT, INT)
+bool EndGameHudPage::OnTick(MgmPage *Shown, FLOAT DeltaSeconds)
 {
     INT NumTut = 0, NumTeam = 0;
     if (GetMgmViewport() && GetMgmViewport()->Actor) {

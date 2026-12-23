@@ -4,47 +4,19 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT S) const { return FVector(X * S, Y * S, Z * S); }
-    FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
-    FVector &operator*=(const FVector &V) { X *= V.X; Y *= V.Y; Z *= V.Z; return *this; }
-    FVector &operator-=(const FVector &V) { X -= V.X; Y -= V.Y; Z -= V.Z; return *this; }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    FLOAT GetMax() const { return Max(Max(X, Y), Z); }
-};
+inline FLOAT FVector::GetMax() const { return Max(Max(X, Y), Z); }
 
-// Two-vector box (24 bytes; Versus copies it as six dwords).
-struct FBox {
-    FVector Min, Max;
-    FBox() {}
-    FBox(const FVector &A, const FVector &B);          // 0x81ad0, not part of this item
-    FBox &operator+=(const FVector &Other);            // 0x4f820
-    FVector GetCenter() const { return FVector((Min + Max) * 0.5f); }
-    FBox ExpandBy(FLOAT W) const;                      // 0x81a70, not part of this item
-};
+inline FLOAT FRange::GetMax() const { return ::Max(Min, Max); }
 
-struct FRange {
-    FLOAT Min, Max;
-    FLOAT GetMax() const { return ::Max(Min, Max); }
-};
-
-struct FRangeVector {
-    FRange X, Y, Z;
-    __forceinline FLOAT GetMax() const { return ::Max(::Max(X.GetMax(), Y.GetMax()), Z.GetMax()); }
-};
+__forceinline FLOAT FRangeVector::GetMax() const { return ::Max(::Max(X.GetMax(), Y.GetMax()), Z.GetMax()); }
 
 class FString {
 public:
@@ -182,11 +154,10 @@ void UMeshEmitter::Initialize(INT InMaxParticles)
 // the LTCG link gives it retail's register convention (this in EAX, result in ECX).
 // Neutral names: two engine vectors the box constructor seeds itself from.
 extern FVector *GUnnamed_10ccacc4;
-extern FVector *GUnnamed_10ccacc0;
 FBox::FBox(const FVector &A, const FVector &B) : Min(A), Max(B)
 {
     Min = *GUnnamed_10ccacc4;
-    Max = *GUnnamed_10ccacc0;
+    Max = GMath_Zero;
     *this += A;
     *this += B;
 }

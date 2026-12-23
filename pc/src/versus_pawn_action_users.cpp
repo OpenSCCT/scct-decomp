@@ -2,6 +2,7 @@
 //
 // Never a unit of its own. Compiled without /GL, so the link keeps these functions on the calling
 // conventions their classes declare, as in retail.
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_pawn_action_layout.h"
 
 void UseLevel(ULevel *Level, AActor *Actor, const FVector &Delta, const FRotator &Rotation)

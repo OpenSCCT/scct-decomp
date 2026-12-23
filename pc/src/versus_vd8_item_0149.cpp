@@ -4,11 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FColor
-{
-    BYTE B, G, R, A;
-};
+#include "versus_core_math.h"
 
 class FArray
 {
@@ -462,7 +458,7 @@ void UGUIStyles::Draw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FL
         {
         case 0:
             {
-                FColor W = { 128, 128, 128, 255 };
+                FColor W(128, 128, 128, 255);
                 Canvas->DrawTile(Mat, Left, Top, U, V, 0, 0, U, V, 0, W);
             }
             break;

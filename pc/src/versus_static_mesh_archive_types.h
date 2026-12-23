@@ -13,6 +13,7 @@
 #include "versus_core_globals.h"
 #include "versus_cache_ids.h"
 #include "versus_object_globals.h"
+#include "versus_core_math.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);         // 0x40a0
 
@@ -155,45 +156,6 @@ template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {
 public:
     virtual void Load();
     virtual void Unload();
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-struct FCoords {
-    FVector Origin, XAxis, YAxis, ZAxis;
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
-};
-
-struct FBox {
-    FVector Min, Max;
-
-    FBox()
-    {
-        Min.X = 1.f;
-        Max.X = 0.f;
-    }
-};
-
-struct FPlane {
-    FLOAT X, Y, Z, W;
-
-    FPlane() {}
-    FPlane(const FPlane &P) : X(P.X), Y(P.Y), Z(P.Z), W(P.W) {}
-};
-
-struct FSphere {
-    FLOAT X, Y, Z, W;
 };
 
 FArchive &operator<<(FArchive &Ar, FBox &Box);                  // 0x860d0

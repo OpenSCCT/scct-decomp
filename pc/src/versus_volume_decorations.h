@@ -4,49 +4,15 @@
 
 #include "versus_array_storage.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 #define MAXWORD 0xffff
 
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    UBOOL IsZero() const { return X == 0.f && Y == 0.f && Z == 0.f; }
-    FRotator Rotation();                                    // 0x500c0
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FPlane TransformFPlane(const FPlane &P) const;          // 0x4fe60
-    FVector TransformFVector(const FVector &V) const;       // 0x4ff40
-    // FAKEMATCH: the original is TransformFVector, expanded at this call and called at others
-    FVector TransformPoint(const FVector &V) const
-    {
-        return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f));
-    }
-};
+// FAKEMATCH: the original is FMatrix::TransformFVector, expanded at this call and called at others
+inline FVector TransformPoint(const FMatrix &M, const FVector &V)
+{
+    return M.TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f));
+}
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 inline FLOAT appFrand() { return rand() / 32768.0f; }
@@ -60,22 +26,9 @@ public:
     INT Num() const { return ArrayNum; }
 };
 
-struct FBox {
-    FVector Min, Max;
+inline FRange::FRange(FLOAT A, FLOAT B) : Min(::Min(A, B)), Max(::Max(A, B)) {}
 
-    FBox() {}
-    FBox(const FVector &InMin, const FVector &InMax);       // 0x81ad0
-    FVector GetExtent() const;                              // 0x9e0f0
-};
-
-struct FRange {
-    FLOAT Min, Max;
-
-    FRange() {}
-    FRange(FLOAT A, FLOAT B) : Min(::Min(A, B)), Max(::Max(A, B)) {}
-    FLOAT GetRand() const { return Max + (Min - Max) * appFrand(); }
-    UBOOL IsZero() const { return Min == 0.f && Max == 0.f; }
-};
+inline FLOAT FRange::GetRand() const { return Max + (Min - Max) * appFrand(); }
 
 class UObject;
 class UClass;

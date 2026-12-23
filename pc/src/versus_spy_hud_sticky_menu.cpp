@@ -1,4 +1,6 @@
-#include "versus_spy_hud.h"
+#include "versus_build.h"
+#include "versus_arrays.h"
+#include "versus_player_hud_classes.h"
 #include "versus_globals.h"
 
 struct RuntimeClass {

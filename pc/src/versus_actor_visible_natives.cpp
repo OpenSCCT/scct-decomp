@@ -23,7 +23,7 @@ void AActor::IterateVisibleActors(TArray<AActor *> &ActorArray, FFrame &Stack, R
                 (Radius == 0.f || (TestActor->Location - TraceLocation).SizeSquared() <
                                       Square(Radius))) {
                 GetLevel()->SingleLineCheck(Hit, this, TestActor->Location, TraceLocation,
-                                            TRACE_VisibleWorld, *GMath_Zero);
+                                            TRACE_VisibleWorld, GMath_Zero);
                 if (!Hit.Actor || Hit.Actor == TestActor) {
                     OutActor = TestActor;
                     break;
@@ -67,7 +67,7 @@ void Escape(void *);
 void Driver_VisibleNatives(void (AActor::**Out)(FFrame &, RESULT_DECL))
 {
     Escape(GNatives);
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     Escape(&AActor::PrivateStaticClass);
     Out[0] = &AActor::execVisibleActors;
     Out[1] = &AActor::execVisiblePawns;

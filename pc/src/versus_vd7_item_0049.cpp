@@ -8,16 +8,10 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_memory.h"
+#include "versus_core_math.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }

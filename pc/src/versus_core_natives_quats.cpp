@@ -1,5 +1,7 @@
 // versus_core_natives_quats.cpp -- the native of Core.Object that turns an axis and an angle into
 // a quaternion
+#include "versus_core_math.h"
+
 #include "versus_core_natives.h"
 
 extern "C" double __cdecl cos(double X);
@@ -10,7 +12,6 @@ extern "C" double __cdecl fabs(double X);
 
 inline INT appTrunc(FLOAT F) { return (INT)F; }
 inline FLOAT appCos(FLOAT Value) { return (FLOAT)cos(Value); }
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 inline FLOAT Abs(FLOAT Value) { return (FLOAT)fabs(Value); }
 template <class T> inline T Sign(const T A)
 {

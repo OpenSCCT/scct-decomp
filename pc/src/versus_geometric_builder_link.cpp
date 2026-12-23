@@ -93,6 +93,6 @@ void Driver_GeometricBuilder(FGeometricBuilder *Builders, INT *Sizes, FLOAT *Wei
         Weights[3]);
     Builders[1].Build(Sizes[3], Sizes[4], Sizes[5], 0, 0, 0, Weights[4], Weights[5], Weights[6],
         Weights[7]);
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     Escape(&GMalloc);
 }

@@ -7,12 +7,8 @@
 // arguments in EAX/EDX). Field names past Unreal's known ones are neutral.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-};
 
 // The check result; only the three dwords at +0x2c are set by its
 // constructor in this build.

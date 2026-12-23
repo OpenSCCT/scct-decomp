@@ -1,5 +1,9 @@
 // versus_hud_merc_binocular_resources.cpp -- finds the elements of the mercenary's sniper view
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_mgm_device_pages.h"
+#include "versus_mgm_files.h"
+#include "versus_mgm_children.h"
+#include "versus_mgm_contents.h"
 #include "versus_mgm_inline_lookups.h"
 
 __forceinline MgmArea *GetArea(MgmPackage *Package, MgmId Id)

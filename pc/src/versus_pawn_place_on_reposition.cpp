@@ -1,9 +1,5 @@
 // versus_pawn_place_on_reposition.cpp -- puts a pawn at the end of its reposition move
 
-// FAKEMATCH: the original has one FVector. This source needs the compiler's own copy constructor.
-#define PAWN_VECTOR_PLAIN_COPY
-// FAKEMATCH: the original reads the const FVector &GMath_Zero. The pointer forces a second load.
-#define PAWN_ZERO_THROUGH_POINTER
 #include "versus_pawn_physics_layout.h"
 
 // ASBasePawn::placeOnVandammePos. The name follows the member it moves the pawn to.
@@ -16,7 +12,8 @@ void ASBasePawn::placeOnVandammePos()
     FVector Delta = vVandammePos - Location;
     if (bUseAdditionnalPhysicsForRepos)
         Delta.Z = 0.f;
-    FVector Move = Delta;
+    FVector Move;
+    Move = Delta;
     FCheckResult Hit(1.f);
     FRotator NewRotation = Rotation;
     NewRotation.Yaw = (INT)(appAtan2(vWallJumpDir.Y, vWallJumpDir.X)
@@ -35,6 +32,6 @@ void Escape(void *);
 
 void Driver_PlaceOnVandammePos(ASBasePawn *Pawn)
 {
-    Escape(&GMath_ZeroPtr);
+    Escape((void *)&GMath_Zero);
     Pawn->placeOnVandammePos();
 }

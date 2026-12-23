@@ -3,8 +3,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FVector { FLOAT X, Y, Z; };
+#include "versus_core_math.h"
 
 // Output record filled by the slot-35 functions (neutral name).
 struct FActorStateRecord

@@ -4,6 +4,7 @@
 // Versus RVA 0x47fa0. Built as its Core neighbours are (VC7.0 /GL, /LTCG).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 #define RESULT_DECL void *const Result
 
@@ -16,7 +17,6 @@ extern "C" double __cdecl asin(double);
 #define PI 3.1415926535897932f
 #define KINDA_SMALL_NUMBER 1.e-4f
 
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 inline FLOAT appCos(FLOAT F) { return (FLOAT)cos(F); }
 inline FLOAT appAsin(FLOAT F) { return (FLOAT)asin(F); }
 inline INT appTrunc(FLOAT F) { return (INT)F; } // _ftol at 0x10b83aa0
@@ -27,29 +27,6 @@ struct FFrame;
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator/(FLOAT Scale) const
-    {
-        FLOAT RScale = 1.f / Scale;
-        return FVector(X * RScale, Y * RScale, Z * RScale);
-    }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-};
-
-struct FQuat {
-    FLOAT X, Y, Z, W;
-    FQuat() {}
-    FQuat(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
-};
 
 // Sine and cosine of an angle in radians; the sine comes from the cosine. The name is invented.
 __forceinline void SinCosRadians(FLOAT A, FLOAT &S, FLOAT &C)

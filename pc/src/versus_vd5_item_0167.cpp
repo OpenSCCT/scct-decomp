@@ -16,6 +16,7 @@
 #include "versus_core_archive.h"
 #include "versus_core_globals.h"
 #include "versus_object_globals.h"
+#include "versus_core_math.h"
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
@@ -62,15 +63,10 @@ public:
 
 template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {};
 
-// Element types (neutral names).
-struct FColor
+inline FArchive &operator<<(FArchive &Ar, FColor &Color)
 {
-    BYTE B, G, R, A;
-    friend FArchive &operator<<(FArchive &Ar, FColor &Color)
-    {
-        return Ar << Color.R << Color.G << Color.B << Color.A;
-    }
-};
+    return Ar << Color.R << Color.G << Color.B << Color.A;
+}
 
 struct FUnnamedElem_ccf80 { FLOAT V[4]; SWORD S[4]; };          // 0x18 bytes
 struct FUnnamedElem_cc9d0 { DWORD Fields[4]; };                  // 0x10 bytes

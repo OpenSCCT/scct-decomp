@@ -3,6 +3,7 @@
 // Unreal's FCollisionOctree (fields beyond the root node are unnamed).
 #include "versus_build.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
@@ -45,34 +46,12 @@ FCollisionOctree::FCollisionOctree()
 #define WORLD_MAX       524288.0
 #define HALF_WORLD_MAX  (WORLD_MAX * 0.5)
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT S) const { return FVector(X * S, Y * S, Z * S); }
-};
-
-__declspec(dllimport) extern const FVector GMath_Zero;   // 0x10ccacc0
-__declspec(dllimport) extern const FVector GMath_UnitX;  // 0x10ccacc4
-
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
 // SCCT's FBox has no IsValid flag (24 bytes, copied with rep movsd 6).
 // Definitions copied from item 0307 so LTCG gives the callees their retail
 // conventions; they are not part of this item's match.
-struct FBox
-{
-    FVector Min, Max;
-    FBox(const FVector &InMin, const FVector &InMax);
-    FBox &operator+=(const FVector &Other);
-    FBox ExpandBy(FLOAT W) const;                                       // 0x81a70
-    void GetCenterAndExtents(FVector &Center, FVector &Extents) const;  // 0x92880
-};
 
 __declspec(noinline) FBox &FBox::operator+=(const FVector &Other)
 {
@@ -159,7 +138,6 @@ public:
     DWORD bNoOctree : 1;        // +0x2f0 bit 6 (neutral name)
 };
 
-struct FPlane { FLOAT X, Y, Z, W; };
 extern FPlane RootNodeBox;      // 0x10c73c9c
 
 class FCollisionOctree;

@@ -7,48 +7,7 @@
 #define VERSUS_STATIC_MESH_CALCULATE_LIGHTING_H
 
 #include "versus_static_mesh_arrays.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector SafeNormal() const;                                 // 0x50d30
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FVector V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(const FPlane &P);                                    // 0xf8870
-    void operator+=(FColor C);                                  // 0x121880, saturates
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FPlane TransformFPlane(const FPlane &P) const;              // 0x4fe60
-
-    // A position takes the translation of the matrix, a normal does not.
-    FVector TransformFPoint(const FVector &V) const
-    {
-        return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f));
-    }
-    FPlane TransformNormal(const FVector &V) const
-    {
-        return TransformFPlane(FPlane(V.X, V.Y, V.Z, 0.f));
-    }
-};
+#include "versus_core_math.h"
 
 class FVertexStream {
 public:

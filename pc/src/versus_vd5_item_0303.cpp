@@ -1,10 +1,8 @@
 // Work item 0303: AERainVolume virtuals at 0x104cd0 / 0x104d10 and an LTCG helper at 0x104d30.
 // Vtable slots are named neutrally (VFunc<index>); the slot meanings are not yet recovered.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
+#include "versus_core_math.h"
 
-struct FVector { FLOAT X, Y, Z; };
+
 struct FRainPair { FVector A, B; FRainPair() {} FRainPair(const FVector &InA, const FVector &InB); void Include(const FVector &P); };
 
 class AActor

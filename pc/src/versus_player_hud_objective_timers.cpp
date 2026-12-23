@@ -1,5 +1,6 @@
 // versus_player_hud_objective_timers.cpp -- the time left on each objective being taken
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_player_hud_classes.h"
 #include "versus_min_max.h"
 
 inline UBOOL UObject::IsA(const UClass *Base) const

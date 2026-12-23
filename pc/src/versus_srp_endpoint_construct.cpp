@@ -38,8 +38,9 @@ class SrpStandInMap : public _STL::hash_map<unsigned short, SrpConnection*>,
 public:
 };
 
-// FAKEMATCH: TSrpQueue<SrpPacket*>.
-class SrpStandInQueue : public _STL::deque<SrpPacket*>, public virtual SrpStandInOperators {
+// FAKEMATCH: ExtAlloc::deque<SrpPacket*>.
+class SrpStandInQueue : public _STL::deque<SrpPacket*, ExtAlloc::Allocator<SrpPacket*> >,
+                        public virtual SrpStandInOperators {
 public:
 };
 

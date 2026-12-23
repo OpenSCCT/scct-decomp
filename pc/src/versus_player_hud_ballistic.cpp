@@ -1,5 +1,6 @@
 // versus_player_hud_ballistic.cpp -- the frame of the aiming marks
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_player_hud_classes.h"
 
 inline void MgmArea::SetFrame(INT Frame, bool bUpdate)
 {

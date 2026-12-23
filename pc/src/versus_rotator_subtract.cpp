@@ -1,15 +1,8 @@
 // versus_rotator_subtract.cpp -- FRotator::operator-
+#define VERSUS_ROTATOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    FRotator operator-(const FRotator &R) const;
-    FRotator operator-=(const FRotator &R);
-};
+#include "versus_core_math.h"
 
 // FRotator::operator-: kept as a function of its own at this address
 __declspec(noinline) FRotator FRotator::operator-(const FRotator &R) const

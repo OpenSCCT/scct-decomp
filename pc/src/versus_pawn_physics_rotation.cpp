@@ -1,4 +1,5 @@
 // versus_pawn_physics_rotation.cpp -- APawn::physicsRotation (Versus)
+#define VERSUS_VECTOR_SIZE_SQUARED_CALLED   // retail calls the copy out of line
 #include "versus_pawn_physics_rotation.h"
 
 // APawn::physicsRotation: turns the pawn towards DesiredRotation at a rate its controller sets,
@@ -130,7 +131,7 @@ void APawn::physicsRotation(FLOAT DeltaTime, const FVector &OldVelocity)
 void Escape(const void *);
 void Driver_PhysicsRotation(APawn *A, APawn *B, FLOAT DeltaTime, const FVector *Velocity)
 {
-    Escape(&GMath_Zero);
+    Escape(GMath_Zero.Vector);
     A->APawn::physicsRotation(DeltaTime, *Velocity);
     B->APawn::physicsRotation(DeltaTime + 1.f, *Velocity);
 }

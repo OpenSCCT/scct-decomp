@@ -1,8 +1,7 @@
 /* Work item 0290: RVA 0x768c0 and 0x76950. Class names are neutral
    (UnnamedClass_768c0 etc.): no vtable labels or strings identify them. */
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
+#include "versus_core_math.h"
+
 
 class FArray
 {
@@ -11,30 +10,6 @@ public:
     void* Data;
     INT ArrayNum;
     INT ArrayMax;
-};
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector& V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator-(const FVector& V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(const FVector& V, FLOAT InW) : FVector(V.X, V.Y, V.Z), W(InW) {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-struct FMatrix
-{
-    FPlane TransformFPlane(const FPlane& P) const;
-    FLOAT M[4][4];
 };
 
 struct UnnamedSlot_768c0

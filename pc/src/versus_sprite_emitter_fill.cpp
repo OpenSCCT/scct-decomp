@@ -80,7 +80,7 @@ INT USpriteEmitter::FillVertexBuffer(FSpriteParticleVertex *Vertices, FSceneNode
                 break;
             case PTDU_Forward:
             case PTDU_Normal:
-                Up = (Direction ^ Direction.UnkFunc_109885b0()) * Particle.Size.Y;
+                Up = (Direction ^ Direction.OrthogonalAxis()) * Particle.Size.Y;
                 Right = (Direction ^ Up).SafeNormal() * Particle.Size.X;
                 Axis = Direction;
                 break;

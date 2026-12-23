@@ -5,45 +5,14 @@
 // coordinate frame (0xc0) and a 64-bit frame stamp (0x5c) compared with a
 // global frame counter. Method and field names other than the UE2 math types
 // are neutral guesses.
+#define VERSUS_COORDS_COPY_CALLED   // retail calls the copy out of line
+#define VERSUS_SQRT_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_timing.h"
+#include "versus_core_math.h"
 
 typedef __int64 SQWORD;
-
-struct FCoords;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector TransformPointBy(const FCoords &Coords) const;     // retail 0x10940b20
-    inline FVector TransformVectorBy(const FCoords &Coords) const;
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
-
-struct FCoords
-{
-    FVector Origin, XAxis, YAxis, ZAxis;
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords(const FCoords &Other);                  // retail 0x10940890 (out of line)
-    FCoords operator*(const FRotator &R) const;     // retail 0x109411a0
-    FCoords operator*(const FCoords &C) const;      // retail 0x10992d00
-    FCoords Transpose() const;                      // retail 0x10992c40
-    FRotator OrthoRotation() const;                 // retail 0x10950770
-};
 
 // UnMath.h ASMTransformVector, retail 0x10940ab0.
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
@@ -54,15 +23,6 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     ASMTransformVector(Coords, *this, Temp);
     return Temp;
 }
-
-struct FGlobalMath
-{
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;                           // retail 0x10ccac00
-extern const FVector &GZeroVector_acc0;             // retail 0x10ccacc0 (reference to a zero vector)
-
-struct FBox { FVector Min, Max; };
 
 class FArray
 {
@@ -240,7 +200,7 @@ FVector USkeletalMeshInstance::ConsumeDelta()
         R.Roll = 0;
         FCoords C = GMath.UnitCoords * R;
         C = GMath.UnitCoords * C;
-        C.Origin = GZeroVector_acc0;
+        C.Origin = GMath_Zero;
         Delta = Delta.TransformVectorBy(C);
     }
     OldLocation1a0 = Location188;
@@ -326,6 +286,6 @@ void Driver_b7d80(FRotator *Out)
 void Driver_b7dd0(USkeletalMeshInstance *M, FVector *Out)
 {
     Escape(&GMath);
-    Escape((void *)&GZeroVector_acc0);
+    Escape((void *)&GMath_Zero);
     *Out = M->ConsumeDelta();
 }

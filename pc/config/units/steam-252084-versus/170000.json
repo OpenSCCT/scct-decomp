@@ -225,7 +225,7 @@
     },
     "match": {
       "bytes_sha256": "ec0a2c934e0dbe61ba42ec5d486585919ea5ffa339c2f4bb58a47f758a4f2da4",
-      "inputs_sha256": "3a5eb3c299f7b49a2e9bdbc9cce824a5f9fc78963b58617f4e0b0b95288c9573"
+      "inputs_sha256": "365117642d2f07a8ffdc308c539636889361050ef23efe88afe6154098bd670f"
     }
   },
   {
@@ -437,7 +437,7 @@
     },
     "match": {
       "bytes_sha256": "9e04fd852bfa7e77046d8adb2461b43422f824c7077bd40e542135f85a96ce4e",
-      "inputs_sha256": "f720dcdbfb382cca6a239ae298cf01906911611ec73b09772e6ba856e51f5b68"
+      "inputs_sha256": "105668d9a8cccdb829cd44601562d672a2303768851f91759a504bc7238286ec"
     }
   },
   {
@@ -551,7 +551,7 @@
     },
     "match": {
       "bytes_sha256": "ac8341878881fa715378082b0df00495d3850d8400f2213976bb19b5886fbe3f",
-      "inputs_sha256": "264fd0d5b08d70e320cc90254dadc1c73eec9748d02535d5dd7a452f161ae531"
+      "inputs_sha256": "1d6870c2840b922a287e667a6324d6149b2b0dc11974368088d4c656af9b5811"
     }
   },
   {
@@ -665,7 +665,7 @@
     },
     "match": {
       "bytes_sha256": "0107bb66a34805bae03ebbd83cafbab78f9c7f7319ae75f8da07811e15a18ae2",
-      "inputs_sha256": "bb78a829ae59e37b2bec9eb29c6df6152cdf0e569fc7cdd1b50830ef76d4f17d"
+      "inputs_sha256": "bd5777e77087518324cd8ccbc45cec9b5e46045400d542783ca60a0d2afb074b"
     }
   },
   {
@@ -849,7 +849,7 @@
     },
     "match": {
       "bytes_sha256": "041b08d82a34ca6e3fa78316f30305da76ff641905c46b1ecb11e61c27539244",
-      "inputs_sha256": "a46a823a294f34dae65fe09672dc6779b42fca4ab28bba62b4e436be156e98f1"
+      "inputs_sha256": "eb13d06dff33ad3169fe8a969f4333db5491ade5ec2aa16f400c5663909af69a"
     }
   },
   {
@@ -1535,7 +1535,7 @@
     },
     "match": {
       "bytes_sha256": "e46ac3d274a846cd80671bd2c516704c6dfa341e1110077bd1fabaa21582fe98",
-      "inputs_sha256": "17367a0ecc340b58c28a34dbc22503bd1b195f5e606f5b5afa1ca5ffdaf2b2fe"
+      "inputs_sha256": "a60363c179feae79110891ca2e186d1cf338942588c3e39a51e810e77843f89d"
     }
   },
   {
@@ -3775,11 +3775,13 @@
     "inputs": [
       "src/versus_ubi_thread.cpp",
       "src/versus_build.h",
-      "src/unreal_types.h"
+      "src/unreal_types.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "??1FThread@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_ubi_thread_70lxob1.obj src/versus_ubi_thread.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /c /Folocal/versus_ubi_thread_70lgxob1.obj src/versus_ubi_thread.cpp",
     "identification": "the thread object the game service derives its threads from: the two events, the handle and the order of the Windows calls; names invented",
     "link_bindings": {
       "__imp__CloseHandle@4": {
@@ -3799,7 +3801,7 @@
         "?ThreadMain@FThread@@SGKPAX@Z"
       ],
       "stubs": [
-        "??3@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
         "?Run@FThread@@UAEKXZ",
         "?SetSuspended@FThread@@UAEXH@Z",
         "?SignalStop@FThread@@UAEXXZ",
@@ -3832,7 +3834,7 @@
         ]
       ],
       "symbols": {
-        "__imp__CloseHandle@4": 268439946
+        "__imp__CloseHandle@4": 268439962
       },
       "exported_vtables": [
         "??_7FThread@@6B@"
@@ -3843,14 +3845,14 @@
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GX",
         "/GL",
+        "/GX",
         "/Ob1"
       ]
     },
     "match": {
       "bytes_sha256": "549143041408a1918397a3ac66f9e860fdd4bbb297fdd72bde5efb7019576947",
-      "inputs_sha256": "4614d24fb30d42419f0c385333d787192731adec50840dc50b81861b1e6d2ace"
+      "inputs_sha256": "ba7a0ef145f1e5b54ba120b2c1fd05c958a5337e8e7a3bdfb0237b869fac2555"
     }
   },
   {
@@ -3860,11 +3862,13 @@
     "inputs": [
       "src/versus_ubi_thread.cpp",
       "src/versus_build.h",
-      "src/unreal_types.h"
+      "src/unreal_types.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "?Create@FThread@@UAEHEPAPAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_ubi_thread_70lxob1.obj src/versus_ubi_thread.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /c /Folocal/versus_ubi_thread_70lgxob1.obj src/versus_ubi_thread.cpp",
     "identification": "the thread object the game service derives its threads from: the two events, the handle and the order of the Windows calls; names invented",
     "link_bindings": {
       "__imp__CreateEventW@16": {
@@ -3893,7 +3897,7 @@
         "?Create@FThread@@UAEHEPAPAX@Z"
       ],
       "stubs": [
-        "??3@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
         "?Run@FThread@@UAEKXZ",
         "?SetSuspended@FThread@@UAEXH@Z",
         "?SignalStop@FThread@@UAEXXZ",
@@ -3953,14 +3957,14 @@
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GX",
         "/GL",
+        "/GX",
         "/Ob1"
       ]
     },
     "match": {
       "bytes_sha256": "51dda90dea021630e411bf874dd507306398196156ae419a5dd59b5dae9f8a07",
-      "inputs_sha256": "cf7b66da49fdb23fe320d69de71c4c9a1fe967077c3a6d6935bd5f0fc0533cc3"
+      "inputs_sha256": "fe9db7b83d37772dbf9ddbb401c21e845d6ff300740235af62a1bec80e1e57ba"
     }
   },
   {
@@ -4250,11 +4254,13 @@
     "inputs": [
       "src/versus_ubi_thread.cpp",
       "src/versus_build.h",
-      "src/unreal_types.h"
+      "src/unreal_types.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "?Close@FThread@@UAEHXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_ubi_thread_70lxob1.obj src/versus_ubi_thread.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /c /Folocal/versus_ubi_thread_70lgxob1.obj src/versus_ubi_thread.cpp",
     "identification": "the thread object the game service derives its threads from: the two events, the handle and the order of the Windows calls; names invented",
     "link_bindings": {
       "__imp__CloseHandle@4": {
@@ -4274,7 +4280,7 @@
         "?ThreadMain@FThread@@SGKPAX@Z"
       ],
       "stubs": [
-        "??3@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
         "?Run@FThread@@UAEKXZ",
         "?SetSuspended@FThread@@UAEXH@Z",
         "?SignalStop@FThread@@UAEXXZ",
@@ -4292,8 +4298,8 @@
         "__imp__SetEvent@4",
         "__imp__SetThreadPriority@8"
       ],
-      "rebuilt_offset": 1264,
-      "rebuilt_address": 268439792,
+      "rebuilt_offset": 1280,
+      "rebuilt_address": 268439808,
       "fields": [
         [
           11,
@@ -4307,8 +4313,8 @@
         ]
       ],
       "symbols": {
-        "__imp__CloseHandle@4": 268439946,
-        "__imp__ResetEvent@4": 268439950
+        "__imp__CloseHandle@4": 268439962,
+        "__imp__ResetEvent@4": 268439966
       }
     },
     "recipe_evidence": {
@@ -4316,14 +4322,14 @@
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GX",
         "/GL",
+        "/GX",
         "/Ob1"
       ]
     },
     "match": {
       "bytes_sha256": "9b11e578537b78478b96fd5c07540946e00a0173af3235c1cbc44ed4b32de155",
-      "inputs_sha256": "401b2a2c54fa2411999ac2597044621c3f8b34a78e6652a7d6b4758271fda431"
+      "inputs_sha256": "0348e9ad22bd101ac11de7b670137460fb94c678d52ed6a0c203075e8a70da3e"
     }
   },
   {
@@ -4385,11 +4391,13 @@
     "inputs": [
       "src/versus_ubi_thread.cpp",
       "src/versus_build.h",
-      "src/unreal_types.h"
+      "src/unreal_types.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "?ThreadMain@FThread@@SGKPAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_ubi_thread_70lxob1.obj src/versus_ubi_thread.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /c /Folocal/versus_ubi_thread_70lgxob1.obj src/versus_ubi_thread.cpp",
     "identification": "the thread object the game service derives its threads from: the two events, the handle and the order of the Windows calls; names invented",
     "link_bindings": {
       "__imp__ResetEvent@4": {
@@ -4409,7 +4417,7 @@
         "?ThreadMain@FThread@@SGKPAX@Z"
       ],
       "stubs": [
-        "??3@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
         "?Run@FThread@@UAEKXZ",
         "?SetSuspended@FThread@@UAEXH@Z",
         "?SignalStop@FThread@@UAEXXZ",
@@ -4427,8 +4435,8 @@
         "__imp__SetEvent@4",
         "__imp__SetThreadPriority@8"
       ],
-      "rebuilt_offset": 1328,
-      "rebuilt_address": 268439856,
+      "rebuilt_offset": 1344,
+      "rebuilt_address": 268439872,
       "fields": [
         [
           12,
@@ -4442,8 +4450,8 @@
         ]
       ],
       "symbols": {
-        "__imp__ResetEvent@4": 268439950,
-        "__imp__SetEvent@4": 268439951
+        "__imp__ResetEvent@4": 268439966,
+        "__imp__SetEvent@4": 268439967
       }
     },
     "recipe_evidence": {
@@ -4451,52 +4459,57 @@
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GX",
         "/GL",
+        "/GX",
         "/Ob1"
       ]
     },
     "match": {
       "bytes_sha256": "f2a075ade17435d69dcc52d85713c6de19049d1b06439de8aa5a581021e6ca9f",
-      "inputs_sha256": "b18aedd1d4a901763e73ea466ffe92a0dbe2abac7f4cfac35473507a8f5f5f07"
+      "inputs_sha256": "d9fe962ed707cda2f79ac7f46e6fa0be827b2010aa179c7c5c6fe830f401e9a2"
     }
   },
   {
     "id": "versus-handle-owner-deletion-171230",
-    "size": 60,
     "offset": 1511984,
+    "size": 60,
     "inputs": [
-      "src/versus_handle_owner_deletion.c"
+      "src/versus_ubi_thread.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_memory_operators.h",
+      "src/versus_malloc.h"
     ],
-    "rebuilt_symbol": "@delete_handle_owner@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_handle_owner_deletion.obj src/versus_handle_owner_deletion.c",
+    "rebuilt_symbol": "??_GFThread@@UAEPAXI@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_ubi_thread_70x.obj src/versus_ubi_thread.cpp",
+    "identification": "Scalar deleting destructor of the thread class whose destructor stands at 0x170ff0: slot 0 of that class's table, the same three handles closed, the block released through the engine allocator. The class name is invented.",
+    "coff_alignment": 16,
     "link_bindings": {
       "__imp__CloseHandle@4": {
         "va": 280883564,
-        "basis": "Retail call target, method table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_handle_owner_methods": {
+      "??_7FThread@@6B@": {
         "va": 281016680,
-        "basis": "Retail call target, method table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_allocator": {
+      "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
-        "basis": "Retail call target, method table or global referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Complete indexed Versus scalar deleting destructor RVA 0x171230: installs the class table, closes the thread, event and semaphore handles through the KERNEL32 CloseHandle import and conditionally releases through the allocator.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
     "match": {
       "bytes_sha256": "d73df133a03ab0f7d785fcc9720c07a548f42156ecbbb9018debc78c0fae5aae",
-      "inputs_sha256": "3c558c5134dc6732b623a316d1d1888f394b7bebda17586d0829776105680a70"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "2c43cb9ffdd4c90a9f9143ea55018c01464f841e35b64055f08fbe3405e92fca"
     }
   },
   {
@@ -5063,7 +5076,7 @@
     },
     "match": {
       "bytes_sha256": "f71fe11f3451019869b4ff90214dd450258c1016e83d5976f083f938cadc44a3",
-      "inputs_sha256": "e0d3af17c8b415e67660e5783d32f59d5c7a9d2dadaad26835e88face2d08ad3"
+      "inputs_sha256": "33116573d9f539e99d15729b074d9ea988202ac850f83f216f5ac2e677b479e0"
     }
   },
   {
@@ -5214,7 +5227,7 @@
     },
     "match": {
       "bytes_sha256": "799a6315c2b29b860bb01cf5ae8315972248a5062744c740113e0c306777bd11",
-      "inputs_sha256": "7e98da6483659fcc0c36dcd1a1d5b1ce92045bc00d66ddc431ca8b829690813f"
+      "inputs_sha256": "9d999a2caa1d6297528a498173f7ec70f3c431d5e2d5619d98bee20fe4a9e59d"
     }
   },
   {
@@ -28376,7 +28389,7 @@
     },
     "match": {
       "bytes_sha256": "f44152bd3f8e21145cba25f0ea1e80398faf25b34880b3875be177ed318a2aea",
-      "inputs_sha256": "6419a82f96e3aeb6b97723a476e31ae82aea5716d8a2560c0328fd4bcccffeb5"
+      "inputs_sha256": "9f767e196c8f18b16e25f978dab8a7ac5cad12e7fa8ed6a7937785aa96bec3e0"
     }
   },
   {
@@ -33894,7 +33907,7 @@
     },
     "match": {
       "bytes_sha256": "264f3d8e8a719122f0d3a66006dd1fd0995aa288b855a5fad295b3e81329ab4a",
-      "inputs_sha256": "7efce47c14034fb937de0db2d8417f96e50ec9fee35f6cd4eb5af6192fbcc9fd"
+      "inputs_sha256": "3995d9f5ead48951ea77aaf8276d6c4749bb14b37d912b7a3bd06f85bf737bda"
     }
   },
   {
@@ -34035,7 +34048,7 @@
     },
     "match": {
       "bytes_sha256": "0f524ad5378c3720b464a6a1a4b92030e861dd079d79024e9def8a049931b645",
-      "inputs_sha256": "6a42aed589d73366cd45df48f06e513cf0237f467efba351eabe063b4b607119"
+      "inputs_sha256": "effe98872ef172c73fd92323804f4a0112f1be44ac3ea1d1fd2175c9a4242dca"
     }
   },
   {
@@ -40095,7 +40108,7 @@
     },
     "match": {
       "bytes_sha256": "fec40b6ef28fcf92d5dc88242afec0706b72f7441f72e4c9c57b6ed17a983fe8",
-      "inputs_sha256": "d1b8f929f07f01a47c6b23d268dedb3fc2fed86e9f7c43f6cd8c2b3fc4e15033"
+      "inputs_sha256": "d4ca0ad9d944b397b042d215dfae222d023d1607d686a67479774bbcd538ecf0"
     },
     "inputs": [
       "src/versus_mesh_animation_destructor.cpp",
@@ -40105,7 +40118,7 @@
       "src/unreal_types.h",
       "src/versus_hardcoded_names.inl",
       "src/versus_unreal_object.h",
-      "src/unreal_math.h",
+      "src/versus_core_math.h",
       "src/versus_animation_sequence.h",
       "src/versus_static_mesh_arrays.h",
       "src/versus_array_storage.h",
@@ -40864,7 +40877,7 @@
     },
     "match": {
       "bytes_sha256": "6f1250f39b657954b2f6fe1889186cc47038e7a10252b1f0a2f7fbb5c29e5a94",
-      "inputs_sha256": "6e8fefaba5ea0c5ac7922becd552b941b0eb4c56c45ab1c745c069685f706be3"
+      "inputs_sha256": "5fdde3b8d2af3feb547fd4249a83c107b2d619342f0e58ebc9395371b0ef5a2f"
     }
   },
   {
@@ -40989,7 +41002,7 @@
     },
     "match": {
       "bytes_sha256": "0daba79f23a5bef9112c792c21881a8184fc486a4d92dad2869816b674e38cae",
-      "inputs_sha256": "7fda056c5ed03e294a02566483558f158b3b8818adb2ae63c91a882c77b4eabd"
+      "inputs_sha256": "e5bd32de5515c25930acbd510d1acf439a016988fe6c4dc0a0f1cc402a1633b0"
     }
   },
   {
@@ -41089,7 +41102,7 @@
     },
     "match": {
       "bytes_sha256": "13c7476bffcda09cd5479a098ce30493a10a0aa09beb615c26723a40cdeeb62a",
-      "inputs_sha256": "b6ecac44a942c5e55d75c96de08b8c2d57588e70ba68aa7bbaaa4662627f2b67"
+      "inputs_sha256": "f217d2ae2b62d37617d3a0c5c5b73642eea3bda8d19fa6ec28bfc08794619af8"
     }
   },
   {
@@ -41179,7 +41192,7 @@
     },
     "match": {
       "bytes_sha256": "19d022c4e89fbca69320b23b038a608db722ffc42b2ef2edec8cb8811b3a9f8c",
-      "inputs_sha256": "a30b30e1d65fead4117b1d1da42aa46f16da87338e6e5f9602d5916ea2b4fbaf"
+      "inputs_sha256": "3e7a6c8924adab97e6a8f09a6fa30dc52fe7a725ed50b7512a94555d469907cb"
     }
   },
   {
@@ -41256,7 +41269,7 @@
     },
     "match": {
       "bytes_sha256": "f9193ff034736e1cebbf9c8794dfc75ff9bf4b694303e98a26d5caa09e74fc1d",
-      "inputs_sha256": "438f4f070207a20a94a3629baed511505548a2885fca580dc6fbc44a1acad984"
+      "inputs_sha256": "68106614ab83170f2aa319008f2f3b6466853c59d7f785585f60cf391934bf39"
     }
   },
   {
@@ -41406,7 +41419,7 @@
     },
     "match": {
       "bytes_sha256": "ffaf4a0085e40fc5802fe75a89342000189b5c4104a5520b447d4b498541f2c2",
-      "inputs_sha256": "4a498232b5c54fc6198d07472af4cf16d6add5be13f1386a76d99b6852c4ff12"
+      "inputs_sha256": "8491363201ce5ed730d0558536fdb2a40bab30e7de589614453560a3e180c6fd"
     }
   },
   {
@@ -41531,7 +41544,7 @@
     },
     "match": {
       "bytes_sha256": "6c33ef6d47bf3275f2f3dabce72de4944e5791a4a8b8ea73fd2323fe5f9a7a9c",
-      "inputs_sha256": "4a8e5f35f15b0a006dfbf31f3e395734d08c916d9658f37000b1b2b385dbe676"
+      "inputs_sha256": "023ec607e927336988018fef31a4b8d57d05c84a1df2a59a162fa3f3f7798fa8"
     }
   },
   {
@@ -41651,7 +41664,7 @@
     },
     "match": {
       "bytes_sha256": "992495490837194cf741c98e2cb50c4cd3e873ddb337263ac85a88a7a2b9bebd",
-      "inputs_sha256": "fd2f1d673924ace1af358b20eec5fd8dccaf74087f20aa0ae58e38430d1f1228"
+      "inputs_sha256": "796da5c0818a58123a0ef614c2fd9f0e621c427addfc4af2d89b1a99342883c0"
     }
   },
   {
@@ -42026,7 +42039,7 @@
     },
     "match": {
       "bytes_sha256": "a18fa002b26f0cdca9af229207e65bb59da7aa1f968351b1a588da767658e76a",
-      "inputs_sha256": "9e1c5779c571be88bc4b5a11f75263c572132d320b87eac611f01db19946e2e3"
+      "inputs_sha256": "e5622b1fc19ff9218776dec4eefcb789b5dbfd06f75a9aa7d737e91fd19982d3"
     }
   },
   {
@@ -42438,7 +42451,7 @@
     },
     "match": {
       "bytes_sha256": "4f150b35cbf6127126029820b93af0b5e88c6e604459f891187ead4ccccd9b8b",
-      "inputs_sha256": "ce066318fecb21bb161486bad20bad9675c2efd21d15738b17b7e67031639f10"
+      "inputs_sha256": "713d2a0963e85b561b857a21ad0eaacbfd13eb09138305ca66318e5684dcdf70"
     }
   },
   {
@@ -42568,7 +42581,7 @@
     },
     "match": {
       "bytes_sha256": "b9c30b435bc6fd0c594f642bdeb338971d5395b449a15a4bbc192ba349c9029f",
-      "inputs_sha256": "7593b32a2c309566d01d919aae76ea7d5fb7a3cdb736c09a61f95220ebcb3b4f"
+      "inputs_sha256": "9aa9131dcb7ee66f959f2b293144170c29343bc36a235f521e764fa9c7242466"
     }
   },
   {
@@ -42678,7 +42691,7 @@
     },
     "match": {
       "bytes_sha256": "8dcdd73caf5b7bbec9d42b7c2547654cb8888ad438dfaccec763fddeac8e132a",
-      "inputs_sha256": "b9d63601f48abd45d4fcdfec1247896ef635f68809a6dfe8e4f9ad7326c3adc7"
+      "inputs_sha256": "fd07abba29b706e847798e78b8a4bedd8ec8702d94c6af8dcbabf0cad3ff76f8"
     }
   },
   {
@@ -47571,7 +47584,7 @@
       "src/unreal_types.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/unreal_math.h",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_vd7_item_0055.cpp",
       "src/versus_core_archive.h",
@@ -47724,7 +47737,7 @@
       "symbols": {
         "__ehhandler$??0FGeometricIndex@@QAE@XZ": 268441591,
         "?GMalloc@@3PAVFMalloc@@A": 268441391,
-        "??_C@_17HLIPPAII@?$AAg?$AAe?$AAo?$AA?$AA@": 268443872
+        "??_C@_17HLIPPAII@?$AAg?$AAe?$AAo?$AA?$AA@": 268443868
       },
       "writable_strings": {
         "??_C@_17HLIPPAII@?$AAg?$AAe?$AAo?$AA?$AA@": 8
@@ -47772,7 +47785,7 @@
     },
     "match": {
       "bytes_sha256": "3a9571cd0f62a612f227387f61a3e3d59af640d45d7e00d1d78d676d8281978f",
-      "inputs_sha256": "1eb68d8670a1492f4166861de09dc21ca78050ee5fa41f438b53ba762e7ec2d5"
+      "inputs_sha256": "b8f7f4880223379520ac479d81cd961abe82fcec8862c5c7895fe11633fd3fef"
     }
   },
   {
@@ -47781,11 +47794,12 @@
     "size": 169,
     "inputs": [
       "src/versus_geometric_index.cpp",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -47968,7 +47982,7 @@
     },
     "match": {
       "bytes_sha256": "799225bd7f9c3aa42632e170b73284226e3b1f16e3c275539895de926fda2d7e",
-      "inputs_sha256": "314c76b2b9fac13f49e8e44cbc46e0217da16a5bf276fa0ba97c96d510ad542f"
+      "inputs_sha256": "fb6381145aad072499b0451ee8ba44ea6a33bd62cdc6cfca868e187bed842b22"
     }
   },
   {
@@ -47986,6 +48000,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_geometric_canvas.h"
     ],
@@ -48045,7 +48060,7 @@
     },
     "match": {
       "bytes_sha256": "113b72f174524b8d75518640c3d2bef721f33175a5e0a1997836a94ecaeefd45",
-      "inputs_sha256": "23daffe0f19597f0ae390b67f40839948cd904f19afc87e7e4f9ad27f324c020"
+      "inputs_sha256": "86c28ffa8a127195753c9dbe5cd95392e4c926e81254b819e53456cc2e4bc4fe"
     }
   },
   {
@@ -48063,6 +48078,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "?AddFound@FGeometricIndex@@QAEXPAPAVFGeometricElement@@0@Z",
@@ -48152,7 +48168,7 @@
     },
     "match": {
       "bytes_sha256": "46bc5feb19d5c898ea77a18b0650c2f5e8898cd632329978af993fe90a2cf4a4",
-      "inputs_sha256": "b14e088de0c33962ecdcdaaa6dcd65035983b52d2cf5d58f0babdf91c5332f5c"
+      "inputs_sha256": "b5360dc543873f21b17ea6a4a5518e92573b46b0a131dd0c1632c5f5b119c839"
     }
   },
   {
@@ -48161,11 +48177,12 @@
     "size": 2810,
     "inputs": [
       "src/versus_geometric_index.cpp",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -48600,7 +48617,7 @@
     },
     "match": {
       "bytes_sha256": "1a27696960fb4015c2493da441bba2b270b939f65e1be6d0f9ee26d29572135f",
-      "inputs_sha256": "2636aa2801b44eddf4a6cbbc6650c7f1d83753f86abff6e68154dc009d58760e"
+      "inputs_sha256": "826a3cdf7e2bae22ad931e1779aed44a6a50063ac077684255105024930fdd4a"
     }
   },
   {
@@ -48609,11 +48626,12 @@
     "size": 337,
     "inputs": [
       "src/versus_geometric_index.cpp",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -48833,9 +48851,9 @@
         ]
       ],
       "symbols": {
-        "?GSerializedGeometry@@3PAVFGeometricIndex@@A": 268449488,
+        "?GSerializedGeometry@@3PAVFGeometricIndex@@A": 268449487,
         "?Empty@FGeometricIndex@@QAEXXZ": 268440416,
-        "?GPlatformInfo@@3PAUFPlatformInfo@@A": 268449487,
+        "?GPlatformInfo@@3PAUFPlatformInfo@@A": 268449486,
         "?SelectForPlatform@FGeometricIndex@@QAEXH@Z": 268440544,
         "?Build@FGeometricIndex@@QAEXXZ": 268449462,
         "?LoadOldVersion@FGeometricIndex@@QAEXAAVFArchive@@@Z": 268441584,
@@ -48861,7 +48879,7 @@
     },
     "match": {
       "bytes_sha256": "673f6ab97733fa4c415a418ea1f3f471314d685d7b3ba9f78f9784b838a05b41",
-      "inputs_sha256": "a2fedc62e2cfd27fd986d99548a47439aa417c7202c50f916b5df83b42f8794d"
+      "inputs_sha256": "3383af548d3bb75cf6c0b14937648da4f3a5700c6d3ad7132e9365c34cb3fb06"
     }
   },
   {
@@ -48879,6 +48897,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_core_link.cpp"
     ],
@@ -49009,7 +49028,7 @@
     },
     "match": {
       "bytes_sha256": "27ff458311f2351791849850de1484023a68103b8633564bd02503897c7740ae",
-      "inputs_sha256": "0e45742d607642795394ec8a893464563e5543cdec8130f429e8993d5fe7b314"
+      "inputs_sha256": "7974c935a781c78e44867ccea3502d7bcc6aff625deaae42fc7885871344ab0a"
     }
   },
   {
@@ -49018,11 +49037,12 @@
     "size": 337,
     "inputs": [
       "src/versus_geometric_index.cpp",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -49209,7 +49229,7 @@
         "__ehhandler$?RemoveDuplicates@FGeometricIndex@@QAEXXZ": 268449746,
         "?AddUniqueItem@?$TArray@H@@QAEHABH@Z": 268444912,
         "?CompareInts@@YAHPBX0@Z": 268449465,
-        "__imp__qsort": 268449550,
+        "__imp__qsort": 268449549,
         "?GMalloc@@3PAVFMalloc@@A": 268449486,
         "?Remove@FArray@@QAEXHHH@Z": 268449280
       }
@@ -49230,7 +49250,7 @@
     },
     "match": {
       "bytes_sha256": "fc63f505ca3f70299f24a2fd37dca67896c9bee45448aaeb64cc833b87cf8d44",
-      "inputs_sha256": "f82edc080c3630171a369a92b89e4e2b703d6f061e56ca5178f582efe6361a61"
+      "inputs_sha256": "03d6e528c9edd19e4da42598c5401390838b9b8a9480436af66581db0820442c"
     }
   },
   {
@@ -49239,11 +49259,12 @@
     "size": 121,
     "inputs": [
       "src/versus_geometric_index.cpp",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -49411,7 +49432,7 @@
     },
     "match": {
       "bytes_sha256": "c5cfbb1d1320d8e2532317d39d26665e3bad1f2c823c48104cc065afafa2cfc3",
-      "inputs_sha256": "8ffc9f1d61c82fe8c13b35cb10c0b355097d3b527685e7ea3cf0e0226faa0972"
+      "inputs_sha256": "4e40a64a713c26bf41012cf328fc417b5d8f01484bc2e34121c768a47fee3e58"
     }
   },
   {
@@ -49421,11 +49442,12 @@
     "inputs": [
       "src/versus_geometric_index_build.cpp",
       "src/versus_geometric_builder.h",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -49691,7 +49713,7 @@
         "?RemoveDuplicates@FGeometricIndex@@QAEXXZ": 268441424,
         "??0FGeometricBuilder@@QAE@PAVFGeometricIndex@@@Z": 268446960,
         "__real@4008000000000000": 268456872,
-        "__ftol2": 268452872,
+        "__ftol2": 268452871,
         "?Build@FGeometricBuilder@@QAEXHHHHHHMMMM@Z": 268451296,
         "??_GFGeometricBuildNode@@QAEPAXI@Z": 268439840,
         "??1?$TArray@PAVAActor@@@@QAE@XZ": 268439616
@@ -49712,11 +49734,12 @@
         "inputs": [
           "src/versus_geometric_builder_link.cpp",
           "src/versus_geometric_builder.h",
+          "src/versus_core_math.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
           "src/versus_geometric_index.h",
           "src/versus_geometric_tree.h",
           "src/versus_geometric_element.h",
-          "src/versus_build.h",
-          "src/unreal_types.h",
           "src/versus_core_archive.h",
           "src/versus_core_output_device.h",
           "src/versus_core_names.h",
@@ -49738,7 +49761,7 @@
     },
     "match": {
       "bytes_sha256": "20ee006c8f9abd87648a0f222390a82996ca9bb5d6ce30cf04d8b6631ec83cff",
-      "inputs_sha256": "22ae771cfa4425532ad3632cd38bf7db4a3ee0c400f17811645c32ef3c4f8237"
+      "inputs_sha256": "7eb63cb40affd2fbe9387906b811b7c8cec234b4622384f3d7de6c2b6efa5b9a"
     }
   },
   {
@@ -49756,6 +49779,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_geometric_canvas.h"
     ],
@@ -49792,7 +49816,7 @@
     },
     "match": {
       "bytes_sha256": "5a4dc51db42f1943765a2e88116511405e4003f5240351f302a1f01231172d53",
-      "inputs_sha256": "1f93b975ee2729326688639cde40db99c22be0043d327ecb9033672dc12b9317"
+      "inputs_sha256": "c14d65c99faa91d253b68f2989f0fbb54a67c42653f3c096f5df021229a30fbd"
     }
   },
   {
@@ -49801,11 +49825,12 @@
     "size": 466,
     "inputs": [
       "src/versus_geometric_index.cpp",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -50014,7 +50039,7 @@
         "?GMalloc@@3PAVFMalloc@@A": 268449486,
         "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": 268452588,
         "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": 268452572,
-        "?GPlatformInfo@@3PAUFPlatformInfo@@A": 268449489
+        "?GPlatformInfo@@3PAUFPlatformInfo@@A": 268449488
       },
       "constants": {
         "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": 24,
@@ -50037,7 +50062,7 @@
     },
     "match": {
       "bytes_sha256": "0d6586bef37e6fc8f8eaa4d9d7d90c3faf986029a2502d24c73ca1f3bec0499e",
-      "inputs_sha256": "e19f06e890fa8fcb0ad0d6d8d69f7ce86818744d070fcba0811b98edb8ab72cd"
+      "inputs_sha256": "bda16bdc8b0db26b18d69ceb470d17fa5b854acbe845c10dad78dec40d132b8d"
     }
   },
   {
@@ -50046,11 +50071,12 @@
     "size": 207,
     "inputs": [
       "src/versus_geometric_index.cpp",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -50232,7 +50258,7 @@
     },
     "match": {
       "bytes_sha256": "9183de059cbb008979bfcfd10b20a16ec3b2e1216b025bc5dab6b2690497b640",
-      "inputs_sha256": "bb27305735926bfcbf11094e6f277eb5586e0ac7991462564cb221b08ee7ca6a"
+      "inputs_sha256": "6b8286e8ed7b8eea4fb6be6aba13c2cc74c2f9d9c8dd877a7410d2e116082995"
     }
   },
   {
@@ -50252,7 +50278,7 @@
     },
     "match": {
       "bytes_sha256": "d6142704378919f3c5493634ff45bc28c73cb4cc44fbee8239b0a10508faa1ef",
-      "inputs_sha256": "e18f71768a0ef14ca982f2baee91a1075c483a5f3d600a318a0ad7715365f2af"
+      "inputs_sha256": "da961737250764f60904754c0739b08d92b060c9ff08d83aae6be9312919b5d0"
     },
     "inputs": [
       "src/versus_spark_data_array.cpp",
@@ -50261,7 +50287,7 @@
       "src/unreal_types.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
-      "src/unreal_math.h",
+      "src/versus_core_math.h",
       "src/versus_owning_arrays.h",
       "src/versus_malloc.h",
       "src/versus_memory_operators.h"
@@ -50373,6 +50399,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_core_link.cpp"
     ],
@@ -50556,7 +50583,7 @@
     },
     "match": {
       "bytes_sha256": "4c527a35538d71ed742a8157957d5870078729ef8572fdda6b565d0da4298518",
-      "inputs_sha256": "907658cd194ab3d4468c28f2a42ff825d8e67b0b3d2476ce6a10658fb6737d0b"
+      "inputs_sha256": "c727bf5600056f67184f8b92f916845a9020d84d3741fb3fe95656418bf92e66"
     }
   },
   {
@@ -50574,6 +50601,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_core_link.cpp"
     ],
@@ -50757,7 +50785,7 @@
     },
     "match": {
       "bytes_sha256": "824169c96d2d00989e04fc252b23bc75ac7aa2e118da4e39311b8a966bcd7136",
-      "inputs_sha256": "2dcbdf87f174ba3fb7a50f45542390a5e836d6b2872cb817a3e3aef133761e3a"
+      "inputs_sha256": "a62e19a8d26ac23665d04125a27aa4f67c8bf1e186a66dee6cabda266668ec0c"
     }
   },
   {
@@ -50775,6 +50803,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_geometric_canvas.h"
     ],
@@ -50854,7 +50883,7 @@
     },
     "match": {
       "bytes_sha256": "8cb96ce1c3976254c96a7ed28743b6a7c13493e9ea231076f2628d73cc5965bc",
-      "inputs_sha256": "5979e8d12516b480d9cfc5f116c5e09dd4dcd3a41541083e3d1d235c12c64db4"
+      "inputs_sha256": "f015a07269d50a60897f816d0aadd7d721e62b5661b33d6fbd8f7fb0744ee907"
     }
   },
   {
@@ -50871,6 +50900,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "?ClipToBox@@YAHABUFVector@@0AAU1@100@Z",
@@ -50940,7 +50970,7 @@
     },
     "match": {
       "bytes_sha256": "b6090ffa61eb5daaa053b7343600e65c44fc73600da2cd055e5f03d2311687ab",
-      "inputs_sha256": "06ee9be09410e7aad170f2de54a0c96c73bdcded653472fc405df1aff04e8d84"
+      "inputs_sha256": "72dc4908f80a1294b108672b460b9170f81efc6b3e1963a4d515eff9aef1a822"
     }
   },
   {
@@ -50957,6 +50987,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "?ClipToPlane@@YAHAAUFVector@@0HMM@Z",
@@ -51039,7 +51070,7 @@
     },
     "match": {
       "bytes_sha256": "6d3229877e63db7081e58079985e290ffea0176a8ddbcd455d84b9a9269a27bb",
-      "inputs_sha256": "de7a8eb9bf96042b2bb57a0891c9e211b003fb24956daaeece20f806a59d033b"
+      "inputs_sha256": "766328f9f89a94a9930f56663e6a02f10c8c3681da26d1b467af046e9d2bcd3f"
     }
   },
   {
@@ -51057,6 +51088,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_geometric_index_found.cpp"
     ],
@@ -51099,6 +51131,7 @@
           "src/versus_core_output_device.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
           "src/versus_malloc.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_geometric_index_found_ctx.obj src/versus_geometric_index_found.cpp"
@@ -51114,7 +51147,7 @@
     },
     "match": {
       "bytes_sha256": "ff85454621a15470ab87ee55016fefdc605db7b455efee2682371205d84c2cad",
-      "inputs_sha256": "6af2d2cfba905781f9c71195b9fca8494ee0bb102c7f6ae772ed12c71fb56137"
+      "inputs_sha256": "186254a341532d1e240f8c3539971df28b930a910c98c855a90cde900460ddb7"
     }
   },
   {
@@ -51132,6 +51165,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_geometric_index_found.cpp"
     ],
@@ -51174,6 +51208,7 @@
           "src/versus_core_output_device.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
           "src/versus_malloc.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_geometric_index_found_ctx.obj src/versus_geometric_index_found.cpp"
@@ -51189,7 +51224,7 @@
     },
     "match": {
       "bytes_sha256": "fc28afcd7d885cc369374fc7c42828ee8878df9b2c1ecc5809f1f47e72e7c0f5",
-      "inputs_sha256": "f4cb46ddaa1e226814c283ce725618182c44f8eb6cd681d6385c0addceb58681"
+      "inputs_sha256": "2ae0f44a20fbf811a02a397ca56e94ee17a4ed3d1e9231615d8e49170e016c50"
     }
   },
   {
@@ -51198,9 +51233,10 @@
     "size": 76,
     "inputs": [
       "src/versus_geometric_element_serialize.cpp",
-      "src/versus_geometric_element.h",
+      "src/versus_core_math.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_geometric_element.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -51215,7 +51251,7 @@
         "va": 281016304,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GMath_Zero@@3PBUFVector@@B": {
+      "?GMath_Zero@@3UFConstantVector@@A": {
         "va": 281849024,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -51247,7 +51283,7 @@
         "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FPoleElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FZipLineElement@@UAEXAAUFVector@@0ABU2@@Z",
-        "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetBounds@FLedgeElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -51289,12 +51325,12 @@
         [
           19,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ],
         [
           45,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ],
         [
           70,
@@ -51303,7 +51339,7 @@
         ]
       ],
       "symbols": {
-        "?GMath_Zero@@3PBUFVector@@B": 268440578
+        "?GMath_Zero@@3UFConstantVector@@A": 268440578
       },
       "exported_vtables": [
         "??_7FLedgeElement@@6B@",
@@ -51321,7 +51357,7 @@
     },
     "match": {
       "bytes_sha256": "7b49c571fcddfae6b1aebb20556c24e6f23e101f4f84411c99ce446da912d9d8",
-      "inputs_sha256": "f2ff51ab1bb6228200eed989a675e6d2362d67672466216e2fde4c72a24b78c0"
+      "inputs_sha256": "2da7cd11c54e0fbd43eeae1d878d78acdc0a4809cd40430c1464a79141f7c368"
     }
   },
   {
@@ -51337,6 +51373,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -51349,7 +51386,7 @@
         "va": 278211344,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GMath_UnitZ@@3ABUFVector@@B": {
+      "?GMath_UnitZ@@3UFConstantVector@@A": {
         "va": 281849020,
         "basis": "Retail operand at the same position of the complete function."
       }
@@ -51365,7 +51402,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -51405,12 +51442,12 @@
         [
           21,
           "abs",
-          "?GMath_UnitZ@@3ABUFVector@@B"
+          "?GMath_UnitZ@@3UFConstantVector@@A"
         ]
       ],
       "symbols": {
         "?ClosestPointOnSegment@@YAXAAUFVector@@ABU1@11@Z": 268442736,
-        "?GMath_UnitZ@@3ABUFVector@@B": 268444710
+        "?GMath_UnitZ@@3UFConstantVector@@A": 268444710
       }
     },
     "ltcg_callees": [
@@ -51429,7 +51466,7 @@
     },
     "match": {
       "bytes_sha256": "5fc9c22f0a65b33ed1e8444a7e448f12ee68db76902a6722eec13ede6b5147d7",
-      "inputs_sha256": "6219accffbf4987b37904576d92f8554211fe0d74b8abdcc02badae9cc07cdde"
+      "inputs_sha256": "dd20cddf9cc47d4fc88ffee0264e7e6614c15dee4cbb9a2644c68fc56d2324e4"
     }
   },
   {
@@ -51445,6 +51482,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -51469,7 +51507,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -51532,13 +51570,31 @@
     },
     "match": {
       "bytes_sha256": "25f80d3f093c9a0d4c3a17bc6175a6419f46ac352128f0ff94f8f124922c9646",
-      "inputs_sha256": "c4b4071350ffda7ecb293071bf61c4e64dd2300687f06c23bc4ba605aa49571d"
+      "inputs_sha256": "1a933fb3ae3ce5c75dc59e3ca0958f66a769b474c35f8f0a0ff01aacb8c7e232"
     }
   },
   {
     "id": "versus-pole-element-log",
     "offset": 1558480,
     "size": 78,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Geometric element classes of the level (GE): each Log writes the element's points with the 'GE ADD <kind>' format string it uses, the base Log writes the NOSLIDE/NOHOIST/NOGETOUT line, IsSame compares kind and points through the tolerance helper. Class and method names are invented from those strings and the vtable slots (0x2ff748-0x2ff8cc).",
+    "ltcg_callees": [
+      "versus-outputdevice-logf-text"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c41dc04ecf1da54c4913fdd77af21dfb5c1dd69c17e65b00809f49bdf69bd38b",
+      "inputs_sha256": "e8c5a32737cb9de8d4fbb59efe96d85fd56de11792fd527a5fbf1d4d877c5365"
+    },
     "inputs": [
       "src/versus_geometric_element_log.cpp",
       "src/versus_geometric_element.h",
@@ -51548,12 +51604,11 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_points.h"
     ],
     "rebuilt_symbol": "?Log@FPoleElement@@UAEXPAVFOutputDevice@@@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_geometric_element_log_70lgx.obj src/versus_geometric_element_log.cpp",
-    "identification": "Geometric element classes of the level (GE): each Log writes the element's points with the 'GE ADD <kind>' format string it uses, the base Log writes the NOSLIDE/NOHOIST/NOGETOUT line, IsSame compares kind and points through the tolerance helper. Class and method names are invented from those strings and the vtable slots (0x2ff748-0x2ff8cc).",
     "link_bindings": {
       "??_C@_1GI@JNIHAHPM@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAP?$AAO?$AAL?$AAE?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF@": {
         "va": 281305144,
@@ -51582,7 +51637,7 @@
         "?Available@FName@@2V?$TArray@H@@A",
         "?Clip@FLadderElement@@UAEKAAUFVector@@0ABU2@1@Z",
         "?Clip@FLedgeElement@@UAEKAAUFVector@@0ABU2@1@Z",
-        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@VFName@@1PBG@Z",
         "?Distance@FLadderElement@@UAEMABUFVector@@@Z",
         "?Distance@FLedgeElement@@UAEMABUFVector@@@Z",
         "?Draw@FFenceElement@@UAEXPAVFGeometricCanvas@@@Z",
@@ -51601,11 +51656,11 @@
         "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FPoleElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FZipLineElement@@UAEXAAUFVector@@0ABU2@@Z",
-        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@VFName@@11@Z",
         "?GCRCTable@@3PAKA",
         "?GCmdLine@@3PAGA",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GObjHash@UObject@@2PAPAV1@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -51630,17 +51685,8 @@
         "?Remove@FArray@@QAEXHHH@Z",
         "?Serialize@FLadderElement@@UAEXAAVFArchive@@@Z",
         "?Serialize@FLedgeElement@@UAEXAAVFArchive@@@Z",
-        "?Text_CR@@3QBGB",
-        "?Text_Comma@@3QBGB",
-        "?Text_Empty@@3QBGB",
-        "?Text_FArrayTag@@3QBGB",
         "?Text_FStringTag@@3QBGB",
-        "?Text_LF@@3QBGB",
         "?Text_NameNumber@@3QBGB",
-        "?Text_None@@3QBGB",
-        "?Text_Quote@@3QBGB",
-        "?Text_Space@@3QBGB",
-        "?Text_Tab@@3QBGB",
         "?Touches@FLadderElement@@UAEKPAVFGeometricElement@@@Z",
         "?Touches@FLedgeElement@@UAEKPAVFGeometricElement@@@Z",
         "?appMemcpy@@YAPAXPAXPBXH@Z",
@@ -51660,8 +51706,8 @@
         "__imp__wcstoul",
         "__purecall"
       ],
-      "rebuilt_offset": 1360,
-      "rebuilt_address": 268439888,
+      "rebuilt_offset": 1456,
+      "rebuilt_address": 268439984,
       "fields": [
         [
           53,
@@ -51681,28 +51727,12 @@
       ],
       "symbols": {
         "??_C@_1GI@JNIHAHPM@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAP?$AAO?$AAL?$AAE?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF@": 268444800,
-        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441520,
-        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268439664
+        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441568,
+        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268439760
       },
       "writable_strings": {
         "??_C@_1GI@JNIHAHPM@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAP?$AAO?$AAL?$AAE?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF@": 104
       }
-    },
-    "ltcg_callees": [
-      "versus-outputdevice-logf-text"
-    ],
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GL",
-        "/GX"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "c41dc04ecf1da54c4913fdd77af21dfb5c1dd69c17e65b00809f49bdf69bd38b",
-      "inputs_sha256": "c289e6b64bcdf8de87ef8abf2421f56df7026cfd10e36c8b8fcc948e9b7228a4"
     }
   },
   {
@@ -51711,9 +51741,10 @@
     "size": 76,
     "inputs": [
       "src/versus_geometric_element_serialize.cpp",
-      "src/versus_geometric_element.h",
+      "src/versus_core_math.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_geometric_element.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -51728,7 +51759,7 @@
         "va": 281016304,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GMath_Zero@@3PBUFVector@@B": {
+      "?GMath_Zero@@3UFConstantVector@@A": {
         "va": 281849024,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -51760,7 +51791,7 @@
         "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FPoleElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FZipLineElement@@UAEXAAUFVector@@0ABU2@@Z",
-        "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetBounds@FLedgeElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -51802,12 +51833,12 @@
         [
           19,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ],
         [
           45,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ],
         [
           70,
@@ -51816,7 +51847,7 @@
         ]
       ],
       "symbols": {
-        "?GMath_Zero@@3PBUFVector@@B": 268440578
+        "?GMath_Zero@@3UFConstantVector@@A": 268440578
       },
       "exported_vtables": [
         "??_7FFenceElement@@6B@",
@@ -51834,7 +51865,7 @@
     },
     "match": {
       "bytes_sha256": "74868edc0422d65cbbe35904a2c93c81f1a3a964e11119f430203f47466590d4",
-      "inputs_sha256": "f7d8d8eb71b5b0d037d5c90068f4be3256d23e282051a60e5dcabe750c385ec0"
+      "inputs_sha256": "7dcdd910c8a2adbe8db53c4d977ee7bd609c7d5462fb89bef4329999e5f983ee"
     }
   },
   {
@@ -51850,6 +51881,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -51869,7 +51901,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -51919,13 +51951,31 @@
     },
     "match": {
       "bytes_sha256": "dbf8749118006e281dd375ce8085ddd9af433671b50421a9bc5e3d96b099193b",
-      "inputs_sha256": "b047ccc2e712a26c647d4a14c14c11a9e3bf784ca2d045ecfa1b8fa8a95c5f86"
+      "inputs_sha256": "bd3528d315119f70e4a40eb6ac34f89bd64aa0a6ced0ff1434388c2fba71104c"
     }
   },
   {
     "id": "versus-fence-element-log",
     "offset": 1558720,
     "size": 78,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Geometric element classes of the level (GE): each Log writes the element's points with the 'GE ADD <kind>' format string it uses, the base Log writes the NOSLIDE/NOHOIST/NOGETOUT line, IsSame compares kind and points through the tolerance helper. Class and method names are invented from those strings and the vtable slots (0x2ff748-0x2ff8cc).",
+    "ltcg_callees": [
+      "versus-outputdevice-logf-text"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "99e4d9fb0bf9be3db03694be31996adc08c030b71546516e24a2021dcfa8c760",
+      "inputs_sha256": "99e7aeeb2abde4465ee183e3574489733391503178f9b4625ec197bc9f260964"
+    },
     "inputs": [
       "src/versus_geometric_element_log.cpp",
       "src/versus_geometric_element.h",
@@ -51935,12 +51985,11 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_points.h"
     ],
     "rebuilt_symbol": "?Log@FFenceElement@@UAEXPAVFOutputDevice@@@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_geometric_element_log_70lgx.obj src/versus_geometric_element_log.cpp",
-    "identification": "Geometric element classes of the level (GE): each Log writes the element's points with the 'GE ADD <kind>' format string it uses, the base Log writes the NOSLIDE/NOHOIST/NOGETOUT line, IsSame compares kind and points through the tolerance helper. Class and method names are invented from those strings and the vtable slots (0x2ff748-0x2ff8cc).",
     "link_bindings": {
       "??_C@_1GK@IKDKEEGH@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAF?$AAE?$AAN?$AAC?$AAE?$AA?5?$AAX?$AA1?$AA?$DN@": {
         "va": 281305032,
@@ -51969,7 +52018,7 @@
         "?Available@FName@@2V?$TArray@H@@A",
         "?Clip@FLadderElement@@UAEKAAUFVector@@0ABU2@1@Z",
         "?Clip@FLedgeElement@@UAEKAAUFVector@@0ABU2@1@Z",
-        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@VFName@@1PBG@Z",
         "?Distance@FLadderElement@@UAEMABUFVector@@@Z",
         "?Distance@FLedgeElement@@UAEMABUFVector@@@Z",
         "?Draw@FFenceElement@@UAEXPAVFGeometricCanvas@@@Z",
@@ -51988,11 +52037,11 @@
         "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FPoleElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FZipLineElement@@UAEXAAUFVector@@0ABU2@@Z",
-        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@VFName@@11@Z",
         "?GCRCTable@@3PAKA",
         "?GCmdLine@@3PAGA",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GObjHash@UObject@@2PAPAV1@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -52017,17 +52066,8 @@
         "?Remove@FArray@@QAEXHHH@Z",
         "?Serialize@FLadderElement@@UAEXAAVFArchive@@@Z",
         "?Serialize@FLedgeElement@@UAEXAAVFArchive@@@Z",
-        "?Text_CR@@3QBGB",
-        "?Text_Comma@@3QBGB",
-        "?Text_Empty@@3QBGB",
-        "?Text_FArrayTag@@3QBGB",
         "?Text_FStringTag@@3QBGB",
-        "?Text_LF@@3QBGB",
         "?Text_NameNumber@@3QBGB",
-        "?Text_None@@3QBGB",
-        "?Text_Quote@@3QBGB",
-        "?Text_Space@@3QBGB",
-        "?Text_Tab@@3QBGB",
         "?Touches@FLadderElement@@UAEKPAVFGeometricElement@@@Z",
         "?Touches@FLedgeElement@@UAEKPAVFGeometricElement@@@Z",
         "?appMemcpy@@YAPAXPAXPBXH@Z",
@@ -52047,8 +52087,8 @@
         "__imp__wcstoul",
         "__purecall"
       ],
-      "rebuilt_offset": 1440,
-      "rebuilt_address": 268439968,
+      "rebuilt_offset": 1536,
+      "rebuilt_address": 268440064,
       "fields": [
         [
           53,
@@ -52068,28 +52108,12 @@
       ],
       "symbols": {
         "??_C@_1GK@IKDKEEGH@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAF?$AAE?$AAN?$AAC?$AAE?$AA?5?$AAX?$AA1?$AA?$DN@": 268444688,
-        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441520,
-        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268439664
+        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441568,
+        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268439760
       },
       "writable_strings": {
         "??_C@_1GK@IKDKEEGH@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAF?$AAE?$AAN?$AAC?$AAE?$AA?5?$AAX?$AA1?$AA?$DN@": 106
       }
-    },
-    "ltcg_callees": [
-      "versus-outputdevice-logf-text"
-    ],
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GL",
-        "/GX"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "99e4d9fb0bf9be3db03694be31996adc08c030b71546516e24a2021dcfa8c760",
-      "inputs_sha256": "ec1263873809531c1a5ae40d063d9a6e2dded7a5c08fa761718ee093aab00b23"
     }
   },
   {
@@ -52098,9 +52122,10 @@
     "size": 76,
     "inputs": [
       "src/versus_geometric_element_serialize.cpp",
-      "src/versus_geometric_element.h",
+      "src/versus_core_math.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_geometric_element.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -52115,7 +52140,7 @@
         "va": 281016304,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GMath_Zero@@3PBUFVector@@B": {
+      "?GMath_Zero@@3UFConstantVector@@A": {
         "va": 281849024,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -52147,7 +52172,7 @@
         "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FPoleElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FZipLineElement@@UAEXAAUFVector@@0ABU2@@Z",
-        "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetBounds@FLedgeElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -52189,12 +52214,12 @@
         [
           19,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ],
         [
           45,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ],
         [
           70,
@@ -52203,7 +52228,7 @@
         ]
       ],
       "symbols": {
-        "?GMath_Zero@@3PBUFVector@@B": 268440578
+        "?GMath_Zero@@3UFConstantVector@@A": 268440578
       },
       "exported_vtables": [
         "??_7FHandOverHandElement@@6B@",
@@ -52221,7 +52246,7 @@
     },
     "match": {
       "bytes_sha256": "b7e80bb54f91559bc63f6bca6d70bd536cbfbaf925cb95b7d3ca141b7b5a478e",
-      "inputs_sha256": "cd98a707592d377ec5506d95366bfbf82d7488012f330956e2b225e85b675da8"
+      "inputs_sha256": "44de4e0860878793a3dfbd9d6436e593cb6fa9abb614c35697d9189f0cce39e8"
     }
   },
   {
@@ -52237,6 +52262,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -52256,7 +52282,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -52306,13 +52332,31 @@
     },
     "match": {
       "bytes_sha256": "0c72c9c4f61eb038ccf495e956c57b5b9db7450550b80f967b0e8ecc691a22b8",
-      "inputs_sha256": "5b856603d6e2668b1853f96a9833a9bcee8ea59886a5e6d14705a5e6a4da4c21"
+      "inputs_sha256": "db4a9abef2b6b3bf3b37933c750edc072acd9fb757debb80c2d9213bba4f0cea"
     }
   },
   {
     "id": "versus-hoh-element-log",
     "offset": 1558960,
     "size": 78,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Geometric element classes of the level (GE): each Log writes the element's points with the 'GE ADD <kind>' format string it uses, the base Log writes the NOSLIDE/NOHOIST/NOGETOUT line, IsSame compares kind and points through the tolerance helper. Class and method names are invented from those strings and the vtable slots (0x2ff748-0x2ff8cc).",
+    "ltcg_callees": [
+      "versus-outputdevice-logf-text"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "09fcd167ad9cb25d385d2bfbeb18dc215df8436f73d5ce353dc4daa0974257d7",
+      "inputs_sha256": "c5620d5d52833515d47bef6c398b2cdec784abbd3d6e22e051fc301eec01a5e5"
+    },
     "inputs": [
       "src/versus_geometric_element_log.cpp",
       "src/versus_geometric_element.h",
@@ -52322,12 +52366,11 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_points.h"
     ],
     "rebuilt_symbol": "?Log@FHandOverHandElement@@UAEXPAVFOutputDevice@@@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_geometric_element_log_70lgx.obj src/versus_geometric_element_log.cpp",
-    "identification": "Geometric element classes of the level (GE): each Log writes the element's points with the 'GE ADD <kind>' format string it uses, the base Log writes the NOSLIDE/NOHOIST/NOGETOUT line, IsSame compares kind and points through the tolerance helper. Class and method names are invented from those strings and the vtable slots (0x2ff748-0x2ff8cc).",
     "link_bindings": {
       "??_C@_1GG@FMKHCGLJ@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAH?$AAO?$AAH?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF?$AAf@": {
         "va": 281304928,
@@ -52356,7 +52399,7 @@
         "?Available@FName@@2V?$TArray@H@@A",
         "?Clip@FLadderElement@@UAEKAAUFVector@@0ABU2@1@Z",
         "?Clip@FLedgeElement@@UAEKAAUFVector@@0ABU2@1@Z",
-        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@VFName@@1PBG@Z",
         "?Distance@FLadderElement@@UAEMABUFVector@@@Z",
         "?Distance@FLedgeElement@@UAEMABUFVector@@@Z",
         "?Draw@FFenceElement@@UAEXPAVFGeometricCanvas@@@Z",
@@ -52375,11 +52418,11 @@
         "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FPoleElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FZipLineElement@@UAEXAAUFVector@@0ABU2@@Z",
-        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@VFName@@11@Z",
         "?GCRCTable@@3PAKA",
         "?GCmdLine@@3PAGA",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GObjHash@UObject@@2PAPAV1@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -52404,17 +52447,8 @@
         "?Remove@FArray@@QAEXHHH@Z",
         "?Serialize@FLadderElement@@UAEXAAVFArchive@@@Z",
         "?Serialize@FLedgeElement@@UAEXAAVFArchive@@@Z",
-        "?Text_CR@@3QBGB",
-        "?Text_Comma@@3QBGB",
-        "?Text_Empty@@3QBGB",
-        "?Text_FArrayTag@@3QBGB",
         "?Text_FStringTag@@3QBGB",
-        "?Text_LF@@3QBGB",
         "?Text_NameNumber@@3QBGB",
-        "?Text_None@@3QBGB",
-        "?Text_Quote@@3QBGB",
-        "?Text_Space@@3QBGB",
-        "?Text_Tab@@3QBGB",
         "?Touches@FLadderElement@@UAEKPAVFGeometricElement@@@Z",
         "?Touches@FLedgeElement@@UAEKPAVFGeometricElement@@@Z",
         "?appMemcpy@@YAPAXPAXPBXH@Z",
@@ -52434,8 +52468,8 @@
         "__imp__wcstoul",
         "__purecall"
       ],
-      "rebuilt_offset": 1520,
-      "rebuilt_address": 268440048,
+      "rebuilt_offset": 1616,
+      "rebuilt_address": 268440144,
       "fields": [
         [
           53,
@@ -52455,28 +52489,12 @@
       ],
       "symbols": {
         "??_C@_1GG@FMKHCGLJ@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAH?$AAO?$AAH?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF?$AAf@": 268444584,
-        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441520,
-        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268439664
+        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441568,
+        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268439760
       },
       "writable_strings": {
         "??_C@_1GG@FMKHCGLJ@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAH?$AAO?$AAH?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF?$AAf@": 102
       }
-    },
-    "ltcg_callees": [
-      "versus-outputdevice-logf-text"
-    ],
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GL",
-        "/GX"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "09fcd167ad9cb25d385d2bfbeb18dc215df8436f73d5ce353dc4daa0974257d7",
-      "inputs_sha256": "7fe668bc8099ab63702915f5be411c1f6020bc5bebb3105b56c9db5b1e8ece67"
     }
   },
   {
@@ -52485,9 +52503,10 @@
     "size": 70,
     "inputs": [
       "src/versus_geometric_element_serialize.cpp",
-      "src/versus_geometric_element.h",
+      "src/versus_core_math.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_geometric_element.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -52502,7 +52521,7 @@
         "va": 281016304,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GMath_Zero@@3PBUFVector@@B": {
+      "?GMath_Zero@@3UFConstantVector@@A": {
         "va": 281849024,
         "basis": "Retail operand at the same position of the complete function."
       }
@@ -52530,7 +52549,7 @@
         "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FPoleElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FZipLineElement@@UAEXAAUFVector@@0ABU2@@Z",
-        "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetBounds@FLedgeElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -52572,16 +52591,16 @@
         [
           19,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ],
         [
           45,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ]
       ],
       "symbols": {
-        "?GMath_Zero@@3PBUFVector@@B": 268440578
+        "?GMath_Zero@@3UFConstantVector@@A": 268440578
       },
       "exported_vtables": [
         "??_7FLedgeElement@@6B@"
@@ -52598,7 +52617,7 @@
     },
     "match": {
       "bytes_sha256": "40956b06f5b89795dd05f807607245f8b8c3c005f8ea819e03ea992f0e153da2",
-      "inputs_sha256": "96aec32f0074698257f4df26a454d6d6c913334dab49b6c4fa18e05caf6c410f"
+      "inputs_sha256": "e9888f0cf45490bfce5c1d0c572309ac97741ff1cabe934ea87c7fac534ddfcb"
     }
   },
   {
@@ -52614,6 +52633,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -52633,7 +52653,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -52683,7 +52703,7 @@
     },
     "match": {
       "bytes_sha256": "3f998d07867ddf4143c72767432b461ba5c172bf3eb0e8cd37970f542f726dce",
-      "inputs_sha256": "51accf2e1063c1cacabef004faedce1759bd0c14f66e757e85b5b8c3df2e5284"
+      "inputs_sha256": "618dd61a8252aba2c6387151c09e64effcd698610eca2c9f86867cfd1e2e46c1"
     }
   },
   {
@@ -52699,6 +52719,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_ledge_element_clip_link.cpp",
       "src/versus_geometric_tree.h",
       "src/versus_malloc.h"
@@ -52761,6 +52782,7 @@
           "src/versus_core_output_device.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
           "src/versus_malloc.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_ledge_element_clip_link_ctx.obj src/versus_ledge_element_clip_link.cpp"
@@ -52776,7 +52798,7 @@
     },
     "match": {
       "bytes_sha256": "ca397329bfa946d9a4703b46b31c18c15e7fb68e332583f764786e812a9d2b03",
-      "inputs_sha256": "b972b31b108bc2f85dabcf4104c4c4c0f05ad57de6edf4c771e46d9d47c2330d"
+      "inputs_sha256": "12f30c49075ddf91e25c3f1ea32910afd6b1bb964d88a3fa596a3f6e120874a4"
     }
   },
   {
@@ -52792,6 +52814,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -52811,7 +52834,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -52861,13 +52884,31 @@
     },
     "match": {
       "bytes_sha256": "4f639e0a5b6b0acad2c6bda5d5c340857e5bbd2e1b7658e716aff2b72fa3164a",
-      "inputs_sha256": "15bb9daff39d8a011dd44165a6abc703212b83b7d794b9d51397f8ad19e61d96"
+      "inputs_sha256": "d888c5e8515386d1d6a05191058d358848f921dc09c65e8e99cb5f7bad4a0b4f"
     }
   },
   {
     "id": "versus-ledge-element-log",
     "offset": 1559488,
     "size": 78,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Geometric element classes of the level (GE): each Log writes the element's points with the 'GE ADD <kind>' format string it uses, the base Log writes the NOSLIDE/NOHOIST/NOGETOUT line, IsSame compares kind and points through the tolerance helper. Class and method names are invented from those strings and the vtable slots (0x2ff748-0x2ff8cc).",
+    "ltcg_callees": [
+      "versus-outputdevice-logf-text"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "43ad4c5d6532bde3cc28ca69b55505716fa045826575211cecce8ebe048ed98d",
+      "inputs_sha256": "14750b4025c04e9c7735d84df966701545da0c698605b32b0265b7548e19614b"
+    },
     "inputs": [
       "src/versus_geometric_element_log.cpp",
       "src/versus_geometric_element.h",
@@ -52877,12 +52918,11 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_points.h"
     ],
     "rebuilt_symbol": "?Log@FLedgeElement@@UAEXPAVFOutputDevice@@@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_geometric_element_log_70lgx.obj src/versus_geometric_element_log.cpp",
-    "identification": "Geometric element classes of the level (GE): each Log writes the element's points with the 'GE ADD <kind>' format string it uses, the base Log writes the NOSLIDE/NOHOIST/NOGETOUT line, IsSame compares kind and points through the tolerance helper. Class and method names are invented from those strings and the vtable slots (0x2ff748-0x2ff8cc).",
     "link_bindings": {
       "??_C@_1GE@LKOKECJJ@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAL?$AAG?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF?$AAf?$AA?5@": {
         "va": 281304824,
@@ -52911,7 +52951,7 @@
         "?Available@FName@@2V?$TArray@H@@A",
         "?Clip@FLadderElement@@UAEKAAUFVector@@0ABU2@1@Z",
         "?Clip@FLedgeElement@@UAEKAAUFVector@@0ABU2@1@Z",
-        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@VFName@@1PBG@Z",
         "?Distance@FLadderElement@@UAEMABUFVector@@@Z",
         "?Distance@FLedgeElement@@UAEMABUFVector@@@Z",
         "?Draw@FFenceElement@@UAEXPAVFGeometricCanvas@@@Z",
@@ -52930,11 +52970,11 @@
         "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FPoleElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FZipLineElement@@UAEXAAUFVector@@0ABU2@@Z",
-        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@VFName@@11@Z",
         "?GCRCTable@@3PAKA",
         "?GCmdLine@@3PAGA",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GObjHash@UObject@@2PAPAV1@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -52959,17 +52999,8 @@
         "?Remove@FArray@@QAEXHHH@Z",
         "?Serialize@FLadderElement@@UAEXAAVFArchive@@@Z",
         "?Serialize@FLedgeElement@@UAEXAAVFArchive@@@Z",
-        "?Text_CR@@3QBGB",
-        "?Text_Comma@@3QBGB",
-        "?Text_Empty@@3QBGB",
-        "?Text_FArrayTag@@3QBGB",
         "?Text_FStringTag@@3QBGB",
-        "?Text_LF@@3QBGB",
         "?Text_NameNumber@@3QBGB",
-        "?Text_None@@3QBGB",
-        "?Text_Quote@@3QBGB",
-        "?Text_Space@@3QBGB",
-        "?Text_Tab@@3QBGB",
         "?Touches@FLadderElement@@UAEKPAVFGeometricElement@@@Z",
         "?Touches@FLedgeElement@@UAEKPAVFGeometricElement@@@Z",
         "?appMemcpy@@YAPAXPAXPBXH@Z",
@@ -52989,8 +53020,8 @@
         "__imp__wcstoul",
         "__purecall"
       ],
-      "rebuilt_offset": 1600,
-      "rebuilt_address": 268440128,
+      "rebuilt_offset": 1696,
+      "rebuilt_address": 268440224,
       "fields": [
         [
           53,
@@ -53010,28 +53041,12 @@
       ],
       "symbols": {
         "??_C@_1GE@LKOKECJJ@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAL?$AAG?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF?$AAf?$AA?5@": 268444480,
-        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441520,
-        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268439664
+        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441568,
+        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268439760
       },
       "writable_strings": {
         "??_C@_1GE@LKOKECJJ@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAL?$AAG?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF?$AAf?$AA?5@": 100
       }
-    },
-    "ltcg_callees": [
-      "versus-outputdevice-logf-text"
-    ],
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GL",
-        "/GX"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "43ad4c5d6532bde3cc28ca69b55505716fa045826575211cecce8ebe048ed98d",
-      "inputs_sha256": "8fed50ef38fb985f4d65c0b9f3e22622187aee538ca2e8bc4c8d9c64bf81b0cc"
     }
   },
   {
@@ -53047,6 +53062,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -53066,7 +53082,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -53116,7 +53132,7 @@
     },
     "match": {
       "bytes_sha256": "b76b8fff59cc6fc14820c121fbcfa7ee9a435716d8a0a22deffb2b93505d54e3",
-      "inputs_sha256": "13f1a934655a3a8bf5400748a7820578b079bfe98f43837c441e03b6720d9e4c"
+      "inputs_sha256": "85249d9b8302e08f478d7ec7f1253bc64082a4e032197cb213670bbd9b2eee80"
     }
   },
   {
@@ -53132,6 +53148,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -53160,7 +53177,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -53224,7 +53241,7 @@
     },
     "match": {
       "bytes_sha256": "6b7bcd107a129d51ce4f530892bc87092a522ed150115f8c17cd72b491d436fc",
-      "inputs_sha256": "610e49fb1ffe6b0ebb7a4d896fd14a7db3c7fbc28bcab248e1995c9dad1d7339"
+      "inputs_sha256": "28510e73f8fc9eff391f7571d0d0444d9ab4728a60e4460edc6730b89a2606f3"
     }
   },
   {
@@ -53240,6 +53257,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_points.h"
     ],
     "rebuilt_symbol": "?IsSame@FLedgeElement@@UAEKPAVFGeometricElement@@@Z",
@@ -53289,7 +53307,7 @@
         "?GCRCTable@@3PAKA",
         "?GCmdLine@@3PAGA",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GObjHash@UObject@@2PAPAV1@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -53344,8 +53362,8 @@
         "__imp__wcstoul",
         "__purecall"
       ],
-      "rebuilt_offset": 1984,
-      "rebuilt_address": 268440512,
+      "rebuilt_offset": 2080,
+      "rebuilt_address": 268440608,
       "fields": [
         [
           44,
@@ -53359,7 +53377,7 @@
         ]
       ],
       "symbols": {
-        "?PointsAreNear@@YAKABUFVector@@0M@Z": 268439552
+        "?PointsAreNear@@YAKABUFVector@@0M@Z": 268439648
       }
     },
     "ltcg_callees": [
@@ -53376,7 +53394,7 @@
     },
     "match": {
       "bytes_sha256": "2ba27a664dbbaf414632709fde808fec0062854c3bfe8fb98c8060dc994fc666",
-      "inputs_sha256": "15c8b8ac68922a533bf7b278d894941558ebf78f238349204977486a0c169d31"
+      "inputs_sha256": "7bef3864736bf8086a796f04bb3fb1177b29304e5a13cfc5c0c045ddba704373"
     }
   },
   {
@@ -53392,6 +53410,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -53416,7 +53435,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -53489,7 +53508,7 @@
     },
     "match": {
       "bytes_sha256": "e9c52972cfe84c25d50cf0ae0abd5a961cbc791787afec056cc67833d16c9527",
-      "inputs_sha256": "633c4a6ef59d491d3bce7787ba930c1713939ed784fc8b1fc3586e3394432560"
+      "inputs_sha256": "0ec92e770cb4c23ee6a559732eef858f53d22b06588cb8a2e983dbb4fe55cabd"
     }
   },
   {
@@ -53505,6 +53524,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_points.h"
     ],
     "rebuilt_symbol": "?PointsAreNear@@YAKABUFVector@@0M@Z",
@@ -53554,7 +53574,7 @@
         "?GCRCTable@@3PAKA",
         "?GCmdLine@@3PAGA",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GObjHash@UObject@@2PAPAV1@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -53609,8 +53629,8 @@
         "__imp__wcstoul",
         "__purecall"
       ],
-      "rebuilt_offset": 1024,
-      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1120,
+      "rebuilt_address": 268439648,
       "fields": [
         [
           6,
@@ -53649,7 +53669,7 @@
     },
     "match": {
       "bytes_sha256": "52395e165a7abac45907843031b4b7def98fc26c426ac77caa2ff823332517de",
-      "inputs_sha256": "7f03b11d59ceb83700f1139a8dca46974ff25b0b1a2ec16e8eb2ca72391825ae"
+      "inputs_sha256": "6c32a2aecc326514eea066fcef63f39eff5d52692ce5170317f35b1f918afc0a"
     }
   },
   {
@@ -53658,9 +53678,10 @@
     "size": 95,
     "inputs": [
       "src/versus_geometric_element_serialize.cpp",
-      "src/versus_geometric_element.h",
+      "src/versus_core_math.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_geometric_element.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -53675,7 +53696,7 @@
         "va": 281016248,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GMath_Zero@@3PBUFVector@@B": {
+      "?GMath_Zero@@3UFConstantVector@@A": {
         "va": 281849024,
         "basis": "Retail operand at the same position of the complete function."
       }
@@ -53703,7 +53724,7 @@
         "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FPoleElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FZipLineElement@@UAEXAAUFVector@@0ABU2@@Z",
-        "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetBounds@FLedgeElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -53745,21 +53766,21 @@
         [
           19,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ],
         [
           45,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ],
         [
           70,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ]
       ],
       "symbols": {
-        "?GMath_Zero@@3PBUFVector@@B": 268440578
+        "?GMath_Zero@@3UFConstantVector@@A": 268440578
       },
       "exported_vtables": [
         "??_7FLadderElement@@6B@"
@@ -53776,7 +53797,7 @@
     },
     "match": {
       "bytes_sha256": "d9a41a5f8ffe564570f109a9b192c819fbf844221eb40a6e32c8845f0a32a546",
-      "inputs_sha256": "fdf3a815f08abf7e4319596c8d256f2fc0a792c700de7ad860ede35e912065fd"
+      "inputs_sha256": "edeab0b32b9e79ce88b5db4c807fe5382a789596d504d5837f4dc203ed0cce19"
     }
   },
   {
@@ -53792,6 +53813,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -53811,7 +53833,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -53861,7 +53883,7 @@
     },
     "match": {
       "bytes_sha256": "1f231c96600013069889f0398ed83c9cbe06f4a3e8cdfe2b836b30979dfcb4c0",
-      "inputs_sha256": "d2879cfa4ab54cf91bc5583c3fdf7913901f92564eaf8c998f2f6bc40c27143d"
+      "inputs_sha256": "4d044d5cde7d3647cb0f6986873c2fbd00e2b0da6e18a8213dfe582f12a0600a"
     }
   },
   {
@@ -53877,6 +53899,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -53901,7 +53924,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -53959,7 +53982,7 @@
     },
     "match": {
       "bytes_sha256": "f8c7764db2bee0b3ff6d13b28f3e626578e9715effabe2ec24648d77f228c6ee",
-      "inputs_sha256": "15d9e3fc0741c17202146304d7a1594df761e3a585ae4b22d2d074c06b123fc7"
+      "inputs_sha256": "007353dc77c89af58852ebc858b9eab1a14009f3f61aeb98097adebed9dbccb1"
     }
   },
   {
@@ -53975,6 +53998,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -54031,7 +54055,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -54127,7 +54151,7 @@
       "symbols": {
         "__real@3c800000": 268448180,
         "__real@3f000000": 268448152,
-        "__imp__floor": 268444736,
+        "__imp__floor": 268444735,
         "__ftol2": 268444733,
         "__real@42800000": 268448176,
         "__real@3dcccccd": 268448172,
@@ -54160,13 +54184,31 @@
     },
     "match": {
       "bytes_sha256": "9a13cdd0eb5ddaf83ab646b3bda9dc650be4a7e322ffc8fae8704df79347a7e6",
-      "inputs_sha256": "ade48d8a1e6b009ba9eab4c1c0b091cba86138ef1fca9bd5d7c5a0f6c9c5af21"
+      "inputs_sha256": "fcf1cbbb2b0620d711f8beb1e9cdd522395162cd0d2d014f3156286b4ecd8dfc"
     }
   },
   {
     "id": "versus-ladder-element-log",
     "offset": 1560912,
     "size": 99,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Geometric element classes of the level (GE): each Log writes the element's points with the 'GE ADD <kind>' format string it uses, the base Log writes the NOSLIDE/NOHOIST/NOGETOUT line, IsSame compares kind and points through the tolerance helper. Class and method names are invented from those strings and the vtable slots (0x2ff748-0x2ff8cc).",
+    "ltcg_callees": [
+      "versus-outputdevice-logf-text"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f10e6e65768cedbeedfb23969eb98883d4855e9a77bc99321e593a910b17505b",
+      "inputs_sha256": "69ea4bde67afaec1399bf5779acd777aa4f07abd9812c38d78b04197f4abfab3"
+    },
     "inputs": [
       "src/versus_geometric_element_log.cpp",
       "src/versus_geometric_element.h",
@@ -54176,12 +54218,11 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_points.h"
     ],
     "rebuilt_symbol": "?Log@FLadderElement@@UAEXPAVFOutputDevice@@@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_geometric_element_log_70lgx.obj src/versus_geometric_element_log.cpp",
-    "identification": "Geometric element classes of the level (GE): each Log writes the element's points with the 'GE ADD <kind>' format string it uses, the base Log writes the NOSLIDE/NOHOIST/NOGETOUT line, IsSame compares kind and points through the tolerance helper. Class and method names are invented from those strings and the vtable slots (0x2ff748-0x2ff8cc).",
     "link_bindings": {
       "??_C@_1JA@IPOBIJAC@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAL?$AAA?$AAD?$AAD?$AAE?$AAR?$AA?5?$AAX?$AA1@": {
         "va": 281304680,
@@ -54210,7 +54251,7 @@
         "?Available@FName@@2V?$TArray@H@@A",
         "?Clip@FLadderElement@@UAEKAAUFVector@@0ABU2@1@Z",
         "?Clip@FLedgeElement@@UAEKAAUFVector@@0ABU2@1@Z",
-        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@VFName@@1PBG@Z",
         "?Distance@FLadderElement@@UAEMABUFVector@@@Z",
         "?Distance@FLedgeElement@@UAEMABUFVector@@@Z",
         "?Draw@FFenceElement@@UAEXPAVFGeometricCanvas@@@Z",
@@ -54229,11 +54270,11 @@
         "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FPoleElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FZipLineElement@@UAEXAAUFVector@@0ABU2@@Z",
-        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@VFName@@11@Z",
         "?GCRCTable@@3PAKA",
         "?GCmdLine@@3PAGA",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GObjHash@UObject@@2PAPAV1@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -54258,17 +54299,8 @@
         "?Remove@FArray@@QAEXHHH@Z",
         "?Serialize@FLadderElement@@UAEXAAVFArchive@@@Z",
         "?Serialize@FLedgeElement@@UAEXAAVFArchive@@@Z",
-        "?Text_CR@@3QBGB",
-        "?Text_Comma@@3QBGB",
-        "?Text_Empty@@3QBGB",
-        "?Text_FArrayTag@@3QBGB",
         "?Text_FStringTag@@3QBGB",
-        "?Text_LF@@3QBGB",
         "?Text_NameNumber@@3QBGB",
-        "?Text_None@@3QBGB",
-        "?Text_Quote@@3QBGB",
-        "?Text_Space@@3QBGB",
-        "?Text_Tab@@3QBGB",
         "?Touches@FLadderElement@@UAEKPAVFGeometricElement@@@Z",
         "?Touches@FLedgeElement@@UAEKPAVFGeometricElement@@@Z",
         "?appMemcpy@@YAPAXPAXPBXH@Z",
@@ -54288,8 +54320,8 @@
         "__imp__wcstoul",
         "__purecall"
       ],
-      "rebuilt_offset": 1680,
-      "rebuilt_address": 268440208,
+      "rebuilt_offset": 1776,
+      "rebuilt_address": 268440304,
       "fields": [
         [
           74,
@@ -54309,28 +54341,12 @@
       ],
       "symbols": {
         "??_C@_1JA@IPOBIJAC@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAL?$AAA?$AAD?$AAD?$AAE?$AAR?$AA?5?$AAX?$AA1@": 268444336,
-        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441520,
-        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268439664
+        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441568,
+        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268439760
       },
       "writable_strings": {
         "??_C@_1JA@IPOBIJAC@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAL?$AAA?$AAD?$AAD?$AAE?$AAR?$AA?5?$AAX?$AA1@": 144
       }
-    },
-    "ltcg_callees": [
-      "versus-outputdevice-logf-text"
-    ],
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GL",
-        "/GX"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "f10e6e65768cedbeedfb23969eb98883d4855e9a77bc99321e593a910b17505b",
-      "inputs_sha256": "a993cbf26d3081dd9e5a178cb036bc6ce3fce653d32096d0124dad2eba566219"
     }
   },
   {
@@ -54346,6 +54362,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -54365,7 +54382,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -54415,7 +54432,7 @@
     },
     "match": {
       "bytes_sha256": "02ed7df5120c979132cf2dbdb944f8d1a97fceb00c62faaac297de9b71cddcfb",
-      "inputs_sha256": "563d4331c066f2b91ca095ccc717cd747189128f1f9f15b697a691aff88bd4be"
+      "inputs_sha256": "706bda6779b40135da51b716faf5c2cf972ee66a39408732505949c67f2164a0"
     }
   },
   {
@@ -54431,6 +54448,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -54459,7 +54477,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -54523,7 +54541,7 @@
     },
     "match": {
       "bytes_sha256": "300624f72c07c12b067e9aac461d0a495e73c4513eb25f243d9446f4a28373b7",
-      "inputs_sha256": "ca7d052cf7801f610cc0dbb44532d2bbf1ed82322dff7c64b05fb5875a45bd8b"
+      "inputs_sha256": "cf6403bbbb8c0124907b71c8d11ccb2d7e5bb2d21c6d084257cedede1e742eb3"
     }
   },
   {
@@ -54539,6 +54557,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -54558,7 +54577,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -54608,7 +54627,7 @@
     },
     "match": {
       "bytes_sha256": "49f4755d2411149b9144fde5d7a00525720da28b877b231c80d47ce0d48be7d0",
-      "inputs_sha256": "2382c31847a1835531edb9040504c94f5e0aab5b184882a7fd094bf0a6639d00"
+      "inputs_sha256": "359e2ec41c399ac71b9b9df59e4e78080856733e45c4c240542e494c8435938b"
     }
   },
   {
@@ -54624,6 +54643,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_points.h"
     ],
     "rebuilt_symbol": "?IsSame@FLadderElement@@UAEKPAVFGeometricElement@@@Z",
@@ -54673,7 +54693,7 @@
         "?GCRCTable@@3PAKA",
         "?GCmdLine@@3PAGA",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GObjHash@UObject@@2PAPAV1@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -54728,8 +54748,8 @@
         "__imp__wcstoul",
         "__purecall"
       ],
-      "rebuilt_offset": 2096,
-      "rebuilt_address": 268440624,
+      "rebuilt_offset": 2192,
+      "rebuilt_address": 268440720,
       "fields": [
         [
           44,
@@ -54748,7 +54768,7 @@
         ]
       ],
       "symbols": {
-        "?PointsAreNear@@YAKABUFVector@@0M@Z": 268439552
+        "?PointsAreNear@@YAKABUFVector@@0M@Z": 268439648
       }
     },
     "ltcg_callees": [
@@ -54765,7 +54785,7 @@
     },
     "match": {
       "bytes_sha256": "73000ecfe799d18a0565ebe8ed9eaccd8f8f65bf096ee2f8cb8c7996621c26ba",
-      "inputs_sha256": "e9c56ab6a593c816ab578dea0b0e892356d4fd2d131204c6fd374b27b640a2aa"
+      "inputs_sha256": "ec7e7bc6ba9d30bd93969c4b38332fd253d00c04b9fe4b3fbed059c03f826f4d"
     }
   },
   {
@@ -54781,6 +54801,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -54800,7 +54821,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -54850,7 +54871,7 @@
     },
     "match": {
       "bytes_sha256": "e04eb569587df9e43e1a637d26e86e64219f761ccdcfa1ae2d727e0d79a003fa",
-      "inputs_sha256": "3d214eef9ab510fccb430996729f6168354c67e37d0b5c501ecfebce5c245e82"
+      "inputs_sha256": "fb00fa29a74b5ee13612cc99632c9b951df27c3d05e18fdf869e521a9c6e85bf"
     }
   },
   {
@@ -54866,6 +54887,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -54898,7 +54920,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -54986,13 +55008,31 @@
     },
     "match": {
       "bytes_sha256": "3d03b1d3956b31a6fb01431308dcb7e1e2994740b7a3f289f9ec801854f262db",
-      "inputs_sha256": "273c3d35951e43d95df4916b81a5f6e5f0f166b96f282d5a428e106cbf0311d4"
+      "inputs_sha256": "e4b3f237a434e00663e3abaf241aa11e88ee101e40316728aaa81a29af0b9606"
     }
   },
   {
     "id": "versus-pipe-element-log",
     "offset": 1561824,
     "size": 99,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Geometric element classes of the level (GE): each Log writes the element's points with the 'GE ADD <kind>' format string it uses, the base Log writes the NOSLIDE/NOHOIST/NOGETOUT line, IsSame compares kind and points through the tolerance helper. Class and method names are invented from those strings and the vtable slots (0x2ff748-0x2ff8cc).",
+    "ltcg_callees": [
+      "versus-outputdevice-logf-text"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "52333bf0887f91d4fac3ba80cef4e9f18ccabbde27e2eb8f538fc91cdba7a61c",
+      "inputs_sha256": "e55492c67e6a78c0b0607698825732516b03157455c4dd8a5032a07ee4bfc8a9"
+    },
     "inputs": [
       "src/versus_geometric_element_log.cpp",
       "src/versus_geometric_element.h",
@@ -55002,12 +55042,11 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_points.h"
     ],
     "rebuilt_symbol": "?Log@FPipeElement@@UAEXPAVFOutputDevice@@@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_geometric_element_log_70lgx.obj src/versus_geometric_element_log.cpp",
-    "identification": "Geometric element classes of the level (GE): each Log writes the element's points with the 'GE ADD <kind>' format string it uses, the base Log writes the NOSLIDE/NOHOIST/NOGETOUT line, IsSame compares kind and points through the tolerance helper. Class and method names are invented from those strings and the vtable slots (0x2ff748-0x2ff8cc).",
     "link_bindings": {
       "??_C@_1IM@MJDENKNI@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAP?$AAI?$AAP?$AAE?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF@": {
         "va": 281304536,
@@ -55036,7 +55075,7 @@
         "?Available@FName@@2V?$TArray@H@@A",
         "?Clip@FLadderElement@@UAEKAAUFVector@@0ABU2@1@Z",
         "?Clip@FLedgeElement@@UAEKAAUFVector@@0ABU2@1@Z",
-        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@VFName@@1PBG@Z",
         "?Distance@FLadderElement@@UAEMABUFVector@@@Z",
         "?Distance@FLedgeElement@@UAEMABUFVector@@@Z",
         "?Draw@FFenceElement@@UAEXPAVFGeometricCanvas@@@Z",
@@ -55055,11 +55094,11 @@
         "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FPoleElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FZipLineElement@@UAEXAAUFVector@@0ABU2@@Z",
-        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@VFName@@11@Z",
         "?GCRCTable@@3PAKA",
         "?GCmdLine@@3PAGA",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GObjHash@UObject@@2PAPAV1@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -55084,17 +55123,8 @@
         "?Remove@FArray@@QAEXHHH@Z",
         "?Serialize@FLadderElement@@UAEXAAVFArchive@@@Z",
         "?Serialize@FLedgeElement@@UAEXAAVFArchive@@@Z",
-        "?Text_CR@@3QBGB",
-        "?Text_Comma@@3QBGB",
-        "?Text_Empty@@3QBGB",
-        "?Text_FArrayTag@@3QBGB",
         "?Text_FStringTag@@3QBGB",
-        "?Text_LF@@3QBGB",
         "?Text_NameNumber@@3QBGB",
-        "?Text_None@@3QBGB",
-        "?Text_Quote@@3QBGB",
-        "?Text_Space@@3QBGB",
-        "?Text_Tab@@3QBGB",
         "?Touches@FLadderElement@@UAEKPAVFGeometricElement@@@Z",
         "?Touches@FLedgeElement@@UAEKPAVFGeometricElement@@@Z",
         "?appMemcpy@@YAPAXPAXPBXH@Z",
@@ -55114,8 +55144,8 @@
         "__imp__wcstoul",
         "__purecall"
       ],
-      "rebuilt_offset": 1792,
-      "rebuilt_address": 268440320,
+      "rebuilt_offset": 1888,
+      "rebuilt_address": 268440416,
       "fields": [
         [
           74,
@@ -55135,28 +55165,12 @@
       ],
       "symbols": {
         "??_C@_1IM@MJDENKNI@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAP?$AAI?$AAP?$AAE?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF@": 268444192,
-        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441520,
-        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268439664
+        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441568,
+        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268439760
       },
       "writable_strings": {
         "??_C@_1IM@MJDENKNI@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAP?$AAI?$AAP?$AAE?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF@": 140
       }
-    },
-    "ltcg_callees": [
-      "versus-outputdevice-logf-text"
-    ],
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GL",
-        "/GX"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "52333bf0887f91d4fac3ba80cef4e9f18ccabbde27e2eb8f538fc91cdba7a61c",
-      "inputs_sha256": "be0e5f3cb849ebecb116aaa48b9331188176dae9cc5833b7b2a1f75567145bf0"
     }
   },
   {
@@ -55165,9 +55179,10 @@
     "size": 76,
     "inputs": [
       "src/versus_geometric_element_serialize.cpp",
-      "src/versus_geometric_element.h",
+      "src/versus_core_math.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_geometric_element.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -55182,7 +55197,7 @@
         "va": 281016304,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GMath_Zero@@3PBUFVector@@B": {
+      "?GMath_Zero@@3UFConstantVector@@A": {
         "va": 281849024,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -55214,7 +55229,7 @@
         "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FPoleElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FZipLineElement@@UAEXAAUFVector@@0ABU2@@Z",
-        "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetBounds@FLedgeElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -55256,12 +55271,12 @@
         [
           19,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ],
         [
           45,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ],
         [
           70,
@@ -55270,7 +55285,7 @@
         ]
       ],
       "symbols": {
-        "?GMath_Zero@@3PBUFVector@@B": 268440578
+        "?GMath_Zero@@3UFConstantVector@@A": 268440578
       },
       "exported_vtables": [
         "??_7FLedgeElement@@6B@",
@@ -55288,7 +55303,7 @@
     },
     "match": {
       "bytes_sha256": "7ffdf44bc5f237d5b8f8015f826c59a1909b660d21a622503bf016710c521cfd",
-      "inputs_sha256": "e1372a817e2f48a7698835263fc5c049b4cf4e6e42c36dd672a8b387a191a399"
+      "inputs_sha256": "f5e3a0d85bc4d7052547434951e634068409b6762f3e5820c78b927c67e77355"
     }
   },
   {
@@ -55303,7 +55318,8 @@
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h"
     ],
     "rebuilt_symbol": "?GetKind@FZipLineElement@@UAEHXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -55320,7 +55336,7 @@
     },
     "match": {
       "bytes_sha256": "723df933eda7d61fc05ca08afd21570004fa576d70811cd7f6bdfe8a19515f97",
-      "inputs_sha256": "6733dea07885be3800f1abbd3d50349b39499fd2f1905120fdc6914a65371871"
+      "inputs_sha256": "0d1c82192cb5f6bf9b7b77cb480e628d12f92fdb94f3d8eb105eb0249abde485"
     }
   },
   {
@@ -55336,6 +55352,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -55355,7 +55372,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -55405,13 +55422,31 @@
     },
     "match": {
       "bytes_sha256": "d2e831d5945e7256374596d175a3d03770959b2365a9a3f17150205b8e02b4fe",
-      "inputs_sha256": "eea2350622f3260944f7191193d75036aedd3c54545d508697e8c65dfc56694a"
+      "inputs_sha256": "b4ebe88c6b12e91aa4c11e26c1b20416273d9d735649a2a9e79b42539961dfc4"
     }
   },
   {
     "id": "versus-zl-element-log",
     "offset": 1562112,
     "size": 78,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "Geometric element classes of the level (GE): each Log writes the element's points with the 'GE ADD <kind>' format string it uses, the base Log writes the NOSLIDE/NOHOIST/NOGETOUT line, IsSame compares kind and points through the tolerance helper. Class and method names are invented from those strings and the vtable slots (0x2ff748-0x2ff8cc).",
+    "ltcg_callees": [
+      "versus-outputdevice-logf-text"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8d78221646ed9f8e97dd30ea791875d1154eb1b4a22d3d5ed8a4f1394ac69e22",
+      "inputs_sha256": "44f80716aecbd5937a4b0ca70c2005ee9a828be190bee5e2952de449d5313186"
+    },
     "inputs": [
       "src/versus_geometric_element_log.cpp",
       "src/versus_geometric_element.h",
@@ -55421,12 +55456,11 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_points.h"
     ],
     "rebuilt_symbol": "?Log@FZipLineElement@@UAEXPAVFOutputDevice@@@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_geometric_element_log_70lgx.obj src/versus_geometric_element_log.cpp",
-    "identification": "Geometric element classes of the level (GE): each Log writes the element's points with the 'GE ADD <kind>' format string it uses, the base Log writes the NOSLIDE/NOHOIST/NOGETOUT line, IsSame compares kind and points through the tolerance helper. Class and method names are invented from those strings and the vtable slots (0x2ff748-0x2ff8cc).",
     "link_bindings": {
       "??_C@_1GE@OAPOCDOI@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAZ?$AAL?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF?$AAf?$AA?5@": {
         "va": 281304432,
@@ -55455,7 +55489,7 @@
         "?Available@FName@@2V?$TArray@H@@A",
         "?Clip@FLadderElement@@UAEKAAUFVector@@0ABU2@1@Z",
         "?Clip@FLedgeElement@@UAEKAAUFVector@@0ABU2@1@Z",
-        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@VFName@@1PBG@Z",
         "?Distance@FLadderElement@@UAEMABUFVector@@@Z",
         "?Distance@FLedgeElement@@UAEMABUFVector@@@Z",
         "?Draw@FFenceElement@@UAEXPAVFGeometricCanvas@@@Z",
@@ -55474,11 +55508,11 @@
         "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FPoleElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FZipLineElement@@UAEXAAUFVector@@0ABU2@@Z",
-        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@VFName@@11@Z",
         "?GCRCTable@@3PAKA",
         "?GCmdLine@@3PAGA",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GObjHash@UObject@@2PAPAV1@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -55503,17 +55537,8 @@
         "?Remove@FArray@@QAEXHHH@Z",
         "?Serialize@FLadderElement@@UAEXAAVFArchive@@@Z",
         "?Serialize@FLedgeElement@@UAEXAAVFArchive@@@Z",
-        "?Text_CR@@3QBGB",
-        "?Text_Comma@@3QBGB",
-        "?Text_Empty@@3QBGB",
-        "?Text_FArrayTag@@3QBGB",
         "?Text_FStringTag@@3QBGB",
-        "?Text_LF@@3QBGB",
         "?Text_NameNumber@@3QBGB",
-        "?Text_None@@3QBGB",
-        "?Text_Quote@@3QBGB",
-        "?Text_Space@@3QBGB",
-        "?Text_Tab@@3QBGB",
         "?Touches@FLadderElement@@UAEKPAVFGeometricElement@@@Z",
         "?Touches@FLedgeElement@@UAEKPAVFGeometricElement@@@Z",
         "?appMemcpy@@YAPAXPAXPBXH@Z",
@@ -55533,8 +55558,8 @@
         "__imp__wcstoul",
         "__purecall"
       ],
-      "rebuilt_offset": 1904,
-      "rebuilt_address": 268440432,
+      "rebuilt_offset": 2000,
+      "rebuilt_address": 268440528,
       "fields": [
         [
           53,
@@ -55554,28 +55579,12 @@
       ],
       "symbols": {
         "??_C@_1GE@OAPOCDOI@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAZ?$AAL?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF?$AAf?$AA?5@": 268444088,
-        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441520,
-        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268439664
+        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441568,
+        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268439760
       },
       "writable_strings": {
         "??_C@_1GE@OAPOCDOI@?$AA?5?$AA?5?$AA?5?$AA?5?$AAG?$AAE?$AA?5?$AAA?$AAD?$AAD?$AA?5?$AAZ?$AAL?$AA?5?$AAX?$AA1?$AA?$DN?$AA?$CF?$AAf?$AA?5@": 100
       }
-    },
-    "ltcg_callees": [
-      "versus-outputdevice-logf-text"
-    ],
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GL",
-        "/GX"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "8d78221646ed9f8e97dd30ea791875d1154eb1b4a22d3d5ed8a4f1394ac69e22",
-      "inputs_sha256": "85c15a9a6076288d56900519c86d24d1ac67034be84e10b4479a54c7e986b1b7"
     }
   },
   {
@@ -55591,6 +55600,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_canvas.h",
       "src/versus_geometric_points.h"
     ],
@@ -55619,7 +55629,7 @@
         "?Enable@FGeometricElement@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetKind@FFenceElement@@UAEHXZ",
@@ -55683,7 +55693,7 @@
     },
     "match": {
       "bytes_sha256": "3dda7d42ddd2c48319720659ac6f187189eb00628bcef7ffc452d86d2dd2da6f",
-      "inputs_sha256": "bc6af9fc341cfaa029315a3b31adf0a12b9db395b92145ec58449d13d59cb364"
+      "inputs_sha256": "48c25b103811321170bc3f5888897063592980930d587cb7d63073579fd5b4bf"
     }
   },
   {
@@ -55700,6 +55710,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "??6@YAAAVFArchive@@AAV0@AAPAVFGeometricNode@@@Z",
@@ -55872,7 +55883,7 @@
     },
     "match": {
       "bytes_sha256": "8484e40c729e33a501373a1ad40d4015741d544af55db1f9976af43e17021bfc",
-      "inputs_sha256": "5301b78d56f21eafd3eeaac0b6fecbeb9dd4f4ba384f6162ca5e85b06b1a7cf3"
+      "inputs_sha256": "0dbb684521905c74acba47c4429a524cfcb74c03a23d9dd08159da427f94e53c"
     }
   },
   {
@@ -56231,11 +56242,12 @@
     "inputs": [
       "src/versus_geometric_builder_nodes.cpp",
       "src/versus_geometric_builder.h",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -56247,7 +56259,7 @@
     "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /c /Folocal/versus_geometric_builder_nodes_70lgxob1.obj src/versus_geometric_builder_nodes.cpp",
     "identification": "The builder of a level's geometric search tree: its constructor, writing a working node out as the index's split and leaf nodes, and testing whether the element count drops again within the margin of an axis's high end. All names are invented from what the code does; the node kinds come from the vtables the code installs.",
     "link_bindings": {
-      "?GMath_Zero@@3PBUFVector@@B": {
+      "?GMath_Zero@@3UFConstantVector@@A": {
         "va": 281849024,
         "basis": "Retail operand at the same position of the complete function."
       }
@@ -56271,7 +56283,7 @@
         "?Find@FGeometricSplitY@@UAEXPAVFGeometricIndex@@ABUFVector@@1@Z",
         "?Find@FGeometricSplitZ@@UAEXPAVFGeometricIndex@@ABUFVector@@1@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetKind@FGeometricLeaf@@UAEHXZ",
         "?GetKind@FGeometricSplit@@UAEHXZ",
         "?GetKind@FGeometricSplitX@@UAEHXZ",
@@ -56292,16 +56304,16 @@
         [
           10,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ],
         [
           36,
           "abs",
-          "?GMath_Zero@@3PBUFVector@@B"
+          "?GMath_Zero@@3UFConstantVector@@A"
         ]
       ],
       "symbols": {
-        "?GMath_Zero@@3PBUFVector@@B": 268440846
+        "?GMath_Zero@@3UFConstantVector@@A": 268440846
       }
     },
     "recipe_evidence": {
@@ -56316,7 +56328,7 @@
     },
     "match": {
       "bytes_sha256": "3080ed909ef1593a213637b594bd58c6013949051340bd3658ec2c39f7fa39fe",
-      "inputs_sha256": "96a326603a1a1ed83c4bfe7da20979740fe87f4ef611b7624089e14adb8a0732"
+      "inputs_sha256": "4fdbf99f23487be2fc7837d550930954c994b72022d4be12665a0f8fd62afb11"
     }
   },
   {
@@ -56326,11 +56338,12 @@
     "inputs": [
       "src/versus_geometric_builder_destroy.cpp",
       "src/versus_geometric_builder.h",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -56364,7 +56377,7 @@
         "?Destroy@UObject@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
@@ -56438,7 +56451,7 @@
     },
     "match": {
       "bytes_sha256": "f5e48ed8d2a57fc6064e275c3ddadbd6b4a215d640a408aa8ea053d7f17d0183",
-      "inputs_sha256": "aa476ce3c4874dfe8fcbea692671c3efa692344e42235704b3700afc87663c48"
+      "inputs_sha256": "5c4d5f3560d2a0c3806d57496ec4a62d6550e41e3c24c6b1f0ab385c824bcd81"
     }
   },
   {
@@ -56448,11 +56461,12 @@
     "inputs": [
       "src/versus_geometric_builder_destroy.cpp",
       "src/versus_geometric_builder.h",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -56486,7 +56500,7 @@
         "?Destroy@UObject@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
@@ -56560,7 +56574,7 @@
     },
     "match": {
       "bytes_sha256": "a99a98c2fb85f1c7e5cdfbe7bf9ecc523545a208e3ae7d089a7ddf4ed16a77a9",
-      "inputs_sha256": "4a6b9c9debf1fa31e6b80e324f3c028d6547b008916122f67338ecdd009ffa85"
+      "inputs_sha256": "16de8e56cb39591808cdcb72fe1c689156fc79411aa505d22330a58c3182186a"
     }
   },
   {
@@ -56570,11 +56584,12 @@
     "inputs": [
       "src/versus_geometric_builder.cpp",
       "src/versus_geometric_builder.h",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -56765,6 +56780,7 @@
           "src/versus_build.h",
           "src/unreal_types.h",
           "src/versus_malloc.h",
+          "src/versus_core_math.h",
           "src/versus_geometric_edge.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_geometric_build_node_link_ctx.obj src/versus_geometric_build_node_link.cpp"
@@ -56776,7 +56792,8 @@
           "src/versus_geometric_build_node.h",
           "src/versus_build.h",
           "src/unreal_types.h",
-          "src/versus_malloc.h"
+          "src/versus_malloc.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_geometric_build_node_divide_ctx.obj src/versus_geometric_build_node_divide.cpp"
       }
@@ -56793,7 +56810,7 @@
     },
     "match": {
       "bytes_sha256": "fd5365fc218914df11b703ad2f4d619dea1f077a8f731367caa4be31d77ea3ee",
-      "inputs_sha256": "ef50e846dce7ebcdf196ce4a9e26f93b435f4c3ec7e5fdd7272b174758ea3a7d"
+      "inputs_sha256": "76416850c231f7a999fb9c481b296f5d67c18a282bf4826683bd8a71393e6919"
     }
   },
   {
@@ -56802,9 +56819,10 @@
     "size": 340,
     "inputs": [
       "src/versus_geometric_element_serialize.cpp",
-      "src/versus_geometric_element.h",
+      "src/versus_core_math.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_geometric_element.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -56879,7 +56897,7 @@
         "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FPoleElement@@UAEXAAUFVector@@0ABU2@@Z",
         "?FindClosest@FZipLineElement@@UAEXAAUFVector@@0ABU2@@Z",
-        "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
         "?GetBounds@FLedgeElement@@UAEXAAUFVector@@0@Z",
         "?GetEnds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -57034,7 +57052,7 @@
     },
     "match": {
       "bytes_sha256": "73c796afc0411250245d2e0b89ef38dfeff315eb0ec37fcaeb33e182c27eaa74",
-      "inputs_sha256": "2df73ac537cf3df378aed979d2ce6fe4939d233100b7523de2d628a3295b3519"
+      "inputs_sha256": "cfdcf80c7d58983d3d49a6299b41019c90fbb4494c076983e337588a291d5f42"
     }
   },
   {
@@ -57052,6 +57070,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_core_link.cpp"
     ],
@@ -57179,7 +57198,7 @@
         ]
       ],
       "symbols": {
-        "?GSerializedGeometry@@3PAVFGeometricIndex@@A": 268443401,
+        "?GSerializedGeometry@@3PAVFGeometricIndex@@A": 268443400,
         "?SaveElement@FGeometricIndex@@QAEXAAVFArchive@@PAVFGeometricElement@@@Z": 268439632
       }
     },
@@ -57210,7 +57229,7 @@
     },
     "match": {
       "bytes_sha256": "4950faae67fd192025838c6336c62fae0e38ad678cb1bab7350fd6a58e47c2d4",
-      "inputs_sha256": "4b8b538a52658ef85ea4043103a1cb58948269cb023dec0f125964e2ea1750ea"
+      "inputs_sha256": "699dca7b902c922ac169f5d4080e571f00cfa7690754e7571aa8fff221448b78"
     }
   },
   {
@@ -57228,6 +57247,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_core_link.cpp"
     ],
@@ -57346,7 +57366,7 @@
         ]
       ],
       "symbols": {
-        "?GSerializedGeometry@@3PAVFGeometricIndex@@A": 268443401
+        "?GSerializedGeometry@@3PAVFGeometricIndex@@A": 268443400
       }
     },
     "ltcg_callees": [
@@ -57376,7 +57396,7 @@
     },
     "match": {
       "bytes_sha256": "dd4230b1148c99729e9dcd04a46789814010029ce1f6b46ebf9b0d8cdb476635",
-      "inputs_sha256": "7f34c6f60d3ab349e93cac6112522e81878981273ace563fd2bd681607f58dde"
+      "inputs_sha256": "2327fb4018189b15d6e8d37ea920f7aea63a68fc8f3be46658726d21ceb4a697"
     }
   },
   {
@@ -57391,7 +57411,8 @@
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h"
     ],
     "rebuilt_symbol": "?Enable@FGeometricElement@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -57408,7 +57429,7 @@
     },
     "match": {
       "bytes_sha256": "21dfc835fff405513568f91548e9de74a1d5a492ac0f1af7c70a6490956ef1e7",
-      "inputs_sha256": "9c8c48882e6721c5688eced979c5d0e52c2c0232c85a49a2da3f0a861913ef80"
+      "inputs_sha256": "54aa37df26568193f57f199184f3324a787af4012dfe3cb433bc0bafa4d57b68"
     }
   },
   {
@@ -57423,7 +57444,8 @@
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h"
     ],
     "rebuilt_symbol": "?IsDisabled@FGeometricElement@@UAEKXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -57440,7 +57462,7 @@
     },
     "match": {
       "bytes_sha256": "bf0d4e8d211a9e289cdce58475ccde43d5ebd8ced7b2732bbfc50e39cea1ad8f",
-      "inputs_sha256": "979690f412cb6ac38b6eca48710bdc1e7ffa1e108fd52010486a35a290b8fbff"
+      "inputs_sha256": "ca9591f77259d9e7b1aa18f74315ff4eb0b61e1516f5eaeefd0fa1656703cd41"
     }
   },
   {
@@ -57456,6 +57478,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_geometric_points.h"
     ],
     "rebuilt_symbol": "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z",
@@ -57537,7 +57560,7 @@
         "?GCRCTable@@3PAKA",
         "?GCmdLine@@3PAGA",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GObjHash@UObject@@2PAPAV1@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GetBounds@FLadderElement@@UAEXAAUFVector@@0@Z",
@@ -57592,8 +57615,8 @@
         "__imp__wcstoul",
         "__purecall"
       ],
-      "rebuilt_offset": 1136,
-      "rebuilt_address": 268439664,
+      "rebuilt_offset": 1232,
+      "rebuilt_address": 268439760,
       "fields": [
         [
           3,
@@ -57672,15 +57695,15 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268442120,
+        "__ehhandler$?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z": 268442168,
         "??_C@_1BO@DPEHKGMJ@?$AAN?$AAO?$AAS?$AAL?$AAI?$AAD?$AAE?$AA?$DN?$AAU?$AAN?$AAU?$AAS?$AAE?$AAD?$AA?$AA@": 268444992,
-        "??0FString@@QAE@PBG@Z": 268442016,
+        "??0FString@@QAE@PBG@Z": 268442064,
         "??_C@_1BO@KKAGHDJC@?$AAN?$AAO?$AAH?$AAO?$AAI?$AAS?$AAT?$AA?$DN?$AAU?$AAN?$AAU?$AAS?$AAE?$AAD?$AA?$AA@": 268444960,
         "??_C@_1CA@MGPDLLKO@?$AAN?$AAO?$AAG?$AAE?$AAT?$AAO?$AAU?$AAT?$AA?$DN?$AAU?$AAN?$AAU?$AAS?$AAE?$AAD?$AA?$AA@": 268444928,
         "??_C@_11LOCGONAA@?$AA?$AA@": 268445024,
         "??_C@_1BI@OHACEGDE@?$AA?5?$AA?$CF?$AAs?$AA?5?$AA?$CF?$AAs?$AA?5?$AA?$CF?$AAs?$AA?$AN?$AA?6?$AA?$AA@": 268444904,
-        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441520,
-        "??1FString@@QAE@XZ": 268442017
+        "?Logf@FOutputDevice@@QAAXPBGZZ": 268441568,
+        "??1FString@@QAE@XZ": 268442065
       },
       "constants": {
         "??_C@_11LOCGONAA@?$AA?$AA@": 2
@@ -57706,7 +57729,7 @@
     },
     "match": {
       "bytes_sha256": "354e2aefedae6b4be1d77e86dfd907a4589958c2cf40824245451c58bef0e58f",
-      "inputs_sha256": "5eab10068d90c1b74c0d17f5002d5218162f8691e08db2b9c3752e4eeabfc81e"
+      "inputs_sha256": "aecbfc4406baa28eea43ce2995272f66884eabf01b5b40bc6153d3043bda21a5"
     }
   },
   {
@@ -57723,6 +57746,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "?Find@FGeometricSplitX@@UAEXPAVFGeometricIndex@@ABUFVector@@1@Z",
@@ -57768,7 +57792,7 @@
     },
     "match": {
       "bytes_sha256": "9a4814d08696340bda0194cae7dcaaa570bb6dbb243b3ded6c62ab87b31969c9",
-      "inputs_sha256": "0ce01d7ced6d24b4615f0721bc31f3f3c469ebb6997d9612dfd652f3d3c20968"
+      "inputs_sha256": "a94b946d3d99592e0864f4ff0ca71c0515b226c306ed70c5c6d16fea9175170b"
     }
   },
   {
@@ -57785,6 +57809,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_geometric_canvas.h"
     ],
@@ -57827,7 +57852,7 @@
     },
     "match": {
       "bytes_sha256": "a65c6090a303d857b17ac99ca9dbea55e66bea0eaad461cd3d12e6f276a821e7",
-      "inputs_sha256": "f84a02e4cb73871bdb48d82731da0bc2ec5a69dada50d6469e86fb4924487983"
+      "inputs_sha256": "2b73014edb4adeca4f018129954c993a8e0da8758396aa3dff23fc7731289ca7"
     }
   },
   {
@@ -57844,6 +57869,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "?Find@FGeometricSplitY@@UAEXPAVFGeometricIndex@@ABUFVector@@1@Z",
@@ -57889,7 +57915,7 @@
     },
     "match": {
       "bytes_sha256": "b5c0f8a1b1ae89d9efb032230a0e062aed4d9c49832c2ec7ee539f61da5c196e",
-      "inputs_sha256": "51fbbe814664462f4a65e2eef1b6d66022d1a22fdee5e93f46f7367af8975426"
+      "inputs_sha256": "aee578915c0b9ef65f526809bb12456cee2c9f5084581cef2ab57b5b2f5da5c3"
     }
   },
   {
@@ -57906,6 +57932,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_geometric_canvas.h"
     ],
@@ -57948,7 +57975,7 @@
     },
     "match": {
       "bytes_sha256": "35afbc3164932d26fefdd6449eb6f2db4ffb8202f12714aa791cb608e25577d5",
-      "inputs_sha256": "b5d746bfd6efd4d82fa57f54839164f3c47806eac9d9be54fcebf87bb34a7e68"
+      "inputs_sha256": "c1d833f86f0c4b130f00fbff3c3071ba9c7de429215776e71e169e06cad00425"
     }
   },
   {
@@ -57965,6 +57992,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "?Find@FGeometricSplitZ@@UAEXPAVFGeometricIndex@@ABUFVector@@1@Z",
@@ -58010,7 +58038,7 @@
     },
     "match": {
       "bytes_sha256": "64d8a0efb268eb151a0385eb26fd3b6abdfde246b7a520a0d208260cdfce72b8",
-      "inputs_sha256": "e7b67ca1425bd871f3748e63e6f7a043b127728ca41e5970db57f4d791579d2d"
+      "inputs_sha256": "646abb88a035ccbf42ee0f97c0e430399b0c5077595aceb2e2950bb789f7734b"
     }
   },
   {
@@ -58027,6 +58055,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_geometric_canvas.h"
     ],
@@ -58069,7 +58098,7 @@
     },
     "match": {
       "bytes_sha256": "f1a5b25e80d9f474148eaa613164e93cb58ea123a82c19ff41501aa66ad1046b",
-      "inputs_sha256": "8d261c797d3acbc30dfa08f3fa979307dd21163acbe32be250492f75c0c16c35"
+      "inputs_sha256": "5b72d6b6a7ef5f3b91ad6087539a4be280bd086b45dd4234bd510411a554febd"
     }
   },
   {
@@ -58086,6 +58115,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "?Serialize@FGeometricSplit@@UAEXAAVFArchive@@@Z",
@@ -58149,7 +58179,7 @@
     },
     "match": {
       "bytes_sha256": "da5a8de9678cb3b14489f5a0c1771dd83f7006f1ce473ff5dfdbe6761932ed72",
-      "inputs_sha256": "42b123287eaab683fcd6d7fef66790ca0a1b35f8cf73a370e71d3246349e4f2f"
+      "inputs_sha256": "2ead6b972ce48b019d29cccc90fc946bf722171170d607420bc4d76519da6f3d"
     }
   },
   {
@@ -58213,6 +58243,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h"
     ],
     "rebuilt_symbol": "?Sort@FGeometricSplit@@UAEXXZ",
@@ -58258,7 +58289,7 @@
     },
     "match": {
       "bytes_sha256": "56aeaaf68a964d48554f495bafb80ae6978417d58456316804de33da04b9fb3c",
-      "inputs_sha256": "c21cacdcdf390e2caf8703985a6d54688fbd44bdfcbfca6cf56568175dcaabf4"
+      "inputs_sha256": "8ee2662c411b479dc375f6433f7cf699e651e0be2d899df32ab3ba6f28cfec06"
     }
   },
   {
@@ -58276,6 +58307,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_geometric_index_found.cpp"
     ],
@@ -58331,6 +58363,7 @@
           "src/versus_core_output_device.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
           "src/versus_malloc.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_geometric_index_found_ctx.obj src/versus_geometric_index_found.cpp"
@@ -58346,7 +58379,7 @@
     },
     "match": {
       "bytes_sha256": "bc747f1f55aee51a0ddaa7c75199c43899b63bebb23b2557c817272917bbf7c8",
-      "inputs_sha256": "a3ec33317a0a6179702e52a9b2d4de03dcd7d82675da4b0e134253d76f732f9c"
+      "inputs_sha256": "15ff0a5c69e158d1aee990b2f881e73d1a89f15a24763560552c4a0a50c80a9a"
     }
   },
   {
@@ -58364,6 +58397,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_core_link.cpp"
     ],
@@ -58512,7 +58546,7 @@
     },
     "match": {
       "bytes_sha256": "00963d7cc24fd026a9a78b26417edb04c75a5476f7ac559f72cbd812365974b3",
-      "inputs_sha256": "81a0e750e2487434369c2740d67d372991fe1cb583f4daf905c571695f3a01bd"
+      "inputs_sha256": "73a54cfb8286b8b489885460fc8f06c373ff122284ca7b43ca134db117d37e7c"
     }
   },
   {
@@ -58530,6 +58564,7 @@
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_math.h",
       "src/versus_malloc.h",
       "src/versus_geometric_index_found.cpp"
     ],
@@ -58595,6 +58630,7 @@
           "src/versus_core_output_device.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
+          "src/versus_core_math.h",
           "src/versus_malloc.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_geometric_index_found_ctx.obj src/versus_geometric_index_found.cpp"
@@ -58610,7 +58646,7 @@
     },
     "match": {
       "bytes_sha256": "2202fa3cce2982e3b00740f28d5d395050639ad98884fc9657c2760fd59d164b",
-      "inputs_sha256": "3adf92caaa643ac8f3fe953b80f863ae13cd8bbb72821023ffefc51071fd11c3"
+      "inputs_sha256": "70ee5a251a84e03d5b443a776ff1bd028ee7a99793e8cda09a423ebc1bb00186"
     }
   },
   {
@@ -58621,7 +58657,8 @@
       "src/versus_geometric_build_node_destroy.cpp",
       "src/versus_build.h",
       "src/versus_malloc.h",
-      "src/unreal_types.h"
+      "src/unreal_types.h",
+      "src/versus_core_math.h"
     ],
     "rebuilt_symbol": "??1FGeometricBuildNode@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -58694,7 +58731,7 @@
     },
     "match": {
       "bytes_sha256": "0e1f1af50922e55045cdf81c47ade13dde71a34e7626e321cb10089b816afbec",
-      "inputs_sha256": "4e6904726b66a3ca4698cb99fc3a43dc2d1d235d935bbb010167150f1f582592"
+      "inputs_sha256": "a7334fedc25fb62eecd36b21275a09b601d8eb8a822a899578e2c497d2c85101"
     }
   },
   {
@@ -58707,6 +58744,7 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_malloc.h",
+      "src/versus_core_math.h",
       "src/versus_geometric_build_node_link.cpp",
       "src/versus_geometric_edge.h"
     ],
@@ -59023,6 +59061,7 @@
           "src/versus_build.h",
           "src/unreal_types.h",
           "src/versus_malloc.h",
+          "src/versus_core_math.h",
           "src/versus_geometric_edge.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_geometric_build_node_link_ctx.obj src/versus_geometric_build_node_link.cpp"
@@ -59039,7 +59078,7 @@
     },
     "match": {
       "bytes_sha256": "555ea96ca5fab4f9ee2acdea6cb9e48d7a49a165004df9ca296c9a475854a8be",
-      "inputs_sha256": "47296232d68496cc558319879698d491ba2b73169c797107dff609c9251f05f1"
+      "inputs_sha256": "61c4d7b1f16299fbba3a7261c6a301be3d548e8d3ae4779c95c01a576714a73b"
     }
   },
   {
@@ -59079,11 +59118,12 @@
     "inputs": [
       "src/versus_geometric_builder_nodes.cpp",
       "src/versus_geometric_builder.h",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -59143,7 +59183,7 @@
         "?Find@FGeometricSplitY@@UAEXPAVFGeometricIndex@@ABUFVector@@1@Z",
         "?Find@FGeometricSplitZ@@UAEXPAVFGeometricIndex@@ABUFVector@@1@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetKind@FGeometricLeaf@@UAEHXZ",
         "?GetKind@FGeometricSplit@@UAEHXZ",
         "?GetKind@FGeometricSplitX@@UAEHXZ",
@@ -59254,7 +59294,7 @@
     },
     "match": {
       "bytes_sha256": "3890ba26831fa4687114a8dab1d14ab14b12f695d6612650b598e28d8a9ee4a2",
-      "inputs_sha256": "49dbc11bbe7b5faca010076536c7b16ad14c661f445f8b36109ba3e961a45abe"
+      "inputs_sha256": "4effbf8c4fd9eb69270453628aaf54443e75076fd2e6040e6d2a7426dfe10ad2"
     }
   },
   {
@@ -59293,6 +59333,7 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_malloc.h",
+      "src/versus_core_math.h",
       "src/versus_geometric_edge.h",
       "src/versus_geometric_axis_profile_create_link.cpp"
     ],
@@ -59520,7 +59561,8 @@
           "src/versus_geometric_build_node.h",
           "src/versus_build.h",
           "src/unreal_types.h",
-          "src/versus_malloc.h"
+          "src/versus_malloc.h",
+          "src/versus_core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_geometric_axis_profile_create_link_ctx.obj src/versus_geometric_axis_profile_create_link.cpp"
       }
@@ -59536,7 +59578,7 @@
     },
     "match": {
       "bytes_sha256": "88bf617a915b2d31626ba02ae8fa843074c15da9c24ee76c3d63531c29970b81",
-      "inputs_sha256": "ec19fea0aaf310d2907ba1671f7add88878cef0a39364a1921e43379566070a4"
+      "inputs_sha256": "b0064a06635b3f79d158592afff492c65f0a9d1370d309fcab8e31c5307b5b37"
     }
   },
   {
@@ -59546,11 +59588,12 @@
     "inputs": [
       "src/versus_geometric_axis_profile_destroy.cpp",
       "src/versus_geometric_builder.h",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -59613,7 +59656,7 @@
     },
     "match": {
       "bytes_sha256": "71e9a5d7e7db56b00f13cda53f97f33d995087ad27895bd6fa5dcac92ef653f7",
-      "inputs_sha256": "66306f8b5f2c0448de2bba4a972800602581d5be22770ba24010b94abd7f93fa"
+      "inputs_sha256": "2500a5d63f586aa9ce5f70b4646853b546388ba7d0cc7a51de88054a54370983"
     }
   },
   {
@@ -59623,11 +59666,12 @@
     "inputs": [
       "src/versus_geometric_axis_profile.cpp",
       "src/versus_geometric_builder.h",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -59849,7 +59893,7 @@
     },
     "match": {
       "bytes_sha256": "2cbfb2e55aad83ed6a86ae2eb849837e71296bc93eef5e0de6973125b8e40031",
-      "inputs_sha256": "187f2475540b5b4fbc0848eb3b69671191553cc458bac0402d02d532820b2f27"
+      "inputs_sha256": "37d4d84eeaa1c9d8f8cd5083846c830c8c9ef65b8f66d78d31d0625ee740e40c"
     }
   },
   {
@@ -59861,7 +59905,8 @@
       "src/versus_geometric_build_node.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_core_math.h"
     ],
     "rebuilt_symbol": "?ThinsAtMin@FAxisProfile@@QAEHXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -59893,7 +59938,7 @@
     },
     "match": {
       "bytes_sha256": "eb0c4ff582154cbf02ddf58c103c5ff46f2ba56102a5619a99826a242baad23f",
-      "inputs_sha256": "23d4fefc96e275284dcf47421d23a2fa2120a840c582c1b53b3c2646a9b8ccf1"
+      "inputs_sha256": "e327445f02d318045ecd8d12d895cbb77ed15d6bb6eedcc82e3a6231088bf169"
     }
   },
   {
@@ -59903,11 +59948,12 @@
     "inputs": [
       "src/versus_geometric_builder_nodes.cpp",
       "src/versus_geometric_builder.h",
+      "src/versus_core_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
       "src/versus_geometric_index.h",
       "src/versus_geometric_tree.h",
       "src/versus_geometric_element.h",
-      "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_core_archive.h",
       "src/versus_core_output_device.h",
       "src/versus_core_names.h",
@@ -59938,7 +59984,7 @@
         "?Find@FGeometricSplitY@@UAEXPAVFGeometricIndex@@ABUFVector@@1@Z",
         "?Find@FGeometricSplitZ@@UAEXPAVFGeometricIndex@@ABUFVector@@1@Z",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GetKind@FGeometricLeaf@@UAEHXZ",
         "?GetKind@FGeometricSplit@@UAEHXZ",
         "?GetKind@FGeometricSplitX@@UAEHXZ",
@@ -59970,7 +60016,7 @@
     },
     "match": {
       "bytes_sha256": "51f7050b183fd9c4c8017cf64852563d034781638cc054f29856bde934928c88",
-      "inputs_sha256": "c8c6eaddcf75e94ba1517784addaae8c0e230755479d88f9e57766784af88611"
+      "inputs_sha256": "33cd925efc008c1475024699370c8354950b4d9b4a6498024654ef972baebf3c"
     }
   },
   {
@@ -60247,6 +60293,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_name_table.h",
       "src/versus_core_output_device.h",
+      "src/versus_core_math.h",
       "src/versus_windows_sockets.h"
     ],
     "rebuilt_symbol": "?eventReceivedBinary@AUdpLink@@QAEXUFIpAddr@@HPAE@Z",
@@ -60363,7 +60410,7 @@
     },
     "match": {
       "bytes_sha256": "1347a389c2bd6a7a644da60e08246e0d49f40bc96ffd2b8bd32531842b6e1206",
-      "inputs_sha256": "fb068f8c30b4588039b833ea6f18632745d6391ebd261dc7262c5d6b488f285d"
+      "inputs_sha256": "9d569adc31a43d276881d50fbb3d710ae35e5f66f98f14ae3e21284c22f562ae"
     }
   },
   {
@@ -60387,6 +60434,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_name_table.h",
       "src/versus_core_output_device.h",
+      "src/versus_core_math.h",
       "src/versus_windows_sockets.h"
     ],
     "rebuilt_symbol": "?eventReceivedLine@AUdpLink@@QAEXUFIpAddr@@ABVFString@@@Z",
@@ -60523,7 +60571,7 @@
     },
     "match": {
       "bytes_sha256": "8bc73f612b4adaf3e1b2bafc66570f153a562dc8793611a4da47571b685fa2af",
-      "inputs_sha256": "b7b78319ae8f7d90a020b79edbdb0e570c8a0c4a3b03aa06e2388f295ddebd65"
+      "inputs_sha256": "a7ea67578773e290f474a42ce07c565ba22628e837baaef2289f953ca3e26e6e"
     }
   },
   {
@@ -60547,6 +60595,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_name_table.h",
       "src/versus_core_output_device.h",
+      "src/versus_core_math.h",
       "src/versus_windows_sockets.h"
     ],
     "rebuilt_symbol": "?eventReceivedText@AUdpLink@@QAEXUFIpAddr@@ABVFString@@@Z",
@@ -60683,7 +60732,7 @@
     },
     "match": {
       "bytes_sha256": "8424aba672faec7187234723e2c2844bdfa2788cfec4eff15787396b4ca6ea47",
-      "inputs_sha256": "6b85df518cac2750a07a2e9a3e6f1257c9bf6a73b71fd7daac8ed12f0dd0b831"
+      "inputs_sha256": "130bf88c74cb164041e8e9f559f282001245f63f40abef9bdb3ac1c5f1abaf13"
     }
   },
   {
@@ -60875,6 +60924,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_name_table.h",
       "src/versus_core_output_device.h",
+      "src/versus_core_math.h",
       "src/versus_windows_sockets.h",
       "src/versus_core_config_cache.h"
     ],
@@ -61053,7 +61103,7 @@
     },
     "match": {
       "bytes_sha256": "fb1410d30cd2f46c621f3dd360bf03c27885218ad005b8f4fa04bcf29c41420a",
-      "inputs_sha256": "087db0299ca699d56d81e50f7aa5f6bd5fc770ca00b9b86327ec04c585d03d97"
+      "inputs_sha256": "81abea3e3bd3a7f495420c6984495b6a7238be8ce374c46cc119abf66081cb31"
     }
   },
   {
@@ -61076,6 +61126,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_name_table.h",
       "src/versus_core_output_device.h",
+      "src/versus_core_math.h",
       "src/versus_windows_sockets.h"
     ],
     "rebuilt_symbol": "?PostScriptDestroyed@AInternetLink@@UAEXXZ",
@@ -61118,7 +61169,7 @@
     },
     "match": {
       "bytes_sha256": "287b8eedd542c5fb410492bb4e870168bc87d9c22d6bb44878843b1745c329c0",
-      "inputs_sha256": "b80eebb9d2ae07c9e9de81c04c71efad7e965f763968be65357b55adb8238a3c"
+      "inputs_sha256": "836091a5a20b91604599f183885b918374845699e0a191be32e8ee6ab8602c78"
     }
   },
   {
@@ -61142,6 +61193,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_name_table.h",
       "src/versus_core_output_device.h",
+      "src/versus_core_math.h",
       "src/versus_windows_sockets.h"
     ],
     "rebuilt_symbol": "?execBindPort@AUdpLink@@QAEXAAUFFrame@@QAX@Z",
@@ -61418,7 +61470,7 @@
     },
     "match": {
       "bytes_sha256": "d82f48d7e62f28db10cfd1168a5f41bd4178e5339cb08a09e72d7b1d0758dcd4",
-      "inputs_sha256": "f9ccb020f426faf46be88e75e7f5a46a3344024cbf720289a2a6a37e9c365b61"
+      "inputs_sha256": "0a42b60d6091affec6a4dceee47fc7731680948cc5d89f413d812407611c3932"
     }
   },
   {
@@ -61442,6 +61494,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_name_table.h",
       "src/versus_core_output_device.h",
+      "src/versus_core_math.h",
       "src/versus_windows_sockets.h"
     ],
     "rebuilt_symbol": "?execSendText@AUdpLink@@QAEXAAUFFrame@@QAX@Z",
@@ -61663,7 +61716,7 @@
     },
     "match": {
       "bytes_sha256": "4323b8866d90e9f616913f999aa8315711978308756fc453e46825612549f9b7",
-      "inputs_sha256": "5b41298d2b44b8ff84faa9cf7db1e0dd83189a05cbe9f69aa6db3a0a25a9ace8"
+      "inputs_sha256": "0972eddf9a0357e384c86ae1d72869fdafdcaf2b10e90ebfc706056769010a0a"
     }
   },
   {
@@ -61687,6 +61740,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_name_table.h",
       "src/versus_core_output_device.h",
+      "src/versus_core_math.h",
       "src/versus_windows_sockets.h"
     ],
     "rebuilt_symbol": "?sendData@AUdpLink@@QAEXPAXHKK@Z",
@@ -61833,7 +61887,7 @@
     },
     "match": {
       "bytes_sha256": "7b0c6b6f951fe638d47858ab05aef066b5ff4b407b1511ff276db1d2a7ce9e9c",
-      "inputs_sha256": "85197e05ca49bd3e774a4f021834bbd67068ed70b4b77b6a4e0a56885732017c"
+      "inputs_sha256": "f0120736da34f952045713e41ff2f89fe96340bf33477e0394205b0cbcdadf0f"
     }
   },
   {
@@ -61857,6 +61911,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_name_table.h",
       "src/versus_core_output_device.h",
+      "src/versus_core_math.h",
       "src/versus_windows_sockets.h"
     ],
     "rebuilt_symbol": "?execSendBinary@AUdpLink@@QAEXAAUFFrame@@QAX@Z",
@@ -62058,7 +62113,7 @@
     },
     "match": {
       "bytes_sha256": "e29f8399f118f5027ca689c57dbb5e0db9c15843c2c27fea92d9ef23d3fe4f83",
-      "inputs_sha256": "2a1126684f57aa80dcc1e981971f73479b7b83a672d2d873e076d4277106059c"
+      "inputs_sha256": "4f92d3cfdb98e58e42784cda4b1bb64b30d9ea1bc84e9c589bf441bd8eb8b180"
     }
   },
   {
@@ -62082,6 +62137,7 @@
       "src/versus_core_property_globals.h",
       "src/versus_core_name_table.h",
       "src/versus_core_output_device.h",
+      "src/versus_core_math.h",
       "src/versus_windows_sockets.h",
       "src/versus_udp_link.cpp"
     ],
@@ -62328,6 +62384,7 @@
           "src/versus_core_property_globals.h",
           "src/versus_core_name_table.h",
           "src/versus_core_output_device.h",
+          "src/versus_core_math.h",
           "src/versus_windows_sockets.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /GF- /c /Folocal/versus_udp_link_ctx.obj src/versus_udp_link.cpp"
@@ -62346,7 +62403,7 @@
     },
     "match": {
       "bytes_sha256": "2c380071a44789a7176558280d1655691ca6cb58f0dc74a4da2b4aacfc45b35f",
-      "inputs_sha256": "81216fc6fbc409db30b838adb30eac55d2e8c87ca0b4f76d09882c982d3ea10a"
+      "inputs_sha256": "33a8b19dc04a4dc15413057c8b34f8f30204cc955f0b46bba3c5860c5546437d"
     }
   }
 ]

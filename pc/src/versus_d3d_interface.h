@@ -9,35 +9,9 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_d3d8_interfaces.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
-
-struct FPlane {
-    FLOAT X, Y, Z, W;
-
-    FPlane() {}
-    FPlane(const FPlane &P) : X(P.X), Y(P.Y), Z(P.Z), W(P.W) {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
-
-// How the device takes a colour.
-struct FColor {
-    union {
-        struct {
-            BYTE B, G, R, A;
-        };
-        DWORD DWColor;
-    };
-
-    FColor() {}
-    FColor(DWORD InColor) { DWColor = InColor; }
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
-    operator DWORD() const { return DWColor; }
-};
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -620,7 +594,6 @@ public:
     virtual void SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT *NumPasses);
 };
 
-struct FVector;
 struct FDynamicLightList;
 
 // The setups that the interface has functions for. The number in a name is the offset of the object

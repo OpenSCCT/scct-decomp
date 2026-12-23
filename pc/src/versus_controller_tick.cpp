@@ -1,4 +1,5 @@
 // versus_controller_tick.cpp -- the per-frame work of controllers and player controllers
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_actor_tick_layout.h"
 
 FLOAT appFrand();

@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 typedef unsigned int UINT;
 
@@ -25,44 +26,6 @@ enum ETraceFlags
     TRACE_World = 0x86,
 };
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector& V) : X(V.X), Y(V.Y), Z(V.Z) {}
-
-    FVector operator+(const FVector& V) const
-    {
-        return FVector(X + V.X, Y + V.Y, Z + V.Z);
-    }
-    FVector operator-(const FVector& V) const
-    {
-        return FVector(X - V.X, Y - V.Y, Z - V.Z);
-    }
-    FVector operator*(FLOAT Scale) const
-    {
-        return FVector(X * Scale, Y * Scale, Z * Scale);
-    }
-    FVector operator+=(const FVector& V)
-    {
-        X += V.X; Y += V.Y; Z += V.Z;
-        return *this;
-    }
-    FVector operator-=(const FVector& V)
-    {
-        X -= V.X; Y -= V.Y; Z -= V.Z;
-        return *this;
-    }
-    UBOOL operator==(const FVector& V) const
-    {
-        return X == V.X && Y == V.Y && Z == V.Z;
-    }
-};
-
-extern const FVector& GZeroVector;
-
 class AActor;
 class UPrimitive;
 class UMaterial;
@@ -81,7 +44,7 @@ struct FCheckResult
 
     FCheckResult() {}
     FCheckResult(FLOAT InTime)
-        : Location(GZeroVector), Normal(GZeroVector)
+        : Location(GMath_Zero), Normal(GMath_Zero)
     {
         Actor = 0;
         Time = InTime;
@@ -487,14 +450,14 @@ typedef UBOOL (ULevel::*SingleLineCheckFn)(FCheckResult&, AActor*, const FVector
 
 INT Driver_11aeb0(ULevel* L, FVector& Location, const FVector& Extent, DWORD Flags)
 {
-    Escape((void*)&GZeroVector);
+    Escape((void*)GMath_Zero.Vector);
     Escape(&GMem);
     SingleLineCheckFn Fn = &ULevel::SingleLineCheck;
     Escape(&Fn);
     FCheckResult Hit(1.f);
     if (!L->SinglePointCheck(Hit, Location, Extent, Flags, L->GetLevelInfo()))
         return 1;
-    if (Extent == GZeroVector)
+    if (Extent == GMath_Zero)
         return 0;
     FVector Start = Location;
     INT bKeepTrying = 1;

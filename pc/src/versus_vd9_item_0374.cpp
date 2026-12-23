@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 typedef unsigned int size_t;
 
@@ -89,7 +90,6 @@ template <class T> inline void *operator new(size_t Size, TArray<T> &Array)
     return &Array(Index);
 }
 
-struct FPlane { FLOAT X, Y, Z, W; };
 class FCollisionOctree;
 class FOctreeNode;
 

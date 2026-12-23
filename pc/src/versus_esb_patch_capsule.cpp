@@ -22,6 +22,6 @@ UBOOL UESBPatch::CollideCapsule(INT ParticleIndex, INT ColliderIndex, const FVec
 void Escape(const void *);
 void Driver_Capsule(UESBPatch *P, INT A, INT B, const FVector *V, FLOAT R)
 {
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     P->UESBPatch::CollideCapsule(A, B, V[0], V[1], R);
 }

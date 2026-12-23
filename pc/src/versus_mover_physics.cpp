@@ -45,7 +45,7 @@ void AMover::physMover(FLOAT DeltaTime)
 void Escape(const void *);
 void Driver_PhysMover(AMover *A, AMover *B, FLOAT DeltaTime)
 {
-    Escape(&GMath_Zero);
+    Escape(GMath_Zero.Vector);
     A->physMover(DeltaTime);
     B->physMover(DeltaTime + 1.f);
 }

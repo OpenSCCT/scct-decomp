@@ -6,17 +6,18 @@
 // - 0x140d40: FPerspectiveMatrix::FPerspectiveMatrix(FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)
 // - 0x140e00: FVector::SafeNormalInPlace() (neutral method name)
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_memory.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl tan(double);
 extern "C" void * __cdecl memset(void *Dest, int Val, unsigned int Count);
 #pragma intrinsic(sqrt, tan, memset)
 
-inline FLOAT appSqrt(FLOAT A) { return (FLOAT)sqrt(A); }
 inline FLOAT appTan(FLOAT A) { return (FLOAT)tan(A); }
 inline void appMemzero(void *Dest, INT Count) { memset(Dest, 0, Count); }
 
@@ -72,46 +73,7 @@ __declspec(noinline) T *NewZeroed(FMemStack &Mem, INT Count, INT Align)
 
 // ---- Core Math (from pc/src/versus_vd3_item_0206.cpp and versus_vd4_item_0202.cpp) ----
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator/(FLOAT Scale) const { FLOAT RScale = 1.f / Scale; return FVector(X * RScale, Y * RScale, Z * RScale); }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    __declspec(noinline) FVector SafeNormalInPlace();
-};
-
-__declspec(dllimport) extern const FVector GZeroVector;
 __declspec(dllimport) extern const FVector GBoxStartMin;
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FBox
-{
-    FVector Min, Max;
-    __declspec(noinline) FBox(const FVector *Points, INT Count);
-    FVector GetCenter() const { return FVector((Min + Max) * 0.5f); }
-    __declspec(noinline) FBox &operator+=(const FVector &Other);
-};
-
-struct FSphere : public FPlane
-{
-    FSphere() {}
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
-    __declspec(noinline) FSphere(const FVector *Pts, INT Count);
-};
 
 inline FLOAT FDistSquared(const FVector &V1, const FVector &V2)
 {
@@ -133,7 +95,7 @@ FBox &FBox::operator+=(const FVector &Other)
 }
 
 FBox::FBox(const FVector *Points, INT Count)
-    : Min(GBoxStartMin), Max(GZeroVector)
+    : Min(GBoxStartMin), Max(GMath_Zero)
 {
     for (INT i = 0; i < Count; i++)
         *this += Points[i];
@@ -156,17 +118,6 @@ FSphere::FSphere(const FVector *Pts, INT Count)
         W = (FLOAT)sqrt(W) * 1.001f;
     }
 }
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    static FMatrix Identity;
-    FMatrix() {}
-    __declspec(noinline) FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    FLOAT Determinant() const;
-    __declspec(noinline) FMatrix Inverse() const;
-    FPlane TransformFPlane(const FPlane &P) const;
-};
 
 // Retail 0x4fbc0, reproduced so LTCG uses its custom calling convention (eax=this, edx=InZ, ecx=InW, stack=InX,InY).
 FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
@@ -303,7 +254,7 @@ FVector FVector::SafeNormalInPlace()
         Z *= Scale;
         return *this;
     }
-    return GZeroVector;
+    return GMath_Zero;
 }
 
 // ---- Scaffolding for the LTCG link, not part of the unit ----

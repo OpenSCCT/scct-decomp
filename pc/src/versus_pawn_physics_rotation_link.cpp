@@ -1,6 +1,7 @@
 // versus_pawn_physics_rotation_link.cpp -- callee of APawn::physicsRotation, linked in as context
 //
 // AActor::fixedTurn has the body of the recorded unit in versus_vd7_item_0041.cpp.
+#define VERSUS_VECTOR_SIZE_SQUARED_CALLED   // retail calls the copy out of line
 #include "versus_pawn_physics_rotation.h"
 
 // AActor::fixedTurn (0x12b210)

@@ -1,3 +1,4 @@
+#include "versus_core_math.h"
 #include "versus_build.h"
 #include "unreal_containers.h"
 #include "versus_unreal_object.h"

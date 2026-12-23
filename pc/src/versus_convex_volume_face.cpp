@@ -2,9 +2,7 @@
 //
 // The class name is that of versus_convex_volume_archive.cpp, invented.
 #include "versus_texture_layout.h"
-
-struct FQuat { FLOAT X, Y, Z, W; };
-struct FVector { FLOAT X, Y, Z; };
+#include "versus_core_math.h"
 
 struct FConvexVolumeFace {
     FConvexVolumeFace();

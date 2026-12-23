@@ -3,10 +3,6 @@
 // The record and element types are not identified. Each is named after its size.
 #include "versus_object_construction.h"
 
-// Constants the engine reaches through pointers.
-extern const FVector *GMath_UnitX;
-extern const FVector *GMath_Zero;
-
 // One corner of a primitive's bounds.
 // FAKEMATCH: the original is FVector with a copy constructor that copies each component; the shared
 // FVector has none.
@@ -23,7 +19,7 @@ struct FBoundsSphere {
 
 class UPrimitive : public UObject {
 public:
-    UPrimitive() : BoundsMin(*GMath_UnitX), BoundsMax(*GMath_Zero) {}
+    UPrimitive() : BoundsMin(GMath_UnitX), BoundsMax(GMath_Zero) {}
     virtual ~UPrimitive();
 
     FBoundsCorner BoundsMin;
@@ -90,7 +86,7 @@ void UModel::InternalConstructor(void *Storage)
 void Escape(void *);
 void Driver_ModelConstructor(void *Storage)
 {
-    Escape(&GMath_UnitX);
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_UnitX);
+    Escape((void *)&GMath_Zero);
     UModel::InternalConstructor(Storage);
 }

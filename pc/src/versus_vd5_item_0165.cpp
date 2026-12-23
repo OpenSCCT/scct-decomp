@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
@@ -54,14 +55,10 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &A)
     return &A(Index);
 }
 
-struct FColor
+inline FArchive &operator<<(FArchive &Ar, FColor &Color)
 {
-    BYTE B, G, R, A;
-    friend FArchive &operator<<(FArchive &Ar, FColor &Color)
-    {
-        return Ar << Color.R << Color.G << Color.B << Color.A;
-    }
-};
+    return Ar << Color.R << Color.G << Color.B << Color.A;
+}
 
 // 20-byte element (destructor 0xa4770, constructor 0xcd0e0, serializer 0xcd0f0).
 struct FUnnamedElem_a4770
@@ -157,29 +154,6 @@ void UStaticMeshInstance::Serialize(FArchive &Ar)
 // ---- UPrimitive encroachment helpers (Engine, UnPrim.cpp). ----
 class AActor;
 
-
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator/(FLOAT Scale) const { const FLOAT RScale = 1.f / Scale; return FVector(X * RScale, Y * RScale, Z * RScale); }
-    friend FVector operator*(FLOAT Scale, const FVector &V) { return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale); }
-};
-
-// This build's FBox has no IsValid byte (0x18 bytes).
-class FBox
-{
-public:
-    FVector Min, Max;
-    FVector GetExtent() const { return (Max - Min) * 0.5f; }
-    // The zero vector added here reproduces retail spilling the sum before scaling.
-    FVector GetCenter() const { return FVector(0, 0, 0) + (Min + Max) * 0.5f; }
-};
 
 // UPrimitive (Unreal Engine 2): slot 26 (+0x68) GetCollisionBoundingBox,
 // slot 28 (+0x70) GetEncroachExtent, slot 29 (+0x74) GetEncroachCenter.

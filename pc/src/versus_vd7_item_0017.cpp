@@ -9,6 +9,7 @@
 #include "versus_malloc.h"
 #include "versus_core_globals.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 #define RESULT_DECL void *const Result
 
@@ -16,11 +17,6 @@ class UObject;
 class UProperty;
 class USound;
 struct FFrame;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-};
 
 class FArray
 {

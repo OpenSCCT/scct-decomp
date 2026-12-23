@@ -4,12 +4,11 @@
 // a trace that goes on. ASBasePawn::CheckFence (0x1ceb90) builds an array with it.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 class AActor;
 class UPrimitive;
 class UMaterial;
-
-struct FVector { FLOAT X, Y, Z; };
 
 struct FCheckResult {
     FCheckResult();

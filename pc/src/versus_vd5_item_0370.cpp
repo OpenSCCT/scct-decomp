@@ -1,6 +1,8 @@
 // Work item 0370: Versus RVA 0x117ca0-0x117f77.
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -10,35 +12,15 @@ extern "C" double __cdecl tan(double);
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(tan, sqrt)
 
-struct FVector { FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-};
-struct FPlane : FVector { FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-};
 struct FVector4 : FPlane {
     FVector4() {}
     FVector4(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FPlane(InX, InY, InZ, InW) {}
-};
-struct FSphere : FPlane {
-    FSphere TransformBy(const struct FMatrix &M) const;
-};
-struct FMatrix {
-    FLOAT M[4][4];
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);  // 0x14fbc0
-    FVector4 TransformFVector4(const FVector4 &P) const;
 };
 struct FPerspectiveMatrix : FMatrix {
     FPerspectiveMatrix(FLOAT FOVX, FLOAT FOVY, FLOAT MultFOVX, FLOAT MultFOVY, FLOAT MinZ, FLOAT MaxZ);
 };
 
 inline FLOAT appTan(FLOAT V) { return (FLOAT)tan(V); }
-inline FLOAT appSqrt(FLOAT V) { return (FLOAT)sqrt(V); }
 // Max of two non-negative floats compared by their bit patterns.
 inline FLOAT FloatMax(FLOAT A, FLOAT B) { return *(DWORD *)&A >= *(DWORD *)&B ? A : B; }
 
@@ -72,7 +54,7 @@ FPerspectiveMatrix::FPerspectiveMatrix(FLOAT FOVX, FLOAT FOVY, FLOAT MultFOVX, F
 FSphere FSphere::TransformBy(const FMatrix &M) const
 {
     FSphere Result;
-    (FVector &)Result = M.TransformFVector4(FVector4(X, Y, Z, 1.0f));
+    (FVector &)Result = M.TransformFPlane(FVector4(X, Y, Z, 1.0f));
     FVector XAxis(M.M[0][0], M.M[0][1], M.M[0][2]);
     FVector YAxis(M.M[1][0], M.M[1][1], M.M[1][2]);
     FVector ZAxis(M.M[2][0], M.M[2][1], M.M[2][2]);

@@ -13,6 +13,7 @@
 #include "versus_cache_ids.h"
 #include "versus_core_output_device.h"
 #include "versus_engine_globals.h"
+#include "versus_core_math.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -83,101 +84,55 @@ template <class T> inline void *operator new(size_t, TArray<T> &Array)
     return &Array(Index);
 }
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
 struct FVector4 : public FPlane
 {
     FVector4() {}
     FVector4(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FPlane(InX, InY, InZ, InW) {}
 };
 
-struct FSphere : public FPlane
+__forceinline FMatrix::FMatrix(const FVector &Location, const FRotator &Rotation, const FVector &DrawScale3D,
+                    const FLOAT &DrawScale, const FVector &PrePivot)
 {
-    FSphere TransformBy(const struct FMatrix &M) const;
-};
+    FLOAT SY, CY, SP, CP, SR, CR;
+    GMath.SinCos(Rotation.Yaw, &SY, &CY);
+    GMath.SinCos(Rotation.Pitch, &SP, &CP);
+    GMath.SinCos(Rotation.Roll, &SR, &CR);
 
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
+    FLOAT LX = Location.X, LY = Location.Y, LZ = Location.Z;
+    FLOAT PX = PrePivot.X, PY = PrePivot.Y, PZ = PrePivot.Z;
+    FLOAT DX = DrawScale3D.X * DrawScale,
+          DY = DrawScale3D.Y * DrawScale,
+          DZ = DrawScale3D.Z * DrawScale;
 
-struct FColor
-{
-    BYTE B, G, R, A;
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
+    M[0][3] = 0.f;
+    FLOAT CPSY = CP * SY, CPCY = CP * CY;
+    M[0][0] = CPCY * DX;
+    M[0][1] = CPSY * DX;
+    M[0][2] = SP * DX;
 
-struct FGlobalMath
-{
-    void SinCos(INT Angle, FLOAT *S, FLOAT *C) const;
-};
-extern FGlobalMath GMath;
+    FLOAT CRSY = CR * SY, CRCY = CR * CY, SRCP = SR * CP;
+    FLOAT SRCY = SR * CY, SRCYSP = SRCY * SP;
+    FLOAT YY = SR * SP * SY + CRCY;
+    M[1][0] = (SRCYSP - CRSY) * DY;
+    M[1][1] = YY * DY;
+    M[1][2] = -(SRCP * DY);
+    M[1][3] = 0.f;
 
-struct FMatrix
-{
-    FLOAT M[4][4];
-    FMatrix() {}
-    FVector4 TransformFVector4(const FVector4 &P) const;
-    FORCEINLINE FMatrix(const FVector &Location, const FRotator &Rotation, const FVector &DrawScale3D,
-                        const FLOAT &DrawScale, const FVector &PrePivot)
-    {
-        FLOAT SY, CY, SP, CP, SR, CR;
-        GMath.SinCos(Rotation.Yaw, &SY, &CY);
-        GMath.SinCos(Rotation.Pitch, &SP, &CP);
-        GMath.SinCos(Rotation.Roll, &SR, &CR);
+    FLOAT SRSY = SR * SY, CRCYSP = CRCY * SP, CRSYSP = CRSY * SP, CRCP = CR * CP;
+    FLOAT ZX = CRCYSP + SRSY;
+    FLOAT ZY = SRCY - CRSYSP;
+    M[2][0] = -(ZX * DZ);
+    M[2][1] = ZY * DZ;
+    M[2][2] = CRCP * DZ;
+    M[2][3] = 0.f;
+    M[3][3] = 1.f;
 
-        FLOAT LX = Location.X, LY = Location.Y, LZ = Location.Z;
-        FLOAT PX = PrePivot.X, PY = PrePivot.Y, PZ = PrePivot.Z;
-        FLOAT DX = DrawScale3D.X * DrawScale,
-              DY = DrawScale3D.Y * DrawScale,
-              DZ = DrawScale3D.Z * DrawScale;
+    FLOAT TX = DX * PX, TY = DY * PY, TZ = DZ * PZ;
+    M[3][0] = (LX - TX * CPCY) + (CRSY - SRCYSP) * TY + ZX * TZ;
+    M[3][1] = LY - (ZY * TZ + YY * TY + TX * CPSY);
+    M[3][2] = LZ - ((TX * SP - TY * SRCP) + TZ * CRCP);
+}
 
-        M[0][3] = 0.f;
-        FLOAT CPSY = CP * SY, CPCY = CP * CY;
-        M[0][0] = CPCY * DX;
-        M[0][1] = CPSY * DX;
-        M[0][2] = SP * DX;
-
-        FLOAT CRSY = CR * SY, CRCY = CR * CY, SRCP = SR * CP;
-        FLOAT SRCY = SR * CY, SRCYSP = SRCY * SP;
-        FLOAT YY = SR * SP * SY + CRCY;
-        M[1][0] = (SRCYSP - CRSY) * DY;
-        M[1][1] = YY * DY;
-        M[1][2] = -(SRCP * DY);
-        M[1][3] = 0.f;
-
-        FLOAT SRSY = SR * SY, CRCYSP = CRCY * SP, CRSYSP = CRSY * SP, CRCP = CR * CP;
-        FLOAT ZX = CRCYSP + SRSY;
-        FLOAT ZY = SRCY - CRSYSP;
-        M[2][0] = -(ZX * DZ);
-        M[2][1] = ZY * DZ;
-        M[2][2] = CRCP * DZ;
-        M[2][3] = 0.f;
-        M[3][3] = 1.f;
-
-        FLOAT TX = DX * PX, TY = DY * PY, TZ = DZ * PZ;
-        M[3][0] = (LX - TX * CPCY) + (CRSY - SRCYSP) * TY + ZX * TZ;
-        M[3][1] = LY - (ZY * TZ + YY * TY + TX * CPSY);
-        M[3][2] = LZ - ((TX * SP - TY * SRCP) + TZ * CRCP);
-    }
-};
-
-inline FLOAT appSqrt(FLOAT V) { return (FLOAT)sqrt(V); }
 inline FLOAT FloatMax(FLOAT A, FLOAT B) { return *(DWORD *)&A >= *(DWORD *)&B ? A : B; }
 
 // ---- Core objects and script frame ----
@@ -581,7 +536,7 @@ FMatrix AActor::LocalToWorld()
 __declspec(noinline) FSphere FSphere::TransformBy(const FMatrix &M) const
 {
     FSphere Result;
-    (FVector &)Result = M.TransformFVector4(FVector4(X, Y, Z, 1.0f));
+    (FVector &)Result = M.TransformFPlane(FVector4(X, Y, Z, 1.0f));
     FVector XAxis(M.M[0][0], M.M[0][1], M.M[0][2]);
     FVector YAxis(M.M[1][0], M.M[1][1], M.M[1][2]);
     FVector ZAxis(M.M[2][0], M.M[2][1], M.M[2][2]);

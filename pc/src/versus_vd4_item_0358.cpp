@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 #pragma pack(push, 4)
 
@@ -60,11 +61,7 @@ template <class T> void *operator new(unsigned int Size, TArray<T> &Array)
     return &Array(Index);
 }
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    friend FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
-};
+inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 
 // 28-byte element (neutral name).
 struct FElement28_9da50 { DWORD Fields[7]; };

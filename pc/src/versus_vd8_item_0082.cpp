@@ -155,69 +155,12 @@ public:
 // Clears Stream bindings on each pool and flushes/deletes expired pools.
 __declspec(noinline) void UpdateVertexPools(UViewport *Viewport);
 #include "versus_vertex_pool_update.inl"
+#include "versus_core_math.h"
 
 // ---- Math and StaticMesh collision (0x146890, 0x146910, 0x146a50) ----
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(FVector V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-
-struct FGlobalMath
-{
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos) const;
-};
-extern FGlobalMath GMath;
-__declspec(dllimport) extern const FVector GMath_Zero;
-__declspec(dllimport) extern const FVector GMath_UnitX;
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    FMatrix() {}
-    FMatrix operator*(const FMatrix &Other) const;
-    FPlane TransformFPlane(const FPlane &P) const; // retail 0x4fe60
-    FVector TransformFVector(const FVector &P) const
-    {
-        return TransformFPlane(FPlane(P.X, P.Y, P.Z, 1.0f));
-    }
-};
-
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
-
-struct FBox
-{
-    FVector Min, Max;
-    FBox() {}
-    FBox(const FVector &InMin, const FVector &InMax); // retail 0x81ad0
-    FBox &operator+=(const FVector &Other);           // retail 0x4f820
-    FBox TransformBy(const FMatrix &M) const;         // retail 0x50da0
-    const FVector &GetExtrema(INT i) const { return (&Min)[i]; }
-    FVector GetExtent() const
-    {
-        return (Max - Min) * 0.5f;
-    }
-};
 
 struct FCheckResult;
 

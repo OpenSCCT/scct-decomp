@@ -10,10 +10,6 @@
 
 class FArchive;
 
-// Constants the engine reaches through pointers.
-extern const FVector *GMath_UnitX;
-extern const FVector *GMath_Zero;
-
 // One corner of a primitive's bounds.
 // FAKEMATCH: the original is FVector with a copy constructor that copies each component; the shared
 // FVector has none.
@@ -30,7 +26,7 @@ struct FBoundsSphere {
 
 class UPrimitive : public UObject {
 public:
-    UPrimitive() : BoundsMin(*GMath_UnitX), BoundsMax(*GMath_Zero) {}
+    UPrimitive() : BoundsMin(GMath_UnitX), BoundsMax(GMath_Zero) {}
     virtual ~UPrimitive();
 
     FBoundsCorner BoundsMin;                                // +0x28

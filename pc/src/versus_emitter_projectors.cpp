@@ -2,7 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 #include "versus_mem_mark.h"
 
 class UObject {
@@ -53,13 +53,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
 }
 
 inline INT Clamp(INT Value, INT Min, INT Max) { return Value < Min ? Min : Value < Max ? Value : Max; }
-
-struct FBox {
-    FVector Min;
-    FVector Max;
-
-    FVector GetExtent() const { return (Max - Min) * 0.5f; }
-};
 
 struct FCheckResult {
     FCheckResult *Next;

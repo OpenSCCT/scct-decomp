@@ -2,56 +2,8 @@
 // volume a projector lights (Versus)
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-};
-
-struct FBox {
-    FVector Min;
-    FVector Max;
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FVector Vector() const;
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords operator/(const FRotator &Rot) const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-
-extern FGlobalMath GMath;
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_UnitY;
-extern const FVector &GMath_UnitZ;
-
-// The direction a rotation faces.
-inline FVector FRotator::Vector() const { return (GMath.UnitCoords / *this).XAxis; }
 
 // How far a box of the given half size reaches along a plane's normal.
 inline FLOAT FBoxPushOut(const FVector &Normal, const FVector &Size)

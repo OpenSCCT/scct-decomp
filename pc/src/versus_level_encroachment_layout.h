@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_mem_mark.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -19,64 +20,6 @@ template<class T> inline void Exchange(T &A, T &B)
     A = B;
     B = Temp;
 }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-};
-
-inline FVector operator*(FLOAT Scale, const FVector &V)
-{
-    return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
-}
-
-__declspec(dllimport) extern const FVector GMath_Zero;
-
-struct FBox {
-    FVector Min;
-    FVector Max;
-
-    UBOOL IsValid() const { return Min.X - Max.X != 1.f; }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-// Angles in units of 1/65536 of a turn.
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    UBOOL operator!=(const FRotator &R) const
-    {
-        return Pitch != R.Pitch || Yaw != R.Yaw || Roll != R.Roll;
-    }
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FPlane TransformFPlane(const FPlane &Plane) const;
-    FVector TransformFVector(const FVector &Point) const
-    {
-        return TransformFPlane(FPlane(Point.X, Point.Y, Point.Z, 1.f));
-    }
-};
 
 template<class T> class TArray {
 public:

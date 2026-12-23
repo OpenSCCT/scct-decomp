@@ -10,7 +10,7 @@ void AActor::execTraceActors(FFrame &Stack, RESULT_DECL)
     P_GET_VECTOR_REF(HitNormal);
     P_GET_VECTOR(End);
     P_GET_VECTOR_OPTX(Start, Location);
-    P_GET_VECTOR_OPTX(TraceExtent, *GMath_Zero);
+    P_GET_VECTOR_OPTX(TraceExtent, GMath_Zero);
     P_FINISH;
 
     FMemMark Mark(GMem);
@@ -57,7 +57,7 @@ void AActor::execVisibleCollidingActors(FFrame &Stack, RESULT_DECL)
             if (Link->Actor && Link->Actor->IsA(BaseClass) &&
                 (!bIgnoreHidden || !Link->Actor->bHidden)) {
                 GetLevel()->SingleLineCheck(Hit, this, Link->Actor->Location, TraceLocation,
-                                            TRACE_World, *GMath_Zero);
+                                            TRACE_World, GMath_Zero);
                 if (Hit.Actor && Hit.Actor != Link->Actor) {
                     Link = Link->Next;
                     continue;
@@ -116,7 +116,7 @@ void Escape(void *);
 void Driver_CollisionNatives(void (AActor::**Out)(FFrame &, RESULT_DECL))
 {
     Escape(GNatives);
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     Escape(&GMem);
     Escape(&AActor::PrivateStaticClass);
     Out[0] = &AActor::execTraceActors;

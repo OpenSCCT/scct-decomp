@@ -1,26 +1,9 @@
 // Work item 0308: RVA 0x81b40 and 0x81b80.
 // Both functions come from a /GL object linked with /LTCG: the output pointer
 // arrives in EAX (and `this` in ECX for 0x81b80).
-typedef float FLOAT;
+#define VERSUS_BOX_CENTER_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    // An explicit copy constructor is needed: it makes (Min + Max) a memory
-    // temporary, as retail does.
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-};
-
-struct FBox
-{
-    FVector Min;
-    FVector Max;
-    FVector GetCenter() const;
-};
 
 // Neutral names: two global vector pointers (0x10ccacc4 and 0x10ccacc0) whose
 // real names are unknown.

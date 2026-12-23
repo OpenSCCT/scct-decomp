@@ -12,6 +12,7 @@
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -62,24 +63,6 @@ template <class T> inline void *operator new(size_t, TArray<T> &Array)
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) { X = InX; Y = InY; Z = InZ; W = InW; }
-};
-struct FColor
-{
-    BYTE B, G, R, A;
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
 
 struct FLineVertex
 {

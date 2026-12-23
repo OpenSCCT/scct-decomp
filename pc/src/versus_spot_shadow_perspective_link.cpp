@@ -1,6 +1,9 @@
 // versus_spot_shadow_perspective_link.cpp -- link context for versus_spot_shadow_perspective.cpp:
 // the functions it
 // calls, with bodies that give them the retail register conventions
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 #include "versus_spot_shadow_setup.h"
 #include "versus_clipping_planes.h"
 

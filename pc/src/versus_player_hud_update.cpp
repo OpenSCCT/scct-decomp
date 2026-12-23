@@ -1,8 +1,10 @@
-#include "versus_spy_hud.h"
+#include "versus_build.h"
+#include "versus_arrays.h"
+#include "versus_player_hud_classes.h"
 #include "versus_pawn_action_events.h"
 #include "versus_game_replication_info.h"
 
-bool MgmPlayerHud::UpdateScreen(INT Message, INT Argument)
+bool MgmPlayerHud::OnTick(MgmPage *Shown, FLOAT DeltaSeconds)
 {
     UpdateGauge();
     UpdateGadget();

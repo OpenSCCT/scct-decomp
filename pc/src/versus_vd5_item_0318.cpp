@@ -14,6 +14,7 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 #include "versus_cache_ids.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -47,11 +48,7 @@ public:
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    friend FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
-};
+inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 
 // 40-byte record serialized at 0x10a480 (name unknown).
 struct UnnamedStruct_10a480

@@ -4,7 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 #include "unreal_containers.h"
 #include "versus_core_unknown.h"
 #include "versus_core_field_hash.h"

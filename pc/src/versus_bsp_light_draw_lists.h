@@ -8,38 +8,13 @@
 #include "versus_cache_ids.h"
 #include "versus_core_output_device.h"
 #include "versus_engine_globals.h"
+#include "versus_core_math.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
 
 #define NULL 0
 enum { INDEX_NONE = -1 };
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FSphere : public FPlane {
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
-
-extern const FVector &GMath_Zero;
 
 // The low byte of a cache ID tells the kind of resource.
 enum { CID_RenderTexture = 0xe0, CID_RenderVertices = 0xe1, CID_RenderIndices = 0xe2 };

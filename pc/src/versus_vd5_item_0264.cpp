@@ -33,6 +33,7 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_math.h"
 
 class UClass;
 class UField;
@@ -231,10 +232,6 @@ void ULevelSummary::PostLoad()
    (0x141ef0, this in EAX, the vector in ECX); mode 3 calls 0x11d200 on the
    object with a 56-byte scratch buffer and line 0x286; other modes return 1.
    The object arrives in ESI and the mode in EAX. Neutral names. */
-struct FVector
-{
-    FLOAT X, Y, Z;
-};
 
 class UnnamedComponent_141ef0
 {
@@ -252,14 +249,12 @@ struct FUnnamedScratch_f8240
     BYTE Data[56];
 };
 
-extern INT GUnnamed_10ccacc0;
-
 class UnnamedClass_f8240
 {
 public:
     BYTE unk_0[0x13c];
     UnnamedComponent_141ef0* Component;
-    INT Handle_11d200(FUnnamedScratch_f8240* Scratch, INT C, const FVector& V, INT B, INT Line, INT G);
+    INT Handle_11d200(FUnnamedScratch_f8240* Scratch, INT C, const FVector& V, INT B, INT Line, const FVector& G);
     __declspec(noinline) INT Exec(INT Mode, const FVector& V, INT B, INT C);
 };
 
@@ -272,13 +267,13 @@ INT UnnamedClass_f8240::Exec(INT Mode, const FVector& V, INT B, INT C)
     case 2:
         return Component->Query(V, B);
     case 3:
-        return Handle_11d200(&Scratch, C, V, B, 0x286, GUnnamed_10ccacc0);
+        return Handle_11d200(&Scratch, C, V, B, 0x286, GMath_Zero);
     }
     return 1;
 }
 
 // Scaffolding for the link, not part of the unit.
-void Escape(void*);
+void Escape(const void*);
 void Use(UObject*);
 FUnnamedObjectIterator_f8410* GetIt(INT);
 void Driver_f8410()
@@ -430,7 +425,7 @@ UnnamedClass_f8240* GetObj_f8240(INT);
 FVector* GetVec(INT);
 void Driver_f8240()
 {
-    Escape(&GUnnamed_10ccacc0);
+    Escape(GMath_Zero.Vector);
     UseI(GetObj_f8240(0)->Exec(GetInt(0), *GetVec(1), GetInt(2), GetInt(3)));
     UseI(GetObj_f8240(1)->Exec(GetInt(4), *GetVec(5), GetInt(6), GetInt(7)));
     UseI(((UnnamedComponent_141ef0*)GetPtr(1))->Query(*GetVec(8), 3));

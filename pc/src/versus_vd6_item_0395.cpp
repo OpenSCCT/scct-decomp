@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "versus_unreal_object.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 typedef unsigned int UINT;
 
@@ -20,17 +21,6 @@ template<class T> inline T Min(const T A, const T B)
 {
     return A < B ? A : B;
 }
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    void operator+=(FColor C);
-    FLOAT Brightness() const;
-};
 
 class FArray {
 public:

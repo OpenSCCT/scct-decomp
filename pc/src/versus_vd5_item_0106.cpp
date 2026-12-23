@@ -7,30 +7,12 @@
 // class and method names are neutral (no symbol evidence). The parameter order
 // and the explicit FVector copy constructor are needed for the match.
 
-typedef float FLOAT;
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*=(FLOAT Scale) { X *= Scale; Y *= Scale; Z *= Scale; return *this; }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-    FVector SafeNormal() const; // 0x50d30
-};
-
 // Zero vector (retail 0x10ccacc0, read through a pointer).
-__declspec(dllimport) extern const FVector GZeroVector;
 
 class UnnamedClass_b0630
 {
@@ -53,7 +35,7 @@ __declspec(noinline) void UnnamedClass_b0630::Constrain(const FVector &W, FVecto
     {
         V = (V - Normal * (Normal | V)) * (1.f - Damping);
         if ((V | W) <= 0.f)
-            V = GZeroVector;
+            V = GMath_Zero;
     }
 }
 
@@ -62,7 +44,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return GZeroVector;
+        return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }

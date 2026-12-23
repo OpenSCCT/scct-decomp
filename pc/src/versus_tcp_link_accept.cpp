@@ -4,19 +4,12 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_windows_sockets.h"
+#include "versus_core_math.h"
 
 typedef unsigned short WORD;
 typedef unsigned int SOCKET;
 
 enum { INVALID_SOCKET = 0xffffffff, SOCKET_ERROR = -1 };
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
 
 struct sockaddr;
 

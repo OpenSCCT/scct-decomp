@@ -2,6 +2,7 @@
 //
 // Link context, compiled without /GL: retail keeps these functions in their ordinary convention,
 // as they also have callers the link could not see through.
+#define VERSUS_VECTOR_SCALE_BY_CALLED   // retail calls the copy out of line
 #include "versus_flicfloc_emitter_types.h"
 
 void UseVectorSums(FVector *Out, const FVector &A, const FVector &B, FLOAT Scale)

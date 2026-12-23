@@ -9,40 +9,12 @@
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 #define NULL 0
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-struct FMatrix
-{
-    FLOAT M[4][4];
-    FMatrix() {}
-    FMatrix(FPlane InX, FPlane InY, FPlane InZ, FPlane InW);       // 0x4fbc0
-    FMatrix operator*(const FMatrix &Other) const;                 // 0x7b110
-    FMatrix Inverse() const;                                       // 0x53af0
-};
 struct FScaleMatrix : public FMatrix { FScaleMatrix(const FVector &Scale); };          // 0x81910
-struct FTranslationMatrix : public FMatrix { FTranslationMatrix(const FVector &Delta); }; // 0x819b0
-struct FColor
-{
-    BYTE R, G, B, A;
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : R(InR), G(InG), B(InB), A(InA) {}
-};
 extern FMatrix GIdentityMatrix;
 extern FVector *GAmbientLight;
 
@@ -405,10 +377,9 @@ __declspec(noinline) FMatrix FMatrix::operator*(const FMatrix& Other) const
     Result.M[3][3] = M[3][0] * Other.M[0][3] + M[3][1] * Other.M[1][3] + M[3][2] * Other.M[2][3] + M[3][3] * Other.M[3][3];
     return Result;
 }
-FLOAT Determinant(const FMatrix* M);
 __declspec(noinline) FMatrix FMatrix::Inverse() const
 {
-    if (Determinant(this) == 0.0f)
+    if (Determinant() == 0.0f)
         return GIdentityMatrix;
     FMatrix R;
     for (INT i = 0; i < 4; i++)

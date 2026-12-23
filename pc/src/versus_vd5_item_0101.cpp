@@ -4,18 +4,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-};
 inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 
-struct FColor
-{
-    BYTE B, G, R, A;
-};
 inline FArchive &operator<<(FArchive &Ar, FColor &C) { return Ar << C.R << C.G << C.B << C.A; }
 
 struct UnnamedRecord_af4e0;

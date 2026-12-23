@@ -3,6 +3,7 @@
 // Linked beside versus_splayercontroller_tick.cpp, whose code depends on where these functions take
 // their arguments. The events are those of the recorded units in versus_script_event_thunks.cpp and
 // its siblings, on the classes whose scripts declare them. Never a unit.
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_splayercontroller_tick_layout.h"
 
 struct APlayerController_eventPunkBusterCheckPlayer_Parms {

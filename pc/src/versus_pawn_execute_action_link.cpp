@@ -3,6 +3,7 @@
 //
 // Never a unit of its own. Most of these functions have a unit elsewhere. The copies here are
 // written on this header's classes, so that the link gives the caller the registers retail uses.
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_pawn_action_layout.h"
 #include "versus_pawn_actions.h"
 
@@ -202,7 +203,7 @@ __declspec(noinline) void ASBasePawn::ChooseLeftPart()
 
 __declspec(noinline) void ASBasePawn::StandUp()
 {
-    setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+    setPhysics(PHYS_Walking, 0, GMath_UnitZ);
     bActionsSendByServerMove = 0;
     m_AttackedBy = 0;
     SetCollision(1, 1, 1);
@@ -232,8 +233,8 @@ __declspec(noinline) INT ASBasePawn::CheckLedgeGrab(BYTE Mode)
 {
     FCheckResult Hit(1.f);
     if (!Mode)
-        XLevel->SingleLineCheck(Hit, this, Location, *GMath_Zero, 0x2df, *GMath_UnitZ);
-    return XLevel->SingleLineCheck(Hit, this, *GMath_Zero, Location, 0x2df, *GMath_UnitZ) + Mode;
+        XLevel->SingleLineCheck(Hit, this, Location, GMath_Zero, 0x2df, GMath_UnitZ);
+    return XLevel->SingleLineCheck(Hit, this, GMath_Zero, Location, 0x2df, GMath_UnitZ) + Mode;
 }
 
 __declspec(noinline) BYTE ASBasePawn::StartActionRootMotion(INT Action, FVector MoveAfter,
@@ -247,7 +248,7 @@ __declspec(noinline) BYTE ASBasePawn::StartActionRootMotion(INT Action, FVector 
     }
     vMoveAfterRM = MoveAfter;
     rRotAfterRM = (INT)Yaw;
-    setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+    setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
     return 1;
 }
 

@@ -5,23 +5,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 class UClass;
 class ULevel;
 class APawn;
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
-
-// Angles in units of 1/65536 of a turn.
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
-
-extern const FVector &GMath_Zero;      // the zero vector
 
 // Engine.Actor
 class AActor {

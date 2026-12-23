@@ -13,6 +13,7 @@
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
@@ -23,10 +24,6 @@ enum EClickSound {
     CS_Edit  = 2,
     CS_Up    = 3,
     CS_Down  = 4
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
 };
 
 struct FGuid;
@@ -224,8 +221,6 @@ public:
     DECLARE_NATIVE(execSetEAXStatus)
 };
 
-extern const FVector &GMath_Zero;    // 0x10ccacc0
-
 // UGUIController::MousePressed (RVA 0x156dc0)
 UBOOL UGUIController::MousePressed(UBOOL IsRepeat)
 {
@@ -315,7 +310,7 @@ void UGUIController::execSetEAXStatus(FFrame &Stack, RESULT_DECL)
 void Escape(const void *);
 void Driver_156e20(UGUIController *C, BYTE SoundType, USound *Sound)
 {
-    Escape(&GMath_Zero);
+    Escape(GMath_Zero.Vector);
     C->PlayInterfaceSound(SoundType);
     C->PlaySound(Sound);
 }

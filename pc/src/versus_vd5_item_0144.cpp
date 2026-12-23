@@ -10,38 +10,16 @@
 #include "versus_core_archive.h"
 #include "versus_core_globals.h"
 #include "versus_object_globals.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 inline FLOAT appInvSqrt(FLOAT F)
 {
     FLOAT R = 1.0f;
     R /= appSqrt(F);
     return R;
 }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-
-struct FQuat;
-struct FCoords
-{
-    FVector Origin, XAxis, YAxis, ZAxis;
-    FCoords() {}
-    FCoords(const FQuat &CQ);
-};
-
-struct FQuat
-{
-    FLOAT X, Y, Z, W;
-    FQuat() {}
-    FQuat(const FCoords &C);
-};
 
 // RVA 0xc3030 (LTCG: coords in ECX, result pointer in EDX).
 FQuat::FQuat(const FCoords &C)

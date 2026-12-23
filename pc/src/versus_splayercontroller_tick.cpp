@@ -1,4 +1,5 @@
 // versus_splayercontroller_tick.cpp -- the per-frame work of the game's player controller
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_splayercontroller_tick_layout.h"
 #include "versus_travel_globals.h"
 

@@ -13,6 +13,7 @@
 #include "versus_core_guid.h"
 #include "versus_core_archive.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 
 class UObject;
@@ -215,12 +216,6 @@ __declspec(noinline) UBOOL IsActor_f8840(UnnamedActor_f8840 *A)
 }
 
 // RVA 0xf8870: FColor from FPlane.
-struct FPlane { FLOAT X, Y, Z, W; };
-struct FColor
-{
-    BYTE B, G, R, A;
-    FColor(const FPlane& P);
-};
 __declspec(noinline) FColor::FColor(const FPlane& P)
 :   B((BYTE)Clamp(appFloor(P.Z * 256.f), 0, 255))
 ,   G((BYTE)Clamp(appFloor(P.Y * 256.f), 0, 255))

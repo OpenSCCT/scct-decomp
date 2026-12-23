@@ -4,5 +4,5 @@
 
 class SrpPacket;
 
-template class _STL::deque_base<SrpPacket*, _STL::allocator<SrpPacket*> >;
-template class _STL::deque<SrpPacket*>;
+template class _STL::deque_base<SrpPacket*, ExtAlloc::Allocator<SrpPacket*> >;
+template class _STL::deque<SrpPacket*, ExtAlloc::Allocator<SrpPacket*> >;

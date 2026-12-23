@@ -1,9 +1,10 @@
 // versus_splayercontroller_hear_players.cpp -- whom a player lying on the ground can hear
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 #include "versus_splayercontroller_tick_layout.h"
 
 #define NUM_CHATS 3     // the size of PCChattingWith
-
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 
 inline FLOAT Dist(const FVector &A, const FVector &B)
 {

@@ -2,52 +2,13 @@
 //
 // Context for the link, never a unit of its own. Each body is the one recorded, byte for byte, at
 // the address its comment gives.
-typedef int INT;
-typedef float FLOAT;
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    // At 0x4fbc0, and left undefined: with its body in view this link would know that it returns
-    // its own address, which retail's FTranslationMatrix does not use.
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    FMatrix operator*(const FMatrix &Other) const;
-};
-
-struct FRotationMatrix : public FMatrix {
-    FRotationMatrix(const FRotator &Rot);
-};
-
-struct FTranslationMatrix : public FMatrix {
-    FTranslationMatrix(const FVector &Delta);
-};
 
 struct FScaleMatrix : public FMatrix {
     FScaleMatrix(const FVector &Scale);
 };
-
-struct FGlobalMath {
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;
 
 // FTranslationMatrix::FTranslationMatrix (0x819b0)
 __declspec(noinline) FTranslationMatrix::FTranslationMatrix(const FVector &Delta)

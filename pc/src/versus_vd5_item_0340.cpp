@@ -1,20 +1,10 @@
 // UPrimitive::PointCheck (retail 0x10f150): cylinder point check against the
 // owner's collision cylinder. Slot 22 of the UPrimitive vtable.
+#define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
-
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const;  // 0x405d0
-    FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    friend FVector operator*(FLOAT Scale, const FVector &V);  // 0x40570
-    FVector SafeNormal() const; // 0x50d30; LTCG passes the result in ecx, this in edx
-};
+#include "versus_core_math.h"
 
 
 template <class T> inline T Square(const T A) { return A * A; }

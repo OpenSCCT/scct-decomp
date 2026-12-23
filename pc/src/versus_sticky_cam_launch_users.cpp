@@ -2,6 +2,7 @@
 //
 // Never a unit of its own. Built without /GL, so these functions keep the calling conventions
 // their classes declare, as in retail.
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_sticky_cam_launch.h"
 
 UBOOL Users_StickyCamLaunch(FVector *V, FRotator *R, FCoords *C, AActor *Actor,

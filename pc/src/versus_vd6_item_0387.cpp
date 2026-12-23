@@ -5,24 +5,11 @@
 #include "versus_integer_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
 #define INDEX_NONE (-1)
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-    FLOAT PlaneDot(const FVector &P) const
-    {
-        return X * P.X + Y * P.Y + Z * P.Z - W;
-    }
-};
 
 struct FGuid;
 struct FFrame;

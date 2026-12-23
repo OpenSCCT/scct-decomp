@@ -7,6 +7,7 @@
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 class FArray
 {
@@ -137,14 +138,10 @@ template <class T> inline void *operator new(unsigned int Size, TAddArray<T> &Ar
     return &Array(Index);
 }
 
-struct FVector
+inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
-    FLOAT X, Y, Z;
-    friend FArchive &operator<<(FArchive &Ar, FVector &V)
-    {
-        return Ar << V.X << V.Y << V.Z;
-    }
-};
+    return Ar << V.X << V.Y << V.Z;
+}
 
 // 24-byte record of two vectors serialized by RVA 0x860d0.
 struct UnnamedRecord_860d0
@@ -190,14 +187,10 @@ FArchive &operator<<(FArchive &Ar, UnnamedStruct_ccea0 &S)
     return Ar << S.E;
 }
 
-struct FPlane
+inline FArchive &operator<<(FArchive &Ar, FPlane &P)
 {
-    FLOAT X, Y, Z, W;
-    friend FArchive &operator<<(FArchive &Ar, FPlane &P)
-    {
-        return Ar << P.X << P.Y << P.Z << P.W;
-    }
-};
+    return Ar << P.X << P.Y << P.Z << P.W;
+}
 
 struct UnnamedStruct_ccf80
 {

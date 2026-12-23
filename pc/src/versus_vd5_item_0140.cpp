@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
 class UObject;
@@ -30,20 +31,12 @@ public:
 
 FArchive &SerializeIndex(FArchive &Ar, INT &Value);   // RVA 0x1ea40
 
-struct FVector
+inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
-    FLOAT X, Y, Z;
-    friend FArchive &operator<<(FArchive &Ar, FVector &V)
-    {
-        return Ar << V.X << V.Y << V.Z;
-    }
-};
+    return Ar << V.X << V.Y << V.Z;
+}
 
 // RVA 0xc2d50 serializes four consecutive vectors: the FCoords layout.
-struct FCoords
-{
-    FVector Origin, XAxis, YAxis, ZAxis;
-};
 FArchive &operator<<(FArchive &Ar, FCoords &F);   // RVA 0xc2d50
 
 struct FElement_c1f20

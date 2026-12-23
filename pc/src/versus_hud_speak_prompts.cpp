@@ -1,5 +1,9 @@
 // versus_hud_speak_prompts.cpp -- the voice chat prompts of the binocular pages
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_mgm_device_pages.h"
+#include "versus_mgm_files.h"
+#include "versus_mgm_children.h"
+#include "versus_mgm_contents.h"
 #include "versus_mgm_bindings.h"
 
 // MercBinocularHudPage::UpdateSpeak

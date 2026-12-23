@@ -3,9 +3,8 @@
 // The elements' constructors run only here: the archive stores an element's kind first, and the
 // kind picks the class to create.
 
-struct FVector;
-extern const FVector *GMath_Zero;
-#define GEOMETRIC_ELEMENT_ZERO (*GMath_Zero)
+#include "versus_core_math.h"
+
 #include "versus_geometric_element.h"
 
 // Reads or writes an element by pointer, creating it when the archive loads.
@@ -61,5 +60,5 @@ void Driver_GeometricElement(FArchive &Ar, FGeometricElement **Elements, INT Cou
     for (INT i = 0; i < Count; i++)
         Ar << Elements[i];
     Ar << Elements[Count];
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
 }

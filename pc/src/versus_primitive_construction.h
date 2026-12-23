@@ -4,9 +4,6 @@
 
 #include "versus_object_construction.h"
 
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_Zero;
-
 // One corner of a primitive's bounds, copied component by component.
 struct FBoundsCorner {
     FLOAT X, Y, Z;

@@ -3,6 +3,7 @@
 //
 // Never a unit of its own. The functions that have a unit elsewhere are copies on this header's
 // classes, so that the link gives the caller the registers retail uses.
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_pawn_action_layout.h"
 #include "versus_pawn_actions.h"
 
@@ -153,9 +154,9 @@ __declspec(noinline) void ASBasePawn::MyDoJump()
         const FCoords Coords = GMath.UnitCoords / Rotation;
         Velocity = Coords.XAxis * -200.f;
         Velocity.Z += 50.f;
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
     } else if (Physics == PHYS_Linear) {
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
     } else if (Physics == PHYS_Falling) {
         if (nJumpNumber == 1) {
             Velocity = 250.f * vWallJumpDir;
@@ -165,13 +166,13 @@ __declspec(noinline) void ASBasePawn::MyDoJump()
     } else if (Physics == PHYS_Vandamme) {
         Velocity.Z = 0.f;
         nJumpNumber = 0;
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
     } else if (Physics == PHYS_Walking) {
         nJumpNumber = 1;
         Velocity.Z = JumpZ;
         if (Base && !Base->bWorldGeometry)
             Velocity.Z += Base->Velocity.Z;
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
     }
 }
 
@@ -607,7 +608,7 @@ __declspec(noinline) void ASBasePawn::PlayWalkingAction(INT Action)
 {
     FLOAT TweenTime = .25f;
     OldBTW = 0;
-    setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+    setPhysics(PHYS_Walking, 0, GMath_UnitZ);
     if (Controller)
         ((APlayerController *)Controller)->bDoubleJump = 0;
     LastZipP = FVector(-10000000.f, 0.f, -10000000.f);
@@ -702,11 +703,11 @@ __declspec(noinline) void ASBasePawn::PlayWalkingAction(INT Action)
 __forceinline void StartWakeRootMotion(ASBasePawn *Pawn)
 {
     Pawn->iLockRootMotionType = 1;
-    Pawn->setPhysics(PHYS_None, 0, *GMath_UnitZ);
-    Pawn->setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+    Pawn->setPhysics(PHYS_None, 0, GMath_UnitZ);
+    Pawn->setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
     Pawn->bUseRootMotionAdditionnalPhysics = 1;
     Pawn->RootMotionAdditionnalPhysics = 1;
-    Pawn->vMoveAfterRM = *GMath_Zero;
+    Pawn->vMoveAfterRM = GMath_Zero;
     Pawn->rRotAfterRM = 0;
 }
 
@@ -858,10 +859,10 @@ __declspec(noinline) void ASBasePawn::PlayLandAnimation(INT Action)
         break;
     case SA_LAND_INERTE:
         iLockRootMotionType = 1;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 1;
         RootMotionAdditionnalPhysics = 1;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         TweenTime = .083333f;
         Sequence = NAME_LandStXxBk2;
@@ -876,7 +877,7 @@ __declspec(noinline) void ASBasePawn::PlayLandAnimation(INT Action)
         break;
     }
     if (Action != SA_LAND_INERTE)
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
     if (Sequence != NAME_None)
         PlayAnim(0, Sequence, 1.f, TweenTime);
 }

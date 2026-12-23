@@ -8,14 +8,11 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_mem_mark.h"
+#include "versus_core_math.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
-
-struct FVector { FLOAT X, Y, Z; };
-struct FRotator { INT Pitch, Yaw, Roll; };
-struct FMatrix { FLOAT M[4][4]; };
 
 // Memory stack. The layout follows the retail code of FreeChunks (0x57830).
 // No evidence is on file for the names of the types and their members.

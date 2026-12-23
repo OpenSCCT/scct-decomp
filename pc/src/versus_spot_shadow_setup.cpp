@@ -1,4 +1,5 @@
 // versus_spot_shadow_setup.cpp -- matrices and view volume of a shadow-casting spot light (Versus)
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_spot_shadow_setup.h"
 
 enum { LE_ESpotShadow = 22 };

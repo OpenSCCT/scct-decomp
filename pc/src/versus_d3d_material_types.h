@@ -7,56 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FPlane {
-    FLOAT X, Y, Z, W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    UBOOL Normalize();
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    void operator*=(const FMatrix &Other);
-    UBOOL operator==(const FMatrix &Other) const;
-    FCoords Coords();
-    static FMatrix Identity;
-};
-
-struct FColor {
-    union {
-        struct {
-            BYTE B, G, R, A;
-        };
-        DWORD DWColor;
-    };
-
-    FColor() {}
-    FColor(DWORD InColor) { DWColor = InColor; }
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
-    operator DWORD() const { return DWColor; }
-};
+#include "versus_core_math.h"
 
 class UClass;
 

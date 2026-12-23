@@ -9,17 +9,11 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_geometric_edge.h"
+#include "versus_core_math.h"
 
 
 inline void *__cdecl operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 inline void __cdecl operator delete(void *Data) { GMalloc->Free(Data); }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
 
 class FArray {
 public:

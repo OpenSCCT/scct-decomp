@@ -2,6 +2,9 @@
 //
 // Never a unit of its own. The bodies tell the link which registers these engine functions take
 // their arguments in.
+#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 #include "versus_sbase_motion_tracking_scene.h"
 
 class UModel : public UObject {

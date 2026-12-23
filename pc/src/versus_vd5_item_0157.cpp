@@ -5,25 +5,8 @@
 // interpolated from and the plane (outcode bit) it was clipped against.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-};
-
-struct FPlane : FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FVector V, FLOAT InW) : FVector(V), W(InW) {}
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-};
 
 struct FVector2D { FLOAT U, V; };
 

@@ -3,9 +3,9 @@
 // The class carries no name in the executable; its vtable is at 0x10c0a020. FSkinVertexStream, the
 // member names and the two instance virtuals are invented from what the code does. The stream's
 // virtuals have the names the other vertex streams of these sources use for the same slots.
-typedef int INT;
+#include "versus_core_math.h"
+
 typedef unsigned __int64 QWORD;
-typedef float FLOAT;
 
 void appMemcpy(void *Dest, const void *Src, INT Count);     // 0x40a0
 
@@ -19,10 +19,6 @@ private:
     T *Data;
     INT ArrayNum;
     INT ArrayMax;
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
 };
 
 struct FSkinVertex {

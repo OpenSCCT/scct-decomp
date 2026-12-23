@@ -6,8 +6,7 @@
 #include "versus_geometric_element.h"
 #include "versus_geometric_canvas.h"
 #include "versus_geometric_points.h"
-
-extern const FVector &GMath_UnitZ;
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double Value);
 

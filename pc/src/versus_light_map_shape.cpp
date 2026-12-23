@@ -1,4 +1,7 @@
 // versus_light_map_shape.cpp -- shapes the samples of one light on a light map by its effect
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_TIMES_CALLED   // retail calls the copy out of line
 #include "versus_light_map_shape.h"
 
 enum { NUM_FALLOFF = 4096 };                    // entries of the falloff table

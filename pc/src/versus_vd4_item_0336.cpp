@@ -5,49 +5,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector &operator=(const FVector &V) { X = V.X; Y = V.Y; Z = V.Z; return *this; }
-};
-struct FRotator { INT Pitch, Yaw, Roll; };
-
-struct FCoords
-{
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords &operator*=(const FCoords &TransformCoords);
-
-    FCoords &operator*=(const FVector &Point) { Origin.X -= Point.X; Origin.Y -= Point.Y; Origin.Z -= Point.Z; return *this; }
-    FCoords &operator/=(const FVector &Point) { Origin.X += Point.X; Origin.Y += Point.Y; Origin.Z += Point.Z; return *this; }
-    FCoords &operator*=(const FRotator &Rot);
-    FCoords &operator/=(const FRotator &Rot);
-    FCoords operator*(const FVector &Point) const;
-    FCoords operator/(const FVector &Point) const;
-    FCoords operator*(const FRotator &Rot) const;
-    FCoords operator/(const FRotator &Rot) const;
-};
-
-struct FGlobalMath
-{
-    FVector WorldMin;
-    FVector WorldMax;
-    FCoords UnitCoords;
-    void SinCos(INT Angle, FLOAT *S, FLOAT *C) const;   // RVA 0x40950
-};
-extern FGlobalMath GMath;
 // Pointers next to GMath (0x10ccacb8..0x10ccacc4) to the shared unit axes and
 // the zero vector.
 extern FVector *GMath_XAxisVector;

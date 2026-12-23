@@ -1,6 +1,7 @@
 // versus_d3d_bitmap_material.cpp -- the Direct3D render interface's setup of a material that is a
 // texture under modifiers.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_stages.h"
 
 /*

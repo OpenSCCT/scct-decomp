@@ -5,17 +5,10 @@
 // A, B, C, Normal, T, U, V) is what makes the LTCG code match.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 inline FLOAT Abs(FLOAT A) { return (A >= 0.f) ? A : -A; }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT &operator[](INT i) { return (&X)[i]; }
-    const FVector operator*(FLOAT F) const;
-};
 
 UBOOL RayTriangleIntersect_52000(const FVector &Origin, const FVector &Dir,
                                  const FVector &A, const FVector &B, const FVector &C,

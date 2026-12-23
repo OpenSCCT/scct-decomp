@@ -1,4 +1,6 @@
-#include "versus_spy_hud.h"
+#include "versus_build.h"
+#include "versus_arrays.h"
+#include "versus_player_hud_classes.h"
 #include "versus_pawn_collision_math.h"
 #include "versus_pawn_action_events.h"
 #include "versus_scene_level_types.h"
@@ -39,7 +41,7 @@ void SpyHud::UpdateRadar()
                     ++TeammateCount;
                     ShowCompass = true;
                 }
-            } else if (SpeedActive && Other->bDetectedByHBS) {
+            } else if (HeartDetected && Other->bDetectedByHBS) {
                 Other->bDetectedByHBS = 0;
                 if (UpdateRadarIcon(Other->Location, Sine, Cosine, 1, EnemyCount))
                     ++EnemyCount;

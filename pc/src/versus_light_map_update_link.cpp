@@ -1,4 +1,6 @@
 // versus_light_map_update_link.cpp -- what the update of a light map calls, for its link
+#include "versus_core_math.h"
+
 #include "versus_light_map_update.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
@@ -6,7 +8,6 @@ extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 template <class T> inline T Clamp(const T X, const T Min, const T Max)
 {
     return X < Min ? Min : X < Max ? X : Max;

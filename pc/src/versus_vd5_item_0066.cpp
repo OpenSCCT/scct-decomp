@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
  // RVA 0x1ea40
@@ -13,17 +14,9 @@
 
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    friend FArchive& operator<<(FArchive& Ar, FVector& V) { return Ar << V.X << V.Y << V.Z; }
-};
+inline FArchive& operator<<(FArchive& Ar, FVector& V) { return Ar << V.X << V.Y << V.Z; }
 
-struct FPlane : public FVector
-{
-    FLOAT W;
-    friend FArchive& operator<<(FArchive& Ar, FPlane& P) { return Ar << P.X << P.Y << P.Z << P.W; }
-};
+inline FArchive& operator<<(FArchive& Ar, FPlane& P) { return Ar << P.X << P.Y << P.Z << P.W; }
 
 class FArray
 {

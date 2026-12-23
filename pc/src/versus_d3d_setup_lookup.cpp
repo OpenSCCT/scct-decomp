@@ -4,6 +4,7 @@
 // The template of versus_d3d_material_lookup.cpp, for the three classes whose copies the linker
 // placed among the material setups. The function's name is invented.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_types.h"
 
 /*

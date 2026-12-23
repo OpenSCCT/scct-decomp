@@ -3,49 +3,9 @@
 #ifndef VERSUS_STLPORT_HASHTABLE_H
 #define VERSUS_STLPORT_HASHTABLE_H
 
-#include "versus_srp_vector.h"
+#include "versus_stlport_vector_members.h"
 
 namespace _STL {
-    template <class T1, class T2>
-    struct pair {
-        pair()
-            : first( T1() )
-            , second( T2() )
-        {
-        }
-
-        pair( const T1& InFirst, const T2& InSecond )
-            : first( InFirst )
-            , second( InSecond )
-        {
-        }
-
-        pair( const pair<T1, T2>& Other )
-            : first( Other.first )
-            , second( Other.second )
-        {
-        }
-
-        T1 first;
-        T2 second;
-    };
-
-    template <class T>
-    struct less {
-        bool operator()( const T& A, const T& B ) const
-        {
-            return A < B;
-        }
-    };
-
-    template <class T>
-    struct equal_to {
-        bool operator()( const T& A, const T& B ) const
-        {
-            return A == B;
-        }
-    };
-
     template <class P, class K>
     struct select_first {
         const K& operator()( const P& Value ) const
@@ -179,7 +139,7 @@ namespace _STL {
         // The buckets keep the table's own allocator type, as STLport has it for a compiler
         // that cannot rebind an allocator class.
         typedef vector<void*, A> bucket_vector;
-        typedef allocator<node> node_allocator;
+        typedef ExtAlloc::Allocator<node> node_allocator;
 
         hashtable( size_t Count, const HF& InHash, const EQ& InEquals, const A& InAllocator )
             : Hash( InHash )
@@ -198,7 +158,7 @@ namespace _STL {
 
         size_t size() const
         {
-            return ElementCount.Data;
+            return ElementCount._M_data;
         }
 
         size_t bucket_count() const
@@ -223,7 +183,7 @@ namespace _STL {
 
         pair<iterator, bool> insert_unique( const V& Value )
         {
-            resize( ElementCount.Data + 1 );
+            resize( ElementCount._M_data + 1 );
             return insert_unique_noresize( Value );
         }
 
@@ -275,7 +235,7 @@ namespace _STL {
         EQ Equals;
         EX GetKey;
         bucket_vector Buckets;
-        alloc_proxy<size_t, node, node_allocator> ElementCount;
+        _STLP_alloc_proxy<size_t, node, node_allocator> ElementCount;
 
     private:
         void initialize_buckets( size_t Count )
@@ -284,7 +244,7 @@ namespace _STL {
 
             Buckets.reserve( BucketCount );
             Buckets.insert( Buckets.end(), BucketCount, (void*)0 );
-            ElementCount.Data = 0;
+            ElementCount._M_data = 0;
         }
 
         node* new_node( const V& Value )
@@ -293,7 +253,7 @@ namespace _STL {
 
             Created->Next = 0;
             try {
-                construct( &Created->Value, Value );
+                _Construct( &Created->Value, Value );
                 return Created;
             } catch ( ... ) {
                 ElementCount.deallocate( Created, 1 );
@@ -303,7 +263,7 @@ namespace _STL {
 
         void delete_node( node* Node )
         {
-            destroy( &Node->Value );
+            _Destroy( &Node->Value );
             ElementCount.deallocate( Node, 1 );
         }
     };
@@ -338,7 +298,7 @@ namespace _STL {
 
         Created->Next = First;
         Buckets[Bucket] = Created;
-        ++ElementCount.Data;
+        ++ElementCount._M_data;
         return pair<iterator, bool>( iterator( Created, this ), true );
     }
 
@@ -359,7 +319,7 @@ namespace _STL {
                     delete_node( Next );
                     Next = Current->Next;
                     ++Erased;
-                    --ElementCount.Data;
+                    --ElementCount._M_data;
                 } else {
                     Current = Next;
                     Next = Current->Next;
@@ -369,7 +329,7 @@ namespace _STL {
                 Buckets[Bucket] = First->Next;
                 delete_node( First );
                 ++Erased;
-                --ElementCount.Data;
+                --ElementCount._M_data;
             }
         }
         return Erased;
@@ -405,7 +365,7 @@ namespace _STL {
                         while ( NewBuckets[Bucket] ) {
                             node* Next = ( (node*)NewBuckets[Bucket] )->Next;
 
-                            destroy( &( (node*)NewBuckets[Bucket] )->Value );
+                            _Destroy( &( (node*)NewBuckets[Bucket] )->Value );
                             ElementCount.deallocate( (node*)NewBuckets[Bucket], 1 );
                             NewBuckets[Bucket] = Next;
                         }
@@ -430,11 +390,11 @@ namespace _STL {
             }
             Buckets[Bucket] = 0;
         }
-        ElementCount.Data = 0;
+        ElementCount._M_data = 0;
     }
 
     template <class K, class T, class HF = hash<K>, class EQ = equal_to<K>,
-        class A = allocator<pair<const K, T> > >
+        class A = ExtAlloc::Allocator<pair<const K, T> > >
     class hash_map {
     public:
         typedef pair<const K, T> value_type;

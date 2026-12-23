@@ -9,6 +9,7 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -115,9 +116,6 @@ struct FFrame : public FOutputDevice {
         (Context->*GNatives[B])(*this, Result);
     }
 };
-
-struct FVector { FLOAT X, Y, Z; };
-struct FRotator { INT Pitch, Yaw, Roll; };
 
 class UPlayer : public UObject, public FOutputDevice, public FExec {
 };

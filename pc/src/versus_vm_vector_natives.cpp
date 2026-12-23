@@ -2,26 +2,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 
 class UObject;
 struct FFrame;
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-};
-
-struct FQuat {
-    FLOAT X, Y, Z, W;
-    FQuat() {}
-    FQuat(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
-};
 
 class UObject {
 public:

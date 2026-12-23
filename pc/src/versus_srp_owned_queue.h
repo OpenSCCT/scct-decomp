@@ -6,17 +6,10 @@
 #include "versus_stlport_deque.h"
 #include "versus_ubi_allocation.h"
 
-// The deque with the library's allocation operators. The run-time type information names
-// this layer ExtAlloc::deque; the name here is invented.
-template <class T>
-class TSrpQueue : public _STL::deque<T>, public virtual ExtAlloc::OverrideAllocOperators {
-public:
-};
-
 // guess: the queue counterpart of the library's list of owned objects. The class and
 // member names are descriptive and invented.
 template <class T>
-class TUbiOwnedQueue : public TSrpQueue<T*> {
+class TUbiOwnedQueue : public ExtAlloc::deque<T*> {
 public:
     typedef _STL::deque_iterator<T*> iterator;
 

@@ -3,6 +3,7 @@
 //
 // Never a unit of its own. The body is that of the recorded unit versus-d3d-set-particle-material.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_stages.h"
 
 extern "C" FMatrix *__stdcall D3DXMatrixInverse(FMatrix *Out, FLOAT *Determinant, const FMatrix *M);

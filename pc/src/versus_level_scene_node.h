@@ -12,6 +12,7 @@
 #include "versus_mem_mark.h"
 #include "versus_core_output_device.h"
 #include "versus_engine_globals.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -34,27 +35,6 @@ public:
         (*this)(Index) = Item;
         return Index;
     }
-};
-
-class FVector {
-public:
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const;
-    FLOAT GetAbsMax() const;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
 };
 
 // Blends two bytes, 0xfbf20.

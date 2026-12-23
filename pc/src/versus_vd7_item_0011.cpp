@@ -9,6 +9,7 @@
 #include "versus_core_names.h"
 #include "versus_sound_radius.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 #pragma pack(push, 4)
 
@@ -19,17 +20,6 @@ typedef unsigned __int64 QWORD;
 
 enum EDrawType {
     DT_None = 0,
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-struct FBox {
-    FVector Min, Max;
 };
 
 class UFunction;

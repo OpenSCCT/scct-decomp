@@ -10,6 +10,7 @@
 #include "versus_timing.h"
 #include "versus_windows_gdi_types.h"
 #include "versus_windows_system_types.h"
+#include "versus_core_math.h"
 
 typedef unsigned int UINT;
 typedef unsigned short WORD;
@@ -40,13 +41,6 @@ inline DWORD appCycles()
     }
     __asm rdtsc
 }
-
-struct FColor
-{
-    BYTE B, G, R, A;
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : R(InR), G(InG), B(InB), A(InA) {}
-};
 
 struct D3DLOCKED_RECT { INT Pitch; void *pBits; };
 struct D3DSURFACE_DESC { INT Format; INT Type; DWORD Usage; INT Pool; UINT Size; INT MultiSampleType; UINT Width; UINT Height; };

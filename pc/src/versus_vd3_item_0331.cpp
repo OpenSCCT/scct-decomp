@@ -6,8 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
-
-struct FVector { FLOAT X, Y, Z; };
+#include "versus_core_math.h"
 
 class UObject;
 

@@ -1,5 +1,6 @@
 // versus_player_hud_gauge.cpp -- the health gauge and its poison overlay
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_player_hud_classes.h"
 
 extern "C" int __cdecl abs(int);
 #pragma intrinsic(abs)

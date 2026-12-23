@@ -1,4 +1,5 @@
 // versus_hud_objective_marks.cpp -- the marks that the HUD draws over the objectives of a map
+#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_hud_objective_marks_layout.h"
 #include "versus_hud_globals.h"
 

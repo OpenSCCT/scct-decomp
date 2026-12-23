@@ -1,6 +1,7 @@
 // versus_splayercontroller_client_move_taken.cpp -- the server takes one movement a client sent
 #define VERSUS_VECTOR_SIZE_CALLED
 #define VERSUS_CHECK_RESULT_CALLED
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_splayer_moves.h"
 
 // Turns the pawn to where its player looks. Retail has no copy of its own of this function: what

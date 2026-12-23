@@ -2,5 +2,5 @@
 
 #include "versus_stlport_deque.h"
 
-template class _STL::deque_base<unsigned short, _STL::allocator<unsigned short> >;
-template class _STL::deque<unsigned short>;
+template class _STL::deque_base<unsigned short, ExtAlloc::Allocator<unsigned short> >;
+template class _STL::deque<unsigned short, ExtAlloc::Allocator<unsigned short> >;

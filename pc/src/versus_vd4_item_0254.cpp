@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 
 #include "d3dx_buffer.h"
+#include "versus_core_math.h"
 
 struct IDirect3DDevice8
 {
@@ -105,12 +106,6 @@ extern "C" HRESULT __stdcall D3DXAssembleShader(const void *SrcData, unsigned in
 extern "C" __declspec(dllimport) void __stdcall DebugBreak();
 extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strlen)
-
-struct FPlane
-{
-    FLOAT X, Y, Z, W;
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
-};
 
 // Object returned by the lookup at 0x5b7d0 (unnamed).
 struct UnnamedResource_5f6b0

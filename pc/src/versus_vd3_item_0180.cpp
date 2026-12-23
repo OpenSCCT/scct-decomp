@@ -2,29 +2,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 
 class UObject;
 struct FFrame;
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
-    FVector operator/(FLOAT Scale) const
-    {
-        FLOAT RScale = 1.0f / Scale;
-        return FVector(X * RScale, Y * RScale, Z * RScale);
-    }
-};
-inline FVector operator*(FLOAT Scale, const FVector &V) { return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale); }
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
 
 class FString {
 public:

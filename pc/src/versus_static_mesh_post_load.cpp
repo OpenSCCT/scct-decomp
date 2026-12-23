@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 
 class FMalloc;
@@ -44,17 +45,6 @@ template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {
 public:
     virtual void Load();
     virtual void Unload();
-};
-
-struct FVector {
-    FVector() {}
-    FLOAT X, Y, Z;
-};
-
-struct FColor {
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
-    BYTE B, G, R, A;
 };
 
 struct FStaticMeshUV {

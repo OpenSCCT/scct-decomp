@@ -1,4 +1,5 @@
 // versus_pawn_net_receive.cpp -- what ASBasePawn does around the reading of a network update
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_pawn_action_layout.h"
 #include "versus_pawn_actions.h"
 
@@ -53,7 +54,7 @@ void ASBasePawn::PostNetReceive(FActorStateRecord *Saved)
         }
         UBOOL bLocationChanged = Saved->RelativeLocation != RelativeLocation;
         UBOOL bRotationChanged = Saved->RelativeRotation != RelativeRotation;
-        SetBase(Saved->Base, *GMath_UnitZ, 1);
+        SetBase(Saved->Base, GMath_UnitZ, 1);
         if (!bLocationChanged)
             Saved->RelativeLocation = RelativeLocation;
         if (!bRotationChanged)
@@ -61,7 +62,7 @@ void ASBasePawn::PostNetReceive(FActorStateRecord *Saved)
     }
     if (Base && !Base->bWorldGeometry && !Base->IsKindOf(ASBasePawn::StaticClass())) {
         if (bAlwaysZeroBoneOffset && Base->Mesh && Base->Mesh->IsA(USkeletalMesh::StaticClass()))
-            Saved->RelativeLocation = *GMath_Zero;
+            Saved->RelativeLocation = GMath_Zero;
         if (AttachmentBone != NAME_None) {
             RelativeLocation = Saved->RelativeLocation;
             RelativeRotation = Saved->RelativeRotation;
@@ -76,7 +77,7 @@ void ASBasePawn::PostNetReceive(FActorStateRecord *Saved)
                 FCoords Coords = GMath.UnitCoords / Saved->RelativeRotation;
                 Coords = Coords * BaseCoords.Transpose();
                 FRotator NewRotation = Coords.OrthoRotation();
-                GetLevel()->MoveActor(this, *GMath_Zero, NewRotation, Hit, 0, 0, 0, 1);
+                GetLevel()->MoveActor(this, GMath_Zero, NewRotation, Hit, 0, 0, 0, 1);
             }
         }
     }
@@ -101,6 +102,6 @@ void Escape(void *);
 void Driver_NetReceive(ASBasePawn *Pawn, FActorStateRecord *Saved)
 {
     Pawn->ASBasePawn::PostNetReceive(Saved);
-    Escape(&GMath_Zero);
-    Escape(&GMath_UnitZ);
+    Escape((void *)&GMath_Zero);
+    Escape((void *)&GMath_UnitZ);
 }

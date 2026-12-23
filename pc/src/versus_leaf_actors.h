@@ -11,6 +11,7 @@
 #include "versus_core_memory.h"
 #include "versus_scene_list.h"
 #include "versus_render_globals.h"
+#include "versus_core_math.h"
 
 typedef unsigned int size_t;
 
@@ -36,49 +37,10 @@ public:
     const T &operator()(INT i) const { return ((const T *)Data)[i]; }
 };
 
-class FVector {
-public:
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-};
-
 inline FLOAT FDistSquared(const FVector &V1, const FVector &V2)
 {
     return Square(V2.X - V1.X) + Square(V2.Y - V1.Y) + Square(V2.Z - V1.Z);
 }
-
-class FPlane : public FVector {
-public:
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V) : FVector(V), W(0.f) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-    FPlane operator-(const FPlane &V) const { return FPlane(X - V.X, Y - V.Y, Z - V.Z, W - V.W); }
-};
-
-class FSphere : public FPlane {
-public:
-    FSphere() {}
-};
-
-class FBox {
-public:
-    FVector Min;
-    FVector Max;
-
-    FBox() {}
-    FBox(const FVector &InMin, const FVector &InMax);
-    FBox &operator+=(const FVector &Other);
-    void GetCenterAndExtents(FVector &Center, FVector &Extents) const;
-};
 
 class FConvexVolume {
 public:

@@ -12,8 +12,7 @@ bool SrpWindow::SetSendSize( unsigned short InSize )
     if ( InSize > MaxWindowSize ) {
         return false;
     }
-    First = Last = Count = Capacity = Size = 0;
-    Slots.clear();
+    Clear();
     Capacity = InSize * 2;
     Size = InSize;
 
@@ -29,8 +28,7 @@ bool SrpWindow::SetReceiveSize( unsigned short InSize )
     if ( InSize > MaxWindowSize ) {
         return false;
     }
-    First = Last = Count = Capacity = Size = 0;
-    Slots.clear();
+    Clear();
     Capacity = InSize * 2;
     Size = InSize;
 

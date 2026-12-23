@@ -1,5 +1,8 @@
 // versus_sbase_mate_link.cpp -- the script event the interactions with a teammate send and the Core
 // vector functions they call, linked in as context for them. Never a unit of its own.
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 #include "versus_sbase_mine_types.h"
 #pragma intrinsic(sqrt)
 

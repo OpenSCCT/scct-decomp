@@ -16,6 +16,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -209,14 +210,10 @@ __declspec(noinline) UnnamedElement_70::~UnnamedElement_70() { Touch(&Object); T
 // 0x28-byte item: two vectors and four floats; the second vector moved after
 // the floats before version 0xab. Serializer RVA 0x10a480 (item in EAX,
 // archive in ESI); its array serializer is the template above (RVA 0x10a3d0).
-struct FVector
+inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
-    FLOAT X, Y, Z;
-    friend FArchive &operator<<(FArchive &Ar, FVector &V)
-    {
-        return Ar << V.X << V.Y << V.Z;
-    }
-};
+    return Ar << V.X << V.Y << V.Z;
+}
 struct UnnamedItem_28
 {
     FVector A;                  // +0x00

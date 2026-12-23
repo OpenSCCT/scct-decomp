@@ -4,30 +4,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
-
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-
-    FVector operator-(const FVector &V) const
-    {
-        return FVector(X - V.X, Y - V.Y, Z - V.Z);
-    }
-
-    FVector operator/(FLOAT Scale) const
-    {
-        const FLOAT RScale = 1.f / Scale;
-        return FVector(X * RScale, Y * RScale, Z * RScale);
-    }
-};
-
-extern const FVector *GZeroVector;
 
 #pragma pack(push, 4)
 struct FStateFrame
@@ -173,16 +152,16 @@ void AActor::physRootMotion(FLOAT DeltaTime)
     USkeletalMesh *SkelMesh = Cast<USkeletalMesh>(Mesh);
     if (!SkelMesh)
     {
-        Velocity = *GZeroVector;
-        Acceleration = *GZeroVector;
+        Velocity = GMath_Zero;
+        Acceleration = GMath_Zero;
         return;
     }
     SkelMesh->MeshGetInstance(this);
     USkeletalMeshInstance *SkelInst = Cast<USkeletalMeshInstance>(MeshInstance);
     if (!SkelInst)
     {
-        Velocity = *GZeroVector;
-        Acceleration = *GZeroVector;
+        Velocity = GMath_Zero;
+        Acceleration = GMath_Zero;
         return;
     }
     FVector OldLocation = Location;
@@ -225,7 +204,7 @@ void Escape(void *);
 
 void Driver_12f3f0(AActor *A, FLOAT DeltaTime)
 {
-    Escape(&GZeroVector);
+    Escape((void *)&GMath_Zero);
     A->physRootMotion(DeltaTime);
 }
 

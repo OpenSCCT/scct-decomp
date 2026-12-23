@@ -2,10 +2,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
+#include "versus_core_math.h"
 
 inline FRotator MakeRotator(INT Pitch, INT Yaw, INT Roll)
 {

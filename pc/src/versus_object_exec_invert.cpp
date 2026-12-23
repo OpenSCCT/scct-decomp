@@ -5,31 +5,17 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 #define RESULT_DECL void *const Result
 
 class UObject;
 class UProperty;
 struct FFrame;
-struct FCoords;
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
 // the property the last variable expression addressed
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    inline FVector TransformVectorBy(const FCoords &Coords) const;
-};
-
-inline FVector operator*(FLOAT Scale, const FVector &V)
-{
-    return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
-}
 
 inline FLOAT FTriple(const FVector &X, const FVector &Y, const FVector &Z)
 {
@@ -37,17 +23,6 @@ inline FLOAT FTriple(const FVector &X, const FVector &Y, const FVector &Z)
          + (X.Y * (Y.Z * Z.X - Y.X * Z.Z))
          + (X.Z * (Y.X * Z.Y - Y.Y * Z.X));
 }
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords Inverse() const;    // RVA 0x50220
-};
 
 // RVA 0x40ab0
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
@@ -60,7 +35,6 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
 }
 
 // The zero vector, reached through a reference at 0x10ccacc0. The name is invented.
-extern const FVector &ZeroVector_Ref;
 
 class UObject {
 public:
@@ -104,7 +78,7 @@ void UObject::execInvert(FFrame &Stack, RESULT_DECL)
     P_GET_VECTOR_REF(Z);
     P_FINISH;
 
-    FCoords Temp = FCoords(ZeroVector_Ref, *X, *Y, *Z).Inverse();
+    FCoords Temp = FCoords(GMath_Zero, *X, *Y, *Z).Inverse();
     *X = Temp.XAxis;
     *Y = Temp.YAxis;
     *Z = Temp.ZAxis;

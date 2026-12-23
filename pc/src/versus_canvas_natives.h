@@ -7,6 +7,7 @@
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 #define RESULT_DECL void *const Result
 
@@ -84,10 +85,6 @@ struct FFrame : public FOutputDevice {
         GPropAddr = 0;
         (Context->*GNatives[B])(*this, Result);
     }
-};
-
-struct FColor {
-    BYTE B, G, R, A;
 };
 
 class UCanvas : public UObject {

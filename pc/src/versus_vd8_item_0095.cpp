@@ -2,6 +2,7 @@
 // Projector polygon vertex generator (vtable at 0x10c033cc; class/method name guessed).
 
 #include "versus_projector_primitives.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -19,73 +20,6 @@ inline INT appFloor(FLOAT F)
 {
     return (INT)floor(F);
 }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-    inline FVector Vector() const;
-};
-
-struct FCoords
-{
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords operator/(const FRotator &Rot) const;
-};
-
-struct FGlobalMath
-{
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;
-
-inline FVector FRotator::Vector() const
-{
-    return (GMath.UnitCoords / *this).XAxis;
-}
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-
-    FPlane TransformFPlane(const FPlane &P) const;
-    FVector TransformFVector(const FVector &V) const
-    {
-        return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.0f));
-    }
-};
-
-struct FColor
-{
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
 
 #include "versus_projector_render_info.h"
 

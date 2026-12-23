@@ -14,6 +14,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
 class UObject;
@@ -141,14 +142,10 @@ template <class T> T *FindObjectFast(UObject *Outer, FName A, FName B, FName C, 
 // ---------------------------------------------------------------------------
 // RVA 0x92300: Exchange (UnTemplate.h) for a 12-byte vector.
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-};
-
 template <class T> void Exchange(T &A, T &B)
 {
-    const T Temp = A;
+    T Temp;
+    Temp = A;
     A = B;
     B = Temp;
 }

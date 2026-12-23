@@ -37,12 +37,7 @@ struct FEcho {
     BYTE unk_0[0x1c];
 };
 
-struct FStackedMessage {
-    FStringNoInit Message;
-    FLOAT StartedTime;
-    INT StayInStackTime;
-    BYTE prio;
-};
+#include "versus_stacked_message.h"
 
 struct FObjectiveAndTriggerERState { BYTE unk_0[0x14]; };
 

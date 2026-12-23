@@ -2,6 +2,7 @@
 // state: the texture transform of one stage, and the blending, depth and alpha tests of the first
 // pass. The member names are invented.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_stages.h"
 
 extern "C" FMatrix *__stdcall D3DXMatrixInverse(FMatrix *Out, FLOAT *Determinant, const FMatrix *M);

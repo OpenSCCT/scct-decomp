@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 // The name of the style's OnDrawText delegate; the retail table has no text at this index.
 static const EName NAME_unk_ce75 = (EName)0xce75;
@@ -27,10 +28,6 @@ class UFunction;
 class UCanvas;
 class UFont;
 class UMaterial;
-
-struct FColor {
-    BYTE B, G, R, A;
-};
 
 enum eMenuState {
     MSAT_Blurry   = 0,

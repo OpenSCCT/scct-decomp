@@ -6,16 +6,9 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-};
 
 template<class T> class TArray {
 public:

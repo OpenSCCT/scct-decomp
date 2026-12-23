@@ -2,7 +2,7 @@
 #include "versus_material.h"
 #include "versus_arrays.h"
 #include "versus_render_streams.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 #include "versus_cache_ids.h"
 
 enum ECacheIDBase { CID_RenderData = 0xe1 };

@@ -3,6 +3,7 @@
 // The bodies are those of the recorded units in versus_script_event_move_thunks.cpp and its
 // siblings. Those sit on placeholder classes; the callers need them on ASPlayerController, whose
 // scripts declare the events. Never a unit.
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_splayer_moves.h"
 
 struct ASPlayerController_eventScriptMyServerMove_Parms {

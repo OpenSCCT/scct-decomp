@@ -6,18 +6,7 @@
 // constant vectors and four zeroed dwords. Member types are not identified;
 // their constructors are named after their RVAs.
 
-typedef float FLOAT;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-// Pointers to the global constant vectors (zero and unit X).
-extern FVector *GMath_Zero;   // 0x10ccacc0
-extern FVector *GMath_UnitX;  // 0x10ccacc4
+#include "versus_core_math.h"
 
 class UObject
 {
@@ -31,7 +20,7 @@ class UPrimitive : public UObject
 {
 public:
     UPrimitive()
-        : VectorA(*GMath_UnitX), VectorB(*GMath_Zero), Field40()
+        : VectorA(GMath_UnitX), VectorB(GMath_Zero), Field40()
     {}
     virtual ~UPrimitive();
     FVector VectorA;      // 0x28
@@ -65,7 +54,7 @@ __declspec(noinline) Member_1126e0::Member_1126e0() { Escape(this); Bytes[1] = 1
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_a2e20(void *Mem)
 {
-    Escape(&GMath_Zero);
-    Escape(&GMath_UnitX);
+    Escape((void *)&GMath_Zero);
+    Escape((void *)&GMath_UnitX);
     new (Mem) UERainPrimitive;
 }

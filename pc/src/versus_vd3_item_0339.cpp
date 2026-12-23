@@ -1,9 +1,12 @@
 // Work item 0339: Versus RVA 0x92dc0-0x92f63.
 // AActor probe events (LTCG copies), FRotator/FVector inequality, and two
 // by-value comparison helpers.
+#define VERSUS_ROTATOR_NOT_EQUAL_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_NOT_EQUAL_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -68,25 +71,11 @@ __declspec(noinline) void AActor::eventProbe144(INT A)
     }
 }
 
-class FRotator
-{
-public:
-    INT Pitch, Yaw, Roll;
-    UBOOL operator!=(const FRotator &R) const;
-};
-
 // RVA 0x92e20 (LTCG: this in ECX, R in EAX).
 __declspec(noinline) UBOOL FRotator::operator!=(const FRotator &R) const
 {
     return Pitch != R.Pitch || Yaw != R.Yaw || Roll != R.Roll;
 }
-
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    UBOOL operator!=(const FVector &V) const;
-};
 
 // RVA 0x92e40 (LTCG: this in EDX, V in ECX).
 __declspec(noinline) UBOOL FVector::operator!=(const FVector &V) const

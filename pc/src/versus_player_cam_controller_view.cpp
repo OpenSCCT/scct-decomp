@@ -1,4 +1,5 @@
 // versus_player_cam_controller_view.cpp -- ASPlayerCam::GetControllerView
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_level.h"
 
 class UMesh {

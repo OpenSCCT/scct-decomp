@@ -1,4 +1,6 @@
 // versus_game_engine_draw.cpp -- UGameEngine::Draw
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
+#define VERSUS_PLANE_FLOATS_CALLED   // retail calls the copy out of line
 #include "versus_game_engine_draw_layout.h"
 #include "versus_render_globals.h"
 

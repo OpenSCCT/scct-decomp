@@ -7,15 +7,12 @@
 #include "versus_core_archive.h"
 #include "versus_core_output_device.h"
 #include "versus_render_globals.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
 
 class FString {
 public:

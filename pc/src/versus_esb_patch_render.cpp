@@ -98,6 +98,6 @@ inline void *operator new(unsigned int, EInternal *Where) { return Where; }
 void Driver_PatchRender(EInternal *Where)
 {
     Escape(&GMalloc);
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     Escape(new (Where) UESBPatch);
 }

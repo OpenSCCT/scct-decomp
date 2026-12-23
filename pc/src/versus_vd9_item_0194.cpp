@@ -6,6 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 #pragma pack(push, 4)
@@ -143,12 +144,6 @@ public:
     }
 };
 
-struct FColor
-{
-    BYTE B, G, R, A;
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
-
 // Solid colour texture (constructed at 0x10a129b0, this in ESI).
 class FSolidColorTexture : public FRenderResource
 {
@@ -208,17 +203,6 @@ FRenderResource *UShadowBitmapMaterial::GetRenderInterface()
 /*----------------------------------------------------------------------------
     0xe3950.
 ----------------------------------------------------------------------------*/
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-};
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) { X = V.X; Y = V.Y; Z = V.Z; W = InW; }
-};
 
 extern FVector *UnnamedVector_e3950; // global at 0x10ccacc0
 

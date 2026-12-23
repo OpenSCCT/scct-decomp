@@ -2,6 +2,7 @@
 //
 // Context for the link, never a unit of its own. It is compiled without /GL, so these functions
 // keep the member convention they have in retail, where ordinary objects call them too.
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_pawn_walking_layout.h"
 
 void UseMembers(FLOAT (FVector::*)() const, UBOOL (FVector::*)() const, UBOOL (FVector::*)() const,

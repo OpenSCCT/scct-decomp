@@ -2,23 +2,7 @@
 // guess: the locals that name the key and the two tables. The bytes ask for some such locals.
 #include "versus_build.h"
 #include "versus_unreal_object.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    FRotator operator+(const FRotator &R) const
-    {
-        return FRotator(Pitch + R.Pitch, Yaw + R.Yaw, Roll + R.Roll);
-    }
-};
+#include "versus_core_math.h"
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
@@ -43,8 +27,6 @@ public:
     BYTE unk_28[0x3a48 - 0x28];
     FCollisionOctree *Hash;
 };
-
-extern const FVector &GMath_Zero;                       // VA 0x10ccacc0
 
 class AActor : public UObject {
 public:

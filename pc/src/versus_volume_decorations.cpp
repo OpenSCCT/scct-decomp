@@ -1,4 +1,6 @@
 // versus_volume_decorations.cpp -- the decorations a volume scatters inside itself
+#define VERSUS_BOX_EXTENT_CALLED   // retail calls the copy out of line
+#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_volume_decorations.h"
 
 struct FDecorationType {
@@ -48,7 +50,7 @@ void AVolume::SpawnDecorations()
             INT Count = (INT)Type->Count.GetRand();
             for (INT j = 0; j < Count; j++) {
                 FVector Place;
-                Place = Matrix.TransformPoint(
+                Place = TransformPoint(Matrix,
                     FVector(FRange(-Extent.X, Extent.X).GetRand(),
                            FRange(-Extent.Y, Extent.Y).GetRand(),
                            FRange(-Extent.Z, Extent.Z).GetRand()));

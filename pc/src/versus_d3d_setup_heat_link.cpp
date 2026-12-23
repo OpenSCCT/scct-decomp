@@ -2,6 +2,7 @@
 //
 // Linked as context of versus_d3d_setup_heat_materials.cpp. The recorded copy is elsewhere.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_vision_modifiers.h"
 
 // The way the texture repeats, from the bitmap's clamp modes.

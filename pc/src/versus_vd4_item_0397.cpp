@@ -3,9 +3,8 @@
 // VirtualSlotN entries stand for engine virtual methods not used here.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
-
-struct FVector { FLOAT X, Y, Z; };
 
 class AActor
 {

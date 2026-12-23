@@ -9,10 +9,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double Value);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT Value) { return ((FLOAT)sqrt(Value)); }
 
 class UObject;
 class UClass;
@@ -27,30 +27,6 @@ typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    FVector SafeNormal() const;
-};
-
-extern const FVector &GMath_Zero;
 
 template<class T> class TArray {
 public:

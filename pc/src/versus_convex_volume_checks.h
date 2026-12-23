@@ -6,21 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_globals.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-};
-
-struct FSphere : public FPlane {
-};
+#include "versus_core_math.h"
 
 enum { CF_Inside = 0x01, CF_Outside = 0x02 };
 

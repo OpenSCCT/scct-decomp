@@ -5,15 +5,10 @@
 
 #include "versus_stlport_hashtable.h"
 #include "versus_srp_packet.h"
-#include "versus_srp_list.h"
+#include "versus_stlport_list.h"
 #include "versus_ubi_socket.h"
 
 class SrpEndpoint;
-
-template <class T>
-class TSrpList : public _STL::list<T>, public virtual ExtAlloc::OverrideAllocOperators {
-public:
-};
 
 // guess: what every connection of the protocol has: the peer, its packets waiting to be read
 // and the endpoint it shares. The names are invented.
@@ -34,8 +29,8 @@ public:
     unsigned short LocalPort;
     unsigned short Id;
     SrpEndpoint* Endpoint;
-    TSrpList<SrpPacket*> Received;
-    TSrpList<SrpPacket*> unk_12c;
+    ExtAlloc::list<SrpPacket*> Received;
+    ExtAlloc::list<SrpPacket*> unk_12c;
 };
 
 template <class T>
@@ -46,7 +41,7 @@ public:
 
 namespace _STL {
     // queue: the first-in, first-out side of a deque.
-    template <class T, class C = deque<T> >
+    template <class T, class C = deque<T, ExtAlloc::Allocator<T> > >
     class queue {
     public:
         queue()

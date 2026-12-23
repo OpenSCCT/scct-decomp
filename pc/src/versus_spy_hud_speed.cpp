@@ -1,4 +1,7 @@
 // versus_spy_hud_speed.cpp -- the spy HUD's movement speed indicator
+#include "versus_core_math.h"
+#include "versus_build.h"
+#include "unreal_containers.h"
 #include "versus_player_hud_classes.h"
 #include "versus_hud_actor_types.h"
 

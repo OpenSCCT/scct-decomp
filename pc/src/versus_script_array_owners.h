@@ -26,9 +26,6 @@ public:
     BYTE unk_28[0x2f8 - 0x28];
 };
 
-struct FRange { FLOAT Min, Max; };
-struct FRangeVector { FRange X, Y, Z; };
-
 class UMaterial;
 class AAntiPortalActor;
 
@@ -140,10 +137,6 @@ struct FSBAttachment {
     INT     Hook;
     INT     TargetX;
     INT     TargetZ;
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
 };
 
 class AESoftBodyActor : public AActor {

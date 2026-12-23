@@ -48,6 +48,6 @@ void Escape(void *);
 
 void Driver_PhysOnVerticalPlane(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
-    Escape(&GMath_ZeroPtr);
+    Escape((void *)&GMath_Zero);
     Pawn->physOnVerticalPlane(DeltaTime, 0);
 }

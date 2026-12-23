@@ -8,43 +8,9 @@
 
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 typedef long HRESULT;
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FSphere : public FPlane {
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
-};
-
-extern __declspec(dllimport) const FVector GMath_Zero;
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix(FLOAT M00, FLOAT M01, FLOAT M02, FLOAT M03, FLOAT M10, FLOAT M11, FLOAT M12, FLOAT M13,
-        FLOAT M20, FLOAT M21, FLOAT M22, FLOAT M23, FLOAT M30, FLOAT M31, FLOAT M32, FLOAT M33)
-    {
-        M[0][0] = M00; M[0][1] = M01; M[0][2] = M02; M[0][3] = M03;
-        M[1][0] = M10; M[1][1] = M11; M[1][2] = M12; M[1][3] = M13;
-        M[2][0] = M20; M[2][1] = M21; M[2][2] = M22; M[2][3] = M23;
-        M[3][0] = M30; M[3][1] = M31; M[3][2] = M32; M[3][3] = M33;
-    }
-};
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 

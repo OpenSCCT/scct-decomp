@@ -9,55 +9,12 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_clipping_planes.h"
+#include "versus_core_math.h"
 
 enum { INDEX_NONE = -1 };
 
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector SafeNormal() const; // 0x50d30
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &InBase, const FVector &InNormal)
-        : FVector(InNormal), W(InBase | InNormal) {}
-    FPlane(const FVector &A, const FVector &B, const FVector &C); // 0xc9c30
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix operator*(const FMatrix &Other) const;          // 0x7b110
-    FPlane TransformFPlane(const FPlane &P) const;          // 0x4fe60
-    FVector TransformFVector(const FVector &V) const
-    {
-        return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f));
-    }
-    FPlane TransformNormal(const FVector &V) const
-    {
-        return TransformFPlane(FPlane(V.X, V.Y, V.Z, 0.f));
-    }
-    FLOAT Determinant() const;                              // 0x4ff90
-    FMatrix Inverse() const;                                // 0x53af0
-};
 extern FMatrix GIdentityMatrix;
 
 template <class T> class TArray {

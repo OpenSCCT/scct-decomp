@@ -1,36 +1,15 @@
 // versus_merc_hud_update.cpp -- the mercenary HUD's frame update and the pages it opens over itself
+#include "versus_core_math.h"
+#include "versus_build.h"
+#include "unreal_containers.h"
 #include "versus_player_hud_classes.h"
 #include "versus_mgm_device_pages.h"
 #include "versus_mgm_allocator.h"
 #include "versus_hud_actor_types.h"
 
-void OpenMgmScreen(MgmScreen *Screen, INT TopLevel, INT DeleteOnClose);
-bool CloseMgmScreen();
-
 class ASInteractionManager : public AActor {
 public:
     bool HasUsableInteractions();
-};
-
-// The page over a security camera's picture, "P_CamNetwork". The class name is invented.
-class CameraNetworkHudPage : public MgmHudPage {
-public:
-    CameraNetworkHudPage();
-    virtual void RefreshKeyBindings();
-
-    APlayerController *Controller;
-    class USPlayerProfile *PlayerProfile;
-    AHUD *Hud;
-    APawn *Pawn;
-    BYTE unk_c4[0x2c4 - 0xc4];
-};
-
-// MercInteractionHudPage of versus_mgm_hud_pages.h, with the two words that declaration leaves out.
-class MercInteractionPage : public MgmInteractionPage {
-public:
-    MercInteractionPage();
-
-    BYTE unk_b4[0xbc - 0xb4];
 };
 
 // ASPlayerController::eventIsSpectating
@@ -45,11 +24,11 @@ inline UBOOL ASPlayerController::eventIsSpectating()
 // MgmScreen::IsPageVisible
 inline BYTE MgmScreen::IsPageVisible() const { return Page->Visible; }
 
-// MercHud::UpdateScreen
-bool MercHud::UpdateScreen(INT Message, INT Argument)
+// MercHud::OnTick
+bool MercHud::OnTick(MgmPage *Shown, FLOAT DeltaSeconds)
 {
     if (Controller) {
-        Pawn = Controller->Pawn;
+        Pawn = static_cast<ASBasePawn *>(Controller->Pawn);
         Hud = static_cast<ASHud *>(Controller->myHUD);
     }
     if (Controller->eventIsSpectating()) {
@@ -76,7 +55,7 @@ bool MercHud::UpdateScreen(INT Message, INT Argument)
         SpectatorPage = 0;
     }
     UpdateShutdown();
-    MgmPlayerHud::UpdateScreen(Message, Argument);
+    MgmPlayerHud::OnTick(Shown, DeltaSeconds);
     if (Controller && Pawn) {
         if (!ShutdownActive && !UpdateExtinguisher())
             UpdatePerturbation();
@@ -142,7 +121,7 @@ bool MercHud::UpdateScreen(INT Message, INT Argument)
                 !PerturbationActive && !static_cast<ASBasePawn *>(Pawn)->bSleeping &&
                 Controller->eventCanInteract()) {
                 if (!InteractionPage) {
-                    InteractionPage = new MercInteractionPage;
+                    InteractionPage = new MercInteractionHudPage;
                     OpenMgmScreen(InteractionPage, 0, 1);
                 }
             } else {

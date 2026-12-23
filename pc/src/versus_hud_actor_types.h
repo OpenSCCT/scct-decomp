@@ -5,7 +5,7 @@
 #define VERSUS_HUD_ACTOR_TYPES_H
 
 #include "versus_build.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 #include "unreal_containers.h"
 #include "versus_core_exec.h"
 #include "versus_core_unknown.h"

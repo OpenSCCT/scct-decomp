@@ -2,14 +2,14 @@
 //
 // Copies of recorded functions. The link derives the registers a function takes its arguments
 // in from its body.
+#define VERSUS_BOX_EXTENT_CALLED   // retail calls the copy out of line
+#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_volume_decorations.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
 #pragma intrinsic(sqrt, atan2)
-
-__declspec(dllimport) extern const FVector GMath_Zero;
-__declspec(dllimport) extern const FVector GMath_UnitX;
 
 // 0x9e0f0
 __declspec(noinline) FVector FBox::GetExtent() const

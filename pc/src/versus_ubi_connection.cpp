@@ -213,7 +213,7 @@ CCurMessage* CConnectionList::GetMessage()
         }
     }
     if ( Messages.size() > 0 ) {
-        Message = new CCurMessage( *Messages.front() );
+        Message = new CCurMessage( **Messages.begin() );
         Messages.RemoveFirst();
         return Message;
     }

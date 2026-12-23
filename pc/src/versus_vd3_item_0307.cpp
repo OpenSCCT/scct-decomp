@@ -4,65 +4,32 @@
 // TArray<INT>-style AddItem on an unnamed class, FBox::ExpandBy and the
 // two-point FBox constructor. Retail calls use LTCG register conventions.
 
-typedef int INT;
-typedef float FLOAT;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) { X = InX; Y = InY; Z = InZ; W = InW; }
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-
-struct FMatrix
-{
-    union
-    {
-        struct { FPlane XPlane, YPlane, ZPlane, WPlane; };
-        FLOAT M[4][4];
-    };
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    FMatrix operator*(const FMatrix &Other) const;
-};
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
 
 // RVA 0x4fbc0 (item 0202), copied so LTCG gives it its retail convention
 // (this in EAX, InZ in EDX, InW in ECX, InX and InY on the stack).
 __declspec(noinline) FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
-    : XPlane(InX), YPlane(InY), ZPlane(InZ), WPlane(InW)
 {
+    M[0][0] = InX.X;
+    M[0][1] = InX.Y;
+    M[0][2] = InX.Z;
+    M[0][3] = InX.W;
+    M[1][0] = InY.X;
+    M[1][1] = InY.Y;
+    M[1][2] = InY.Z;
+    M[1][3] = InY.W;
+    M[2][0] = InZ.X;
+    M[2][1] = InZ.Y;
+    M[2][2] = InZ.Z;
+    M[2][3] = InZ.W;
+    M[3][0] = InW.X;
+    M[3][1] = InW.Y;
+    M[3][2] = InW.Z;
+    M[3][3] = InW.W;
 }
 
 // FGlobalMath at 0x10ccac00; its sine/cosine helper is RVA 0x40950.
-struct FGlobalMath
-{
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;
-
-// Constant vectors read through pointers (imported data, as in item 0206).
-__declspec(dllimport) extern const FVector GMath_Zero;   // 0x10ccacc0
-__declspec(dllimport) extern const FVector GMath_UnitX;  // 0x10ccacc4
-
-struct FRotationMatrix : public FMatrix
-{
-    FRotationMatrix(const FRotator &Rot);
-};
 
 // RVA 0x81810 (LTCG: this in ESI, Rot in EDI).
 __declspec(noinline) FRotationMatrix::FRotationMatrix(const FRotator &Rot)
@@ -109,11 +76,6 @@ __declspec(noinline) FScaleMatrix::FScaleMatrix(const FVector &Scale)
         FPlane(0.f, 0.f, 0.f, 1.f))
 {
 }
-
-struct FTranslationMatrix : public FMatrix
-{
-    FTranslationMatrix(const FVector &Delta);
-};
 
 // RVA 0x819b0 (LTCG: this in ESI, Delta in EAX). Near miss, as 0x81910.
 __declspec(noinline) FTranslationMatrix::FTranslationMatrix(const FVector &Delta)
@@ -163,16 +125,6 @@ __declspec(noinline) void UnnamedClass_81a50::AddEntry(INT Entry)
 
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
-
-// SCCT's FBox has no IsValid flag: an invalid box has Min.X - Max.X == 1
-// (Min = UnitX, Max = Zero).
-struct FBox
-{
-    FVector Min, Max;
-    FBox(const FVector &InMin, const FVector &InMax);
-    FBox &operator+=(const FVector &Other);
-    FBox ExpandBy(FLOAT W) const;
-};
 
 // RVA 0x4f820 (item 0201), copied so LTCG gives it its retail convention
 // (this in ECX, Other in EDX).

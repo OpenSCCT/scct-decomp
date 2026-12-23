@@ -1,6 +1,7 @@
 // versus_splayercontroller_server_moves.cpp -- the server takes the movement a client sent
 #define VERSUS_VECTOR_SIZE_CALLED
 #define VERSUS_CHECK_RESULT_CALLED
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_splayer_moves.h"
 
 extern "C" int __cdecl abs(int Value);

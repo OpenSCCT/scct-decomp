@@ -5,52 +5,11 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 inline FLOAT appFabs(FLOAT F) { return (FLOAT)fabs(F); }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    FMatrix() {}
-    FPlane TransformFPlane(const FPlane &P) const;
-    FVector TransformFVector(const FVector &V) const
-    {
-        return FVector(TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.0f)));
-    }
-    FMatrix operator*(const FMatrix &Other) const;
-};
-
-struct FGlobalMath
-{
-    void SinCos(INT Angle, FLOAT *S, FLOAT *C);
-};
-extern FGlobalMath GMath;
 
 class AActor
 {

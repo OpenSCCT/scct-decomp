@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 #define INDEX_NONE -1
 #define PF_Invisible 0x00000001
@@ -53,36 +54,6 @@ template <class T> class TTransArray : public TArray<T>
 {
 public:
     void *Owner;
-};
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-};
-
-struct FBox
-{
-    FVector Min;
-    FVector Max;
-    BYTE IsValid;
-
-    FVector GetCenter() const { return FVector((Min + Max) * 0.5f); }
-    FVector GetExtent() const { return (Max - Min) * 0.5f; }
 };
 
 FLOAT BoxPushOut(const FVector &Normal, const FVector &Size);

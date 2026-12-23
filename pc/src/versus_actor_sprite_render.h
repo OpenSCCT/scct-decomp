@@ -12,48 +12,13 @@
 #include "versus_cache_ids.h"
 #include "versus_core_output_device.h"
 #include "versus_engine_globals.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
 enum { INDEX_NONE = -1 };
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector SafeNormal() const; // 0x50d30
-};
-
-extern const FVector &GMath_Zero;
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FSphere : public FPlane {
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
 extern FMatrix GIdentityMatrix;
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(const FPlane &P); // 0xf8870
-};
 
 class UClass;
 class FOutputDevice;

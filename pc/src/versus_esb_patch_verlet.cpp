@@ -8,7 +8,8 @@ void UESBPatch::Verlet()
         FESBParticle &P = Particles[i];
         if (!(P.Flags & 1)) {
             FVector Accel = P.Acceleration * (DeltaTime * DeltaTime);
-            FVector Old = P.Location;
+            FVector Old;
+            Old = P.Location;
             P.Location = P.Location * 2.f - P.OldLocation + Accel;
             P.OldLocation = Old;
             // FAKEMATCH: a factor the compiler folds away; what the original multiplied is unknown
@@ -23,6 +24,6 @@ void UESBPatch::Verlet()
 void Escape(const void *);
 void Driver_Verlet(UESBPatch *P)
 {
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     P->UESBPatch::Verlet();
 }

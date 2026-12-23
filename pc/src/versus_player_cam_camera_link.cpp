@@ -2,6 +2,8 @@
 //
 // Never a unit of its own. FCoords::Transpose is recorded from versus_vd4_item_0338.cpp, whose
 // FCoords is a class; the camera's object file declares a structure.
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_camera_level.h"
 
 void NoteHit(FCheckResult &Hit);

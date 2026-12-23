@@ -2,6 +2,9 @@
 //
 // The bodies follow the retail functions at the given offsets. Never a unit. noinline stands for
 // the callers this link does not have.
+#define VERSUS_BOX_EXTENT_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 #include "versus_level_drop_to_floor.h"
 
 extern "C" double __cdecl sqrt(double);

@@ -3,12 +3,8 @@
 // arguments in registers), so this unit is checked with try_ltcg.py.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
-
-struct FColor {
-    BYTE B, G, R, A;
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
-};
 
 class FRenderInterface {
 public:

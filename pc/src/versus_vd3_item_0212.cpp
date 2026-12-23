@@ -2,47 +2,16 @@
 // Core math helpers (UnMath): matrix to quaternion, rotation-unit and float
 // constant-rate interpolation, vector constant-rate move, perpendicular axes.
 
-typedef int INT;
-typedef float FLOAT;
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 template <class T> inline T Clamp(const T X, const T Min, const T Max)
 {
     return X < Min ? Min : X < Max ? X : Max;
 }
 template <class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-    FVector &operator*=(FLOAT Scale) { X *= Scale; Y *= Scale; Z *= Scale; return *this; }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    void FindPerpendicularAxes(FVector &Axis1, FVector &Axis2) const;
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-};
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-};
-
-struct FQuat
-{
-    FLOAT X, Y, Z, W;
-    void Normalize();  // RVA 0x4f940
-};
 
 // RVA 0x530c0 (LTCG: matrix in ECX, result pointer on the stack, caller pops).
 FQuat FMatrixToQuat(const FMatrix &M)

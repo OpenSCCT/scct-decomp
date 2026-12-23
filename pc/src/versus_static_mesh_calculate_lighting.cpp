@@ -28,7 +28,7 @@ void CalculateStaticMeshLighting(UStaticMesh *StaticMesh, UStaticMeshInstance *I
 
                 for (INT i = 0; i < StaticMesh->VertexStream.Vertices.Num(); i++) {
                     FVector SamplePoint =
-                        DynamicActor->LocalToWorld.TransformFPoint(SrcVertex->Position);
+                        DynamicActor->LocalToWorld.TransformFVector(SrcVertex->Position);
                     FVector SampleNormal =
                         DynamicActor->LocalToWorld.TransformNormal(SrcVertex->Normal).SafeNormal();
 

@@ -1,6 +1,6 @@
 #include "versus_d3d_texture.h"
 #include "versus_canvas_materials.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 

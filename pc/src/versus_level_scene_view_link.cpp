@@ -1,11 +1,10 @@
 // versus_level_scene_view_link.cpp -- link context for versus_level_scene_view.cpp: the functions it
 // calls, so that link-time code generation gives them the retail register conventions
 #include "versus_level_scene_view.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-
-extern const FVector *GMath_Zero;
 
 // 0x117c60
 __declspec(noinline) USkeletalMesh *CastToSkeletalMesh(UObject *Object)
@@ -23,7 +22,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return *GMath_Zero;
+        return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }

@@ -1,6 +1,7 @@
 // versus_d3d_stage_setup.cpp -- the presets of one texture stage that the material setups of the
 // Direct3D render interface share. The member names are invented.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_stages.h"
 
 /*

@@ -1,8 +1,9 @@
 // versus_level_drop_to_floor.cpp -- drops an actor to the ground below it
+#define VERSUS_BOX_EXTENT_CALLED   // retail calls the copy out of line
 #include "versus_level_drop_to_floor.h"
+#include "versus_core_math.h"
 
 __declspec(dllimport) extern const FVector GDownVector;
-extern const FVector &GMath_Zero;
 
 enum { WORLD_MAX = 524288 };
 enum { DT_StaticMesh = 8 };

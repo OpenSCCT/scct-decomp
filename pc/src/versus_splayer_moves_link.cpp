@@ -3,6 +3,7 @@
 //
 // Never a unit of its own: the callers take the register conventions the link gives them from these
 // bodies.
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_splayer_moves.h"
 
 // The distance of a point to a line, and the nearest point of the line (recorded elsewhere).

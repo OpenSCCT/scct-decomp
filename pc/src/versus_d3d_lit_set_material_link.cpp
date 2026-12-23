@@ -2,6 +2,7 @@
 //
 // Never a unit of its own. The bodies follow the recorded units that the comments name.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_lit_set_material.h"
 
 // 0x6d210. The name is invented.

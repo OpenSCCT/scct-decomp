@@ -1,4 +1,5 @@
 // versus_pawn_check_ledges.cpp -- keeps a walking pawn from stepping off a ledge
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_pawn_walking_layout.h"
 
 // The distances and trace flags of the check. Names invented.

@@ -4,17 +4,12 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_file_manager.h"
+#include "versus_core_math.h"
 
 enum { CPF_Config = 0x4000 };
 enum EFileWrite { FILEWRITE_EvenIfReadOnly = 0x04, FILEWRITE_Append = 0x10 };
 
 #define RESULT_DECL void *const Result
-
-struct FVector {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-};
 
 class FArray {
 public:

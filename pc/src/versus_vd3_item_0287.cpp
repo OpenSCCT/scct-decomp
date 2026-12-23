@@ -5,34 +5,7 @@
 // item 0282); vtable 0xfc is IDirect3DDevice8::SetTextureStageState.
 // Device and state class names are neutral: nothing identifies them.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-struct FCoords
-{
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-};
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    FCoords Coords();
-};
+#include "versus_core_math.h"
 
 // RVA 0x74740
 FCoords FMatrix::Coords()

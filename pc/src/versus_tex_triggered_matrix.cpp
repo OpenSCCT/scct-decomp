@@ -3,10 +3,9 @@
 // Member names and offsets come from the script class index.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
-
-struct FMatrix { FLOAT M[4][4]; };
 
 // Engine.Material: 0x4c bytes. The slots before the last are not named here.
 class UMaterial {

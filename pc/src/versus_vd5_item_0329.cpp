@@ -2,6 +2,7 @@
 // Class names are neutral: no vtable labels or strings identify the owner.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
@@ -113,13 +114,6 @@ public:
     BYTE Extra[0x11c - 0x50];
     UnnamedSizedDerived() : UnnamedSizedBase(0) {}
     virtual ~UnnamedSizedDerived();
-};
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
 };
 
 struct __declspec(novtable) UnnamedPrimaryBase

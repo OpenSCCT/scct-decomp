@@ -3,43 +3,10 @@
 // No name survives for the function or for the members: they are named after what the code does.
 #include "versus_build.h"
 #include "versus_unreal_object.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
-
-struct FVector {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-    FVector operator-=(const FVector &V)
-    {
-        X -= V.X;
-        Y -= V.Y;
-        Z -= V.Z;
-        return *this;
-    }
-    FVector operator*=(FLOAT Scale)
-    {
-        X *= Scale;
-        Y *= Scale;
-        Z *= Scale;
-        return *this;
-    }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-};
 
 template<class T> class TArray {
 public:

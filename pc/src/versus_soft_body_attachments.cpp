@@ -1,11 +1,11 @@
 // versus_soft_body_attachments.cpp -- moving the actors that hang on a soft body
 #include "versus_build.h"
 #include "versus_unreal_object.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 inline INT Abs(INT Value) { return Value < 0 ? -Value : Value; }
 inline FLOAT Abs(FLOAT Value) { return Value >= 0.0f ? Value : -Value; }
 template<class T> inline void Exchange(T &A, T &B)
@@ -15,71 +15,11 @@ template<class T> inline void Exchange(T &A, T &B)
     B = Temp;
 }
 
-struct FVector {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    UBOOL IsZero() const { return X == 0.0f && Y == 0.0f && Z == 0.0f; }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    FVector UnsafeNormal() const
-    {
-        FLOAT Scale = 1.0f / Size();
-        return FVector(X * Scale, Y * Scale, Z * Scale);
-    }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-struct FRotator {
-    INT Pitch;
-    INT Yaw;
-    INT Roll;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FPlane TransformFPlane(const FPlane &P) const;
-    FVector TransformFVector(const FVector &V) const
-    {
-        return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.0f));
-    }
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ)
-    {
-    }
-    FRotator OrthoRotation() const;                         // RVA 0x50770
-};
-
-// Set once at start-up.
-extern const FVector &GMath_Zero;
+inline FVector FVector::UnsafeNormal() const
+{
+    FLOAT Scale = 1.0f / Size();
+    return FVector(X * Scale, Y * Scale, Z * Scale);
+}
 
 template<class T> class TArray {
 public:

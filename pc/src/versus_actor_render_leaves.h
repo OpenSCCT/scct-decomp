@@ -7,52 +7,14 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sin, sqrt)
 inline FLOAT appSin(FLOAT Value) { return (FLOAT)sin(Value); }
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*=(FLOAT Scale)
-    {
-        X *= Scale;
-        Y *= Scale;
-        Z *= Scale;
-        return *this;
-    }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-    FColor operator+(FColor C) const;
-};
-
-struct FBox {
-    FVector Min;
-    FVector Max;
-
-    FBox() {}
-    FBox(const FVector &InMin, const FVector &InMax);
-    // A box that holds nothing yet has Min.X one above Max.X.
-    UBOOL IsValid() const { return Min.X - Max.X != 1.f; }
-    FBox ExpandBy(FLOAT W) const;
-    void GetCenterAndExtents(FVector &Center, FVector &Extents) const;
-};
 
 // How far the box an actor's leaves are looked up for reaches past its own. Invented name.
 extern const FLOAT LeavesBoxMargin;

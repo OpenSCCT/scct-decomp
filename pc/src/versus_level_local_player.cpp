@@ -1,4 +1,5 @@
 // versus_level_local_player.cpp -- ALevelInfo::FindLocalPlayerController
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_sbase_actor_layout.h"
 
 enum { NM_DedicatedServer = 1 };

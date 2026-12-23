@@ -241,7 +241,7 @@ void ASBasePawn::physFalling(FLOAT DeltaTime, INT Iterations)
                         FVector Above = Other->Location;
                         Above.Z += 100.f;
                         if (GetLevel()->SingleLineCheck(Hit, this, Above, Location, 0x29f,
-                                                        *GMath_Zero)) {
+                                                        GMath_Zero)) {
                             BestAim = Aim;
                             m_AttackTarget = Other;
                         }
@@ -265,7 +265,7 @@ void ASBasePawn::physFalling(FLOAT DeltaTime, INT Iterations)
                         && Velocity.Z < -800.0) {
                         FCheckResult Hit(1.f);
                         GetLevel()->SingleLineCheck(Hit, this, Location, Other->Location, 0x29f,
-                                                    *GMath_Zero);
+                                                    GMath_Zero);
                         if (Hit.Time == 1.f || Hit.Actor == Other) {
                             if (Other->bStickySkinned)
                                 Controller->eventStickyBlast(Base);
@@ -320,7 +320,7 @@ void ASBasePawn::physFalling(FLOAT DeltaTime, INT Iterations)
 
         FVector Delta = Velocity * TimeTick;
         FVector Rest = Delta;
-        FVector Undone = *GMath_Zero;
+        FVector Undone = GMath_Zero;
         if (Delta.SizeSquared2D() < 0.009f)
             Delta.X = Delta.Y = 0.f;
         Rest -= Delta;
@@ -470,11 +470,11 @@ void ASBasePawn::physFalling(FLOAT DeltaTime, INT Iterations)
     Acceleration = OldAcceleration;
 }
 
-void Escape(const FVector **);
+void Escape(void *);
 
 // Scaffolding for the link, not part of the unit.
 void Driver_PhysFalling(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     Pawn->ASBasePawn::physFalling(DeltaTime, 0);
 }

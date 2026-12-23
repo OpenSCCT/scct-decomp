@@ -3,13 +3,12 @@
 // The slot names are those of versus_render_streams.h. The class names are invented.
 #include "versus_static_mesh_arrays.h"
 #include "versus_render_streams.h"
+#include "versus_core_math.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);    // RVA 0x40a0
 
 enum { CT_Float3 = 1, CT_Float2 = 2, CT_Color = 4 };
 enum { FVF_Position = 0, FVF_Normal = 1, FVF_Diffuse = 3, FVF_TexCoord0 = 4 };
-
-struct FVector { FLOAT X, Y, Z; };
 
 struct FStaticMeshVertex {
     FVector Position;

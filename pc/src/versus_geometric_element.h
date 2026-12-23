@@ -11,34 +11,10 @@
 #include "unreal_types.h"
 #include "versus_core_archive.h"
 #include "versus_core_output_device.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    void operator*=(FLOAT Scale)
-    {
-        X *= Scale;
-        Y *= Scale;
-        Z *= Scale;
-    }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    DWORD Normalize();
-    FVector SafeNormal() const;
-};
+#include "versus_core_math.h"
 
 // The engine's zero vector is reached through a pointer. A source that needs that pointer reloaded
 // (the serializer, whose constructors read it twice) names it itself before including this header.
-// FAKEMATCH: the original has one declaration of the zero vector. The switch lets each source take
-// it as a reference or as a pointer to decide when it is loaded.
-#ifndef GEOMETRIC_ELEMENT_ZERO
-extern const FVector &GMath_Zero;
-#define GEOMETRIC_ELEMENT_ZERO GMath_Zero
-#endif
-
 // The interface an element draws itself with.
 class FGeometricCanvas;
 
@@ -79,8 +55,8 @@ public:
 
     FLedgeElement()
     {
-        Start = GEOMETRIC_ELEMENT_ZERO;
-        End = GEOMETRIC_ELEMENT_ZERO;
+        Start = GMath_Zero;
+        End = GMath_Zero;
     }
 #ifdef GEOMETRIC_ELEMENT_FROM_POINTS
     FLedgeElement(const FVector &InStart, const FVector &InEnd)
@@ -191,9 +167,9 @@ public:
 #ifndef GEOMETRIC_ELEMENT_FROM_POINTS
 FLadderElement::FLadderElement()
 {
-    Start = GEOMETRIC_ELEMENT_ZERO;
-    End = GEOMETRIC_ELEMENT_ZERO;
-    Side = GEOMETRIC_ELEMENT_ZERO;
+    Start = GMath_Zero;
+    End = GMath_Zero;
+    Side = GMath_Zero;
 }
 #endif
 

@@ -1,4 +1,5 @@
 // versus_player_cam_trace.cpp -- ASPlayerCam::TraceFromTarget
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_level.h"
 
 // ASPlayerCam::TraceFromTarget: how far a box of size Extent gets from Start on its way to End. The

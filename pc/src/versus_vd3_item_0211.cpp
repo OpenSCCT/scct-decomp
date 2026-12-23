@@ -4,26 +4,12 @@
 // no symbol evidence names these functions.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 inline double appSqrt(double Value) { return sqrt(Value); }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector &operator-=(const FVector &V) { X -= V.X; Y -= V.Y; Z -= V.Z; return *this; }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FLOAT Size() const { return (FLOAT)appSqrt(X * X + Y * Y + Z * Z); }
-    UBOOL Normalize(); // 0x4f7a0
-};
 
 // 0x52b10: closest point to Point on the segment Start-End.
 void ClosestPointOnSegment(FVector &OutClosest, const FVector &Point, const FVector &Start, const FVector &End)

@@ -4,84 +4,20 @@
 //   0x141070 UModel::GetRenderBoundingBox(const AActor *)
 //   0x1410d0 UnnamedModelContext constructor (neutral name; no vtable/string evidence)
 
+#define VERSUS_MATRIX_TRANSFORM_NORMAL_CALLED   // retail calls the copy out of line
+#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator*=(FLOAT Scale) { X *= Scale; Y *= Scale; Z *= Scale; return *this; }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector SafeNormal() const;
-};
-
-__declspec(dllimport) extern const FVector GZeroVector;   // 0x10ccacc0
 __declspec(dllimport) extern const FVector GBoxStartMin;  // 0x10ccacc4
 
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-
-struct FGlobalMath
-{
-    void SinCos(INT Angle, FLOAT *S, FLOAT *C) const;
-};
-extern FGlobalMath GMath;
-
-struct FMatrix;
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane(FVector Base, const FVector &Normal) : FVector(Normal), W(Base | Normal) {}
-    FPlane TransformByUsingAdjointT(const FMatrix &M, const FMatrix &TA) const;
-};
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    static FMatrix Identity; // 0x10cc9560
-
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
-    {
-        M[0][0] = InX.X; M[0][1] = InX.Y; M[0][2] = InX.Z; M[0][3] = InX.W;
-        M[1][0] = InY.X; M[1][1] = InY.Y; M[1][2] = InY.Z; M[1][3] = InY.W;
-        M[2][0] = InZ.X; M[2][1] = InZ.Y; M[2][2] = InZ.Z; M[2][3] = InZ.W;
-        M[3][0] = InW.X; M[3][1] = InW.Y; M[3][2] = InW.Z; M[3][3] = InW.W;
-    }
-
-    FPlane TransformFPlane(const FPlane &P) const; // 0x4fe60
-    FVector TransformFVector(const FVector &V) const;
-    FPlane TransformNormal(const FVector &V) const;
-    FLOAT Determinant() const; // 0x4ff90
-    FMatrix TransposeAdjoint() const; // 0x140e80
-};
-
-struct FBox
-{
-    FVector Min, Max;
-    FBox() : Min(GBoxStartMin), Max(GZeroVector) {}
-    FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax) {}
-    const FVector &GetExtrema(INT i) const { return (&Min)[i]; }
-    FBox TransformBy(const FMatrix &M) const; // 0x50da0
-    FBox &operator+=(const FVector &Other);   // 0x4f820
-};
+inline FBox::FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax) {}
 
 class AActor
 {
@@ -242,7 +178,7 @@ FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return GZeroVector;
+        return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
@@ -308,7 +244,7 @@ FBox &FBox::operator+=(const FVector &Other)
 
 FBox FBox::TransformBy(const FMatrix &M) const
 {
-    FBox NewBox(GBoxStartMin, GZeroVector);
+    FBox NewBox(GBoxStartMin, GMath_Zero);
     for (INT i = 0; i < 2; i++)
         for (INT j = 0; j < 2; j++)
             for (INT k = 0; k < 2; k++)

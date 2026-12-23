@@ -4,32 +4,10 @@
 // Field names follow UE2 where the evidence supports it (XLevel, Hash,
 // bCollideActors, Base, BaseBone, Rotation); otherwise neutral offsets.
 
+#define VERSUS_SQRT_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FVector { FLOAT X, Y, Z; };
-struct FRotator { INT Pitch, Yaw, Roll; };
-struct FBox { FVector Min, Max; };
-
-struct FCoords
-{
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-    FCoords() {}
-    FCoords(const FCoords &C) : Origin(C.Origin), XAxis(C.XAxis), YAxis(C.YAxis), ZAxis(C.ZAxis) {}
-    FCoords &operator/=(const FRotator &R);             // retail 0x10940d90
-    FCoords operator/(const FRotator &R) const;         // retail 0x10940f40
-    FCoords operator*(const FRotator &R) const;         // retail 0x109411a0
-    FRotator OrthoRotation() const;                     // retail 0x10950770
-};
-
-struct FGlobalMath
-{
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;
+#include "versus_core_math.h"
 
 class AActor;
 

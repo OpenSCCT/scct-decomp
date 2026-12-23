@@ -5,6 +5,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 typedef unsigned int size_t;
 
@@ -96,14 +97,6 @@ void CharString::reserve(size_type _Newcap)
 }
 
 } // namespace std
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA)
-        : R(InR), G(InG), B(InB), A(InA) {}
-};
 
 template<class T>
 inline T Min(const T A, const T B)

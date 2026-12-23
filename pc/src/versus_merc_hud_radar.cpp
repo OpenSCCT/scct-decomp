@@ -1,4 +1,6 @@
-#include "versus_merc_hud.h"
+#include "versus_build.h"
+#include "versus_arrays.h"
+#include "versus_player_hud_classes.h"
 #include "versus_pawn_collision_math.h"
 #include "versus_pawn_action_events.h"
 #include "versus_scene_level_types.h"

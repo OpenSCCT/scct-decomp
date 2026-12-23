@@ -3,6 +3,7 @@
 //
 // The recorded source, versus_splayercontroller_approach_view.cpp, takes its arguments in other
 // registers in this link than in retail. This form takes them where retail does. Not a unit.
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_splayer_moves.h"
 
 // ASPlayerController::GetApproachCamView. Name invented.

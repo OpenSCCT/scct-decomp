@@ -1,5 +1,9 @@
 // versus_hud_camera_network.cpp -- the page a mercenary sees through a network camera
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_mgm_device_pages.h"
+#include "versus_mgm_files.h"
+#include "versus_mgm_children.h"
+#include "versus_mgm_contents.h"
 #include "versus_mgm_bindings.h"
 
 // CameraNetworkHudPage::CameraNetworkHudPage

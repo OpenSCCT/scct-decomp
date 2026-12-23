@@ -1,41 +1,15 @@
 // versus_scene_node_matrices_link.cpp -- link context for versus_scene_node_matrices.cpp: the matrix
 // members it calls, so that link-time code generation gives them the retail register conventions
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
+#define VERSUS_PLANE_FLOATS_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(tan)
 
 inline FLOAT appTan(FLOAT Value) { return (FLOAT)tan(Value); }
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW);
-    FPlane(const FVector &V, FLOAT InW)
-    {
-        X = V.X;
-        Y = V.Y;
-        Z = V.Z;
-        W = InW;
-    }
-};
-
-struct FMatrix {
-    union {
-        struct { FPlane XPlane, YPlane, ZPlane, WPlane; };
-        FLOAT M[4][4];
-    };
-
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    void operator*=(const FMatrix &Other);
-};
 
 struct FPerspectiveMatrix : public FMatrix {
     FPerspectiveMatrix(FLOAT FOVX, FLOAT FOVY, FLOAT MultFOVX, FLOAT MultFOVY, FLOAT MinZ,
@@ -51,23 +25,6 @@ FPerspectiveMatrix::FPerspectiveMatrix(FLOAT FOVX, FLOAT FOVY, FLOAT MultFOVX, F
               FPlane(0.f, 0.f, -MinZ * (MaxZ / (MaxZ - MinZ)), 0.f))
 {
 }
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FGlobalMath {
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_UnitY;
-extern const FVector &GMath_UnitZ;
-extern const FVector &GMath_Zero;
-
-struct FInverseRotationMatrix : public FMatrix {
-    FInverseRotationMatrix(const FRotator &Rot);
-};
 
 // FInverseRotationMatrix::FInverseRotationMatrix, 0x50ed0
 __declspec(noinline) FInverseRotationMatrix::FInverseRotationMatrix(const FRotator &Rot)

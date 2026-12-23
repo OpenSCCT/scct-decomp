@@ -12,49 +12,11 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 #define NULL 0
 
 enum ENetMode { NM_Standalone = 0, NM_DedicatedServer = 1 };
-
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    friend FVector operator*(FLOAT Scale, const FVector &V) { return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale); }
-};
-
-class FPlane : public FVector
-{
-public:
-    FLOAT W;
-};
-
-class FBox
-{
-public:
-    FVector Min;
-    FVector Max;
-    UBOOL IsValid;
-    FVector GetCenter() const { return FVector((Min + Max) * 0.5f); }
-    FVector GetExtent() const { return 0.5f * (Max - Min); }
-};
-
-class FMatrix
-{
-public:
-    FLOAT M[4][4];
-    static FMatrix Identity;
-
-    FLOAT Determinant() const;
-    FMatrix Inverse() const;
-};
 
 class FOutputDevice;
 class UClass;
@@ -156,6 +118,7 @@ public:
     FMatrix Matrix;                   // 0x3f8
     BYTE unk_438[0x444 - 0x438];
     FBox Box;                         // 0x444
+    INT FOV;                          // 0x45c
     BYTE unk_460[0x464 - 0x460];
     FProjectorRenderInfo *RenderInfo; // 0x464
     UMaterial *GradientTexture;       // 0x468
@@ -253,7 +216,7 @@ FProjectorRenderInfo::FProjectorRenderInfo(AProjector *InProjector, FLOAT InExpi
     WorldToTexture = InProjector->WorldToTexture;
     DWORD F = InProjector->ProjectorFlags;
     RenderFlags = ((((F >> 1 & 0x2000) | (F & 0x800)) >> 1 | (F & 0x100)) >> 1 | (F & 0x400)) >> 6
-                | (InProjector->Box.IsValid != 0)
+                | (InProjector->FOV != 0)
                 | ((F & 0x200) && InProjector->GradientTexture ? 4 : 0);
 }
 
@@ -294,7 +257,7 @@ struct FProjectorSlot
 {
     UProjectedTexture *Texture;
     FMatrix Matrix;
-    UBOOL bBoxValid;
+    UBOOL bPerspective;
     INT MaterialBlendingOp;
 };
 
@@ -309,7 +272,7 @@ void AProjector::FillSlot_c6600(FProjectorSlotTable *Out, INT Index)
 {
     Out->Slots[Index].Texture = Cast<UProjectedTexture>(ProjTexture);
     Out->Slots[Index].Matrix = Matrix;
-    Out->Slots[Index].bBoxValid = Box.IsValid != 0;
+    Out->Slots[Index].bPerspective = FOV != 0;
     Out->Slots[Index].MaterialBlendingOp = MaterialBlendingOp;
 }
 

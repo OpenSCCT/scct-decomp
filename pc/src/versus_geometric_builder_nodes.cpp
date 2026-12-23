@@ -9,8 +9,8 @@
 FGeometricBuilder::FGeometricBuilder(FGeometricIndex *InIndex)
     : Index(InIndex), Root(0)
 {
-    Min = *GMath_Zero;
-    Max = *GMath_Zero;
+    Min = GMath_Zero;
+    Max = GMath_Zero;
     SkipAxis[0] = 0;
     SkipAxis[1] = 0;
     SkipAxis[2] = 0;
@@ -101,6 +101,6 @@ void Driver_GeometricBuilderNodes(FGeometricBuilder *Builders, FGeometricIndex *
     FAxisProfile Other(Builders[1].Root, 1);
     if (Other.ThinsAtMax())
         Escape(&Other);
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     Escape(&GMalloc);
 }

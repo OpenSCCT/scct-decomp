@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_render_globals.h"
+#include "versus_core_math.h"
 
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
@@ -11,16 +12,7 @@ extern "C" __declspec(dllimport) int __cdecl rand(void);
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector SafeNormal() const;
-};
 // 0x10ccacc0, read through the import pointer.
-__declspec(dllimport) extern const FVector GZeroVector;
 struct FFrame { BYTE unk_0[0xc]; BYTE *Code; };
 
 // Global particle counters (0x10c92414 / 0x10c92418).
@@ -199,7 +191,7 @@ FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return GZeroVector;
+        return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }

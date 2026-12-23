@@ -1,6 +1,8 @@
 // versus_lod_model_streams_link.cpp -- link context for versus_lod_model_streams.cpp
 //
 // The caller's registers depend on this callee's body, so the link needs it. It is not a unit.
+#include "versus_core_math.h"
+
 #include "versus_lod_model_streams.h"
 
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, unsigned Count);
@@ -51,15 +53,6 @@ void FArray::Remove(INT Index, INT Count, INT ElementSize)
 
 inline FLOAT appFloor(FLOAT Value) { return (FLOAT)floor(Value); }
 
-struct FNormal {
-    FLOAT X, Y, Z;
-
-    FNormal() {}
-    FNormal(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FNormal(const FNormal &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FNormal &operator+=(const FNormal &V) { X += V.X; Y += V.Y; Z += V.Z; return *this; }
-};
-
 struct FPackedNormal {
     DWORD X : 10;
     DWORD Y : 10;
@@ -74,23 +67,13 @@ struct FPackedNormal {
     }
 };
 
-inline FNormal operator-(const FVector &A, const FVector &B)
-{
-    return FNormal(A.X - B.X, A.Y - B.Y, A.Z - B.Z);
-}
-
-inline FNormal operator^(const FNormal &A, const FNormal &B)
-{
-    return FNormal(A.Y * B.Z - A.Z * B.Y, A.Z * B.X - A.X * B.Z, A.X * B.Y - A.Y * B.X);
-}
-
 // PackPointNormals (invented name): sums the face normals at every skinning point and packs
 // each into three ten-bit fields.
 void PackPointNormals(FStaticLODModel *Model)
 {
     if (!Model->Faces.Items.Num())
         return;
-    TArray<FNormal> Normals;
+    TArray<FVector> Normals;
     Normals.AddZeroed(Model->SkinPoints.Num());
     INT i;
     for (i = 0; i < Model->Faces.Items.Num(); i++) {
@@ -98,17 +81,17 @@ void PackPointNormals(FStaticLODModel *Model)
         INT A = Model->Wedges.Items(Face.iWedge[0]).iVertex;
         INT B = Model->Wedges.Items(Face.iWedge[1]).iVertex;
         INT C = Model->Wedges.Items(Face.iWedge[2]).iVertex;
-        FNormal Normal = (Model->SkinPoints(C).Point - Model->SkinPoints(A).Point) ^
+        FVector Normal = (Model->SkinPoints(C).Point - Model->SkinPoints(A).Point) ^
                          (Model->SkinPoints(A).Point - Model->SkinPoints(B).Point);
         Normals(A) += Normal;
         Normals(B) += Normal;
         Normals(C) += Normal;
     }
     for (i = 0; i < Normals.Num(); i++) {
-        FNormal &Normal = Normals(i);
+        FVector &Normal = Normals(i);
         FLOAT Scale = 1.f / (FLOAT)sqrt(Normal.X * Normal.X + Normal.Y * Normal.Y +
                                         Normal.Z * Normal.Z + 0.0001f);
-        Normal = FNormal(Normal.X * Scale, Normal.Y * Scale, Normal.Z * Scale);
+        Normal = FVector(Normal.X * Scale, Normal.Y * Scale, Normal.Z * Scale);
         FPackedNormal Packed(appFloor((Normals(i).X + 1.f) * 511.f + 0.5f),
                              appFloor((Normals(i).Y + 1.f) * 511.f + 0.5f),
                              appFloor((Normals(i).Z + 1.f) * 511.f + 0.5f));

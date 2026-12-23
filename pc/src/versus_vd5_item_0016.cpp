@@ -4,24 +4,12 @@
 // neutral: no symbol or string names it.
 // Built with /GL and linked /LTCG: P0 arrives in ECX, P1 in ESI, Q0 in EAX, Q1 in EDX.
 
-typedef float FLOAT;
+#include "versus_core_math.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-};
-
 template <class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 
 FLOAT SegmentSegmentDist(const FVector &P0, const FVector &P1, const FVector &Q0, const FVector &Q1)
 {

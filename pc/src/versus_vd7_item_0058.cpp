@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_object_globals.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR __cdecl towupper(TCHAR);
@@ -12,7 +13,6 @@ extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
-inline FLOAT appSqrt(FLOAT A) { return (FLOAT)sqrt(A); }
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
 
 template<class T> inline T Min(const T A, const T B)
@@ -101,24 +101,6 @@ template <class TK, class TI> class TMap : public TMapBase<TK, TI>
 {
 };
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FVector V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
 template<class T, class U> inline T Lerp(const T &A, const T &B, const U &Alpha)
 {
     return A + (B - A) * Alpha;
@@ -139,13 +121,6 @@ __declspec(noinline) FPlane FGetHSV(BYTE H, BYTE S, BYTE V)
                 : FVector((FH - 170.f) * (1.f / 85.f), 0.f, (255.f - FH) * (1.f / 84.f));
     return FPlane(Lerp(Hue, *GHSVWhite, FS * (1.f / 255.f)) * Brightness, 1.f);
 }
-
-struct FColor
-{
-    BYTE B, G, R, A;
-    FColor() {}
-    FColor(const FPlane &P);
-};
 
 // 0x109f8870: outside this item, defined so the link gives it its retail convention.
 __declspec(noinline) FColor::FColor(const FPlane &P)

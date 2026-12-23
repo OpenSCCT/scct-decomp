@@ -3,61 +3,7 @@
 // The two functions sit in the actor's virtual table, so they keep the plain calling convention.
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector &operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-    FVector &operator-=(const FVector &V)
-    {
-        X -= V.X;
-        Y -= V.Y;
-        Z -= V.Z;
-        return *this;
-    }
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords(const FCoords &C) : Origin(C.Origin), XAxis(C.XAxis), YAxis(C.YAxis), ZAxis(C.ZAxis) {}
-    FCoords &operator*=(const FVector &Point)
-    {
-        Origin -= Point;
-        return *this;
-    }
-    FCoords &operator/=(const FVector &Point)
-    {
-        Origin += Point;
-        return *this;
-    }
-    FCoords &operator*=(const FRotator &Rot);
-    FCoords operator*(const FVector &Point) const;
-    FCoords operator/(const FVector &Point) const;
-    FCoords operator*(const FRotator &Rot) const;
-    FCoords operator/(const FRotator &Rot) const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;
+#include "versus_core_math.h"
 
 // Engine.Actor; only the members the two frames read are named.
 class AActor {

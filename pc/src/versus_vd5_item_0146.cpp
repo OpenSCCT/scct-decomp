@@ -12,6 +12,7 @@
 
 #include "versus_build.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 void *appMemcpy(void *Dest, const void *Src, INT Count); // 0x40a0
 
@@ -71,8 +72,6 @@ template <class T> __declspec(noinline) TArray<T>::TArray(const TArray &Other)
 
 struct FUnnamed8_c3b00 { INT A, B; };
 struct FUnnamed6_c3b00 { _WORD A, B, C; };
-
-struct FVector { FLOAT X, Y, Z; };
 
 // 0x28-byte element.
 class UnnamedElem_c3b00

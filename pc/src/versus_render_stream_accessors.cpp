@@ -5,8 +5,7 @@
 // script class owns the stream; the layouts are the ones the drawing code of each class recovered.
 #include "versus_static_mesh_arrays.h"
 #include "versus_render_streams.h"
-
-struct FVector { FLOAT X, Y, Z; };
+#include "versus_core_math.h"
 
 #pragma pack(push, 4)
 

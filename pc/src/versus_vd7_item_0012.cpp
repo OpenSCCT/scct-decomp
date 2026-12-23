@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 #define RESULT_DECL void *const Result
 
@@ -23,32 +24,6 @@ class AERainVolume;
 class UERainPrimitive;
 class ULevel;
 struct FFrame;
-
-class FVector {
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
-};
-
-class FPlane : public FVector {
-public:
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-class FMatrix {
-public:
-    FPlane XPlane, YPlane, ZPlane, WPlane;
-    FPlane TransformFPlane(const FPlane &P) const;
-    FVector TransformFVector(const FVector &V) const
-    {
-        return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f));
-    }
-};
 
 struct FRainBounds {
     FVector Min, Max;

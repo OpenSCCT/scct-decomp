@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 
 struct FFrame;
@@ -12,8 +13,6 @@ public:
 };
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
 extern Native GNatives[];
-
-struct FVector { FLOAT X, Y, Z; };
 
 struct FFrame : public FOutputDevice {
     void *Node;

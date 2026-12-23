@@ -9,6 +9,7 @@
 #include "versus_mem_stack.h"
 #include "versus_scene_list.h"
 #include "versus_mem_mark.h"
+#include "versus_core_math.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -20,40 +21,7 @@ inline FLOAT appAbs(DOUBLE Value)
     return Result;
 }
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-};
-
-struct FSphere : public FPlane {
-    FSphere() {}
-};
-
-struct FBox {
-    FVector Min, Max;
-
-    // 0x81b80, an inline function that the original compiler kept out of line
-    __declspec(noinline) FVector GetCenter() const { return FVector((Min + Max) * 0.5f); }
-    FVector GetExtent() const { return (Max - Min) * 0.5f; }
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
+__declspec(noinline) inline FVector FBox::GetCenter() const { return FVector((Min + Max) * 0.5f); }
 
 class FArray {
 public:
@@ -373,10 +341,6 @@ public:
     INT InvisibleZone;
     DWORD StencilRef;
     struct FLevelRenderState *RenderState; // 0x1d4
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
 };
 
 class FCameraSceneNode : public FLevelSceneNode {

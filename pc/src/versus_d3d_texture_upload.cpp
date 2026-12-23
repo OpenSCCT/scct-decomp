@@ -3,7 +3,7 @@
 #include "versus_d3d_texture.h"
 #include "versus_canvas_materials.h"
 #include "versus_min_max.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 // The four helpers below are inline: retail keeps one copy of each out of line and Cache reloads

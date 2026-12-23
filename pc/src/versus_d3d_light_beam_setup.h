@@ -5,50 +5,12 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_d3d_shadow_globals.h"
+#include "versus_core_math.h"
 
 // versus_d3d_light_beam_setup.h -- the material setup that draws the beam of a spotlight
 //
 // The light's members carry the names of the script class Engine.Actor, and the lighting material's
 // those of Engine.EchelonLightingMaterial. The setup and function names are invented.
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-extern __declspec(dllimport) const FVector GMath_Zero;
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane operator*=(FLOAT Scale)
-    {
-        X *= Scale;
-        Y *= Scale;
-        Z *= Scale;
-        W *= Scale;
-        return *this;
-    }
-};
-
-struct FSphere : public FPlane {
-    FSphere() {}
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    static FMatrix Identity;
-};
-
-struct FColor {
-    DWORD DWColor;
-};
 
 FPlane FGetHSV(BYTE H, BYTE S, BYTE V);
 void appMemcpy(void *Dest, const void *Src, INT Count) throw();

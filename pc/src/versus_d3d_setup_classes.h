@@ -9,8 +9,7 @@
 
 #include "versus_d3d_setups.h"
 #include "versus_d3d_shadow_globals.h"
-
-extern const FVector *GMath_Zero;
+#include "versus_core_math.h"
 
 // FAKEMATCH: the original has one constructor of FModifierInfo. The retail link expands the first use
 // in a function and calls the out-of-line copy from later ones; this twin stands for the called uses.

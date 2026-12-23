@@ -4,40 +4,11 @@
 // the slot-to-name mapping is inferred from the vtable order and the bodies.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FSphere : public FPlane {
-    FSphere() {}
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
-};
-
-// Two-vector box (24 bytes; Versus copies it as six dwords).
-struct FBox {
-    FVector Min, Max;
-    FBox() {}
-    FBox(const FVector &A, const FVector &B);          // 0x81ad0, not part of this item
-    FBox &operator+=(const FVector &Other);            // 0x4f820
-};
 
 class AActor {
 public:
@@ -63,10 +34,6 @@ public:
 
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
-
-// Constant vectors read through pointers (imported data, as in item 0307).
-__declspec(dllimport) extern const FVector GMath_Zero;   // 0x10ccacc0
-__declspec(dllimport) extern const FVector GMath_UnitX;  // 0x10ccacc4
 
 // RVA 0x10ef10
 FBox UPrimitive::GetCollisionBoundingBox(const AActor *Owner)

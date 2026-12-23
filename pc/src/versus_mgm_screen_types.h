@@ -3,10 +3,11 @@
 #define VERSUS_MGM_SCREEN_TYPES_H
 
 #include "versus_build.h"
-#include "unreal_containers.h"
-#include "versus_mgm_menu_system.h"
+#include "versus_mgm_areas.h"
 
-// Names are invented.
+class USound;
+
+// Names are invented. The strings are the engine's: a file includes its container header first.
 
 // A page handler that the game owns: it holds one reference itself, which keeps the library from
 // deleting it.
@@ -33,6 +34,10 @@ public:
     void PopWidgetHandler(MgmWidget *Widget);
     void PopWidgetHandlers();
 
+    BYTE IsPageVisible() const;
+    void PlaySound(USound *Sound);
+    MgmChild *FindChild(const FString &Name);
+
     FString PackageName;
     FString PageName;
     MgmPackage *Package;
@@ -42,6 +47,26 @@ public:
     INT NumWidgetHandlers;
     INT NumPageHandlers;
     MgmWidget *HandledWidgets[MaxWidgetHandlers];
+};
+
+// A screen of the running game: it brings the match settings into the lobby and back.
+class MgmGameScreen : public MgmScreen {
+public:
+    MgmGameScreen(const FString &InPackageName, const FString &InPageName);
+    virtual void InitResources();
+    virtual void CloseScreen();
+    virtual void ApplyPlayerSettings();
+    virtual void ReadPlayerSettings();
+};
+
+// A page over the running game.
+class MgmHudPage : public MgmGameScreen {
+public:
+    MgmHudPage(const FString &InPackageName, const FString &InPageName);
+    virtual bool OnActivate(MgmPage *Shown);
+    virtual void InitResources();
+    virtual void CloseScreen();
+    virtual INT FindBoundKey(const TCHAR *Command);
 };
 
 extern MgmScreen *GMgmScreens[];

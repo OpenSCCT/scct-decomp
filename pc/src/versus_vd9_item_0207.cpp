@@ -7,6 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 #define RESULT_DECL void *Result
 
@@ -38,11 +39,6 @@ struct FFrame
 #define P_GET_OBJECT(cls, v) cls *v = 0; Stack.Step(Stack.Object, &v);
 #define P_GET_STRUCT(typ, v) typ v; Stack.Step(Stack.Object, &v);
 #define P_FINISH Stack.Code++;
-
-struct FColor
-{
-    BYTE B, G, R, A;
-};
 
 class UMaterial
 {

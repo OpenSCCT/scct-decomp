@@ -13,6 +13,7 @@
 #include "versus_core_unknown.h"
 #include "versus_core_globals.h"
 #include "versus_object_globals.h"
+#include "versus_core_math.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Data, const TCHAR *) { GMalloc->Free(Data); }
@@ -124,13 +125,6 @@ struct FMipmap : public FMipmapBase {
         Ar << Mip.DataArray;
         return Ar << Mip.USize << Mip.VSize << Mip.UBits << Mip.VBits;
     }
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : R(InR), G(InG), B(InB), A(InA) {}
 };
 
 struct FGuid;

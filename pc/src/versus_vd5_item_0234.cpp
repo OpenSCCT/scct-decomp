@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 #define RESULT_DECL void *const Result
 
@@ -23,22 +24,8 @@ struct FFrame;
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
 
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    // Member-wise copy: retail copies vectors one component at a time.
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    UBOOL Normalize();                          // RVA 0x4f7a0
-};
-
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 
 class UObject {
 public:

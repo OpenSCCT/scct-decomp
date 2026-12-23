@@ -286,7 +286,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
             UClass *GameClass = UObject::StaticLoadClass(AGameInfo::StaticClass(), 0, NAME_SBase,
                                                          NAME_None, NAME_SGameInfo, 0, 1,
                                                          PackageMap);
-            Info->Game = (AGameInfo *)GLevel->SpawnActor(GameClass, NAME_None, *GMath_Zero,
+            Info->Game = (AGameInfo *)GLevel->SpawnActor(GameClass, NAME_None, GMath_Zero,
                                                          FRotator(0, 0, 0), 0, 0, 0, 0, 0);
         }
 
@@ -390,7 +390,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
                             if (GLevel->Actors(j)
                                 && (GLevel->Actors(j)->Tag == Actor->AttachTag
                                     || GLevel->Actors(j)->GetFName() == Actor->AttachTag)) {
-                                Actor->SetBase(GLevel->Actors(j), *GMath_UnitZ, 0);
+                                Actor->SetBase(GLevel->Actors(j), GMath_UnitZ, 0);
                                 break;
                             }
                         }

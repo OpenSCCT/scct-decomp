@@ -3,6 +3,7 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 #include "versus_fast_math_tables.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -20,22 +21,6 @@ __declspec(noinline) BYTE appCeilLogTwo(DWORD Arg)
     BYTE Shift = Arg <= 0x10000 ? (Arg <= 0x100 ? 0 : 8) : (Arg <= 0x1000000 ? 16 : 24);
     return Shift + GCeilLogTable[Arg >> Shift];
 }
-
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    void SerializeCompressed(FArchive& Ar);
-};
-
-class FRotator
-{
-public:
-    INT Pitch, Yaw, Roll;
-    void SerializeCompressed(FArchive& Ar);
-};
 
 // RVA 0xdf840: UE2 FRotator::SerializeCompressed shape (free function to
 // match the vector one). Near: the linker passes Ar in ESI here, retail in EAX.

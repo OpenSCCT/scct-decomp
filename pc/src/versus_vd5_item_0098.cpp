@@ -6,28 +6,12 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 inline FLOAT appFrand() { return rand() * (1.0f / 32767.0f); }
 
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT S) const { return FVector(X * S, Y * S, Z * S); }
-};
-struct FBox { FVector Min, Max; };
-
-// Random range; this build stores the upper bound first.
-struct FRange {
-    FLOAT Max, Min;
-    FLOAT GetRand() const { return Min + (Max - Min) * appFrand(); }
-};
-struct FRangeVector {
-    FRange X, Y, Z;
-    FVector GetRand() const;
-};
+inline FLOAT FRange::GetRand() const { return Max + (Min - Max) * appFrand(); }
 // 0xaf050 (work item 0100); defined here so the LTCG link gives its callers the
 // retail register convention (this in ESI, return slot in EDI).
 FVector FRangeVector::GetRand() const

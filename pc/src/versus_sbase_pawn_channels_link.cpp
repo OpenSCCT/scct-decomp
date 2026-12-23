@@ -3,6 +3,7 @@
 //
 // Never a unit of its own: retail has these at 0xc0d50, 0xb5910, 0xc01f0 and 0xb6f40, and passes
 // their arguments in registers.
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_sbase_pawn_animation.h"
 
 // Gives an array of channels no more storage than it needs.

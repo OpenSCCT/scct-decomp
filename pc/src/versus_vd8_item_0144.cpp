@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -17,12 +18,6 @@ class UClass;
 class UCanvas;
 class UMaterial;
 class UGUIStyles;
-
-struct FColor {
-    BYTE R, G, B, A;
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : R(InR), G(InG), B(InB), A(InA) {}
-};
 
 template<class T>
 class TArray {

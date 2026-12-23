@@ -1,6 +1,6 @@
 #include "versus_build.h"
 #include "versus_unreal_object.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 
 #include "versus_owning_arrays.h"
 #include "versus_memory_operators.h"
@@ -50,9 +50,6 @@ typedef char SparkData_size[sizeof(FParticleSparkData) == 0x20 ? 1 : -1];
 typedef char SparkEmitter_size[sizeof(USparkEmitter) == 0x424 ? 1 : -1];
 
 class AActor;
-
-struct FRange { FLOAT Min, Max; };
-struct FRangeVector { FRange X, Y, Z; };
 
 struct FParticleBeamEndPoint {
     FName ActorTag;

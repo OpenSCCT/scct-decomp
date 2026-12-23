@@ -8,24 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    FRotator operator+(const FRotator &R) const { return FRotator(Pitch + R.Pitch, Yaw + R.Yaw, Roll + R.Roll); }
-};
-
-struct FBox { FVector Min, Max; };
+#include "versus_core_math.h"
 
 template <class T> inline T Clamp(const T X, const T Min, const T Max)
 {

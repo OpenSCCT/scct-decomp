@@ -6,27 +6,10 @@
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(struct FFrame &Stack, RESULT_DECL);
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-// Imported/pointer zero vector used as default Extent and initial FCheckResult vectors.
-extern __declspec(dllimport) const FVector GZeroVector;
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
 
 struct FGuid;
 class UClass;
@@ -180,7 +163,7 @@ struct FCheckResult {
     BYTE          unk_34[0x4];
 
     FCheckResult(FLOAT InTime, FCheckResult *InNext = 0)
-        : Next(InNext), Actor(0), Location(GZeroVector), Normal(GZeroVector),
+        : Next(InNext), Actor(0), Location(GMath_Zero), Normal(GMath_Zero),
           Primitive(0), Time(InTime), Item(0), Material(0) {}
 };
 
@@ -188,7 +171,7 @@ class ULevel {
 public:
     UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
                           const FVector &Start, DWORD TraceFlags,
-                          const FVector &Extent = GZeroVector);
+                          const FVector &Extent = GMath_Zero);
     AActor *SpawnActor(UClass *Class, FName InName, const FVector &Location,
                        const FRotator &Rotation, AActor *Template, UBOOL bNoCollisionFail,
                        UBOOL bRemoteOwned, AActor *Owner, APawn *Instigator);
@@ -241,7 +224,7 @@ void AActor::execTrace(FFrame &Stack, RESULT_DECL)
     P_GET_VECTOR(TraceEnd);
     P_GET_VECTOR_OPTX(TraceStart, Location);
     P_GET_UBOOL_OPTX(bTraceActors, bCollideActors);
-    P_GET_VECTOR_OPTX(Extent, GZeroVector);
+    P_GET_VECTOR_OPTX(Extent, GMath_Zero);
     P_GET_OBJECT_REF(UMaterial, Material);
     P_GET_INT_REF(HitInfo);
     P_FINISH;
@@ -274,7 +257,7 @@ void AActor::execFastTrace(FFrame &Stack, RESULT_DECL)
     P_FINISH;
 
     FCheckResult Hit(1.0f);
-    GetLevel()->SingleLineCheck(Hit, this, TraceEnd, TraceStart, TRACE_World | TRACE_StopAtFirstHit, GZeroVector);
+    GetLevel()->SingleLineCheck(Hit, this, TraceEnd, TraceStart, TRACE_World | TRACE_StopAtFirstHit, GMath_Zero);
     *(DWORD *)Result = (Hit.Actor == 0);
 }
 

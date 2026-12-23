@@ -10,6 +10,7 @@
 #include "versus_unreal_object.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
@@ -35,37 +36,9 @@ public:
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector SafeNormal() const;     // 0x50d30
-    friend FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
-};
+inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 
-struct FBox
-{
-    FVector Min, Max;
-    FBox() {}
-    FBox(const FVector &InMin, const FVector &InMax);   // 0x81ad0
-    FBox &operator+=(const FVector &Other);            // 0x4f820
-    UBOOL IsValid() const { return Min.X - Max.X != 1.f; }
-    FBox ExpandBy(FLOAT W) const;                      // 0x81a70
-};
-
-struct FRange
-{
-    FLOAT Min, Max;
-    FLOAT GetMax() const { return ::Max(Min, Max); }
-};
-
-struct FRangeVector
-{
-    FRange X, Y, Z;
-};
+inline FLOAT FRange::GetMax() const { return ::Max(Min, Max); }
 
 // 32-byte record serialized at 0x86b40 (name unknown).
 struct UnnamedStruct_86b40
@@ -174,8 +147,6 @@ INT USpriteEmitter::UpdateParticles(FLOAT DeltaTime)
 
 // ---- Not part of this item: callees defined so LTCG gives them their retail
 // register conventions (copied from items 0116, 0184 and 0307).
-extern const FVector GMath_UnitX;
-extern const FVector GMath_Zero;
 
 // RVA 0x1ea40 (archive in ESI, index in EDI).
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)

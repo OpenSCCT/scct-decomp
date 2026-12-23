@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_object_globals.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) INT __cdecl _wcsnicmp(const TCHAR *, const TCHAR *, unsigned int);
@@ -183,11 +184,6 @@ public:
         }
         return Add(InKey, InValue);
     }
-};
-
-struct FColor
-{
-    BYTE B, G, R, A;
 };
 
 struct FStatGraphLine

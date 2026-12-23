@@ -20860,23 +20860,44 @@
       "src/versus_ubi_link.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
-      "src/versus_windows_sockets.h"
+      "src/versus_windows_sockets.h",
+      "src/versus_ubi_connect_elem.h",
+      "src/versus_cl_message_queue.h",
+      "src/versus_cl_message.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_stlport_tree.h",
+      "src/versus_stlport_string.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_data_serialize.h",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_datagram_socket.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_tcp_protocol.h",
+      "src/versus_ubi_fifo.h"
     ],
-    "rebuilt_symbol": "??0clSRPGSConnect@@QAE@PAVclSRProtocol@@HHHH@Z",
+    "rebuilt_symbol": "??0clSRPGSConnect@@QAE@PAVclSRProtocol@@IEEH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_ubi_reliable_link_6gxgzzp4.obj src/versus_ubi_reliable_link.cpp",
     "identification": "The ubi.com library's message connection over its reliable protocol. The type information behind the vtables 0x10bf1f20, 0x10bf1f3c, 0x10bf1f50 and 0x10bf1f7c names the classes clSRPGSConnect, clSRPGSClient, clSRPClient and clSRProtocol. The connection calls the protocol through the 12-byte pointers to members of a class with a virtual base at 0x138, 0x144, 0x150 and 0x15c, whose spacing shows 4-byte packing. The member and function names are invented.",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L3634": {
+      "$L10653": {
         "va": 280802410,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -20888,7 +20909,7 @@
         "va": 280960816,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "??0clConnectElem@@QAE@PAXHHHHH@Z": {
+      "??0clConnectElem@@QAE@PAVclTCPClient@@PAVUbiDatagramSocket@@IEEH@Z": {
         "va": 280351264,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -20909,7 +20930,20 @@
     },
     "match": {
       "bytes_sha256": "8d4d15397698bd1a3f39a26921e22b314c87402f2857cf331a4246e743d8c832",
-      "inputs_sha256": "38d07b2e80730426c0e17b3835ecc22a5626b8a1a34da088123c871f3fc57e01"
+      "inputs_sha256": "729bad8cba970e8ec09342b813d3ba27ca87d22eb754a126003afa5d786fe5fb"
+    },
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -20921,15 +20955,36 @@
       "src/versus_ubi_link.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
-      "src/versus_windows_sockets.h"
+      "src/versus_windows_sockets.h",
+      "src/versus_ubi_connect_elem.h",
+      "src/versus_cl_message_queue.h",
+      "src/versus_cl_message.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_stlport_tree.h",
+      "src/versus_stlport_string.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_data_serialize.h",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_datagram_socket.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_tcp_protocol.h",
+      "src/versus_ubi_fifo.h"
     ],
     "rebuilt_symbol": "??_GclSRPGSConnect@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -20958,7 +21013,20 @@
     },
     "match": {
       "bytes_sha256": "0fde8794a622d5e76a18829510db185c5cd94753a38a77dfb65336bd1d08151f",
-      "inputs_sha256": "8bcb55b43e29b1b048ab97991aa7f03a85aea823530c2a9da642723b98e7b46b"
+      "inputs_sha256": "87a06a59e09e13e7ba202b6a39984f8db972352bb2936c61c8c5c1a80dfaaad5"
+    },
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -20970,15 +21038,36 @@
       "src/versus_ubi_link.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
-      "src/versus_windows_sockets.h"
+      "src/versus_windows_sockets.h",
+      "src/versus_ubi_connect_elem.h",
+      "src/versus_cl_message_queue.h",
+      "src/versus_cl_message.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_stlport_tree.h",
+      "src/versus_stlport_string.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_data_serialize.h",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_datagram_socket.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_tcp_protocol.h",
+      "src/versus_ubi_fifo.h"
     ],
     "rebuilt_symbol": "??1clSRPGSConnect@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -20986,7 +21075,7 @@
     "identification": "The ubi.com library's message connection over its reliable protocol. The type information behind the vtables 0x10bf1f20, 0x10bf1f3c, 0x10bf1f50 and 0x10bf1f7c names the classes clSRPGSConnect, clSRPGSClient, clSRPClient and clSRProtocol. The connection calls the protocol through the 12-byte pointers to members of a class with a virtual base at 0x138, 0x144, 0x150 and 0x15c, whose spacing shows 4-byte packing. The member and function names are invented.",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L3665": {
+      "$L10684": {
         "va": 280802440,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -21015,7 +21104,20 @@
     },
     "match": {
       "bytes_sha256": "797232a4483dde7a9c2938e3f3fbb4eff13f2c588d9cb3c3359269cdfadc216b",
-      "inputs_sha256": "52425effadec7238bf49c08d11408be37f1344ae1ef8395a61c8c4632c93e50e"
+      "inputs_sha256": "91948e494d71b1dcc4aff1254920e067b7173c4fa4d33a077e44350c222387f1"
+    },
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -21027,15 +21129,36 @@
       "src/versus_ubi_link.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
-      "src/versus_windows_sockets.h"
+      "src/versus_windows_sockets.h",
+      "src/versus_ubi_connect_elem.h",
+      "src/versus_cl_message_queue.h",
+      "src/versus_cl_message.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_stlport_tree.h",
+      "src/versus_stlport_string.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_data_serialize.h",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_datagram_socket.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_tcp_protocol.h",
+      "src/versus_ubi_fifo.h"
     ],
     "rebuilt_symbol": "?Tick@clSRPGSConnect@@QAE_NXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -21064,7 +21187,20 @@
     },
     "match": {
       "bytes_sha256": "27f6ee43aa87d3caa7648bfb8999f98b360208d3855a0cff81708e3b110c27b2",
-      "inputs_sha256": "0e3c69a40db70f35cedaf626f52d66143cd3c01a1ce0198f2da3e673555c5b1b"
+      "inputs_sha256": "be1a10621f3b76e1d7dd6b93e0117119cf07b9932bbbaa2e1e7337a4d8ece790"
+    },
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -21076,15 +21212,36 @@
       "src/versus_ubi_link.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
-      "src/versus_windows_sockets.h"
+      "src/versus_windows_sockets.h",
+      "src/versus_ubi_connect_elem.h",
+      "src/versus_cl_message_queue.h",
+      "src/versus_cl_message.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_stlport_tree.h",
+      "src/versus_stlport_string.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_data_serialize.h",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_datagram_socket.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_tcp_protocol.h",
+      "src/versus_ubi_fifo.h"
     ],
     "rebuilt_symbol": "?Disconnect@clSRPGSConnect@@UAE_NXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -21103,7 +21260,20 @@
     },
     "match": {
       "bytes_sha256": "bf59bf69d2c47577cc8815e5ba688743aff5cc4d3affa8a2a56c6f0a2704f784",
-      "inputs_sha256": "8bf2695348390152218c8e738cb34b89311128c58983d8784bdc4fc0e6e8134e"
+      "inputs_sha256": "760d6a74d4a6478107c37582ecb3fb02a7d11cd73378cfb72f816cd7da800074"
+    },
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -21134,36 +21304,8 @@
     "id": "clsrpgsconnect-read-message",
     "offset": 2861616,
     "size": 60,
-    "inputs": [
-      "src/versus_ubi_reliable_link.cpp",
-      "src/versus_ubi_link.h",
-      "src/versus_srp_endpoint.h",
-      "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
-      "src/versus_srp_packet.h",
-      "src/versus_srp_owned_queue.h",
-      "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
-      "src/versus_ubi_socket.h",
-      "src/versus_windows_sockets.h"
-    ],
-    "rebuilt_symbol": "?ReadMessage@clSRPGSConnect@@UAEPAVclMessage@@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_ubi_reliable_link_6gxgzzp4.obj src/versus_ubi_reliable_link.cpp",
     "identification": "The ubi.com library's message connection over its reliable protocol. The type information behind the vtables 0x10bf1f20, 0x10bf1f3c, 0x10bf1f50 and 0x10bf1f7c names the classes clSRPGSConnect, clSRPGSClient, clSRPClient and clSRProtocol. The connection calls the protocol through the 12-byte pointers to members of a class with a virtual base at 0x138, 0x144, 0x150 and 0x15c, whose spacing shows 4-byte packing. The member and function names are invented.",
-    "coff_alignment": 16,
-    "link_bindings": {
-      "?Take@clRcvMsgQueue@@QAEPAVclMessage@@XZ": {
-        "va": 280372288,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?HandleKeyMessage@clConnectElem@@QAEXH@Z": {
-        "va": 280355856,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
@@ -21176,7 +21318,69 @@
     },
     "match": {
       "bytes_sha256": "4042f04eabe3d72d1ca19b6c81f095edd67967b9986589c5eef5a15ec71039ab",
-      "inputs_sha256": "d3aee2f9bd94f45b9a52a77d4eb9f457cd0ced45d23c1310b57351e96333bf0d"
+      "inputs_sha256": "e7f695a32fc5a5097bbd7503cc1138e51718a7ed687ca907d6499b6ed2dcf14c"
+    },
+    "inputs": [
+      "src/versus_ubi_reliable_link.cpp",
+      "src/versus_ubi_link.h",
+      "src/versus_srp_endpoint.h",
+      "src/versus_stlport_hashtable.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_srp_packet.h",
+      "src/versus_srp_owned_queue.h",
+      "src/versus_stlport_deque.h",
+      "src/versus_stlport_list.h",
+      "src/versus_ubi_socket.h",
+      "src/versus_windows_sockets.h",
+      "src/versus_ubi_connect_elem.h",
+      "src/versus_cl_message_queue.h",
+      "src/versus_cl_message.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_stlport_tree.h",
+      "src/versus_stlport_string.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_data_serialize.h",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_datagram_socket.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_tcp_protocol.h",
+      "src/versus_ubi_fifo.h"
+    ],
+    "rebuilt_symbol": "?GetMessage@clSRPGSConnect@@UAEPAVclMessage@@XZ",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_ubi_reliable_link_6gxgzzp4.obj src/versus_ubi_reliable_link.cpp",
+    "link_bindings": {
+      "?Take@clRcvMsgQueue@@QAEPAVclMessage@@XZ": {
+        "va": 280372288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?HandleKeyMessage@clConnectElem@@IAEXPBVclDataList@@@Z": {
+        "va": 280355856,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_alignment": 16,
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -21188,15 +21392,36 @@
       "src/versus_ubi_link.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
-      "src/versus_windows_sockets.h"
+      "src/versus_windows_sockets.h",
+      "src/versus_ubi_connect_elem.h",
+      "src/versus_cl_message_queue.h",
+      "src/versus_cl_message.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_stlport_tree.h",
+      "src/versus_stlport_string.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_data_serialize.h",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_datagram_socket.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_tcp_protocol.h",
+      "src/versus_ubi_fifo.h"
     ],
     "rebuilt_symbol": "?SendMessages@clSRPGSConnect@@QAE_NXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -21215,35 +21440,82 @@
     },
     "match": {
       "bytes_sha256": "aa9858bd9a48f9298b56c81fdc700eaa2c5498bf4b09ecd11de1e8177c73155b",
-      "inputs_sha256": "0f11de40450c7adc6bc21928a3ace5476fba8bc15937ca38aebdaa9edeb2a448"
+      "inputs_sha256": "13817838089952df33931bd55113952e127a041f5218306f1b290fd7332a8578"
+    },
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
     "id": "clsrpgsconnect-receive-messages",
     "offset": 2861808,
     "size": 479,
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "clSRPGSConnect::ReceiveMessages reads each whole message from the reliable protocol, builds a clGSMessage or clGameMessage by kind, decodes it and queues it. The class name is from the image's type information; the method name is invented from its role and its caller Tick. The inline helper DecodeMessage is inferred from the block order of the two switch cases; its name is invented.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz",
+        "/Zp4"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e5d05f3b4b0d4e1e7f63cb71d2575364e3d20afc2e2b7f417d14267121d28842",
+      "inputs_sha256": "a49b00df9ff738f6d2b098110d03b7664820f8fcbddb5991f4a57a7924e5d394"
+    },
     "inputs": [
       "src/versus_ubi_connect_receive.cpp",
       "src/versus_ubi_link.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
-      "src/versus_windows_sockets.h"
+      "src/versus_windows_sockets.h",
+      "src/versus_ubi_connect_elem.h",
+      "src/versus_cl_message_queue.h",
+      "src/versus_cl_message.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_stlport_tree.h",
+      "src/versus_stlport_string.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_data_serialize.h",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_datagram_socket.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_tcp_protocol.h",
+      "src/versus_ubi_fifo.h"
     ],
     "rebuilt_symbol": "?ReceiveMessages@clSRPGSConnect@@QAE_NXZ",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_ubi_connect_receive_6xgzzp4.obj src/versus_ubi_connect_receive.cpp",
-    "identification": "clSRPGSConnect::ReceiveMessages reads each whole message from the reliable protocol, builds a clGSMessage or clGameMessage by kind, decodes it and queues it. The class name is from the image's type information; the method name is invented from its role and its caller Tick. The inline helper DecodeMessage is inferred from the block order of the two switch cases; its name is invented.",
-    "coff_alignment": 16,
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_ubi_connect_receive_6gxgzzp4.obj src/versus_ubi_connect_receive.cpp",
     "link_bindings": {
-      "$L3608": {
+      "$L10558": {
         "va": 280802484,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -21255,7 +21527,7 @@
         "va": 280749152,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GetMessageSize@@YGHPBE@Z": {
+      "?GetSize@UbiMessageHeader@@SGKPAU1@@Z": {
         "va": 280358976,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -21263,11 +21535,11 @@
         "va": 279385296,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GetMessageKind@@YGHPBE@Z": {
+      "?GetMessageKind@@YGEPBE@Z": {
         "va": 280359024,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "??0clGameMessage@@QAE@PAVUbiKeyRing@@@Z": {
+      "??0clGameMessage@@QAE@PAVUbiMessageKeys@@@Z": {
         "va": 280367648,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -21283,28 +21555,28 @@
         "va": 279385360,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "??0clGSMessage@@QAE@PAVUbiKeyRing@@@Z": {
+      "??0clGSMessage@@QAE@PAVUbiMessageKeys@@@Z": {
         "va": 280359712,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?Add@clRcvMsgQueue@@QAE_NPAVclMessage@@@Z": {
+      "?Append@clRcvMsgQueue@@QAE_NPAVclMessage@@@Z": {
         "va": 280372160,
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz",
-        "/Zp4"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "e5d05f3b4b0d4e1e7f63cb71d2575364e3d20afc2e2b7f417d14267121d28842",
-      "inputs_sha256": "3de7ef314b7f211efc95ed2555069c05c0d52dbc3c94a7a3ed1b26250a9029c3"
+    "coff_alignment": 16,
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -21316,23 +21588,44 @@
       "src/versus_ubi_link.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
-      "src/versus_windows_sockets.h"
+      "src/versus_windows_sockets.h",
+      "src/versus_ubi_connect_elem.h",
+      "src/versus_cl_message_queue.h",
+      "src/versus_cl_message.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_stlport_tree.h",
+      "src/versus_stlport_string.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_data_serialize.h",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_datagram_socket.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_tcp_protocol.h",
+      "src/versus_ubi_fifo.h"
     ],
-    "rebuilt_symbol": "??0clSRPGSClient@@QAE@HHHH@Z",
+    "rebuilt_symbol": "??0clSRPGSClient@@QAE@IEEH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_ubi_reliable_link_6gxgzzp4.obj src/versus_ubi_reliable_link.cpp",
     "identification": "The ubi.com library's message connection over its reliable protocol. The type information behind the vtables 0x10bf1f20, 0x10bf1f3c, 0x10bf1f50 and 0x10bf1f7c names the classes clSRPGSConnect, clSRPGSClient, clSRPClient and clSRProtocol. The connection calls the protocol through the 12-byte pointers to members of a class with a virtual base at 0x138, 0x144, 0x150 and 0x15c, whose spacing shows 4-byte packing. The member and function names are invented.",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L3747": {
+      "$L10988": {
         "va": 280802506,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -21360,7 +21653,7 @@
         "va": 280960848,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "??0clSRPGSConnect@@QAE@PAVclSRProtocol@@HHHH@Z": {
+      "??0clSRPGSConnect@@QAE@PAVclSRProtocol@@IEEH@Z": {
         "va": 280733808,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -21381,7 +21674,20 @@
     },
     "match": {
       "bytes_sha256": "210f507267fce0ee63c2529d4608cba4415360f5bf8956d4edce199b40809666",
-      "inputs_sha256": "0dea6ccd8e44ed886927e1979ac1eca3bf40154d0817bfbb931820341bd4a06d"
+      "inputs_sha256": "4ef4a01ad4d9ec8d082e69bb94b3f100640c74298bee324f615497bb89723fca"
+    },
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -21462,17 +21768,38 @@
       "src/versus_ubi_link.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
-      "src/versus_windows_sockets.h"
+      "src/versus_windows_sockets.h",
+      "src/versus_ubi_connect_elem.h",
+      "src/versus_cl_message_queue.h",
+      "src/versus_cl_message.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_stlport_tree.h",
+      "src/versus_stlport_string.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_classes.h",
+      "src/versus_ubi_data_serialize.h",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_datagram_socket.h",
+      "src/versus_ubi_message_keys.h",
+      "src/versus_ubi_rsa_keys.h",
+      "src/versus_ubi_tcp_protocol.h",
+      "src/versus_ubi_fifo.h"
     ],
-    "rebuilt_symbol": "?Connect@clSRPGSClient@@UAE_NPBDGI@Z",
+    "rebuilt_symbol": "?Connect@clSRPGSClient@@UAE_NPBDGG@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_ubi_reliable_link_6gxgzzp4.obj src/versus_ubi_reliable_link.cpp",
     "identification": "The ubi.com library's message connection over its reliable protocol. The type information behind the vtables 0x10bf1f20, 0x10bf1f3c, 0x10bf1f50 and 0x10bf1f7c names the classes clSRPGSConnect, clSRPGSClient, clSRPClient and clSRProtocol. The connection calls the protocol through the 12-byte pointers to members of a class with a virtual base at 0x138, 0x144, 0x150 and 0x15c, whose spacing shows 4-byte packing. The member and function names are invented.",
@@ -21503,7 +21830,20 @@
     },
     "match": {
       "bytes_sha256": "23d42afb341d9d3d42e981158e3cdc919f2870f2172d0db7007e5eb444bbbab9",
-      "inputs_sha256": "e202e8323d14b5849dbabd17925648c7cbd01dffdbd42af7139c3ee8f156fb32"
+      "inputs_sha256": "76dcd83af2b03ee6c376d2ed95603bc707d11c53b306cba5f629cdf384cb3623"
+    },
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     }
   },
   {
@@ -21608,7 +21948,7 @@
     "coff_type_descriptors": true,
     "match": {
       "bytes_sha256": "92b84ccb0b83d36c257248281bf46957e9b3264514ddf65a04ed907a4a1298a5",
-      "inputs_sha256": "98718afb6837d270c018df3fb7d9466c775ed87163f57a5b963e305c0f2d5d36"
+      "inputs_sha256": "0323deaf5270a86962a651119328c2807cb97fcb5bf058d252a181ccdd94b9b3"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -21765,7 +22105,7 @@
     },
     "match": {
       "bytes_sha256": "2e6751d5b684f9d324f7c0a43b28c9bb707d0ce56716832e9fe15e8e002a4b7a",
-      "inputs_sha256": "9b17d88a6aa4d09fd97eb0b187ea5f549a4ac2aba8a82ebdff44bd8a03019728"
+      "inputs_sha256": "0dd9de3451daf39f727a9d0ade74561f8aaefd9139120bf849c469d677d044a6"
     },
     "inputs": [
       "src/versus_diagnostic_log.cpp",
@@ -21900,12 +22240,11 @@
       "src/versus_ubi_data_list.h",
       "src/versus_ubi_data_text.h",
       "src/versus_diagnostic_log.h",
-      "src/versus_diagnostic_text.h",
-      "src/versus_cldata.h"
+      "src/versus_diagnostic_text.h"
     ],
     "rebuilt_symbol": "?FormatTime@DiagnosticLog@@QAEPADPAD@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_diagnostic_log_6xgz.obj src/versus_diagnostic_log.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_diagnostic_log_6gxgz.obj src/versus_diagnostic_log.cpp",
     "identification": "The log of the ubi.com online library: its line format, the numbered old files and the message names around it are in the strings the functions print. Nothing names the class or its members, so all names are invented.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -21939,10 +22278,6 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "match": {
-      "bytes_sha256": "97e84949b0ba26a07bd021c8ed9cb6e67ffc7b5ffbb18e55f8f22289379af635",
-      "inputs_sha256": "8a23c102fa3e8774e1379c8fb43a504dd0e35442ad400475a145c766825dc045"
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
@@ -21951,6 +22286,10 @@
         "/GX",
         "/Gz"
       ]
+    },
+    "match": {
+      "bytes_sha256": "97e84949b0ba26a07bd021c8ed9cb6e67ffc7b5ffbb18e55f8f22289379af635",
+      "inputs_sha256": "6bb478c6ef5884ff852624fd0730b1adda9855a3ec6c66b6c5ea0bdda3e3b317"
     }
   },
   {
@@ -21977,12 +22316,11 @@
       "src/versus_ubi_data_list.h",
       "src/versus_ubi_data_text.h",
       "src/versus_diagnostic_log.h",
-      "src/versus_diagnostic_text.h",
-      "src/versus_cldata.h"
+      "src/versus_diagnostic_text.h"
     ],
     "rebuilt_symbol": "?IsLogged@DiagnosticLog@@QAE_NH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_diagnostic_log_6xgz.obj src/versus_diagnostic_log.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_diagnostic_log_6gxgz.obj src/versus_diagnostic_log.cpp",
     "identification": "The log of the ubi.com online library: its line format, the numbered old files and the message names around it are in the strings the functions print. Nothing names the class or its members, so all names are invented.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -21998,10 +22336,6 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "ca0625037b1b1a97fe0e7daa8f801e5b0db5bbd220b51ec93c8587f02a80d582",
-      "inputs_sha256": "d45ccffd390503b16bfb1b640af1b66f06484f5078f4cf96add244c8cdfac20d"
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
@@ -22010,6 +22344,10 @@
         "/GX",
         "/Gz"
       ]
+    },
+    "match": {
+      "bytes_sha256": "ca0625037b1b1a97fe0e7daa8f801e5b0db5bbd220b51ec93c8587f02a80d582",
+      "inputs_sha256": "3268fa9ae0c72fce135dd363a98a1cacdb49359c3fc84a6c647203343dcb5d65"
     }
   },
   {
@@ -22036,12 +22374,11 @@
       "src/versus_ubi_data_list.h",
       "src/versus_ubi_data_text.h",
       "src/versus_diagnostic_log.h",
-      "src/versus_diagnostic_text.h",
-      "src/versus_cldata.h"
+      "src/versus_diagnostic_text.h"
     ],
     "rebuilt_symbol": "?Open@DiagnosticLog@@QAEXE@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_diagnostic_log_6xgz.obj src/versus_diagnostic_log.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_diagnostic_log_6gxgz.obj src/versus_diagnostic_log.cpp",
     "identification": "The log of the ubi.com online library: its line format, the numbered old files and the message names around it are in the strings the functions print. Nothing names the class or its members, so all names are invented.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -22079,10 +22416,6 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "match": {
-      "bytes_sha256": "812ca368d3390dc6e23838afe2c60eac7c6f8053ed7d1856b0767e1532bf6059",
-      "inputs_sha256": "e4263cb99056eed65e31214d9023b8572d509ffb7f2b114b21e826285c810012"
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
@@ -22091,6 +22424,10 @@
         "/GX",
         "/Gz"
       ]
+    },
+    "match": {
+      "bytes_sha256": "812ca368d3390dc6e23838afe2c60eac7c6f8053ed7d1856b0767e1532bf6059",
+      "inputs_sha256": "10b42fcbad41938ab4be6b394fb9e4d6e9696aa748e583856de22bb4562cf0ba"
     }
   },
   {
@@ -22117,12 +22454,11 @@
       "src/versus_ubi_data_list.h",
       "src/versus_ubi_data_text.h",
       "src/versus_diagnostic_log.h",
-      "src/versus_diagnostic_text.h",
-      "src/versus_cldata.h"
+      "src/versus_diagnostic_text.h"
     ],
     "rebuilt_symbol": "?Rotate@DiagnosticLog@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_diagnostic_log_6xgz.obj src/versus_diagnostic_log.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_diagnostic_log_6gxgz.obj src/versus_diagnostic_log.cpp",
     "identification": "The log of the ubi.com online library: its line format, the numbered old files and the message names around it are in the strings the functions print. Nothing names the class or its members, so all names are invented.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -22176,10 +22512,6 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "match": {
-      "bytes_sha256": "840135a3729a632e926daa5198a358935da0d8be6a1496a46b703a135ed17ece",
-      "inputs_sha256": "11f45ed5b48c3d8d9da739f98dd4c9fd81ef1566db57946c811a7631fb2e9f19"
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
@@ -22188,6 +22520,10 @@
         "/GX",
         "/Gz"
       ]
+    },
+    "match": {
+      "bytes_sha256": "840135a3729a632e926daa5198a358935da0d8be6a1496a46b703a135ed17ece",
+      "inputs_sha256": "4daa63b1cfd7f449ee5235557df6d0ce601f6a190374973d546a108b0adaef15"
     }
   },
   {
@@ -22207,7 +22543,7 @@
     },
     "match": {
       "bytes_sha256": "58463d7f3419793a7dfc0a39c24f0b26f82e178cd2224dcf1794832559d9dce1",
-      "inputs_sha256": "8c5eff23298df242b484f10888e9a067f39bd07ee3f4a652ce301b7b419d869a"
+      "inputs_sha256": "cb0f05afe118812d2f1850921879de883d55f8f3e65538dd12fa51c1f75043fb"
     },
     "inputs": [
       "src/versus_diagnostic_log.cpp",
@@ -22949,7 +23285,7 @@
     "identification": "The logger passes its one-byte message ID and text output at 0x10bbb6cd and 0x10bbba52. Its 130 named arms and unsigned decimal fallback are reconstructed. The brackets and labels are appended while formatting diagnostic text. The source uses descriptive owner and method names. The compiler-generated jump table and its byte-indexed selector are authenticated beyond the return and excluded from code credit.",
     "match": {
       "bytes_sha256": "9da9cbf8081066c7d42bddb3e60300f49d7ccbe1e657f73316dda0639247988f",
-      "inputs_sha256": "932bccf832f20591f041e3c62cf8f85fc0fb2b37091b4c678c5fe6d61970e74a"
+      "inputs_sha256": "c5cc3d3d83f22363b38584a5a53fde279bd7bde8508ea53d0307374eb395f8bd"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -23281,7 +23617,7 @@
     "identification": "The logger passes its two-byte lobby ID and the same output object at 0x10bbb8f3 and 0x10bbb963. Its 63 named arms and unsigned decimal fallback are reconstructed. The brackets and labels are appended while formatting diagnostic text. The source uses descriptive owner and method names. The compiler-generated jump table and its byte-indexed selector are authenticated beyond the return and excluded from code credit.",
     "match": {
       "bytes_sha256": "895033ae8cca9b540f00f545aa61ecdf5239034047d71533f801b49dff58c38b",
-      "inputs_sha256": "df4b58a4a4cbc3886767fec233c89baca00b5d0fa6ed5ce8874e7218406560a1"
+      "inputs_sha256": "7ea86499bf982a31b1dbb17baf01ae171f38197a473ae39ebf2b37cc80240ca7"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -23405,7 +23741,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "af8c39e752c892e15edffb617d9b5d16d23f141a60525b0ac31285b4ee74eee2",
-      "inputs_sha256": "48c94b85a335c1fd20f6c8c2be068a32fa0fc447b3b4761777ea228841571c16"
+      "inputs_sha256": "3a5efe7ff2a3ccd17d5e7d6927fe626224fbd23216d404258b15ff9c57cf12c7"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -23469,7 +23805,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "40ae33b608abe646e1f087cee7c6cdf5b0867988ffe3f0973c043d34e6e1c813",
-      "inputs_sha256": "4c4c7c4c066fd4dec1e6afeeed66fc662f83b40b8aa9dd5a8411426cbe0b6e9d"
+      "inputs_sha256": "5ff62496620e10fca83584021eec741cc6dd56d13a7aaf800224cf4561c9bdf7"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -23518,33 +23854,12 @@
       "src/versus_ubi_data_list.h",
       "src/versus_ubi_data_text.h",
       "src/versus_diagnostic_log.h",
-      "src/versus_diagnostic_text.h",
-      "src/versus_cldata.h"
+      "src/versus_diagnostic_text.h"
     ],
     "rebuilt_symbol": "?push_back@?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@QAEXD@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_diagnostic_log_6xgz.obj src/versus_diagnostic_log.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_diagnostic_log_6gxgz.obj src/versus_diagnostic_log.cpp",
     "identification": "push_back of the library's STLport string over its own allocator; it reserves through 0x272450 and the log's formatter adds blanks with it. The name is the library's.",
-    "coff_alignment": 16,
-    "link_bindings": {
-      "?reserve@?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@QAEXI@Z": {
-        "va": 280437840,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
-    "match": {
-      "bytes_sha256": "02d83e49804bb0efc87445f673cdd2c4181e50414c5c1ced776bd3d8642f8bb7",
-      "inputs_sha256": "5e812bddd48f8f3c3c0bbf3079fd510a137c954e4e1294271caa7d9980cf5cab"
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz"
-      ]
-    },
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -23557,35 +23872,71 @@
       "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
       "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?reserve@?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@QAEXI@Z": {
+        "va": 280437840,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "02d83e49804bb0efc87445f673cdd2c4181e50414c5c1ced776bd3d8642f8bb7",
+      "inputs_sha256": "97e8b428565cfcd8f67adfacb536a48513757c6a44225ba9227fa4b3877a4ca0"
     }
   },
   {
     "id": "versus-sr-protocol-construct",
     "offset": 2875696,
     "size": 525,
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "identification": "The class is the one whose destructor prints Delete SRProtocol, in the ubi.com reliable UDP library; found by its vtable, its handlers and the header flags it writes. All member names are invented.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz",
+        "/Zp4"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8f3977c92180f9a0361708aa6089ee7c08f702de60fd4dbcb42cf59d885afd20",
+      "inputs_sha256": "ad4ef1f7b82a4ef07633dcb1ce5376c5bb9b835f67a9994256bdad0409bf62e2"
+    },
     "inputs": [
       "src/versus_sr_protocol.cpp",
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
     ],
     "rebuilt_symbol": "??0SRProtocol@@QAE@XZ",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_sr_protocol_6gxgzzp4.obj src/versus_sr_protocol.cpp",
-    "identification": "The class is the one whose destructor prints Delete SRProtocol, in the ubi.com reliable UDP library; found by its vtable, its handlers and the header flags it writes. All member names are invented.",
-    "coff_alignment": 16,
     "link_bindings": {
-      "$L4558": {
+      "$L5766": {
         "va": 280802917,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -23609,11 +23960,11 @@
         "va": 280960932,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "??_8?$TSrpVector@USrpWindowSlot@@@@7B@": {
+      "??_8?$vector@USrpWindowSlot@@@ExtAlloc@@7B@": {
         "va": 280960924,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "??0?$record_vector_base@USrpWindowSlot@@V?$allocator@USrpWindowSlot@@@_STL@@@_STL@@QAE@ABV?$allocator@USrpWindowSlot@@@1@@Z": {
+      "??0?$_Vector_base@USrpWindowSlot@@V?$Allocator@USrpWindowSlot@@@ExtAlloc@@@_STL@@QAE@ABV?$Allocator@USrpWindowSlot@@@ExtAlloc@@@Z": {
         "va": 280278592,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -23621,7 +23972,7 @@
         "va": 280960916,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "??0?$deque_base@GV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@I@Z": {
+      "??0?$deque_base@GV?$Allocator@G@ExtAlloc@@@_STL@@QAE@ABV?$Allocator@G@ExtAlloc@@I@Z": {
         "va": 280756176,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -23638,19 +23989,10 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz",
-        "/Zp4"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "8f3977c92180f9a0361708aa6089ee7c08f702de60fd4dbcb42cf59d885afd20",
-      "inputs_sha256": "067ad5422e39a9264937a0e3d610b83f9968039a3decf62eadabb01d3a8b1c40"
+    "coff_alignment": 16,
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -23662,13 +24004,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -23700,7 +24045,11 @@
     },
     "match": {
       "bytes_sha256": "9218c62eb1f43e111076caf6b044e99deeb9d0b46a764da0b2d93f4a0af6a6a8",
-      "inputs_sha256": "a19b70f4520ccc251cca01d59c70c0d5ed004cca7f3f4d332f4712696b0762aa"
+      "inputs_sha256": "d5878f74f6a1f82dfa54acaface9b236071b67d843aa62ee6718101397addf26"
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -23818,13 +24167,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -23835,7 +24187,7 @@
     "identification": "class SRProtocol of the ubi.com reliable UDP library, named by the text its destructor prints; member names are invented.",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L4180": {
+      "$L5388": {
         "va": 280803038,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -23855,11 +24207,11 @@
         "va": 278302496,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "??1?$deque@GV?$allocator@G@_STL@@@_STL@@QAE@XZ": {
+      "??1?$deque@GV?$Allocator@G@ExtAlloc@@@_STL@@QAE@XZ": {
         "va": 280755824,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "??1?$record_vector@USrpWindowSlot@@V?$allocator@USrpWindowSlot@@@_STL@@@_STL@@QAE@XZ": {
+      "??1?$vector@USrpWindowSlot@@V?$Allocator@USrpWindowSlot@@@ExtAlloc@@@_STL@@QAE@XZ": {
         "va": 280755712,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -23884,7 +24236,11 @@
     },
     "match": {
       "bytes_sha256": "6f56995b1d8dac0a7c3bec2378ecfcc54496398532c176dd4e529732eeff55fc",
-      "inputs_sha256": "f67eed2ac8a5349f6cd8b43e8a6f56f0924b741587ea38cc9345f5315929ec7b"
+      "inputs_sha256": "0b62ff3de65e95435b12fe5cd5e0eb7c3cb198a0b054bde3d6a9556ac9527fa9"
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -23896,13 +24252,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -23924,7 +24283,7 @@
     },
     "match": {
       "bytes_sha256": "16d51ab24fb3f7c5e41d59088c7e88d7e7d2404b20af6c0440e105831840b027",
-      "inputs_sha256": "67800fced68aa87cbf384b75d4757914628b1c5b99de336268a8a6e5b5a2e150"
+      "inputs_sha256": "c148dc9866293b422fd03fe39437702fa8afaa9924e30aa738217d87ae73bf3b"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -23935,6 +24294,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -23946,13 +24309,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -23969,7 +24335,7 @@
     },
     "match": {
       "bytes_sha256": "2a53222f2a99db1bd4c671cedec37c1955c73591af2de004e922d5fcb4073703",
-      "inputs_sha256": "e6daf5307a2643cc5951a861bcd75bf91419e77c76bdfe72c4b41bb2bcf3bc1a"
+      "inputs_sha256": "ebd9aab2a5aa2edc9110c87526922f85ac036e17e54a707bf938c35d51d472c6"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -23980,6 +24346,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24025,13 +24395,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24053,7 +24426,7 @@
     },
     "match": {
       "bytes_sha256": "a212f8b805fa33977c44bd9ac55567122cd5ad4ca0212acbbf4d1ccfff627f62",
-      "inputs_sha256": "9e056fe14141c2de4e039c063ee578417956978a9b0525f577a50ad177ad1e4d"
+      "inputs_sha256": "7c3617335ef0ec109c4be91e4188b08179512952d3979bc5cc2a1528d6d9b974"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -24064,6 +24437,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24075,13 +24452,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24111,7 +24491,7 @@
     },
     "match": {
       "bytes_sha256": "1c0cae8151fe2c802907fcad671c6c184dfee262c414ec76e826dd12f1352ee3",
-      "inputs_sha256": "b9061e1d2e0db1b0dd6d24d4885bb9c5984f70891dd10476080cdc622152ec14"
+      "inputs_sha256": "ff92135fc2752cc78edfad7ac65bf150e614fefa54650a0406cefc9e57e0d7c4"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -24122,6 +24502,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24133,13 +24517,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24181,7 +24568,7 @@
     },
     "match": {
       "bytes_sha256": "67922b2fea2307392970d3244a282c512fe5b4469bf69275c06509686effe842",
-      "inputs_sha256": "7ada3747cf86e19bf99198b97d045a305e518f967248367aceb8b5af491f1738"
+      "inputs_sha256": "3654c66ef2bf45fa92ad84bc87113f52dbf5edf661b476081d53f6063078cedf"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -24192,6 +24579,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24203,13 +24594,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24235,7 +24629,7 @@
     },
     "match": {
       "bytes_sha256": "18fc6a8e20a0db9e65d9414b86db24d69439496e6900f0b1ceb0943fc1a8aba1",
-      "inputs_sha256": "cde599d3bdf68234dbee410b1f2a28eeae28bba199b629dfe6cb25fae3b4a135"
+      "inputs_sha256": "1a32020308352bbe137936627e725a1c33186cbc366b78534131b2bc9af4680d"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -24246,6 +24640,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24257,13 +24655,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24274,7 +24675,7 @@
     "identification": "The class is the one whose destructor prints Delete SRProtocol, in the ubi.com reliable UDP library; found by its vtable, its handlers and the header flags it writes. All member names are invented.",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L5423": {
+      "$L6627": {
         "va": 280803066,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -24319,7 +24720,11 @@
     },
     "match": {
       "bytes_sha256": "4665a9f16a29be12da798f9c2ba47c88d4de02b001771962205d306aff450b58",
-      "inputs_sha256": "741fa205ea48322179e8fa133567b53a29c7bf4ea0cfbdbc74784701b5bec255"
+      "inputs_sha256": "ecb0286c579222ea39f4299fdf6a86883afcc549a66ad62a8fd4b29575d84284"
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24331,13 +24736,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24356,7 +24764,7 @@
         "va": 280753536,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?erase@?$list@PAVSrpPacket@@V?$allocator@PAVSrpPacket@@@_STL@@@_STL@@QAE?AU?$list_iterator@PAVSrpPacket@@@2@U32@@Z": {
+      "?erase@?$list@PAVSrpPacket@@V?$Allocator@PAVSrpPacket@@@ExtAlloc@@@_STL@@QAE?AU?$_List_iterator@PAVSrpPacket@@U?$_Nonconst_traits@PAVSrpPacket@@@_STL@@@2@U32@@Z": {
         "va": 280756144,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -24392,7 +24800,7 @@
         "va": 280757840,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?push_back@?$deque@GV?$allocator@G@_STL@@@_STL@@QAEXABG@Z": {
+      "?push_back@?$deque@GV?$Allocator@G@ExtAlloc@@@_STL@@QAEXABG@Z": {
         "va": 280756032,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -24403,7 +24811,7 @@
     },
     "match": {
       "bytes_sha256": "d98f3f3d7d5259a4030fe1d9eddd74311bff8317284f465c3e3ff5ba604fd375",
-      "inputs_sha256": "c05e5fcb3bd68a146fd693e728363d54120dd452681292cc334d813aa24b3693"
+      "inputs_sha256": "ab6ef10b68af92317009c2e85ae46e711d2c717ee0fe9930bd0b44f7711ca018"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -24414,6 +24822,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24425,13 +24837,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24457,7 +24872,7 @@
     },
     "match": {
       "bytes_sha256": "b8788da4a9731dddffbcb9ed99120fefa81aacd003d3245e17845cbc6d3f969f",
-      "inputs_sha256": "493e1d9e09b23283145d1091a5b11abcc6951fd294e897b15a954b79af2cc96a"
+      "inputs_sha256": "45ca8fae43f6209d87b325152c56978e0f95f2831b4329a599e71660d8977d9c"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -24468,6 +24883,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24479,13 +24898,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24500,7 +24922,7 @@
         "va": 280762320,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?erase@?$list@PAVSrpPacket@@V?$allocator@PAVSrpPacket@@@_STL@@@_STL@@QAE?AU?$list_iterator@PAVSrpPacket@@@2@U32@@Z": {
+      "?erase@?$list@PAVSrpPacket@@V?$Allocator@PAVSrpPacket@@@ExtAlloc@@@_STL@@QAE?AU?$_List_iterator@PAVSrpPacket@@U?$_Nonconst_traits@PAVSrpPacket@@@_STL@@@2@U32@@Z": {
         "va": 280756144,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -24540,7 +24962,7 @@
         "va": 280757840,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?push_back@?$deque@GV?$allocator@G@_STL@@@_STL@@QAEXABG@Z": {
+      "?push_back@?$deque@GV?$Allocator@G@ExtAlloc@@@_STL@@QAEXABG@Z": {
         "va": 280756032,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -24551,7 +24973,7 @@
     },
     "match": {
       "bytes_sha256": "99f4b25c54874144261d0bb7ca134a410609b4907aa618a0db53d331f3274db0",
-      "inputs_sha256": "b62edd7a02d94e1d94e100f8c6364d0560d5727c547a335efb182573916a7551"
+      "inputs_sha256": "5ae71663081d6a3ba3bd72679b6a5cfb319676c3b23d7ac3f6db4459c2a24174"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -24562,6 +24984,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24573,13 +24999,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24611,7 +25040,11 @@
     },
     "match": {
       "bytes_sha256": "7ceabeb9614dfe62dd2e14375625381e871578ea28689649a0b19cf7e3b353da",
-      "inputs_sha256": "e1e76dda3b1fe9d63c76943d9b4818f8be795c305cb0509d10a2468c49f48377"
+      "inputs_sha256": "1a335c6eee8ee01fb9f01075041039e08fc124bdd75022d096285f1a4e1b59ed"
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24623,13 +25056,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24641,7 +25077,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "851848c422fe7b788b854e4015139923378de509709d8ed485b23874749dee59",
-      "inputs_sha256": "92618d99768b90ff3b98823a68855254ff4172f0d2b25571eb2539b7de933900"
+      "inputs_sha256": "a24779fa1131f54d230ebd74ace9c5a1f04e64fa4e3f497fff456a968fee8c9c"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -24652,6 +25088,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24663,13 +25103,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24684,7 +25127,7 @@
         "va": 280762320,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?erase@?$list@PAVSrpPacket@@V?$allocator@PAVSrpPacket@@@_STL@@@_STL@@QAE?AU?$list_iterator@PAVSrpPacket@@@2@U32@@Z": {
+      "?erase@?$list@PAVSrpPacket@@V?$Allocator@PAVSrpPacket@@@ExtAlloc@@@_STL@@QAE?AU?$_List_iterator@PAVSrpPacket@@U?$_Nonconst_traits@PAVSrpPacket@@@_STL@@@2@U32@@Z": {
         "va": 280756144,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -24720,7 +25163,7 @@
         "va": 280757840,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?push_back@?$deque@GV?$allocator@G@_STL@@@_STL@@QAEXABG@Z": {
+      "?push_back@?$deque@GV?$Allocator@G@ExtAlloc@@@_STL@@QAEXABG@Z": {
         "va": 280756032,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -24735,7 +25178,7 @@
     },
     "match": {
       "bytes_sha256": "aef9f2ba2ea642ef4320c1b50cc3f6597e34707e1ea9bbdc82fc81d722876210",
-      "inputs_sha256": "f4ab6eb04c4b278cf5b6fc75a7897a82431c0d6dbf88d4c58ac1ca9fc082ab36"
+      "inputs_sha256": "6db26f5141a2103f183373f1bbedd7ef8e70724bfb34b769e7e8b2bda9a4c3f9"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -24746,6 +25189,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24757,13 +25204,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24793,7 +25243,7 @@
     },
     "match": {
       "bytes_sha256": "dc760087a920afceef25bb97c8f849b28f1e0f6654d901ecfc0a9d644f3da824",
-      "inputs_sha256": "c4a9da4e6b7703270524fdc1f227a8017ac11c38161ab565634482f1c1404792"
+      "inputs_sha256": "effacf118dcd31dd13db822f5cbf91b2f73fe3f016cbd194861090213c794455"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -24804,6 +25254,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24815,13 +25269,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24853,7 +25310,11 @@
     },
     "match": {
       "bytes_sha256": "26fc18afcb9574639472d51957990e0c2d96b1e204d59f85aabd45dc04d58639",
-      "inputs_sha256": "87bf49c02bde1be4a18c3c924a43d2bd9edb43737a88d0645576a2ca97bb4f39"
+      "inputs_sha256": "824a7f8e3b33046da2ea2abe4026ab9ee6da5ccd85f93005da6e206ed608fc7a"
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24865,13 +25326,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24902,7 +25366,11 @@
     },
     "match": {
       "bytes_sha256": "4bf89422c39c614c40b0f6ac5e00a267c5765f3667fa83fa242e02ebfe2bc6c8",
-      "inputs_sha256": "28fb33fd88a0cf5f1a5fa7289aff6191972f6c20c7dc34772a2cb4ee0dde1d48"
+      "inputs_sha256": "324e20e666ef29789f88e34bf45f693b1db28d948629332a157f5af2c6164400"
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -24914,13 +25382,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -24954,7 +25425,7 @@
     },
     "match": {
       "bytes_sha256": "f4dcffbfb56721bca8bc09e0e94c314bbc025f0c000ca7f8d0f676bb2f5a9d70",
-      "inputs_sha256": "d806bb7e9002329992f025fa00ae2405682a8bcee52023ae1871d85d9236afca"
+      "inputs_sha256": "3caec933325cdd8fc19580aa12ff226aed62e0f11a87844b5270403db3f560f8"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -24965,6 +25436,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25010,13 +25485,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -25044,7 +25522,11 @@
     },
     "match": {
       "bytes_sha256": "de4b69868f576c63b90d50ba1900ff9df9dd4a15dacd8d58382507e6297c3b7e",
-      "inputs_sha256": "fba535f75b819e3d62863cb21f20a72e4d90258ef98092af234616b3bafe11fc"
+      "inputs_sha256": "e8a6c6c337a197c761d9c7d3f76cc56ad6b0968cf17b206addc590a5c2d0c110"
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25056,13 +25538,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -25100,7 +25585,7 @@
     },
     "match": {
       "bytes_sha256": "508fc9d161977239c99f3a7c9d34de030519440c637c121cea6b1ca335bf6870",
-      "inputs_sha256": "c7320e7d981916d52fffa6f563ca1a87230f242571899eacc94d8bbc91408cae"
+      "inputs_sha256": "343ac536590719eb3a616d4be7241cf70c4f5f137040c5ae8190a7e29b1f40c6"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -25111,6 +25596,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25122,13 +25611,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -25150,7 +25642,7 @@
     },
     "match": {
       "bytes_sha256": "73392a3eed3a65359c8f4f07f3dc59f8626f441e9e698809204f2eee70480d4d",
-      "inputs_sha256": "a8454ce3bd19d6abcb5b91baa6e0fae200af8ff08a1b07ffe1e7927b679b4bad"
+      "inputs_sha256": "518cec92efbc34ca9d552ed8edb159a97ede72e2f05ba6dc73ff20ed6b3fd8bd"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -25161,6 +25653,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25172,13 +25668,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -25208,7 +25707,7 @@
     },
     "match": {
       "bytes_sha256": "63b7aaf06153748e61b2c0d47c7d2b2355357567f824d07941f56b6907207919",
-      "inputs_sha256": "f53996783534137ab98377507b458498d14c21b25740a33fc4716a49c9844529"
+      "inputs_sha256": "adf782a4847cb2cbe2dc7acffeedb6d0d68ce5e56848e265c8637707da917c22"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -25219,6 +25718,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25230,13 +25733,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -25270,7 +25776,7 @@
     },
     "match": {
       "bytes_sha256": "7251dc79d6dec8b0c62f7e95385eec2ecd2193e0460ada55f6d864052bef2092",
-      "inputs_sha256": "cb4fc15547be8d2ecce22cdca9c74964b099572082f6d1ee9283f97524f48bd4"
+      "inputs_sha256": "dbd2963c3823479986fbdf68d661ecad88b632c977d82879966ab9227aa55ac3"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -25281,6 +25787,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25292,13 +25802,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -25344,7 +25857,7 @@
     },
     "match": {
       "bytes_sha256": "9e3b03cd2eb0beb14f8f74c0d3aa599b96f4acfe41223aaeba66d42bd360fae6",
-      "inputs_sha256": "38c8156e74108c9f225c77312de79e250e310ecca65794a4098c12b76c95bf72"
+      "inputs_sha256": "a5a90614f1831a41bb2096e06fe1de4debff0f0afc49982562bbf781093b73c3"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -25355,6 +25868,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25366,13 +25883,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -25406,7 +25926,7 @@
     },
     "match": {
       "bytes_sha256": "08dc0a3d8db13578617105937301a7a3636fc15b8062a16d4df42e0357c7329a",
-      "inputs_sha256": "fa6c12fd025c4a07ae7a1cefa12b21c114fd968705f05b86e631d8d38e601899"
+      "inputs_sha256": "4d2509e9c995d3aa150c557453206b1a60bca5bcef0d9dcbc68c443516b407bc"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -25417,6 +25937,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25428,13 +25952,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -25468,7 +25995,7 @@
     },
     "match": {
       "bytes_sha256": "6f86ff0dbf37cde6f29f386b7badc253e7f91abb7023b62aa999b162ed4a3826",
-      "inputs_sha256": "cb4a0646bcbbed55641bf12d9b7dcf8990c80e7e56dd8c5f64473be354751242"
+      "inputs_sha256": "0ca5346fcfc4682d926783771bdc1801cb07c9ffe9ffe941a4c42a4a11feb7ed"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -25479,6 +26006,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25490,13 +26021,16 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
@@ -25546,7 +26080,7 @@
     },
     "match": {
       "bytes_sha256": "6515113a2af927483621264c7df9600477f9ba2b3ada45af0b40daa07de22131",
-      "inputs_sha256": "95089d5c7af06c36100112135b621fb1ebfa36422df6abd496ace093e62cae42"
+      "inputs_sha256": "d6849c711bf72bd789cbd39ee29e5ffddfe2de009b0013180a8bdb6bc31bc7bb"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -25557,6 +26091,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25569,16 +26107,20 @@
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_srp_memory.h",
-      "src/versus_ubi_allocation.h"
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h"
     ],
-    "rebuilt_symbol": "??1?$record_vector@USrpWindowSlot@@V?$allocator@USrpWindowSlot@@@_STL@@@_STL@@QAE@XZ",
+    "rebuilt_symbol": "??1?$vector@USrpWindowSlot@@V?$Allocator@USrpWindowSlot@@@ExtAlloc@@@_STL@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_srp_window_slots_6gxgz.obj src/versus_srp_window_slots.cpp",
     "identification": "Destructor of the STLport vector of window slots; SRProtocol's destructor calls it for both windows. The slot type's name is invented.",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L1699": {
+      "$L4118": {
         "va": 280803096,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -25602,7 +26144,11 @@
     },
     "match": {
       "bytes_sha256": "83d15b24fc91a053a32845f4bd6a4852ea93e49f0d6b907f5b3e14800973043a",
-      "inputs_sha256": "6aa90fac4f96d8e56377fb726685dbcefeb3aba489a3f22af84ba104d7c25fa7"
+      "inputs_sha256": "b53d0a5619a3b53a5ebe8bf463901fc6753c6c3c0142bbcba5452b533a712b9f"
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25612,15 +26158,18 @@
     "inputs": [
       "src/versus_srp_id_queue.cpp",
       "src/versus_stlport_deque.h",
-      "src/versus_srp_memory.h"
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h"
     ],
-    "rebuilt_symbol": "??1?$deque@GV?$allocator@G@_STL@@@_STL@@QAE@XZ",
+    "rebuilt_symbol": "??1?$deque@GV?$Allocator@G@ExtAlloc@@@_STL@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_srp_id_queue_6gxgz.obj src/versus_srp_id_queue.cpp",
     "identification": "ubi.com reliable UDP library (its log string reads SRProtocol), STLport containers as the RTTI's _STL names show. The deque of free connection identifiers; member names are the container's own, the template copy is reconstructed from the bytes.",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L1657": {
+      "$L2662": {
         "va": 280802936,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -25648,7 +26197,11 @@
     },
     "match": {
       "bytes_sha256": "36d0c8cef27055c451e333ff4293022283435fffbf8c272ad97a3e5b15aedf96",
-      "inputs_sha256": "c65b11b8e497e0a78d5eb32648167ec47c43ceb8d3954b5bd6b7ce414f9bb75a"
+      "inputs_sha256": "64e2b754432f88edfa2d797d96b32d2bd187bbff24749df58ddbd18f65dfe37f"
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25658,22 +26211,25 @@
     "inputs": [
       "src/versus_srp_id_queue.cpp",
       "src/versus_stlport_deque.h",
-      "src/versus_srp_memory.h"
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h"
     ],
-    "rebuilt_symbol": "?push_back@?$deque@GV?$allocator@G@_STL@@@_STL@@QAEXABG@Z",
+    "rebuilt_symbol": "?push_back@?$deque@GV?$Allocator@G@ExtAlloc@@@_STL@@QAEXABG@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_srp_id_queue_6xgz.obj src/versus_srp_id_queue.cpp",
     "identification": "ubi.com reliable UDP library (its log string reads SRProtocol), STLport containers as the RTTI's _STL names show. The deque of free connection identifiers; member names are the container's own, the template copy is reconstructed from the bytes.",
     "coff_alignment": 16,
     "link_bindings": {
-      "?push_back_aux@?$deque@GV?$allocator@G@_STL@@@_STL@@QAEXABG@Z": {
+      "?push_back_aux@?$deque@GV?$Allocator@G@ExtAlloc@@@_STL@@QAEXABG@Z": {
         "va": 280758160,
         "basis": "Retail operand at the same position of the complete function."
       }
     },
     "match": {
       "bytes_sha256": "63d64c1ba9aeca1c9188dadc782415d3a7c437d7e5f3710bd9ebf7423975eab7",
-      "inputs_sha256": "bfb90e72cd5257b96f7788680f26c50285765400ae68a95f3c8a91fe234fb656"
+      "inputs_sha256": "b9f820daf76893653ef9e6a6bb0f861573420c5d4319c0cbe41ccc68a533f4ba"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -25683,6 +26239,10 @@
         "/GX",
         "/Gz"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25691,10 +26251,13 @@
     "size": 13,
     "inputs": [
       "src/versus_stlport_pointer_vector_base.cpp",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h"
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h"
     ],
-    "rebuilt_symbol": "??1?$vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@XZ",
+    "rebuilt_symbol": "??1?$_Vector_base@PAXV?$Allocator@PAX@ExtAlloc@@@_STL@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_stlport_pointer_vector_base_6xgz.obj src/versus_stlport_pointer_vector_base.cpp",
     "identification": "Destructor of the storage of an STLport vector: frees the block when there is one. Library code; the element type is a guess, since every pointer-sized element gives these bytes.",
@@ -25716,7 +26279,11 @@
     },
     "match": {
       "bytes_sha256": "d8dac9f21a0efdeba1f812f12ed633f528ab2d170e269474e0b01c117361700f",
-      "inputs_sha256": "7c859452ca1379c1f14a16e7d7b344b96f61e65ff952e4d670a22e7cfebd0120"
+      "inputs_sha256": "189780fe71fd347603653c882d1e3124b6dfce3ce4fe85cc76128d4ea4befcb0"
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25726,7 +26293,10 @@
     "inputs": [
       "src/versus_srp_id_queue.cpp",
       "src/versus_stlport_deque.h",
-      "src/versus_srp_memory.h"
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h"
     ],
     "rebuilt_symbol": "??0?$deque_iterator@G@_STL@@QAE@ABU01@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -25735,7 +26305,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "9d8846d3a4fe462e51da98e5983bd1ac429b9f8f128c3784f87ba76e7b652214",
-      "inputs_sha256": "2dd3605c83a71b13450efed15e79f0df68f1e184b0ea2eca8f3a186190f86b86"
+      "inputs_sha256": "2862d3aeafd78d6b4fa1e3f40b7925b13957d9ecf673b70f1b9a418cadc523c9"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -25745,6 +26315,10 @@
         "/GX",
         "/Gz"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25756,18 +26330,21 @@
       "src/versus_sr_protocol.h",
       "src/versus_srp_endpoint.h",
       "src/versus_stlport_hashtable.h",
-      "src/versus_srp_vector.h",
-      "src/versus_srp_memory.h",
+      "src/versus_stlport_vector_members.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h",
       "src/versus_srp_packet.h",
       "src/versus_srp_owned_queue.h",
       "src/versus_stlport_deque.h",
-      "src/versus_ubi_allocation.h",
-      "src/versus_srp_list.h",
+      "src/versus_stlport_list.h",
       "src/versus_ubi_socket.h",
       "src/versus_windows_sockets.h",
       "src/versus_srp_window.h"
     ],
-    "rebuilt_symbol": "?erase@?$list@PAVSrpPacket@@V?$allocator@PAVSrpPacket@@@_STL@@@_STL@@QAE?AU?$list_iterator@PAVSrpPacket@@@2@U32@@Z",
+    "rebuilt_symbol": "?erase@?$list@PAVSrpPacket@@V?$Allocator@PAVSrpPacket@@@ExtAlloc@@@_STL@@QAE?AU?$_List_iterator@PAVSrpPacket@@U?$_Nonconst_traits@PAVSrpPacket@@@_STL@@@2@U32@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_sr_protocol_6xgzzp4.obj src/versus_sr_protocol.cpp",
     "identification": "The class is the one whose destructor prints Delete SRProtocol, in the ubi.com reliable UDP library; found by its vtable, its handlers and the header flags it writes. All member names are invented.",
@@ -25780,7 +26357,7 @@
     },
     "match": {
       "bytes_sha256": "21918990388c792fcfee1471e45a26fb90df4a14f3ab25239625adca926a5349",
-      "inputs_sha256": "3d3f2e92587059579c0315194bd9a172568f32692ef4f670acb853450d35c79b"
+      "inputs_sha256": "8f025a59d6cb537e825305c82912eb3fe5578238612f195172cf347a05559e02"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -25791,6 +26368,10 @@
         "/Gz",
         "/Zp4"
       ]
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   },
   {
@@ -25800,15 +26381,18 @@
     "inputs": [
       "src/versus_srp_id_queue.cpp",
       "src/versus_stlport_deque.h",
-      "src/versus_srp_memory.h"
+      "src/versus_stlport_memory.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_allocation.h"
     ],
-    "rebuilt_symbol": "??0?$deque_base@GV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@I@Z",
+    "rebuilt_symbol": "??0?$deque_base@GV?$Allocator@G@ExtAlloc@@@_STL@@QAE@ABV?$Allocator@G@ExtAlloc@@I@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_srp_id_queue_6gxgz.obj src/versus_srp_id_queue.cpp",
     "identification": "ubi.com reliable UDP library (its log string reads SRProtocol), STLport containers as the RTTI's _STL names show. The deque of free connection identifiers; member names are the container's own, the template copy is reconstructed from the bytes.",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L1420": {
+      "$L2436": {
         "va": 280803142,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -25816,7 +26400,7 @@
         "va": 0,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?initialize_map@?$deque_base@GV?$allocator@G@_STL@@@_STL@@QAEXI@Z": {
+      "?initialize_map@?$deque_base@GV?$Allocator@G@ExtAlloc@@@_STL@@QAEXI@Z": {
         "va": 280757936,
         "basis": "Retail operand at the same position of the complete function."
       }
@@ -25832,7 +26416,11 @@
     },
     "match": {
       "bytes_sha256": "6ab689720240d08a98764d9a267e26839de839937ae90d6322a2632ba92bc468",
-      "inputs_sha256": "a55308317d3d73cd95b791ed62366de222c8682aeb31cc1c805f708ad2c0db78"
+      "inputs_sha256": "9ab25bcc0564b3402f4f8d5cb9f0af0ef3f3f6a81eb1c3df6326f0821a8925e9"
+    },
+    "system_headers": {
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     }
   }
 ]

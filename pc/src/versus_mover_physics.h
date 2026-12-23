@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -18,43 +19,6 @@ template <class T> inline T Clamp(const T X, const T Low, const T High)
 {
     return X < Low ? Low : X < High ? X : High;
 }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator/(FLOAT Scale) const
-    {
-        FLOAT RScale = 1.f / Scale;
-        return FVector(X * RScale, Y * RScale, Z * RScale);
-    }
-};
-
-extern const FVector &GMath_Zero;
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    FRotator operator+(const FRotator &R) const
-    {
-        return FRotator(Pitch + R.Pitch, Yaw + R.Yaw, Roll + R.Roll);
-    }
-    FRotator operator-(const FRotator &R) const
-    {
-        return FRotator(Pitch - R.Pitch, Yaw - R.Yaw, Roll - R.Roll);
-    }
-    FRotator operator*(FLOAT Scale) const
-    {
-        return FRotator(appTrunc(Pitch * Scale), appTrunc(Yaw * Scale), appTrunc(Roll * Scale));
-    }
-};
 
 class AActor;
 class UFunction;

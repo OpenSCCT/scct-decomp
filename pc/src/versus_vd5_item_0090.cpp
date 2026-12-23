@@ -7,40 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector &operator+=(const FVector &V) { X += V.X; Y += V.Y; Z += V.Z; return *this; }
-    FVector &operator-=(const FVector &V) { X -= V.X; Y -= V.Y; Z -= V.Z; return *this; }
-};
-struct FRotator { INT Pitch, Yaw, Roll; };
-
-struct FCoords
-{
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-    FCoords() {}
-    FCoords(const FCoords &C) : Origin(C.Origin), XAxis(C.XAxis), YAxis(C.YAxis), ZAxis(C.ZAxis) {}
-    FCoords &operator*=(const FVector &Point) { Origin -= Point; return *this; }
-    FCoords &operator/=(const FVector &Point) { Origin += Point; return *this; }
-    FCoords &operator/=(const FRotator &R);             // retail 0x10940d90
-    FCoords operator*(const FVector &Point) const;      // retail 0x109862a0
-    FCoords operator/(const FVector &Point) const;      // retail 0x1097c470
-    FCoords operator*(const FRotator &R) const;         // retail 0x109411a0
-    FCoords operator/(const FRotator &R) const;         // retail 0x10940f40
-};
-
-struct FGlobalMath
-{
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;
+#include "versus_core_math.h"
 
 class AVolume
 {

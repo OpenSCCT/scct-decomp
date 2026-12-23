@@ -4,50 +4,20 @@
 // class' recorded methods. Members without evidence are named by offset.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 template <class T> inline T Max3(const T A, const T B, const T C) { return Max(Max(A, B), C); }
 
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT S) const { return FVector(X * S, Y * S, Z * S); }
-    FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
-    FVector operator-=(const FVector &V)
-    {
-        X -= V.X;
-        Y -= V.Y;
-        Z -= V.Z;
-        return *this;
-    }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    FLOAT GetMax() const { return Max3(X, Y, Z); }
-};
+inline FLOAT FVector::GetMax() const { return Max3(X, Y, Z); }
 
-struct FBox {
-    FVector Min, Max;
-    FBox() {}
-    FVector GetCenter() const { return FVector((Min + Max) * 0.5f); }
-    FBox ExpandBy(FLOAT W) const;
-};
+inline FLOAT FRange::GetMax() const { return ::Max(Min, Max); }
 
-struct FRange {
-    FLOAT Min, Max;
-    FLOAT GetMax() const { return ::Max(Min, Max); }
-};
-
-struct FRangeVector {
-    FRange X, Y, Z;
-    __forceinline FLOAT GetMax() const { return Max3(X.GetMax(), Y.GetMax(), Z.GetMax()); }
-};
+__forceinline FLOAT FRangeVector::GetMax() const { return Max3(X.GetMax(), Y.GetMax(), Z.GetMax()); }
 
 class UStaticMesh {
 public:

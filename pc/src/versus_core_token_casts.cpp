@@ -1,58 +1,19 @@
 // versus_core_token_casts.cpp -- vector and rotator casts, and the new operator, of the script
 // interpreter
 #include "versus_core_token_natives.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
 #pragma intrinsic(sqrt, atan2)
 
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 
 enum { INDEX_NONE = -1 };
 
 #define PI (3.1415926535897932f)
 
-struct FRotator;
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    UBOOL IsZero() const { return X == 0.f && Y == 0.f && Z == 0.f; }
-    inline FRotator Rotation() const;
-};
-
-// Angles in units of 1/65536 of a turn.
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    UBOOL IsZero() const
-    {
-        return (Pitch & 65535) == 0 && (Yaw & 65535) == 0 && (Roll & 65535) == 0;
-    }
-    inline FVector Vector() const;
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords operator/(const FRotator &Rot) const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;
-
-inline FRotator FVector::Rotation() const
+inline FRotator FVector::Rotation()
 {
     FRotator R;
     R.Yaw = (INT)(appAtan2(Y, X) * (65535.f / (2.f * PI)));
@@ -60,8 +21,6 @@ inline FRotator FVector::Rotation() const
     R.Roll = 0;
     return R;
 }
-
-inline FVector FRotator::Vector() const { return (GMath.UnitCoords / *this).XAxis; }
 
 #define P_GET_VECTOR(Var) FVector Var(0.f, 0.f, 0.f); Stack.Step(Stack.Object, &Var)
 #define P_GET_ROTATOR(Var) FRotator Var(0, 0, 0); Stack.Step(Stack.Object, &Var)

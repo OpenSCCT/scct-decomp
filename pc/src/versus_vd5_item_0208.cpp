@@ -6,6 +6,7 @@
 //   and swaps the vertices end for end. The layout differs from stock UE2 FPoly
 //   (vertex count is a WORD at 0xe0), so the class keeps a neutral name.
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 
 class UFunction;
@@ -37,12 +38,6 @@ void UnnamedClass_e7030::eventUnnamed_e7030(INT Value)
     ProcessEvent(FindFunctionChecked(FName(NAME_RenderTexture)), &Parms);
 }
 
-class FVector {
-public:
-    FLOAT X, Y, Z;
-    FVector &operator*=(FLOAT Scale) { X *= Scale; Y *= Scale; Z *= Scale; return *this; }
-};
-
 template <class T> inline void Exchange(T &A, T &B)
 {
     const T Temp = A;
@@ -66,7 +61,8 @@ void UnnamedPoly_e7060::Reverse()
     Normal *= -1;
     INT c = NumVertices / 2;
     for (INT i = 0; i < c; i++) {
-        FVector Temp = Vertex[i];
+        FVector Temp;
+        Temp = Vertex[i];
         Vertex[i] = Vertex[(NumVertices - 1) - i];
         Vertex[(NumVertices - 1) - i] = Temp;
     }

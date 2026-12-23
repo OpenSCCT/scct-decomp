@@ -8,6 +8,7 @@
 #include "versus_malloc.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 
 class UObject : public FUnknown
@@ -131,12 +132,6 @@ public:
     UnnamedObject_38 *Object38;
 };
 
-struct FColor
-{
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
-    BYTE B, G, R, A;
-};
 class UFunction;
 
 /* Actor->0x52c (HUD in UE2 terms); event thunk at 0xee0a0. */

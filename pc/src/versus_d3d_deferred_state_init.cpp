@@ -8,12 +8,10 @@
 // and the state numbers are the Direct3D 8 D3DRS_, D3DTSS_ and D3DTS_ ordinals. The class and
 // member names follow versus_vd5_item_0034.cpp; "Init" is this lane's name for the function.
 #include "versus_build.h"
+#include "versus_core_math.h"
 
-typedef unsigned long DWORD;
-typedef int INT;
 typedef long HRESULT;
 typedef unsigned int UINT;
-typedef float FLOAT;
 
 #include "versus_app_memzero.h"
 
@@ -21,12 +19,6 @@ void appMemcpy(void *Dest, const void *Src, INT Count);
 
 struct D3DMATRIX { FLOAT m[4][4]; };
 struct D3DLIGHT8 { DWORD Data[26]; };
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    static FMatrix Identity;
-};
 
 struct IDirect3DDevice8
 {

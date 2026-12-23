@@ -1,4 +1,5 @@
 // versus_sticky_cam_launch.cpp -- ASGadStickyCam::execUseStickyCam
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_sticky_cam_launch.h"
 
 enum {

@@ -1,11 +1,12 @@
 // versus_static_mesh_edge_link.cpp -- the callees and the caller of ClipEdge (0xc7e80), for the link
 // only. They give ClipEdge retail's calling convention.
 
+#include "versus_core_math.h"
+
 #include "versus_static_mesh_edge_types.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 
 // FVector::SafeNormal (0x50d30)
 __declspec(noinline) FVector FVector::SafeNormal() const

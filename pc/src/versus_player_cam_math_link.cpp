@@ -2,6 +2,7 @@
 //
 // Never a unit of its own: its callers take the register conventions the link gives them from
 // these bodies.
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_sbase_actor_layout.h"
 
 extern "C" double __cdecl sqrt(double);

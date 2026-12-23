@@ -3,8 +3,10 @@
 // FRotationMatrix takes this in ESI and the rotator in EDI, the FMatrix
 // constructor this in EAX, InZ in EDX, InW in ECX (InX/InY pushed), and
 // FMatrix::operator* the result in EAX, this in EDX, Other in ECX.
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 #define PI 3.1415926535897932f
@@ -18,46 +20,25 @@ inline INT appFloor(FLOAT F) { return appTrunc((FLOAT)floor(F)); }
 inline FLOAT appFractional(FLOAT Value) { return Value - appFloor(Value); }
 inline FLOAT appSin(FLOAT Value) { return (FLOAT)sin(Value); }
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) { X = InX; Y = InY; Z = InZ; W = InW; }
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    FRotator operator+(const FRotator &R) const { return FRotator(Pitch + R.Pitch, Yaw + R.Yaw, Roll + R.Roll); }
-    FRotator operator*(FLOAT Scale) const { return FRotator(appTrunc(Pitch * Scale), appTrunc(Yaw * Scale), appTrunc(Roll * Scale)); }
-    FRotator Clamp() const { return FRotator(Pitch & 65535, Yaw & 65535, Roll & 65535); }
-};
-
-struct FMatrix
-{
-    union
-    {
-        struct { FPlane XPlane, YPlane, ZPlane, WPlane; };
-        FLOAT M[4][4];
-    };
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    FMatrix operator*(const FMatrix &Other) const;
-};
-
 // RVA 0x4fbc0 (item 0202), copied so LTCG gives it its retail convention.
 __declspec(noinline) FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
-    : XPlane(InX), YPlane(InY), ZPlane(InZ), WPlane(InW)
 {
+    M[0][0] = InX.X;
+    M[0][1] = InX.Y;
+    M[0][2] = InX.Z;
+    M[0][3] = InX.W;
+    M[1][0] = InY.X;
+    M[1][1] = InY.Y;
+    M[1][2] = InY.Z;
+    M[1][3] = InY.W;
+    M[2][0] = InZ.X;
+    M[2][1] = InZ.Y;
+    M[2][2] = InZ.Z;
+    M[2][3] = InZ.W;
+    M[3][0] = InW.X;
+    M[3][1] = InW.Y;
+    M[3][2] = InW.Z;
+    M[3][3] = InW.W;
 }
 
 // RVA 0x7b110 (item 0299), copied so LTCG gives it its retail convention.
@@ -84,16 +65,6 @@ __declspec(noinline) FMatrix FMatrix::operator*(const FMatrix &Other) const
 }
 
 // FGlobalMath at 0x10ccac00; its sine/cosine helper is RVA 0x40950.
-struct FGlobalMath
-{
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;
-
-struct FRotationMatrix : public FMatrix
-{
-    FRotationMatrix(const FRotator &Rot);
-};
 
 // RVA 0x81810 (item 0307), copied so LTCG gives it its retail convention.
 __declspec(noinline) FRotationMatrix::FRotationMatrix(const FRotator &Rot)

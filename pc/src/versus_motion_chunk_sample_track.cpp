@@ -1,28 +1,7 @@
 // versus_motion_chunk_sample_track.cpp -- samples the pose of one bone between two animation keys
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FVector {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-};
-
-struct FQuat {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-    FLOAT W;
-
-    FQuat() {}
-    FQuat(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
-};
+#include "versus_core_math.h"
 
 void AlignFQuatWith(FQuat &Quat, const FQuat &Other);       // RVA 0x4f9c0
 void SlerpQuat(const FQuat &Quat1, const FQuat &Quat2, FQuat &Result, FLOAT Slerp);  // RVA 0xb2ab0

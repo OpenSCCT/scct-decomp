@@ -1,4 +1,5 @@
 // versus_spectator_hud_update.cpp -- the spectator page's frame update
+#include "versus_core_math.h"
 #include "versus_build.h"
 #include "unreal_containers.h"
 #include "versus_mgm_hud_pages.h"
@@ -22,8 +23,8 @@ public:
 
 USPersistentData *GetMgmPersistentData();
 
-// SpectatorHudPage::UpdateScreen
-bool SpectatorHudPage::UpdateScreen(INT, INT)
+// SpectatorHudPage::OnTick
+bool SpectatorHudPage::OnTick(MgmPage *Shown, FLOAT DeltaSeconds)
 {
     Hud = 0;
     Controller = GetMgmPlayerController();

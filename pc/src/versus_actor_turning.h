@@ -7,27 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
-
-extern const FVector &GMath_Zero;
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    UBOOL operator==(const FRotator &R) const
-    {
-        return Pitch == R.Pitch && Yaw == R.Yaw && Roll == R.Roll;
-    }
-    UBOOL operator!=(const FRotator &R) const
-    {
-        return Pitch != R.Pitch || Yaw != R.Yaw || Roll != R.Roll;
-    }
-};
+#include "versus_core_math.h"
 
 inline INT appTrunc(FLOAT Value) { return (INT)Value; }
 

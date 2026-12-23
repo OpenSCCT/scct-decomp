@@ -1,4 +1,5 @@
 // versus_camera_scene_node_viewpoint.cpp -- the view of the level from an actor's viewpoint
+#define VERSUS_PLANE_FLOATS_CALLED   // retail calls the copy out of line
 #include "versus_game_engine_draw_layout.h"
 
 class AZoneInfo;

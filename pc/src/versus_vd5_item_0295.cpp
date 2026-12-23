@@ -5,15 +5,11 @@
 // neutral (suffix = RVA): no strings or symbols name them.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
-
-struct FColor
-{
-    BYTE B, G, R, A;
-};
 
 class UMaterial
 {

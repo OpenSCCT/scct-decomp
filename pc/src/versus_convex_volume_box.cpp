@@ -1,24 +1,7 @@
 // versus_convex_volume_box.cpp -- the box a convex volume reports
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
-
-struct FBox {
-    FVector Min, Max;
-
-    FBox(const FBox &Other)
-    {
-        Min.X = Other.Min.X;
-        Min.Y = Other.Min.Y;
-        Min.Z = Other.Min.Z;
-        Max.X = Other.Max.X;
-        Max.Y = Other.Max.Y;
-        Max.Z = Other.Max.Z;
-    }
-};
+#include "versus_core_math.h"
 
 class UConvexVolume {
 public:

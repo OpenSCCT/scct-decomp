@@ -72,7 +72,7 @@ public:
         return bSecure;
     }
 
-private:
+protected:
     // SeedRandom: seeds the random numbers once in a run.
     static void __stdcall SeedRandom()
     {

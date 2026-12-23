@@ -1,17 +1,11 @@
 // versus_controller_falling.cpp -- whether a controller lets its pawn step off a ledge
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 enum { LATENT_MoveToward = 503 };   // name inferred: the move whose target is MoveTarget
 enum { PHYS_Falling = 2 };
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
 
 struct FStateFrame {
     BYTE unk_0[0x24];

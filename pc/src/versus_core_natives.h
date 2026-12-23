@@ -74,6 +74,7 @@ public:
 
 #include "versus_core_name_table.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 
 // A dynamic string: an array of TCHAR that includes the terminating zero.
@@ -96,102 +97,7 @@ public:
     static FString __cdecl Printf(const TCHAR *Format, ...);
 };
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    UBOOL operator!=(const FVector &V) const { return X != V.X || Y != V.Y || Z != V.Z; }
-    FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-    FVector operator-=(const FVector &V)
-    {
-        X -= V.X;
-        Y -= V.Y;
-        Z -= V.Z;
-        return *this;
-    }
-    FVector operator*=(const FVector &V)
-    {
-        X *= V.X;
-        Y *= V.Y;
-        Z *= V.Z;
-        return *this;
-    }
-    FVector operator/=(FLOAT Scale)
-    {
-        FLOAT RScale = 1.0f / Scale;
-        X *= RScale;
-        Y *= RScale;
-        Z *= RScale;
-        return *this;
-    }
-    FVector SafeNormal() const;
-    inline FVector TransformVectorBy(const struct FCoords &Coords) const;
-};
-
 FVector VRand();
-
-// Angles in units of 1/65536 of a turn.
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    FRotator operator+=(const FRotator &R)
-    {
-        Pitch += R.Pitch;
-        Yaw += R.Yaw;
-        Roll += R.Roll;
-        return *this;
-    }
-    FRotator operator-=(const FRotator &R)
-    {
-        Pitch -= R.Pitch;
-        Yaw -= R.Yaw;
-        Roll -= R.Roll;
-        return *this;
-    }
-    FRotator operator*=(FLOAT Scale)
-    {
-        Pitch = (INT)(Pitch * Scale);
-        Yaw = (INT)(Yaw * Scale);
-        Roll = (INT)(Roll * Scale);
-        return *this;
-    }
-    FRotator operator/=(FLOAT Scale)
-    {
-        FLOAT RScale = 1.0f / Scale;
-        Pitch = (INT)(Pitch * RScale);
-        Yaw = (INT)(Yaw * RScale);
-        Roll = (INT)(Roll * RScale);
-        return *this;
-    }
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords &operator*=(const FCoords &Other);
-    FCoords &operator*=(const FRotator &Rot);
-    FCoords &operator/=(const FRotator &Rot);
-    FCoords operator*(const FRotator &Rot) const;
-    FCoords operator/(const FRotator &Rot) const;
-    FRotator OrthoRotation() const;
-};
 
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
@@ -201,24 +107,6 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     ASMTransformVector(Coords, *this, Temp);
     return Temp;
 }
-
-struct FQuat {
-    FLOAT X, Y, Z, W;
-
-    FQuat() {}
-    FQuat(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
-    FQuat operator*(const FQuat &Q) const;
-    FVector RotateVector(FVector V) const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-
-extern FGlobalMath GMath;
-extern const FVector &GMath_Zero;           // the zero vector
 
 // A script delegate: a function name and the object it is called on.
 struct FScriptDelegate {

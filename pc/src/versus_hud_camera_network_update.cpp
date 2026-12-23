@@ -1,5 +1,9 @@
 // versus_hud_camera_network_update.cpp -- the frame update and the key prompts of the network camera page
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_mgm_device_pages.h"
+#include "versus_mgm_files.h"
+#include "versus_mgm_children.h"
+#include "versus_mgm_contents.h"
 
 // CameraNetworkHudPage::RefreshKeyBindings
 void CameraNetworkHudPage::RefreshKeyBindings()
@@ -31,8 +35,8 @@ void CameraNetworkHudPage::RefreshKeyBindings()
         ->SetText(FireKey);
 }
 
-// CameraNetworkHudPage::UpdateScreen
-bool CameraNetworkHudPage::UpdateScreen(INT Message, INT Argument)
+// CameraNetworkHudPage::OnTick
+bool CameraNetworkHudPage::OnTick(MgmPage *Shown, FLOAT DeltaSeconds)
 {
     Pawn = static_cast<ASBasePawn *>(Controller->Pawn);
     if (Pawn && Pawn->UsedObject) {

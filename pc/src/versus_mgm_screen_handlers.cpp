@@ -1,5 +1,8 @@
 // versus_mgm_screen_handlers.cpp -- MgmScreen: construction, input handlers and closing
+#include "versus_build.h"
+#include "unreal_containers.h"
 #include "versus_mgm_screen_types.h"
+#include "versus_mgm_menu_system.h"
 #include "versus_mgm_children.h"
 #include "versus_mgm_page_visitor.h"
 

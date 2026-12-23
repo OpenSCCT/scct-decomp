@@ -4,6 +4,7 @@
 // given; they tell the link which registers the engine passes the arguments in.
 // appCeilLogTwo and FCanvasUtil::SetTransforms stay outside, so the code that calls them receives
 // its registers a little differently here.
+#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
 #include "versus_shadow_bitmap_render.h"
 
 BYTE appCeilLogTwo(DWORD Value);                            // 0x12050

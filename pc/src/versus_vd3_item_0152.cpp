@@ -3,25 +3,18 @@
 // hidden return pointer in EAX); they match with try_ltcg.py at /O2 /Gy /Ob1.
 // The explicit member-wise copy constructor is what makes "return *this"
 // copy through EDX the way retail does.
-typedef float FLOAT;
-typedef int INT;
+#define VERSUS_VECTOR_ADD_TO_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_DIVIDE_BY_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_NEGATE_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SCALE_BY_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_FROM_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 inline double appSqrt(double Value) { return sqrt(Value); }
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-() const;
-    FVector operator+=(const FVector &V);
-    FVector operator-=(const FVector &V);
-    FVector operator*=(FLOAT Scale);
-    FVector operator/=(FLOAT V);
-    FLOAT Size() const;
-};
 
 // 0x40660
 FVector FVector::operator-() const

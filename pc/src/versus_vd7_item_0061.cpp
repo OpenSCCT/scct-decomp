@@ -9,47 +9,13 @@
 #include "versus_zone_visibility.h"
 #include "versus_malloc.h"
 #include "versus_core_globals.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(tan)
 
 inline FLOAT appTan(FLOAT V) { return (FLOAT)tan(V); }
 template <class T> inline T Square(const T A) { return A * A; }
-
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-
-class FPlane : public FVector
-{
-public:
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-class FSphere : public FPlane
-{
-public:
-    FSphere() {}
-};
-
-// Versus FBox is 0x18 bytes (no IsValid byte).
-class FBox
-{
-public:
-    FVector Min;
-    FVector Max;
-
-    FBox() {}
-    FBox(const FBox &B) : Min(B.Min), Max(B.Max) {}
-    void GetCenterAndExtents(FVector &Center, FVector &Extents) const;
-};
 
 enum EOutcode
 {

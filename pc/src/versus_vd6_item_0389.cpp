@@ -1,9 +1,11 @@
 // w3_item_0389.cpp -- Versus RVA 0x11db70-0x11dd5f (6 functions)
 
+#define VERSUS_ROTATOR_EQUAL_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -13,18 +15,6 @@ template<class T> inline T Abs(const T A)
 {
     return (A >= (T)0) ? A : -A;
 }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    UBOOL IsNearlyZero() const;
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    UBOOL operator==(const FRotator &R) const;
-};
 
 struct FGuid;
 class UFunction;

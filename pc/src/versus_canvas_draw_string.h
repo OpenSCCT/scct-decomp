@@ -6,12 +6,9 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 class UMaterial;
-
-struct FColor {
-    BYTE B, G, R, A;
-};
 
 template <class T> class TArray {
 public:

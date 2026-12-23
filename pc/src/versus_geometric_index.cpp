@@ -3,9 +3,8 @@
 // Creating and destroying the index, loading and saving it with the level, choosing the elements
 // of one platform, and gathering what a box touches.
 
-#define GEOMETRIC_ELEMENT_ZERO (*GMath_Zero)
-struct FVector;
-extern const FVector *GMath_Zero;
+#include "versus_core_math.h"
+
 #include "versus_geometric_index.h"
 
 extern "C" __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Count,
@@ -235,7 +234,7 @@ void Driver_GeometricIndex(FArchive &Ar, FGeometricIndex *Indices)
     Ar << Indices[1];
     Escape(new FGeometricIndex);
     delete Indices;
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     Escape(&GMalloc);
     Escape(&GPlatformInfo);
 }

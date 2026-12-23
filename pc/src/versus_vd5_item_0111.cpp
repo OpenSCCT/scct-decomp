@@ -12,6 +12,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
@@ -124,14 +125,8 @@ template <class T> inline void *operator new(unsigned int, TArray<T> &A)
 }
 
 class UObject;
-struct FQuat {
-    FLOAT X, Y, Z, W;
-    friend FArchive &operator<<(FArchive &Ar, FQuat &Q) { return Ar << Q.X << Q.Y << Q.Z << Q.W; }
-};
-struct FVector {
-    FLOAT X, Y, Z;
-    friend FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
-};
+inline FArchive &operator<<(FArchive &Ar, FQuat &Q) { return Ar << Q.X << Q.Y << Q.Z << Q.W; }
+inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 
 // TArray<T>::~TArray is { Remove(0, ArrayNum); } (out of line, e.g. the shared
 // pointer-array copy at 0x1091ef20); the AnalogTrack copy lives in this unit.

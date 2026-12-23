@@ -12,14 +12,10 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_unknown.h"
+#include "versus_core_math.h"
 
 enum ENoInit { E_NoInit };
 enum { INDEX_NONE = -1 };
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
-extern const FVector *GMath_Zero;
 
 double appSeconds();
 inline void *operator new(unsigned int, void *Mem) { return Mem; }

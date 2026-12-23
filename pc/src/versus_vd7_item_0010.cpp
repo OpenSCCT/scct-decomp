@@ -3,16 +3,9 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 #define RESULT_DECL void *const Result
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
 
 class UObject;
 class UProperty;
@@ -25,7 +18,6 @@ struct FFrame;
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
-extern const FVector &GMath_UnitZ;
 
 class UObject
 {

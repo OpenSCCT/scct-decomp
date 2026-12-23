@@ -2,11 +2,7 @@
 //
 // The link takes register conventions, and what a call leaves alone, from these bodies.
 #include "versus_level_encroachment_layout.h"
-
-struct FGlobalMath {
-    void SinCos(INT Angle, FLOAT *S, FLOAT *C);
-};
-extern FGlobalMath GMath;
+#include "versus_core_math.h"
 
 // AActor::LocalToWorld (0x9e5b0)
 FMatrix &AActor::LocalToWorld(FMatrix &Result) const

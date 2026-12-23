@@ -1,5 +1,6 @@
 // versus_player_hud_players.cpp -- the scoreboard: spies, then mercenaries, then spectators
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_player_hud_classes.h"
 #include "versus_core_names.h"
 #include "versus_core_name_table.h"
 

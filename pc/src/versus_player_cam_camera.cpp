@@ -1,4 +1,6 @@
 // versus_player_cam_camera.cpp -- ASPlayerCam::UpdateCamera
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_camera_level.h"
 
 extern "C" double __cdecl log(double);

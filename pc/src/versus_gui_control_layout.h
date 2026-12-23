@@ -12,6 +12,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -56,23 +57,6 @@ template<class T> inline T Clamp(const T Value, const T Low, const T High)
 {
     return Value < Low ? Low : Value < High ? Value : High;
 }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-
-struct FColor {
-    union {
-        struct { BYTE B, G, R, A; };
-        DWORD Value;
-    };
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
 
 struct FScriptDelegate {
     UObject *Object;

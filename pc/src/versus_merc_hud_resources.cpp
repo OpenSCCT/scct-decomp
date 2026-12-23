@@ -1,6 +1,6 @@
 #include "versus_build.h"
 #include "versus_stats_arrays.h"
-#include "versus_merc_hud.h"
+#include "versus_player_hud_classes.h"
 #include "versus_pawn_action_events.h"
 #include "versus_hud_objective_types.h"
 #include "versus_persistent_data.h"
@@ -34,7 +34,7 @@ static inline void HideChild(MgmChild *Child)
 void MercHud::InitResources()
 {
     if (Controller)
-        Pawn = Controller->Pawn;
+        Pawn = static_cast<ASBasePawn *>(Controller->Pawn);
     ShutdownActive = 0;
     PerturbationActive = 0;
     Hud->bPerturbation = 0;
@@ -122,50 +122,50 @@ void MercHud::InitResources()
     RespirationMask = FindMgmArea(Package, "A_RespirationMask");
     RespirationMask2 = FindMgmArea(Package, "A_RespirationMask02");
 
-    Backpack[0].Page = FindMgmArea(Package, "A_BackPackSelf");
-    Backpack[0].Page->SetVisible(0, 1);
-    Backpack[0].Text[0] = GetTextContent(FindMgmChild(Backpack[0].Page, "self1"));
-    Backpack[0].Text[1] = GetTextContent(FindMgmChild(Backpack[0].Page, "self2"));
-    Backpack[0].Text[2] = GetTextContent(FindMgmChild(Backpack[0].Page, "self3"));
-    Backpack[0].Text[3] = GetTextContent(FindMgmChild(Backpack[0].Page, "self4"));
-    Backpack[0].Labels[0] = "0";
-    Backpack[0].Labels[1] = "0";
-    Backpack[0].Labels[2] = "0";
-    Backpack[0].Labels[3] = "0";
-    Backpack[0].Icons[0] = GetImageContent(FindMgmChild(Backpack[0].Page, "Ico1"));
-    Backpack[0].Icons[1] = GetImageContent(FindMgmChild(Backpack[0].Page, "Ico2"));
-    Backpack[0].Icons[2] = GetImageContent(FindMgmChild(Backpack[0].Page, "Ico3"));
-    Backpack[0].Icons[3] = GetImageContent(FindMgmChild(Backpack[0].Page, "Ico4"));
+    SelfPackPage = FindMgmArea(Package, "A_BackPackSelf");
+    SelfPackPage->SetVisible(0, 1);
+    SelfPackText[0] = GetTextContent(FindMgmChild(SelfPackPage, "self1"));
+    SelfPackText[1] = GetTextContent(FindMgmChild(SelfPackPage, "self2"));
+    SelfPackText[2] = GetTextContent(FindMgmChild(SelfPackPage, "self3"));
+    SelfPackText[3] = GetTextContent(FindMgmChild(SelfPackPage, "self4"));
+    SelfPackLabels[0] = "0";
+    SelfPackLabels[1] = "0";
+    SelfPackLabels[2] = "0";
+    SelfPackLabels[3] = "0";
+    SelfPackIcons[0] = GetImageContent(FindMgmChild(SelfPackPage, "Ico1"));
+    SelfPackIcons[1] = GetImageContent(FindMgmChild(SelfPackPage, "Ico2"));
+    SelfPackIcons[2] = GetImageContent(FindMgmChild(SelfPackPage, "Ico3"));
+    SelfPackIcons[3] = GetImageContent(FindMgmChild(SelfPackPage, "Ico4"));
 
-    Backpack[1].Page = FindMgmArea(Package, "A_BackPackFriend");
-    Backpack[1].Page->SetVisible(0, 1);
-    Backpack[1].Text[0] = GetTextContent(FindMgmChild(Backpack[1].Page, "friend1"));
-    Backpack[1].Text[1] = GetTextContent(FindMgmChild(Backpack[1].Page, "friend2"));
-    Backpack[1].Text[2] = GetTextContent(FindMgmChild(Backpack[1].Page, "friend3"));
-    Backpack[1].Text[3] = GetTextContent(FindMgmChild(Backpack[1].Page, "friend4"));
-    Backpack[1].Labels[0] = "0";
-    Backpack[1].Labels[1] = "0";
-    Backpack[1].Labels[2] = "0";
-    Backpack[1].Labels[3] = "0";
-    Backpack[1].Icons[0] = GetImageContent(FindMgmChild(Backpack[1].Page, "Ico1"));
-    Backpack[1].Icons[1] = GetImageContent(FindMgmChild(Backpack[1].Page, "Ico2"));
-    Backpack[1].Icons[2] = GetImageContent(FindMgmChild(Backpack[1].Page, "Ico3"));
-    Backpack[1].Icons[3] = GetImageContent(FindMgmChild(Backpack[1].Page, "Ico4"));
+    FriendPackPage = FindMgmArea(Package, "A_BackPackFriend");
+    FriendPackPage->SetVisible(0, 1);
+    FriendPackText[0] = GetTextContent(FindMgmChild(FriendPackPage, "friend1"));
+    FriendPackText[1] = GetTextContent(FindMgmChild(FriendPackPage, "friend2"));
+    FriendPackText[2] = GetTextContent(FindMgmChild(FriendPackPage, "friend3"));
+    FriendPackText[3] = GetTextContent(FindMgmChild(FriendPackPage, "friend4"));
+    FriendPackLabels[0] = "0";
+    FriendPackLabels[1] = "0";
+    FriendPackLabels[2] = "0";
+    FriendPackLabels[3] = "0";
+    FriendPackIcons[0] = GetImageContent(FindMgmChild(FriendPackPage, "Ico1"));
+    FriendPackIcons[1] = GetImageContent(FindMgmChild(FriendPackPage, "Ico2"));
+    FriendPackIcons[2] = GetImageContent(FindMgmChild(FriendPackPage, "Ico3"));
+    FriendPackIcons[3] = GetImageContent(FindMgmChild(FriendPackPage, "Ico4"));
 
-    Backpack[2].Page = FindMgmArea(Package, "A_BackPackFriend1");
-    Backpack[2].Page->SetVisible(0, 1);
-    Backpack[2].Text[0] = GetTextContent(FindMgmChild(Backpack[2].Page, "friend1"));
-    Backpack[2].Text[1] = GetTextContent(FindMgmChild(Backpack[2].Page, "friend2"));
-    Backpack[2].Text[2] = GetTextContent(FindMgmChild(Backpack[2].Page, "friend3"));
-    Backpack[2].Text[3] = GetTextContent(FindMgmChild(Backpack[2].Page, "friend4"));
-    Backpack[2].Labels[0] = "0";
-    Backpack[2].Labels[1] = "0";
-    Backpack[2].Labels[2] = "0";
-    Backpack[2].Labels[3] = "0";
-    Backpack[2].Icons[0] = GetImageContent(FindMgmChild(Backpack[2].Page, "Ico1"));
-    Backpack[2].Icons[1] = GetImageContent(FindMgmChild(Backpack[2].Page, "Ico2"));
-    Backpack[2].Icons[2] = GetImageContent(FindMgmChild(Backpack[2].Page, "Ico3"));
-    Backpack[2].Icons[3] = GetImageContent(FindMgmChild(Backpack[2].Page, "Ico4"));
+    SecondFriendPackPage = FindMgmArea(Package, "A_BackPackFriend1");
+    SecondFriendPackPage->SetVisible(0, 1);
+    SecondFriendPackText[0] = GetTextContent(FindMgmChild(SecondFriendPackPage, "friend1"));
+    SecondFriendPackText[1] = GetTextContent(FindMgmChild(SecondFriendPackPage, "friend2"));
+    SecondFriendPackText[2] = GetTextContent(FindMgmChild(SecondFriendPackPage, "friend3"));
+    SecondFriendPackText[3] = GetTextContent(FindMgmChild(SecondFriendPackPage, "friend4"));
+    SecondFriendPackLabels[0] = "0";
+    SecondFriendPackLabels[1] = "0";
+    SecondFriendPackLabels[2] = "0";
+    SecondFriendPackLabels[3] = "0";
+    SecondFriendPackIcons[0] = GetImageContent(FindMgmChild(SecondFriendPackPage, "Ico1"));
+    SecondFriendPackIcons[1] = GetImageContent(FindMgmChild(SecondFriendPackPage, "Ico2"));
+    SecondFriendPackIcons[2] = GetImageContent(FindMgmChild(SecondFriendPackPage, "Ico3"));
+    SecondFriendPackIcons[3] = GetImageContent(FindMgmChild(SecondFriendPackPage, "Ico4"));
 
     if (GetMgmPersistentData()->PlayerProfile) {
         MgmPackage *OptionsPackage = FindMgmPackage(GMgmMenuSystem->Packages, "Options");
@@ -173,12 +173,12 @@ void MercHud::InitResources()
             TCHAR Name[200];
             appStrcpy(Name, *GetMgmPersistentData()->PlayerProfile->eventGetIcoGadgetInCurrentTeam(Slot, Controller));
             if (appStricmp(Name, L"") != 0)
-                Backpack[0].Icons[Slot]->SetMaterial(OptionsPackage->FindMaterial(MgmNameId(appToAnsi(Name, 0))));
+                SelfPackIcons[Slot]->SetMaterial(OptionsPackage->FindMaterial(MgmNameId(appToAnsi(Name, 0))));
         }
     }
 
     Speak = FindMgmArea(Package, "A_SpeakDEF");
-    SpeakText = FindMgmChild(Speak, "_TextSpeakDEF")->Content;
+    SpeakText = static_cast<MgmText *>(FindMgmChild(Speak, "_TextSpeakDEF")->Content);
     HideChild(FindMgmChild(Speak, "Element1"));
     HideChild(FindMgmChild(Speak, "Element2"));
     HideChild(FindMgmChild(Speak, "Element3"));
@@ -196,7 +196,7 @@ void MercHud::InitResources()
     Flash = FindMgmArea(Package, "A_Flash");
     Flash->SetVisible(0, 1);
     BinocularPage = 0;
-    HudState = 0;
+    CameraNetworkPage = 0;
     InteractionPage = 0;
     SpectatorPage = 0;
     MgmPlayerHud::InitResources();

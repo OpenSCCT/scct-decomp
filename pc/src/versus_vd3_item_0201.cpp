@@ -4,12 +4,11 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 
 #define INDEX_NONE -1
 
@@ -89,17 +88,6 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 template<class T> inline T Square(const T A) { return A*A; }
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
-
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    UBOOL Normalize();
-};
 
 // 0x4f7a0
 UBOOL FVector::Normalize()

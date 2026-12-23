@@ -1,5 +1,8 @@
 // versus_hud_objective_marks_link.cpp -- link context of versus_hud_objective_marks.cpp: the scene
 // and matrix functions that it calls
+#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 #include "versus_hud_objective_marks_layout.h"
 
 class AViewpointActor : public AActor {

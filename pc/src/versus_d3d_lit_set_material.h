@@ -8,36 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
-
-struct FPlane {
-    FLOAT X, Y, Z, W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    void operator*=(const FMatrix &Other);
-    static FMatrix Identity;
-};
-
-struct FColor {
-    union {
-        struct {
-            BYTE B, G, R, A;
-        };
-        DWORD DWColor;
-    };
-
-    FColor() {}
-    FColor(DWORD InColor) { DWColor = InColor; }
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
-    operator DWORD() const { return DWColor; }
-};
+#include "versus_core_math.h"
 
 class UClass;
 

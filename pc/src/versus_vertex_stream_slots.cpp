@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 #include "versus_mesh_primitive_group.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -39,14 +40,6 @@ public:
             ArrayMax = 0;
         }
     }
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
-
-struct FColor {
-    BYTE B, G, R, A;
 };
 
 // One component of a vertex: its type and its use.

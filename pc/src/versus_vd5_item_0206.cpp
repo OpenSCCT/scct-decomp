@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 #define RESULT_DECL void *const Result
 
@@ -35,12 +36,6 @@ public:
     FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
     ~FString();
     const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
 };
 
 class UObject {

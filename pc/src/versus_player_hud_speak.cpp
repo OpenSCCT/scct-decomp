@@ -1,5 +1,6 @@
 // versus_player_hud_speak.cpp -- the prompt to talk to a player nearby
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_player_hud_classes.h"
 #include "versus_mgm_bindings.h"
 
 extern "C" double __cdecl sqrt(double);

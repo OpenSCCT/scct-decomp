@@ -7,50 +7,11 @@
 #include "versus_core_unknown.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 #define NULL 0
 #define INDEX_NONE -1
 #define RESULT_DECL void *const Result
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-};
-
-inline FVector operator*(FLOAT Scale, const FVector &V)
-{
-    return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
-}
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords operator/(const FRotator &Rot) const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-
-extern FGlobalMath GMath;
-__declspec(dllimport) extern const FVector GZeroVector;
 
 template<class T> class TArray {
 public:
@@ -153,8 +114,8 @@ struct FCheckResult : public FIteratorActorList {
 
     FCheckResult(FLOAT InTime, FCheckResult *InNext = NULL)
         : FIteratorActorList(InNext, NULL),
-          Location(GZeroVector),
-          Normal(GZeroVector),
+          Location(GMath_Zero),
+          Normal(GMath_Zero),
           Primitive(NULL),
           Time(InTime),
           Item(INDEX_NONE),
@@ -387,5 +348,5 @@ void AActor::execSetRotation(FFrame &Stack, RESULT_DECL)
     P_FINISH;
 
     FCheckResult Hit(1.f);
-    *(UBOOL *)Result = GetLevel()->MoveActor(this, GZeroVector, NewRotation, Hit);
+    *(UBOOL *)Result = GetLevel()->MoveActor(this, GMath_Zero, NewRotation, Hit);
 }

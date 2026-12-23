@@ -216,7 +216,9 @@ namespace _STL {
         // erase: moves what follows the range over it.
         iterator erase( iterator First, iterator Last )
         {
-            T* NewFinish = copy( Last, _M_finish, First );
+            typedef typename __type_traits<T>::is_POD_type _Trivial_copy;
+
+            T* NewFinish = __copy_ptrs( Last, _M_finish, First, _Trivial_copy() );
 
             _Destroy( NewFinish, _M_finish );
             _M_finish = NewFinish;
@@ -345,7 +347,9 @@ namespace _STL {
             } else {
                 NewStart = _M_end_of_storage.allocate( Count );
             }
-            _M_set( NewStart, NewStart + OldSize, NewStart + Count );
+            _M_start = NewStart;
+            _M_finish = NewStart + OldSize;
+            _M_end_of_storage._M_data = NewStart + Count;
         }
     }
 
@@ -354,26 +358,28 @@ namespace _STL {
     void vector<T, A>::_M_fill_insert( iterator Position, size_t Count, const T& Value )
     {
         if ( Count != 0 ) {
+            typedef typename __type_traits<T>::is_POD_type _Trivial_copy;
+
             if ( size_t( _M_end_of_storage._M_data - _M_finish ) >= Count ) {
                 T Copy = Value;
                 const size_t After = _M_finish - Position;
                 iterator OldFinish = _M_finish;
 
                 if ( After > Count ) {
-                    uninitialized_copy( _M_finish - Count, _M_finish, _M_finish );
+                    __uninitialized_copy(
+                        _M_finish - Count, _M_finish, _M_finish, _Trivial_copy() );
                     _M_finish += Count;
-                    copy_backward( Position, OldFinish - Count, OldFinish );
+                    __copy_backward_ptrs(
+                        Position, OldFinish - Count, OldFinish, _Trivial_copy() );
                     fill( Position, Position + Count, Copy );
                 } else {
                     uninitialized_fill_n( _M_finish, Count - After, Copy );
                     _M_finish += Count - After;
-                    uninitialized_copy( Position, OldFinish, _M_finish );
+                    __uninitialized_copy( Position, OldFinish, _M_finish, _Trivial_copy() );
                     _M_finish += After;
                     fill( Position, OldFinish, Copy );
                 }
             } else {
-                typedef typename __type_traits<T>::is_POD_type _Trivial_copy;
-
                 _M_insert_overflow( Position, Value, _Trivial_copy(), Count );
             }
         }

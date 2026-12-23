@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_cache_ids.h"
+#include "versus_core_math.h"
 
 typedef unsigned int size_t;
 
@@ -57,24 +58,6 @@ template <class T> inline void *operator new(size_t Size, TArray<T> &Array)
     INT Index = Array.Add(1, sizeof(T));
     return &Array(Index);
 }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor(const FPlane &P);
-};
 
 FPlane FGetHSV(BYTE H, BYTE S, BYTE V);
 

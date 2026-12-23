@@ -8,6 +8,7 @@
 #include "versus_core_names.h"
 #include "versus_core_memory.h"
 #include "versus_core_globals.h"
+#include "versus_core_math.h"
 
 class UClass;
 class UFunction;
@@ -49,54 +50,6 @@ public:
             ArrayMax = 0;
         }
     }
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW)
-    {
-        X = V.X;
-        Y = V.Y;
-        Z = V.Z;
-        W = InW;
-    }
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW);
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    void operator*=(const FMatrix &Other);
-};
-
-struct FTranslationMatrix : public FMatrix {
-    FTranslationMatrix(const FVector &Delta);
-};
-
-struct FInverseRotationMatrix : public FMatrix {
-    FInverseRotationMatrix(const FRotator &Rotation);
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
 };
 
 #define SLOT(n) virtual void VirtualSlot##n();

@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -16,7 +17,6 @@ extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
 #pragma intrinsic(sqrt, atan2)
 
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 inline INT appTrunc(FLOAT F) { return (INT)F; }
 
@@ -45,60 +45,6 @@ enum EPhysics
     PHYS_Trailer     = 5,
     PHYS_MovingBrush = 15,
 };
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    UBOOL IsZero() const
-    {
-        return ((Pitch & 65535) == 0) && ((Yaw & 65535) == 0) && ((Roll & 65535) == 0);
-    }
-    struct FVector Vector();
-};
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-    UBOOL IsNearlyZero() const;
-    FRotator Rotation();
-};
-
-struct FCoords
-{
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-    FCoords() {}
-    FCoords(const FCoords &Other)
-        : Origin(Other.Origin), XAxis(Other.XAxis), YAxis(Other.YAxis), ZAxis(Other.ZAxis) {}
-    FCoords &operator/=(const FRotator &Rot);
-    FCoords operator/(const FRotator &Rot) const;
-};
-
-struct FGlobalMath
-{
-    FCoords UnitCoords;
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;
-
-inline FVector FRotator::Vector()
-{
-    return (GMath.UnitCoords / *this).XAxis;
-}
 
 class UFunction;
 class ALevelInfo;

@@ -4,6 +4,7 @@
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
@@ -11,14 +12,6 @@
 struct FGuid;
 struct FFrame;
 class UClass;
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    UBOOL IsZero() const { return X == 0.0f && Y == 0.0f && Z == 0.0f; }
-};
 
 class UObject : public FUnknown {
 public:

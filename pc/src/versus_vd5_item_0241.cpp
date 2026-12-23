@@ -5,17 +5,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 #pragma pack(push, 4)
 typedef unsigned __int64 QWORD;
 
-
-struct FVector
-{
-	FLOAT X, Y, Z;
-	FVector operator-(const FVector& V) const { FVector R; R.X = X - V.X; R.Y = Y - V.Y; R.Z = Z - V.Z; return R; }
-	FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-};
 
 struct FStateFrame
 {

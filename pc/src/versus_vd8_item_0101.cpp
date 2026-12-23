@@ -7,6 +7,7 @@
 #include "versus_core_names.h"
 #include "versus_cache_ids.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -35,34 +36,6 @@ public:
         (*this)(Index) = Item;
         return Index;
     }
-};
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FSphere : public FPlane
-{
-    FSphere() {}
-    FSphere(const FVector &V, FLOAT W) : FPlane(V, W) {}
-};
-
-struct FColor
-{
-    BYTE B, G, R, A;
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255)
-        : B(InB), G(InG), R(InR), A(InA) {}
 };
 
 inline QWORD MakeCacheID(INT Type) { return GCacheIdCounter++ * 256 + Type; }
@@ -270,7 +243,6 @@ extern FSolidColorTexture RenderBspStencil_GreyTexture;        // 0x10d518c8, lo
 extern DWORD RenderBspStencil_GreyTexture_Init;                // 0x10d518dc, its guard
 extern UProxyBitmapMaterial *RenderBspStencil_HackMaterial;    // 0x10ccacfc, local static
 extern UFinalBlend *RenderBspStencil_FinalBlend;               // 0x10ccacf8, local static
-extern FVector *GZeroVector;                                   // 0x10ccacc0
 
 class FBspStencilDrawList
 {
@@ -315,7 +287,7 @@ void FBspStencilDrawList::Render(FLevelSceneNode *SceneNode, FRenderInterface *R
             RenderBspStencil_FinalBlend->TwoSided = 1;
         }
 
-        FSphere Sphere(*GZeroVector, 0);
+        FSphere Sphere(GMath_Zero, 0);
         RI->State->EnableLighting(RI, 0, 0, 0, 0, Sphere);
         RI->State->SetMaterial(RI, (UObject *)RenderBspStencil_FinalBlend, 0);
 
@@ -379,7 +351,7 @@ struct FBspStencilListNode
 void Driver_1505e0(FBspStencilListNode *Head, FLevelSceneNode *SceneNode, FRenderInterface *RI)
 {
     Escape(&GStaticRefs);
-    Escape(&GZeroVector);
+    Escape((void *)&GMath_Zero);
     Escape(&GObjTransientPkg);
     Escape(&GError);
     Escape(&GCacheIdCounter);

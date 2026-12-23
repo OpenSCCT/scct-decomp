@@ -2,8 +2,9 @@
 // The owning class is not identified; UnnamedClass_be8a0 is a neutral name.
 // It eases six angle-like values (0x2e0-0x304) back toward rest or toward a
 // target direction, according to a mode at 0x30c that 0xbec50 sets.
-typedef float FLOAT;
-typedef int INT;
+#define VERSUS_VECTOR_CROSS_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 
 #define SMALL_NUMBER 1.e-8f
 #define DEG_TO_RAD 0.017453f
@@ -19,15 +20,6 @@ extern "C" double __cdecl sqrt(double);
 inline FLOAT Abs(FLOAT A) { return (A >= 0.f) ? A : -A; }
 inline FLOAT ClampInline(FLOAT X, FLOAT Min, FLOAT Max) { return X < Min ? Min : X < Max ? X : Max; }
 FLOAT Clamp(FLOAT X, FLOAT Min, FLOAT Max); // 0x4f040, called out of line
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator^(const FVector &V) const;
-};
 
 extern FVector *GZeroVectorPtr_10ccacc0;
 

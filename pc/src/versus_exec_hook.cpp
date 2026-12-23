@@ -40,11 +40,9 @@ public:
 };
 
 #include "versus_core_name_table.h"
+#include "versus_core_math.h"
 
 
-struct FVector {
-    FLOAT X, Y, Z;
-};
 FLOAT FDist(const FVector &V1, const FVector &V2);
 
 class FString {

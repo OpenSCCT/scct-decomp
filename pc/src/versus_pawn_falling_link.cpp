@@ -9,7 +9,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return *GMath_Zero;
+        return GMath_Zero;
     FLOAT Scale = 1.f / appSqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
@@ -28,7 +28,7 @@ __declspec(noinline) void AActor::TwoWallAdjust(const FVector &DesiredDir, FVect
     } else {
         Delta = (Delta - HitNormal * (HitNormal | Delta)) * (1.f - HitTime);
         if ((Delta | DesiredDir) <= 0.f)
-            Delta = *GMath_Zero;
+            Delta = GMath_Zero;
     }
 }
 

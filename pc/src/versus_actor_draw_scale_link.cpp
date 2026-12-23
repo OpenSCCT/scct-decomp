@@ -2,6 +2,7 @@
 // function itself is recorded from versus_vd3_item_0327.cpp, which also takes the actor out of the
 // collision hash and puts it back. This body leaves that out: the link then passes the actor in eax,
 // as in retail.
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_sbase_actor_layout.h"
 
 // AActor::SetDrawScale3D (retail 0x904a0)

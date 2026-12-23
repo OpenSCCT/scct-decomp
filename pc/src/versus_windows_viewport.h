@@ -24,6 +24,7 @@
 #include "versus_windows_gdi_types.h"
 #include "versus_window_geometry.h"
 #include "versus_engine_globals.h"
+#include "versus_core_math.h"
 
 struct FGuid;
 class UClass;
@@ -83,12 +84,6 @@ __declspec(dllimport) LONG __stdcall SetWindowLongW(HWND Window, INT Index, LONG
 __declspec(dllimport) BOOL __stdcall PostMessageW(HWND Window, UINT Message, UINT wParam,
     LONG lParam);
 }
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
 
 class FOutputDevice {
 public:

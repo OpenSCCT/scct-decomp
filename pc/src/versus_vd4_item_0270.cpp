@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 void *appMemcpy(void *Dest, const void *Src, INT Count); // 0x40a0
 
@@ -39,14 +40,6 @@ public:
         }
     }
     void Remove(INT Index, INT Count, INT ElementSize); // 0x119c0
-};
-
-// 16-byte element (FPlane-sized).
-struct FPlane
-{
-    FLOAT X, Y, Z, W;
-    FPlane() {}
-    FPlane(const FPlane &P) : X(P.X), Y(P.Y), Z(P.Z), W(P.W) {}
 };
 
 // Neutral name: array of 16-byte elements reset to four slots of slack.

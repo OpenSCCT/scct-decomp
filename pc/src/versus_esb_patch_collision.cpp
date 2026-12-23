@@ -32,6 +32,6 @@ UBOOL UESBPatch::CollideCylinder(INT ParticleIndex, INT ColliderIndex, FLOAT Hal
 void Escape(const void *);
 void Driver_Collide(UESBPatch *P, INT A, INT B, FLOAT H, FLOAT R)
 {
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     P->UESBPatch::CollideCylinder(A, B, H, R);
 }

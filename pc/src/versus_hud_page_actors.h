@@ -302,12 +302,7 @@ public:
     BYTE unk_46c[0x49c - 0x46c];
 };
 
-struct FStackedMessage {
-    FString Message;
-    FLOAT StartedTime;
-    INT StayInStackTime;
-    BYTE prio;
-};
+#include "versus_stacked_message.h"
 
 class ASHud : public AHUD {
 public:

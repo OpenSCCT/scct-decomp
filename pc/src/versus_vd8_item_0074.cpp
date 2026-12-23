@@ -3,25 +3,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_render_globals.h"
+#include "versus_core_math.h"
 
 #define MAXWORD 0xffff
 #define NF_NotCsg 0x01
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FLOAT PlaneDot(const FVector &P) const
-    {
-        return X * P.X + Y * P.Y + Z * P.Z - W;
-    }
-};
 
 struct FBspNode {
     FPlane Plane;

@@ -2,27 +2,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_unreal_script.h"
+#include "versus_core_math.h"
 
 class AActor;
 class UMeshInstance;
 enum { INDEX_NONE = -1 };
-
-// The native default vector copies its three components individually.
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
-
-extern const FVector &GMath_Zero;
 
 class FArray
 {

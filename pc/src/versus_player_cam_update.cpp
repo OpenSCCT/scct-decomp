@@ -1,4 +1,5 @@
 // versus_player_cam_update.cpp -- ASPlayerCam::UpdateView and its native
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_level.h"
 
 // FAKEMATCH: the original is FInterpConstantTo (0x532c0). This copy stands at the calls that the

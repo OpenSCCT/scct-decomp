@@ -10,6 +10,7 @@
 #include "versus_magma_image.h"
 #include "versus_mgm_draw_state.h"
 #include "versus_mgm_menu_system.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl cos(double);
@@ -17,19 +18,6 @@ extern "C" double __cdecl cos(double);
 
 inline FLOAT appSin(FLOAT Value) { return (FLOAT)sin(Value); }
 inline FLOAT appCos(FLOAT Value) { return (FLOAT)cos(Value); }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
 
 class UMaterial;
 class FRenderInterface;

@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -23,37 +24,6 @@ enum EPhysics
 {
     PHYS_Falling = 2,
 };
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FVector SafeNormal() const; // 0x50d30
-};
-
-inline FVector operator*(FLOAT Scale, const FVector &V)
-{
-    return V.operator*(Scale);
-}
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-
-__declspec(dllimport) extern const FVector GZeroVector;
 
 class AActor;
 class UPrimitive;
@@ -127,7 +97,7 @@ public:
                     UBOOL bIgnoreBases = 0, UBOOL bNoFail = 0, UBOOL bUnused = 0); // 0x11b780
     UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
                           const FVector &Start, DWORD TraceFlags,
-                          const FVector &Extent = GZeroVector); // 0x11d200
+                          const FVector &Extent = GMath_Zero); // 0x11d200
 };
 
 struct AActor_eventHitWall_Parms
@@ -268,7 +238,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return GZeroVector;
+        return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
@@ -290,7 +260,7 @@ __declspec(noinline) void AActor::TwoWallAdjust(const FVector &DesiredDir, FVect
     {
         Delta = (Delta - HitNormal * (HitNormal | Delta)) * (1.f - HitTime);
         if ((Delta | DesiredDir) <= 0.f)
-            Delta = GZeroVector;
+            Delta = GMath_Zero;
     }
 }
 
@@ -298,7 +268,7 @@ __declspec(noinline) void AActor::TwoWallAdjust(const FVector &DesiredDir, FVect
 void Escape(const void *);
 void Driver_12c9f0(AActor *A, const FVector *G, const FVector *D, FVector Delta, FCheckResult *H)
 {
-    Escape(&GZeroVector);
+    Escape(GMath_Zero.Vector);
     A->AActor::stepUp(*G, *D, Delta, *H);
     A->TwoWallAdjust(*D, Delta, *G, *D, 0.5f);
     A->TwoWallAdjust(*D, Delta, *D, *G, 0.5f);

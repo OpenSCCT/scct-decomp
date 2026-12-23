@@ -3,7 +3,7 @@
 #include "versus_canvas_materials.h"
 #include "versus_mipmap.h"
 #include "versus_app_memzero.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 
 enum ETextureClearFlags { TCLEAR_Bitmap = 2 };
 

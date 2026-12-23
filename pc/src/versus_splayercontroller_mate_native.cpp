@@ -1,4 +1,5 @@
 // versus_splayercontroller_mate_native.cpp -- the script asks for a team mate to work with
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_splayer_moves.h"
 
 // SBase.SPlayerController.CheckIfCanInteractWithMate

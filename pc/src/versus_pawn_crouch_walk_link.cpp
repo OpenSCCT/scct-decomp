@@ -1,4 +1,7 @@
 // versus_pawn_crouch_walk_link.cpp -- APawn::CanCrouchWalk, linked in as context for its callers
+#define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_PLUS_CALLED   // retail calls the copy out of line
 #include "versus_actor_physics_layout.h"
 
 // FAKEMATCH: the original is FVector::operator+ (0x405a0), which the link expands here while the

@@ -6,18 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
+#include "versus_core_math.h"
 
 enum EPhysics {
     PHYS_None    = 0,
@@ -59,8 +48,6 @@ public:
         UBOOL bExtra = 0
     );
 };
-
-extern const FVector &GZeroVector;
 
 class AActor {
 public:
@@ -193,13 +180,13 @@ void AActor::processLanded(
 
     if (Physics == PHYS_Falling) {
         setPhysics(PHYS_None, HitActor, HitNormal);
-        Velocity = GZeroVector;
+        Velocity = GMath_Zero;
     }
 
     if (bOrientOnSlope && Physics == PHYS_None) {
         FCheckResult Hit(1.0f);
         FRotator NewRotation = FindSlopeRotation(HitNormal, Rotation);
-        XLevel->MoveActor(this, GZeroVector, NewRotation, Hit);
+        XLevel->MoveActor(this, GMath_Zero, NewRotation, Hit);
     }
 }
 
@@ -215,7 +202,7 @@ void Driver_12d200(
     FLOAT remainingTime,
     INT Iterations)
 {
-    Escape((void *)&GZeroVector);
+    Escape((void *)&GMath_Zero);
     AActor *A = new (Mem) AActor;
     A->processLanded(HitNormal, HitActor, remainingTime, Iterations);
     Other->eventLanded(HitNormal);

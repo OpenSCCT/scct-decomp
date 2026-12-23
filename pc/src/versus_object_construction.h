@@ -4,7 +4,7 @@
 
 #include "versus_build.h"
 #include "versus_unreal_object.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 #include "versus_malloc.h"
 
 enum EInternal { EC_Internal };

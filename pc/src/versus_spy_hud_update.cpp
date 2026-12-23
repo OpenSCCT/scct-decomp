@@ -1,4 +1,6 @@
-#include "versus_spy_hud.h"
+#include "versus_build.h"
+#include "versus_arrays.h"
+#include "versus_player_hud_classes.h"
 #include "versus_mgm_device_pages.h"
 #include "versus_mgm_allocator.h"
 #include "versus_pawn_action_events.h"
@@ -7,8 +9,6 @@
 #include "versus_magma_interaction.h"
 
 extern UInteraction *GGUIController;
-void OpenMgmScreen(MgmScreen *Screen, INT TopLevel, INT DeleteOnClose);
-bool CloseMgmScreen();
 
 UBOOL ASPlayerController::eventIsSpectating()
 {
@@ -20,10 +20,10 @@ UBOOL ASPlayerController::eventIsSpectating()
 
 BYTE MgmScreen::IsPageVisible() const { return Page->Visible; }
 
-bool SpyHud::UpdateScreen(INT Message, INT Argument)
+bool SpyHud::OnTick(MgmPage *Shown, FLOAT DeltaSeconds)
 {
     if (Controller) {
-        Pawn = Controller->Pawn;
+        Pawn = static_cast<ASBasePawn *>(Controller->Pawn);
         Hud = static_cast<ASHud *>(Controller->myHUD);
     }
     if (Controller->eventIsSpectating()) {
@@ -84,7 +84,7 @@ bool SpyHud::UpdateScreen(INT Message, INT Argument)
 
         if (!IsPageVisible())
             Page->SetVisible(1, 0);
-        if (MgmPlayerHud::UpdateScreen(Message, Argument))
+        if (MgmPlayerHud::OnTick(Shown, DeltaSeconds))
             return true;
         UpdateEnergyGauge();
         UpdateObjectiveTimers();
@@ -116,7 +116,7 @@ bool SpyHud::UpdateScreen(INT Message, INT Argument)
         if (Hud && Hud->bHideHUD)
             Page->SetVisible(0, 0);
     } else {
-        MgmPlayerHud::UpdateScreen(Message, Argument);
+        MgmPlayerHud::OnTick(Shown, DeltaSeconds);
     }
     return false;
 }

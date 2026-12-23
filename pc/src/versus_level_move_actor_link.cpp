@@ -1,6 +1,11 @@
 // versus_level_move_actor_link.cpp -- bodies ULevel::MoveActor needs in the link
 //
 // Not a reconstruction and never a unit: the link takes register conventions from these bodies.
+#define VERSUS_ROTATOR_ADD_TO_CALLED   // retail calls the copy out of line
+#define VERSUS_ROTATOR_EQUAL_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_FROM_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 #include "versus_level_collision_layout.h"
 
 // 0x40ff0 (versus_vd3_item_0156.cpp)

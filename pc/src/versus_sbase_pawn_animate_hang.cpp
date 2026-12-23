@@ -1,11 +1,13 @@
 // versus_sbase_pawn_animate_hang.cpp -- the animation blend of a pawn that hangs from its hands
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 #include "versus_sbase_pawn_animation.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(sqrt, fabs)
 
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 inline FLOAT appFabs(FLOAT Value) { return (FLOAT)fabs(Value); }
 
 // The weights of the straight and of the diagonal sequence for a direction of movement. The name

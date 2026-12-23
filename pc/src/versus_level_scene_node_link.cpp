@@ -1,6 +1,7 @@
 // versus_level_scene_node_link.cpp -- callees of FLevelSceneNode::Render, linked in as context
 //
 // Never a unit of its own. The bodies are those of the recorded functions at the offsets given.
+#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #include "versus_level_scene_node.h"
 
 // 0x92850

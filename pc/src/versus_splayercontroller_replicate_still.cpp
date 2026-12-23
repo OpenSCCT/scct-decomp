@@ -1,5 +1,6 @@
 // versus_splayercontroller_replicate_still.cpp -- the client tells the server of the part of a
 // move that ended when the physics changed
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_splayer_moves.h"
 
 // SBase.SPlayerController.MyReplicateMoveWithoutMoving: sends the part of the frame that the pawn

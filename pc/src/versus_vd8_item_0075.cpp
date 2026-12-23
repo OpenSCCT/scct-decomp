@@ -2,9 +2,11 @@
 // BSP model collision (UnModel.cpp), compiled with VC7.0 /GL and linked with /LTCG:
 // FastLineCheck (0x141f40) and FBoxLineCheck::FBoxLineCheck (0x1423d0).
 
+#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_render_globals.h"
+#include "versus_core_math.h"
 
 #define INDEX_NONE (-1)
 
@@ -20,57 +22,11 @@ DOUBLE appSqrt(DOUBLE Value)
     return sqrt(Value);
 }
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator*=(FLOAT Scale) { X *= Scale; Y *= Scale; Z *= Scale; return *this; }
-    FLOAT Size() const;
-    FVector SafeNormal() const;
-};
-
 FLOAT FVector::Size() const
 {
     FLOAT Result = (FLOAT)appSqrt(X * X + Y * Y + Z * Z);
     return Result;
 }
-
-struct FMatrix;
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-    FPlane TransformByUsingAdjointT(const FMatrix &M, const FMatrix &TA) const;
-};
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-
-    static FMatrix Identity;
-
-    FMatrix() {}
-    FMatrix TransposeAdjoint() const;
-    FLOAT Determinant() const;
-    FPlane TransformFPlane(const FPlane &P) const;
-};
-
-extern const FVector &GMath_Zero;  // 0x10ccacc0
-extern const FVector &GMath_UnitX; // 0x10ccacc4
 
 class AActor
 {
@@ -356,7 +312,7 @@ UBOOL Driver_1423d0(UModel *Model, FCheckResult &Hit, AActor *Owner, const FVect
     Escape((void *)&GMath_Zero);
     if (Model->Nodes.ArrayNum)
     {
-        if (Extent.X != GMath_Zero.X || Extent.Y != GMath_Zero.Y || Extent.Z != GMath_Zero.Z)
+        if (Extent.X != GMath_Zero.Vector->X || Extent.Y != GMath_Zero.Vector->Y || Extent.Z != GMath_Zero.Vector->Z)
         {
             Hit.Time = 2.0f;
             FBoxLineCheck Check(Hit, Model, Owner, End, Start, Extent, ExtraNodeFlags);

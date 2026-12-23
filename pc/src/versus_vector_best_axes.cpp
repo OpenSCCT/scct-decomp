@@ -4,33 +4,12 @@
 // function, so the parentheses in the helpers here are part of the match.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double X);
 extern "C" double __cdecl fabs(double X);
 
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 inline FLOAT Abs(FLOAT Value) { return ((FLOAT)fabs(Value)); }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const { return (X * V.X) + Y * V.Y + Z * V.Z; }
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-    FVector SafeNormal() const;
-    void FindBestAxisVectors(FVector &Axis1, FVector &Axis2) const;
-};
-
-extern const FVector &GMath_Zero;
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_UnitZ;
 
 // FVector::SafeNormal (0x50d30), defined here so that the link gives it the convention of the
 // executable. It is compared on its own elsewhere.

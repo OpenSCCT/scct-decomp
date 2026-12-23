@@ -1,10 +1,11 @@
 // versus_sbase_motion_tracking_actors.cpp -- which actors the motion tracking vision of SBase locks
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 #include "versus_sbase_mission_types.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 
 inline FLOAT Square(FLOAT A) { return A * A; }
 

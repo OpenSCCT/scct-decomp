@@ -3,37 +3,17 @@
 // The script native SBase.SGadHeartBeatSensor.CheckForPawn, as the SBase native registration
 // table names it. The member names are not recovered: every member is named by its offset.
 
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
-inline FLOAT appSqrt(FLOAT A) { return (FLOAT)sqrt(A); }
-
 template <class T> inline T Square(const T A) { return A * A; }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    __declspec(noinline) FVector SafeNormalInPlace();
-};
-
-__declspec(dllimport) extern const FVector GZeroVector;
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FVector Vector();
-};
 
 template <class T> class TArray {
 public:
@@ -111,7 +91,7 @@ FVector FVector::SafeNormalInPlace()
         Z *= Scale;
         return *this;
     }
-    return GZeroVector;
+    return GMath_Zero;
 }
 
 // ASGadHeartBeatSensor::execCheckForPawn

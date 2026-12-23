@@ -10,17 +10,7 @@
 #include "versus_magma_font.h"
 #include "versus_mgm_draw_state.h"
 #include "versus_mgm_menu_system.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
+#include "versus_core_math.h"
 
 class UClass;
 class UPackageMap;

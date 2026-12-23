@@ -1,20 +1,12 @@
 // Work item 0151: FVector operators (Unreal Engine 2 UnMath.h).
-typedef float FLOAT;
+#define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_CROSS_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_DIVIDE_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_PLUS_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_TIMES_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
 
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-
-    FVector operator^(const FVector &V) const;
-    FVector operator+(const FVector &V) const;
-    FVector operator-(const FVector &V) const;
-    FVector operator*(FLOAT Scale) const;
-    FVector operator/(FLOAT Scale) const;
-    friend FVector operator*(FLOAT Scale, const FVector &V);
-};
 
 // 0x40540: cross product (LTCG: this in EDX, V in ECX, result in EAX).
 __declspec(noinline) FVector FVector::operator^(const FVector &V) const

@@ -1,5 +1,6 @@
 // versus_player_hud_gadget.cpp -- the selected gadget's icon, name and number of charges
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_player_hud_classes.h"
 
 // MgmPlayerHud::UpdateGadget
 void MgmPlayerHud::UpdateGadget()

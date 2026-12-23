@@ -1,28 +1,10 @@
 // versus_can_see_me.cpp -- whether a player can see an actor
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "versus_unreal_object.h"
+#include "versus_core_math.h"
 
 inline FLOAT Square(FLOAT Value) { return Value * Value; }
-
-struct FVector {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-};
-
-struct FRotator {
-    INT Pitch;
-    INT Yaw;
-    INT Roll;
-
-    FVector Vector();                                       // RVA 0x41330
-};
 
 class AActor : public UObject {
 public:

@@ -3,11 +3,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 
 template<class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 
-struct FRotator { INT Pitch, Yaw, Roll; };
 struct FFrame;
 class UFunction;
 

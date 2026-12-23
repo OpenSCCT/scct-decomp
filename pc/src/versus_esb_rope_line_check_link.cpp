@@ -2,23 +2,12 @@
 //
 // The body of versus_vd5_item_0016.cpp with FVector as a struct, the way the line checks declare it.
 
-typedef float FLOAT;
+#include "versus_core_math.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-};
-
 template <class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 
 // 0x524f0: distance between two line segments
 FLOAT SegmentSegmentDist(const FVector &P0, const FVector &P1, const FVector &Q0, const FVector &Q1)

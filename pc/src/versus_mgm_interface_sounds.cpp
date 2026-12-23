@@ -6,14 +6,9 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_magma_system.h"
+#include "versus_core_math.h"
 
 #define NULL 0
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
 
 class UFunction;
 

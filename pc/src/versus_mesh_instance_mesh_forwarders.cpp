@@ -1,23 +1,9 @@
 // versus_mesh_instance_mesh_forwarders.cpp -- a mesh instance asks its mesh for the bounds
 #include "versus_build.h"
 #include "versus_unreal_object.h"
+#include "versus_core_math.h"
 
 class AActor;
-
-struct FVector { FLOAT X, Y, Z; };
-
-struct FBox {
-    FVector Min;
-    FVector Max;
-    BYTE IsValid;
-};
-
-struct FSphere {
-    FVector Center;
-    FLOAT Radius;
-};
-
-struct FMatrix { FLOAT M[4][4]; };
 
 extern FMatrix GIdentityMatrix;
 

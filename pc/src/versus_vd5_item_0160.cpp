@@ -6,9 +6,11 @@
 //   0xc9d30 FPlane::FPlane(Base,Normal)      (LTCG: this eax, Normal ecx, Base edx)
 //   0xc9d60 BoxPushOut(Normal,Size)          (LTCG: ecx, eax)
 // The object was compiled with VC7.0 /GL and linked with /LTCG.
+#define VERSUS_PLANE_POINT_NORMAL_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 
 extern "C" double sqrt(double);
@@ -246,28 +248,7 @@ template<class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T& Ite
     return Index;
 }
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator^(const FVector &V) const { return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector SafeNormal() const; // 0x50d30
-};
-
 // 0x10ccacc0: the zero vector SafeNormal returns (read through a pointer).
-__declspec(dllimport) extern const FVector GZeroVector;
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(const FVector &InBase, const FVector &InNormal);
-    FPlane(const FVector &A, const FVector &B, const FVector &C);
-};
 
 FPlane::FPlane(const FVector &A, const FVector &B, const FVector &C)
     : FVector(((B - A) ^ (C - A)).SafeNormal()),
@@ -297,7 +278,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return GZeroVector;
+        return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }

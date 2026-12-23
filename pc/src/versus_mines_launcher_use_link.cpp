@@ -1,6 +1,7 @@
 // versus_mines_launcher_use_link.cpp -- link context for ASGadMultiMinesLauncher::execUseMine
 //
 // Never a unit of its own.
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_sbase_actor_layout.h"
 
 // UObject::IsA: whether the object is of a class or of one made from it. The real body, which

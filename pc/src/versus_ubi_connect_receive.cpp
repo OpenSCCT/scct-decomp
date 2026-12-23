@@ -3,7 +3,6 @@
 #include "versus_ubi_link.h"
 
 enum {
-    MessageHeaderSize = 7,
     MaxMessagesPerRead = 100
 };
 
@@ -27,11 +26,11 @@ bool clSRPGSConnect::ReceiveMessages()
     unsigned int Count = 0;
 
     do {
-        if ( !Link->Read( Header, MessageHeaderSize, true ) ) {
+        if ( !Link->Read( Header, UBI_GAME_HEADER_SIZE, true ) ) {
             return true;
         }
 
-        int Size = GetMessageSize( Header );
+        int Size = UbiMessageHeader::GetSize( (UbiMessageHeader*)Header );
         unsigned char* Data = (unsigned char*)UbiAllocate( Size );
 
         if ( !Link->Read( Data, Size, false ) ) {
@@ -44,13 +43,13 @@ bool clSRPGSConnect::ReceiveMessages()
         unsigned char Kind = GetMessageKind( Data );
 
         switch ( Kind ) {
-        case 0:
+        case clMessage::Service:
             Message = new clGSMessage( Keys );
             if ( !DecodeMessage( Message, Data, Size ) ) {
                 return false;
             }
             break;
-        case 1:
+        case clMessage::Game:
             Message = new clGameMessage( Keys );
             if ( !DecodeMessage( Message, Data, Size ) ) {
                 return false;
@@ -60,7 +59,7 @@ bool clSRPGSConnect::ReceiveMessages()
             UbiRelease( Data );
             return false;
         }
-        if ( !Incoming.Add( Message ) ) {
+        if ( !Incoming.Append( Message ) ) {
             UbiDebugPrint( "Error decoding message\n" );
             UbiRelease( Data );
             return false;

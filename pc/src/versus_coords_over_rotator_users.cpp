@@ -2,13 +2,8 @@
 //
 // Never a unit of its own. Compiled without /GL, so the link keeps the operator on the calling
 // convention its class declares, as in retail.
-struct FRotator;
+#include "versus_core_math.h"
 
-struct FCoords {
-    float Axes[12];
-
-    FCoords operator/(const FRotator &Rot) const;
-};
 
 void UseCoordsOverRotator(FCoords *Coords, const FRotator &Rotation)
 {

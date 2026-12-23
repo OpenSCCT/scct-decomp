@@ -5,6 +5,7 @@
 #include "versus_core_unknown.h"
 #include "versus_core_output_device.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 #define NULL 0
 #define MAX_CONST_SIZE 32
@@ -24,22 +25,6 @@ template<class T> inline T Square(const T A)
 {
     return A * A;
 }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-(const FVector &V) const
-    {
-        return FVector(X - V.X, Y - V.Y, Z - V.Z);
-    }
-    FLOAT SizeSquared() const
-    {
-        return X * X + Y * Y + Z * Z;
-    }
-};
 
 class FArray {
 public:

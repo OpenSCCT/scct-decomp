@@ -1,12 +1,13 @@
 // versus_sbase_mine_prox_explosion.cpp -- the explosion of a proximity mine
 
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 #include "versus_sbase_mission_types.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(sqrt, fabs)
-
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 
 inline INT Square(INT A) { return A * A; }
 

@@ -1,32 +1,15 @@
 // versus_pawn_unk_1d65e0.cpp -- the pawn's pending move and turn at RVA 0x1d65e0
 
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    UBOOL operator!=(const FVector &V) const { return X != V.X || Y != V.Y || Z != V.Z; }
-    UBOOL IsZero() const;
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
+#include "versus_core_math.h"
 
 struct FCheckResult {
     BYTE unk_0[0x38];
 
     FCheckResult(FLOAT InTime = 1.0f, FCheckResult *InNext = 0);
 };
-
-extern const FVector &GMath_Zero;
 
 class AActor;
 

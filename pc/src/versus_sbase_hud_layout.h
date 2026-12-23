@@ -3112,12 +3112,7 @@ public:
     UAudioSubsystem *Audio;
 };
 
-struct FStackedMessage {
-    FString Message;
-    FLOAT StartedTime;
-    INT StayInStackTime;
-    BYTE prio;
-};
+#include "versus_stacked_message.h"
 
 struct FObjectiveAndTriggerERState {
     AActor *objactor;

@@ -1,42 +1,14 @@
 // Work item w4 0007: Versus RVA 0x123f30-0x1241b7 (AActor skeletal bone/root exec natives).
+#define VERSUS_COORDS_COPY_CALLED   // retail calls the copy out of line
+#define VERSUS_SQRT_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_timing.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 typedef __int64 SQWORD;
-
-struct FCoords;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    inline FVector TransformVectorBy(const FCoords &Coords) const;
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
-
-struct FCoords
-{
-    FVector Origin, XAxis, YAxis, ZAxis;
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords(const FCoords &Other);
-    FCoords operator*(const FCoords &C) const;
-    FCoords Transpose() const;
-    FRotator OrthoRotation() const;
-};
 
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 

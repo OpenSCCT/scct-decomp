@@ -4,11 +4,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
 
 inline FRotator MakeRotator(INT Pitch, INT Yaw, INT Roll)
 {
@@ -78,24 +75,11 @@ FRotator UnnamedRotTracker_b7f30::ConsumeYawDelta()
 // ---------------------------------------------------------------------------
 // RVA 0xb8100: fills Out with one (Origin, Direction) pair per bone of a
 // skeletal mesh instance. LTCG: Out in EBX, the other arguments pushed.
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
-    FVector &operator-=(const FVector &V) { X -= V.X; Y -= V.Y; Z -= V.Z; return *this; }
-    UBOOL Normalize();                     // RVA 0x4f7a0
-};
 
 // Imported data at 0x10ccacc4 (neutral name; also the start value of FBox::Min).
 __declspec(dllimport) extern const FVector GBoxStartMin;
 
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
-
-struct FCoords { FVector Origin, XAxis, YAxis, ZAxis; };
 
 class FArray {
 public:
@@ -292,59 +276,27 @@ void USkeletalMeshInstance_b7fd0::GetBoneLocations(void *Owner, FVector *Out, IN
 // ret 8. The FCoords operators use register conventions in retail
 // (0x862a0: this ECX, point EDX, result EAX; 0x40f40 and 0x86360: this EAX,
 // argument EDI, result EBX); they are defined below so the link reproduces them.
-enum ESheerAxis { SHEER_None = 0 };
-struct FScale {
-    FVector Scale;
-    FLOAT SheerRate;
-    BYTE SheerAxis;
-    FScale() {}
-    FScale(const FVector &InScale, FLOAT InSheerRate, ESheerAxis InSheerAxis)
-        : Scale(InScale), SheerRate(InSheerRate), SheerAxis((BYTE)InSheerAxis) {}
-};
 
-struct FCoordsM {
-    FVector Origin, XAxis, YAxis, ZAxis;
-    FCoordsM &operator*=(const FVector &Point) { Origin -= Point; return *this; }
-    FCoordsM() {}
-    FCoordsM(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoordsM &operator*=(const FCoordsM &TransformCoords); // RVA 0x40ca0
-    FCoordsM &operator*=(const FRotator &Rot);  // RVA 0x40d90
-    FCoordsM &operator*=(const FScale &Scale);  // RVA 0x86410
-    FCoordsM operator*(const FVector &Point) const;
-    FCoordsM operator*(const FRotator &Rot) const;
-    FCoordsM operator*(const FScale &Scale) const;
-};
-
-struct FGlobalMath {
-    FCoordsM UnitCoords;
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;                 // 0x10ccac00
-extern const FVector &GMath_UnitY;        // 0x10ccacb8
-extern const FVector &GMath_UnitZ;        // 0x10ccacbc
-extern const FVector &GMath_Zero;         // 0x10ccacc0
-extern const FVector &GMath_UnitX;        // 0x10ccacc4
 FLOAT FSheerSnap(FLOAT Sheer);            // RVA 0x86560
 
 // RVA 0x40d90 (item 0155), copied so the link gives it its retail convention.
-__declspec(noinline) FCoordsM &FCoordsM::operator*=(const FRotator &Rot)
+__declspec(noinline) FCoords &FCoords::operator*=(const FRotator &Rot)
 {
     FLOAT S, C;
     GMath.SinCos(Rot.Yaw, &S, &C);
-    *this *= FCoordsM(GMath_Zero, FVector(+C, +S, 0.f), FVector(-S, +C, 0.f), GMath_UnitZ);
+    *this *= FCoords(GMath_Zero, FVector(+C, +S, 0.f), FVector(-S, +C, 0.f), GMath_UnitZ);
     GMath.SinCos(Rot.Pitch, &S, &C);
-    *this *= FCoordsM(GMath_Zero, FVector(+C, 0.f, +S), GMath_UnitY, FVector(-S, 0.f, +C));
+    *this *= FCoords(GMath_Zero, FVector(+C, 0.f, +S), GMath_UnitY, FVector(-S, 0.f, +C));
     GMath.SinCos(Rot.Roll, &S, &C);
-    *this *= FCoordsM(GMath_Zero, GMath_UnitX, FVector(0.f, +C, -S), FVector(0.f, +S, +C));
+    *this *= FCoords(GMath_Zero, GMath_UnitX, FVector(0.f, +C, -S), FVector(0.f, +S, +C));
     return *this;
 }
 
 // RVA 0x86410
-__declspec(noinline) FCoordsM &FCoordsM::operator*=(const FScale &Scale)
+__declspec(noinline) FCoords &FCoords::operator*=(const FScale &Scale)
 {
     FLOAT Sheer = FSheerSnap(Scale.SheerRate);
-    FCoordsM TempCoords = GMath.UnitCoords;
+    FCoords TempCoords = GMath.UnitCoords;
     switch (Scale.SheerAxis) {
         case 1: TempCoords.XAxis.Y = Sheer; break;
         case 2: TempCoords.XAxis.Z = Sheer; break;
@@ -363,19 +315,19 @@ __declspec(noinline) FCoordsM &FCoordsM::operator*=(const FScale &Scale)
 }
 
 // RVA 0x862a0
-__declspec(noinline) FCoordsM FCoordsM::operator*(const FVector &Point) const
+__declspec(noinline) FCoords FCoords::operator*(const FVector &Point) const
 {
-    return FCoordsM(*this) *= Point;
+    return FCoords(*this) *= Point;
 }
 // RVA 0x40f40
-__declspec(noinline) FCoordsM FCoordsM::operator*(const FRotator &Rot) const
+__declspec(noinline) FCoords FCoords::operator*(const FRotator &Rot) const
 {
-    return FCoordsM(*this) *= Rot;
+    return FCoords(*this) *= Rot;
 }
 // RVA 0x86360
-__declspec(noinline) FCoordsM FCoordsM::operator*(const FScale &Scale) const
+__declspec(noinline) FCoords FCoords::operator*(const FScale &Scale) const
 {
-    return FCoordsM(*this) *= Scale;
+    return FCoords(*this) *= Scale;
 }
 
 
@@ -442,13 +394,13 @@ public:
     FRotator Field194;                    // +0x194
     FVector Field1a0;                     // +0x1a0
     FRotator Field1ac;                    // +0x1ac
-    FCoordsM MeshToWorld;                 // +0x1b8
+    FCoords MeshToWorld;                 // +0x1b8
     INT Field1e8;                         // +0x1e8
     INT Field1ec;                         // +0x1ec
-    FCoordsM Coords1f0;                   // +0x1f0
-    FCoordsM Coords220;                   // +0x220
-    FCoordsM Coords250;                   // +0x250
-    FCoordsM Coords280;                   // +0x280
+    FCoords Coords1f0;                   // +0x1f0
+    FCoords Coords220;                   // +0x220
+    FCoords Coords250;                   // +0x250
+    FCoords Coords280;                   // +0x280
 
     UBOOL UpdateMeshToWorld(UBOOL bFlag);
 };

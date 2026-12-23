@@ -1,4 +1,7 @@
 // versus_level_move_actor.cpp -- ULevel::MoveActor
+#define VERSUS_ROTATOR_ADD_TO_CALLED   // retail calls the copy out of line
+#define VERSUS_ROTATOR_EQUAL_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_FROM_CALLED   // retail calls the copy out of line
 #include "versus_level_collision_layout.h"
 
 extern UClass Unnamed_10cc1568;

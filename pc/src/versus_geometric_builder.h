@@ -5,9 +5,8 @@
 #ifndef VERSUS_GEOMETRIC_BUILDER_H
 #define VERSUS_GEOMETRIC_BUILDER_H
 
-struct FVector;
-extern const FVector *GMath_Zero;
-#define GEOMETRIC_ELEMENT_ZERO (*GMath_Zero)
+#include "versus_core_math.h"
+
 #include "versus_geometric_index.h"
 
 class FGeometricBuilder;

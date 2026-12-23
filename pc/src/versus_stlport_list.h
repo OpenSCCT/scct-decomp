@@ -217,7 +217,7 @@ namespace _STL {
 
         T& front()
         {
-            return *begin();
+            return ( (_Node*)_M_node._M_data->_M_next )->_M_data;
         }
 
         T& back()

@@ -1,20 +1,8 @@
 // Work item 0129: float damping helpers near RVA 0xbdd60.
 // Owner class is unidentified; UnnamedClass_bdd60 is a neutral name.
-typedef float FLOAT;
+#include "versus_core_math.h"
 
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector SafeNormal() const; // RVA 0x50d30
-};
 
 struct UnnamedClass_bdd60
 {
@@ -62,7 +50,6 @@ extern "C" double __cdecl acos(double);
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(asin, acos, sqrt)
 
-inline FLOAT appSqrt(FLOAT A) { return (FLOAT)sqrt(A); }
 inline FLOAT appAsin(FLOAT A) { return (FLOAT)asin(A); }
 inline FLOAT appAcos(FLOAT A) { return (FLOAT)acos(A); }
 

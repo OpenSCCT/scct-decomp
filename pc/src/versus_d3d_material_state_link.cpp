@@ -3,6 +3,7 @@
 // Never a unit of its own. The body follows the recorded unit versus-vd-6ce90, so that the linker
 // gives the call retail's register convention.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_setup_classes.h"
 
 /*

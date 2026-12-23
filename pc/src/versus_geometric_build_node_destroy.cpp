@@ -5,13 +5,10 @@
 // which every delete is inlined.
 #include "versus_build.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 
 void __cdecl operator delete(void *Data);
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
 
 class FArray {
 public:

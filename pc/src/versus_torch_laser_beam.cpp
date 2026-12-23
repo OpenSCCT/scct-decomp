@@ -1,7 +1,7 @@
 // versus_torch_laser_beam.cpp -- ASGadTorcheLaser::ReplaceLaserLocal and its native
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_player_cam_level.h"
-
-__declspec(dllimport) extern const FVector GMath_UnitX;     // the unit vector along X
+#include "versus_core_math.h"
 
 class UMesh {
 public:

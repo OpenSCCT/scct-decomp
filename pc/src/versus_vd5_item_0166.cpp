@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
 class UObject;
@@ -150,13 +151,6 @@ template <> __declspec(noinline) TArray<FUnnamedElem_a4780>::~TArray()
 {
     Remove(0, ArrayNum);
 }
-
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-};
 
 struct FUnnamedBlock_c0
 {

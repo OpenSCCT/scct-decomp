@@ -1,4 +1,6 @@
-#include "versus_spy_hud.h"
+#include "versus_build.h"
+#include "versus_arrays.h"
+#include "versus_player_hud_classes.h"
 #include "versus_mgm_bindings.h"
 
 void SpyHud::InitResources()
@@ -54,7 +56,7 @@ void SpyHud::InitResources()
     BindMgmChild(CoopButton[3], CoopMove[3], "button_White");
 
     BindMgmArea(Speak, Package, "A_SpeakATT");
-    SpeakText = FindMgmChild(Speak, "_TextSpeakATT")->Content;
+    SpeakText = static_cast<MgmText *>(FindMgmChild(Speak, "_TextSpeakATT")->Content);
     HideMgmChild(Speak, "Element1");
     HideMgmChild(Speak, "Element2");
     HideMgmChild(Speak, "Element3");
@@ -65,6 +67,6 @@ void SpyHud::InitResources()
     StickyCameraPage = 0;
     InteractionPage = 0;
     SpectatorPage = 0;
-    SpeedActive = 0;
+    HeartDetected = 0;
     MgmPlayerHud::InitResources();
 }

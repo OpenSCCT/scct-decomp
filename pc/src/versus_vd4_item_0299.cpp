@@ -5,17 +5,7 @@
 // and clears the deferred state's cached textures; names other than the UE2
 // ones (FMatrix, UD3DRenderDevice, FD3DDeferredState) are neutral.
 
-typedef unsigned long DWORD;
-typedef int INT;
-typedef float FLOAT;
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix operator*(const FMatrix &Other) const;
-};
+#include "versus_core_math.h"
 
 // RVA 0x7b110
 #include "versus_matrix_product.inl"

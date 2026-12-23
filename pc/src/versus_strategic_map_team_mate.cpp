@@ -1,5 +1,7 @@
 // versus_strategic_map_team_mate.cpp -- where a team mate stands on the strategic map
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_strategic_map_layout.h"
+#include "versus_core_math.h"
 
 extern "C" {
 double __cdecl tan(double Angle);
@@ -9,21 +11,6 @@ double __cdecl sqrt(double Value);
 
 #define PI 3.1415926535897932f
 #define MAP_DEPTH 262144.f          // half the height the map picture covers; name invented
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords operator/(const FRotator &R) const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-
-extern FGlobalMath GMath;
 
 // Engine.TexRotator
 class UTexRotator : public UMaterial {

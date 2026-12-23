@@ -4,6 +4,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 #pragma pack(push, 4)
 
@@ -19,11 +20,6 @@ public:
     INT ArrayNum;
     INT ArrayMax;
     INT Add(INT Count, INT ElementSize);
-};
-
-struct FColor {
-    BYTE R, G, B, A;
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : R(InR), G(InG), B(InB), A(InA) {}
 };
 
 inline void *operator new(unsigned int Size, FArray &Array)

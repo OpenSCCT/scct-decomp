@@ -16,6 +16,7 @@ enum { INDEX_NONE = -1 };
 #include "versus_malloc.h"
 #include "versus_core_memory.h"
 #include "versus_scene_list.h"
+#include "versus_core_math.h"
 
 // Retail expands this at every use in 0x137f70, also at the rarely reached ones.
 __forceinline void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT Align = 8)
@@ -71,32 +72,10 @@ public:
     }
 };
 
-class FVector {
-public:
-    FLOAT X, Y, Z;
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-};
-
-struct FSphere : public FPlane {
-};
-
 struct FPointRegion {
     class AZoneInfo *Zone;
     INT iLeaf;
     BYTE ZoneNumber;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FLOAT Determinant() const throw();
-    FMatrix Inverse() const throw();
-    FMatrix operator*(const FMatrix &Other) const throw();
 };
 
 extern FMatrix GIdentityMatrix;

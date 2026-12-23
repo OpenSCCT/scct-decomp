@@ -8,71 +8,20 @@
 //  0x117c00  FMirrorSceneNode::FMirrorSceneNode (vtable 0x10c03654, ParentSurf
 //            at 0x1d8)
 // The class names follow UE2; retail's vtables are not labelled.
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator-(const FVector& V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector& V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector MirrorByVector(const FVector& MirrorNormal) const
-    {
-        return *this - MirrorNormal * (2.f * (*this | MirrorNormal));
-    }
-};
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) { X = InX; Y = InY; Z = InZ; W = InW; }
-    FPlane(const FVector& V, FLOAT InW) { X = V.X; Y = V.Y; Z = V.Z; W = InW; }
-};
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-struct FMatrix
-{
-    union
-    {
-        struct { FPlane XPlane, YPlane, ZPlane, WPlane; };
-        FLOAT M[4][4];
-    };
-    FMatrix() {}
-    FMatrix(const FPlane& InX, const FPlane& InY, const FPlane& InZ, const FPlane& InW);   // 0x4fbc0
-    FPlane TransformFPlane(const FPlane& P) const;   // 0x4fe60
-    FMatrix operator*(const FMatrix& Other) const;   // 0x7b110
-    void operator*=(const FMatrix& Other);           // 0x4fc30
-    FMatrix Inverse() const;                         // 0x53af0
-    FLOAT Determinant() const;                       // 0x4ff90
-    FVector TransformFVector(const FVector& V) const { return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f)); }
-    FPlane TransformNormal(const FVector& V) const { return TransformFPlane(FPlane(V.X, V.Y, V.Z, 0.f)); }
-};
 extern FMatrix GIdentityMatrix;
 
-struct FTranslationMatrix : public FMatrix { FTranslationMatrix(const FVector& Delta); };            // 0x819b0
-struct FInverseRotationMatrix : public FMatrix { FInverseRotationMatrix(const FRotator& Rot); };      // 0x50ed0
 struct FMirrorMatrix : public FMatrix { FMirrorMatrix(const FPlane& Plane); };                       // 0x117a00
 
 // FGlobalMath at 0x10ccac00; its sine/cosine helper is RVA 0x40950.
-struct FGlobalMath
-{
-    void SinCos(INT Angle, FLOAT* OutSin, FLOAT* OutCos);
-};
-extern FGlobalMath GMath;
 // Constant vectors reached through references (0x10ccacb8..0x10ccacc4).
-extern const FVector& GMath_UnitY;  // 0x10ccacb8
-extern const FVector& GMath_UnitZ;  // 0x10ccacbc
-extern const FVector& GMath_Zero;   // 0x10ccacc0
-extern const FVector& GMath_UnitX;  // 0x10ccacc4
 
 template<class T> class TArray
 {
@@ -195,9 +144,9 @@ __declspec(noinline) FSkySceneNode::FSkySceneNode(FLevelSceneNode* InParent, INT
 __declspec(noinline) FMirrorMatrix::FMirrorMatrix(const FPlane& Plane)
 {
     FVector Origin = Plane * (2.f * Plane.W);
-    FVector XAxis = GMath_UnitX.MirrorByVector(Plane);
-    FVector YAxis = GMath_UnitY.MirrorByVector(Plane);
-    FVector ZAxis = GMath_UnitZ.MirrorByVector(Plane);
+    FVector XAxis = GMath_UnitX.Vector->MirrorByVector(Plane);
+    FVector YAxis = GMath_UnitY.Vector->MirrorByVector(Plane);
+    FVector ZAxis = GMath_UnitZ.Vector->MirrorByVector(Plane);
     FVector NegOrigin = -Origin;
     *(FMatrix*)this = FMatrix(
         FPlane(XAxis.X, YAxis.X, ZAxis.X, 0.f),
@@ -220,10 +169,22 @@ __declspec(noinline) FMirrorSceneNode::FMirrorSceneNode(FLevelSceneNode* InParen
 void Escape(void*);
 __declspec(noinline) FMatrix::FMatrix(const FPlane& InX, const FPlane& InY, const FPlane& InZ, const FPlane& InW)
 {
-    XPlane = InX;
-    YPlane = InY;
-    ZPlane = InZ;
-    WPlane = InW;
+    M[0][0] = InX.X;
+    M[0][1] = InX.Y;
+    M[0][2] = InX.Z;
+    M[0][3] = InX.W;
+    M[1][0] = InY.X;
+    M[1][1] = InY.Y;
+    M[1][2] = InY.Z;
+    M[1][3] = InY.W;
+    M[2][0] = InZ.X;
+    M[2][1] = InZ.Y;
+    M[2][2] = InZ.Z;
+    M[2][3] = InZ.W;
+    M[3][0] = InW.X;
+    M[3][1] = InW.Y;
+    M[3][2] = InW.Z;
+    M[3][3] = InW.W;
 }
 __declspec(noinline) FTranslationMatrix::FTranslationMatrix(const FVector& Delta)
     : FMatrix(

@@ -1,5 +1,9 @@
 // versus_hud_merc_binocular_reticule.cpp -- the message beside the sights
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_mgm_device_pages.h"
+#include "versus_mgm_files.h"
+#include "versus_mgm_children.h"
+#include "versus_mgm_contents.h"
 
 inline UBOOL FString::operator!=(const FString &Other) const
 {

@@ -5,18 +5,11 @@
 // change how they are called. The calls in GetDistance hold the functions of
 // versus_sbase_ledge_link.cpp to the ordinary convention too.
 
-typedef float FLOAT;
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const;
-    FVector operator-(const FVector &V) const;
-    friend FVector operator*(FLOAT Scale, const FVector &V);
-    FLOAT Size() const;
-    unsigned long Normalize();
-};
+#define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_PLUS_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
 
 // operator*
 FVector operator*(FLOAT Scale, const FVector &V)

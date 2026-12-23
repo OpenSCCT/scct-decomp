@@ -5,6 +5,7 @@
 // 0xb2ab0 SlerpQuat, 0xb2c30 quaternion + origin to FCoords.
 #include "versus_cache_ids.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -111,24 +112,9 @@ void UnnamedClass_b2a60::eventUnnamed_b2a60(INT A, INT B)
 
 #pragma auto_inline(on)
 // ---------------------------------------------------------------- 0xb2ab0
-struct FVector { FLOAT X, Y, Z; };
 extern const FLOAT SlerpQuat_Delta;  // 0x10c10c14
 extern const FLOAT SlerpQuat_Linear; // 0x10c10a68
 extern const FLOAT SlerpQuat_Small;  // 0x10c10a08
-struct FQuat {
-    FLOAT X, Y, Z, W;
-    __forceinline void Normalize()
-    {
-        // Near miss: retail sums ((Z*Z + W*W) + X*X) + Y*Y in a fresh register (12 bytes differ).
-        FLOAT SquareSum = (Z * Z + W * W) + (X * X + Y * Y);
-        if (SquareSum >= SlerpQuat_Small) { // constant at 0x10c10a08
-            FLOAT Scale = 1.0f / (FLOAT)sqrt(SquareSum);
-            X *= Scale; Y *= Scale; Z *= Scale; W *= Scale;
-        } else {
-            X = 0.0f; Y = 0.0f; Z = 0.1f; W = 0.0f;
-        }
-    }
-};
 #pragma auto_inline(off)
 void SlerpQuat(const FQuat &Quat1, const FQuat &Quat2, FQuat &Result, FLOAT Slerp)
 {
@@ -158,9 +144,6 @@ void SlerpQuat(const FQuat &Quat1, const FQuat &Quat2, FQuat &Result, FLOAT Sler
 
 #pragma auto_inline(on)
 // ---------------------------------------------------------------- 0xb2c30
-struct FCoords {
-    FVector Origin, XAxis, YAxis, ZAxis;
-};
 
 #pragma auto_inline(off)
 void FQuaternionCoords(const FQuat &Q, const FVector &InOrigin, FCoords &C)

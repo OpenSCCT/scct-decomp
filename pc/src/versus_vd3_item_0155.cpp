@@ -3,53 +3,11 @@
 // rotator) and FCoords::operator* (by rotator). These were compiled with /GL
 // and linked with /LTCG, so the retail calls use register conventions.
 
-typedef int INT;
-typedef float FLOAT;
-
-struct FCoords;
-struct FRotator;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector TransformPointBy(const FCoords &Coords) const;
-    FVector TransformVectorBy(const FCoords &Coords) const;
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-
-struct FCoords
-{
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords &operator*=(const FCoords &TransformCoords);
-    FCoords &operator*=(const FRotator &Rot);
-    FCoords operator*(const FRotator &Rot) const;
-};
+#include "versus_core_math.h"
 
 // FGlobalMath at 0x10ccac00; its sine/cosine helper is RVA 0x40950.
-struct FGlobalMath
-{
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;
 
 // Constant vectors reached through references (0x10ccacb8..0x10ccacc4).
-extern const FVector &GMath_UnitY;  // 0x10ccacb8
-extern const FVector &GMath_UnitZ;  // 0x10ccacbc
-extern const FVector &GMath_Zero;   // 0x10ccacc0
-extern const FVector &GMath_UnitX;  // 0x10ccacc4
 
 // RVA 0x40a30 and 0x40ab0 (item 0154).
 void TransformPoint_40a30(const FCoords &Coords, const FVector &Point, FVector &Result);

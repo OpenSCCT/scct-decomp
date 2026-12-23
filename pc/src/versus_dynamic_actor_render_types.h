@@ -9,16 +9,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_memory.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
-
-struct FBox {
-    FVector Min, Max;
-
-    UBOOL CheckValid() const;
-};
+#include "versus_core_math.h"
 
 class FArray {
 public:

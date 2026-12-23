@@ -1,20 +1,7 @@
 // versus_bsp_node_filter_matrix_link.cpp -- link context for versus_bsp_node_filter.cpp:
 // FMatrix::TransformFPlane, so that the constructor of the mirror scene is known not to throw
-typedef float FLOAT;
+#include "versus_core_math.h"
 
-struct FVector {
-    FLOAT X, Y, Z;
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FPlane TransformFPlane(const FPlane &P) const;
-};
 
 // FMatrix::TransformFPlane
 FPlane FMatrix::TransformFPlane(const FPlane &P) const

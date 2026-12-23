@@ -2,7 +2,10 @@
 #ifndef VERSUS_MENU_MANAGER_H
 #define VERSUS_MENU_MANAGER_H
 
+#include "versus_build.h"
+#include "unreal_containers.h"
 #include "versus_mgm_screen_types.h"
+#include "versus_mgm_menu_system.h"
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 
@@ -101,5 +104,8 @@ public:
     INT unk_48;
     BYTE unk_4c;
 };
+
+extern ANSICHAR MenusFolder[];      // "..\\Menus"
+extern BYTE GMgmHudFlag_347f5c;     // cleared before a HUD page opens
 
 #endif

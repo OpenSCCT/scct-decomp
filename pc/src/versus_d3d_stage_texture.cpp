@@ -1,5 +1,6 @@
 // versus_d3d_stage_texture.cpp -- gives one texture stage a bitmap material and its addressing.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_stages.h"
 
 /*

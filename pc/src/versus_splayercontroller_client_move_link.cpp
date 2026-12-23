@@ -5,6 +5,12 @@
 // its caller read the button before it pushes the time, as retail does.
 //
 // The bodies are those of 0x1ac370, 0x40570, 0x405a0, 0x40600 and 0x40630. Never a unit.
+#define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_DIVIDE_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_PLUS_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_TIMES_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 #include "versus_client_move_layout.h"
 
 // Moves the pawn for one step of the client's movement, then rounds its acceleration the way the

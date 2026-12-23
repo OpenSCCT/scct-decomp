@@ -1,34 +1,8 @@
 // versus_sky_scene_node.cpp -- the level as seen from the zone of the sky (Versus)
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix operator*(const FMatrix &Other) const; // 0x7b110
-};
-
-struct FTranslationMatrix : public FMatrix {
-    FTranslationMatrix(const FVector &Delta); // 0x819b0
-};
-
-struct FInverseRotationMatrix : public FMatrix {
-    FInverseRotationMatrix(const FRotator &Rotation); // 0x50ed0
-};
 
 template <class T> class TArray {
 public:

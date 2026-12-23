@@ -1,6 +1,6 @@
 #include "versus_build.h"
 #include "versus_sbase_classes.h"
-#include "versus_merc_hud.h"
+#include "versus_player_hud_classes.h"
 #include "versus_hud_objective_types.h"
 #include "versus_mgm_inline_lookups.h"
 #include "versus_stock_class_objects.h"

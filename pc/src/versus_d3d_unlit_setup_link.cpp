@@ -3,6 +3,7 @@
 //
 // Never a unit of its own.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_stages.h"
 
 // FAKEMATCH: the original is FD3DRenderInterface::SetParticleMaterial, 0x71100. This body only

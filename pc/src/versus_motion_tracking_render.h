@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "versus_unreal_object.h"
 #include "versus_stats_arrays.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double Value);
 #pragma intrinsic(sqrt)
@@ -16,34 +17,6 @@ inline DOUBLE appSqrt(DOUBLE Value)
 {
     return sqrt(Value);
 }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator/(FLOAT Scale) const
-    {
-        FLOAT RScale = 1.0f / Scale;
-        return FVector(X * RScale, Y * RScale, Z * RScale);
-    }
-    FLOAT Size() const { return (FLOAT)appSqrt(X * X + Y * Y + Z * Z); }
-};
-
-struct FColor {
-    union {
-        struct { BYTE B, G, R, A; };
-        DWORD Value;
-    };
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255)
-        : B(InB), G(InG), R(InR), A(InA) {}
-};
 
 class UFont;
 class UMaterial;

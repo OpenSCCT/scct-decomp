@@ -9,37 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
-
-struct FPlane {
-    FLOAT X, Y, Z, W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix(FLOAT M00, FLOAT M01, FLOAT M02, FLOAT M03, FLOAT M10, FLOAT M11, FLOAT M12, FLOAT M13,
-        FLOAT M20, FLOAT M21, FLOAT M22, FLOAT M23, FLOAT M30, FLOAT M31, FLOAT M32, FLOAT M33)
-    {
-        M[0][0] = M00; M[0][1] = M01; M[0][2] = M02; M[0][3] = M03;
-        M[1][0] = M10; M[1][1] = M11; M[1][2] = M12; M[1][3] = M13;
-        M[2][0] = M20; M[2][1] = M21; M[2][2] = M22; M[2][3] = M23;
-        M[3][0] = M30; M[3][1] = M31; M[3][2] = M32; M[3][3] = M33;
-    }
-    static FMatrix Identity;
-};
-
-struct FColor {
-    union {
-        struct {
-            BYTE B, G, R, A;
-        };
-        DWORD DWColor;
-    };
-};
+#include "versus_core_math.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {

@@ -11,6 +11,7 @@
 #include "versus_scene_list.h"
 #include "versus_timing.h"
 #include "versus_windows_system_types.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -71,33 +72,6 @@ template<class T> inline void *operator new(unsigned int, TArray<T> &Array)
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-extern const FVector *GMath_Zero;
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FSphere : public FPlane {
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
 
 class FVertexStream {
 public:
@@ -165,7 +139,7 @@ public:
     FRenderInterfaceTarget *Target;
 
     void EnableLighting(UBOOL Dynamic, UBOOL Static = 1, UBOOL Modulate = 0, UBOOL LightingOnly = 0,
-                        FSphere LightSphere = FSphere(*GMath_Zero, 0.f))
+                        FSphere LightSphere = FSphere(GMath_Zero, 0.f))
     {
         Target->EnableLighting(this, Dynamic, Static, Modulate, LightingOnly, LightSphere);
     }
@@ -241,10 +215,6 @@ class UMaterial : public UObject {
 class UClass : public UObject {
 public:
     BYTE unk_28[0x100 - 0x28];
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
 };
 
 class AActor;

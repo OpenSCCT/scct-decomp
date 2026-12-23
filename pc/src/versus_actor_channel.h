@@ -12,6 +12,7 @@
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
 #include "versus_core_feedback_context.h"
+#include "versus_core_math.h"
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
@@ -79,20 +80,6 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
 
 class FArchive {
 public:

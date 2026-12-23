@@ -11,68 +11,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    UBOOL Normalize();
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    void operator*=(const FMatrix &Other);
-    UBOOL operator==(const FMatrix &Other) const;
-    FPlane TransformFPlane(const FPlane &P) const;
-    FCoords Coords();
-    FMatrix(FLOAT M00, FLOAT M01, FLOAT M02, FLOAT M03, FLOAT M10, FLOAT M11, FLOAT M12, FLOAT M13,
-        FLOAT M20, FLOAT M21, FLOAT M22, FLOAT M23, FLOAT M30, FLOAT M31, FLOAT M32, FLOAT M33)
-    {
-        M[0][0] = M00; M[0][1] = M01; M[0][2] = M02; M[0][3] = M03;
-        M[1][0] = M10; M[1][1] = M11; M[1][2] = M12; M[1][3] = M13;
-        M[2][0] = M20; M[2][1] = M21; M[2][2] = M22; M[2][3] = M23;
-        M[3][0] = M30; M[3][1] = M31; M[3][2] = M32; M[3][3] = M33;
-    }
-    FMatrix operator*(const FMatrix &Other) const;
-    static FMatrix Identity;
-};
-
-struct FColor {
-    union {
-        struct {
-            BYTE B, G, R, A;
-        };
-        DWORD DWColor;
-    };
-
-    FColor() {}
-    FColor(DWORD InColor) { DWColor = InColor; }
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
-    operator DWORD() const { return DWColor; }
-    FColor operator+(FColor C) const;
-};
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -105,11 +44,6 @@ public:
             ArrayMax = 0;
         }
     }
-};
-
-struct FSphere : public FPlane {
-    FSphere() {}
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
 };
 
 class UClass;

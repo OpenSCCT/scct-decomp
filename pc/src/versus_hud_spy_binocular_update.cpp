@@ -1,8 +1,12 @@
 // versus_hud_spy_binocular_update.cpp -- the frame update and the close of the spy binoculars
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_mgm_device_pages.h"
+#include "versus_mgm_files.h"
+#include "versus_mgm_children.h"
+#include "versus_mgm_contents.h"
 
-// SpyBinocularHudPage::UpdateScreen
-bool SpyBinocularHudPage::UpdateScreen(INT Message, INT Argument)
+// SpyBinocularHudPage::OnTick
+bool SpyBinocularHudPage::OnTick(MgmPage *Shown, FLOAT DeltaSeconds)
 {
     INT Level = INT(Controller->fBinocularVisionFOV * 0.1f);
     if (Level != ZoomLevel) {

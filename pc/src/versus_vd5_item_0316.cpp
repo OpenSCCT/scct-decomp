@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
 class UObject;
@@ -14,30 +15,9 @@ class UObject;
 // UE2 FCompactIndex (UnArc.h); operator<< is RVA 0x1ea40 (Ar in ESI, index in EDI).
 #define AR_INDEX(intref) (*(FCompactIndex*)&(intref))
 
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    friend FArchive& operator<<(FArchive& Ar, FVector& V) { return Ar << V.X << V.Y << V.Z; }
-};
+inline FArchive& operator<<(FArchive& Ar, FVector& V) { return Ar << V.X << V.Y << V.Z; }
 
-class FPlane : public FVector
-{
-public:
-    FLOAT W;
-    friend FArchive& operator<<(FArchive& Ar, FPlane& P) { return Ar << P.X << P.Y << P.Z << P.W; }
-};
-
-class FMatrix
-{
-public:
-    union
-    {
-        FLOAT M[4][4];
-        struct { FLOAT XPlane[4], YPlane[4], ZPlane[4], WPlane[4]; };
-    };
-    friend FArchive& operator<<(FArchive& Ar, FMatrix& M);
-};
+inline FArchive& operator<<(FArchive& Ar, FPlane& P) { return Ar << P.X << P.Y << P.Z << P.W; }
 
 class FArray
 {

@@ -2,31 +2,12 @@
 // and a neighbouring 64-slot table class (neutral name UnnamedTable_112e30).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 void *operator new(unsigned int Size);
 class UViewport;
 class FRenderTarget;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) { X = InX; Y = InY; Z = InZ; W = InW; }
-    FPlane(const FVector &V, FLOAT InW) { X = V.X; Y = V.Y; Z = V.Z; W = InW; }
-};
-struct FMatrix
-{
-    FLOAT M[4][4];
-    FPlane TransformFPlane(const FPlane &P) const;   // 0x4fe60
-    FLOAT Determinant() const;                       // 0x4ff90 (defined below so the link sees its convention)
-};
 
 // 0x4ff90, from UnMath.h; defined here so LTCG gives it its register convention.
 FLOAT FMatrix::Determinant() const

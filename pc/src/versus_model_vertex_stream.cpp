@@ -3,10 +3,9 @@
 // The class name is invented. The slot names are those of versus_render_streams.h.
 #include "versus_static_mesh_arrays.h"
 #include "versus_render_streams.h"
+#include "versus_core_math.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);    // RVA 0x40a0
-
-struct FVector { FLOAT X, Y, Z; };
 
 struct FModelVertex {
     FVector Position;

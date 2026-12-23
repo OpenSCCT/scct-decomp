@@ -1,6 +1,4 @@
 // versus_pawn_reposition_physics.cpp -- moves a pawn towards the place its next animation needs
-#define PAWN_VECTOR_PLAIN_COPY
-#define PAWN_ZERO_THROUGH_POINTER
 #include "versus_pawn_physics_layout.h"
 
 INT FixedTurnTo(INT Desired, FLOAT Rate, INT Current);
@@ -46,7 +44,8 @@ void ASBasePawn::physReposition(FLOAT DeltaTime)
     NewRotation.Yaw = FixedTurnTo(Yaw, 3000.f, NewRotation.Yaw);
     NewRotation.Pitch = 0;
     NewRotation.Roll = 0;
-    FVector OldLocation = Location;
+    FVector OldLocation;
+    OldLocation = Location;
     ULevel *MoveLevel = XLevel;
     if (bUseAdditionnalPhysicsForRepos) {
         MoveLevel->MoveActor(this, FVector(0.f, 0.f, 0.f), NewRotation, Hit);
@@ -78,6 +77,6 @@ void Escape(void *);
 
 void Driver_PhysReposition(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
-    Escape(&GMath_ZeroPtr);
+    Escape((void *)&GMath_Zero);
     Pawn->physReposition(DeltaTime);
 }

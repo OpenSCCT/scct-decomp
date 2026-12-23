@@ -3,6 +3,7 @@
 //
 // Never a unit of its own: retail has these at 0xc0340 and 0xc02d0, and passes their arguments
 // in registers.
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_sbase_pawn_animation.h"
 
 // USkeletalMeshInstance::SetAnimSequence: gives a channel a sequence and the rate that goes with it.

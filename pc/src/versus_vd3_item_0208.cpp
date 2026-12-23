@@ -2,10 +2,7 @@
 // eight vectors passed by reference and hands them to FUN_109511d0.
 // Names are neutral: the callee's role is not yet recovered.
 
-struct FVector
-{
-    float X, Y, Z;
-};
+#include "versus_core_math.h"
 
 void UnnamedHelper_511d0(FVector *A, FVector *B);
 

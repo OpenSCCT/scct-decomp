@@ -1,4 +1,5 @@
 // versus_pawn_execute_action.cpp -- ASBasePawn::ExecuteAction
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_pawn_action_layout.h"
 #include "versus_pawn_actions.h"
 
@@ -17,7 +18,7 @@ void ASBasePawn::ExecuteAction(INT Action)
     }
     X.Z = 0.f;
     Y.Z = 0.f;
-    Z = *GMath_UnitZ;
+    Z = GMath_UnitZ;
     BlendChangeTime = .25f;
     fBlendTimeWithC0 = 0.f;
     USkeletalMesh *SkeletalMesh = Cast<USkeletalMesh>(Mesh);
@@ -33,7 +34,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         bUsingCamNetwork = 0;
         break;
     case SA_NONE:
-        setPhysics(PHYS_None, 0, *GMath_UnitZ);
+        setPhysics(PHYS_None, 0, GMath_UnitZ);
         SetCollision(0, 0, 0);
         break;
     case SA_EXIT_REPOS:
@@ -211,16 +212,16 @@ void ASBasePawn::ExecuteAction(INT Action)
         if (SPawnType == SPAWNDEFENSE) {
             eventEvSetWeaponLoaded(0);
         }
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayAnim(0, NAME_LandStXxFd2, 1.f, 0.f);
         break;
     case SA_WAKE_AFTER_BLAST_WALL:
         iLockRootMotionType = 1;
-        setPhysics(PHYS_None, 0, *GMath_UnitZ);
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_None, 0, GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 1;
         RootMotionAdditionnalPhysics = 1;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         bWeaponTransit = 1;
         if (SPawnType == SPAWNDEFENSE) {
@@ -236,7 +237,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         Instance->BlendToAlpha(22, 1.f, .1f);
         break;
     case SA_DROPATTACK_LAND:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         if (!WeaponLoaded) {
             PlayAnim(0, NAME_LandStAkDA0, 1.f, 0.f);
             m_AttackTarget = 0;
@@ -255,21 +256,21 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_ELBOW_ATTACKED_GOBACK:
         IK_Type = IKT_NONE;
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         iLockRootMotionType = 5;
         bUseRootMotionAdditionnalPhysics = 1;
         RootMotionAdditionnalPhysics = 1;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         if (m_AttackedBy) {
             Z = m_AttackedBy->Location - Location;
             Z.Z = 0.f;
             FCheckResult Hit(1.f);
-            GetLevel()->MoveActor(this, *GMath_Zero, Z.Rotation(), Hit);
+            GetLevel()->MoveActor(this, GMath_Zero, Z.Rotation(), Hit);
             ReceivedRotation = Rotation;
         }
         m_AttackedBy = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         if (bIsCrouched) {
             PlayAnim(0, NAME_StrkCrAlBk2, 1.f, 0.f);
         } else {
@@ -288,11 +289,11 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_CHARGE_ATTACKED_GOBACK:
         IK_Type = IKT_NONE;
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         iLockRootMotionType = 7;
         bUseRootMotionAdditionnalPhysics = 1;
         RootMotionAdditionnalPhysics = 1;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         if (bIsRolling) {
             Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
@@ -304,23 +305,23 @@ void ASBasePawn::ExecuteAction(INT Action)
                     Z = m_AttackedBy->Location - Location;
                     Z.Z = 0.f;
                     FCheckResult Hit(1.f);
-                    GetLevel()->MoveActor(this, *GMath_Zero, Z.Rotation(), Hit);
+                    GetLevel()->MoveActor(this, GMath_Zero, Z.Rotation(), Hit);
                     SpecialYaw = Rotation.Yaw;
                 }
             } else {
                 FCheckResult Hit(1.f);
                 FRotator NewRotation = Rotation;
                 NewRotation.Yaw = SpecialYaw;
-                GetLevel()->MoveActor(this, *GMath_Zero, NewRotation, Hit);
+                GetLevel()->MoveActor(this, GMath_Zero, NewRotation, Hit);
             }
         } else {
             FCheckResult Hit(1.f);
             FRotator NewRotation = Rotation;
             NewRotation.Yaw = SpecialYaw;
-            GetLevel()->MoveActor(this, *GMath_Zero, NewRotation, Hit);
+            GetLevel()->MoveActor(this, GMath_Zero, NewRotation, Hit);
         }
-        setPhysics(PHYS_None, 0, *GMath_UnitZ);
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_None, 0, GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         PlayAnim(0, NAME_StrkCrAlBk0, 1.f, .05f);
         if (!WeaponLoaded) {
             if (bIsCrouched) {
@@ -344,7 +345,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         bSleeping = 0;
         SetCollision(1, 1, 1);
         bCollideWorld = 1;
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayWakeAnimation();
         break;
     case SA_ELBOW_ATTACK_GROUND:
@@ -360,12 +361,12 @@ void ASBasePawn::ExecuteAction(INT Action)
         }
         break;
     case SA_GRAB_AVOIDED:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayWalkingAction(SA_WALK_ST_0H);
         break;
     case SA_GRABBED_AVOID:
         SetCollision(1, 1, 1);
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         bActionsSendByServerMove = 0;
         PlayWalkingAction(SA_WALK_ST_2H);
         Instance->BlendToAlpha(22, 0.f, .2f);
@@ -373,7 +374,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_GRABBED_RELEASE_KO:
         bStillGrabbed = 1;
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         bActionsSendByServerMove = 0;
         m_AttackedBy = 0;
         SetCollision(1, 0, 0);
@@ -383,7 +384,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_GRABBED_RELEASE:
         bStillGrabbed = 1;
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         bActionsSendByServerMove = 0;
         m_AttackedBy = 0;
         bCollideWorld = 1;
@@ -392,12 +393,12 @@ void ASBasePawn::ExecuteAction(INT Action)
     case SA_GRABBED_RELEASE_DROPTECH:
         bStillGrabbed = 1;
         if (Physics == PHYS_RootMotion) {
-            setPhysics(PHYS_None, 0, *GMath_UnitZ);
+            setPhysics(PHYS_None, 0, GMath_UnitZ);
         }
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         iLockRootMotionType = 3;
         bUseRootMotionAdditionnalPhysics = 0;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         m_AttackedBy = 0;
         SetCollision(1, 0, 0);
@@ -405,7 +406,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_GRABBED_RELEASE_DMG:
         bStillGrabbed = 1;
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         bActionsSendByServerMove = 0;
         m_AttackedBy = 0;
         SetCollision(1, 0, 0);
@@ -414,7 +415,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_GRABBED_RELEASE_STRANGLE:
         bStillGrabbed = 1;
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         bActionsSendByServerMove = 0;
         m_AttackedBy = 0;
         SetCollision(1, 0, 0);
@@ -430,7 +431,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_GRABBED_RELEASE_GRABBING_LD:
         bStillGrabbed = 1;
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         m_AttackedBy = 0;
         SetCollision(1, 1, 1);
         bCollideWorld = 1;
@@ -499,7 +500,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_GRABBED_CATCH:
         IK_Type = IKT_NONE;
-        setPhysics(PHYS_FollowParent, 0, *GMath_UnitZ);
+        setPhysics(PHYS_FollowParent, 0, GMath_UnitZ);
         bActionsSendByServerMove = 0;
         SetCollision(1, 0, 0);
         bCollideWorld = 0;
@@ -517,20 +518,20 @@ void ASBasePawn::ExecuteAction(INT Action)
         bCanWalkOffLedges = 1;
         SetCollision(0, 0, 0);
         if (Physics == PHYS_RootMotion) {
-            setPhysics(PHYS_None, 0, *GMath_UnitZ);
+            setPhysics(PHYS_None, 0, GMath_UnitZ);
         }
         if (SPawnType == SPAWNOFFENSE) {
-            setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+            setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
             iLockRootMotionType = 3;
             RootMotionAdditionnalPhysics = 0;
             bUseRootMotionAdditionnalPhysics = 1;
-            vMoveAfterRM = *GMath_Zero;
+            vMoveAfterRM = GMath_Zero;
             rRotAfterRM = 0;
         }
         PlayDeathAnimation(DIE_Backward);
         break;
     case SA_GRAB_CATCH:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         m_PawnNoMoreGrabbed = m_AttackTarget;
         if (m_AttackTarget) {
             m_AttackTarget->ExecuteAction(SA_GRABBED_CATCH);
@@ -545,12 +546,12 @@ void ASBasePawn::ExecuteAction(INT Action)
         if (m_AttackedBy) {
             IK_Type = IKT_NONE;
             PlayWalkingAction(SA_GRABBED);
-            setPhysics(PHYS_FollowParent, 0, *GMath_UnitZ);
+            setPhysics(PHYS_FollowParent, 0, GMath_UnitZ);
         }
         break;
     case SA_GRAB:
         IK_Type = IKT_NONE;
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         if (m_AttackTarget) {
             m_AttackTarget->m_AttackedBy = this;
             m_AttackTarget->ExecuteAction(SA_GRABBED);
@@ -637,17 +638,17 @@ void ASBasePawn::ExecuteAction(INT Action)
         bSleeping = 1;
         SetCollision(1, 0, 0);
         if (Physics == PHYS_RootMotion) {
-            setPhysics(PHYS_None, 0, *GMath_UnitZ);
+            setPhysics(PHYS_None, 0, GMath_UnitZ);
         }
         if (SPawnType == SPAWNOFFENSE) {
-            setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+            setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
             iLockRootMotionType = 3;
             RootMotionAdditionnalPhysics = 1;
             bUseRootMotionAdditionnalPhysics = 1;
-            vMoveAfterRM = *GMath_Zero;
+            vMoveAfterRM = GMath_Zero;
             rRotAfterRM = 0;
         } else {
-            setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+            setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         }
         PlayDeathAnimation(DIE_Forward);
         break;
@@ -655,12 +656,12 @@ void ASBasePawn::ExecuteAction(INT Action)
         m_AttackedBy = 0;
         bSleeping = 1;
         SetCollision(1, 0, 0);
-        setPhysics(PHYS_None, 0, *GMath_UnitZ);
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_None, 0, GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         iLockRootMotionType = 1;
         RootMotionAdditionnalPhysics = 1;
         bUseRootMotionAdditionnalPhysics = 1;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         PlayDeathAnimation(DIE_Backward);
         break;
@@ -669,17 +670,17 @@ void ASBasePawn::ExecuteAction(INT Action)
         bSleeping = 1;
         SetCollision(1, 0, 0);
         if (Physics == PHYS_RootMotion) {
-            setPhysics(PHYS_None, 0, *GMath_UnitZ);
+            setPhysics(PHYS_None, 0, GMath_UnitZ);
         }
         if (SPawnType == SPAWNOFFENSE) {
-            setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+            setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
             iLockRootMotionType = 3;
             RootMotionAdditionnalPhysics = 1;
             bUseRootMotionAdditionnalPhysics = 1;
-            vMoveAfterRM = *GMath_Zero;
+            vMoveAfterRM = GMath_Zero;
             rRotAfterRM = 0;
         } else {
-            setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+            setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         }
         PlayDeathAnimation(DIE_Left);
         break;
@@ -688,17 +689,17 @@ void ASBasePawn::ExecuteAction(INT Action)
         bSleeping = 1;
         SetCollision(1, 0, 0);
         if (Physics == PHYS_RootMotion) {
-            setPhysics(PHYS_None, 0, *GMath_UnitZ);
+            setPhysics(PHYS_None, 0, GMath_UnitZ);
         }
         if (SPawnType == SPAWNOFFENSE) {
-            setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+            setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
             iLockRootMotionType = 3;
             RootMotionAdditionnalPhysics = 1;
             bUseRootMotionAdditionnalPhysics = 1;
-            vMoveAfterRM = *GMath_Zero;
+            vMoveAfterRM = GMath_Zero;
             rRotAfterRM = 0;
         } else {
-            setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+            setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         }
         PlayDeathAnimation(DIE_Right);
         break;
@@ -706,13 +707,13 @@ void ASBasePawn::ExecuteAction(INT Action)
         m_AttackedBy = 0;
         bSleeping = 1;
         SetCollision(1, 0, 0);
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         if (SPawnType == SPAWNOFFENSE) {
-            setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+            setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
             iLockRootMotionType = 3;
             RootMotionAdditionnalPhysics = 1;
             bUseRootMotionAdditionnalPhysics = 1;
-            vMoveAfterRM = *GMath_Zero;
+            vMoveAfterRM = GMath_Zero;
             rRotAfterRM = 0;
         }
         PlayDeathAnimation(DIE_InPlace);
@@ -723,23 +724,23 @@ void ASBasePawn::ExecuteAction(INT Action)
         SetCollision(1, 0, 0);
         PlayDeathAnimation(DIE_DropAttacked);
         if (Physics == PHYS_RootMotion) {
-            setPhysics(PHYS_None, 0, *GMath_UnitZ);
+            setPhysics(PHYS_None, 0, GMath_UnitZ);
         }
         if (SPawnType == SPAWNOFFENSE) {
-            setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+            setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
             iLockRootMotionType = 3;
             RootMotionAdditionnalPhysics = 1;
             bUseRootMotionAdditionnalPhysics = 1;
-            vMoveAfterRM = *GMath_Zero;
+            vMoveAfterRM = GMath_Zero;
             rRotAfterRM = 0;
         } else {
-            setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+            setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         }
         break;
     case SA_DIE_FALLING:
         m_AttackedBy = 0;
         SetCollision(1, 0, 0);
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayAnim(0, NAME_LandStXxDn2, 1.f, 0.f);
         break;
     case SA_WANTS_TO_CROUCH:
@@ -758,7 +759,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         Instance->ApplyBlendParams(14, 0.f, 0.f, 0.f, NAME_None, 0);
         Instance->SetAnimRate(14, 0.f);
         Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayWalkingAction(Action);
         if (bIsRolling) {
             bIsRolling = 0;
@@ -769,7 +770,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         Instance->ApplyBlendParams(14, 0.f, 0.f, 0.f, NAME_None, 0);
         Instance->SetAnimRate(14, 0.f);
         Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayWalkingAction(SA_WALK_ST_0H);
         Velocity = RunningSpeed * Rotation.Vector();
         ResetWalkingChannels();
@@ -778,12 +779,12 @@ void ASBasePawn::ExecuteAction(INT Action)
         Instance->ApplyBlendParams(14, 0.f, 0.f, 0.f, NAME_None, 0);
         Instance->SetAnimRate(14, 0.f);
         Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayWalkingAction(SA_WALK_ST_2H);
         break;
     case SA_WAIT_CR2ST_0H:
         Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayWalkingAction(SA_WAIT_CR2ST_0H);
         if (bIsRolling) {
             bIsRolling = 0;
@@ -793,7 +794,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_WAIT_CR2ST_2H:
         Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayWalkingAction(SA_WAIT_CR2ST_2H);
         if (bIsRolling) {
             bIsRolling = 0;
@@ -839,7 +840,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         Instance->ApplyBlendParams(14, 0.f, 0.f, 0.f, NAME_None, 0);
         Instance->SetAnimRate(14, 0.f);
         Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayWalkingAction(Action);
         if (bIsRolling) {
             bIsRolling = 0;
@@ -864,7 +865,7 @@ void ASBasePawn::ExecuteAction(INT Action)
     case SA_JUMP_ST_2H:
         ClientSmoothFlags = 7;
         PlayJumpAnimation(Action);
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
         Instance->ApplyBlendParams(1, 0.f, 0.f, 0.f, NAME_None, 0);
         if (bQuickGadgetHasBegun) {
             Instance->BlendToAlpha(22, 0.f, .1f);
@@ -879,9 +880,9 @@ void ASBasePawn::ExecuteAction(INT Action)
     case SA_LAND_ST_0H_HIGH:
     case SA_LAND_ST_0HTo2H_HIGH:
     case SA_LAND_ST_2H_HIGH:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
-        Acceleration = *GMath_Zero;
-        Velocity = *GMath_Zero;
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
+        Acceleration = GMath_Zero;
+        Velocity = GMath_Zero;
         Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
         PlayLandAnimation(Action);
         break;
@@ -904,19 +905,19 @@ void ASBasePawn::ExecuteAction(INT Action)
     case SA_FALL_AFTERBARRIER:
         Velocity = 200.f * X;
         Velocity.Z -= 162.f;
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
         PlayAnim(0, NAME_JumpStAlBf0, 1.f, 0.f);
         break;
     case SA_FALL_AFTERLEDGEBARRIER:
         Velocity = 200.f * X;
         Velocity.Z -= 162.f;
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
         PlayAnim(0, AFall, 1.f, .2f);
         break;
     case SA_GRABBEDFROMLEDGE_FALL:
         Velocity = 77.5f * X;
         Velocity.Z = -681.f;
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
         PlayAnim(0, NAME_FallStAlFr0, 1.f, 0.f);
         break;
     case SA_FALL_INERTE:
@@ -929,7 +930,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         if (bIsZipSpeed) {
             UnZipSpeed(0);
         }
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
         if (!bIsRolling) {
             Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
         }
@@ -949,7 +950,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         if (bIsZipSpeed) {
             UnZipSpeed(0);
         }
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
         if (!bIsRolling) {
             Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
         }
@@ -970,7 +971,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         if (!vSpeedAfterRM.IsZero()) {
             Velocity = vSpeedAfterRM;
         }
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
         if (!bIsRolling) {
             Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
         }
@@ -984,24 +985,24 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_DBL_JUMP_L:
         PlayAnim(0, NAME_SpltStAlLt0);
-        Velocity = *GMath_Zero;
-        setPhysics(PHYS_None, 0, *GMath_UnitZ);
+        Velocity = GMath_Zero;
+        setPhysics(PHYS_None, 0, GMath_UnitZ);
         break;
     case SA_DBL_JUMP_R:
         PlayAnim(0, NAME_SpltStAlRt0);
-        Velocity = *GMath_Zero;
-        setPhysics(PHYS_None, 0, *GMath_UnitZ);
+        Velocity = GMath_Zero;
+        setPhysics(PHYS_None, 0, GMath_UnitZ);
         break;
     case SA_DBL_JUMP_IMP:
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
         MyDoJump();
         break;
     case SA_WLJP_JUMP1:
         iLockRootMotionType = 1;
         RootMotionAdditionnalPhysics = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 1;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         ChooseLeftPart();
         if (!bIsLeftPart) {
@@ -1013,10 +1014,10 @@ void ASBasePawn::ExecuteAction(INT Action)
     case SA_WLJP_SALTO:
         iLockRootMotionType = 3;
         RootMotionAdditionnalPhysics = 0;
-        setPhysics(PHYS_None, 0, *GMath_UnitZ);
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_None, 0, GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 1;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         vSpeedAfterRM = -X * 370.f;
         vSpeedAfterRM.Z = -615.f;
@@ -1029,9 +1030,9 @@ void ASBasePawn::ExecuteAction(INT Action)
     case SA_WLJP_UP:
         iLockRootMotionType = 1;
         RootMotionAdditionnalPhysics = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 1;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         if (!bIsLeftPart) {
             PlayAnim(0, NAME_WljpStAlUpL, 1.f, 0.f);
@@ -1042,9 +1043,9 @@ void ASBasePawn::ExecuteAction(INT Action)
     case SA_WLJP_UP_WAIST:
         iLockRootMotionType = 1;
         RootMotionAdditionnalPhysics = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 1;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         if (!bIsLeftPart) {
             PlayAnim(0, NAME_WljpStAlUwL, 1.f, 0.f);
@@ -1055,9 +1056,9 @@ void ASBasePawn::ExecuteAction(INT Action)
     case SA_WLJP_UPSMALL:
         iLockRootMotionType = 1;
         RootMotionAdditionnalPhysics = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 1;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         if (!bIsLeftPart) {
             PlayAnim(0, NAME_WljpStAlUmL, 1.f, 0.f);
@@ -1069,7 +1070,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         bLyingOnGround = 1;
         SetCollision(1, 0, 0);
         IK_Type = IKT_NONE;
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
         PlayAnim(0, NAME_BlstStAlDn2, 1.f, .1f, 1);
         break;
     case SA_BLAST_LOOP_AFTERGRAB:
@@ -1081,35 +1082,35 @@ void ASBasePawn::ExecuteAction(INT Action)
         bAvoidLedges = 0;
         bStopAtLedges = 0;
         bCanWalkOffLedges = 1;
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
         PlayAnim(0, NAME_BlstStAlDn2, 1.f, .1f, 1);
         break;
     case SA_BLAST_OBSTACLE:
         m_AttackTarget = 0;
         m_AttackedBy = 0;
         bLyingOnGround = 1;
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
         PlayAnim(0, NAME_BlstStAlIt2, 1.f, 0.f);
         break;
     case SA_BLAST_FLOOR:
         m_AttackTarget = 0;
         m_AttackedBy = 0;
         bLyingOnGround = 1;
-        setPhysics(PHYS_None, 0, *GMath_UnitZ);
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_None, 0, GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 1;
         RootMotionAdditionnalPhysics = 1;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         PlayAnim(0, NAME_BlstStAlEd2, 1.f, 0.f);
         break;
     case SA_BLAST_WAKEUP:
         iLockRootMotionType = 1;
-        setPhysics(PHYS_None, 0, *GMath_UnitZ);
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_None, 0, GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 1;
         RootMotionAdditionnalPhysics = 1;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         if (SPawnType == SPAWNOFFENSE) {
             if (bIsCrouched) {
@@ -1131,11 +1132,11 @@ void ASBasePawn::ExecuteAction(INT Action)
         Instance->ApplyBlendParams(7, 0.f, 0.f, 0.f, NAME_None, 0);
         Instance->ApplyBlendParams(8, 0.f, 0.f, 0.f, NAME_None, 0);
         TypeLedge = LEDGE_NORMAL;
-        setPhysics(PHYS_Ledge, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Ledge, 0, GMath_UnitZ);
         PlayAnim(0, NAME_LedgStAlBg0, 2.f, .08f);
         break;
     case SA_ONLEDGE:
-        setPhysics(PHYS_Ledge, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Ledge, 0, GMath_UnitZ);
         Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
         PlayAnim(0, NAME_LedgStAlNt0, 1.f, 0.f, 1);
         BlendChangeTime = .15f;
@@ -1144,7 +1145,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_TOPLEDGE:
         bBeginSpecial12Anim = 0;
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         iLockRootMotionType = 3;
         if (StartActionRootMotion(SA_TOPLEDGE, 57.8f * X + 0.f * Y + 210.8f * Z, 0.f)) {
             PlayAnim(0, NAME_LedgStAlUp0, 1.f, .15f);
@@ -1153,58 +1154,58 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_TOPLEDGECROUCH:
         bBeginSpecial12Anim = 0;
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         vMoveAfterRM = 75.7f * X + 0.f * Y + 206.1f * Z;
         rRotAfterRM = 0;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_LedgCrAlUp0, 1.f, .15f);
         break;
     case SA_CHANGELEDGE_IR:
         bBeginSpecial12Anim = 0;
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         vMoveAfterRM = FVector(0.f, 0.f, .01f);
         rRotAfterRM = 0x4000;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_LedgStAlTiL, 1.f, .2f, 0, 0, 0, 1);
         break;
     case SA_CHANGELEDGE_IL:
         bBeginSpecial12Anim = 0;
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         vMoveAfterRM = FVector(0.f, 0.f, .01f);
         rRotAfterRM = -0x4000;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_LedgStAlTiL, 1.f, .2f);
         break;
     case SA_CHANGELEDGE_OR:
         bBeginSpecial12Anim = 0;
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         vMoveAfterRM = 75.f * X + 75.f * Y;
         rRotAfterRM = -0x4000;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_LedgStAlToL, 1.f, .2f, 0, 0, 0, 1);
         break;
     case SA_CHANGELEDGE_OL:
         bBeginSpecial12Anim = 0;
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         vMoveAfterRM = 75.f * X - 75.f * Y;
         rRotAfterRM = 0x4000;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_LedgStAlToL, 1.f, .2f);
         break;
     case SA_FENCEGRAB:
-        Acceleration = *GMath_Zero;
-        Velocity = *GMath_Zero;
-        setPhysics(PHYS_OnVerticalPlane, 0, *GMath_UnitZ);
+        Acceleration = GMath_Zero;
+        Velocity = GMath_Zero;
+        setPhysics(PHYS_OnVerticalPlane, 0, GMath_UnitZ);
         PlayAnim(0, NAME_FencStAlIO0);
         if (bQuickGadgetHasBegun) {
             Instance->BlendToAlpha(22, 0.f, .1f);
@@ -1213,39 +1214,39 @@ void ASBasePawn::ExecuteAction(INT Action)
         }
         break;
     case SA_FENCEGRAB_JUMP:
-        Acceleration = *GMath_Zero;
-        Velocity = *GMath_Zero;
-        setPhysics(PHYS_OnVerticalPlane, 0, *GMath_UnitZ);
+        Acceleration = GMath_Zero;
+        Velocity = GMath_Zero;
+        setPhysics(PHYS_OnVerticalPlane, 0, GMath_UnitZ);
         PlayAnim(0, NAME_FencStAlBg0);
         break;
     case SA_ONFENCE:
-        setPhysics(PHYS_OnVerticalPlane, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnVerticalPlane, 0, GMath_UnitZ);
         PlayAnim(0, NAME_FencStAlNt0, 1.f, 0.f, 1);
         SetFenceAnimations();
         break;
     case SA_TOPFENCE:
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         PlayAnim(0, NAME_FencStAlCo0, 1.5f);
         rRotAfterRM = 0x8000;
         vMoveAfterRM = 75.f * X + 0.f * Y + -3.25f * Z;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_VANDAMME_LT:
         ClientSmoothFlags = 1;
         Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
-        setPhysics(PHYS_Vandamme, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Vandamme, 0, GMath_UnitZ);
         PlayAnim(0, NAME_SpltStAlBgL, 1.f, 0.f);
         break;
     case SA_VANDAMME_RT:
         ClientSmoothFlags = 1;
         Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
-        setPhysics(PHYS_Vandamme, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Vandamme, 0, GMath_UnitZ);
         PlayAnim(0, NAME_SpltStAlBgR, 1.f, 0.f);
         break;
     case SA_VANDAMME_NT:
-        setPhysics(PHYS_Vandamme, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Vandamme, 0, GMath_UnitZ);
         bControlArmForVandamme = 0;
         IK_Type = IKT_JCVD;
         Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
@@ -1256,20 +1257,20 @@ void ASBasePawn::ExecuteAction(INT Action)
         RightAnim = NAME_SpltStAlDR0;
         break;
     case SA_VANDAMME_2H:
-        setPhysics(PHYS_Vandamme, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Vandamme, 0, GMath_UnitZ);
         bWeaponTransit = 1;
         PlayAnim(14, NAME_SpltStSpBg1, 1.f, 0.f);
         Instance->ApplyBlendParams(14, 0.f, 0.f, 0.f, NAME_None, 0);
         break;
     case SA_VANDAMME_0H:
-        setPhysics(PHYS_Vandamme, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Vandamme, 0, GMath_UnitZ);
         bControlArmForVandamme = 0;
         bWeaponTransit = 1;
         PlayAnim(14, NAME_SpltStSpBg1, 1.f, 0.f, 0, 1);
         Instance->ApplyBlendParams(14, 0.f, 0.f, 0.f, NAME_None, 0);
         break;
     case SA_CHARGING:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         fBlendCoeffWalkAnim = 385.f;
         ForwardAnim = NAME_AtakStAlCh2;
         break;
@@ -1278,23 +1279,23 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_BUMP_WALL:
         iLockRootMotionType = 7;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
-        vMoveAfterRM = *GMath_Zero;
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
         bUseRootMotionAdditionnalPhysics = 1;
         RootMotionAdditionnalPhysics = 1;
         PlayAnim(0, NAME_AtakChAlEd2, 1.f, 0.f);
         break;
     case SA_ROLLING:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayRollAnimation();
         break;
     case SA_ROLLINGUP:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayRollUpAnimation();
         break;
     case SA_ROLL_LAND:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         break;
     case SA_ZIP_GRAB:
         if (Physics == 6) {
@@ -1302,7 +1303,7 @@ void ASBasePawn::ExecuteAction(INT Action)
             IK_Type = IKT_NONE;
             iLockRootMotionType = 3;
             RootMotionAdditionnalPhysics = 0;
-            setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+            setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
             bUseRootMotionAdditionnalPhysics = 0;
             vMoveAfterRM = -14.f * X + 6.f * Y + FVector(0.f, 0.f, 4.f);
             rRotAfterRM = 0x8000;
@@ -1313,7 +1314,7 @@ void ASBasePawn::ExecuteAction(INT Action)
             }
         } else {
             Velocity.Z = 0.f;
-            setPhysics(PHYS_Linear, 0, *GMath_UnitZ);
+            setPhysics(PHYS_Linear, 0, GMath_UnitZ);
             PlayAnim(0, NAME_ZippStAlBg0);
         }
         break;
@@ -1324,37 +1325,37 @@ void ASBasePawn::ExecuteAction(INT Action)
         } else {
             PlayAnim(0, NAME_ZippStAlDn0, 1.f, .2f, 1);
         }
-        setPhysics(PHYS_Linear, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Linear, 0, GMath_UnitZ);
         break;
     case SA_ON_ZIP_END_TRSPEED:
-        setPhysics(PHYS_Linear, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Linear, 0, GMath_UnitZ);
         PlayAnim(0, NAME_ZippCrAlDn0, 1.f, 0.f, 1);
         break;
     case SA_ON_ZIP_SPEED:
-        setPhysics(PHYS_Linear, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Linear, 0, GMath_UnitZ);
         SetZipSpeed();
         PlayAnim(0, NAME_ZippCrAlBg0, 1.f, 0.f);
         break;
     case SA_ON_ZIP_NORMAL:
-        setPhysics(PHYS_Linear, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Linear, 0, GMath_UnitZ);
         UnZipSpeed(0);
         PlayAnim(0, NAME_ZippCrAlEd0, 1.f, 0.f);
         break;
     case SA_ON_ZIP_SLOW2NORMAL:
-        setPhysics(PHYS_Linear, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Linear, 0, GMath_UnitZ);
         PlayAnim(0, NAME_ZippStAlSN0, 1.f, 0.f, 0, 1);
         break;
     case SA_ZIP_WALL:
-        setPhysics(PHYS_Linear, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Linear, 0, GMath_UnitZ);
         UnZipSpeed(0);
         PlayAnim(0, NAME_ZippCrAlBl0);
         break;
     case SA_ON_ZIP_SLOW:
-        setPhysics(PHYS_Linear, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Linear, 0, GMath_UnitZ);
         PlayAnim(0, NAME_ZippStAlSN0, 1.f, 0.f);
         break;
     case SA_ON_ZIP_END_TRSLOW:
-        setPhysics(PHYS_Linear, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Linear, 0, GMath_UnitZ);
         PlayAnim(0, NAME_ZippStAlSw0, 1.f, 0.f, 1);
         break;
     case SA_PIPE_GRAB:
@@ -1363,18 +1364,18 @@ void ASBasePawn::ExecuteAction(INT Action)
             bQuickGadgetHasBegun = 0;
             eventNotifyQuickLaunch();
         }
-        setPhysics(PHYS_OnPipe, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipe, 0, GMath_UnitZ);
         PlayAnim(0, NAME_PipVStAlIOR, 1.5f);
         break;
     case SA_PIPE_GRABFALL:
-        setPhysics(PHYS_OnPipe, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipe, 0, GMath_UnitZ);
         PlayAnim(0, NAME_PipVStAlBg0, 1.8f);
         break;
     case SA_ON_PIPE:
         if (GetLevel()->Engine->Audio) {
             GetLevel()->Engine->Audio->StopSound(this, SoundStopSpeedPipe);
         }
-        setPhysics(PHYS_OnPipe, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipe, 0, GMath_UnitZ);
         if (bInvertNextLeftPart) {
             bIsLeftPart = 1;
         } else {
@@ -1400,10 +1401,10 @@ void ASBasePawn::ExecuteAction(INT Action)
                 PlayAnim(0, NAME_PipVStAlNtL, 1.f, .2f, 1, 0, 0, 1);
             }
         }
-        Velocity = *GMath_Zero;
+        Velocity = GMath_Zero;
         break;
     case SA_TOPPIPE:
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         if (bIsLeftPart) {
             PlayAnim(0, NAME_PipVStAlEuL, 1.5f);
         } else {
@@ -1413,11 +1414,11 @@ void ASBasePawn::ExecuteAction(INT Action)
         vMoveAfterRM = 79.4f * X + 45.f * Y;
         vMoveAfterRM.Z += 191.5f;
         iLockRootMotionType = 1;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_TOPPIPE_CR:
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         if (bIsLeftPart) {
             PlayAnim(0, NAME_PipVCrAlEuL, 1.5f);
         } else {
@@ -1427,16 +1428,16 @@ void ASBasePawn::ExecuteAction(INT Action)
         vMoveAfterRM = 92.7f * X + 45.f * Y;
         vMoveAfterRM.Z += 143.15f;
         iLockRootMotionType = 1;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_SPEEDPIPE:
-        setPhysics(PHYS_OnPipe, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipe, 0, GMath_UnitZ);
         bBeginSpecial12Anim = 0;
         PlayAnim(0, NAME_PipVStAlDn0, 1.f, .2f, 1);
         break;
     case SA_DOWN_TOPPIPE:
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         if (bIsCrouched) {
             ResetCollisionToDefault();
             PlayAnim(0, NAME_PipVCrAlBuL, 1.5f);
@@ -1450,11 +1451,11 @@ void ASBasePawn::ExecuteAction(INT Action)
             vMoveAfterRM.Z -= 181.7f;
         }
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_DOWN_TOPPIPE2:
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         if (bIsCrouched) {
             ResetCollisionToDefault();
             PlayAnim(0, NAME_PipVCrAlBuR, 1.5f);
@@ -1468,11 +1469,11 @@ void ASBasePawn::ExecuteAction(INT Action)
             vMoveAfterRM.Z -= 186.15f;
         }
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_ON_PIPE2L:
-        setPhysics(PHYS_OnPipe, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipe, 0, GMath_UnitZ);
         bIsLeftPart = 1;
         bIsStopped = 1;
         bCanStop = 1;
@@ -1481,10 +1482,10 @@ void ASBasePawn::ExecuteAction(INT Action)
         fBlendCoeffWalkAnim = 131.f;
         ForwardAnim = NAME_PipVStAlUpRL;
         PlayAnim(0, NAME_PipVStAlNtL, 1.f, 0.f, 1);
-        Velocity = *GMath_Zero;
+        Velocity = GMath_Zero;
         break;
     case SA_ON_PIPE2:
-        setPhysics(PHYS_OnPipe, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipe, 0, GMath_UnitZ);
         bIsLeftPart = 0;
         bIsStopped = 1;
         bCanStop = 1;
@@ -1493,7 +1494,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         fBlendCoeffWalkAnim = 131.f;
         ForwardAnim = NAME_PipVStAlUpRL;
         PlayAnim(0, NAME_PipVStAlNtL, 1.f, 0.f, 1, 0, 0, 1);
-        Velocity = *GMath_Zero;
+        Velocity = GMath_Zero;
         break;
     case SA_CHANGE_PIPEV_L:
         if (bIsLeftPart) {
@@ -1504,7 +1505,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         rRotAfterRM = 0x8000;
         vMoveAfterRM = (2.f * m_PipeArmsZone.X + 16.f) * X;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_CHANGE_PIPEV_R:
@@ -1516,11 +1517,11 @@ void ASBasePawn::ExecuteAction(INT Action)
         rRotAfterRM = 0x8000;
         vMoveAfterRM = (2.f * m_PipeArmsZone.X + 16.f) * X;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_AFTER_CHANGE_PIPEV:
-        setPhysics(PHYS_OnPipe, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipe, 0, GMath_UnitZ);
         bIsStopped = 1;
         bCanStop = 1;
         bBeginSpecial12Anim = 1;
@@ -1530,14 +1531,14 @@ void ASBasePawn::ExecuteAction(INT Action)
         } else {
             PlayAnim(0, NAME_PipVStAlNtL, 1.f, 0.f, 1, 0, 0, 1);
         }
-        Velocity = *GMath_Zero;
+        Velocity = GMath_Zero;
         break;
     case SA_TR_ORTHOPIPE_L:
         PlayAnim(0, NAME_PipHStAlTuL);
         rRotAfterRM = -0x4000;
         vMoveAfterRM = 30.f * X + -30.f * Y;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_TR_ORTHOPIPE_R:
@@ -1545,25 +1546,25 @@ void ASBasePawn::ExecuteAction(INT Action)
         rRotAfterRM = 0x4000;
         vMoveAfterRM = 30.f * X + 30.f * Y;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_BERSERK_ATTACK:
         IK_Type = IKT_NONE;
         PlayAnim(0, NAME_AtakStAlTu);
         rRotAfterRM = 0;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 1;
         RootMotionAdditionnalPhysics = 1;
         break;
     case SA_BARRIER_ABOVE_LEDGE_CR:
         PlayAnim(0, NAME_LedgCrNwUp0);
         rRotAfterRM = 0;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         iLockRootMotionType = 1;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_TR_PIPELEDGE_R:
@@ -1573,7 +1574,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         vMoveAfterRM = 14.f * X - -45.f * Y;
         vMoveAfterRM.Z -= 27.f;
         iLockRootMotionType = 1;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_TR_PIPELEDGE_L:
@@ -1583,7 +1584,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         vMoveAfterRM = 14.f * X + -45.f * Y;
         vMoveAfterRM.Z -= 27.f;
         iLockRootMotionType = 1;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_TR_LEDGEPIPE_R:
@@ -1593,7 +1594,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         vMoveAfterRM = -14.f * X - -45.f * Y;
         vMoveAfterRM.Z += 8.f;
         iLockRootMotionType = 1;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_TR_LEDGEPIPE_L:
@@ -1602,7 +1603,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         vMoveAfterRM = vMoveAfterRM = -14.f * X + -45.f * Y;
         vMoveAfterRM.Z += 8.f;
         iLockRootMotionType = 1;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_CHANGESIDELADDER_L:
@@ -1610,7 +1611,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         rRotAfterRM = 0x8000;
         vMoveAfterRM = 2.f * m_NarrowLadderArmsZone.X * X;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_CHANGESIDELADDER_R:
@@ -1618,17 +1619,17 @@ void ASBasePawn::ExecuteAction(INT Action)
         rRotAfterRM = 0x8000;
         vMoveAfterRM = 2.f * m_NarrowLadderArmsZone.X * X;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_AFTER_CHANGESIDELADDER:
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         bIsStopped = 1;
         bCanStop = 1;
         bBeginSpecial12Anim = 1;
         fOldFrame = 0.f;
         PlayAnim(0, NAME_LaddStAlNt0, 1.f, .1f, 1);
-        Velocity = *GMath_Zero;
+        Velocity = GMath_Zero;
         break;
     case SA_LADDER_GRAB:
         if (bQuickGadgetHasBegun) {
@@ -1637,7 +1638,7 @@ void ASBasePawn::ExecuteAction(INT Action)
             eventNotifyQuickLaunch();
         }
         ClientSmoothFlags = 1;
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         if (bIsCrouched) {
             PlayAnim(0, NAME_LaddStAlIOR, 1.5f, .2f);
         } else {
@@ -1646,14 +1647,14 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_LADDER_GRABW:
         ClientSmoothFlags = 1;
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         PlayAnim(0, NAME_LaddStSpIOL, 1.f, 0.f);
         break;
     case SA_LADDER_DOWNW:
         rRotAfterRM = 0x8000;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         if (bIsLeftPart) {
             PlayAnim(0, NAME_LaddStEdIOL, 1.f, 0.f);
@@ -1662,15 +1663,15 @@ void ASBasePawn::ExecuteAction(INT Action)
         }
         break;
     case SA_LADDER_GRABFALL:
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         PlayAnim(0, NAME_LaddStAlBg0);
         break;
     case SA_LADDER_CATCH:
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         PlayAnim(0, NAME_LaddStAlCt0);
         break;
     case SA_ON_LADDER:
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         bIsLeftPart = 0;
         bIsStopped = 1;
         bCanStop = 1;
@@ -1679,10 +1680,10 @@ void ASBasePawn::ExecuteAction(INT Action)
         fBlendCoeffWalkAnim = 128.f;
         ForwardAnim = NAME_LaddStAlUpLR;
         PlayAnim(0, NAME_LaddStAlNtL, 1.f, .2f, 1, 0, 0, 1);
-        Velocity = *GMath_Zero;
+        Velocity = GMath_Zero;
         break;
     case SA_ON_LADDERW:
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         bIsLeftPart = 1;
         bIsStopped = 1;
         bCanStop = 1;
@@ -1691,24 +1692,24 @@ void ASBasePawn::ExecuteAction(INT Action)
         fBlendCoeffWalkAnim = 128.f;
         ForwardAnim = NAME_LaddStAlUpLR;
         PlayAnim(0, NAME_LaddStAlNtL, 1.f, .2f, 1);
-        Velocity = *GMath_Zero;
+        Velocity = GMath_Zero;
         break;
     case SA_LADDER_TOTOP_R:
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         bBeginSpecial12Anim = 0;
         PlayAnim(0, NAME_LaddStAlEuR, 1.f, 0.f);
         break;
     case SA_LADDER_TOTOP_L:
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         bBeginSpecial12Anim = 0;
         PlayAnim(0, NAME_LaddStAlEuL, 1.f, 0.f);
         break;
     case SA_ON_LADDERTOP:
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         PlayAnim(0, NAME_LaddStAlNt0, 1.f, 0.f, 1);
         break;
     case SA_LADDER_TOP:
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         if (SPawnType == SPAWNOFFENSE) {
             PlayAnim(0, NAME_LaddStAlEu0, 1.5f, 0.f);
             rRotAfterRM = 0;
@@ -1721,11 +1722,11 @@ void ASBasePawn::ExecuteAction(INT Action)
             vMoveAfterRM.Z += 196.f;
         }
         iLockRootMotionType = 1;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_LADDER_TOP_CR:
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         if (SPawnType == SPAWNOFFENSE) {
             PlayAnim(0, NAME_LaddCrAlEu0, 1.5f, 0.f);
             rRotAfterRM = 0;
@@ -1735,64 +1736,64 @@ void ASBasePawn::ExecuteAction(INT Action)
         } else {
             PlayAnim(0, NAME_LaddCrSpEu2, 1.f, 0.f);
             rRotAfterRM = 0;
-            vMoveAfterRM = *GMath_Zero;
+            vMoveAfterRM = GMath_Zero;
             iLockRootMotionType = 1;
         }
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_BACK_LADDER_TOP:
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         PlayAnim(0, NAME_LaddStAlEuR, 1.f, 0.f, 0, 1);
         break;
     case SA_LADDER_DOWN_FROM_TOP:
         ClientSmoothFlags = 1;
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         if (bIsCrouched) {
             ResetCollisionToDefault();
             if (SPawnType == SPAWNOFFENSE) {
                 PlayAnim(0, NAME_LaddCrAlBu0, 1.5f, 0.f);
                 rRotAfterRM = 0x8000;
-                vMoveAfterRM = *GMath_Zero;
+                vMoveAfterRM = GMath_Zero;
                 iLockRootMotionType = 3;
             } else {
                 PlayAnim(0, NAME_LaddCrSpBu2, 1.f, 0.f);
                 rRotAfterRM = 0x8000;
-                vMoveAfterRM = *GMath_Zero;
+                vMoveAfterRM = GMath_Zero;
                 iLockRootMotionType = 3;
             }
         } else {
             if (SPawnType == SPAWNOFFENSE) {
                 PlayAnim(0, NAME_LaddStAlBu0, 1.5f, 0.f);
                 rRotAfterRM = 0x8000;
-                vMoveAfterRM = *GMath_Zero;
+                vMoveAfterRM = GMath_Zero;
                 iLockRootMotionType = 3;
             } else {
                 PlayAnim(0, NAME_LaddStSpBu2, 1.f, 0.f);
                 rRotAfterRM = 0x8000;
-                vMoveAfterRM = *GMath_Zero;
+                vMoveAfterRM = GMath_Zero;
                 iLockRootMotionType = 3;
             }
         }
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         break;
     case SA_SPEED_LADDER_FROM_TOP:
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         bBeginSpecial12Anim = 0;
         PlayAnim(0, NAME_LaddStAlDn0, 1.f, .2f, 1);
         break;
     case SA_SPEEDLADDER:
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         bBeginSpecial12Anim = 0;
         PlayAnim(0, NAME_LaddStAlDn0, 1.f, .2f, 1);
         break;
     case SA_ON_STOPLADDER:
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         PlayAnim(0, NAME_LaddStAlNt0, 1.f, .1f, 1);
         break;
     case SA_LADDER_UP2:
-        setPhysics(PHYS_OnLadder, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnLadder, 0, GMath_UnitZ);
         bBeginSpecial12Anim = 0;
         PlayAnim(0, NAME_LaddStAlBgR, 1.f, 0.f);
         break;
@@ -1803,25 +1804,25 @@ void ASBasePawn::ExecuteAction(INT Action)
         // Falls through.
     case SA_REPOS:
         fPhysReposLinearSpeed = 180.f;
-        setPhysics(PHYS_Repositionnal, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Repositionnal, 0, GMath_UnitZ);
         bServerControlsRepos = 0;
         bUseAdditionnalPhysicsForRepos = 1;
         break;
     case SA_SERVER_REPOS:
         fPhysReposLinearSpeed = 220.f;
-        setPhysics(PHYS_Repositionnal, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Repositionnal, 0, GMath_UnitZ);
         bUseAdditionnalPhysicsForRepos = 1;
         bServerControlsRepos = 1;
         break;
     case SA_FAST_REPOS:
         fPhysReposLinearSpeed = 300.f;
-        setPhysics(PHYS_Repositionnal, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Repositionnal, 0, GMath_UnitZ);
         bServerControlsRepos = 0;
         bUseAdditionnalPhysicsForRepos = 1;
         break;
     case SA_FAST_REPOS_SANS_RECAL:
         fPhysReposLinearSpeed = 300.f;
-        setPhysics(PHYS_Repositionnal, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Repositionnal, 0, GMath_UnitZ);
         bServerControlsRepos = 0;
         bUseAdditionnalPhysicsForRepos = 1;
         bKeepLocalVandammePos = 1;
@@ -1835,7 +1836,7 @@ void ASBasePawn::ExecuteAction(INT Action)
             bIsLeftPart = !bIsLeftPart;
         }
         fTimeOfFeetLedge = Level->TimeSeconds;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         if (bIsLeftPart) {
             PlayAnim(0, NAME_LedgStAlFtL);
@@ -1846,7 +1847,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         break;
     case SA_FEETLEDGE_DETECT:
         Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
-        setPhysics(PHYS_Ledge, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Ledge, 0, GMath_UnitZ);
         TypeLedge = LEDGE_FEET;
         if (bQuickGadgetHasBegun) {
             Instance->BlendToAlpha(22, 0.f, .1f);
@@ -1858,13 +1859,13 @@ void ASBasePawn::ExecuteAction(INT Action)
         rRotAfterRM = 0;
         vMoveAfterRM = 56.f * X + 0.f * Y + 114.5f * Z;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_LedgStAlQk0, 1.3f, 0.f);
         break;
     case SA_WAISTLEDGE_DETECT:
         Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
-        setPhysics(PHYS_Ledge, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Ledge, 0, GMath_UnitZ);
         TypeLedge = LEDGE_WAIST;
         PlayAnim(0, NAME_LedgStAlBQ0, 50.f, .08f);
         break;
@@ -1872,13 +1873,13 @@ void ASBasePawn::ExecuteAction(INT Action)
         rRotAfterRM = 0;
         vMoveAfterRM = 77.f * X + 0.f * Y + 136.7f * Z;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_LedgCrAlQk0, 1.2f, 0.f);
         break;
     case SA_BARRIER_JUMP_DETECT:
         Instance->ApplyBlendParams(15, 0.f, 0.f, 0.f, NAME_None, 0);
-        setPhysics(PHYS_Ledge, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Ledge, 0, GMath_UnitZ);
         TypeLedge = LEDGE_BARRIER;
         PlayAnim(0, NAME_JumpStAlBr0);
         if (bQuickGadgetHasBegun) {
@@ -1891,7 +1892,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         rRotAfterRM = 0;
         vMoveAfterRM = 140.f * X + 20.f * Y + 12.8f * Z;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_JumpStAlBr0);
         break;
@@ -1899,53 +1900,53 @@ void ASBasePawn::ExecuteAction(INT Action)
         rRotAfterRM = 0;
         vMoveAfterRM = 95.f * X + 0.f * Y + 121.f * Z;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_LedgStAlRb0);
         break;
     case SA_HOIST_P_STOP:
-        setPhysics(PHYS_Ledge, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Ledge, 0, GMath_UnitZ);
         bReadyForHoistClimb = 0;
         break;
     case SA_HOIST_P_LEAVE:
-        setPhysics(PHYS_Ledge, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Ledge, 0, GMath_UnitZ);
         bReadyForHoistClimb = 0;
         PlayAnim(0, NAME_LedgStAlNt0, 1.f, .3f, 1);
         break;
     case SA_HOIST_S_FINISH:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
-        Acceleration = *GMath_Zero;
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
+        Acceleration = GMath_Zero;
         iLockRootMotionType = 1;
         RootMotionAdditionnalPhysics = 0;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_CoopDynHstBSGround, 1.f, 0.f);
         break;
     case SA_HOIST_S_BARRIER:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
-        Acceleration = *GMath_Zero;
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
+        Acceleration = GMath_Zero;
         iLockRootMotionType = 1;
         RootMotionAdditionnalPhysics = 0;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_CoopDynHstBSRailUp, 1.f, 0.f);
         break;
     case SA_HOIST_P_WAITING:
-        setPhysics(PHYS_Ledge, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Ledge, 0, GMath_UnitZ);
         bReadyForHoistClimb = 1;
         PlayAnim(0, NAME_CoopDynHstBPnt, 1.f, .3f, 1);
         break;
     case SA_HOIST_P_PERFORM:
-        setPhysics(PHYS_Ledge, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Ledge, 0, GMath_UnitZ);
         bReadyForHoistClimb = 0;
         PlayAnim(0, NAME_CoopDynHstBP);
         break;
     case SA_HOIST_P_PERFORM_NOWALL:
-        setPhysics(PHYS_Ledge, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Ledge, 0, GMath_UnitZ);
         bReadyForHoistClimb = 0;
         PlayAnim(0, NAME_CoopDynHstBPf);
         break;
@@ -1953,34 +1954,34 @@ void ASBasePawn::ExecuteAction(INT Action)
         if (m_InteractionTarget) {
             m_InteractionTarget->ExecuteAction(SA_HOIST_P_PERFORM_NOWALL);
         }
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         iLockRootMotionType = 1;
         RootMotionAdditionnalPhysics = 0;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_CoopDynHstBSBgf);
         break;
     case SA_HOIST_S_FINISH_NOWALL:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
-        Acceleration = *GMath_Zero;
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
+        Acceleration = GMath_Zero;
         iLockRootMotionType = 1;
         RootMotionAdditionnalPhysics = 0;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_CoopDynHstBSGroundf, 1.f, 0.f);
         break;
     case SA_HOIST_S_BARRIER_NOWALL:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
-        Acceleration = *GMath_Zero;
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
+        Acceleration = GMath_Zero;
         iLockRootMotionType = 1;
         RootMotionAdditionnalPhysics = 0;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_CoopDynHstBSRailUpf, 1.f, 0.f);
         break;
@@ -1988,21 +1989,21 @@ void ASBasePawn::ExecuteAction(INT Action)
         if (m_InteractionTarget) {
             m_InteractionTarget->ExecuteAction(SA_HOIST_P_PERFORM);
         }
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         iLockRootMotionType = 1;
         RootMotionAdditionnalPhysics = 0;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_CoopDynHstBSBg);
         break;
     case SA_SHL_P_STOP:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         bReadyForShortLadder = 0;
         break;
     case SA_SHL_P_BEGIN:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         if (bIsCrouched) {
             PlayAnim(0, NAME_CoopCrAlHpBgP, 1.f, 0.f);
         } else {
@@ -2014,7 +2015,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         PlayAnim(0, NAME_CoopCrAlHpBgP, 1.f, .1f, 0, 1);
         break;
     case SA_SHL_P_FINISH:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         UnCrouch(0);
         break;
     case SA_WANTS_TO_UNCROUCH:
@@ -2030,28 +2031,28 @@ void ASBasePawn::ExecuteAction(INT Action)
         bReadyForShortLadder = 0;
         iLockRootMotionType = 3;
         RootMotionAdditionnalPhysics = 1;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 1;
         PlayAnim(0, NAME_CoopCrAlHpEdP);
         break;
     case SA_SHL_S_REPOS:
         fPhysReposLinearSpeed = 380.f;
         bUseAdditionnalPhysicsForRepos = 1;
-        setPhysics(PHYS_Repositionnal, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Repositionnal, 0, GMath_UnitZ);
         bServerControlsRepos = 0;
         break;
     case SA_SHL_S_JUMPWALL:
         if (m_InteractionTarget) {
             m_InteractionTarget->ExecuteAction(SA_SHL_P_PERFORM);
         }
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         iLockRootMotionType = 1;
         RootMotionAdditionnalPhysics = 0;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_CoopBckFlpToNtS);
         break;
@@ -2059,17 +2060,17 @@ void ASBasePawn::ExecuteAction(INT Action)
         if (m_InteractionTarget) {
             m_InteractionTarget->ExecuteAction(SA_SHL_P_PERFORM);
         }
-        Acceleration = *GMath_Zero;
+        Acceleration = GMath_Zero;
         iLockRootMotionType = 1;
         RootMotionAdditionnalPhysics = 0;
-        vMoveAfterRM = *GMath_Zero;
+        vMoveAfterRM = GMath_Zero;
         rRotAfterRM = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         PlayAnim(0, NAME_CoopBtwAlHpEdS);
         break;
     case SA_BTW_ENTER:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         ClientSmoothFlags = 0;
         if (bIsCrouched) {
             PlayAnim(0, NAME_BackCrAlBg0, 1.f, .05f);
@@ -2078,7 +2079,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         }
         break;
     case SA_BTW_ENTERBACK:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         ClientSmoothFlags = 0;
         if (bIsCrouched) {
             PlayAnim(0, NAME_BackCrAlEd0, 1.f, 0.f, 0, 1);
@@ -2087,7 +2088,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         }
         break;
     case SA_BTW_END:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         if (bIsCrouched) {
             PlayAnim(0, NAME_BackCrAlEd0, 1.f, .05f);
         } else {
@@ -2095,7 +2096,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         }
         break;
     case SA_BTW_CORNER:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         BlendChangeTime = 20.f;
         if (bIsCrouched) {
             PlayAnim(0, NAME_BackCrAlTr0, 1.f, .4f);
@@ -2104,12 +2105,12 @@ void ASBasePawn::ExecuteAction(INT Action)
         }
         break;
     case SA_BTW_CORNEROFF:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         BlendChangeTime = .2f;
         eventAnimateBTW();
         break;
     case SA_BTW_LEFT:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         if (bIsCrouched) {
             BTW = BTWCrouchLeft;
         } else {
@@ -2119,7 +2120,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         eventAnimateBTW();
         break;
     case SA_BTW_RIGHT:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         if (bIsCrouched) {
             BTW = BTWCrouchRight;
         } else {
@@ -2129,7 +2130,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         eventAnimateBTW();
         break;
     case SA_BTW_FIRE_LEFT:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         if (bIsCrouched) {
             BTW = BTWFireCrouchLeft;
         } else {
@@ -2139,7 +2140,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         eventAnimateBTW();
         break;
     case SA_BTW_FIRE_RIGHT:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         if (bIsCrouched) {
             BTW = BTWFireCrouchRight;
         } else {
@@ -2149,67 +2150,67 @@ void ASBasePawn::ExecuteAction(INT Action)
         eventAnimateBTW();
         break;
     case SA_BTW_FIRE_ST_LEFT_TR:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         bWeaponTransit = 1;
         Instance->ApplyBlendParams(14, 1.f, 0.f, 0.f, NAME_None, 0);
         PlayAnim(14, NAME_BackStSpBgL, 1.f, 0.f);
         break;
     case SA_BTW_FIRE_ST_RIGHT_TR:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         bWeaponTransit = 1;
         Instance->ApplyBlendParams(14, 1.f, 0.f, 0.f, NAME_None, 0);
         PlayAnim(14, NAME_BackStSpBgR, 1.f, 0.f);
         break;
     case SA_BTW_FIRE_ST_LEFT_UNTR:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         bWeaponTransit = 1;
         Instance->ApplyBlendParams(14, 1.f, 0.f, 0.f, NAME_None, 0);
         PlayAnim(14, NAME_BackStSpBgL, 1.f, 0.f, 0, 1);
         break;
     case SA_BTW_FIRE_ST_RIGHT_UNTR:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         bWeaponTransit = 1;
         Instance->ApplyBlendParams(14, 1.f, 0.f, 0.f, NAME_None, 0);
         PlayAnim(14, NAME_BackStSpBgR, 1.f, 0.f, 0, 1);
         break;
     case SA_BTW_FIRE_CR_LEFT_TR:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         bWeaponTransit = 1;
         Instance->ApplyBlendParams(14, 1.f, 0.f, 0.f, NAME_None, 0);
         PlayAnim(14, NAME_BackCrSpBgL, 1.f, 0.f);
         break;
     case SA_BTW_FIRE_CR_RIGHT_TR:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         bWeaponTransit = 1;
         Instance->ApplyBlendParams(14, 1.f, 0.f, 0.f, NAME_None, 0);
         PlayAnim(14, NAME_BackCrSpBgR, 1.f, 0.f);
         break;
     case SA_BTW_FIRE_CR_LEFT_UNTR:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         bWeaponTransit = 1;
         Instance->ApplyBlendParams(14, 1.f, 0.f, 0.f, NAME_None, 0);
         PlayAnim(14, NAME_BackCrSpBgL, 1.f, 0.f, 0, 1);
         break;
     case SA_BTW_FIRE_CR_RIGHT_UNTR:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         bWeaponTransit = 1;
         Instance->ApplyBlendParams(14, 1.f, 0.f, 0.f, NAME_None, 0);
         PlayAnim(14, NAME_BackCrSpBgR, 1.f, 0.f, 0, 1);
         break;
     case SA_BTW_CR:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         BTW = BTWCrouch;
         IK_Type = IKT_BTW;
         eventAnimateBTW();
         break;
     case SA_BTW_ST:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         BTW = BTWStand;
         IK_Type = IKT_BTW;
         eventAnimateBTW();
         break;
     case SA_BTW_OUT:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         eventRemoveBTWArmControl();
         OldBTW = BTW;
         BTW = NOBTW;
@@ -2219,12 +2220,12 @@ void ASBasePawn::ExecuteAction(INT Action)
         Instance->SetAnimRate(14, 0.f);
         break;
     case SA_SWM_MAINTAIN:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayAnim(0, NAME_ButtStAINt0, 1.f, .1f, 1);
         break;
     case SA_SWM_ENTER:
         IK_Type = IKT_NONE;
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         Instance->ApplyBlendParams(24, 0.f, 0.f, 0.f, NAME_None, 0);
         PlayAnim(0, NAME_ButtStAIFd0);
         if (bQuickGadgetHasBegun) {
@@ -2234,12 +2235,12 @@ void ASBasePawn::ExecuteAction(INT Action)
         }
         break;
     case SA_SWM_BACK:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayAnim(0, NAME_ButtStAIFd0, 1.f, 0.f, 0, 1);
         break;
     case SA_HACK_ENTER:
         IK_Type = IKT_NONE;
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         Instance->ApplyBlendParams(24, 0.f, 0.f, 0.f, NAME_None, 0);
         PlayAnim(0, NAME_HackStAlBg0);
         if (bQuickGadgetHasBegun) {
@@ -2249,12 +2250,12 @@ void ASBasePawn::ExecuteAction(INT Action)
         }
         break;
     case SA_HACK_ENTERBACK:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayAnim(0, NAME_HackStAlBg0, 1.f, 0.f, 0, 1);
         break;
     case SA_COMPUTER_ENTER:
         IK_Type = IKT_NONE;
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayAnim(0, NAME_KbrdStAlBg0);
         if (bQuickGadgetHasBegun) {
             Instance->BlendToAlpha(22, 0.f, .1f);
@@ -2263,53 +2264,53 @@ void ASBasePawn::ExecuteAction(INT Action)
         }
         break;
     case SA_COMPUTER_ENTERBACK:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayAnim(0, NAME_KbrdStAlBg0, 1.f, 0.f, 0, 1);
         break;
     case SA_COMPUTER_LOOP:
-        setPhysics(PHYS_Walking, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Walking, 0, GMath_UnitZ);
         PlayAnim(0, NAME_KbrdStAlNt0, 1.f, 0.f, 1);
         break;
     case SA_PIPH_GRAB:
         PipHFire = NoPipHFire;
         IK_Type = IKT_PIPH;
-        setPhysics(PHYS_OnPipeH, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipeH, 0, GMath_UnitZ);
         PlayAnim(0, NAME_PipHstAlBg0);
         break;
     case SA_ON_PIPEH:
-        setPhysics(PHYS_OnPipeH, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipeH, 0, GMath_UnitZ);
         PipHFire = NoPipHFire;
         SetHorizontalPipeAnimations();
         PlayAnim(0, NAME_PipHStAlNt0, 1.f, 0.f, 1);
         break;
     case SA_PIPH_UP4:
-        setPhysics(PHYS_OnPipeH, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipeH, 0, GMath_UnitZ);
         PipHFire = NoPipHFire;
         SetColForPipe4();
         FadeChannels(2, 14, 10000.f);
         PlayAnim(0, NAME_PipHPrAlBg0, 1.f, 0.f);
         break;
     case SA_ON_PIPEH_4:
-        setPhysics(PHYS_OnPipeH, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipeH, 0, GMath_UnitZ);
         PipHFire = PipH4NoFire;
         SetProneHorizontalPipeAnimations();
         PlayAnim(0, NAME_PipHPrAlNt0, 1.f, 0.f, 1);
         break;
     case SA_PIPH_TURN:
-        setPhysics(PHYS_OnPipeH, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipeH, 0, GMath_UnitZ);
         PipHFire = NoPipHFire;
         FadeChannels(2, 14, 10000.f);
         PlayAnim(0, NAME_PipHStAlTr0, 1.f, 0.f);
         break;
     case SA_PIPH_DOWN2:
-        setPhysics(PHYS_OnPipeH, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipeH, 0, GMath_UnitZ);
         PipHFire = NoPipHFire;
         SetColAfterPipe4(0);
         FadeChannels(2, 14, 10000.f);
         PlayAnim(0, NAME_PipHPrAlEd0, 1.f, 0.f);
         break;
     case SA_PIPH_TR_FIRE4:
-        setPhysics(PHYS_OnPipeH, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipeH, 0, GMath_UnitZ);
         PlayAnim(0, NAME_PipHStSpBg2);
         RunAnim = NAME_PipHPrAlUL1;
         ForwardAnim = NAME_PipHPrAlUR1;
@@ -2317,7 +2318,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         RightAnim = NAME_PipHPrAlDR1;
         break;
     case SA_PIPH_FIRE4:
-        setPhysics(PHYS_OnPipeH, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipeH, 0, GMath_UnitZ);
         RunAnim = NAME_PipHPrAlUL1;
         ForwardAnim = NAME_PipHPrAlUR1;
         LeftAnim = NAME_PipHPrAlDL1;
@@ -2326,12 +2327,12 @@ void ASBasePawn::ExecuteAction(INT Action)
         PlayAnim(0, NAME_PipHStSpNt2, 1.f, 0.f, 1);
         break;
     case SA_PIPH_FIRE_TR4:
-        setPhysics(PHYS_OnPipeH, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipeH, 0, GMath_UnitZ);
         PipHFire = NoPipHFire;
         PlayAnim(0, NAME_PipHStSpEd2, 1.f, 0.f);
         break;
     case SA_PIPH_TR_FIRE2:
-        setPhysics(PHYS_OnPipeH, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipeH, 0, GMath_UnitZ);
         bWeaponTransit = 1;
         PlayAnim(0, NAME_PipHStAlBg1);
         RunAnim = NAME_PipHStAlUL1;
@@ -2340,7 +2341,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         RightAnim = NAME_PipHStAlDR1;
         break;
     case SA_PIPH_FIRE2:
-        setPhysics(PHYS_OnPipeH, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipeH, 0, GMath_UnitZ);
         bWeaponTransit = 0;
         RunAnim = NAME_PipHStAlUL1;
         ForwardAnim = NAME_PipHStAlUR1;
@@ -2350,7 +2351,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         PlayAnim(0, NAME_PipHStSpNt1, 1.f, 0.f, 1);
         break;
     case SA_PIPH_FIRE_TR2:
-        setPhysics(PHYS_OnPipeH, 0, *GMath_UnitZ);
+        setPhysics(PHYS_OnPipeH, 0, GMath_UnitZ);
         PipHFire = NoPipHFire;
         PlayAnim(0, NAME_PipHStAlEd1, 1.f, 0.f);
         break;
@@ -2360,7 +2361,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         IK_Type = IKT_WEAPONLOADED;
         FadeChannels(2, 14, 10000.f);
         PlayAnim(0, NAME_PipHStSpFl0, 1.f, 0.f);
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
         break;
     case SA_PIPH_JUMPFIRE4:
         PipHFire = NoPipHFire;
@@ -2369,14 +2370,14 @@ void ASBasePawn::ExecuteAction(INT Action)
         FadeChannels(2, 14, 10000.f);
         SetColAfterPipe4(0);
         PlayAnim(0, NAME_PipHStSpFl2, 2.f, 0.f);
-        setPhysics(PHYS_Falling, 0, *GMath_UnitZ);
+        setPhysics(PHYS_Falling, 0, GMath_UnitZ);
         break;
     case SA_TR_PIPEV_H:
         ClientSmoothFlags = 0;
         IK_Type = IKT_PIPH;
         iLockRootMotionType = 3;
         RootMotionAdditionnalPhysics = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         vMoveAfterRM = FVector(0.f, 0.f, -5.6f);
         rRotAfterRM = 0x8000;
@@ -2390,7 +2391,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         IK_Type = IKT_PIPH;
         iLockRootMotionType = 3;
         RootMotionAdditionnalPhysics = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         vMoveAfterRM = 97.9f * X + 0.f * Y;
         vMoveAfterRM.Z -= 207.2f;
@@ -2405,7 +2406,7 @@ void ASBasePawn::ExecuteAction(INT Action)
         IK_Type = IKT_NONE;
         iLockRootMotionType = 3;
         RootMotionAdditionnalPhysics = 0;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         vMoveAfterRM = FVector(0.f, 0.f, 21.5f);
         rRotAfterRM = 0;
@@ -2414,7 +2415,7 @@ void ASBasePawn::ExecuteAction(INT Action)
     case SA_TR_PIPEH_V_UP:
         IK_Type = IKT_NONE;
         iLockRootMotionType = 3;
-        setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+        setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
         bUseRootMotionAdditionnalPhysics = 0;
         vMoveAfterRM = 86.35f * X;
         vMoveAfterRM.Z += 205.f;
@@ -2466,23 +2467,23 @@ void ASBasePawn::ExecuteAction(INT Action)
             IK_Type = IKT_NONE;
             iLockRootMotionType = 5;
             RootMotionAdditionnalPhysics = 1;
-            setPhysics(PHYS_None, 0, *GMath_UnitZ);
-            setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+            setPhysics(PHYS_None, 0, GMath_UnitZ);
+            setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
             bUseRootMotionAdditionnalPhysics = 1;
-            vMoveAfterRM = *GMath_Zero;
+            vMoveAfterRM = GMath_Zero;
             rRotAfterRM = 0;
             PlayAnim(0, NAME_AtakDnMmBg2, 1.f, .15f);
             if (m_PawnToTerminate) {
                 m_PawnToTerminate->ExecuteAction(SA_TERMINATEPAWN_BEGIN);
             }
         } else {
-            setPhysics(PHYS_None, 0, *GMath_UnitZ);
+            setPhysics(PHYS_None, 0, GMath_UnitZ);
             PlayAnim(0, NAME_AtkdDnMmBg0, 1.f, .15f);
         }
         break;
     case SA_TERMINATEPAWN_KILL:
         if (SPawnType == SPAWNDEFENSE) {
-            setPhysics(PHYS_None, 0, *GMath_UnitZ);
+            setPhysics(PHYS_None, 0, GMath_UnitZ);
             PlayAnim(0, NAME_AtakDnMmKo2, 1.f, 0.f);
             if (m_PawnToTerminate) {
                 m_PawnToTerminate->ExecuteAction(SA_TERMINATEPAWN_KILL);
@@ -2501,9 +2502,9 @@ void ASBasePawn::ExecuteAction(INT Action)
         if (SPawnType == SPAWNDEFENSE) {
             iLockRootMotionType = 1;
             RootMotionAdditionnalPhysics = 1;
-            setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+            setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
             bUseRootMotionAdditionnalPhysics = 0;
-            vMoveAfterRM = *GMath_Zero;
+            vMoveAfterRM = GMath_Zero;
             rRotAfterRM = 0;
             PlayAnim(0, NAME_GrbdStMmEd, 1.f, 0.f);
             if (m_AttackedBy) {
@@ -2512,9 +2513,9 @@ void ASBasePawn::ExecuteAction(INT Action)
         } else {
             iLockRootMotionType = 5;
             RootMotionAdditionnalPhysics = 1;
-            setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+            setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
             bUseRootMotionAdditionnalPhysics = 1;
-            vMoveAfterRM = *GMath_Zero;
+            vMoveAfterRM = GMath_Zero;
             rRotAfterRM = 0;
             PlayAnim(0, NAME_GrabStMmEd1, 1.f, 0.f);
         }
@@ -2526,9 +2527,9 @@ void ASBasePawn::ExecuteAction(INT Action)
         if (SPawnType == SPAWNOFFENSE) {
             iLockRootMotionType = 1;
             RootMotionAdditionnalPhysics = 0;
-            setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+            setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
             bUseRootMotionAdditionnalPhysics = 0;
-            vMoveAfterRM = *GMath_Zero;
+            vMoveAfterRM = GMath_Zero;
             rRotAfterRM = 0;
             PlayAnim(0, NAME_GrabLgEdRail);
             if (m_AttackTarget) {
@@ -2537,9 +2538,9 @@ void ASBasePawn::ExecuteAction(INT Action)
         } else {
             iLockRootMotionType = 1;
             RootMotionAdditionnalPhysics = 0;
-            setPhysics(PHYS_RootMotion, 0, *GMath_UnitZ);
+            setPhysics(PHYS_RootMotion, 0, GMath_UnitZ);
             bUseRootMotionAdditionnalPhysics = 0;
-            vMoveAfterRM = *GMath_Zero;
+            vMoveAfterRM = GMath_Zero;
             rRotAfterRM = 0;
             PlayAnim(0, NAME_GrbdStLgRail);
         }
@@ -2589,7 +2590,7 @@ void ASBasePawn::ExecuteAction(INT Action)
 void Escape(void *);
 void Driver_ExecuteAction(ASBasePawn *Pawn, INT Action)
 {
-    Escape(&GMath_Zero);
-    Escape(&GMath_UnitZ);
+    Escape((void *)&GMath_Zero);
+    Escape((void *)&GMath_UnitZ);
     Pawn->ExecuteAction(Action);
 }

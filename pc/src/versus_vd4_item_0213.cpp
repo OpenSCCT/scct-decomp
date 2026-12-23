@@ -6,21 +6,10 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector SafeNormal() const;
-    void FindBestAxisVectors(FVector &Axis1, FVector &Axis2) const;
-};
 
 // RVA 0x53460 (LTCG custom convention: Times in EBX, Dir in EDI, Axis in EAX).
 // The real body is a ray/cylinder solve; here only enough to keep it out of line.
@@ -49,11 +38,10 @@ UBOOL SegmentHitsCylinder_53930(const FVector &Start, const FVector &End,
 // Approximations of the retail callees (RVA 0x50d30 FVector::SafeNormal, 0x53380
 // FVector::FindBestAxisVectors, 0x53460 the ray/cylinder solve), so LTCG gives
 // 0x53460 a register convention like retail's. Only 0x53930 is the match target.
-extern FVector GZeroVector;
 FVector FVector::SafeNormal() const
 {
     FLOAT S = X * X + Y * Y + Z * Z;
-    if (S < 1.e-8f) return GZeroVector;
+    if (S < 1.e-8f) return GMath_Zero;
     FLOAT Scale = 1.0f / appSqrt(S);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }

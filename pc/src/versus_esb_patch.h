@@ -6,40 +6,26 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 inline FLOAT Clamp(FLOAT V, FLOAT Lo, FLOAT Hi) { return V < Lo ? Lo : V < Hi ? V : Hi; }
 
-struct FVector
+inline FVector FVector::UnsafeNormal() const
 {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT S) const { return FVector(X * S, Y * S, Z * S); }
-    FVector operator+=(const FVector &V) { X += V.X; Y += V.Y; Z += V.Z; return *this; }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    UBOOL operator==(const FVector &V) const { return X == V.X && Y == V.Y && Z == V.Z; }
-    UBOOL operator!=(const FVector &V) const { return X != V.X || Y != V.Y || Z != V.Z; }
-    FVector UnsafeNormal() const
-    {
-        FLOAT Scale = 1.0f / appSqrt(X * X + Y * Y + Z * Z);
-        return FVector(X * Scale, Y * Scale, Z * Scale);
-    }
-    FVector SafeNormal() const;
-    FVector BoundToCube(FLOAT Radius) const
-    {
-        return FVector(Clamp(X, -Radius, Radius), Clamp(Y, -Radius, Radius),
-                       Clamp(Z, -Radius, Radius));
-    }
-};
+    FLOAT Scale = 1.0f / appSqrt(X * X + Y * Y + Z * Z);
+    return FVector(X * Scale, Y * Scale, Z * Scale);
+}
+
+inline FVector FVector::BoundToCube(FLOAT Radius) const
+{
+    return FVector(Clamp(X, -Radius, Radius), Clamp(Y, -Radius, Radius),
+                   Clamp(Z, -Radius, Radius));
+}
 
 
-extern const FVector *GMath_Zero;
-#define ZeroVector_Ref (*GMath_Zero)
+#define ZeroVector_Ref (GMath_Zero)
 
 struct FESBParticle            // 0x48 bytes
 {

@@ -5,6 +5,7 @@
 // versus_vd3_item_0155.cpp, versus_vd3_item_0156.cpp, versus_vd3_item_0205.cpp and
 // versus_vd3_item_0206.cpp.
 #include "versus_core_natives.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
@@ -16,9 +17,6 @@ extern "C" __declspec(dllimport) int __cdecl rand(void);
 #define PI (3.1415926535897932f)
 
 void ASMTransformPoint(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_UnitY;
-extern const FVector &GMath_UnitZ;
 
 inline FVector TransformPointBy(const FVector &V, const FCoords &Coords)
 {

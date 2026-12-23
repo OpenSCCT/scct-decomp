@@ -7,7 +7,7 @@
 void USparkEmitter::Initialize(INT InMaxParticles)
 {
     UParticleEmitter::Initialize(InMaxParticles);
-    NumSegments = (INT)Max(2.f, Max(LineSegmentsRange.Max, LineSegmentsRange.Min));
+    NumSegments = (INT)Max(2.f, Max(LineSegmentsRange.Min, LineSegmentsRange.Max));
     VerticesPerParticle = NumSegments * 2;
     IndicesPerParticle = NumSegments * 2;
     PrimitivesPerParticle = NumSegments;

@@ -3,6 +3,7 @@
 // generation takes each callee's register convention from them. Nothing here is counted.
 #include "versus_dynamic_actor_render_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 // 0x117c60 and 0xc2120
 template <class T> __declspec(noinline) T *Cast(UObject *Src)
@@ -67,9 +68,6 @@ __declspec(noinline) FDynamicActor *AActor::GetDynamicActor()
         UpdateRenderLeaves();
     return DynamicActor;
 }
-
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_Zero;
 
 // 0x114ad0
 __declspec(noinline) FDynamicActor::FDynamicActor(AActor *InActor)

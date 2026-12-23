@@ -1,9 +1,12 @@
 // Work item 0077: Versus RVA 0x142f30-0x143487 (UModel::LineCheck, UModel::PointRegion).
 
+#define VERSUS_MATRIX_TRANSFORM_NORMAL_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_NOT_EQUAL_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_render_globals.h"
+#include "versus_core_math.h"
 
 typedef unsigned int UINT;
 
@@ -11,7 +14,6 @@ typedef unsigned int UINT;
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
@@ -31,59 +33,6 @@ enum ETraceFlags
     TRACE_Material      = 0x1000,
 };
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator^(const FVector &V) const { return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X); }
-    UBOOL operator==(const FVector &V) const { return X == V.X && Y == V.Y && Z == V.Z; }
-    UBOOL operator!=(const FVector &V) const;
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    UBOOL Normalize(); // RVA 0x4f7a0
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FLOAT PlaneDot(const FVector &P) const
-    {
-        return X * P.X + Y * P.Y + Z * P.Z - W;
-    }
-};
-
-struct FGlobalMath
-{
-    void SinCos(INT Angle, FLOAT *S, FLOAT *C) const; // RVA 0x40950
-};
-extern FGlobalMath GMath;
-extern const FVector &GMath_One;   // 0x10ccabf8
-extern const FVector &GMath_Zero;  // 0x10ccacc0
-extern const FVector &GMath_UnitX; // 0x10ccacc4
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FPlane TransformFPlane(const FPlane &P) const; // RVA 0x4fe60
-    FPlane TransformNormal(const FVector &V) const; // RVA 0x9e330
-    FMatrix TransposeAdjoint() const; // RVA 0x140e80
-};
 extern FMatrix GMatrixIdentity; // 0x10cc9560
 
 class FArray

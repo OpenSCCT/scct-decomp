@@ -3,9 +3,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
-
-struct FVector { FLOAT X, Y, Z; };
 
 // Unnamed float constants bound from retail.
 extern const FLOAT Const_10c4da04;

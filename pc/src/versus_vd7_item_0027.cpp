@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -15,65 +16,8 @@ extern "C" double __cdecl atan2(double, double);
 
 #define PI (3.1415926535897932f)
 
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 inline FLOAT Square(FLOAT F) { return F * F; }
-
-struct FCoords;
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector TransformVectorBy(const FCoords &Coords) const;
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords &operator*=(const FCoords &TransformCoords);
-    FCoords operator*(const FCoords &Coords) const;
-    FCoords operator/(const FRotator &Rot) const;
-    FCoords Transpose() const;
-    FRotator OrthoRotation() const;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-    FMatrix() {}
-    FMatrix operator*(const FMatrix &Other) const;
-    FCoords Coords();
-};
-
-struct FRotationMatrix : public FMatrix {
-    FRotationMatrix(const FRotator &Rot);
-};
-
-struct FTranslationMatrix : public FMatrix {
-    FTranslationMatrix(const FVector &Delta);
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-    FLOAT TrigFLOAT[16384];
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;
-extern FVector *GZeroVector_Ptr;
 
 class UObject;
 class UClass;
@@ -240,7 +184,7 @@ public:
     UBOOL SetRotation(const FRotator &NewRotation)
     {
         FCheckResult Hit(1.f);
-        return GetLevel()->MoveActor(this, *GZeroVector_Ptr, NewRotation, Hit);
+        return GetLevel()->MoveActor(this, GMath_Zero, NewRotation, Hit);
     }
 
     UBOOL CheckAttachable();
@@ -362,10 +306,23 @@ __declspec(noinline) FRotationMatrix::FRotationMatrix(const FRotator &Rot)
     M[3][3] = 1.f;
 }
 
+extern "C" double __cdecl cos(double);
+extern "C" double __cdecl fabs(double);
+#pragma intrinsic(cos, fabs)
+
+static inline FLOAT Sign(FLOAT A)
+{
+    return A < 0.f ? -1.f : A > 0.f ? 1.f : 0.f;
+}
+
 __declspec(noinline) void FGlobalMath::SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos)
 {
-    *OutSin = TrigFLOAT[(Angle >> 2) & 16383];
-    *OutCos = TrigFLOAT[((Angle + 16384) >> 2) & 16383];
+    const FLOAT Radians = Angle * (FLOAT)(2.0 * PI / 65536.0);
+    const FLOAT Wrapped = Radians - (INT)(Radians * (FLOAT)(1.0 / (2.0 * PI))) * (FLOAT)(2.0 * PI);
+    const FLOAT C = (FLOAT)cos(Radians);
+    *OutCos = C;
+    const FLOAT SineSign = (FLOAT)fabs(Wrapped) < (FLOAT)PI ? Sign(Wrapped) : -Sign(Wrapped);
+    *OutSin = (FLOAT)sqrt(1.f - C * C) * SineSign;
 }
 
 __declspec(noinline) void InitMatrix_819b0(FMatrix *M, FLOAT X, FLOAT Y, FLOAT Z)

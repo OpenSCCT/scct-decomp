@@ -2,6 +2,7 @@
 // combiner, constant, texture or particle) under a chain of modifiers and collects what the
 // modifiers ask for. One template, six copies.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_types.h"
 
 /*

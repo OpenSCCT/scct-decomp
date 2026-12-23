@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
 #pragma pack(push, 4)
@@ -38,15 +39,10 @@ public:
 
 };
 
-class FVector
+inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
-public:
-    FLOAT X, Y, Z;
-    friend FArchive &operator<<(FArchive &Ar, FVector &V)
-    {
-        return Ar << V.X << V.Y << V.Z;
-    }
-};
+    return Ar << V.X << V.Y << V.Z;
+}
 
 struct FUntransformedVertex
 {

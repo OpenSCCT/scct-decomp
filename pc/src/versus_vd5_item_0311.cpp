@@ -3,6 +3,7 @@
 #include "versus_integer_types.h"
 #include "versus_build.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 #define INDEX_NONE -1
 
@@ -30,34 +31,9 @@ public:
     INT AddItem(const T &Item) { INT Index = Add(1, sizeof(T)); (*this)(Index) = Item; return Index; }
 };
 
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*=(FLOAT Scale) { X *= Scale; Y *= Scale; Z *= Scale; return *this; }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT GetMin() const { return Min(Min(X, Y), Z); }
-    FLOAT GetMax() const { return Max(Max(X, Y), Z); }
-    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
-};
+inline FLOAT FVector::GetMin() const { return Min(Min(X, Y), Z); }
 
-class FPlane : public FVector
-{
-public:
-    FLOAT W;
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-};
-
-class FBox
-{
-public:
-    FVector Min;
-    FVector Max;
-};
+inline FLOAT FVector::GetMax() const { return Max(Max(X, Y), Z); }
 
 // FBspNode-like record (0x5c bytes).
 struct FBspNode

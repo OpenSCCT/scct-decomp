@@ -5,24 +5,14 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 class UObject;
 
-struct FBox;
-struct FSphere;
 FArchive &operator<<(FArchive &Ar, FBox &Box);          // 0x860d0
 FArchive &operator<<(FArchive &Ar, FSphere &Sphere);    // 0x86060
-
-struct FBox {
-    FLOAT Min[3];
-    FLOAT Max[3];
-};
-
-struct FSphere {
-    FLOAT X, Y, Z, W;
-};
 
 class UObject {
 public:

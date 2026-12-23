@@ -3,8 +3,7 @@
 // The link fits the registers of a caller to the bodies it calls. Each body below gives retail's
 // bytes at the offset named above it. None of them is part of the unit.
 #include "versus_static_mesh_calculate_lighting.h"
-
-extern const FVector *GMath_Zero;
+#include "versus_core_math.h"
 
 // FMatrix::TransformFPlane (0x4fe60, written in assembly)
 __declspec(noinline) FPlane FMatrix::TransformFPlane(const FPlane &P) const
@@ -130,7 +129,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return *GMath_Zero;
+        return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }

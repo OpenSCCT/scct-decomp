@@ -3,6 +3,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
  // 0x1ea40, defined in the scaffolding
@@ -17,10 +18,6 @@ public:
     INT Add(INT Count, INT ElementSize);   // 0x44e0
     void Empty(INT ElementSize, INT Slack); // 0x4550
     INT Num() const { return ArrayNum; }
-};
-
-struct FColor {
-    BYTE B, G, R, A;
 };
 
 inline FArchive &operator<<(FArchive &Ar, FColor &C)

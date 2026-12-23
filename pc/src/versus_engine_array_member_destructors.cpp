@@ -173,9 +173,6 @@ public:
     FRawIndexBuffer   IndexBuffer;
 };
 
-// Engine.ParticleEmitter
-struct FRange { FLOAT Min, Max; };
-
 struct FParticleColorScale {
     FLOAT RelativeTime;
     DWORD Color;

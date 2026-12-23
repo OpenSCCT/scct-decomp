@@ -2,6 +2,7 @@
 //
 // Never a unit of its own.
 #include "versus_anim_notify_effect.h"
+#include "versus_core_math.h"
 
 class UMesh : public UObject {
 public:
@@ -13,7 +14,6 @@ public:
 };
 
 // The pointer at 0x10ccacbc to (0, 0, 1). The name is invented.
-extern const FVector *GMath_UnitZ;
 
 // 0x91840
 UBOOL AActor::AttachToBone(AActor *Attachment, FName BoneName)
@@ -22,7 +22,7 @@ UBOOL AActor::AttachToBone(AActor *Attachment, FName BoneName)
         if (Mesh->MeshGetInstance(this)->FindBoneIndex(BoneName) > -1 && Attachment
             && Attachment->IsValid()) {
             Attachment->AttachmentBone = BoneName;
-            Attachment->SetBase(this, *GMath_UnitZ, 1);
+            Attachment->SetBase(this, GMath_UnitZ, 1);
             return 1;
         }
     }

@@ -1,4 +1,6 @@
-#include "versus_spy_hud.h"
+#include "versus_build.h"
+#include "versus_arrays.h"
+#include "versus_player_hud_classes.h"
 #include "versus_mgm_bindings.h"
 #include "versus_mgm_hud_context.h"
 #include "versus_pawn_action_events.h"
@@ -30,9 +32,9 @@ void MgmPlayerHud::InitResources()
 
     Gadget = FindMgmArea(Package, "A_Gadget");
     Gadget->SetVisible(0, 1);
-    GadgetIcon = FindMgmChild(Gadget, "Gadget")->Content;
-    GadgetName = FindMgmChild(Gadget, "NomGadget")->Content;
-    GadgetNumber = FindMgmChild(Gadget, "NbGadget")->Content;
+    GadgetIcon = static_cast<MgmImage *>(FindMgmChild(Gadget, "Gadget")->Content);
+    GadgetName = static_cast<MgmText *>(FindMgmChild(Gadget, "NomGadget")->Content);
+    GadgetNumber = static_cast<MgmText *>(FindMgmChild(Gadget, "NbGadget")->Content);
 
     Clock = FindMgmArea(Package, "A_Chrono");
     ClockText = static_cast<MgmText *>(FindMgmChild(Clock, "Chrono")->Content);
@@ -51,10 +53,10 @@ void MgmPlayerHud::InitResources()
     HackTime = static_cast<MgmText *>(FindMgmChild(HackTimer, "Chrono_Hack")->Content);
     ObjectiveTimers[0] = FindMgmArea(Package, "A_ChronoObjectif");
     ObjectiveTimers[0]->SetVisible(0, 1);
-    ObjectiveTimes[0] = FindMgmChild(ObjectiveTimers[0], "Chrono_Objectif")->Content;
+    ObjectiveTimes[0] = static_cast<MgmText *>(FindMgmChild(ObjectiveTimers[0], "Chrono_Objectif")->Content);
     ObjectiveTimers[1] = FindMgmArea(Package, "A_ChronoObjectif2");
     ObjectiveTimers[1]->SetVisible(0, 1);
-    ObjectiveTimes[1] = FindMgmChild(ObjectiveTimers[1], "Chrono_Objectif2")->Content;
+    ObjectiveTimes[1] = static_cast<MgmText *>(FindMgmChild(ObjectiveTimers[1], "Chrono_Objectif2")->Content);
     AlarmTimer = FindMgmArea(Package, "A_ChronoAlarme");
     AlarmTimer->SetVisible(0, 1);
     AlarmTime = static_cast<MgmText *>(FindMgmChild(AlarmTimer, "Chrono_Alarm")->Content);

@@ -5,6 +5,7 @@
 #define VERSUS_LEVEL_DROP_TO_FLOOR_H
 
 #include "versus_array_storage.h"
+#include "versus_core_math.h"
 
 #define MAXWORD 0xffff
 
@@ -13,44 +14,10 @@
 __declspec(noreturn) void appFailAssert(const char *Expr, const char *File, INT Line);
 #define check(e) { if (0) appFailAssert(#e, "", 0); }
 
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    UBOOL IsZero() const { return X == 0.f && Y == 0.f && Z == 0.f; }
-    FRotator Rotation();                                    // 0x500c0
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
 template <class T> class TArray : public FArray {
 public:
     T &operator()(INT Index) { return ((T *)Data)[Index]; }
     INT Num() const { return ArrayNum; }
-};
-
-struct FBox {
-    FVector Min, Max;
-
-    FVector GetExtent() const;                              // 0x9e0f0
 };
 
 class UObject;

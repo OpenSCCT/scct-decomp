@@ -16,6 +16,7 @@
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
 #include "versus_core_field_iterator.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -219,11 +220,7 @@ void TFieldIterator<T, ClassFlag>::IterateToNext()
 // ---------------------------------------------------------------------------
 // 0xc23e0. FArchive slot 0x1c is operator<<(FName&): MSVC lays overloaded
 // virtuals out in reverse order of declaration.
-struct FVector
-{
-    FLOAT X, Y, Z;
-    friend FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
-};
+inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 
 struct UnnamedSerial_44
 {

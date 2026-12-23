@@ -3,6 +3,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 extern "C" double __cdecl sqrt(double);
@@ -24,42 +25,6 @@ inline INT appRound(FLOAT F)
 {
     return appFloor(F + 0.5f);
 }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FVector SafeNormal() const;
-};
-
-__declspec(dllimport) extern const FVector GZeroVector;
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V) : FVector(V), W(0.0f) {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-
-    FPlane operator-(const FPlane &V) const
-    {
-        return FPlane(X - V.X, Y - V.Y, Z - V.Z, W - V.W);
-    }
-};
-
-struct FSphere : public FPlane
-{
-    FSphere() {}
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V.X, V.Y, V.Z, InW) {}
-};
 
 enum ELightEffect
 {
@@ -125,7 +90,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return GZeroVector;
+        return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }

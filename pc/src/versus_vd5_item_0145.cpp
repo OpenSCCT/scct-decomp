@@ -6,9 +6,11 @@
 // 0xc3a30 TArray<FUnnamedElem6>::~TArray (this on the stack)
 // 0xc3aa0 FUnnamedRecord_c39d0::FUnnamedRecord_c39d0 (this in EAX)
 // The lazy-array template is the one matched in w3_item_0139 (0xc1950).
+#include "versus_core_math_functions.h"
+
 #include "versus_build.h"
 #include "versus_lazy_archive.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 #include "versus_malloc.h"
 
 extern "C" __declspec(dllimport) double floor(double);   // MSVCR70

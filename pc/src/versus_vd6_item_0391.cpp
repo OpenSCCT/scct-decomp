@@ -4,6 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 #define PI (3.1415926535897932f)
 
@@ -12,7 +13,6 @@ extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sin, sqrt)
 
 inline FLOAT appSin(FLOAT Value) { return (FLOAT)sin(Value); }
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 
 FLOAT appFrand();           // 0x1090f430
 INT appFloor(FLOAT F);      // 0x1090f4b0
@@ -23,57 +23,6 @@ template<class T> inline T Clamp(const T X, const T InMin, const T InMax)
 {
     return X < InMin ? InMin : X < InMax ? X : InMax;
 }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector SafeNormal() const;     // 0x10950d30
-    FVector UnsafeNormal() const;   // 0x109407e0
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane operator*(FLOAT Scale) const { return FPlane(X * Scale, Y * Scale, Z * Scale, W * Scale); }
-};
-
-struct FColor
-{
-    BYTE B, G, R, A;
-    FLOAT Brightness() const;       // 0x10a218e0
-};
-
-struct FRotator;
-
-struct FCoords
-{
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-    FCoords operator/(const FRotator &Rot) const; // 0x109411a0
-};
-
-struct FGlobalMath
-{
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;           // 0x10ccac00
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-    inline FVector Vector() const { return (GMath.UnitCoords / *this).XAxis; }
-};
 
 template<class T> class TArray
 {

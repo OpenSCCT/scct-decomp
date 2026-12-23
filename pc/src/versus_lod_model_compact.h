@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 class FArray {
 public:
@@ -53,20 +54,6 @@ public:
         INT Index = Add();
         (*this)(Index) = Item;
         return Index;
-    }
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector &operator=(const FVector &V)
-    {
-        X = V.X;
-        Y = V.Y;
-        Z = V.Z;
-        return *this;
     }
 };
 

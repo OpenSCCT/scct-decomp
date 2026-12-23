@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 typedef unsigned int size_t;
 
@@ -59,42 +60,11 @@ template <class T> inline void *operator new(size_t Size, TArray<T> &Array)
     return &Array(Index);
 }
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-extern const FVector &GMath_Zero;
-extern const FVector &GMath_UnitX;
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-// A box is empty while Min.X - Max.X is one.
-struct FBox {
-    FVector Min;
-    FVector Max;
-
-    FBox(const FVector *Points, INT Count) : Min(GMath_UnitX), Max(GMath_Zero)
-    {
-        for (INT i = 0; i < Count; i++)
-            *this += Points[i];
-    }
-    FBox &operator+=(const FVector &Other);
-};
-
-struct FSphere : public FPlane {
-    FSphere() {}
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
-    FSphere(const FVector *Points, INT Count);
-};
+inline FBox::FBox(const FVector *Points, INT Count) : Min(GMath_UnitX), Max(GMath_Zero)
+{
+    for (INT i = 0; i < Count; i++)
+        *this += Points[i];
+}
 
 // A vertex packed into four bytes.
 struct FMeshVert {

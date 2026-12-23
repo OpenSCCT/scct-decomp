@@ -1,6 +1,9 @@
 // versus_level_check_link.cpp -- bodies the level's line and point checks need in the link
 //
 // Not a reconstruction and never a unit: the link takes register conventions from these bodies.
+#define VERSUS_ROTATOR_ADD_TO_CALLED   // retail calls the copy out of line
+#define VERSUS_ROTATOR_EQUAL_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_FROM_CALLED   // retail calls the copy out of line
 #include "versus_level_collision_layout.h"
 
 extern "C" double sqrt(double);

@@ -9,33 +9,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_cache_ids.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-
-    FVector operator-(const FVector &V) const
-    {
-        return FVector(X - V.X, Y - V.Y, Z - V.Z);
-    }
-
-    FLOAT operator|(const FVector &V) const
-    {
-        return X * V.X + Y * V.Y + Z * V.Z;
-    }
-};
-
-struct FColor
-{
-    BYTE B, G, R, A;
-};
 
 struct FBspVertex
 {

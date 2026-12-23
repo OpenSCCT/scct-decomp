@@ -2,15 +2,13 @@
 // callees under the class names of versus_actor_render_leaves.h, for their register conventions.
 // Nothing here is counted.
 #include "versus_actor_render_leaves.h"
+#include "versus_core_math.h"
 
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
     return X < Min ? Min : X < Max ? X : Max;
 }
-
-extern const FVector *GMath_UnitX;
-extern const FVector *GMath_Zero;
 
 // 0x7ac20 (versus_vd4_item_0298.cpp)
 __declspec(noinline) FColor FColor::operator+(FColor C) const
@@ -45,8 +43,8 @@ static __declspec(noinline) void AddPoint(FBox &Box, const FVector &Other)
 // 0x81ad0 (versus_vd3_item_0307.cpp)
 __declspec(noinline) FBox::FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax)
 {
-    Min = *GMath_UnitX;
-    Max = *GMath_Zero;
+    Min = GMath_UnitX;
+    Max = GMath_Zero;
     AddPoint(*this, InMin);
     AddPoint(*this, InMax);
 }
@@ -109,8 +107,8 @@ __declspec(noinline) void FDynamicActor::Update()
 void Driver_ActorRenderLeaves(FBox *Box, FVector *A, FVector *B, FColor *C, UModel *Model,
                               TArray<INT> *Leaves, FLOAT W, FDynamicActor *RenderData)
 {
-    Escape(&GMath_UnitX);
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_UnitX);
+    Escape((void *)&GMath_Zero);
     Box[1] = Box->ExpandBy(W);
     Box[2] = FBox(*A, *B);
     Box->GetCenterAndExtents(*A, *B);

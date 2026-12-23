@@ -7,33 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
-
-struct FCoords;
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector TransformVectorBy(const FCoords &Coords) const; // 0x40b60
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FCoords {
-    FVector Origin, XAxis, YAxis, ZAxis;
-
-    FCoords() {}
-    FCoords operator*(const FCoords &Coords) const;         // 0x92d00
-    FCoords operator*(const FRotator &Rot) const;           // 0x40f40
-    FCoords operator/(const FRotator &Rot) const;           // 0x411a0
-    FCoords Inverse() const;                                // 0x50220
-    FRotator OrthoRotation() const;                         // 0x50770
-};
+#include "versus_core_math.h"
 
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
@@ -43,11 +17,6 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     ASMTransformVector(Coords, *this, Temp);
     return Temp;
 }
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;
 
 template <class T> class TArray {
 public:

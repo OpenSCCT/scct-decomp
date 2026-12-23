@@ -1,5 +1,6 @@
 // versus_player_hud_radar_icons.cpp -- places the icon of one pawn on the radar
-#include "versus_hud_page_screens.h"
+#include "versus_hud_page_actors.h"
+#include "versus_player_hud_classes.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl cos(double);

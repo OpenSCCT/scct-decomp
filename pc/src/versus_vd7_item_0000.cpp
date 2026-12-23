@@ -5,15 +5,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_sound_radius.h"
+#include "versus_core_math.h"
 
 #define NULL 0
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
 
 class __single_inheritance UObject;
 class AActor;

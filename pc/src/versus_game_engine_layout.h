@@ -12,17 +12,11 @@
 #include "versus_core_globals.h"
 #include "versus_core_feedback_context.h"
 #include "versus_core_file_manager.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
 double __cdecl appSeconds();
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
 
 class UPlayer;
 class UViewport;

@@ -4,22 +4,8 @@
 // Compiled with VC7.0 /GL and linked /LTCG (this in ECX, corners in EDX).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FLOAT PlaneDot(const FVector &P) const
-    {
-        return X * P.X + Y * P.Y + Z * P.Z - W;
-    }
-    UBOOL StraddlesBox_51dc0(const FVector *Corners) const;
-};
 
 UBOOL FPlane::StraddlesBox_51dc0(const FVector *Corners) const
 {

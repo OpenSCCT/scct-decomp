@@ -8,10 +8,10 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
@@ -20,68 +20,8 @@ template<class T> inline T Clamp(const T X, const T MinVal, const T MaxVal)
     return X < MinVal ? MinVal : X < MaxVal ? X : MaxVal;
 }
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    UBOOL operator==(const FVector &V) const { return X == V.X && Y == V.Y && Z == V.Z; }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    FLOAT &operator[](INT i) { return (&X)[i]; }
-    const FLOAT &operator[](INT i) const { return (&X)[i]; }
-    UBOOL Normalize();
-};
+inline FBox::FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax) {}
 
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
-    {
-        M[0][0] = InX.X; M[0][1] = InX.Y; M[0][2] = InX.Z; M[0][3] = InX.W;
-        M[1][0] = InY.X; M[1][1] = InY.Y; M[1][2] = InY.Z; M[1][3] = InY.W;
-        M[2][0] = InZ.X; M[2][1] = InZ.Y; M[2][2] = InZ.Z; M[2][3] = InZ.W;
-        M[3][0] = InW.X; M[3][1] = InW.Y; M[3][2] = InW.Z; M[3][3] = InW.W;
-    }
-    FPlane TransformFPlane(const FPlane &P) const;
-    FPlane TransformFVector(const FVector &V) const { return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f)); }
-};
-
-struct FBox
-{
-    FVector Min, Max;
-    FBox() {}
-    FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax) {}
-    const FVector &GetExtrema(INT i) const { return (&Min)[i]; }
-    FBox TransformBy(const FMatrix &M) const;
-    FBox &operator+=(const FVector &V);
-};
-
-struct FGlobalMath
-{
-    void SinCos(INT Angle, FLOAT *S, FLOAT *C);
-};
-extern FGlobalMath GMath;
-
-__declspec(dllimport) extern const FVector GMath_Zero;   // 0x10ccacc0
-__declspec(dllimport) extern const FVector GMath_UnitX;  // 0x10ccacc4
 extern DWORD GStaticMeshCollisionChecks;                 // 0x10c92294
 
 class UPrimitive;

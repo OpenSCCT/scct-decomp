@@ -1,4 +1,5 @@
 // versus_player_cam_get_view.cpp -- ASPlayerCam::GetView
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_sbase_actor_layout.h"
 
 // ASPlayerCam::GetView: where the camera is and where it looks. The introduction cinematic moves

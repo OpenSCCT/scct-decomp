@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 #define INDEX_NONE -1
 #define RESULT_DECL void *const Result
@@ -24,21 +25,6 @@ class USkeletalMesh;
 class USkeletalMeshInstance;
 class AActor;
 struct FFrame;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
 
 extern const FVector &GDefaultVector; // VA 0x10ccacc0
 

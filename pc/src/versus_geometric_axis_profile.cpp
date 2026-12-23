@@ -97,6 +97,6 @@ void Driver_GeometricAxisProfile(FGeometricBuilder *Builders, FLOAT *Results)
     FAxisProfile Other(Builders[1].Root, 1);
     if (Other.FindBest(Results[2], Results[3]) && Other.ThinsAtMin())
         Escape(&Other);
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     Escape(&GMalloc);
 }

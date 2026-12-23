@@ -15,21 +15,7 @@
 #include "versus_malloc.h"
 #include "versus_scene_list.h"
 #include "versus_render_globals.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-};
-
-struct FSphere : public FPlane {
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
+#include "versus_core_math.h"
 
 class AActor;
 class UViewport;

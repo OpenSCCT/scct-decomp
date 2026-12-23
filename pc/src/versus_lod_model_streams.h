@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_app_memzero.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
@@ -58,10 +59,6 @@ public:
         (*this)(Index) = Item;
         return Index;
     }
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
 };
 
 #pragma pack(push, 4)

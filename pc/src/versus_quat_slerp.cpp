@@ -1,6 +1,7 @@
 // versus_quat_slerp.cpp -- spherical interpolation between two rotations
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl acos(double);
 extern "C" double __cdecl sin(double);
@@ -9,34 +10,25 @@ extern "C" double __cdecl sqrt(double);
 
 inline FLOAT appAcos(FLOAT Value) { return (FLOAT)acos(Value); }
 inline FLOAT appSin(FLOAT Value) { return (FLOAT)sin(Value); }
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 
-struct FQuat {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-    FLOAT W;
-
-    // Scales the rotation to unit length. One too short becomes a fixed value.
-    __forceinline UBOOL Normalize()
-    {
-        FLOAT SquareSum = X * X + Y * Y + Z * Z + W * W;
-        if (SquareSum >= 0.00001f) {
-            FLOAT Scale = 1.0f / appSqrt(SquareSum);
-            X *= Scale;
-            Y *= Scale;
-            Z *= Scale;
-            W *= Scale;
-            return 1;
-        } else {
-            X = 0.0f;
-            Y = 0.0f;
-            Z = 0.1f;
-            W = 0.0f;
-            return 0;
-        }
+__forceinline UBOOL FQuat::Normalize()
+{
+    FLOAT SquareSum = X * X + Y * Y + Z * Z + W * W;
+    if (SquareSum >= 0.00001f) {
+        FLOAT Scale = 1.0f / appSqrt(SquareSum);
+        X *= Scale;
+        Y *= Scale;
+        Z *= Scale;
+        W *= Scale;
+        return 1;
+    } else {
+        X = 0.0f;
+        Y = 0.0f;
+        Z = 0.1f;
+        W = 0.0f;
+        return 0;
     }
-};
+}
 
 // SlerpQuat
 void SlerpQuat(const FQuat &Quat1, const FQuat &Quat2, FQuat &Result, FLOAT Slerp)

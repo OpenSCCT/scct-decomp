@@ -15,7 +15,7 @@ void MotionChunk::GetTrackOrientation(INT TrackIndex, INT KeyIndex, FQuat &Orien
     FLOAT Y = Key.Y * InvScale;
     FLOAT Z = Key.Z * InvScale;
     FLOAT W = Key.W * InvScale;
-    FQuat Result = { X, Y, Z, W };
+    FQuat Result(X, Y, Z, W);
     Orientation = Result;
 }
 

@@ -1,5 +1,6 @@
 // versus_d3d_shader_material.cpp -- the Direct3D render interface's setup of a UShader.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_stages.h"
 
 /*

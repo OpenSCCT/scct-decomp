@@ -6,18 +6,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
-
-struct FVector { FLOAT X, Y, Z; };
-struct FRotator { INT Pitch, Yaw, Roll; };
-
-inline UBOOL operator!=(const FVector &A, const FVector &B)
-{
-    return A.X != B.X || A.Y != B.Y || A.Z != B.Z;
-}
-inline UBOOL operator!=(const FRotator &A, const FRotator &B)
-{
-    return A.Pitch != B.Pitch || A.Yaw != B.Yaw || A.Roll != B.Roll;
-}
+#include "versus_core_math.h"
 
 // Out-of-line vector compare at 0x92e40. Its object was built with /GL, so
 // LTCG passes A in EDX and B in ECX.

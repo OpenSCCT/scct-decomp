@@ -17,6 +17,7 @@
 #include "versus_core_class_flags.h"
 #include "versus_core_output_device.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl fabs(double Value);
@@ -34,7 +35,6 @@ enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
 class FArchive;
 struct FFrame;
 struct FStateFrame;
-struct FRotator;
 struct FPropertyRetirement;
 
 #define RESULT_DECL void *const Result
@@ -45,7 +45,6 @@ extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
 
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
@@ -59,140 +58,10 @@ template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 #define VERSUS_VECTOR_CALL
 #endif
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-#ifdef VERSUS_VECTOR_CALLS   // set where retail calls the out-of-line copies
-    FVector operator+(const FVector &V) const;
-    FVector operator-(const FVector &V) const;
-    FVector operator/=(FLOAT Scale);
-    friend FVector operator*(FLOAT Scale, const FVector &V);
-    FLOAT Size() const;
-    FLOAT SizeSquared() const;
-#else
-#ifdef VERSUS_VECTOR_ARITHMETIC_CALLED   // set where retail calls the out-of-line copies
-    FVector operator+(const FVector &V) const;
-#else
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-#endif
-    VERSUS_VECTOR_CALL
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator/=(FLOAT Scale)
-    {
-        FLOAT Inverse = 1.0f / Scale;
-        X *= Inverse;
-        Y *= Inverse;
-        Z *= Inverse;
-        return *this;
-    }
-#ifdef VERSUS_VECTOR_ARITHMETIC_CALLED
-    friend FVector operator*(FLOAT Scale, const FVector &V);
-#else
-    friend FVector operator*(FLOAT Scale, const FVector &V)
-    {
-        return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
-    }
-#endif
-#ifdef VERSUS_VECTOR_SIZE_CALLED     // set where retail calls the out-of-line copy
-    FLOAT Size() const;
-#else
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-#endif
-#ifdef VERSUS_VECTOR_NATIVE_TICK_CALLS   // set where retail calls the out-of-line copies
-    FLOAT SizeSquared() const;
-#else
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-#endif
-#endif
-#ifdef VERSUS_VECTOR_NATIVE_TICK_CALLS
-    FVector operator-() const;
-#else
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-#endif
-    UBOOL operator==(const FVector &V) const { return X == V.X && Y == V.Y && Z == V.Z; }
-#ifdef VERSUS_VECTOR_NOT_EQUAL_CALLED   // set where retail calls the out-of-line copy
-    UBOOL operator!=(const FVector &V) const;
-#else
-    UBOOL operator!=(const FVector &V) const { return X != V.X || Y != V.Y || Z != V.Z; }
-#endif
-    FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-#ifdef VERSUS_VECTOR_ARITHMETIC_CALLED
-    FVector operator*(FLOAT Scale) const;
-    FVector operator/(FLOAT Scale) const;
-#else
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator/(FLOAT Scale) const
-    {
-        FLOAT Inverse = 1.f / Scale;
-        return FVector(X * Inverse, Y * Inverse, Z * Inverse);
-    }
-#endif
-    FLOAT Size2D() const { return (FLOAT)sqrt(X * X + Y * Y); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    UBOOL Normalize();
-    UBOOL IsZero() const;
-    FVector SafeNormal() const;
-    FVector SafeNormalInPlace();
-    FRotator Rotation();
-    FVector TransformPointBy(const struct FCoords &Coords) const;
-};
-
-// Angles in units of 1/65536 of a turn.
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    FVector Vector();
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords &operator*=(const FCoords &Coords);
-    FCoords operator*(const FCoords &Coords) const;
-    FCoords operator*(const FRotator &R) const;
-    FCoords &operator/=(const FRotator &R);
-    FCoords operator/(const FRotator &R) const;
-    FRotator OrthoRotation() const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;
-extern const FVector *GMath_UnitZPtr;  // (0, 0, 1)
-extern const FVector *GMath_ZeroPtr;   // the zero vector
-#define GMath_UnitZ (*GMath_UnitZPtr)
-#define GMath_Zero  (*GMath_ZeroPtr)
+#define GMath_UnitZ (GMath_UnitZ)
+#define GMath_Zero  (GMath_Zero)
 
 #ifndef VERSUS_ROTATOR_VECTOR_CALLED   // set where retail calls the out-of-line copy
-inline FVector FRotator::Vector() { return (GMath.UnitCoords / *this).XAxis; }
 #endif
 
 // The untyped storage of every dynamic array.
@@ -540,17 +409,6 @@ struct FSnapCameraFloorStruct {
     UTexture *FloorMapTexture;
 };
 
-struct FRange {
-    FLOAT Min;
-    FLOAT Max;
-};
-
-struct FRangeVector {
-    FRange X;
-    FRange Y;
-    FRange Z;
-};
-
 struct FProjectorRenderInfoPtr {
     INT Ptr;
 };
@@ -592,11 +450,6 @@ struct FCompressedPosition {
     FVector Location;
     FRotator Rotation;
     FVector Velocity;
-};
-
-struct FBox {
-    FVector Min;
-    FVector Max;
 };
 
 struct FBigServerMoveStruct {

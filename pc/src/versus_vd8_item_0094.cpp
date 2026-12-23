@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_core_math.h"
 
 #define INDEX_NONE -1
 
@@ -18,16 +19,6 @@ public:
 template <class T> class TArray : public FArray {
 public:
     T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FVector {
-public:
-    FLOAT X, Y, Z;
-};
-
-class FPlane : public FVector {
-public:
-    FLOAT W;
 };
 
 // FBspNode (0x5c bytes; layout from published versus_vd5_item_0311.cpp).

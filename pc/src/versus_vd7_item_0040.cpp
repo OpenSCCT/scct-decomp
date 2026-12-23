@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -39,33 +40,10 @@ enum ETraceFlags
     TRACE_AllBlocking = 0xdf,
 };
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-    FVector SafeNormal() const; // 0x10950d30
-};
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-
 // Imported static vectors (read through pointer indirection in retail):
 //   0x10ccacc0 = GZeroVector (0, 0, 0)
 //   0x10ccabf4 = GDownVector (0, 0, -1)
 //   0x10ccacbc = GUpVector   (0, 0, 1)
-__declspec(dllimport) extern const FVector GZeroVector;
 __declspec(dllimport) extern const FVector GDownVector;
 __declspec(dllimport) extern const FVector GUpVector;
 
@@ -139,8 +117,8 @@ struct FCheckResult : public FIteratorActorList
     FCheckResult() {}
     FCheckResult(FLOAT InTime, FCheckResult *InNext = 0)
         : FIteratorActorList(InNext, 0)
-        , Location(GZeroVector)
-        , Normal(GZeroVector)
+        , Location(GMath_Zero)
+        , Normal(GMath_Zero)
         , Primitive(0)
         , Time(InTime)
         , Item(INDEX_NONE)
@@ -412,8 +390,8 @@ void AActor::setPhysics(BYTE NewPhysics, AActor *NewFloor, const FVector &NewFlo
 
     if (Physics == PHYS_None || Physics == PHYS_Rotating)
     {
-        Velocity = GZeroVector;
-        Acceleration = GZeroVector;
+        Velocity = GMath_Zero;
+        Acceleration = GMath_Zero;
     }
 }
 
@@ -425,7 +403,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return GZeroVector;
+        return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
@@ -444,7 +422,7 @@ __declspec(noinline) void AActor::TwoWallAdjust(const FVector &DesiredDir, FVect
     {
         Delta = (Delta - HitNormal * (HitNormal | Delta)) * (1.f - HitTime);
         if ((Delta | DesiredDir) <= 0.f)
-            Delta = GZeroVector;
+            Delta = GMath_Zero;
     }
 }
 

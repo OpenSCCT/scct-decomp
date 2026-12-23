@@ -1,9 +1,11 @@
 // Work item 0070: Versus RVA 0x13c200 and 0x13c2c0 (VC7.0 /GL, linked /LTCG).
 // Projection/camera Z-bias helper functions taking FSceneNode*.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_clipping_planes.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
@@ -11,37 +13,8 @@ extern "C" double __cdecl tan(double);
 extern "C" double __cdecl atan(double);
 #pragma intrinsic(sqrt, fabs, tan, atan)
 
-inline FLOAT appSqrt(FLOAT V) { return (FLOAT)sqrt(V); }
 inline FLOAT appTan(FLOAT V) { return (FLOAT)tan(V); }
 inline FLOAT appAtan(FLOAT V) { return (FLOAT)atan(V); }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    FMatrix operator*(const FMatrix &Other) const;
-    FVector GetOrigin() const { return FVector(M[3][0], M[3][1], M[3][2]); }
-};
 
 // Defined here (from published versus_vd4_item_0299.cpp, RVA 0x7b110) so LTCG
 // assigns the same register convention (result=EAX, this=EDX, Other=ECX).

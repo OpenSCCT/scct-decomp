@@ -10,11 +10,11 @@ INT UMeshEmitter::RenderParticles(FDynamicActor *DynamicActor, FSceneNode *Scene
     AllParticlesDead = 0;
     if (!StaticMesh)
         return 0;
-    if (BoundingBox.IsEmpty())
+    if (!BoundingBox.IsValid())
         return 0;
 
     UBOOL Lit = UseMeshBlendMode && SceneNode->Viewport->IsLit();
-    RI->EnableLighting(Lit, 0, 0, 0, BoundingBox.GetSphere());
+    RI->EnableLighting(Lit, 0, 0, 0, FSphere(&BoundingBox.Min, 2));
     INT LightIndex = 0;
     if (Lit) {
         Owner->unk_2ec_24 = 0;

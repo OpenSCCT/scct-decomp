@@ -12,26 +12,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
-struct FColor
-{
-    BYTE B, G, R, A;
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(FVector V, FLOAT InW) : FVector(V), W(InW) {}
-};
-struct FMatrix { FLOAT M[4][4]; };
 extern FMatrix FMatrix_Identity;            // 0x10cc9560
 extern FVector *GUnnamedVector_ccacc0;      // 0x10ccacc0, neutral name
 

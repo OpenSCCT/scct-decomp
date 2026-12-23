@@ -1,5 +1,6 @@
 // versus_spot_shadow_projection.cpp -- the scene node's world-to-screen matrix, pushed back from
 // the viewer so that a spot light's perspective shadow keeps its near geometry (Versus)
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_spot_shadow_setup.h"
 #include "versus_clipping_planes.h"
 

@@ -13,6 +13,7 @@
 #include "versus_core_names.h"
 #include "versus_core_class_flags.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl atan2(double Y, double X);
@@ -32,7 +33,6 @@ enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
 class FArchive;
 struct FFrame;
 struct FStateFrame;
-struct FRotator;
 
 typedef unsigned __int64 QWORD;
 
@@ -47,141 +47,6 @@ extern Native GNatives[];       // indexed by bytecode token
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
-
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    friend FVector operator*(FLOAT Scale, const FVector &V)
-    {
-        return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
-    }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator/(FLOAT Scale) const
-    {
-        FLOAT RScale = 1.f / Scale;
-        return FVector(X * RScale, Y * RScale, Z * RScale);
-    }
-    FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
-    UBOOL operator==(const FVector &V) const { return X == V.X && Y == V.Y && Z == V.Z; }
-    UBOOL operator!=(const FVector &V) const { return X != V.X || Y != V.Y || Z != V.Z; }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-    FVector operator-=(const FVector &V);       // 0x406b0
-    FVector operator*=(FLOAT Scale)
-    {
-        X *= Scale;
-        Y *= Scale;
-        Z *= Scale;
-        return *this;
-    }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FLOAT Size2D() const { return appSqrt(X * X + Y * Y); }
-    FLOAT SizeSquared2D() const { return X * X + Y * Y; }
-    UBOOL IsZero() const { return X == 0.f && Y == 0.f && Z == 0.f; }
-    UBOOL IsNearlyZero() const;                 // 0x11dcd0
-    UBOOL Normalize();
-    FVector SafeNormal() const;
-    FRotator Rotation();
-    FVector TransformPointBy(const struct FCoords &Coords) const;
-    FVector TransformVectorBy(const struct FCoords &Coords) const;
-};
-
-// Angles in units of 1/65536 of a turn.
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    FVector Vector();
-    UBOOL operator==(const FRotator &R) const;  // 0x11dd40
-    FRotator operator+(const FRotator &R) const
-    {
-        return FRotator(Pitch + R.Pitch, Yaw + R.Yaw, Roll + R.Roll);
-    }
-    FRotator operator-(const FRotator &R) const
-    {
-        return FRotator(Pitch - R.Pitch, Yaw - R.Yaw, Roll - R.Roll);
-    }
-    FRotator operator+=(const FRotator &R);     // 0x40910
-    UBOOL operator!=(const FRotator &R) const
-    {
-        return Pitch != R.Pitch || Yaw != R.Yaw || Roll != R.Roll;
-    }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix operator*(const FMatrix &Other) const;
-    struct FCoords Coords();
-};
-
-struct FTranslationMatrix : public FMatrix {
-    FTranslationMatrix(const FVector &Delta);
-};
-
-struct FRotationMatrix : public FMatrix {
-    FRotationMatrix(const FRotator &Rotation);
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords &operator*=(const FCoords &Coords);
-    FCoords operator*(const FCoords &Coords) const;
-    FCoords operator*(const FRotator &R) const;
-    FCoords operator/(const FRotator &R) const;
-    FCoords &operator/=(const FRotator &R);
-    FRotator OrthoRotation() const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;
-extern const FVector &GMath_Zero;
-extern FVector *GZeroVector_10ccacc0;       // the same address, as versus_check_result.cpp names it
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_UnitY;
-extern const FVector &GMath_UnitZ;
-
-inline FVector FRotator::Vector() { return (GMath.UnitCoords / *this).XAxis; }
 
 // The untyped storage of every dynamic array.
 class FArray {
@@ -409,17 +274,6 @@ struct FPointRegion {
 
 struct FLightRenderDataPtr {
     INT Ptr;
-};
-
-struct FBox {
-    FVector Min;
-    FVector Max;
-
-    FBox() {}
-    FBox(INT) : Min(GMath_UnitX), Max(GMath_Zero) {}    // a box that holds nothing yet
-    FBox(const FVector &InMin, const FVector &InMax);
-    FBox &operator+=(const FVector &Other);
-    FVector GetCenter() const { return (Min + Max) * 0.5f; }
 };
 
 struct FBatchReference {
@@ -836,7 +690,7 @@ struct FCheckResult {
     // FAKEMATCH: the constructor above; the link expands some of its uses and calls the others
     enum EExpanded { Expanded };
     __forceinline FCheckResult(FLOAT InTime, EExpanded)
-        : Next(0), Actor(0), Location(*GZeroVector_10ccacc0), Normal(*GZeroVector_10ccacc0),
+        : Next(0), Actor(0), Location(GMath_Zero), Normal(GMath_Zero),
           Primitive(0), Time(InTime), Item(-1), Material(0), bNonBlocking(0) {}
     FCheckResult(AActor *InActor, const FVector &InLocation)
         : Actor(InActor), Location(InLocation) {}

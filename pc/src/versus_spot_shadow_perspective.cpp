@@ -1,5 +1,8 @@
 // versus_spot_shadow_perspective.cpp -- the matrix of a spot light's perspective shadow map, in the
 // space of the viewer's own projection (Versus)
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
+#include "versus_core_math.h"
+
 #include "versus_spot_shadow_setup.h"
 #include "versus_clipping_planes.h"
 
@@ -11,12 +14,6 @@ extern "C" DOUBLE __cdecl atan(DOUBLE X);
 // they decide where BuildPerspectiveShadow compares the value.
 inline FLOAT Abs(FLOAT X) { return (FLOAT)(fabs(X)); }
 inline FLOAT appAtan(FLOAT X) { return (FLOAT)atan(X); }
-
-// All four members are subtracted. A free function because the shared FPlane does not declare it.
-inline FPlane operator-(const FPlane &A, const FPlane &B)
-{
-    return FPlane(A.X - B.X, A.Y - B.Y, A.Z - B.Z, A.W - B.W);
-}
 
 #define min(a, b) (((a) < (b)) ? (a) : (b))
 #define max(a, b) (((a) > (b)) ? (a) : (b))

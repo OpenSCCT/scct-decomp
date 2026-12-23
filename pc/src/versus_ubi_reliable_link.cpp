@@ -7,9 +7,9 @@ enum {
 };
 
 // clSRPGSConnect::clSRPGSConnect
-clSRPGSConnect::clSRPGSConnect( clSRProtocol* InLink, int InKeepAliveTime, int unk_arg3,
-    int unk_arg4, int InTimeout )
-    : clConnectElem( 0, 0, InKeepAliveTime, unk_arg3, unk_arg4, InTimeout )
+clSRPGSConnect::clSRPGSConnect( clSRProtocol* InLink, unsigned InKeepAliveTime,
+    unsigned char InSender, unsigned char InReceiver, int InTimeout )
+    : clConnectElem( 0, 0, InKeepAliveTime, InSender, InReceiver, InTimeout )
 {
     Link = InLink;
     Link->KeepAliveTime = InKeepAliveTime;
@@ -50,13 +50,14 @@ bool clSRPGSConnect::IsConnected()
     return false;
 }
 
-// clSRPGSConnect::ReadMessage: takes the oldest message, handling the key exchange itself.
-clMessage* clSRPGSConnect::ReadMessage()
+// clSRPGSConnect::GetMessage: takes the oldest message, handling the key exchange itself.
+clMessage* clSRPGSConnect::GetMessage()
 {
     clMessage* Message = Incoming.Take();
 
-    if ( Message != 0 && !Message->bInternal && Message->Type == KeyExchangeMessage ) {
-        HandleKeyMessage( Message->unk_14 );
+    if ( Message != 0 && Message->MessageKind == clMessage::Service
+        && Message->Type == KeyExchangeMessage ) {
+        HandleKeyMessage( ( (clGSMessage*)Message )->Data );
         delete Message;
         return 0;
     }
@@ -69,27 +70,27 @@ bool clSRPGSConnect::SendMessages()
     while ( Outgoing.size() != 0 ) {
         clSendElement* Message = Outgoing.front();
 
-        if ( SendData( Message->Data, Message->Size ) == 0 ) {
+        if ( SendData( Message->Bytes, Message->Size ) == 0 ) {
             break;
         }
         Outgoing.RemoveFirst();
-        Outgoing.Count = Outgoing.size();
+        Outgoing.Total = Outgoing.size();
     }
     return true;
 }
 
 // clSRPGSClient::clSRPGSClient
-clSRPGSClient::clSRPGSClient( int KeepAliveTime, int unk_arg2, int unk_arg3,
-    int Timeout )
-    : clSRPGSConnect( new clSRPClient, KeepAliveTime, unk_arg2, unk_arg3, Timeout )
+clSRPGSClient::clSRPGSClient( unsigned KeepAliveTime, unsigned char Sender,
+    unsigned char Receiver, int Timeout )
+    : clSRPGSConnect( new clSRPClient, KeepAliveTime, Sender, Receiver, Timeout )
 {
 }
 
 // clSRPGSClient::Connect: resolves the address and waits until the link is up.
-bool clSRPGSClient::Connect( const char* Name, unsigned short Port, unsigned int Timeout )
+bool clSRPGSClient::Connect( const char* Name, unsigned short InPort, unsigned short LocalPort )
 {
     ResolveAddress( Name, &Address );
-    if ( !Link->Connect( Address, Port, Timeout, 0 ) ) {
+    if ( !Link->Connect( Address, InPort, LocalPort, 0 ) ) {
         return false;
     }
     do {

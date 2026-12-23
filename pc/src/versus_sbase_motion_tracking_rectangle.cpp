@@ -1,4 +1,5 @@
 // versus_sbase_motion_tracking_rectangle.cpp -- the rectangles the motion tracking vision draws
+#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_sbase_mission_types.h"
 
 // A rectangle on the screen. The names are invented.

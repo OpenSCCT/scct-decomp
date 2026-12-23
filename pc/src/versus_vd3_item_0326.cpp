@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 class FArray
 {
@@ -66,8 +67,6 @@ public:
 
 // Collision hash of a level (FCollisionHash-style; LTCG convention: hash on
 // the stack).
-struct FVector { FLOAT X, Y, Z; };
-struct FRotator { INT Pitch, Yaw, Roll; };
 
 class AActor;
 

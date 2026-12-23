@@ -4,13 +4,11 @@
 
 #include "versus_build.h"
 #include "versus_core_names.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 #include "versus_static_mesh_arrays.h"
 #include "versus_archive.h"
 #include "versus_core_unknown.h"
 
-struct FBox { FVector Min, Max; };
-struct FSphere { FVector Center; FLOAT Radius; };
 FArchive &operator<<(FArchive &Ar, FBox &Bound);            // 0x860d0
 FArchive &operator<<(FArchive &Ar, FSphere &Sphere);        // 0x86060
 

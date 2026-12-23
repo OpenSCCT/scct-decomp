@@ -3,6 +3,7 @@
 // at 0x10c0beb0. The class keeps the placeholder of versus_d3d_fixed_lit_specular.cpp. The method
 // carries the name of the render interface's version.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_material_stages.h"
 
 class UnnamedMaterialSetup_10c0bec8 {

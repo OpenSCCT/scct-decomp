@@ -6,13 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    UBOOL operator==(const FMatrix &Other) const;   // retail 0x74860, not in this unit
-    static FMatrix Identity;                          // retail 0xcc9560
-};
+#include "versus_core_math.h"
 
 // Retail 0x74860 (another unit). Defined here so the link gives it the same
 // register convention (this in ECX, Other in EAX).

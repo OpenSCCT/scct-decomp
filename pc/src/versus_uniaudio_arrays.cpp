@@ -4,7 +4,7 @@
 // keeps its own short declarations for that; versus_uniaudio_subsystem.h has the full classes.
 #include "versus_build.h"
 #include "versus_unreal_object.h"
-#include "unreal_math.h"
+#include "versus_core_math.h"
 #include "versus_static_mesh_arrays.h"
 
 class FSArray {

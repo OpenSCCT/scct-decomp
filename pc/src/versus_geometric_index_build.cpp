@@ -25,6 +25,6 @@ void Driver_GeometricIndexBuild(FGeometricIndex *Indices)
 {
     Indices[0].Build();
     Indices[1].Build();
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     Escape(&GMalloc);
 }

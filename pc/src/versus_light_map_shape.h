@@ -8,6 +8,7 @@
 #include "versus_mem_stack.h"
 #include "versus_malloc.h"
 #include "versus_fast_math_tables.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 extern "C" double __cdecl sin(double);
@@ -35,38 +36,7 @@ INT appRound(FLOAT F);
 inline FLOAT appSin(FLOAT F) { return (FLOAT)sin(F); }
 inline FLOAT appCos(FLOAT F) { return (FLOAT)cos(F); }
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 inline FLOAT appFmod(FLOAT Y, FLOAT X) { return (FLOAT)fmod(Y, X); }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const;
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator*(FLOAT Scale) const;
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-    FLOAT SizeSquared() const { return Square(X) + Square(Y) + Square(Z); }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FVector Vector();
-};
 
 enum ELightEffect {
     LE_None,

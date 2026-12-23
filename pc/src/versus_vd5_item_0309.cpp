@@ -10,6 +10,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -289,12 +290,7 @@ void UnnamedClass_107e30::Destroy()
 // serialization order identifies them (Vectors, Points, Nodes, Surfs, Verts,
 // NumSharedSides, Zones, Polys, RootOutside, Linked); the rest are neutral.
 
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    friend FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
-};
+inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 
 // 24-byte box serialized by 0x860d0 (archive ESI, value EDI); see item 0314.
 struct FUnnamedPair_860d0

@@ -4,68 +4,52 @@
 //           the stack, ret 4)
 #include "versus_build.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 #define FORCEINLINE __forceinline
 
-struct FVector { FLOAT X, Y, Z; };
-struct FRotator { INT Pitch, Yaw, Roll; };
-
-struct FGlobalMath
+__forceinline FMatrix::FMatrix(const FVector &Location, const FRotator &Rotation, const FVector &DrawScale3D,
+        const FLOAT &DrawScale, const FVector &PrePivot)
 {
-    void SinCos(INT Angle, FLOAT *S, FLOAT *C) const;   // RVA 0x40950
-};
-extern FGlobalMath GMath;
+    FLOAT SY, CY, SP, CP, SR, CR;
+    GMath.SinCos(Rotation.Yaw, &SY, &CY);
+    GMath.SinCos(Rotation.Pitch, &SP, &CP);
+    GMath.SinCos(Rotation.Roll, &SR, &CR);
 
-struct FMatrix
-{
-    FLOAT M[4][4];
+    FLOAT LX = Location.X, LY = Location.Y, LZ = Location.Z;
+    FLOAT PX = PrePivot.X, PY = PrePivot.Y, PZ = PrePivot.Z;
+    FLOAT DX = DrawScale3D.X * DrawScale,
+          DY = DrawScale3D.Y * DrawScale,
+          DZ = DrawScale3D.Z * DrawScale;
 
-    FMatrix() {}
-    // Translate by -PrePivot, scale, rotate, translate by Location, built in
-    // place (the retail code writes straight into the returned matrix).
-    FORCEINLINE FMatrix(const FVector &Location, const FRotator &Rotation, const FVector &DrawScale3D,
-            const FLOAT &DrawScale, const FVector &PrePivot)
-    {
-        FLOAT SY, CY, SP, CP, SR, CR;
-        GMath.SinCos(Rotation.Yaw, &SY, &CY);
-        GMath.SinCos(Rotation.Pitch, &SP, &CP);
-        GMath.SinCos(Rotation.Roll, &SR, &CR);
+    M[0][3] = 0.f;
+    FLOAT CPSY = CP * SY, CPCY = CP * CY;
+    M[0][0] = CPCY * DX;
+    M[0][1] = CPSY * DX;
+    M[0][2] = SP * DX;
 
-        FLOAT LX = Location.X, LY = Location.Y, LZ = Location.Z;
-        FLOAT PX = PrePivot.X, PY = PrePivot.Y, PZ = PrePivot.Z;
-        FLOAT DX = DrawScale3D.X * DrawScale,
-              DY = DrawScale3D.Y * DrawScale,
-              DZ = DrawScale3D.Z * DrawScale;
+    FLOAT CRSY = CR * SY, CRCY = CR * CY, SRCP = SR * CP;
+    FLOAT SRCY = SR * CY, SRCYSP = SRCY * SP;
+    FLOAT YY = SR * SP * SY + CRCY;
+    M[1][0] = (SRCYSP - CRSY) * DY;
+    M[1][1] = YY * DY;
+    M[1][2] = -(SRCP * DY);
+    M[1][3] = 0.f;
 
-        M[0][3] = 0.f;
-        FLOAT CPSY = CP * SY, CPCY = CP * CY;
-        M[0][0] = CPCY * DX;
-        M[0][1] = CPSY * DX;
-        M[0][2] = SP * DX;
+    FLOAT SRSY = SR * SY, CRCYSP = CRCY * SP, CRSYSP = CRSY * SP, CRCP = CR * CP;
+    FLOAT ZX = CRCYSP + SRSY;
+    FLOAT ZY = SRCY - CRSYSP;
+    M[2][0] = -(ZX * DZ);
+    M[2][1] = ZY * DZ;
+    M[2][2] = CRCP * DZ;
+    M[2][3] = 0.f;
+    M[3][3] = 1.f;
 
-        FLOAT CRSY = CR * SY, CRCY = CR * CY, SRCP = SR * CP;
-        FLOAT SRCY = SR * CY, SRCYSP = SRCY * SP;
-        FLOAT YY = SR * SP * SY + CRCY;
-        M[1][0] = (SRCYSP - CRSY) * DY;
-        M[1][1] = YY * DY;
-        M[1][2] = -(SRCP * DY);
-        M[1][3] = 0.f;
-
-        FLOAT SRSY = SR * SY, CRCYSP = CRCY * SP, CRSYSP = CRSY * SP, CRCP = CR * CP;
-        FLOAT ZX = CRCYSP + SRSY;
-        FLOAT ZY = SRCY - CRSYSP;
-        M[2][0] = -(ZX * DZ);
-        M[2][1] = ZY * DZ;
-        M[2][2] = CRCP * DZ;
-        M[2][3] = 0.f;
-        M[3][3] = 1.f;
-
-        FLOAT TX = DX * PX, TY = DY * PY, TZ = DZ * PZ;
-        M[3][0] = (LX - TX * CPCY) + (CRSY - SRCYSP) * TY + ZX * TZ;
-        M[3][1] = LY - (ZY * TZ + YY * TY + TX * CPSY);
-        M[3][2] = LZ - ((TX * SP - TY * SRCP) + TZ * CRCP);
-    }
-};
+    FLOAT TX = DX * PX, TY = DY * PY, TZ = DZ * PZ;
+    M[3][0] = (LX - TX * CPCY) + (CRSY - SRCYSP) * TY + ZX * TZ;
+    M[3][1] = LY - (ZY * TZ + YY * TY + TX * CPSY);
+    M[3][2] = LZ - ((TX * SP - TY * SRCP) + TZ * CRCP);
+}
 
 // Only the fields used here; offsets from the retail code.
 class AActor

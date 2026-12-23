@@ -4,6 +4,7 @@
 // Never a unit of its own: versus_d3d_lit_setup_bitmap.cpp has 0x7d4a0, and this is that function
 // as a member.
 
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_d3d_lit_setup_material.h"
 
 /*

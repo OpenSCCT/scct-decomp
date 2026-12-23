@@ -2,25 +2,11 @@
 // Point-to-segment / point-to-line distance helpers (UnMath, Core). Compiled
 // with LTCG: the linker passes the vectors in EAX, ECX and EDX (and the out
 // parameter of the third in ESI). Names are neutral; no symbol evidence.
-typedef float FLOAT;
-typedef int INT;
+#include "versus_core_math.h"
+
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT S) const { return FVector(X * S, Y * S, Z * S); }
-    FVector operator-=(const FVector &V) { X -= V.X; Y -= V.Y; Z -= V.Z; return *this; }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-};
 
 // RVA 0x52270: distance from Point to the segment Start-End.
 FLOAT PointSegmentDist_52270(const FVector &Start, const FVector &Point, const FVector &End)

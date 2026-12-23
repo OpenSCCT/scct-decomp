@@ -13,53 +13,14 @@
 #include "versus_scene_list.h"
 #include "versus_core_output_device.h"
 #include "versus_engine_globals.h"
+#include "versus_core_math.h"
 
 typedef unsigned __int64 QWORD;
 
 // The engine packs its structures to four bytes.
 #pragma pack(push, 4)
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-};
-__declspec(dllimport) extern const FVector GMath_Zero;
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FColor {
-    DWORD DWColor;
-
-    FColor() {}
-    operator DWORD() const { return DWColor; }
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix operator*(const FMatrix &Other) const;
-};
 extern FMatrix GIdentityMatrix;
-
-struct FTranslationMatrix : public FMatrix {
-    FTranslationMatrix(const FVector &Delta);
-};
 
 struct FScaleMatrix : public FMatrix {
     FScaleMatrix(const FVector &Scale);
@@ -96,22 +57,6 @@ public:
         (*this)(Index) = Item;
         return Index;
     }
-};
-
-struct FRotationMatrix : public FMatrix {
-    FRotationMatrix(const FRotator &Rot);
-};
-
-struct FSphere : public FPlane {
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
-    FSphere(const FVector *Points, INT Count);
-};
-
-struct FBox {
-    FVector Min, Max;
-
-    UBOOL IsEmpty() const { return Min.X - Max.X == 1.f; }
-    FSphere GetSphere() const { return FSphere(&Min, 2); }
 };
 
 // The objects and materials, as far as the render functions look into them.

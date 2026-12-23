@@ -3,8 +3,7 @@
 // FCoords::Matrix and an axis-angle rotation of FCoords. These were compiled
 // with /GL and linked with /LTCG, so the retail calls use register conventions.
 
-typedef int INT;
-typedef float FLOAT;
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
@@ -14,87 +13,19 @@ extern "C" double __cdecl fabs(double);
 
 #define PI (3.1415926535897932f)
 
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 inline FLOAT appCos(FLOAT F) { return (FLOAT)cos(F); }
 inline FLOAT Abs(FLOAT F) { return (FLOAT)fabs(F); }
 inline FLOAT Square(FLOAT F) { return F * F; }
-
-struct FCoords;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-
-    FVector operator^(const FVector &V) const { return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector TransformVectorBy(const FCoords &Coords) const;
-};
-
-inline FVector operator*(FLOAT Scale, const FVector &V) { return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale); }
 
 inline FLOAT FTriple(const FVector &X, const FVector &Y, const FVector &Z)
 {
     return (X.X * (Y.Y * Z.Z - Y.Z * Z.Y)) + (X.Y * (Y.Z * Z.X - Y.X * Z.Z)) + (X.Z * (Y.X * Z.Y - Y.Y * Z.X));
 }
 
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    FMatrix() {}
-    FMatrix(FPlane InX, FPlane InY, FPlane InZ, FPlane InW)
-    {
-        M[0][0] = InX.X; M[0][1] = InX.Y; M[0][2] = InX.Z; M[0][3] = InX.W;
-        M[1][0] = InY.X; M[1][1] = InY.Y; M[1][2] = InY.Z; M[1][3] = InY.W;
-        M[2][0] = InZ.X; M[2][1] = InZ.Y; M[2][2] = InZ.Z; M[2][3] = InZ.W;
-        M[3][0] = InW.X; M[3][1] = InW.Y; M[3][2] = InW.Z; M[3][3] = InW.W;
-    }
-};
-
-struct FCoords
-{
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords &operator*=(const FCoords &TransformCoords);
-    FCoords operator/(const FRotator &Rot) const;
-    FCoords Inverse() const;
-    FRotator OrthoRotation() const;
-    FMatrix Matrix() const;
-    FCoords &RotateAxis_50920(FLOAT Angle, const FVector &Axis);
-};
-
 // Global math table (GMath at 0x10ccac00); UnitCoords is its first member.
-struct FGlobalMath
-{
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;
 
 // Constant zero vector reached through a reference (0x10ccacc0).
-extern const FVector &GMath_Zero;
 
 // RVA 0x40ab0 (item 0154).
 void TransformVector_40ab0(const FCoords &Coords, const FVector &V, FVector &Result);
@@ -155,7 +86,7 @@ inline FLOAT Sgn(FLOAT A) { return A < 0.f ? -1.f : (A > 0.f ? 1.f : 0.f); }
 
 // RVA 0x50920 (LTCG: this in EDI, Axis in ESI, Angle on the stack).
 // Name is neutral: rotates the coordinate system by Angle radians about Axis.
-__declspec(noinline) FCoords &FCoords::RotateAxis_50920(FLOAT Angle, const FVector &Axis)
+__declspec(noinline) FCoords &FCoords::RotateAboutAxis(const FVector &Axis, FLOAT Angle)
 {
     FLOAT A = Angle - (INT)(Angle * (1.f / (2.f * PI))) * (2.f * PI);
     FLOAT C = appCos(Angle);
@@ -184,4 +115,4 @@ void Escape(void *);
 void Driver_50580(FCoords *Out, const FCoords *C) { *Out = C->Inverse(); }
 void Driver_50770(FRotator *Out, const FCoords *C) { Escape(&GMath); *Out = C->OrthoRotation(); }
 void Driver_50830(FMatrix *Out, const FCoords *C) { *Out = C->Matrix(); }
-void Driver_50920(FCoords *C, FLOAT Angle, const FVector *Axis) { Escape((void *)&GMath_Zero); C->RotateAxis_50920(Angle, *Axis); }
+void Driver_50920(FCoords *C, FLOAT Angle, const FVector *Axis) { Escape((void *)&GMath_Zero); C->RotateAboutAxis(*Axis, Angle); }

@@ -7,6 +7,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl cos(double);
@@ -15,21 +16,9 @@ extern "C" double __cdecl fabs(double);
 
 #define PI 3.1415926535897932f
 
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 inline FLOAT appCos(FLOAT F) { return (FLOAT)cos(F); }
 inline INT appTrunc(FLOAT F) { return (INT)F; } // _ftol at 0x10b83aa0
 inline FLOAT Abs(FLOAT A) { return (FLOAT)fabs(A); }
-
-struct FRotator
-{
-    INT Pitch, Yaw, Roll;
-};
-
-struct FQuat
-{
-    FLOAT X, Y, Z, W;
-    UBOOL Normalize(); // RVA 0x4f940
-};
 
 // Sine and cosine of an angle in radians; the sine comes from the cosine.
 __forceinline void HalfAngleSinCos(INT Angle, FLOAT &S, FLOAT &C)

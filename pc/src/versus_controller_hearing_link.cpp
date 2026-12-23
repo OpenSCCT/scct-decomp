@@ -4,12 +4,12 @@
 // bodies. UModel::FastLineCheck (0x141ef0) is written from its bytes.
 extern "C" double __cdecl pow(double Base, double Power);
 #include "versus_controller_hearing.h"
+#include "versus_core_math.h"
 
 struct FCheckResult {
     BYTE Data[0x38];
 };
 
-extern const FVector *GMath_Zero;
 extern UModel *GLineCheckModelNodes;        // name invented
 UBOOL LineCheckNodes(INT iNode, FVector End, const FVector &Start, UBOOL Outside);
 
@@ -30,7 +30,7 @@ __declspec(noinline) UBOOL ULevel::CheckSoundOcclusion(INT Occlusion, const FVec
     case 2:
         return Model->FastLineCheck(End, Start);
     case 3:
-        return SingleLineCheck(Hit, SoundMaker, End, Start, 0x286, *GMath_Zero);
+        return SingleLineCheck(Hit, SoundMaker, End, Start, 0x286, GMath_Zero);
     }
     return 1;
 }

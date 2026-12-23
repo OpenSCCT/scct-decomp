@@ -4,13 +4,13 @@
 // two light maps drawn with them. Class names are placeholders: each class is known only by its
 // vtable.
 #include "versus_render_streams.h"
+#include "versus_core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
 typedef unsigned short WORD;
 
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 inline FLOAT Square(FLOAT A) { return A * A; }
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
@@ -33,20 +33,6 @@ inline FVertexComponent MakeComponent(EBspComponentType Type, EBspComponentUse F
     Component.Function = Function;
     return Component;
 }
-
-struct FPlane {
-    FLOAT X, Y, Z, W;
-
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
-    FColor(const FPlane &Plane);
-};
 
 // A node of the BSP tree, as far as the index buffer reads it.
 struct FBspNode {

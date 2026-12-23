@@ -2,14 +2,9 @@
 #include "versus_cache_ids.h"
 #include "versus_core_names.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 inline void *operator new(unsigned int, void *P) { return P; }
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
 
 // Six floats read from the owning actor at +0x444 (two FVectors).
 struct FProjectorExtent { FVector Min, Max; };
@@ -189,8 +184,6 @@ public:
         return Index;
     }
 };
-
-struct FMatrix { FLOAT M[4][4]; };
 
 UObject *StaticConstructObject_Unnamed(UClass *Class, UObject *InOuter, FName Name, DWORD SetFlags,
     UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot, INT Extra);

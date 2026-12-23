@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -11,11 +12,6 @@ inline INT appRound(FLOAT F)
 {
     return (INT)floor(F + 0.5f);
 }
-
-struct FColor
-{
-    BYTE B, G, R, A;
-};
 
 class FArray
 {

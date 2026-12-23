@@ -9,7 +9,7 @@ INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
 void SpyBinocularHudPage::InitResources()
 {
-    Controller = GetMgmPlayerController();
+    Controller = static_cast<ASPlayerController *>(GetMgmPlayerController());
     if (Controller)
         Hud = Controller->myHUD;
     PlayerProfile = GetMgmPersistentData()->PlayerProfile;
@@ -34,7 +34,7 @@ void SpyBinocularHudPage::InitResources()
     Left.Y = Center.Y;
     RefreshKeyBindings();
     BindMgmArea(Speak, Package, "A_SpeakATTBin");
-    SpeakText = FindMgmChild(Speak, "_TextSpeakATT")->Content;
+    SpeakText = static_cast<MgmText *>(FindMgmChild(Speak, "_TextSpeakATT")->Content);
     HideMgmChild(Speak, "Element4");
     FindMgmArea(Package, "A_GameInvite")->SetVisible(0, 1);
     MgmHudPage::InitResources();

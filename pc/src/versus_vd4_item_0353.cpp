@@ -3,37 +3,19 @@
 // source is not published.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 inline FLOAT Clamp(FLOAT V, FLOAT Lo, FLOAT Hi) { return V < Lo ? Lo : V < Hi ? V : Hi; }
 
-struct FVector
+inline FVector FVector::UnsafeNormal() const
 {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT S) const { return FVector(X * S, Y * S, Z * S); }
-    FVector operator+=(const FVector &V) { X += V.X; Y += V.Y; Z += V.Z; return *this; }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    UBOOL operator==(const FVector &V) const { return X == V.X && Y == V.Y && Z == V.Z; }
-    UBOOL operator!=(const FVector &V) const { return X != V.X || Y != V.Y || Z != V.Z; }
-    FVector UnsafeNormal() const
-    {
-        FLOAT Scale = 1.0f / appSqrt(X * X + Y * Y + Z * Z);
-        return FVector(X * Scale, Y * Scale, Z * Scale);
-    }
-    FVector SafeNormal() const;                  // RVA 0x50d30 (another unit)
-    FVector BoundToCube(FLOAT Radius) const;     // RVA 0x9e130 (another unit)
-    FLOAT SegmentDist(const FVector &Start, const FVector &End, FLOAT &T) const; // RVA 0x52400 (another unit)
-};
+    FLOAT Scale = 1.0f / appSqrt(X * X + Y * Y + Z * Z);
+    return FVector(X * Scale, Y * Scale, Z * Scale);
+}
 
-
-extern __declspec(dllimport) FVector ZeroVector_Ref; // retail reads a pointer at 0x10ccacc0
 
 struct FESBParticle            // 0x48 bytes
 {
@@ -106,7 +88,7 @@ void UESBPatch::AccumulateForces()
         if (!(Particles[i].Flags & 1)) {
             FESBParticle &P = Particles[i];
             P.Acceleration = (P.ConstantForce + P.Force) * InvMass + Gravity;
-            Particles[i].Force = ZeroVector_Ref;
+            Particles[i].Force = GMath_Zero;
         }
     }
 }
@@ -188,7 +170,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return ZeroVector_Ref;
+        return GMath_Zero;
     FLOAT Scale = 1.0f / appSqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
@@ -219,8 +201,8 @@ __declspec(noinline) FLOAT FVector::SegmentDist(const FVector &Start, const FVec
 }
 
 // Scaffolding for the LTCG link, not part of the unit.
-void Escape(void *);
-void Driver_9b130(UESBPatch *P) { Escape(&ZeroVector_Ref); P->UESBPatch::Verlet(); }
-void Driver_9b310(UESBPatch *P, INT A, INT B, FLOAT H, FLOAT R) { Escape(&ZeroVector_Ref); P->UESBPatch::CollideCylinder(A, B, H, R); }
-void Driver_9b4a0(UESBPatch *P, INT A, INT B, const FVector &S, const FVector &E, FLOAT R) { Escape(&ZeroVector_Ref); P->UESBPatch::CollideCapsule(A, B, S, E, R); }
-void Driver_9b040(UESBPatch *P) { Escape(&ZeroVector_Ref); P->UESBPatch::AccumulateForces(); }
+void Escape(const void *);
+void Driver_9b130(UESBPatch *P) { Escape(GMath_Zero.Vector); P->UESBPatch::Verlet(); }
+void Driver_9b310(UESBPatch *P, INT A, INT B, FLOAT H, FLOAT R) { Escape(GMath_Zero.Vector); P->UESBPatch::CollideCylinder(A, B, H, R); }
+void Driver_9b4a0(UESBPatch *P, INT A, INT B, const FVector &S, const FVector &E, FLOAT R) { Escape(GMath_Zero.Vector); P->UESBPatch::CollideCapsule(A, B, S, E, R); }
+void Driver_9b040(UESBPatch *P) { Escape(GMath_Zero.Vector); P->UESBPatch::AccumulateForces(); }

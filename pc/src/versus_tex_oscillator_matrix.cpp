@@ -1,6 +1,8 @@
 // versus_tex_oscillator_matrix.cpp -- UTexOscillator's texture matrix
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "versus_unreal_object.h"
+#include "versus_core_math.h"
 
 #define PI 3.1415926535897932f
 
@@ -17,37 +19,29 @@ inline FLOAT appFractional(FLOAT Value) { return Value - appFloorInline(Value); 
 inline FLOAT appSin(FLOAT Value) { return (FLOAT)sin(Value); }
 FLOAT appFrand();
 
-struct FPlane {
-    FLOAT X, Y, Z, W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW)
-    {
-        X = InX;
-        Y = InY;
-        Z = InZ;
-        W = InW;
-    }
-};
-
-struct FMatrix {
-    union {
-        struct { FPlane XPlane, YPlane, ZPlane, WPlane; };
-        FLOAT M[4][4];
-    };
-
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    FMatrix operator*(const FMatrix &Other) const;
-};
 extern FMatrix GIdentityMatrix;
 
 // The next two are recorded on their own. Their bodies are here so that the link gives the calls
 // below the register conventions of the executable.
 __declspec(noinline) FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ,
                                       const FPlane &InW)
-    : XPlane(InX), YPlane(InY), ZPlane(InZ), WPlane(InW)
 {
+    M[0][0] = InX.X;
+    M[0][1] = InX.Y;
+    M[0][2] = InX.Z;
+    M[0][3] = InX.W;
+    M[1][0] = InY.X;
+    M[1][1] = InY.Y;
+    M[1][2] = InY.Z;
+    M[1][3] = InY.W;
+    M[2][0] = InZ.X;
+    M[2][1] = InZ.Y;
+    M[2][2] = InZ.Z;
+    M[2][3] = InZ.W;
+    M[3][0] = InW.X;
+    M[3][1] = InW.Y;
+    M[3][2] = InW.Z;
+    M[3][3] = InW.W;
 }
 __declspec(noinline)
 #include "versus_matrix_product.inl"

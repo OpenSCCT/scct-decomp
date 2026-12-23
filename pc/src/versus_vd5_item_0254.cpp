@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
@@ -34,14 +35,10 @@ public:
     void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
 };
 
-struct FColor
+inline FArchive &operator<<(FArchive &Ar, FColor &Color)
 {
-    BYTE B, G, R, A;
-    friend FArchive &operator<<(FArchive &Ar, FColor &Color)
-    {
-        return Ar << Color.R << Color.G << Color.B << Color.A;
-    }
-};
+    return Ar << Color.R << Color.G << Color.B << Color.A;
+}
 
 // RVA 0x1ea40 (published in versus_vd2_item_0116.cpp): defined here so the
 // LTCG link gives it its retail convention (archive in ESI, index in EDI).

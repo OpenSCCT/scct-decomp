@@ -3,6 +3,7 @@
 // Member names and offsets come from the script class index.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_math.h"
 
 extern "C" __declspec(dllimport) double floor(double);
 extern "C" double cos(double);
@@ -13,14 +14,6 @@ extern "C" double cos(double);
 inline INT appTrunc(FLOAT F) { return (INT)F; }
 inline INT appFloor(FLOAT F) { return appTrunc((FLOAT)floor(F)); }
 inline FLOAT appCos(FLOAT Value) { return (FLOAT)cos(Value); }
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor operator+(FColor C) const;
-    FColor Brighten(FLOAT Amount) const;
-};
 
 // Engine.Material: 0x4c bytes. The slots before the last are not named here.
 class UMaterial {

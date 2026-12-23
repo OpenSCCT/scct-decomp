@@ -1,4 +1,6 @@
-#include "versus_merc_hud.h"
+#include "versus_build.h"
+#include "versus_arrays.h"
+#include "versus_player_hud_classes.h"
 #include "versus_sbase_classes.h"
 
 void MercHud::UpdateMineChoices()

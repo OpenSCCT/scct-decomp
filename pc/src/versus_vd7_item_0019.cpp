@@ -7,6 +7,7 @@
 #include "versus_core_names.h"
 #include "versus_core_class_flags.h"
 #include "versus_core_output_device.h"
+#include "versus_core_math.h"
 
 #define RESULT_DECL void *const Result
 
@@ -25,12 +26,6 @@ enum ESoundSlot {
 
 enum EFunctionFlags {
     FUNC_Simulated = 0x00000100
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
 };
 
 template<class T> class TArray {

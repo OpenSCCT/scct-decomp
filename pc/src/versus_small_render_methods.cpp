@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "versus_unreal_object.h"
 #include "versus_core_archive.h"
+#include "versus_core_math.h"
 
 // The root's Serialize, which every class calls first (RVA 0x15f50).
 class USerializedObject : public UObject {
@@ -32,8 +33,6 @@ public:
     BYTE unk_28[0x4c - 0x28];
     UMaterial *Material;
 };
-
-struct FBox { FLOAT unk_0[7]; };
 
 class AActor;
 

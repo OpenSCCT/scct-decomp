@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "versus_unreal_object.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
 
 class FArray {
 public:
@@ -51,119 +52,19 @@ template<class T> inline T Clamp(const T X, const T Low, const T High)
     return X < Low ? Low : X < High ? X : High;
 }
 
-struct FCoords;
-struct FRotator;
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
-    FVector operator*=(const FVector &V)
-    {
-        X *= V.X;
-        Y *= V.Y;
-        Z *= V.Z;
-        return *this;
-    }
-    // Retail also keeps these operators out of line, at RVA 0x40570 to 0x406e0.
-    friend FVector operator*(FLOAT Scale, const FVector &V)
-    {
-        return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
-    }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-    // Retail calls this one out of line; noinline stands in for what its inliner decided.
-    __declspec(noinline) FVector operator*=(FLOAT Scale)
-    {
-        X *= Scale;
-        Y *= Scale;
-        Z *= Scale;
-        return *this;
-    }
-    FVector SafeNormal() const;                             // RVA 0x50d30
-    FRotator Rotation();                                    // RVA 0x500c0
-    FVector TransformVectorBy(const FCoords &Coords) const; // RVA 0x40b60
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-};
-
-struct FBox {
-    FVector Min;
-    FVector Max;
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-};
-
-struct FCoords {
-    FVector Origin, XAxis, YAxis, ZAxis;
-
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords &operator*=(const FCoords &Other);              // RVA 0x40ca0
-    FCoords &operator*=(const FRotator &Rot);               // RVA 0x40d90
-    FCoords &operator/=(const FRotator &Rot);               // RVA 0x40ff0
-    FCoords operator*(const FRotator &Rot) const;           // RVA 0x40f40
-    FCoords operator/(const FRotator &Rot) const;           // RVA 0x411a0
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-
-    void SinCos(INT Angle, FLOAT *Sine, FLOAT *Cosine);     // RVA 0x40950
-};
-extern FGlobalMath GMath;
+__declspec(noinline) inline FVector FVector::operator*=(FLOAT Scale)
+{
+    X *= Scale;
+    Y *= Scale;
+    Z *= Scale;
+    return *this;
+}
 
 // Constants the engine reaches through pointers.
-extern const FVector &GMath_Zero;
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_UnitY;
-extern const FVector &GMath_UnitZ;
 extern const FVector &GHSVWhite;                            // one, one, one
 
 FLOAT appFrand();                                           // RVA 0xf430
 FLOAT appSRand();                                           // RVA 0xf450
-
-// A random range.
-struct FRange {
-    FLOAT Min;
-    FLOAT Max;
-
-    FLOAT GetMin();                                         // RVA 0xb2a40
-    FLOAT Size();                                           // RVA 0xb2a00
-    FLOAT GetRand();                                        // RVA 0xaf020
-};
-
-struct FRangeVector {
-    FRange X;
-    FRange Y;
-    FRange Z;
-
-    FVector GetRand();                                      // RVA 0xaf050
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-};
 
 struct FParticle {
     FVector Location;

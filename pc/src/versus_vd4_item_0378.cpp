@@ -3,22 +3,13 @@
 // The class identity comes from the matching destructor at 0xa4f40, which
 // installs the same vtable (0x10c0a048) and chains to ~ULodMeshInstance.
 // Field names are neutral; only the layout is recovered.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
+#include "versus_core_math.h"
+
 typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)
 
 inline void *operator new(unsigned, void *Where) { return Where; }
-
-class FVector
-{
-public:
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
 
 template <class T> class TArray
 {

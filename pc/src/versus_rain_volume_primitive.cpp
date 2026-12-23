@@ -8,16 +8,6 @@ typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)
 
-__declspec(dllimport) extern const FVector GMath_UnitX;
-__declspec(dllimport) extern const FVector GMath_Zero;
-
-// An empty box has the unit vector X for its lower corner and zero for its upper one.
-struct FBox {
-    FVector Min, Max;
-
-    FBox(const FVector &InMin, const FVector &InMax);       // RVA 0x81ad0
-};
-
 class FOutputDevice;
 extern FOutputDevice *GError;
 
