@@ -1,9 +1,9 @@
 // Work item 0091: Versus RVA 0x158b0-0x1599a.
 // 0x158b0 and 0x158d0 are link-time-optimised (this in EAX); 0x15920 is a
 // class destructor with an exception frame.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum { INDEX_NONE = -1 };
 

@@ -1,8 +1,7 @@
 // versus_window_error_text.cpp -- how the launcher takes in the text of a critical error
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) DWORD __stdcall GetLastError();
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsncpy(TCHAR *, const TCHAR *, unsigned int);

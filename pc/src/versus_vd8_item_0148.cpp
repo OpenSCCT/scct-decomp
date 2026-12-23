@@ -1,10 +1,7 @@
 // w4_item_0148.cpp -- UGUIList sorting (CompareListElem, FGUIListElem copy ctor, UGUIList::execSortList)
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *String1, const TCHAR *String2);
 extern "C" __declspec(dllimport) void __cdecl qsort(

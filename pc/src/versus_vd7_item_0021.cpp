@@ -1,11 +1,7 @@
 // w4_item_0021.cpp -- Versus work item 0021 (RVA 0x126570)
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FGuid;
 struct FFrame;

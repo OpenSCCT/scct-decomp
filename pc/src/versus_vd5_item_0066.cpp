@@ -2,11 +2,9 @@
 // Link-time optimised (/GL + /LTCG): the archive helpers it calls take the archive
 // and the value in registers, so they are defined here (bodies reconstructed from
 // retail) so the linker gives them the same custom conventions.
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FName { public: INT Index; };
 

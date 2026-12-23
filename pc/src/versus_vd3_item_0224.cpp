@@ -1,12 +1,9 @@
 // Work item 0224: UStrProperty virtual methods (vtable UStrProperty@30d420)
 // and two methods of UFixedArrayProperty (Inner at +0x58, Count at +0x5c;
 // name inferred from layout and the neighbouring item 0225).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef short SWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 #define PPF_Delimited 2
 #define CPF_Native    0x00001000

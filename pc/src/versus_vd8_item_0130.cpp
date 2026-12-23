@@ -1,12 +1,8 @@
 // Work item 0130: Versus RVA 0x158b50-0x158e8e
 // UGUIStyles::DrawText, UGUIStyles::TextSize, UGUIComponent::PreDraw, UGUIMultiPageLabel::Draw
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 

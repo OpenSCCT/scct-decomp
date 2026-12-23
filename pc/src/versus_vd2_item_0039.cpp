@@ -1,11 +1,9 @@
 // Work item 0039: FArchiveFileWriter (UE2 FFileManagerWindows.h) methods.
 // Layout: vtable 0x00, FArchive state 0x04..0x3c, Handle 0x40, Error 0x44,
 // Pos 0x48, BufferCount 0x4c, Buffer[4096] 0x50. Flush is vtable slot 0x4c.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef void* HANDLE;
 
 void appMemcpy(void* Dest, const void* Src, INT Count);

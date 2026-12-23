@@ -3007,6 +3007,7 @@
     "size": 10,
     "inputs": [
       "src/versus_mesh_striper_lists_only.cpp",
+      "src/versus_mesh_primitive_group.h",
       "src/versus_mesh_striper_settings.h"
     ],
     "rebuilt_symbol": "?SetMeshListsOnly@@YAX_N@Z",
@@ -3029,36 +3030,58 @@
     },
     "match": {
       "bytes_sha256": "d119a8e53d421b4e0cb97c86e0249a32da160bc2503df5a1b37cabe505e913e4",
-      "inputs_sha256": "fad76786d2f375676c3d9d9dc5c6c3374a03daf415da591e9456b6b62bb0a847"
+      "inputs_sha256": "924dea4622f0b4e9d4e15f23fd0fb851f8fdde926d894bc1b21c860e2cddbe32"
     }
   },
   {
     "id": "versus-mesh-striper-generate",
     "offset": 2724400,
     "size": 1731,
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "identification": "entry function of the triangle-strip library: copies the indices, runs the recorded Stripify and CreateStrips members and builds the primitive groups; every name is invented",
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "35157b25af18decc7eeaa7bd621297e55d3a4ce0b2fb7171ce49aaf2314451c6",
-      "inputs_sha256": "c3e082cceda5c9913d6fbe077db9e1c27f72e7f2e128d87559beadc6d3b454a4"
-    },
     "inputs": [
       "src/versus_mesh_striper_entry.cpp",
+      "src/versus_mesh_primitive_group.h",
       "src/versus_mesh_striper.h",
       "src/versus_mesh_striper_settings.h"
     ],
     "rebuilt_symbol": "?GenerateMeshStrips@@YAXPBGIPAPAUMeshPrimitiveGroup@@PAG@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_entry_6gx.obj src/versus_mesh_striper_entry.cpp",
+    "identification": "entry function of the triangle-strip library: copies the indices, runs the recorded Stripify and CreateStrips members and builds the primitive groups; every name is invented",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
     "link_bindings": {
-      "$L8783": {
+      "$L8798": {
         "va": 280797022,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -3135,7 +3158,31 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "35157b25af18decc7eeaa7bd621297e55d3a4ce0b2fb7171ce49aaf2314451c6",
+      "inputs_sha256": "6d01758977d50fa0b1f7898d3a4c4d4d7bc67ebf8d6796a272d32f80f7521c21"
+    }
+  },
+  {
+    "id": "word-count-indexed-299900",
+    "offset": 2726144,
+    "size": 18,
+    "inputs": [
+      "src/versus_mesh_index_vector.cpp",
+      "src/versus_mesh_striper.h"
+    ],
+    "rebuilt_symbol": "?size@?$vector@GV?$allocator@G@std@@@std@@QBEIXZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_index_vector_6x.obj src/versus_mesh_index_vector.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
     "system_headers": {
       "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -3167,30 +3214,19 @@
       "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
       "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    }
-  },
-  {
-    "id": "word-count-indexed-299900",
-    "size": 18,
-    "offset": 2726144,
-    "inputs": [
-      "src/mesh_strip_vertices.c"
-    ],
-    "rebuilt_symbol": "@word_count@4",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mesh_strip_vertices.obj src/mesh_strip_vertices.c",
-    "identification": "Complete indexed word count function at RVA 0x299900.",
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
     "match": {
       "bytes_sha256": "234fbd720bc45562e2fa07d10ed2a776a72b5421f0cb73178b1cdf4299afa037",
-      "inputs_sha256": "5966426da99e2e360a0750506acfb537d2ca10dda5672f61467702b6ab7ccdee"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "f8d1b3b104386a27b077a50ffc81b5c4d72f9e35874be925128ab0af4c1e17da"
     }
   },
   {
@@ -3250,7 +3286,7 @@
     },
     "match": {
       "bytes_sha256": "8776a89b9a7ee4f24e4d2ed0fcfb1829084adb0d1c0689cd0ca5428b726137f9",
-      "inputs_sha256": "2b5b867ef1366c42445c8e12de77868302fe0a1191779a856279f08fd1b03c1b"
+      "inputs_sha256": "6c53d9d3c284b759d53abf1aac3e53555f64f251ea1eaa9fd42f8af65c520b79"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -3263,26 +3299,60 @@
   },
   {
     "id": "erase-words-indexed-299b30",
-    "size": 45,
     "offset": 2726704,
+    "size": 45,
     "inputs": [
-      "src/mesh_strip_vertices.c"
+      "src/versus_mesh_index_vector.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "rebuilt_symbol": "@erase_words@12",
+    "rebuilt_symbol": "?erase@?$vector@GV?$allocator@G@std@@@std@@QAEPAGPAG0@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mesh_strip_vertices.obj src/mesh_strip_vertices.c",
-    "identification": "Complete indexed erase words function at RVA 0x299b30.",
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "e5d3c2c9877150f00b1de806d8f9bb09acdc08047c4eca538ef6695d01a709e0",
-      "inputs_sha256": "07cac6d4f06dfbeaa6cf3b9828c7d6a7367fe558372e9db7f2e69b2a616ae615"
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_index_vector_6x.obj src/versus_mesh_index_vector.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
+    "coff_alignment": 16,
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "e5d3c2c9877150f00b1de806d8f9bb09acdc08047c4eca538ef6695d01a709e0",
+      "inputs_sha256": "7c149a879afa3bf8a53489c1f353dbd90f9f236257e7fb74efc48a9fcbe063b7"
     }
   },
   {
@@ -3291,12 +3361,13 @@
     "size": 17,
     "inputs": [
       "src/versus_mesh_striper_entry.cpp",
+      "src/versus_mesh_primitive_group.h",
       "src/versus_mesh_striper.h",
       "src/versus_mesh_striper_settings.h"
     ],
     "rebuilt_symbol": "??0MeshPrimitiveGroup@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_entry_6x.obj src/versus_mesh_striper_entry.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_entry_6gx.obj src/versus_mesh_striper_entry.cpp",
     "identification": "default constructor that GenerateMeshStrips passes to the array constructor iterator",
     "system_headers": {
       "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
@@ -3331,10 +3402,6 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "46a0f2bfbf703f6eb4315221892fd41c3abc6ba282ab12d2596e2967b852e4a5",
-      "inputs_sha256": "7107f162e5d041e782c8aec0f36f4f47261302cf9668819a88c913ec3079ecee"
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
@@ -3342,6 +3409,10 @@
         "/O2",
         "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "46a0f2bfbf703f6eb4315221892fd41c3abc6ba282ab12d2596e2967b852e4a5",
+      "inputs_sha256": "f170cae289cdd02a3c192296d9b15fa44b3e86d14587afd67ca8a91897b555f7"
     }
   },
   {
@@ -3391,7 +3462,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "26c9ba36582c268eac544e017652c1a4270594b30ff0ad24f3145b934ab2d0a5",
-      "inputs_sha256": "bd209c03f8d6d6d859a4e6de48c4ad22afe621b86d60dc05c518a3a906864896"
+      "inputs_sha256": "80d58142ac11cb0739973af5d08a3918a1b727fe313ab7d03517f95e459e7a3c"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -3404,80 +3475,182 @@
   },
   {
     "id": "mesh-find-edge",
-    "size": 55,
     "offset": 2726816,
-    "rebuilt_symbol": "_find_edge",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mesh_cache.obj src/versus_mesh_cache.c",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "size": 55,
     "inputs": [
-      "src/versus_mesh_cache.c"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "identification": "Complete indexed triangle mesh routine at RVA 0x299ba0. Implements find edge using triangle vertex indices, the vertex cache or incident edge records.",
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "34122db1aaa9d2c2aecbbbdc442d5c28f48eb378b1f3b099073f2bfcf2149f60",
-      "inputs_sha256": "e25c0a2ae60cbf311396cb6b01ac5e4bf046df06acc30081c2b838b54208f32b"
+    "rebuilt_symbol": "?FindEdge@MeshStriper@@SAPAUMeshEdge@@AAV?$vector@PAUMeshEdge@@V?$allocator@PAUMeshEdge@@@std@@@std@@HH@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
+    "coff_alignment": 16,
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "34122db1aaa9d2c2aecbbbdc442d5c28f48eb378b1f3b099073f2bfcf2149f60",
+      "inputs_sha256": "3a010c87492125fbe7a7415fd88043f8b9766deca1882ad47d6ea81cfdb89227"
     }
   },
   {
     "id": "mesh-other-face",
-    "size": 58,
     "offset": 2726880,
-    "rebuilt_symbol": "_other_face",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mesh_cache.obj src/versus_mesh_cache.c",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "size": 58,
     "inputs": [
-      "src/versus_mesh_cache.c"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "identification": "Complete indexed triangle mesh routine at RVA 0x299be0. Implements other face using triangle vertex indices, the vertex cache or incident edge records.",
-    "link_bindings": {
-      "_find_edge": {
-        "va": 280599456,
-        "basis": "Retail operand for find_edge."
-      }
+    "rebuilt_symbol": "?GetOtherFace@MeshStriper@@SAPAUMeshFace@@AAV?$vector@PAUMeshEdge@@V?$allocator@PAUMeshEdge@@@std@@@std@@HHPBU2@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "287063bbe9eabe9b89256fcc4602e4c1d76c309fec91b909050a52c851b08c11",
-      "inputs_sha256": "4b26eac05ca8dc45ba134866b266cafc50f3a5685104c15f14d490fb59d08781"
+    "link_bindings": {
+      "?FindEdge@MeshStriper@@SAPAUMeshEdge@@AAV?$vector@PAUMeshEdge@@V?$allocator@PAUMeshEdge@@@std@@@std@@HH@Z": {
+        "va": 280599456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "287063bbe9eabe9b89256fcc4602e4c1d76c309fec91b909050a52c851b08c11",
+      "inputs_sha256": "06811fb293c09a0ad9a1a0c0f9852ca1686b328a1df015b26e28cd921b8eb8aa"
     }
   },
   {
     "id": "mesh-face-present",
-    "size": 85,
     "offset": 2726944,
-    "rebuilt_symbol": "_face_present@8",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mesh_cache.obj src/versus_mesh_cache.c",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "size": 85,
     "inputs": [
-      "src/versus_mesh_cache.c"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "identification": "Complete indexed triangle mesh routine at RVA 0x299c20. Implements face present using triangle vertex indices, the vertex cache or incident edge records.",
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "30ba360326ea277e97bccc79cbdd006f61762b791d82cda4d3b7ccf118c402b5",
-      "inputs_sha256": "a24aac47120312316fed95889c3de8c6c30852d1db9d11caea64bef31999ebc5"
+    "rebuilt_symbol": "?HasFace@MeshStriper@@AAE_NPAUMeshFace@@AAV?$vector@PAUMeshFace@@V?$allocator@PAUMeshFace@@@std@@@std@@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
+    "coff_alignment": 16,
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "30ba360326ea277e97bccc79cbdd006f61762b791d82cda4d3b7ccf118c402b5",
+      "inputs_sha256": "a602c952604bc19ea22546ca54089247b653b90bb338c222fc6b4a0759efd16b"
     }
   },
   {
@@ -3592,127 +3765,263 @@
     },
     "match": {
       "bytes_sha256": "9cdc7557532eee95423121cc39db6459f135f23b2b9bb0190708b8d1bdd43478",
-      "inputs_sha256": "d11b8c1562ebb0a4c78b30ac6eb8b9927f0d45c10db8e9c9951f429b96d210a1"
+      "inputs_sha256": "169dd74ffaa8e90cdbabfe976a482bd83dfdda9b6ea5066858260d6a997dbdb3"
     }
   },
   {
     "id": "mesh-first-face",
-    "size": 212,
     "offset": 2728768,
-    "rebuilt_symbol": "@first_face@12",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_strip_start.obj src/versus_strip_start.c",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "size": 212,
     "inputs": [
-      "src/versus_strip_start.c"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "identification": "Complete indexed triangle mesh routine at RVA 0x29a340. Implements first face using triangle vertex indices, the vertex cache or incident edge records.",
-    "link_bindings": {
-      "_other_face": {
-        "va": 280599520,
-        "basis": "Retail operand for other_face."
-      }
+    "rebuilt_symbol": "?FindFirstFace@MeshStriper@@AAEHAAV?$vector@PAUMeshFace@@V?$allocator@PAUMeshFace@@@std@@@std@@AAV?$vector@PAUMeshEdge@@V?$allocator@PAUMeshEdge@@@std@@@3@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "e6585f8726f244aafc137db4c39976092e2d6cdf8ac3ebef4e324b6ab7a251c1",
-      "inputs_sha256": "90cdb407f31ce357dc07bbf32f83a1ac0c9552bdaa0bea9261732b8b13968520"
+    "link_bindings": {
+      "?GetOtherFace@MeshStriper@@SAPAUMeshFace@@AAV?$vector@PAUMeshEdge@@V?$allocator@PAUMeshEdge@@@std@@@std@@HHPBU2@@Z": {
+        "va": 280599520,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "e6585f8726f244aafc137db4c39976092e2d6cdf8ac3ebef4e324b6ab7a251c1",
+      "inputs_sha256": "f756d58d4fcbd6f27a4791a94a24cf7855ffd58702dacb5a74527fba59f5557a"
     }
   },
   {
     "id": "mesh-next-face",
-    "size": 175,
     "offset": 2728992,
-    "rebuilt_symbol": "@next_face@12",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_strip_start.obj src/versus_strip_start.c",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "size": 175,
     "inputs": [
-      "src/versus_strip_start.c"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "identification": "Complete indexed triangle mesh routine at RVA 0x29a420. Implements next face using triangle vertex indices, the vertex cache or incident edge records.",
+    "rebuilt_symbol": "?FindStartFace@MeshStriper@@AAEPAUMeshFace@@AAV?$vector@PAUMeshFace@@V?$allocator@PAUMeshFace@@@std@@@std@@AAV?$vector@PAUMeshEdge@@V?$allocator@PAUMeshEdge@@@std@@@4@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
     "link_bindings": {
-      "@first_face@12": {
+      "?FindFirstFace@MeshStriper@@AAEHAAV?$vector@PAUMeshFace@@V?$allocator@PAUMeshFace@@@std@@@std@@AAV?$vector@PAUMeshEdge@@V?$allocator@PAUMeshEdge@@@std@@@3@@Z": {
         "va": 280601408,
-        "basis": "Retail operand for @first_face@12."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_one": {
+      "__real@3f800000": {
         "va": 281086460,
-        "basis": "The retail float is 1.0, used to scale the starting face index and cap the search fraction."
-      },
-      "__real@3dcccccd": {
-        "va": 281086440,
-        "basis": "Retail single-precision 0.1 search increment, compared to the compiler constant."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "__ftol": {
         "va": 280509476,
-        "basis": "Retail operand for ftol."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3dcccccd": {
+        "va": 281086440,
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "5e7b3ab7ba2ddb27749892ff99389c55408e97ea5a83dacfa9c2df371d9361f6",
-      "inputs_sha256": "339610e018f6c49e09ce940a0e252c80d7ffb55f3056102a7166065ffda4a202"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "5e7b3ab7ba2ddb27749892ff99389c55408e97ea5a83dacfa9c2df371d9361f6",
+      "inputs_sha256": "61e66550939ed61be0218a08983fbcd2dc2fadbbf6d2c364d83f2679d8c33d03"
     }
   },
   {
     "id": "distinct-vertex-indexed-29a4d0",
-    "size": 66,
     "offset": 2729168,
+    "size": 66,
     "inputs": [
-      "src/mesh_strip_vertices.c"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "rebuilt_symbol": "_distinct_vertex",
+    "rebuilt_symbol": "?GetNewVertex@MeshStriper@@SAHPAUMeshFace@@0@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mesh_strip_vertices.obj src/mesh_strip_vertices.c",
-    "identification": "Complete indexed distinct vertex function at RVA 0x29a4d0.",
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "522aea23cc199dea9cd9640e05593490275ec6e7742c2a367ab4f6eb13a650a9",
-      "inputs_sha256": "8742dd0a37d4e9493942950199ffcceeecf86d60ee71136b2a2444609b1361cd"
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
+    "coff_alignment": 16,
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "522aea23cc199dea9cd9640e05593490275ec6e7742c2a367ab4f6eb13a650a9",
+      "inputs_sha256": "06b399339577df6ef2bd66f79a890622aecf6fe6127dc42035884bfc8ede47c1"
     }
   },
   {
     "id": "shared-vertices-indexed-29a520",
-    "size": 116,
     "offset": 2729248,
+    "size": 116,
     "inputs": [
-      "src/mesh_strip_vertices.c"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "rebuilt_symbol": "_shared_vertices",
+    "rebuilt_symbol": "?GetSharedVertices@MeshStriper@@SAXPAUMeshFace@@0PAH1@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mesh_strip_vertices.obj src/mesh_strip_vertices.c",
-    "identification": "Complete indexed shared vertices function at RVA 0x29a520.",
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "af3d8d5213ba5b291aefa6244bc2d4e6146469ee067aac42ffda944c88b0591f",
-      "inputs_sha256": "f250b36005af37f0d4970a4a02c975cac65817e6e8d1d90280a907c59c2cf5e5"
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
+    "coff_alignment": 16,
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "af3d8d5213ba5b291aefa6244bc2d4e6146469ee067aac42ffda944c88b0591f",
+      "inputs_sha256": "5b975939bb97199cc007c063b9a4ea2a8b21b3e35ec2779e3811abe2bc81f67b"
     }
   },
   {
@@ -3762,7 +4071,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "a7b0359dc50a7a2517b212e144d1c6b6b0c4b994914a0c836dc77c6cd0a0d80d",
-      "inputs_sha256": "f262a122a231395f85c57c3453350d76f2203a8aa03eddcac4696a447e7265fb"
+      "inputs_sha256": "86c5de9250c8017aad86e74213849cad329336849106e625865af112f2e19d9b"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -3777,28 +4086,49 @@
     "id": "versus-mesh-strip-build",
     "offset": 2729568,
     "size": 2149,
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "identification": "called for every new strip by MeshStriper::FindAllStrips; follows shared edges forward and backward from the first face and joins both halves; names invented",
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "6d0b0cbd98e3ae309eff1c416ba6a4ef7a5d36242d97826d63ff96ed07474c2e",
-      "inputs_sha256": "1816c9e50bb059f7b90551fb0456f7d13d0c86c06afaed8eab1444681a2707f5"
-    },
     "inputs": [
       "src/versus_mesh_strip_build.cpp",
       "src/versus_mesh_striper.h"
     ],
     "rebuilt_symbol": "?Build@MeshStrip@@QAEXAAV?$vector@PAUMeshEdge@@V?$allocator@PAUMeshEdge@@@std@@@std@@AAV?$vector@PAUMeshFace@@V?$allocator@PAUMeshFace@@@std@@@3@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_strip_build_6gx.obj src/versus_mesh_strip_build.cpp",
+    "identification": "called for every new strip by MeshStriper::FindAllStrips; follows shared edges forward and backward from the first face and joins both halves; names invented",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
     "link_bindings": {
-      "$L8581": {
+      "$L8584": {
         "va": 280797072,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -3863,7 +4193,31 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6d0b0cbd98e3ae309eff1c416ba6a4ef7a5d36242d97826d63ff96ed07474c2e",
+      "inputs_sha256": "f7f29909e9749f68843961c837d9055dd9426f8a8ee9615fefe9b910adf0ab62"
+    }
+  },
+  {
+    "id": "mark-face-indexed-29aed0",
+    "offset": 2731728,
+    "size": 43,
+    "inputs": [
+      "src/versus_mesh_strip_build.cpp",
+      "src/versus_mesh_striper.h"
+    ],
+    "rebuilt_symbol": "?MarkFace@MeshStrip@@QAEXPAUMeshFace@@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_strip_build_6x.obj src/versus_mesh_strip_build.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
     "system_headers": {
       "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -3895,30 +4249,19 @@
       "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
       "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    }
-  },
-  {
-    "id": "mark-face-indexed-29aed0",
-    "size": 43,
-    "offset": 2731728,
-    "inputs": [
-      "src/mesh_strip_vertices.c"
-    ],
-    "rebuilt_symbol": "@mark_face@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mesh_strip_vertices.obj src/mesh_strip_vertices.c",
-    "identification": "Complete indexed mark face function at RVA 0x29aed0.",
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
     "match": {
       "bytes_sha256": "cd3c6e250dc19d498adcd6aea284d8e0ad93c67a9d4e6f0d8f3ac5201d0effa8",
-      "inputs_sha256": "e0ca7e30d8cbd5ed0278d01a61077fb64e8e32a82d749a02ebcb270ea33e07c2"
-    },
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "inputs_sha256": "cd520d719e0bf1dc021f455cb646470fe6035458796a178f6225a414a8e6725a"
     }
   },
   {
@@ -3998,7 +4341,7 @@
     },
     "match": {
       "bytes_sha256": "e1d8bc3d0d45847c1214a186566ab52e9c814007785842f3dc6e9b508fa72a88",
-      "inputs_sha256": "c4120f8268689aa1562b79e58477d892506047b3dda6de0bad56808fbe54c4b1"
+      "inputs_sha256": "a4f25f1bb311e7fd8cac41fe385b1d2c7937546f93ed13fb267d994205c66a46"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -4062,7 +4405,7 @@
     },
     "match": {
       "bytes_sha256": "1f77b23e4da1dc07d936dc1a367a1e64c604b382297368b911add28481ea1b4f",
-      "inputs_sha256": "3fdf6b1f0575a36d87de8c20db943bba2d1b023e817480445b2b56b0e08ab1ba"
+      "inputs_sha256": "724f2c071b09bc743c7a36aa34d8d3a10cca44b737c71daaafc6fa92af4f3f65"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -4126,7 +4469,7 @@
     },
     "match": {
       "bytes_sha256": "23dda699faa1d5e48eaaa061207f008a0dc5faf77449bda68b278a48b02717f6",
-      "inputs_sha256": "9f3ed9b5e0d13b1f59eeb94b2bb3c4e9b40e5126ce6675902a64b2e61fc1a59c"
+      "inputs_sha256": "9cd8743c02d34716a478f04b030a61cd886ff00db3b109b350ab5e8d4c42c355"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -4139,32 +4482,66 @@
   },
   {
     "id": "mesh-select-traversal",
-    "size": 277,
     "offset": 2732816,
-    "rebuilt_symbol": "_select_traversal@16",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_strip_traversal.obj src/versus_strip_traversal.c",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "size": 277,
     "inputs": [
-      "src/versus_strip_traversal.c"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "link_bindings": {
-      "@shares_edge@12": {
-        "va": 280604912,
-        "basis": "Retail operand for @shares_edge@12."
-      }
+    "rebuilt_symbol": "?FindTraversal@MeshStriper@@AAE_NAAV?$vector@PAUMeshFace@@V?$allocator@PAUMeshFace@@@std@@@std@@AAV?$vector@PAUMeshEdge@@V?$allocator@PAUMeshEdge@@@std@@@3@PAVMeshStrip@@AAUMeshStripStart@@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
-    "identification": "Complete indexed strip traversal selector at RVA 0x29b310. Follows the edge list at one endpoint, checks both neighboring faces and uses shared edges to determine the new direction.",
-    "match": {
-      "bytes_sha256": "cd65dd6e452d24ee9788c5cf83cac39b1db4fbf44aa649470bf61e7dce5d5918",
-      "inputs_sha256": "755c4304bc7523cd6c6728965a0b3b32bf6b22407b46080a6dd4488421953ceb"
+    "link_bindings": {
+      "?SharesEdge@MeshStrip@@QAE_NPBUMeshFace@@AAV?$vector@PAUMeshEdge@@V?$allocator@PAUMeshEdge@@@std@@@std@@@Z": {
+        "va": 280604912,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "cd65dd6e452d24ee9788c5cf83cac39b1db4fbf44aa649470bf61e7dce5d5918",
+      "inputs_sha256": "21d8ee7410396004944979429c9152e26d2f25fa484bb44e36bbcedfbaff528e"
     }
   },
   {
@@ -4213,7 +4590,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L9699": {
+      "$L9944": {
         "va": 280797107,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -4276,55 +4653,123 @@
     },
     "match": {
       "bytes_sha256": "0ff3bac8282a04cff20fca01a7d4558fa18eb91981b30e69c17578c4f28a04f9",
-      "inputs_sha256": "b763ef02b2a14b25f0ece2432c91c252d07056b8be37ebdca646513931a002e3"
+      "inputs_sha256": "60e4662d2dc87ad391ff29f5291f0f9592aa014078523f1af16dfcdb23415bc1"
     }
   },
   {
     "id": "versus-small-leaf-29b6d0",
     "offset": 2733776,
     "size": 24,
-    "rebuilt_symbol": "?Unk_10b9b6d0@@YGHH@Z",
     "inputs": [
-      "src/versus_small_leaf_functions.cpp"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_small_leaf_functions.obj src/versus_small_leaf_functions.cpp",
-    "identification": "Complete Versus function at file offset 0x29b6d0 (VA 0x10b9b6d0): returns 1 when its stdcall argument is even. It makes no call and names no global. The names are invented placeholders.",
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
-    },
-    "match": {
-      "bytes_sha256": "93c558f17773b8ab5bc55b79ed1d8a645c60e4a385676833f49f5028e72d2b44",
-      "inputs_sha256": "46e92a8ea495d057595e3c880be79071699d91e7af2c32751f23314bb531a7e7"
-    }
-  },
-  {
-    "id": "same-winding-indexed-29b6f0",
-    "size": 75,
-    "offset": 2733808,
-    "inputs": [
-      "src/mesh_triangle_winding.c"
-    ],
-    "rebuilt_symbol": "_same_winding@12",
+    "rebuilt_symbol": "?IsEven@MeshStriper@@AAE_NH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mesh_triangle_winding.obj src/mesh_triangle_winding.c",
-    "identification": "Complete indexed same winding function at RVA 0x29b6f0.",
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "0c17d6d34a623fc99a0d0e3aee4e3d75d4e4b918fd8fb34356a4f6147a8d0856",
-      "inputs_sha256": "84e5ec434995f248af454489df195f8dfe6869052e1a3002263dd7eec76cf27e"
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
+    "coff_alignment": 16,
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "93c558f17773b8ab5bc55b79ed1d8a645c60e4a385676833f49f5028e72d2b44",
+      "inputs_sha256": "8804f720e6da55242a575507306d96ae7f12422b106a0b74b934e76197f2cbac"
+    }
+  },
+  {
+    "id": "same-winding-indexed-29b6f0",
+    "offset": 2733808,
+    "size": 75,
+    "inputs": [
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
+    ],
+    "rebuilt_symbol": "?IsClockwise@MeshStriper@@AAE_NPAUMeshFace@@HH@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0c17d6d34a623fc99a0d0e3aee4e3d75d4e4b918fd8fb34356a4f6147a8d0856",
+      "inputs_sha256": "7bd17f91e68d31140a54d39664e042b2da72cc75c48ae0d161e88511aa857746"
     }
   },
   {
@@ -4428,7 +4873,7 @@
     },
     "match": {
       "bytes_sha256": "594751c15003099fcbf3d38840b10665fdefa41cbce61028f4b4c54bfe4c98df",
-      "inputs_sha256": "20d4815279918a63ed4c9c7d06c3ab52275c20fe69babccaecf9732601d15178"
+      "inputs_sha256": "c99c95eb04afbaa15bb7cd4938a32fa1edc7c96375ba98327fa4943260cc88c0"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -4489,7 +4934,7 @@
         "va": 0,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "$L10688": {
+      "$L10932": {
         "va": 280797144,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -4552,54 +4997,122 @@
     },
     "match": {
       "bytes_sha256": "db3e405db0ac0679da173074d51a731d9195ebf84b0371a09821a81a1348ceb7",
-      "inputs_sha256": "4b78035962b98400d51bf8cbc75e1bd0f2bd1788051a11fbe6d3f9b7b46d4759"
+      "inputs_sha256": "318afa4034318308b7afdd7683bb2c248bf45085cd707f4828d720dcc8aab11d"
     }
   },
   {
     "id": "repeated-face-index-indexed-29bee0",
-    "size": 32,
     "offset": 2735840,
+    "size": 32,
     "inputs": [
-      "src/mesh_triangle_winding.c"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "rebuilt_symbol": "_repeated_face_index",
+    "rebuilt_symbol": "?IsRepeated@MeshStriper@@SA_NPBUMeshFace@@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mesh_triangle_winding.obj src/mesh_triangle_winding.c",
-    "identification": "Complete indexed repeated face index function at RVA 0x29bee0.",
-    "match": {
-      "bytes_sha256": "400168faa5a2f35fb499a1721132f3b54f3920d3ba30f15f2fa9c6dd48dbd917",
-      "inputs_sha256": "def935d6e4feedb84b43e83f481a7f6451d1cca5e4b428a23babdf9ad128b31b"
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "400168faa5a2f35fb499a1721132f3b54f3920d3ba30f15f2fa9c6dd48dbd917",
+      "inputs_sha256": "52439e528f1f1bb44992ff732680a79b76ddf902d0fd98e135f9639e3508124f"
     }
   },
   {
     "id": "repeated-index-indexed-29bf00",
-    "size": 44,
     "offset": 2735872,
+    "size": 44,
     "inputs": [
-      "src/mesh_triangle_winding.c"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "rebuilt_symbol": "_repeated_index@12",
+    "rebuilt_symbol": "?IsRepeatedTriangle@MeshStriper@@AAE_NGGG@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mesh_triangle_winding.obj src/mesh_triangle_winding.c",
-    "identification": "Complete indexed repeated index function at RVA 0x29bf00.",
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "704e875798c1db236c0939ef111d12b32a4f0ccfc5c96dbb612d0eda3c4a3bf7",
-      "inputs_sha256": "4d0f056a3ab4d9c42d0b36907a8cf631dd02de928d19392cce04ae8b23c08753"
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
+    "coff_alignment": 16,
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "704e875798c1db236c0939ef111d12b32a4f0ccfc5c96dbb612d0eda3c4a3bf7",
+      "inputs_sha256": "55b9e8600ec830c683b67906d61b9ff7ee569debec3efa215d367fe7d31fc86b"
     }
   },
   {
@@ -4648,7 +5161,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L11736": {
+      "$L11982": {
         "va": 280797206,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -4739,7 +5252,7 @@
     },
     "match": {
       "bytes_sha256": "38808c09e5e1d6822ac25e7c8c953f36afae710828a6c09468a92acfd8c01508",
-      "inputs_sha256": "7d7fc6b234b4d45d4f1e58a2ff89f2be342731c6a8eda6286d5766a9dfbf4a52"
+      "inputs_sha256": "92c51ffaccd1ef5332c97189a859f17a09c88d0ab03102b5b7a74110ff4c58c1"
     }
   },
   {
@@ -4789,7 +5302,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "4e7ca68dc27330b069c15f3b163912362461a19a8c5148b91e4fcfca56823761",
-      "inputs_sha256": "c0df70caba55ac2e31713430bc5498ed83b150f6b3dc17793675dcb998a0cb81"
+      "inputs_sha256": "b2c90e92428ae2f025c1751b5568b806a00bdaa0995694ecd1cfa017360d3cfe"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -4802,26 +5315,60 @@
   },
   {
     "id": "mesh-cache-face",
-    "size": 174,
     "offset": 2738560,
-    "rebuilt_symbol": "_cache_face@8",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mesh_cache.obj src/versus_mesh_cache.c",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "size": 174,
     "inputs": [
-      "src/versus_mesh_cache.c"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "identification": "Complete indexed triangle mesh routine at RVA 0x29c980. Implements cache face using triangle vertex indices, the vertex cache or incident edge records.",
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "1d453fc62f65413bc217fd9fbd5d7d4c749936a00d9f1e756eee0f2837d8faec",
-      "inputs_sha256": "5a0ee8606475593e8aede58c759e2ff5c8f18bcae7dd2af5f0acbfe155a77efe"
+    "rebuilt_symbol": "?CacheFace@MeshStriper@@AAEXPAVMeshVertexCache@@PAUMeshFace@@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
+    "coff_alignment": 16,
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "1d453fc62f65413bc217fd9fbd5d7d4c749936a00d9f1e756eee0f2837d8faec",
+      "inputs_sha256": "afd1013f0940bd26d9db4ac82f16a2d0a73d6441599cf49f70da490c2b4e0cb8"
     }
   },
   {
@@ -4871,7 +5418,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "3673df4d23c445493105fa977bfae56a716fe98c03ef9bc99577b17c2c469598",
-      "inputs_sha256": "4971ebc4b34d4964f06dc29995f09b4bf5395af14bfb504489beffe049c46bfb"
+      "inputs_sha256": "29c4e773c66c1c0f158a4b71c3241cc328819785f96926c4cd1b52447445e70e"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -4884,80 +5431,182 @@
   },
   {
     "id": "mesh-count-cached",
-    "size": 111,
     "offset": 2738944,
-    "rebuilt_symbol": "_count_cached@8",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mesh_cache.obj src/versus_mesh_cache.c",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "size": 111,
     "inputs": [
-      "src/versus_mesh_cache.c"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "identification": "Complete indexed triangle mesh routine at RVA 0x29cb00. Implements count cached using triangle vertex indices, the vertex cache or incident edge records.",
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "552472b6897ab47cad4489b779bca56efe6d882c4fd2ea83c08597053885fcf8",
-      "inputs_sha256": "83ebdbbb2e764c8528ebaef48a91d0e9d84246d356bb66a52055c3ec1b75d189"
+    "rebuilt_symbol": "?CountCached@MeshStriper@@AAEHPAVMeshVertexCache@@PAUMeshFace@@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
+    "coff_alignment": 16,
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "552472b6897ab47cad4489b779bca56efe6d882c4fd2ea83c08597053885fcf8",
+      "inputs_sha256": "e207c31a01ee5820bd91d3184e9139ed26dd4810be34596dced2fc96367cdb24"
     }
   },
   {
     "id": "mesh-count-neighbors",
-    "size": 109,
     "offset": 2739056,
-    "rebuilt_symbol": "_count_neighbors@8",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mesh_cache.obj src/versus_mesh_cache.c",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "size": 109,
     "inputs": [
-      "src/versus_mesh_cache.c"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "identification": "Complete indexed triangle mesh routine at RVA 0x29cb70. Implements count neighbors using triangle vertex indices, the vertex cache or incident edge records.",
-    "link_bindings": {
-      "_other_face": {
-        "va": 280599520,
-        "basis": "Retail operand for other_face."
-      }
+    "rebuilt_symbol": "?CountNeighbors@MeshStriper@@AAEHPAUMeshFace@@AAV?$vector@PAUMeshEdge@@V?$allocator@PAUMeshEdge@@@std@@@std@@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "bf746041fce098d3c6bb8a867fe813322c164cc280d90b84e38db02c7bc04bc4",
-      "inputs_sha256": "8ab753531b9d5cd7f90eb080423f79216bd2c96f4dddca0b37a7987401bfa07d"
+    "link_bindings": {
+      "?GetOtherFace@MeshStriper@@SAPAUMeshFace@@AAV?$vector@PAUMeshEdge@@V?$allocator@PAUMeshEdge@@@std@@@std@@HHPBU2@@Z": {
+        "va": 280599520,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "bf746041fce098d3c6bb8a867fe813322c164cc280d90b84e38db02c7bc04bc4",
+      "inputs_sha256": "3509f65fe0f7a0820a898f56d010cd08f4895920800334f718fde803cd828e93"
     }
   },
   {
     "id": "mesh-average-strip-faces",
-    "size": 98,
     "offset": 2739168,
-    "rebuilt_symbol": "_average_faces@4",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_strip_average.obj src/versus_strip_average.c",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "size": 98,
     "inputs": [
-      "src/versus_strip_average.c"
+      "src/versus_mesh_striper.cpp",
+      "src/versus_mesh_striper.h"
     ],
-    "coff_alignment": 16,
-    "identification": "Complete indexed strip scoring function called at RVA 0x29d2be. Computes the mean face count after subtracting the excluded count per strip.",
-    "match": {
-      "bytes_sha256": "227078158c5c6207f63923df3077c035c8b1220f68f2b5e0168c7aa69237a174",
-      "inputs_sha256": "35448f421c6d391baea1f4f11e11b90d478b26e1d520766f329183912f9fe655"
+    "rebuilt_symbol": "?GetAverageLength@MeshStriper@@AAEMABV?$vector@PAVMeshStrip@@V?$allocator@PAVMeshStrip@@@std@@@std@@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mesh_striper_6x.obj src/versus_mesh_striper.cpp",
+    "identification": "Member of the triangle striper library, rebuilt with the library's own classes. The names are invented.",
+    "system_headers": {
+      "climits": "0472af36630b7aaae7c680a6f972fcb6c838587db7a22b1cb0295d379114e37f",
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "cstdio": "9bb5714d8bab2a33a9abcbd36167367387bf1e738467e7ed08a36cd98263b05e",
+      "cstdlib": "684a8630065715ebba304971b1f2e4e9e1016bf9852835d766d3ffd491ae4a65",
+      "cstring": "cbfaf3b2116cad4f3b0cdab4f35d17ffe57e6fd59b24494d4afa4262e689f2b4",
+      "cwchar": "88076265f0e74356dff0242c4b09934a76935a2aeb95290da37a346ab51c9579",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "functional": "188fe8d74c9b7d342e31037ada4a17b3a96742c5bab3c6268d73013104b1c4b5",
+      "iosfwd": "73a95e31152c667c7a894ad77d25f85c556c4d32603286a37962b718a92f468a",
+      "iterator": "e6b94469722dd2fa690111fc578f8342f387b268746c2a69f0793fb9d7362b5b",
+      "limits.h": "8cd4d935a2dfbd00a74c667cb755bec5ad6e2ca7caa36a5f3439a4cfe33024ae",
+      "memory": "611673afd23d3c87e33ce971a3f0b0d324d3c4ab0238bbbdc3f85065129479f1",
+      "new": "86e05333c2417eaf4dfd21d7c013d405853e84c914fec310ae40f64184320450",
+      "set": "fcf5aa16131beb929222b2e2ae6abe4f15dab43df6ff534eebb893542a3890ae",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcept": "fb1247b48b54b2ae199d2205d3844847bf44be1e2c86c7359bdf5e1bffc4c196",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "utility": "c504b86205aefc35bc05454aaeedcd0948b037e1a8074401fa8fb04993e86edb",
+      "vector": "094982ca68dead31815d809a4e052c22c3945db72defdc6de30999112bbbc49d",
+      "wchar.h": "deac62364dd7ba8704b04f7dc64ad38c34b985ea73b6d94bbfc101d43bcd26a9",
+      "xmemory": "d45ff8e9a3b479dca70627940a5e02d224e9fdcd663a7ba21f6d8471090c6737",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "xstring": "54d56cbbc4c1a88dc08002ddc0774b3db36694d3c8a76a16c60b5cbfe831c4dc",
+      "xtree": "8d341bb1f34b3c9312563c625eebd80a89e0d94d39a45d6556aa128b62a481bc",
+      "xutility": "08625cf2bc396afe6efe569dc1aa5bc0b78b35ee64851e08e37835b1f7128fa2",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
+    "coff_alignment": 16,
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
       "compiler": "Microsoft C/C++ 12.00.8804 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ]
+    },
+    "match": {
+      "bytes_sha256": "227078158c5c6207f63923df3077c035c8b1220f68f2b5e0168c7aa69237a174",
+      "inputs_sha256": "e8aea865c9680aa730e694c54414ed683876a0ff880dd554ddd12f9f4496b102"
     }
   },
   {
@@ -5007,7 +5656,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L9411": {
+      "$L9418": {
         "va": 280797241,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -5110,7 +5759,7 @@
     },
     "match": {
       "bytes_sha256": "899503f9f63b78c2f11a74f3dc7c5deca98af1e7f7de9603bee3b70964f62f91",
-      "inputs_sha256": "6d125efc1b10f7447b4e09acda874a09214815ca75bf6ae4bc7968886787399b"
+      "inputs_sha256": "ae8227fce0bf2eee8dbb96a8486dfe2222a43f9125dab3c24c3e8148e5ebccbf"
     }
   },
   {
@@ -5169,7 +5818,7 @@
     },
     "match": {
       "bytes_sha256": "e5bf9d2583d6bbde28325a7e00f5f7d3e88b81d84b66f7337756d7b1854dba3e",
-      "inputs_sha256": "e340fa8d6fecc4f51045b25eeb654b2e3e87ac1cbbea8dc407bec183e68871a5"
+      "inputs_sha256": "1280398e84c695b091ad4685117a96ea71e3a3ad115b02b5cd68d632453ea6fc"
     }
   },
   {
@@ -5250,7 +5899,7 @@
     },
     "match": {
       "bytes_sha256": "9c1df3240cf8052c82a123c0003f47a1c65d596677abf2725ff320c53b500290",
-      "inputs_sha256": "22523b90d33f3e95629b1491123623967a1ed349e69830c1479bb70f9aa5783d"
+      "inputs_sha256": "39db3b7ac45387582e1352d97a6fa0ebeb28fa3a3357a4e9b503d117d3b8f7a7"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -5416,7 +6065,7 @@
     },
     "match": {
       "bytes_sha256": "17bad0a2624daf2a77dd16a3554669b4d4bd117bd0e85b395aeed2db033e854e",
-      "inputs_sha256": "398ec81f3a0837ed3a24f3728e434acebbae80b4eff76b9eba374a466a6b909b"
+      "inputs_sha256": "741369d54af1ffae1004558e8da8799b1019797ce7f2d6c8e7278d2b32fdd4ca"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -5576,7 +6225,7 @@
     },
     "match": {
       "bytes_sha256": "9833414805d10e8f6843ba0ac3b71600de2ec0ce40f89e7aa40c387d503474ea",
-      "inputs_sha256": "8cd563f6fbef7db740346b6dc577f25659593757913edc3e9e27c7dcc430b7d6"
+      "inputs_sha256": "34e1707d4e054d169db89395f86023c1900d7891462131a6da070313b47f56c5"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -5713,7 +6362,7 @@
     },
     "match": {
       "bytes_sha256": "c35e68ef12c23f99fc37f884cfe69ab7f1005349f1717e66ba91c6ac0f2a185a",
-      "inputs_sha256": "97b760e2e4ec861f1af234a668edc3a63f8273da26f4b44afa18552e680b8913"
+      "inputs_sha256": "834488812e5681cc8c23655922e131ae7f485b1cfb849b14aaa6b2d2a582192c"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -5794,7 +6443,7 @@
     },
     "match": {
       "bytes_sha256": "2e91c3e98957005b002dcb010ff82dbdfc2c1f14689dd99c14edfcdacf98c872",
-      "inputs_sha256": "94f3ea594d1b032da9be8fa3b51c04be2a9199d603d2ed96d663bbed4ac39866"
+      "inputs_sha256": "3fc7cd6e544fa5bf07d62e221065d0232dd967ac3cd69d6002854dee1417c587"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -5859,7 +6508,7 @@
     },
     "match": {
       "bytes_sha256": "eef2ebe5775565b6793c385044ca3aaba80d499cb8426faaa7f04b6ee8a13315",
-      "inputs_sha256": "d3d7624146db993448b72322d9fe4231d246507f0770c05c66c337904fd5476e"
+      "inputs_sha256": "d38a6a7ed52f163d3ec5bf0bd7cdc614fbf09eecbbdf6277718f05e052478f74"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -5927,7 +6576,7 @@
     },
     "match": {
       "bytes_sha256": "b280d1adeca70990e226a7271f8362a3eb73fbbf4d4899171298d43769cfc3a4",
-      "inputs_sha256": "e8429bd76a08b1b276fbef61e3293bfb0446cfc451c903a6534417bbc57ae9c4"
+      "inputs_sha256": "13e5a49c63a4ea14546eeadf476560dca0ffdd67cb62b1894b69241691e93350"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -6024,7 +6673,7 @@
     },
     "match": {
       "bytes_sha256": "dad33bd919526d334e692f6de182f61ed547dc4066107974d78b358fe82251ad",
-      "inputs_sha256": "692b8d6eab891b6482b39d553e0f82c388cbb3376f20a0d33c4a6a11589b6e7f"
+      "inputs_sha256": "a31968a70af9aca93c7279524aba0216203fbf5aaf538d922882089f269c5cba"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -6139,7 +6788,7 @@
     },
     "match": {
       "bytes_sha256": "dbb77e12e6122239f2b7efc2d5ea8c2df41bb2ba178ea171bf8bce5ec10f09a9",
-      "inputs_sha256": "f456c2135580ffe9c29121adca1c4184c036fecf6d28fc569f41bf649dbe0aeb"
+      "inputs_sha256": "50efad23b394112188ffcf08f2d73badb94ee5e48934c55bfc4a34bc96e4efe9"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",
@@ -6212,7 +6861,7 @@
     },
     "match": {
       "bytes_sha256": "11b6f6c571708cfb3119386db949daf1f0555973ba94089282edc7f3470afdd8",
-      "inputs_sha256": "063dced6e16cdc3a1b9cd0bccfa6b0cd60ea8f80742df5631a15a2afb6423c13"
+      "inputs_sha256": "051c34bfc114309b808a4a48e9ec63335540885c9a68d39a1966406991b9b103"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc6-9044.md",

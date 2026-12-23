@@ -6,10 +6,8 @@
 //   0xedc40 ConstructObject<T> with StaticConstructObject inlined (LTCG:
 //           Class EDI, Outer EAX, SetFlags EDX, Name on the stack)
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc
 {

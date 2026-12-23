@@ -2,12 +2,8 @@
 // BSP model collision (UnModel.cpp), compiled with VC7.0 /GL and linked with /LTCG:
 // FastLineCheck (0x141f40) and FBoxLineCheck::FBoxLineCheck (0x1423d0).
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define INDEX_NONE (-1)
 

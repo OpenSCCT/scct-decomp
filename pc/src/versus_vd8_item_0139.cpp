@@ -1,13 +1,7 @@
 // w4_item_0139.cpp -- Versus GUI PreDraw and Draw methods (RVA 0x15b720-0x15ba2b)
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 

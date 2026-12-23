@@ -9,12 +9,9 @@
 // try_ltcg.py /O2 /Gy /GX. 0xfc1a0 (LTCG, this in EAX) is a near miss: under
 // /O2 the linker inlines it into the driver; under /O2 /Ob1 it is kept but the
 // linker passes the flag argument in ECX, while retail takes all five on the stack.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc {
 public:

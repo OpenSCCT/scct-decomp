@@ -5,9 +5,9 @@
 // built with LTCG; the callees FBitWriter::FBitWriter, FBitReader::FBitReader,
 // FBitReader::~FBitReader and UNetConnection::ReceivedPacket take `this` on the
 // stack in retail, written here as __stdcall members.
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 

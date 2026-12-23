@@ -13,12 +13,6 @@
 #include "unreal_containers.h"
 #pragma pack(push, 4)
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
 typedef unsigned __int64 QWORD;
 
 #define RESULT_DECL void *const Result

@@ -10,12 +10,9 @@
 //
 // Class and record names marked Unnamed/FRecord are neutral: the evidence
 // gives only their layouts.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 class UClass;

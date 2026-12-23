@@ -1,8 +1,7 @@
 // versus_hud_remove_objective.cpp -- SBase.SHud RemoveObjective script native
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum { INDEX_NONE = -1 };
 

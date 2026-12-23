@@ -3,11 +3,9 @@
 // written with WriteInt(OutPacketId, MAX_PACKETID = 0x4000), its bit count
 // (word at +0x288 = +0x23c+0x4c) is checked against the packet limit and
 // FlushNet (vtable +0x70) is called when the next send would not fit.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

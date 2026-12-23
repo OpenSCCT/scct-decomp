@@ -4,13 +4,10 @@
 //   0x107e10 UObject::PostLoad
 //   0x107e30 Destroy of the class the analyzer labels UModel@308b08 (slot 9)
 // Struct and class names marked Unnamed are neutral: the evidence gives only layouts.
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned short TCHAR;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef short SWORD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
+
 typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)

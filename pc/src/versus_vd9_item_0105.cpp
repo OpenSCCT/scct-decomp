@@ -1,12 +1,9 @@
 // Work item 0105 (Versus RVA 0xb0150-0xb05f6).
 // 0xb0150 AActor::execMakeNoise (enhanced annotation). Field offsets follow
 // the retail code; names after Unreal Engine 2 where the role is evident.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FFrame;
 class UObject

@@ -7,14 +7,10 @@
 //   0x158850: UGUIStyles::execDrawText (LTCG)
 //   0x1589e0: UGUIStyles::Draw (LTCG)
 
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef unsigned char BYTE;
-typedef float FLOAT;
 typedef char *va_list;
 
 enum EName { NAME_None = 0, GUI_OnDraw = 0xce74 };

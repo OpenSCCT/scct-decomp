@@ -2,8 +2,8 @@
 //
 // The device's voice part carries the name its functions are recorded under.
 
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FSoundDeviceVoice {
 public:

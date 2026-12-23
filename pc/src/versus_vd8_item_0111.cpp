@@ -1,11 +1,8 @@
 // Work item 0111: Versus RVA 0x1526c0-0x152734, 2 functions, 103 bytes.
 // Neutral class and member names (original class not yet identified in retail).
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class UObject;
 class FName;

@@ -2,9 +2,9 @@
 // field class whose static class object sits at 0x10cc97d0 (neutral name: no
 // symbol survives for it). LTCG function: the iterator (this) arrives in ESI.
 // Same template as 0x1fe20 (item 0124) with a different T.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FName
 {

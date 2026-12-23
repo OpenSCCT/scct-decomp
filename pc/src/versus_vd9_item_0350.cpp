@@ -3,12 +3,9 @@
 // Flush (0x111c60) and DrawLine (0x111d80). LTCG unit: the constructor and
 // destructor take `this` on the stack, Flush takes it in ESI, DrawLine in EDI.
 // Layout and names follow the neighbouring units (w3_item_0293, 0300).
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 #define NULL 0
 

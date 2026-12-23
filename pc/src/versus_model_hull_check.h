@@ -8,13 +8,9 @@
 #ifndef VERSUS_MODEL_HULL_CHECK_H
 #define VERSUS_MODEL_HULL_CHECK_H
 
-typedef unsigned char BYTE;
-typedef signed short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 #define INDEX_NONE (-1)
 #define ARRAY_COUNT(Array) (sizeof(Array) / sizeof((Array)[0]))

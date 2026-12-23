@@ -4,12 +4,9 @@
 // units recovered; each lists only the members the functions reach. Slot names follow what the
 // callers of the slots do with them.
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned long DWORD;
-typedef int INT;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 struct FVector {

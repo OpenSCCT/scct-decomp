@@ -4,10 +4,9 @@
 // 0xdc90, appLaunchURL 0xdf20, appCreateProc 0xdf70) take arguments in
 // EDI/EAX/ECX: link-time code generation calling conventions, not matchable yet.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned short WORD;
 typedef char* va_list;
 

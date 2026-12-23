@@ -4,11 +4,9 @@
 // names and owning classes are not recovered; the EName indices are kept.
 // 0xedd30/0xedd70/0xeddb0 are probe events guarded by an inline IsProbing
 // test (StateFrame->ProbeMask is a QWORD; probe base index 0x14c).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 enum EName {

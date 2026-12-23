@@ -11,12 +11,9 @@
 // stack and the source in EBX. Functions marked "stand-in" are only there so
 // the linker picks the same conventions as retail; their addresses bind to
 // the retail functions and their bodies are not part of the unit.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

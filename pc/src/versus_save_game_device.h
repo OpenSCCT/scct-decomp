@@ -5,12 +5,8 @@
 #ifndef VERSUS_SAVE_GAME_DEVICE_H
 #define VERSUS_SAVE_GAME_DEVICE_H
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);

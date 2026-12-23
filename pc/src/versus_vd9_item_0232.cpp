@@ -4,12 +4,9 @@
 // Retail compiled this object with VC7.0 /GL and linked it with /LTCG:
 // SetViewTarget takes this in ESI and the target in ECX, and
 // FString::operator= (0x4750) takes this in ESI and the string in EDI.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);

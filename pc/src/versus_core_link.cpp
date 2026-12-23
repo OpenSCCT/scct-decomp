@@ -6,10 +6,8 @@
 // byte, in the unit the comment above it names. Retail calls each from many places, too many to
 // inline; noinline stands for the callers this link does not have.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc {
 public:

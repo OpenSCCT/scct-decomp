@@ -2,10 +2,10 @@
 // The archive base layout (ArVer 0xaf, ArNetVer 2000, ...) is FArchive; the
 // derived classes (vtables 0x10c0ce00 and 0x10c0cda0) are unlabelled, so they
 // carry neutral names.
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int size_t;
-typedef DWORD UBOOL;
 
 inline void *operator new(size_t, void *Mem) { return Mem; }
 
@@ -105,7 +105,6 @@ FArchiveUnnamed_18480::FArchiveUnnamed_18480(void *InMap)
 }
 
 // Engine containers used by RVA 0x18330.
-typedef unsigned short TCHAR;
 class FMalloc
 {
 public:

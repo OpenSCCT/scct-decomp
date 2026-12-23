@@ -3,9 +3,9 @@
 //
 // Versus RVA 0x1c1fe0 and 0x1c20e0. The unit is link-time optimised (VC7.0 /GL, /LTCG): the
 // packer takes `this` on the stack and three of its values in ecx, edx and eax.
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define RESULT_DECL void *const Result
 
 class UObject;

@@ -10,10 +10,8 @@
 //   0x150f0 TArray<TMap<FString,FString>::TPair>::operator=
 //   0x15140 TMapBase<FString,FConfigSection>::TMapBase(const TMapBase&)
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc
 {

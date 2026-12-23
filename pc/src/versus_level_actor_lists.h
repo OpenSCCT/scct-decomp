@@ -5,10 +5,8 @@
 #ifndef VERSUS_LEVEL_ACTOR_LISTS_H
 #define VERSUS_LEVEL_ACTOR_LISTS_H
 
-typedef int            INT;
-typedef unsigned long  DWORD;
-typedef DWORD          UBOOL;
-typedef unsigned char  BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FArray {
 public:

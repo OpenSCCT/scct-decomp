@@ -5,12 +5,8 @@
 // pointer, so the canvas is a temporary. Field names at 0x64/0x68 are neutral
 // guesses. Matches with try_ltcg.py, root Driver_e69d0, /O2 /Gy /GX.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define RESULT_DECL void *Result
 

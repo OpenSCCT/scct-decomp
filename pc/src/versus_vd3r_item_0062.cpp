@@ -1,9 +1,8 @@
 // Work item 0062 (LTCG retry): Versus RVA 0xf820-0xfd4a. FString helpers and
 // the INI text parser of FConfigFile. All link-time optimised (/GL + /LTCG).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr(const TCHAR*, const TCHAR*);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR*);

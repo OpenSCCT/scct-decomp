@@ -7,16 +7,10 @@
 //   0x122270 APlayerController::GetPlayerNetworkAddress
 
 #include "versus_globals.h"
+#include "versus_build.h"
+#include "unreal_types.h"
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
 typedef unsigned int size_t;
 
 enum EName {

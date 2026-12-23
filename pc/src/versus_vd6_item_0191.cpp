@@ -6,12 +6,8 @@
 // 0xe2f40: UClient::Serialize(FArchive &Ar)
 // 0xe2f80: TObjectIterator<UTexture>::operator++()
 
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) double __cdecl atof(const char *);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);

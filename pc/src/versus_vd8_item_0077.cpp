@@ -1,13 +1,10 @@
 // Work item 0077: Versus RVA 0x142f30-0x143487 (UModel::LineCheck, UModel::PointRegion).
 
-typedef int INT;
-typedef short SWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
 
 #define INDEX_NONE -1
 

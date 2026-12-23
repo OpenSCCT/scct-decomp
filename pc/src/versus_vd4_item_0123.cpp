@@ -3,9 +3,9 @@
 // (see item 0099) with the class at 0x10cc9ed8 (UObject::PrivateStaticClass,
 // as labelled in item 0106). Whole-program optimisation passes ExactClass in
 // EAX. Name of the helper is neutral: no symbol survives for it.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UClass;
 

@@ -4,13 +4,8 @@
 // DrawTileStretched: this in EAX, Mat in EBX; DrawTileFull: this in EAX,
 // Mat in EDI; DrawTileRect: this in EAX, Mat on stack).
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }

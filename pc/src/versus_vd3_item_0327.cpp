@@ -4,10 +4,8 @@
 // Field names follow UE2 where the evidence supports it (XLevel, Hash,
 // bCollideActors, Base, BaseBone, Rotation); otherwise neutral offsets.
 
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef float FLOAT;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector { FLOAT X, Y, Z; };
 struct FRotator { INT Pitch, Yaw, Roll; };

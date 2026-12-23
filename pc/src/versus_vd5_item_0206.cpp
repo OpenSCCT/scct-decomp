@@ -7,11 +7,9 @@
 // argument in EDX and the FCanvasUtil methods take `this` on the stack.
 // Field names follow UE2 UBitmapMaterial / UScriptedTexture where the offsets
 // agree; RenderTarget/Client at +0x64/+0x68 are named from their use.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define RESULT_DECL void *const Result
 
 class UObject;

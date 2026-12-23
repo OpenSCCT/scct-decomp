@@ -2,8 +2,8 @@
 //
 // The layout is that of versus_property_items.h, whose FTreeItem does not declare the function.
 
-typedef int INT;
-typedef unsigned long UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FTreeItemBase {
 public:

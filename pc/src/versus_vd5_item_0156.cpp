@@ -2,13 +2,8 @@
 // AProjector natives (UnProjector.cpp): execAbandonProjector, execAttachActor,
 // execDetachActor, and AProjector::ShouldTrace (vtable slot 43).
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define NULL 0
 #define INDEX_NONE -1

@@ -1,9 +1,7 @@
 // Versus UObject vector/rotator script natives, RVA 0x46100-0x46450.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 struct FFrame;

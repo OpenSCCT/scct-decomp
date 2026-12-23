@@ -4,11 +4,9 @@
 //     static void InternalConstructor(void* X) { new((EInternal*)X) USound; }
 // and 0xac0f0 is USound's default constructor. The member at 0x28 is the
 // engine's FSoundData (a TLazyArray<BYTE> plus the owning sound).
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef float FLOAT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int size_t;
 
 enum EInternal { EC_Internal };

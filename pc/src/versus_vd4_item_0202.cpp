@@ -2,10 +2,8 @@
 // Core math (UnMath.h): FQuat::Normalize, AlignFQuatWith, SlerpQuat,
 // FMatrix plane constructor, FMatrix::operator*= and FMatrix::TransformFPlane.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

@@ -2,12 +2,9 @@
 // Compiled with VC7.0 /GL and linked with /LTCG: AActor::IsOwnedBy (0x92790,
 // published in versus_vd4_item_0336.cpp) uses LTCG's custom register convention
 // (this in EAX, TestOwner in ECX) and is proved read-only across the call.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define NULL 0
 
 struct FVector

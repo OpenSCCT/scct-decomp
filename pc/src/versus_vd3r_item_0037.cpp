@@ -3,10 +3,9 @@
 // (UE2 FFileManagerWindows.h). These objects were built with /GL and linked
 // with /LTCG, which gave them custom register conventions.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef void *HANDLE;
 typedef unsigned int size_t;
 

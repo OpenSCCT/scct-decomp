@@ -6,11 +6,9 @@
 //   0xc9d30 FPlane::FPlane(Base,Normal)      (LTCG: this eax, Normal ecx, Base edx)
 //   0xc9d60 BoxPushOut(Normal,Size)          (LTCG: ecx, eax)
 // The object was compiled with VC7.0 /GL and linked with /LTCG.
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)

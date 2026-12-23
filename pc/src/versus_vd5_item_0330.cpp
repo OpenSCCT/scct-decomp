@@ -3,11 +3,8 @@
 // identify the Unreal classes. UnnamedOwner_10cd80 is the object at this+0x68,
 // which keeps a player list at +0x2c and eight back-pointers at +0x4fc.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FArray
 {

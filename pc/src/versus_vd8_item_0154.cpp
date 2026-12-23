@@ -2,16 +2,6 @@
 
 #include "versus_build.h"
 #include "unreal_containers.h"
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef char ANSICHAR;
-typedef unsigned short TCHAR;
 
 struct FGuid;
 struct FStateFrame;

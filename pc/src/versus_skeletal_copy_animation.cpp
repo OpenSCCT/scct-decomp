@@ -1,10 +1,8 @@
 // Skeletal mesh instance: copies the playing animation of one channel to another.
 // The function name is invented from what it does. Channels of the pawns are copied in pairs with it.
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FName {
     INT Index;

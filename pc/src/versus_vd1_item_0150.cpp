@@ -1,10 +1,9 @@
 // Work item 0150: Versus RVA 0x402b0-0x40540.
 // Unreal Engine 2 builds with 4-byte structure packing (/Zp4).
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #pragma pack(push, 4)
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
 typedef unsigned __int64 QWORD;
 
 extern TCHAR GEmptyTCHAR[]; // 0x10c10928, the empty string ""

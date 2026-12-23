@@ -1,10 +1,7 @@
 // w4_item_0014.cpp -- AActor::execSetSwitch and AActor::execSetSoundVolume (Versus)
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum EName {
     NAME_None = 0

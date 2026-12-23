@@ -6,13 +6,9 @@
 // Names follow the retail strings and the known symbols of the callees. The local names, the
 // platform enumerators and the names of the class objects below are invented.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
 typedef struct HINSTANCE__ *HINSTANCE;

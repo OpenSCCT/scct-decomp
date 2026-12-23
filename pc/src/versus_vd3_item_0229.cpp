@@ -1,9 +1,8 @@
 // Work item 0229: UStructProperty::DestroyValue (0x565f0) and UStructProperty::Link (0x56630).
 // Layouts trimmed to the fields these functions touch (UE2 UProperty / UStruct).
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define CPF_Native        0x00001000
 #define CPF_NeedCtorLink  0x00400000

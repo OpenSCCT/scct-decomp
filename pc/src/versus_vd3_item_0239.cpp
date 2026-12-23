@@ -1,9 +1,8 @@
 // Work item 0239: RVA 0x59730 (LTCG: this in ESI, ret 4).
 // Class and member names are neutral: no vtable label or string identifies them.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

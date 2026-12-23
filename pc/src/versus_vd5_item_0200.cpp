@@ -3,12 +3,9 @@
 // (#pragma optimize off) in an /O2 /GL unit, so the small helpers they call
 // (TArray::operator(), Pad16Bit) got LTCG register conventions. Local names
 // were chosen so /Od stack-slot order matches retail.
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 extern "C" void *appMemcpy(void *Dest, const void *Src, INT Count);
 

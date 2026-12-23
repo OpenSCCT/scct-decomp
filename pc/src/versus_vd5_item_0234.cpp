@@ -6,12 +6,9 @@
 // (0xf1170) takes `this` in EAX, Other in ESI and bUseLOSFlag in EBX.
 // Field names follow UE2 (UT2003/2004) AController/APawn/ALevelInfo where the
 // offsets agree with their use here; names marked "uncertain" are guesses.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define RESULT_DECL void *const Result
 
 class UObject;

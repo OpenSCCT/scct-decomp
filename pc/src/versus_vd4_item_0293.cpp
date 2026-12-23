@@ -2,10 +2,9 @@
 // Class and member names are neutral: no symbol evidence ties this to a
 // known Unreal class. It stores two flags and writes a grey brightness colour
 // (byte replicated into all four channels) into a render target object.
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 
 struct UnnamedTarget_77ec0 { BYTE unk_0[0x1c]; DWORD Color; };

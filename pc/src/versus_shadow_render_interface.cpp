@@ -4,12 +4,9 @@
 // render interface. Transforms and streams are passed on. Every material becomes one flat colour
 // with the darkness of the shadow. The class name is invented, and so are the names of its members.
 // The slot names follow those other render interface units use.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #define SLOT(n) virtual void VirtualSlot##n();
 

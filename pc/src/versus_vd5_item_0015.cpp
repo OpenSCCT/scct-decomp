@@ -3,10 +3,9 @@
 // ESI = Dir, EDI = Origin, ECX = plane normal, EDX = vertex A, EBX = vertex C,
 // stack = vertex B, &T, &U, &V (caller cleans). Source order (Origin, Dir,
 // A, B, C, Normal, T, U, V) is what makes the LTCG code match.
-typedef float FLOAT;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 inline FLOAT Abs(FLOAT A) { return (A >= 0.f) ? A : -A; }
 

@@ -2,10 +2,9 @@
 // Only RVA 0xf780 uses a standard calling convention; the other five functions pass
 // arguments in EAX/EBX/ESI (link-time-generated custom conventions) and are not
 // reproduced here.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR*, const TCHAR*);
 

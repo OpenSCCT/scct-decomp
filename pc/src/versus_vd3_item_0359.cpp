@@ -1,10 +1,9 @@
 // ESB (soft-body) particle helpers and FVector/FBox inlines that were emitted
 // out of line in the ESB unit (0x9dee0-0x9e1e3). The particle layout matches
 // FESBParticle from item_0354; member names past Location are neutral guesses.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)

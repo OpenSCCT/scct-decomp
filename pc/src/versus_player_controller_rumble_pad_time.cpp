@@ -1,9 +1,7 @@
 // versus_player_controller_rumble_pad_time.cpp -- SBase.SPlayerController RumblePadTime native
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UClass;
 struct FFrame;

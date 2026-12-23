@@ -1,4 +1,6 @@
 #include "versus_unicows_thunks.h"
+#include "versus_build.h"
+#include "unreal_types.h"
 
 // Work item 0042 (LTCG retry): FFileManagerWindows::CreateFileReader (RVA 0xa170)
 // and CreateFileWriter (RVA 0xa230), UE2 FFileManagerWindows.h with the SCCT
@@ -8,10 +10,6 @@
 // constructors are defined below (shapes from items 0037, 0039, 0040, 0041)
 // so the link assigns them the same conventions.
 
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
 typedef long LONG;
 
 #define NULL 0

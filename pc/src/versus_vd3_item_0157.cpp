@@ -7,12 +7,9 @@
 // retail keeps the earlier one. UState::FindField (retail 0x158d0, another
 // object) is a near-miss stand-in so the call site gets retail's convention.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 #define NULL 0

@@ -5,12 +5,9 @@
 // them custom register conventions. The Core object-system declarations and
 // callee bodies below are copied from work item 0099 (UnObj.cpp) so the link
 // sees the same callees retail did.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 enum EName { NAME_None = 0 };
 enum EFindName { FNAME_Find = 0, FNAME_Add = 1, FNAME_Intrinsic = 2 };

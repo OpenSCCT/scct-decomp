@@ -4,14 +4,11 @@
 // - UnnamedBspSpotlightStream_14ff00 (vtable 0x10c03430): ctor at 0x14ff00, GetStreamData at 0x14ff80.
 // Class and section struct names are neutral; UE2 math/BSP/stream types follow Engine conventions.
 
-typedef unsigned char BYTE;
-typedef short SWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
+
 typedef unsigned short WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
 typedef unsigned __int64 QWORD;
 
 extern "C" double __cdecl sqrt(double);

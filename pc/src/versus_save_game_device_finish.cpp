@@ -2,8 +2,9 @@
 //
 // The class is the base of UPCSaveGameDevice. Each operation has a number; a menu starts one and
 // asks later whether it has finished. All names but the class are invented.
-typedef unsigned char BYTE;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #define SLOT(n) virtual void VirtualSlot##n();
 

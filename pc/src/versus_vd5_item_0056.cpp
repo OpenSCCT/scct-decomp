@@ -5,10 +5,9 @@
 // test when either actor is an encroacher, otherwise the cylinder test.
 // Compiled with VC7.0 /GL and linked with /LTCG (its small callees take their
 // arguments in EAX/EDX). Field names past Unreal's known ones are neutral.
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FVector
 {

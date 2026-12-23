@@ -1,10 +1,7 @@
 // Work item 0210: UGameEngine helpers around RVA 0xe7670-0xe7af4.
-typedef unsigned long DWORD;
-typedef int INT;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FVector {
     FLOAT X, Y, Z;

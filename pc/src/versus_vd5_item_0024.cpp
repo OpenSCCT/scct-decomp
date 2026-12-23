@@ -5,10 +5,8 @@
 // 16-byte block at 0x24 and a TArray of 8-byte pairs at 0x34. The low word of
 // the DWORD at +4 is a version; below 0x44 the old layout is read.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc
 {

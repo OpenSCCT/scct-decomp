@@ -5,16 +5,10 @@
 #ifndef VERSUS_LOAD_MAP_LAYOUT_H
 #define VERSUS_LOAD_MAP_LAYOUT_H
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
-typedef unsigned int BITFIELD;
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *S);
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *A, const TCHAR *B);

@@ -1,10 +1,7 @@
 // versus_client_post_edit_change.cpp -- UClient::PostEditChange (0xe2130)
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 template <class T> inline T Clamp(const T X, const T Min, const T Max)
 {

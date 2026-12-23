@@ -1,14 +1,11 @@
 // versus_actor_hit_wall.cpp -- AActor::processHitWall (0x12cd80): tells the script about a wall the
 // actor ran into, unless the wall is a pawn.
 
-typedef unsigned char BYTE;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
 typedef unsigned __int64 QWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

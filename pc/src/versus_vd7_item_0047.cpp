@@ -3,11 +3,8 @@
 // is non-zero. Link-time code generated because it calls FVector::SafeNormal
 // (0x50d30) with its LTCG register convention (result in ecx, this in edx).
 
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

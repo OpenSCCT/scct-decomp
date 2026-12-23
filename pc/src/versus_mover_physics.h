@@ -4,11 +4,8 @@
 #ifndef VERSUS_MOVER_PHYSICS_H
 #define VERSUS_MOVER_PHYSICS_H
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)

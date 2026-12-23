@@ -1,13 +1,9 @@
 // Work item 0069: Versus RVA 0x13bc40-0x13c1ff.
 // Level scene rendering list helpers and LookAt matrix construction.
 
-typedef int INT;
-typedef short SWORD;
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

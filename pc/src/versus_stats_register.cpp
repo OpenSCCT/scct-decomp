@@ -2,12 +2,9 @@
 //
 // The class comes from versus_stats_data.h. A value is stored in one of three groups, by its data
 // type; the category list records where it went and how it is shown.
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FArray {
 public:

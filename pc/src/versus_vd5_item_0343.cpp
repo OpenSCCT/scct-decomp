@@ -4,12 +4,10 @@
 //   0x10ffa0 UnnamedClass_10fe50::Notify_10ffa0      (this on stack)
 //   0x110060 FParms_10ffa0::~FParms_10ffa0           (this on stack)
 // The owning class and its event are unlabelled, so they carry neutral names.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int size_t;
-typedef float FLOAT;
 
 class FMalloc
 {

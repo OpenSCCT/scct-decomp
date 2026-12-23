@@ -8,12 +8,9 @@
 //  0x860d0 operator<<(FArchive&, FUnnamedPair_860d0&), archive ESI, value EDI.
 //  0x86170 FUnnamedEntry_86010 constructor, this in EAX.
 // Type names are neutral: nothing in the binary names these structs.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #pragma pack(push, 4)
 

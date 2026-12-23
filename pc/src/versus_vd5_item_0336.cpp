@@ -1,9 +1,9 @@
 // Work item 0336: RVA 0x10ea50, LTCG (this in ESI, ret 8).
 // Appends a length-prefixed byte string into a 512-byte buffer and returns
 // the space left. Class and member names are neutral: no symbols identify it.
-typedef int INT;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 void appMemcpy(void *Dest, const void *Src, INT Count); // FUN_109040a0
 

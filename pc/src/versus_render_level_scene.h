@@ -5,16 +5,11 @@
 #ifndef VERSUS_RENDER_LEVEL_SCENE_H
 #define VERSUS_RENDER_LEVEL_SCENE_H
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef short SWORD;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
+
 typedef unsigned int size_t;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
-typedef double DOUBLE;
 typedef unsigned __int64 QWORD;
 
 enum { INDEX_NONE = -1 };

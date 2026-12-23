@@ -1,12 +1,7 @@
 // Work item 0019: AActor::execPlaySound (Versus RVA 0x125e50)
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define RESULT_DECL void *const Result
 

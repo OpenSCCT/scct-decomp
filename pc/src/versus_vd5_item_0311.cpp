@@ -1,10 +1,11 @@
 // Work item 0311: BSP leaf gathering for a box (RVA 0x108320, 0x1085d0).
 // Both functions were compiled with /GL and linked with /LTCG.
+#include "versus_integer_types.h"
+
 typedef int INT;
 typedef unsigned long DWORD;
 typedef float FLOAT;
 typedef unsigned short TCHAR;
-typedef short SWORD;
 #define INDEX_NONE -1
 
 class FMalloc

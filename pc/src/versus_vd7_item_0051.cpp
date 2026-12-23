@@ -1,13 +1,8 @@
 // Work item 0051: AActor::UpdateTimers, AActor::CacheNetRelevant, AActor::IsNetRelevantFor
 // Versus RVA 0x130400-0x130721 (VC7.0 /GL /LTCG)
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern FLOAT GAudioMaxRadiusMultiplier;
 

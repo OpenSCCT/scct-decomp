@@ -8,9 +8,9 @@
 //          its Reallocate (0x6a0c0). The class name is neutral.
 // Both were built with /GL /LTCG (this in ESI / on the stack, RenDev in ECX).
 
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)

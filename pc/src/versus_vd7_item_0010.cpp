@@ -1,10 +1,7 @@
 // w4_item_0010.cpp -- Versus RVA 0x124a60-0x124ea0, AActor script natives
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define RESULT_DECL void *const Result
 
 enum EName

@@ -1,10 +1,7 @@
 // w4_item_0076.cpp -- Versus work item 0076 (RVA 0x142480)
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector {
     FLOAT X, Y, Z;

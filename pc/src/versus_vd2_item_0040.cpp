@@ -4,11 +4,8 @@
 // It owns an inner archive, reads two sizes from it, reads the compressed
 // payload and inflates it with zlib's uncompress (FUN_10b21b94).
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc
 {

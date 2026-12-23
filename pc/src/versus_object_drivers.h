@@ -4,11 +4,8 @@
 #ifndef VERSUS_OBJECT_DRIVERS_H
 #define VERSUS_OBJECT_DRIVERS_H
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);

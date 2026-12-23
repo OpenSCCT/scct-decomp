@@ -4,13 +4,7 @@
 // table names it. The member names are not recovered: every member is named by its offset.
 
 #include "versus_build.h"
-
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef unsigned long DWORD;
-typedef unsigned long BITFIELD;
-typedef int INT;
-typedef float FLOAT;
+#include "unreal_types.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

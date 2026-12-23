@@ -4,11 +4,8 @@
 #ifndef VERSUS_ANIM_NOTIFY_EFFECT_H
 #define VERSUS_ANIM_NOTIFY_EFFECT_H
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum EName { NAME_None = 0 };
 

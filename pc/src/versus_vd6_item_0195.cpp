@@ -4,12 +4,8 @@
 //   0xe3cb0: FActorSceneNode::Render
 //   0xe3d90: FActorSceneNode::`scalar deleting destructor'
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc
 {

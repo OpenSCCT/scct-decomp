@@ -1,8 +1,8 @@
 // Work item 0284: Versus RVA 0x6d2f0 and 0x6d360 (LTCG, custom register conventions).
 // Class and field names are neutral; no symbol evidence ties these to UE2 names.
 
-typedef int INT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 // 15-dword state block filled by InitState_6d2f0 (eax in retail).
 struct UnnamedState_6d2f0

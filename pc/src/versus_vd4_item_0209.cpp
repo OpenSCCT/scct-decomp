@@ -2,9 +2,9 @@
 // both sides of the plane, 0 when they are all on one side.
 // Names are neutral guesses (FPlane/FVector layout from Unreal Engine 2).
 // Compiled with VC7.0 /GL and linked /LTCG (this in ECX, corners in EDX).
-typedef float FLOAT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FVector
 {

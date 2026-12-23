@@ -2,8 +2,9 @@
 // convention: the object in ECX, two values in ESI/EDI, the target pointer on
 // the stack with the caller cleaning up (a __cdecl function). Names are
 // neutral: there is no evidence for the class.
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct UnnamedTarget_92f70
 {

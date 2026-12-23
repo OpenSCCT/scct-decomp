@@ -1,13 +1,10 @@
 // Work item 0380 (w3): Versus RVA 0x11a3d0 (959 bytes), ULevel::SpawnActor
 // (Engine, UnLevAct.cpp), compiled with /GL and linked with /LTCG.
 
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
 typedef unsigned __int64 QWORD;
 
 enum EName

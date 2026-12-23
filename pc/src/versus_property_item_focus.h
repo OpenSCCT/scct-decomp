@@ -9,6 +9,8 @@
 #define VERSUS_PROPERTY_ITEM_FOCUS_H
 
 #include "versus_property_core.h"
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class UClass;
 class UStruct;
@@ -225,7 +227,6 @@ template <class T> inline T *Cast(UObject *Object)
 typedef unsigned __int64 QWORD;
 typedef unsigned int UINT;
 typedef long LONG;
-typedef DWORD BITFIELD;
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
 typedef struct HDC__ *HDC;

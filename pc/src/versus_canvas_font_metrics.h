@@ -2,12 +2,8 @@
 #ifndef VERSUS_CANVAS_FONT_METRICS_H
 #define VERSUS_CANVAS_FONT_METRICS_H
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class UMaterial;
 

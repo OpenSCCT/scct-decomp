@@ -2,11 +2,9 @@
 // Virtual method on AActor that dispatches the probe event for FName index 0x13b
 // (probe bit 15) with one 4-byte actor/pointer parameter.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 struct FGuid;

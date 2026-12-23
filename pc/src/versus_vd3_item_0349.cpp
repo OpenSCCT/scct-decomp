@@ -1,7 +1,7 @@
 // RVA 0x99310: scale an FColor by a float brightness (LTCG: this in EDI).
-typedef unsigned char BYTE;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {

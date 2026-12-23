@@ -19,11 +19,9 @@
  * operator<<, about 490 bytes) and its other callers; the stand-in body
  * here only gives the linker something to choose a convention for.
  */
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #pragma pack(push, 4)   /* Unreal builds use 4-byte packing (/Zp4) */
 

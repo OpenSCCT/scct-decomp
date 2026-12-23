@@ -7,11 +7,9 @@
 //  0xa8fb0 TArray<FUnnamedElement_a9000>::Remove, this on the stack, Index in EDI.
 //  0xa9000 FUnnamedElement_a9000::~FUnnamedElement_a9000 (implicit), this on the stack.
 // The 0xa4-byte element type is not named anywhere in the binary.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #pragma pack(push, 4)
 

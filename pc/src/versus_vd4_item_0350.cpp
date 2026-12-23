@@ -7,12 +7,9 @@
 // 0x99580 operator<<(FArchive&, TArray<FUnnamedStruct_99630>&)  (Ar in EAX, array in EBX)
 // 0x99630 operator<<(FArchive&, FUnnamedStruct_99630&)          (Ar in ESI, item in EAX)
 // 0x99710 operator<<(FArchive&, TArray<_WORD>&), bulk serializer (Ar in EAX, array in EBX)
-typedef unsigned short TCHAR;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

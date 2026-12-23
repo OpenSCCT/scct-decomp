@@ -1,12 +1,9 @@
 /* w4_item_0115.cpp -- UGUIController::NativeTick and UGUIController::NativePreRender */
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
 
 struct FGuid;
 

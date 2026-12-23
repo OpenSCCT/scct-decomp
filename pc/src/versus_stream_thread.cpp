@@ -2,11 +2,9 @@
 //
 // The class is not identified: the names here are invented, and follow versus_shared_table.cpp.
 #include <string.h>
+#include "versus_build.h"
+#include "unreal_types.h"
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
 typedef void *HANDLE;
 
 struct OggVorbis_File;

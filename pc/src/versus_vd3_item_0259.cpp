@@ -3,9 +3,9 @@
 // device. No class names survive, so neutral names keyed to the constructor
 // RVA are used.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef long HRESULT;
 
 struct IDirect3DSurface8;

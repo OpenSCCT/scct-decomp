@@ -15,11 +15,10 @@
 // [vtable+0x24] as a differing constant. 0xa8980 differs because the compiler
 // inlines TArray<FModelElement5C>::Remove (0xa89f0), which retail keeps out of line.
 
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned short WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
 
 class FMalloc
 {

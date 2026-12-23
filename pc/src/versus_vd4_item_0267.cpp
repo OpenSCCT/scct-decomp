@@ -4,10 +4,9 @@
 // Class names are neutral: the owner holds the render device at 0x108; the
 // device keeps the Direct3D device at 0x46a4, a chain of render-target
 // textures at 0x30e68 and three pixel shader handles at 0x30f6c.
-typedef unsigned long DWORD;
-typedef int INT;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct D3DSURFACE_DESC
 {

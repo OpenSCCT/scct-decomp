@@ -1,10 +1,7 @@
 // Work item 0398: Versus RVA 0x122620-0x122aa6, ALevelInfo script natives and helpers.
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define NULL 0
 #define RESULT_DECL void *const Result

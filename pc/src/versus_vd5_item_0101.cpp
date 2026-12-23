@@ -1,9 +1,9 @@
 // Work item 0101: RVA 0xaf4e0, LTCG serializer for an unnamed record
 // (three FVectors, an FColor and three floats). Names are neutral where
 // the evidence does not identify the class.
-typedef int INT;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FArchive
 {

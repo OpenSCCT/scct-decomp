@@ -1,7 +1,8 @@
 // RVA 0x7ac20: saturating per-channel add of two FColors (LTCG: this in EDI,
 // hidden return pointer in ESI, argument by value on the stack).
-typedef unsigned char BYTE;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {

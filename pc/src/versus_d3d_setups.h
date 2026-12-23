@@ -7,12 +7,8 @@
 #ifndef VERSUS_D3D_SETUPS_H
 #define VERSUS_D3D_SETUPS_H
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef int UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -77,8 +73,6 @@ struct FColor {
 };
 
 typedef unsigned __int64 QWORD;
-
-typedef unsigned short TCHAR;
 
 class FMalloc {
 public:

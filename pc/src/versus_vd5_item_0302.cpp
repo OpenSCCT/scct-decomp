@@ -2,12 +2,9 @@
 // UERainPrimitive (class names from the reflected vtables). This object was
 // built with VC7.0 /GL and linked with /LTCG, so several functions take
 // their arguments in registers.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)

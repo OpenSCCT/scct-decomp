@@ -1,10 +1,8 @@
 // Work item 0084: Versus RVA 0x148700-0x148bdf (3 functions, 1230 bytes)
 // Static mesh extent-line collision helpers and constructor (LTCG).
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)

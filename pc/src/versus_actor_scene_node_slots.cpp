@@ -1,7 +1,9 @@
 // versus_actor_scene_node_slots.cpp -- slot 1 of the scene node vtable 0x10c04304
 //
 // The class, member and slot names are invented from their roles.
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FSceneNode;
 

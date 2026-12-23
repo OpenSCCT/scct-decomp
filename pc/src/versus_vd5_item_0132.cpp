@@ -7,10 +7,8 @@
 // +0x70/+0x74 are neutral names. Only MeshToWorld is the unit here; the
 // helper copies (and the SetPlanes stand-in) exist to fix call conventions.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector
 {

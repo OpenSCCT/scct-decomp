@@ -1,12 +1,9 @@
 // Work item 0326: Versus RVA 0x8ffe0-0x903cb (LTCG object, AActor methods).
 // Names: AActor field names follow UE2 (XLevel at 0x1a4, ObjectFlags at 0x1c,
 // Class at 0x24, collision bits at 0x2f0); others are neutral offsets.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

@@ -4,9 +4,9 @@
 // 4096-bin table at 0x10c790d8; GObjObjects/GObjAvailable are the TArrays at
 // 0x10cc9e80/0x10cc9e8c. Retail passes `this` in EDX/ESI and InIndex in EAX:
 // whole-program (LTCG) conventions, so these are checked with try_ltcg.py.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FArray
 {

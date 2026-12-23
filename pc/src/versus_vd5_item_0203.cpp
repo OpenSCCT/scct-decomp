@@ -6,10 +6,8 @@
 // recovered. Most of these were compiled with /GL and linked with /LTCG
 // (this in ECX/ESI/EDI, an index in EAX).
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *, const TCHAR *);
 

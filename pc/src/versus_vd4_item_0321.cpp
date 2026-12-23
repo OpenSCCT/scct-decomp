@@ -4,12 +4,8 @@
 // functions their exception frame), a clamp of two floats on ALight, and
 // AActor::ReplicateAnim.
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {

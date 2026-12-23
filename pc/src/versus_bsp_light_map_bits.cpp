@@ -1,8 +1,7 @@
 // versus_bsp_light_map_bits.cpp -- the size of a surface light map as a power of two
 
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 BYTE appCeilLogTwo(DWORD Value);        // 0x12050
 

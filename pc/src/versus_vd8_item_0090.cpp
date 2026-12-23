@@ -1,11 +1,10 @@
 // w4_item_0090.cpp -- Versus RVA 0x14c0d0-0x14c246 (Magma smart-pointer list accessor
 // and Magma system constructor). Neutral names are used where retail symbols are unknown.
 
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
 
 class FMalloc {
 public:

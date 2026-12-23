@@ -5,10 +5,9 @@
 //   0xcd570 operator<<(FArchive&, TArray<UnnamedClass_cd6a0>&)
 //   0xcd6a0 UnnamedClass_cd6a0::UnnamedClass_cd6a0 (this in ESI)
 // Class names are neutral; the real names were not recovered.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

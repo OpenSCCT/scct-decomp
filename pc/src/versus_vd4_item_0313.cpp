@@ -7,11 +7,9 @@
 //           EBX. Elements are 4-byte values serialized with Ar.Serialize(&V,4)
 //           (FArchive slot 1); the compact-index serializer is 0x1ea40
 //           (archive in ESI, index in EDI).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #pragma pack(push, 4)
 

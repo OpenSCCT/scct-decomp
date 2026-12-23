@@ -7,12 +7,8 @@
 // UnnamedFrustum_137460 are neutral names; UViewport and FSceneNode follow
 // nearby published Versus sources (versus_vd5_item_0293.cpp, versus_vd5_item_0303.cpp).
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector
 {

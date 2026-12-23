@@ -2,9 +2,9 @@
 // Object.QuatFindBetween (Core)
 //
 // Versus RVA 0x47fa0. Built as its Core neighbours are (VC7.0 /GL, /LTCG).
-typedef unsigned char BYTE;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define RESULT_DECL void *const Result
 
 extern "C" double __cdecl sqrt(double);

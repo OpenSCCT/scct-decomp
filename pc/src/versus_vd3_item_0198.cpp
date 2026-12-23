@@ -12,11 +12,9 @@
 // from the stack frames (two leading INTs, FStrings at +8, +0x14, +0x20).
 // Matched with try_ltcg.py /O2 /Gy /GX /Ob1: with full inlining the link
 // folds the struct destructors into the natives, which retail does not.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define RESULT_DECL void *const Result
 
 class UObject;

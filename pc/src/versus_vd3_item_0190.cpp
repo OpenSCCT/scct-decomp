@@ -5,11 +5,9 @@
 // register conventions; they are defined here only so the link gives them
 // retail's conventions.
 
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int size_t;
 
 extern "C" __declspec(dllimport) size_t __cdecl wcslen(const TCHAR *);

@@ -3,12 +3,8 @@
 // so USound::Serialize keeps an unoptimised frame while calling LTCG-linked helpers
 // with custom register calling conventions.
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum EName { NAME_None = 0 };
 enum EFindName { FNAME_Find = 0, FNAME_Add = 1, FNAME_Intrinsic = 2 };

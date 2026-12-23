@@ -4,12 +4,9 @@
 // slot 10) and UStructProperty::ExportTextItem (vtable slot 32), from Core's
 // UnProp.cpp (UE2). ExportTextItem writes each member name as an FName
 // reference ("%s\xa7(%i)=") and tags the name entry, a Versus change.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 enum { CLASS_IsAUProperty = 0x8000 };
 enum { PPF_Delimited = 2 };

@@ -2,13 +2,8 @@
 // Types follow versus_gui_classes.h, versus_gui_bounds.c, versus_gui_layout.c,
 // and versus_vd5_item_0295.cpp.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FColor
 {

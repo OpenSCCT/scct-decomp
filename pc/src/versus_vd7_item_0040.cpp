@@ -7,13 +7,10 @@
 //   0x12ae30  AActor::FindBase
 //   0x12af10  AActor::setPhysics
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
 typedef unsigned __int64 QWORD;
 
 #define RESULT_DECL void *const Result

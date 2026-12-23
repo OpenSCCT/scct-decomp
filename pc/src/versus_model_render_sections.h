@@ -5,15 +5,11 @@
 #ifndef VERSUS_MODEL_RENDER_SECTIONS_H
 #define VERSUS_MODEL_RENDER_SECTIONS_H
 
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
+
 typedef unsigned short WORD;
-typedef unsigned short TCHAR;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
 typedef unsigned __int64 QWORD;
 
 enum { INDEX_NONE = -1 };

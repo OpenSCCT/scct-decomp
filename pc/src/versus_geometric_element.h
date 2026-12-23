@@ -7,12 +7,8 @@
 #ifndef VERSUS_GEOMETRIC_ELEMENT_H
 #define VERSUS_GEOMETRIC_ELEMENT_H
 
-typedef int INT;
-typedef int UBOOL;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector {
     FLOAT X, Y, Z;

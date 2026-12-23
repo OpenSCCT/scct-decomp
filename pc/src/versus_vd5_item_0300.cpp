@@ -1,10 +1,8 @@
 // Work item 0300 (wave 3): Versus RVA 0x103ed0, 0x103f00, 0x104010.
 // All three were compiled with VC7.0 /GL and linked with /LTCG.
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UFont;
 
@@ -30,8 +28,6 @@ __declspec(noinline) void UCanvas::ClippedPrint(UFont* Font, FLOAT ScaleX, FLOAT
 {
     DrawClippedString(Font, ScaleX, ScaleY, (INT)CurX, (INT)CurY, 1, Text);
 }
-
-typedef unsigned char BYTE;
 
 // UObject / UClass from Unreal Engine 2 (Class at 0x24, SuperField at 0x28).
 class UClass;

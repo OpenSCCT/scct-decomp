@@ -6,12 +6,8 @@
 #ifndef VERSUS_GAME_ENGINE_EXEC_LAYOUT_H
 #define VERSUS_GAME_ENGINE_EXEC_LAYOUT_H
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);

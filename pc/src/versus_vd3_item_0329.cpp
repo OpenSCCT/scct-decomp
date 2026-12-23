@@ -2,11 +2,8 @@
 // Owner class is an actor-like object; names are neutral (UnnamedOwner_90c90)
 // because no strings or vtable labels identify it.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc
 {

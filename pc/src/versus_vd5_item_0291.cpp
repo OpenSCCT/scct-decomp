@@ -3,12 +3,9 @@
 // (retail 0xff300) takes `this` in ESI and the material in EAX, and
 // FOutputDevice::Logf (retail 0x118d0) takes `this` in EBX. This SCCT build
 // passes no fog plane to DrawTile and does not add SpaceX to CurX.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #define RESULT_DECL void *const Result
 

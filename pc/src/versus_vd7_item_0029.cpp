@@ -9,12 +9,10 @@
 //                                          Stack in ESI, this/Actors/StartIndex/Result on stack)
 // Helper method names are inferred from their callers; exact original names are unknown.
 
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned short WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
 
 #define NULL 0
 #define RESULT_DECL void *const Result

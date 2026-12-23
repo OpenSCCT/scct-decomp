@@ -1,10 +1,7 @@
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
 
 struct FMemStack;
 struct FCheckResult;

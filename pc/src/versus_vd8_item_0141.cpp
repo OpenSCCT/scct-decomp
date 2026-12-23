@@ -3,12 +3,8 @@
 // published Versus units (versus_gui_classes.h, versus_gui_bounds.c,
 // versus_vd5_item_0294.cpp, versus_vd5_item_0295.cpp).
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }

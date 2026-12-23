@@ -1,13 +1,7 @@
 // w4_item_0136.cpp -- UGUIMultiComponent input, hit-test, and invalidation methods (Versus)
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FGuid;
 struct FStateFrame;

@@ -6,15 +6,10 @@
 //   0x12a340 AActor::Slot75 (vtable slot 75; neutral name)
 //   0x12a370 AActor::execGetRenderBoundingSphere
 
-typedef unsigned short TCHAR;
-typedef unsigned short _WORD;
-typedef unsigned char BYTE;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int size_t;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
 typedef unsigned __int64 QWORD;
 
 #define FORCEINLINE __forceinline

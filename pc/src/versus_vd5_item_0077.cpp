@@ -1,6 +1,7 @@
 // UTexRotator virtual at vtable slot 8 (RVA 0xaa060). Field names are neutral.
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 void UnnamedFunc_16f70(); // FUN_10916f70, takes no arguments
 

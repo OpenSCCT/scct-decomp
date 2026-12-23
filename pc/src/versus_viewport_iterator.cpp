@@ -1,8 +1,7 @@
 // versus_viewport_iterator.cpp -- TObjectIterator<UViewport>'s constructor (0x60280)
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 template <class T> class TArray {
 public:

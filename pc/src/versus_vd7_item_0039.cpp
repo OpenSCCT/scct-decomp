@@ -1,16 +1,9 @@
 // w4_item_0039.cpp -- Versus RVA 0x12a6a0-0x12aa2c (6 functions)
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef char ANSICHAR;
-typedef unsigned short TCHAR;
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);

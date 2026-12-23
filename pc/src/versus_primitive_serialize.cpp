@@ -2,13 +2,10 @@
 //
 // UPrimitive is named by its class registration (vtable 0x10c0a7d4). The box and sphere structures
 // are named for what the two serializers read: two points with a flag, and a point with a radius.
-inline void *operator new(unsigned int, void *Mem) { return Mem; }
+#include "versus_build.h"
+#include "unreal_types.h"
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 class UObject;
 

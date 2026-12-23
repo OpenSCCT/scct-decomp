@@ -1,12 +1,9 @@
 // Work item 0339: Versus RVA 0x92dc0-0x92f63.
 // AActor probe events (LTCG copies), FRotator/FVector inequality, and two
 // by-value comparison helpers.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);

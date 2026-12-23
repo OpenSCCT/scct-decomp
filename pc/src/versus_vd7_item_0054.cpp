@@ -1,13 +1,7 @@
 // w4_item_0054.cpp -- AProjectile::execExplode and AProjectile::execNativeTouch
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);

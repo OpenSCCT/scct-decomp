@@ -5,11 +5,8 @@
 #ifndef VERSUS_SOUND_DESTROY_H
 #define VERSUS_SOUND_DESTROY_H
 
-typedef unsigned short TCHAR;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FArray {
 public:

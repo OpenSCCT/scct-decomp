@@ -2,11 +2,8 @@
 //
 // Neutral class/function names are used because retail symbols are not present.
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector {
     FLOAT X, Y, Z;

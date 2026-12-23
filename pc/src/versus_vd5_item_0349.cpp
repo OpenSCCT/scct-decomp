@@ -6,13 +6,10 @@
 // The render-interface method names are neutral where the evidence only shows
 // their slots and arguments.
 
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int size_t;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
 typedef unsigned __int64 QWORD;
 
 inline void *operator new(size_t, void *Mem) { return Mem; }

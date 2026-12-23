@@ -9,11 +9,9 @@
 //           here either drops the frame (callees seen as nothrow) or keeps the
 //           stores (callees external). Its unwind map also shows 8-byte members
 //           at 0xe8/0xf0 and 0x124/0x12c that this layout does not model yet.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef char *va_list;
 typedef unsigned int size_t;
 

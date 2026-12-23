@@ -4,11 +4,9 @@
 // vectors, an array of 0x34-byte entries and a late-version object reference.
 // The object was link-time optimised (/GL + /LTCG), so the helpers have
 // custom register conventions.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 class FArchive

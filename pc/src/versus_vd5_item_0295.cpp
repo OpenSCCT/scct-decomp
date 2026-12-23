@@ -3,12 +3,9 @@
 // (retail 0xff300) takes `this` in ESI and the material in EAX. The UCanvas
 // field layout follows item 0291 (UCanvas::execDrawTile). Function names are
 // neutral (suffix = RVA): no strings or symbols name them.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }

@@ -1,9 +1,7 @@
 // versus_sky_scene_node.cpp -- the level as seen from the zone of the sky (Versus)
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FVector {
     FLOAT X, Y, Z;

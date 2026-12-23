@@ -6,15 +6,9 @@
 #ifndef VERSUS_NET_CONNECTION_TYPES_H
 #define VERSUS_NET_CONNECTION_TYPES_H
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 #include "versus_app_memzero.h"
 

@@ -4,12 +4,10 @@
 //   0x118880 NewNode          (neutral name: value paired with the smallest key)
 // FOctreeNode is named from the L"FOctreeNode" allocation tag; the body follows
 // UE2's FOctreeNode::StoreActor (split at 3 actors, re-filter pending actors).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int size_t;
-typedef float FLOAT;
 
 class FMalloc
 {

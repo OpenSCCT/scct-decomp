@@ -6,13 +6,10 @@
 // Those callees are defined below (approximate bodies) so the link gives them
 // the same register conventions as retail.
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
+
 typedef unsigned int size_t;
 typedef char *va_list;
 #define va_start(ap, v) (ap = (va_list)&v + sizeof(v))

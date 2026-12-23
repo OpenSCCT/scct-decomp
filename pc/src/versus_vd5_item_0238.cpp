@@ -6,12 +6,8 @@
 // LineOfSightTo takes this in EDI. The callee bodies at the end of the file are
 // approximate stand-ins (not matched) that give the linker those conventions.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class __single_inheritance UObject;
 class UStruct;

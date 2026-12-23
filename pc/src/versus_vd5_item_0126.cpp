@@ -1,11 +1,9 @@
 // Work item 0126 (w3): Versus RVA 0xb7f30-0xb84fc. Skeletal-animation code
 // near USkeletalMeshInstance (vtable 0x30a048). Field names are neutral where
 // nothing identifies them.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FRotator {
     INT Pitch, Yaw, Roll;

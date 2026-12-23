@@ -5,12 +5,8 @@
 // beside the handler's other callees because each repeats helpers those already define. FDist
 // differs from its unit; the comment above it says how.
 #include "versus_build.h"
+#include "unreal_types.h"
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
 
@@ -70,8 +66,6 @@ public:
         const TCHAR *FileType, INT Indent);
     INT TextIndent;
 };
-
-typedef double DOUBLE;
 
 inline DOUBLE appSqrt(DOUBLE Value) { return sqrt(Value); }
 inline FLOAT Square(FLOAT A) { return A * A; }

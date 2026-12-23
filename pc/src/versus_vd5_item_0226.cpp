@@ -4,10 +4,9 @@
 // vtable slot 10) and Destroy (RVA 0x915ce0, slot 9) are also unidentified.
 // Layout: TArray<UObject*> at +0x2c, owned objects at +0x38, +0x40, and
 // serialized object references at +0x78, +0x7c.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 

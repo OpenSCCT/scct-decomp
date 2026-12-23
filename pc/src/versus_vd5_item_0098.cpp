@@ -3,11 +3,9 @@
 // slots 78 and 79 call FRangeVector::GetRand, the collision-hash overlap query and
 // FMemStack::FreeChunks with link-time register conventions, so they are checked
 // with try_ltcg.py. Names marked "neutral" are not confirmed by symbols.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 inline FLOAT appFrand() { return rand() * (1.0f / 32767.0f); }

@@ -4,10 +4,8 @@
 // (see the unit's identification).
 
 #include "versus_large_1649c0.h"
-
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum ENativeConstructor { EC_NativeConstructor };
 

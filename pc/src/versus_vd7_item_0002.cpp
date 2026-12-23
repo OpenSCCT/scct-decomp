@@ -1,12 +1,7 @@
 // w4_item_0002.cpp -- Versus work item 0002 (AActor animation natives and PlayAnim)
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FGuid;
 

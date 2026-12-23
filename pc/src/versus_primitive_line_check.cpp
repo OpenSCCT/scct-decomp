@@ -1,8 +1,7 @@
 // versus_primitive_line_check.cpp -- a line against an actor's collision cylinder
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

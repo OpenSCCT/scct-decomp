@@ -1,11 +1,7 @@
 // w4_item_0147.cpp -- Versus GUI list item drawing (UGUIList::DrawItem)
 
-typedef unsigned char  BYTE;
-typedef unsigned short TCHAR;
-typedef int            INT;
-typedef unsigned long  DWORD;
-typedef DWORD          UBOOL;
-typedef float          FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double X);
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Buf, unsigned int Count,

@@ -1,10 +1,7 @@
 // versus_static_mesh_post_load.cpp -- upgrading a static mesh saved by an older build
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc;
 extern FMalloc *GMalloc;

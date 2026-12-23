@@ -1,8 +1,8 @@
 // Item 0300: RVA 0x7bc90-0x7bf9a. Direct3D render-interface helpers.
 // Names are neutral guesses (UnnamedRenderInterface etc.), following item 0295.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct UnnamedD3DDevice {
     virtual void __stdcall Slot00(); virtual void __stdcall Slot01(); virtual void __stdcall Slot02(); virtual void __stdcall Slot03();
@@ -23,8 +23,6 @@ struct UnnamedD3DDevice {
     virtual void __stdcall Slot60(); virtual void __stdcall Slot61(); virtual void __stdcall Slot62();
     virtual long __stdcall SetTextureStageState(DWORD Stage, DWORD Type, DWORD Value); // +0xfc
 };
-
-typedef unsigned short TCHAR;
 
 class FMalloc {
 public:
@@ -197,7 +195,6 @@ void __stdcall ResetTextureStages(UnnamedRenderInterface *RI)
 // RVA 0x7bde0: projector matrix update (LTCG: this in ECX, source in EAX,
 // owner on the stack). Unreal math types follow UnMath.h.
 
-typedef unsigned char BYTE;
 extern "C" double __cdecl acos(double);
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(acos, tan)

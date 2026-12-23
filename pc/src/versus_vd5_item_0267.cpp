@@ -5,9 +5,9 @@
 // lists object is pushed as `this` (unused) and the tested object arrives in
 // EAX. The same test for 0x10c9241c and 0x10c92420 is inlined into that caller.
 // Names are neutral: the globals and classes are unidentified.
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct UnnamedPeriodic
 {

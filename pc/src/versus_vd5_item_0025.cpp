@@ -1,10 +1,11 @@
 // Work item w3 0025: Versus RVA 0x58130.
 // Builds a dotted path string for an entry of a parent-linked table.
 // Class identity unknown, hence the neutral name UnnamedClass_58130.
+#include "versus_integer_types.h"
+
 typedef unsigned short TCHAR;
 typedef int INT;
 typedef unsigned long DWORD;
-typedef short SWORD;
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscat(TCHAR* Dest, const TCHAR* Src);
 INT appSprintf(TCHAR* Dest, const TCHAR* Fmt, ...);

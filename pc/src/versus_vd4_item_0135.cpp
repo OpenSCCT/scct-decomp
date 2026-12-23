@@ -1,10 +1,8 @@
 // Work item 0135: UClass::Destroy and UClass::PostLoad (RVA 0x3d010-0x3d142).
 // Slots 9 and 8 of the UClass vtable at 0x30d838.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

@@ -2,9 +2,9 @@
 // Core package's native classes (one IMPLEMENT_CLASS-style in-place UClass
 // construction per class), followed by filling a 256-entry byte table.
 // Called directly from start-up code at 0xad8b.
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum ENativeConstructor { EC_NativeConstructor };
 

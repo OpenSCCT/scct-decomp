@@ -2,9 +2,10 @@
 // UStructProperty. Copies every array element by calling the per-element copy
 // virtual (slot 35, CopySingleValue). In this build ArrayDim and ElementSize
 // are 16-bit fields at 0x30/0x32.
-typedef unsigned char BYTE;
-typedef int INT;
-typedef short SWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
+
 class UObject;
 
 class UProperty

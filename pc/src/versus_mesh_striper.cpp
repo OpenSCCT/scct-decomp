@@ -39,6 +39,72 @@ MeshFace *MeshStriper::GetOtherFace(MeshEdgeList &Edges, int V0, int V1, const M
     return Edge->Face0 == Face ? Edge->Face1 : Edge->Face0;
 }
 
+// MeshStriper::HasFace: whether Faces holds a face with the vertices of Face.
+bool MeshStriper::HasFace(MeshFace *Face, MeshFaceList &Faces)
+{
+    for (unsigned int i = 0; i < Faces.size(); i++) {
+        if (Faces[i]->V0 == Face->V0 && Faces[i]->V1 == Face->V1 && Faces[i]->V2 == Face->V2)
+            return true;
+    }
+    return false;
+}
+
+// MeshStriper::FindFirstFace: the index of the face with the fewest neighbors, or -1 when no face
+// lies on a border.
+int MeshStriper::FindFirstFace(MeshFaceList &Faces, MeshEdgeList &Edges)
+{
+    int MostMissing = -1;
+    int BestIndex = -1;
+    for (unsigned int i = 0; i < Faces.size(); i++) {
+        MeshFace *Face = Faces[i];
+        int Missing = 0;
+        if (!GetOtherFace(Edges, Face->V0, Face->V1, Face))
+            Missing++;
+        if (!GetOtherFace(Edges, Face->V1, Face->V2, Face))
+            Missing++;
+        if (!GetOtherFace(Edges, Face->V2, Face->V0, Face))
+            Missing++;
+        if (Missing > MostMissing) {
+            MostMissing = Missing;
+            BestIndex = i;
+        }
+    }
+    if (MostMissing == 0)
+        return -1;
+    return BestIndex;
+}
+
+// MeshStriper::FindStartFace: the next face that no strip has, from a position that moves on.
+MeshFace *MeshStriper::FindStartFace(MeshFaceList &Faces, MeshEdgeList &Edges)
+{
+    MeshFace *Result = 0;
+    int Count = Faces.size();
+    int Start;
+    if (bFirstStart) {
+        Start = FindFirstFace(Faces, Edges);
+        bFirstStart = false;
+    } else {
+        Start = (int)(((float)Count - 1.0f) * StartPosition);
+    }
+    if (Start == -1)
+        Start = (int)(((float)Count - 1.0f) * StartPosition);
+
+    int Index = Start;
+    do {
+        if (Faces[Index]->StripId < 0) {
+            Result = Faces[Index];
+            break;
+        }
+        if (++Index >= Count)
+            Index = 0;
+    } while (Index != Start);
+
+    StartPosition += 0.1f;
+    if (StartPosition > 1.0f)
+        StartPosition = 0.05f;
+    return Result;
+}
+
 // MeshStriper::GetNewVertex: the vertex of Other that Face does not have, or -1.
 int MeshStriper::GetNewVertex(MeshFace *Face, MeshFace *Other)
 {
@@ -125,6 +191,38 @@ void MeshStriper::CommitStrips(MeshStripList &AllStrips, const MeshStripList &St
         for (int j = 0; j < FaceCount; j++)
             Strip->MarkFace(Faces[j]);
     }
+}
+
+// MeshStriper::FindTraversal: the face and edge from which another strip can run beside Strip.
+bool MeshStriper::FindTraversal(MeshFaceList &Faces, MeshEdgeList &Edges, MeshStrip *Strip,
+                                MeshStripStart &Start)
+{
+    int Vertex = Strip->Start.bToV1 ? Strip->Start.Edge->V1 : Strip->Start.Edge->V0;
+    MeshFace *Next = 0;
+    MeshEdge *Edge = Edges[Vertex];
+    while (Edge) {
+        MeshFace *Face0 = Edge->Face0;
+        MeshFace *Face1 = Edge->Face1;
+        if (Face0 && !Strip->HasFace(Face0) && Face1 && !Strip->IsMarked(Face1)) {
+            Next = Face1;
+            break;
+        }
+        if (Face1 && !Strip->HasFace(Face1) && Face0 && !Strip->IsMarked(Face0)) {
+            Next = Face0;
+            break;
+        }
+        Edge = Edge->V0 == Vertex ? Edge->NextV0 : Edge->NextV1;
+    }
+
+    Start.Face = Next;
+    Start.Edge = Edge;
+    if (Edge) {
+        if (Strip->SharesEdge(Next, Edges))
+            Start.bToV1 = Edge->V0 == Vertex;
+        else
+            Start.bToV1 = Edge->V1 == Vertex;
+    }
+    return Next != 0;
 }
 
 // MeshStriper::RemoveShortStrips
@@ -315,6 +413,18 @@ bool MeshStriper::IsRepeated(const MeshFace *Face)
     if (Face->V0 == Face->V2)
         return true;
     if (Face->V1 == Face->V2)
+        return true;
+    return false;
+}
+
+// MeshStriper::IsRepeatedTriangle: whether the triangle names a vertex twice.
+bool MeshStriper::IsRepeatedTriangle(unsigned short V0, unsigned short V1, unsigned short V2)
+{
+    if (V0 == V1)
+        return true;
+    if (V0 == V2)
+        return true;
+    if (V1 == V2)
         return true;
     return false;
 }

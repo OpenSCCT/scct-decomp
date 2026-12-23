@@ -1,9 +1,8 @@
 // UD3DRenderDevice vtable slots 39 and 40 (Direct3D 8 renderer).
 // Member names follow UE2 D3DDrv conventions; offsets from retail.
-typedef unsigned long DWORD;
-typedef int INT;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct D3DCAPS8
 {

@@ -6,12 +6,9 @@
 #ifndef VERSUS_ACTOR_SPRITE_RENDER_H
 #define VERSUS_ACTOR_SPRITE_RENDER_H
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 enum { INDEX_NONE = -1 };

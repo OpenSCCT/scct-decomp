@@ -1,10 +1,7 @@
 // w4_item_0013.cpp -- AActor::execSetVoiceChatVolume (Versus RVA 0x125680)
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FGuid;
 struct FFrame;

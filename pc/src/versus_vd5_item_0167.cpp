@@ -9,14 +9,9 @@
 // The lazy-array shape is UE2's TLazyArray serializer with SCCT's version
 // 0xaf format (same as 0xc1950). Element type names are neutral: their
 // meanings are not recovered.
-typedef unsigned short TCHAR;
-typedef unsigned short _WORD;
-typedef short SWORD;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 struct FCompactIndex { INT Value; };
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))

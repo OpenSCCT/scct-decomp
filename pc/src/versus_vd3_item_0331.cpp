@@ -3,10 +3,8 @@
 // helpers that attach and detach a pawn. Field names are offsets where the
 // UE2 name is not certain; the class names follow the vtable labels.
 
-typedef unsigned long DWORD;
-typedef int INT;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FName { INT Index; };
 struct FVector { FLOAT X, Y, Z; };

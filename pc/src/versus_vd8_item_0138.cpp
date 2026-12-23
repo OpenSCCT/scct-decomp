@@ -3,13 +3,8 @@
 // - 0x15b280: UGUICadre::Draw(UCanvas *)             (vtable UGUICadre[23], UGUIHorzScrollZone[23])
 // - 0x15b2f0: UGUISearchFilterBox::PreDraw(UCanvas *) (vtable UGUISearchFilterBox[22])
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }

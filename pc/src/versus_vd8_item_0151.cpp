@@ -1,12 +1,7 @@
 // w4_item_0151.cpp -- Versus GUI splitter position update (RVA 0x15f390)
 
-typedef unsigned char  BYTE;
-typedef unsigned short TCHAR;
-typedef int            INT;
-typedef unsigned long  DWORD;
-typedef DWORD          UBOOL;
-typedef DWORD          BITFIELD;
-typedef float          FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FGuid;
 struct FFrame;

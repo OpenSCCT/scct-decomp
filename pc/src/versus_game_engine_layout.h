@@ -6,9 +6,10 @@
 #define VERSUS_GAME_ENGINE_LAYOUT_H
 
 #include "versus_core_objects.h"
+#include "versus_build.h"
+#include "unreal_types.h"
 
 typedef unsigned __int64 QWORD;
-typedef unsigned int BITFIELD;
 
 double __cdecl appSeconds();
 

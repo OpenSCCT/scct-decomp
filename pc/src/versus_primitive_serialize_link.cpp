@@ -1,11 +1,9 @@
 // versus_primitive_serialize_link.cpp -- the box and sphere serializers, as link context
 //
 // The link derives the registers a function takes its arguments in from its body.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FArchive {
 public:

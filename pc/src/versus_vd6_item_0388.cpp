@@ -6,12 +6,11 @@
 //   0x11dae0  AZoneInfo::eventActorLeaving(AActor *Other)   (NAME_ActorLeaving = 0x142, probe bit 22)
 
 // Unreal Engine 2 builds with 4-byte structure packing (/Zp4).
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #pragma pack(push, 4)
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
 typedef unsigned __int64 QWORD;
 
 enum EName {

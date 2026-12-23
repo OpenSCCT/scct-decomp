@@ -6,13 +6,8 @@
 #ifndef VERSUS_PROJECTOR_DETACH_TYPES_H
 #define VERSUS_PROJECTOR_DETACH_TYPES_H
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define NULL 0
 

@@ -2,8 +2,8 @@
 //
 // The classes are named by the vtables that hold the functions. Each lists only the function here.
 
-typedef int INT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FPropertyRetirement;
 class UPackageMap;

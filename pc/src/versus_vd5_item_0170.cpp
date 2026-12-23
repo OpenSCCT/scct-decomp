@@ -1,10 +1,9 @@
 // Work item w3 0170: Versus RVA 0xcd780-0xcda45.
 // Bulk TArray serializers and TArray destructors (Unreal Engine 2 UnTemplate.h
 // style), built with VC7.0 /GL and linked /LTCG.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 

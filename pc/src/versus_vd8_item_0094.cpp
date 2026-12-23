@@ -2,10 +2,9 @@
 // 0x14e680: UnnamedBspNodeList_14e680::AddNode (class and method names not
 // independently evidenced; appends a BSP node index and its triangle count).
 
-typedef unsigned char BYTE;
-typedef short SWORD;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 #define INDEX_NONE -1
 

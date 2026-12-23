@@ -1,11 +1,7 @@
 // versus_package_map_level.cpp -- how a level's package map sends objects over a connection
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned int BITFIELD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum { INDEX_NONE = -1 };
 enum { MAX_CHANNELS = 511 };

@@ -4,11 +4,8 @@
 // 0x133420: operator<<(FArchive &, FURL &)
 // 0x133490: FURL::FURL(const TCHAR *)
 
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);

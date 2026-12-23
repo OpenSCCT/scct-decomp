@@ -2,12 +2,8 @@
 // FOutBunch (Unreal Engine 2 UnNet.h / UnBunch.cpp), FBitWriter::Reset,
 // and an unnamed 0x3c-byte Magma object factory (0x14a800).
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum { MAX_BUNCH_OVERHEAD_BITS = 0x51 };
 enum { RELIABLE_BUFFER = 128 };

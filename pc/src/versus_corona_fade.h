@@ -5,13 +5,8 @@
 #ifndef VERSUS_CORONA_FADE_H
 #define VERSUS_CORONA_FADE_H
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #include "versus_app_memzero.h"
 

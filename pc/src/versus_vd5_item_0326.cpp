@@ -7,10 +7,8 @@
 //   0x10c160 TArray<T>::~TArray()           this on the stack, ret 4
 //   0x10c1d0 TArray<T>::Remove(Index,Count) Index in EDI, this on the stack, ret 8
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc
 {

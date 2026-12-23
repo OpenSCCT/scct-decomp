@@ -1,9 +1,7 @@
 /* w4_item_0008.cpp -- AActor::execGetRootRotationDelta (Versus RVA 0x124230). */
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FRotator {
     INT Pitch, Yaw, Roll;

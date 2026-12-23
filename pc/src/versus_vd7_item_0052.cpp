@@ -1,12 +1,8 @@
 // Work item 0052: Versus RVA 0x130ba0-0x130cbb
 // ULevel::ServerTickClients (0x130ba0) and ULevel::IsPaused (0x130c80).
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FArray
 {

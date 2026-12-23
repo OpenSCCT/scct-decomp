@@ -1,11 +1,7 @@
 // w4_item_0155.cpp -- UGUIMultiColumnListHeader::MouseHover (Versus RVA 0x1601f0)
 
-typedef unsigned char  BYTE;
-typedef unsigned short TCHAR;
-typedef int            INT;
-typedef unsigned long  DWORD;
-typedef DWORD          UBOOL;
-typedef float          FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FGuid;
 struct FStateFrame;

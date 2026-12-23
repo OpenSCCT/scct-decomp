@@ -636,7 +636,7 @@ class FD3DSetup2c : public FD3DMaterialSetup {
 };
 
 // 0x74d30. A member of the setup in the original.
-void __stdcall SetHeatLight(FD3DSetup2c *Setup, FD3DRenderInterface *RI, INT Mode, INT Lit,
+void __stdcall SetHeatLight(FD3DSetup2c *Setup, FD3DRenderInterface *RI, INT Mode, UBOOL Lit,
     FLOAT Heat);
 
 class FD3DSetup30 : public FD3DMaterialSetup {

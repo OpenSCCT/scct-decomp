@@ -6,11 +6,9 @@
 // stack, the TArray copy (retail 0x100b0) takes `this` in ESI and the source
 // in EDI, and the TArray destructor (retail 0x7bf30) takes `this` on the
 // stack. Event names are not recovered: the FName indices are retail values.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

@@ -2,9 +2,8 @@
 // All three functions are LTCG (custom register conventions).
 // Class and member names are neutral: the evidence does not name them.
 
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 // Object read at +0x34 for flag bits (0x3b780, passed in EAX).
 struct UnnamedFlags_3b780

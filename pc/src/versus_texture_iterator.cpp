@@ -1,8 +1,7 @@
 // versus_texture_iterator.cpp -- TObjectIterator<UTexture>'s constructor (0xe2f60)
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 template <class T> class TArray {
 public:

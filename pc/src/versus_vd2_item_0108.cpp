@@ -3,11 +3,8 @@
 // Names follow Unreal Engine 2's UnObj.cpp / UnLinker.cpp; the layout offsets
 // are taken from the retail code.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define INDEX_NONE (-1)
 

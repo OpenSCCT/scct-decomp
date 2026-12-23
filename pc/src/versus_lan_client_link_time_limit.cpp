@@ -1,8 +1,7 @@
 // versus_lan_client_link_time_limit.cpp -- SBase.SLANClientLink getTimeLimit script native
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 struct FFrame;

@@ -1,9 +1,9 @@
 // UObject::execMirrorVectorByNormal (0x47030) and UObject::execIsNullVector
 // (0x47130). The x86 native handler ABI passes the receiver in ecx, followed
 // by the script frame and result pointer on the stack.
-typedef float FLOAT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct Frame;
 struct Object;

@@ -7,10 +7,9 @@
    The non-virtual helpers 0xb6d80 / 0xb5910 are link-time-optimised callees;
    their bodies here follow retail closely so the linker picks the same
    register conventions. Virtual slot names are assumed from UE2. */
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FName {
 public:
@@ -74,7 +73,6 @@ struct UMesh {
     DWORD DefaultRefs;                            /* 0x1e0 */
 };
 
-typedef unsigned short TCHAR;
 class FMalloc {
 public:
     virtual void *Malloc(DWORD Count, const TCHAR *Tag);

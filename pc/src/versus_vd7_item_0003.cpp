@@ -1,11 +1,7 @@
 // w4_item_0003.cpp -- AActor::PlayAnimAfter and AActor::execPlayAnimAfter (Versus)
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef DWORD UBOOL;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum EName {
     NAME_None = 0

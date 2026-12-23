@@ -10,11 +10,9 @@
 //
 // Element types are not identified; they are named after their size and how
 // their TArray serializer works (bulk vs per-element).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {
@@ -142,7 +140,6 @@ template<class T> TLazyArray<T>::~TLazyArray()
 
 // Element types (unidentified).
 struct FBulkElem12 { INT A, B, C; };  // 12 bytes, serialized in bulk
-typedef unsigned short _WORD;
 struct FElem4 { INT A; };                 // 4 bytes, serialized per element
 struct FElem12 { _WORD A; INT B; INT C; }; // 12 bytes, serialized per element
 inline FArchive& operator<<(FArchive& Ar, INT& V) { Ar.Serialize(&V, sizeof(V)); return Ar; }

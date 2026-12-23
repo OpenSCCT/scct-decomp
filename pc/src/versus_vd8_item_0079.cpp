@@ -1,9 +1,7 @@
 // w4_item_0079.cpp -- Versus work item 0079 (RVA 0x144240)
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc {
 public:

@@ -6,12 +6,8 @@
 #ifndef VERSUS_COORDS_TRANSFORM_H
 #define VERSUS_COORDS_TRANSFORM_H
 
-typedef float FLOAT;
-typedef int INT;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FCoords;
 

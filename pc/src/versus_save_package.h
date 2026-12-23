@@ -7,11 +7,8 @@
 #ifndef VERSUS_SAVE_PACKAGE_H
 #define VERSUS_SAVE_PACKAGE_H
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum { INDEX_NONE = -1 };
 

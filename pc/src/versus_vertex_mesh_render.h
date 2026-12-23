@@ -6,13 +6,9 @@
 #ifndef VERSUS_VERTEX_MESH_RENDER_H
 #define VERSUS_VERTEX_MESH_RENDER_H
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int size_t;
 
 typedef unsigned __int64 QWORD;

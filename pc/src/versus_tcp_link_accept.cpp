@@ -1,11 +1,9 @@
 // versus_tcp_link_accept.cpp -- IpDrv.TcpLink taking a connection
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned short WORD;
-typedef float FLOAT;
 typedef unsigned int SOCKET;
 
 enum { INVALID_SOCKET = 0xffffffff, SOCKET_ERROR = -1 };

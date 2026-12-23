@@ -8,10 +8,9 @@
 //   0x1f800  TArray<0x3c record>::Remove(Index, Count)   (Index in EDI)
 // The map value type is a 4-byte value of unknown meaning (DWORD here); the
 // record types have neutral names.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern DWORD GCRCTable[256];

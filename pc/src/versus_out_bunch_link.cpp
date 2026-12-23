@@ -2,12 +2,9 @@
 //
 // FOutBunch's constructor (0x14a580) and destructor (0xdffa0) with UChannel::SendBunch (0xe0090),
 // linked beside functions that send a bunch so that the linker sees which registers they use.
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 

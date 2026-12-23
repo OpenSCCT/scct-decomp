@@ -1,10 +1,7 @@
 // UPalette construction and versioned colour serialization.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short _WORD;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc {
 public:

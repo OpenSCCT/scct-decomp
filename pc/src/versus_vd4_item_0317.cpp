@@ -8,13 +8,10 @@
 // 0x86aa0 is a near miss: 6 bytes differ (eax/ecx/edx naming in the saving loop).
 // Neutral names where no string or vtable identifies the type.
 // Unreal Engine 2 builds with 4-byte structure packing.
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #pragma pack(push, 4)
-typedef unsigned short TCHAR;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
 typedef unsigned int size_t;
 
 class FMalloc {
@@ -234,7 +231,6 @@ FArchive &operator<<(FArchive &Ar, UnnamedRecord_869e0 &R)
 // retail (addresses given above) inside the same LTCG image; they are defined
 // here only so the linker gives them register conventions like retail's.
 void Escape(void *);
-typedef unsigned char BYTE;
 void appErrorf(const TCHAR *Fmt, ...);
 extern const TCHAR CompactIndexMismatch[];
 inline FArchive &operator<<(FArchive &Ar, BYTE &B) { return Ar.ByteOrderSerialize(&B, 1); }

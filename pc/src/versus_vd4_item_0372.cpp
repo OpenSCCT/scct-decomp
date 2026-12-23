@@ -6,10 +6,9 @@
 //   0xa4230  constructor of UnnamedStruct_A4230  (LTCG callee takes this in ESI)
 //   0xa4250  TArray<UnnamedElement_5C>::~TArray  (LTCG: this on stack, ret 4)
 //   0xa42c0  TArray<UnnamedElement_5C>::Remove   (LTCG: Index in EDI, this on stack)
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

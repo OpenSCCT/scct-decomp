@@ -6,11 +6,8 @@
 // - 0x140d40: FPerspectiveMatrix::FPerspectiveMatrix(FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)
 // - 0x140e00: FVector::SafeNormalInPlace() (neutral method name)
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl tan(double);

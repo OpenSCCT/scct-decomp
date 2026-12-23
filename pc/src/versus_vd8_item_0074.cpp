@@ -1,11 +1,7 @@
 // w4_item_0074.cpp -- UModel::FastLineCheck and FastLineCheckNode (Versus RVA 0x141d90, 0x141ef0)
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define MAXWORD 0xffff
 #define NF_NotCsg 0x01

@@ -2,10 +2,8 @@
 // Names follow UE2 AMover (PostLoad, PostEditMove, PostEditChange,
 // PostRaytrace, SetWorldRaytraceKey); field offsets from the disassembly.
 
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef float FLOAT;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {

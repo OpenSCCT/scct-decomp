@@ -5,13 +5,8 @@
 #ifndef VERSUS_PROJECTOR_MATRIX_H
 #define VERSUS_PROJECTOR_MATRIX_H
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 extern "C" DOUBLE __cdecl cos(DOUBLE X);

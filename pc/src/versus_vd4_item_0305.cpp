@@ -1,6 +1,9 @@
 // Work item 0305: Versus RVA 0x7ebc0-0x7eeae.
 // Type and member names are neutral: the evidence does not name these classes.
 
+#include "versus_build.h"
+#include "unreal_types.h"
+
 struct UnnamedSettings_7ebc0 {
     char unk_0[0x30e48];
     int ValueA;     // 0x30e48
@@ -47,12 +50,6 @@ void __stdcall Unnamed_7ebc0(UnnamedOwner_7ebc0 *Owner)
 // conventions). The stage-state block follows item 0285; FD3DModifierInfo is
 // the 0x84-byte modifier block passed by value (FTexModifierInfo plus extras).
 // Other class and field names are neutral.
-
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
 
 struct FMatrix
 {

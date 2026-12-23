@@ -4,10 +4,8 @@
 // Names are neutral guesses; the callee at 0x53460 solves the ray/cylinder
 // quadratic and writes up to two hit times.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)

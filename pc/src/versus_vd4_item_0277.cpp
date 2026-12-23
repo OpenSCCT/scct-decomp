@@ -4,10 +4,8 @@
 // Lock 11, Unlock 12). Built with /GL /LTCG: Reallocate takes this in ESI,
 // AddVertices takes this in EAX. Offsets come from the retail code.
 
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #pragma pack(push, 4)
 

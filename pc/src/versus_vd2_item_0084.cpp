@@ -4,10 +4,8 @@
 //   0x14cc0  TMap<FString,FConfigFile>::Add (this in EAX, ret 8)
 //   0x14d40  TArray<TMap<FString,FConfigFile>::TPair>::~TArray (this on stack, ret 4)
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern const TCHAR EmptyString[]; // 0x10c10928, TEXT("")
 extern DWORD GCRCTable[256];      // 0x10c78cd0

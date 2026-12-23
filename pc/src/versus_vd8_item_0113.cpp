@@ -1,11 +1,8 @@
 // w4_item_0113.cpp -- Versus Magma interface factories, localization, and color helpers
 // (RVA 0x154140-0x154472)
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) const TCHAR *__cdecl wcsstr(const TCHAR *Str, const TCHAR *SubStr);
 extern const TCHAR *__cdecl Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package);

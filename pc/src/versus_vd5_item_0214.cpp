@@ -1,11 +1,9 @@
 // Work item 0214: Versus RVA 0xe8ef0-0xe9025.
 // 0xe8ef0 and 0xe8f40 are UGameEngine methods (reflected vtable slots 10 and
 // 51): Serialize and CancelPending, as in Unreal Engine 2.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 

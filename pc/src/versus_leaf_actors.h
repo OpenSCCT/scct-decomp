@@ -5,15 +5,10 @@
 #ifndef VERSUS_LEAF_ACTORS_H
 #define VERSUS_LEAF_ACTORS_H
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int size_t;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
 
 template <class T> inline T Square(const T A) { return A * A; }
 

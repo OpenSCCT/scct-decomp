@@ -1,11 +1,7 @@
 // w4_item_0004.cpp -- AActor::execTweenAnim
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef DWORD UBOOL;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FGuid;
 struct FFrame;

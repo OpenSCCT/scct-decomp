@@ -3,10 +3,8 @@
 // order of the retail calls. Names come from the unit records (see the unit's identification).
 
 #include "versus_stock_class_objects.h"
-
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum ENativeConstructor { EC_NativeConstructor };
 

@@ -1,12 +1,8 @@
 // Work item 0070: Versus RVA 0x13c200 and 0x13c2c0 (VC7.0 /GL, linked /LTCG).
 // Projection/camera Z-bias helper functions taking FSceneNode*.
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);

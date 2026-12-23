@@ -4,14 +4,8 @@
 #ifndef VERSUS_SPOT_SHADOW_SETUP_H
 #define VERSUS_SPOT_SHADOW_SETUP_H
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 #pragma intrinsic(sqrt)

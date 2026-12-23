@@ -3,11 +3,8 @@
 #define VERSUS_LEVEL_POST_LOAD_LAYOUT_H
 
 #include "versus_perlin_noise.h"
-
-typedef unsigned char  BYTE;
-typedef unsigned short TCHAR;
-typedef unsigned long  DWORD;
-typedef DWORD          UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class UClass;
 

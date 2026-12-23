@@ -2,13 +2,8 @@
 // FDynamicLight::SampleIntensity (0x11e4f0) and its radial attenuation helper (0x11e460),
 // plus fast table-driven inverse-sqrt (0x11e860) and sqrt (0x11e890) helpers.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);

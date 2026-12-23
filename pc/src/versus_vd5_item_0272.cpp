@@ -2,12 +2,9 @@
 // link-time code generated object (Engine particle code); they are checked
 // with try_ltcg.py. Class and member names are neutral where the evidence
 // does not name them.
-typedef float FLOAT;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)

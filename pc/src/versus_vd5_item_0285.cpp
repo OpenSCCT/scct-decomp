@@ -5,10 +5,9 @@
 // All five were /GL objects linked with /LTCG (map or iterator in EAX/EDX/ESI).
 // The map's key/value types and the iterated classes are not named by any
 // string, so the names are neutral.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 enum { INDEX_NONE = -1 };
 
 class FMalloc

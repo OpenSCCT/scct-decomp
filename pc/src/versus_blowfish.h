@@ -2,10 +2,10 @@
 #ifndef VERSUS_BLOWFISH_H
 #define VERSUS_BLOWFISH_H
 
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned short WORD;
-typedef unsigned char BYTE;
 
 enum {
     BLOWFISH_ROUNDS = 16,

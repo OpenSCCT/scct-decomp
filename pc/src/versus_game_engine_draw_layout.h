@@ -2,15 +2,8 @@
 #ifndef VERSUS_GAME_ENGINE_DRAW_LAYOUT_H
 #define VERSUS_GAME_ENGINE_DRAW_LAYOUT_H
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef unsigned int BITFIELD;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class UClass;
 class UFunction;

@@ -1,10 +1,9 @@
 // Work item 0397: AProjector editor/attachment virtuals (RVA 0xa7850-0xa78ea).
 // Slot names follow Unreal Engine 2 AProjector (PostEditChange -> Detach(1); Attach()).
 // VirtualSlotN entries stand for engine virtual methods not used here.
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FVector { FLOAT X, Y, Z; };
 

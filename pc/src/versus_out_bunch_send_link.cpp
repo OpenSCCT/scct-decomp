@@ -4,12 +4,9 @@
 // The bodies are those of versus_vd9_item_0180.cpp. Here the copies retail keeps out of line are
 // marked noinline, so that SendBunch takes its arguments in retail's registers when a unit is
 // compiled with full inlining.
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 

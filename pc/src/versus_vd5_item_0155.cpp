@@ -7,13 +7,8 @@
 // 0xc6740 AProjector::execDetachProjector
 // Field names are guesses from UE2's AProjector where the offsets agree.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define NULL 0
 

@@ -4,12 +4,8 @@
 //   0x141070 UModel::GetRenderBoundingBox(const AActor *)
 //   0x1410d0 UnnamedModelContext constructor (neutral name; no vtable/string evidence)
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)

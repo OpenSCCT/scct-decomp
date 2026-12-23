@@ -1,9 +1,8 @@
 // Work item 0178: RVA 0xdfcb0, LTCG function (this in ESI).
 // Class and member names are neutral: no vtable label or string evidence.
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UnnamedNode_dfcb0 {
 public:

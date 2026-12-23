@@ -1,7 +1,7 @@
 // Work item 0330: Versus RVA 0x91300, AActor::SetOwner (LTCG: this in ESI, NewOwner in EBX).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 enum EName {

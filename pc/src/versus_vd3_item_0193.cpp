@@ -1,11 +1,9 @@
 // Work item 0193 (RVA 0x49cf0-0x49f3a): UObject script natives from UnScript.cpp:
 // execSaveConfig, execStaticSaveConfig, execGetEnum, execDynamicLoadObject_Fname
 // and execIsInState.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 class UClass;

@@ -11,12 +11,10 @@
 // `call [vtable+0x14]` (inlined MaybeDestroy -> DoDestroy) as a constant that
 // differs, because it compares the vtable's contents (stub pointers) with retail.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned short WORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
 typedef struct HWND__ *HWND;
 typedef unsigned int UINT, WPARAM;
 typedef long LONG, LPARAM, LRESULT;

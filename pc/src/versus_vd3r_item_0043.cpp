@@ -1,4 +1,6 @@
 #include "versus_unicows_thunks.h"
+#include "versus_build.h"
+#include "unreal_types.h"
 
 // Work item 0043 (LTCG retry): Versus RVA 0xa4f0-0xa725.
 // FFileManagerWindows directory helpers (UE2 FFileManagerWindows.h):
@@ -9,10 +11,6 @@
 // but its appAlloca still forces the EBP frame every function here has.
 // Identification: GetLastError checks against ERROR_ALREADY_EXISTS (0xb7) and
 // ERROR_FILE_NOT_FOUND (2), "." / ".." skip and FILE_ATTRIBUTE_DIRECTORY.
-
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
-typedef DWORD UBOOL;
 
 #define NULL 0
 #define INVALID_HANDLE_VALUE ((HANDLE)-1)

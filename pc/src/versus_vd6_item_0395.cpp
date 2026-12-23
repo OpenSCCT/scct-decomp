@@ -5,13 +5,7 @@
 #include "versus_build.h"
 #include "unreal_object.h"
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
 
 extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 #pragma intrinsic(memset)

@@ -1,8 +1,7 @@
 // versus_tex_panner_matrix.cpp -- UTexPanner's texture matrix
 
-typedef int INT;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) double floor(double);
 

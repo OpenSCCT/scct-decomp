@@ -2,9 +2,9 @@
 //
 // The body follows the unit versus-vd-f6b0. Retail calls it from many places, too many to inline;
 // noinline stands for the callers this link does not have. Never a unit of its own.
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern DWORD GCRCTable[256];
 inline TCHAR appToUpper(TCHAR Ch) { return Ch < 'a' || Ch > 'z' ? Ch : TCHAR(Ch + 'A' - 'a'); }

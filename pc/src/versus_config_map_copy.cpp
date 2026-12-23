@@ -3,13 +3,8 @@
 // The classes are those of versus_config_maps.h, with the array base's constructor and destructor
 // spelled out. Retail keeps the members marked noinline out of line.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc {
 public:

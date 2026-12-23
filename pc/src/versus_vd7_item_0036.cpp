@@ -1,11 +1,8 @@
 // w4_item_0036.cpp -- Versus work item 0036: AGameInfo script natives (0x129ab0-0x129e5f)
-#pragma pack(push, 4)
+#include "versus_build.h"
+#include "unreal_types.h"
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#pragma pack(push, 4)
 
 extern "C" __declspec(dllimport) const TCHAR *__cdecl wcsstr(const TCHAR *String, const TCHAR *Find);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsncpy(TCHAR *Dest, const TCHAR *Src, unsigned int Count);

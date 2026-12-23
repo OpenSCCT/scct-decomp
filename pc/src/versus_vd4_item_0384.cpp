@@ -9,13 +9,9 @@
 // Layout: FLazyLoader vtable 0x00, SavedAr 0x04, SavedPos 0x08, TArray 0x0c.
 // FArchive slots: Serialize +0x04, CountBytes +0x14, Tell +0x28, Seek +0x3c,
 // DetachLazyLoader +0x44 (Versus has two extra slots before Seek).
-typedef unsigned short TCHAR;
-typedef unsigned short _WORD;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

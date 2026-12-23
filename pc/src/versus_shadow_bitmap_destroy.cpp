@@ -1,8 +1,7 @@
 // versus_shadow_bitmap_destroy.cpp -- UShadowBitmapMaterial::Destroy (0xe3840), vtable slot 9
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 class FMalloc {

@@ -4,10 +4,9 @@
 // FMipmap layout: FMipmapBase 0x00-0x0d (DataPtr, USize, VSize, UBits, VBits),
 // TLazyArray<BYTE> DataArray at 0x10 (FLazyLoader vtable 0x10, SavedAr 0x14,
 // SavedPos 0x18, TArray<BYTE> Data/ArrayNum/ArrayMax at 0x1c/0x20/0x24).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

@@ -4,14 +4,10 @@
 // - 0x12fce0: APawn::PlayerControlled (vc70 /O2 /Gy)
 // - 0x12fd00: AActor::Tick (ltcg /O2 /Gy)
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
 
 enum EName
 {

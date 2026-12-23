@@ -5,12 +5,9 @@
 // element (Position, Normal, Color, U, V, U2, V2) matches UE2's
 // FUntransformedVertex used by the neighbouring UVertexBuffer; Color is
 // serialized as one 4-byte value here, so it is declared as a DWORD.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #pragma pack(push, 4)
 

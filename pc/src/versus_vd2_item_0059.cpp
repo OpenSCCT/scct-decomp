@@ -1,11 +1,9 @@
 /* Work item 0059: TArray destructors and Min<DOUBLE> (Unreal Engine 2 UnTemplate.h shapes).
    FArray::Remove is the published remove_array (0x119c0); the two-field array whose
    Remove is remove_simple_array (0x11aa0) has no recovered name: FSimpleArray is neutral. */
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef double DOUBLE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

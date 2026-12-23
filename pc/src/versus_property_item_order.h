@@ -10,11 +10,12 @@
 
 #include "versus_property_core.h"
 #include "versus_property_classes.h"
+#include "versus_build.h"
+#include "unreal_types.h"
 
 typedef unsigned __int64 QWORD;
 typedef unsigned int UINT;
 typedef long LONG;
-typedef DWORD BITFIELD;
 typedef struct HWND__ *HWND;
 typedef struct HDC__ *HDC;
 typedef struct HBRUSH__ *HBRUSH;

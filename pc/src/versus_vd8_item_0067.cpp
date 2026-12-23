@@ -5,8 +5,8 @@
 // Neutral names are used for structs/functions without retail symbol evidence.
 
 #include "versus_mem_stack.h"
+#include "versus_integer_types.h"
 
-typedef signed short SWORD;
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 

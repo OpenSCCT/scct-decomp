@@ -5,15 +5,10 @@
 #ifndef VERSUS_SHADOW_BITMAP_RENDER_H
 #define VERSUS_SHADOW_BITMAP_RENDER_H
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
-typedef unsigned int BITFIELD;
 
 #include "versus_texture_format.h"
 

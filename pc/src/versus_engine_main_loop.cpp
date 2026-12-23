@@ -7,13 +7,10 @@
 // UNFINISHED: the frame function and the destructor are context for the loop here, not units.
 // Retail's frame function has the same code in a frame that is not aligned for its doubles, and
 // its destructor also releases two arrays, at 0x38 and 0x44.
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #pragma pack(push, 4)
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
 typedef void *HANDLE;
 
 struct LARGE_INTEGER { DWORD LowPart; INT HighPart; };

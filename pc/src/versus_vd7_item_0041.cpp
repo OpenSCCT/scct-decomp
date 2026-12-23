@@ -2,13 +2,10 @@
 // Actor/Mover physics: AMover::performPhysics, AActor::performPhysics,
 // AActor::fixedTurn, AActor::FindSlopeRotation, ASPawnAttaque::FindSlopeRotation.
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
 
 #define NULL 0
 #define PI 3.1415926535897932f

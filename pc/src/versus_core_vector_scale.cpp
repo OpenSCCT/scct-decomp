@@ -1,7 +1,7 @@
 // versus_core_vector_scale.cpp -- UObject vector *= float script native (Core)
-typedef unsigned char BYTE;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define RESULT_DECL void *const Result
 
 class UObject;

@@ -6,12 +6,10 @@
 //   0x40430 UObject event 0x13d    LTCG: this in ESI (neutral name)
 //   0x40450 UObject::IsProbing     plain thiscall (vc70 /O2 /Gy)
 //   0x404a0 UStruct::StructCompare LTCG: this in EAX, B in EBX
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #pragma pack(push, 4)
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
 typedef unsigned __int64 QWORD;
 
 extern TCHAR GEmptyTCHAR[]; // 0x10c10928, the empty string ""

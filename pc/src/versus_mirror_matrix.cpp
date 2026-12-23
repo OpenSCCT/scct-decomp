@@ -1,7 +1,7 @@
 // versus_mirror_matrix.cpp -- the matrix that mirrors a scene by a plane
-typedef int INT;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 

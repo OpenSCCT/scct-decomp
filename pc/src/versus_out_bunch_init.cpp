@@ -1,12 +1,8 @@
 // versus_out_bunch_init.cpp -- FOutBunch::Init and FBitWriter::Reset (Versus 0x14a5e0, 0x14a6f0).
 // Both expand the Win32 appMemzero of versus_app_memzero.h, which retail wrote in assembly.
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum { MAX_BUNCH_OVERHEAD_BITS = 0x51 };
 enum { RELIABLE_BUFFER = 128 };

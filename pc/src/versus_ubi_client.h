@@ -276,7 +276,7 @@ public:
     FUbiStats();
     virtual ~FUbiStats();
     FString GetLanguage();
-    INT ParseAddress(const ANSICHAR *Address, struct FWebAddress *Out);
+    UBOOL ParseAddress(const ANSICHAR *Address, struct FWebAddress *Out);
 
     INT Friend;                    // the last one whose status changed
     INT unk_8[3];                  // the room, the group and the lobby of the player asked for

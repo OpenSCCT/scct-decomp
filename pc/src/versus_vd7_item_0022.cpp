@@ -1,9 +1,7 @@
 // w4_item_0022.cpp -- Versus AActor network/platform script natives (RVA 0x126630-0x12675e)
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #define RESULT_DECL void *const Result
 

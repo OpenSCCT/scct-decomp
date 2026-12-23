@@ -1,4 +1,6 @@
 #include "versus_unicows_thunks.h"
+#include "versus_build.h"
+#include "unreal_types.h"
 
 // Work item 0055 (LTCG retry): Core Windows platform helpers (UnVcWin32.cpp in UE2).
 // appClipboardCopy (0xdc40), appClipboardPaste (0xdc90), appLaunchURL (0xdf20),
@@ -6,10 +8,6 @@
 // linker gave them register calling conventions (Str in EDI; Parms in EAX, Error/URL in ECX).
 // __declspec(noinline) stands in for retail call sites the LTCG inliner declined.
 
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
-typedef unsigned char BYTE;
-typedef DWORD UBOOL;
 typedef void *HGLOBAL;
 
 extern "C" __declspec(dllimport) HWND __stdcall GetActiveWindow();

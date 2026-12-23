@@ -11,12 +11,9 @@
 //   0xc24c0 operator<<(FArchive&, UnnamedSerial_90&), Ar in ESI, value in EAX;
 //           only serialised when the archive is not persistent.
 // Names are neutral where no strings or vtable labels identify the class.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 class FName { public: INT Index; };

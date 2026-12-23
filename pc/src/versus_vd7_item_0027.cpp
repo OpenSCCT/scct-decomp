@@ -2,12 +2,9 @@
 // AActor script native functions: execSetRelativeRotation, execAttachToBone,
 // execDetachFromBone, execSetOwner (VC7.0 /GL, linked /LTCG).
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 extern "C" double __cdecl sqrt(double);

@@ -1,9 +1,8 @@
 // Work item 0269: UParticleEmitter methods (Versus RVA 0xf8de0-0xf9203).
 // Field names are guesses from the layout; offsets are retail.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 

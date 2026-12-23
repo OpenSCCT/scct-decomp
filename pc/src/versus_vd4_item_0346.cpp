@@ -2,10 +2,9 @@
 // Retail 0x10cc2800 is UMaterial's class object; the iterator constructor is
 // TObjectIterator<UMaterial> at RVA 0x99290 (link convention: this in ESI);
 // the destructor is the folded empty `ret 4` at RVA 0x4a550 (this on stack).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UClass;
 

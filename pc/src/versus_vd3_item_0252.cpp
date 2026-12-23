@@ -5,15 +5,10 @@
 // EAX, ECX, EDX, so Locked is defined here too so the linker sees its body.
 
 #include "d3d8_viewport.h"
+#include "versus_build.h"
+#include "unreal_types.h"
 
-typedef unsigned short TCHAR;
-typedef int INT;
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef unsigned char BYTE;
 typedef unsigned short WORD;
 typedef long HRESULT;
 typedef struct HWND__ *HWND;

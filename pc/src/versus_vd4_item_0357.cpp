@@ -9,11 +9,8 @@
 // 0x9d9d0 TArray<FESBRecord28>::operator=      (28-byte element)
 // Element type names are neutral guesses; layouts and comparisons are retail.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define SMALL_NUMBER 1.e-8f
 

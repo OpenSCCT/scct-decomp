@@ -4,11 +4,9 @@
 //   FElement_c1f20 (0x3c bytes): INT, object reference, INT, then a 0x30-byte
 //     sub-record serialized by 0xc2d50.
 //   FElement_c2040 (0x44 bytes): serialized as a whole by 0xc23e0.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 

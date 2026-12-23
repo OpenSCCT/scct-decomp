@@ -5,12 +5,9 @@
 // clean-up destroys the points through TArray's own destructor, so the member is a plain TArray.
 // versus_geometric_build_node.h derives a class for it, so this file declares the classes itself.
 // Every class and member name is invented.
-typedef int INT;
-typedef int UBOOL;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc {
 public:

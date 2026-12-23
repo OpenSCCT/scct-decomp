@@ -3,10 +3,9 @@
 // unnamed neighbours. The one-character strings live in writable .data in
 // retail (VC7.0 keeps literals there), so they are declared as externs named
 // after their text; each literal is a separate copy, hence the numbered names.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);

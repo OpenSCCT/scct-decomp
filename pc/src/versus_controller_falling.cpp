@@ -1,10 +1,7 @@
 // versus_controller_falling.cpp -- whether a controller lets its pawn step off a ledge
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned int BITFIELD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum { LATENT_MoveToward = 503 };   // name inferred: the move whose target is MoveTarget
 enum { PHYS_Falling = 2 };

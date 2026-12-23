@@ -2,8 +2,9 @@
 // Neutral names: no symbol evidence. Each tests whether an object's
 // referenced record (+0x24) is the global record, or its counter (+0x110)
 // is a multiple of the global record's period (+0x10c).
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct UnnamedRecord_f8d10
 {

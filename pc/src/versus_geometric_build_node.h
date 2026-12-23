@@ -5,12 +5,8 @@
 #ifndef VERSUS_GEOMETRIC_BUILD_NODE_H
 #define VERSUS_GEOMETRIC_BUILD_NODE_H
 
-typedef int INT;
-typedef int UBOOL;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc {
 public:

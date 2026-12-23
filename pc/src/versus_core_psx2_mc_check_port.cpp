@@ -1,9 +1,8 @@
 // versus_core_psx2_mc_check_port.cpp -- UObject PSX2McCheckPort script native (Core)
 // A PlayStation 2 memory-card native: on PC it reads its two out parameters and returns 0.
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define RESULT_DECL void *const Result
 
 class UObject;

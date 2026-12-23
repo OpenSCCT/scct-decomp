@@ -2,14 +2,10 @@
 //   0x1505e0: FBspStencilDrawList::Render (VC7.0 /GL, linked /LTCG)
 //   0x150820: HBspSurf::IsA (VC7.0)
 
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int size_t;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
 typedef unsigned __int64 QWORD;
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);

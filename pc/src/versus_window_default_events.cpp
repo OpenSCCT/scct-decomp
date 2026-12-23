@@ -4,11 +4,9 @@
 // layouts are those of versus_window_control_events.h and versus_property_items.h; slots without
 // a known name are numbered.
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef struct HWND__ *HWND;
 
 extern "C" {

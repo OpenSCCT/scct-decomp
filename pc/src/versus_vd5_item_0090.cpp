@@ -5,9 +5,8 @@
 // are named after their RVAs; field names follow UE2 AActor (Location,
 // PrePivot, Rotation) by layout.
 
-typedef unsigned char BYTE;
-typedef float FLOAT;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector
 {

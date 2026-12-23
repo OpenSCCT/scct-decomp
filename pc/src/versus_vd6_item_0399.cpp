@@ -4,13 +4,10 @@
 // ALevelInfo::execGetLevelSettings (0x122ce0),
 // ALevelInfo::execGetLocalPlayerController (0x122e20).
 
-#pragma pack(push, 4)
+#include "versus_build.h"
+#include "unreal_types.h"
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#pragma pack(push, 4)
 
 #define NULL 0
 

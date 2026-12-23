@@ -3,10 +3,9 @@
 // FRotationMatrix takes this in ESI and the rotator in EDI, the FMatrix
 // constructor this in EAX, InZ in EDX, InW in ECX (InX/InY pushed), and
 // FMatrix::operator* the result in EAX, this in EDX, Other in ECX.
-typedef int INT;
-typedef float FLOAT;
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #define PI 3.1415926535897932f
 

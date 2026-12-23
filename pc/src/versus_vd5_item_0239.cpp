@@ -1,10 +1,8 @@
 // Work item 0239: Versus RVA 0xf1110-0xf1491.
 // Retail compiled this unit with VC7.0 /GL and linked it with /LTCG.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 template<class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 

@@ -9,12 +9,8 @@
 // (0x1122a0) are near misses (FPlane temp / zero-register allocation, and the
 // register LTCG picks for the 0x112ab0 Points argument).
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FColor
 {

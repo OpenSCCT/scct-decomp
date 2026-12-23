@@ -2,10 +2,9 @@
 // 0x10bd60 is TArray<T>::RemoveItem for a 4-byte element (array in EDI).
 // 0x10bda0 constructs an unidentified FArray-derived container with an
 // initial capacity of 4 sixteen-byte elements (neutral name).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

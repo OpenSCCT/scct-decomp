@@ -2,10 +2,9 @@
 //
 // UActorChannel::ReceivedNak (0xe08a0), vtable slot 24, marks every property that was last sent
 // in the lost packet as dirty again.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc {
 public:

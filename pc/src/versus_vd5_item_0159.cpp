@@ -5,9 +5,9 @@
 //           neutral.
 //   0xc9810 AShadowProjector virtual (vtable slot 78) that calls the
 //           AProjector version, then sets flag 0x40 on the object at +0x464.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

@@ -6,11 +6,8 @@
 #ifndef VERSUS_D3D_SET_LIGHT_H
 #define VERSUS_D3D_SET_LIGHT_H
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef int UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #include "versus_app_memzero.h"
 

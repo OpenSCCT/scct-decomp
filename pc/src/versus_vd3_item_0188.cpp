@@ -1,10 +1,8 @@
 // Work item 0188 (RVA 0x483d0-0x48975): UObject string operator natives
 // execConcat_StrStr, execAt_StrStr, execLess/Greater/LessEqual/GreaterEqual_StrStr.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *, const TCHAR *);
 

@@ -3,10 +3,9 @@
 // every element, then FArray::Empty(sizeof(T), Slack). After LTCG `this` is in
 // ESI and Slack on the stack (ret 4). The element types are not recovered and
 // carry neutral names after their size; their destructors live elsewhere.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

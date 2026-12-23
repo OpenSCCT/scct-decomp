@@ -4,11 +4,8 @@
 // and the modifier fields follow the UE2 FTexModifierInfo. Other class and field
 // names are neutral.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FMatrix
 {

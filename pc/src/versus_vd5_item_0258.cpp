@@ -1,8 +1,7 @@
 // Work item w3 0258: RVA 0xf5250-0xf582c (LTCG-compiled object).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {
@@ -224,7 +223,6 @@ void UnnamedClass_f5250::EmptyLists()
 
 // ---------------------------------------------------------------------------
 // ULevel (Engine). Only the members this module touches are laid out.
-typedef unsigned char BYTE;
 enum EName { NAME_None };
 struct FName
 {

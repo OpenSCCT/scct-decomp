@@ -2,10 +2,10 @@
 // Class name from the reflected vtable (UD3DRenderDevice@30c1f0); field names
 // are inferred from use (PCI vendor/device ids, DirectDraw video memory query).
 
-typedef unsigned long DWORD;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef long HRESULT;
-typedef DWORD UBOOL;
 
 #include "campaign_import_GUID.h"
 

@@ -5,12 +5,9 @@
 // The bodies are those of the units recorded at 0xf6b0, 0x159d0, 0x17630, 0x1ff70 and 0x3b590.
 // Retail calls each from many places; noinline stands for the callers this link does not have.
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 enum EName { NAME_None = 0 };
 enum EFindName { FNAME_Find = 0, FNAME_Add = 1, FNAME_Intrinsic = 2 };

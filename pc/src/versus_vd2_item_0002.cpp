@@ -2,10 +2,8 @@
 // Layout and vtable order follow UE2's FArchive: vtable[1] Serialize,
 // vtable[10] Tell, vtable[11] TotalSize, ArIsLoading at +0x10.
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum { INDEX_NONE = -1 };
 

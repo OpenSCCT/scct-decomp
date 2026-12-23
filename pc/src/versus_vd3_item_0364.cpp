@@ -2,10 +2,9 @@
 // Two out-of-line TArray<T> destructors compiled /GL (this on the stack,
 // ret 4): element size 8 (RVA 0xa28e0) and element size 200 (RVA 0xa2960).
 // Element types are unknown; neutral names are used.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

@@ -9,13 +9,10 @@
 //           array in EBX.
 //  0x109e10 UnnamedClass_109e10 constructor (vtable 0x10c03b80), this in EAX.
 // Element and class names are neutral: nothing in the binary names them.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef short SWORD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
+
 typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)

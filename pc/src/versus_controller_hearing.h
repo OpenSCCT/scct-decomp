@@ -5,13 +5,9 @@
 #ifndef VERSUS_CONTROLLER_HEARING_H
 #define VERSUS_CONTROLLER_HEARING_H
 
-typedef unsigned char BYTE;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 enum { INDEX_NONE = -1 };
 

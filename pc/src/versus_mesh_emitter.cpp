@@ -2,10 +2,9 @@
 //
 // UMeshEmitter and the two overridden names come from the class registration and from the parent
 // class' recorded methods. Members without evidence are named by offset.
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

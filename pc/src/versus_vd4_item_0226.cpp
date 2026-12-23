@@ -6,11 +6,9 @@
 // Bit 31 of PropertyFlags selects an 8-byte array header (Data, Num) instead
 // of the 12-byte FArray (Data, Num, Max); the name CPF_CompactArray is ours.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef short SWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 #define CPF_CompactArray 0x80000000
 

@@ -1,12 +1,8 @@
 // Work item 0383: Versus RVA 0x11b4b0, ULevel::FarMoveActor.
 // Compiled with VC7.0 /GL and linked with /LTCG.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum EName { NAME_None = 0 };
 enum ENetMode { NM_Standalone = 0, NM_DedicatedServer = 1, NM_ListenServer = 2, NM_Client = 3 };

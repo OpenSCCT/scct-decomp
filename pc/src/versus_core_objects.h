@@ -5,15 +5,9 @@
 #ifndef VERSUS_CORE_OBJECTS_H
 #define VERSUS_CORE_OBJECTS_H
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 enum { INDEX_NONE = -1 };
 

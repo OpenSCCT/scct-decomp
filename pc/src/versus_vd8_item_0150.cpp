@@ -1,12 +1,7 @@
 // w4_item_0150.cpp -- Versus UGUITitleBar::Draw and UGUISplitter::Draw (RVA 0x15f160-0x15f343)
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 

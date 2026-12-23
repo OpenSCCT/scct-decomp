@@ -2,8 +2,7 @@
 
 #include "versus_mem_stack.h"
 #include "versus_level_trace_vector.h"
-
-typedef short SWORD;
+#include "versus_integer_types.h"
 
 template <class T> inline T Abs(const T A) { return (A < (T)0) ? -A : A; }
 template <class T> inline T Square(const T A) { return A * A; }

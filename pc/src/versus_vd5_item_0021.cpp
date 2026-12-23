@@ -3,12 +3,9 @@
 // reaches (ReadToken, the number-marker helper, StaticFindObject,
 // UStruct::IsChildOf, UObject::GetFullName and FOutputDevice::Logf) use
 // link-time register conventions; their stand-in bodies sit at the end.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 // Event names passed to Logf; the FName indices 0x237 / 0x246 are not
 // identified, so the enumerator names are neutral.

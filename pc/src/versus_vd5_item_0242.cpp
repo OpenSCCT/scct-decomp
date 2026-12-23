@@ -1,10 +1,8 @@
 // Work item 0242 (wave 3): Versus RVA 0xf1f20-0xf21c8.
 // AController::execGotoState and five script event thunks (LTCG, this in ESI).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 class UObject;

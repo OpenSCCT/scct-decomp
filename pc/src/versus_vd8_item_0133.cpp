@@ -1,12 +1,7 @@
 // w4_item_0133.cpp -- Versus RVA 0x1591e0 (UGUIComponent::ActualTop)
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FArray
 {

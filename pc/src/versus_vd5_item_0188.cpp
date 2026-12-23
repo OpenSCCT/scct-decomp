@@ -1,8 +1,9 @@
 // RVA 0xe1e50: operator= of an unidentified struct (neutral name) holding a
 // TArray<BYTE> at 0x40 and two WORD fields at 0x4c/0x4e. LTCG: this in EBX.
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned short WORD;
-typedef unsigned char BYTE;
 
 void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 

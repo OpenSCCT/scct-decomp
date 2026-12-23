@@ -8,11 +8,8 @@
 // FRecord2C / FRecord3C / FRecord1C are neutral names: element types recovered only from
 // their sizes and destructors (0x6200 destroys three FStrings; 0x1f720 destroys five).
 
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum { INDEX_NONE = -1 };
 enum { CLASS_IsAUProperty = 0x8000 };

@@ -6,11 +6,8 @@
 // all but operator=(const TCHAR *) to the ordinary convention, as retail does.
 
 #include <stdarg.h>
-
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc {
 public:

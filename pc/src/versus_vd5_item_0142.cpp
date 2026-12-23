@@ -7,13 +7,9 @@
 // root Driver_c2830; 0xc2a80 with /O2 /Gy /Ob1 and root Driver_c2a80.
 // 0xc2710 (the record that owns all of these) is not done: it calls six
 // serializers outside this item whose register conventions need their bodies.
-typedef unsigned short TCHAR;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #pragma pack(push, 4)
 

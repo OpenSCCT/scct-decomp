@@ -3,13 +3,9 @@
 //   0x143590 UModel::ConvexVolumeMultiCheck
 // Compiled with VC7.0 /GL and linked with /LTCG.
 
-typedef unsigned char BYTE;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 #define INDEX_NONE -1
 #define PF_Invisible 0x00000001

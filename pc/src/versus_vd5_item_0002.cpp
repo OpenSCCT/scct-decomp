@@ -2,12 +2,9 @@
 // FFileManagerGeneric::Copy (UE2 FFileManagerGeneric.h) with SCCT's .uz2
 // compress/decompress modes (zlib compress/uncompress).
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned long uLong;
 
 extern "C" int __cdecl compress(BYTE *dest, uLong *destLen, const BYTE *source, uLong sourceLen);

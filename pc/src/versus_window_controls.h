@@ -9,12 +9,10 @@
 #ifndef VERSUS_WINDOW_CONTROLS_H
 #define VERSUS_WINDOW_CONTROLS_H
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned short WORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
 typedef struct HWND__ *HWND;
 typedef unsigned int UINT, WPARAM;
 typedef long LONG, LPARAM, LRESULT;

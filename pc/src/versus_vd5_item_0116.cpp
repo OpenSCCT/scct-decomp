@@ -1,11 +1,9 @@
 // USkeletalMeshInstance channel helpers (RVA 0xb5ac0, 0xb5b90).
 // Reflected vtable USkeletalMeshInstance@30a048 slots 53 and 54.
 // Method names follow UE2 SetAnimFrame; slot names other than the reflected ones are assumed.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }

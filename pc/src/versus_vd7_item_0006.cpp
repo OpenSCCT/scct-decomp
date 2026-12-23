@@ -4,11 +4,9 @@
 //   USkeletalMeshInstance::AddAnimLinkup (0xb6d10): this in EBX, two stack arguments.
 // The native functions themselves keep thiscall because they are registered in GNatives.
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef void *HMeshAnim;
 
 #define RESULT_DECL void *const Result

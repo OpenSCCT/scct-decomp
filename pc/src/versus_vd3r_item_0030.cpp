@@ -8,12 +8,11 @@
 // The wrappers GetWindowsDirectoryX etc. must be extern "C": under /GX the compiler
 // then treats InitLauncherPaths as non-throwing and drops the last EH state store
 // in the constructor, as retail does.
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef int BOOL, INT, INT_PTR;
-typedef unsigned long DWORD;
 typedef unsigned short WORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
 typedef struct HWND__ *HWND;
 typedef unsigned int UINT, WPARAM;
 typedef long LONG, LPARAM, LRESULT;

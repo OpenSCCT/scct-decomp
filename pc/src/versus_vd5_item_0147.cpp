@@ -5,10 +5,9 @@
 //   0xc3f50 TArray<UnnamedItem_c3f50>::~TArray      (this on stack)
 //   0xc3fc0 TArray<UnnamedItem_c3f50>::Remove       (Index in EBX)
 // Class names for 0xc3e70/0xc3f50 are neutral: no vtable label or string names them.
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

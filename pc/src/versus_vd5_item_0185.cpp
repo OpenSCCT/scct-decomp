@@ -1,9 +1,8 @@
 // Work item 0185: Versus RVA 0xe1b50-0xe1c52. All five functions come from an
 // LTCG object (register calling conventions), matched with try_ltcg.py.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef short SWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 enum EName { NAME_None };
 struct FName

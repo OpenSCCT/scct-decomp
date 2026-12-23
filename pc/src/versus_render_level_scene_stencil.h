@@ -2,14 +2,10 @@
 #ifndef VERSUS_BSP_LIGHT_DRAW_LISTS_H
 #define VERSUS_BSP_LIGHT_DRAW_LISTS_H
 
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned short WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
 typedef unsigned __int64 QWORD;
 
 #define NULL 0

@@ -4,8 +4,7 @@
 // Names marked (invented) follow their use here.
 #include "versus_build.h"
 #include "unreal_types.h"
-
-typedef short SWORD;
+#include "versus_integer_types.h"
 
 enum { INDEX_NONE = -1 };
 

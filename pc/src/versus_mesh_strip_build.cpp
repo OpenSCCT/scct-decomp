@@ -4,7 +4,7 @@
 
 extern "C" int __cdecl printf(const char *Format, ...);
 
-// The three functions before IsMarked are recorded from other files. The original defined them
+// The three functions before GetNextIndex are recorded from other files. The original defined them
 // ahead of Build in one file: the compiler then knows that calls to them change no memory.
 
 // MeshStriper::FindEdge
@@ -57,12 +57,6 @@ bool MeshStrip::HasNewVertex(MeshFaceList &Faces, MeshFace *Face)
             return false;
     }
     return true;
-}
-
-// IsMarked: whether a strip already has Face, or this trial has.
-static inline bool IsMarked(const MeshStrip &Strip, const MeshFace *Face)
-{
-    return Face->StripId >= 0 || (Strip.TrialId >= 0 && Face->TrialId == Strip.TrialId);
 }
 
 // GetNextIndex: the vertex of Face that is not one of the last two in Vertices.
@@ -127,13 +121,13 @@ void MeshStrip::Build(MeshEdgeList &Edges, MeshFaceList &)
     int Last0 = V1;
     int Last1 = V2;
     MeshFace *Next = MeshStriper::GetOtherFace(Edges, Last0, Last1, Start.Face);
-    while (Next && !IsMarked(*this, Next)) {
+    while (Next && !IsMarked(Next)) {
         int New0 = Last1;
         int New1 = GetNextIndex(Vertices, Next);
         MeshFace *After = MeshStriper::GetOtherFace(Edges, New0, New1, Next);
-        if (!After || IsMarked(*this, After)) {
+        if (!After || IsMarked(After)) {
             MeshFace *Turned = MeshStriper::GetOtherFace(Edges, Last0, New1, Next);
-            if (Turned && !IsMarked(*this, Turned)) {
+            if (Turned && !IsMarked(Turned)) {
                 MeshFace *Repeated = new MeshFace(Last0, Last1, Last0);
                 Forward.push_back(Repeated);
                 MarkFace(Repeated);
@@ -161,13 +155,13 @@ void MeshStrip::Build(MeshEdgeList &Edges, MeshFaceList &)
     Last0 = V1;
     Last1 = V0;
     Next = MeshStriper::GetOtherFace(Edges, Last0, Last1, Start.Face);
-    while (Next && !IsMarked(*this, Next) && HasNewVertex(AllFaces, Next)) {
+    while (Next && !IsMarked(Next) && HasNewVertex(AllFaces, Next)) {
         int New0 = Last1;
         int New1 = GetNextIndex(Vertices, Next);
         MeshFace *After = MeshStriper::GetOtherFace(Edges, New0, New1, Next);
-        if (!After || IsMarked(*this, After)) {
+        if (!After || IsMarked(After)) {
             MeshFace *Turned = MeshStriper::GetOtherFace(Edges, Last0, New1, Next);
-            if (Turned && !IsMarked(*this, Turned)) {
+            if (Turned && !IsMarked(Turned)) {
                 MeshFace *Repeated = new MeshFace(Last0, Last1, Last0);
                 Backward.push_back(Repeated);
                 MarkFace(Repeated);

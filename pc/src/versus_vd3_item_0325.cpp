@@ -1,10 +1,7 @@
 // Work item 0325: Versus RVA 0x8fc90 (APlayerReplicationInfo vtable slot 36).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef float FLOAT;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum EName { NAME_None = 0 };
 class FName {

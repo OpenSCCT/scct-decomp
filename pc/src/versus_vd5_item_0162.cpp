@@ -9,11 +9,9 @@
 //   FOutputDevice::Logf (0x118d0): this in EBX.
 // Callees defined below the unit exist only so the link gives them their
 // retail conventions; they are not part of this unit.
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef char *va_list;
 
 class FMalloc

@@ -1,12 +1,9 @@
 // Work item 0223: Versus RVA 0x55560-0x5578d (Core UnProp.cpp).
 // UClassProperty::Serialize/ImportText, UNameProperty::Identical/ExportTextItem/
 // ImportText, UStrProperty::Link. Names follow Unreal Engine 2 (vtable labels).
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum EName { NAME_None = 0 };
 enum EFindName { FNAME_Find = 0, FNAME_Add = 1 };

@@ -4,6 +4,9 @@
 // Verified with try_ltcg.py /O2 /Gy and all three Driver_* functions as --root.
 
 // UnnamedClass_4bc0: neutral name (see versus_vd2_item_0007.cpp).
+#include "versus_build.h"
+#include "unreal_types.h"
+
 class UnnamedClass_4bc0
 {
 public:
@@ -67,11 +70,6 @@ UnnamedClass_4bc0* UnnamedCast_e5b30(UnnamedClass_4bc0* Src)
 // ---------------------------------------------------------------------------
 // RVA 0xe5b80: TLazyArray<BYTE> serialisation (UE2 UnTemplate.h shape, with
 // SCCT's version 0xaf format and a GUglyHackFlags bit that loads at once).
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef int INT;
-typedef DWORD UBOOL;
-typedef unsigned short TCHAR;
 
 struct FCompactIndex { INT Value; };
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))

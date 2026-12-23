@@ -1,12 +1,10 @@
 // Work item 0073: FStaticMeshPointCheck constructor and plane check (Versus RVA 0x141400, 0x141460).
 // Both functions were compiled with VC7.0 /GL and linked with /LTCG.
 
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
 
 class AActor;
 class UPrimitive {};

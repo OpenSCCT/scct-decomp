@@ -3,11 +3,8 @@
 // The bodies of versus_vd2_item_0081.cpp with a string destructor that lives elsewhere, so that
 // the string class can be linked in beside it. Never a unit of its own.
 
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc
 {

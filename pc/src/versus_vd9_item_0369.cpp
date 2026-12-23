@@ -8,10 +8,9 @@
 //  0x117c00  FMirrorSceneNode::FMirrorSceneNode (vtable 0x10c03654, ParentSurf
 //            at 0x1d8)
 // The class names follow UE2; retail's vtables are not labelled.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 

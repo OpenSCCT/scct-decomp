@@ -1,9 +1,5 @@
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef float FLOAT;
-typedef DWORD UBOOL;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 

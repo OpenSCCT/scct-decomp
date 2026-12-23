@@ -1,4 +1,6 @@
 #include "versus_unicows_thunks.h"
+#include "versus_build.h"
+#include "unreal_types.h"
 
 // Work item 0035 (LTCG retry): Versus RVA 0x8930.
 // A window helper that packs two values and a string into a parameter block
@@ -6,9 +8,6 @@
 // Class name unknown: UnnamedClass_8930 is a neutral name.
 // Retail built this unit with /GL and linked with /LTCG; FString::operator=
 // (0x4750) is reached with this in ESI and Other in EDI.
-
-typedef unsigned short TCHAR;
-typedef DWORD UBOOL;
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 void appMemcpy(void *Dest, const void *Src, INT Count);

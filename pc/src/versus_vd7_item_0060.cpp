@@ -1,11 +1,8 @@
 // Work item 0060: Versus RVA 0x1357f0-0x135a76 (6 functions).
 // Neutral names are used where no retail symbol or string identifies a type.
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum { INDEX_NONE = -1 };
 enum { DEFAULT_ALIGNMENT = 8 };

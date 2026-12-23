@@ -1,9 +1,7 @@
 // Work item 0322: AActor virtuals and helpers, RVA 0x8ee50-0x8f004.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 // UE2 Core template.

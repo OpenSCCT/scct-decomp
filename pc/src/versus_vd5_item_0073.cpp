@@ -3,10 +3,9 @@
    Remove's Index in EDI). FArray::Remove is the published remove_array (0x119c0).
    The element types have no recovered names: Element_a8c70, Element_a8d90, Inner_c0e20
    and Pair_a8df0 are neutral. */
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 

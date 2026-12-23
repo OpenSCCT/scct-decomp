@@ -1,8 +1,9 @@
 // versus_level_exec_controller_link.cpp -- the class test at 0xf8d10, linked in as context
 //
 // The body of the recorded unit in versus_vd5_item_0268.cpp, under the level's own types.
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UClass {
 public:

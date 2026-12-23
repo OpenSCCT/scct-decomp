@@ -1,9 +1,8 @@
 // Work item 0352: Versus RVA 0x9a6b0-0x9a84a.
 // Class names are neutral except UESBPatch (from the reflected vtable label).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FVector { FLOAT X, Y, Z; };
 

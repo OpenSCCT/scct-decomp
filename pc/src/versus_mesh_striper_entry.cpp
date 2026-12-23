@@ -1,24 +1,8 @@
 // versus_mesh_striper_entry.cpp -- the function a program calls to turn a triangle list into strips
 
+#include "versus_mesh_primitive_group.h"
 #include "versus_mesh_striper.h"
 #include "versus_mesh_striper_settings.h"
-
-enum MeshPrimitiveType { MESH_TriangleList, MESH_TriangleStrip };
-
-// One draw call: its primitive type and its vertex indices.
-struct MeshPrimitiveGroup {
-    MeshPrimitiveGroup() : Type(MESH_TriangleStrip), IndexCount(0), Indices(0) {}
-    ~MeshPrimitiveGroup()
-    {
-        if (Indices)
-            delete[] Indices;
-        Indices = 0;
-    }
-
-    MeshPrimitiveType Type;
-    unsigned int IndexCount;
-    unsigned short *Indices;
-};
 
 // GenerateMeshStrips: strips, then one list of the faces that joined no strip.
 void GenerateMeshStrips(const unsigned short *InIndices, unsigned int IndexCount,

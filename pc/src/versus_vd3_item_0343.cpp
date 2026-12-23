@@ -4,12 +4,9 @@
 // its deleting destructor follows at 0x971a0): a TArray member at 0x28 and an
 // inlined UObject::AddToRoot() (GObjRoot.AddItem(this), with FArray::Add out
 // of line). It is an LTCG function: "this" arrives on the stack (ret 4).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FArray
 {

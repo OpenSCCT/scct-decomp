@@ -14,11 +14,9 @@
 // built with /GX for the base constructor's frame, so the callees are
 // declared throw() to let the compiler drop the derived constructor's frame;
 // that and the callee stand-in bodies are scaffolding.
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define NULL 0
 
 struct FVector { FLOAT X, Y, Z; };

@@ -1,8 +1,7 @@
 // UCanvas::execDrawTextJustified (Versus RVA 0x1027b0).
-typedef int INT;
-typedef unsigned char BYTE;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FFrame;
 class UObject {

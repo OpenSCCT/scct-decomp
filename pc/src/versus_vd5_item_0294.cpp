@@ -6,12 +6,9 @@
 // UCanvas layout: CurX at 0x3c, CurY at 0x40 (as in UE2); the byte at 0x48 and
 // the dword at 0x50 are unnamed (Unk48 gates drawing, Unk50 is passed through
 // to DrawTile as its last argument).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 

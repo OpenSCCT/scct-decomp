@@ -3,11 +3,9 @@
 // The declarations follow versus_vd4_item_0342.cpp, which holds the engine's other functions.
 // The other bodies are only here to give the callees the register conventions of the retail link;
 // members whose role is not evident are named after their offset.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR* S);
 extern "C" __declspec(dllimport) int _wcsnicmp(const TCHAR* A, const TCHAR* B, unsigned int Count);

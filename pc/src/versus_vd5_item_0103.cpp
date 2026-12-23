@@ -6,11 +6,8 @@
 // Location, Rotation, XLevel) where the layout supports it; other fields
 // use neutral offset names.
 
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef float FLOAT;
-typedef int INT;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector
 {

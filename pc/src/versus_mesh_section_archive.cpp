@@ -3,13 +3,10 @@
 // FSmoothSection, FStreamVertex and FMeshVert are invented names for a 0x5c-byte section record,
 // a 32-byte vertex and a packed 4-byte vertex; the two stream classes are those of
 // versus_vertex_mesh.h.
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #pragma pack(push, 4)
-typedef unsigned short TCHAR;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
 typedef unsigned int size_t;
 
 class FMalloc {
@@ -205,7 +202,6 @@ FArchive &operator<<(FArchive &Ar, FSmoothSection &S)
 
 // Scaffolding for the link, not part of the unit. These bodies are units of other files; they are
 // repeated so that the link gives them the conventions they have in retail.
-typedef unsigned char BYTE;
 extern const TCHAR ArrayTag[];
 inline FArchive &operator<<(FArchive &Ar, BYTE &B) { return Ar.ByteOrderSerialize(&B, 1); }
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)

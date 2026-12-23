@@ -1,11 +1,9 @@
 // Work item 0323: UViewport::ExecMacro (Versus RVA 0x10bb40), the "EXEC <file>"
 // handler reached from UViewport::Exec (0x10b3b0). Built /GL: Filename arrives
 // in ECX, Ar in EAX, this on the stack (ret 4).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum EName { NAME_ExecWarning = 0x238 };
 class FOutputDevice

@@ -2,10 +2,10 @@
 //
 // The archive that walks the root set has no destructor of its own: the unwind code of
 // FindReferenceChain reaches the compiler's, which only restores the vtable of FArchive.
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int size_t;
-typedef DWORD UBOOL;
 
 inline void *operator new(size_t, void *Mem) { return Mem; }
 
@@ -88,7 +88,6 @@ FArchiveUnnamed_18480::FArchiveUnnamed_18480(void *InMap)
 }
 
 // Engine containers used by RVA 0x18330.
-typedef unsigned short TCHAR;
 class FMalloc
 {
 public:

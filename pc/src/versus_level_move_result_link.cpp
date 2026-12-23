@@ -5,8 +5,8 @@
 // it may write any memory, and it does not keep the address of the result it fills in. The callers
 // are what the units match. versus_level_move_users.cpp holds it to the ordinary member convention.
 
-typedef unsigned long UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector {
     FLOAT X, Y, Z;

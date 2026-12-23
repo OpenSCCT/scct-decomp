@@ -6,10 +6,8 @@
 // 24 = D3DTSS_TEXTURETRANSFORMFLAGS; 0x14c = SetStreamSource).
 // Class names are neutral: nothing identifies them.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FPlane
 {

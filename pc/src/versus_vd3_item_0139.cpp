@@ -3,12 +3,8 @@
 // LTCG helpers (FSArray::Add, a TMap-style Add, a field-iterator step).
 // Layouts are the ones the retail code reads; names follow Unreal Engine 2.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short _WORD;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class UObject;
 class UClass;

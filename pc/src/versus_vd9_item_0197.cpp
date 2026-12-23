@@ -3,12 +3,9 @@
 // (check with try_ltcg.py, root Driver_e4780); 0xe47e0 and 0xe4a40 are
 // UE2 FSoundData::Load and FSoundData::GetPeriod from a /GL /Od /Ob1 object
 // (check with try_ltcg.py, root Driver_e47e0).
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned short _WORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 /* 0xe4750: three-way double clamp (name unknown, UnnamedClamp_e4750). */
 double UnnamedClamp_e4750(double X, double Min, double Max)

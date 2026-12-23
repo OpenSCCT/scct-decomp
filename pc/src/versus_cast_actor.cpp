@@ -1,7 +1,7 @@
 // versus_cast_actor.cpp -- Cast<AActor> as a function of its own (0xe1b00)
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UClass;
 

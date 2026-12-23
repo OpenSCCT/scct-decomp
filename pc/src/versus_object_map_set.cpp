@@ -1,8 +1,7 @@
 // versus_object_map_set.cpp -- stores a value for an object in a hash map
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum { INDEX_NONE = -1 };
 

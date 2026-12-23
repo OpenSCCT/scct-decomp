@@ -5,12 +5,9 @@
 // coordinate frame (0xc0) and a 64-bit frame stamp (0x5c) compared with a
 // global frame counter. Method and field names other than the UE2 math types
 // are neutral guesses.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef __int64 SQWORD;
 
 struct FCoords;

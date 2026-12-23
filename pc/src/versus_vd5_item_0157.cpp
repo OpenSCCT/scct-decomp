@@ -3,11 +3,9 @@
 // vertices (0x20 bytes, indexed with negative indices) and a TArray of clip
 // vertices (0x34 bytes); each clip vertex records the two vertices it was
 // interpolated from and the plane (outcode bit) it was clipped against.
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FVector
 {

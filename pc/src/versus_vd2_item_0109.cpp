@@ -2,9 +2,9 @@
 // An FArchive subclass's operator<<(UObject*&) that tags objects reached from
 // a root (it bumps a per-object counter in an owner array, sets tag flags and
 // recurses into the Outer). Class names below are neutral guesses.
-typedef unsigned long DWORD;
-typedef int INT;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject
 {

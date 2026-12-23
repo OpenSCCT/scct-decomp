@@ -1,9 +1,8 @@
 // Work item 0153: FVector / FCoords inline helpers (Unreal Engine 2 UnMath.h),
 // RVA 0x40780-0x40903.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

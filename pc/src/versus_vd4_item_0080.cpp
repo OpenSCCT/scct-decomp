@@ -5,11 +5,8 @@
 // TMultiMap<FString,FString>, pair 0x1c bytes). LTCG object: the linker gave
 // these members register calling conventions (this in EBX/EAX/ESI).
 
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define INDEX_NONE -1
 

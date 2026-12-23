@@ -1,9 +1,8 @@
 // Work item 0184: TArray<BYTE> copy constructor (0xe1a90), LTCG build:
 // `this` on the stack (ret 4), source array in EDI.
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 

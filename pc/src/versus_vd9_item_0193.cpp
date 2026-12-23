@@ -1,9 +1,8 @@
 // Work item 0193: RVA 0xe30b0 (destructor) and 0xe3130 (wildcard name compare).
 // Class names are neutral; no strings or vtable labels identify them.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 

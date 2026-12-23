@@ -7,13 +7,8 @@
 // FAKEMATCH: the match needs the FDist of versus_exec_hook_link.cpp, which has a call retail's
 // FDist does not. With the recorded FDist linked instead the handler scores 87.6 percent.
 #include "versus_build.h"
+#include "unreal_types.h"
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
 typedef struct HWND__ *HWND;
 
 extern "C" {

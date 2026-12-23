@@ -1,10 +1,8 @@
 // Work item 0360: Versus RVA 0x1148d0-0x114c38.
 // Class and member names are neutral (no vtable labels or strings identify them).
 
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector
 {

@@ -3,13 +3,10 @@
 // and CheckOwnerUpdated on AActor (0x12f7c0, vtable slot 52) and
 // ASPawnAttaque (0x12f870, vtable slot 52), compiled with VC7.0 /GL /LTCG.
 
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
 typedef unsigned __int64 QWORD;
 
 enum EName

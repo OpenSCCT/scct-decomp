@@ -1,7 +1,7 @@
 // Work item 0244: RVA 0xf24e0 and 0xf2540 (UTexture neighbours of versus_texture_frames.c).
-typedef int INT;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {

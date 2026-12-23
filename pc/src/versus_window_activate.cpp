@@ -1,6 +1,7 @@
 // versus_window_activate.cpp -- what a window does when it is activated
 
-typedef unsigned long UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class WWindow {
 public:

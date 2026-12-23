@@ -3,11 +3,9 @@
 // array in ESI, the FColor array serializer takes the archive in EAX.
 // Neutral names (UnnamedClass_47a0 etc.): no vtable label or string names
 // the class with vtable 0x10c04020 yet.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

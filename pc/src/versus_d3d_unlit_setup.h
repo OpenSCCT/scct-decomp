@@ -6,12 +6,8 @@
 #ifndef VERSUS_D3D_UNLIT_SETUP_H
 #define VERSUS_D3D_UNLIT_SETUP_H
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef int UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FPlane {
     FLOAT X, Y, Z, W;

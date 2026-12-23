@@ -1,10 +1,8 @@
 // Work item w3 0177: Versus RVA 0xdf840-0xdfcae.
 // Class names are neutral (no vtable label or string names these classes).
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef float FLOAT;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 // FArray from Unreal Engine 2; Remove is retail 0x109119c0.
 class FArray

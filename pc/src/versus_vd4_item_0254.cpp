@@ -2,10 +2,9 @@
 // Direct3D 8 and D3DX 8 interfaces are declared with their real slot order;
 // only the methods these functions call are named.
 
-typedef unsigned long DWORD;
-typedef int INT;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #include "d3dx_buffer.h"
 
 struct IDirect3DDevice8

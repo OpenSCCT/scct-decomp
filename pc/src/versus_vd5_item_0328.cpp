@@ -1,12 +1,9 @@
 // Work item 0328: Versus RVA 0x10c520-0x10c760, UMagmaInteraction virtual methods.
 // The object was compiled with /GL and linked with /LTCG (callees take
 // arguments in registers), so this unit is checked with try_ltcg.py.
-typedef unsigned long DWORD;
-typedef int INT;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FColor {
     BYTE B, G, R, A;

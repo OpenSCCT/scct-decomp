@@ -1,10 +1,7 @@
 // Work item 0219: UDelegateProperty virtuals (RVA 0x54940-0x54c58).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef short SWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 class UObject;
 class UPackageMap;

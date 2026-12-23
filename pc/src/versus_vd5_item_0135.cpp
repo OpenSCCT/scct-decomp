@@ -1,10 +1,7 @@
 // Work item 0135: UAnimNotify_* Notify handlers and a 0x90-element TArray.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum EName { NAME_None = 0, ENGINE_Notify = 0x1669 };
 

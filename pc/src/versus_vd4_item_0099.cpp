@@ -13,12 +13,9 @@
 // add/remove helpers, UProperty virtuals ImportText/CopySingleValue/
 // CopyCompleteValue/DestroyValue at 0x84/0x8c/0x90/0x94, CPF_Transient (0x2000)
 // and CPF_Config (0x4000), and the UE2 shape of each function.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 enum EName { NAME_None = 0 };
 enum EFindName { FNAME_Find = 0, FNAME_Add = 1, FNAME_Intrinsic = 2 };

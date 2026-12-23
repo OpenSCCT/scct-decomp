@@ -10,11 +10,9 @@
 // take custom conventions. Functions marked "stand-in" below are only there so
 // the linker picks the same conventions as retail; their addresses are bound
 // to the retail functions and their bodies are not part of the unit.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 extern "C" void* memset(void* Dest, int Value, unsigned int Count);
 #pragma intrinsic(memset)

@@ -3,13 +3,8 @@
 // (bDeleteMe, bOrientOnSlope, Physics, Velocity, Rotation, XLevel, setPhysics,
 // FindSlopeRotation, eventLanded, MoveActor).
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef unsigned long DWORD;
-typedef DWORD BITFIELD;
-typedef DWORD UBOOL;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FName {
     INT Index;

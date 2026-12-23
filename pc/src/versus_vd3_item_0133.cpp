@@ -5,11 +5,8 @@
 // Versus FArchive puts operator<<(UObject*&) at slot 6 and
 // operator<<(FName&) at slot 7.
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class UObject;
 struct FName { INT Index; };

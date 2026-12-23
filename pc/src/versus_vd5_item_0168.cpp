@@ -2,13 +2,9 @@
 // /LTCG, so the functions take their arguments in registers chosen by the
 // linker. Class and struct names that are not recovered are neutral names
 // after their RVAs.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef short SWORD;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 class FArray
 {
@@ -436,7 +432,6 @@ void UnnamedLazyRecords_cd3e0::Load()
 }
 
 typedef unsigned __int64 QWORD;
-typedef unsigned short _WORD;
 
 // Render resources carry a cache id made from a running counter and a type
 // byte (retail counter at 0x10c96930).

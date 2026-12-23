@@ -6,12 +6,8 @@
 //   0x149e50 FindMinMax                           (LTCG helper)
 //   0x149ee0 FLineBoxIntersection                 (LTCG helper)
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

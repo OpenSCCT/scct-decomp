@@ -13,12 +13,9 @@
 // --root "?Driver_<rva>@@YAXPAVFArchive@@PAUHolder_c14e0@@1@Z" (0xc1880 needs /GX:
 // its element constructor 0xc21f0 has an exception frame, which gives it the
 // this-on-the-stack convention and pushes Ar onto the stack in 0xc1880).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 

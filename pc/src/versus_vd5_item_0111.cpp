@@ -7,11 +7,9 @@
 // polymorphic base at offset 0 (vtable 0x10c049cc: virtual destructor plus
 // pure virtuals; its deleting destructor is 0x109c3ad0).  The base is named
 // neutrally (UnnamedMotionBase_3049cc) since no label names it.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc {
 public:

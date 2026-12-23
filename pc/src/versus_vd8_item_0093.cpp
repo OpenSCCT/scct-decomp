@@ -3,10 +3,8 @@
 // for a 0x2c-byte element (0x14e510, 0x14e560, 0x14e5d0, 0x14e620), and
 // chained FBspDrawList constructor (0x14e660).
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum { INDEX_NONE = -1 };
 

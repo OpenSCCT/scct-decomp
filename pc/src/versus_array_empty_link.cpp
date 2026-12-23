@@ -3,10 +3,8 @@
 // Never a unit of its own. For callers that need this body beside another file's FArray::AddZeroed;
 // versus_core_link.cpp holds the whole set.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc {
 public:

@@ -2,12 +2,9 @@
 //
 // UChannel::Close (0xdfb90) is the first virtual a channel adds to UObject; UActorChannel::Close
 // (0xe07c0) overrides it. The bunch, channel and connection offsets come from the code.
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum EConnectionState { USOCK_Invalid, USOCK_Closed, USOCK_Pending, USOCK_Open };
 

@@ -15,12 +15,9 @@
 // the link passes 0xc2ea0's value in EAX instead of EDI.
 // All four match with try_ltcg.py --flags "/O2 /Gy", each rooted at its
 // Driver_<rva> (0xc1060 at ?Driver_c1060@@YAXPAUFDriverOwner_c1060@@AAVFArchive@@@Z).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #pragma pack(push, 4)
 

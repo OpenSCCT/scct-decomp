@@ -11,13 +11,10 @@
 // convention. Several of them also match retail (listed near the end); the
 // ones built from Touch() calls, and the 4-byte-item array serializer at
 // 0xc3280, are stand-ins only.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
-typedef float FLOAT;
 
 #pragma pack(push, 4)
 

@@ -7,8 +7,7 @@
 
 #include "versus_build.h"
 #include "versus_archive.h"
-
-typedef short SWORD;
+#include "versus_integer_types.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);         // 0x40a0
 

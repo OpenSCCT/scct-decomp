@@ -4,10 +4,9 @@
 // the retail callees they use are defined below only for their link
 // convention (copied from the published FName unit versus_vd2_item_0110.cpp
 // and neighbouring work).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

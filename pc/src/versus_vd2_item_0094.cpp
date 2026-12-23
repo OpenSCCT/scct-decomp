@@ -1,9 +1,7 @@
 // Work item 0094: UObject core helpers (RVA 0x15cb0-0x15e6c).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #define RF_Destroyed 0x80000000
 #define INDEX_NONE -1

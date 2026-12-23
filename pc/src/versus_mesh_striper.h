@@ -128,6 +128,12 @@ public:
         }
     }
 
+    // Whether a strip already has Face, or this trial has.
+    bool IsMarked(const MeshFace *Face)
+    {
+        return Face->StripId >= 0 || (TrialId >= 0 && Face->TrialId == TrialId);
+    }
+
     bool SharesEdge(const MeshFace *Face, MeshEdgeList &Edges);
     bool HasNewVertex(MeshFaceList &Faces, MeshFace *Face);
     void Build(MeshEdgeList &Edges, MeshFaceList &Faces);
@@ -164,6 +170,7 @@ private:
                        int SampleCount);
     bool IsRepeatedTriangle(unsigned short V0, unsigned short V1, unsigned short V2);
     bool HasFace(MeshFace *Face, MeshFaceList &Faces);
+    int FindFirstFace(MeshFaceList &Faces, MeshEdgeList &Edges);
     MeshFace *FindStartFace(MeshFaceList &Faces, MeshEdgeList &Edges);
     bool FindTraversal(MeshFaceList &Faces, MeshEdgeList &Edges, MeshStrip *Strip,
                        MeshStripStart &Start);

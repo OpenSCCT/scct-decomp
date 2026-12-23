@@ -6,12 +6,9 @@
 // the pending-resource flush at 0x146800 takes the viewport in EBX. Those
 // callees are defined here, following their retail bodies, so the link gives
 // them those conventions; only execDrawPortal is the unit being matched.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 #define RESULT_DECL void *const Result
 #define NULL 0

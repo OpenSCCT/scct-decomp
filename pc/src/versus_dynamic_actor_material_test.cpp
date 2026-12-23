@@ -3,11 +3,9 @@
 // FDynamicActor asks this of its actor. The test walks the materials that the actor draws with.
 // Member names come from the retail script packages.
 // The function names are ours, from what they return and from where the answers go.
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned long UBOOL;
-typedef DWORD BITFIELD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 template <class T> class TArray {
 public:

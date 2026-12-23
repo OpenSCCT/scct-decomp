@@ -1,8 +1,9 @@
 // Work item 0251: RVA 0xf3ce0. Neutral names: the owner object at +0xc and
 // the global at 0x10c9245c are not yet identified (texture LOD clamping by shape:
 // the owner keeps a bias at +0x90 and a [min,max] level range at +0x94/+0x98).
-typedef int INT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct UnnamedSettings_f24e0
 {

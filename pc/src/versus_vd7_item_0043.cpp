@@ -5,14 +5,11 @@
 // SafeNormal and GZeroVector or for the parameter names. The step height and the constant's name
 // are in the retail script package (Engine.Actor.MAXSTEPHEIGHT, 34.0). The local names are ours.
 
-typedef unsigned char BYTE;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
 typedef unsigned __int64 QWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

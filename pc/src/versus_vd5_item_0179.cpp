@@ -3,11 +3,9 @@
 // The base (vtable 0x10c0e918) is 0x40 bytes; its copy constructor (0xe0020)
 // and TArray<BYTE>'s copy constructor (0xe1a90) are defined here only so the
 // linker gives them their retail register conventions; they belong to other items.
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef unsigned long DWORD;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

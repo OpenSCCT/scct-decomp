@@ -7,11 +7,9 @@
 // The object was link-time optimised (/GL + /LTCG): the helpers have custom
 // register conventions. Callees that retail calls are defined further down
 // only so the linker gives them retail's conventions.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

@@ -5,13 +5,9 @@
 // with appFloor(x + 0.5f) and appRound is kept out of line. appCeilLogTwo
 // (0x12050) gets its argument in EDX and TFieldIterator<UProperty> (0x1f260,
 // 0x1f850) gets register conventions from the linker.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef short SWORD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 

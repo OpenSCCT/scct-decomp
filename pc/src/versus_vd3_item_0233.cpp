@@ -4,9 +4,9 @@
 //   0x57690 TFieldIterator<T>::IterateToNext (this in ESI), where T's static
 //           class object is at 0x10cc9c30. The class is not identified, so the
 //           neutral name UUnnamedField_9c30 is used.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FArray
 {

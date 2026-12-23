@@ -6,14 +6,12 @@
 // (/Ob1 keeps out-of-line event/destructor functions from being folded into callers).
 // Class and event names are neutral placeholders; real names are not yet recovered.
 
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #pragma pack(push, 4)
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
 typedef unsigned __int64 QWORD;
-typedef unsigned char BYTE;
 
 struct FGuid;
 class UFunction;

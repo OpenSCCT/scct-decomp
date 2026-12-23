@@ -24,11 +24,9 @@
 // TouchTo and BeginTouch use the actual SetCollision caller and initialized global allocator.
 // EndTouch is still incomplete in this link context.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 #define INDEX_NONE -1
@@ -80,7 +78,6 @@ public:
 };
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-typedef unsigned char BYTE;
 inline FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
 inline INT Abs(INT A) { return A >= 0 ? A : -A; }
 

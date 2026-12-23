@@ -1,13 +1,7 @@
 // Work item 0134: Versus RVA 0x159320-0x159794 (UGUIComponent input methods).
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum EMenuState
 {

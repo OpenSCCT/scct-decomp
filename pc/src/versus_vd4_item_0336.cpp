@@ -2,11 +2,10 @@
 // AActor::ToLocal / ToWorld (vtable slots 40 and 41), AActor::IsOwnedBy, a
 // probe event thunk, and two helpers with neutral names. Most of the unit was
 // compiled with /GL and linked with /LTCG (custom register conventions).
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
-typedef int INT;
-typedef float FLOAT;
-typedef DWORD UBOOL;
 
 struct FVector
 {

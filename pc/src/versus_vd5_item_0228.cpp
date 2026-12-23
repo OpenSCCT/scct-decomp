@@ -5,11 +5,9 @@
 //          class, fires a script event (FName index 0xf27) on it, then notifies every
 //          player whose actor sits in one of eight slots. Class names not recovered.
 // 0xef580 / 0xef650: 1000-byte ring buffer read / write.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 template <class T> class TArray {
 public:

@@ -12,12 +12,9 @@
 // All three match with try_ltcg.py --flags "/O2 /Gy" rooted at Driver_df4e0 / Driver_df5e0 / Driver_df670.
 // The compact-index serializer below is a stand-in (item 0116) so the link gives
 // the TArray<FName> serializer (0x1fd80) its retail Ar-in-EAX, array-in-EBX convention.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum EName { NAME_None = 0 };
 class FName

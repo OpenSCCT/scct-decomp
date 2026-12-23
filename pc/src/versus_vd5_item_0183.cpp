@@ -3,10 +3,9 @@
 // ExitProperties Class in EAX / Data in EDI, RemoveItem array in EDI,
 // DestroyActor level on the stack). Check with try_ltcg.py.
 // Field offsets come from the retail code; UE2 names where the shape agrees.
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum ENetRole { ROLE_None = 0, ROLE_Authority = 4 };
 

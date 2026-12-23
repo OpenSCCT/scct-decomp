@@ -1,8 +1,7 @@
 // versus_vm_vector_natives.cpp -- Core.Object vector and quaternion script natives
-typedef int INT;
-typedef unsigned char BYTE;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 struct FFrame;

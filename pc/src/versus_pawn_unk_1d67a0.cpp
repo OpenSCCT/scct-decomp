@@ -1,7 +1,7 @@
 // versus_pawn_unk_1d67a0.cpp -- the pawn counter hand-over at RVA 0x1d67a0
 
-typedef unsigned char BYTE;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 // The object the pawn points to at +0x1a0; only the value at +0x3b0 is read here.
 struct UnkType_1a0 {

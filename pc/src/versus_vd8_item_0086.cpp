@@ -7,13 +7,9 @@
 // 0x14a530: FInBunch::operator<<(UObject *&) (vtable 0x3047c0 slot 6)
 // 0x14a560: FInBunch::operator<<(FName &) (vtable 0x3047c0 slot 7)
 
-typedef unsigned char BYTE;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

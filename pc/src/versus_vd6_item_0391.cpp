@@ -2,12 +2,8 @@
 // FDynamicLight::Update (Unreal Engine 2 UnLight.cpp), compiled with VC7.0 /GL
 // and linked with /LTCG (this in EDI).
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define PI (3.1415926535897932f)
 

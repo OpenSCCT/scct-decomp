@@ -2,12 +2,10 @@
 //
 // The classes are known by their vtables. Member names follow their roles.
 
-typedef unsigned short TCHAR;
-typedef unsigned short _WORD;
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_mesh_primitive_group.h"
+
 typedef unsigned __int64 QWORD;
 
 class FMalloc {
@@ -122,22 +120,6 @@ public:
     virtual void GetRawStreamData(void **Dest, INT FirstVertex);
 };
 
-enum MeshPrimitiveType { MESH_TriangleList, MESH_TriangleStrip };
-
-// One draw call: its primitive type and its vertex indices.
-struct MeshPrimitiveGroup {
-    MeshPrimitiveGroup() : Type(MESH_TriangleStrip), IndexCount(0), Indices(0) {}
-    ~MeshPrimitiveGroup();
-
-    MeshPrimitiveType Type;
-    unsigned int IndexCount;
-    unsigned short *Indices;
-};
-
-void SetMeshListsOnly(bool bListsOnly);
-void GenerateMeshStrips(const unsigned short *InIndices, unsigned int IndexCount,
-                        MeshPrimitiveGroup **OutGroups, unsigned short *OutGroupCount);
-
 #pragma pack(push, 4)
 class FRawIndexBuffer : public FRenderResource {
 public:
@@ -150,14 +132,6 @@ public:
     virtual void CacheOptimize();
 };
 #pragma pack(pop)
-
-// 0x110de0: ~MeshPrimitiveGroup
-MeshPrimitiveGroup::~MeshPrimitiveGroup()
-{
-    if (Indices)
-        delete[] Indices;
-    Indices = 0;
-}
 
 // 0x111a60: slot 6 of FLineBatcher
 INT FLineBatcher::GetComponents(FVertexComponent *Components)

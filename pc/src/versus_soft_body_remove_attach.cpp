@@ -2,10 +2,9 @@
 //
 // AESBPatchActor's override of vtable slot 70 (0xe1f40, name invented) and the script native
 // AESoftBodyActor::execRemoveAttach (0xe20a0, from the native registration table).
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FFrame;
 

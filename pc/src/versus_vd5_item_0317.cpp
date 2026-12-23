@@ -3,13 +3,9 @@
 // pair of 16-bit indices, and two constructors. Class names are neutral:
 // nothing in the binary names them.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short _WORD;
-typedef short SWORD;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 class UObject;
 

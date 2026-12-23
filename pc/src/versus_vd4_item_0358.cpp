@@ -4,12 +4,9 @@
 // (operator<<(FArchive&, TArray<T>&)) for 0x48-, 12- and 16-byte elements.
 // Element and container names are neutral (no symbols or strings name them);
 // FArchive, FArray, TArray, FMemStack and AR_INDEX follow UE2.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #pragma pack(push, 4)
 

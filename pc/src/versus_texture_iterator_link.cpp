@@ -2,10 +2,9 @@
 //
 // Never a unit of its own: the bodies give the link the conventions these have in retail
 // (0xe2f60, 0xe2f80 and the destructor at 0x4a550).
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 template <class T> class TArray {
 public:

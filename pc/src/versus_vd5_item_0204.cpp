@@ -1,9 +1,8 @@
 // Work item 0204: address-specific object view operation helpers (RVA 0xe60b0-0xe620d).
 // The available evidence establishes this view, not the object's semantic class.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FString
 {

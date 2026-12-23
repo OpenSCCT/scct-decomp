@@ -8,10 +8,9 @@
  *   0x120e0, which has the shape of Parse(Stream, Match, Value, MaxLen)
  *   (quoted values, cut at the first delimiter).
  */
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef char *va_list;
 
 extern "C" void *__cdecl memset(void *, int, unsigned int);

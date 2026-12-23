@@ -15,11 +15,10 @@
 // dllimport to reproduce that indirect call. (An ordinary virtual called from
 // an inline ConditionalDestroy gives the same bytes, but the verifier cannot
 // bind an address inside the vtable.)
-typedef unsigned short TCHAR;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned char BYTE;
-typedef int INT;
 
 // Retail calls RegisterWindowMessage through a function pointer held in
 // writable data (0x10c74c40), not through the import table.

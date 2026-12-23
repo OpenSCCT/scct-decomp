@@ -1,4 +1,6 @@
 #include "versus_unicows_thunks.h"
+#include "versus_build.h"
+#include "unreal_types.h"
 
 // Work item 0120 (vwork4): Versus RVA 0x155e30-0x155f17, 1 function, 231 bytes.
 //   0x155e30 UGUIController::execLaunchURL
@@ -7,11 +9,6 @@
 // appCreateProc (0xdf70, published in pc/src/versus_vd3r_item_0055.cpp) uses its
 // link-time register convention (URL in ECX, Parms in EAX). appCreateProc is
 // defined below with its published shape so the link assigns the same convention.
-
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
-typedef DWORD UBOOL;
 
 #define NULL 0
 #define GENERIC_READ          0x80000000

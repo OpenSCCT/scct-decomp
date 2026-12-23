@@ -11,13 +11,9 @@
 // The bounding box/sphere serializers (0x860d0, 0x86060) and the compact index
 // serializer (0x1ea40) are published elsewhere; they are restated here so the
 // LTCG link gives them their retail register forms.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #pragma pack(push, 4)
 

@@ -1,9 +1,7 @@
 // UInput key preprocessing and binding dispatch (UInput vtable slots 24, 25).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum EInputKey { IK_None = 0 };
 enum EInputAction { IST_None = 0, IST_Press = 1, IST_Hold = 2, IST_Release = 3 };

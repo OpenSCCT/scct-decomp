@@ -1,10 +1,8 @@
 // Work item w3 0023: RVA 0x570c0 UStructProperty::ImportText (UnProp.cpp, UE2).
 // vtable UStructProperty@30c628 slot 33. LTCG object (callees take registers).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #define NAME_SIZE 64
 #define PPF_Delimited 2

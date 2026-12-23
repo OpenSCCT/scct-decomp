@@ -11,11 +11,9 @@
 // FName(..., FNAME_Add) temporary directly in its argument slot and keeps
 // SectionName in EBP; we build it in a frame temporary (only a user copy
 // constructor on FName gives the in-place form, and that breaks every other copy).
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum { INDEX_NONE = -1 };
 enum EName { NAME_None = 0 };

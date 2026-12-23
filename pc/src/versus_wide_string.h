@@ -7,12 +7,10 @@
 #ifndef VERSUS_WIDE_STRING_H
 #define VERSUS_WIDE_STRING_H
 
-typedef int INT;
-typedef int UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
 typedef void *HINSTANCE;
 typedef void *HRSRC;
 typedef void *HGLOBAL;

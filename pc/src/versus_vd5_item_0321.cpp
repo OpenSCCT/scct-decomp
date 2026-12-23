@@ -10,12 +10,9 @@
 // in ESI. Those callees are defined below, following their retail bodies, so
 // the link gives them the same conventions; only the two viewport functions
 // are the units being matched.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define NULL 0
 
 class FMalloc

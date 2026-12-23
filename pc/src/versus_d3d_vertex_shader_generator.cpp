@@ -1,8 +1,8 @@
 // versus_d3d_vertex_shader_generator.cpp -- writes and creates the vertex shader for a set of
 // shader flags. Class and member names are invented unless a comment says otherwise.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned int UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(char *Buffer, const char *Format, ...);
 

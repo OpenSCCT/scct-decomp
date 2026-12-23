@@ -1,8 +1,8 @@
 // AESoftBodyActor::execSBExplosionHit (RVA 0xe2030).
 // native function SBExplosionHit(vector HitLocation, vector Momentum);
-typedef unsigned char BYTE;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FFrame;
 class UObject {

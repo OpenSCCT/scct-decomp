@@ -3,12 +3,8 @@
 // Calls the address-specific view's HasItem (RVA 0xe5e90, LTCG `this` in ESI).
 
 #include "versus_globals.h"
-
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *, const TCHAR *);
 

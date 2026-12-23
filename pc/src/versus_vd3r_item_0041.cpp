@@ -7,11 +7,8 @@
 // takes the object in EAX and the inner archive in ESI; the destructor takes
 // the object on the stack (ret 4).
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FArchive
 {

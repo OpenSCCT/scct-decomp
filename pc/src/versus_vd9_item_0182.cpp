@@ -10,13 +10,9 @@
 // 0x11b80, FOutBunch::FOutBunch at 0x14a580, UChannel::SendBunch at 0xe0090)
 // take custom register conventions, so they are defined below for the linker
 // to choose those conventions. Names follow Unreal Engine 2.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum EName { NAME_None = 0 };
 

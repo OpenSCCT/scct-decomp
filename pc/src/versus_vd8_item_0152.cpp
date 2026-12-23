@@ -1,12 +1,7 @@
 // Work item 0152: UGUISplitter::MouseMove (Versus RVA 0x15f720)
 
-typedef unsigned char  BYTE;
-typedef unsigned short TCHAR;
-typedef unsigned long  DWORD;
-typedef int            INT;
-typedef DWORD          UBOOL;
-typedef DWORD          BITFIELD;
-typedef float          FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FGuid;
 struct FStateFrame;

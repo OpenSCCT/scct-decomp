@@ -6,14 +6,11 @@
 // The object was built with /GL and linked with /LTCG; callees defined under
 // "stand-in" exist only so the link gives them retail's register conventions.
 // Retail keeps the command strings in writable .data, so they are externs.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef long HRESULT;
 typedef unsigned int size_t;
-typedef char ANSICHAR;
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *A, const TCHAR *B);
 extern "C" __declspec(dllimport) int __cdecl _wcsnicmp(const TCHAR *A, const TCHAR *B, size_t Count);

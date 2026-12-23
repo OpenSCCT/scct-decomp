@@ -1,9 +1,8 @@
 // USkeletalMeshInstance vtable slot 51: IsAnimating(INT Channel).
 // Channel layout follows pc/src/versus_skeletal_channels.c (144-byte channels).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct MeshAnimChannel {
     unsigned char unk_0[8];

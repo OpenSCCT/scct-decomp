@@ -11,11 +11,9 @@
 //   FString::operator=(const TCHAR*) (0x4750): this in ESI, Other in EDI.
 // Those callees are defined here only so the link gives them their retail
 // conventions; their bodies are simplified and are not part of this unit.
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef char *va_list;
 
 enum EName { NAME_None = 0 };

@@ -1,9 +1,8 @@
 // UPrimitive::PointCheck (retail 0x10f150): cylinder point check against the
 // owner's collision cylinder. Slot 22 of the UPrimitive vtable.
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FVector
 {

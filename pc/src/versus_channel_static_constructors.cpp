@@ -1,9 +1,9 @@
 // versus_channel_static_constructors.cpp -- registering the network channel classes by type
 //
 // The channel type numbers are the array indices; the names of the enumerators are descriptive.
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum EChannelType {
     CHTYPE_Control = 1,

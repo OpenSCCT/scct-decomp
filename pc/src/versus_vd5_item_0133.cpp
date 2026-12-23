@@ -3,10 +3,9 @@
    seen in items 0115-0124. Names of channel fields and of the non-virtual
    helpers are assumed from UE2 (CopyAnimation, SetAnimRate, SetBlendAlpha,
    UpdateBlendAlpha, SetAnimSequence); 0xc0250 is vtable slot 62. */
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FName {
 public:

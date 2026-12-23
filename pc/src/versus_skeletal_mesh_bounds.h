@@ -6,11 +6,9 @@
 #ifndef VERSUS_SKELETAL_MESH_BOUNDS_H
 #define VERSUS_SKELETAL_MESH_BOUNDS_H
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int size_t;
 
 // The engine packs its structures to four bytes.

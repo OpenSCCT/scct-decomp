@@ -1,10 +1,8 @@
 // versus_projector_primitive_point_check.cpp -- UProjectorPrimitive: whether a box touches the
 // volume a projector lights (Versus)
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned long UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FVector {
     FLOAT X, Y, Z;

@@ -1,13 +1,9 @@
 // Work item 0140: Versus RVA 0x15ba30 (UGUIGFXButton::Draw).
 // Retail compiled with VC7.0 /GL and linked with /LTCG: the UCanvas tile
 // helpers called here use custom LTCG register conventions.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }

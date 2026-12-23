@@ -3,13 +3,9 @@
 #ifndef VERSUS_STATIC_MESH_COLLISION_CHECKS_H
 #define VERSUS_STATIC_MESH_COLLISION_CHECKS_H
 
-typedef unsigned char BYTE;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 #define NULL 0
 #define INDEX_NONE (-1)

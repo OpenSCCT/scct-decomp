@@ -2,7 +2,8 @@
 //
 // Compiled without /GL, so the link keeps MoveActor on the ordinary member convention as retail does.
 
-typedef unsigned long UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector {
     float X, Y, Z;

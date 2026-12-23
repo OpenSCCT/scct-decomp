@@ -2,10 +2,9 @@
 //
 // FActorSceneNode draws one actor from a light's point of view (versus_vd6_item_0195.cpp). The slot
 // name and the name of the flag are invented.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class AActor {
 public:

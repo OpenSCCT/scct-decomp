@@ -5,11 +5,8 @@
 // the description strings and the unit (Combined_Default_MSec = count,
 // MSec = cycles).
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FString
 {

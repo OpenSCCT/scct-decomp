@@ -3,10 +3,8 @@
 // A pair is 0x14 bytes: the hash link, the FString key and the value. The hash table is allocated
 // with the tag L"HashMapHash" (retail code at 0x1f9c0).
 
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc {
 public:

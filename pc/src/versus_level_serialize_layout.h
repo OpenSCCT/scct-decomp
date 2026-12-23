@@ -4,13 +4,8 @@
 #ifndef VERSUS_LEVEL_SERIALIZE_LAYOUT_H
 #define VERSUS_LEVEL_SERIALIZE_LAYOUT_H
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 

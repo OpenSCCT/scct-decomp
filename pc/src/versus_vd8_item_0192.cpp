@@ -1,9 +1,7 @@
 // w4_item_0192.cpp -- UGameServiceSubsystem::GetResultPlayerName (Versus RVA 0x16dbd0)
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FGuid;
 

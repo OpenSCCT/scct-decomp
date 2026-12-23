@@ -1,12 +1,9 @@
 // Work item 0189: AESBPatchActor / AESoftBodyActor methods, RVA 0xe1ee0-0xe2027.
 // The object held at +0x2f8 is the soft-body simulation object; its class is
 // not recovered, so it is named USoftBodyObject_e1ee0 (neutral name).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #define SLOT(n) virtual void Slot##n();
 

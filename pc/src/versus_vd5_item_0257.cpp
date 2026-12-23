@@ -12,11 +12,9 @@
 // Driver_f50f0. 0xf4e30, 0xf4f80, 0xf5050 and 0xf5080 match. 0xf50f0 is near:
 // retail materialises each class test as 0/1 (neg/sbb/inc, test) before the
 // branch; here the remainder is tested directly (5 bytes shorter per test).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FArchive;
 class FMalloc

@@ -1,9 +1,9 @@
 // Skeletal mesh instance: the aim angles of the bones, eased every tick toward a direction or back to rest.
 // Four angle pairs and two single angles sit at 0x2e0-0x304; the mode at 0x30c picks the one that tracks.
 // Function and field names are invented: the script classes do not name them.
-typedef float FLOAT;
-typedef int INT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" double __cdecl asin(double);
 extern "C" double __cdecl acos(double);

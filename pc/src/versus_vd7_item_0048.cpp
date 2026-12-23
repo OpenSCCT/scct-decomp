@@ -1,12 +1,9 @@
 // Work item 0048: Versus RVA 0x12f3f0-0x12f61d.
 // AActor::physRootMotion and two AActor probe events (LTCG).
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 enum EName

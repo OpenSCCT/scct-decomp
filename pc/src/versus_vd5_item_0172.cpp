@@ -5,10 +5,9 @@
 //   0xcdde0 UnnamedStruct_cdcc0::UnnamedStruct_cdcc0   (this on the stack, ret 4)
 // Element types are named by their size only (UnnamedElement_<size>); the array
 // destructors they instantiate are the retail LTCG functions listed beside them.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 inline void operator delete(void *, void *) {}

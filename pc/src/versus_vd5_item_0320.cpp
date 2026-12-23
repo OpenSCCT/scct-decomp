@@ -2,12 +2,8 @@
 // Names follow Unreal Engine 2 (UWindowsViewport vtable slots 10 and 37);
 // fields without evidence for a name keep their offset.
 #include "versus_render_device.h"
-
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class UObject;
 

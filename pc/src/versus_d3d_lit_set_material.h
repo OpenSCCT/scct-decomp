@@ -5,12 +5,8 @@
 #ifndef VERSUS_D3D_LIT_SET_MATERIAL_H
 #define VERSUS_D3D_LIT_SET_MATERIAL_H
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef int UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FPlane {
     FLOAT X, Y, Z, W;
@@ -233,8 +229,6 @@ public:
     BYTE unk_34[0x130 - 0x34];
     DOUBLE CurrentTime;                 // 0x130
 };
-
-typedef unsigned short TCHAR;
 
 class FMalloc {
 public:

@@ -3,14 +3,12 @@
 // The bodies of versus_core_fstring_link.cpp, with the ones the link expands in place in some
 // callers left open to it. Never a unit of its own.
 
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef char *va_list;
 #define va_start(List, Last) (List = (va_list)&Last + sizeof(Last))
 #define va_end(List) (List = (va_list)0)
-
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
 
 class FMalloc {
 public:

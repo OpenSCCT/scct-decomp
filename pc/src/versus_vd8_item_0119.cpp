@@ -8,12 +8,9 @@
 // The three execIs*Finished natives call this address-specific view's FinishOp (RVA 0xe5dc0),
 // which takes `this` in ECX and the operation mode in EAX under VC7.0 /LTCG.
 #include "versus_globals.h"
+#include "versus_build.h"
+#include "unreal_types.h"
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
 #define RESULT_DECL void *const Result
 
 class UObject;

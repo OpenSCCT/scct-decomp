@@ -1,10 +1,9 @@
 // Work item 0292: Versus RVA 0x77750 (LTCG custom convention:
 // this in ECX, bEnabled in AL, Flag in DL, Owner and Value on the stack, ret 8).
 // Class names are neutral: no vtable label or string identifies them.
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 // Float constants in retail .rdata (0x10c109f8, 0x10c109fc, 0x10c10a20).
 extern const FLOAT UnnamedClass_77750_Min;

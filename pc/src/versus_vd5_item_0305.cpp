@@ -6,12 +6,9 @@
 // the archive in ESI, and ULevel::DestroyActor (0x11a790) takes `this` on the
 // stack (written here as a __stdcall member).
 // Class names other than AERainVolume (reflected vtable 0x303c40) are neutral.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)

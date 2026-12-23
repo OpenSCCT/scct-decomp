@@ -5,14 +5,8 @@
 #ifndef VERSUS_LEVEL_EXEC_LAYOUT_H
 #define VERSUS_LEVEL_EXEC_LAYOUT_H
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -310,7 +304,7 @@ public:
 
 class FGeometricIndex {
 public:
-    void Draw(FGeometricCanvas *Canvas, INT bTree, INT bElements);
+    void Draw(FGeometricCanvas *Canvas, UBOOL bTree, UBOOL bElements);
 
     BYTE unk_0[0x4];
 };

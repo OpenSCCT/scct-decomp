@@ -5,9 +5,9 @@
 // (the callees take `this` in EAX or on the stack). Field offsets come from the
 // retail code; names follow UE2's D3DDrv where the shape fits.
 
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)
@@ -31,7 +31,6 @@ public:
     virtual void GetStreamData(void *Dest);
 };
 
-typedef unsigned char BYTE;
 void appMemcpy(void *Dest, const void *Src, INT Count);
 struct IDirect3DVertexBuffer8 {
     virtual void __stdcall S0(); virtual void __stdcall S1(); virtual long __stdcall Release();

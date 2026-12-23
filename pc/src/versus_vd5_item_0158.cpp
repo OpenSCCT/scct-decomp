@@ -2,11 +2,9 @@
 // vertex indices is clipped (Sutherland-Hodgman) against the six outcode
 // planes, then the resulting polygon is fan-triangulated into a 16-bit index
 // list. Names are neutral: the owning class is not identified.
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

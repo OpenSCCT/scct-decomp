@@ -3,9 +3,9 @@
 // Data on the stack (ret 4). The class compared against is a statically
 // allocated UClass at 0x10cc8a70; BitMask at +0x58 makes it UBoolProperty.
 // Names other than UObject's layout are neutral guesses.
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UClass;
 struct UnnamedContext_3bdd0

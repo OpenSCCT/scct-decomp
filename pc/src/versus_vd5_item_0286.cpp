@@ -2,6 +2,9 @@
 // Neutral names: the class is named after its primary vtable (0x10c03dd0 is
 // image-relative 0x303dd0); member element types are named after the
 // destructor RVA retail passes to `eh_vector_destructor_iterator'.
+#include "versus_build.h"
+#include "unreal_types.h"
+
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
 
@@ -57,10 +60,6 @@ UnnamedClass303DD0::~UnnamedClass303DD0()
 }
 
 // FMemCache::Get at 0xff220 (LTCG: Alignment in EAX, Item in EBX, ret 8).
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned long DWORD;
-typedef int INT;
 typedef unsigned __int64 QWORD;
 enum { COST_INFINITE = 0x1000000, HASH_COUNT = 16384 };
 

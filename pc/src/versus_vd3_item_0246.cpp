@@ -1,10 +1,9 @@
 // Work item 0246: Versus RVA 0x5aba0-0x5adcb. TMap<UObject*,...> lookups and
 // rehash, plus TArray helpers. All link-time optimised (/GL + /LTCG): callers
 // pass the object and arguments in registers.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

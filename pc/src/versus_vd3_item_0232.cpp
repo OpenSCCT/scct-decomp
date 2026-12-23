@@ -3,10 +3,8 @@
 // Layouts as in published item 0098/0118 (UStructProperty::Struct at +0x58,
 // UProperty::Offset at +0x3c, UProperty::CopyCompleteValue at vtable +0x90).
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum { CLASS_IsAUProperty = 0x8000 };
 

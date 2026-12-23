@@ -4,11 +4,8 @@
 #ifndef VERSUS_PAWN_PHYSICS_ROTATION_H
 #define VERSUS_PAWN_PHYSICS_ROTATION_H
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 

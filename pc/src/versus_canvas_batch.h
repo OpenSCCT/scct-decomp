@@ -5,13 +5,9 @@
 #ifndef VERSUS_CANVAS_BATCH_H
 #define VERSUS_CANVAS_BATCH_H
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 class FMalloc {

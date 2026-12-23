@@ -1,10 +1,8 @@
 // Work item 0323: AActor vtable slots 58 and 35, AMover slot 35.
 // Field names are neutral (offsets) where UE2 evidence is not conclusive.
 
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef float FLOAT;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector { FLOAT X, Y, Z; };
 

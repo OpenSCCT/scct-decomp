@@ -4,11 +4,9 @@
 // Engine.Canvas.StrLen. The unit is link-time optimised (VC7.0 /GL, /LTCG): UCanvas::WrappedPrint
 // (RVA 0x100590, unit versus-canvas-wrapped-print) takes `this` on the stack and Text in EAX.
 // The member names of UCanvas are those of versus_canvas.h, which does not declare this native.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define RESULT_DECL void *const Result
 
 class UObject;

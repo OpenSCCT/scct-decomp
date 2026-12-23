@@ -1,11 +1,8 @@
 // Work item 0126: FNameEntry serialisation, AllocateNameEntry, FSArray::Add.
 // LTCG unit (Core, UnName.cpp / UnTemplate.h).
 
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *wcscpy(TCHAR *, const TCHAR *);

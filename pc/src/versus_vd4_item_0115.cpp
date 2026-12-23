@@ -5,10 +5,9 @@
 // its copy constructor is 0x6260), GObjDrivers the one at 0x10cc9ebc.
 // All three come from the LTCG link (this on the stack, arguments in
 // registers), so they are checked with try_ltcg.py.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FString
 {

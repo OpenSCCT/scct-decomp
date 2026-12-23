@@ -5,13 +5,9 @@
 #ifndef VERSUS_SCRIPTED_TEXTURE_H
 #define VERSUS_SCRIPTED_TEXTURE_H
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 #define SLOT(n) virtual void VirtualSlot##n();

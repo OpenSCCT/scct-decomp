@@ -2,10 +2,8 @@
 // subclass (UObject at 0, FExec vtable at +0x28). LTCG: `this` on the stack,
 // ret 4. Class and member names are neutral guesses.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum EName { NAME_None = 0 };
 

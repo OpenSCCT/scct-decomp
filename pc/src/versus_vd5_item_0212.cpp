@@ -3,11 +3,9 @@
    41 (0xe8450), 26 (0xe8580). Field names follow UE2 UGameEngine where the
    offsets agree (GLevel 0x130, GPendingLevel 0x138, LastURL 0x13c); the
    subsystem pointers at 0x34-0x40 are named neutrally. */
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {
@@ -147,7 +145,6 @@ public:
     UnnamedObject_38 *Object38;
 };
 
-typedef unsigned char BYTE;
 enum EName { NAME_UnnamedEvent_b19 = 0xb19, NAME_UnnamedEvent_f86 = 0xf86, NAME_UnnamedEvent_f87 = 0xf87 };
 struct FName
 {

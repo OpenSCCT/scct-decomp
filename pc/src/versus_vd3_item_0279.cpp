@@ -20,11 +20,9 @@
 // calling it.
 
 #include "versus_d3d8_format.h"
+#include "versus_build.h"
+#include "unreal_types.h"
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
 typedef unsigned __int64 QWORD;
 typedef long HRESULT;
 typedef unsigned long ULONG;

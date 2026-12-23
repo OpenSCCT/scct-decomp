@@ -4,13 +4,9 @@
 // input object for the name of every key ("KEYNAME %d") and stores one "IK_<name>" binding per
 // key in the [Engine.Input] section, then the fixed mouse, menu and chat bindings.
 #include "versus_build.h"
+#include "unreal_types.h"
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
-typedef int INT;
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
 
 #define TEXT(s) L##s
 

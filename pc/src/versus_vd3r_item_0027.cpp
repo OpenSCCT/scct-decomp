@@ -6,10 +6,6 @@
 // out-of-line record destructor a call in 0x62d0, as retail has it.
 #include "versus_build.h"
 #include "unreal_containers.h"
-typedef unsigned short TCHAR;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef int INT;
 
 struct UnnamedRecord_6200
 {

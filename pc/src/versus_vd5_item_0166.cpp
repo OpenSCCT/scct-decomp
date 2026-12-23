@@ -7,13 +7,9 @@
 //  0xcc6c0 TArray<FUnnamedElem_a4780>::Remove(Index, Count), Index in EDI.
 //  0xcc710 operator<<(FArchive&, TArray<FUnnamedElem_cd1b0>&), Ar EAX, A EBX.
 //  0xcc820 operator<<(FArchive&, TArray<FUnnamedElem_a4770>&), Ar stack, A EBX.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 

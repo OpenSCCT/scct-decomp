@@ -5,15 +5,9 @@
 #ifndef VERSUS_ACTOR_CHANNEL_H
 #define VERSUS_ACTOR_CHANNEL_H
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef short SWORD;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 #define SLOT(n) virtual void VirtualSlot##n();
 

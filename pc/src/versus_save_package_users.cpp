@@ -4,9 +4,8 @@
 // compiled without /GL as well, which holds them to their declared calling convention. This file is
 // compiled without /GL and stands for those callers.
 
-typedef int INT;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 

@@ -5,13 +5,10 @@
 #ifndef VERSUS_ACTOR_ITERATORS_H
 #define VERSUS_ACTOR_ITERATORS_H
 
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned short WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
 
 #define NULL 0
 #define RESULT_DECL void *const Result

@@ -7,10 +7,8 @@
 //   0x14b60 TArray<TPair>::~TArray
 //   0x14bd0 TArray<TPair>::Empty
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern const TCHAR EmptyString[]; // 0x10c10928, TEXT("")
 

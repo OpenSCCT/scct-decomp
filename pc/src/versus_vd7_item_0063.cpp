@@ -1,10 +1,8 @@
 // Work item 0063: Versus RVA 0x136290 (318 bytes).
 // Dynamic light sort-key computation for actor lighting (UnRender.cpp / UnLight.cpp).
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 extern "C" double __cdecl sqrt(double);

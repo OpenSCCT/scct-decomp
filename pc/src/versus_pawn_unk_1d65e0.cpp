@@ -1,10 +1,7 @@
 // versus_pawn_unk_1d65e0.cpp -- the pawn's pending move and turn at RVA 0x1d65e0
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector {
     FLOAT X, Y, Z;

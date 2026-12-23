@@ -7,12 +7,8 @@
 #ifndef VERSUS_WINDOWS_VIEWPORT_EXEC_H
 #define VERSUS_WINDOWS_VIEWPORT_EXEC_H
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcschr(const TCHAR *Text, TCHAR Find);

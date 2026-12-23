@@ -1,10 +1,8 @@
 // UTexture::PostLoad (0xf2b00) and UTexture::Destroy (0xf2cc0), UTexture vtable slots 8 and 9.
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #pragma pack(push, 4)
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef double DOUBLE;
 
 class UObject;
 class UClass;

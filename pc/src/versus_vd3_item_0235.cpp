@@ -5,12 +5,9 @@
 // The struct names are not recovered (neutral names after their RVAs).
 // The compact index serializer (0x1ea40) takes the archive in ESI and the
 // index in EDI; its body is taken from item 0116.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef short SWORD;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 class UObject;
 

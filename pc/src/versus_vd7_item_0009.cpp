@@ -7,12 +7,8 @@
 // Built with VC7.0 /GL + /LTCG: the native handlers keep standard thiscall (stored in GNatives),
 // while the USkeletalMeshInstance callees receive LTCG register conventions.
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define INDEX_NONE -1
 #define RESULT_DECL void *const Result

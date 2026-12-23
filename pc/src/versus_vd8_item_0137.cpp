@@ -1,13 +1,9 @@
 // w4_item_0137.cpp -- Versus RVA 0x15a3b0 (UGUIPage::UpdateTimers)
 
-typedef unsigned char      BYTE;
-typedef unsigned short     TCHAR;
-typedef int                INT;
-typedef unsigned long      DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64   QWORD;
-typedef float              FLOAT;
-typedef DWORD                UBOOL;
-typedef DWORD              BITFIELD;
 
 enum EName {
     NAME_None     = 0,

@@ -2,13 +2,9 @@
 // Both functions come from the LTCG link and take arguments in registers:
 //   0x3b9b0 FPropertyTag::FPropertyTag (tag in ESI, Property in ECX)
 //   0x3bb30 operator<<(FArchive&, FPropertyTag&) (Ar in ESI, Tag in EDI)
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }

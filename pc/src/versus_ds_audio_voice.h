@@ -10,8 +10,8 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_speex_bits.h"
+#include "versus_integer_types.h"
 
-typedef short SWORD;
 typedef long HRESULT;
 typedef void *HANDLE;
 

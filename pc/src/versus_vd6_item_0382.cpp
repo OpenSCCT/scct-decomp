@@ -1,12 +1,9 @@
 // Work item 0382: Versus RVA 0x11ac30 (ULevel::SpawnPlayActor) and 0x11aeb0 (ULevel::CheckSlice).
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscat(TCHAR* Dest, const TCHAR* Src);
 extern "C" __declspec(dllimport) UINT __cdecl wcslen(const TCHAR* Str);

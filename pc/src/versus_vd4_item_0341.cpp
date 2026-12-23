@@ -2,10 +2,8 @@
 // LTCG object: `this` arrives in EBX. Loads the configured audio subsystem
 // class unless sound is disabled, constructs it and drops it if Init fails.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 // EName values used here; 0xc0 and 0xcf are SCCT name-table entries whose
 // text was not recovered (neutral names).

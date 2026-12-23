@@ -1,12 +1,9 @@
 // Work item w4 0058: Versus RVA 0x134940-0x134db2 (4 functions).
 // UE2 FStatGraph-style stat graph methods (class/method names inferred from
 // structure and algorithm; no symbol strings in these four functions).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR __cdecl towupper(TCHAR);

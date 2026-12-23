@@ -10,11 +10,9 @@
 // 0xa61e0 TLazyArray<FMeshFace>::Load.
 // 0xa6230 operator<<(FArchive&, TArray<FMeshFace>&) (Ar in EAX).
 // 0xa6330 TArray<UnnamedElement_a63f0>::~TArray (this on the stack).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short _WORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

@@ -1,11 +1,7 @@
 // Work item 0220: UBoolProperty virtual methods (vtable UBoolProperty@30d4c0).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #define FIRST_BITFIELD 1
 #define NEXT_BITFIELD(b) ((b)<<1)

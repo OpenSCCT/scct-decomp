@@ -1,10 +1,8 @@
 // Work item 0356: FSceneNode copy constructor / Project / Deproject (Engine, UnRender),
 // and a neighbouring 64-slot table class (neutral name UnnamedTable_112e30).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 void *operator new(unsigned int Size);
 class UViewport;

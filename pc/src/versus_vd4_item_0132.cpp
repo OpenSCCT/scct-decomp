@@ -3,12 +3,9 @@
 // TFieldIterator<UProperty>::IterateToNext (RVA 0x1f850, this in ESI).
 // Old packages (ArVer < 0x73) of the TerrainInfo-like "DecorationLayer" struct skip the
 // LitDirectional and DisregardTerrainLighting members that were added later.
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 enum { CLASS_IsAUProperty = 0x8000 };
 enum

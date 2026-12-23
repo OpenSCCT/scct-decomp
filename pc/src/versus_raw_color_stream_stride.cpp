@@ -2,8 +2,9 @@
 //
 // The class is known by its vtable at 0x10c037ac. Slot names follow what their callers do.
 
-typedef unsigned char BYTE;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 struct FColor {

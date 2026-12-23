@@ -1,10 +1,6 @@
 // versus_file_manager_delete.cpp -- deleting a directory with everything below it
 #include "versus_build.h"
-
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short TCHAR;
+#include "unreal_types.h"
 
 #define TEXT(s) L##s
 

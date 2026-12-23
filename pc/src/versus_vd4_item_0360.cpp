@@ -2,14 +2,10 @@
 // Code compiled with /GL and linked with /LTCG, so retail uses register
 // conventions only whole-program optimisation produces.
 
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
 
 struct FVector
 {

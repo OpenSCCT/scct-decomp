@@ -6,11 +6,9 @@
 // array on the stack. The compact index serializer (0x1ea40) takes the archive
 // in ESI and the index in EDI; it is defined here (body from item 0116) so the
 // link gives it that convention.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 

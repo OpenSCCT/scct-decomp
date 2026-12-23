@@ -4,11 +4,9 @@
 // 0xe3050: C++ property constructor of a UProperty subclass whose vtable is
 //          retail 0x10c0c948 (class not identified, neutral name). Same shape
 //          as 0x60380: LTCG passes this in ESI and InOffset in ECX.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short _WORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum ECppProperty { EC_CppProperty };
 enum EName { NAME_None, NAME_Unnamed_b4d = 0xb4d };

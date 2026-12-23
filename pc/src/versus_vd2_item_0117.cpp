@@ -9,10 +9,9 @@
 // index, the EH state and the FArray resets; here they are immediates, and
 // 0x1ef20 is a plain thiscall in retail, which this link only gives it when
 // the destructor is exported).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

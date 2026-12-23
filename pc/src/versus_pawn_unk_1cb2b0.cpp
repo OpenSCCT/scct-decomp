@@ -1,9 +1,7 @@
 // versus_pawn_unk_1cb2b0.cpp -- the pawn's per-step state copy at RVA 0x1cb2b0
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FVector {
     FLOAT X, Y, Z;

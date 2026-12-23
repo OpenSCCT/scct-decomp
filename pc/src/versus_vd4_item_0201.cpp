@@ -1,16 +1,14 @@
 // Work item 0201: Versus RVA 0x4f670-0x4f937.
 // FVector / box helpers (Unreal Engine 2 UnMath.h style).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
 inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 
-typedef unsigned short TCHAR;
 #define INDEX_NONE -1
 
 class FMalloc

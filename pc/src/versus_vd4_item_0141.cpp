@@ -4,10 +4,9 @@
 // array on the stack). The element type is not recovered: FObjectPair_3e260
 // is a neutral name. Same template as the TArray<UObject*> serializer at
 // 0xf85a0.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 

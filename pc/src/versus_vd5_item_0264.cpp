@@ -1,12 +1,9 @@
 /* Work item 0264: Versus RVA 0xf8240-0xf8443. These functions were compiled
    with /GL and linked with /LTCG (custom register conventions); check with
    try_ltcg.py and the drivers at the end of the file. */
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" double pow(double, double);
 #pragma intrinsic(pow)

@@ -1,10 +1,7 @@
 // Work item w4 0007: Versus RVA 0x123f30-0x1241b7 (AActor skeletal bone/root exec natives).
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef __int64 SQWORD;
 
 enum EName { NAME_None = 0 };

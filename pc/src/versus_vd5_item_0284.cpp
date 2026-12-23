@@ -1,10 +1,7 @@
 // Work item w3 0284: Versus RVA 0xfea90-0xfef20 (UInput virtuals and a TMap).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 

@@ -5,12 +5,8 @@
 #ifndef VERSUS_D3D_MATERIAL_TYPES_H
 #define VERSUS_D3D_MATERIAL_TYPES_H
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef int UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FPlane {
     FLOAT X, Y, Z, W;

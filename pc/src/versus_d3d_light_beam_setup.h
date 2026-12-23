@@ -1,18 +1,13 @@
 #ifndef VERSUS_D3D_LIGHT_BEAM_SETUP_H
 #define VERSUS_D3D_LIGHT_BEAM_SETUP_H
 
+#include "versus_build.h"
+#include "unreal_types.h"
+
 // versus_d3d_light_beam_setup.h -- the material setup that draws the beam of a spotlight
 //
 // The light's members carry the names of the script class Engine.Actor, and the lighting material's
 // those of Engine.EchelonLightingMaterial. The setup and function names are invented.
-
-typedef int INT;
-typedef unsigned long DWORD;
-typedef int UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
 
 struct FVector {
     FLOAT X, Y, Z;

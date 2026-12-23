@@ -3,9 +3,9 @@
 // UTexScaler::GetMatrix (vtable slot 35 of each class). The unit was compiled
 // with /GL and linked with /LTCG: the FMatrix constructor uses the LTCG
 // register convention (this in EAX, InZ in EDX, InW in ECX, InX/InY pushed).
-typedef int INT;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) double floor(double);
 

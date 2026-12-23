@@ -3,12 +3,9 @@
 //   0xe3840 UShadowBitmapMaterial::Destroy         (vtable slot 9)
 //   0xe38f0 UShadowBitmapMaterial::GetRenderInterface (vtable slot 35, LTCG unit)
 //   0xe3950 UnnamedClass_e3950 constructor          (LTCG: this in ESI, owner in ECX)
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 #pragma pack(push, 4)
 

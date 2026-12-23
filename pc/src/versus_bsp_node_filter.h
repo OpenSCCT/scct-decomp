@@ -5,8 +5,7 @@
 #define VERSUS_BSP_NODE_FILTER_H
 
 #include "versus_actor_render_layout.h"
-
-typedef short SWORD;
+#include "versus_integer_types.h"
 
 enum { DEFAULT_ALIGNMENT = 8 };
 

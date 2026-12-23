@@ -6,15 +6,10 @@
 #ifndef VERSUS_CORONA_RENDER_H
 #define VERSUS_CORONA_RENDER_H
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int size_t;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
-typedef double DOUBLE;
 typedef unsigned __int64 QWORD;
 
 enum { INDEX_NONE = -1 };

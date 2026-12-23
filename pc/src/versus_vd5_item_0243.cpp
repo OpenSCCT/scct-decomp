@@ -4,12 +4,9 @@
 // was built with /GL and linked with /LTCG: FString::operator=(const TCHAR*)
 // takes `this` in ESI and the string in EDI, FGetHSV takes H in AL, S in DL,
 // V on the stack and the return pointer in ECX.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

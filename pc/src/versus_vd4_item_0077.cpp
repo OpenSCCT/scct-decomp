@@ -2,13 +2,9 @@
 // Retail built this unit with /GL and linked with /LTCG: String arrives in EDI,
 // FileManager in ECX, Filename on the stack.
 
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned short UNICHAR;
 #define UNICODE_BOM 0xfeff
 

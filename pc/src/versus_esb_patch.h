@@ -4,11 +4,8 @@
 #ifndef VERSUS_ESB_PATCH_H
 #define VERSUS_ESB_PATCH_H
 
-typedef int INT;
-typedef float FLOAT;
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)

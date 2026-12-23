@@ -3,12 +3,8 @@
 #define VERSUS_CONVEX_VOLUME_CHECKS_H
 
 #include <xmmintrin.h>
-
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned long UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern UBOOL GIsSSE;
 

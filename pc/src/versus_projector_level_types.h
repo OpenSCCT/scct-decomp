@@ -7,14 +7,10 @@
 #ifndef VERSUS_PROJECTOR_LEVEL_TYPES_H
 #define VERSUS_PROJECTOR_LEVEL_TYPES_H
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
 
 #define NULL 0
 #define TEXT(Text) L##Text

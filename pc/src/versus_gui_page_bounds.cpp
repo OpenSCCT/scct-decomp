@@ -2,8 +2,8 @@
 //
 // Only the slot the two classes share is declared.
 
-typedef int INT;
-typedef unsigned long UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class UGUIComponent {
 public:

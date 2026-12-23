@@ -1,11 +1,9 @@
 // Work item 0099 (LTCG retry): RVA 0x179d0, UObject::GlobalSetProperty.
 // Link-time convention: Property in EBX, Immediate in EAX; Value, Class and
 // Offset on the stack, caller cleans.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum { CPF_Config = 0x00004000 };
 enum { PPF_Localized = 1 };

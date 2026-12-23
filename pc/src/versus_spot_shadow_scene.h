@@ -5,14 +5,9 @@
 #ifndef VERSUS_SPOT_SHADOW_SCENE_H
 #define VERSUS_SPOT_SHADOW_SCENE_H
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 enum { INDEX_NONE = -1 };
 

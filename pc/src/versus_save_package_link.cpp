@@ -4,11 +4,8 @@
 // a register convention that follows from its body, so the caller needs the real bodies. They repeat
 // the units recorded at the addresses given; class names without a text of the program are ours.
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" {
 __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);

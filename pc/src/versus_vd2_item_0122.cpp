@@ -5,11 +5,8 @@
 // members register calling conventions (this in EDI for Add, ESI for Rehash
 // and the TPair constructor).
 
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define INDEX_NONE -1
 

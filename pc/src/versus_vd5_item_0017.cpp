@@ -5,10 +5,8 @@
 // sign taken from the angle wrapped into (-2PI, 2PI). LTCG link: rotator in
 // ESI, hidden return pointer in EDI.
 
-typedef int INT;
-typedef float FLOAT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl cos(double);

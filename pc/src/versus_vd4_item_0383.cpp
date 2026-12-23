@@ -4,13 +4,9 @@
 // Element layouts follow UE2 UnSkeletalMesh.h: FMeshWedge is a _WORD vertex
 // index plus a two-float UV (sizes 2/4/4); VTriangle is three _WORD wedge
 // indices, two BYTE material indices and a DWORD smoothing mask (2/2/2/1/1/4).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 

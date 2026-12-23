@@ -3,13 +3,9 @@
 // Vtable slot numbers follow the reflected vtables listed in the item; slots
 // not used here are placeholders.
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 enum ECppProperty { EC_CppProperty };
 

@@ -1,11 +1,9 @@
 // versus_static_mesh_triangle_copy.cpp -- copying an array of static mesh triangles
 //
 // TArray<FStaticMeshTriangle>'s copy constructor (0xcc4c0) and the triangle's own (0xcc620).
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc {
 public:

@@ -13,11 +13,10 @@
 // 0x6f50 keeps an EBP frame and ends with `lea esp,[ebp-0x3c]` because the
 // ShellExecute call is UE2's TCHAR_CALL_OS with a TCHAR_TO_ANSI (alloca)
 // branch that folds away in this Unicode-only build.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned short WORD;
-typedef DWORD UBOOL;
 typedef struct HWND__ *HWND;
 typedef unsigned int UINT, WPARAM;
 typedef long LONG, LPARAM, LRESULT;
@@ -328,7 +327,6 @@ UnnamedDialog_6d90::~UnnamedDialog_6d90()
 
 extern "C" void *__cdecl _alloca(unsigned int);
 #pragma intrinsic(_alloca)
-typedef char ANSICHAR;
 const INT GUnicodeOS = 1;   // Unicode-only build: the ANSI branches fold away
 INT winGetSizeANSI(const TCHAR *Str);
 ANSICHAR *winToANSI(ANSICHAR *ACh, const TCHAR *InUCh, INT Count);

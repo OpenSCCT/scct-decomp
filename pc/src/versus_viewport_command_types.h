@@ -6,16 +6,10 @@
 #ifndef VERSUS_VIEWPORT_COMMAND_TYPES_H
 #define VERSUS_VIEWPORT_COMMAND_TYPES_H
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
-typedef unsigned int BITFIELD;
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);

@@ -2,7 +2,8 @@
 //
 // The classes and the member are those of versus_spot_shadow_scene.h.
 
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FSceneNode {
 public:

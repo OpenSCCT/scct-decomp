@@ -2,11 +2,8 @@
 //
 // Names come from the Engine native registration table; member offsets from the script class index.
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define RESULT_DECL void *const Result
 

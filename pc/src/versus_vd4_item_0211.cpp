@@ -2,10 +2,9 @@
 // All three come from an LTCG object (VC7.0 /GL): arguments arrive in
 // registers and the results through ESI / EBX. Names are descriptive guesses;
 // no symbol evidence names these functions.
-typedef float FLOAT;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)

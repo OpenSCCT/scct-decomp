@@ -6,12 +6,8 @@
 #ifndef VERSUS_STATIC_EXEC_H
 #define VERSUS_STATIC_EXEC_H
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" {
 unsigned int __cdecl strlen(const char *Text);

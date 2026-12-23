@@ -3,11 +3,8 @@
 // recovered, so they are called VirtualSlot36/37; the argument record is
 // likewise unnamed (UnnamedRecord_8f1b0).
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum EName { NAME_Unnamed_10b7 = 0x10b7 };
 

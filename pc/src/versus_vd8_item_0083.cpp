@@ -3,12 +3,8 @@
 //   0x147e00: FLinePlaneIntersection (out-of-line copy)
 //   0x147e80: FStaticMeshLineCheck::FStaticMeshLineCheck
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)

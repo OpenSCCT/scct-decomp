@@ -1,12 +1,9 @@
 // versus_sound_data_load.cpp -- FSoundData::Load (0xe47e0) and FSoundData::GetPeriod (0xe4a40)
 //
 // Both functions were compiled without optimisation. The inline members they call were not.
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 

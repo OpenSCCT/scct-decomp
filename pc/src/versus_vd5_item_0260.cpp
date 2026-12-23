@@ -2,12 +2,9 @@
 // The object was built with VC7.0 /GL and linked with /LTCG: the projector
 // detach helper (retail 0xc9830) takes its render info in EBX and a flag in EAX.
 // Member names other than Unreal's own are neutral (Field_<offset>).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc {
 public:

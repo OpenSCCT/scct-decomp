@@ -6,12 +6,9 @@
 // unidentified record holding an 8-byte-element TArray and a raw buffer.
 // LTCG conventions: the compact-index serializer takes the archive in ESI and
 // the index in EDI; the FString serializer takes the archive in EAX.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 

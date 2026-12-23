@@ -2,9 +2,9 @@
    (RVA 0x7cd50, 0x7cda0, 0x7cdc0). The descriptor arrives in EAX; the first
    stack argument is unused in all three. No strings or vtables identify the
    type, so the names are neutral (UnnamedDesc_7cd50). */
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct UnnamedDesc_7cd50
 {

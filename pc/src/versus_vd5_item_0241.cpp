@@ -2,12 +2,10 @@
 // AActor::CheckNoiseHearing, AController::CheckEnemyVisible, AController::ShowSelf
 // (UnPawn.cpp in Unreal Engine 2) and ASPlayerController slot 42.
 // Unreal Engine 2 builds with 4-byte structure packing (/Zp4).
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #pragma pack(push, 4)
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef int INT;
-typedef float FLOAT;
-typedef double DOUBLE;
 typedef unsigned __int64 QWORD;
 
 enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };

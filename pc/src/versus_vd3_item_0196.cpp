@@ -9,11 +9,9 @@
 // FFrame layout {vtable, Node, Object, Code}, FObjectIterator over GObjObjects
 // (0x1f470 constructor, 0x4a550 folded empty destructor), UObject::Name at
 // 0x20, Class at 0x24, UField::SuperField at 0x28.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 class UClass;

@@ -10,10 +10,9 @@
 //         and every name RF_Unreachable, as in Unreal Engine 2's UnObj.cpp.
 // GObjObjects/GObjAvailable are the TArrays at 0x10cc9e80/0x10cc9e8c,
 // GObjRoot 0x10cc9ea4, FName::Names 0x10cc9e5c, GGarbageRefCount 0x10c925fc.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

@@ -3,12 +3,9 @@
 // Versus additions over UE2: a third "flush" argument, per-property
 // CPF_GlobalConfig sections, and config files whose name contains
 // "UbiAccounts" redirected to "<base>\UbiAccounts".
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
 
 enum { INDEX_NONE = -1 };
 enum { CPF_Config = 0x4000, CPF_GlobalConfig = 0x40000 };

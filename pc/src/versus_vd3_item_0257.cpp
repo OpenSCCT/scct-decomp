@@ -13,10 +13,9 @@
 // its body: the free loop sits in a throw() helper, so the body cannot throw.
 // All three MATCH with try_ltcg.py /O2 /Gy /GX (roots Driver_60470 and
 // Driver_603d0).
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc
 {

@@ -7,12 +7,9 @@
 //   0x92a50 / 0x92aa0 AActor probe events for FName indices 0x13a / 0x139
 //           (names not recovered; this in ESI).
 //   0x92b20 AActor flag test (this in EAX), unnamed.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 class FMalloc

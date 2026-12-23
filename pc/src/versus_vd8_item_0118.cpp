@@ -6,11 +6,9 @@
 //   0x1559b0 UGUIController::execIsRemoveProfileFinished
 //   0x155a60 UGUIController::execRequestRemoveProfile
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define RESULT_DECL void *const Result
 
 class FMalloc {

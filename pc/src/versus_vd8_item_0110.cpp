@@ -3,11 +3,10 @@
    inside FUN_10a52380 (0x152380..0x152416, std::basic_string::_Construct),
    not a standalone function. */
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int size_t;
-typedef float FLOAT;
 
 extern "C" void * __cdecl memset(void *, int, size_t);
 #pragma intrinsic(memset)

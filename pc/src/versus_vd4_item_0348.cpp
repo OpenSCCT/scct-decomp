@@ -1,12 +1,12 @@
+#include "versus_build.h"
+#include "unreal_types.h"
+
 inline void *operator new(unsigned int, void *P) { return P; }
 // Work item 0348: RVA 0x992b0, an LTCG object-iterator advance.
 // Iterator layout {TArray<UObject*>* Array; INT Index;} held in EAX by retail.
 // Steps to the next non-null object whose class chain (Class at +0x24,
 // SuperField at +0x28) contains the class object at retail 0x10cc2800.
 // Neutral names: the exact class iterated is not identified.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
 
 class UnnamedClass_992b0;
 

@@ -2,11 +2,10 @@
 // Layout from Unreal Engine 2 UObject: StateFrame at 0xc, ObjectFlags at 0x1c,
 // Class at 0x24; RF_HasStack = 0x02000000. LTCG unit: the FStateFrame
 // constructor (0x159f0) takes `this` in EAX and the object in ECX.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
-typedef unsigned char BYTE;
 
 // Unreal Core is built with 4-byte packing.
 #pragma pack(push, 4)

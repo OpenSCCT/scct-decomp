@@ -1,12 +1,9 @@
 // Work item 0288: Versus RVA 0x100420, UCanvas::execWrapStringToArray
 // (UnCanvas.cpp, Engine). Reads Text, the out array, the wrap width and an
 // optional end-of-line string, then calls the wrapping helper at 0xfff80.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define RESULT_DECL void *const Result
 
 class UObject;

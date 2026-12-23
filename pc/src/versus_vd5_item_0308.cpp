@@ -2,13 +2,9 @@
 // 0x1073d0 is an ordinary thiscall virtual (UFlicFlocEmitter slot 29).
 // 0x107440-0x10795b are archive serializers from a /GL object with link-time
 // register conventions (check with try_ltcg.py and the driver at the end).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 class FName { public: INT Index; };

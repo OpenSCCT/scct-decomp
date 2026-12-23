@@ -1,7 +1,7 @@
 // Work item 0332: Versus RVA 0x91be0-0x91e8e.
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 // 0x91be0: a 56-byte plain struct assigned by value (14 dwords).
 // Neutral name: no evidence for the real type.

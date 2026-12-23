@@ -1,11 +1,9 @@
 // w4_item_0091.cpp -- Versus RVA 0x14c280-0x14c4c8 (Magma subsystem destructors, init, archive serialization)
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
 
 // Engine allocator (from unreal_containers.h).
 class FMalloc {

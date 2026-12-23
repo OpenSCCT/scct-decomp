@@ -6,12 +6,8 @@
 #ifndef VERSUS_LEVEL_SCENE_VIEW_H
 #define VERSUS_LEVEL_SCENE_VIEW_H
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum { INDEX_NONE = -1 };
 

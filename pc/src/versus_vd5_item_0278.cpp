@@ -9,11 +9,9 @@
 // unknown and named by vtable slot. UInput derives from UObject and FExec
 // directly here: with a USubsystem base in between, the FExec vtable store
 // is scheduled differently from retail.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);

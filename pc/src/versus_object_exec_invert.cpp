@@ -2,9 +2,9 @@
 //
 // Versus RVA 0x46dc0. The unit is link-time optimised (VC7.0 /GL, /LTCG): the call to
 // FCoords::Inverse passes the address of the result in esi.
-typedef unsigned char BYTE;
-typedef int INT;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 #define RESULT_DECL void *const Result
 
 class UObject;

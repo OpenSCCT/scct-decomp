@@ -5,10 +5,9 @@
 // retail 0x117a0) and the map in EDI with the device in EAX (TMapBase::Dump,
 // retail 0x14780). The owning class is not identified: neutral name.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef char *va_list;
 
 enum EName { NAME_Log = 0x24c };

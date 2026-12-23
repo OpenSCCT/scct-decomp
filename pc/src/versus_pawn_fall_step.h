@@ -5,13 +5,10 @@
 #ifndef VERSUS_PAWN_FALL_STEP_H
 #define VERSUS_PAWN_FALL_STEP_H
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef float FLOAT;
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

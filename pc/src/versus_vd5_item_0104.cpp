@@ -1,13 +1,9 @@
 // Work item 0104 (wave 3): Versus RVA 0xafe30-0xb012e.
 // APawn-family ShouldTrace override, a probe-event forwarder, and
 // AActor::execPlayerCanSeeMe with its TestCanSeeMe helper (LTCG).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 enum EName { NAME_None = 0 };

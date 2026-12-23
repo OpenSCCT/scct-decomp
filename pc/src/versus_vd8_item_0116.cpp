@@ -7,12 +7,8 @@
 //   0x1555b0 UGUIController::execIsGetProfileListFinished
 
 #include "versus_globals.h"
-
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define RESULT_DECL void *const Result
 

@@ -1,9 +1,7 @@
 // w4_item_0023.cpp -- Versus work item 0023 (APlayerController::execSetVoiceChatterId)
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum EName {
     NAME_None = 0

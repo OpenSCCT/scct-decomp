@@ -9,12 +9,9 @@
 // - 0x10a550: constructor of a class (vtable 0x10c03b18) with a TArray and an
 //   embedded object whose constructor is 0x10a5c0 (vtable 0x10c03ac8, two
 //   24-byte elements and a 64-bit cache id drawn as counter * 256 + 0xE0).
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
 
 #define INDEX_NONE -1

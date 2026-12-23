@@ -4,11 +4,10 @@
 // native sits beside in the image. Class, package and function names come from the Engine native
 // registration table (Engine.Actor.ChildActors).
 
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned short WORD;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
 
 #define NULL 0
 #define RESULT_DECL void *const Result

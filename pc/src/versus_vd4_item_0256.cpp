@@ -1,9 +1,7 @@
 // Work item 0256: RVA 0x602a0-0x6039d (LTCG-compiled object).
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
-typedef unsigned short _WORD;
 
 enum ECppProperty { EC_CppProperty };
 enum EName { NAME_None };

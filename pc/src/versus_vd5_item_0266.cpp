@@ -7,13 +7,9 @@
 // The archive class and FCompactIndex serializer below are copied from
 // pc/src/versus_vd3_item_0139.cpp (RVA 0x1ea40, not part of this item; defined
 // so the link gives it its retail register convention).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned short _WORD;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UObject;
 class FArchive

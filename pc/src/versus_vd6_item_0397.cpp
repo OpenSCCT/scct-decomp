@@ -3,12 +3,9 @@
 // execCopyToClipboard, execPasteFromClipboard;
 // ALevelInfo::execDetailChange, execGetLocalURL.
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
 typedef void *HGLOBAL;

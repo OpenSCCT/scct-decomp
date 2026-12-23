@@ -2,14 +2,8 @@
 // APlayerController::execSetVoiceChatQuality, AActor::execMove,
 // AActor::execSetLocation, AActor::execSetRelativeLocation, AActor::execSetRotation.
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef unsigned long DWORD;
-typedef unsigned long BITFIELD;
-typedef int INT;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define NULL 0
 #define INDEX_NONE -1

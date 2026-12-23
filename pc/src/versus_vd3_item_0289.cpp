@@ -8,10 +8,8 @@
 // texture address modes 1 and 3 are D3DTADDRESS_WRAP and D3DTADDRESS_CLAMP,
 // picked from the bitmap material's UClampMode/VClampMode bytes (+0x5d/+0x5e).
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 struct FMatrix
 {

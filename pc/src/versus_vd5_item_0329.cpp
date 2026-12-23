@@ -1,9 +1,8 @@
 // Work item 0329: Versus RVA 0x10c760-0x10cd40 (LTCG object).
 // Class names are neutral: no vtable labels or strings identify the owner.
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 extern "C" void *__cdecl _alloca(unsigned int);

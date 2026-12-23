@@ -3,12 +3,8 @@
 // conventions (assumed from layout and behavior; no retail symbols for this class).
 // Every function in this item was compiled with VC7.0 /GL and linked with /LTCG.
 
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) INT __cdecl _wcsnicmp(const TCHAR *, const TCHAR *, unsigned int);

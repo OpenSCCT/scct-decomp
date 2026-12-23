@@ -3,11 +3,8 @@
 // bound to a given action string by querying KEYNAME %i and KEYBINDING %s on
 // PC->Player. Class name is neutral (no RTTI/export identifies vtable 0x10c03268).
 
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum EName
 {

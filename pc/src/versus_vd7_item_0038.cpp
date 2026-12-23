@@ -1,12 +1,7 @@
 // w4_item_0038.cpp -- Versus RVA 0x12a420-0x12a65d: AActor and ASLogManager script natives
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef DWORD BITFIELD;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum { CPF_Config = 0x4000 };
 enum EFileWrite { FILEWRITE_EvenIfReadOnly = 0x04, FILEWRITE_Append = 0x10 };

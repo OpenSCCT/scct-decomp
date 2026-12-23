@@ -7,11 +7,9 @@
 // Evidence for UCommandlet: its vtable (0x30d0b8) holds Main at +0x58, which
 // execMain calls; the constructor builds two FStringNoInit[16] arrays
 // (HelpParm at 0x58, HelpDesc at 0x118) after four single strings.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #pragma pack(push, 4)
 

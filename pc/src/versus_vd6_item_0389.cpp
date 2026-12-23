@@ -1,15 +1,9 @@
 // w3_item_0389.cpp -- Versus RVA 0x11db70-0x11dd5f (6 functions)
 
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
-typedef float FLOAT;
-typedef double DOUBLE;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef unsigned short TCHAR;
 
 #define KINDA_SMALL_NUMBER (1.e-4f)
 

@@ -1,12 +1,10 @@
 #include "versus_unicows_thunks.h"
+#include "versus_build.h"
+#include "unreal_types.h"
 
 // Work item 0042: FFileManagerWindows (UnFile / FFileManagerWindows.h), RVA 0xa170-0xa4a9.
 // Bodies follow the Unreal Engine 2 FFileManagerWindows; the Win32 wide calls go through
 // the unicows-style dispatch slots (see versus_windows_dispatch.c).
-
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
-typedef DWORD UBOOL;
 
 #define NULL 0
 #define GENERIC_READ 0x80000000

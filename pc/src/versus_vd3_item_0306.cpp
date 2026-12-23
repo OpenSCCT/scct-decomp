@@ -1,12 +1,9 @@
 // Work item 0306: ASecurity::execNativePerform and three particle-emitter
 // virtuals (Engine). Layouts are recovered from the retail code only; field
 // names follow Unreal Engine 2 (UT2004 UnParticleSystem) where the shape fits.
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

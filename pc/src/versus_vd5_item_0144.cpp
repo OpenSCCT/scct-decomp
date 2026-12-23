@@ -4,12 +4,8 @@
 // math helpers): FCoords is Origin, XAxis, YAxis, ZAxis (diagonal at 0xc,
 // 0x1c, 0x2c), FQuat is X, Y, Z, W.
 
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

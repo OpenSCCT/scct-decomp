@@ -2,9 +2,9 @@
 // LTCG functions on one owner object holding two fixed tables of pointer
 // arrays (255 at +0xe74, 20 at +0x1a68) and twenty name records at +0x2c.
 // Class names are neutral: no vtable labels or strings identify these types.
-typedef unsigned long DWORD;
-typedef int INT;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class FMalloc {
 public:
@@ -84,7 +84,6 @@ struct UnnamedNameRecord_fd230 {      // 16 bytes, at +0x2c
 
 
 // ---- Types for 0xfd420 ----
-typedef DWORD UBOOL;
 enum EFindName { FNAME_Find, FNAME_Add, FNAME_Intrinsic };
 class FName {
 public:
@@ -95,7 +94,6 @@ public:
     static struct FNameEntry *NameHash[4096];
 };
 struct FNameEntry { INT Index; DWORD Flags; FNameEntry *HashNext; TCHAR Name[64]; };
-typedef unsigned char BYTE;
 enum { NAME_SIZE = 64 };
 
 class UObject;

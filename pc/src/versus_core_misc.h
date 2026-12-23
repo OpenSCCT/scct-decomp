@@ -2,13 +2,8 @@
 #ifndef VERSUS_CORE_MISC_H
 #define VERSUS_CORE_MISC_H
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short _WORD;
-typedef unsigned short TCHAR;
-typedef char ANSICHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);

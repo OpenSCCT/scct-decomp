@@ -3,13 +3,10 @@
 //   0x135da0  BuildAntiPortalVolume
 //   0x136100  AddAntiPortals (neutral function/class names)
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)

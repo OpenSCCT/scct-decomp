@@ -1,14 +1,10 @@
 // w3_item_0387.cpp -- AActor::SetZone and ALevelInfo::SetZone (Versus)
 
-typedef unsigned char BYTE;
-typedef short SWORD;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+#include "versus_integer_types.h"
+
 typedef unsigned __int64 QWORD;
-typedef float FLOAT;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
-typedef unsigned short TCHAR;
 
 #define INDEX_NONE (-1)
 

@@ -4,14 +4,10 @@
 // WinMain reaches the weight at which the link aligns its stack to eight bytes, because of three
 // callees: the core's start-up, the engine's creation and the main loop. The bodies here keep what
 // decides that and what decides the calling conventions. Never a unit of its own.
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef double DOUBLE;
-typedef float FLOAT;
 typedef struct HWND__ *HWND;
 
 extern "C" __declspec(dllimport) INT __stdcall UpdateWindow(HWND Window);

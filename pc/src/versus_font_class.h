@@ -5,12 +5,8 @@
 #ifndef VERSUS_FONT_CLASS_H
 #define VERSUS_FONT_CLASS_H
 
-typedef unsigned short TCHAR;
-typedef unsigned short _WORD;
-typedef unsigned char BYTE;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #include "versus_app_memzero.h"
 

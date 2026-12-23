@@ -4,11 +4,9 @@
 // Layout evidence: AActor::XLevel at +0x1a4, ULevelBase::Engine at +0xf0,
 // UGameEngine::LastURL at +0x13c (UE2 execUpdateURL; the bSaveDefault branch
 // is absent in this build).
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 #pragma pack(push, 4)
 

@@ -9,9 +9,9 @@
 // slot 0x140). The classes are not identified, so the names are neutral
 // (UnnamedOwner_ef2c0 etc.). Retail compiled these with /GL: values arrive
 // in EAX/EBX/ESI/EDI as the linker chose.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 class UClass;
 

@@ -1,11 +1,9 @@
 // versus_pawn_notify_bump.cpp -- APawn::NotifyBump
 
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned __int64 QWORD;
-typedef DWORD UBOOL;
-typedef DWORD BITFIELD;
 
 enum EName {
     NAME_None     = 0,

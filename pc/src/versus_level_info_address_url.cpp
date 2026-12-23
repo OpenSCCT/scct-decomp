@@ -2,9 +2,8 @@
 //
 // The native's name comes from the Engine registration table, member offsets from its bytes.
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 #define RESULT_DECL void *const Result
 

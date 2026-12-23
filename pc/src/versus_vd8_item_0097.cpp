@@ -1,13 +1,10 @@
 // w4_item_0097.cpp -- Versus BSP draw list rendering (RVA 0x14f5d0)
 
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned short WORD;
-typedef unsigned short TCHAR;
-typedef unsigned long DWORD;
 typedef unsigned __int64 QWORD;
-typedef int INT;
-typedef DWORD UBOOL;
-typedef float FLOAT;
 
 #define NULL 0
 #define INDEX_NONE -1

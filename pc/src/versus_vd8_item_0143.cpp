@@ -1,12 +1,8 @@
 // Work item 0143: Versus RVA 0x15ca90-0x15cb2e.
 // UGUIEditBox vtable slot 43 (0x15ca90).
 
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 enum EName {
     NAME_GUI_GetFont = 0xd19c

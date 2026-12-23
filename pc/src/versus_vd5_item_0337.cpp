@@ -2,11 +2,9 @@
 // (this in ESI, the single parameter in EAX). It runs ProcessEvent on the
 // function named by FName index 0x83f93; the event and class names are not
 // recovered, so the class is UObject and the event is eventUnnamed_10ed60.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 enum EName { NAME_None = 0 };
 class FName

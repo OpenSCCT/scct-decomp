@@ -7,8 +7,7 @@
 
 #include "versus_mem_stack.h"
 #include "versus_scene_list.h"
-
-typedef short SWORD;
+#include "versus_integer_types.h"
 
 enum { INDEX_NONE = -1 };
 

@@ -3,10 +3,8 @@
 // The body follows the unit versus-vd-147e0. Never a unit of its own; noinline stands for the
 // callers this link does not have.
 
-typedef int INT;
-typedef unsigned long DWORD;
-typedef unsigned char BYTE;
-typedef unsigned short TCHAR;
+#include "versus_build.h"
+#include "unreal_types.h"
 
 class FMalloc {
 public:

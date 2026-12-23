@@ -1,8 +1,7 @@
 // Work item 0181: Versus RVA 0xe04e0-0xe0535.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef unsigned char BYTE;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 // 0xe04e0: checks a slot in an 8-entry pointer table (neutral names; table at 0x10c924f0).
 extern void *GSlotTable_e04e0[8];

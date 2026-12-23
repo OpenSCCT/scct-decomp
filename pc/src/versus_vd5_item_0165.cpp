@@ -5,12 +5,9 @@
 //  0xcc430 TArray<FUnnamedElem_cd430>::Empty(Slack), this in ESI (LTCG)
 //  0xcc470 TSArray<FUnnamedElem_cc470>::Add(Count), Count in EAX, this in ESI (LTCG)
 // Element types are not named anywhere in the binary; names are neutral, after an RVA.
-typedef unsigned short TCHAR;
-typedef unsigned char BYTE;
-typedef int INT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 
 struct FCompactIndex { INT Value; };
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))

@@ -6,12 +6,10 @@
 //   0x146910  FStaticMeshPointCheck::FStaticMeshPointCheck
 //   0x146a50  ExpandPlaneByCylinder (neutral name; expands FPlane by cylinder pushout)
 
-typedef int INT;
+#include "versus_build.h"
+#include "unreal_types.h"
+
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-typedef DWORD UBOOL;
-typedef float FLOAT;
-typedef unsigned short TCHAR;
 typedef unsigned __int64 QWORD;
 
 #define NULL 0
