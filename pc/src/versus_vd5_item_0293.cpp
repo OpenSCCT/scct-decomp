@@ -77,7 +77,7 @@ public:
     virtual void EnableLighting(INT A, INT B);                     // +0x5c
     virtual void Slot60();
     virtual void DrawPrimitive(INT Type, INT FirstIndex, INT NumPrimitives, INT MinIndex, INT MaxIndex); // +0x64
-    BYTE Pad04[0x14 - 0x04];
+    BYTE unk_4[0x14 - 0x04];
     FRenderState *State;                                           // +0x14
 };
 
@@ -108,7 +108,7 @@ public:
 class AActor : public UObject
 {
 public:
-    BYTE Pad04[0x1a0 - 0x04];
+    BYTE unk_4[0x1a0 - 0x04];
     void *Region;                                                  // +0x1a0
 };
 class UMaterial : public UObject {};
@@ -116,7 +116,7 @@ class UMaterial : public UObject {};
 class APlayerController
 {
 public:
-    BYTE Pad[0x308];
+    BYTE unk_0[0x308];
     FLOAT FovAngle;                                                // +0x308
 };
 
@@ -140,24 +140,24 @@ public:
 class UViewport
 {
 public:
-    BYTE Pad00[0x30];
+    BYTE unk_0[0x30];
     APlayerController *Actor;                                      // +0x30
-    BYTE Pad34[0x68 - 0x34];
+    BYTE unk_34[0x68 - 0x34];
     UCanvas *Canvas;                                               // +0x68
-    BYTE Pad6c[0x70 - 0x6c];
+    BYTE unk_6c[0x70 - 0x6c];
     FCacheFlusher *RenDev;                                         // +0x70
-    BYTE Pad74[0xe4 - 0x74];
+    BYTE unk_74[0xe4 - 0x74];
     FRenderTarget RenderTarget;                                    // +0xe4
-    BYTE Pade8[0x140 - 0xe8];
+    BYTE unk_e8[0x140 - 0xe8];
     FRenderInterface *RI;                                          // +0x140
-    BYTE Pad144[0x14c - 0x144];
+    BYTE unk_144[0x14c - 0x144];
     INT Precaching;                                                // +0x14c
 };
 
 class UCanvas
 {
 public:
-    BYTE Pad00[0x78];
+    BYTE unk_0[0x78];
     UViewport *Viewport;                                           // +0x78
     FCanvasUtil *pCanvasUtil;                                      // +0x7c
     void execDrawPortal(FFrame &Stack, RESULT_DECL);
@@ -214,7 +214,7 @@ public:
     UMaterial *Material;                                           // +0x08
     INT NumPrimitives;                                             // +0x0c
     FRenderInterface *RI;                                          // +0x10
-    BYTE Pad14[0x54 - 0x14];
+    BYTE unk_14[0x54 - 0x14];
     FMatrix ScreenToClip;                                          // +0x54
     TArray<FCanvasVertex> Vertices;                                // +0x94
     QWORD CacheId;                                                 // +0xa0
@@ -315,15 +315,15 @@ class ULevel;
 class UModel
 {
 public:
-    BYTE Pad00[0xd8];
+    BYTE unk_0[0xd8];
     INT NumNodes;                                                  // +0xd8
 };
 class ULevel
 {
 public:
-    BYTE Pad00[0x13c];
+    BYTE unk_0[0x13c];
     UModel *Model;                                                 // +0x13c
-    BYTE Pad140[0x4ae0 - 0x140];
+    BYTE unk_140[0x4ae0 - 0x140];
     INT Initialised;                                               // +0x4ae0
 };
 void SceneNode_NoModel();                                          // 0x1090c0
@@ -336,16 +336,16 @@ public:
     FRenderTarget *RenderTarget;                                   // +0x08
     FSceneNode *Parent;                                            // +0x0c
     INT Recursion;                                                 // +0x10
-    BYTE Pad14[0x194 - 0x14];
+    BYTE unk_14[0x194 - 0x14];
     FVector ViewOrigin;                                            // +0x194
-    BYTE Pad1a0[0x1bc - 0x1a0];
+    BYTE unk_1a0[0x1bc - 0x1a0];
     ULevel *Level;                                                 // +0x1bc
     UModel *Model;                                                 // +0x1c0
     AActor *ViewActor;                                             // +0x1c4
     INT ViewZone;                                                  // +0x1c8
     INT InvisibleZone;                                             // +0x1cc
     INT Flags;                                                     // +0x1d0
-    BYTE Pad1d4[0x1d8 - 0x1d4];
+    BYTE unk_1d4[0x1d8 - 0x1d4];
     FRotator ViewRotation;                                         // +0x1d8
     FLOAT FovAngle;                                                // +0x1e4
 
@@ -401,7 +401,7 @@ void __stdcall Viewport_Precache(UViewport *Viewport);             // 0x10b050
 struct FPendingFlush
 {
     virtual QWORD GetCacheId();
-    BYTE Pad04[0x18 - 0x04];
+    BYTE unk_4[0x18 - 0x04];
     INT Flushed;                                                   // +0x18
     FPendingFlush *Next;                                           // +0x1c
     INT FramesLeft;                                                // +0x20

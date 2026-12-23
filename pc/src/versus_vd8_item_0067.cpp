@@ -32,7 +32,7 @@ struct FSphere : public FPlane {};
 class AActor
 {
 public:
-    char Pad0[0x174];
+    char unk_0[0x174];
     FLOAT LightRadius; // +0x174
 };
 
@@ -41,7 +41,7 @@ struct FVisibilityContext_139fe0
     FSceneNode *SceneNode; // +0x00
     void *Field04;         // +0x04
     ULevel *Level;         // +0x08
-    char Pad0C[0x288 - 0x0c];
+    char unk_c[0x288 - 0x0c];
     struct FProjectorLink_13a2a0 **ProjectorLists; // +0x288
     struct FLightLink_13a370 **LightLists;         // +0x28c
 };
@@ -72,7 +72,7 @@ public:
 
 struct FProjectorVolume_13a2a0
 {
-    char Pad0[0x50];
+    char unk_0[0x50];
     UnnamedFrustum_117ca0 Frustum; // +0x50
 };
 
@@ -80,14 +80,14 @@ struct FBspNode_13a2a0
 {
     FPlane Plane;    // +0x00
     FSphere Sphere;  // +0x10
-    char Pad20[0x50 - 0x20];
+    char unk_20[0x50 - 0x20];
     SWORD Index50;   // +0x50
 };
 
 struct FDynamicLight_13a370
 {
     AActor *Actor;    // +0x00
-    char Pad04[0x18 - 0x04];
+    char unk_4[0x18 - 0x04];
     FVector Position; // +0x18
 };
 

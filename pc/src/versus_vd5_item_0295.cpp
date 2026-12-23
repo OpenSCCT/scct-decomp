@@ -36,7 +36,7 @@ class UCanvas
 {
 public:
     void *VfTable_Dummy;
-    BYTE Pad04[0x2c - 0x04];
+    BYTE unk_4[0x2c - 0x04];
     FLOAT OrgX;      // 0x2c
     FLOAT OrgY;      // 0x30
     FLOAT ClipX;     // 0x34

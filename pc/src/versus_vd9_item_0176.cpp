@@ -129,9 +129,9 @@ public:
 class UClass
 {
 public:
-    DWORD Pad[0xac / 4];
+    DWORD unk_0[0xac / 4];
     UObject *DefaultObject;                 // +0xac (template object)
-    DWORD Pad2[(0x104 - 0xb0) / 4];
+    DWORD unk_b0[(0x104 - 0xb0) / 4];
     void (*ClassConstructor)(void *);       // +0x104
 };
 
@@ -170,9 +170,9 @@ public:
 class AActor : public UObject
 {
 public:
-    BYTE Pad28[0x1d4 - 0x28];
+    BYTE unk_28[0x1d4 - 0x28];
     UMeshInstance *MeshInstance;        // 0x1d4
-    BYTE Pad1d8[0x2e8 - 0x1d8];
+    BYTE unk_1d8[0x2e8 - 0x1d8];
     DWORD ActorBits0 : 15;              // 0x2e8
     DWORD bDeleteMe : 1;                // 0x2e8 bit 15 (neutral guess at the name)
 };
@@ -192,7 +192,7 @@ public:
     virtual void V28(); virtual void V29();
     virtual UClass *MeshGetInstanceClass();             // +0x78
 
-    BYTE Pad28[0x50 - 0x28];
+    BYTE unk_28[0x50 - 0x28];
     UMeshInstance *DefaultInstance;     // 0x50
 
     virtual UMeshInstance *MeshGetInstance(const AActor *InOwner);   // virtual in retail
@@ -237,7 +237,7 @@ UMeshInstance *UMesh::MeshGetInstance(const AActor *InOwner)
 class UAnimNotify_Script : public UObject
 {
 public:
-    INT Pad28;
+    INT unk_28;
     FName NotifyName;                   // 0x2c
 };
 extern UClass UAnimNotify_Script_PrivateStaticClass;    // 0x10cc1220

@@ -4,6 +4,7 @@
    are the library's own. */
 #include "versus_speex.h"
 #include "versus_speex_arch.h"
+#include "versus_speex_tables.h"
 
 #define M_PI 3.14159265358979323846
 
@@ -12,15 +13,6 @@
 #define NB_CDBK_SIZE_LOW2 64
 #define NB_CDBK_SIZE_HIGH1 64
 #define NB_CDBK_SIZE_HIGH2 64
-
-/* Codebooks, bound to the retail tables. */
-extern const signed char cdbk_nb[];
-extern const signed char cdbk_nb_low1[];
-extern const signed char cdbk_nb_low2[];
-extern const signed char cdbk_nb_high1[];
-extern const signed char cdbk_nb_high2[];
-extern const signed char high_lsp_cdbk[];
-extern const signed char high_lsp_cdbk2[];
 
 #define LSP_LINEAR(i) (.25 * (i) + .25)
 #define LSP_LINEAR_HIGH(i) (.3125 * (i) + .75)

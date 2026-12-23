@@ -23,14 +23,14 @@ struct FActorStateRecord
     DWORD   D54;        // 0x54
     DWORD   D58;        // 0x58
     BYTE    B5C;        // 0x5c
-    BYTE    Pad5D[0x88 - 0x5d];
+    BYTE    unk_5d[0x88 - 0x5d];
     DWORD   D88;        // 0x88
     DWORD   D8C;        // 0x8c
 };
 
 struct ULevel
 {
-    BYTE  Pad[0x3a48];
+    BYTE  unk_0[0x3a48];
     void *Obj3A48;
 };
 
@@ -42,32 +42,32 @@ void __stdcall FUN_10a19a20(void *Obj, AActor *Actor);
 class AActor
 {
 public:
-    BYTE    Pad000[0x80];
+    BYTE    unk_0[0x80];
     FVector F080;       // 0x80
-    BYTE    Pad08C[0xa4 - 0x8c];
+    BYTE    unk_8c[0xa4 - 0x8c];
     FVector F0A4;       // 0xa4
     FVector F0B0;       // 0xb0
-    BYTE    Pad0BC[0xe0 - 0xbc];
+    BYTE    unk_bc[0xe0 - 0xbc];
     FVector F0E0;       // 0xe0
     FVector F0EC;       // 0xec
-    BYTE    Pad0F8[0x100 - 0xf8];
+    BYTE    unk_f8[0x100 - 0xf8];
     DWORD   F100;       // 0x100
-    BYTE    Pad104[0x108 - 0x104];
+    BYTE    unk_104[0x108 - 0x104];
     DWORD   F108;       // 0x108
-    BYTE    Pad10C[0x1a4 - 0x10c];
+    BYTE    unk_10c[0x1a4 - 0x10c];
     ULevel *XLevel;     // 0x1a4
-    BYTE    Pad1A8[0x23c - 0x1a8];
+    BYTE    unk_1a8[0x23c - 0x1a8];
     DWORD   F23C;       // 0x23c
-    BYTE    Pad240[0x24c - 0x240];
+    BYTE    unk_240[0x24c - 0x240];
     DWORD   F24C;       // 0x24c
-    BYTE    Pad250[0x2a8 - 0x250];
+    BYTE    unk_250[0x2a8 - 0x250];
     DWORD   F2A8;       // 0x2a8
     DWORD   F2AC;       // 0x2ac
-    BYTE    Pad2B0[0x2d9 - 0x2b0];
+    BYTE    unk_2b0[0x2d9 - 0x2b0];
     BYTE    F2D9;       // 0x2d9
-    BYTE    Pad2DA[0x2e3 - 0x2da];
+    BYTE    unk_2da[0x2e3 - 0x2da];
     BYTE    F2E3;       // 0x2e3
-    BYTE    Pad2E4[0x2f0 - 0x2e4];
+    BYTE    unk_2e4[0x2f0 - 0x2e4];
     DWORD   Flags2F0;   // 0x2f0
 
     FLOAT Slot58(FLOAT Value);
@@ -77,7 +77,7 @@ public:
 class AMover : public AActor
 {
 public:
-    BYTE    Pad2F4[0x304 - 0x2f4];
+    BYTE    unk_2f4[0x304 - 0x2f4];
     FVector F304;       // 0x304
 
     void Slot35(FActorStateRecord *Out);

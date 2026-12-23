@@ -15,19 +15,19 @@ extern const FLOAT UnnamedClass_77750_Scale;
 // SetGrey is an out-of-line helper that the LTCG linker inlined into Set.
 struct UnnamedTarget_77750
 {
-    BYTE Pad[0x1c];
+    BYTE unk_0[0x1c];
     DWORD Color;
 };
 
 struct UnnamedSub_77750
 {
-    BYTE Pad[0x534];
+    BYTE unk_0[0x534];
     UnnamedTarget_77750* Target;
 };
 
 struct UnnamedOwner_77750
 {
-    BYTE Pad[0x2af10];
+    BYTE unk_0[0x2af10];
     UnnamedSub_77750* Sub;
 
     void SetGrey(INT C);

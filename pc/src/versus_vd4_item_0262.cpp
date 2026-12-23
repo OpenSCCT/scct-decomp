@@ -86,41 +86,41 @@ struct FD3DStreamState {
 };
 
 struct FD3DDeferredState {
-    char Pad[0x554];
+    char unk_0[0x554];
     FD3DStreamState StreamState[16];
     void SetStreamSource(INT StreamIndex, IDirect3DVertexBuffer8 *StreamData, INT StreamStride);
 };
 
 class UD3DRenderDevice {
 public:
-    char PadA[0xb0];
+    char unk_0[0xb0];
     FD3DResource *ResourceList;                   // +0xb0
     FD3DResource *ResourceHash[4096];             // +0xb4
-    char Pad0[0x40c0 - 0x40b4];
+    char unk_40b4[0x40c0 - 0x40b4];
     FD3DDynamicVertexStream *DynamicVertexStream; // +0x40c0
-    char Pad1[0x40d8 - 0x40c4];
+    char unk_40c4[0x40d8 - 0x40c4];
     INT UseHardwareTL;                            // +0x40d8 (neutral)
-    char Pad1b[0x410c - 0x40dc];
+    char unk_40dc[0x410c - 0x40dc];
     INT UseScratch;                               // +0x410c (neutral)
-    char Pad1c[0x46a4 - 0x4110];
+    char unk_4110[0x46a4 - 0x4110];
     IDirect3DDevice8 *Direct3DDevice8;            // +0x46a4
-    char Pad2[0x2fb4c - 0x46a8];
+    char unk_46a8[0x2fb4c - 0x46a8];
     FScratch Scratch;                             // +0x2fb4c (neutral)
     FD3DDeferredState DeferredState;              // +0x2fb58
 };
 
 // Neutral: state block reached from the render interface at +0x2af10.
 struct FUnnamedState_62370 {
-    char Pad[0x180];
+    char unk_0[0x180];
     FD3DDynamicVertexStream *Stream; // +0x180
     INT Stride;                      // +0x184
 };
 
 class FD3DRenderInterface {
 public:
-    char Pad0[0x104];
+    char unk_4[0x104];
     UD3DRenderDevice *RenDev;          // +0x108
-    char Pad1[0x2af10 - 0x10c];
+    char unk_10c[0x2af10 - 0x10c];
     FUnnamedState_62370 *State;        // +0x2af10
 
     virtual INT SetDynamicStream(FVertexStream *Stream, INT Stride);

@@ -127,7 +127,7 @@ class FRainVertexStream
 {
 public:
     FRainVertexStream() { CacheId = MakeCacheID(0xE1); }
-    virtual void Dummy();
+    virtual void VirtualSlot0();
     FRainVertexArray Vertices;
     QWORD CacheId;
     INT Revision;
@@ -137,7 +137,7 @@ class FRainIndexBuffer
 {
 public:
     FRainIndexBuffer();
-    virtual void Dummy();
+    virtual void VirtualSlot0();
     FWordArray Indices;
     QWORD CacheId;
     INT Revision;
@@ -150,7 +150,7 @@ class AActor
 {
 public:
     AActor();
-    virtual void Dummy();
+    virtual void VirtualSlot0();
     virtual void Serialize(FArchive& Ar);      // 0x990b00
     FMatrix WorldToLocal();                    // 0x9e3b0
     BYTE ActorFields[0x2f8 - 4];
@@ -165,7 +165,7 @@ class AERainVolume : public AActor
 {
 public:
     AERainVolume();
-    virtual void Dummy();
+    virtual void VirtualSlot0();
     void Serialize(FArchive& Ar);
     UObject*    Primitive;  // 0x324
     FRainBounds Bounds;     // 0x328

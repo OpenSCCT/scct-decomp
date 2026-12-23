@@ -24,7 +24,7 @@ public:
 #pragma pack(push, 4)
 struct FStateFrame
 {
-    BYTE Pad[0x1c];
+    BYTE unk_0[0x1c];
     QWORD ProbeMask;
 };
 #pragma pack(pop)
@@ -63,7 +63,7 @@ class UClass;
 class UField
 {
 public:
-    BYTE Pad[0x28];
+    BYTE unk_0[0x28];
     UField *SuperField;
 };
 
@@ -92,7 +92,7 @@ public:
     INT Index;
     UObject *HashNext;
     FStateFrame *StateFrame;
-    BYTE Pad10[0x24 - 0x10];
+    BYTE unk_10[0x24 - 0x10];
     UField *Class;
 
     UBOOL IsA(UClass *SomeBase) const
@@ -110,7 +110,7 @@ public:
 class ULevel
 {
 public:
-    BYTE Pad[0x190];
+    BYTE unk_0[0x190];
     DOUBLE TimeSeconds;
 };
 
@@ -120,20 +120,20 @@ class AController;
 class AActor : public UObject
 {
 public:
-    BYTE Pad28[0x80 - 0x28];
+    BYTE unk_28[0x80 - 0x28];
     FVector Location;
-    BYTE Pad8c[0x100 - 0x8c];
+    BYTE unk_8c[0x100 - 0x8c];
     void *Ptr100;                   // unnamed
-    BYTE Pad104[0x1a0 - 0x104];
+    BYTE unk_104[0x1a0 - 0x104];
     ALevelInfo *Level;
     ULevel *XLevel;
-    BYTE Pad1a8[0x1c0 - 0x1a8];
+    BYTE unk_1a8[0x1c0 - 0x1a8];
     FLOAT LastRenderTime;
-    BYTE Pad1c4[0x268 - 0x1c4];
+    BYTE unk_1c4[0x268 - 0x1c4];
     FLOAT CollisionRadius;
-    BYTE Pad26c[0x2d9 - 0x26c];
+    BYTE unk_26c[0x2d9 - 0x26c];
     BYTE Physics;
-    BYTE Pad2da[0x2e8 - 0x2da];
+    BYTE unk_2da[0x2e8 - 0x2da];
     DWORD Bits2e8_Pad0 : 25;
     DWORD bFlag2e8_25 : 1;          // unnamed actor bool
     DWORD Bits2e8_Pad26 : 1;
@@ -147,15 +147,15 @@ public:
 class AController : public AActor
 {
 public:
-    BYTE Pad2ec[0x2f4 - 0x2ec];
+    BYTE unk_2ec[0x2f4 - 0x2ec];
     DWORD Bits2f4_Pad0 : 16;
     DWORD bIsPlayer : 1;
     DWORD Bits2f4_Pad17 : 15;
-    BYTE Pad2f8[0x324 - 0x2f8];
+    BYTE unk_2f8[0x324 - 0x2f8];
     AController *NextController;
-    BYTE Pad328[0x504 - 0x328];
+    BYTE unk_328[0x504 - 0x328];
     AActor *ViewTarget;
-    BYTE Pad508[0x5f0 - 0x508];
+    BYTE unk_508[0x5f0 - 0x508];
     DWORD bBehindView : 1;
 
     UBOOL LineOfSightTo(AActor *Other, INT bUseLOSFlag = 0);    // RVA 0xf14a0
@@ -177,9 +177,9 @@ public:
 class ALevelInfo : public AActor
 {
 public:
-    BYTE Pad2ec[0x4a8 - 0x2ec];
+    BYTE unk_2ec[0x4a8 - 0x2ec];
     BYTE NetMode;
-    BYTE Pad4a9[0x510 - 0x4a9];
+    BYTE unk_4a9[0x510 - 0x4a9];
     AController *ControllerList;
 };
 
@@ -188,7 +188,7 @@ enum ENetMode { NM_Standalone = 0, NM_DedicatedServer = 1, NM_ListenServer = 2, 
 class APawn : public AActor
 {
 public:
-    BYTE Pad2ec[0x38c - 0x2ec];
+    BYTE unk_2ec[0x38c - 0x2ec];
     AController *Controller;
 
     UBOOL ShouldTrace(AActor *SourceActor, DWORD TraceFlags);

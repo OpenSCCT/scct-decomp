@@ -176,7 +176,7 @@ class UObject
 {
 public:
     virtual void Slot00();
-    BYTE Pad04[0x24 - 0x04];
+    BYTE unk_4[0x24 - 0x04];
     UClass *Class;          // +0x24
 };
 class UField : public UObject
@@ -194,7 +194,7 @@ public:
 class UClass : public UStruct
 {
 public:
-    BYTE Pad34[0x88 - 0x34];
+    BYTE unk_34[0x88 - 0x34];
     DWORD ClassFlags;       // +0x88
 };
 

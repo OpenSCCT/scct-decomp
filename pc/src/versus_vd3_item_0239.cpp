@@ -26,7 +26,7 @@ public:
 class UnnamedClass_59730
 {
 public:
-    char Pad[0x4ec];
+    char unk_0[0x4ec];
     UnnamedElement_59730 **Data; // TArray<UnnamedElement_59730*> at 0x4ec
     INT ArrayNum;
     INT ArrayMax;

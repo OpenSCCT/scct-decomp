@@ -119,14 +119,14 @@ class UStruct : public UField
 {
 public:
 	UField* Children;
-	INT Pad34[12];
+	INT unk_34[12];
 	UProperty* ConstructorLink;
 	virtual UStruct* GetInheritanceSuper();
 };
 class UClass : public UStruct
 {
 public:
-	INT Pad68[8];
+	INT unk_68[8];
 	DWORD ClassFlags;
 };
 class UProperty : public UField
@@ -135,9 +135,9 @@ public:
 	SWORD ArrayDim;
 	SWORD ElementSize;
 	DWORD PropertyFlags;
-	INT Pad38;
+	INT unk_38;
 	INT Offset;
-	INT Pad40[6];
+	INT unk_40[6];
 	void Serialize( FArchive& Ar );
 	virtual void UPropertyVirtual27();
 	virtual void UPropertyVirtual28();

@@ -51,7 +51,7 @@ public:
     UClass(ENativeConstructor, DWORD InSize, DWORD InClassFlags, UClass *InSuperClass, UClass *InWithinClass,
            FGuid InGuid, FName InName, FName InPackageName, FName InConfigName, DWORD InFlags,
            void (*InClassConstructor)(void *), void (UObject::*InClassStaticConstructor)());
-    char Pad[0x10c];
+    char unk_0[0x10c];
 };
 
 template <class T> class TArray
@@ -84,7 +84,7 @@ class UnnamedMember_608c0
 public:
     __declspec(noinline) UnnamedMember_608c0(UnnamedObject_5b100 *InOwner);
     ~UnnamedMember_608c0();
-    char Pad[0x2fb4c - 0x46dc];
+    char unk_0[0x2fb4c - 0x46dc];
 };
 
 class UnnamedSuper_5b060
@@ -97,23 +97,23 @@ class UnnamedObject_5b100 : public UObject, public UnnamedBase_5b100
 {
 public:
     __declspec(noinline) UnnamedObject_5b100();
-    char Pad40[0x4644 - 0x40];
+    char unk_40[0x4644 - 0x40];
     TArray<INT> ArrayA;             // +0x4644
-    char Pad4650[0x466c - 0x4650];
+    char unk_4650[0x466c - 0x4650];
     TArray<INT> ArrayB;             // +0x466c
-    char Pad4678[0x46dc - 0x4678];
+    char unk_4678[0x46dc - 0x4678];
     UnnamedMember_608c0 Member;     // +0x46dc
     TArray<INT> ArrayC;             // +0x2fb4c
-    char Pad2fb58[0x30d40 - 0x2fb58];
+    char unk_2fb58[0x30d40 - 0x2fb58];
     INT Slots[0x36];                // +0x30d40
-    char Pad30e18[0x30e44 - 0x30e18];
+    char unk_30e18[0x30e44 - 0x30e18];
     INT IndexA[6];                  // +0x30e44
-    char Pad30e5c[0x30e8c - 0x30e5c];
+    char unk_30e5c[0x30e8c - 0x30e5c];
     INT CountA;                     // +0x30e8c
     INT CountB;                     // +0x30e90
-    char Pad30e94[0x30ea8 - 0x30e94];
+    char unk_30e94[0x30ea8 - 0x30e94];
     INT CountC;                     // +0x30ea8
-    char Pad30eac[0x30f2c - 0x30eac];
+    char unk_30eac[0x30f2c - 0x30eac];
     INT IndexB[10];                 // +0x30f2c
     INT IndexC[3];                  // +0x30f54
     INT IndexD[2];                  // +0x30f60
@@ -157,11 +157,11 @@ void StandIn_608c0(UnnamedMember_608c0 *Member, INT *A, INT *B, INT *C);
 // Stand-in body so the LTCG link gives 0x608c0 retail's ESI convention (not part of the unit).
 UnnamedMember_608c0::UnnamedMember_608c0(UnnamedObject_5b100 *InOwner)
 {
-    INT *P = (INT *)Pad;
+    INT *P = (INT *)unk_0;
     for (INT i = 0; i < 0x80; i++)
         StandIn_608c0(this, P + i, P + i * 3, P + i * 5);
     StandIn_608c0(this, P + 1, P + 2, P + 3);
-    *(UnnamedObject_5b100 **)Pad = InOwner;
+    *(UnnamedObject_5b100 **)unk_0 = InOwner;
 }
 
 // Scaffolding for the link, not part of the unit.

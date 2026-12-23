@@ -175,7 +175,7 @@ public:
     virtual void Slot3();
     virtual void ProcessEvent(UFunction* Function, void* Parms, void* Result = 0);
 
-    DWORD Pad04[8];        // 0x04..0x23
+    DWORD unk_4[8];        // 0x04..0x23
     UClass* Class;         // 0x24
 
     UFunction* FindFunctionChecked(FName InName, INT Global = 0);
@@ -207,7 +207,7 @@ class APlayerController;
 class UPlayer : public UObject
 {
 public:
-    DWORD Pad28[2];            // 0x28..0x2f
+    DWORD unk_28[2];           // 0x28..0x2f
     APlayerController* Actor;  // 0x30
 };
 
@@ -228,10 +228,10 @@ public:
 class AActor : public UObject
 {
 public:
-    BYTE Pad28[0x2b5];     // 0x28..0x2dc
+    BYTE unk_28[0x2b5];    // 0x28..0x2dc
     BYTE RemoteRole;       // 0x2dd
     BYTE Role;             // 0x2de
-    BYTE Pad2df[0x1d];     // 0x2df..0x2fb
+    BYTE unk_2df[0x1d];    // 0x2df..0x2fb
     AActor* Pawn;          // 0x2fc
 
     void eventTravelPreAccept()
@@ -247,11 +247,11 @@ public:
 class APlayerController : public AActor
 {
 public:
-    BYTE Pad300[0x1a4];    // 0x300..0x4a3
+    BYTE unk_300[0x1a4];   // 0x300..0x4a3
     UPlayer* Player;       // 0x4a4
-    BYTE Pad4a8[0x48];     // 0x4a8..0x4ef
+    BYTE unk_4a8[0x48];    // 0x4a8..0x4ef
     DWORD ShowFlags;       // 0x4f0
-    DWORD Pad4f4[2];       // 0x4f4..0x4fb
+    DWORD unk_4f4[2];      // 0x4f4..0x4fb
     INT RendMap;           // 0x4fc
 
     void eventInitInputSystem()
@@ -288,7 +288,7 @@ public:
 class ALevelInfo : public AActor
 {
 public:
-    BYTE Pad300[0x1dc];    // 0x300..0x4db
+    BYTE unk_300[0x1dc];   // 0x300..0x4db
     AGameInfo* Game;       // 0x4dc
 };
 
@@ -306,7 +306,7 @@ extern FMemStack GMem;
 class ULevel : public UObject
 {
 public:
-    DWORD Pad28;           // 0x28
+    DWORD unk_28;          // 0x28
     TArray<AActor*> Actors;// 0x2c
 
     ALevelInfo* GetLevelInfo() const

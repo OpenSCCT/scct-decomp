@@ -98,7 +98,7 @@ public:
     virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23();
     virtual void Slot24(); virtual void Slot25(); virtual void Slot26();
     virtual UStruct *GetInheritanceSuper();                   // +0x6c
-    BYTE Pad04[0x24 - 0x04];
+    BYTE unk_4[0x24 - 0x04];
     UClass *Class;          // +0x24
     UField *SuperField;     // +0x28
     UField *Next;           // +0x2c
@@ -208,7 +208,7 @@ public:
     virtual const TCHAR *GetKeyName(EInputKey Key) const;                    // slot 29
     virtual void GetLocalizedKeyName(EInputKey Key, FString &Result);      // slot 30 (neutral name)
     virtual UBOOL FindKeyName(const TCHAR *KeyName, EInputKey &iKey) const;  // slot 31
-    BYTE Pad[0xd60 - 4];
+    BYTE unk_4[0xd60 - 4];
     UViewport *Viewport;       // 0xd60
     UEnum *InputKeys;          // 0xd64
     EInputAction Action;       // 0xd68

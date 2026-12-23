@@ -11,13 +11,13 @@ inline FLOAT Max(FLOAT A, FLOAT B) { return (A >= B) ? A : B; }
 template<class T> struct TArray { T *Data; INT ArrayNum; INT ArrayMax; INT Num() const { return ArrayNum; } T &operator()(INT i) { return Data[i]; } };
 
 // Skeletal mesh fields seen through the instance's GetMesh() (vtable slot 0x80).
-struct FMeshAnimSeq { INT Name; char Pad[0x3c]; };
+struct FMeshAnimSeq { INT Name; char unk_4[0x3c]; };
 struct USkeletalMesh_Partial {
-    char Pad0[0x4c]; FLOAT Scale4c;
-    char Pad50[0x74 - 0x50]; FVector Extent74;
-    char Pad80[0xd4 - 0x80]; FLOAT Radius;
-    char PadD8[0x19c - 0xd8]; TArray<FMeshAnimSeq> AnimSeqs;
-    char Pad1a8[0x2cc - 0x1a8]; TArray<INT> AliasFrom; TArray<INT> AliasTo;
+    char unk_0[0x4c]; FLOAT Scale4c;
+    char unk_50[0x74 - 0x50]; FVector Extent74;
+    char unk_80[0xd4 - 0x80]; FLOAT Radius;
+    char unk_d8[0x19c - 0xd8]; TArray<FMeshAnimSeq> AnimSeqs;
+    char unk_1a8[0x2cc - 0x1a8]; TArray<INT> AliasFrom; TArray<INT> AliasTo;
 };
 
 extern const FLOAT GScaleConst_b5870;

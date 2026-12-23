@@ -26,7 +26,7 @@ public:
 #pragma pack(push, 4)
 struct FStateFrame
 {
-    BYTE Pad[0x1c];
+    BYTE unk_0[0x1c];
     QWORD ProbeMask;
 };
 #pragma pack(pop)

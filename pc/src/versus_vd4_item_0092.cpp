@@ -4,7 +4,7 @@
 // 0x159d0: walk a chain linked through the field at +0x18.
 struct UnnamedChain_159d0
 {
-    char Pad[0x18];
+    char unk_0[0x18];
     UnnamedChain_159d0 *Next;
 
     int IsInChain(UnnamedChain_159d0 *Target);
@@ -21,7 +21,7 @@ int UnnamedChain_159d0::IsInChain(UnnamedChain_159d0 *Target)
 // 0x159f0: constructor of an iterator-like object over an owner.
 struct UnnamedOwner_159f0
 {
-    char Pad[0x24];
+    char unk_0[0x24];
     int Value;
 };
 
@@ -34,7 +34,7 @@ struct UnnamedBase_159f0
 
     UnnamedBase_159f0(UnnamedOwner_159f0 *InOwner)
         : Owned(InOwner ? InOwner->Value : 0), Owner(InOwner), A(0), B(0) {}
-    virtual void Dummy();
+    virtual void VirtualSlot0();
 };
 
 struct UnnamedIter_159f0 : public UnnamedBase_159f0
@@ -45,7 +45,7 @@ struct UnnamedIter_159f0 : public UnnamedBase_159f0
     int Index1;
 
     UnnamedIter_159f0(UnnamedOwner_159f0 *InOwner);
-    virtual void Dummy();
+    virtual void VirtualSlot0();
 };
 
 UnnamedIter_159f0::UnnamedIter_159f0(UnnamedOwner_159f0 *InOwner)
@@ -68,11 +68,11 @@ struct UnnamedMember_c5f0
 struct UnnamedBase_5ee0
 {
     int Handle;
-    char Pad[0x14];
+    char unk_8[0x14];
     unsigned long Flags;
-    char Pad2[0x10];
+    char unk_20[0x10];
     ~UnnamedBase_5ee0();
-    virtual void Dummy();
+    virtual void VirtualSlot0();
 };
 
 __declspec(dllimport) void UnnamedRelease_cef4();
@@ -84,7 +84,7 @@ struct UnnamedObject_15a40 : public UnnamedBase_5ee0
     UnnamedArray_48b0 C;
     UnnamedMember_c5f0 D;
     ~UnnamedObject_15a40();
-    virtual void Dummy();
+    virtual void VirtualSlot0();
 };
 
 UnnamedObject_15a40::~UnnamedObject_15a40()

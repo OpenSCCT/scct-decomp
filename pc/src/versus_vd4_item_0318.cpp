@@ -159,17 +159,17 @@ public:
     virtual void Slot30();
     virtual void Slot31();
 
-    BYTE Pad28[0xc0 - 0x28];
+    BYTE unk_28[0xc0 - 0x28];
     FBox BoundingBox;            // 0xc0
-    BYTE Padd8[0x1e0 - 0xd8];
+    BYTE unk_d8[0x1e0 - 0xd8];
     DWORD Flags1e0 : 27;
     DWORD UniformSize : 1;       // 0x1e0 bit 27
     DWORD Flags1e0c : 4;
-    BYTE Pad1e4[0x294 - 0x1e4];
+    BYTE unk_1e4[0x294 - 0x1e4];
     FRangeVector StartSizeRange; // 0x294
-    BYTE Pad2ac[0x3d8 - 0x2ac];
+    BYTE unk_2ac[0x3d8 - 0x2ac];
     FLOAT Scale3d8;              // 0x3d8 (neutral name)
-    BYTE Pad3dc[0x3e8 - 0x3dc];
+    BYTE unk_3dc[0x3e8 - 0x3dc];
 };
 
 class USpriteEmitter : public UParticleEmitter
@@ -179,7 +179,7 @@ public:
     FVector ProjectionNormal;     // 0x3e8
     FVector RealProjectionNormal; // 0x3f4
     BYTE Byte400;                 // 0x400 (neutral name)
-    BYTE Pad401[0x408 - 0x401];
+    BYTE unk_401[0x408 - 0x401];
 
     USpriteEmitter() {}
     void Initialize(INT InMaxParticles);
@@ -323,7 +323,7 @@ FArchive &SerializeRecords(FArchive &Ar, TArray<UnnamedStruct_86b40> &A)
 
 struct Holder_86bb0
 {
-    BYTE Pad[0x78];
+    BYTE unk_0[0x78];
     TArray<FVector> A;
     TArray<FVector> B;
 };

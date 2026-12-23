@@ -53,18 +53,18 @@ struct FClipVert : FClipVertBase
     BYTE  Plane;        // 0x30
 };
 
-struct UnnamedUVHolder_b0 { INT Pad; FVector2D *UVs; };
-struct UnnamedMesh_100 { BYTE Pad[0xb0]; UnnamedUVHolder_b0 *UVData; };
-struct UnnamedOwner_4 { BYTE Pad[0x100]; UnnamedMesh_100 *Mesh; };
+struct UnnamedUVHolder_b0 { INT unk_0; FVector2D *UVs; };
+struct UnnamedMesh_100 { BYTE unk_0[0xb0]; UnnamedUVHolder_b0 *UVData; };
+struct UnnamedOwner_4 { BYTE unk_0[0x100]; UnnamedMesh_100 *Mesh; };
 
 struct FClipper
 {
     UBOOL           HasUVs;     // 0x00
     UnnamedOwner_4 *Owner;      // 0x04
     FClipVertBase  *SourceVerts;// 0x08
-    INT             Pad0c[2];   // 0x0c
+    INT             unk_c[2];   // 0x0c
     FArray          Verts;      // 0x14 (FClipVert)
-    INT             Pad20[4];   // 0x20
+    INT             unk_20[4];  // 0x20
     FLOAT           NearZ;      // 0x30
     FLOAT           FarZ;       // 0x34
 };

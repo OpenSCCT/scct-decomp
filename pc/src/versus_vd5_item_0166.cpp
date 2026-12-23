@@ -276,7 +276,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A)
     Ar.Serialize(A.Data, A.ArrayNum);
     return Ar;
 }
-struct FScaffoldActor { BYTE Pad[0x2e8]; DWORD Flags1; DWORD Flags2; };
+struct FScaffoldActor { BYTE unk_0[0x2e8]; DWORD Flags1; DWORD Flags2; };
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FUnnamedElem_a4770 &E)
 {
     UObject *Saved = E.Object;

@@ -48,7 +48,7 @@ public:
     UObject *Owner;
 };
 
-class FPoly { public: INT Pad[0x5c]; };
+class FPoly { public: INT unk_0[0x5c]; };
 
 class UPolys : public UObject
 {

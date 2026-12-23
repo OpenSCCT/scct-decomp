@@ -98,7 +98,7 @@ class FRenderInterface
 public:
     virtual void PushState();  // +0x00
     virtual void PopState();   // +0x04
-    BYTE Pad04[0x14 - 0x04];
+    BYTE unk_4[0x14 - 0x04];
     FRenderDeviceProxy *Proxy; // +0x14
 
     inline void SetTransform(ETransformType Type, const FMatrix &Matrix)
@@ -127,7 +127,7 @@ class FDynamicActor
 public:
     AActor *Actor;
     INT Revision;
-    BYTE Pad08[0xf8 - 0x08];
+    BYTE unk_8[0xf8 - 0x08];
 
     __declspec(noinline) FDynamicActor(AActor *InActor);
     void Render(FSceneNode *SceneNode, void *Lights, void *Projectors,
@@ -137,17 +137,17 @@ public:
 class AActor
 {
 public:
-    BYTE Pad000[0x12c];
+    BYTE unk_0[0x12c];
     FDynamicActor *ActorRenderData; // +0x12c
     void *Field130;                 // +0x130
     INT Revision;                   // +0x134
-    BYTE Pad138[0x1a0 - 0x138];
+    BYTE unk_138[0x1a0 - 0x138];
     AActor *Level;                  // +0x1a0
-    BYTE Pad1A4[0x2e8 - 0x1a4];
+    BYTE unk_1a4[0x2e8 - 0x1a4];
     DWORD Flags2E8;                 // +0x2e8
-    BYTE Pad2EC[0x3c4 - 0x2ec];
+    BYTE unk_2ec[0x3c4 - 0x2ec];
     FMatrix Matrix3C4;              // +0x3c4
-    BYTE Pad404[0x5f0 - 0x404];
+    BYTE unk_404[0x5f0 - 0x404];
     DWORD Flags5F0;                 // +0x5f0
 
     __declspec(noinline) FDynamicActor *GetActorRenderData();
@@ -157,7 +157,7 @@ public:
 class UViewport
 {
 public:
-    BYTE Pad00[0x30];
+    BYTE unk_0[0x30];
     AActor *Actor;                  // +0x30
 };
 
@@ -171,7 +171,7 @@ public:
     FMatrix WorldToCamera;          // +0x14
     FMatrix CameraToWorld;          // +0x54
     FMatrix CameraToScreen;         // +0x94
-    BYTE PadD4[0x1c0 - 0xd4];
+    BYTE unk_d4[0x1c0 - 0xd4];
     INT Field1C0;                   // +0x1c0
 
     FSceneNode(UViewport *InViewport, FRenderTarget *InRenderTarget)
@@ -201,7 +201,7 @@ class FCameraSceneNode : public FLevelSceneNode
 {
 public:
     AActor *CameraActor;            // +0x1c4
-    BYTE Pad1C8[0x1e8 - 0x1c8];
+    BYTE unk_1c8[0x1e8 - 0x1c8];
 
     __declspec(noinline) FCameraSceneNode(
         UViewport *InViewport,

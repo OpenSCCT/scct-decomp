@@ -75,23 +75,23 @@ BYTE appCeilLogTwo(DWORD Arg);
 class UProxyBitmapMaterial
 {
 public:
-    BYTE Pad[0x4c];
+    BYTE unk_0[0x4c];
     INT UClamp, VClamp, USize, VSize;   // 0x4c..0x58
     BYTE Format, UClampMode, VClampMode, UBits, VBits;
-    BYTE Pad61[3];
+    BYTE unk_61[3];
     FBaseTexture *TextureInterface;     // 0x64
     void SetTextureInterface(FBaseTexture *InTextureInterface);
 };
 class UFinalBlend
 {
 public:
-    BYTE Pad[0x4c];
+    BYTE unk_0[0x4c];
     UProxyBitmapMaterial *Material;   // 0x4c
-    BYTE Pad50[4];
+    BYTE unk_50[4];
     DWORD Bit0 : 1;
     DWORD ZTest : 1;                  // 0x54 bit 1
 };
-struct FStaticRefs { BYTE Pad[0x28]; TArray<void *> Refs; };
+struct FStaticRefs { BYTE unk_0[0x28]; TArray<void *> Refs; };
 extern FStaticRefs *GStaticRefs;                         // 0x10c92540
 
 // Function-local statics of Flush.

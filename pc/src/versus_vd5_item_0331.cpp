@@ -68,14 +68,14 @@ public:
 class UNetConnection
 {
 public:
-    BYTE Pad0[0xc0];
+    BYTE unk_0[0xc0];
     INT MaxPacket;          // 0xc0
     INT PacketOverhead;     // 0xc4
-    BYTE Pad1[0x1e8 - 0xc8];
+    BYTE unk_c8[0x1e8 - 0xc8];
     INT InPackets;          // 0x1e8
-    BYTE Pad2[0x1f8 - 0x1ec];
+    BYTE unk_1ec[0x1f8 - 0x1ec];
     INT InBytes;            // 0x1f8
-    BYTE Pad3[0x23c - 0x1fc];
+    BYTE unk_1fc[0x23c - 0x1fc];
     FBitWriter Out;         // 0x23c
 
     void InitOut();

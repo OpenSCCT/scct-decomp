@@ -51,8 +51,8 @@ void Driver_f3820(const DWORD *S, INT W, INT H, DWORD **Out)
     *Out = D;
     DecompressDXT5(S, W, H, D);
 }
-struct FInner_3c10 { char Pad[0xc0]; INT Owner; };
-struct FOuter_3c10 { INT Pad; FInner_3c10 *Inner; INT Run0(); INT Run1(); INT Run2(); INT Run3(); INT Run4(); INT Run5(); INT Run6(); };
+struct FInner_3c10 { char unk_0[0xc0]; INT Owner; };
+struct FOuter_3c10 { INT unk_0; FInner_3c10 *Inner; INT Run0(); INT Run1(); INT Run2(); INT Run3(); INT Run4(); INT Run5(); INT Run6(); };
 INT FOuter_3c10::Run0()
 {
     if (Inner->Owner)

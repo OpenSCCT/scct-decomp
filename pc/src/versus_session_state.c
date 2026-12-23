@@ -5,7 +5,7 @@ struct Frame { unsigned char prefix[12]; unsigned char *code; };
 extern int lan_mode;
 extern Object *lan_error_handler;
 extern unsigned server_locked, server_punkbuster, server_version;
-struct PendingClients { unsigned char prefix[8]; unsigned char accepting; unsigned char padding[7]; int count; };
+struct PendingClients { unsigned char prefix[8]; unsigned char accepting; unsigned char unk_9[7]; int count; };
 extern struct PendingClients *pending_clients;
 
 HANDLER(exec_Engine_Actor_LeaveLAN, void)

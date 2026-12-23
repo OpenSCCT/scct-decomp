@@ -57,20 +57,20 @@ struct UnnamedD3DDevice_6cc60
 
 struct UnnamedRenderDevice_6cc60
 {
-    char Pad0[0x41d0];
+    char unk_0[0x41d0];
     DWORD NumTextureStages;                 // +0x41d0
-    char Pad41d4[0x41f8 - 0x41d4];
+    char unk_41d4[0x41f8 - 0x41d4];
     INT NumStreams;                         // +0x41f8
-    char Pad41fc[0x46a4 - 0x41fc];
+    char unk_41fc[0x46a4 - 0x41fc];
     UnnamedD3DDevice_6cc60 *Direct3DDevice; // +0x46a4
 };
 
 struct UnnamedStage_6cc60                   // 0x34 bytes
 {
     DWORD TexCoordIndex;                    // +0x00
-    DWORD Pad04[2];
+    DWORD unk_4[2];
     DWORD TextureTransformFlags;            // +0x0c
-    DWORD Pad10[9];
+    DWORD unk_10[9];
 };
 
 struct UnnamedBinding_6cd00
@@ -82,11 +82,11 @@ struct UnnamedBinding_6cd00
 struct UnnamedState_6cc60
 {
     UnnamedRenderDevice_6cc60 *RenderDevice;    // +0x000
-    char Pad004[0x4d4 - 0x4];
+    char unk_4[0x4d4 - 0x4];
     UnnamedBinding_6cd00 Other[16];             // +0x4d4
-    char Pad554[0x958 - 0x554];
+    char unk_554[0x958 - 0x554];
     UnnamedStage_6cc60 Stages[8];               // +0x958
-    char PadAF8[0xdac - 0xaf8];
+    char unk_af8[0xdac - 0xaf8];
     UnnamedBinding_6cd00 Streams[16];           // +0xdac
 
     void ResetTexCoords();
@@ -133,7 +133,7 @@ void UnnamedState_6cc60::UnbindBuffer(void *Buffer)
 // RVA 0x6ccd0
 struct UnnamedTransforms_6ccd0
 {
-    char Pad0[0x208];
+    char unk_0[0x208];
     FMatrix Matrices[11];                   // +0x208
 
     DWORD DirtyMask;                        // +0x4c8
@@ -219,7 +219,7 @@ UnnamedLightState_6ce90::UnnamedLightState_6ce90()
 struct UnnamedTransform_6cdd0
 {
     DWORD Dirty;            // +0x00
-    DWORD Pad04[3];
+    DWORD unk_4[3];
     FMatrix Matrix;         // +0x10
     void Scale(FLOAT S);
 };

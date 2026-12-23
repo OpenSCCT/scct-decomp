@@ -33,7 +33,7 @@ public:
 class UClass : public UObject
 {
 public:
-    unsigned char Pad04[0x100];
+    unsigned char unk_4[0x100];
     void (*ClassConstructor)(void *); // 0x104
 };
 
@@ -126,9 +126,9 @@ template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer, FNam
 class UEngine : public UObject
 {
 public:
-    unsigned char Pad04[0x30];
+    unsigned char unk_4[0x30];
     UAudioSubsystem *Audio;   // 0x34
-    unsigned char Pad38[0x6c];
+    unsigned char unk_38[0x6c];
     DWORD UseSound : 1;       // 0xa4
     void InitAudio();
 };

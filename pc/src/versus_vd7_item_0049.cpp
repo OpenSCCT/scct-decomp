@@ -92,7 +92,7 @@ inline void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT 
 #pragma pack(push, 4)
 struct FStateFrame
 {
-    BYTE Pad00[0x1c];
+    BYTE unk_0[0x1c];
     QWORD ProbeMask;            // +0x1c
 };
 #pragma pack(pop)
@@ -111,7 +111,7 @@ struct FActorLink
 class ULevel
 {
 public:
-    BYTE Pad00[0x3a50];
+    BYTE unk_0[0x3a50];
     FActorLink *NewlySpawned;   // +0x3a50
     UBOOL InTick;               // +0x3a54
     UBOOL Ticked;               // +0x3a58
@@ -141,11 +141,11 @@ public:
 class AActor : public UObject
 {
 public:
-    BYTE Pad10[0x104 - 0x10];
+    BYTE unk_10[0x104 - 0x10];
     AActor *Owner;              // +0x104
-    BYTE Pad108[0x1a4 - 0x108];
+    BYTE unk_108[0x1a4 - 0x108];
     ULevel *XLevel;             // +0x1a4
-    BYTE Pad1A8[0x2e8 - 0x1a8];
+    BYTE unk_1a8[0x2e8 - 0x1a8];
     DWORD Bits2E8_0 : 16;       // +0x2e8
     DWORD bTicked : 1;          // 0x00010000 (+0x2ea bit 0)
     DWORD Bits2E8_17 : 15;
@@ -161,7 +161,7 @@ public:
 class ASPawnAttaque : public AActor
 {
 public:
-    BYTE Pad2EC[0x38c - 0x2ec];
+    BYTE unk_2ec[0x38c - 0x2ec];
     AActor *Controller;         // +0x38c
 
     virtual UBOOL CheckOwnerUpdated(); // vtable slot 52

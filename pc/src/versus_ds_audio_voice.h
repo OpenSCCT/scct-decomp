@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_speex_bits.h"
 
 typedef short SWORD;
 typedef long HRESULT;
@@ -138,19 +139,6 @@ extern "C" const GUID IID_IDirectSoundNotify;
 // The DirectX error tracing routine the SDK's DXTRACE_ERR macros call.
 extern "C" HRESULT __stdcall DXTraceW(const char *File, DWORD Line, HRESULT Error,
                                       const TCHAR *Message, int bPopMessageBox);
-
-// The Speex 1.0 interface this file uses, under the library's own names.
-struct SpeexBits {
-    char *bytes;
-    int   nbBits;
-    int   bytePtr;
-    int   bitPtr;
-    int   owner;
-    int   overflow;
-    int   buf_size;
-    int   reserved1;
-    void *reserved2;
-};
 
 struct SpeexMode;
 extern "C" SpeexMode speex_nb_mode;

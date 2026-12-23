@@ -6,15 +6,7 @@
 #include "versus_speex_arch.h"
 #include "versus_speex_filters.h"
 #include "versus_speex_stack.h"
-
-/* Shape codebook of one sub-mode. */
-typedef struct split_cb_params {
-    int subvect_size;
-    int nb_subvect;
-    const signed char *shape_cb;
-    int shape_bits;
-    int have_sign;
-} split_cb_params;
+#include "versus_speex_tables.h"
 
 /* vq.c */
 void vq_nbest(spx_word16_t *in, const spx_word16_t *codebook, int len, int entries,

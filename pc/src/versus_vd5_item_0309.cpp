@@ -146,7 +146,7 @@ FArchive &operator<<(FArchive &Ar, FUnnamedVec4_86060 &V);
 // Pointer records serialized by 0x92420 (Ar in EAX, array in EBX); see item 0335.
 struct FRecordA
 {
-    BYTE Pad[0x18];
+    BYTE unk_0[0x18];
     UObject *ObjA;      // 0x18
     UObject *ObjB;      // 0x1c
     friend FArchive &operator<<(FArchive &Ar, FRecordA *R) { return Ar << R->ObjA << R->ObjB; }
@@ -282,7 +282,7 @@ public:
 
 struct FOwner_107e30
 {
-    char Pad[0x4abc];
+    char unk_0[0x4abc];
     TArray<TArray<FListItem_107e30 *> *> Pending;
 };
 
@@ -294,17 +294,17 @@ struct FOwnerRef_107e30
 
 struct FEntry_107e30
 {
-    char Pad[0x40];
+    char unk_0[0x40];
     TArray<FListItem_107e30 *> Items;
-    char Pad2[0x5c - 0x4c];
+    char unk_4c[0x5c - 0x4c];
 };
 
 class UnnamedClass_107e30 : public UObject
 {
 public:
-    char Pad[0x54 - 0x20];
+    char unk_20[0x54 - 0x20];
     TArray<FEntry_107e30> Entries;           // 0x54
-    char Pad2[0xe0 - 0x60];
+    char unk_60[0xe0 - 0x60];
     TArray<FOwnerRef_107e30> OwnersA;        // 0xe0
     TArray<FOwnerRef_107e30> OwnersB;        // 0xec
     void Destroy();
@@ -388,9 +388,9 @@ struct UnnamedElement_2c
     DWORD Data[4];
     UObject *Object;            // 0x10
     DWORD Flags;                // 0x14
-    BYTE Pad18[8];
+    BYTE unk_18[8];
     void *Shape;                // 0x20
-    BYTE Pad24[8];
+    BYTE unk_24[8];
     ~UnnamedElement_2c() { if (Shape) GMalloc->Free(Shape); }
     friend FArchive &operator<<(FArchive &Ar, UnnamedElement_2c &E);
 };
@@ -407,7 +407,7 @@ struct UnnamedElement_4
 FArchive &operator<<(FArchive &Ar, UnnamedElement_4 &E);
 struct UnnamedElement_38
 {
-    BYTE Pad[0x38];
+    BYTE unk_0[0x38];
     UnnamedElement_38();
     ~UnnamedElement_38();
 };
@@ -417,7 +417,7 @@ struct UnnamedRecord_c : public FArray {};      // serializer RVA 0xc3280
 FArchive &operator<<(FArchive &Ar, UnnamedRecord_c &A);
 struct UnnamedVec_18
 {
-    BYTE Pad[0x18];
+    BYTE unk_0[0x18];
     UnnamedVec_18();            // RVA 0x10a6b0
     ~UnnamedVec_18();           // RVA 0xa8df0
 };
@@ -460,7 +460,7 @@ public:
 };
 struct UnnamedElement_a4
 {
-    BYTE Pad[0xa4];
+    BYTE unk_0[0xa4];
     UnnamedElement_a4();
     ~UnnamedElement_a4();
 };
@@ -481,7 +481,7 @@ public:
 
 struct FUnnamedGlobal_c946cc
 {
-    BYTE Pad[0x80];
+    BYTE unk_0[0x80];
     INT Mode;                   // 0x80
 };
 extern FUnnamedGlobal_c946cc *GUnnamed_c946cc;
@@ -518,10 +518,10 @@ public:
     TArray<UnnamedElement_38> ArrayD4;                  // 0xd4
     TArray<UnnamedElement_70> ArrayE0;                  // 0xe0
     TArray<UnnamedElement_a4> ArrayEC;                  // 0xec
-    BYTE PadF8[0x104 - 0xf8];
+    BYTE unk_f8[0x104 - 0xf8];
     INT RootOutside;                                    // 0x104
     INT Linked;                                         // 0x108
-    INT Pad10c;
+    INT unk_10c;
     INT NumSharedSides;                                 // 0x110
     FZoneArray Zones;                                   // 0x114
     void Serialize(FArchive &Ar);
@@ -687,9 +687,9 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_2c &E)
 {
     Ar << E.Object;
     Ar.Serialize(&E.Flags, 4);
-    INT V = E.Pad18[0];
+    INT V = E.unk_18[0];
     Ar << AR_INDEX(V);
-    E.Pad18[0] = V;
+    E.unk_18[0] = V;
     return Ar;
 }
 // Element constructors, destructors and serializers (stand-ins, items w3 0314/0315).
@@ -722,8 +722,8 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_4 &E)
     }
     return Ar;
 }
-__declspec(noinline) UnnamedElement_38::UnnamedElement_38() { Touch(Pad + 8); Touch(this); }
-__declspec(noinline) UnnamedElement_38::~UnnamedElement_38() { Touch(this); Touch(Pad + 4); }
+__declspec(noinline) UnnamedElement_38::UnnamedElement_38() { Touch(unk_0 + 8); Touch(this); }
+__declspec(noinline) UnnamedElement_38::~UnnamedElement_38() { Touch(this); Touch(unk_0 + 4); }
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_38 &E) { Touch(&E); Touch(&E); Touch(&Ar); return Ar; }
 template <> __declspec(noinline) void TArray<UnnamedElement_38>::Empty(INT Slack)
 {
@@ -757,8 +757,8 @@ template <> __declspec(noinline) void TArray<UnnamedElement_70>::Empty(INT Slack
         (&(*this)(i))->~UnnamedElement_70();
     FArray::Empty(sizeof(UnnamedElement_70), Slack);
 }
-__declspec(noinline) UnnamedElement_a4::UnnamedElement_a4() { Touch(Pad + 8); Touch(this); }
-__declspec(noinline) UnnamedElement_a4::~UnnamedElement_a4() { Touch(this); Touch(Pad + 4); }
+__declspec(noinline) UnnamedElement_a4::UnnamedElement_a4() { Touch(unk_0 + 8); Touch(this); }
+__declspec(noinline) UnnamedElement_a4::~UnnamedElement_a4() { Touch(this); Touch(unk_0 + 4); }
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_a4 &E) { Touch(&E); Touch(&Ar); Touch(&E); Touch(&Ar); return Ar; }
 template <> __declspec(noinline) void TArray<UnnamedElement_a4>::Empty(INT Slack)
 {

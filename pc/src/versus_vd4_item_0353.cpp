@@ -45,7 +45,7 @@ struct FESBParticle            // 0x48 bytes
     FVector Acceleration;      // 0x1c
     FVector ConstantForce;     // 0x28
     FVector Force;             // 0x34
-    BYTE    Pad40[8];
+    BYTE    unk_40[8];
 };
 
 struct FESBCollider            // 0x1c bytes
@@ -55,7 +55,7 @@ struct FESBCollider            // 0x1c bytes
     BYTE    Data[0x0c];        // 0x10, passed to NotifyCollision
 };
 
-struct FESBPatchTemplate { BYTE Pad[0x27c]; FLOAT Mass; };
+struct FESBPatchTemplate { BYTE unk_0[0x27c]; FLOAT Mass; };
 
 class UESBPatch
 {
@@ -80,23 +80,23 @@ public:
     virtual void v46(); virtual void v47();
     virtual void NotifyCollision(INT ParticleIndex, BYTE *ColliderData); // 48 (0xc0)
 
-    BYTE  Pad04[0x54 - 4];
+    BYTE  unk_4[0x54 - 4];
     FESBPatchTemplate *Template;   // 0x54
-    BYTE  Pad58[0x70 - 0x58];
+    BYTE  unk_58[0x70 - 0x58];
     FESBParticle *Particles;       // 0x70 (TArray data)
     INT   NumParticles;            // 0x74
-    BYTE  Pad78[0xb8 - 0x78];
+    BYTE  unk_78[0xb8 - 0x78];
     FVector Gravity;               // 0xb8
-    BYTE  PadC4[0x100 - 0xc4];
+    BYTE  unk_c4[0x100 - 0xc4];
     INT   NumIterations;           // 0x100
-    BYTE  Pad104[0x108 - 0x104];
+    BYTE  unk_104[0x108 - 0x104];
     INT   SizeX;                   // 0x108
     INT   SizeY;                   // 0x10c
     FLOAT Damping;                 // 0x110
-    BYTE  Pad114[0x118 - 0x114];
-    BYTE  Pad118[0x11c - 0x118];
+    BYTE  unk_114[0x118 - 0x114];
+    BYTE  unk_118[0x11c - 0x118];
     FESBCollider *Colliders;       // 0x11c
-    BYTE  Pad120[0x12c - 0x120];
+    BYTE  unk_120[0x12c - 0x120];
     FLOAT DeltaTime;               // 0x12c
 };
 

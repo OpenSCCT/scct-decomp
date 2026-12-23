@@ -22,21 +22,21 @@ extern const FLOAT Const_10c10c30;
 extern const FLOAT Const_10c10a60;
 extern const FLOAT Const_10c109fc;
 
-struct UnnamedInner_1a0 { char Pad[0x3b0]; FLOAT Limit; };
+struct UnnamedInner_1a0 { char unk_0[0x3b0]; FLOAT Limit; };
 
-struct UnnamedEntry_2fc { void *Key; INT Pad[3]; };
+struct UnnamedEntry_2fc { void *Key; INT unk_4[3]; };
 
 struct UnnamedOwner_54 {
-    char Pad0[0x80];
+    char unk_0[0x80];
     FVector Vec80;            // 0x80
-    char Pad8c[0xe0 - 0x8c];
+    char unk_8c[0xe0 - 0x8c];
     FVector VecE0;            // 0xe0
-    char PadEc[0x1a0 - 0xec];
+    char unk_ec[0x1a0 - 0xec];
     UnnamedInner_1a0 *Inner;  // 0x1a0
-    char Pad1a4[0x2fc - 0x1a4];
+    char unk_1a4[0x2fc - 0x1a4];
     UnnamedEntry_2fc *Entries;// 0x2fc
     INT EntryNum;             // 0x300
-    char Pad304[0x380 - 0x304];
+    char unk_304[0x380 - 0x304];
     INT Value380;             // 0x380
     DWORD Bit0 : 1;           // 0x384
     DWORD Bit1 : 1;
@@ -68,16 +68,16 @@ public:
     void SetLevel(FLOAT Level);
     UBOOL HasEntry(void *Key);
 
-    char Pad04[0x54 - 4];
+    char unk_4[0x54 - 4];
     UnnamedOwner_54 *Owner;   // 0x54
-    char Pad58[0x11c - 0x58];
+    char unk_58[0x11c - 0x58];
     void *Data;               // 0x11c
     INT ArrayNum;             // 0x120
     INT ArrayMax;             // 0x124
     FLOAT Offset;             // 0x128
     FLOAT Level;              // 0x12c
     FLOAT SmoothLevel;        // 0x130
-    char Pad134[0x13c - 0x134];
+    char unk_134[0x13c - 0x134];
     FVector SavedVec80;       // 0x13c
     FVector SavedVecE0;       // 0x148
     INT SavedValue380;        // 0x154

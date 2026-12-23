@@ -201,7 +201,7 @@ public:
     virtual void V27(); virtual void V28();
     virtual void SerializeBin(FArchive &Ar, BYTE *Data, INT MaxReadBytes);    // +0x74
     virtual void SerializeTaggedProperties(FArchive &Ar, BYTE *Data, UClass *DefaultsClass); // +0x78
-    BYTE Pad[0x3c - 0x28];
+    BYTE unk_28[0x3c - 0x28];
     TArray<BYTE> Script;
 };
 

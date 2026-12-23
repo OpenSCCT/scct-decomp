@@ -51,9 +51,9 @@ public:
 // +0x10c value.
 struct UClass
 {
-    char Pad00[0x88];
+    char unk_0[0x88];
     DWORD ClassFlags;               // +0x88
-    char Pad8c[0x80];
+    char unk_8c[0x80];
     DWORD ParentDivisor;            // +0x10c
     DWORD ClassProduct;             // +0x110
 };
@@ -79,26 +79,26 @@ public:
     virtual UPrimitive* GetPrimitive();                         // slot 44
     virtual UBOOL IsOverlapping(AActor* Other, FCheckResult* Hit);  // slot 45
 
-    char Pad04[0x20];
+    char unk_4[0x20];
     UClass* Class;          // +0x24
-    char Pad28[0x58];
+    char unk_28[0x58];
     FVector Location;               // +0x80
-    char Pad8c[0x74];
+    char unk_8c[0x74];
     void* Unk100;                   // +0x100
-    char Pad104[4];
+    char unk_104[4];
     AActor* Owner;                  // +0x108
-    char Pad10c[0x94];
+    char unk_10c[0x94];
     AActor* Level;                  // +0x1a0
-    char Pad1a4[0x5c];
+    char unk_1a4[0x5c];
     void* Unk200;                   // +0x200
-    char Pad204[0x34];
+    char unk_204[0x34];
     void* Brush;                    // +0x238
-    char Pad23c[0x2c];
+    char unk_23c[0x2c];
     FLOAT CollisionRadius;          // +0x268
     FLOAT CollisionHeight;          // +0x26c
-    char Pad270[0x78];
+    char unk_270[0x78];
     DWORD Flags2e8;                 // +0x2e8
-    char Pad2ec[4];
+    char unk_2ec[4];
     DWORD Flags2f0;                 // +0x2f0
     DWORD Flags2f4;                 // +0x2f4
 

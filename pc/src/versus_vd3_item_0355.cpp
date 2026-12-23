@@ -12,18 +12,18 @@ struct FVector
 
 struct FESBParticle // 72 bytes
 {
-    char Pad00[0x34];
+    char unk_0[0x34];
     FVector Velocity;
-    char Pad40[0x08];
+    char unk_40[0x08];
 };
 
 class UESBPatch
 {
 public:
     virtual void AddImpulse(int Index, const FVector &Impulse);
-    char Pad04[0x6c];
+    char unk_4[0x6c];
     FESBParticle *Particles;   // 0x70
-    char Pad74[0x130 - 0x74];
+    char unk_74[0x130 - 0x74];
     float Mass;                // 0x130
 };
 

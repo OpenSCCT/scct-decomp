@@ -19,17 +19,17 @@ struct FVector
 
 struct UnnamedClass_bdd60
 {
-    char Pad0[0x2E0];
+    char unk_0[0x2E0];
     FLOAT Values[10];               // 0x2E0..0x304, decayed in pairs
     FLOAT Scale308;
-    char Pad30C[0x310 - 0x30C];
+    char unk_30c[0x310 - 0x30C];
     FLOAT Min310;
     FLOAT Max314;
     FLOAT Min318;
     FLOAT Max31C;
     FVector Dir320;
     FVector Dir32C;
-    char Pad338[0x350 - 0x338];
+    char unk_338[0x350 - 0x338];
     FLOAT Rate350;
     FLOAT Rate354;
 

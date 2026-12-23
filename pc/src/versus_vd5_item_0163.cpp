@@ -175,8 +175,8 @@ public:
 };
 
 extern UBOOL GLogFilterActive;
-struct FLogFilter { INT Pad[1]; DWORD Flags; };
-struct FLogOwner { unsigned char Pad[0x930]; FLogFilter *Filter; };
+struct FLogFilter { INT unk_0[1]; DWORD Flags; };
+struct FLogOwner { unsigned char unk_0[0x930]; FLogFilter *Filter; };
 extern FLogOwner *GLogOwner;
 extern TCHAR GCmdLine[];
 extern const TCHAR Text_LogFlushParam[];
@@ -231,7 +231,7 @@ public:
 class UNetConnection : public UNetObjectBase, public FOutputDevice
 {
 public:
-    BYTE Pad2c[0x6c - 0x2c];
+    BYTE unk_2c[0x6c - 0x2c];
     INT State;              // 0x6c
 };
 
@@ -247,7 +247,7 @@ public:
     virtual void Vf60(); virtual void Vf64(); virtual void Vf68();
     virtual void Vf6c();
     virtual void Vf70(void *Arg);
-    BYTE Pad4[0x38 - 4];
+    BYTE unk_4[0x38 - 4];
     UNetConnection *ServerConnection; // 0x38
 };
 
@@ -259,11 +259,11 @@ extern const TCHAR Text_JOIN[];    // L"JOIN" (retail 0x10c4d8c0)
 class UNetPendingLevel
 {
 public:
-    BYTE Pad4[0xec - 4];
+    BYTE unk_4[0xec - 4];
     UNetDriver *NetDriver;  // 0xec
-    BYTE Padf0[0x140 - 0xf0];
+    BYTE unk_f0[0x140 - 0xf0];
     UBOOL bSentJoin;        // 0x140
-    BYTE Pad144[0x148 - 0x144];
+    BYTE unk_144[0x148 - 0x144];
     FString ConnectionError; // 0x148
     virtual void Unnamed_caa40(void *Arg);
     virtual void SendJoin();
@@ -420,7 +420,7 @@ public:
     FVector Vec140;             // 0x140 (not initialised)
     UnnamedList_48e0 List14c;   // 0x14c
     UnnamedList_48e0 List164;   // 0x164
-    INT Pad17c[4];              // 0x17c (not initialised)
+    INT unk_17c[4];             // 0x17c (not initialised)
     INT Int18c;                 // 0x18c
     INT Int190;                 // 0x190
     UnnamedClass_cab30() : IntBC(0), Int100(0), Int13c(0), Int18c(0), Int190(0) {}
@@ -434,7 +434,7 @@ extern const TCHAR Text_UnnamedTag[];
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-struct UnnamedHolder_ca9b0 { BYTE Pad[0xcc]; UnnamedRecord_ca9b0 Rec; };
+struct UnnamedHolder_ca9b0 { BYTE unk_0[0xcc]; UnnamedRecord_ca9b0 Rec; };
 void UseRecord(UnnamedRecord_ca9b0 R, INT A, void *B);
 void Driver_ca9b0(UnnamedHolder_ca9b0 *H, UnnamedHolder_ca9b0 *H2)
 {

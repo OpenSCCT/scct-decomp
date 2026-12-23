@@ -2,15 +2,7 @@
 #include "versus_speex_bits.h"
 #include "versus_speex_filters.h"
 #include "versus_speex_stack.h"
-
-/* Shape codebook of one sub-mode. */
-typedef struct split_cb_params {
-    int subvect_size;
-    int nb_subvect;
-    signed char *shape_cb;
-    int shape_bits;
-    int have_sign;
-} split_cb_params;
+#include "versus_speex_tables.h"
 
 void speex_rand_vec(float std, float *data, int len);
 

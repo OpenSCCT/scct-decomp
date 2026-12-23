@@ -92,7 +92,7 @@ struct UFunction;
 #pragma pack(push, 4)
 struct FStateFrame
 {
-    unsigned char Pad[0x1c];
+    unsigned char unk_0[0x1c];
     QWORD ProbeMask;        // 0x1c
 };
 #pragma pack(pop)
@@ -119,11 +119,11 @@ struct UObject
 };
 struct AActor : UObject
 {
-    unsigned char Pad10[0x70];
+    unsigned char unk_10[0x70];
     FVector Location;          // 0x80
-    unsigned char Pad8C[0x54];
+    unsigned char unk_8c[0x54];
     FRotator Rotation;         // 0xe0
-    unsigned char PadEC[0x18];
+    unsigned char unk_ec[0x18];
     AActor *Owner;             // 0x104
 
     virtual FCoords ToLocal() const;   // vtable slot 40
@@ -203,18 +203,18 @@ __declspec(noinline) void UnnamedClass_92810::eventUnnamed_92810(DWORD Arg)
 
 // RVA 0x92850. Neutral names: looks up a 16-byte entry by index in an array
 // held by a sub-object, falling back to a default when out of range or empty.
-struct UnnamedEntry_92850 { void *Value; DWORD Pad[3]; };
+struct UnnamedEntry_92850 { void *Value; DWORD unk_4[3]; };
 struct UnnamedTable_92850
 {
-    unsigned char Pad[0x114];
+    unsigned char unk_0[0x114];
     UnnamedEntry_92850 *Data;   // 0x114
     INT Num;                    // 0x118
 };
 struct UnnamedOwner_92850
 {
-    unsigned char Pad[0x2c];
+    unsigned char unk_0[0x2c];
     void **Default;             // 0x2c
-    unsigned char Pad30[0x10c];
+    unsigned char unk_30[0x10c];
     UnnamedTable_92850 *Table;  // 0x13c
 
     void *GetEntry(INT Index) const;

@@ -64,7 +64,7 @@ struct FCommandParams_8930
 class UnnamedClass_8930
 {
 public:
-    char Pad[0x1c];
+    char unk_0[0x1c];
     HWND hWnd;
     void SendCommand(INT A, INT B, const TCHAR *Text);
 };

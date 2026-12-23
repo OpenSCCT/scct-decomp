@@ -26,7 +26,7 @@ public:
 typedef void *HMeshAnim;
 
 struct MeshAnimChannel {                          /* 0x90 bytes */
-    DWORD Pad00;
+    DWORD unk_0;
     INT MeshAnimIndex;                            /* 0x04 */
     FName AnimSequence;                           /* 0x08 */
     FLOAT AnimRate;                               /* 0x0c */
@@ -35,17 +35,17 @@ struct MeshAnimChannel {                          /* 0x90 bytes */
     DWORD Flags18;                                /* 0x18 */
     DWORD Flags1c;                                /* 0x1c */
     FLOAT OrigRate;                               /* 0x20 */
-    DWORD Pad24[2];
+    DWORD unk_24[2];
     DWORD Field2c;                                /* 0x2c */
     DWORD Field30;                                /* 0x30 */
     UBOOL bNotifies;                              /* 0x34 */
     DWORD Field38;                                /* 0x38 */
-    DWORD Pad3c[5];
+    DWORD unk_3c[5];
     FLOAT CurrentAlpha;                             /* 0x50 */
-    DWORD Pad54[2];
+    DWORD unk_54[2];
     DWORD Field5c;                                /* 0x5c */
     DWORD Field60;                                /* 0x60 */
-    DWORD Pad64[11];
+    DWORD unk_64[11];
 };
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
@@ -89,7 +89,7 @@ public:
 
     MeshAnimChannel &Chan(INT i) { return ((MeshAnimChannel *)Channels.Data)[i]; }
 
-    unsigned char Pad04[0xfc];
+    unsigned char unk_4[0xfc];
     FArray Channels;                                /* 0x100 */
 };
 

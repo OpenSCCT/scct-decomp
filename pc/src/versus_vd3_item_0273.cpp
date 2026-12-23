@@ -24,7 +24,7 @@ struct UnnamedClass_690f0 : UnnamedBase_68ff0 {
     UnnamedInterface_690f0 *Interface1;
     UnnamedInterface_690f0 *Interface2;
     UnnamedInterface_690f0 *Interface3;
-    int Pad[5];
+    int unk_34[5];
     UnnamedMember_1ef20 Member;
 };
 

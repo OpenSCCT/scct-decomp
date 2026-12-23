@@ -238,7 +238,7 @@ public:
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result = 0); // 0x10
 
     INT Index;                               // 0x04
-    DWORD Pad08[7];
+    DWORD unk_8[7];
     UClass *Class;                           // 0x24
 
     UFunction *FindFunction(FName InName, UBOOL Global = 0); // RVA 0x16830
@@ -249,7 +249,7 @@ class UClass : public UObject
 {
 public:
     UClass *SuperField;                      // 0x28
-    BYTE Pad2C[0xd8];
+    BYTE unk_2c[0xd8];
     void (*ClassConstructor)(void *);        // 0x104
     UClass *GetSuperClass() const { return SuperField; }
 };
@@ -379,7 +379,7 @@ public:
     virtual void Slot58();
     virtual UBOOL Init();                    // 0x5c
 
-    BYTE Pad28[0x1c];
+    BYTE unk_28[0x1c];
     UBOOL HighDetailActors;                  // 0x44
     UBOOL SuperHighDetailActors;             // 0x48
 };
@@ -426,9 +426,9 @@ public:
     virtual void SlotA4();
     virtual void OpenWindow(DWORD ParentWindow, UBOOL Temporary, INT NewX, INT NewY, INT OpenX, INT OpenY); // 0xa8
 
-    BYTE Pad28[0x0c];
+    BYTE unk_28[0x0c];
     UInteraction *Field34;                   // 0x34
-    BYTE Pad38[0x2c];
+    BYTE unk_38[0x2c];
     UConsole *Console;                       // 0x64
     DWORD Field68;                           // 0x68
     UInput *Input;                           // 0x6c
@@ -465,7 +465,7 @@ public:
     virtual void Slot74();
     virtual UViewport *NewViewport(FName Name); // 0x78
 
-    BYTE Pad28[0x7c];
+    BYTE unk_28[0x7c];
     UInteractionMaster *InteractionMaster;   // 0xa4
 };
 
@@ -613,25 +613,25 @@ public:
 class ALevelInfo : public UObject
 {
 public:
-    BYTE Pad28[0x410];
+    BYTE unk_28[0x410];
     BYTE DetailMode;                         // 0x438
-    BYTE Pad439[0x3f];
+    BYTE unk_439[0x3f];
     DWORD Field478;                          // 0x478
-    BYTE Pad47C[0x60];
+    BYTE unk_47c[0x60];
     UObject *Field4DC;                       // 0x4dc
 };
 
 class AActor : public UObject
 {
 public:
-    BYTE Pad28[0x2b7];
+    BYTE unk_28[0x2b7];
     BYTE Field2DF;                           // 0x2df
 };
 
 class ULevel : public UObject
 {
 public:
-    DWORD Pad28;
+    DWORD unk_28;
     AActor **ActorsData;                     // 0x2c
     INT ActorsNum;                           // 0x30
 
@@ -717,7 +717,7 @@ void ULevel::SetDetailMode(BYTE Mode)
 
 struct FManager
 {
-    BYTE Pad00[0x34];
+    BYTE unk_0[0x34];
     UGameEngine *Engine;                     // 0x34
     UViewport *Viewport;                     // 0x38
 };
@@ -893,14 +893,14 @@ public:
     virtual UBOOL Browse(FURL URL, void *Extra, FString &Error); // 0xc0
     virtual ULevel *LoadMap(const FURL &URL, void *Pending, void *TravelInfo, FString &Error, INT InFlag); // 0xc4
 
-    BYTE Pad28[0x08];
+    BYTE unk_28[0x08];
     UClient *Client;                         // 0x30
     UAudioSubsystem *Audio;                  // 0x34
     URenderDevice *GRenDev;                  // 0x38
     UObject3C *Field3C;                      // 0x3c
     UObject40 *Field40;                      // 0x40
     UObject44 *Field44;                      // 0x44
-    BYTE Pad48[0x5c];
+    BYTE unk_48[0x5c];
     DWORD UseSound : 1;                      // 0xa4
 
     void InitAudio();
@@ -926,10 +926,10 @@ void UEngine::InitAudio()
 class UGameEngine : public UEngine
 {
 public:
-    BYTE PadA8[0x88];
+    BYTE unk_a8[0x88];
     ULevel *GLevel;                          // 0x130
     ULevel *GEntry;                          // 0x134
-    BYTE Pad138[0x20];
+    BYTE unk_138[0x20];
     FString Field158;                        // 0x158
 
     virtual void Init();

@@ -48,7 +48,7 @@ public:
     virtual void Slot1();
     virtual void Slot2();
     virtual ~UObject();
-    BYTE Pad[0x28];
+    BYTE unk_4[0x28];
 };
 
 // UTextBuffer: UObject (0x2c) + FOutputDevice (0x2c) + Pos/Top + Text (0x34).
@@ -71,7 +71,7 @@ public:
 class UClass;
 class ULevel;
 class FFeedbackContext;
-class AActor { public: BYTE Pad[0x1a4]; ULevel* XLevel; };
+class AActor { public: BYTE unk_0[0x1a4]; ULevel* XLevel; };
 
 extern UClass UTextBuffer_PrivateStaticClass;          // 0x10cc9ff0
 class FName { public: INT Index; FName(INT N) : Index(N) {} };

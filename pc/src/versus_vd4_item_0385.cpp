@@ -175,7 +175,7 @@ class FRawIndexBuffer
 {
 public:
     virtual ~FRawIndexBuffer();
-    INT Pad[6];
+    INT unk_4[6];
 };
 
 class FStaticLODModel
@@ -189,13 +189,13 @@ public:
     INT Value34;
     FRawIndexBuffer IndexBuffer38;                // +0x38
     FRawIndexBuffer IndexBuffer54;                // +0x54
-    INT Pad70[7];
+    INT unk_70[7];
     TArray<UnnamedElem_aee510> Array8c;           // +0x8c
     TLazyArray<UnnamedElem_a5ed0> Lazy98;         // +0x98
     TLazyArray<UnnamedElem_a5b80> LazyB0;         // +0xb0
     TLazyArray<FMeshFace> Faces;                  // +0xc8
     TLazyArray<UnnamedElem_a5920> LazyE0;         // +0xe0
-    INT PadF8[6];
+    INT unk_f8[6];
 };
 
 // 16-byte element with an out-of-line destructor (RVA 0xa63f0).

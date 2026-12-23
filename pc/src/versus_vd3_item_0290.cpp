@@ -39,31 +39,31 @@ struct FMatrix
 
 struct UnnamedSlot_768c0
 {
-    char Pad0[0x34];
+    char unk_0[0x34];
     INT Handle;                 /* 0x34 */
-    char Pad38[0x84 - 0x38];
+    char unk_38[0x84 - 0x38];
     FLOAT Scale84;              /* 0x84 */
-    char Pad88[0x90 - 0x88];
+    char unk_88[0x90 - 0x88];
     FLOAT Scale90;              /* 0x90 */
-    char Pad94[0xa0 - 0x94];
+    char unk_94[0xa0 - 0x94];
     FLOAT InvZ;                 /* 0xa0 */
     FLOAT InvY;                 /* 0xa4 */
-    char Pada8[0xb0 - 0xa8];
+    char unk_a8[0xb0 - 0xa8];
     INT HandleB0;               /* 0xb0 */
-    char Padb4[0xec - 0xb4];
+    char unk_b4[0xec - 0xb4];
     FLOAT ScaleEC;              /* 0xec */
-    char Padf0[0x11c - 0xf0];
+    char unk_f0[0x11c - 0xf0];
     FLOAT InvX;                 /* 0x11c */
-    char Pad120[0x41c - 0x120];
+    char unk_120[0x41c - 0x120];
     FPlane Extra;               /* 0x41c */
     INT RefCount;               /* 0x42c */
 };
 
 struct UnnamedState_768c0
 {
-    char Pad0[0x78];
+    char unk_0[0x78];
     FMatrix Matrix;             /* 0x78 */
-    char PadB8[0x534 - 0xb8];
+    char unk_b8[0x534 - 0xb8];
     UnnamedSlot_768c0* Slots[8]; /* 0x534 */
     INT NumSlots;               /* 0x554 */
 };
@@ -82,11 +82,11 @@ public:
     virtual void V18();
     virtual void V1C();
     virtual void Refresh(INT A, INT B, INT C, INT D);   /* slot 0x20 */
-    char Pad4[0x10c - 4];
+    char unk_4[0x10c - 4];
     struct UnnamedOwner_768c0* Owner;    /* 0x10c */
-    char Pad110[0x2af10 - 0x110];
+    char unk_110[0x2af10 - 0x110];
     UnnamedState_768c0* State;  /* 0x2af10 */
-    char Pad2af14[0x2b348 - 0x2af14];
+    char unk_2af14[0x2b348 - 0x2af14];
     FArray FreeSlots;           /* 0x2b348 */
 };
 
@@ -130,25 +130,25 @@ public:
 
 struct UnnamedOwner_768c0
 {
-    char Pad0[0x130];
+    char unk_0[0x130];
     INT Key130;
     INT Key134;
 };
 
 struct UnnamedLinkTarget_76950
 {
-    char Pad0[0x34c];
+    char unk_0[0x34c];
     UnnamedHandleSource_76950* Source;   /* 0x34c */
 };
 
 struct UnnamedInfo_76950
 {
-    char Pad0[0x80];
+    char unk_0[0x80];
     FVector Location;           /* 0x80 */
-    char Pad8c[0x174 - 0x8c];
+    char unk_8c[0x174 - 0x8c];
     FLOAT Size;                 /* 0x174 */
     FLOAT Height;               /* 0x178 */
-    char Pad17c[0x1a0 - 0x17c];
+    char unk_17c[0x1a0 - 0x17c];
     UnnamedLinkTarget_76950* Link; /* 0x1a0 */
 };
 
@@ -207,7 +207,7 @@ void UnnamedHelper_76950::SetupSlots(UnnamedObject_768c0* Obj, UnnamedList_76950
 // is a thiscall member passing this+0x30, this, and the list in EAX.
 struct UnnamedCaller_621b0
 {
-    char Pad0[0x30];
+    char unk_0[0x30];
     UnnamedHelper_76950 Helper;
     void Setup(UnnamedList_76950* List);
 };

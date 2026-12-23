@@ -137,7 +137,7 @@ public:
     virtual void VFunc50();
     virtual void VFunc54();
     virtual void Receive_58(FString Name, FLOAT Value);
-    char Pad04[0x24];
+    char unk_4[0x24];
     DWORD Flags; // +0x28
 };
 
@@ -145,14 +145,14 @@ public:
 class UnnamedMember_10fe50
 {
 public:
-    char Pad00[0x58];
+    char unk_0[0x58];
     TArray<UObject *> List; // +0x58
 };
 
 class UnnamedGroup_10fe50
 {
 public:
-    char Pad00[0x2c];
+    char unk_0[0x2c];
     TArray<UnnamedMember_10fe50 *> Members; // +0x2c
 };
 
@@ -167,9 +167,9 @@ struct FParms_10ffa0
 class UnnamedClass_10fe50 : public UObject
 {
 public:
-    char Pad04[0x24];
+    char unk_4[0x24];
     UnnamedGroup_10fe50 *Group;                   // +0x28
-    char Pad2C[0x8];
+    char unk_2c[0x8];
     TArray<UObject *> Listeners;                  // +0x34 (UnnamedListener_10fe50)
 
     void *Func_16830(FName Event, INT A, void *Parms, INT B); // RVA 0x16830

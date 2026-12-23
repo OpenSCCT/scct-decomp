@@ -90,14 +90,14 @@ struct FBox
 class AActor
 {
 public:
-    BYTE Pad0[0x80];
+    BYTE unk_0[0x80];
     FVector Location;          // 0x80
-    BYTE Pad8C[0xb0 - 0x8c];
+    BYTE unk_8c[0xb0 - 0x8c];
     FVector DrawScale3D;       // 0xb0
     FVector PrePivot;          // 0xbc
-    BYTE PadC8[0xe0 - 0xc8];
+    BYTE unk_c8[0xe0 - 0xc8];
     FRotator Rotation;         // 0xe0
-    BYTE PadEC[0x23c - 0xec];
+    BYTE unk_ec[0x23c - 0xec];
     FLOAT DrawScale;           // 0x23c
     FMatrix LocalToWorld() const; // 0x9e5b0
 };

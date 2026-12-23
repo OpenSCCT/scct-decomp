@@ -19,7 +19,7 @@ inline FRotator MakeRotator(INT Pitch, INT Yaw, INT Roll)
 }
 
 struct UnnamedResult_b7f30 {
-    char Pad[0x48];
+    char unk_0[0x48];
     INT Value48;
 };
 
@@ -35,26 +35,26 @@ struct UnnamedChannelOwner_b7f30 {
 
 struct UnnamedChannelEntry_b7f30 {           // 0x18 bytes
     UnnamedChannelOwner_b7f30 *Owner;
-    INT Pad[5];
+    INT unk_4[5];
 };
 
 struct UnnamedSettings_b7f30 {
-    INT Pad0;
+    INT unk_0;
     INT Index;          // +0x04
     INT Key;            // +0x08
-    char Pad0c[0x74 - 0x0c];
+    char unk_c[0x74 - 0x0c];
     unsigned char bInvert; // +0x74
 };
 
 // Neutral name: the owner of the rotation tracking fields.
 struct UnnamedRotTracker_b7f30 {
-    char Pad0[0xa8];
+    char unk_0[0xa8];
     UnnamedChannelEntry_b7f30 *Channels;     // +0xa8
-    char PadAc[0x100 - 0xac];
+    char unk_ac[0x100 - 0xac];
     UnnamedSettings_b7f30 *Settings;         // +0x100
-    char Pad104[0x194 - 0x104];
+    char unk_104[0x194 - 0x104];
     FRotator Current;                        // +0x194
-    char Pad1a0[0x1ac - 0x1a0];
+    char unk_1a0[0x1ac - 0x1a0];
     FRotator Previous;                       // +0x1ac
 
     FRotator ConsumeYawDelta();
@@ -131,16 +131,16 @@ public:
 
 
 struct FMeshBone {                      // 0x40 bytes
-    char Pad0[0x34];
+    char unk_0[0x34];
     INT ParentIndex;                    // +0x34
-    INT Pad38[2];
+    INT unk_38[2];
 };
 
 struct USkeletalMesh_b8100 {
-    char Pad0[0x19c];
+    char unk_0[0x19c];
     FMeshBone *RefSkeleton;             // +0x19c
     INT RefSkeletonNum;                 // +0x1a0
-    char Pad1a4[0x1b0 - 0x1a4];
+    char unk_1a4[0x1b0 - 0x1a4];
     INT HasSkeleton;                    // +0x1b0
 };
 
@@ -165,7 +165,7 @@ public:
     virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63();
     virtual void V64(); virtual void V65();
     virtual void UpdateSkeleton(void *Owner, INT A, INT B, INT C, INT *Out, INT D); // slot 66 (+0x108)
-    char Pad4[0xb4 - 4];
+    char unk_4[0xb4 - 4];
     FCoords *SpaceBases;                // +0xb4
     INT SpaceBasesNum;                  // +0xb8
     INT GetBoneLines(void *Owner, INT Unused, TArray<FVector> &Out);
@@ -207,7 +207,7 @@ INT USkeletalMeshInstance_b8100::GetBoneLines(void *Owner, INT Unused, TArray<FV
 // location of each bone into a caller buffer with a stride. Neutral names.
 struct FBoneSample {                    // 0x20 bytes
     FVector Location;
-    FLOAT Pad[5];
+    FLOAT unk_c[5];
 };
 
 template<class T> class TBoneArray : public FArray {
@@ -238,9 +238,9 @@ template<class T> __declspec(noinline) TBoneArray<T>::~TBoneArray()
     ArrayMax = 0;
 }
 
-struct UnnamedSkelInfo_b7fd0 { char Pad[0x18]; INT NumBones; };
+struct UnnamedSkelInfo_b7fd0 { char unk_0[0x18]; INT NumBones; };
 struct USkeletalMesh_b7fd0 {
-    char Pad0[0x1ac];
+    char unk_0[0x1ac];
     UnnamedSkelInfo_b7fd0 *SkelInfo;    // +0x1ac
     INT HasSkeleton;                    // +0x1b0
 };
@@ -271,7 +271,7 @@ public:
     virtual void UpdateSkeleton(void *Owner, INT A, INT B, INT C, INT *Out, INT D); // slot 66 (+0x108)
     virtual void V67(); virtual void V68(); virtual void V69(); virtual void V70();
     virtual void GetBoneLocations(void *Owner, FVector *Out, INT Stride, INT *Count); // slot 71
-    char Pad4[0xf0 - 4];
+    char unk_4[0xf0 - 4];
     INT Fieldf0;                        // +0xf0
 };
 
@@ -390,25 +390,25 @@ __declspec(noinline) FCoordsM FCoordsM::operator*(const FScale &Scale) const
 
 class UClass_b82b0 {
 public:
-    char Pad0[0x28];
+    char unk_0[0x28];
     UClass_b82b0 *SuperClass;             // +0x28
 };
 extern UClass_b82b0 UnnamedClass_10cc1568; // a class object (neutral name)
 
 class AActor_b82b0 {
 public:
-    char Pad0[0x24];
+    char unk_0[0x24];
     UClass_b82b0 *Class;                  // +0x24
-    char Pad28[0x80 - 0x28];
+    char unk_28[0x80 - 0x28];
     FVector Location;                     // +0x80
-    char Pad8c[0xb0 - 0x8c];
+    char unk_8c[0xb0 - 0x8c];
     FVector DrawScale3D;                  // +0xb0
     FVector PrePivot;                     // +0xbc
-    char Padc8[0xe0 - 0xc8];
+    char unk_c8[0xe0 - 0xc8];
     FRotator Rotation;                    // +0xe0
-    char Padec[0x23c - 0xec];
+    char unk_ec[0x23c - 0xec];
     FLOAT DrawScale;                      // +0x23c
-    char Pad240[0x37c - 0x240];
+    char unk_240[0x37c - 0x240];
     FVector SavedLocation;                // +0x37c (neutral name)
     INT SavedYaw;                         // +0x388 (neutral name)
 
@@ -422,9 +422,9 @@ public:
 };
 
 struct USkeletalMesh_b82b0 {
-    char Pad0[0x74];
+    char unk_0[0x74];
     FVector Scale;                        // +0x74
-    char Pad80[0x8c - 0x80];
+    char unk_80[0x8c - 0x80];
     FRotator RotOrigin;                   // +0x8c
 };
 
@@ -441,11 +441,11 @@ public:
     virtual AActor_b82b0 *GetActor();                 // slot 30 (+0x78)
     virtual void V31();
     virtual USkeletalMesh_b82b0 *GetMesh();           // slot 32 (+0x80)
-    char Pad4[0x74 - 4];
+    char unk_4[0x74 - 4];
     INT Field74;                          // +0x74
-    char Pad78[0x170 - 0x78];
+    char unk_78[0x170 - 0x78];
     INT Field170;                         // +0x170
-    char Pad174[0x184 - 0x174];
+    char unk_174[0x184 - 0x174];
     UBOOL Field184;                       // +0x184
     FVector Field188;                     // +0x188
     FRotator Field194;                    // +0x194

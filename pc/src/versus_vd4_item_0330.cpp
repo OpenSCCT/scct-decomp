@@ -22,7 +22,7 @@ class UFunction;
 
 #pragma pack(push, 4)
 struct FStateFrame {
-    BYTE Pad[0x1c];
+    BYTE unk_0[0x1c];
     QWORD ProbeMask;         // 0x1c
 };
 #pragma pack(pop)
@@ -49,9 +49,9 @@ public:
 
 class AActor : public UObject {
 public:
-    BYTE Pad10[0x104 - 0x10];
+    BYTE unk_10[0x104 - 0x10];
     AActor *Owner;           // 0x104
-    BYTE Pad108[0x2ec - 0x108];
+    BYTE unk_108[0x2ec - 0x108];
     DWORD Flags2ec;          // 0x2ec, bit 2 = bNetDirty
 
     void eventLostChild(AActor *Other)

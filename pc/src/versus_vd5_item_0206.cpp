@@ -78,7 +78,7 @@ public:
 };
 
 struct FScriptedClient {
-    BYTE Pad[0x140];
+    BYTE unk_0[0x140];
     URenderDevice *RenDev;            // +0x140
 };
 
@@ -107,9 +107,9 @@ public:
     virtual void Flush();
     void *Target;
     URenderDevice *RenDev;
-    BYTE Pad[0x94 - 0xc];
+    BYTE unk_c[0x94 - 0xc];
     FString Lines;              // +0x94
-    BYTE Pad2[0xa8 - 0xa0];
+    BYTE unk_a0[0xa8 - 0xa0];
     FCanvasUtil(void *InRenderTarget, URenderDevice *InRenDev);   // RVA 0xa11ad0
     ~FCanvasUtil();                                                 // RVA 0xa11c00
     INT DrawString(INT X, INT Y, const TCHAR *Text, UFont *Font, FColor Color); // RVA 0xa12420
@@ -117,18 +117,18 @@ public:
 
 class UScriptedTexture : public UObject {
 public:
-    BYTE Pad28[0x4c - 0x28];
+    BYTE unk_28[0x4c - 0x28];
     INT USize;                  // +0x4c
     INT VSize;                  // +0x50
     INT UClamp;                 // +0x54
     INT VClamp;                 // +0x58
-    BYTE Pad5c[3];
+    BYTE unk_5c[3];
     BYTE UBits;                 // +0x5f
     BYTE VBits;                 // +0x60
-    BYTE Pad61[3];
+    BYTE unk_61[3];
     void *RenderTarget;         // +0x64
     FScriptedClient *Client;    // +0x68
-    INT Pad6c;
+    INT unk_6c;
     INT Revision;               // +0x70
 
     void Destroy();

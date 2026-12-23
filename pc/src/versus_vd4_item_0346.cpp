@@ -13,7 +13,7 @@ class UObject
 {
 public:
     void *VTable;
-    char Pad04[0x20];
+    char unk_4[0x20];
     UClass *Class;                       // +0x24
     UBOOL IsA(UClass *SomeBase) const;
 };
@@ -47,7 +47,7 @@ extern TArray<UObject *> GObjObjects;
 class UMaterial : public UObject
 {
 public:
-    char Pad28[0x14];
+    char unk_28[0x14];
     UMaterial *FallbackMaterial;         // +0x3c
     UMaterial *DefaultMaterial;          // +0x40
     BITFIELD Validated : 1;              // +0x44 bit 0

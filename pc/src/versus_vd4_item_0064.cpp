@@ -49,7 +49,7 @@ extern FFileManager *GFileManager;
 // (1 PSX2, 2 XBOX, 3 PC).
 struct UnnamedPlatformInfo_c946cc
 {
-    char Pad[0x68];
+    char unk_0[0x68];
     INT Platform;
 };
 extern UnnamedPlatformInfo_c946cc *GPlatformInfo;
@@ -118,7 +118,7 @@ struct FSectionValue
 {
     FSectionValue(const FSectionValue &Other); // 0x150a0
     ~FSectionValue();
-    char Pad[0x14];
+    char unk_0[0x14];
 };
 struct FSectionPair
 {
@@ -299,7 +299,7 @@ public:
 class FConfigCache
 {
 public:
-    virtual void Dummy0();
+    virtual void VirtualSlot0();
 };
 
 class FConfigCacheIni : public FConfigCache, public TMapBase

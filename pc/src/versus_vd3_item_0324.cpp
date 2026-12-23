@@ -40,9 +40,9 @@ UBOOL VectorsDiffer_92e40(const FVector &A, const FVector &B)
 
 // Argument record of slot 36 (unnamed).
 struct UnnamedRecord_8f1b0 {
-    BYTE Pad0[0x18];
+    BYTE unk_0[0x18];
     FVector Vector18;      // 0x18
-    BYTE Pad24[0x60 - 0x24];
+    BYTE unk_24[0x60 - 0x24];
     class AActor *Actor60; // 0x60
     FVector Location;      // 0x64
     FRotator Rotation;     // 0x70
@@ -129,18 +129,18 @@ public:
 
     UFunction *FindFunctionChecked(FName Name, UBOOL Global = 0); // 0x16830
 
-    BYTE Pad4[0x80 - 4];
+    BYTE unk_4[0x80 - 4];
     FVector Location;      // 0x80
     FVector Velocity;      // 0x8c
-    BYTE Pad98[0xe0 - 0x98];
+    BYTE unk_98[0xe0 - 0x98];
     FRotator Rotation;     // 0xe0
-    BYTE PadEC[0x1a4 - 0xec];
+    BYTE unk_ec[0x1a4 - 0xec];
     ULevel *XLevel;        // 0x1a4
-    BYTE Pad1a8[0x2d8 - 0x1a8];
+    BYTE unk_1a8[0x2d8 - 0x1a8];
     BYTE Physics;          // 0x2d8
-    BYTE Pad2d9[5];
+    BYTE unk_2d9[5];
     BYTE Role;             // 0x2de
-    BYTE Pad2df[0x2f0 - 0x2df];
+    BYTE unk_2df[0x2f0 - 0x2df];
     DWORD Flags2f0;        // 0x2f0
     DWORD Flags2f4;        // 0x2f4
 
@@ -157,11 +157,11 @@ void AActor::VirtualSlot37(void *Arg)
 // Subclass of AActor at 0x8f910 (class not identified).
 class UnnamedActor_8f910 : public AActor {
 public:
-    BYTE Pad2f8[0x358 - 0x2f8];
+    BYTE unk_2f8[0x358 - 0x2f8];
     FVector SavedLocation;  // 0x358
     FRotator SavedRotation; // 0x364
     FVector SavedVelocity;  // 0x370
-    BYTE Pad37c[0x49c - 0x37c];
+    BYTE unk_37c[0x49c - 0x37c];
     AActor *Watched;        // 0x49c
 
     void VirtualSlot36(UnnamedRecord_8f1b0 *R);
@@ -195,7 +195,7 @@ void UnnamedActor_8f910::VirtualSlot36(UnnamedRecord_8f1b0 *R)
 
 class ASPawnAttaque : public AActor {
 public:
-    BYTE Pad2f8[0x4a8 - 0x2f8];
+    BYTE unk_2f8[0x4a8 - 0x2f8];
     DWORD Flags4a8; // 0x4a8
     void VirtualSlot37(void *Arg);
 };
@@ -217,14 +217,14 @@ class AMover : public AActor {
 public:
     FVector Vector2f8;      // 0x2f8
     FVector Vector304;      // 0x304
-    BYTE Pad310[0x388 - 0x310];
+    BYTE unk_310[0x388 - 0x310];
     FVector Vector388;      // 0x388
-    BYTE Pad394[0x418 - 0x394];
+    BYTE unk_394[0x418 - 0x394];
     FRotator Rotation418;   // 0x418
-    BYTE Pad424[0x498 - 0x424];
+    BYTE unk_424[0x498 - 0x424];
     FLOAT Scaled498;        // 0x498
     FLOAT Scaled49c;        // 0x49c
-    BYTE Pad4a0[0x4df - 0x4a0];
+    BYTE unk_4a0[0x4df - 0x4a0];
     BYTE Byte4df;           // 0x4df
     BYTE Byte4e0;           // 0x4e0
 

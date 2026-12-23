@@ -78,28 +78,28 @@ public:
     virtual void Slot56(); virtual void Slot57(); virtual void Slot58();
     virtual void SetZone(UBOOL bTest, UBOOL bForceRefresh);                             // slot 59 (0xec)
 
-    BYTE Pad004[0x24 - 0x04];
+    BYTE unk_4[0x24 - 0x04];
     void *Class;                    // 0x24
-    BYTE Pad028[0x80 - 0x28];
+    BYTE unk_28[0x80 - 0x28];
     FVector Location;               // 0x80
-    BYTE Pad08C[0xe0 - 0x8c];
+    BYTE unk_8c[0xe0 - 0x8c];
     FRotator Rotation;              // 0xe0
-    BYTE Pad0EC[0x134 - 0xec];
+    BYTE unk_ec[0x134 - 0xec];
     INT Field134;                   // 0x134
-    BYTE Pad138[0x1a4 - 0x138];
+    BYTE unk_138[0x1a4 - 0x138];
     ULevel *XLevel;                 // 0x1a4
-    BYTE Pad1A8[0x1e8 - 0x1a8];
+    BYTE unk_1a8[0x1e8 - 0x1a8];
     TArray<void *> OctreeNodes;     // 0x1e8
-    BYTE Pad1F4[0x204 - 0x1f4];
+    BYTE unk_1f4[0x204 - 0x1f4];
     TArray<AActor *> Attached;      // 0x204
-    BYTE Pad210[0x250 - 0x210];
+    BYTE unk_210[0x250 - 0x210];
     DWORD Field250;                 // 0x250
-    BYTE Pad254[0x268 - 0x254];
+    BYTE unk_254[0x268 - 0x254];
     FLOAT CollisionRadius;          // 0x268
     FLOAT CollisionHeight;          // 0x26c
-    BYTE Pad270[0x2b8 - 0x270];
+    BYTE unk_270[0x2b8 - 0x270];
     FName AttachmentBone;           // 0x2b8
-    BYTE Pad2BC[0x2e8 - 0x2bc];
+    BYTE unk_2bc[0x2e8 - 0x2bc];
     BITFIELD Pad2E8Low : 11;
     BITFIELD bStatic : 1;           // 0x2e8 bit 11 (0x800)
     BITFIELD Pad2E8High : 20;
@@ -131,9 +131,9 @@ public:
 class ULevel
 {
 public:
-    BYTE Pad0000[0x2c];
+    BYTE unk_0[0x2c];
     TArray<AActor *> Actors;        // 0x2c
-    BYTE Pad0038[0x3a48 - 0x38];
+    BYTE unk_38[0x3a48 - 0x38];
     FCollisionOctree *Hash;         // 0x3a48
 
     ALevelInfo *GetLevelInfo() { return (ALevelInfo *)Actors(0); }
@@ -209,8 +209,8 @@ __declspec(noinline) void FCollisionOctree::AddActor(AActor *Actor)
     if (Actor->OctreeNodes.Num() > 0)
         RemoveActor(Actor);
     struct FBig { DWORD D[16]; };
-    *(FBig *)&Actor->Pad028 = *(FBig *)Actor->Class;
-    *(FBig *)&Actor->Pad1A8 = *(FBig *)Actor->XLevel;
+    *(FBig *)&Actor->unk_28 = *(FBig *)Actor->Class;
+    *(FBig *)&Actor->unk_1a8 = *(FBig *)Actor->XLevel;
     Escape(Actor->Class);
     Actor->Flags2EC &= 0x7fffffff;
     RemoveActor(Actor);

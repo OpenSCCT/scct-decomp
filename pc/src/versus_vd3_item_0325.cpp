@@ -42,16 +42,16 @@ public:
     T &operator()(INT i) { return Data[i]; }
 };
 class APlayerReplicationInfo;
-struct APlayerController_ { BYTE Pad[0x388]; APlayerReplicationInfo *PlayerReplicationInfo; };
-struct UViewport { BYTE Pad[0x30]; APlayerController_ *Actor; };
-struct UClient { BYTE Pad[0x2c]; TArray<UViewport *> Viewports; };
-struct UEngine { BYTE Pad[0x30]; UClient *Client; };
-struct UNetConnection { BYTE Pad[0x230]; double Latency; };   // field name guessed
-struct UNetDriver { BYTE Pad[0x38]; UNetConnection *ServerConnection; };
+struct APlayerController_ { BYTE unk_0[0x388]; APlayerReplicationInfo *PlayerReplicationInfo; };
+struct UViewport { BYTE unk_0[0x30]; APlayerController_ *Actor; };
+struct UClient { BYTE unk_0[0x2c]; TArray<UViewport *> Viewports; };
+struct UEngine { BYTE unk_0[0x30]; UClient *Client; };
+struct UNetConnection { BYTE unk_0[0x230]; double Latency; };  // field name guessed
+struct UNetDriver { BYTE unk_0[0x38]; UNetConnection *ServerConnection; };
 // NetDriver is volatile here: retail re-reads it after the viewport test instead
 // of reusing the first load.
-struct ULevel { BYTE Pad[0xec]; UNetDriver *volatile NetDriver; UEngine *Engine; };
-struct ALevelInfo { BYTE Pad[0x4a8]; BYTE NetMode; };
+struct ULevel { BYTE unk_0[0xec]; UNetDriver *volatile NetDriver; UEngine *Engine; };
+struct ALevelInfo { BYTE unk_0[0x4a8]; BYTE NetMode; };
 
 class AActor : public UObject {
 public:
@@ -60,16 +60,16 @@ public:
 
 class APlayerReplicationInfo : public AActor {
 public:
-    BYTE Pad4[0x1a0 - 4];
+    BYTE unk_4[0x1a0 - 4];
     ALevelInfo *Level;                // 0x1a0
     ULevel *XLevel;                   // 0x1a4
-    BYTE Pad1a8[0x310 - 0x1a8];
+    BYTE unk_1a8[0x310 - 0x1a8];
     FString String310;                // 0x310
     FString String31C;                // 0x31c
     FString String328;                // 0x328
     FString String334;                // 0x334
     FString String340;                // 0x340
-    BYTE Pad34c[0x3e8 - 0x34c];
+    BYTE unk_34c[0x3e8 - 0x34c];
     INT Score;                        // 0x3e8 (name guessed)
     void UnnamedVirtual36(INT Arg);
     // Inline helper (name guessed): is this the local viewport player's PRI?
@@ -106,7 +106,7 @@ void APlayerReplicationInfo::UnnamedVirtual36(INT Arg)
 class UClass;
 class UObjectHdr {
 public:
-    void *VTable; BYTE Pad4[0x24 - 4];
+    void *VTable; BYTE unk_4[0x24 - 4];
     UClass *Class;                    // 0x24
 };
 class UClass : public UObjectHdr {
@@ -118,7 +118,7 @@ extern UClass UnnamedClass_cbc930;    // privateStaticClass of an unidentified c
 class UnnamedOwner_8fdb0;
 class UnnamedItem_8fdb0 : public UObjectHdr {
 public:
-    BYTE Pad28[0x30 - 0x28];
+    BYTE unk_28[0x30 - 0x28];
     UnnamedOwner_8fdb0 *Owner;        // 0x30
     int IsA(UClass *SomeBase)
     {
@@ -131,7 +131,7 @@ public:
 
 class UnnamedOwner_8fdb0 : public UObject {
 public:
-    BYTE Pad4[0x4a4 - 4];
+    BYTE unk_4[0x4a4 - 4];
     UnnamedItem_8fdb0 *Item;          // 0x4a4
     void SetItem(UnnamedItem_8fdb0 *NewItem);
 };

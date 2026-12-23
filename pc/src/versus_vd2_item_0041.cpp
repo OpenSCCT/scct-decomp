@@ -35,9 +35,9 @@ public:
     virtual void Slot18();
     virtual void Flush();                               // slot 19 (+0x4c)
 
-    int Pad04[10];          // 0x04..0x28
+    int unk_4[10];          // 0x04..0x28
     int ArIsError;          // 0x2c
-    int Pad30[4];           // 0x30..0x3c
+    int unk_30[4];          // 0x30..0x3c
     InnerArchive_9ee0* Inner; // 0x40
     int TotalWritten;       // 0x44
     int Count;              // 0x48

@@ -15,7 +15,7 @@ extern FMalloc *GMalloc;
 class FSoundData {
 public:
     FLOAT GetPeriod();
-    char Pad[0x30];
+    char unk_0[0x30];
 };
 
 class USound {

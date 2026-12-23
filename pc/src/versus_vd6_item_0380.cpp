@@ -163,7 +163,7 @@ class ULevel;
 
 struct FStateFrame
 {
-    BYTE Pad00[0x20];
+    BYTE unk_0[0x20];
     QWORD ProbeMask;
 };
 
@@ -246,11 +246,11 @@ public:
 class UClass : public UStruct
 {
 public:
-    BYTE Pad2C[0x88 - 0x2c];
+    BYTE unk_2c[0x88 - 0x2c];
     DWORD ClassFlags;                       // +0x88
-    BYTE Pad8C[0xac - 0x8c];
+    BYTE unk_8c[0xac - 0x8c];
     TArray<BYTE> Defaults;                  // +0xac
-    BYTE PadB8[0x104 - 0xb8];
+    BYTE unk_b8[0x104 - 0xb8];
     void (*ClassConstructor)(void *);       // +0x104
 
     AActor *GetDefaultActor() { return (AActor *)Defaults.Data; }
@@ -284,41 +284,41 @@ public:
     virtual void VF0(); virtual void VF4();
     virtual void PostBeginPlay(); // +0xf8
 
-    BYTE Pad28[0x80 - 0x28];
+    BYTE unk_28[0x80 - 0x28];
     FVector Location;           // +0x80
-    BYTE Pad8C[0xc8 - 0x8c];
+    BYTE unk_8c[0xc8 - 0x8c];
     FBox OctreeBox;             // +0xc8
     FRotator Rotation;          // +0xe0
-    BYTE PadEC[0x104 - 0xec];
+    BYTE unk_ec[0x104 - 0xec];
     AActor *Owner;              // +0x104
     AActor *Base;               // +0x108
-    BYTE Pad10C[0x134 - 0x10c];
+    BYTE unk_10c[0x134 - 0x10c];
     INT RenderRevision;         // +0x134
-    BYTE Pad138[0x194 - 0x138];
+    BYTE unk_138[0x194 - 0x138];
     APawn *Instigator;          // +0x194
-    BYTE Pad198[0x1a0 - 0x198];
+    BYTE unk_198[0x1a0 - 0x198];
     ALevelInfo *Level;          // +0x1a0
     ULevel *XLevel;             // +0x1a4
-    DWORD Pad1A8;               // +0x1a8
+    DWORD unk_1a8;              // +0x1a8
     FPointRegion Region;        // +0x1ac
-    BYTE Pad1B8[0x1c4 - 0x1b8];
+    BYTE unk_1b8[0x1c4 - 0x1b8];
     INT *LeavesData;            // +0x1c4
     INT LeavesNum;              // +0x1c8
-    BYTE Pad1CC[0x238 - 0x1cc];
+    BYTE unk_1cc[0x238 - 0x1cc];
     void *MeshInstance;         // +0x238
-    BYTE Pad23C[0x250 - 0x23c];
+    BYTE unk_23c[0x250 - 0x23c];
     DWORD RenderDataFlag;       // +0x250
-    BYTE Pad254[0x268 - 0x254];
+    BYTE unk_254[0x268 - 0x254];
     FLOAT CollisionRadius;      // +0x268
     FLOAT CollisionHeight;      // +0x26c
-    BYTE Pad270[0x2bc - 0x270];
+    BYTE unk_270[0x2bc - 0x270];
     FName Tag;                  // +0x2bc
-    BYTE Pad2C0[0x2d8 - 0x2c0];
+    BYTE unk_2c0[0x2d8 - 0x2c0];
     BYTE Physics;               // +0x2d8
-    BYTE Pad2D9[0x2dd - 0x2d9];
+    BYTE unk_2d9[0x2dd - 0x2d9];
     BYTE Role;                  // +0x2dd
     BYTE RemoteRole;            // +0x2de
-    BYTE Pad2DF[0x2e8 - 0x2df];
+    BYTE unk_2df[0x2e8 - 0x2df];
 
     DWORD Bits2E8_0 : 11;       // +0x2e8
     DWORD bStatic : 1;          // 0x00000800
@@ -379,23 +379,23 @@ class AZoneInfo : public AActor {};
 class ALevelInfo : public AZoneInfo
 {
 public:
-    BYTE Pad2F4[0x434 - 0x2f4];
+    BYTE unk_2f4[0x434 - 0x2f4];
     DWORD Bits434_0 : 3;        // +0x434
     DWORD bDropDetail : 1;      // 0x08
     DWORD Bits434_4 : 28;
     BYTE DetailMode;            // +0x438
-    BYTE Pad439[0x4a8 - 0x439];
+    BYTE unk_439[0x4a8 - 0x439];
     BYTE NetMode;               // +0x4a8
 };
 
 class ULevel : public UObject
 {
 public:
-    DWORD Pad28;                        // +0x28 (FNetworkNotify vptr)
+    DWORD unk_28;                       // +0x28 (FNetworkNotify vptr)
     TArray<AActor *> Actors;            // +0x2c
-    BYTE Pad38[0x3a48 - 0x38];
+    BYTE unk_38[0x3a48 - 0x38];
     FCollisionHashBase *Hash;           // +0x3a48
-    DWORD Pad3A4C;                      // +0x3a4c
+    DWORD unk_3a4c;                     // +0x3a4c
     FActorLink *NewlySpawned;           // +0x3a50
     UBOOL InTick;                       // +0x3a54
     UBOOL Ticked;                       // +0x3a58

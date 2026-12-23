@@ -134,18 +134,18 @@ struct FD3DDeferredState {
     DWORD RenderState[0x4d4 / 4 - 1];    // +0x004
     DWORD Field4D4;                      // +0x4d4
     DWORD Field4D8;                      // +0x4d8
-    char Pad4DC[0x8dc - 0x4dc];
+    char unk_4dc[0x8dc - 0x4dc];
     DWORD CachedState[8];                // +0x8dc
     void Commit();
 };
 
 class UD3DRenderDevice {
 public:
-    char Pad00[0x100];
+    char unk_0[0x100];
     INT NumStages;                       // +0x100 (scaffolding only)
-    char Pad104[0x46a4 - 0x104];
+    char unk_104[0x46a4 - 0x104];
     IDirect3DDevice8 *Direct3DDevice8;   // +0x46a4
-    char Pad46A8[0x2fb58 - 0x46a8];
+    char unk_46a8[0x2fb58 - 0x46a8];
     FD3DDeferredState DeferredState;     // +0x2fb58
 };
 
@@ -159,7 +159,7 @@ public:
     virtual void Slot1();
     virtual void Slot2();
     virtual void SetViewport(INT X, INT Y, INT Width, INT Height);
-    char Pad04[0x108 - 0x04];
+    char unk_4[0x108 - 0x04];
     UD3DRenderDevice *RenDev;            // +0x108
 
     void DrawToTexture(IDirect3DTexture8 *Texture, DWORD Value);

@@ -32,7 +32,7 @@ struct FRotator
 
 struct ULevel
 {
-    BYTE  Pad[0x3a48];
+    BYTE  unk_0[0x3a48];
     void *Hash;         // 0x3a48
 };
 
@@ -47,13 +47,13 @@ extern const FVector &GMath_Zero;
 class AActor
 {
 public:
-    BYTE     Pad004[0x80 - 4];
+    BYTE     unk_4[0x80 - 4];
     FVector  Location;  // 0x80
-    BYTE     Pad08C[0xe0 - 0x8c];
+    BYTE     unk_8c[0xe0 - 0x8c];
     FRotator Rotation;  // 0xe0
-    BYTE     Pad0EC[0x1a4 - 0xec];
+    BYTE     unk_ec[0x1a4 - 0xec];
     ULevel  *XLevel;    // 0x1a4
-    BYTE     Pad1A8[0x2f0 - 0x1a8];
+    BYTE     unk_1a8[0x2f0 - 0x1a8];
     DWORD    Bits2F0_0_11 : 12;  // 0x2f0, bits 0-11
     DWORD    bCollideActors : 1; // 0x2f0, bit 12
     DWORD    Bits2F0_13 : 19;
@@ -142,7 +142,7 @@ public:
 class AMover : public AActor
 {
 public:
-    BYTE     Pad2F4[0x31c - 0x2f4];
+    BYTE     unk_2f4[0x31c - 0x2f4];
     FVector  KeyPos[8];     // 0x31c
     FVector  BasePos;       // 0x37c
     FVector  OldPos;        // 0x388
@@ -152,9 +152,9 @@ public:
     FRotator BaseRot;       // 0x40c
     FRotator OldRot;        // 0x418
     FRotator SavedRot;      // 0x424
-    BYTE     Pad430[0x4df - 0x430];
+    BYTE     unk_430[0x4df - 0x430];
     BYTE     KeyNum;        // 0x4df
-    BYTE     Pad4E0[2];
+    BYTE     unk_4e0[2];
     BYTE     WorldRaytraceKey;  // 0x4e2
 
     void PostLoad();

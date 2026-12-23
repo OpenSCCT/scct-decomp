@@ -18,11 +18,11 @@ __declspec(noinline) UBOOL IsSlotUsed_e04e0(INT Index)
 // Neutral names; layout from offsets only.
 struct UnnamedEntry_e0500
 {
-    BYTE Pad0[0x50];
+    BYTE unk_0[0x50];
     UnnamedEntry_e0500 *Next;      // 0x50
-    BYTE Pad54[0x6c - 0x54];
+    BYTE unk_54[0x6c - 0x54];
     INT Owner;                     // 0x6c
-    BYTE Pad70[3];
+    BYTE unk_70[3];
     BYTE Flag;                     // 0x73
 };
 
@@ -31,9 +31,9 @@ void __stdcall UnnamedFunc_a0e140(void *Context, UnnamedEntry_e0500 *Entry, INT 
 class UnnamedClass_e0500
 {
 public:
-    BYTE Pad0[0x28];
+    BYTE unk_0[0x28];
     void *Context;                 // 0x28
-    BYTE Pad2c[0x44 - 0x2c];
+    BYTE unk_2c[0x44 - 0x2c];
     UnnamedEntry_e0500 *Entries;   // 0x44
 
     void ReleaseOwned(INT Owner);

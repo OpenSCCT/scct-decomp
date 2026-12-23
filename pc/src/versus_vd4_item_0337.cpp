@@ -100,7 +100,7 @@ public:
 #pragma pack(push, 4)
 struct FStateFrame
 {
-    BYTE Pad[0x1c];
+    BYTE unk_0[0x1c];
     QWORD ProbeMask;
 };
 #pragma pack(pop)
@@ -123,11 +123,11 @@ public:
 class AActor : public UObject
 {
 public:
-    BYTE Pad10[0x238 - 0x10];
+    BYTE unk_10[0x238 - 0x10];
     INT Field238;
-    BYTE Pad23c[0x2e8 - 0x23c];
+    BYTE unk_23c[0x2e8 - 0x23c];
     DWORD Flags2e8;
-    BYTE Pad2ec[0x2f4 - 0x2ec];
+    BYTE unk_2ec[0x2f4 - 0x2ec];
     DWORD Flags2f4;
 
     __declspec(noinline) void eventUnnamed_13a(INT A);
@@ -168,7 +168,7 @@ class UnnamedLight_92980Base
 public:
     AActor *Actor;          // 0x00
     INT Revision;           // 0x04
-    BYTE Pad08[0x34 - 0x08];
+    BYTE unk_8[0x34 - 0x08];
     DWORD Flag0 : 2;        // 0x34
     DWORD bFlag2 : 1;
     DWORD bFlag3 : 1;
@@ -178,9 +178,9 @@ public:
     DWORD bFlag7 : 1;
     DWORD bFlag8 : 1;
     DWORD FlagRest : 23;
-    INT Pad38;
+    INT unk_38;
     FLOAT Scale;            // 0x3c
-    BYTE Pad40[0x280 - 0x40];
+    BYTE unk_40[0x280 - 0x40];
 
     UnnamedLight_92980Base(AActor *InActor)
     {
@@ -216,7 +216,7 @@ inline void *operator new(unsigned int, void *P) { return P; }
 // Stand-in body for Update (retail 0x11de70, not part of this unit) so the
 // linker gives it retail's register convention (this in EDI).
 __declspec(noinline) void UnnamedLight_92980Base::Update() { for (INT i = 0; i < Revision; i++) Escape(Actor); }
-struct BoxOwner { BYTE Pad[0x68]; FVector Center; FVector Extents; };
+struct BoxOwner { BYTE unk_0[0x68]; FVector Center; FVector Extents; };
 void Driver_92880(FBox *B, BoxOwner *O) { B->GetCenterAndExtents(O->Center, O->Extents); }
 UBOOL Driver_92920(FBox *B, FVector P) { return FPointBoxIntersection(P, *B); }
 UnnamedLight_92980 *Driver_92980(AActor *A, void *Mem) { Escape(&GMalloc); return new (Mem) UnnamedLight_92980(A); }

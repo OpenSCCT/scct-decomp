@@ -18,7 +18,7 @@ class AActor;
 // Owner actor; only the extent field at 0x444 is used here.
 class AProjector_Unnamed {
 public:
-    char Pad[0x444];
+    char unk_0[0x444];
     FProjectorExtent Extent;
 };
 
@@ -214,9 +214,9 @@ class UMaterial_Unnamed : public UObject {
 public:
     char MaterialPad[0x3c - 0x28];
     UMaterial_Unnamed *FallbackMaterial;   // 0x3c
-    INT Pad40;
+    INT unk_40;
     DWORD UseFallback : 1;                 // 0x44
-    INT Pad48;
+    INT unk_48;
 };
 class UProjMaterial_Unnamed : public UMaterial_Unnamed {
 public:
@@ -240,14 +240,14 @@ public:
 };
 
 struct FProjInfo_Unnamed {
-    char Pad[0x18];
+    char unk_0[0x18];
     INT ValueD0;               // 0x18
     INT ValueCC;               // 0x1c
     unsigned char BlendD8;     // 0x20
     unsigned char BlendD9;     // 0x21
-    char Pad22[2];
+    char unk_22[2];
     FMatrix Matrix;            // 0x24
-    char Pad64[0x11c - 0x64];
+    char unk_64[0x11c - 0x64];
     FMatrix BaseMatrix;        // 0x11c
     DWORD Bit0 : 1;            // 0x15c
     DWORD Bit1 : 1;
@@ -261,21 +261,21 @@ class UFlagSourceA_Unnamed : public UObject {
 public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
-    char Pad[0x70 - 0x28];
+    char unk_28[0x70 - 0x28];
     DWORD bFlag : 1;           // 0x70
 };
 class UFlagSourceB_Unnamed : public UObject {
 public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
-    char Pad[0x60 - 0x28];
+    char unk_28[0x60 - 0x28];
     DWORD bFlag : 1;           // 0x60
 };
 class UFlagSourceC_Unnamed : public UObject {
 public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
-    char Pad[0x54 - 0x28];
+    char unk_28[0x54 - 0x28];
     DWORD Bits0 : 3;           // 0x54
     DWORD bFlag : 1;
 };

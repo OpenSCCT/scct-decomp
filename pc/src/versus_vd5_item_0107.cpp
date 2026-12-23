@@ -35,7 +35,7 @@ class UMeshEmitter
 public:
     virtual void VSlot0();
     void Slot23_9f9030();
-    char Pad[0x4c8];
+    char unk_4[0x4c8];
 };
 
 // Derived class name not recovered; neutral name from the RVA.

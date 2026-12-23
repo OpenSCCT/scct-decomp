@@ -206,7 +206,7 @@ void Escape(void*);
 void Use(INT);
 struct FMapOwner_5aba0
 {
-    char Pad[0x34];
+    char unk_0[0x34];
     FObjectMap Map;
     INT Lookup(UObject* Key) { INT V = Map.FindRef(Key); if (V) Use(V); return V; }
 };

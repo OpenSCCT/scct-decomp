@@ -79,7 +79,7 @@ public:
     virtual FD3DVertexStream *GetVertexStream();
     virtual FD3DIndexBuffer *GetIndexBuffer();
     virtual INT CalculateFootprint();
-    INT Pad[5];                                    // 0x04..0x18
+    INT unk_4[5];                                  // 0x04..0x18
     FD3DResource *NextResource;                    // 0x18
     FD3DResource *HashNext;                        // 0x1c
 };
@@ -115,14 +115,14 @@ public:
 class UD3DRenderDevice : public UObject, public FExec
 {
 public:
-    INT Pad0[0x21];                                // 0x2c..0xb0
+    INT unk_2c[0x21];                              // 0x2c..0xb0
     FD3DResource *ResourceList;                    // 0xb0
     FD3DResource *ResourceHash[4096];              // 0xb4
-    INT Pad1[0x1b];                                // 0x40b4..0x4120
+    INT unk_40b4[0x1b];                            // 0x40b4..0x4120
     INT FirstColoredMip;                           // 0x4120
-    INT Pad2[0x148];                               // 0x4124..0x4644
+    INT unk_4124[0x148];                           // 0x4124..0x4644
     TArray<D3DDISPLAYMODE> DisplayModes;           // 0x4644
-    INT Pad3[0x15];                                // 0x4650..0x46a4
+    INT unk_4650[0x15];                            // 0x4650..0x46a4
     IDirect3DDevice8 *Direct3DDevice8;             // 0x46a4
     UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 };
@@ -199,8 +199,8 @@ INT GetFormatBPP(INT Format)
     return 0;
 }
 extern UBOOL GLogFilterActive;
-struct FLogFilter { INT Pad[1]; DWORD Flags; };
-struct FLogOwner { char Pad[0x930]; FLogFilter *Filter; };
+struct FLogFilter { INT unk_0[1]; DWORD Flags; };
+struct FLogOwner { char unk_0[0x930]; FLogFilter *Filter; };
 extern FLogOwner *GLogOwner;
 extern TCHAR GCmdLine[];
 extern const TCHAR Text_LogFlushParam[];

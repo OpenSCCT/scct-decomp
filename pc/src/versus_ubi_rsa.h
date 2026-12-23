@@ -7,63 +7,15 @@
 #define VERSUS_UBI_RSA_H
 
 #include "versus_ubi_crypto.h"
+#include "versus_ubi_big_number.h"
+#include "versus_ubi_rsa_keys.h"
 
 enum {
     RSA_MIN_BITS = 508,
     RSA_MAX_BITS = 1024,
-    RSA_MAX_BYTES = 128,            // of a modulus
     RSA_MAX_PRIME_BYTES = 64,
     RSA_PADDING = 11,               // bytes a block needs beside the data
     RSA_MAX_DIGITS = 33             // the digits of a modulus and one more
-};
-
-// UbiBigNumber: arithmetic on numbers kept as 32-bit digits, the lowest first. It has no state.
-class UbiBigNumber {
-public:
-    void FromBytes( unsigned long* Output, unsigned int Digits, const unsigned char* Input,
-        unsigned int Size );
-    void ToBytes( unsigned char* Output, unsigned int Size, const unsigned long* Input,
-        unsigned int Digits );
-    void Copy( unsigned long* Output, const unsigned long* Input, unsigned int Digits );
-    void SetZero( unsigned long* Output, unsigned int Digits );
-    void SetPowerOfTwo( unsigned long* Output, unsigned int Bit, unsigned int Digits );
-    unsigned long Add( unsigned long* Output, const unsigned long* A, const unsigned long* B,
-        unsigned int Digits );
-    unsigned long Subtract( unsigned long* Output, const unsigned long* A,
-        const unsigned long* B, unsigned int Digits );
-    void Multiply( unsigned long* Output, const unsigned long* A, const unsigned long* B,
-        unsigned int Digits );
-    void Modulo( unsigned long* Output, const unsigned long* Input, unsigned int InputDigits,
-        const unsigned long* Modulus, unsigned int Digits );
-    void MultiplyModulo( unsigned long* Output, const unsigned long* A, const unsigned long* B,
-        const unsigned long* Modulus, unsigned int Digits );
-    void PowerModulo( unsigned long* Output, const unsigned long* Base,
-        const unsigned long* Exponent, unsigned int ExponentDigits,
-        const unsigned long* Modulus, unsigned int Digits );
-    void InverseModulo( unsigned long* Output, const unsigned long* Input,
-        const unsigned long* Modulus, unsigned int Digits );
-    void GreatestCommonDivisor( unsigned long* Output, const unsigned long* A,
-        const unsigned long* B, unsigned int Digits );
-    int Compare( const unsigned long* A, const unsigned long* B, unsigned int Digits );
-    int IsZero( const unsigned long* Input, unsigned int Digits );
-    unsigned int CountDigits( const unsigned long* Input, unsigned int Digits );
-
-    // SetDigit: gives a number a value of one digit.
-    void SetDigit( unsigned long* Output, unsigned long Digit, unsigned int Digits )
-    {
-        SetZero( Output, Digits );
-        Output[0] = Digit;
-    }
-
-    int IsEqual( const unsigned long* A, const unsigned long* B, unsigned int Digits )
-    {
-        return Compare( A, B, Digits ) == 0;
-    }
-
-    int IsEven( const unsigned long* Input, unsigned int Digits )
-    {
-        return Digits == 0 || !( Input[0] & 1 );
-    }
 };
 
 // UbiRandomState: a generator of random bytes that first has to be fed with random data.
@@ -72,12 +24,6 @@ struct UbiRandomState {
     unsigned char State[16];
     unsigned int OutputAvailable;
     unsigned char Output[16];
-};
-
-struct UbiRsaPublicKey {
-    unsigned int Bits;
-    unsigned char Modulus[RSA_MAX_BYTES];
-    unsigned char Exponent[RSA_MAX_BYTES];
 };
 
 struct UbiRsaPrivateKey {

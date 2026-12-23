@@ -78,21 +78,21 @@ public:
 class UViewport
 {
 public:
-    BYTE Pad00[0x30];
+    BYTE unk_0[0x30];
     APlayerController *Actor;                                                // +0x30
 };
 
 class UEngine
 {
 public:
-    BYTE Pad00[0x34];
+    BYTE unk_0[0x34];
     UAudioSubsystem *Audio;                                                  // +0x34
 };
 
 class ULevel
 {
 public:
-    BYTE Pad00[0xf0];
+    BYTE unk_0[0xf0];
     UEngine *Engine;                                                         // +0xf0
 };
 
@@ -110,17 +110,17 @@ public:
     VSLOT(64) VSLOT(65) VSLOT(66) VSLOT(67) VSLOT(68) VSLOT(69) VSLOT(70) VSLOT(71)
     VSLOT(72) VSLOT(73) VSLOT(74) VSLOT(75) VSLOT(76) VSLOT(77) VSLOT(78)
 
-    BYTE Pad04[0x28 - 0x04];
+    BYTE unk_4[0x28 - 0x04];
 };
 
 class AActor : public UObject
 {
 public:
-    BYTE Pad28[0x104 - 0x28];
+    BYTE unk_28[0x104 - 0x28];
     AActor *Owner;                                                           // +0x104
-    BYTE Pad108[0x1a4 - 0x108];
+    BYTE unk_108[0x1a4 - 0x108];
     ULevel *XLevel;                                                          // +0x1a4
-    BYTE Pad1a8[0x2e8 - 0x1a8];
+    BYTE unk_1a8[0x2e8 - 0x1a8];
     DWORD Bits2e8_0 : 15;                                                    // +0x2e8
     DWORD bDeleteMe : 1;                                                     // +0x2e8 bit 15
     DWORD Bits2e8_16 : 16;

@@ -137,7 +137,7 @@ public:
     UObject* Field48;        // 0x48
     INT Field4C;             // 0x4c
     INT Field50;             // 0x50
-    BYTE Pad54[4];
+    BYTE unk_54[4];
     UProperty* PropertyLink; // 0x58
 };
 

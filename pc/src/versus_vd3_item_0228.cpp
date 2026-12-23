@@ -92,9 +92,9 @@ public:
     _WORD ArrayDim;          // 0x30
     short ElementSize;       // 0x32
     DWORD PropertyFlags;     // 0x34
-    INT Pad38;
+    INT unk_38;
     INT Offset;              // 0x3c
-    BYTE Pad40[0x18];
+    BYTE unk_40[0x18];
     virtual void p1();
     virtual INT Link(FArchive &Ar, UProperty *Prev);                                  // 0x70
     virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6();

@@ -103,11 +103,11 @@ struct IDirect3DDevice8
 class UD3DRenderDevice
 {
 public:
-    unsigned char Pad0[0x46a4];
+    unsigned char unk_0[0x46a4];
     IDirect3DDevice8 *Direct3DDevice8;          // 0x46a4
-    unsigned char Pad1[0x30e44 - 0x46a8];
+    unsigned char unk_46a8[0x30e44 - 0x46a8];
     DWORD ExtraPixelShaders[6];                 // 0x30e44
-    unsigned char Pad2[0x30f2c - 0x30e5c];
+    unsigned char unk_30e5c[0x30f2c - 0x30e5c];
     DWORD VertexShaderHandle;                   // 0x30f2c
     DWORD PixelShaders[(0x30fc0 - 0x30f30) / 4];// 0x30f30..0x30fbc
 

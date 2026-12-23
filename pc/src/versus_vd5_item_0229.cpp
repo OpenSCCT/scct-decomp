@@ -119,7 +119,7 @@ extern TCHAR FileLog_Extension[];
 
 class AFileLog : public UObject {
 public:
-    BYTE Pad[0x2f8 - 0x28];
+    BYTE unk_28[0x2f8 - 0x28];
     FArchive *LogAr;          // 0x2f8
     FString LogFileName;      // 0x2fc
     void execOpenLog(FFrame &Stack, void *const Result);

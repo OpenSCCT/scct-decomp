@@ -112,7 +112,7 @@ public:
 class UObject;
 struct UClass
 {
-    BYTE Pad[0x104];
+    BYTE unk_0[0x104];
     void (*ClassConstructor)(void *);
 };
 extern UClass UProxyBitmapMaterial_PrivateStaticClass;
@@ -148,10 +148,10 @@ BYTE appCeilLogTwo(DWORD Arg);
 class UProxyBitmapMaterial
 {
 public:
-    BYTE Pad[0x4c];
+    BYTE unk_0[0x4c];
     INT UClamp, VClamp, USize, VSize;   // 0x4c..0x58
     BYTE Format, UClampMode, VClampMode, UBits, VBits;
-    BYTE Pad61[3];
+    BYTE unk_61[3];
     FBaseTexture *TextureInterface;     // 0x64
     __declspec(noinline) void SetTextureInterface(FBaseTexture *InTextureInterface);
 };
@@ -186,10 +186,10 @@ enum EPrimitiveType
 class UFinalBlend
 {
 public:
-    BYTE Pad[0x4c];
+    BYTE unk_0[0x4c];
     UProxyBitmapMaterial *Material;     // 0x4c
     BYTE FrameBufferBlending;           // 0x50
-    BYTE Pad51[3];
+    BYTE unk_51[3];
     DWORD ZWrite : 1;                   // 0x54 bit 0
     DWORD ZTest : 1;                    // 0x54 bit 1
     DWORD AlphaTest : 1;                // 0x54 bit 2
@@ -198,7 +198,7 @@ public:
 
 struct FStaticRefs
 {
-    BYTE Pad[0x28];
+    BYTE unk_0[0x28];
     TArray<void *> Refs;
 };
 extern FStaticRefs *GStaticRefs;
@@ -231,27 +231,27 @@ public:
     virtual void V21(); virtual void V22(); virtual void V23();
     virtual INT SetDynamicIndexBuffer(FIndexBuffer *IndexBuffer, INT BaseVertexIndex);          // 0x60
     virtual void DrawPrimitive(INT Type, INT BaseIndex, INT NumPrimitives, INT MinIndex, INT MaxIndex); // 0x64
-    INT Pad04, Pad08, Pad0C, Pad10;
+    INT unk_4, unk_8, unk_c, unk_10;
     FRenderState *State;                                                                        // 0x14
 };
 
 struct FBspSection
 {
     FVertexStream Vertices;             // 0x00
-    BYTE Pad04[0x34];                   // sizeof(FBspSection) == 0x38
+    BYTE unk_4[0x34];                   // sizeof(FBspSection) == 0x38
 };
 
 class UModel
 {
 public:
-    BYTE Pad00[0xd4];
+    BYTE unk_0[0xd4];
     TArray<FBspSection> Sections;       // 0xd4
 };
 
 class FLevelSceneNode
 {
 public:
-    BYTE Pad00[0x1d0];
+    BYTE unk_0[0x1d0];
     DWORD StencilRef;                   // 0x1d0
 };
 
@@ -288,9 +288,9 @@ class FBspStencilDrawList
 public:
     UModel *Model;                      // 0x00
     INT SectionIndex;                   // 0x04
-    INT Pad08;                          // 0x08
+    INT unk_8;                          // 0x08
     INT NumTriangles;                   // 0x0c
-    INT Pad10;                          // 0x10
+    INT unk_10;                         // 0x10
     DWORD StencilMask;                  // 0x14
 
     __declspec(noinline) void Render(FLevelSceneNode *SceneNode, FRenderInterface *RI);

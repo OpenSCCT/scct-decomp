@@ -42,21 +42,21 @@ struct UnnamedD3DDevice {
 };
 
 struct UnnamedRenderDevice {
-    char Pad0[0x46a4];
+    char unk_0[0x46a4];
     UnnamedD3DDevice *Direct3DDevice;   // +0x46a4
 };
 
 struct UnnamedTransformState {
-    char Pad0[0x38];
+    char unk_0[0x38];
     D3DXMATRIX World;                   // +0x38
     D3DXMATRIX View;                    // +0x78
     D3DXMATRIX Projection;              // +0xb8
 };
 
 struct UnnamedRenderInterface {
-    char Pad0[0x108];
+    char unk_0[0x108];
     UnnamedRenderDevice *RenDev;        // +0x108
-    char Pad1[0x2af10 - 0x10c];
+    char unk_10c[0x2af10 - 0x10c];
     UnnamedTransformState *State;       // +0x2af10
 };
 
@@ -168,9 +168,9 @@ struct FD3DDeferredStreamState { IDirect3DVertexBuffer8 *StreamData; INT StreamS
 class UD3DRenderDevice;
 struct FD3DDeferredState {
     UD3DRenderDevice *RenDev;                   // +0x000
-    char Pad0[0x4d4 - 4];
+    char unk_4[0x4d4 - 4];
     FD3DDeferredStreamState StreamState[16];    // +0x4d4
-    char Pad1[0xdac - 0x554];
+    char unk_554[0xdac - 0x554];
     FD3DDeferredStreamState HardwareStream[16]; // +0xdac
     void UnSetVertexBuffer(IDirect3DVertexBuffer8 *VertexBuffer); // retail 0x6cd00
     void SetStreamSource(INT StreamIndex, IDirect3DVertexBuffer8 *StreamData, INT Stride)
@@ -219,24 +219,24 @@ inline DWORD GetResourceHashIndex(QWORD CacheId)
 
 class UD3DRenderDevice {
 public:
-    char Pad0[0xb0];
+    char unk_0[0xb0];
     FD3DResource *ResourceList;                     // +0xb0
     FD3DResource *ResourceHash[4096];               // +0xb4
-    char Pad1[0x40bc - 0x40b4];
+    char unk_40b4[0x40bc - 0x40b4];
     FD3DDynamicVertexStream *DynamicVertexStream;   // +0x40bc
-    char Pad2[0x40d8 - 0x40c0];
+    char unk_40c0[0x40d8 - 0x40c0];
     INT UseHardwareTL;                              // +0x40d8
-    char Pad2a[0x410c - 0x40dc];
+    char unk_40dc[0x410c - 0x40dc];
     INT UseScratch;                                 // +0x410c
     INT UseNPatches;                                // +0x4110
-    char Pad2d[0x41f4 - 0x4114];
+    char unk_4114[0x41f4 - 0x4114];
     DWORD MaxVertexIndex;                           // +0x41f4
     INT MaxStreams;                                 // +0x41f8
-    char Pad2b[0x4698 - 0x41fc];
+    char unk_41fc[0x4698 - 0x41fc];
     INT FrameCounter;                               // +0x4698
-    char Pad2c[0x46a4 - 0x469c];
+    char unk_469c[0x46a4 - 0x469c];
     IDirect3DDevice8 *Direct3DDevice8;              // +0x46a4
-    char Pad3[0x2fb4c - 0x46a8];
+    char unk_46a8[0x2fb4c - 0x46a8];
     FArray Scratch;                                 // +0x2fb4c
     FD3DDeferredState DeferredState;                // +0x2fb58
 
@@ -250,7 +250,7 @@ public:
 };
 
 struct FD3DRenderState {
-    char Pad0[0xfc];
+    char unk_0[0xfc];
     FD3DResource *Streams[16];      // +0xfc
     INT StreamStrides[16];          // +0x13c
     INT NumStreams;                 // +0x17c
@@ -258,9 +258,9 @@ struct FD3DRenderState {
 
 class FD3DRenderInterface {
 public:
-    char Pad0[0x108];
+    char unk_0[0x108];
     UD3DRenderDevice *RenDev;       // +0x108
-    char Pad1[0x2af10 - 0x10c];
+    char unk_10c[0x2af10 - 0x10c];
     FD3DRenderState *CurrentState;  // +0x2af10
 };
 

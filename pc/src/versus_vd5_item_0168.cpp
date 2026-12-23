@@ -318,7 +318,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FByteArray &A)
 // Global object read here (retail 0x10c946cc); type not recovered.
 struct FUnnamedSettings_90b00
 {
-    char Pad0[0x80];
+    char unk_0[0x80];
     INT Field80;                    // 0x80
 };
 extern FUnnamedSettings_90b00 *GUnnamedSettings_90b00;
@@ -338,12 +338,12 @@ public:
 class AActor : public UObject
 {
 public:
-    char Pad4[0x174 - 4];
+    char unk_4[0x174 - 4];
     FLOAT Field174;                 // 0x174
     FLOAT Field178;                 // 0x178
-    char Pad17c[0x2d2 - 0x17c];
+    char unk_17c[0x2d2 - 0x17c];
     BYTE Field2d2;                  // 0x2d2
-    char Pad2d3[0x2e8 - 0x2d3];
+    char unk_2d3[0x2e8 - 0x2d3];
     DWORD Flags2e8;                 // 0x2e8
     DWORD Flags2ec;                 // 0x2ec
 };

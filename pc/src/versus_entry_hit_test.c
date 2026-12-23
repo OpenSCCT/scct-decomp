@@ -6,7 +6,7 @@ struct Handler { GetBounds *methods; };
 struct Entry {
     unsigned reserved;
     unsigned char enabled;
-    unsigned char padding[39];
+    unsigned char unk_5[39];
     struct Handler *handler;
 };
 struct Point { short x, y; };

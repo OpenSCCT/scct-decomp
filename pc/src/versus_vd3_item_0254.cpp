@@ -116,7 +116,7 @@ struct FPlane
 // Object returned by the lookup at 0x5b7d0 (unnamed).
 struct UnnamedResource_5f6b0
 {
-    char Pad[0x2c];
+    char unk_0[0x2c];
     INT Field2C;
     INT Field30;
 };
@@ -134,7 +134,7 @@ public:
     void CreateVertexShaderFromAsm(const char *Source, DWORD *Handle, DWORD Usage, const DWORD *Declaration);
     void CreatePixelShaderFromAsm(const char *Source, DWORD *Handle);
     void CreatePixelShaderFromCode(DWORD *Handle, const DWORD *Function);
-    char Pad[0x46a0];
+    char unk_4[0x46a0];
     IDirect3DDevice8 *Direct3DDevice8; // 0x46a4
 };
 
@@ -230,7 +230,7 @@ void Driver_5f8c0(UD3DRenderDevice *D)
     D->CreatePixelShaderFromAsm(ShaderSourceB, &ShaderHandles[4]);
     D->CreatePixelShaderFromAsm(ShaderSourceC, &ShaderHandles[5]);
 }
-struct UnnamedShaderOwner { char Pad[0x30f00]; DWORD Handles[64]; };
+struct UnnamedShaderOwner { char unk_0[0x30f00]; DWORD Handles[64]; };
 // Retail does not inline it into its caller at 0x5d260 (35 calls in a row).
 #pragma inline_depth(0)
 void Driver_5f990(UD3DRenderDevice *D, UnnamedShaderOwner *O)

@@ -137,10 +137,10 @@ FArchive &operator<<(FArchive &Ar, TArray<UnnamedStruct_10a480> &A)
 // Struct serialized at 0x10a350 (name unknown).
 struct UnnamedStruct_10a350
 {
-    INT Pad00;
+    INT unk_0;
     TArray<UnnamedStruct_10a480> Records;   // 0x04
-    INT Pad10;
-    INT Pad14;
+    INT unk_10;
+    INT unk_14;
     INT A;          // 0x18
     INT B;          // 0x1c
     FName Name;     // 0x20
@@ -163,7 +163,7 @@ struct UnnamedStruct_10a6b0
 {
     UnnamedStruct_10a6b0();
     ~UnnamedStruct_10a6b0();
-    BYTE Pad[0x18];
+    BYTE unk_0[0x18];
 };
 
 extern QWORD UnnamedClass_10a5c0_NextCacheId;   // 0x10c96930
@@ -183,7 +183,7 @@ public:
     UnnamedClass_10a5c0();
     virtual void Slot0();
     UnnamedStruct_10a6b0 Elements[2];   // 0x04
-    BYTE Pad34[0x40 - 0x34];
+    BYTE unk_34[0x40 - 0x34];
     QWORD CacheId;                      // 0x40
     INT Revision;                       // 0x48
 };
@@ -201,7 +201,7 @@ class UnnamedClass_10a550
 public:
     UnnamedClass_10a550();
     virtual void Slot0();
-    INT Pad04;
+    INT unk_4;
     TArray<INT> Array;              // 0x08
     UnnamedClass_10a5c0 Inner;      // 0x14
 };

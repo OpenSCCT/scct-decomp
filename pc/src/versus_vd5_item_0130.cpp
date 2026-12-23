@@ -114,9 +114,9 @@ public:
     virtual void Slot28(); virtual void Slot29(); virtual void Slot30(); virtual void Slot31();
     virtual UMesh *GetMesh();  // vtable +0x80
 
-    char Pad0[0xb4 - 4];
+    char unk_4[0xb4 - 4];
     FCoords *BonePose;        // 0xb4
-    char Pad1[0x2e0 - 0xb8];
+    char unk_b8[0x2e0 - 0xb8];
     FLOAT Param2E0;         // 0x2e0
     FLOAT Param2E4;         // 0x2e4
     FLOAT Param2E8;         // 0x2e8
@@ -127,7 +127,7 @@ public:
     FLOAT Param2FC;         // 0x2fc
     FLOAT Param300;         // 0x300
     FLOAT Param304;         // 0x304
-    char Pad2[0x338 - 0x308];
+    char unk_308[0x338 - 0x308];
     FVector Axis338;        // 0x338
     FVector Axis344;        // 0x344
 

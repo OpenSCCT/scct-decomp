@@ -3,11 +3,7 @@
 // Part of the original DS\DSAudioVoice.cpp, compiled without optimisation and with exception
 // handling.
 #include "versus_ds_audio_voice.h"
-
-// The narrow-band codec description of the Speex library. Only its address is used here.
-struct SpeexMode {
-    const void *mode;
-};
+#include "versus_speex_modes.h"
 
 DWORD __stdcall VoiceCaptureThread(void *Parameter);
 

@@ -8,16 +8,16 @@ typedef unsigned long DWORD;
 class UnnamedNode_dfcb0 {
 public:
     virtual ~UnnamedNode_dfcb0();
-    char Pad04[0x50 - 0x04];
+    char unk_4[0x50 - 0x04];
     UnnamedNode_dfcb0 *Next;    // 0x50
-    char Pad54[0x71 - 0x54];
+    char unk_54[0x71 - 0x54];
     BYTE Dirty;                 // 0x71
-    BYTE Pad72;
+    BYTE unk_72;
     BYTE bDone;                 // 0x73
 };
 
 struct UnnamedCounter_dfcb0 {
-    char Pad00[0xb8];
+    char unk_0[0xb8];
     INT Num;                    // 0xb8
 };
 
@@ -27,13 +27,13 @@ public:
     virtual void Slot1();
     virtual void Slot2();
     virtual void Flush(INT Force);  // vtable +0xc
-    char Pad04[0x28 - 0x04];
+    char unk_4[0x28 - 0x04];
     UnnamedCounter_dfcb0 *Counter;  // 0x28
-    char Pad2c[0x38 - 0x2c];
+    char unk_2c[0x38 - 0x2c];
     INT Count;                      // 0x38
-    char Pad3c[0x44 - 0x3c];
+    char unk_3c[0x44 - 0x3c];
     UnnamedNode_dfcb0 *Head;        // 0x44
-    char Pad48[0x56 - 0x48];
+    char unk_48[0x56 - 0x48];
     _WORD Flags;                    // 0x56
 
     void ReleaseDone();

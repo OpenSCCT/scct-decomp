@@ -13,7 +13,7 @@ class UnnamedClass_992b0;
 class UObjectLike
 {
 public:
-    char Pad[0x24];
+    char unk_0[0x24];
     UnnamedClass_992b0 *Class;
     inline UBOOL IsA(UnnamedClass_992b0 *SomeBase) const;
 };

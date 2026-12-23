@@ -68,9 +68,9 @@ struct UnnamedD3DDevice_747e0
 
 struct UnnamedRenderDevice_747e0
 {
-    char Pad0[0x46a4];
+    char unk_0[0x46a4];
     UnnamedD3DDevice_747e0 *Direct3DDevice;     // +0x46a4
-    char Pad46a8[0x30d20 - 0x46a8];
+    char unk_46a8[0x30d20 - 0x46a8];
     DWORD StageState15[8];                      // +0x30d20, cached stage state 15
 
     void SetStageState15(DWORD Stage, DWORD Value);
@@ -88,10 +88,10 @@ __declspec(noinline) void UnnamedRenderDevice_747e0::SetStageState15(DWORD Stage
 
 struct UnnamedState_74840
 {
-    DWORD Pad00[5];
+    DWORD unk_0[5];
     DWORD A;        // +0x14
     DWORD B;        // +0x18
-    DWORD Pad1c[2];
+    DWORD unk_1c[2];
     DWORD C;        // +0x24
     DWORD D;        // +0x28
 

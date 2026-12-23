@@ -24,11 +24,11 @@ BYTE appCeilLogTwo(DWORD Arg);  // retail 0x12050
 class FBitWriter
 {
 public:
-    char Pad00[0x2c];
+    char unk_0[0x2c];
     INT ArIsError;   // +0x2c
-    char Pad30[0x40 - 0x30];
+    char unk_30[0x40 - 0x30];
     BYTE *Buffer;    // +0x40
-    char Pad44[0x4c - 0x44];
+    char unk_44[0x4c - 0x44];
     _WORD Num;       // +0x4c
     _WORD Max;       // +0x4e
 
@@ -48,13 +48,13 @@ public:
     virtual void RemoveEntry(void *Entry, INT Flags); // +0x6c (unidentified)
     virtual void FlushNet();                          // +0x70
 
-    char Pad004[0xc0 - 4];
+    char unk_4[0xc0 - 4];
     INT MaxPacketBits;           // +0xc0
-    char Pad0c4[0x23c - 0xc4];
+    char unk_c4[0x23c - 0xc4];
     FBitWriter Out;              // +0x23c
-    char Pad28c[0xee0 - 0x23c - sizeof(FBitWriter)];
+    char unk_28c[0xee0 - 0x23c - sizeof(FBitWriter)];
     INT OutPacketId;             // +0xee0
-    char Pad0ee4[0x26f0 - 0xee4];
+    char unk_ee4[0x26f0 - 0xee4];
     void **Entries;              // +0x26f0 (TArray<void*>, unidentified)
     INT EntryNum;                // +0x26f4
     INT EntryMax;                // +0x26f8

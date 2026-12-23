@@ -14,8 +14,8 @@ extern FMalloc *GMalloc;
 // 0x110de0: frees a heap block held at offset 8 (FArray-like Data pointer).
 // Owner unidentified; neutral name.
 struct UnnamedClass_110de0 {
-    INT Pad0;
-    INT Pad4;
+    INT unk_0;
+    INT unk_4;
     void *Data;
     void Free();
 };
@@ -59,9 +59,9 @@ struct FMember40 : public FArray { __declspec(noinline) ~FMember40() { Release(t
 
 class UFont : public UObject {
 public:
-    INT Pad08, Pad0C, Pad10, Pad14, Pad18;
+    INT unk_8, unk_c, unk_10, unk_14, unk_18;
     DWORD ObjectFlags;  // 0x1c (really UObject's)
-    INT Pad20, Pad24;
+    INT unk_20, unk_24;
     FMember28 M28;
     FMember34 M34;
     FMember40 M40;

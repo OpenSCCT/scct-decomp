@@ -204,7 +204,7 @@ struct UnnamedNode_602e0
 {
     INT Kind;                    // +0x000
     UnnamedTable_602e0 Table;    // +0x004
-    char Pad[0x458 - 0x444];
+    char unk_448[0x458 - 0x444];
     UnnamedNode_602e0 *Next;     // +0x45c
 };
 UnnamedNode_602e0 *Driver_602e0(UnnamedNode_602e0 *First, INT Kind, const UnnamedTable_602e0 &T)

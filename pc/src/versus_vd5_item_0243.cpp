@@ -147,7 +147,7 @@ public:
 class APlayerController : public UObject
 {
 public:
-    BYTE Pad[0x4a4 - 0x28];
+    BYTE unk_28[0x4a4 - 0x28];
     UObject *Player;   // 0x4a4
     static UClass PrivateStaticClass;   // 0x10cc6ce8
     static UClass *StaticClass() { return &PrivateStaticClass; }
@@ -156,14 +156,14 @@ public:
 class ALevelInfo : public UObject
 {
 public:
-    BYTE Pad[0x110 - 0x28];
+    BYTE unk_28[0x110 - 0x28];
     FString MapFileName;   // 0x110 (neutral name)
 };
 
 class AGameStats : public UObject
 {
 public:
-    BYTE Pad[0x1a4 - 0x28];
+    BYTE unk_28[0x1a4 - 0x28];
     ALevelInfo *Level;   // 0x1a4
     void execGetMapFileName(FFrame &Stack, void *Result);
     void execGetStatsIdentifier(FFrame &Stack, void *Result);

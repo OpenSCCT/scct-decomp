@@ -28,15 +28,15 @@ public:
     virtual FLOAT SpawnParticles(FLOAT OldLeftover, FLOAT Rate, FLOAT DeltaTime);
     virtual void SpawnParticle(INT Index, FLOAT SpawnTime, INT Flags, INT SpawnFlags, void *Extra);
 
-    char Pad004[0x398 - 4];
+    char unk_4[0x398 - 4];
     void *ParticlesData;        // 0x398
     INT ParticlesNum;           // 0x39c
-    char Pad3a0[0x3ac - 0x3a0];
+    char unk_3a0[0x3ac - 0x3a0];
     INT ParticleIndex;          // 0x3ac
     INT ActiveParticles;        // 0x3b0
-    char Pad3b4[0x3c8 - 0x3b4];
+    char unk_3b4[0x3c8 - 0x3b4];
     INT MaxParticles;           // 0x3c8
-    char Pad3cc[0x3e4 - 0x3cc];
+    char unk_3cc[0x3e4 - 0x3cc];
     INT ParticlesLeftToSpawn;   // 0x3e4 (name unconfirmed)
 };
 

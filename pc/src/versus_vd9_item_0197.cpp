@@ -50,7 +50,7 @@ public:
 class UnnamedClass_e4780
 {
 public:
-	BYTE Pad[0x4c];
+	BYTE unk_0[0x4c];
 	INT Width0;          // 0x4c
 	INT Height0;         // 0x50
 	INT Width;           // 0x54
@@ -58,7 +58,7 @@ public:
 	BYTE Flag5c, Flag5d, Flag5e;
 	BYTE WidthLog2;      // 0x5f
 	BYTE HeightLog2;     // 0x60
-	BYTE Pad61[3];
+	BYTE unk_61[3];
 	UnnamedInterface_e4780 *Interface; // 0x64
 
 	void Init(UnnamedInterface_e4780 *InInterface);
@@ -130,9 +130,9 @@ public:
 class USound
 {
 public:
-	BYTE Pad[0x44];
+	BYTE unk_0[0x44];
 	FName FileType;      // 0x44
-	BYTE Pad48[0xc];
+	BYTE unk_48[0xc];
 	INT OriginalSize;    // 0x54
 	FLOAT Duration;      // 0x58
 };

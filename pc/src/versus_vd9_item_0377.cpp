@@ -21,7 +21,7 @@ inline void *operator new(unsigned int Size, const TCHAR *Tag)
 struct FOctreeNode {
     FOctreeNode();
     void *Children;
-    INT Pad[3];
+    INT unk_4[3];
 };
 
 class FCollisionOctree {
@@ -29,9 +29,9 @@ public:
     __declspec(noinline) FCollisionOctree();
     FOctreeNode *RootNode;    // +0x00
     DWORD OctreeTag;          // +0x04
-    INT Pad08[24];
+    INT unk_8[24];
     FLOAT Value68;            // +0x68
-    INT Pad6c[2];
+    INT unk_6c[2];
     INT Value74;              // +0x74
 };
 
@@ -128,8 +128,8 @@ public:
 
 // Neutral: an object reached from the actor at +0x1a4; its +0x2c points at a
 // pointer to something with a flag word at +0x434.
-struct UnnamedFlags_434 { char Pad[0x434]; DWORD Flags; };
-struct UnnamedRef_1a4 { char Pad[0x2c]; UnnamedFlags_434 **Target; };
+struct UnnamedFlags_434 { char unk_0[0x434]; DWORD Flags; };
+struct UnnamedRef_1a4 { char unk_0[0x2c]; UnnamedFlags_434 **Target; };
 
 class AActor {
 public:
@@ -146,22 +146,22 @@ public:
     virtual void Slot40(); virtual void Slot41(); virtual void Slot42(); virtual void Slot43();
     virtual UPrimitive *GetPrimitive();                                // +0xb0
 
-    char Pad04[0x64];
+    char unk_4[0x64];
     FVector OctreeBoxCenter;    // +0x68
     FVector OctreeBoxRadii;     // +0x74
-    char Pad80[0x48];
+    char unk_80[0x48];
     FBox OctreeBox;             // +0xc8
-    char PadE0[0xc4];
+    char unk_e0[0xc4];
     UnnamedRef_1a4 *Ref1a4;     // +0x1a4
-    char Pad1a8[0x40];
+    char unk_1a8[0x40];
     void *OctreeNodesData;      // +0x1e8
     INT OctreeNodesNum;         // +0x1ec
-    char Pad1f0[0xf8];
+    char unk_1f0[0xf8];
     DWORD Bits2e8_0 : 15;
     DWORD bSkipOctree : 1;      // +0x2e8 bit 15 (neutral name)
     DWORD Bits2e8_16 : 15;
     DWORD bWasSNFiltered : 1;   // +0x2e8 bit 31
-    DWORD Pad2ec;
+    DWORD unk_2ec;
     DWORD Bits2f0_0 : 6;
     DWORD bNoOctree : 1;        // +0x2f0 bit 6 (neutral name)
 };
@@ -219,7 +219,7 @@ public:
     void Empty(INT ElementSize, INT Slack);
     void *Data; INT ArrayNum; INT ArrayMax;
 };
-struct FOctreeNodeActors { char Pad[0x10]; FArray Actors; };
+struct FOctreeNodeActors { char unk_0[0x10]; FArray Actors; };
 void FCollisionOctreeA::RemoveActor(AActor *Actor)
 {
     FArray &Nodes = *(FArray *)&Actor->OctreeNodesData;

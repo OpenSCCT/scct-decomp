@@ -99,7 +99,7 @@ public:
     virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
     virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
     virtual void V24();
-    BYTE Pad04[0x20 - 0x04];
+    BYTE unk_4[0x20 - 0x04];
     INT Name;               // +0x20 (FName index)
     UClass *Class;          // +0x24
     INT GetFName() const { return Name; }
@@ -119,7 +119,7 @@ public:
 class UClass : public UStruct
 {
 public:
-    BYTE Pad34[0x88 - 0x34];
+    BYTE unk_34[0x88 - 0x34];
     DWORD ClassFlags;       // +0x88
 };
 
@@ -135,7 +135,7 @@ public:
     SWORD ArrayDim;         // +0x30
     SWORD ElementSize;      // +0x32
     DWORD PropertyFlags;    // +0x34
-    INT Pad38;
+    INT unk_38;
     INT Offset;             // +0x3c
     virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28();
     virtual void V29(); virtual void V30();
@@ -145,7 +145,7 @@ public:
 class UStructProperty : public UProperty
 {
 public:
-    BYTE Pad40[0x58 - 0x40];
+    BYTE unk_40[0x58 - 0x40];
     UStruct *Struct;        // +0x58
     UBOOL NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Data) const;
 };

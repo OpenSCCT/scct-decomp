@@ -23,7 +23,7 @@ public:
 #pragma pack(push, 4)
 struct FStateFrame
 {
-    BYTE Pad[0x1c];
+    BYTE unk_0[0x1c];
     QWORD ProbeMask;
 };
 #pragma pack(pop)
@@ -150,24 +150,24 @@ public:
 class AActor : public UObject
 {
 public:
-    BYTE Pad10[0x18c - 0x10];
+    BYTE unk_10[0x18c - 0x10];
     FLOAT Field18c;
     FLOAT Field190;
-    BYTE Pad194[0x1bc - 0x194];
+    BYTE unk_194[0x1bc - 0x194];
     UnnamedHelper_1bc *Helper1bc;
-    BYTE Pad1c0[0x1d4 - 0x1c0];
+    BYTE unk_1c0[0x1d4 - 0x1c0];
     UnnamedObject_1d4 *Object1d4;
-    BYTE Pad1d8[0x240 - 0x1d8];
+    BYTE unk_1d8[0x240 - 0x1d8];
     TArray<UMaterial *> Skins;
-    BYTE Pad24c[0x2a8 - 0x24c];
+    BYTE unk_24c[0x2a8 - 0x24c];
     DWORD Field2a8;
     BYTE Byte2ac;
     BYTE Byte2ad;
     BYTE Byte2ae;
     BYTE Byte2af;
-    BYTE Pad2b0[0x2d9 - 0x2b0];
+    BYTE unk_2b0[0x2d9 - 0x2b0];
     BYTE Byte2d9;
-    BYTE Pad2da[0x2ec - 0x2da];
+    BYTE unk_2da[0x2ec - 0x2da];
     DWORD Flags2ec;
 
     void Slot49(INT A);

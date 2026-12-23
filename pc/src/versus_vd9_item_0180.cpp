@@ -160,31 +160,31 @@ public:
 
 struct FNetQueue            // unnamed sub-object at UNetConnection+0x68
 {
-    BYTE Pad[0x8c];
+    BYTE unk_0[0x8c];
     INT QueuedBytes;        // 0x8c
 };
 
 class UNetConnection
 {
 public:
-    BYTE Pad0[0x68];
+    BYTE unk_0[0x68];
     FNetQueue *Queue;       // 0x68
-    BYTE Pad1[0xb8 - 0x6c];
+    BYTE unk_6c[0xb8 - 0x6c];
     INT OutBunches;         // 0xb8
-    BYTE Pad2[0xc0 - 0xbc];
+    BYTE unk_bc[0xc0 - 0xbc];
     INT MaxPacket;          // 0xc0
-    BYTE Pad3[0x104 - 0xc4];
+    BYTE unk_c4[0x104 - 0xc4];
     FBitWriterMark LastStart;   // 0x104
     FBitWriterMark LastEnd;     // 0x10c
     UBOOL AllowMerge;           // 0x114
-    INT Pad4;                   // 0x118
+    INT unk_118;                // 0x118
     FOutBunch *LastOutBunch;    // 0x11c
     FOutBunch LastOut;          // 0x120
-    BYTE Pad5[0x1f4 - 0x194];
+    BYTE unk_194[0x1f4 - 0x194];
     INT OutBunAcc;              // 0x1f4
-    BYTE Pad6[0x23c - 0x1f8];
+    BYTE unk_1f8[0x23c - 0x1f8];
     FBitWriter Out;             // 0x23c
-    BYTE Pad7[0x16ec - 0x28c];
+    BYTE unk_28c[0x16ec - 0x28c];
     INT OutReliable[1];         // 0x16ec
 
     INT __stdcall SendRawBunch(FOutBunch &Bunch, UBOOL InAllowMerge);
@@ -211,15 +211,15 @@ public:
     UNetConnection *Connection; // 0x28
     INT ChIndex;                // 0x2c
     INT OpenPacketId;           // 0x30
-    INT Pad34;
+    INT unk_34;
     INT NumOutRec;              // 0x38
-    INT Pad3c;
-    INT Pad40;
+    INT unk_3c;
+    INT unk_40;
     FOutBunch *OutRec;          // 0x44
     INT OutBytes;               // 0x48
-    INT Pad4c;
-    INT Pad50;
-    _WORD Pad54;
+    INT unk_4c;
+    INT unk_50;
+    _WORD unk_54;
     _WORD OpenTemporary : 1;    // 0x56 bit 0
     _WORD OpenedLocally : 1;    // 0x56 bit 1
 

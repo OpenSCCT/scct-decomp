@@ -125,7 +125,7 @@ public:
     virtual void DrawPrimitive(INT Type, INT BaseIndex, INT NumPrimitives, INT MinIndex, INT MaxIndex); // 0x64
     virtual void V26();
     virtual void SetFillMode(INT Mode);                                                       // 0x6c
-    INT Pad04, Pad08, Pad0C;
+    INT unk_4, unk_8, unk_c;
     INT FillMode;           // 0x10
     FRenderState *State;    // 0x14
 };
@@ -193,7 +193,7 @@ public:
 };
 struct UClass
 {
-    BYTE Pad[0x104];
+    BYTE unk_0[0x104];
     void (*ClassConstructor)(void *);
 };
 extern UClass UProxyBitmapMaterial_PrivateStaticClass;   // 0x10cc2a30
@@ -223,23 +223,23 @@ BYTE appCeilLogTwo(DWORD Arg);
 class UProxyBitmapMaterial
 {
 public:
-    BYTE Pad[0x4c];
+    BYTE unk_0[0x4c];
     INT UClamp, VClamp, USize, VSize;   // 0x4c..0x58
     BYTE Format, UClampMode, VClampMode, UBits, VBits;
-    BYTE Pad61[3];
+    BYTE unk_61[3];
     FBaseTexture *TextureInterface;     // 0x64
     void SetTextureInterface(FBaseTexture *InTextureInterface);
 };
 class UFinalBlend
 {
 public:
-    BYTE Pad[0x4c];
+    BYTE unk_0[0x4c];
     UProxyBitmapMaterial *Material;   // 0x4c
-    BYTE Pad50[4];
+    BYTE unk_50[4];
     DWORD Bit0 : 1;
     DWORD ZTest : 1;                  // 0x54 bit 1
 };
-struct FStaticRefs { BYTE Pad[0x28]; TArray<void *> Refs; };
+struct FStaticRefs { BYTE unk_0[0x28]; TArray<void *> Refs; };
 extern FStaticRefs *GStaticRefs;                         // 0x10c92540
 
 // Function-local statics of Flush.
@@ -308,7 +308,7 @@ void UProxyBitmapMaterial::SetTextureInterface(FBaseTexture *InTextureInterface)
 // retail ones (0x12a1f9 builds a batcher on the stack from Viewport->RI with
 // ZTest 1, draws, and destroys it; 0x9a67b flushes with a PolyFlags value).
 void Escape(void *);
-struct FViewportStub { BYTE Pad[0x140]; FRenderInterface *RI; };
+struct FViewportStub { BYTE unk_0[0x140]; FRenderInterface *RI; };
 void Driver_A(FViewportStub *V, FVector A, FVector C, FColor Col)
 {
     Escape(&GMalloc);

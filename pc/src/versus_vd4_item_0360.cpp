@@ -218,14 +218,14 @@ struct FInverseRotationMatrix : public FMatrix { FInverseRotationMatrix(const FR
 class AActor
 {
 public:
-    BYTE Pad00[0x80];
+    BYTE unk_0[0x80];
     FVector Location;           // 0x080
-    BYTE Pad8C[0xb0 - 0x8c];
+    BYTE unk_8c[0xb0 - 0x8c];
     FVector DrawScale3D;        // 0x0b0
     FVector PrePivot;           // 0x0bc
-    BYTE PadC8[0xe0 - 0xc8];
+    BYTE unk_c8[0xe0 - 0xc8];
     FRotator Rotation;          // 0x0e0
-    BYTE PadEC[0x23c - 0xec];
+    BYTE unk_ec[0x23c - 0xec];
     FLOAT DrawScale;            // 0x23c
     FMatrix WorldToLocal() const;
 };

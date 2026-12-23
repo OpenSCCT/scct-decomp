@@ -98,25 +98,25 @@ struct FD3DStreamState {
 // Deferred device state embedded in the render device at +0x2fb58.
 struct FD3DDeferredState {
     UD3DRenderDevice *RenDev;            // +0x000
-    char Pad[0x4d4 - 4];
+    char unk_4[0x4d4 - 4];
     FD3DStreamState StreamState[16];     // +0x4d4 (pending)
-    char Pad2[0xdac - 0x554];
+    char unk_554[0xdac - 0x554];
     FD3DStreamState HardwareStream[16];  // +0xdac (set on the device)
     void UnSetVertexBuffer(IDirect3DVertexBuffer8 *VertexBuffer);
 };
 
 class UD3DRenderDevice {
 public:
-    char Pad0[0x40d8];
+    char unk_0[0x40d8];
     INT UseHardwareTL;                   // +0x40d8 (neutral)
-    char Pad1[0x410c - 0x40dc];
+    char unk_40dc[0x410c - 0x40dc];
     INT UseScratch;                      // +0x410c (neutral)
-    char Pad2[0x41f4 - 0x4110];
+    char unk_4110[0x41f4 - 0x4110];
     DWORD MaxVertexIndex;                // +0x41f4 (neutral)
     INT MaxStreams;                      // +0x41f8 (neutral)
-    char Pad3[0x46a4 - 0x41fc];
+    char unk_41fc[0x46a4 - 0x41fc];
     IDirect3DDevice8 *Direct3DDevice8;   // +0x46a4
-    char Pad4[0x2fb4c - 0x46a8];
+    char unk_46a8[0x2fb4c - 0x46a8];
     FArray Scratch;                      // +0x2fb4c (neutral)
     FD3DDeferredState DeferredState;     // +0x2fb58
 };
@@ -124,7 +124,7 @@ public:
 class FD3DResource {
 public:
     UD3DRenderDevice *RenDev;            // +0x04
-    char Pad[0x24 - 8];
+    char unk_8[0x24 - 8];
     virtual ~FD3DResource();
 };
 

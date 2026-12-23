@@ -109,28 +109,28 @@ class UObject
 {
 public:
     virtual ~UObject();
-    virtual void Pad04();
-    virtual void Pad08();
-    virtual void Pad0C();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
+    virtual void VirtualSlot3();
     virtual void ProcessEvent(UFunction* Function, void* Parms, void* Result = 0); // 0x10
-    virtual void Pad14();
-    virtual void Pad18();
-    virtual void Pad1C();
-    virtual void Pad20();
-    virtual void Pad24();
-    virtual void Pad28();
-    virtual void Pad2C();
-    virtual void Pad30();
-    virtual void Pad34();
-    virtual void Pad38();
-    virtual void Pad3C();
-    virtual void Pad40();
-    virtual void Pad44();
-    virtual void Pad48();
-    virtual void Pad4C();
-    virtual void Pad50();
-    virtual void Pad54();
-    virtual void Pad58();
+    virtual void VirtualSlot5();
+    virtual void VirtualSlot6();
+    virtual void VirtualSlot7();
+    virtual void VirtualSlot8();
+    virtual void VirtualSlot9();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot21();
+    virtual void VirtualSlot22();
     DWORD ObjectFields[9];                         // 0x04..0x28
     UFunction* FindFunctionChecked(FName InName, UBOOL Global = 0); // RVA 0x16830
 };
@@ -174,9 +174,9 @@ public:
 class UViewport : public UObject
 {
 public:
-    BYTE Pad28[0x58 - 0x28];
+    BYTE unk_28[0x58 - 0x28];
     TArray<UInteraction*> LocalInteractions;       // 0x58
-    BYTE Pad64[0x11c - 0x64];
+    BYTE unk_64[0x11c - 0x64];
     INT TravelType;                                // 0x11c
     FString TravelURL;                             // 0x120
     UBOOL bTravelItems;                            // 0x12c

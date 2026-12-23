@@ -25,15 +25,15 @@ public:
     virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
     virtual void V36();
     virtual void DestroyValue(void *Dest);  // +0x94
-    char Pad04[0x38];
+    char unk_4[0x38];
     INT Offset;                             // +0x3c
-    char Pad40[0x08];
+    char unk_40[0x08];
     UProperty *ConstructorLinkNext;         // +0x48
 };
 class UClass
 {
 public:
-    char Pad00[0x64];
+    char unk_0[0x64];
     UProperty *ConstructorLink;             // +0x64
 };
 
@@ -86,12 +86,12 @@ UBOOL __stdcall ULevel_DestroyActor(ULevel *Level, AActor *Actor, UBOOL bNetForc
 class AActor
 {
 public:
-    char Pad00[0x1a4];
+    char unk_0[0x1a4];
     ULevel *XLevel;                         // +0x1a4
-    char Pad1a8[0x2dd - 0x1a8];
+    char unk_1a8[0x2dd - 0x1a8];
     BYTE RemoteRole;                        // +0x2dd
     BYTE Role;                              // +0x2de
-    char Pad2df[0x2ec - 0x2df];
+    char unk_2df[0x2ec - 0x2df];
     DWORD bNetTemporary : 1;                // +0x2ec bit 0
     DWORD Bits1 : 7;
     DWORD bTearOff : 1;                     // +0x2ec bit 8
@@ -101,7 +101,7 @@ class UNetConnection;
 class UNetDriver
 {
 public:
-    char Pad00[0x38];
+    char unk_0[0x38];
     UNetConnection *ServerConnection;       // +0x38
 };
 class UNetConnection
@@ -112,18 +112,18 @@ public:
     virtual void V08();
     virtual void Refresh();                 // slot 9 (+0x24)
     INT Index;                              // +0x04
-    char Pad08[0x14];
+    char unk_8[0x14];
     DWORD Flags;                            // +0x1c
-    char Pad20[0x48];
+    char unk_20[0x48];
     UNetDriver *Driver;                     // +0x68
-    char Pad6c[0x2708 - 0x6c];
+    char unk_6c[0x2708 - 0x6c];
     TArray<AActor *> SentTemporaries;       // +0x2708
 };
 
 // Neutral name: the object at +0x60 whose +8 is the actor class.
 struct FUnnamedClassCache_e07e0
 {
-    INT Pad00[2];
+    INT unk_0[2];
     UClass *Class;                          // +0x08
 };
 
@@ -138,19 +138,19 @@ public:
     virtual void V20(); virtual void V21(); virtual void V22();
     virtual void SetClosingFlag();          // +0x5c
     INT Index;                              // +0x04
-    char Pad08[0x14];
+    char unk_8[0x14];
     DWORD Flags;                            // +0x1c
-    char Pad20[0x08];
+    char unk_20[0x08];
     UNetConnection *Connection;             // +0x28
-    char Pad2c[0x54 - 0x2c];
-    BYTE Pad54[2];
+    char unk_2c[0x54 - 0x2c];
+    BYTE unk_54[2];
     BYTE Bits56 : 4;
     BYTE OpenAcked : 1;                     // +0x56 bit 4
-    BYTE Pad57;
-    INT Pad58;
+    BYTE unk_57;
+    INT unk_58;
     AActor *Actor;                          // +0x5c
     FUnnamedClassCache_e07e0 *ClassCache;   // +0x60
-    char Pad64[0x8c - 0x64];
+    char unk_64[0x8c - 0x64];
     TArray<BYTE> Recent;                    // +0x8c
 
     void CleanUp();

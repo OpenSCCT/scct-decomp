@@ -109,9 +109,9 @@ class FOctreeNode;
 class AActor
 {
 public:
-    char Pad000[0x1e8];
+    char unk_0[0x1e8];
     TArray<FOctreeNode *> OctreeNodes; // 0x1e8
-    char Pad1F4[0x2e8 - 0x1f4];
+    char unk_1f4[0x2e8 - 0x1f4];
     DWORD BitsLow : 31;                // 0x2e8
     DWORD bWasSNFiltered : 1;
 };

@@ -63,11 +63,11 @@ public:
 
 struct UnnamedDevice_67740
 {
-    BYTE Pad0[0x46a4];
+    BYTE unk_0[0x46a4];
     IDirect3DDevice8* Direct3DDevice;       // 0x46a4
-    BYTE Pad1[0x30e68 - 0x46a8];
+    BYTE unk_46a8[0x30e68 - 0x46a8];
     IDirect3DTexture8* Targets[10];         // 0x30e68
-    BYTE Pad2[0x30f6c - 0x30e90];
+    BYTE unk_30e90[0x30f6c - 0x30e90];
     DWORD GlowShader;                       // 0x30f6c
     DWORD BlendShader;                      // 0x30f70
     DWORD ScaledShader;                     // 0x30f74
@@ -84,7 +84,7 @@ extern FLOAT GlowWeights[4];             // retail 0x10bff1b8
 class UnnamedRender_67740
 {
 public:
-    BYTE Pad0[0x108];
+    BYTE unk_0[0x108];
     UnnamedDevice_67740* Device;            // 0x108
 
     void Filter(IDirect3DTexture8* Dst, IDirect3DTexture8* Src, INT NumTaps, FLOAT* Offsets, INT DivX, INT DivY, INT* DstRect, INT* SrcRect);

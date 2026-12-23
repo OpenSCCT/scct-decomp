@@ -110,7 +110,7 @@ public:
     DWORD PropertyFlags;    // +0x34
     FName Category;         // +0x38
     INT Offset;             // +0x3c
-    BYTE Pad40[0x58 - 0x40];
+    BYTE unk_40[0x58 - 0x40];
 
     void Serialize(FArchive &Ar);
 };

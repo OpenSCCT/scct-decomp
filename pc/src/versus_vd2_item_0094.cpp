@@ -14,21 +14,21 @@ class UProperty;
 
 struct FObjectExport
 {
-    BYTE Pad0[0x14];
+    BYTE unk_0[0x14];
     UObject *_Object;
-    BYTE Pad1[0x1c - 0x18];
+    BYTE unk_18[0x1c - 0x18];
 };
 
 class ULinkerLoad
 {
 public:
-    BYTE Pad[0x84];
+    BYTE unk_0[0x84];
     FObjectExport *ExportMap;
 };
 
 struct FNameEntry
 {
-    BYTE Pad[0xc];
+    BYTE unk_0[0xc];
     TCHAR Name[1];
 };
 
@@ -66,10 +66,10 @@ public:
 class UProperty
 {
 public:
-    virtual void Dummy();
-    BYTE Pad[0x3c - 4];
+    virtual void VirtualSlot0();
+    BYTE unk_4[0x3c - 4];
     INT Offset;
-    BYTE Pad2[0x48 - 0x40];
+    BYTE unk_40[0x48 - 0x40];
     UProperty *ConstructorLinkNext;
     void DestroyValueSlot();
 };
@@ -77,7 +77,7 @@ public:
 class UClass
 {
 public:
-    BYTE Pad[0x64];
+    BYTE unk_0[0x64];
     UProperty *ConstructorLink;
 };
 
@@ -96,9 +96,9 @@ public:
     virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
     virtual void V36();
     virtual void DestroyValue(void *Dest) const;
-    BYTE Pad[0x3c - 4];
+    BYTE unk_4[0x3c - 4];
     INT Offset;
-    BYTE Pad2[0x48 - 0x40];
+    BYTE unk_40[0x48 - 0x40];
     UPropertyV *ConstructorLinkNext;
 };
 

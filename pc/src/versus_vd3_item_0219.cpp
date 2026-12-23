@@ -11,7 +11,7 @@ class UPackageMap;
 
 struct FNameEntry
 {
-    BYTE Pad[0xc];
+    BYTE unk_0[0xc];
     TCHAR Name[1];
 };
 extern FNameEntry **GNames_Data;     // FName::Names.Data
@@ -65,7 +65,7 @@ class UDelegateProperty
 {
 public:
     virtual ~UDelegateProperty();
-    BYTE Pad[0x30 - 4];
+    BYTE unk_4[0x30 - 4];
     SWORD ArrayDim;      // 0x30
     SWORD ElementSize;   // 0x32
 

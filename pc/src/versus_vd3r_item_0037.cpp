@@ -74,8 +74,8 @@ public:
 };
 
 // Neutral stand-ins for the SCCT log filter state Logf reads.
-struct FLogFilter { INT Pad[1]; DWORD Flags; };
-struct FLogOwner { unsigned char Pad[0x930]; FLogFilter *Filter; };
+struct FLogFilter { INT unk_0[1]; DWORD Flags; };
+struct FLogOwner { unsigned char unk_0[0x930]; FLogFilter *Filter; };
 extern UBOOL GLogFilterActive;
 extern FLogOwner *GLogOwner;
 extern TCHAR GCmdLine[];               // the command line buffer

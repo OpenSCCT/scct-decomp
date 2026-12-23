@@ -51,13 +51,13 @@ struct FColor
 class UMaterial
 {
 public:
-    virtual void Pad00(); virtual void Pad04(); virtual void Pad08(); virtual void Pad0c();
-    virtual void Pad10(); virtual void Pad14(); virtual void Pad18(); virtual void Pad1c();
-    virtual void Pad20(); virtual void Pad24(); virtual void Pad28(); virtual void Pad2c();
-    virtual void Pad30(); virtual void Pad34(); virtual void Pad38(); virtual void Pad3c();
-    virtual void Pad40(); virtual void Pad44(); virtual void Pad48(); virtual void Pad4c();
-    virtual void Pad50(); virtual void Pad54(); virtual void Pad58(); virtual void Pad5c();
-    virtual void Pad60(); virtual void Pad64();
+    virtual void VirtualSlot0(); virtual void VirtualSlot1(); virtual void VirtualSlot2(); virtual void VirtualSlot3();
+    virtual void VirtualSlot4(); virtual void VirtualSlot5(); virtual void VirtualSlot6(); virtual void VirtualSlot7();
+    virtual void VirtualSlot8(); virtual void VirtualSlot9(); virtual void VirtualSlot10(); virtual void VirtualSlot11();
+    virtual void VirtualSlot12(); virtual void VirtualSlot13(); virtual void VirtualSlot14(); virtual void VirtualSlot15();
+    virtual void VirtualSlot16(); virtual void VirtualSlot17(); virtual void VirtualSlot18(); virtual void VirtualSlot19();
+    virtual void VirtualSlot20(); virtual void VirtualSlot21(); virtual void VirtualSlot22(); virtual void VirtualSlot23();
+    virtual void VirtualSlot24(); virtual void VirtualSlot25();
     virtual INT MaterialUSize();
     virtual INT MaterialVSize();
 };
@@ -67,7 +67,7 @@ class FRenderInterface;
 // Neutral name: object at 0x68 holding the render interface at 0x140.
 struct UnnamedClient_e69d0
 {
-    BYTE Pad[0x140];
+    BYTE unk_0[0x140];
     FRenderInterface *RI;
 };
 
@@ -112,7 +112,7 @@ public:
 class UScriptedTexture : public UObject
 {
 public:
-    BYTE Pad[0x60];
+    BYTE unk_4[0x60];
     FRenderTarget *RenderTarget;          // 0x64
     UnnamedClient_e69d0 *Client;          // 0x68
     void execDrawTile(FFrame &Stack, RESULT_DECL);

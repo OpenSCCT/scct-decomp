@@ -23,9 +23,9 @@ template <class T> inline T Square(const T A) { return A * A; }
 class AActor
 {
 public:
-    char Pad0[0x80];
+    char unk_0[0x80];
     FVector Location;               // 0x80
-    char Pad8C[0x268 - 0x8C];
+    char unk_8c[0x268 - 0x8C];
     FLOAT CollisionRadius;          // 0x268
     FLOAT CollisionHeight;          // 0x26c
 };

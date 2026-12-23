@@ -111,7 +111,7 @@ FUnnamedObjectIterator_f8410& FUnnamedObjectIterator_f8410::operator++()
 class UnnamedClass_f82a0
 {
 public:
-    BYTE Pad[0x3a68];
+    BYTE unk_0[0x3a68];
     BYTE Table[1][64];
     // Retail callers live in other objects; noinline stands in for them.
     __declspec(noinline) FLOAT Scale(INT Row, INT Col, FLOAT Base);
@@ -137,9 +137,9 @@ public:
 class UnnamedClass_f82d0
 {
 public:
-    BYTE Pad[0x39e8];
+    BYTE unk_0[0x39e8];
     UnnamedSub_a7a930 Sub;
-    BYTE Pad2[0x3a3c - 0x39e8 - sizeof(UnnamedSub_a7a930)];
+    BYTE unk_39ec[0x3a3c - 0x39e8 - sizeof(UnnamedSub_a7a930)];
     TArray<INT> Results;
     __declspec(noinline) TArray<INT>& Gather(INT A, INT B, INT Unused);
 };
@@ -164,7 +164,7 @@ public:
 class UnnamedTarget_f8330
 {
 public:
-    BYTE Pad[0x38];
+    BYTE unk_0[0x38];
     UnnamedDelegate_f8330* Delegate;
 
     __declspec(noinline) INT DefaultHandle(void* A, void* B, INT Flags);
@@ -173,7 +173,7 @@ public:
 class UnnamedOwner_f8330
 {
 public:
-    BYTE Pad[0xec];
+    BYTE unk_0[0xec];
     UnnamedTarget_f8330* Target;
 };
 
@@ -255,10 +255,10 @@ struct FVector
 class UnnamedComponent_141ef0
 {
 public:
-    BYTE Pad[0x54];
+    BYTE unk_0[0x54];
     INT Field54;
     INT Field58;
-    BYTE Pad2[0x104 - 0x5c];
+    BYTE unk_5c[0x104 - 0x5c];
     BYTE Flag104;
     __declspec(noinline) BYTE Query(const FVector& V, INT Extra);
 };
@@ -273,7 +273,7 @@ extern INT GUnnamed_10ccacc0;
 class UnnamedClass_f8240
 {
 public:
-    BYTE Pad[0x13c];
+    BYTE unk_0[0x13c];
     UnnamedComponent_141ef0* Component;
     INT Handle_11d200(FUnnamedScratch_f8240* Scratch, INT C, const FVector& V, INT B, INT Line, INT G);
     __declspec(noinline) INT Exec(INT Mode, const FVector& V, INT B, INT C);

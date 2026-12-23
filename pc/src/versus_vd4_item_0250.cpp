@@ -69,10 +69,10 @@ struct UD3DRenderDevice {
     virtual void Slot31(); virtual void Slot32(); virtual void Slot33();
     virtual void ReleaseDynamicResources();                      // slot 34 (+0x88)
 
-    char Pad04[0x4618 - 4];
+    char unk_4[0x4618 - 4];
     DWORD VendorId;   // +0x4618 (0x1002 ATI, 0x10de NVIDIA)
     DWORD DeviceId;   // +0x461c
-    char Pad4620[0x46a0 - 0x4620];
+    char unk_4620[0x46a0 - 0x4620];
     IUnknownLike *Direct3D;        // +0x46a0
     IUnknownLike *Direct3DDevice;  // +0x46a4
 

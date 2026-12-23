@@ -12,13 +12,13 @@ inline void operator delete(void *, EInternal *) {}
 class UObject {
 public:
     virtual ~UObject();
-    DWORD Pad[9];
+    DWORD unk_4[9];
 };
 
 /* Secondary interface base at +0x28. */
 class FUnnamedInterface_a7c00 {
 public:
-    virtual void Dummy();
+    virtual void VirtualSlot0();
 };
 
 class FArray {
@@ -75,7 +75,7 @@ public:
     TArray<INT> Array28;
     FString Name3;
     DWORD Value40;
-    DWORD Pad[(0x54 - 0x44) / 4];
+    DWORD unk_44[(0x54 - 0x44) / 4];
 };
 
 class UnnamedClass_a7c00 : public UObject, public FUnnamedInterface_a7c00 {
@@ -96,7 +96,7 @@ public:
     DWORD Unknown_f0;
     FUnnamedMember_a33490 Member_f4;
     UnnamedClass_a7c00();
-    void Dummy();
+    void VirtualSlot1();
 };
 
 UnnamedClass_a7c00::UnnamedClass_a7c00()
@@ -108,12 +108,12 @@ UnnamedClass_a7c00::UnnamedClass_a7c00()
 class UnnamedClass_a7ba0_Base : public UnnamedClass_a7c00 {
 public:
     TArray<INT> Items;
-    void Dummy();
+    void VirtualSlot1();
 };
 
 class UnnamedClass_a7ba0 : public UnnamedClass_a7ba0_Base {
 public:
-    void Dummy();
+    void VirtualSlot1();
     UnnamedClass_a7ba0() {}
     static void InternalConstructor(void *X) { new ((EInternal *)X) UnnamedClass_a7ba0(); }
 };

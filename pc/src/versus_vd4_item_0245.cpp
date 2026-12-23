@@ -64,7 +64,7 @@ class UObject
 {
 public:
     INT Index;
-    INT Pad[8];
+    INT unk_8[8];
     virtual ~UObject();
     virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4();
     virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8();
@@ -300,9 +300,9 @@ struct FUnnamedEntry_44
     FGuidLike Block14;
     INT Field24, Field28, Field2C, Field30, Field34, Field38, Field3C, Field40;
     FUnnamedEntry_44(UObject* InOwner = 0)        // RVA 0x5a0a0 (simplified; not part of the match)
-    :   Object0C(InOwner), Object10(InOwner ? (UObject*)InOwner->Pad[8] : 0),
+    :   Object0C(InOwner), Object10(InOwner ? (UObject*)InOwner->unk_8[8] : 0),
         Field24(0), Field28(-1), Field2C(-1), Field30(-1), Field34(-1), Field38(0), Field3C(0),
-        Field40(InOwner ? InOwner->Pad[1] : 0)
+        Field40(InOwner ? InOwner->unk_8[1] : 0)
     {
         Block14.A = Block14.B = Block14.C = Block14.D = 0;
     }

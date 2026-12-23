@@ -126,7 +126,7 @@ public:
 class UClass : public UField
 {
 public:
-    BYTE Pad30[0xac - 0x30];
+    BYTE unk_30[0xac - 0x30];
     TArray<BYTE> Defaults;          // 0xac
 };
 
@@ -151,7 +151,7 @@ class UMaterial : public UObject
 class UTexture : public UMaterial
 {
 public:
-    BYTE Pad28[0x9c - 0x28];
+    BYTE unk_28[0x9c - 0x28];
     UPalette *Palette;              // 0x9c
     static UClass PrivateStaticClass; // 0x10cbd8c8
     static UClass *StaticClass() { return &PrivateStaticClass; }
@@ -162,37 +162,37 @@ template<class T> T *Cast(UObject *Src); // 0x10974810
 class ALevelInfo : public UObject
 {
 public:
-    BYTE Pad28[0x3b0 - 0x28];
+    BYTE unk_28[0x3b0 - 0x28];
     FLOAT TimeSeconds;              // 0x3b0
-    BYTE Pad3b4[0x484 - 0x3b4];
+    BYTE unk_3b4[0x484 - 0x3b4];
     FLOAT Brightness;               // 0x484
 };
 
 class AActor : public UObject
 {
 public:
-    BYTE Pad28[0x80 - 0x28];
+    BYTE unk_28[0x80 - 0x28];
     FVector Location;               // 0x80
-    BYTE Pad8c[0xe0 - 0x8c];
+    BYTE unk_8c[0xe0 - 0x8c];
     FRotator Rotation;              // 0xe0
-    BYTE Padec[0xf8 - 0xec];
+    BYTE unk_ec[0xf8 - 0xec];
     FLOAT LightBrightness;          // 0xf8
-    BYTE Padfc[0x134 - 0xfc];
+    BYTE unk_fc[0x134 - 0xfc];
     INT LightRevision;              // 0x134 (neutral name)
-    BYTE Pad138[0x1a0 - 0x138];
+    BYTE unk_138[0x1a0 - 0x138];
     ALevelInfo *Level;              // 0x1a0
-    BYTE Pad1a4[0x1a8 - 0x1a4];
+    BYTE unk_1a4[0x1a8 - 0x1a4];
     FLOAT LifeSpan;                 // 0x1a8
-    BYTE Pad1ac[0x240 - 0x1ac];
+    BYTE unk_1ac[0x240 - 0x1ac];
     TArray<UMaterial *> Skins;      // 0x240
-    BYTE Pad24c[0x2d1 - 0x24c];
+    BYTE unk_24c[0x2d1 - 0x24c];
     BYTE LightType;                 // 0x2d1
     BYTE LightEffect;               // 0x2d2
     BYTE LightHue;                  // 0x2d3
     BYTE LightSaturation;           // 0x2d4
     BYTE LightPeriod;               // 0x2d5
     BYTE LightPhase;                // 0x2d6
-    BYTE Pad2d7[0x2e8 - 0x2d7];
+    BYTE unk_2d7[0x2e8 - 0x2d7];
     DWORD Bits2e8_0 : 8;            // 0x2e8 bits 0..7
     DWORD bLightFlag8 : 1;          // 0x2e8 bit 8 (0x100, neutral name)
     DWORD Bits2e8_9 : 6;            // 0x2e8 bits 9..14
@@ -246,7 +246,7 @@ public:
     DWORD Dynamic : 1;              // 0x34 bit 0
     DWORD Changed : 1;              // 0x34 bit 1
     DWORD FlagRest : 30;
-    INT Pad38;                      // 0x38
+    INT unk_38;                     // 0x38
     FLOAT Alpha;                    // 0x3c
 
     void Update();

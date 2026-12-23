@@ -4295,7 +4295,7 @@
     },
     "match": {
       "bytes_sha256": "3f61319b412fde957136266386b63218fbd2ce4b937051a1d4c98ea0bd2b16f7",
-      "inputs_sha256": "2c2feaebfd7cfd2a30b5ddd65a7393ed1330cae69d3f234a5c8f90cc50cd1dc6"
+      "inputs_sha256": "5cf00a69b90feb5bd8682ba04f85648cbc8a9fe226f343b4d3b3e5a470462028"
     }
   },
   {
@@ -11284,7 +11284,7 @@
     },
     "match": {
       "bytes_sha256": "548dc5d340f2f829a76c942605182e89ba9a037ab459ec963928cd9d8c2c96b1",
-      "inputs_sha256": "739b210a665660fffc5adf68e43725e93327a8e220baed0a4ffb8a88609da721"
+      "inputs_sha256": "2416f2f131121af60c990f771484718a20f01693e09f16ee576dfc613d2edd0b"
     }
   },
   {
@@ -12750,7 +12750,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?EnumVoiceDevice@@YGHPAUGUID@@PBG1PAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -12777,7 +12778,7 @@
     },
     "match": {
       "bytes_sha256": "24e8f4d330731cf6e2b8c85b8149ba9a7734eb98dec38cbb0156bcd4d403657e",
-      "inputs_sha256": "4b3227c5407fcef714122334e25aead087d9ef9747c8999621c924ef7384c360"
+      "inputs_sha256": "d83e2ca82e116919a3454ecf8aecb7f898c0454226e4bf25b67b6372db38a819"
     }
   },
   {
@@ -12789,18 +12790,19 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?RestoreBuffer@@YAJPAUIDirectSoundBuffer@@PAH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /Od /Oi /c /Folocal/versus_ds_audio_voice_70odoi.obj src/versus_ds_audio_voice.cpp",
     "identification": "Voice chat code of the original file DS\\DSAudioVoice.cpp, named by its own trace string and compiled without optimisation: capture through DirectSoundCapture, Speex 1.0 encoding and decoding, and playback through DirectSound buffers. The DirectSound, DXTrace and Speex names are the public ones, established by the call slots, the request numbers and the structure sizes. The class, method and member names are invented from what the code does. With optimisation off this compiler orders locals by name, so some local names were chosen to give the retail frame.",
     "link_bindings": {
-      "$SG832": {
+      "$SG843": {
         "va": 281292864,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "$SG833": {
+      "$SG844": {
         "va": 281292884,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -12814,10 +12816,10 @@
       }
     },
     "coff_private_strings": {
-      "$SG832": {
+      "$SG843": {
         "utf16": 20
       },
-      "$SG833": {
+      "$SG844": {
         "ascii": 20
       }
     },
@@ -12832,7 +12834,7 @@
     },
     "match": {
       "bytes_sha256": "ebda14223c318c59799845f393a7fcf4679ffbe19f1c72516c54d613947871e9",
-      "inputs_sha256": "46a045f4ce8f9b5c94ad0f934366a036dcf42e22270cb97a256f28127009de94"
+      "inputs_sha256": "b32771243c493ef2da4c70db6678b456741c148e63fd237c427a192706d3c830"
     }
   },
   {
@@ -12844,7 +12846,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?VoiceCaptureThread@@YGKPAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13017,7 +13020,7 @@
     },
     "match": {
       "bytes_sha256": "7d5c64ab8b89709a1d8f86473d3f6c1e740292cefd02c9292c1f8d0af7e86c2d",
-      "inputs_sha256": "8b788f8751400bf099ad062d45cb667c89bef5ffd32197001fd0745901ac3647"
+      "inputs_sha256": "24d283915337c22d019aabbc2aed92e0a193080771880e2ea31864fbd544ee7b"
     }
   },
   {
@@ -13029,14 +13032,16 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h",
+      "src/versus_speex_modes.h"
     ],
     "rebuilt_symbol": "??0FVoiceChat@@QAE@PAUFVoiceSubsystem@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Od /Oi /c /Folocal/versus_ds_audio_voice_objects_70xodoi.obj src/versus_ds_audio_voice_objects.cpp",
     "identification": "Constructor, destructor and compiler-made array deleting destructor of the voice chat code of DS\\DSAudioVoice.cpp, compiled without optimisation. The constructor sets up the Speex encoder, a ring of ten captured frames, four playback objects and the capture thread; the destructor stops the thread and releases them. The Speex request names and Win32 names are the public ones; the class and member names are invented from what the code does.",
     "link_bindings": {
-      "$L879": {
+      "$L932": {
         "va": 280804195,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -13121,7 +13126,7 @@
     },
     "match": {
       "bytes_sha256": "54cb530ed7066e6eb472b46c2283ad4f0f1618ccfd0c0653dec3cd08937ad814",
-      "inputs_sha256": "48a7ce784ff38f9b1107a5de1d190e7aa1bfc43624ab9cb67190303f57cc07f4"
+      "inputs_sha256": "3b1f16d687bea023fd86c7dd0d6d050e015f05680c261259688ad2e1b09aec96"
     }
   },
   {
@@ -13133,7 +13138,9 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h",
+      "src/versus_speex_modes.h"
     ],
     "rebuilt_symbol": "??_EFVoiceOutput@@QAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13165,7 +13172,7 @@
     },
     "match": {
       "bytes_sha256": "8311f4e236669f5817729837c3e011d011ac5d664a9fb7b6c97ae7bef110c3a2",
-      "inputs_sha256": "e73c4abecd6bd157a87fe66b1378ba09fceb50e11febcb4c194fb445b4b4962b"
+      "inputs_sha256": "516ed0252fb33fe1af7564d8f2eaa7cecbb0fa5b20bdfab29ab0692b560cc2b0"
     }
   },
   {
@@ -13177,14 +13184,16 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h",
+      "src/versus_speex_modes.h"
     ],
     "rebuilt_symbol": "??1FVoiceChat@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Od /Oi /c /Folocal/versus_ds_audio_voice_objects_70xodoi.obj src/versus_ds_audio_voice_objects.cpp",
     "identification": "Constructor, destructor and compiler-made array deleting destructor of the voice chat code of DS\\DSAudioVoice.cpp, compiled without optimisation. The constructor sets up the Speex encoder, a ring of ten captured frames, four playback objects and the capture thread; the destructor stops the thread and releases them. The Speex request names and Win32 names are the public ones; the class and member names are invented from what the code does.",
     "link_bindings": {
-      "$L894": {
+      "$L947": {
         "va": 280804152,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -13225,7 +13234,7 @@
     },
     "match": {
       "bytes_sha256": "b6bbf28abb608a99feffb9bf993d0c8020bce425d6c94d941c0dedc0cf8067bb",
-      "inputs_sha256": "f906db8c4ee1d6cd440cb0ea5a5d2c79deb73c3d274a0e4ac0192522100ee78c"
+      "inputs_sha256": "0b1215ec1b54543ab61a9a27f96a8bc78218856fcd8e7c80abe545345e34c04f"
     }
   },
   {
@@ -13237,7 +13246,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?SetBitRate@FVoiceChat@@QAEXH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13260,7 +13270,7 @@
     },
     "match": {
       "bytes_sha256": "1a1f04b440c86e391db6f5a3f8720352a8092b34d6df30e3a56d69a67421de3c",
-      "inputs_sha256": "45fd5e80d9cca3ab5b26e37957261f8d9e5abe40a0922f68913be84cb8701a3f"
+      "inputs_sha256": "8fb102e9d713ed7df7cbb9333e80fae2a880b25f96ace72289e68d5f55cf691f"
     }
   },
   {
@@ -13272,7 +13282,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?AddCaptured@FVoiceChat@@QAEXPAEH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13295,7 +13306,7 @@
     },
     "match": {
       "bytes_sha256": "e2f2f6dae9f6194665c87b65067489e18666632deec1c0338706cb5409a39eb5",
-      "inputs_sha256": "9766f9ac55eaa279eba609ff9f325d675bfcb609407186ebce3093b8c7b0d065"
+      "inputs_sha256": "5eafa9118799f892d62bfc7c288a320df8ab265d229cd7ebccd893089aba2813"
     }
   },
   {
@@ -13307,7 +13318,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?GetCaptured@FVoiceChat@@QAEHPAEH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13324,7 +13336,7 @@
     },
     "match": {
       "bytes_sha256": "c5ec73b5043ccc88f5a746618e1158a6078b15e0e0e04252776f412c83178244",
-      "inputs_sha256": "ced7ca707b3ea4f6991eb7743d1e54b06cd9ff3c512fa271a12421910a457507"
+      "inputs_sha256": "a99d3eda42008869a74f645c47ffac7583ef99f648b8807291b90848355e8e19"
     }
   },
   {
@@ -13336,7 +13348,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?Capture@FVoiceChat@@QAEHXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13371,7 +13384,7 @@
     },
     "match": {
       "bytes_sha256": "ee8e92fb8640adfa14f5d0893c894f150aa758e87a4287ad3f7472e9e5ac45aa",
-      "inputs_sha256": "a73d1e646ce94db9a602fa294b123c24d759f9bf371108f8416b89bb43f8d594"
+      "inputs_sha256": "a34d4226831232fea1752a04c15b2dda9fbb0e1558ee6173be09a47a984e39df"
     }
   },
   {
@@ -13383,7 +13396,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?OpenChannel@FVoiceChat@@QAEHG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13546,7 +13560,7 @@
     },
     "match": {
       "bytes_sha256": "8cd1605d2b49dce24ff031efc0c7f548cc6a1d75ea606364ce73923c4ab36b4c",
-      "inputs_sha256": "de8628ef3eceb25871d07eeba00408129bf88083f439abd9f6a50c3fdf6bd41b"
+      "inputs_sha256": "9d4e8277a00c16c0dcdb04d74db8a513aba0cd3235cc64b0e6fc6b525d6184e1"
     }
   },
   {
@@ -13558,7 +13572,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?CloseChannel@FVoiceChat@@QAEHG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13693,7 +13708,7 @@
     },
     "match": {
       "bytes_sha256": "8d140c2bcb9bab3e67dce4e07581ddfcf9edceb766ef8cc772894913cd612d46",
-      "inputs_sha256": "f90c42af4412c675f356d30a80ba670730744643962049be773c0e2e9c0f7df1"
+      "inputs_sha256": "2608fa77fd2182aea84a9e057842a634dd95ad6dd4071f93e27d7e739435073d"
     }
   },
   {
@@ -13705,7 +13720,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?GetWritePointer@FVoiceChat@@QAEPAEH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13722,7 +13738,7 @@
     },
     "match": {
       "bytes_sha256": "3e7893c26570078796117f7feaae7019727081cc6e98f8b1e5f9ca88db1c68aa",
-      "inputs_sha256": "93ed573175c8389b70661cc876a35cb272059f21b8fd5468faea72d9a9de8e06"
+      "inputs_sha256": "2706a046f2837a863f4a0e48df9ddca0723d52c3e83d661e81adc4a4209ba2e7"
     }
   },
   {
@@ -13734,7 +13750,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?AddMessage@FVoiceChat@@QAEXHE@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13751,7 +13768,7 @@
     },
     "match": {
       "bytes_sha256": "30f91d4c8bcdaf74eda43182d95aaa30afb1da7b0f8a6221bd5323cebd4d5cae",
-      "inputs_sha256": "f520b9ecec79b10869839b521a76c80fe540f9f5929b8c3442e30e8f99a1b993"
+      "inputs_sha256": "7c5a295e5c32ba61bceb53fabe01c41c1c2faa8d38e61e8720961b4fdbb1e61b"
     }
   },
   {
@@ -13763,7 +13780,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?GetMessage@FVoiceChat@@QAEPAEHPAH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13780,7 +13798,7 @@
     },
     "match": {
       "bytes_sha256": "28cb758cb82d1275e96d0923bc687d6ffdcd9e7a75071aa5266185412a4bd370",
-      "inputs_sha256": "5f4b5d844bb03b45b082daee11408408697b6cda353410b8a32ea6534fe941a0"
+      "inputs_sha256": "42b9a00d9980414dfd7556df3445fb96f048f91420b56e42353e378a9ca15a18"
     }
   },
   {
@@ -13792,7 +13810,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?OpenDevice@FVoiceChat@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14020,7 +14039,7 @@
     },
     "match": {
       "bytes_sha256": "730c7580f5c55b6fe603f4544b0402e77944684d3ef3d6fbaeae7fc100e2df65",
-      "inputs_sha256": "849180c3c94c19ff68826aa3c173c0dba39d9566632f3ec95d597c5fd5f29da7"
+      "inputs_sha256": "29584d9a043beb49a78c04d9e8166554eb9208ae2c82307b50887c6d5a151de3"
     }
   },
   {
@@ -14032,7 +14051,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?Start@FVoiceChat@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14173,7 +14193,7 @@
     },
     "match": {
       "bytes_sha256": "9a9895c1c60c5603d1f25041f9ad078baff51e708ce7a8c17ebb67302358146a",
-      "inputs_sha256": "daefc7a430852d7c9dc7456a3fe71ccd3fc44bf9588ee9c02c373c0be8ae8fef"
+      "inputs_sha256": "c9f52f357b6990f24372e2a0c067c3b8783b5b9ea612f602c1b44bbf470ef9e7"
     }
   },
   {
@@ -14185,7 +14205,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?CanCapture@FVoiceChat@@QAEKXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14303,7 +14324,7 @@
     },
     "match": {
       "bytes_sha256": "1de2f0005edc6e9e50f40046fa09421b3471812dd2a2608fa5de9cedf82f0590",
-      "inputs_sha256": "e9d92250c7cba9f8481ac7955814e02cccaca798c141fa0a9f510ef2df167ce1"
+      "inputs_sha256": "1aa6331ed3404bf33e21a14b4acd27e2e11026f841acd4a11f3bded91fc091af"
     }
   },
   {
@@ -14315,7 +14336,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?Stop@FVoiceChat@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14342,7 +14364,7 @@
     },
     "match": {
       "bytes_sha256": "2aec820cf277475888acf362b59c15f904a7990a1377553c1fcfd1f8762142e5",
-      "inputs_sha256": "4647343fb4791f342b60b2419a753e816cbf7288227a7d4f9c81cf75f647d534"
+      "inputs_sha256": "76da4e7edf629ac244e6ae94d3b55ef05d4542f4ec68f84690275e66dfea2f88"
     }
   },
   {
@@ -14354,7 +14376,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?FindChannel@FVoiceChat@@QAEKG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14371,7 +14394,7 @@
     },
     "match": {
       "bytes_sha256": "ab9da6f288a232d4cb9afd8695723dfa485528da63fe516dcb895afd9fd05c0d",
-      "inputs_sha256": "694ea9c501fa74540d61be8673a0d18f19b4d82fc34f89fb509add877fc818e7"
+      "inputs_sha256": "ec55f5ea10e1e45a5a6528dbf17a55c3e95ddcf97e4470078a415c6052827df0"
     }
   },
   {
@@ -14383,7 +14406,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?Send@FVoiceChat@@QAEHPAEH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14509,7 +14533,7 @@
     },
     "match": {
       "bytes_sha256": "18ad65db4e01b7b9e9242e128a228282b9603472d5ccbd3261d3eca6ffcf5aad",
-      "inputs_sha256": "e27696145b1f335bd8a884c42b21344ebd20cc19315c929ea2f55058d9f42a1f"
+      "inputs_sha256": "174c62c6116ce8df862c0eb00c6b72b4d00d25d489c96e76b513f0b5e6b03bf2"
     }
   },
   {
@@ -14521,7 +14545,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?SendCaptured@FVoiceChat@@QAEHXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14694,7 +14719,7 @@
     },
     "match": {
       "bytes_sha256": "373650763b2cec52fb5359cf15d677cadc4bb8d62285d75858aef4a0877e568a",
-      "inputs_sha256": "c1a34821987e10f2d05b4df46a02398182098cf5469600a24ce27447b29034bd"
+      "inputs_sha256": "61da7bc90930e5ebd49feeec07116cfbcd044ba67adc34d21a4bcd5ca9ff03f4"
     }
   },
   {
@@ -14706,7 +14731,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?Receive@FVoiceChat@@QAEHXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14929,7 +14955,7 @@
     },
     "match": {
       "bytes_sha256": "85f36a9b1ffed650c82f90f0a13ec4c40240ba61206c25db8b7825d9482f7e42",
-      "inputs_sha256": "9857b6adaf7b1d1c3c3340b74b3466d46eec1e2ab07e73507c404320da572726"
+      "inputs_sha256": "4a898780562adff7e96db38eb17632034b9c58b0d2ca70f40f6035e1cf1f1d5c"
     }
   },
   {
@@ -14941,7 +14967,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?Tick@FVoiceChat@@QAEHXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14972,7 +14999,7 @@
     },
     "match": {
       "bytes_sha256": "0cba0f5bf4be32bfa2d9573659bd51000c58b4d9a92ed6c32a75cdc312f249cf",
-      "inputs_sha256": "e9a1b3b113164c51494437648790cb4ceb8b1307992c4e20125e3dffe59edb6b"
+      "inputs_sha256": "2b6a298d58bbe07094b6c11c4c63199ab7444f4d0cb91b28fb9b464c94ba41f0"
     }
   },
   {
@@ -14984,7 +15011,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?CreateCaptureBuffer@FVoiceChat@@QAEHXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15015,7 +15043,7 @@
     },
     "match": {
       "bytes_sha256": "e8d6216f41fd1a6ededddab42815f4d048dc66eb20f7d85cbee44e708cbaef0a",
-      "inputs_sha256": "613dde64bc81f6206f51ba8712ec17ca6034aa109b9e037a9027c285401f7731"
+      "inputs_sha256": "64307e1564e4f0d88cff63400c2aff79b34229c814a1b77036c8683ccc3f9d22"
     }
   },
   {
@@ -15027,7 +15055,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?StartCapture@FVoiceChat@@QAEHXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15044,7 +15073,7 @@
     },
     "match": {
       "bytes_sha256": "704556c754dc7310feb66d0d6c6df4be40ad861bfd515a0bac62ce96a4aee616",
-      "inputs_sha256": "48d73d4db2d3d83bfadd15297cca0c023f22e753d59875ca1fe7fc54623055e4"
+      "inputs_sha256": "5f507f94aecf330ebd4c8e6bf8acfa191477e0ffbd62a73c8e80bbf1660ce80e"
     }
   },
   {
@@ -15056,7 +15085,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?GetSamples@FVoiceChat@@QAEHPAEPAH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15079,7 +15109,7 @@
     },
     "match": {
       "bytes_sha256": "ae7d0f05699c2ff8a593751ba86140e2767f3808fc7406d2469c16509ae6ccfc",
-      "inputs_sha256": "99349f2275eb087cafe2eb310b6a6fe8eced052b267305f98c167de5ec48afc8"
+      "inputs_sha256": "270d437c1ef55607669041138d804221d0ba74c4087d41c390673822fcbf7a35"
     }
   },
   {
@@ -15091,7 +15121,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?SetVolume@FVoiceChat@@QAEXM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15114,7 +15145,7 @@
     },
     "match": {
       "bytes_sha256": "fafdf6d98af3dc762ce9f7ff98b75828e516d6f6615abe24bc990b7137b3d82f",
-      "inputs_sha256": "5908e07f478efbfe29377e17b0fc8825ea50ae41aa453ae03b80245e94a19b3b"
+      "inputs_sha256": "e65f3f54298b719db1a5f5a8e60521bc5de71f54e023a80f75c19bf4913177af"
     }
   },
   {
@@ -15126,7 +15157,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "??0FVoiceBuffer@@QAE@PAVFVoiceChat@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15143,7 +15175,7 @@
     },
     "match": {
       "bytes_sha256": "669cf49d388fd270d4b22322417a350138ee9e755ec03b3a0fff6ce9d542cb22",
-      "inputs_sha256": "a623db3f6db6cb44cdabb33460cafcb188b713aeb600944c004534b11e2dc952"
+      "inputs_sha256": "443ec1d8ab04f2f37bdbefa37bfae91982697217b1c9fa23a32bedda222fd3e6"
     }
   },
   {
@@ -15179,7 +15211,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?Open@FVoiceBuffer@@QAEHXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15214,7 +15247,7 @@
     },
     "match": {
       "bytes_sha256": "b8c69a60c3af42bd6f5cfbd20f91ca2756305d0e75c59935b015427108897944",
-      "inputs_sha256": "f48d287913449d2e73638dfe8d1664f3e113650a3ed5e587779c5c11e04d5c42"
+      "inputs_sha256": "23cc0ff72188bf3f5e64ff25c251e83c633788e6edf554e50dbd5e1089171207"
     }
   },
   {
@@ -15226,7 +15259,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?GetFrame@FVoiceBuffer@@QAEPAEXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15243,7 +15277,7 @@
     },
     "match": {
       "bytes_sha256": "1d026791e25a8e63657bafff4ca8e7f2df3111f3ca82dc0dd0926a637bd193b5",
-      "inputs_sha256": "b4631158515011a644c4afa971582eca1478a69b6784416b5b85babeb46462ed"
+      "inputs_sha256": "9f8c4b30a85d51725264cdc30239eeb624f56366c94b66c5fbd0a3a6cfac453a"
     }
   },
   {
@@ -15293,7 +15327,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?DetectVoice@FVoiceBuffer@@QAEPAEPAE@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15310,7 +15345,7 @@
     },
     "match": {
       "bytes_sha256": "e49517407e12b2056f1645732762563d4fd0220f818866fc5eda8e0325d2c592",
-      "inputs_sha256": "f4d61f149de4960c34fdd992a6f76f7bb99bf16cbe25c3d12dfc1454c68a4a57"
+      "inputs_sha256": "5079cf30365edd2f8c23bdfa0850488deac85dfe67ec14e200005f6d7c720e36"
     }
   },
   {
@@ -15322,7 +15357,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?Decode@FVoiceBuffer@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15485,7 +15521,7 @@
     },
     "match": {
       "bytes_sha256": "c729ddd45b350d96dfd92a59f948060b1fde3d356abad27b7d7ad0709c21ec9f",
-      "inputs_sha256": "963b5c81cd6e593c2859497018a65b46bfb702b5d1c206dcdad357490c609dae"
+      "inputs_sha256": "26cb916768ea6ac41059fe89714d0c4a7d776e8e4d334b7299b436c18ffb62d0"
     }
   },
   {
@@ -15525,7 +15561,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "??1FVoiceOutput@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15542,7 +15579,7 @@
     },
     "match": {
       "bytes_sha256": "83ab05af1da62e27541053345783f7b9e1e3e7d4870d21496bae0f1487e405b3",
-      "inputs_sha256": "0333ecbe7bc1729579d0d86d3de8f16d2a84b4359006d19608ba17f9d00367d8"
+      "inputs_sha256": "17e2b8144c5d1e37ce9d189a1afb651833f6ec5835e35b039c9d3e729bf4d177"
     }
   },
   {
@@ -15554,7 +15591,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?Update@FVoiceOutput@@QAEHXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15581,7 +15619,7 @@
     },
     "match": {
       "bytes_sha256": "b81e527136822f1cf525ccc60180aa6a7bab6d227e6b0e31f81524a07573b5f1",
-      "inputs_sha256": "aeffcbe535a6f6f0d17cf316f7d10160c99d3b6b2668e52fb4a4146c2d856cb3"
+      "inputs_sha256": "d504764bb719f9e4bb6b8342451f708aeaa4a990071cf20758d1b4bd649f29ce"
     }
   },
   {
@@ -15593,7 +15631,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?AddFrame@FVoiceOutput@@QAEXPAEH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15610,7 +15649,7 @@
     },
     "match": {
       "bytes_sha256": "a58306aacfaad0443b2b4a1c08d5bf8a3c478535182f2fd33d953899b7ad396b",
-      "inputs_sha256": "8e0de2b9c6f9e8ddc43610f3e8b41b2f25e13afdfe0b14c0b5ae5030e165aba7"
+      "inputs_sha256": "11186649567c0aa999e7bc2cc3426d079c3954a9089d1dffb39d24ce25588d53"
     }
   },
   {
@@ -15622,7 +15661,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?GetSamples@FVoiceOutput@@QAEHPAEH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15639,7 +15679,7 @@
     },
     "match": {
       "bytes_sha256": "64106fd33637ff70ee36e2269a87323f2d8cdee87c707ec7af24f4946f666624",
-      "inputs_sha256": "89915237f0c99857e115559b7a0589e73c3168c2b1e56f84c10ff55f48759657"
+      "inputs_sha256": "bf07321c79c484d2dd3e46a7409a08a651b6a8056c9b5b7f27480670b8b44319"
     }
   },
   {
@@ -15688,7 +15728,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?Reset@FVoiceOutput@@QAEHXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15719,7 +15760,7 @@
     },
     "match": {
       "bytes_sha256": "2a9697276c826d65e6d48740ebe2fb5d9412b1b1508cfb42a843d98cbe5280f5",
-      "inputs_sha256": "be40606dbbf26c81d8ffccb911b07683966895e73306ec1e505aae0f14ab2c78"
+      "inputs_sha256": "ca315fe8d85d224c601c3e93756a9d3bc6964e33d05e942fd46ceb5ceb017b6e"
     }
   },
   {
@@ -15731,7 +15772,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?SetVolume@FVoiceOutput@@QAEXM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15770,7 +15812,7 @@
     },
     "match": {
       "bytes_sha256": "7de1292879ac9e08699da094f175bd030aa47231c6f3d74557c10a1e955698d2",
-      "inputs_sha256": "eaf93558fd0905c3da532cabc16cdf4aabe1c26b648734d5ca214b466e984eb1"
+      "inputs_sha256": "86cc7ed0caf7f79e1c10baf1a825003ecda47c88aaaddb37ab8450ebc1fd0f85"
     }
   },
   {
@@ -15782,7 +15824,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?GetBits@FVoiceChat@@QAEPAUSpeexBits@@H@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15812,7 +15855,7 @@
     },
     "match": {
       "bytes_sha256": "fb161ea1f2ba6521cff543dd2217add5b5807817cbaaa123af061fda9e11426b",
-      "inputs_sha256": "59110fdc66c3136ec12d2b128ba43f6a8f413d34c8c587517be408a74698ef6c"
+      "inputs_sha256": "848c223308e59af29599fbeef4512f64acc6694e5f8afb1d3f8927729d678391"
     }
   },
   {
@@ -15824,7 +15867,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?GetDecoder@FVoiceChat@@QAEPAXH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15854,7 +15898,7 @@
     },
     "match": {
       "bytes_sha256": "ff4521ba40a7cbd1aa85f70f2e4fb32dc5114db55d8d95b01ba3e8626c767993",
-      "inputs_sha256": "7592cd5a5603ff4313306294c91a03baec07c69de5a06e71ca4188b1436a15ec"
+      "inputs_sha256": "9009a3da8a48aa7909a5b52b455683a82f685aec9f241fd4533126f96fa13f71"
     }
   },
   {
@@ -15923,7 +15967,8 @@
       "src/versus_ds_audio_voice.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h"
+      "src/versus_malloc.h",
+      "src/versus_speex_bits.h"
     ],
     "rebuilt_symbol": "?IsStarted@FVoiceChat@@QAEKXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15953,7 +15998,7 @@
     },
     "match": {
       "bytes_sha256": "cc36082d1499b3b48c106238f2cd3a2d05675bb88f64c5838d70b01ddf7c057e",
-      "inputs_sha256": "d85c08a3d562ab46caba19f7f702beab5a7f9a2c38154f5b641af668e30b54ac"
+      "inputs_sha256": "f4bbd9a1f589d8ab377c7c93d18192c56b36568a24871cbbb2c6c115c19d6d74"
     }
   },
   {
@@ -20433,7 +20478,7 @@
     },
     "match": {
       "bytes_sha256": "473237671a063af807042f91d6f750bf28d6859b2e8d90e1300e90dc0dab6ba9",
-      "inputs_sha256": "65c08c1167f6b3b04f2feffadf55eeca7b55cbc2be55c6504c95d3cf71ba43d3"
+      "inputs_sha256": "f0fc2dd5d43fed02a96a2e9ef383901ccf043ab5f9988d4978bdc2b9666f1d63"
     }
   },
   {
@@ -23056,7 +23101,7 @@
     },
     "match": {
       "bytes_sha256": "ea2aeb69d9f6f1abe587a2321ed73225ec519a1ce63caba0db56f894c76c4517",
-      "inputs_sha256": "62efb5952c8bab8fd5cba907433e7a80d434a1eaacdfd2ee16855f6393bbf581"
+      "inputs_sha256": "cb0bf5dc223534c1b9ca3da309425eeaaeccda162cc0295252525feb5d4098c1"
     }
   },
   {
@@ -24608,7 +24653,7 @@
     },
     "match": {
       "bytes_sha256": "3df951b6c856ae68c587297f8151dab1cf06afa85ba6b03e039bfe9c468ce6fa",
-      "inputs_sha256": "001c8aa3482109efad6790e48bc5dad2d0255f1633c2461ee0141bc9295ac976"
+      "inputs_sha256": "df6d7797f51449cea47e06d2b89d31d29feac4161b3ae524d531916b429891e7"
     }
   },
   {

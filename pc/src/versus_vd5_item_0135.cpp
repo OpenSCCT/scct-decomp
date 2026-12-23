@@ -21,7 +21,7 @@ struct FName
 // FName::Names entries carry the text at +0xc.
 struct FNameEntry
 {
-    INT Pad[3];
+    INT unk_0[3];
     TCHAR Name[64];
 };
 // FName::Names, a TArray<FNameEntry*> (0x10cc9e5c).
@@ -63,7 +63,6 @@ public:
     DWORD ObjectFlags;         // +0x1c
     FName Name;                // +0x20
     class UClass *Class;       // +0x24
-    INT Pad28;                 // +0x28
 };
 
 // Name-keyed hash of a struct's fields: entries are {field, next index}.
@@ -81,6 +80,7 @@ struct FFieldHash
 class UField : public UObject
 {
 public:
+    UField *SuperField;        // +0x28
     UField *Next;              // +0x2c
 };
 
@@ -88,9 +88,9 @@ class UStruct : public UField
 {
 public:
     UField *Children;          // +0x30
-    char Pad34[0x80 - 0x34];
+    char unk_34[0x80 - 0x34];
     FFieldHash FieldHash;      // +0x80
-    UStruct *GetSuperStruct() { return (UStruct *)Pad28; }
+    UStruct *GetSuperStruct() { return (UStruct *)SuperField; }
 };
 
 class UClass : public UStruct
@@ -103,7 +103,7 @@ enum { CASTCLASS_UFunction = 0x80000 };
 class UFunction : public UField
 {
 public:
-    char Pad30[0x68 - 0x30];
+    char unk_30[0x68 - 0x30];
     DWORD FunctionFlags;       // +0x68
 };
 enum { FUNC_Delegate = 0x100000 };
@@ -111,14 +111,14 @@ enum { FUNC_Delegate = 0x100000 };
 class UProperty : public UField
 {
 public:
-    char Pad30[0x3c - 0x30];
+    char unk_30[0x3c - 0x30];
     INT Offset;                // +0x3c
 };
 class UDelegateProperty : public UProperty {};
 
 struct FStateFrame
 {
-    INT Pad[6];
+    INT unk_0[6];
     UStruct *StateNode;        // +0x18
 };
 
@@ -140,23 +140,23 @@ public:
 class UEngine
 {
 public:
-    char Pad[0x34];
+    char unk_0[0x34];
     UAudioSubsystem *Audio;
 };
 
 class ULevel
 {
 public:
-    char Pad[0xf0];
+    char unk_0[0xf0];
     UEngine *Engine;
 };
 
 class AActor : public UObject
 {
 public:
-    char Pad0[0x80 - 0x2c];
+    char unk_28[0x80 - 0x28];
     FVector Location;
-    char Pad1[0x1a4 - 0x8c];
+    char unk_8c[0x1a4 - 0x8c];
     ULevel *XLevel;
 };
 
@@ -172,6 +172,7 @@ extern FLOAT GAudioDefaultRadius;
 class UAnimNotify : public UObject
 {
 public:
+    INT Revision;              // +0x28
     virtual void Notify(UMeshInstance *Instance, AActor *Owner);
 };
 
@@ -260,7 +261,7 @@ UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InNa
                 Entry = &Hash->Entries[Entry->Next];
             }
         }
-        UStruct *Super = (UStruct *)Struct->Pad28;
+        UStruct *Super = (UStruct *)Struct->SuperField;
         if (!Super)
             return 0;
         Struct = Super;
@@ -284,7 +285,7 @@ public:
                     return;
                 Field = Field->Next;
             }
-            Struct = (UStruct *)Struct->Pad28;
+            Struct = (UStruct *)Struct->SuperField;
             if (Struct)
                 Field = Struct->Children;
         }
@@ -405,14 +406,14 @@ public:
 // 0x28-byte element whose destructor is retail 0xc39d0 (name unknown).
 struct UnnamedElement_c39d0
 {
-    INT Pad[10];
+    INT unk_0[10];
     ~UnnamedElement_c39d0();
 };
 
 // 0x90-byte element (name unknown).
 struct UnnamedElement_90
 {
-    INT Pad[0x24];
+    INT unk_0[0x24];
 };
 
 // RVA 0xc0ce0: TArray<UnnamedElement_c39d0>::~TArray (this on the stack).

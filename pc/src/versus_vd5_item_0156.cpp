@@ -115,7 +115,7 @@ inline void FFrame::Step(UObject *Context, RESULT_DECL)
 class FProjectorRenderInfo
 {
 public:
-    INT Pad00;
+    INT unk_0;
     INT ReferenceCount;
     DOUBLE LastRenderTime;  // 0x08
     DOUBLE Expires;         // 0x10
@@ -146,31 +146,31 @@ public:
     virtual void EndRootMotion(); virtual void v77(); virtual void v78(); virtual void v79();
     virtual void Abandon();  // slot 80 (0x140); name is a guess
 
-    BYTE Pad004[0x1a0 - 0x004];
+    BYTE unk_4[0x1a0 - 0x004];
     ALevelInfo *Level;                         // 0x1a0
     ULevel *XLevel;                            // 0x1a4
-    BYTE Pad1a8[0x210 - 0x1a8];
+    BYTE unk_1a8[0x210 - 0x1a8];
     TArray<FProjectorRenderInfo *> Projectors; // 0x210
 };
 
 class ALevelInfo : public AActor
 {
 public:
-    BYTE Pad21c[0x3b0 - 0x21c];
+    BYTE unk_21c[0x3b0 - 0x21c];
     FLOAT TimeSeconds;  // 0x3b0
 };
 
 class ULevel
 {
 public:
-    BYTE Pad000[0x4ac8];
+    BYTE unk_0[0x4ac8];
     TArray<TArray<FProjectorRenderInfo *> *> ProjectorLists;  // 0x4ac8 (name is a guess)
 };
 
 class AProjector : public AActor
 {
 public:
-    BYTE Pad21c[0x464 - 0x21c];
+    BYTE unk_21c[0x464 - 0x21c];
     FProjectorRenderInfo *RenderInfo;  // 0x464
 
     void execAbandonProjector(FFrame &Stack, RESULT_DECL);
@@ -257,15 +257,15 @@ template <class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item)
 }
 
 // Global at retail 0x10c9245c read by Render (layout from work item 0360).
-struct FUnnamed_9e510_Inner { BYTE Pad[0x58]; INT Flag; };
-struct FUnnamed_9e510_Mid { BYTE Pad[0x38]; FUnnamed_9e510_Inner *Inner; };
+struct FUnnamed_9e510_Inner { BYTE unk_0[0x58]; INT Flag; };
+struct FUnnamed_9e510_Mid { BYTE unk_0[0x38]; FUnnamed_9e510_Inner *Inner; };
 struct FUnnamed_9e510_Global
 {
-    BYTE Pad0[0x28];
+    BYTE unk_0[0x28];
     FUnnamed_9e510_Mid *Mid;    // 0x28
-    BYTE Pad2C[0x4c - 0x2c];
+    BYTE unk_2c[0x4c - 0x2c];
     INT A;                      // 0x4c
-    BYTE Pad50[4];
+    BYTE unk_50[4];
     INT B;                      // 0x54
 };
 extern FUnnamed_9e510_Global *GUnnamed_c9245c;

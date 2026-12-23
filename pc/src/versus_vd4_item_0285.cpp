@@ -44,11 +44,11 @@ enum ETexCoordSrc
 struct FTexModifierInfo
 {
     UBOOL ModifyTextureTransforms;  // 0x00
-    INT Pad04[3];
+    INT unk_4[3];
     FMatrix Matrix;                 // 0x10
     BYTE TexCoordSource;            // 0x50
     BYTE TexCoordCount;             // 0x51
-    BYTE Pad52[2];
+    BYTE unk_52[2];
     UBOOL TexCoordProjected;        // 0x54
 };
 
@@ -59,14 +59,14 @@ struct FD3DStageState
     INT AddressU;           // 0x04
     INT AddressV;           // 0x08
     INT AddressW;           // 0x0c
-    INT Pad10;
+    INT unk_10;
     INT ColorOp;            // 0x14
     INT ColorArg1;          // 0x18
     INT ColorArg2;          // 0x1c
     INT AlphaArg1;          // 0x20
     INT AlphaArg2;          // 0x24
     INT AlphaOp;            // 0x28
-    INT Pad2C;
+    INT unk_2c;
     INT TexCoordIndex;      // 0x30
     INT TextureTransformFlags; // 0x34
     UBOOL UseMatrix;        // 0x38
@@ -75,13 +75,13 @@ struct FD3DStageState
 
 struct UnnamedTransforms_2af10
 {
-    BYTE Pad[0x78];
+    BYTE unk_0[0x78];
     FMatrix View;           // 0x78
 };
 
 struct UnnamedRenderInterface_6d6f0
 {
-    BYTE Pad[0x2af10];
+    BYTE unk_0[0x2af10];
     UnnamedTransforms_2af10 *Transforms; // 0x2af10
 
     void SetTexModifier(FTexModifierInfo *Info, FD3DStageState *Stage);
@@ -186,23 +186,23 @@ struct UnnamedBaseTexture
     virtual void Slot32(); virtual void Slot33(); virtual void Slot34();
     virtual void *GetRenderInterface();                         // 0x8c
     virtual UnnamedBaseTexture *Get(INT A, INT B, void *Owner); // 0x90
-    BYTE Pad04[0x59];
+    BYTE unk_4[0x59];
     BYTE UClampMode;   // 0x5d
     BYTE VClampMode;   // 0x5e
 };
 
 struct UnnamedCachedTexture
 {
-    BYTE Pad[0x30];
+    BYTE unk_0[0x30];
     INT IsRenderTarget;     // 0x30
 };
 
-struct UnnamedClient_108 { BYTE Pad[0x4658]; INT DefaultAddress; };
-struct UnnamedViewport_10c { BYTE Pad[0x130]; INT X; INT Y; };
+struct UnnamedClient_108 { BYTE unk_0[0x4658]; INT DefaultAddress; };
+struct UnnamedViewport_10c { BYTE unk_0[0x130]; INT X; INT Y; };
 
 struct UnnamedD3DDevice
 {
-    BYTE Pad[0x108];
+    BYTE unk_0[0x108];
     UnnamedClient_108 *Client;      // 0x108
     UnnamedViewport_10c *Viewport;  // 0x10c
 };

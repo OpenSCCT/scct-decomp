@@ -173,16 +173,16 @@ public:
 class UViewport : public UObject
 {
 public:
-    DWORD Pad28[2];
+    DWORD unk_28[2];
     APlayerController *Actor;   // +0x30
-    DWORD Pad34[(0x70 - 0x34) / 4];
+    DWORD unk_34[(0x70 - 0x34) / 4];
     URenderDevice *RenDev;      // +0x70
 };
 
 class UTexture : public UObject
 {
 public:
-    DWORD Pad28[(0xb4 - 0x28) / 4];
+    DWORD unk_28[(0xb4 - 0x28) / 4];
     DWORD Flags;                // +0xb4
 
     static UClass PrivateStaticClass;
@@ -215,7 +215,7 @@ public:
 
     UEngine *Engine;                    // +0x28
     TArray<UViewport *> Viewports;      // +0x2c
-    DWORD Pad38[(0x70 - 0x38) / 4];
+    DWORD unk_38[(0x70 - 0x38) / 4];
     FLOAT Brightness;                   // +0x70
     FLOAT Contrast;                     // +0x74
     FLOAT Gamma;                        // +0x78

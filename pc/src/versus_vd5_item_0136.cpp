@@ -39,7 +39,7 @@ public:
 };
 
 // Small array (Data, Num) with exact-size allocation; element of 0x30 bytes.
-struct UnnamedElement_c0d80 { INT Pad[12]; };
+struct UnnamedElement_c0d80 { INT unk_0[12]; };
 
 class FSArray_c0d80
 {
@@ -67,7 +67,7 @@ class UnnamedElement_c0de0
 {
 public:
     virtual ~UnnamedElement_c0de0();
-    INT Pad[25];
+    INT unk_4[25];
 };
 
 class TArray_c0de0 : public FArray
@@ -84,8 +84,8 @@ __declspec(noinline) void TArray_c0de0::Empty(INT Slack)
     FArray::Empty(sizeof(UnnamedElement_c0de0), Slack);
 }
 
-struct UnnamedElement_c0e20 { INT Pad[10]; };
-struct UnnamedElement_c0e90 { INT Pad[16]; };
+struct UnnamedElement_c0e20 { INT unk_0[10]; };
+struct UnnamedElement_c0e90 { INT unk_0[16]; };
 
 class TArray_c0e20 : public FArray
 {

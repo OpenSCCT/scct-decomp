@@ -54,7 +54,7 @@ struct IDirect3DDevice8
 class UD3DRenderDevice
 {
 public:
-    BYTE Pad0[0x46a4];
+    BYTE unk_0[0x46a4];
     IDirect3DDevice8 *Direct3DDevice8;
 };
 
@@ -62,7 +62,7 @@ public:
 class UViewport
 {
 public:
-    BYTE Pad0[0xa0];
+    BYTE unk_0[0xa0];
     INT SizeX;
     INT SizeY;
 };
@@ -125,7 +125,7 @@ public:
     INT Y;
     INT SizeX;
     INT SizeY;
-    BYTE Pad18[0x55c - 0x18];
+    BYTE unk_18[0x55c - 0x18];
 };
 
 // Sub-object at 0x2af14, constructed by 0x6ce90 (item 0282).
@@ -151,7 +151,7 @@ public:
     INT H3, H4, H5, H6, H7, H8, H9, H10, H11, H12;
     UnnamedEntry_6ce90 Entries[8];
     INT T0, T1;
-    BYTE Pad[0x2b344 - 0x2af14 - 0x41c];
+    BYTE unk_41c[0x2b344 - 0x2af14 - 0x41c];
 };
 
 class UnnamedMachine_608c0
@@ -193,7 +193,7 @@ public:
     INT Field74;
     INT Field78;
     UnnamedState_608c0_7c State7c;
-    BYTE Pad80[0xc4 - 0x80];
+    BYTE unk_80[0xc4 - 0x80];
     UnnamedState_608c0 *States[16];     // 0xc4
     BYTE Field104;
     UD3DRenderDevice *RenDev;           // 0x108

@@ -88,9 +88,9 @@ public:
 class AActor
 {
 public:
-    BYTE Pad00[0x80];
+    BYTE unk_0[0x80];
     FVector Location;           // 0x080
-    BYTE Pad8C[0xe0 - 0x8c];
+    BYTE unk_8c[0xe0 - 0x8c];
     FRotator Rotation;          // 0x0e0
 };
 class AZoneInfo : public AActor {};
@@ -104,15 +104,15 @@ struct FZoneProperties
 class UModel
 {
 public:
-    BYTE Pad[0x114];
+    BYTE unk_0[0x114];
     TArray<FZoneProperties> Zones;  // 0x114
 };
 class ULevel
 {
 public:
-    BYTE Pad[0x2c];
+    BYTE unk_0[0x2c];
     TArray<AActor*> Actors;         // 0x2c
-    BYTE Pad38[0x13c - 0x38];
+    BYTE unk_38[0x13c - 0x38];
     UModel* Model;                  // 0x13c
     ALevelInfo* GetLevelInfo() { return (ALevelInfo*)Actors(0); }
     AZoneInfo* GetZoneActor(INT iZone)
@@ -124,10 +124,10 @@ public:
 class UViewport
 {
 public:
-    BYTE Pad[0xa0];
+    BYTE unk_0[0xa0];
     INT SizeX;              // 0xa0
     INT SizeY;              // 0xa4
-    BYTE Pad2[0x148 - 0xa8];
+    BYTE unk_a8[0x148 - 0xa8];
     BYTE NextStencilBit;    // 0x148 (neutral name)
 };
 class FRenderTarget;

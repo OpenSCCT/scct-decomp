@@ -109,14 +109,14 @@ __declspec(noinline) void SerializeCompressedVector(FArchive& Ar, FVector& V)
 // optionally, rotation, mirroring them into a recorder's state block.
 struct UnnamedState_dfab0
 {
-    char Pad00[0x80];
+    char unk_0[0x80];
     FVector Location;                   // +0x80
-    char Pad8c[0xe0 - 0x8c];
+    char unk_8c[0xe0 - 0x8c];
     FRotator Rotation;                  // +0xe0
 };
 struct UnnamedRecorder_dfab0
 {
-    char Pad00[0x8c];
+    char unk_0[0x8c];
     UnnamedState_dfab0* State;          // +0x8c
     UBOOL bActive;                      // +0x90
 };
@@ -146,9 +146,9 @@ public:
     virtual void V08();
     virtual void Refresh();             // slot 9
     INT Index;                          // +0x04
-    char Pad08[0x14];
+    char unk_8[0x14];
     DWORD Flags;                        // +0x1c
-    char Pad20[0x08];
+    char unk_20[0x08];
     UnnamedNode_dfb30* Link;            // +0x28
 };
 class UnnamedOwner_dfb30;
@@ -189,9 +189,9 @@ class UChannel;
 class UNetConnection
 {
 public:
-    char Pad00[0x6c];
+    char unk_0[0x6c];
     INT State;                              // +0x6c
-    char Pad70[0xef0 - 0x70];
+    char unk_70[0xef0 - 0x70];
     UChannel* Channels[(0x26fc - 0xef0) / 4]; // +0xef0
     FArray OpenChannels;                    // +0x26fc, TArray<UChannel*>
 };
@@ -200,16 +200,20 @@ class FInBunch
 {
 public:
     virtual ~FInBunch();
-    char Pad04[0x4c];
+    char unk_4[0x4c];
     FInBunch* Next;                         // +0x50
 };
 
 class FOutBunch
 {
 public:
-    char Pad04[0x4c];
+    UChannel* Channel;                      // +0x04
+    INT ChIndex;                            // +0x08
+    char unk_c[0x20 - 0xc];
+    void* Data;                             // +0x20
+    char unk_24[0x50 - 0x24];
     FOutBunch* Next;                        // +0x50
-    char Pad54[0x72 - 0x54];
+    char unk_54[0x72 - 0x54];
     BYTE bReliable;                         // +0x72
     BYTE bClose;                            // +0x73
     FOutBunch(UChannel* InChannel, UBOOL bClose);
@@ -227,13 +231,13 @@ class UChannel : public UObject
 {
 public:
     virtual void Close();
-    char Pad04[0x24];
+    char unk_4[0x24];
     UNetConnection* Connection;             // +0x28
     INT ChIndex;                            // +0x2c
-    char Pad30[0x10];
+    char unk_30[0x10];
     FOutBunch* OutRec;                      // +0x40
     FInBunch* InRec;                        // +0x44
-    char Pad48[0x56 - 0x48];
+    char unk_48[0x56 - 0x48];
     BYTE Pad56Bits : 5;
     BYTE Closing : 1;                       // +0x56 bit 5
     INT SendBunch(FOutBunch* Bunch, UBOOL Merge);
@@ -289,14 +293,13 @@ __declspec(noinline) FOutBunch::FOutBunch(UChannel* InChannel, UBOOL InClose)
 {
     Escape(InChannel->Connection);
     Escape(this);
-    *(UChannel**)Pad04 = InChannel;
-    *(INT*)(Pad04 + 4) = InChannel->ChIndex;
+    Channel = InChannel;
+    ChIndex = InChannel->ChIndex;
     bClose = (BYTE)InClose;
     bReliable = 0;
 }
 __declspec(noinline) FOutBunch::~FOutBunch()
 {
-    void*& Data = *(void**)(Pad04 + 0x1c);
     if (Data) GMalloc->Free(Data);
     Data = 0;
 }

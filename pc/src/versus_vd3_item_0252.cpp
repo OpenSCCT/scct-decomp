@@ -130,10 +130,10 @@ public:
     virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
     virtual void *GetWindow();                  // slot 45
-    BYTE Pad04[0xa0 - 4];
+    BYTE unk_4[0xa0 - 4];
     INT SizeX;                                  // 0xa0
     INT SizeY;                                  // 0xa4
-    BYTE PadA8[8];
+    BYTE unk_a8[8];
     FLOAT ScaleX;                               // 0xb0
     FLOAT ScaleY;                               // 0xb4
 };
@@ -149,9 +149,9 @@ public:
     virtual UBOOL GetVertexStream_slot2();
     virtual UBOOL GetIndexBuffer_slot3();
     virtual void Flush_slot4();
-    BYTE Pad04[0x18 - 4];
+    BYTE unk_4[0x18 - 4];
     FD3DResource *NextResource;                 // 0x18
-    INT Pad1c;
+    INT unk_1c;
     INT LastFrameUsed;                          // 0x20
 };
 
@@ -173,21 +173,21 @@ public:
 
     UD3DRenderDevice();
 
-    BYTE Pad004[0xb0 - 4];
+    BYTE unk_4[0xb0 - 4];
     FD3DResource *ResourceList;                 // 0xb0
-    BYTE Padb4[0x467c - 0xb4];
+    BYTE unk_b4[0x467c - 0xb4];
     UBOOL ForceReset;                           // 0x467c
     UBOOL FullScreen;                           // 0x4680
     UViewport *LockedViewport;                  // 0x4684
-    BYTE Pad4688[0x4698 - 0x4688];
+    BYTE unk_4688[0x4698 - 0x4688];
     INT FrameCounter;                           // 0x4698
-    BYTE Pad469c[0x46a4 - 0x469c];
+    BYTE unk_469c[0x46a4 - 0x469c];
     IDirect3DDevice8 *Direct3DDevice;           // 0x46a4
     DWORD BackBufferWidth;                      // 0x46a8
     DWORD BackBufferHeight;                     // 0x46ac
-    BYTE Pad46b0[0x46d4 - 0x46b0];
+    BYTE unk_46b0[0x46d4 - 0x46b0];
     DWORD MaxFrameRate;                         // 0x46d4
-    BYTE Pad46d8[4];
+    BYTE unk_46d8[4];
     FD3DRenderInterface RenderInterface;        // 0x46dc
 };
 

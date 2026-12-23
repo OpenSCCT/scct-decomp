@@ -76,16 +76,16 @@ struct IDirect3DDevice8
 class UD3DRenderDevice
 {
 public:
-    char Pad0[0x5c];
+    char unk_0[0x5c];
     INT UseStencil;                     // 0x5c
-    char Pad1[0x41d0 - 0x60];
+    char unk_60[0x41d0 - 0x60];
     INT NumTextureStages;               // 0x41d0
     INT NumTextures;                    // 0x41d4
-    INT Pad2;
+    INT unk_41d8;
     INT MaxLights;                      // 0x41dc
-    char Pad3[0x41f8 - 0x41e0];
+    char unk_41e0[0x41f8 - 0x41e0];
     INT MaxStreams;                     // 0x41f8
-    char Pad4[0x46a4 - 0x41fc];
+    char unk_41fc[0x46a4 - 0x41fc];
     IDirect3DDevice8 *Direct3DDevice8;  // 0x46a4
 };
 

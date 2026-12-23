@@ -49,13 +49,13 @@ struct FMeshAnimSeq
     INT NumFrames;
     FLOAT Rate;
     TArray<INT> Notifys;
-    INT Pad28;
+    INT unk_28;
 };
 
 class UMeshAnimation
 {
 public:
-    char Pad0[0x44];
+    char unk_0[0x44];
     TArray<FMeshAnimSeq> AnimSeqs; // 0x44
 };
 
@@ -64,7 +64,7 @@ class UMesh;
 class USkeletalMesh
 {
 public:
-    char Pad0[0x1dc];
+    char unk_0[0x1dc];
     UMeshAnimation *DefaultAnim; // 0x1dc
     UMesh *DefaultRefMesh;        // 0x1e0
 };
@@ -105,9 +105,9 @@ public:
     DUMMY(73) DUMMY(74)
     virtual UMeshAnimation *CurrentSkelAnim(INT Slot);   // slot 75 (0x12c)
 
-    char Pad4[0xa4];
+    char unk_4[0xa4];
     TArray<MeshAnimLinkup> AnimLinkups;   // 0xa8
-    char PadB4[0x4c];
+    char unk_b4[0x4c];
     TArray<MeshAnimChannel> Channels;     // 0x100
 
     USkeletalMeshInstance() {}

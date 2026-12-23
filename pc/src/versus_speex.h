@@ -5,6 +5,8 @@
 #ifndef VERSUS_SPEEX_H
 #define VERSUS_SPEEX_H
 
+#include "versus_speex_modes.h"
+
 typedef float spx_word16_t;
 typedef float spx_word32_t;
 typedef float spx_sig_t;
@@ -16,46 +18,6 @@ typedef float spx_mem_t;
 #define SB_SUBMODES 8
 #define NB_SUBMODE_BITS 4
 #define SB_SUBMODE_BITS 3
-
-/* SpeexBits: a packed bit stream and the place it is read or written at. */
-typedef struct SpeexBits {
-    char *bytes;
-    int nbBits;
-    int bytePtr;
-    int bitPtr;
-    int owner;
-    int overflow;
-    int buf_size;
-} SpeexBits;
-
-struct SpeexMode;
-
-typedef int (*mode_query_func)(const void *mode, int request, void *ptr);
-typedef void *(*encoder_init_func)(const struct SpeexMode *mode);
-typedef void (*encoder_destroy_func)(void *st);
-typedef int (*encode_func)(void *state, void *in, SpeexBits *bits);
-typedef int (*encoder_ctl_func)(void *state, int request, void *ptr);
-typedef void *(*decoder_init_func)(const struct SpeexMode *mode);
-typedef void (*decoder_destroy_func)(void *st);
-typedef int (*decode_func)(void *state, SpeexBits *bits, void *out);
-typedef int (*decoder_ctl_func)(void *state, int request, void *ptr);
-
-/* SpeexMode: a codec mode, its parameters and its entry points. */
-typedef struct SpeexMode {
-    const void *mode;
-    mode_query_func query;
-    char *modeName;
-    int modeID;
-    int bitstream_version;
-    encoder_init_func enc_init;
-    encoder_destroy_func enc_destroy;
-    encode_func enc;
-    decoder_init_func dec_init;
-    decoder_destroy_func dec_destroy;
-    decode_func dec;
-    encoder_ctl_func enc_ctl;
-    decoder_ctl_func dec_ctl;
-} SpeexMode;
 
 typedef void (*lsp_quant_func)(spx_lsp_t *lsp, spx_lsp_t *qlsp, int order, SpeexBits *bits);
 typedef void (*lsp_unquant_func)(spx_lsp_t *lsp, int order, SpeexBits *bits);

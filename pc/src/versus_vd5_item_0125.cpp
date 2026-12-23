@@ -88,14 +88,14 @@ class AActor;
 class UnnamedMesh
 {
 public:
-    BYTE Pad00[0x28];
+    BYTE unk_0[0x28];
     FBox BoundingBox;                               // 0x28
 };
 
 // Object at +0x100 of the instance (neutral).
 struct UnnamedOwner_100
 {
-    BYTE Pad00[0x44];
+    BYTE unk_0[0x44];
     INT Field44;
 };
 
@@ -126,24 +126,24 @@ public:
     virtual void V100(); virtual void V104();
     virtual INT UpdateAnimation(AActor *Owner, INT A, INT B, INT C, INT *D, INT Mode);  // slot 66
 
-    BYTE Pad004[0x5c - 0x04];
+    BYTE unk_4[0x5c - 0x04];
     SQWORD LastFrame;                               // 0x5c
-    BYTE Pad064[0xb4 - 0x64];
+    BYTE unk_64[0xb4 - 0x64];
     TArray<FCoords> CachedCoords;                   // 0xb4
     FCoords MeshCoords;                             // 0xc0
-    BYTE PadF0[0x100 - 0xf0];
+    BYTE unk_f0[0x100 - 0xf0];
     UnnamedOwner_100 *Owner100;                     // 0x100
-    BYTE Pad104[0x178 - 0x104];
+    BYTE unk_104[0x178 - 0x104];
     TArray<FCoords> SpaceBases;                     // 0x178
-    BYTE Pad184[0x188 - 0x184];
+    BYTE unk_184[0x188 - 0x184];
     FVector Location188;                            // 0x188
     FRotator Rotation194;                           // 0x194
     FVector OldLocation1a0;                         // 0x1a0
-    BYTE Pad1AC[0x1e8 - 0x1ac];
+    BYTE unk_1ac[0x1e8 - 0x1ac];
     INT Field1e8;                                   // 0x1e8
-    BYTE Pad1EC[0x1f0 - 0x1ec];
+    BYTE unk_1ec[0x1f0 - 0x1ec];
     FCoords Coords1f0;                              // 0x1f0
-    BYTE Pad220[0x2b0 - 0x220];
+    BYTE unk_220[0x2b0 - 0x220];
     FCoords Coords2b0;                              // 0x2b0
 
     FCoords GetBoneCoords(DWORD BoneIdx, UBOOL bForce);

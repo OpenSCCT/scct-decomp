@@ -138,7 +138,7 @@ struct FFrame
 class UObject
 {
 public:
-    virtual void Dummy00();
+    virtual void VirtualSlot0();
     void execLeft(FFrame &Stack, void *const Result);
     void execRight(FFrame &Stack, void *const Result);
     void execCaps(FFrame &Stack, void *const Result);

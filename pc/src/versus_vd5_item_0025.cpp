@@ -78,27 +78,27 @@ __forceinline const TCHAR* GetObjectPath(UObject* Obj)
 
 struct FEntry_1c {
     SWORD Type;
-    SWORD Pad02;
+    SWORD unk_2;
     SWORD Parent;
-    SWORD Pad06;
+    SWORD unk_6;
     INT Name;
-    INT Pad[4];
+    INT unk_c[4];
 };
 
 struct FEntry_18 {
-    INT Pad[3];
+    INT unk_0[3];
     INT Name;
-    INT Pad2[2];
+    INT unk_10[2];
 };
 
 class UnnamedClass_58130 {
 public:
     FString GetEntryPath(INT Index, const TCHAR* Prefix);
-    char Pad00[0x28];
+    char unk_0[0x28];
     UObject* Owner;              // 0x28
-    char Pad2C[0x78 - 0x2c];
+    char unk_2c[0x78 - 0x2c];
     FEntry_18* Array78;          // 0x78
-    char Pad7C[0x84 - 0x7c];
+    char unk_7c[0x84 - 0x7c];
     FEntry_1c* Entries;          // 0x84
 };
 

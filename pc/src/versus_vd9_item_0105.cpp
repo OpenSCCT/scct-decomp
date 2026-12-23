@@ -35,11 +35,11 @@ class APawn;
 class AActor : public UObject
 {
 public:
-    BYTE Pad0[0x104];
+    BYTE unk_0[0x104];
     AActor *Owner;              // 0x104
-    BYTE Pad1[0x194 - 0x108];
+    BYTE unk_108[0x194 - 0x108];
     APawn *Instigator;          // 0x194
-    BYTE Pad2[0x1a0 - 0x198];
+    BYTE unk_198[0x1a0 - 0x198];
     ALevelInfo *Level;          // 0x1a0
     void execMakeNoise(FFrame &Stack, void *Result);
     void CheckNoiseHearing(FLOAT Loudness);
@@ -48,16 +48,16 @@ public:
 class ALevelInfo : public AActor
 {
 public:
-    BYTE Pad3[0x4a8 - 0x1a4];
+    BYTE unk_1a4[0x4a8 - 0x1a4];
     BYTE NetMode;               // 0x4a8
 };
 
 class APawn : public AActor
 {
 public:
-    BYTE Pad3[0x440 - 0x1a4];
+    BYTE unk_1a4[0x440 - 0x1a4];
     FLOAT SoundDampening;       // 0x440
-    BYTE Pad4[0x4a2 - 0x444];
+    BYTE unk_444[0x4a2 - 0x444];
     BYTE Posture_4a2;           // 0x4a2 (unidentified enum byte)
 };
 
@@ -116,28 +116,28 @@ struct FVector
 class AController_b03c0
 {
 public:
-    BYTE Pad0[0x310];
+    BYTE unk_0[0x310];
     DWORD bFlag0 : 1;           // 0x310 bit 0
 };
 
 class ASPawnAttaque
 {
 public:
-    BYTE Pad0[0x80 - 4];        // after the vtable pointer
+    BYTE unk_4[0x80 - 4];       // after the vtable pointer
     FVector Location;           // 0x80
     FVector Velocity;           // 0x8c
-    BYTE Pad1[0x190 - 0x98];
+    BYTE unk_98[0x190 - 0x98];
     FLOAT Scale_190;            // 0x190
-    BYTE Pad2[0x2d8 - 0x194];
+    BYTE unk_194[0x2d8 - 0x194];
     BYTE Mode_2d8;              // 0x2d8
-    BYTE Pad3[0x2e8 - 0x2d9];
+    BYTE unk_2d9[0x2e8 - 0x2d9];
     DWORD Bits0 : 12;           // 0x2e8
     DWORD bTeam_2e8 : 1;        // 0x2e8 bit 12
-    BYTE Pad4[0x2f4 - 0x2ec];
+    BYTE unk_2ec[0x2f4 - 0x2ec];
     DWORD bExcluded_2f4 : 1;    // 0x2f4 bit 0
-    BYTE Pad5[0x38c - 0x2f8];
+    BYTE unk_2f8[0x38c - 0x2f8];
     AController_b03c0 *Controller; // 0x38c
-    BYTE Pad6[0x3cc - 0x390];
+    BYTE unk_390[0x3cc - 0x390];
     FLOAT Speed_3cc;            // 0x3cc
     virtual FLOAT Unnamed_b03c0(ASPawnAttaque *Other, FLOAT Delay, FLOAT Lead);
 };
@@ -175,7 +175,7 @@ struct FVec3
 class AFallActor
 {
 public:
-    BYTE Pad0[0x200];
+    BYTE unk_0[0x200];
     FVec3 SuggestFallVelocity(const FVec3 &Dest, const FVec3 &Start, FLOAT XYSpeed,
                               FLOAT BaseZ, FLOAT JumpZ, FLOAT MaxXYSpeed);
 };
@@ -224,7 +224,7 @@ class UClass_b04d0;
 class UField_b04d0
 {
 public:
-    BYTE Pad0[0x28];
+    BYTE unk_0[0x28];
     UClass_b04d0 *SuperField;   // 0x28
 };
 class UClass_b04d0 : public UField_b04d0 {};
@@ -232,16 +232,16 @@ extern UClass_b04d0 USkelInstance_PrivateStaticClass;
 
 struct FAnimChannel             // 0x90 bytes
 {
-    BYTE Pad0[0x0c];
+    BYTE unk_0[0x0c];
     FLOAT Rate_0c;              // 0x0c
-    BYTE Pad1[0x20 - 0x10];
+    BYTE unk_10[0x20 - 0x10];
     FLOAT Rate_20;              // 0x20
-    BYTE Pad2[0x50 - 0x24];
+    BYTE unk_24[0x50 - 0x24];
     FLOAT Blend_50;             // 0x50
-    BYTE Pad3[0x90 - 0x54];
+    BYTE unk_54[0x90 - 0x54];
 };
 
-#define V(n) virtual void Pad##n();
+#define V(n) virtual void VirtualSlot##n();
 class USkelInstance
 {
 public:
@@ -253,9 +253,9 @@ public:
     V(50) V(51) V(52) V(53) V(54) V(55) V(56) V(57) V(58) V(59)
     V(60) V(61)
     virtual void StopChannel_f8(INT Channel, INT A, INT B);    // +0xf8
-    BYTE Pad0[0x24 - 4];
+    BYTE unk_4[0x24 - 4];
     UClass_b04d0 *Class;        // 0x24
-    BYTE Pad1[0x100 - 0x28];
+    BYTE unk_28[0x100 - 0x28];
     FAnimChannel *Channels;     // 0x100 (TArray data)
     INT NumChannels;            // 0x104
 };
@@ -276,7 +276,7 @@ template <class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 class AChannelActor
 {
 public:
-    BYTE Pad0[0x1d4];
+    BYTE unk_0[0x1d4];
     USkelInstance *MeshInstance; // 0x1d4
     void FadeChannels(INT Start, INT End, FLOAT Amount);
 };

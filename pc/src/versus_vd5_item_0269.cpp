@@ -20,7 +20,7 @@ struct FVector
 };
 // 0x10ccacc0, read through the import pointer.
 __declspec(dllimport) extern const FVector GZeroVector;
-struct FFrame { BYTE Pad[0xc]; BYTE *Code; };
+struct FFrame { BYTE unk_0[0xc]; BYTE *Code; };
 
 struct FMalloc {
     virtual void *Malloc(DWORD Count, const unsigned short *Tag);
@@ -54,7 +54,7 @@ template<class T> struct TSArray
 };
 
 // 200-byte particle record; contents not needed here.
-struct FParticle { BYTE Pad[200]; };
+struct FParticle { BYTE unk_0[200]; };
 
 inline FLOAT appFrand() { return rand() / 32768.f; }
 
@@ -76,44 +76,44 @@ public:
     void PostEditChange_8e80();
     void AllocateParticles(INT Count);
 
-    BYTE Pad04[0x30];
+    BYTE unk_4[0x30];
     FVector Location;        // 0x34
-    BYTE Pad40[0x44];
+    BYTE unk_40[0x44];
     FLOAT Scale84[3];        // 0x84
     FVector OldLocation;     // 0x90
-    BYTE Pad9C[0xc];
+    BYTE unk_9c[0xc];
     FVector Direction;       // 0xa8
     FVector Velocity;        // 0xb4
-    BYTE PadC0[0x90];
+    BYTE unk_c0[0x90];
     INT MaxParticles;        // 0x150
     FLOAT Range154[2];       // 0x154
-    BYTE Pad15C[0xc];
+    BYTE unk_15c[0xc];
     FLOAT Scale168[6];       // 0x168
-    BYTE Pad180[0x1c];
+    BYTE unk_180[0x1c];
     FLOAT Scale19C[2];       // 0x19c
-    BYTE Pad1A4[0x3c];
+    BYTE unk_1a4[0x3c];
     DWORD Flags1E0;          // 0x1e0
     DWORD Flags1E4;          // 0x1e4
-    BYTE Pad1E8[0xac];
+    BYTE unk_1e8[0xac];
     FLOAT Scale294[6];       // 0x294
-    BYTE Pad2AC[0x6c];
+    BYTE unk_2ac[0x6c];
     FLOAT Range318[2];       // 0x318
     FLOAT Range320[2];       // 0x320
-    BYTE Pad328[4];
+    BYTE unk_328[4];
     FLOAT Scale32C[6];       // 0x32c
-    BYTE Pad344[0x58];
+    BYTE unk_344[0x58];
     INT Field39C;            // 0x39c
-    BYTE Pad3A0[4];
+    BYTE unk_3a0[4];
     TSArray<FParticle> Particles; // 0x3a4
     INT Field3AC;            // 0x3ac
     INT Field3B0;            // 0x3b0
-    BYTE Pad3B4[4];
+    BYTE unk_3b4[4];
     INT Field3B8;            // 0x3b8
     FLOAT Field3BC;          // 0x3bc
     FLOAT Field3C0;          // 0x3c0
-    BYTE Pad3C4[4];
+    BYTE unk_3c4[4];
     INT Field3C8;            // 0x3c8
-    BYTE Pad3CC[0x18];
+    BYTE unk_3cc[0x18];
     INT Field3E4;            // 0x3e4
 };
 

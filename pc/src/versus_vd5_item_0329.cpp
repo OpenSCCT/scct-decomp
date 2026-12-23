@@ -31,10 +31,10 @@ extern const FLOAT GRandScale; // 0x10c10a88, 1/32767
 class UnnamedClass_10c760
 {
 public:
-    BYTE Pad0[0x2714];
+    BYTE unk_0[0x2714];
     UnnamedSlot_1048 Slots[2];  // 0x2714
     BYTE SlotKeys[2];           // 0x47a4
-    BYTE Pad47a6[2];
+    BYTE unk_47a6[2];
     INT Countdown;              // 0x47a8
     INT CurrentSlot;            // 0x47ac
 
@@ -83,7 +83,7 @@ void UnnamedPart_Use(UnnamedPart *, void *);
 struct UnnamedMember_70
 {
     UnnamedPart A, B;
-    BYTE Pad[0x98 - 8];
+    BYTE unk_8[0x98 - 8];
     UnnamedMember_70();
     ~UnnamedMember_70();
 };
@@ -92,8 +92,8 @@ UnnamedMember_70::UnnamedMember_70() { UnnamedPart_Use(&A, this); UnnamedPart_Us
 // Member at +0x108: two words cleared by an inline constructor.
 struct UnnamedMember_108
 {
-    WORD First; BYTE Pad0[6];
-    WORD Second; BYTE Pad1[14];
+    WORD First; BYTE unk_2[6];
+    WORD Second; BYTE unk_a[14];
     UnnamedMember_108() { First = 0; Second = 0; }
     ~UnnamedMember_108();
 };
@@ -103,7 +103,7 @@ class UnnamedSizedBase
 {
 public:
     UnnamedPart A, B;
-    BYTE Pad[0x50 - 12];
+    BYTE unk_c[0x50 - 12];
     UnnamedSizedBase(INT Size);
     virtual ~UnnamedSizedBase();
 };
@@ -127,7 +127,7 @@ struct FVector
 struct __declspec(novtable) UnnamedPrimaryBase
 {
     virtual ~UnnamedPrimaryBase();
-    BYTE Pad[0x24];
+    BYTE unk_4[0x24];
 };
 struct UnnamedInterfaceA { virtual void InterfaceA(); };   // vtable 0x10c0e3f8
 struct UnnamedInterfaceB { virtual void InterfaceB(); };   // vtable 0x10c0e71c
@@ -136,13 +136,13 @@ struct UnnamedInterfaceB { virtual void InterfaceB(); };   // vtable 0x10c0e71c
 class UnnamedClass_10c860 : public UnnamedPrimaryBase, public UnnamedInterfaceA, public UnnamedInterfaceB
 {
 public:
-    BYTE Pad30[0x70 - 0x30];
+    BYTE unk_30[0x70 - 0x30];
     UnnamedMember_70 Member70;          // 0x70
     UnnamedMember_108 Member108;        // 0x108
     UnnamedSizedDerived Member120;      // 0x120
     UnnamedSizedBase Member23c;         // 0x23c
     UnnamedSizedBase Member28c;         // 0x28c
-    BYTE Pad2dc[0x26e4 - 0x2dc];
+    BYTE unk_2dc[0x26e4 - 0x2dc];
     FVector Vectors[4];                 // 0x26e4
     UnnamedClass_10c860();
     virtual ~UnnamedClass_10c860();

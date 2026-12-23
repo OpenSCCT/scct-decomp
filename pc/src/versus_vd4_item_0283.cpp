@@ -57,17 +57,17 @@ struct UnnamedPage_6cf50
 
 struct UnnamedTable_6cf50
 {
-    unsigned char Pad0[0x198];
+    unsigned char unk_0[0x198];
     INT Mode;                       // 0x198
-    INT Pad19c;
+    INT unk_19c;
     INT DefaultValue;               // 0x1a0
-    unsigned char Pad1[0x534 - 0x1a4];
+    unsigned char unk_1a4[0x534 - 0x1a4];
     UnnamedPage_6cf50 *Pages[1];    // 0x534
 };
 
 struct UnnamedOwner_6cf50
 {
-    unsigned char Pad0[0x2af10];
+    unsigned char unk_0[0x2af10];
     UnnamedTable_6cf50 *Table;      // 0x2af10
 };
 

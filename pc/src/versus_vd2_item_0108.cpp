@@ -84,23 +84,23 @@ public:
 class UClass : public UObject
 {
 public:
-    BYTE Pad[0x88 - 0x28];
+    BYTE unk_28[0x88 - 0x28];
     DWORD ClassFlags;            // 0x88
 };
 
 struct FObjectImport
 {
-    BYTE         Pad0[0x0a];
+    BYTE         unk_0[0x0a];
     _WORD        SourceIndex;    // 0x0a
-    BYTE         Pad1[0x14 - 0x0c];
+    BYTE         unk_c[0x14 - 0x0c];
     ULinkerLoad *SourceLinker;   // 0x14
 };
 
 struct FObjectExport
 {
-    BYTE     Pad[0x14];
+    BYTE     unk_0[0x14];
     UObject *_Object;            // 0x14
-    BYTE     Pad1[0x1c - 0x18];
+    BYTE     unk_18[0x1c - 0x18];
 };
 
 class FArchive;
@@ -125,10 +125,10 @@ class ULinkerLoad : public UObject
 {
 public:
     UObject *LinkerRoot;                 // 0x28
-    BYTE     Pad[0x78 - 0x2c];
+    BYTE     unk_2c[0x78 - 0x2c];
     TArray<FObjectImport> ImportMap;     // 0x78
     TArray<FObjectExport> ExportMap;     // 0x84
-    BYTE     Pad2[0x4ec - 0x90];
+    BYTE     unk_90[0x4ec - 0x90];
     TArray<FLazyLoader *> LazyLoaders;   // 0x4ec
 
     void DetachAllLazyLoaders(UBOOL Load);
@@ -220,7 +220,7 @@ public:
     virtual void Vf4();
     virtual void Vf5();
     virtual FArchive &operator<<(UObject *&Res);   // slot 6 (+0x18)
-    BYTE Pad[0x40 - 4];
+    BYTE unk_4[0x40 - 4];
 };
 
 class FArchiveSaveTagExports : public FArchive

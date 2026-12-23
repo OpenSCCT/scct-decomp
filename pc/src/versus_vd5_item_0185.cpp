@@ -80,9 +80,9 @@ struct TMap_e1b50
 
 struct UnnamedScope_e1b50
 {
-    INT Pad0;
+    INT unk_0;
     UnnamedScope_e1b50 *Next;   // 0x04
-    BYTE Pad8[0x18 - 0x08];
+    BYTE unk_8[0x18 - 0x08];
     TMap_e1b50 Map;             // 0x18
 };
 
@@ -115,9 +115,9 @@ void UEventObject_e1ba0::eventUnnamed_a3e() { ProcessEvent(FindFunctionChecked((
 struct FRangeBlock_e1be0
 {
     SWORD Base;                 // 0x00
-    SWORD Pad2;
+    SWORD unk_2;
     FRangeBlock_e1be0 *Next;    // 0x04
-    INT Pad8;
+    INT unk_8;
     BYTE (*Data)[8];            // 0x0c
     INT Count;                  // 0x10
 };
@@ -138,9 +138,9 @@ extern UClass GUnnamedClass_e1c10;  // static class object at 0x10cc6ce8
 class AActor_e1c10 : public UObject
 {
 public:
-    BYTE Pad28[0x104 - 0x28];
+    BYTE unk_28[0x104 - 0x28];
     AActor_e1c10 *Owner104;     // 0x104
-    BYTE Pad108[0x2f6 - 0x108];
+    BYTE unk_108[0x2f6 - 0x108];
     BYTE Flags2f6;              // 0x2f6
 };
 

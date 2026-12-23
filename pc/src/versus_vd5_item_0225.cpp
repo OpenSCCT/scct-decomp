@@ -12,30 +12,30 @@ public:
     virtual void Vf1();
     virtual void Vf2();
     virtual void Vf3(INT Flag);
-    char Pad04[0x6c - 4];
+    char unk_4[0x6c - 4];
     INT State;
 };
 
 struct UnnamedLink_eeff0
 {
-    char Pad00[0x44];
+    char unk_0[0x44];
     INT Rate;
 };
 
 class UnnamedClass_eeff0
 {
 public:
-    char Pad00[0x2c];
+    char unk_0[0x2c];
     UnnamedItem_eeff0 **Items;   // TArray data
     INT ItemCount;               // TArray num
     INT ItemMax;
     UnnamedLink_eeff0 *Link;
-    char Pad3c[0x44 - 0x3c];
+    char unk_3c[0x44 - 0x3c];
     DOUBLE Time;
-    char Pad4c[0x80 - 0x4c];
+    char unk_4c[0x80 - 0x4c];
     INT Value80;
     INT Value84;
-    INT Pad88;
+    INT unk_88;
     INT Budget;
     INT Rate;
 

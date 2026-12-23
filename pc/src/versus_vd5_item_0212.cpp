@@ -137,13 +137,13 @@ class UnnamedObject_ef0 : public UObject { };
 class UnnamedObject_38 : public UObject
 {
 public:
-    char Pad30[0xef0 - 0x2c];
+    char unk_2c[0xef0 - 0x2c];
     UnnamedObject_ef0 *ObjectEF0;
 };
 class UnnamedObject_ec : public UObject
 {
 public:
-    char Pad30[0x38 - 0x2c];
+    char unk_2c[0x38 - 0x2c];
     UnnamedObject_38 *Object38;
 };
 
@@ -192,7 +192,7 @@ public:
         Parms.Duration = Duration;
         ProcessEvent(FindFunctionChecked(NAME_UnnamedEvent_f87), &Parms);
     }
-    char Pad2C[0x52c - 0x2c];
+    char unk_2c[0x52c - 0x2c];
     UnnamedHUD *HUD52C;
 };
 
@@ -243,7 +243,7 @@ public:
     UObject *Subsystem38;   /* 0x38 */
     UObject *Subsystem3C;   /* 0x3c */
     UObject *Subsystem40;   /* 0x40 */
-    char Pad44[0x130 - 0x44];
+    char unk_44[0x130 - 0x44];
     ULevel *GLevel;         /* 0x130 */
     ULevel *GEntry;         /* 0x134 */
     ULevel *GPendingLevel;  /* 0x138 */

@@ -90,7 +90,7 @@ public:
 };
 struct UnnamedOwner_68e00
 {
-    INT Pad[5];
+    INT unk_0[5];
     UnnamedInterface_68e00 *Interface;
 };
 

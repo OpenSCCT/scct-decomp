@@ -17,28 +17,28 @@ struct UnnamedVTCall6c { virtual void v00(); virtual void v04(); virtual void v0
     virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
     virtual void v60(); virtual void v64(); virtual void v68(); virtual void SetState6c(int); };
 
-struct Leaf30 { char pad[0x4a4]; DWORD Field4a4; };
-struct Leaf { char pad0[0x30]; Leaf30 *Sub30; char pad34[0x44 - 0x34]; DWORD Field44;
-    char pad48[0x6c - 0x48]; UnnamedVTCall70 *Obj6c; };
-struct Node2c { char pad[0x2c]; Leaf **Leaves; };
+struct Leaf30 { char unk_0[0x4a4]; DWORD Field4a4; };
+struct Leaf { char unk_0[0x30]; Leaf30 *Sub30; char unk_34[0x44 - 0x34]; DWORD Field44;
+    char unk_48[0x6c - 0x48]; UnnamedVTCall70 *Obj6c; };
+struct Node2c { char unk_0[0x2c]; Leaf **Leaves; };
 
-struct Ctrl : UnnamedVTCall6c { char pad[0xf0 - 4]; };
-struct CtrlHolder { char pad[0xf0]; Ctrl *Ctrl; };
-struct Ctrl_ { char padv[4]; char pad[0x30 - 4]; Node2c *Sub30; };
-struct Flag4a0 { char pad[0x4a0]; BYTE Field4a0; };
+struct Ctrl : UnnamedVTCall6c { char unk_4[0xf0 - 4]; };
+struct CtrlHolder { char unk_0[0xf0]; Ctrl *Ctrl; };
+struct Ctrl_ { char padv[4]; char unk_4[0x30 - 4]; Node2c *Sub30; };
+struct Flag4a0 { char unk_0[0x4a0]; BYTE Field4a0; };
 
 struct Pawn_10e940 {
-    char pad0[0x1a0]; Flag4a0 *Field1a0; CtrlHolder *Field1a4;
-    char pad1a8[0x2de - 0x1a8]; BYTE Field2de;
-    char pad2df[0x4f0 - 0x2df]; DWORD Field4f0; char pad4f4[0x4fc - 0x4f4]; DWORD Field4fc;
-    char pad500[0x5f0 - 0x500]; DWORD Field5f0;
+    char unk_0[0x1a0]; Flag4a0 *Field1a0; CtrlHolder *Field1a4;
+    char unk_1a8[0x2de - 0x1a8]; BYTE Field2de;
+    char unk_2df[0x4f0 - 0x2df]; DWORD Field4f0; char unk_4f4[0x4fc - 0x4f4]; DWORD Field4fc;
+    char unk_500[0x5f0 - 0x500]; DWORD Field5f0;
 };
 
 void FUN_1098fdb0();
 
 struct UnnamedClass_10e940 {
-    char pad0[0x30]; Pawn_10e940 *Field30; char pad34[0x44 - 0x34]; DWORD Field44;
-    char pad48[0x6c - 0x48]; DWORD Field6c;
+    char unk_0[0x30]; Pawn_10e940 *Field30; char unk_34[0x44 - 0x34]; DWORD Field44;
+    char unk_48[0x6c - 0x48]; DWORD Field6c;
     void Possess(Pawn_10e940 *P);
 };
 

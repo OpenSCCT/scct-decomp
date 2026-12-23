@@ -23,8 +23,8 @@ public:
 };
 
 // Neutral stand-ins for the SCCT log filter state Log reads.
-struct FLogFilter { INT Pad[1]; DWORD Flags; };
-struct FLogOwner { unsigned char Pad[0x930]; FLogFilter *Filter; };
+struct FLogFilter { INT unk_0[1]; DWORD Flags; };
+struct FLogOwner { unsigned char unk_0[0x930]; FLogFilter *Filter; };
 extern UBOOL GLogFilterActive;
 extern FLogOwner *GLogOwner;
 extern TCHAR GCmdLine[];
@@ -88,7 +88,7 @@ void FOutputDevice::Log(const TCHAR *S)
         Flush();
 }
 
-struct FPairBase { INT HashNext; INT Pad[11]; };
+struct FPairBase { INT HashNext; INT unk_4[11]; };
 
 class TMapBase
 {

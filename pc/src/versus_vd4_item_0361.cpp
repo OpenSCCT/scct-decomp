@@ -72,14 +72,14 @@ struct FMatrix
 class AActor
 {
 public:
-    unsigned char Pad0[0x80];
+    unsigned char unk_0[0x80];
     FVector Location;           // 0x80
-    unsigned char Pad8c[0xb0 - 0x8c];
+    unsigned char unk_8c[0xb0 - 0x8c];
     FVector DrawScale3D;        // 0xb0
     FVector PrePivot;           // 0xbc
-    unsigned char Padc8[0xe0 - 0xc8];
+    unsigned char unk_c8[0xe0 - 0xc8];
     FRotator Rotation;          // 0xe0
-    unsigned char Padec[0x23c - 0xec];
+    unsigned char unk_ec[0x23c - 0xec];
     FLOAT DrawScale;            // 0x23c
 
     FMatrix LocalToWorld();

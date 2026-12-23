@@ -92,7 +92,7 @@ public:
     virtual void Attach();
     virtual void Detach(UBOOL bForce);
 
-    char Pad004[0x7C];
+    char unk_4[0x7C];
     FVector Location;            // 0x80
 };
 
@@ -103,7 +103,7 @@ public:
     void PostEditMove();
     void PostEditLoad();
 
-    char Pad08C[0x438 - 0x8C];
+    char unk_8c[0x438 - 0x8C];
     FVector OldLocation;         // 0x438
 };
 

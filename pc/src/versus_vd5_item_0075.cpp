@@ -62,7 +62,7 @@ template <class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Co
 class UnnamedElement_a4770
 {
 public:
-    INT Pad[13];
+    INT unk_0[13];
     ~UnnamedElement_a4770(); // RVA 0xa4770
 };
 

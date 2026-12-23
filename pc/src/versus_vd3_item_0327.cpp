@@ -46,37 +46,37 @@ void __stdcall FCollisionHash_RemoveActor(FCollisionHash *Hash, AActor *Actor);
 
 struct ULevel
 {
-    BYTE Pad[0x3a48];
+    BYTE unk_0[0x3a48];
     FCollisionHash *Hash;               // 0x3a48
 };
 
 class AActor
 {
 public:
-    BYTE    Pad000[0xb0];
+    BYTE    unk_0[0xb0];
     FVector F0B0;                       // 0xb0
-    BYTE    Pad0BC[0xc8 - 0xbc];
+    BYTE    unk_bc[0xc8 - 0xbc];
     FBox    Box;                        // 0xc8
     FRotator Rotation;                  // 0xe0
     FRotator RelativeRotation;          // 0xec
-    BYTE    Pad0F8[0x100 - 0xf8];
+    BYTE    unk_f8[0x100 - 0xf8];
     DWORD   F100;                       // 0x100
-    BYTE    Pad104[0x108 - 0x104];
+    BYTE    unk_104[0x108 - 0x104];
     AActor *Base;                       // 0x108
-    BYTE    Pad10C[0x134 - 0x10c];
+    BYTE    unk_10c[0x134 - 0x10c];
     INT     F134;                       // 0x134
-    BYTE    Pad138[0x1a4 - 0x138];
+    BYTE    unk_138[0x1a4 - 0x138];
     ULevel *XLevel;                     // 0x1a4
-    BYTE    Pad1A8[0x1c4 - 0x1a8];
+    BYTE    unk_1a8[0x1c4 - 0x1a8];
     INT    *F1C4;                       // 0x1c4
     INT     F1C8;                       // 0x1c8
-    BYTE    Pad1CC[0x250 - 0x1cc];
+    BYTE    unk_1cc[0x250 - 0x1cc];
     DWORD   F250;                       // 0x250
-    BYTE    Pad254[0x2b8 - 0x254];
+    BYTE    unk_254[0x2b8 - 0x254];
     DWORD   BaseBone;                   // 0x2b8, FName index
-    BYTE    Pad2BC[0x2d9 - 0x2bc];
+    BYTE    unk_2bc[0x2d9 - 0x2bc];
     BYTE    F2D9;                       // 0x2d9
-    BYTE    Pad2DA[0x2e8 - 0x2da];
+    BYTE    unk_2da[0x2e8 - 0x2da];
     DWORD   Pad2E8Bits : 24;            // 0x2e8
     DWORD   bWorldGeometry : 1;         // 0x2eb bit 0
     DWORD   Pad2EBBits : 7;

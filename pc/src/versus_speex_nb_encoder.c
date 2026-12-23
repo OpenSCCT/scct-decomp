@@ -4,6 +4,7 @@
    are the library's own. */
 #include <math.h>
 #include "versus_speex_nb_celp.h"
+#include "versus_speex_tables.h"
 
 #define VERY_SMALL 1e-30f
 #define LSP_MARGIN .002f
@@ -39,13 +40,6 @@ float vbr_analysis(VBRState *vbr, spx_word16_t *sig, int len, int pitch, float p
 void noise_codebook_quant(spx_sig_t target[], spx_coef_t ak[], spx_coef_t awk1[],
                           spx_coef_t awk2[], const void *par, int p, int nsf, spx_sig_t *exc,
                           spx_word16_t *r, SpeexBits *bits, char *stack, int complexity);
-
-/* Tables, bound to the retail data. */
-extern const float vbr_nb_thresh[9][11];
-extern const float exc_gain_quant_scal3_bound[7];
-extern const float exc_gain_quant_scal3[8];
-extern const float exc_gain_quant_scal1_bound[1];
-extern const float exc_gain_quant_scal1[2];
 
 /* nb_encode: encode one frame and leave the decoded signal in its place. */
 int nb_encode(void *state, float *in, SpeexBits *bits) {

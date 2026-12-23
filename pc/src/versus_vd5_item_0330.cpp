@@ -40,21 +40,21 @@ class UnnamedPlayer_10cd80;
 class UnnamedOwner_10cd80
 {
 public:
-    char Pad00[0x2c];
+    char unk_0[0x2c];
     TArray<UnnamedPlayer_10cd80 *> Players; // 0x2c
     INT bLocked;                            // 0x38
-    char Pad3c[0x100 - 0x3c];
+    char unk_3c[0x100 - 0x3c];
     INT Count100;                           // 0x100
-    char Pad104[0x4fc - 0x104];
+    char unk_104[0x4fc - 0x104];
     void *Refs[8];                          // 0x4fc
 };
 
 class UnnamedTarget_10cd80
 {
 public:
-    char Pad00[0x1a4];
+    char unk_0[0x1a4];
     void *Owner1a4;                         // 0x1a4
-    char Pad1a8[0x4a4 - 0x1a8];
+    char unk_1a8[0x4a4 - 0x1a8];
     INT Field4a4;                           // 0x4a4
 };
 
@@ -87,22 +87,22 @@ public:
 class UnnamedPlayer_10cd80 : public UnnamedBase_10cd80
 {
 public:
-    char Pad04[0x30 - 0x04];
+    char unk_4[0x30 - 0x04];
     UnnamedTarget_10cd80 *Target;           // 0x30
-    char Pad34[0x68 - 0x34];
+    char unk_34[0x68 - 0x34];
     UnnamedOwner_10cd80 *Owner;             // 0x68
     INT bDeleted;                           // 0x6c
-    char Pad70[0xb4 - 0x70];
+    char unk_70[0xb4 - 0x70];
     UnnamedObject_10cd80 *Objb4;            // 0xb4
-    char Padb8[0xee8 - 0xb8];
+    char unk_b8[0xee8 - 0xb8];
     INT Fieldee8;                           // 0xee8
     INT Fieldeec;                           // 0xeec
     UnnamedSub_10cd80 *Subef0;              // 0xef0
-    char Padef4[0x26fc - 0xef4];
+    char unk_ef4[0x26fc - 0xef4];
     TArray<UnnamedObject_10cd80 *> Objects; // 0x26fc
-    char Pad2708[0x47b0 - 0x2708];
+    char unk_2708[0x47b0 - 0x2708];
     INT Field47b0;                          // 0x47b0
-    char Pad47b4[0x49c0 - 0x47b4];
+    char unk_47b4[0x49c0 - 0x47b4];
     void *Refs[8];                          // 0x49c0
 
     void Destroy();
@@ -219,9 +219,9 @@ public:
 class UnnamedExec_10d010 : public UnnamedExecBase_10d010
 {
 public:
-    char Pad04[0x18c - 0x04];
+    char unk_4[0x18c - 0x04];
     FLOAT Field18c;                                // 0x18c
-    char Pad190[0x1a4 - 0x190];
+    char unk_190[0x1a4 - 0x190];
     FLOAT Field1a4;                                // 0x1a4
     UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 };
@@ -251,8 +251,8 @@ UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match)
     else return 0;
 }
 extern UBOOL GLogFilterActive;
-struct FLogFilter { INT Pad[1]; DWORD Flags; };
-struct FLogOwner { char Pad[0x930]; FLogFilter *Filter; };
+struct FLogFilter { INT unk_0[1]; DWORD Flags; };
+struct FLogOwner { char unk_0[0x930]; FLogFilter *Filter; };
 extern FLogOwner *GLogOwner;
 extern TCHAR GCmdLine[];
 extern const TCHAR Text_LogFlushParam[];

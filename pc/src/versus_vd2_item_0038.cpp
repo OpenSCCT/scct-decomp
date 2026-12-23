@@ -15,11 +15,11 @@ extern "C" __declspec(dllimport) BOOL __stdcall VirtualFree(LPVOID lpAddress, SI
 class UnnamedClass_97e0
 {
 public:
-    char Pad00[0x2c];
+    char unk_0[0x2c];
     int Pending;          // +0x2c
-    char Pad30[0x10];
+    char unk_30[0x10];
     HANDLE Handle;        // +0x40
-    char Pad44[0x14];
+    char unk_44[0x14];
     LPVOID Buffer;        // +0x58
 
     bool Release();

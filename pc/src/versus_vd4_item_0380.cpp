@@ -33,7 +33,7 @@ public:
 
 struct UnnamedElement_0a52a0 {
     ~UnnamedElement_0a52a0();   // RVA 0xa52a0
-    INT Pad[6];
+    INT unk_0[6];
 };
 
 template <class T> class TArray : public FArray {

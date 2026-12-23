@@ -24,7 +24,7 @@ public:
 
 struct UnnamedOwner_1b9a0
 {
-    char Pad[0xe8];
+    char unk_0[0xe8];
     INT *Counts;        // +0xe8, indexed by UObject::Index
 };
 

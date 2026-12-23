@@ -190,7 +190,7 @@ public:
     FName FriendlyName;       // 0x38
     void *Unknown3c;          // 0x3c
     INT Unknown40;            // 0x40
-    BYTE Pad44[0x58 - 0x44];
+    BYTE unk_44[0x58 - 0x44];
     void *Unknown58;          // 0x58
 
     UStruct(UStruct *InSuperStruct)
@@ -217,7 +217,7 @@ public:
 
 class UClass : public UStruct {
 public:
-    BYTE Pad5c[0xac - 0x5c];
+    BYTE unk_5c[0xac - 0x5c];
     TArray<BYTE> Defaults;    // 0xac
     BYTE *GetDefaults() { return &Defaults(0); }
     UObject *GetDefaultObject() { return (UObject *)&Defaults(0); }
@@ -242,10 +242,10 @@ public:
     DWORD PropertyFlags;      // 0x34
     FName Category;           // 0x38
     INT Offset;               // 0x3c
-    BYTE Pad40[8];
+    BYTE unk_40[8];
     UProperty *ConstructorLinkNext;   // 0x48
     UProperty *NextRef;               // 0x4c
-    BYTE Pad50[8];
+    BYTE unk_50[8];
 
     UProperty(ECppProperty, INT InOffset, FName InCategory, DWORD InFlags);
 };
@@ -287,7 +287,7 @@ public:
     FString Bindings[255];            // 0x16c
     UEnum *InputKeys;                 // 0xd60
     UEnum *InputKeysLoaded;           // 0xd64
-    BYTE Pad_d68[0xe6f - 0xd68];
+    BYTE unk_d68[0xe6f - 0xd68];
     BYTE Flag_e6f;                    // 0xe6f
     BYTE Flag_e70;                    // 0xe70
     BYTE Flag_e71;                    // 0xe71

@@ -11,14 +11,14 @@ typedef int INT;
 
 struct UnnamedPeriodic
 {
-    char Pad000[0x10c];
+    char unk_0[0x10c];
     DWORD Period;        // 0x10c
     DWORD Counter;       // 0x110
 };
 
 struct UnnamedOwned
 {
-    char Pad000[0x24];
+    char unk_0[0x24];
     UnnamedPeriodic *Owner; // 0x24
 };
 
@@ -35,7 +35,7 @@ struct UnnamedList { UnnamedOwned **Data; INT Num, Max; INT Add(INT Count, INT S
 
 struct UnnamedLists_f5100
 {
-    char Pad000[0x5c];
+    char unk_0[0x5c];
     UnnamedList Lists[8];
 
     UBOOL Test_41c(UnnamedOwned *Obj);

@@ -109,7 +109,7 @@ public:
 	DWORD PropertyFlags;
 	INT Category;
 	INT Offset;
-	INT Pad40[6];
+	INT unk_40[6];
 };
 
 class UByteProperty : public UProperty

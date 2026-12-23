@@ -33,11 +33,11 @@ class FArchive
 {
 public:
     virtual ~FArchive();
-    virtual void Pad04();
-    virtual void Pad08();
-    virtual void Pad0C();
-    virtual void Pad10();
-    virtual void Pad14();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
+    virtual void VirtualSlot3();
+    virtual void VirtualSlot4();
+    virtual void VirtualSlot5();
     virtual FArchive& operator<<(UObject*& Res);   // 0x18
 };
 template<class T> inline FArchive& operator<<(FArchive& Ar, T*& Res)
@@ -71,7 +71,7 @@ inline const TCHAR* FString::operator*() const { return ArrayNum ? Data : GNullS
 
 extern DWORD GLogGate;                             // stand-in use only
 struct FUnnamedLogSettings { DWORD Field0; DWORD Flags; };
-struct FUnnamedLogOwner { unsigned char Pad[0x930]; FUnnamedLogSettings* Settings; };
+struct FUnnamedLogOwner { unsigned char unk_0[0x930]; FUnnamedLogSettings* Settings; };
 extern FUnnamedLogOwner* GLogOwner;                // stand-in use only
 extern TCHAR GCmdLine[];                           // stand-in use only
 extern const TCHAR GUnnamedLogParam[];             // stand-in use only
@@ -148,28 +148,28 @@ class UObject
 {
 public:
     virtual ~UObject();
-    virtual void Pad04();
-    virtual void Pad08();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
     virtual void ConditionalRelease(INT Flag);     // 0x0c
     virtual void Destroy();                        // RVA 0x15ce0
-    virtual void Pad14();
-    virtual void Pad18();
-    virtual void Pad1C();
-    virtual void Pad20();
-    virtual void Pad24();
-    virtual void Pad28();
-    virtual void Pad2C();
-    virtual void Pad30();
-    virtual void Pad34();
-    virtual void Pad38();
-    virtual void Pad3C();
-    virtual void Pad40();
-    virtual void Pad44();
-    virtual void Pad48();
-    virtual void Pad4C();
-    virtual void Pad50();
-    virtual void Pad54();
-    virtual void Pad58();
+    virtual void VirtualSlot5();
+    virtual void VirtualSlot6();
+    virtual void VirtualSlot7();
+    virtual void VirtualSlot8();
+    virtual void VirtualSlot9();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot21();
+    virtual void VirtualSlot22();
     DWORD ObjectFields[9];                         // 0x04..0x28
     void Serialize(FArchive& Ar);                  // RVA 0x15f50
     static UBOOL StaticExec(const TCHAR* Cmd, FOutputDevice& Ar); // RVA 0x188e0
@@ -178,10 +178,10 @@ public:
 class USubsystem : public UObject, public FExec
 {
 public:
-    virtual void Pad5C();
-    virtual void Pad60();
-    virtual void Pad64();
-    virtual void Pad68();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
 };
 
 class UViewport : public UObject, public FOutputDevice
@@ -196,11 +196,11 @@ class UClient : public UObject
 {
 public:
     virtual void Flush(UBOOL AllowPrecache);       // 0x5c
-    virtual void Pad60();
-    virtual void Pad64();
-    virtual void Pad68();
-    virtual void Pad6C();
-    virtual void Pad70();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
     virtual UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar); // 0x74
     DWORD Field28;                                 // 0x28
     UViewport** Viewports;                         // 0x2c (TArray data)
@@ -345,8 +345,8 @@ public:
     UObject*    Field44;                           // 0x44
 
     virtual void Flush(UBOOL AllowPrecache);       // slot 27 (0x6c)
-    virtual void Pad70();
-    virtual void Pad74();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
     virtual UBOOL Key(UViewport* Viewport, INT Key, INT Unicode); // slot 30
     void Destroy();
     UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar);

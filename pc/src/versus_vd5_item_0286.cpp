@@ -37,9 +37,9 @@ class UnnamedClass30D7D8 : public UObject { public: virtual ~UnnamedClass30D7D8(
 // Secondary interface base at +0x28 (vtable 0x10c03e60); no destructor.
 class UnnamedInterface303E60 { public: virtual void InterfaceSlot0(); };
 
-struct UnnamedElem1A3370 { char Pad[16]; ~UnnamedElem1A3370(); };
-struct UnnamedElem279000 { char Pad[12]; ~UnnamedElem279000(); };
-struct UnnamedElem11EF20 { char Pad[12]; ~UnnamedElem11EF20(); };
+struct UnnamedElem1A3370 { char unk_0[16]; ~UnnamedElem1A3370(); };
+struct UnnamedElem279000 { char unk_0[12]; ~UnnamedElem279000(); };
+struct UnnamedElem11EF20 { char unk_0[12]; ~UnnamedElem11EF20(); };
 
 class UnnamedClass303DD0 : public UnnamedClass30D7D8, public UnnamedInterface303E60 {
 public:

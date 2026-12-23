@@ -14,7 +14,7 @@ struct FFrame;
 class UFunction;
 
 struct FStateFrame {
-    BYTE Pad[0x24];
+    BYTE unk_0[0x24];
     INT LatentAction;               // 0x24
 };
 
@@ -40,17 +40,17 @@ public:
 
 class AActor : public UObjectSlots {
 public:
-    BYTE Pad0[0xc - 4];
+    BYTE unk_4[0xc - 4];
     FStateFrame *StateFrame;        // 0x0c
-    BYTE Pad1[0xe0 - 0x10];
+    BYTE unk_10[0xe0 - 0x10];
     FRotator Rotation;              // 0xe0
-    BYTE Pad2[0x28c - 0xec];
+    BYTE unk_ec[0x28c - 0xec];
     FRotator DesiredRotation;       // 0x28c
-    BYTE Pad2b[0x2e8 - 0x298];
+    BYTE unk_298[0x2e8 - 0x298];
     DWORD Flags2E8;                 // 0x2e8, bit 0x8000 tested (name not recovered)
-    BYTE Pad3[4];
+    BYTE unk_2ec[4];
     DWORD Flags2F0;                 // 0x2f0, bit 0x40 tested (name not recovered)
-    BYTE Pad4[0x2fc - 0x2f4];
+    BYTE unk_2f4[0x2fc - 0x2f4];
 };
 
 
@@ -68,7 +68,7 @@ public:
 // Unnamed ASPlayerController members; ResolveTarget is slot 79 of its vtable.
 class ASPlayerController : public AController {
 public:
-    BYTE Pad6[0x504 - 0x300];
+    BYTE unk_300[0x504 - 0x300];
     AActor *ResolvedTarget;         // 0x504
     AController *TargetController;  // 0x508
     void eventTargetChanged(AActor *NewTarget);

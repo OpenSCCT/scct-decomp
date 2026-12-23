@@ -85,7 +85,7 @@ class UObject
 {
 public:
     virtual void Slot00();
-    BYTE Pad04[0x20 - 0x04];
+    BYTE unk_4[0x20 - 0x04];
     FName Name;             // +0x20
     UClass *Class;          // +0x24
     const TCHAR *GetName() const { return *Name; }
@@ -102,7 +102,7 @@ public:
     SWORD ArrayDim;         // +0x30
     SWORD ElementSize;      // +0x32
     DWORD PropertyFlags;    // +0x34
-    BYTE Pad38[4];
+    BYTE unk_38[4];
     INT Offset;             // +0x3c
     virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
     virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08();
@@ -125,7 +125,7 @@ public:
 class UClass : public UStruct
 {
 public:
-    BYTE Pad34[0x88 - 0x34];
+    BYTE unk_34[0x88 - 0x34];
     DWORD ClassFlags;       // +0x88
 };
 

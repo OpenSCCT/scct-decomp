@@ -5,7 +5,7 @@
 class UnnamedClass_4bc0
 {
 public:
-    char Pad00[0x24];
+    char unk_0[0x24];
     UnnamedClass_4bc0* Children; // +0x24
     UnnamedClass_4bc0* Next;     // +0x28
 

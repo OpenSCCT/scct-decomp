@@ -64,20 +64,20 @@ template<class T> INT TArray<T>::AddUniqueItem(const T &Item)
 
 struct FClipVertex
 {
-    BYTE Pad[0x1c];
+    BYTE unk_0[0x1c];
     BYTE Outcode;
 };
 
 struct FClipVertexData  // 0x34 bytes
 {
-    BYTE Pad[0x34];
+    BYTE unk_0[0x34];
 };
 
 struct UnnamedClipper_c82f0
 {
-    BYTE Pad0[8];
+    BYTE unk_0[8];
     BYTE *SharedVerts;              // 0x08, negative indices count back from here (0x20-byte entries)
-    BYTE Pad1[8];
+    BYTE unk_c[8];
     TArray<FClipVertexData> Verts;  // 0x14
     TArray<INT> Indices;            // 0x20
 

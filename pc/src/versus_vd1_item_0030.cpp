@@ -154,7 +154,7 @@ class WWindow : public FCommandTarget
 {
 public:
 	HWND hWnd;
-	BYTE Pad08[0x38];                                            // WWindow is 0x40 bytes here
+	BYTE unk_8[0x38];                                            // WWindow is 0x40 bytes here
 	virtual ~WWindow();
 	virtual void V02(); virtual void V03(); virtual void V04(); virtual void V05();
 	virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();

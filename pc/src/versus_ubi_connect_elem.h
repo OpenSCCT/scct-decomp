@@ -12,6 +12,7 @@
 
 #include "versus_cl_message.h"
 #include "versus_ubi_fifo.h"
+#include "versus_ubi_rsa_keys.h"
 
 void __cdecl UbiDebugPrint( const char* Format, ... );
 void __stdcall ResolveAddress( const char* Name, unsigned int* Address );
@@ -72,11 +73,6 @@ public:
     bool RemoveSent( int SentSize );
 
     short Total;
-};
-
-// UbiRsaPublicKey: a public key as it goes over the network.
-struct UbiRsaPublicKey {
-    unsigned char Bytes[0x104];
 };
 
 // UbiSessionKey: the bytes of the key both ends of a connection share.

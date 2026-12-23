@@ -24,9 +24,9 @@ extern FLOAT OctreeChildScale_118170; // constant at 0x10c10a10 (0.5)
 
 class AActor {
 public:
-    char Pad000[0xc8];
+    char unk_0[0xc8];
     FBoxMinMax Bounds;          // 0xc8
-    char Pad0e0[0x1ec - 0xe0];
+    char unk_e0[0x1ec - 0xe0];
     INT HashCount;              // 0x1ec
 };
 

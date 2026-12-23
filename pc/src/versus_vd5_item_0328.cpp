@@ -33,7 +33,7 @@ public:
 // convention; they belong to work item 0351.
 class UnnamedRenderTarget_112180 {
 public:
-    BYTE Pad0[0x10];
+    BYTE unk_0[0x10];
     FRenderInterface *RI;
     __declspec(noinline) void Begin();
     __declspec(noinline) void End();
@@ -43,12 +43,12 @@ void UnnamedRenderTarget_112180::End() { RI->SetViewport(0, 0, 0, 0); RI->PopSta
 
 // Neutral name: the canvas-like object passed to slots 27 and 28.
 struct UnnamedCanvas_10c520 {
-    BYTE Pad0[0x3c];
+    BYTE unk_0[0x3c];
     INT Field3C;
     INT Field40;
-    INT Pad44;
+    INT unk_44;
     BYTE Field48;
-    BYTE Pad49[0x7c - 0x49];
+    BYTE unk_49[0x7c - 0x49];
     UnnamedRenderTarget_112180 *Target;
 };
 
@@ -71,7 +71,7 @@ public:
 
 // Neutral name: the global object at 0x10c75e94.
 struct UnnamedMagmaManager {
-    BYTE Pad0[0x10];
+    BYTE unk_0[0x10];
     FQueuedKeyVector Queue;
 };
 extern UnnamedMagmaManager *GMagmaManager;
@@ -89,7 +89,7 @@ public:
     virtual UBOOL InputEvent(INT Key, INT Action, FLOAT Delta);
 };
 struct UnnamedEngine_923c4 {
-    BYTE Pad0[0x44];
+    BYTE unk_0[0x44];
     UnnamedInputHandler *Handler;
 };
 extern UnnamedEngine_923c4 *GEngine_923c4;
@@ -143,7 +143,7 @@ public:
     virtual UBOOL KeyPressed(INT Key, FLOAT Delta);
     virtual UBOOL KeyHeld(INT Key, FLOAT Delta);
     virtual UBOOL KeyReleased(INT Key, FLOAT Delta);
-    BYTE Pad4[0x30];
+    BYTE unk_4[0x30];
     DWORD Flags34;
 };
 

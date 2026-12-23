@@ -149,13 +149,13 @@ class UEngine : public UObject, public FExec {
 
 class ULevel : public UObject {
 public:
-    BYTE Pad28[0xf0 - 0x28];
+    BYTE unk_28[0xf0 - 0x28];
     UEngine *Engine; // 0xf0
 };
 
 class AActor : public UObject {
 public:
-    BYTE Pad28[0x1a4 - 0x28];
+    BYTE unk_28[0x1a4 - 0x28];
     ULevel *XLevel; // 0x1a4
     ULevel *GetLevel() const { return XLevel; }
     UBOOL IsA(UClass *SomeBase) const
@@ -180,9 +180,9 @@ template <class T> T *Cast(UObject *Src)
 
 class APlayerController : public AController {
 public:
-    BYTE Pad1a8[0x4a4 - 0x1a8];
+    BYTE unk_1a8[0x4a4 - 0x1a8];
     UPlayer *Player;            // 0x4a4
-    BYTE Pad4a8[0x504 - 0x4a8];
+    BYTE unk_4a8[0x504 - 0x4a8];
     AActor *ViewTarget;         // 0x504
     AController *RealViewTarget; // 0x508
 

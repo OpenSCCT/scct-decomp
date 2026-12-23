@@ -152,7 +152,7 @@ class AActor
 {
 public:
     FMatrix WorldToLocal() const;                       // retail 0x9e3b0 (this in EAX)
-    char Pad00[0x70];
+    char unk_0[0x70];
     FLOAT Coeffs[16];
     FVector DrawScale3D;                                // 0xb0
 };
@@ -162,7 +162,7 @@ struct FESBParticle    // 72 bytes
 {
     INT Flags;
     FVector Location;
-    char Pad10[0x38];
+    char unk_10[0x38];
 };
 
 class UESBPatch
@@ -183,9 +183,9 @@ public:
     virtual void AddImpulse(INT Index, const FVector &Impulse);   // slot 48
     virtual void VirtualSlot49(); virtual void VirtualSlot50();
     virtual void ApplyBlast(const FVector &Origin, FLOAT Unused);  // slot 51
-    char Pad04[0x50];
+    char unk_4[0x50];
     AActor *Owner;                    // 0x54
-    char Pad58[0x18];
+    char unk_58[0x18];
     TArray<FESBParticle> Particles;   // 0x70
 };
 

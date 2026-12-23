@@ -205,7 +205,7 @@ struct UnnamedPart_1126e0 {
 struct UnnamedRecord_869e0 {
     UnnamedRecord_869e0();
     _WORD Words[9];             // +0x00
-    _WORD Pad12;
+    _WORD unk_12;
     UnnamedPart_86620 Part1;    // +0x14
     UnnamedPart_1126e0 Part2;   // +0x40
 };
@@ -317,9 +317,9 @@ UnnamedPart_1126e0::UnnamedPart_1126e0()
 }
 struct UnnamedGroup_82440 {
     DWORD A;
-    INT Pad04;
+    INT unk_4;
     FString Name;               // +0x08
-    INT Pad14[2];
+    INT unk_14[2];
     DWORD B;                    // +0x1c
     TArray<UnnamedRecord_869e0> Records;  // +0x20
 };
@@ -337,7 +337,7 @@ FArchive &Driver_86910(FArchive &Ar, UnnamedGroup_82440 *G)
     return Ar;
 }
 struct UnnamedHolder_823e4 {
-    INT Pad[0x3d];
+    INT unk_0[0x3d];
     TArray<INT> First;          // +0xf4
     TArray<INT> Second;         // +0x100
     DWORD Value;

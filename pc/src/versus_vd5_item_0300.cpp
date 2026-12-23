@@ -12,7 +12,7 @@ class UFont;
 class UCanvas
 {
 public:
-    char Pad[0x2c];
+    char unk_0[0x2c];
     FLOAT OrgX, OrgY;       // 0x2c
     FLOAT ClipX, ClipY;     // 0x34
     FLOAT CurX, CurY;       // 0x3c
@@ -38,7 +38,7 @@ class UClass;
 class UObject
 {
 public:
-    char Pad00[0x24];
+    char unk_0[0x24];
     UClass* Class;                  // 0x24
     UObject* SuperField;            // 0x28 (UField)
     UBOOL IsA(UClass* SomeBase);    // retail 0x10904bc0
@@ -59,7 +59,7 @@ class UMaterial : public UObject {};
 class UFinalBlend : public UMaterial
 {
 public:
-    char Pad2C[0x4c - 0x2c];
+    char unk_2c[0x4c - 0x2c];
     UMaterial* Material;            // 0x4c
     BYTE FrameBufferBlending;       // 0x50
     DWORD ZWrite : 1;               // 0x54
@@ -122,7 +122,7 @@ public:
 class UnnamedRefHolder_1a50
 {
 public:
-    char Pad[0x28];
+    char unk_0[0x28];
     FArray Refs;                    // 0x28
     void AddRef(void* Ref);
 };
@@ -146,9 +146,9 @@ extern UFinalBlend* CanvasStyleMaterial_FinalBlend; // 0x10c923d0
 class UCanvasStyle
 {
 public:
-    char Pad[0x48];
+    char unk_0[0x48];
     BYTE Style;                                 // 0x48
-    char Pad49[0x7c - 0x49];
+    char unk_49[0x7c - 0x49];
     UnnamedCanvasUtil_1c60* Util;               // 0x7c
     UMaterial* GetStyleMaterial(UMaterial* Material);
 };

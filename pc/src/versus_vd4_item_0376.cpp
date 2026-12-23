@@ -48,7 +48,7 @@ public:
 // Element of the +0x38 array (unidentified).
 struct UnnamedElement_a7bf30
 {
-    INT Pad[4];
+    INT unk_0[4];
     ~UnnamedElement_a7bf30();
 };
 

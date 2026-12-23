@@ -6,7 +6,7 @@ typedef unsigned long DWORD;
 
 struct UnnamedActor_11aa20
 {
-    char Pad0[0x2e8];
+    char unk_0[0x2e8];
     DWORD Flags2E8; // bit 0x8000 marks the entry for removal (likely bDeleteMe)
 };
 
@@ -41,17 +41,17 @@ INT __fastcall CompactActorList_11aa20(FArray *List, INT Out)
     return 0;
 }
 
-struct FListPad { FArray A; INT Pad; };
+struct FListPad { FArray A; INT unk_c; };
 
 struct UnnamedOwner_11aa80
 {
-    char Pad0[0x2c];
+    char unk_0[0x2c];
     FArray MainList;          // 0x2c
-    char Pad38[0x5c - 0x38];
+    char unk_38[0x5c - 0x38];
     FListPad Lists[9];        // 0x5c .. 0xec, stride 0x10
-    char PadEC[0x138 - 0xec];
+    char unk_ec[0x138 - 0xec];
     DWORD DirtyFlags;         // 0x138
-    char Pad13C[0x3a5c - 0x13c];
+    char unk_13c[0x3a5c - 0x13c];
     INT MainListStart;        // 0x3a5c
 
     void CleanLists();

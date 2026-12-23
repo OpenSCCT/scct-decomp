@@ -64,14 +64,14 @@ public:
 class UCanvas : public UObject
 {
 public:
-    BYTE Pad04[0x34 - 0x04];
+    BYTE unk_4[0x34 - 0x04];
     FLOAT ClipX;    // 0x34 (scaled by the ScreenPercent variant)
     FLOAT ClipY;    // 0x38
     FLOAT CurX;     // 0x3c
     FLOAT CurY;     // 0x40
-    BYTE Pad44[4];
+    BYTE unk_44[4];
     BYTE Unk48;     // 0x48
-    BYTE Pad49[7];
+    BYTE unk_49[7];
     DWORD Unk50;    // 0x50
 
     void DrawTile(UMaterial *Mat, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U, FLOAT V,

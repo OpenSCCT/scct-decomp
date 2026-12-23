@@ -6,7 +6,7 @@ struct Handler { Notify *methods; };
 struct Widget {
     unsigned prefix[11];
     struct Handler *handler;
-    unsigned char padding[164];
+    unsigned char unk_30[164];
     unsigned char bit0 : 1, enabled : 1, bit2 : 1, bit3 : 1, bit4 : 1;
 };
 

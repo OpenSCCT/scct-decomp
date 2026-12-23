@@ -133,7 +133,7 @@ public:
 class UGameEngine : public UObject
 {
 public:
-	DWORD Pad[2];
+	DWORD unk_28[2];
 	UClient* Client;   // 0x30
 	UBOOL InputEvent(UViewport* Viewport, EInputKey iKey, EInputAction State, FLOAT Delta);
 };

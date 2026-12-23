@@ -134,7 +134,7 @@ class FUnnamedEntry_34
 public:
     UObject* Object;                    // +00
     FUnnamedEntryArray Array;           // +04
-    INT Pad[9];                         // +10
+    INT unk_10[9];                         // +10
     __declspec(noinline) FUnnamedEntry_34() {}
     __declspec(noinline) ~FUnnamedEntry_34() {}
     friend FArchive& operator<<(FArchive& Ar, FUnnamedEntry_34& E);
@@ -241,11 +241,11 @@ FArchive& operator<<(FArchive& Ar, FCompactIndex& I)
 // retail's register convention (Ar in ESI, entry in EAX).
 FArchive& operator<<(FArchive& Ar, FUnnamedEntry_34& E)
 {
-    Ar << E.Object << E.Pad[0] << E.Pad[1];
+    Ar << E.Object << E.unk_10[0] << E.unk_10[1];
     if (Ar.Ver() >= 91)
-        Ar << E.Pad[8];
+        Ar << E.unk_10[8];
     if (Ar.Ver() >= 107)
-        Ar << E.Pad[2] << E.Pad[3] << E.Pad[4] << E.Pad[5];
+        Ar << E.unk_10[2] << E.unk_10[3] << E.unk_10[4] << E.unk_10[5];
     return Ar;
 }
 // Scaffolding driver: retail callers pass Ar and the record on the stack.

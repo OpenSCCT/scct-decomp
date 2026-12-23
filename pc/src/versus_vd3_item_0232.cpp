@@ -52,7 +52,7 @@ public:
     virtual void Slot33();
     virtual void Slot34();
     virtual void Slot35();
-    BYTE Pad04[0x24 - 0x04];
+    BYTE unk_4[0x24 - 0x04];
     UClass *Class;          // +0x24
 };
 class UField : public UObject
@@ -70,14 +70,14 @@ public:
 class UClass : public UStruct
 {
 public:
-    BYTE Pad34[0x88 - 0x34];
+    BYTE unk_34[0x88 - 0x34];
     DWORD ClassFlags;       // +0x88
 };
 
 class UProperty : public UField
 {
 public:
-    BYTE Pad30[0x3c - 0x30];
+    BYTE unk_30[0x3c - 0x30];
     INT Offset;             // +0x3c
     // vtable +0x90 (slot 36)
     virtual void CopyCompleteValue(void *Dest, void *Src, UObject *Obj);
@@ -86,7 +86,7 @@ public:
 class UStructProperty : public UProperty
 {
 public:
-    BYTE Pad40[0x58 - 0x40];
+    BYTE unk_40[0x58 - 0x40];
     UStruct *Struct;        // +0x58
     UStructProperty() {}
     virtual void CopyCompleteValue(void *Dest, void *Src, UObject *Obj);

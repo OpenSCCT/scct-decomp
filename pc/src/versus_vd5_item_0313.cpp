@@ -54,18 +54,18 @@ void Touch(void *);  // stand-in body helper only
 // bodies are stand-ins, not matches. Retail's own destructors have exception
 // frames (this on the stack); the one at 0xa8a40 takes this in EAX.
 struct UnnamedMember { INT Value; ~UnnamedMember(); };
-struct UnnamedElement_34 { BYTE Pad[0x34]; ~UnnamedElement_34(); };  // dtor RVA 0xa4770 (this in ECX)
-struct UnnamedElement_38 { INT Pad0; UnnamedMember A; BYTE Pad8[0x28]; UnnamedMember B; INT Pad34; ~UnnamedElement_38(); };  // dtor RVA 0xa8c70
-struct UnnamedElement_70 { INT Pad0; UnnamedMember A; BYTE Pad8[0x28]; UnnamedMember B; BYTE Pad34[0x3c]; ~UnnamedElement_70(); };  // dtor RVA 0xa8d90
-struct UnnamedElement_a4 { INT Pad0; UnnamedMember A; BYTE Pad8[0x28]; UnnamedMember B; BYTE Pad34[0x70]; ~UnnamedElement_a4(); };  // dtor RVA 0xa9000
-struct UnnamedElement_5c { BYTE Pad[0x5c]; ~UnnamedElement_5c(); };  // dtor RVA 0xa8a40 (this in EAX)
+struct UnnamedElement_34 { BYTE unk_0[0x34]; ~UnnamedElement_34(); };  // dtor RVA 0xa4770 (this in ECX)
+struct UnnamedElement_38 { INT unk_0; UnnamedMember A; BYTE unk_8[0x28]; UnnamedMember B; INT unk_34; ~UnnamedElement_38(); };  // dtor RVA 0xa8c70
+struct UnnamedElement_70 { INT unk_0; UnnamedMember A; BYTE unk_8[0x28]; UnnamedMember B; BYTE unk_34[0x3c]; ~UnnamedElement_70(); };  // dtor RVA 0xa8d90
+struct UnnamedElement_a4 { INT unk_0; UnnamedMember A; BYTE unk_8[0x28]; UnnamedMember B; BYTE unk_34[0x70]; ~UnnamedElement_a4(); };  // dtor RVA 0xa9000
+struct UnnamedElement_5c { BYTE unk_0[0x5c]; ~UnnamedElement_5c(); };  // dtor RVA 0xa8a40 (this in EAX)
 // 0x2c-byte element owning a raw allocation at +0x20, freed (not cleared)
 // by its inline destructor.
 struct UnnamedElement_2c
 {
-    BYTE Pad[0x20];
+    BYTE unk_0[0x20];
     void *Buffer;
-    BYTE Pad24[0x8];
+    BYTE unk_24[0x8];
     ~UnnamedElement_2c()
     {
         if (Buffer)
@@ -76,7 +76,7 @@ struct UnnamedElement_2c
 __declspec(noinline) UnnamedElement_38::~UnnamedElement_38() {}
 __declspec(noinline) UnnamedElement_70::~UnnamedElement_70() {}
 __declspec(noinline) UnnamedElement_a4::~UnnamedElement_a4() {}
-__declspec(noinline) UnnamedElement_5c::~UnnamedElement_5c() { Touch(Pad + 4); Touch(Pad + 8); }
+__declspec(noinline) UnnamedElement_5c::~UnnamedElement_5c() { Touch(unk_0 + 4); Touch(unk_0 + 8); }
 
 // RVA 0x109630
 template void TArray<UnnamedElement_34>::Empty(INT);

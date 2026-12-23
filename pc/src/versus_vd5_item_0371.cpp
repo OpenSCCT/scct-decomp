@@ -5,7 +5,7 @@ typedef int INT;
 
 struct UnnamedClass_118000
 {
-    char Pad[0x2c];
+    char unk_0[0x2c];
     INT *Data;
     INT  Num;
 

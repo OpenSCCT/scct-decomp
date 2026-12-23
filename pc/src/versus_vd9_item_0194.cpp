@@ -80,7 +80,7 @@ public:
 class UnnamedClass_e3610
 {
 public:
-    BYTE Pad[0x28];
+    BYTE unk_0[0x28];
     TArray<FString> Items; // +0x28
     INT MoveMatchToFront(INT Start, INT Number);
 };
@@ -129,14 +129,14 @@ public:
 class UClient
 {
 public:
-    BYTE Pad[0x38];
+    BYTE unk_0[0x38];
     URenderDevice *RenDev; // +0x38
 };
 
 class UEngine
 {
 public:
-    BYTE Pad[0x28];
+    BYTE unk_0[0x28];
     UClient *Client; // +0x28
 };
 extern UEngine *GEngine; // 0x10c9245c
@@ -164,7 +164,7 @@ struct FColor
 class FSolidColorTexture : public FRenderResource
 {
 public:
-    DWORD Pad[2];
+    DWORD unk_c[2];
     __declspec(noinline) FSolidColorTexture(FColor InColor);
 };
 
@@ -180,10 +180,10 @@ public:
 class UShadowBitmapMaterial : public UBitmapMaterial
 {
 public:
-    BYTE Pad[0x60];
+    BYTE unk_4[0x60];
     FRenderResource *ShadowTexture;  // +0x64
     FRenderResource *ShadowTexture2; // +0x68
-    BYTE Pad2[0x18];
+    BYTE unk_6c[0x18];
     DWORD Flags;                     // +0x84
     void Destroy();
     virtual FRenderResource *GetRenderInterface();
@@ -247,7 +247,7 @@ class UnnamedOwner_e3950
 {
 public:
     virtual void Slot0();
-    DWORD Pad[4];
+    DWORD unk_4[4];
     UnnamedInterface_e3950 *Interface; // +0x14
 };
 
@@ -264,12 +264,12 @@ public:
     virtual void Slot0();
     DWORD A;          // +0x04
     DWORD B;          // +0x08
-    DWORD Pad0C;      // +0x0c
+    DWORD unk_c;      // +0x0c
     DWORD Kind;       // +0x10
     void *Inner;      // +0x14
-    DWORD Pad18;      // +0x18
+    DWORD unk_18;     // +0x18
     DWORD C;          // +0x1c
-    DWORD Pad20[2];   // +0x20
+    DWORD unk_20[2];  // +0x20
     UnnamedBase_e3950() { A = 0; B = 0; C = 0; }
 };
 

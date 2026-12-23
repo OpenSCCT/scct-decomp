@@ -56,7 +56,7 @@ struct FFieldHash {
 class UStruct : public UObject {
 public:
     UStruct *SuperField;            // +0x28
-    unsigned char Pad2C[0x80 - 0x2c];
+    unsigned char unk_2c[0x80 - 0x2c];
     FFieldHash FieldHash;           // +0x80
 
     UBOOL IsChildOf(const UStruct *SomeBase) const;
@@ -102,7 +102,7 @@ class UnnamedClass30CE60 : public UnnamedClass30D6A0 {
 public:
     struct Member30 { ~Member30(); };  // destroyed by 0x1ef20
     virtual ~UnnamedClass30CE60();
-    unsigned char Pad28[0x30 - 0x28];
+    unsigned char unk_28[0x30 - 0x28];
     Member30 Field30;
 };
 UnnamedClass30CE60::~UnnamedClass30CE60() { ConditionalDestroy(); }

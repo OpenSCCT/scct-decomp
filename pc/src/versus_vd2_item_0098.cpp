@@ -107,7 +107,7 @@ public:
 class UClass : public UStruct
 {
 public:
-    BYTE Pad34[0x88 - 0x34];
+    BYTE unk_34[0x88 - 0x34];
     DWORD ClassFlags;       // +0x88
     UClass *GetSuperClass() const { return (UClass *)SuperField; }
 };
@@ -134,7 +134,7 @@ public:
 class UStructProperty : public UProperty
 {
 public:
-    BYTE Pad40[0x58 - 0x40];
+    BYTE unk_40[0x58 - 0x40];
     UStruct *Struct;        // +0x58
     static UClass PrivateStaticClass;   // 0x10cc9448
     static UClass *StaticClass() { return &PrivateStaticClass; }

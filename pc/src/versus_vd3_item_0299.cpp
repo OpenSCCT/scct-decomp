@@ -67,9 +67,9 @@ class UD3DRenderDevice;
 struct FD3DDeferredState
 {
     UD3DRenderDevice *RenDev;                   // +0x000
-    char Pad004[0x4c8 - 0x4];
+    char unk_4[0x4c8 - 0x4];
     DWORD DirtyFlags;                           // +0x4c8 (neutral)
-    char Pad4cc[0xe34 - 0x4cc];
+    char unk_4cc[0xe34 - 0x4cc];
     IDirect3DBaseTexture8 *Textures[8];         // +0xe34 (neutral)
 
     inline void SetTexture(DWORD Stage, IDirect3DBaseTexture8 *Texture);
@@ -79,18 +79,18 @@ struct FD3DDeferredState
 class UD3DRenderDevice
 {
 public:
-    char Pad0[0x41d4];
+    char unk_0[0x41d4];
     DWORD NumTextureStages;                     // +0x41d4 (neutral)
-    char Pad41d8[0x46a4 - 0x41d8];
+    char unk_41d8[0x46a4 - 0x41d8];
     IDirect3DDevice8 *Direct3DDevice8;          // +0x46a4
-    char Pad46a8[0x2fb58 - 0x46a8];
+    char unk_46a8[0x2fb58 - 0x46a8];
     FD3DDeferredState DeferredState;            // +0x2fb58
 };
 
 class UnnamedRenderInterface_7b350
 {
 public:
-    char Pad0[0x108];
+    char unk_0[0x108];
     UD3DRenderDevice *RenDev;                   // +0x108
 
     void UnbindTextures();

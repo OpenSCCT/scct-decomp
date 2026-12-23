@@ -61,7 +61,7 @@ public:
     virtual void Slot44(); virtual void Slot48(); virtual void Slot4c();
     virtual void Slot50(); virtual void Slot54(); virtual void Slot58();
     virtual void Slot5c();                                  // +0x5c
-    INT Pad04[10];
+    INT unk_4[10];
 };
 
 // Parent class, unidentified: Destroy at RVA 0x915ce0, Serialize at 0x915f50.
@@ -78,9 +78,9 @@ class UnnamedClass_ef160 : public UnnamedBase_915f50
 public:
     TArray<UObject *> Objects;   // +0x2c
     UObject *Object38;           // +0x38
-    INT Pad3c;
+    INT unk_3c;
     UObject *Object40;           // +0x40
-    INT Pad44[13];
+    INT unk_44[13];
     UObject *Object78;           // +0x78
     UObject *Object7c;           // +0x7c
 

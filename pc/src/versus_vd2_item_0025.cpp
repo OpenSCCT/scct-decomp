@@ -30,7 +30,7 @@ struct UnnamedObject_5f90
 {
     void* const* VfTable;      // 0x00
     void* const* VfTable2;     // 0x04
-    DWORD Pad08[0x12];
+    DWORD unk_8[0x12];
     DWORD Field50;             // 0x50
     DWORD Field54;             // 0x54
     DWORD Array[3];            // 0x58 (TArray-like: data, num, max)
@@ -85,9 +85,9 @@ struct UnnamedClass_6000
     DWORD Field08;
     DWORD Field0C;
     DWORD Flags;               // 0x10
-    DWORD Pad14[10];
+    DWORD unk_14[10];
     void* const* VfTable2;     // 0x3c
-    DWORD Pad40[0x31];
+    DWORD unk_40[0x31];
     UnnamedObject_5f90 Sub;    // 0x104
     __declspec(dllimport) void Destroy();
 };
@@ -147,9 +147,9 @@ void __stdcall UnnamedClass_6000_Destructor(UnnamedClass_6000_Frame Frame)
 struct UnnamedBase_5ca0
 {
     void* const* VfTable;      // 0x00
-    DWORD Pad04[14];
+    DWORD unk_4[14];
     void* const* VfTable2;     // 0x3c
-    DWORD Pad40[0x31];
+    DWORD unk_40[0x31];
     UnnamedBase_5ca0(DWORD A) { UnnamedBase_5ca0_Construct((UnnamedClass_6000*)this, A); }
     ~UnnamedBase_5ca0() { UnnamedBase_5c20_Destructor((UnnamedClass_6000*)this); }
 };

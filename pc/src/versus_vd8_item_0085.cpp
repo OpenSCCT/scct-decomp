@@ -93,19 +93,19 @@ class UPrimitive;
 class AActor
 {
 public:
-    BYTE Pad00[0x80];
+    BYTE unk_0[0x80];
     FVector Location;          // 0x80
-    BYTE Pad8C[0xb0 - 0x8c];
+    BYTE unk_8c[0xb0 - 0x8c];
     FVector DrawScale3D;       // 0xb0
     FVector PrePivot;          // 0xbc
-    BYTE PadC8[0xe0 - 0xc8];
+    BYTE unk_c8[0xe0 - 0xc8];
     FRotator Rotation;         // 0xe0
-    BYTE PadEC[0x23c - 0xec];
+    BYTE unk_ec[0x23c - 0xec];
     FLOAT DrawScale;           // 0x23c
-    BYTE Pad240[0x268 - 0x240];
+    BYTE unk_240[0x268 - 0x240];
     FLOAT CollisionRadius;     // 0x268
     FLOAT CollisionHeight;     // 0x26c
-    BYTE Pad270[0x2f0 - 0x270];
+    BYTE unk_270[0x2f0 - 0x270];
     DWORD bUseCylinderCollision_Pad : 21;
     DWORD bUseCylinderCollision : 1; // 0x2f0 bit 21 (0x200000)
 
@@ -127,7 +127,7 @@ class UPrimitive
 {
 public:
     virtual ~UPrimitive();
-    BYTE Pad04[0x28 - 0x04];
+    BYTE unk_4[0x28 - 0x04];
     FBox BoundingBox;          // 0x28
 
     virtual UBOOL PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Point, const FVector &Extent, DWORD ExtraNodeFlags);
@@ -138,21 +138,21 @@ public:
 class UStaticMesh : public UPrimitive
 {
 public:
-    BYTE Pad40[0x60 - 0x40];
+    BYTE unk_40[0x60 - 0x40];
     void *Field60;             // 0x60
-    BYTE Pad64[0xe8 - 0x64];
+    BYTE unk_64[0xe8 - 0x64];
     void *FieldE8;             // 0xe8
-    BYTE PadEC[0xf0 - 0xec];
+    BYTE unk_ec[0xf0 - 0xec];
     void *FieldF0;             // 0xf0
-    BYTE PadF4[0xf8 - 0xf4];
+    BYTE unk_f4[0xf8 - 0xf4];
     void *FieldF8;             // 0xf8
-    BYTE PadFC[0x10c - 0xfc];
+    BYTE unk_fc[0x10c - 0xfc];
     void *Field10C;            // 0x10c
-    BYTE Pad110[0x124 - 0x110];
+    BYTE unk_110[0x124 - 0x110];
     void *Field124;            // 0x124
-    BYTE Pad128[0x12c - 0x128];
+    BYTE unk_128[0x12c - 0x128];
     void *Field12C;            // 0x12c
-    BYTE Pad130[0x134 - 0x130];
+    BYTE unk_130[0x134 - 0x130];
     void *Field134;            // 0x134
     DWORD CollisionFlags138;   // 0x138
 

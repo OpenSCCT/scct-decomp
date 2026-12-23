@@ -321,7 +321,7 @@ FArchive &Driver_c0f50(FArchive &Ar, char *Owner)
 }
 struct FDriverOwner_c1060
 {
-    BYTE Pad[0x30];
+    BYTE unk_0[0x30];
     TArray<FUnnamedRecord_c1060> Records;
     void Serialize(FArchive &Ar) { Ar << Records; Ar << Records; }
 };

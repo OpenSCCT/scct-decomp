@@ -94,16 +94,16 @@ public:
 
 class UD3DRenderDevice {
 public:
-    char PadA[0xb0];
+    char unk_0[0xb0];
     FD3DResource *ResourceList;                   // +0xb0
     FD3DResource *ResourceHash[4096];             // +0xb4
-    char Pad1[0x40d8 - 0x40b4];
+    char unk_40b4[0x40d8 - 0x40b4];
     INT UseHardwareTL;                            // +0x40d8 (neutral)
-    char Pad1b[0x4110 - 0x40dc];
+    char unk_40dc[0x4110 - 0x40dc];
     INT UseNPatches;                              // +0x4110 (neutral)
-    char Pad1c[0x46a4 - 0x4114];
+    char unk_4114[0x46a4 - 0x4114];
     IDirect3DDevice8 *Direct3DDevice8;            // +0x46a4
-    char Pad2[0x2fb58 - 0x46a8];
+    char unk_46a8[0x2fb58 - 0x46a8];
     FD3DDeferredState DeferredState;              // +0x2fb58
 };
 

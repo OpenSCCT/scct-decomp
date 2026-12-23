@@ -116,7 +116,7 @@ class UObject
 {
 public:
     virtual ~UObject();
-    INT Pad[8];
+    INT unk_4[8];
     UClass *Class;
 };
 class UField : public UObject

@@ -6,13 +6,13 @@ typedef unsigned char BYTE;
 
 struct UnnamedSettings_f24e0
 {
-    char Pad00[0x34];
+    char unk_0[0x34];
     INT Value34;           // +0x34
 };
 
 struct UnnamedGlobal_f24e0
 {
-    char Pad00[0x7c];
+    char unk_0[0x7c];
     INT LevelBias[9];      // +0x7c, indexed by owner byte at +0xb8
     UnnamedSettings_f24e0 *Settings;   // +0xa0
 };
@@ -21,11 +21,11 @@ extern UnnamedGlobal_f24e0 *GUnnamed_10c9245c;
 
 struct UnnamedOwner_f3ce0
 {
-    char Pad00[0x90];
+    char unk_0[0x90];
     INT Bias;              // +0x90
     INT MinLevel;          // +0x94
     INT MaxLevel;          // +0x98
-    char Pad9C[0xb8 - 0x9c];
+    char unk_9c[0xb8 - 0x9c];
     BYTE Group;            // +0xb8
 };
 
@@ -60,7 +60,7 @@ public:
     virtual INT GetUSize();   // +0x1c
     virtual INT GetVSize();   // +0x20
 
-    char Pad04[8];
+    char unk_4[8];
     UnnamedOwner_f3ce0 *Owner;   // +0x0c
 
     INT ComputeLevel();

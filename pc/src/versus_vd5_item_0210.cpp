@@ -282,16 +282,16 @@ public:
     virtual void Flush();              // slot 28 (+0x70)
 };
 struct UnnamedOwner_e77d0 {
-    BYTE Pad00[0x40];
+    BYTE unk_0[0x40];
     UnnamedSink_e77d0 *Sink;           // +0x40
 };
-struct UnnamedInner_e77d0 { BYTE Pad00[0x10]; INT Value; };
-struct UnnamedMid_e77d0 { BYTE Pad00[0x24]; UnnamedInner_e77d0 *Inner; };
-struct ALevelInfo_e77d0 { BYTE Pad00[0x4dc]; UnnamedMid_e77d0 *Mid; };
+struct UnnamedInner_e77d0 { BYTE unk_0[0x10]; INT Value; };
+struct UnnamedMid_e77d0 { BYTE unk_0[0x24]; UnnamedInner_e77d0 *Inner; };
+struct ALevelInfo_e77d0 { BYTE unk_0[0x4dc]; UnnamedMid_e77d0 *Mid; };
 struct ULevel_e77d0 {
-    BYTE Pad00[0x10];
+    BYTE unk_0[0x10];
     INT Value;                         // +0x10
-    BYTE Pad14[0x2c - 0x14];
+    BYTE unk_14[0x2c - 0x14];
     ALevelInfo_e77d0 **Actors;         // +0x2c (Actors TArray data)
 };
 extern INT GCounter_e77d0;             // 0x10c925a4

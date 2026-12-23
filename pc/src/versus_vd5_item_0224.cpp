@@ -24,7 +24,7 @@ template<class T> struct TArray {
 
 class UnnamedClass_eef50 {
 public:
-    char Pad00[0x2c];
+    char unk_0[0x2c];
     TArray<UnnamedChild_eef50 *> Children; // 0x2c
     UnnamedChild_eef50 *Primary;           // 0x38
     void UpdateAll();

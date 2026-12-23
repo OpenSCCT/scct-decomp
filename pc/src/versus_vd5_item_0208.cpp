@@ -68,7 +68,7 @@ public:
     FVector Base;          // 0x00
     FVector Normal;        // 0x0c
     FVector Vertex[16];    // 0x18
-    _WORD Pad_d8[4];       // 0xd8
+    _WORD unk_d8[4];       // 0xd8
     _WORD NumVertices;     // 0xe0
     void Reverse();
 };

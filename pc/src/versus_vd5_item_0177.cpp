@@ -23,7 +23,7 @@ class UnnamedChild_dfc20
 {
 public:
     virtual ~UnnamedChild_dfc20();
-    char Pad04[0x4c];
+    char unk_4[0x4c];
     UnnamedChild_dfc20* Next;           // +0x50
 };
 
@@ -38,10 +38,10 @@ public:
 class UnnamedObject_dfc20 : public UnnamedBase_dfc20
 {
 public:
-    char Pad00[0x28];
+    char unk_0[0x28];
     UnnamedOwner_dfc20* Owner;          // +0x28
     INT Slot;                           // +0x2c
-    char Pad30[0x10];
+    char unk_30[0x10];
     UnnamedChild_dfc20* ListA;          // +0x40
     UnnamedChild_dfc20* ListB;          // +0x44
     void Destroy();
@@ -50,7 +50,7 @@ public:
 class UnnamedOwner_dfc20
 {
 public:
-    char Pad00[0xef0];
+    char unk_0[0xef0];
     UnnamedObject_dfc20* Slots[(0x26fc - 0xef0) / 4];  // +0xef0
     FArray Objects;                     // +0x26fc, TArray<UnnamedObject_dfc20*>
 };

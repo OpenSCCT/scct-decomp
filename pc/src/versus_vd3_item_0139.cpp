@@ -35,10 +35,10 @@ public:
     INT ArLicenseeVer;
     UBOOL ArIsLoading;
     UBOOL ArIsSaving;
-    BYTE Pad18[0x14];
+    BYTE unk_18[0x14];
     UBOOL ArIsError;
     UBOOL ArIsCriticalError;
-    INT Pad34;
+    INT unk_34;
     INT ArMaxSerializeSize;
 
     friend FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
@@ -85,7 +85,7 @@ public:
     void ProcessInternal(FFrame &Stack, void *const Result);
 
     INT Index;
-    BYTE Pad08[0x18];
+    BYTE unk_8[0x18];
     void Serialize(FArchive &Ar);
     INT GetIndex() { return Index; }
     INT Name;
@@ -110,7 +110,7 @@ class UStruct : public UField
 {
 public:
     UField *Children;
-    BYTE Pad34[0x34];
+    BYTE unk_34[0x34];
     void Serialize(FArchive &Ar);
 };
 
@@ -132,7 +132,7 @@ public:
     _WORD ArrayDim;
     _WORD ElementSize;
     DWORD PropertyFlags;
-    INT Pad38;
+    INT unk_38;
     _WORD Offset;
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }

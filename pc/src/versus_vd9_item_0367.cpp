@@ -39,28 +39,28 @@ class AZoneInfo;
 struct FBspNode
 {
     FLOAT X, Y, Z, W;
-    BYTE Pad10[0x30 - 0x10];
+    BYTE unk_10[0x30 - 0x10];
     INT iChild[3];                                                 // +0x30
-    BYTE Pad3c[0x4c - 0x3c];
+    BYTE unk_3c[0x4c - 0x3c];
     short iLeaf[2];                                                // +0x4c
-    BYTE Pad50[0x58 - 0x50];
+    BYTE unk_50[0x58 - 0x50];
     BYTE iZone[2];                                                 // +0x58
     BYTE NumVertices;                                              // +0x5a
     BYTE NodeFlags;                                                // +0x5b
     UBOOL IsCsg() const { return NumVertices > 0 && !(NodeFlags & 0x21); }
 };
-struct FZoneProperties { AZoneInfo *ZoneActor; INT Pad[3]; };
+struct FZoneProperties { AZoneInfo *ZoneActor; INT unk_4[3]; };
 class UModel
 {
 public:
-    BYTE Pad00[0x54];
+    BYTE unk_0[0x54];
     FBspNode *BspNodes;                                            // +0x54
     INT NumBspNodes;                                               // +0x58
-    BYTE Pad5c[0xd8 - 0x5c];
+    BYTE unk_5c[0xd8 - 0x5c];
     INT NumNodes;                                                  // +0xd8
-    BYTE Padd8[0x104 - 0xdc];
+    BYTE unk_dc[0x104 - 0xdc];
     UBOOL RootOutside;                                             // +0x104
-    BYTE Pad108[0x114 - 0x108];
+    BYTE unk_108[0x114 - 0x108];
     FZoneProperties *Zones;                                        // +0x114
     INT NumZones;                                                  // +0x118
     FPointRegion PointRegion(AZoneInfo *Zone, const FVector &Location) const throw(); // 0x143370
@@ -69,9 +69,9 @@ public:
 class ULevel
 {
 public:
-    BYTE Pad00[0x13c];
+    BYTE unk_0[0x13c];
     UModel *Model;                                                 // +0x13c
-    BYTE Pad140[0x4ae0 - 0x140];
+    BYTE unk_140[0x4ae0 - 0x140];
     INT Initialised;                                               // +0x4ae0
 };
 void __stdcall Level_Initialise(ULevel *Level);                    // 0xf5830
@@ -79,7 +79,7 @@ extern const FLOAT GPlaneThreshold;                                // 0x10c109f8
 
 struct UnnamedViewSource_116f00
 {
-    BYTE Pad00[0x120];
+    BYTE unk_0[0x120];
     FMatrix WorldToCamera;                                         // +0x120
     FMatrix CameraToScreen;                                        // +0x160
 };
@@ -87,20 +87,20 @@ struct UnnamedViewSource_116f00
 class AActor
 {
 public:
-    BYTE Pad00[0x80];
+    BYTE unk_0[0x80];
     FVector Location;                                              // +0x80
-    BYTE Pad8c[0x130 - 0x8c];
+    BYTE unk_8c[0x130 - 0x8c];
     UnnamedViewSource_116f00 *ViewSource;                          // +0x130
-    BYTE Pad134[0x1a0 - 0x134];
+    BYTE unk_134[0x1a0 - 0x134];
     AZoneInfo *Region;                                             // +0x1a0 (Region.Zone)
 };
 
 class UViewport
 {
 public:
-    BYTE Pad00[0x30];
+    BYTE unk_0[0x30];
     void *Actor;                                                   // +0x30
-    BYTE Pad34[0x14c - 0x34];
+    BYTE unk_34[0x14c - 0x34];
     INT Precaching;                                                // +0x14c
 };
 class FRenderTarget;
@@ -131,7 +131,7 @@ public:
     FMatrix WorldToScreen;                                         // +0x114
     FMatrix ScreenToWorld;                                         // +0x154
     FVector ViewOrigin;                                            // +0x194
-    BYTE Pad1a0[0x1b8 - 0x1a0];
+    BYTE unk_1a0[0x1b8 - 0x1a0];
     FLOAT Determinant;                                             // +0x1b8
     ULevel *Level;                                                 // +0x1bc
     UModel *Model;                                                 // +0x1c0
@@ -147,7 +147,7 @@ public:
 class UnnamedSceneNode_116f00 : public FSceneNode
 {
 public:
-    BYTE Pad1d4[0x1d8 - 0x1d4];
+    BYTE unk_1d4[0x1d8 - 0x1d4];
     void *Context;                                                 // +0x1d8
     AActor *SourceActor;                                           // +0x1dc
 

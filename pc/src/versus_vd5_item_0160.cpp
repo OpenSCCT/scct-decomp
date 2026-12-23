@@ -99,16 +99,16 @@ struct FProjectorList
 class ALevelInfo
 {
 public:
-    char Pad0[0x3b0];
+    char unk_0[0x3b0];
     FLOAT TimeSeconds;                      // 0x3b0
 };
 
 class ULevel
 {
 public:
-    char Pad0[0x190];
+    char unk_0[0x190];
     double TimeLimit;                       // 0x190 (name is a guess)
-    char Pad1[0x4a98 - 0x198];
+    char unk_198[0x4a98 - 0x198];
     TArray<FProjectorRenderInfo*> StaticProjectors;    // 0x4a98
     TArray<FProjectorRenderInfo*> DynamicProjectors;   // 0x4aa4
     TArray<FProjectorRenderInfo*> AbandonedProjectors; // 0x4ab0
@@ -120,12 +120,12 @@ class AProjector
 {
 public:
     virtual void Slot0();
-    char Pad0[0x1a0 - 4];
+    char unk_4[0x1a0 - 4];
     ALevelInfo* Level;                      // 0x1a0
     ULevel* XLevel;                         // 0x1a4
-    char Pad1[0x464 - 0x1a8];
+    char unk_1a8[0x464 - 0x1a8];
     FProjectorRenderInfo* RenderInfo;       // 0x464
-    char Pad2[0x478 - 0x468];
+    char unk_468[0x478 - 0x468];
     DWORD Bit0 : 1, Bit1 : 1, Bit2 : 1, Bit3 : 1, Bit4 : 1;
     DWORD bProjectStatic : 1;               // bit 5 (name is a guess)
     DWORD Bit6 : 1, Bit7 : 1, Bit8 : 1, Bit9 : 1, Bit10 : 1, Bit11 : 1, Bit12 : 1;

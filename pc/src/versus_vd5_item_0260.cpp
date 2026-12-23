@@ -44,8 +44,8 @@ class ULevel;
 struct FProjectorPrimitive;
 
 // Reference-counted projector render info (UnProjector.cpp).
-struct ALevelInfo_Stub { BYTE Pad[0x3b0]; FLOAT TimeSeconds; };
-struct AProjector_Stub { BYTE Pad[0x1a0]; ALevelInfo_Stub *Level; };
+struct ALevelInfo_Stub { BYTE unk_0[0x3b0]; FLOAT TimeSeconds; };
+struct AProjector_Stub { BYTE unk_0[0x1a0]; ALevelInfo_Stub *Level; };
 struct FProjectorRenderInfo {
     AProjector_Stub *Projector;
     INT ReferenceCount;
@@ -96,13 +96,13 @@ class ULevelBase : public UObject {
 
 class ULevel : public ULevelBase {
 public:
-    BYTE Pad04[0xec - 4];
+    BYTE unk_4[0xec - 4];
     FLevelHelper_EC *Field_EC;
-    BYTE PadF0[0x190 - 0xf0];
+    BYTE unk_f0[0x190 - 0xf0];
     double TimeSeconds_190;
-    BYTE Pad198[0x3a48 - 0x198];
+    BYTE unk_198[0x3a48 - 0x198];
     FCollisionOctree *Field_3A48;
-    BYTE Pad3A4C[0x4ab0 - 0x3a4c];
+    BYTE unk_3a4c[0x4ab0 - 0x3a4c];
     TArray<FProjectorRenderInfo *> DynamicProjectors;
     union { TArray<FProjectorRenderInfo *> Projectors_4ABC; TArray<TArray<FProjectorPrimitive *> *> Primitives_4ABC; };
     TArray<TArray<FProjectorRenderInfo *> *> Projectors_4AC8;

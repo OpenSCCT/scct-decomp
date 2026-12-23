@@ -5,6 +5,8 @@
 #include <math.h>
 #include "versus_speex_nb_celp.h"
 #include "versus_speex_pitch_gain.h"
+#include "versus_speex_modes.h"
+#include "versus_speex_tables.h"
 
 #define LSP_MARGIN .002f
 #define SB_SUBMODE_BITS 3
@@ -12,8 +14,6 @@
 
 #define SUBMODE(x) st->submodes[st->submodeID]->x
 
-/* modes.c, misc.c, bits.c, speex_callbacks.c */
-extern const SpeexMode speex_wb_mode;
 int speex_mode_query(const SpeexMode *mode, int request, void *ptr);
 void speex_move(void *dest, void *src, int n);
 void speex_error(const char *str);
@@ -32,10 +32,6 @@ void bw_lpc(spx_word16_t gamma, const spx_coef_t *lpc_in, spx_coef_t *lpc_out, i
 void signal_mul(const spx_sig_t *x, spx_sig_t *y, spx_word32_t scale, int len);
 void comb_filter(spx_sig_t *exc, spx_sig_t *new_exc, spx_coef_t *ak, int p, int nsf, int pitch,
                  spx_word16_t *pitch_gain, spx_word16_t comb_gain, CombFilterMem *mem);
-
-/* Tables, bound to the retail data. */
-extern const float exc_gain_quant_scal3[8];
-extern const float exc_gain_quant_scal1[2];
 
 /* median3: the middle one of three values. */
 #define median3(a, b, c) \

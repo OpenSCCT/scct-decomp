@@ -56,9 +56,9 @@ public:
 // UStaticMesh fragment (offsets only; the vtable pointer lives in Pad).
 class UStaticMesh : public UObject {
 public:
-    BYTE Pad[0xbc];
+    BYTE unk_0[0xbc];
     FUnnamedRenderData_cb060 *RenderData;       // 0xbc
-    BYTE Pad2[0xdc - 0xc0];
+    BYTE unk_c0[0xdc - 0xc0];
     TArray<FUnnamedRevision_caff0> Revisions;   // 0xdc
     INT UpdateRevisions();
     void Destroy();

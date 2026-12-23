@@ -59,10 +59,10 @@ public:
     INT ArLicenseeVer;
     UBOOL ArIsLoading;
     UBOOL ArIsSaving;
-    BYTE Pad18[0x14];
+    BYTE unk_18[0x14];
     UBOOL ArIsError;          // +0x2c
     UBOOL ArIsCriticalError;  // +0x30
-    INT Pad34[2];
+    INT unk_34[2];
     INT ArMaxSerializeSize;   // +0x3c (by layout; FArchive is 0x40 bytes)
 
     friend FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
@@ -150,9 +150,9 @@ public:
     virtual void Destroy();   // slot 9
 
     INT Index;                // +0x04
-    BYTE Pad08[0x14];
+    BYTE unk_8[0x14];
     DWORD ObjectFlags;        // +0x1c
-    BYTE Pad20[0x08];
+    BYTE unk_20[0x08];
 
     DWORD GetFlags() { return ObjectFlags; }
     void SetFlags(DWORD NewFlags) { ObjectFlags |= NewFlags; }
@@ -181,16 +181,16 @@ public:
 class UNetDriver : public UObject
 {
 public:
-    BYTE Pad28[0x14];
+    BYTE unk_28[0x14];
     FNetworkNotify *Notify;   // +0x3c
 };
 
 class UNetConnection : public UObject
 {
 public:
-    BYTE Pad28[0x40];
+    BYTE unk_28[0x40];
     UNetDriver *Driver;       // +0x68
-    BYTE Pad6c[0x54];
+    BYTE unk_6c[0x54];
     INT MaxPacketBits;        // +0xc0 (by use)
     INT SendRawBunch(class FOutBunch &Bunch, UBOOL InAllowMerge); // RVA 0x10e140
 };
@@ -252,13 +252,13 @@ public:
     UNetConnection *Connection; // +0x28
     INT ChIndex;                // +0x2c
     INT OpenPacketId;           // +0x30
-    INT Pad34;
+    INT unk_34;
     INT NumOutRec;              // +0x38
-    INT Pad3c;
+    INT unk_3c;
     FOutBunch *InRec;           // +0x40
     FOutBunch *OutRec;          // +0x44
     INT NumOutBits;             // +0x48
-    INT Pad4c[2];
+    INT unk_4c[2];
     _WORD ChType;               // +0x54
     _WORD Flags;                // +0x56
 

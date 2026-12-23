@@ -11,7 +11,7 @@ extern struct Service *event_service;
 struct Widget {
     unsigned prefix[11];
     struct Handler *handler;
-    unsigned char padding[164];
+    unsigned char unk_30[164];
     unsigned char flags;
 };
 extern unsigned char __fastcall visit_2(struct Widget *);

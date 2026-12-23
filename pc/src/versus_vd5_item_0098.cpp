@@ -140,13 +140,13 @@ public:
     INT Tag;                    // 0x04
     FCheckResult *Result;       // 0x08
     FMemStack *Mem;             // 0x0c
-    INT Pad10[3];
+    INT unk_10[3];
     FVector Location;           // 0x1c
-    INT Pad28[9];
+    INT unk_28[9];
     FVector Extent;             // 0x4c
     DWORD TraceFlags;           // 0x58
     DWORD ExtraNodeFlags;       // 0x5c
-    INT Pad60[2];
+    INT unk_60[2];
     FBox Box;                   // 0x68
     FCheckResult *ActorOverlapCheck(FMemStack &InMem, const FVector &InLocation, const FVector &InExtent, DWORD InTraceFlags, DWORD InExtraNodeFlags, UBOOL bFlag);
 };
@@ -166,8 +166,8 @@ FCheckResult *FCollisionHash_11a0a0::ActorOverlapCheck(FMemStack &InMem, const F
     return Result;
 }
 
-struct ULevel_Like { char Pad[0x3a48]; FCollisionHash_11a0a0 *Hash; };
-struct ALevelInfo_Like { char Pad[0x1a4]; ULevel_Like *XLevel; };
+struct ULevel_Like { char unk_0[0x3a48]; FCollisionHash_11a0a0 *Hash; };
+struct ALevelInfo_Like { char unk_0[0x1a4]; ULevel_Like *XLevel; };
 
 class AActor : public UObject {
 public:
@@ -195,23 +195,23 @@ public:
     virtual void AttachEmitterHelper(UObject *Helper, INT Index);   // slot 82 (+0x148), neutral
     char PadAct[0x80 - 0x28];
     FVector Location;            // 0x80
-    char Pad8c[0x1a0 - 0x8c];
+    char unk_8c[0x1a0 - 0x8c];
     ALevelInfo_Like *Level;      // 0x1a0
-    char Pad1a4[0x1e0 - 0x1a4];
+    char unk_1a4[0x1e0 - 0x1a4];
     DWORD Pad1e0Bits : 8;
     DWORD bFlagA : 1;            // 0x1e1 bit 0 (neutral)
     DWORD bFlagB : 1;            // 0x1e1 bit 1 (neutral)
     DWORD bFlagC : 1;            // 0x1e1 bit 2 (neutral)
-    char Pad1e4[0x2bc - 0x1e4];
+    char unk_1e4[0x2bc - 0x1e4];
     AActor *Owner2bc;            // 0x2bc
 };
 
 // Actor class the emitter looks for (neutral name; class object at 0x10cc03e8).
 class ATargetActor : public AActor {
 public:
-    char Pad2c0[0x470 - 0x2c0];
+    char unk_2c0[0x470 - 0x2c0];
     AActor *Field470;            // 0x470
-    INT Pad474;
+    INT unk_474;
     DWORD Flags478;              // 0x478
 };
 extern UClass TargetClass_10cc03e8;
@@ -219,18 +219,18 @@ extern UClass TargetClass_10cc03e8;
 // Actor type held in the emitter's element array (neutral name).
 class AEmitterElement : public AActor {
 public:
-    char Pad2c0[0x2d8 - 0x2c0];
+    char unk_2c0[0x2d8 - 0x2c0];
     INT Field2d8;                // 0x2d8
     INT Field2dc;                // 0x2dc
-    char Pad2e0[0x3dc - 0x2e0];
+    char unk_2e0[0x3dc - 0x2e0];
     INT Field3dc;                // 0x3dc
 };
 
-struct FHelperObject : public UObject { char Pad[0x78 - 0x28]; INT Count; };
+struct FHelperObject : public UObject { char unk_28[0x78 - 0x28]; INT Count; };
 
 class AEmitter : public AActor {
 public:
-    char Pad2c0[0x2f8 - 0x2c0];
+    char unk_2c0[0x2f8 - 0x2c0];
     AEmitterElement **Elements;  // 0x2f8 (TArray data)
     INT ElementNum;              // 0x2fc
     INT ElementMax;              // 0x300
@@ -241,7 +241,7 @@ public:
     INT bInitialized;            // 0x328
     FBox Box32c;                 // 0x32c
     FVector Vec344;              // 0x344
-    INT Pad350[2];
+    INT unk_350[2];
     FLOAT Float358;              // 0x358
     FHelperObject *Helper;       // 0x35c
     DWORD Flags360;              // 0x360

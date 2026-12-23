@@ -78,7 +78,7 @@ public:
 // word at +0x15c is set after the AProjector version runs.
 struct UnnamedTarget_c9810
 {
-    BYTE Pad[0x15c];
+    BYTE unk_0[0x15c];
     DWORD Flags;
 };
 

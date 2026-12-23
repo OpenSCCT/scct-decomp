@@ -63,13 +63,13 @@ void __stdcall UnnamedElement_5C_Destroy(UnnamedElement_5C *Self); // 0x861a0
 
 struct UnnamedElement_2C
 {
-    DWORD Pad[11];
+    DWORD unk_0[11];
     ~UnnamedElement_2C() { UnnamedElement_2C_Destroy(this); }
 };
 
 struct UnnamedElement_5C
 {
-    DWORD Pad[23];
+    DWORD unk_0[23];
     ~UnnamedElement_5C() { UnnamedElement_5C_Destroy(this); }
 };
 
@@ -123,9 +123,9 @@ class UnnamedBase_A3F50
 {
 public:
     INT Index;          // 0x04
-    DWORD Pad08[5];
+    DWORD unk_8[5];
     DWORD ObjectFlags;  // 0x1c
-    DWORD Pad20[0x35];
+    DWORD unk_20[0x35];
     __declspec(dllimport) void Destroy();
     virtual ~UnnamedBase_A3F50();
     void ConditionalDestroy()

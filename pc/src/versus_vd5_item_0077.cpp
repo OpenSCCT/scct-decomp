@@ -8,11 +8,11 @@ class UTexRotator
 {
 public:
     virtual void Slot8();
-    BYTE Pad04[0x1c - 4];
+    BYTE unk_4[0x1c - 4];
     DWORD ObjectFlags;          // 0x1c
-    BYTE Pad20[0x98 - 0x20];
+    BYTE unk_20[0x98 - 0x20];
     BYTE Dirty;                 // 0x98
-    BYTE Pad99[0xa8 - 0x99];
+    BYTE unk_99[0xa8 - 0x99];
     DWORD Flags_a8;             // 0xa8
 };
 

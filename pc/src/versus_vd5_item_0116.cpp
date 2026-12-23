@@ -81,7 +81,7 @@ public:
     UBOOL SetAnimFrame(FLOAT NewFrame, INT Channel);
     UBOOL IsAnimBeforeStart(INT Channel);
 
-    unsigned char Pad[0x100 - 4];
+    unsigned char unk_4[0x100 - 4];
     MeshAnimChannel *Blends;   // +0x100 (TArray data)
     INT BlendsNum;             // +0x104
 };

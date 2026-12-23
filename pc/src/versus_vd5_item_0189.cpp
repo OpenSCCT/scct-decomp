@@ -53,8 +53,8 @@ public:
 };
 
 struct FLevelInfoPart_e1f10 {
-    BYTE Pad[0xf0];
-    struct { BYTE Pad[0x2c]; void *Result; } *Info;
+    BYTE unk_0[0xf0];
+    struct { BYTE unk_0[0x2c]; void *Result; } *Info;
 };
 
 class AActor : public UObject {
@@ -76,9 +76,9 @@ public:
     SLOT(72) SLOT(73) SLOT(74) SLOT(75) SLOT(76) SLOT(77)
     virtual void Build(const TCHAR *Reason);       // slot 78, +0x138
 
-    BYTE Pad[0x1a4 - 4];
+    BYTE unk_4[0x1a4 - 4];
     FLevelInfoPart_e1f10 *Level;                   // +0x1a4
-    BYTE Pad2[0x2f8 - 0x1a8];
+    BYTE unk_1a8[0x2f8 - 0x1a8];
 };
 
 class AESBPatchActor : public AActor {

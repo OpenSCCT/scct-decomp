@@ -127,7 +127,7 @@ public:
     virtual void Slot31();
     virtual void Slot32();
     virtual void NotifyViewport(class UViewport *Viewport, INT Code, INT A, INT B);
-    BYTE Pad04[0x30];
+    BYTE unk_4[0x30];
     UAudioSubsystem *Audio;        // 0x34
     URenderDevice *GRenDev;        // 0x38
 };
@@ -135,16 +135,16 @@ public:
 class UClient
 {
 public:
-    BYTE Pad00[0x28];
+    BYTE unk_0[0x28];
     UEngine *Engine;               // 0x28
 };
 
 class AActorLike
 {
 public:
-    BYTE Pad00[0x1a4];
+    BYTE unk_0[0x1a4];
     void *XLevel;                  // 0x1a4
-    BYTE Pad1a8[0x4a4 - 0x1a8];
+    BYTE unk_1a8[0x4a4 - 0x1a8];
     INT Field4a4;                  // 0x4a4
 };
 
@@ -246,26 +246,26 @@ public:
     void Destroy();
     UBOOL Lock(BYTE *HitData, INT *HitSize);
 
-    BYTE Pad28[0x30 - 0x28];
+    BYTE unk_28[0x30 - 0x28];
     AActorLike *Actor;             // 0x30
     UDeletable *Obj34;             // 0x34
-    BYTE Pad38[0x68 - 0x38];
+    BYTE unk_38[0x68 - 0x38];
     UDeletable *Obj68;             // 0x68
     UDeletable *Obj6c;             // 0x6c
     URenderDevice *RenDev;         // 0x70
-    BYTE Pad74[0x8c - 0x74];
+    BYTE unk_74[0x8c - 0x74];
     UObject *Obj8c;                // 0x8c
-    BYTE Pad90[0xbc - 0x90];
+    BYTE unk_90[0xbc - 0x90];
     INT LockCount;                 // 0xbc
-    BYTE Padc0[0xc8 - 0xc0];
+    BYTE unk_c0[0xc8 - 0xc0];
     INT Field_c8;                  // 0xc8
-    BYTE Padcc[0x130 - 0xcc];
+    BYTE unk_cc[0x130 - 0xcc];
     DOUBLE LastLockTime;           // 0x130
-    BYTE Pad138[0x140 - 0x138];
+    BYTE unk_138[0x140 - 0x138];
     FRenderInterface *RenderInterface; // 0x140, returned by the render device's Lock
-    BYTE Pad144[0x148 - 0x144];
+    BYTE unk_144[0x148 - 0x144];
     BYTE bLocked;                  // 0x148
-    BYTE Pad149[0x154 - 0x149];
+    BYTE unk_149[0x154 - 0x149];
     INT bHitTesting;               // 0x154
 };
 
@@ -297,7 +297,7 @@ INT UWindowsViewport::SetField_c8(INT New)
 class UClientViewports
 {
 public:
-    BYTE Pad00[0x2c];
+    BYTE unk_0[0x2c];
     TArray<UViewport *> Viewports; // 0x2c
 };
 

@@ -158,7 +158,7 @@ class UObject
 {
 public:
     virtual void UObjectVirtual00(); // UObject's own virtuals are not needed here
-    BYTE Pad04[0x1c];
+    BYTE unk_4[0x1c];
     FName Name;        // 0x20
     UClass *Class;     // 0x24
     UClass *GetClass() const { return Class; }
@@ -192,9 +192,9 @@ public:
 class UClass : public UStruct
 {
 public:
-    BYTE Pad34[0x88 - 0x34];
+    BYTE unk_34[0x88 - 0x34];
     DWORD ClassFlags;   // 0x88
-    BYTE Pad8C[0xac - 0x8c];
+    BYTE unk_8c[0xac - 0x8c];
     BYTE *Defaults;     // 0xac, Defaults.Data
     BYTE *GetDefaults() { return Defaults; }
 };
@@ -215,7 +215,7 @@ public:
     SWORD ArrayDim;      // 0x30
     SWORD ElementSize;   // 0x32
     DWORD PropertyFlags; // 0x34
-    BYTE Pad38[4];
+    BYTE unk_38[4];
     INT Offset;          // 0x3c
     // Slots 1-33 stand in for the UObject/UField/UProperty virtuals before ExportText.
     virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
@@ -233,7 +233,7 @@ public:
 class UObjectProperty : public UProperty
 {
 public:
-    BYTE Pad40[0x58 - 0x40];
+    BYTE unk_40[0x58 - 0x40];
     UClass *PropertyClass; // 0x58
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
@@ -242,9 +242,9 @@ public:
 class AActor : public UObject
 {
 public:
-    BYTE Pad28[0x2f0 - 0x28];
+    BYTE unk_28[0x2f0 - 0x28];
     DWORD ActorFlags2F0;   // bit 4 enables the dump (neutral name)
-    BYTE Pad2F4[0x434 - 0x2f4];
+    BYTE unk_2f4[0x434 - 0x2f4];
     DWORD ActorFlags434;   // LevelInfo flags; bit 0x40 is tested by GetMaxTickRate (neutral name)
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
@@ -332,16 +332,16 @@ void DumpActorProperties(FOutputDevice &Ar, AActor *Actor)
 class UNetConnection
 {
 public:
-    BYTE Pad00[0x44];
+    BYTE unk_0[0x44];
     INT CurrentNetSpeed;     // 0x44
 };
 
 class UNetDriver
 {
 public:
-    BYTE Pad00[0x38];
+    BYTE unk_0[0x38];
     UNetConnection *ServerConnection; // 0x38
-    BYTE Pad3C[0x68 - 0x3c];
+    BYTE unk_3c[0x68 - 0x3c];
     INT NetServerMaxTickRate; // 0x68
     INT LanServerMaxTickRate; // 0x6c
 };
@@ -349,16 +349,16 @@ public:
 class ULevel
 {
 public:
-    BYTE Pad00[0x2c];
+    BYTE unk_0[0x2c];
     AActor **Actors;         // 0x2c, Actors.Data
-    BYTE Pad30[0xec - 0x30];
+    BYTE unk_30[0xec - 0x30];
     UNetDriver *NetDriver;   // 0xec
 };
 
 class UPlayer
 {
 public:
-    BYTE Pad00[0x11c];
+    BYTE unk_0[0x11c];
     INT TravelType;          // 0x11c
     FString TravelURL;       // 0x120
     UBOOL bTravelItems;      // 0x12c
@@ -394,9 +394,9 @@ public:
     virtual void V49(); virtual void V50();
     virtual void CancelPending(); // slot 51
 
-    BYTE Pad04[0x130 - 4];
+    BYTE unk_4[0x130 - 4];
     ULevel *GLevel;          // 0x130
-    BYTE Pad134[4];
+    BYTE unk_134[4];
     void *GPendingLevel;     // 0x138
 };
 

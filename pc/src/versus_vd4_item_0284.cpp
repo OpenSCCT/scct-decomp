@@ -10,33 +10,33 @@ struct UnnamedState_6d2f0
     INT Value;      // 0x00
     INT A;          // 0x04
     INT B;          // 0x08
-    INT Pad0C[2];   // 0x0c
+    INT unk_c[2];   // 0x0c
     INT Mode;       // 0x14
     INT F18;        // 0x18
-    INT Pad1C;      // 0x1c
+    INT unk_1c;     // 0x1c
     INT F20;        // 0x20
     INT F24;        // 0x24
     INT F28;        // 0x28
-    INT Pad2C;      // 0x2c
+    INT unk_2c;     // 0x2c
     INT F30;        // 0x30
-    INT Pad34;      // 0x34
+    INT unk_34;     // 0x34
     INT F38;        // 0x38
 };
 
 struct UnnamedInner_198
 {
-    BYTE Pad[0x194];
+    BYTE unk_0[0x194];
     INT Enabled;    // 0x194
     INT Flag;       // 0x198
-    INT Pad19C;     // 0x19c
+    INT unk_19c;    // 0x19c
     INT Value;      // 0x1a0
-    BYTE Pad1A4[0x534 - 0x1a4];
+    BYTE unk_1a4[0x534 - 0x1a4];
     BYTE *Groups[1];    // 0x534
 };
 
 struct UnnamedOwner_2af10
 {
-    BYTE Pad[0x2af10];
+    BYTE unk_0[0x2af10];
     UnnamedInner_198 *Inner;    // 0x2af10
 };
 
@@ -62,26 +62,26 @@ void __stdcall InitState_6d2f0(UnnamedState_6d2f0 *S, INT Value, UnnamedOwner_2a
 // Objects reached from the context at ebx in 0x6d360.
 struct UnnamedLevel_4658
 {
-    BYTE Pad[0x4658];
+    BYTE unk_0[0x4658];
     INT Default;    // 0x4658
 };
 
 struct UnnamedView_130
 {
-    BYTE Pad[0x130];
+    BYTE unk_0[0x130];
     INT X;          // 0x130
     INT Y;          // 0x134
 };
 
 struct UnnamedResult_30
 {
-    BYTE Pad[0x30];
+    BYTE unk_0[0x30];
     INT Override;   // 0x30
 };
 
 struct UnnamedContext_108
 {
-    BYTE Pad[0x108];
+    BYTE unk_0[0x108];
     UnnamedLevel_4658 *Level;   // 0x108
     UnnamedView_130 *View;      // 0x10c
 };
@@ -167,7 +167,7 @@ public:
     virtual void Slot34();
     virtual void Slot35();
     virtual UnnamedKey_8c *Resolve(INT X, INT Y, UnnamedView_130 *View);   // vtable +0x90
-    BYTE Pad[0x59];
+    BYTE unk_4[0x59];
     BYTE ModeA;     // 0x5d
     BYTE ModeB;     // 0x5e
 };

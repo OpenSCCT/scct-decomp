@@ -49,7 +49,7 @@ struct FFrame
 #pragma pack(push, 4)
 struct FStateFrame
 {
-    BYTE Pad[0x18];
+    BYTE unk_0[0x18];
     UState *StateNode;
     QWORD ProbeMask;
 };
@@ -104,7 +104,7 @@ void debugf(const TCHAR *Fmt, ...);   // 0x118d0
 class AController : public UObject
 {
 public:
-    BYTE Pad[0x2f8 - 0x28];
+    BYTE unk_28[0x2f8 - 0x28];
     FName PreviousStateName;   // 0x2f8 (name not recovered; holds the state left behind)
 
     void execGotoState(FFrame &Stack, void *Result);

@@ -114,7 +114,7 @@ struct FUnnamedElem_a128d0
 {
     INT Header;                 // +0x00
     TArray<FColor> Colors;      // +0x04
-    INT Pad10, Pad14;           // +0x10
+    INT unk_10, unk_14;         // +0x10
     INT Value;                  // +0x18
     __declspec(noinline) FUnnamedElem_a128d0();
     __declspec(noinline) ~FUnnamedElem_a128d0();
@@ -138,7 +138,7 @@ public:
 // Unnamed global at 0x10c946cc (field 0x68 is the target platform, see 0x10770).
 struct UnnamedPlatformInfo_c946cc
 {
-    char Pad[0x80];
+    char unk_0[0x80];
     INT Unknown80;
 };
 extern UnnamedPlatformInfo_c946cc *GPlatformInfo;

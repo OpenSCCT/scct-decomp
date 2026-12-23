@@ -43,9 +43,9 @@ struct FBox {
 
 class AActor {
 public:
-    BYTE Pad00[0x80];
+    BYTE unk_0[0x80];
     FVector Location;          // 0x80
-    BYTE Pad8c[0x268 - 0x8c];
+    BYTE unk_8c[0x268 - 0x8c];
     FLOAT CollisionRadius;     // 0x268
     FLOAT CollisionHeight;     // 0x26c
 };
@@ -53,7 +53,7 @@ public:
 class UPrimitive {
 public:
     virtual ~UPrimitive();
-    BYTE Pad04[0x28 - 0x04];
+    BYTE unk_4[0x28 - 0x04];
     FBox BoundingBox;          // 0x28
     FSphere BoundingSphere;    // 0x40
 

@@ -137,16 +137,16 @@ class FD3DResource;
 class UD3DRenderDevice
 {
 public:
-    BYTE Pad0[0xb0];
+    BYTE unk_0[0xb0];
     FD3DResource *ResourceList;                 // +0xb0
     FD3DResource *ResourceHash[4096];           // +0xb4
-    BYTE Pad1[0x40d8 - 0xb4 - 4096 * 4];
+    BYTE unk_40b4[0x40d8 - 0xb4 - 4096 * 4];
     DWORD UseHardwareTL;                        // +0x40d8
-    BYTE Pad2[0x410c - 0x40dc];
+    BYTE unk_40dc[0x410c - 0x40dc];
     DWORD ShadowIndexBuffers;                   // +0x410c (neutral name)
-    BYTE Pad3[0x46a4 - 0x4110];
+    BYTE unk_4110[0x46a4 - 0x4110];
     IDirect3DDevice8 *Direct3DDevice8;          // +0x46a4
-    BYTE Pad4[0x2fb4c - 0x46a8];
+    BYTE unk_46a8[0x2fb4c - 0x46a8];
     TArray<BYTE> IndexShadow;                   // +0x2fb4c (neutral name)
 
     INT GetResourceHashIndex(QWORD CacheId)

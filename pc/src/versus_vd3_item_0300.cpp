@@ -47,15 +47,15 @@ struct UnnamedShaderGenerator {
 };
 
 struct UnnamedRenderDevice {
-    char Pad0[0x40b4];
+    char unk_0[0x40b4];
     UnnamedPixelShader *FirstShader;    // +0x40b4
-    char Pad1a[0x40dc - 0x40b8];
+    char unk_40b8[0x40dc - 0x40b8];
     INT UseHardware;                    // +0x40dc
-    char Pad1[0x46a4 - 0x40e0];
+    char unk_40e0[0x46a4 - 0x40e0];
     UnnamedD3DDevice *Direct3DDevice;   // +0x46a4
-    char Pad2[0x30d20 - 0x46a8];
+    char unk_46a8[0x30d20 - 0x46a8];
     INT StageDirty[4];                  // +0x30d20
-    char Pad3[0x30ea8 - 0x30d30];
+    char unk_30d30[0x30ea8 - 0x30d30];
     UnnamedShaderGenerator Generator;   // +0x30ea8
     UnnamedPixelShader *Shaders[1];     // +0x30eac, indexed by shader flags
 };
@@ -149,7 +149,7 @@ struct UnnamedPixelShader {
 };
 
 struct UnnamedRenderInterface {
-    char Pad0[0x108];
+    char unk_0[0x108];
     UnnamedRenderDevice *RenDev;        // +0x108
 
     UnnamedPixelShader *GetPixelShader(INT Unused, DWORD Flags);
@@ -292,31 +292,31 @@ __declspec(noinline) INT FMatrix::operator==(const FMatrix &Other) const
 
 // Neutral names: the actor-like object the projector follows.
 struct UnnamedProjectedActor {
-    char Pad0[0x80];
+    char unk_0[0x80];
     FVector Location;                   // +0x80
-    char Pad1[0xe0 - 0x8c];
+    char unk_8c[0xe0 - 0x8c];
     FRotator Rotation;                  // +0xe0
-    char Pad2[0x2d7 - 0xec];
+    char unk_ec[0x2d7 - 0xec];
     BYTE Angle;                         // +0x2d7
 };
 struct UnnamedProjectorSource {
     UnnamedProjectedActor *Actor;       // +0x00
-    char Pad0[0x30 - 4];
+    char unk_4[0x30 - 4];
     FLOAT Range;                        // +0x30
 };
 struct UnnamedTransformState2 {
-    char Pad0[0x78];
+    char unk_0[0x78];
     FMatrix View;                       // +0x78
 };
 struct UnnamedRenderInterface2 {
-    char Pad0[0x7c];
+    char unk_0[0x7c];
     struct UnnamedProjector {
         DWORD Field0;
         UnnamedProjectorSource *Source; // +0x04
         FMatrix Matrix;                 // +0x08
         void SetSource(UnnamedProjectorSource *NewSource, UnnamedRenderInterface2 *Owner);
     } Projector;                        // +0x7c
-    char Pad1[0x2af10 - 0x7c - 0x48];
+    char unk_c4[0x2af10 - 0x7c - 0x48];
     UnnamedTransformState2 *State;      // +0x2af10
 };
 

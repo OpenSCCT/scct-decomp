@@ -148,17 +148,17 @@ public:
     virtual ~UnnamedSubsystem_ee520();
 
     TArray<INT> Array2C;       // 0x2c
-    INT Pad38[2];
+    INT unk_38[2];
     UHelper_ee520 *Helper;     // 0x40
     INT Field44;               // 0x44
     INT Field48;               // 0x48
-    INT Pad4C[10];
+    INT unk_4c[10];
     UBOOL bSwitch;             // 0x74
     UFound_ee520 *Found78;          // 0x78
     UFound_ee520 *Found7C;          // 0x7c
-    INT Pad80[3];
+    INT unk_80[3];
     INT Field8C;               // 0x8c
-    INT Pad90[27];
+    INT unk_90[27];
     INT FieldFC;               // 0xfc
     INT Field100;              // 0x100
 };

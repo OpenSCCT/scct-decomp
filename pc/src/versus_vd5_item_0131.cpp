@@ -52,7 +52,7 @@ FVector SafeNormal(const FVector &V)
 class UnnamedClass_be8a0
 {
 public:
-    char Pad0[0x2e0];
+    char unk_0[0x2e0];
     FLOAT Value2E0, Value2E4;   // 0x2e0
     FLOAT Value2E8;             // 0x2e8
     FLOAT Value2EC;             // 0x2ec
@@ -64,7 +64,7 @@ public:
     FLOAT Limit310, Limit314, Limit318, Limit31C; // 0x310
     FVector DirA;               // 0x320
     FVector DirB;               // 0x32c
-    char Pad338[0x350 - 0x338];
+    char unk_338[0x350 - 0x338];
     FLOAT TrackRate;            // 0x350
     FLOAT RestRate;             // 0x354
 

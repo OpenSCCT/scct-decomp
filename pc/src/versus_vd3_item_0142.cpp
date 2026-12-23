@@ -16,7 +16,7 @@ class UnnamedClass_1ebc0
 {
 public:
     __declspec(noinline) UnnamedClass_1ebc0();
-    char Pad[0x200];
+    char unk_0[0x200];
 };
 
 // Constructor at RVA 0x1e930 (class unidentified); takes a string argument.
@@ -31,7 +31,7 @@ class UnnamedClass_1e930
 public:
     __declspec(noinline) UnnamedClass_1e930(const TCHAR* Name);
     virtual ~UnnamedClass_1e930();
-    char Pad[0x30];
+    char unk_4[0x30];
     Base_Stand Field;
 };
 

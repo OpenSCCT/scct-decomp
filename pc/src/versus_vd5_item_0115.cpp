@@ -6,7 +6,7 @@ typedef DWORD UBOOL;
 typedef float FLOAT;
 
 struct MeshAnimChannel {
-    unsigned char Pad0[8];
+    unsigned char unk_0[8];
     INT AnimSeq;
     FLOAT AnimRate;
     FLOAT AnimFrame;
@@ -17,7 +17,7 @@ struct MeshAnimChannel {
 
 class USkeletalMeshInstance {
 public:
-    unsigned char Pad0[0x100]; // vtable included; slot 51 per retail vtable
+    unsigned char unk_0[0x100]; // vtable included; slot 51 per retail vtable
     MeshAnimChannel *Blends;
     INT BlendsNum;
     UBOOL IsAnimating(INT Channel);

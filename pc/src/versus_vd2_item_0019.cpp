@@ -13,7 +13,7 @@ struct Record_5940_Vtbl {
 
 struct Record_5940 {
     const Record_5940_Vtbl *vtbl; // 0x00
-    int pad[3];                   // 0x04
+    int unk_4[3];                 // 0x04
     unsigned long flags;          // 0x10
 };
 

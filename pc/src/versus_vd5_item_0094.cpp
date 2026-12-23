@@ -52,7 +52,7 @@ class AHUD : public AActor {
 public:
     virtual ~AHUD();
     FHUDRecord_1c Records[8];             // 0x2fc
-    unsigned char Pad3dc[0x40c - 0x3dc];
+    unsigned char unk_3dc[0x40c - 0x3dc];
     FString Text;                         // 0x40c
 };
 

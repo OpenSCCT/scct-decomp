@@ -10,7 +10,7 @@ struct Listener { Event *methods; unsigned reserved; unsigned char enabled; };
 struct Handler { void **methods; };
 struct Child {
     unsigned reserved;
-    unsigned char enabled, suspended, padding[34];
+    unsigned char enabled, suspended, unk_6[34];
     int index;
     struct Handler *handler;
     unsigned opaque[5];

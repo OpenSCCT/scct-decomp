@@ -67,7 +67,7 @@ class UField
 {
 public:
     void *VfTable;
-    BYTE Pad04[0x28 - 0x04];
+    BYTE unk_4[0x28 - 0x04];
     UField *SuperField;
 };
 
@@ -75,7 +75,7 @@ class UObject
 {
 public:
     virtual void Slot00();
-    BYTE Pad04[0x24 - 0x04];
+    BYTE unk_4[0x24 - 0x04];
     UClass *Class;
     UClass *GetClass() const { return Class; }
     inline UBOOL IsA(UClass *SomeBase) const;
@@ -134,7 +134,7 @@ struct FFrame
 class ALevelInfo
 {
 public:
-    BYTE Pad000[0x4a8];
+    BYTE unk_0[0x4a8];
     BYTE NetMode;
 };
 
@@ -144,7 +144,7 @@ class FProjectorRenderInfo;
 class AActor : public UObject
 {
 public:
-    BYTE Pad028[0x1a0 - 0x28];
+    BYTE unk_28[0x1a0 - 0x28];
     ALevelInfo *Level;
     void AttachProjector(AProjector *Projector);
 };
@@ -152,21 +152,21 @@ public:
 class AProjector : public AActor
 {
 public:
-    BYTE Pad1a4[0x2f8 - 0x1a4];
+    BYTE unk_1a4[0x2f8 - 0x1a4];
     FPlane FrustumPlanes[6];          // 0x2f8
-    BYTE Pad358[0x3b8 - 0x358];
+    BYTE unk_358[0x3b8 - 0x358];
     FMatrix WorldToTexture;           // 0x3b8
     FMatrix Matrix;                   // 0x3f8
-    BYTE Pad438[0x444 - 0x438];
+    BYTE unk_438[0x444 - 0x438];
     FBox Box;                         // 0x444
-    BYTE Pad460[0x464 - 0x460];
+    BYTE unk_460[0x464 - 0x460];
     FProjectorRenderInfo *RenderInfo; // 0x464
     UMaterial *GradientTexture;       // 0x468
     UMaterial *ProjTexture;           // 0x46c
-    BYTE Pad470[0x474 - 0x470];
+    BYTE unk_470[0x474 - 0x470];
     BYTE FrameBufferBlendingOp;       // 0x474
     BYTE MaterialBlendingOp;          // 0x475
-    BYTE Pad476[0x478 - 0x476];
+    BYTE unk_476[0x478 - 0x476];
     DWORD ProjectorFlags;             // 0x478 (UBOOL bitfield word)
 
     // vtable slots: 0x13c Detach, 0x144 CalcMatrix (names from UE2).
@@ -240,9 +240,9 @@ void appMemcpy(void *Dest, const void *Src, INT Count);
 class FUnknownGlobal_c9245c
 {
 public:
-    BYTE Pad00[0x28];
-    struct Inner28 { BYTE Pad[0x38]; struct Inner38 { BYTE Pad[0x58]; INT Value; } *P; } *P28;
-    BYTE Pad2c[0x54 - 0x2c];
+    BYTE unk_0[0x28];
+    struct Inner28 { BYTE unk_0[0x38]; struct Inner38 { BYTE unk_0[0x58]; INT Value; } *P; } *P28;
+    BYTE unk_2c[0x54 - 0x2c];
     INT Value54;
 };
 extern FUnknownGlobal_c9245c *GUnknown_c9245c;
@@ -311,7 +311,7 @@ struct FProjectorSlot
 // Owner of the slot array passed to slot 82 (neutral name; layout before 0x7c unknown).
 struct FProjectorSlotTable
 {
-    BYTE Pad00[0x7c];
+    BYTE unk_0[0x7c];
     FProjectorSlot Slots[1];
 };
 
@@ -401,7 +401,7 @@ UObject *Driver_c65b0(AProjector *P)
 }
 // Scaffolding: the other retail caller (0x1b8241) of AttachActor, which keeps
 // several values live in callee-saved registers across the call.
-struct FProjectorOwner_Driver { BYTE Pad[0x3a4]; AProjector *Projector; INT Count; AActor **Actors; };
+struct FProjectorOwner_Driver { BYTE unk_0[0x3a4]; AProjector *Projector; INT Count; AActor **Actors; };
 INT Driver_1b8241(FProjectorOwner_Driver *O, INT Mode)
 {
     INT Total = 0;

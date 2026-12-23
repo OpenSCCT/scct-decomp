@@ -25,7 +25,7 @@ struct UnnamedArray
 
 struct ULevel_partial
 {
-    char Pad0[0x2c];
+    char unk_0[0x2c];
     AActor **Actors;    // Actors(0) is the level info
 };
 
@@ -34,15 +34,15 @@ class AActor
 {
 public:
     virtual void VSlot0();
-    char Pad004[0x100 - 4];
+    char unk_4[0x100 - 4];
     void *Ptr100;
-    char Pad104[0x1a4 - 0x104];
+    char unk_104[0x1a4 - 0x104];
     ULevel_partial *XLevel;
-    char Pad1a8[0x1bc - 0x1a8];
+    char unk_1a8[0x1bc - 0x1a8];
     void *Ptr1bc;
-    char Pad1c0[0x2d9 - 0x1c0];
+    char unk_1c0[0x2d9 - 0x1c0];
     unsigned char Physics;
-    char Pad2da[0x2e8 - 0x2da];
+    char unk_2da[0x2e8 - 0x2da];
     DWORD Flags2e8;
     DWORD Flags2ec;
     // Bitfield DWORD at 0x2f0 (UE2 actor bool flags; names unknown).

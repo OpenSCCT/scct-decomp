@@ -35,18 +35,18 @@ struct UnnamedOwner_108;
 
 struct UnnamedChannel {          // 0x34 bytes, array at record+0x958
     DWORD Value;                 // +0x00
-    DWORD Pad04[2];
+    DWORD unk_4[2];
     DWORD Active;                // +0x0c
-    DWORD Pad10[9];
+    DWORD unk_10[9];
 };
 
 // Sub-record at owner+0x2fb58.
 struct UnnamedRecord_2fb58 {
     UnnamedOwner_108 *Owner;     // +0x000
-    char Pad004[0x204];
+    char unk_4[0x204];
     char Names[11][0x40];          // +0x208
     DWORD Flags;                 // +0x4c8
-    char Pad4cc[0x958 - 0x4cc];
+    char unk_4cc[0x958 - 0x4cc];
     UnnamedChannel Channels[1];  // +0x958
 
     void SetName(INT Index, const char *Text)
@@ -59,23 +59,23 @@ struct UnnamedRecord_2fb58 {
 };
 
 struct UnnamedOwner_108 {
-    char Pad0[0x41d0];
+    char unk_0[0x41d0];
     DWORD NumChannels;              // +0x41d0
-    char Pad1[0x46a4 - 0x41d4];
+    char unk_41d4[0x46a4 - 0x41d4];
     UnnamedNotify_46a4 *Notifier;   // +0x46a4
-    char Pad2[0x2fb58 - 0x46a8];
+    char unk_46a8[0x2fb58 - 0x46a8];
     UnnamedRecord_2fb58 Record;     // +0x2fb58
 };
 
 struct UnnamedNameHolder {
-    char Pad0[0xb8];
+    char unk_0[0xb8];
     char Name[0x40];                // +0xb8
 };
 
 struct UnnamedSource_78220 {
-    char Pad0[0x108];
+    char unk_0[0x108];
     UnnamedOwner_108 *Owner;        // +0x108
-    char Pad1[0x2af10 - 0x10c];
+    char unk_10c[0x2af10 - 0x10c];
     UnnamedNameHolder *NameHolder;  // +0x2af10
 };
 

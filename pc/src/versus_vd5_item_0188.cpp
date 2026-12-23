@@ -32,7 +32,7 @@ public:
 class UnnamedClass_e1e50
 {
 public:
-    BYTE Pad[0x40];
+    BYTE unk_0[0x40];
     FByteArray Bytes;
     WORD A;
     WORD B;

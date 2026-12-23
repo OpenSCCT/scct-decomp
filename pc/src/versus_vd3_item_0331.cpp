@@ -18,7 +18,7 @@ class UClass
 {
 public:
     void   *VTable;
-    DWORD   Pad04[8];
+    DWORD   unk_4[8];
     UClass *Class;          // 0x24
     UClass *SuperField;     // 0x28
 };
@@ -27,7 +27,7 @@ class UObject
 {
 public:
     void   *VTable;
-    DWORD   Pad04[8];
+    DWORD   unk_4[8];
     UClass *Class;          // 0x24
 
     // UObject::IsA, inlined.
@@ -68,24 +68,24 @@ public:
     virtual void V43(); virtual void V44(); virtual void V45(); virtual void V46();
     virtual void Slot47(AActor *Other, FVector *Value, UBOOL Flag); // slot 47 (+0xbc)
 
-    DWORD   Pad004[(0x100 - 0x004) / 4];
+    DWORD   unk_4[(0x100 - 0x004) / 4];
     DWORD   F100;           // 0x100
-    DWORD   Pad104;
+    DWORD   unk_104;
     AActor *Owner;          // 0x108
-    DWORD   Pad10C[(0x1bc - 0x10c) / 4];
+    DWORD   unk_10c[(0x1bc - 0x10c) / 4];
     UObject *F1BC;          // 0x1bc
-    DWORD   Pad1C0[(0x200 - 0x1c0) / 4];
+    DWORD   unk_1c0[(0x200 - 0x1c0) / 4];
     DWORD   F200;           // 0x200
-    DWORD   Pad204[(0x238 - 0x204) / 4];
+    DWORD   unk_204[(0x238 - 0x204) / 4];
     DWORD   F238;           // 0x238
-    DWORD   Pad23C[(0x2b8 - 0x23c) / 4];
+    DWORD   unk_23c[(0x2b8 - 0x23c) / 4];
     FName   F2B8;           // 0x2b8
-    DWORD   Pad2BC[(0x2e8 - 0x2bc) / 4];
+    DWORD   unk_2bc[(0x2e8 - 0x2bc) / 4];
     DWORD   Flags2E8;       // 0x2e8
-    DWORD   Pad2EC;
+    DWORD   unk_2ec;
     DWORD   Flags2F0;       // 0x2f0
     DWORD   Flags2F4;       // 0x2f4
-    DWORD   Pad2F8[(0x304 - 0x2f8) / 4];
+    DWORD   unk_2f8[(0x304 - 0x2f8) / 4];
 
     // RVA 0x92b80 (neutral name).
     __declspec(noinline) UBOOL Test2B80() const

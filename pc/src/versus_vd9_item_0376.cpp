@@ -145,20 +145,20 @@ public:
     virtual UPrimitive *GetPrimitive();                                 // 0xb0
     virtual UBOOL IsOverlapping(AActor *Other, FCheckResult *Hit);      // 0xb4
 
-    BYTE Pad004[0xc8 - 4];
+    BYTE unk_4[0xc8 - 4];
     FBox OctreeBox;             // 0xc8
-    BYTE Pad0e0[0x100 - 0xe0];
+    BYTE unk_e0[0x100 - 0xe0];
     void *Field100;             // 0x100
-    BYTE Pad104[4];
+    BYTE unk_104[4];
     AActor *Base;               // 0x108
-    BYTE Pad10c[0x1fc - 0x10c];
+    BYTE unk_10c[0x1fc - 0x10c];
     INT CollisionTag;           // 0x1fc
     INT JoinedTag;              // 0x200
-    BYTE Pad204[0x268 - 0x204];
+    BYTE unk_204[0x268 - 0x204];
     FLOAT CollisionRadius;      // 0x268
-    BYTE Pad26c[0x2eb - 0x26c];
+    BYTE unk_26c[0x2eb - 0x26c];
     BYTE Flags2EB;              // 0x2eb
-    BYTE Pad2EC[4];
+    BYTE unk_2ec[4];
     DWORD Flags2F0;             // 0x2f0
     DWORD Flags2F4;             // 0x2f4
 
@@ -181,12 +181,12 @@ public:
     INT CollisionTag;           // 0x04
     FCheckResult *ChkResult;    // 0x08
     FMemStack *Mem;             // 0x0c
-    BYTE Pad10[0x1c - 0x10];
+    BYTE unk_10[0x1c - 0x10];
     FVector ChkStart;           // 0x1c
-    BYTE Pad28[0x4c - 0x28];
+    BYTE unk_28[0x4c - 0x28];
     FVector ChkExtent;          // 0x4c
     DWORD ChkTraceFlags;        // 0x58
-    DWORD Pad5C;
+    DWORD unk_5c;
     AActor *ChkActor;           // 0x60
     FLOAT ChkRadiusSqr;         // 0x64
     FBox ChkBox;                // 0x68

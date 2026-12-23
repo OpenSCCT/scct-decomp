@@ -214,7 +214,7 @@ extern FObjectValueMap GMap1; extern UObject *GKeys[16]; extern FUnnamedValue_8 
 void SerializeObject(UObject *Obj, void *Ar);
 struct FUnnamedArchive_185a0
 {
-    char Pad[0x3c];
+    char unk_4[0x3c];
     FObjectValueMap *Map;
     INT Depth;
     UObject *Parent;

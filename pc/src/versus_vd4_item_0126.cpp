@@ -182,7 +182,7 @@ FString FString::Left(INT Count) const
     return FString(Clamp(Count, 0, Len()), **this);
 }
 struct Linker_3b4a0 {
-    char Pad[0xa4];
+    char unk_0[0xa4];
     FArchive Ar;
 };
 extern FNameEntry **GNames;

@@ -77,7 +77,7 @@ struct FStaticMeshSection
     _WORD MaxVertexIndex;   // +0x0c
     _WORD NumTriangles;     // +0x0e
     _WORD NumPrimitives;    // +0x10
-    _WORD Pad12;            // +0x12
+    _WORD unk_12;           // +0x12
 };
 
 struct FStaticMeshVertex

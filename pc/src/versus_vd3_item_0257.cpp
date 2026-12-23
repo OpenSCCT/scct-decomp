@@ -87,7 +87,7 @@ public:
 // Object with members at +0x2b348 / +0x2b358 (unnamed).
 struct UnnamedObject_603d0
 {
-    BYTE Pad[0x2b348];
+    BYTE unk_0[0x2b348];
     TOwnedPointerArray Blocks;   // 0x2b348
     INT Unknown2b354;
     TArray<BYTE> Bytes;          // 0x2b358

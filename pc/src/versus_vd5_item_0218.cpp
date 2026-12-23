@@ -124,7 +124,7 @@ public:
 class UClass : public UObject
 {
 public:
-    DWORD Pad[(0x104 - 0x4) / 4];
+    DWORD unk_4[(0x104 - 0x4) / 4];
     void (*ClassConstructor)(void *);       // +0x104
 };
 
@@ -162,7 +162,7 @@ public:
 class UnnamedClient_edb20
 {
 public:
-    DWORD Pad[0x2c / 4];
+    DWORD unk_0[0x2c / 4];
     UnnamedViewport_edb20 **ViewportsData;   // +0x2c Viewports TArray
     INT ViewportsNum;                        // +0x30
     UnnamedViewport_edb20 *Viewport(INT i) { return ViewportsData[i]; }
@@ -186,16 +186,16 @@ public:
     virtual void V90(); virtual void V94(); virtual void V98(); virtual void V9c(); virtual void Va0(); virtual void Va4();
     virtual void Va8(); virtual void Vac(); virtual void Vb0(); virtual void Vb4(); virtual void Vb8();
     virtual void SlotBC(INT A, INT B, INT C);
-    DWORD Pad[(0x38 - 4) / 4];
+    DWORD unk_4[(0x38 - 4) / 4];
     DWORD Flags;                             // +0x38
 };
 
 class UGameEngine
 {
 public:
-    DWORD Pad0[0x30 / 4];
+    DWORD unk_0[0x30 / 4];
     UnnamedClient_edb20 *Client;             // +0x30
-    DWORD Pad1[(0x130 - 0x34) / 4];
+    DWORD unk_34[(0x130 - 0x34) / 4];
     UnnamedObject130_edb20 *Obj130;          // +0x130
     void Slot33_edb20(UnnamedArg_edb20 *Arg, DWORD Flags, INT A, INT B);
     void Slot34_edb80(UnnamedArg_edb20 *Arg, DWORD Flags, INT A, INT B);
@@ -212,7 +212,7 @@ void UGameEngine::Slot33_edb20(UnnamedArg_edb20 *Arg, DWORD Flags, INT A, INT B)
 // RVA 0xedb80
 struct UnnamedTarget_edb80
 {
-    DWORD Pad[0x3c / 4];
+    DWORD unk_0[0x3c / 4];
     INT X;                                   // +0x3c
     INT Y;                                   // +0x40
 };

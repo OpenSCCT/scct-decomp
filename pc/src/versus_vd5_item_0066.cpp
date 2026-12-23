@@ -209,7 +209,7 @@ public:
     INT I100, I104;               // 0x100
     FLOAT F108, F10C, F110;       // 0x108
     FLOAT F114, F118;             // 0x114
-    BYTE Pad11C[0x134 - 0x11c];
+    BYTE unk_11c[0x134 - 0x11c];
     FLOAT F134, F138;             // 0x134
     FVector Vec3;                 // 0x13c
     FVector Vec4;                 // 0x148

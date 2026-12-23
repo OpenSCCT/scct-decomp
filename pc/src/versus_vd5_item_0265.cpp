@@ -18,7 +18,7 @@ public:
 class UObject
 {
 public:
-    char Pad[0x24];
+    char unk_0[0x24];
     UClass *Class;      // +0x24
     inline int IsA(UClass *SomeBase) const;
     static TArray<UObject *> GObjObjects;

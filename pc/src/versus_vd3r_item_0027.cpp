@@ -29,7 +29,7 @@ UnnamedRecord_6200::~UnnamedRecord_6200()
 
 struct UnnamedMember_5b50
 {
-    BYTE Pad[0x3c];
+    BYTE unk_0[0x3c];
     ~UnnamedMember_5b50();         // RVA 0x5b50
 };
 

@@ -125,7 +125,7 @@ public:
 
 struct FStateFrame
 {
-    BYTE Pad[0x1c];
+    BYTE unk_0[0x1c];
     QWORD ProbeMask;        // +0x1c
 };
 
@@ -176,7 +176,7 @@ public:
     virtual UStruct* GetInheritanceSuper();                   // +0x6c
     virtual void Slot28();
     virtual UBOOL Identical(const void* A, const void* B);   // +0x74
-    BYTE Pad04[0x24 - 0x04];
+    BYTE unk_4[0x24 - 0x04];
     UClass* Class;          // +0x24
     UField* SuperField;     // +0x28
     UField* Next;           // +0x2c
@@ -202,7 +202,7 @@ public:
 class UClass : public UStruct
 {
 public:
-    BYTE Pad34[0x88 - 0x34];
+    BYTE unk_34[0x88 - 0x34];
     DWORD ClassFlags;       // +0x88
 };
 

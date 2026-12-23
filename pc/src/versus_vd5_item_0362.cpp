@@ -10,29 +10,29 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 // Level-side data reached through Owner->+0x30->+0x1a4.
 struct UnnamedGraph_090c0
 {
-    char Pad00[0xd8];
+    char unk_0[0xd8];
     INT Count;                              // +0xd8
     void Rebuild();                         // retail 0x10a090c0 (this in EAX)
 };
 
 struct UnnamedLevel_115450
 {
-    char Pad000[0x13c];
+    char unk_0[0x13c];
     UnnamedGraph_090c0 *Graph;              // +0x13c
-    char Pad140[0x4ae0 - 0x140];
+    char unk_140[0x4ae0 - 0x140];
     INT Ready;                              // +0x4ae0
 };
 void __stdcall UnnamedPrepare_f5830(UnnamedLevel_115450 *Level);  // retail 0x109f5830
 
 struct UnnamedLevelInfo_115450
 {
-    char Pad000[0x1a4];
+    char unk_0[0x1a4];
     UnnamedLevel_115450 *Level;             // +0x1a4
 };
 
 struct UnnamedOwner_115450
 {
-    char Pad00[0x30];
+    char unk_0[0x30];
     UnnamedLevelInfo_115450 *Info;          // +0x30
 };
 
@@ -57,7 +57,7 @@ struct UnnamedLink_115450
 class UnnamedClass_115450 : public UnnamedLink_115450
 {
 public:
-    char Pad14[0x1bc - 0x14];
+    char unk_14[0x1bc - 0x14];
     UnnamedLevel_115450 *Level;             // +0x1bc
     UnnamedGraph_090c0 *Graph;              // +0x1c0
     INT Field1C4;                           // +0x1c4

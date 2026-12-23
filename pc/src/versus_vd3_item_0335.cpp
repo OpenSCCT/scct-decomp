@@ -123,9 +123,9 @@ struct FPair
 class UnnamedClass_92200
 {
 public:
-    BYTE Pad0[0x10c];
+    BYTE unk_0[0x10c];
     FPair Pairs[4];                  // 0x10c
-    BYTE Pad1[0x2e8 - 0x12c];
+    BYTE unk_12c[0x2e8 - 0x12c];
     DWORD bResetPairs : 1;           // 0x2e8 bit 0
 
     void SetPair(INT Key, INT Value);
@@ -201,7 +201,7 @@ template <class T> void Exchange(T &A, T &B)
 
 struct FRecordA
 {
-    BYTE Pad[0x18];
+    BYTE unk_0[0x18];
     UObject *ObjA;      // 0x18
     UObject *ObjB;      // 0x1c
     friend FArchive &operator<<(FArchive &Ar, FRecordA *R) { return Ar << R->ObjA << R->ObjB; }
@@ -264,9 +264,9 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 // Retail caller of SetPair (0xe0910): this = [obj+0x5c], Key = [obj+0x28], Value = obj.
 struct Caller_92200
 {
-    BYTE Pad0[0x28];
+    BYTE unk_0[0x28];
     INT Key;                          // 0x28
-    BYTE Pad1[0x5c - 0x2c];
+    BYTE unk_2c[0x5c - 0x2c];
     UnnamedClass_92200 *Target;       // 0x5c
 };
 void Driver_92200(Caller_92200 *C, INT K)

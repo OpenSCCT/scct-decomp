@@ -55,9 +55,9 @@ public:
     virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
     virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
     virtual void Notify(UObject *Source, INT Code, INT A, INT B); // slot 25 (+0x64)
-    BYTE Pad[0xe40];
+    BYTE unk_4[0xe40];
     BYTE Active[4];     // 0xe44
-    BYTE Pad2[0x27];
+    BYTE unk_e48[0x27];
     BYTE Latched[4];    // 0xe6f
 };
 

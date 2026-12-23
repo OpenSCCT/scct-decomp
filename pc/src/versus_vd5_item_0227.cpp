@@ -40,7 +40,7 @@ public:
     virtual void V72(); virtual void V73(); virtual void V74(); virtual void V75();
     virtual void V76(); virtual void V77(); virtual void V78(); virtual void V79();
     virtual UBOOL Query140();
-    char Pad04[0x20];
+    char unk_4[0x20];
     UClass *Class;          // +0x24
     inline UBOOL IsA(UClass *SomeBase) const;
 };
@@ -81,18 +81,18 @@ inline UObject *CastKey(UObject *Src)
 
 struct UnnamedRecord_ef2c0
 {
-    char Pad00[0x30];
+    char unk_0[0x30];
     UObject *Key;           // +0x30
-    char Pad34[0x49c0 - 0x34];
+    char unk_34[0x49c0 - 0x34];
     INT Slots[8];           // +0x49c0
     void UpdateSlot(INT Value, UBOOL bRemove);   // RVA 0x10e9f0
 };
 
 struct UnnamedOwner_ef2c0
 {
-    char Pad00[0x2c];
+    char unk_0[0x2c];
     TArray<UnnamedRecord_ef2c0 *> Records;   // +0x2c
-    char Pad38[0x4fc - 0x38];
+    char unk_38[0x4fc - 0x38];
     INT Slots[8];           // +0x4fc
     void UpdateSlot(INT Value, UBOOL bRemove);   // RVA 0xef3d0
     void UpdateKeySlots(INT Value, UObject *Key, UBOOL bRemove);   // RVA 0xef2c0

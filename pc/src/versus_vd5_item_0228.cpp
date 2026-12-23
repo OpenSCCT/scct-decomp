@@ -82,34 +82,34 @@ class UnnamedActor_cbc930 : public UObject {
 
 class UnnamedPawn_cc6ce8 : public UObject {
 public:
-    BYTE Pad[0x4a4 - 0x28];
+    BYTE unk_28[0x4a4 - 0x28];
     UObject *Controller; // +0x4a4
 };
 
 class UnnamedLevel : public UObject {
 public:
-    BYTE Pad[0x6c - 0x28];
+    BYTE unk_28[0x6c - 0x28];
     TArray<UObject *> Actors; // +0x6c
 };
 
 class UnnamedPlayerActor : public UObject {
 public:
-    BYTE Pad[0x1a4 - 0x28];
+    BYTE unk_28[0x1a4 - 0x28];
     UnnamedLevel *XLevel; // +0x1a4
 };
 
 class UnnamedPlayer : public UObject {
 public:
-    BYTE Pad[0x30 - 0x28];
+    BYTE unk_28[0x30 - 0x28];
     UnnamedPlayerActor *Actor; // +0x30
     INT Notify(INT A, INT B);  // FUN_10a0ea50 (LTCG, this in ESI)
 };
 
 class UnnamedSource : public UObject {
 public:
-    BYTE Pad0[0x30 - 0x28];
+    BYTE unk_28[0x30 - 0x28];
     UnnamedPawn_cc6ce8 *Pawn; // +0x30
-    BYTE Pad1[0x49c0 - 0x34];
+    BYTE unk_34[0x49c0 - 0x34];
     UnnamedPlayerActor *Slots[8]; // +0x49c0
 };
 
@@ -123,7 +123,7 @@ public:
     INT Unknown28;                   // +0x28
     TArray<UnnamedPlayer *> Players; // +0x2c
     UnnamedPlayer *LocalPlayer;      // +0x38 (guess)
-    BYTE Pad[0x104 - 0x3c];
+    BYTE unk_3c[0x104 - 0x3c];
     INT Count;                       // +0x104
     INT Head;                        // +0x108
     BYTE Buffer[1000];               // +0x10c
@@ -217,7 +217,7 @@ void Escape(void *);
 
 class UnnamedHolder {
 public:
-    BYTE Pad[0xec];
+    BYTE unk_0[0xec];
     UnnamedNetOwner *Net; // +0xec
     INT NotifyNet(INT A, INT B)
     {

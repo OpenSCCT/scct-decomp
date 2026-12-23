@@ -28,11 +28,11 @@ struct UnnamedTestable
     virtual INT Test();
 };
 
-struct UnnamedSlot_1148d0 { UnnamedTestable *Obj; INT Pad[2]; };   // 12 bytes
+struct UnnamedSlot_1148d0 { UnnamedTestable *Obj; INT unk_4[2]; };  // 12 bytes
 
 struct UnnamedOwner_1148d0
 {
-    BYTE Pad0[0xdc];
+    BYTE unk_0[0xdc];
     UnnamedSlot_1148d0 *Slots;   // 0xdc
     INT NumSlots;                // 0xe0
 };
@@ -40,15 +40,15 @@ struct UnnamedOwner_1148d0
 // UObject::Class at 0x24 and UStruct::SuperField at 0x28 match Unreal Engine 2.
 struct UClass_1148d0
 {
-    BYTE Pad0[0x28];
+    BYTE unk_0[0x28];
     UClass_1148d0 *SuperField;   // 0x28
 };
 
 struct UnnamedGroup_1148d0
 {
-    BYTE Pad0[0x24];
+    BYTE unk_0[0x24];
     UClass_1148d0 *Class;        // 0x24
-    BYTE Pad28[0x68 - 0x28];
+    BYTE unk_28[0x68 - 0x28];
     UnnamedTestable **Items;     // 0x68
     INT NumItems;                // 0x6c
 
@@ -62,7 +62,7 @@ struct UnnamedGroup_1148d0
 };
 
 struct UnnamedNode_1148d0;
-struct UnnamedChild_1148d0 { UnnamedNode_1148d0 *Node; INT Pad[3]; };   // 16 bytes
+struct UnnamedChild_1148d0 { UnnamedNode_1148d0 *Node; INT unk_4[3]; };  // 16 bytes
 
 struct UnnamedNode_1148d0
 {
@@ -78,26 +78,26 @@ struct UnnamedNode_1148d0
     virtual void v90(); virtual void v94();
     virtual UnnamedTestable *GetSlotObject(INT Index);   // 0x98
 
-    BYTE Pad4[0x100 - 4];
+    BYTE unk_4[0x100 - 4];
     UnnamedOwner_1148d0 *Owner;        // 0x100
-    BYTE Pad104[0x1bc - 0x104];
+    BYTE unk_104[0x1bc - 0x104];
     UnnamedGroup_1148d0 *Group;        // 0x1bc
-    BYTE Pad1c0[0x228 - 0x1c0];
+    BYTE unk_1c0[0x228 - 0x1c0];
     UnnamedTestable *Single;           // 0x228
-    BYTE Pad22c[0x240 - 0x22c];
+    BYTE unk_22c[0x240 - 0x22c];
     UnnamedTestable **Items;           // 0x240
     INT NumItems;                      // 0x244
-    BYTE Pad248[0x2d9 - 0x248];
+    BYTE unk_248[0x2d9 - 0x248];
     BYTE Kind;                         // 0x2d9
-    BYTE Pad2da[0x2e8 - 0x2da];
+    BYTE unk_2da[0x2e8 - 0x2da];
     DWORD Flags;                       // 0x2e8
-    BYTE Pad2ec[0x2f8 - 0x2ec];
+    BYTE unk_2ec[0x2f8 - 0x2ec];
     INT HasChildren;                   // 0x2f8
     UnnamedChild_1148d0 *Children;     // 0x2fc
     INT NumChildren;                   // 0x300
 };
 
-struct UnnamedDefaults_1148d0 { BYTE Pad0[0x40]; UnnamedTestable *Default; };
+struct UnnamedDefaults_1148d0 { BYTE unk_0[0x40]; UnnamedTestable *Default; };
 
 extern UnnamedDefaults_1148d0 *GUnnamedDefaults_1148d0;   // 0x10cc28ac
 extern UClass_1148d0 GUnnamedClass_1148d0;   // 0x10cc19c8, a private static class object
@@ -165,18 +165,18 @@ struct UnnamedState_114ad0
 {
     void *Owner;        // 0x00
     INT Index;          // 0x04
-    INT Pad08;
+    INT unk_8;
     INT Field0c;        // 0x0c
-    BYTE Pad10[0x90 - 0x10];
+    BYTE unk_10[0x90 - 0x10];
     FVector A0;         // 0x90
     FVector B0;         // 0x9c
-    BYTE Pada8[0xc0 - 0xa8];
+    BYTE unk_a8[0xc0 - 0xa8];
     INT Fieldc0;        // 0xc0
     INT Fieldc4;        // 0xc4
-    INT Padc8;
+    INT unk_c8;
     FVector A1;         // 0xcc
     FVector B1;         // 0xd8
-    INT Pade4;
+    INT unk_e4;
     INT Fielde8;        // 0xe8
     INT Fieldec;        // 0xec
     INT Fieldf0;        // 0xf0
@@ -249,14 +249,14 @@ FBox::FBox(const FVector &A, const FVector &B) : Min(A), Max(B)
 
 struct UnnamedActor_114b90
 {
-    BYTE Pad0[0x148];
+    BYTE unk_0[0x148];
     FLOAT Blend;        // 0x148
     FLOAT Base;         // 0x14c
     FLOAT ExtentB;      // 0x150
     FLOAT ExtentA;      // 0x154
-    BYTE Pad158[0x168 - 0x158];
+    BYTE unk_158[0x168 - 0x158];
     FLOAT Scale;        // 0x168
-    BYTE Pad16c[0x2d2 - 0x16c];
+    BYTE unk_16c[0x2d2 - 0x16c];
     BYTE Type;          // 0x2d2
 
     FBox GetBox();

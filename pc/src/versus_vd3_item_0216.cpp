@@ -22,7 +22,7 @@ public:
     virtual void CopySingleValue(void *Dest, void *Src, UObject *SuperObject);
     virtual void CopyCompleteValue(void *Dest, void *Src, UObject *SuperObject);
 
-    BYTE Pad04[0x2C];
+    BYTE unk_4[0x2C];
     SWORD ArrayDim;     // 0x30
     SWORD ElementSize;  // 0x32
 };

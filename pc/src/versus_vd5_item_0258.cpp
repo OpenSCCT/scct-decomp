@@ -30,7 +30,7 @@ class UClass : public UObject
 {
 public:
     UClass *SuperClass;           // 0x28
-    char Pad2c[0x10c - 0x2c];
+    char unk_2c[0x10c - 0x2c];
     DWORD ClassPrime;             // 0x10c
     DWORD ClassProduct;           // 0x110
 };
@@ -111,7 +111,7 @@ INT TArray<AActor *>::FindItemIndex(AActor * const &Item) const
 class UnnamedClass_f5250
 {
 public:
-    char Pad00[0x5c];
+    char unk_0[0x5c];
     TArray<UObject *> ListA;      // 0x5c
     DWORD ListAExtra;
     TArray<UObject *> ListB;      // 0x6c
@@ -130,7 +130,7 @@ public:
     DWORD ListHExtra;
     TArray<UObject *> ListI;      // 0xdc
     DWORD ListIExtra;
-    char PadEC[0x138 - 0xec];
+    char unk_ec[0x138 - 0xec];
     DWORD DirtyFlags;             // 0x138
     void EmptyLists();
     void RemoveObject(AActor *Obj);
@@ -252,9 +252,9 @@ public:
 class ALevelInfo_f5660
 {
 public:
-    char Pad0[0x438];
+    char unk_0[0x438];
     BYTE Setting438;                    // 0x438
-    char Pad439[0x4dc - 0x439];
+    char unk_439[0x4dc - 0x439];
     UEventObject_f5660 *Listener4dc;    // 0x4dc
 };
 
@@ -267,9 +267,9 @@ public:
     DWORD ObjectFlags;                  // 0x1c
     DWORD Name;                         // 0x20
     UClass *Class;                      // 0x24
-    char Pad28[0x1a4 - 0x28];
+    char unk_28[0x1a4 - 0x28];
     class ULevel *XLevel;               // 0x1a4
-    char Pad1a8[0x2df - 0x1a8];
+    char unk_1a8[0x2df - 0x1a8];
     BYTE Flag2df;                       // 0x2df
     UBOOL IsA(UClass *SomeBase)
     {
@@ -387,14 +387,14 @@ void FUnnamedNoise_f56d0::Init()
 // Global object read during PostLoad (retail 0x10c946cc); type not recovered.
 struct FUnnamedSettings_90b00
 {
-    char Pad0[0x80];
+    char unk_0[0x80];
     INT Field80;                    // 0x80
 };
 extern FUnnamedSettings_90b00 *GUnnamedSettings_90b00;
 
 // Retail 0x10a12e60 and 0x10ca7068: a global object and the call this
 // module makes on it first (neither identified; callee pops its argument).
-struct FUnnamedGlobal_f5660 { INT Pad; };
+struct FUnnamedGlobal_f5660 { INT unk_0; };
 extern FUnnamedGlobal_f5660 GUnnamedGlobal_f5660;
 void __stdcall UnnamedFunc_a12e60(FUnnamedGlobal_f5660 *G);
 
@@ -413,17 +413,17 @@ public:
     DWORD Fields04[5];
     UObject *Outer;                     // 0x18
     DWORD ObjectFlags;                  // 0x1c
-    char Pad20[0x2c - 0x20];
+    char unk_20[0x2c - 0x20];
     AActor_f5660 **ActorData;           // 0x2c  Actors
     INT ActorNum;                       // 0x30
     INT ActorMax;                       // 0x34
-    char Pad38[0x13c - 0x38];
+    char unk_38[0x13c - 0x38];
     UUnnamedModel_f56d0 *Model;         // 0x13c
-    char Pad140[0x1ac - 0x140];
+    char unk_140[0x1ac - 0x140];
     FUnnamedNoise_f56d0 Noise;          // 0x1ac
-    char Pad1ec[0x39e8 - 0x1ec];
+    char unk_1ec[0x39e8 - 0x1ec];
     void *LevelInfoField480;            // 0x39e8
-    char Pad39ec[0x4a68 - 0x39ec];
+    char unk_39ec[0x4a68 - 0x39ec];
     FUnnamedActorList_f56d0 ActorList;  // 0x4a68
     void SetLevelSetting(BYTE NewValue);
     ALevelInfo_f5660 *GetLevelInfo() { return (ALevelInfo_f5660 *)ActorData[0]; }

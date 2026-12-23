@@ -75,13 +75,13 @@ public:
     virtual void Unused6c();
     virtual void ModeChanged();               // slot 0x70
 
-    INT Pad04[12];
+    INT unk_4[12];
     INT Done[7];                              // +0x34, per mode id
     INT Current;                              // +0x50
-    INT Pad54[8];
+    INT unk_54[8];
     TArray<FString> Items;                    // +0x74
     FString Text;                             // +0x80
-    INT Pad8c[3];
+    INT unk_8c[3];
     INT Started[7];                           // +0x98, per mode id
     INT Stack[16];                            // +0xb4
     INT Values[16];                           // +0xf4

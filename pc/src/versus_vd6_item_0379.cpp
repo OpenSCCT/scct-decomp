@@ -91,35 +91,35 @@ FBox::FBox(const FVector &InMin, const FVector &InMax)
 class UPrimitive
 {
 public:
-    virtual void Pad00(); virtual void Pad01(); virtual void Pad02(); virtual void Pad03();
-    virtual void Pad04(); virtual void Pad05(); virtual void Pad06(); virtual void Pad07();
-    virtual void Pad08(); virtual void Pad09(); virtual void Pad0A(); virtual void Pad0B();
-    virtual void Pad0C(); virtual void Pad0D(); virtual void Pad0E(); virtual void Pad0F();
-    virtual void Pad10(); virtual void Pad11(); virtual void Pad12(); virtual void Pad13();
-    virtual void Pad14(); virtual void Pad15(); virtual void Pad16(); virtual void Pad17();
-    virtual void Pad18(); virtual void Pad19();
+    virtual void VirtualSlot0(); virtual void VirtualSlot1(); virtual void VirtualSlot2(); virtual void VirtualSlot3();
+    virtual void VirtualSlot4(); virtual void VirtualSlot5(); virtual void VirtualSlot6(); virtual void VirtualSlot7();
+    virtual void VirtualSlot8(); virtual void VirtualSlot9(); virtual void VirtualSlot10(); virtual void VirtualSlot11();
+    virtual void VirtualSlot12(); virtual void VirtualSlot13(); virtual void VirtualSlot14(); virtual void VirtualSlot15();
+    virtual void VirtualSlot16(); virtual void VirtualSlot17(); virtual void VirtualSlot18(); virtual void VirtualSlot19();
+    virtual void VirtualSlot20(); virtual void VirtualSlot21(); virtual void VirtualSlot22(); virtual void VirtualSlot23();
+    virtual void VirtualSlot24(); virtual void VirtualSlot25();
     virtual FBox GetCollisionBoundingBox(const AActor *Owner) const; // 0x68
 };
 
 class AActor
 {
 public:
-    virtual void Pad00(); virtual void Pad01(); virtual void Pad02(); virtual void Pad03();
-    virtual void Pad04(); virtual void Pad05(); virtual void Pad06(); virtual void Pad07();
-    virtual void Pad08(); virtual void Pad09(); virtual void Pad0A(); virtual void Pad0B();
-    virtual void Pad0C(); virtual void Pad0D(); virtual void Pad0E(); virtual void Pad0F();
-    virtual void Pad10(); virtual void Pad11(); virtual void Pad12(); virtual void Pad13();
-    virtual void Pad14(); virtual void Pad15(); virtual void Pad16(); virtual void Pad17();
-    virtual void Pad18(); virtual void Pad19(); virtual void Pad1A(); virtual void Pad1B();
-    virtual void Pad1C(); virtual void Pad1D(); virtual void Pad1E(); virtual void Pad1F();
-    virtual void Pad20(); virtual void Pad21(); virtual void Pad22(); virtual void Pad23();
-    virtual void Pad24(); virtual void Pad25(); virtual void Pad26(); virtual void Pad27();
-    virtual void Pad28(); virtual void Pad29(); virtual void Pad2A(); virtual void Pad2B();
+    virtual void VirtualSlot0(); virtual void VirtualSlot1(); virtual void VirtualSlot2(); virtual void VirtualSlot3();
+    virtual void VirtualSlot4(); virtual void VirtualSlot5(); virtual void VirtualSlot6(); virtual void VirtualSlot7();
+    virtual void VirtualSlot8(); virtual void VirtualSlot9(); virtual void VirtualSlot10(); virtual void VirtualSlot11();
+    virtual void VirtualSlot12(); virtual void VirtualSlot13(); virtual void VirtualSlot14(); virtual void VirtualSlot15();
+    virtual void VirtualSlot16(); virtual void VirtualSlot17(); virtual void VirtualSlot18(); virtual void VirtualSlot19();
+    virtual void VirtualSlot20(); virtual void VirtualSlot21(); virtual void VirtualSlot22(); virtual void VirtualSlot23();
+    virtual void VirtualSlot24(); virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
+    virtual void VirtualSlot28(); virtual void VirtualSlot29(); virtual void VirtualSlot30(); virtual void VirtualSlot31();
+    virtual void VirtualSlot32(); virtual void VirtualSlot33(); virtual void VirtualSlot34(); virtual void VirtualSlot35();
+    virtual void VirtualSlot36(); virtual void VirtualSlot37(); virtual void VirtualSlot38(); virtual void VirtualSlot39();
+    virtual void VirtualSlot40(); virtual void VirtualSlot41(); virtual void VirtualSlot42(); virtual void VirtualSlot43();
     virtual UPrimitive *GetPrimitive(); // 0xB0
 
-    BYTE Pad_04[0x7C];
+    BYTE unk_4[0x7C];
     FVector Location;  // 0x80
-    BYTE Pad_8C[0x54];
+    BYTE unk_8c[0x54];
     FRotator Rotation; // 0xE0
 };
 
@@ -153,9 +153,9 @@ public:
     INT CheckTag;            // 0x04
     FCheckResult *ChkResult; // 0x08
     FMemStack *ChkMem;       // 0x0C
-    BYTE Pad_10[0x0C];       // 0x10
+    BYTE unk_10[0x0C];       // 0x10
     FVector ChkStart;        // 0x1C
-    BYTE Pad_28[0x24];       // 0x28
+    BYTE unk_28[0x24];       // 0x28
     FVector ChkExtent;       // 0x4C
     DWORD ChkTraceFlags;     // 0x58
     DWORD ChkExtraNodeFlags; // 0x5C

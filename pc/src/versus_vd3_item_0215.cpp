@@ -104,10 +104,10 @@ public:
     DWORD PropertyFlags;  // 0x34
     FName Category;       // 0x38
     INT Offset;           // 0x3c
-    BYTE Pad40[8];
+    BYTE unk_40[8];
     UProperty *ConstructorLinkNext;   // 0x48
     UProperty *NextRef;               // 0x4c
-    BYTE Pad50[4];
+    BYTE unk_50[4];
     _WORD RepOffset;                  // 0x54
 
     UProperty(ECppProperty, INT InOffset, FName InCategory, DWORD InFlags);

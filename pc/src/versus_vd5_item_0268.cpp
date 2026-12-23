@@ -7,14 +7,14 @@ typedef DWORD UBOOL;
 
 struct UnnamedRecord_f8d10
 {
-    char Pad0[0x10c];
+    char unk_0[0x10c];
     DWORD Period;     // 0x10c
     DWORD Counter;    // 0x110
 };
 
 struct UnnamedObject_f8d10
 {
-    char Pad0[0x24];
+    char unk_0[0x24];
     UnnamedRecord_f8d10 *Record; // 0x24
 };
 

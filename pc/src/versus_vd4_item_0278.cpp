@@ -46,14 +46,14 @@ struct UnnamedInterface_6a620
 
 struct UnnamedDevice_6a620
 {
-    char Pad0[0x46a4];
+    char unk_0[0x46a4];
     UnnamedInterface_6a620 *Interface;  // +0x46a4
 };
 
 struct UnnamedSlot_6a620
 {
     UnnamedDevice_6a620 *Device;        // +0x00
-    char Pad4[0xda0];
+    char unk_4[0xda0];
     INT Current;                        // +0xda4
 };
 
@@ -61,13 +61,13 @@ struct UnnamedRecord_6a790;
 
 struct UnnamedOwner_6a790
 {
-    char Pad0[0x40b4];
+    char unk_0[0x40b4];
     UnnamedRecord_6a790 *Records;       // +0x40b4: list head
-    char Pad40b8[0x20];
+    char unk_40b8[0x20];
     DWORD Flag40d8;                     // +0x40d8
-    char Pad40dc[0x46a4 - 0x40dc];
+    char unk_40dc[0x46a4 - 0x40dc];
     UnnamedInterface_6a620 *Interface;  // +0x46a4
-    char Pad46a8[0x2fb58 - 0x46a8];
+    char unk_46a8[0x2fb58 - 0x46a8];
     UnnamedSlot_6a620 Slot;             // +0x2fb58
 };
 

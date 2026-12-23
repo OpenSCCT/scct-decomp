@@ -139,7 +139,7 @@ public:
 class UClass : public UObject
 {
 public:
-    DWORD Pad[(0x104 - 0x28) / 4];
+    DWORD unk_28[(0x104 - 0x28) / 4];
     void (*ClassConstructor)(void *);       // +0x104
 };
 

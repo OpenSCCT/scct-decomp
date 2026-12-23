@@ -46,11 +46,11 @@ extern FGlobalMath GMath;
 class AVolume
 {
 public:
-    BYTE     Pad000[0x80];
+    BYTE     unk_0[0x80];
     FVector  Location;                  // 0x80
-    BYTE     Pad08C[0xbc - 0x8c];
+    BYTE     unk_8c[0xbc - 0x8c];
     FVector  PrePivot;                  // 0xbc
-    BYTE     Pad0C8[0xe0 - 0xc8];
+    BYTE     unk_c8[0xe0 - 0xc8];
     FRotator Rotation;                  // 0xe0
 
     FCoords Coords_ac630() const;       // vtable slot 40

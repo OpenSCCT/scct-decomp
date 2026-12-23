@@ -94,20 +94,20 @@ public:
     }
 };
 
-struct UnnamedElement_4   { BYTE Pad[0x4]; };
-struct UnnamedElement_8   { BYTE Pad[0x8]; };
-struct UnnamedElement_C   { BYTE Pad[0xc]; };
-struct UnnamedElement_10  { BYTE Pad[0x10]; };
-struct UnnamedElement_14  { BYTE Pad[0x14]; };
-struct UnnamedElement_18  { BYTE Pad[0x18]; };
-struct UnnamedElement_104 { BYTE Pad[0x104]; };
-struct UnnamedElement_274 { BYTE Pad[0x274]; };
+struct UnnamedElement_4   { BYTE unk_0[0x4]; };
+struct UnnamedElement_8   { BYTE unk_0[0x8]; };
+struct UnnamedElement_C   { BYTE unk_0[0xc]; };
+struct UnnamedElement_10  { BYTE unk_0[0x10]; };
+struct UnnamedElement_14  { BYTE unk_0[0x14]; };
+struct UnnamedElement_18  { BYTE unk_0[0x18]; };
+struct UnnamedElement_104 { BYTE unk_0[0x104]; };
+struct UnnamedElement_274 { BYTE unk_0[0x274]; };
 // Elements with their own destructors (arrays at RVA 0xcd990 and 0xdef50).
 struct UnnamedElement_cd990 { ~UnnamedElement_cd990(); INT Value; };
 struct UnnamedElement_def50 { ~UnnamedElement_def50(); INT Value; };
 // Twelve-byte element of the fixed array of lists (constructor 0x4630,
 // destructor 0x86750, both ordinary thiscall code outside this unit).
-struct UnnamedElement_86750 { BYTE Pad[0xc]; };
+struct UnnamedElement_86750 { BYTE unk_0[0xc]; };
 
 class FString;
 // Destructors compiled elsewhere as ordinary thiscall functions.
@@ -244,21 +244,21 @@ public:
     FStaticMeshColorStream ColorStream;         // 0x78
     FStaticMeshColorStream AlphaStream;         // 0x94
     TArray<UnnamedElement_cd990> ArrayB0;       // 0xb0, 0xcd990
-    INT PadBC;
+    INT unk_bc;
     FRawIndexBuffer IndexBuffer;                // 0xc0
     TArray<UnnamedElement_C> ArrayDC;           // 0xdc, 0x1eecc0
     TSimpleArray<UnnamedElement_10> ArrayE8;    // 0xe8, 0x207e50
     TSimpleArray<UnnamedElement_8> ArrayF0;     // 0xf0, 0xa28e0
     TArray<UnnamedElement_C> ArrayF8;           // 0xf8, 0x1eecc0
-    INT Pad104;
+    INT unk_104;
     FStaticMeshVertexStream SimpleVertexStream; // 0x108
     TSimpleArray<UnnamedElement_10> Array124;   // 0x124, 0x207e50
     TSimpleArray<UnnamedElement_8> Array12C;    // 0x12c, 0xa28e0
     TArray<UnnamedElement_C> Array134;          // 0x134, 0x1eecc0
-    INT Pad140[3];
+    INT unk_140[3];
     FUnnamedResource Resource14C;               // 0x14c, 0xcd930
     FUnnamedResource Resource164;               // 0x164, 0xcd930
-    INT Pad17C[4];
+    INT unk_17c[4];
     TSimpleArray<UnnamedElement_274> Array18C;  // 0x18c, 0xcd8c0
 };
 

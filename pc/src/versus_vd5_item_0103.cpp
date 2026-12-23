@@ -48,7 +48,7 @@ void __stdcall FCollisionHash_RemoveActor(FCollisionHash *Hash, AActor *Actor);
 
 struct ULevel
 {
-    BYTE Pad[0x3a48];
+    BYTE unk_0[0x3a48];
     FCollisionHash *Hash;               // 0x3a48
 };
 
@@ -56,19 +56,19 @@ class AActor
 {
 public:
     virtual void Vtbl0();
-    BYTE     Pad004[0x80 - 0x4];
+    BYTE     unk_4[0x80 - 0x4];
     FVector  Location;                  // 0x80
-    BYTE     Pad08C[0xc8 - 0x8c];
+    BYTE     unk_8c[0xc8 - 0x8c];
     FBox     Box;                       // 0xc8
     FRotator Rotation;                  // 0xe0
-    BYTE     Pad0EC[0x134 - 0xec];
+    BYTE     unk_ec[0x134 - 0xec];
     INT      F134;                      // 0x134
-    BYTE     Pad138[0x1a4 - 0x138];
+    BYTE     unk_138[0x1a4 - 0x138];
     ULevel  *XLevel;                    // 0x1a4
-    BYTE     Pad1A8[0x1c4 - 0x1a8];
+    BYTE     unk_1a8[0x1c4 - 0x1a8];
     INT     *F1C4;                      // 0x1c4
     INT      F1C8;                      // 0x1c8
-    BYTE     Pad1CC[0x2f0 - 0x1cc];
+    BYTE     unk_1cc[0x2f0 - 0x1cc];
     DWORD    Flags2F0Lo : 6;            // 0x2f0
     DWORD    bF2F0_40 : 1;              // 0x2f0 bit 6
     DWORD    Flags2F0Mid : 5;
@@ -82,18 +82,18 @@ extern FVector *GUnnamedVector_ccacc0;
 class AMover : public AActor
 {
 public:
-    BYTE     Pad2F4[0x31c - 0x2f4];
+    BYTE     unk_2f4[0x31c - 0x2f4];
     FVector  KeyPos[8];                 // 0x31c
     FVector  BasePos;                   // 0x37c
-    BYTE     Pad388[0x3a0 - 0x388];
+    BYTE     unk_388[0x3a0 - 0x388];
     FVector  Vec3A0;                    // 0x3a0
     FRotator KeyRot[8];                 // 0x3ac
     FRotator BaseRot;                   // 0x40c
-    BYTE     Pad418[0x424 - 0x418];
+    BYTE     unk_418[0x424 - 0x418];
     FRotator Rot424;                    // 0x424
-    BYTE     Pad430[0x4df - 0x430];
+    BYTE     unk_430[0x4df - 0x430];
     BYTE     Key4DF;                    // 0x4df
-    BYTE     Pad4E0[0x4e3 - 0x4e0];
+    BYTE     unk_4e0[0x4e3 - 0x4e0];
     BYTE     KeyNum;                    // 0x4e3
 
     virtual void Reset_afc90();         // AMover vtable[33]
@@ -130,11 +130,11 @@ class UnnamedHeld_38c
 {
 public:
     virtual void Vtbl0();
-    BYTE  Pad004[0x2f6 - 0x4];
+    BYTE  unk_4[0x2f6 - 0x4];
     BYTE  Flags2F6;                     // 0x2f6
-    BYTE  Pad2F7[0x310 - 0x2f7];
+    BYTE  unk_2f7[0x310 - 0x2f7];
     BYTE  Flags310;                     // 0x310
-    BYTE  Pad311[0x4a4 - 0x311];
+    BYTE  unk_311[0x4a4 - 0x311];
     INT   Field4A4;                     // 0x4a4
 };
 
@@ -229,7 +229,7 @@ class ASPawnAttaque
 {
 public:
     virtual void Vtbl0();
-    BYTE Pad004[0x38c - 0x4];
+    BYTE unk_4[0x38c - 0x4];
     UnnamedHeld_38c *Held;              // 0x38c
 
     virtual ASPawnAttaque *Query_afda0();   // vtable[24]

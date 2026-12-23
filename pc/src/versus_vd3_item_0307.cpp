@@ -151,7 +151,7 @@ class UnnamedClass_81a50
 {
 public:
     void AddEntry(INT Entry);
-    char Pad[0x28];
+    char unk_0[0x28];
     TArray<INT> Entries;
 };
 

@@ -37,20 +37,20 @@ public:
 // 64-byte bone entry; first field is the bone name.
 struct FMeshBone_b6240 {
     INT Name;
-    INT Pad[15];
+    INT unk_4[15];
 };
 
 // Neutral name: mesh object with its bone array at 0x19c.
 class UnnamedMesh_b6240 {
 public:
-    char Pad[0x19c];
+    char unk_0[0x19c];
     TArray<FMeshBone_b6240> Bones;
 };
 
 // Neutral name: owner of the remap table at 0xc.
 class UnnamedRemap_b6240 {
 public:
-    char Pad[0xc];
+    char unk_0[0xc];
     TArray<INT> Map;
     INT __cdecl Build(UnnamedMesh_b6240 *Src, UnnamedMesh_b6240 *Dst);
 };

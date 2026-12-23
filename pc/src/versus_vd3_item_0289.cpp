@@ -32,7 +32,7 @@ struct FUnnamedStage_75ce0                  // 0x7c bytes, neutral name
     INT AddressU;                           // +0x04
     INT AddressV;                           // +0x08
     INT AddressW;                           // +0x0c
-    BYTE Pad10[0x30 - 0x10];
+    BYTE unk_10[0x30 - 0x10];
     INT Flags;                              // +0x30
     INT Count;                              // +0x34
     INT Enabled;                            // +0x38
@@ -41,22 +41,22 @@ struct FUnnamedStage_75ce0                  // 0x7c bytes, neutral name
 
 struct FUnnamedMaterialState_75ce0          // neutral name
 {
-    BYTE Pad0[0x14];
+    BYTE unk_0[0x14];
     INT Value14;                            // +0x14
-    BYTE Pad18[0x30 - 0x18];
+    BYTE unk_18[0x30 - 0x18];
     INT NumStages;                          // +0x30
     FUnnamedStage_75ce0 Stages[8];          // +0x34
 };
 
 struct FD3DRenderState
 {
-    BYTE Pad0[0x534];
+    BYTE unk_0[0x534];
     FUnnamedMaterialState_75ce0 *MaterialState; // +0x534
 };
 
 struct FD3DTexture
 {
-    BYTE Pad0[0x30];
+    BYTE unk_0[0x30];
     INT Flag30;                             // +0x30
 };
 
@@ -76,17 +76,17 @@ public:
     virtual void Slot32(); virtual void Slot33(); virtual void Slot34();
     virtual FBaseTexture *GetRenderInterface();                   // +0x8c
     virtual UBitmapMaterial *Get(INT Time0, INT Time1, void *Viewport); // +0x90
-    BYTE Pad4[0x5d - 4];
+    BYTE unk_4[0x5d - 4];
     BYTE UClampMode;                        // +0x5d
     BYTE VClampMode;                        // +0x5e
 };
 
 struct FUnnamedMaterialInfo_75e20           // neutral name
 {
-    BYTE Pad0[0x50];
+    BYTE unk_0[0x50];
     INT TwoStages;                          // +0x50
     INT Value54;                            // +0x54
-    BYTE Pad58[0x5c - 0x58];
+    BYTE unk_58[0x5c - 0x58];
     UBitmapMaterial *Bitmap;                // +0x5c
 };
 
@@ -97,7 +97,7 @@ struct FUnnamedBlock_84                     // 0x84 bytes passed by value, unuse
 
 struct UViewport
 {
-    BYTE Pad0[0x130];
+    BYTE unk_0[0x130];
     INT Time0;                              // +0x130
     INT Time1;                              // +0x134
 };
@@ -123,18 +123,18 @@ public:
 
 struct UD3DRenderDevice
 {
-    BYTE Pad0[0x4658];
+    BYTE unk_0[0x4658];
     INT DefaultAddressMode;                 // +0x4658
-    BYTE Pad465c[0x46a4 - 0x465c];
+    BYTE unk_465c[0x46a4 - 0x465c];
     IDirect3DDevice8 *Direct3DDevice8;      // +0x46a4
 };
 
 struct FD3DRenderInterface
 {
-    BYTE Pad0[0x108];
+    BYTE unk_0[0x108];
     UD3DRenderDevice *RenderDevice;         // +0x108
     UViewport *Viewport;                    // +0x10c
-    BYTE Pad110[0x2af10 - 0x110];
+    BYTE unk_110[0x2af10 - 0x110];
     FD3DRenderState *CurrentState;          // +0x2af10
 };
 
@@ -163,7 +163,7 @@ struct UnnamedObject_75dd0
     virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
     virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
     virtual void Slot08(INT A, INT B, INT C, INT D);                   // +0x20
-    BYTE Pad4[0x108 - 4];
+    BYTE unk_4[0x108 - 4];
     UD3DRenderDevice *RenderDevice;         // +0x108
 };
 

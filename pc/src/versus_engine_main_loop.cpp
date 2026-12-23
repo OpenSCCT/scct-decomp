@@ -137,7 +137,7 @@ class UObjectPad_2c
 {
 public:
     virtual void Slot00();
-    char Pad[0x28];
+    char unk_4[0x28];
 };
 class UViewport : public UObjectPad_2c, public FExec
 {
@@ -145,7 +145,7 @@ class UViewport : public UObjectPad_2c, public FExec
 class UClient
 {
 public:
-    char Pad[0x2c];
+    char unk_0[0x2c];
     TArray<UViewport *> Viewports;
 };
 class UObjectPad_28
@@ -192,14 +192,14 @@ public:
     virtual void Slot38();
     virtual void Slot39();
     virtual FLOAT GetMaxTickRate();                  // slot 0xa0
-    char Pad[0x24];
+    char unk_4[0x24];
 };
 class UEngine : public UObjectPad_28, public FExec
 {
 public:
-    DWORD Pad2c;
+    DWORD unk_2c;
     UClient *Client;                                  // +0x30
-    char Pad34[0xa8 - 0x34];
+    char unk_34[0xa8 - 0x34];
     FLOAT CurrentTickRate;                            // +0xa8
 };
 
@@ -207,7 +207,7 @@ public:
 class WLog
 {
 public:
-    char Pad[0x9c];
+    char unk_0[0x9c];
     FExec *Exec;
 };
 extern WLog *GLogWindow;                              // 0x10c91c88
@@ -221,9 +221,9 @@ extern INT GFrameCounter;                             // 0x10ccb43c (unidentifie
 
 struct FStats
 {
-    char Pad[0x24];
+    char unk_0[0x24];
     TArray<INT> DWORDStats;                           // +0x24
-    char Pad30[0x134 - 0x30];
+    char unk_30[0x134 - 0x30];
     INT STATS_Frame_TotalCycles;                      // +0x134
 };
 extern FStats GStats;                                 // 0x10cbf650

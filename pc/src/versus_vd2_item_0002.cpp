@@ -53,7 +53,7 @@ class FArchiveSized_43c0 : public FArchive
 {
 public:
     UBOOL AtEnd();
-    BYTE Pad14[0x3c - 0x14];
+    BYTE unk_14[0x3c - 0x14];
     INT Size;
 };
 

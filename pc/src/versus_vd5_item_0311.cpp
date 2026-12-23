@@ -73,18 +73,18 @@ public:
 struct FBspNode
 {
     FPlane Plane;           // 0x00
-    char Pad10[0x20];
+    char unk_10[0x20];
     INT iBack;              // 0x30
     INT iFront;             // 0x34
-    char Pad38[0x14];
+    char unk_38[0x14];
     SWORD iLeaf[2];         // 0x4c
-    char Pad50[0x0c];
+    char unk_50[0x0c];
 };
 
 class UModel
 {
 public:
-    char Pad0[0x54];
+    char unk_0[0x54];
     TArray<FBspNode> Nodes; // 0x54
     void GetBoxLeaves(TArray<INT> &Leaves, const FBox &Box);
 };

@@ -13,13 +13,13 @@ class UnnamedClass_e57d0 {
 public:
     void *vtbl;
     DWORD *Rate;            // +0x04
-    DWORD pad08[2];
+    DWORD unk_8[2];
     unsigned short *Bits;   // +0x10
-    DWORD pad14[4];
+    DWORD unk_14[4];
     void *Data;             // +0x24
-    DWORD pad28;
+    DWORD unk_28;
     DWORD DataSize;         // +0x2c
-    DWORD pad30[3];
+    DWORD unk_30[3];
     DWORD Samples;          // +0x3c
     void HalveRate();
 };
@@ -100,7 +100,7 @@ public:
 
 class UI3DL2Listener : public UObject {
 public:
-    char Pad04[0x94];
+    char unk_4[0x94];
     DWORD Updated;          // +0x98
     void PostEditChange();
 };
@@ -119,7 +119,7 @@ class UClass;
 class UnnamedClass_4bc0
 {
 public:
-    char Pad00[0x24];
+    char unk_0[0x24];
     UnnamedClass_4bc0* Children; // +0x24
     UnnamedClass_4bc0* Next;     // +0x28
     int Contains(UnnamedClass_4bc0* Other);

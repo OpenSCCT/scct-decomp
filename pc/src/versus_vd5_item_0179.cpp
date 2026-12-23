@@ -58,7 +58,7 @@ public:
 class UnnamedBase_e0020
 {
 public:
-    DWORD Pad[15];
+    DWORD unk_4[15];
     UnnamedBase_e0020(const UnnamedBase_e0020 &Other);
     ~UnnamedBase_e0020() {}
     virtual void Unnamed0();
@@ -95,21 +95,21 @@ public:
 // 0xe0020 (other item; here for its calling convention)
 UnnamedBase_e0020::UnnamedBase_e0020(const UnnamedBase_e0020 &Other)
 {
-    Pad[0] = Other.Pad[0];
-    Pad[1] = Other.Pad[1];
-    Pad[2] = Other.Pad[2];
-    Pad[3] = Other.Pad[3];
-    Pad[4] = Other.Pad[4];
-    Pad[5] = Other.Pad[5];
-    Pad[6] = Other.Pad[6];
-    Pad[7] = Other.Pad[7];
-    Pad[8] = Other.Pad[8];
-    Pad[9] = Other.Pad[9];
-    Pad[10] = Other.Pad[10];
-    Pad[11] = Other.Pad[11];
-    Pad[12] = Other.Pad[12];
-    Pad[13] = Other.Pad[13];
-    Pad[14] = Other.Pad[14];
+    unk_4[0] = Other.unk_4[0];
+    unk_4[1] = Other.unk_4[1];
+    unk_4[2] = Other.unk_4[2];
+    unk_4[3] = Other.unk_4[3];
+    unk_4[4] = Other.unk_4[4];
+    unk_4[5] = Other.unk_4[5];
+    unk_4[6] = Other.unk_4[6];
+    unk_4[7] = Other.unk_4[7];
+    unk_4[8] = Other.unk_4[8];
+    unk_4[9] = Other.unk_4[9];
+    unk_4[10] = Other.unk_4[10];
+    unk_4[11] = Other.unk_4[11];
+    unk_4[12] = Other.unk_4[12];
+    unk_4[13] = Other.unk_4[13];
+    unk_4[14] = Other.unk_4[14];
 }
 
 // 0xdff30

@@ -25,7 +25,7 @@ class UnnamedClass_104360 : public UMeshEmitter
 public:
     void Destroy();
 
-    char Pad[0x400];
+    char unk_0[0x400];
     void *Data;     // +0x400
     INT ArrayNum;   // +0x404
     INT ArrayMax;   // +0x408

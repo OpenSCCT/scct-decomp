@@ -10,7 +10,7 @@ typedef unsigned long DWORD;
 class UClass;
 struct UnnamedContext_3bdd0
 {
-    BYTE Pad[0x10];
+    BYTE unk_0[0x10];
     INT Active;   // +0x10
 };
 
@@ -36,7 +36,7 @@ public:
     DWORD ObjectFlags;      // +0x1c
     INT Name;               // +0x20
     UClass *Class;          // +0x24
-    BYTE Pad28[0x58 - 0x28];
+    BYTE unk_28[0x58 - 0x28];
     DWORD BitMask;          // +0x58 (UBoolProperty)
 
     void UnnamedSetProperty_3bdd0(UnnamedContext_3bdd0 *Context, DWORD *Dest, BYTE *Data, void *Extra);

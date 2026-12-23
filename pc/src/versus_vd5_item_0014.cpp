@@ -72,7 +72,7 @@ public:
     UClass(ENativeConstructor, DWORD InSize, DWORD InClassFlags, UClass *InBaseClass, UClass *InWithinClass,
            FGuid InGuid, FName InNameString, FName InPackageName, FName InClassConfigName, DWORD InFlags,
            void (*InClassConstructor)(void *), StaticConstructorType InClassStaticConstructor);
-    BYTE Pad[0x118];
+    BYTE unk_0[0x118];
 };
 
 #define RF_Native_Flags 0x4084004

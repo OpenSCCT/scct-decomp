@@ -47,7 +47,7 @@ inline FLOAT FloatMax(FLOAT A, FLOAT B) { return *(DWORD *)&A >= *(DWORD *)&B ? 
 // 0x117ca0: sphere against six frustum planes (class name unknown, planes at +0x60).
 class UnnamedFrustum_117ca0 {
 public:
-    char Pad[0x60];
+    char unk_0[0x60];
     FPlane Planes[6];
     UBOOL SphereCheck(const FSphere &S);
 };
@@ -105,7 +105,7 @@ inline QWORD MakeCacheID(INT Base) { return GCacheIDCounter++ * 256 + Base; }
 // Render resource base: takes its cache id from the derived constructor.
 struct UnnamedResourceBase_117f30 {
     virtual ~UnnamedResourceBase_117f30();
-    char Pad[0x60];
+    char unk_4[0x60];
     QWORD CacheId;
     UnnamedResourceBase_117f30(QWORD InCacheId) : CacheId(InCacheId) {}
 };

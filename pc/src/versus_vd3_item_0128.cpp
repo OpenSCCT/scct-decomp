@@ -9,14 +9,14 @@ typedef int INT;
 // Object read at +0x34 for flag bits (0x3b780, passed in EAX).
 struct UnnamedFlags_3b780
 {
-    char Pad[0x34];
+    char unk_0[0x34];
     DWORD Flags;
 };
 
 // Object whose fields +0x14, +0x18, +0x1c are tested (0x3b780, passed in ECX).
 struct UnnamedState_3b780
 {
-    char Pad[0x14];
+    char unk_0[0x14];
     INT A;  // +0x14
     INT B;  // +0x18
     INT C;  // +0x1c

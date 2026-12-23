@@ -1,13 +1,13 @@
 struct Component;
 struct Handler;
-struct Child { unsigned reserved; unsigned char enabled, padding[39]; struct Handler *handler; };
+struct Child { unsigned reserved; unsigned char enabled, unk_5[39]; struct Handler *handler; };
 struct Component {
     unsigned prefix[10];
     struct Child **first, **last;
     unsigned reserved;
     float time;
     int interval;
-    unsigned char flag, enabled, padding[6];
+    unsigned char flag, enabled, unk_3e[6];
     int *steps;
 };
 extern void __fastcall run_child(struct Child *);

@@ -69,7 +69,7 @@ public:
     UBOOL ApplyBlendParams(INT Stage, FLOAT Alpha, FLOAT InTime, FLOAT OutTime, FName Bone, UBOOL bGlobal);
     void SetBlendParams(INT Stage, FLOAT BlendAlpha, FLOAT InTime, FLOAT OutTime, FName BoneName, UBOOL bGlobalPose);
 
-    unsigned char Pad[0xfc];
+    unsigned char unk_4[0xfc];
     TArray<MeshAnimChannel> Blends;  /* 0x100 */
 };
 

@@ -182,6 +182,7 @@ typedef enum {
 extern const int extra_lbits[LENGTH_CODES];
 extern const int extra_dbits[D_CODES];
 extern const uch bl_order[BL_CODES];
+extern const ct_data static_ltree[L_CODES+2];
 extern const ct_data static_dtree[D_CODES];
 extern const int base_length[LENGTH_CODES];
 extern const int base_dist[D_CODES];

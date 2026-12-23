@@ -61,28 +61,28 @@ struct FFrame : public FOutputDevice
 
 struct FURL
 {
-    BYTE Pad[0x40];
+    BYTE unk_0[0x40];
     void AddOption(const TCHAR *Str);
 };
 
 class UGameEngine
 {
 public:
-    BYTE Pad[0x13c];
+    BYTE unk_0[0x13c];
     FURL LastURL;   // +0x13c
 };
 
 class ULevel
 {
 public:
-    BYTE Pad[0xf0];
+    BYTE unk_0[0xf0];
     UGameEngine *Engine;  // +0xf0 (ULevelBase::Engine)
 };
 
 class APlayerController : public UObject
 {
 public:
-    BYTE Pad[0x1a4 - 4];
+    BYTE unk_4[0x1a4 - 4];
     ULevel *XLevel;      // +0x1a4 (AActor::XLevel)
     void execUpdateURL(FFrame &Stack, RESULT_DECL);
 };
@@ -108,10 +108,10 @@ void FURL::AddOption(const TCHAR *Str)
 {
     for (INT i = 0; i < 0x40; i++)
     {
-        if (Pad[i] == Str[i])
+        if (unk_0[i] == Str[i])
             Opaque(this, Str + i);
         else
-            Opaque(Pad + i, Str);
+            Opaque(unk_0 + i, Str);
     }
     Opaque(this + 1, Str);
 }

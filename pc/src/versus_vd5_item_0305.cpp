@@ -188,7 +188,7 @@ extern USubsystem *GSys;
 class ULevel : public UObject
 {
 public:
-    BYTE Pad28[0xf0 - 0x28];
+    BYTE unk_28[0xf0 - 0x28];
     UEngine *Engine;                    // +0xf0
     UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);                    // 0xf6450
     UBOOL __stdcall DestroyActor(AActor *Actor, UBOOL bNetForce);        // 0x11a790
@@ -197,7 +197,7 @@ public:
 class AActor : public UObject
 {
 public:
-    BYTE Pad28[0x1a0 - 0x28];
+    BYTE unk_28[0x1a0 - 0x28];
     class ALevelInfo *Level;            // +0x1a0
     ULevel *XLevel;                     // +0x1a4
     ULevel *GetLevel() const { return XLevel; }
@@ -206,20 +206,20 @@ public:
 class ALevelInfo : public AActor
 {
 public:
-    BYTE Pad1a8[0x4dc - 0x1a8];
+    BYTE unk_1a8[0x4dc - 0x1a8];
     UObject *Game;                      // +0x4dc
 };
 
 class APlayerController : public AActor
 {
 public:
-    BYTE Pad1a8[0x2fc - 0x1a8];
+    BYTE unk_1a8[0x2fc - 0x1a8];
     UObject *Pawn;                      // +0x2fc
-    BYTE Pad300[0x52c - 0x300];
+    BYTE unk_300[0x52c - 0x300];
     UObject *ExecTarget52c;             // +0x52c
-    BYTE Pad530[0x5b0 - 0x530];
+    BYTE unk_530[0x5b0 - 0x530];
     UObject *ExecTarget5b0;             // +0x5b0
-    BYTE Pad5b4[0x5b8 - 0x5b4];
+    BYTE unk_5b4[0x5b8 - 0x5b4];
     UObject *ExecTarget5b8;             // +0x5b8
 };
 
@@ -286,7 +286,7 @@ public:
 class AERainVolume : public AActor
 {
 public:
-    BYTE Pad1a8[0x324 - 0x1a8];
+    BYTE unk_1a8[0x324 - 0x1a8];
     URainObject *Rain;                  // +0x324
     void CreateRain();                  // vtable 0x303c40 slot 44
 };
@@ -372,7 +372,7 @@ extern UBOOL GActorHolderEnabled;       // 0x10c9690c
 
 struct AActorWithField4a4 : public AActor
 {
-    BYTE Pad1a8[0x4a4 - 0x1a8];
+    BYTE unk_1a8[0x4a4 - 0x1a8];
     INT Field4a4;
 };
 
@@ -396,7 +396,7 @@ class UExecPlayer : public UPlayerBase, public FExec
 {
 public:
     APlayerController *Actor;           // +0x2c (FExec+4)
-    BYTE Pad30[0x50 - 0x30];
+    BYTE unk_30[0x50 - 0x30];
     UActorHolder *Holder;               // +0x50 (FExec+0x28)
     UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 };

@@ -209,7 +209,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedRecord_c &A)
 }
 struct UnnamedVec_18
 {
-    BYTE Pad[0x18];
+    BYTE unk_0[0x18];
     UnnamedVec_18();            // RVA 0x10a6b0
     ~UnnamedVec_18();           // RVA 0xa8df0
 };
@@ -390,20 +390,20 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedElement_4 &E)
 void Escape(void *);
 // The three serializers are called from one owner's Serialize (RVA 0x107c00
 // region): this mirrors that chain so the link picks the retail conventions.
-struct UnnamedPart_a4 { BYTE Pad[0x0c]; };
-struct UnnamedPart_c8 { BYTE Pad[0x0c]; };
+struct UnnamedPart_a4 { BYTE unk_0[0x0c]; };
+struct UnnamedPart_c8 { BYTE unk_0[0x0c]; };
 FArchive &operator<<(FArchive &Ar, UnnamedPart_a4 &P);   // RVA 0x9de00
 FArchive &operator<<(FArchive &Ar, UnnamedPart_c8 &P);   // RVA 0xf85a0
 struct UnnamedOwner
 {
-    BYTE Pad00[0xa4];
+    BYTE unk_0[0xa4];
     UnnamedPart_a4 PartA4;                      // +0xa4
     UnnamedRecord_c ArrayB0;                    // +0xb0
     TArray<UnnamedElement_4> ArrayBc;           // +0xbc
     UnnamedPart_c8 PartC8;                      // +0xc8
     TArray<UnnamedElement_38> ArrayD4;          // +0xd4
     TArray<UnnamedElement_70> ArrayE0;          // +0xe0
-    BYTE PadEc[0x104 - 0xec];
+    BYTE unk_ec[0x104 - 0xec];
     INT Value104;                               // +0x104
     INT Value108;                               // +0x108
 };

@@ -20,30 +20,30 @@ struct UnnamedEntry_6d180
     INT Field30;
     INT Field34;
     INT Field38;
-    INT Pad[(0x7c - 0x3c) / 4];
+    INT unk_3c[(0x7c - 0x3c) / 4];
 };
 
 struct UnnamedPage_71b00
 {
-    INT Pad0[0x30 / 4];
+    INT unk_0[0x30 / 4];
     INT Count;                          // +0x30
     UnnamedEntry_6d180 Entries[16];     // +0x34
 };
 
 struct UnnamedState_71b00
 {
-    char Pad0[0x198];
+    char unk_0[0x198];
     INT Flag198;                        // +0x198
-    INT Pad19C;
+    INT unk_19c;
     INT Value1A0;                       // +0x1a0
-    char Pad1A4[0x534 - 0x1a4];
+    char unk_1a4[0x534 - 0x1a4];
     UnnamedPage_71b00 *Pages[8];        // +0x534
     INT Flag554;                        // +0x554
 };
 
 struct UnnamedOwner_71b00
 {
-    char Pad0[0x2af10];
+    char unk_0[0x2af10];
     UnnamedState_71b00 *State;          // +0x2af10
     void Fn_71b00();
 };

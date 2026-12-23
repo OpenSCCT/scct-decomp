@@ -75,7 +75,7 @@ public:
     virtual void VSlot24(); virtual void VSlot25();
     virtual INT MaterialUSize();   // slot 26 (+0x68)
     virtual INT MaterialVSize();   // slot 27 (+0x6c)
-    BYTE Pad_04[0x54];
+    BYTE unk_4[0x54];
 };
 
 class UTexModifier : public UMaterial

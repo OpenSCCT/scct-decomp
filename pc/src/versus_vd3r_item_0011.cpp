@@ -25,7 +25,7 @@ public:
 
 struct UnnamedOwner_4cd0 {
     int Reserved0[3];
-    unsigned short Padding0c;
+    unsigned short unk_c;
     unsigned short NextIndex;         // +0x0e
     int Reserved10[4];
     FArray Nodes;                     // +0x20

@@ -15,7 +15,7 @@ struct IUnknownLike
 class UnnamedRenderDevice_5ffe0
 {
 public:
-    char Pad0[0x30e1c];
+    char unk_0[0x30e1c];
     IUnknownLike *Res1c;          // 0x30e1c
     IUnknownLike *Res20;          // 0x30e20
     IUnknownLike *Res24;          // 0x30e24
@@ -23,7 +23,7 @@ public:
     IUnknownLike *Res2c;          // 0x30e2c
     IUnknownLike *Res30[4];       // 0x30e30
     IUnknownLike *Res40;          // 0x30e40
-    char Pad44[0x30e5c - 0x30e44];
+    char unk_30e44[0x30e5c - 0x30e44];
     IUnknownLike *Res5c;          // 0x30e5c
     IUnknownLike *Res60;          // 0x30e60
     IUnknownLike *Res64;          // 0x30e64
@@ -39,7 +39,7 @@ public:
     IUnknownLike *Res8c;          // 0x30e8c
     IUnknownLike *Res90;          // 0x30e90
     IUnknownLike *Res94[2];       // 0x30e94
-    char Pad9c[0x30ea4 - 0x30e9c];
+    char unk_30e9c[0x30ea4 - 0x30e9c];
     IUnknownLike *Resa4;          // 0x30ea4
 
     void ReleaseResources();

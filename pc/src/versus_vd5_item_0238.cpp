@@ -67,12 +67,12 @@ public:
 class AActor : public UObject
 {
 public:
-    BYTE Pad[0x80 - 8];
+    BYTE unk_8[0x80 - 8];
     FVector Location;
-    BYTE Pad2[0x1a0 - 0x8c];
+    BYTE unk_8c[0x1a0 - 0x8c];
     struct ALevelInfo *Level;
     struct ULevel *XLevel;
-    BYTE Pad3[0x268 - 0x1a8];
+    BYTE unk_1a8[0x268 - 0x1a8];
     FLOAT CollisionRadius;
     FLOAT CollisionHeight;
     UBOOL IsA(class UClass *SomeBase) const;
@@ -156,7 +156,7 @@ struct FCheckResult
 {
     FCheckResult *Next;
     AActor *Actor;
-    BYTE Pad[0x40];
+    BYTE unk_8[0x40];
     FCheckResult(FLOAT InTime, FCheckResult *InNext);
 };
 struct ULevel
@@ -166,7 +166,7 @@ struct ULevel
 };
 struct ALevelInfo
 {
-    BYTE Pad[0x3b0];
+    BYTE unk_0[0x3b0];
     FLOAT TimeSeconds;
 };
 extern DWORD GTraceExtra;

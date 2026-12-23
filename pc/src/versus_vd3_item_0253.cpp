@@ -7,12 +7,12 @@ typedef unsigned char BYTE;
 
 struct D3DCAPS8
 {
-    DWORD Pad0[37];
+    DWORD unk_0[37];
     DWORD MaxTextureBlendStages;    // 0x94
     DWORD MaxSimultaneousTextures;  // 0x98
-    DWORD Pad1[12];
+    DWORD unk_9c[12];
     DWORD PixelShaderVersion;       // 0xcc
-    DWORD Pad2;
+    DWORD unk_d0;
 };
 
 struct IDirect3D8
@@ -47,18 +47,18 @@ void FUN_10960200();
 class UD3DRenderDevice
 {
 public:
-    BYTE        Pad0[0x40d8 - 4];   // after the vtable pointer
+    BYTE        unk_4[0x40d8 - 4];  // after the vtable pointer
     UBOOL       UseHardwareTL;          // 0x40d8
-    BYTE        Pad1[0x40fc - 0x40dc];
+    BYTE        unk_40dc[0x40fc - 0x40dc];
     UBOOL       UseCubemaps;            // 0x40fc (neutral name)
-    BYTE        Pad2[0x41d0 - 0x4100];
+    BYTE        unk_4100[0x41d0 - 0x4100];
     DWORD       MaxTextureBlendStages;  // 0x41d0
     DWORD       MaxSimultaneousTextures;// 0x41d4
-    BYTE        Pad3[0x4664 - 0x41d8];
+    BYTE        unk_41d8[0x4664 - 0x41d8];
     INT         PixelShaderVersion;     // 0x4664
-    BYTE        Pad4[0x4678 - 0x4668];
+    BYTE        unk_4668[0x4678 - 0x4668];
     DWORD       Adapter;                // 0x4678
-    BYTE        Pad5[0x46a0 - 0x467c];
+    BYTE        unk_467c[0x46a0 - 0x467c];
     IDirect3D8 *Direct3D8;              // 0x46a0
 
     virtual void SetDetailLevel(INT Level);

@@ -100,13 +100,13 @@ void ASecurity::execNativePerform(FFrame &Stack, void *const Result)
 
 class UStaticMesh {
 public:
-    BYTE Pad00[0x28];
+    BYTE unk_0[0x28];
     FBox BoundingBox;
 };
 
 class AActor {
 public:
-    BYTE Pad00[0xbc];
+    BYTE unk_0[0xbc];
     FVector Velocity; // 0xbc (name inferred)
 };
 
@@ -128,33 +128,33 @@ public:
 #undef SLOT
     virtual INT UpdateParticles(FLOAT DeltaTime);    // slot 29
 
-    BYTE Pad04[0x34 - 0x04];
+    BYTE unk_4[0x34 - 0x04];
     FVector ExtentMultiplier;    // 0x34
-    BYTE Pad40[0x90 - 0x40];
+    BYTE unk_40[0x90 - 0x40];
     FVector RealExtentMultiplier; // 0x90
-    BYTE Pad9c[0xc0 - 0x9c];
+    BYTE unk_9c[0xc0 - 0x9c];
     FBox BoundingBox;            // 0xc0
-    BYTE Padd8[0x150 - 0xd8];
+    BYTE unk_d8[0x150 - 0xd8];
     INT MaxParticles;            // 0x150
-    BYTE Pad154[0x1e0 - 0x154];
+    BYTE unk_154[0x1e0 - 0x154];
     DWORD Flags1e0 : 7;
     DWORD ResetFlag : 1;         // 0x1e0 bit 7 (neutral name)
     DWORD Flags1e0b : 19;
     DWORD UniformSize : 1;       // 0x1e0 bit 27
     DWORD Flags1e0c : 4;
-    BYTE Pad1e4[0x294 - 0x1e4];
+    BYTE unk_1e4[0x294 - 0x1e4];
     FRangeVector StartSizeRange; // 0x294
-    BYTE Pad2ac[0x39c - 0x2ac];
+    BYTE unk_2ac[0x39c - 0x2ac];
     AActor *Owner39c;            // 0x39c (neutral name)
-    BYTE Pad3a0[0x3a8 - 0x3a0];
+    BYTE unk_3a0[0x3a8 - 0x3a0];
     INT MaxActiveParticles;      // 0x3a8
-    BYTE Pad3ac[0x3d8 - 0x3ac];
+    BYTE unk_3ac[0x3d8 - 0x3ac];
     FLOAT Scale3d8;              // 0x3d8 (neutral name)
 };
 
 class UMeshEmitter : public UParticleEmitter {
 public:
-    BYTE Pad3dc[0x3e8 - 0x3dc];
+    BYTE unk_3dc[0x3e8 - 0x3dc];
     FVector MeshExtent;          // 0x3e8
     UStaticMesh *StaticMesh;     // 0x3f4
 

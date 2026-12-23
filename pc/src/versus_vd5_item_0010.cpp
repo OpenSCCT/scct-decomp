@@ -113,11 +113,11 @@ public:
 class UClass : public UStruct
 {
 public:
-	BYTE Pad34[0x88 - 0x34];
+	BYTE unk_34[0x88 - 0x34];
 	DWORD ClassFlags;                     // +0x88
-	INT Pad8C;
+	INT unk_8c;
 	FName ClassConfigName;                // +0x90
-	BYTE Pad94[0xac - 0x94];
+	BYTE unk_94[0xac - 0x94];
 	TArray<BYTE> Defaults;                // +0xac
 	static UClass PrivateStaticClass;
 	static UClass* StaticClass() { return &PrivateStaticClass; }
@@ -137,7 +137,7 @@ public:
 	SWORD ArrayDim;                       // +0x30
 	SWORD ElementSize;                    // +0x32
 	DWORD PropertyFlags;                  // +0x34
-	INT Pad38;
+	INT unk_38;
 	INT Offset;                           // +0x3c
 	virtual void P26(); virtual void P27(); virtual void P28(); virtual void P29();
 	virtual void P30(); virtual void P31();
@@ -148,7 +148,7 @@ public:
 class UArrayProperty : public UProperty
 {
 public:
-	BYTE Pad40[0x58 - 0x40];
+	BYTE unk_40[0x58 - 0x40];
 	UProperty* Inner;                     // +0x58
 	static UClass PrivateStaticClass;
 	static UClass* StaticClass() { return &PrivateStaticClass; }

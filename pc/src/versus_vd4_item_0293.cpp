@@ -8,13 +8,13 @@ typedef int INT;
 typedef float FLOAT;
 
 
-struct UnnamedTarget_77ec0 { BYTE Pad[0x1c]; DWORD Color; };
-struct UnnamedHolder_77ec0 { BYTE Pad[0x534]; UnnamedTarget_77ec0 *Target; };
-struct UnnamedOwner_77ec0 { BYTE Pad[0x2af10]; UnnamedHolder_77ec0 *Holder; };
+struct UnnamedTarget_77ec0 { BYTE unk_0[0x1c]; DWORD Color; };
+struct UnnamedHolder_77ec0 { BYTE unk_0[0x534]; UnnamedTarget_77ec0 *Target; };
+struct UnnamedOwner_77ec0 { BYTE unk_0[0x2af10]; UnnamedHolder_77ec0 *Holder; };
 
 struct UnnamedClass_77ec0
 {
-    BYTE Pad[4];
+    BYTE unk_0[4];
     BYTE bDisabled;
     BYTE Mode;
     void Set(BYTE InMode, UnnamedOwner_77ec0 *Owner, BYTE bEnabled, FLOAT Brightness);

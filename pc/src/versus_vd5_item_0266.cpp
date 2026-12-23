@@ -37,10 +37,10 @@ public:
     INT ArLicenseeVer;
     UBOOL ArIsLoading;
     UBOOL ArIsSaving;
-    BYTE Pad18[0x14];
+    BYTE unk_18[0x14];
     UBOOL ArIsError;
     UBOOL ArIsCriticalError;
-    INT Pad34;
+    INT unk_34;
     INT ArMaxSerializeSize;
 
     friend FArchive &operator<<(FArchive &Ar, BYTE &B) { Ar.Serialize(&B, 1); return Ar; }
@@ -260,11 +260,11 @@ __declspec(noinline) UBOOL GuidsEqual(const FGuid& X, const FGuid& Y) { return X
 // RVA 0xf8840: actor predicate. Neutral names; offsets only.
 struct UnnamedActor_f8840
 {
-    BYTE Pad0[0x214];
+    BYTE unk_0[0x214];
     void *Ptr214;            // +0x214
-    BYTE Pad1[0x2d9 - 0x218];
+    BYTE unk_218[0x2d9 - 0x218];
     BYTE Byte2d9;            // +0x2d9
-    BYTE Pad2[0x2e8 - 0x2da];
+    BYTE unk_2da[0x2e8 - 0x2da];
     DWORD Flags2e8;          // +0x2e8
 };
 __declspec(noinline) UBOOL IsActor_f8840(UnnamedActor_f8840 *A)

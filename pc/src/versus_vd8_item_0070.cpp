@@ -91,7 +91,7 @@ __declspec(noinline) FPerspectiveMatrix::FPerspectiveMatrix(FLOAT FOV, FLOAT Wid
 class UViewport
 {
 public:
-    BYTE Pad00[0xa0];
+    BYTE unk_0[0xa0];
     INT SizeX; // +0xa0
     INT SizeY; // +0xa4
 };

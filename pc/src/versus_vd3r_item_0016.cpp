@@ -55,7 +55,7 @@ public:
     DWORD FieldC;
     DWORD Flags;                // +0x10
     UnnamedObject* Outer;       // +0x14
-    BYTE Pad18[0x3c - 0x18];
+    BYTE unk_18[0x3c - 0x18];
 
     UnnamedObject(UnnamedObject* InOuter, FName InName)
         : Name(InName), Outer(InOuter)
@@ -86,7 +86,7 @@ public:
     virtual void Slot0();
     UnnamedMember_5200();
     ~UnnamedMember_5200();         // RVA 0x5200
-    BYTE Pad4[0x5c - 4];
+    BYTE unk_4[0x5c - 4];
 };
 
 class UnnamedBase_52b0 : public UnnamedClass_5150, public UnnamedInterface_52b0
@@ -156,7 +156,7 @@ UnnamedBase_52b0::UnnamedBase_52b0(UnnamedObject* InOuter, FName InName)
     FieldC = 0x20000000;
     Flags &= ~3;
     for (INT i = 0; i < 9; i++)
-        ((DWORD*)Pad18)[i] = 0;
+        ((DWORD*)unk_18)[i] = 0;
     Field9c = 0;
     FieldA0 = 0x100;
     FieldA4 = 0x40;

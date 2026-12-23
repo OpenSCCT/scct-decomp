@@ -65,7 +65,7 @@ struct FVector
 // cooking targets (the same tests appear in items 0328 and w3 0011).
 struct FPlatformInfo_46cc
 {
-    BYTE Pad[0x80];
+    BYTE unk_0[0x80];
     INT  Platform;      // 0x80
 };
 extern FPlatformInfo_46cc *GPlatformInfo;
@@ -99,20 +99,20 @@ template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; 
 // copied from the owner's source are named.
 struct FParticle_1073d0
 {
-    BYTE Pad0[0x18];
+    BYTE unk_0[0x18];
     INT  SourceA;       // 0x18
     INT  SourceB;       // 0x1c
-    BYTE Pad20[0xc8 - 0x20];
+    BYTE unk_20[0xc8 - 0x20];
 };
 struct FFlocSource_1073d0
 {
-    BYTE Pad0[0x8c];
+    BYTE unk_0[0x8c];
     INT  A;             // 0x8c
     INT  B;             // 0x90
 };
 struct FFlocOwner_1073d0
 {
-    BYTE Pad0[0x104];
+    BYTE unk_0[0x104];
     FFlocSource_1073d0 *Source;   // 0x104
 };
 
@@ -129,15 +129,15 @@ public:
 class UFlicFlocEmitter : public USpriteEmitter
 {
 public:
-    BYTE Pad4[0x39c - 4];
+    BYTE unk_4[0x39c - 4];
     FFlocOwner_1073d0 *Owner;       // 0x39c
-    BYTE Pad3a0[4];
+    BYTE unk_3a0[4];
     FParticle_1073d0 *Particles;    // 0x3a4
-    BYTE Pad3a8[0x3b0 - 0x3a8];
+    BYTE unk_3a8[0x3b0 - 0x3a8];
     INT  MaxParticles;              // 0x3b0
-    BYTE Pad3b4[0x3c8 - 0x3b4];
+    BYTE unk_3b4[0x3c8 - 0x3b4];
     INT  ActiveParticles;           // 0x3c8
-    BYTE Pad3cc[0x420 - 0x3cc];
+    BYTE unk_3cc[0x420 - 0x3cc];
     DWORD Flags;                    // 0x420
     void UpdateSlot29();
 };
@@ -295,12 +295,12 @@ FArchive &operator<<(FArchive &Ar, FUnnamedRecord_107560 &R)
 class AUnnamedActor_107440
 {
 public:
-    BYTE  Pad0[0x174];
+    BYTE  unk_0[0x174];
     FLOAT FieldA;           // 0x174
     FLOAT FieldB;           // 0x178
-    BYTE  Pad17c[0x2d2 - 0x17c];
+    BYTE  unk_17c[0x2d2 - 0x17c];
     BYTE  Kind;             // 0x2d2
-    BYTE  Pad2d3[0x2e8 - 0x2d3];
+    BYTE  unk_2d3[0x2e8 - 0x2d3];
     DWORD FlagsA;           // 0x2e8
     DWORD FlagsB;           // 0x2ec
 };
@@ -315,7 +315,7 @@ struct FUnnamedRecord_107440
     DWORD F1c;                      // 0x1c
     DWORD F20;                      // 0x20
     DWORD F24;                      // 0x24
-    BYTE  Pad28[8];
+    BYTE  unk_28[8];
     DWORD F30;                      // 0x30
 };
 

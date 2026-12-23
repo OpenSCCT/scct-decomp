@@ -55,20 +55,21 @@ public:
 
 struct MeshAnimLinkup {                           /* 0x18 bytes */
     UMeshAnimation *Anim;
-    DWORD Pad[5];
+    DWORD Refs;                                   /* +0x4 */
+    DWORD unk_8[4];
 };
 
 struct MeshAnimChannel {                          /* 0x90 bytes */
-    DWORD Pad0;
+    DWORD unk_0;
     INT MeshAnimIndex;                            /* 0x04 */
     FName AnimSequence;                           /* 0x08 */
-    DWORD Pad0c;
+    DWORD unk_c;
     FLOAT AnimFrame;                              /* 0x10 */
-    DWORD Pad[0x1f];
+    DWORD unk_14[0x1f];
 };
 
 struct UMesh {
-    unsigned char Pad[0x1dc];
+    unsigned char unk_0[0x1dc];
     UMeshAnimation *DefaultAnim;                  /* 0x1dc */
     DWORD DefaultRefs;                            /* 0x1e0 */
 };
@@ -137,9 +138,9 @@ public:
         return -1;
     }
 
-    unsigned char Pad04[0xa4];
+    unsigned char unk_4[0xa4];
     FArray AnimLinkups;                           /* 0xa8 */
-    unsigned char Pad0b4[0x4c];
+    unsigned char unk_b4[0x4c];
     FChannelArray Blends;                                /* 0x100 */
 };
 
@@ -156,7 +157,7 @@ UBOOL USkeletalMeshInstance::AddAnimLinkup(UMeshAnimation *Anim, DWORD Refs)
         if (Found == -1) {
             INT Index = AnimLinkups.Add(1, sizeof(MeshAnimLinkup));
             ((MeshAnimLinkup *)AnimLinkups.Data)[Index].Anim = Anim;
-            ((MeshAnimLinkup *)AnimLinkups.Data)[Index].Pad[0] = Refs;
+            ((MeshAnimLinkup *)AnimLinkups.Data)[Index].Refs = Refs;
         }
         LinkupsChanged();
     }

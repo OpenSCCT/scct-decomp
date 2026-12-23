@@ -43,7 +43,7 @@ public:
     INT Index;
     UObject *HashNext;
     FStateFrame *StateFrame;
-    BYTE Pad10[0x20 - 0x10];
+    BYTE unk_10[0x20 - 0x10];
     FName Name;
     UClass *Class;
 
@@ -89,7 +89,7 @@ class UState : public UStruct {
 
 class UClass : public UState {
 public:
-    BYTE Pad30[0xac - 0x30];
+    BYTE unk_30[0xac - 0x30];
     TArray<BYTE> Defaults;
     UObject *GetDefaultObject() { return (UObject *)Defaults.Data; }
 };
@@ -115,7 +115,7 @@ struct FFrame {
 };
 
 struct FStateFrame {
-    BYTE Pad00[0x18];
+    BYTE unk_0[0x18];
     UState *StateNode;
 };
 

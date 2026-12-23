@@ -84,7 +84,7 @@ class UNetConnection : public UPlayer {
 public:
     static UClass PrivateStaticClass;          // VA 0x10cbc5e8
     static UClass *StaticClass() { return &PrivateStaticClass; }
-    BYTE Pad[0x1d0 - 0x28];
+    BYTE unk_28[0x1d0 - 0x28];
     FLOAT BestLag;                              // +0x1d0
 };
 
@@ -121,7 +121,7 @@ struct FFrame {
 struct FCheckResult {
     FCheckResult *Next;         // +0x00
     AActor *Actor;              // +0x04
-    BYTE Pad08[0x38 - 0x08];
+    BYTE unk_8[0x38 - 0x08];
     FCheckResult() : Actor(0) {}
 };
 
@@ -130,7 +130,7 @@ extern DWORD GSingleLineCheckArg_10ccacc0;
 
 class ULevel : public UObject {
 public:
-    BYTE Pad28[0x2c - 0x28];
+    BYTE unk_28[0x2c - 0x28];
     AActor **Actors;            // +0x2c (TArray<AActor*> data)
     UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
                           const FVector &Start, DWORD TraceFlags, DWORD Extra); // RVA 0x11d200
@@ -138,61 +138,61 @@ public:
 
 class AActor : public UObject {
 public:
-    BYTE Pad28[0x80 - 0x28];
+    BYTE unk_28[0x80 - 0x28];
     FVector Location;           // +0x80
-    BYTE Pad8c[0x1a0 - 0x8c];
+    BYTE unk_8c[0x1a0 - 0x8c];
     class ALevelInfo *Level;    // +0x1a0
     ULevel *XLevel;             // +0x1a4
 };
 
 class AGameInfo : public AActor {
 public:
-    BYTE Pad1a8[0x2f8 - 0x1a8];
+    BYTE unk_1a8[0x2f8 - 0x1a8];
     DWORD bTeamGameFlags_2f8;   // bit 4: bTeamGame
 };
 
 class ALevelInfo : public AActor {
 public:
-    BYTE Pad1a8[0x4dc - 0x1a8];
+    BYTE unk_1a8[0x4dc - 0x1a8];
     AGameInfo *Game;            // +0x4dc
-    BYTE Pad4e0[0x510 - 0x4e0];
+    BYTE unk_4e0[0x510 - 0x4e0];
     AController *ControllerList; // +0x510
 };
 
 class ATeamInfo;
 class APlayerReplicationInfo : public AActor {
 public:
-    BYTE Pad1a8[0x3c8 - 0x1a8];
+    BYTE unk_1a8[0x3c8 - 0x1a8];
     ATeamInfo *Team;            // +0x3c8
 };
 
 class APawn : public AActor {
 public:
-    BYTE Pad1a8[0x2f0 - 0x1a8];
+    BYTE unk_1a8[0x2f0 - 0x1a8];
     DWORD PawnFlags_2f0;        // bit 17: bProjTarget
-    BYTE Pad2f4[0x3f8 - 0x2f4];
+    BYTE unk_2f4[0x3f8 - 0x2f4];
     FLOAT EyeHeight;            // +0x3f8 (BaseEyeHeight, uncertain)
-    BYTE Pad3fc[0x40c - 0x3fc];
+    BYTE unk_3fc[0x40c - 0x3fc];
     INT Health;                 // +0x40c
 };
 
 class AController : public AActor {
 public:
-    BYTE Pad1a8[0x2f4 - 0x1a8];
-    BYTE Pad2f4[2];
+    BYTE unk_1a8[0x2f4 - 0x1a8];
+    BYTE unk_2f4[2];
     BYTE Flags_2f6;             // bit 0: lets an out-of-range target count (name uncertain)
-    BYTE Pad2f7;
-    BYTE Pad2f8[0x2fc - 0x2f8];
+    BYTE unk_2f7;
+    BYTE unk_2f8[0x2fc - 0x2f8];
     APawn *Pawn;                // +0x2fc
-    BYTE Pad300[0x308 - 0x300];
+    BYTE unk_300[0x308 - 0x300];
     FLOAT Value_308;            // compared with Value_510 (uncertain)
-    BYTE Pad30c[0x324 - 0x30c];
+    BYTE unk_30c[0x324 - 0x30c];
     AController *nextController; // +0x324
-    BYTE Pad328[0x388 - 0x328];
+    BYTE unk_328[0x388 - 0x328];
     APlayerReplicationInfo *PlayerReplicationInfo; // +0x388
-    BYTE Pad38c[0x4a4 - 0x38c];
+    BYTE unk_38c[0x4a4 - 0x38c];
     UPlayer *Player;            // +0x4a4 (uncertain)
-    BYTE Pad4a8[0x510 - 0x4a8];
+    BYTE unk_4a8[0x510 - 0x4a8];
     FLOAT Value_510;            // +0x510 (uncertain)
 
     DWORD LineOfSightTo(AActor *Other, INT bUseLOSFlag);   // RVA 0xf1170

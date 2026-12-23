@@ -3,7 +3,7 @@ struct RecordArgument { struct StateRecord *record; };
 typedef void (__fastcall *RecordMethod)(struct StateRecord *, struct RecordArgument);
 struct StateRecord { RecordMethod *methods; unsigned fields[3]; };
 struct Service {
-    unsigned char depth, padding[3];
+    unsigned char depth, unk_1[3];
     struct StateRecord records[10];
     unsigned char opaque[176];
     unsigned char channel, reserved[3];

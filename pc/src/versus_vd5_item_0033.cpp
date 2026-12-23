@@ -44,7 +44,7 @@ class UnnamedClass_6a2f0;
 
 struct FOwner_6a2f0
 {
-    char Pad[0x40b4];
+    char unk_0[0x40b4];
     UnnamedClass_6a2f0 *List;
 };
 

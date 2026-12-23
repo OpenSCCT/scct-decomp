@@ -61,30 +61,30 @@ struct UnnamedEntry_6d180
 
 struct UnnamedPage_71b00
 {
-    INT Pad0[0x30 / 4];
+    INT unk_0[0x30 / 4];
     INT Count;                          // +0x30
     UnnamedEntry_6d180 Entries[16];     // +0x34
 };
 
 struct UnnamedState_71b00
 {
-    char Pad0[0x1b8];
+    char unk_0[0x1b8];
     D3DLIGHT8 Light;                    // +0x1b8
-    char Pad220[0x4f8 - 0x220];
+    char unk_220[0x4f8 - 0x220];
     INT LightDirty;                     // +0x4f8
-    char Pad4FC[0x534 - 0x4fc];
+    char unk_4fc[0x534 - 0x4fc];
     UnnamedPage_71b00 *Pages[8];        // +0x534
 };
 
 struct UnnamedRenderer_74ce0
 {
-    char Pad0[0x46a4];
+    char unk_0[0x46a4];
     IDirect3DDevice8 *Device;           // +0x46a4
-    char Pad46A8[0x2fbb4 - 0x46a8];
+    char unk_46a8[0x2fbb4 - 0x46a8];
     INT LightEnabled;                   // +0x2fbb4
-    char Pad2FBB8[0x300d4 - 0x2fbb8];
+    char unk_2fbb8[0x300d4 - 0x2fbb8];
     D3DLIGHT8 Light;                    // +0x300d4
-    char Pad3013C[0x30414 - 0x3013c];
+    char unk_3013c[0x30414 - 0x3013c];
     INT LightSet;                       // +0x30414
 };
 
@@ -98,9 +98,11 @@ struct UnnamedSub_74d30
 
 struct UnnamedOwner_71b00
 {
-    char Pad0[0x108];
+    char unk_0[0x2c];
+    UnnamedSub_74d30 Sub_2c;            // +0x2c
+    char unk_2d[0x108 - 0x2d];
     UnnamedRenderer_74ce0 *Renderer;    // +0x108
-    char Pad10C[0x2af10 - 0x10c];
+    char unk_10c[0x2af10 - 0x10c];
     UnnamedState_71b00 *State;          // +0x2af10
 
     void SetLightThunk_62180(INT Mode, INT Enable, FLOAT Level);
@@ -183,7 +185,7 @@ void Driver_74ce0(UnnamedOwner_71b00 *O) { Escape((void *)&SetMaterialSources_74
 // RVA 0x62180 (retail caller, not part of this item)
 void UnnamedOwner_71b00::SetLightThunk_62180(INT Mode, INT Enable, FLOAT Level)
 {
-    ((UnnamedSub_74d30 *)(Pad0 + 0x2c))->SetLight(this, Mode, Enable, Level);
+    Sub_2c.SetLight(this, Mode, Enable, Level);
 }
 typedef void (UnnamedOwner_71b00::*ThunkPtr)(INT, INT, FLOAT);
 void Escape(ThunkPtr);

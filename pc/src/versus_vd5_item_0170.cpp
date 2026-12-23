@@ -172,7 +172,7 @@ void UnnamedRelease(void *);
 struct FUnnamedElement_cd990
 {
     void *P;
-    INT Pad[7];
+    INT unk_4[7];
     ~FUnnamedElement_cd990();
 };
 #pragma auto_inline(off)

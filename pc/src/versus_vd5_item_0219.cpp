@@ -42,7 +42,7 @@ public:
 };
 
 struct FStateFrame {
-    BYTE Pad00[0x20];
+    BYTE unk_0[0x20];
     QWORD ProbeMask;
 };
 

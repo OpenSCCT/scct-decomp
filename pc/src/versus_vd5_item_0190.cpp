@@ -47,7 +47,7 @@ public:
 
 class AESoftBodyActor : public UObject {
 public:
-    BYTE Pad[0x2f8 - 4];
+    BYTE unk_4[0x2f8 - 4];
     UnnamedSoftBody_e2030 *SoftBody;
     void execSBExplosionHit(FFrame &Stack, void *const Result);
 };

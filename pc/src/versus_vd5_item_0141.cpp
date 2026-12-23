@@ -168,7 +168,7 @@ class UnnamedElement_10
 {
 public:
     ~UnnamedElement_10();
-    INT Pad[4];
+    INT unk_0[4];
 };
 
 // ---------------------------------------------------------------------------
@@ -261,7 +261,7 @@ struct UnnamedSerial_44
     FName B;
     FVector C;
     FVector D;
-    INT Pad20;
+    INT unk_20;
     FLOAT E[8];
 };
 
@@ -280,7 +280,7 @@ struct UnnamedSerial_90
     FName C;
     INT D[25];   // 0x0c..0x6c
     FName E;     // 0x70
-    INT Pad74;
+    INT unk_74;
     FName F;     // 0x78
     INT G[5];    // 0x7c..0x8c
 };

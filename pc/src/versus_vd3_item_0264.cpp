@@ -19,11 +19,11 @@ public:
 
 struct UnnamedOwner_62850
 {
-    unsigned char Pad0[0x46a4];
+    unsigned char unk_0[0x46a4];
     UnnamedInterface_62850 *Interface;   // +0x46a4
-    unsigned char Pad1[0x30e20 - 0x46a8];
+    unsigned char unk_46a8[0x30e20 - 0x46a8];
     int SizeY;                           // +0x30e20
-    int Pad2;
+    int unk_30e24;
     int SizeX;                           // +0x30e28
 };
 
@@ -38,9 +38,9 @@ struct UnnamedRecord_62850
 class UnnamedClass_62850
 {
 public:
-    unsigned char Pad0[0x108];
+    unsigned char unk_0[0x108];
     UnnamedOwner_62850 *Owner;           // +0x108
-    unsigned char Pad1[0x2af10 - 0x10c];
+    unsigned char unk_10c[0x2af10 - 0x10c];
     UnnamedRecord_62850 *Record;         // +0x2af10
 
     void Update();

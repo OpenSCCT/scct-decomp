@@ -25,7 +25,7 @@ class UnnamedBase_fc660 {
 public:
     virtual ~UnnamedBase_fc660() {}
     void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
-    INT Pad;
+    INT unk_4;
 };
 
 class UnnamedClass_fc660 : public UnnamedBase_fc660 {

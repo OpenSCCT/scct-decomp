@@ -33,7 +33,7 @@ public:
 
 class UnnamedEmitter_c42e0 : public UMeshEmitter {
 public:
-    char Pad[0x3f8];
+    char unk_0[0x3f8];
     FArray ArrayA; // 0x3f8
     FArray ArrayB; // 0x404
     void Slot23_c42e0();

@@ -34,7 +34,7 @@ public:
     virtual void EnableLighting(INT A, INT B);                     // +0x5c
     virtual void Slot60();
     virtual void DrawPrimitive(INT Type, INT FirstIndex, INT NumPrimitives, INT MinIndex, INT MaxIndex); // +0x64
-    BYTE Pad04[0x14 - 0x04];
+    BYTE unk_4[0x14 - 0x04];
     FRenderState *State;                                           // +0x14
     void SetLight(INT Index, INT A, INT B, INT C, FPlane Color) { State->SetLight(this, Index, A, B, C, Color); }
     void SetTransform(INT Type, const FMatrix *Matrix) { State->SetTransform(this, Type, Matrix); }
@@ -87,7 +87,7 @@ public:
     INT UClamp, VClamp;                                            // +0x4c
     INT USize, VSize;                                              // +0x54
     BYTE Format, UClampMode, VClampMode, UBits, VBits;             // +0x5c
-    BYTE Pad61[3];
+    BYTE unk_61[3];
     FTexture *TextureInterface;                                    // +0x64
     static UClass PrivateStaticClass;                              // 0x10cc2a30
     void SetTextureInterface(FTexture *InTextureInterface);       // 0xe4780

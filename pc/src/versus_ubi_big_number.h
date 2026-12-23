@@ -1,6 +1,6 @@
 // versus_ubi_big_number.h -- the big-number arithmetic of the ubi.com online library
 //
-// The names are invented; versus_ubi_rsa.h declares the same class for the RSA code that uses it.
+// The names are invented.
 
 #ifndef VERSUS_UBI_BIG_NUMBER_H
 #define VERSUS_UBI_BIG_NUMBER_H
@@ -54,6 +54,23 @@ public:
     int IsZero( const unsigned long* Input, unsigned int Digits );
     unsigned int CountDigits( const unsigned long* Input, unsigned int Digits );
 
+    // SetDigit: gives a number a value of one digit.
+    void SetDigit( unsigned long* Output, unsigned long Digit, unsigned int Digits )
+    {
+        SetZero( Output, Digits );
+        Output[0] = Digit;
+    }
+
+    int IsEqual( const unsigned long* A, const unsigned long* B, unsigned int Digits )
+    {
+        return Compare( A, B, Digits ) == 0;
+    }
+
+    int IsEven( const unsigned long* Input, unsigned int Digits )
+    {
+        return Digits == 0 || !( Input[0] & 1 );
+    }
+
 private:
     unsigned long AddMultiple( unsigned long* Output, const unsigned long* A,
         unsigned long Factor, const unsigned long* B, unsigned int Digits );
@@ -63,13 +80,6 @@ private:
     void MultiplyDigits( unsigned long Product[2], unsigned long A, unsigned long B );
     void DivideDigits( unsigned long* Quotient, const unsigned long Input[2],
         unsigned long Divisor );
-
-    // SetDigit: gives a number a value of one digit.
-    void SetDigit( unsigned long* Output, unsigned long Digit, unsigned int Digits )
-    {
-        SetZero( Output, Digits );
-        Output[0] = Digit;
-    }
 };
 
 #endif

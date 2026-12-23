@@ -12,13 +12,13 @@ struct UnnamedElement_10d970
     virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23();
     virtual void Slot24(); virtual void Slot25();
     virtual void Notify(INT Value);          // slot 0x68
-    INT Pad04[11];
+    INT unk_4[11];
     INT Key;                                 // +0x30
 };
 
 struct UnnamedOwner_10d970
 {
-    char Pad[0x26fc];
+    char unk_0[0x26fc];
     UnnamedElement_10d970 **Elements;        // +0x26fc (TArray data)
     INT ElementCount;                        // +0x2700 (TArray num)
     void NotifyElements(INT Value);

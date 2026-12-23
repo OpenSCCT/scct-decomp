@@ -94,7 +94,7 @@ inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }
 class FConfigSectionMap
 {
 public:
-    char Pad[0x14];
+    char unk_0[0x14];
     FConfigSectionMap(const FConfigSectionMap &Other);  // 0x15140
     ~FConfigSectionMap();
 };

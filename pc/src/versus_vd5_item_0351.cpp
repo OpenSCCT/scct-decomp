@@ -41,13 +41,13 @@ extern FVector *GUnnamedVector_ccacc0;      // 0x10ccacc0, neutral name
 class UMaterial
 {
 public:
-    virtual void Pad00(); virtual void Pad04(); virtual void Pad08(); virtual void Pad0c();
-    virtual void Pad10(); virtual void Pad14(); virtual void Pad18(); virtual void Pad1c();
-    virtual void Pad20(); virtual void Pad24(); virtual void Pad28(); virtual void Pad2c();
-    virtual void Pad30(); virtual void Pad34(); virtual void Pad38(); virtual void Pad3c();
-    virtual void Pad40(); virtual void Pad44(); virtual void Pad48(); virtual void Pad4c();
-    virtual void Pad50(); virtual void Pad54(); virtual void Pad58(); virtual void Pad5c();
-    virtual void Pad60(); virtual void Pad64();
+    virtual void VirtualSlot0(); virtual void VirtualSlot1(); virtual void VirtualSlot2(); virtual void VirtualSlot3();
+    virtual void VirtualSlot4(); virtual void VirtualSlot5(); virtual void VirtualSlot6(); virtual void VirtualSlot7();
+    virtual void VirtualSlot8(); virtual void VirtualSlot9(); virtual void VirtualSlot10(); virtual void VirtualSlot11();
+    virtual void VirtualSlot12(); virtual void VirtualSlot13(); virtual void VirtualSlot14(); virtual void VirtualSlot15();
+    virtual void VirtualSlot16(); virtual void VirtualSlot17(); virtual void VirtualSlot18(); virtual void VirtualSlot19();
+    virtual void VirtualSlot20(); virtual void VirtualSlot21(); virtual void VirtualSlot22(); virtual void VirtualSlot23();
+    virtual void VirtualSlot24(); virtual void VirtualSlot25();
     virtual INT MaterialUSize();
     virtual INT MaterialVSize();
 };
@@ -56,10 +56,10 @@ public:
 class UnnamedBlend_1122a0 : public UMaterial
 {
 public:
-    BYTE Pad[0x48];
+    BYTE unk_4[0x48];
     UMaterial *Material;        // 0x4c
     BYTE FrameBufferBlending;   // 0x50
-    BYTE Pad51[3];
+    BYTE unk_51[3];
     DWORD ZWrite : 1;           // 0x54 bit 0
     DWORD TwoSided : 1;         // bit 1
     DWORD ZTest : 1;            // bit 2
@@ -84,7 +84,7 @@ struct FArray
     INT ArrayMax;
     INT Add(INT Count, INT ElementSize);
 };
-struct FUnnamedRoots { BYTE Pad[0x28]; FArray Roots; };
+struct FUnnamedRoots { BYTE unk_0[0x28]; FArray Roots; };
 extern FUnnamedRoots *GUnnamedRoots_c92540;  // 0x10c92540
 
 class FRenderInterface;
@@ -92,11 +92,11 @@ class FCanvasUtil;
 class FRenderInterfaceSub
 {
 public:
-    virtual void Pad00(); virtual void Pad04(); virtual void Pad08(); virtual void Pad0c();
-    virtual void Pad10();
+    virtual void VirtualSlot0(); virtual void VirtualSlot1(); virtual void VirtualSlot2(); virtual void VirtualSlot3();
+    virtual void VirtualSlot4();
     virtual void SetLight(FRenderInterface *RI, INT A, INT B, INT C, INT D, FPlane Color);  // 0x14
     virtual void SetTransform(FRenderInterface *RI, INT Type, const FMatrix &M);         // 0x18
-    virtual void Pad1c();
+    virtual void VirtualSlot7();
     virtual INT SetDynamicStream(FRenderInterface *RI, INT Type, FCanvasUtil *Stream);   // 0x20
     virtual void SetMaterial(FRenderInterface *RI, UMaterial *M, INT A);                 // 0x24
 };
@@ -105,19 +105,19 @@ class FRenderInterface
 public:
     virtual void PushState();                                   // 0x00
     virtual void PopState();                                    // 0x04
-    virtual void Pad08(); virtual void Pad0c();
-    virtual void Pad10(); virtual void Pad14(); virtual void Pad18();
+    virtual void VirtualSlot2(); virtual void VirtualSlot3();
+    virtual void VirtualSlot4(); virtual void VirtualSlot5(); virtual void VirtualSlot6();
     virtual void SetCullMode(INT Mode);                         // 0x1c
-    virtual void Pad20();
+    virtual void VirtualSlot8();
     virtual void Clear(UBOOL A, UBOOL B, UBOOL C, FColor Color);    // 0x24
-    virtual void Pad28(); virtual void Pad2c();
-    virtual void Pad30(); virtual void Pad34(); virtual void Pad38(); virtual void Pad3c();
-    virtual void Pad40(); virtual void Pad44(); virtual void Pad48(); virtual void Pad4c();
-    virtual void Pad50(); virtual void Pad54(); virtual void Pad58();
+    virtual void VirtualSlot10(); virtual void VirtualSlot11();
+    virtual void VirtualSlot12(); virtual void VirtualSlot13(); virtual void VirtualSlot14(); virtual void VirtualSlot15();
+    virtual void VirtualSlot16(); virtual void VirtualSlot17(); virtual void VirtualSlot18(); virtual void VirtualSlot19();
+    virtual void VirtualSlot20(); virtual void VirtualSlot21(); virtual void VirtualSlot22();
     virtual void SetZBias(INT A, INT B);                        // 0x5c
-    virtual void Pad60();
+    virtual void VirtualSlot24();
     virtual void DrawPrimitive(INT Type, INT BaseIndex, INT NumPrimitives, INT MinIndex, INT MaxIndex); // 0x64
-    BYTE Pad[0x10];
+    BYTE unk_4[0x10];
     FRenderInterfaceSub *Sub;   // 0x14
 };
 
@@ -143,7 +143,7 @@ public:
     UMaterial *CurrentMaterial;   // 0x08
     INT NumPrimitives;            // 0x0c
     FRenderInterface *RI;         // 0x10
-    BYTE Pad14[0x40];
+    BYTE unk_14[0x40];
     FMatrix Projection;           // 0x54
     FCanvasVertexArray Vertices;  // 0x94
 
@@ -293,7 +293,7 @@ void Driver_111f50(FLOAT *F, UMaterial *M, FColor Col)
 {
     MakeCanvas()->DrawTile(F[0], F[1], F[2], F[3], F[4], F[5], F[6], F[7], F[8], M, Col);
 }
-struct UnnamedOwner_10c5a0 { BYTE Pad[0x7c]; FCanvasUtil *Canvas; };
+struct UnnamedOwner_10c5a0 { BYTE unk_0[0x7c]; FCanvasUtil *Canvas; };
 void ExtBetween(UnnamedOwner_10c5a0 *);
 void Driver_112180(UnnamedOwner_10c5a0 *O)
 {

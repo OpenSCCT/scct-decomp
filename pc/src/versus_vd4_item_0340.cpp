@@ -7,7 +7,7 @@ typedef DWORD UBOOL;
 
 struct UnnamedTarget_92f70
 {
-    char Pad[0x7e];
+    char unk_0[0x7e];
     unsigned char bFlag;                    // +0x7e
 };
 

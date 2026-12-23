@@ -126,21 +126,21 @@ __declspec(noinline) FTranslationMatrix::FTranslationMatrix(const FVector &Delta
 class AActor
 {
 public:
-    char Pad000[0x80];
+    char unk_0[0x80];
     FVector Location;           // +0x80
-    char Pad08c[0xb0 - 0x8c];
+    char unk_8c[0xb0 - 0x8c];
     FVector DrawScale3D;        // +0xb0
     FVector PrePivot;           // +0xbc
-    char Pad0c8[0xe0 - 0xc8];
+    char unk_c8[0xe0 - 0xc8];
     FRotator Rotation;          // +0xe0
-    char Pad0ec[0x23c - 0xec];
+    char unk_ec[0x23c - 0xec];
     FLOAT DrawScale;            // +0x23c
 };
 
 class USkeletalMesh
 {
 public:
-    char Pad000[0x74];
+    char unk_0[0x74];
     FVector Scale;              // +0x74
     FVector Origin;             // +0x80
     FRotator RotOrigin;         // +0x8c
@@ -174,7 +174,7 @@ public:
     virtual FMatrix MeshToWorld();      // +0x10c
     USkeletalMeshInstance() {}
 
-    char Pad004[0x70 - 0x4];
+    char unk_4[0x70 - 0x4];
     UBOOL bFlag70;              // +0x70 (neutral)
     UBOOL bFlag74;              // +0x74 (neutral)
 };

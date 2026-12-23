@@ -85,10 +85,10 @@ public:
 };
 
 struct FMipmap {
-    INT Pad0;
+    INT unk_0;
     INT USize;
     INT VSize;
-    BYTE Pad[0x1c];
+    BYTE unk_c[0x1c];
 };
 
 inline INT Clamp(INT X, INT Min, INT Max)
@@ -98,21 +98,21 @@ inline INT Clamp(INT X, INT Min, INT Max)
 
 class UTexture : public UObject {
 public:
-    BYTE Pad28[0x4c - 0x28];
+    BYTE unk_28[0x4c - 0x28];
     INT USize;          // 0x4c
     INT VSize;          // 0x50
     INT UClamp;         // 0x54
     INT VClamp;         // 0x58
     BYTE Format;        // 0x5c
-    BYTE Pad5d[0x64 - 0x5d];
+    BYTE unk_5d[0x64 - 0x5d];
     DOUBLE LastUpdateTime; // 0x64
     void *RenderInterface; // 0x6c
     FMipmap *MipsData;  // 0x70
     INT MipsNum;        // 0x74
     INT MipsMax;        // 0x78
-    BYTE Pad7c[0x8c - 0x7c];
+    BYTE unk_7c[0x8c - 0x7c];
     INT Field8c;        // 0x8c
-    BYTE Pad90[0x98 - 0x90];
+    BYTE unk_90[0x98 - 0x90];
     INT FirstMip;       // 0x98
     UPalette *Palette;  // 0x9c
 

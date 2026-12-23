@@ -13,11 +13,11 @@ class FArchive
 {
 public:
     virtual ~FArchive();
-    virtual void Pad04();
-    virtual void Pad08();
-    virtual void Pad0C();
-    virtual void Pad10();
-    virtual void Pad14();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
+    virtual void VirtualSlot3();
+    virtual void VirtualSlot4();
+    virtual void VirtualSlot5();
     virtual FArchive& operator<<(UObject*& Res);   // 0x18
 };
 template<class T> inline FArchive& operator<<(FArchive& Ar, T*& Res)
@@ -28,9 +28,9 @@ template<class T> inline FArchive& operator<<(FArchive& Ar, T*& Res)
 class UObject
 {
 public:
-    virtual void Pad00();
-    virtual void Pad04();
-    virtual void Pad08();
+    virtual void VirtualSlot0();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
     virtual ~UObject();                            // 0x0c (deleting)
 };
 
@@ -58,14 +58,14 @@ public:
     virtual void V50(); virtual void V54(); virtual void V58(); virtual void V5C();
     virtual void V60(); virtual void V64(); virtual void V68(); virtual void V6C();
     virtual void FlushNet();                       // 0x70
-    char Pad[0xef0 - 4];
+    char unk_4[0xef0 - 4];
     UChannelBase* Channels[1];                     // 0xef0
 };
 
 class UNetDriver
 {
 public:
-    char Pad[0x38];
+    char unk_0[0x38];
     UNetConnection* ServerConnection;              // 0x38
 };
 
@@ -73,7 +73,7 @@ class ULevel;
 class UPendingLevel : public UObject
 {
 public:
-    char Pad[0xec - 4];
+    char unk_4[0xec - 4];
     UNetDriver* NetDriver;                         // 0xec
 };
 
@@ -86,11 +86,11 @@ public:
 class UGameEngine : public UEngine
 {
 public:
-    char Pad[0x130 - 4];
+    char unk_4[0x130 - 4];
     ULevel* GLevel;                                // 0x130
     ULevel* GEntry;                                // 0x134
     UPendingLevel* GPendingLevel;                  // 0x138
-    char Pad13c[0x184 - 0x13c];
+    char unk_13c[0x184 - 0x13c];
     UObject* Obj184;                               // 0x184, role unknown
 
     virtual void Serialize(FArchive& Ar);

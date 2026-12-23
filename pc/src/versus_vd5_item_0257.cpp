@@ -118,7 +118,7 @@ public:
 class UClass : public UObject
 {
 public:
-    DWORD Pad[(0x10c - 0x28) / 4];
+    DWORD unk_28[(0x10c - 0x28) / 4];
     DWORD ClassKey;                                         // +0x10c
     DWORD ClassMultiple;                                    // +0x110
     UBOOL IsChildOf(const UClass *Other) const;
@@ -136,12 +136,12 @@ class ULevelBase;
 class AActor : public UObject
 {
 public:
-    BYTE Pad[0x2d1 - 0x28];
+    BYTE unk_28[0x2d1 - 0x28];
     BYTE b2d1;                                              // +0x2d1
     BYTE Physics;                                           // +0x2d2
-    BYTE Pad2[0x2dd - 0x2d3];
+    BYTE unk_2d3[0x2dd - 0x2d3];
     BYTE b2dd;                                              // +0x2dd
-    BYTE Pad3[0x2e8 - 0x2de];
+    BYTE unk_2de[0x2e8 - 0x2de];
     DWORD Bits2e8_0 : 11;
     DWORD bFlag2e8_11 : 1;                                  // 0x800
     DWORD Bits2e8_12 : 5;
@@ -178,7 +178,7 @@ public:
     FString Host;
     INT Port;
     FString Map;
-    DWORD Pad[3];
+    DWORD unk_28[3];
     FString Portal;
     FURL();                                                 // RVA 0xca9b0
 };

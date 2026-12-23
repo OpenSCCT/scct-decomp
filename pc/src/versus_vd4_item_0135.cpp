@@ -78,9 +78,9 @@ public:
     virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
     virtual void V36();
     virtual void DestroyValue(void *Dest) const;
-    BYTE Pad[0x3c - 4];
+    BYTE unk_4[0x3c - 4];
     INT Offset;
-    BYTE Pad2[0x48 - 0x40];
+    BYTE unk_40[0x48 - 0x40];
     UProperty *ConstructorLinkNext;
 };
 
@@ -114,9 +114,9 @@ class UState : public UObject
 {
 public:
     UObject *SuperField;              // 0x28
-    BYTE Pad2c[0x64 - 0x2c];
+    BYTE unk_2c[0x64 - 0x2c];
     UProperty *ConstructorLink;       // 0x64
-    BYTE Pad68[0xa0 - 0x68];
+    BYTE unk_68[0xa0 - 0x68];
     void Destroy();
 };
 
@@ -125,7 +125,7 @@ class UClass : public UState
 public:
     FArray NetFields;                 // 0xa0
     FArray Defaults;                  // 0xac
-    BYTE PadB8[0xc8 - 0xb8];
+    BYTE unk_b8[0xc8 - 0xb8];
     FString DefaultPropText;          // 0xc8
     FArray Dependencies;              // 0xd4
     FArray PackageImports;            // 0xe0

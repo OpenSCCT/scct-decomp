@@ -2,29 +2,29 @@
 // Type and member names are neutral: the evidence does not name these classes.
 
 struct UnnamedSettings_7ebc0 {
-    char Pad0[0x30e48];
+    char unk_0[0x30e48];
     int ValueA;     // 0x30e48
-    int Pad1;
+    int unk_30e4c;
     int ValueB;     // 0x30e50
 };
 struct UnnamedFlags_7ebc0 {
-    char Pad0[0x34];
+    char unk_0[0x34];
     unsigned char Flags;    // 0x34
 };
 struct UnnamedPage_7ebc0 {
-    char Pad0[0x414];
+    char unk_0[0x414];
     int Value;      // 0x414
 };
 struct UnnamedMenu_7ebc0 {
-    char Pad0[0x534];
+    char unk_0[0x534];
     UnnamedPage_7ebc0 *Pages[1]; // 0x534
 };
 struct UnnamedOwner_7ebc0 {
-    char Pad0[0x18];
+    char unk_0[0x18];
     UnnamedFlags_7ebc0 *Flags;      // 0x18
-    char Pad1[0x108 - 0x1c];
+    char unk_1c[0x108 - 0x1c];
     UnnamedSettings_7ebc0 *Settings; // 0x108
-    char Pad2[0x2af10 - 0x10c];
+    char unk_10c[0x2af10 - 0x10c];
     UnnamedMenu_7ebc0 *Menu;        // 0x2af10
 };
 
@@ -88,15 +88,15 @@ struct UMaterial;
 struct FD3DModifierInfo
 {
     UBOOL ModifyTextureTransforms;  // 0x00
-    INT Pad04[3];
+    INT unk_4[3];
     FMatrix Matrix;                 // 0x10
     BYTE TexCoordSource;            // 0x50
     BYTE TexCoordCount;             // 0x51
-    BYTE Pad52[2];
+    BYTE unk_52[2];
     UBOOL TexCoordProjected;        // 0x54
-    INT Pad58[8];
+    INT unk_58[8];
     UMaterial *Modifier;            // 0x78
-    INT Pad7C[2];
+    INT unk_7c[2];
 };
 
 struct FD3DStageState
@@ -105,7 +105,7 @@ struct FD3DStageState
     INT AddressU;           // 0x04
     INT AddressV;           // 0x08
     INT AddressW;           // 0x0c
-    INT Pad10;
+    INT unk_10;
     INT ColorOp;            // 0x14
     INT ColorArg1;          // 0x18
     INT ColorArg2;          // 0x1c
@@ -121,18 +121,18 @@ struct FD3DStageState
 
 struct FD3DPass
 {
-    BYTE Pad[0x30];
+    BYTE unk_0[0x30];
     INT StagesUsed;                 // 0x30
     FD3DStageState Stages[8];       // 0x34, 0x7c each
 };
 
 struct FD3DDeviceState
 {
-    BYTE Pad[0x78];
+    BYTE unk_0[0x78];
     FMatrix View;                   // 0x78
-    BYTE PadB8[0x198 - 0xb8];
+    BYTE unk_b8[0x198 - 0xb8];
     INT UseTFactor;                 // 0x198
-    BYTE Pad19C[0x534 - 0x19c];
+    BYTE unk_19c[0x534 - 0x19c];
     FD3DPass *Passes[8];            // 0x534
 };
 
@@ -152,15 +152,15 @@ struct UMaterial
     virtual UBOOL Slot34();                                     // 0x88
     virtual void *GetRenderInterface();                         // 0x8c
     virtual UMaterial *Get(INT A, INT B, void *Owner);          // 0x90
-    BYTE Pad04[0x20];
+    BYTE unk_4[0x20];
     UClass *Class;          // 0x24
-    BYTE Pad28[0x35];
+    BYTE unk_28[0x35];
     BYTE UClampMode;        // 0x5d
     BYTE VClampMode;        // 0x5e
 };
 struct UClass
 {
-    BYTE Pad[0x28];
+    BYTE unk_0[0x28];
     UClass *SuperClass;     // 0x28
 };
 
@@ -179,34 +179,34 @@ inline UMaterial *Resolve(UMaterial *M, UBOOL UseFallback)
 
 struct UnnamedCachedTexture
 {
-    BYTE Pad[0x30];
+    BYTE unk_0[0x30];
     INT IsRenderTarget;     // 0x30
 };
 
 struct UnnamedClient_108
 {
-    BYTE Pad[0x41d4];
+    BYTE unk_0[0x41d4];
     INT MaxTextureStages;   // 0x41d4
-    BYTE Pad41D8[0x4658 - 0x41d8];
+    BYTE unk_41d8[0x4658 - 0x41d8];
     INT DefaultAddress;     // 0x4658
 };
-struct UnnamedLevel_1a0 { BYTE Pad[0x348]; UMaterial *DefaultTexture; };
-struct UnnamedActor_30 { BYTE Pad[0x1a0]; UnnamedLevel_1a0 *Level; };
+struct UnnamedLevel_1a0 { BYTE unk_0[0x348]; UMaterial *DefaultTexture; };
+struct UnnamedActor_30 { BYTE unk_0[0x1a0]; UnnamedLevel_1a0 *Level; };
 struct UnnamedViewport_10c
 {
-    BYTE Pad[0x30];
+    BYTE unk_0[0x30];
     UnnamedActor_30 *Actor; // 0x30
-    BYTE Pad34[0x130 - 0x34];
+    BYTE unk_34[0x130 - 0x34];
     INT X;                  // 0x130
     INT Y;                  // 0x134
 };
 
 struct FD3DRenderInterface
 {
-    BYTE Pad[0x108];
+    BYTE unk_0[0x108];
     UnnamedClient_108 *Client;      // 0x108
     UnnamedViewport_10c *Viewport;  // 0x10c
-    BYTE Pad110[0x2af10 - 0x110];
+    BYTE unk_110[0x2af10 - 0x110];
     FD3DDeviceState *State;         // 0x2af10
 
     void SetTexModifier(FD3DModifierInfo *Info, FD3DStageState *Stage);
@@ -225,16 +225,16 @@ extern UClass *UConstantMaterial_StaticClass;
 // declared volatile only to keep it on the stack as retail does).
 struct FModifierFields
 {
-    BYTE Pad[0x4c];
+    BYTE unk_0[0x4c];
     UMaterial *Material;    // 0x4c
     BYTE TexCoordSource;    // 0x50
     BYTE TexCoordCount;     // 0x51
-    BYTE Pad52[2];
+    BYTE unk_52[2];
     DWORD Flags;            // 0x54
     BYTE Extra;             // 0x58
 };
 extern UClass *UTexModifier_StaticClass;
-struct UnnamedLevel_3b0 { BYTE Pad[0x3b0]; void *TimeSource; };
+struct UnnamedLevel_3b0 { BYTE unk_0[0x3b0]; void *TimeSource; };
 
 __declspec(noinline) UMaterial *CheckBitmapMaterial_73830(FD3DRenderInterface *RI, UMaterial *Material, FD3DModifierInfo *ModifierInfo, volatile UBOOL UseFallback)
 {

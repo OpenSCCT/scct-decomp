@@ -62,9 +62,9 @@ struct UnnamedBase_86200 {
     UnnamedBase_86200 *GetTopOwner();
 };
 struct UnnamedClass_86200 {
-    BYTE Pad0[0x108];
+    BYTE unk_0[0x108];
     UnnamedBase_86200 *Owner;       // +0x108
-    BYTE Pad10c[0x2ec - 0x10c];
+    BYTE unk_10c[0x2ec - 0x10c];
     DWORD BitsLow : 28;             // +0x2ec
     DWORD bAttachedToOwner : 1;     // +0x2ec bit 28 (neutral name)
     UnnamedBase_86200 *GetTopOwner();
@@ -111,7 +111,7 @@ public:
 };
 
 struct UnnamedElement_861a0 {
-    BYTE Pad[0x20];
+    BYTE unk_0[0x20];
 };
 struct UnnamedWordArray_861a0 {     // TArray<WORD>-like; destructor lives elsewhere
     void *Data;
@@ -120,9 +120,9 @@ struct UnnamedWordArray_861a0 {     // TArray<WORD>-like; destructor lives elsew
     ~UnnamedWordArray_861a0();
 };
 struct UnnamedClass_861a0 {
-    BYTE Pad0[0x1c];
+    BYTE unk_0[0x1c];
     TArray<UnnamedElement_861a0> A; // +0x1c
-    BYTE Pad28[0x44 - 0x28];
+    BYTE unk_28[0x44 - 0x28];
     UnnamedWordArray_861a0 B;       // +0x44
     ~UnnamedClass_861a0();
 };

@@ -87,7 +87,7 @@ public:
 class UClass : public UStruct
 {
 public:
-	INT Pad34[21];
+	INT unk_34[21];
 	DWORD ClassCastFlags;   // +0x88
 };
 
@@ -117,7 +117,7 @@ public:
 class UStructProperty : public UProperty
 {
 public:
-	INT Pad40[6];
+	INT unk_40[6];
 	UStruct* Struct;   // +0x58
 	const TCHAR* ImportText( const TCHAR* Buffer, BYTE* Data, INT PortFlags ) const;
 };

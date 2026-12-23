@@ -1,5 +1,6 @@
 /* versus_speex_callbacks.c -- in-band requests of the Speex codec library */
 #include "versus_speex_bits.h"
+#include "versus_speex_callbacks.h"
 
 #define SPEEX_SET_ENH 0
 #define SPEEX_SET_MODE 6
@@ -7,17 +8,6 @@
 #define SPEEX_SET_HIGH_MODE 10
 #define SPEEX_SET_VBR 12
 #define SPEEX_SET_VBR_QUALITY 14
-
-typedef int (*speex_callback_func)(SpeexBits *bits, void *state, void *data);
-
-/* Handler of one in-band request. */
-typedef struct SpeexCallback {
-    int callback_id;
-    speex_callback_func func;
-    void *data;
-    void *unk_c;
-    int unk_10;
-} SpeexCallback;
 
 int speex_encoder_ctl(void *state, int request, void *ptr);
 int speex_decoder_ctl(void *state, int request, void *ptr);

@@ -36,7 +36,7 @@ struct FVector
 
 struct FStateFrame
 {
-	char Pad[0x1c];
+	char unk_0[0x1c];
 	QWORD ProbeMask;
 };
 
@@ -78,7 +78,7 @@ class AController;
 class ULevel : public UObject
 {
 public:
-	char Pad10[0x190 - 0x10];
+	char unk_10[0x190 - 0x10];
 	DOUBLE TimeSeconds;                 // 0x190
 };
 
@@ -87,14 +87,14 @@ class ALevelInfo;
 class AActor : public UObject
 {
 public:
-	char Pad10[0x80 - 0x10];
+	char unk_10[0x80 - 0x10];
 	FVector Location;                   // 0x80
-	char Pad8C[0x194 - 0x8c];
+	char unk_8c[0x194 - 0x8c];
 	APawn* Instigator;                  // 0x194
-	char Pad198[0x1a0 - 0x198];
+	char unk_198[0x1a0 - 0x198];
 	ALevelInfo* Level;                  // 0x1a0
 	ULevel* XLevel;                     // 0x1a4
-	char Pad1A8[0x2bc - 0x1a8];
+	char unk_1a8[0x2bc - 0x1a8];
 	FName Tag;                          // 0x2bc
 	ULevel* GetLevel() const { return XLevel; }
 	void CheckNoiseHearing(FLOAT Loudness);
@@ -103,22 +103,22 @@ public:
 class ALevelInfo : public AActor
 {
 public:
-	char Pad2C0[0x510 - 0x2c0];
+	char unk_2c0[0x510 - 0x2c0];
 	AController* ControllerList;        // 0x510
 };
 
 class AController : public AActor
 {
 public:
-	char Pad2C0[0x2fc - 0x2c0];
+	char unk_2c0[0x2fc - 0x2c0];
 	APawn* Pawn;                        // 0x2fc
-	INT Pad300;
+	INT unk_300;
 	FLOAT SightCounter;                 // 0x304
-	INT Pad308[2];
+	INT unk_308[2];
 	DWORD bIsPlayer : 1;                // 0x310
-	char Pad314[0x324 - 0x314];
+	char unk_314[0x324 - 0x314];
 	AController* nextController;        // 0x324
-	char Pad328[0x350 - 0x328];
+	char unk_328[0x350 - 0x328];
 	APawn* Enemy;                       // 0x350
 	void ShowSelf();
 	__declspec(noinline) void CheckEnemyVisible();
@@ -133,17 +133,17 @@ public:
 class APawn : public AActor
 {
 public:
-	char Pad2C0[0x310 - 0x2c0];
+	char unk_2c0[0x310 - 0x2c0];
 	FVector noise1spot;                 // 0x310
 	FVector noise2spot;                 // 0x31c
-	char Pad328[0x38c - 0x328];
+	char unk_328[0x38c - 0x328];
 	AController* Controller;            // 0x38c
-	char Pad390[0x414 - 0x390];
+	char unk_390[0x414 - 0x390];
 	FLOAT noise1time;                   // 0x414
-	FLOAT Pad418;
+	FLOAT unk_418;
 	FLOAT noise1loudness;               // 0x41c
 	FLOAT noise2time;                   // 0x420
-	FLOAT Pad424;
+	FLOAT unk_424;
 	FLOAT noise2loudness;               // 0x428
 };
 
@@ -335,9 +335,9 @@ public:
 class ASPlayerController
 {
 public:
-	unsigned char Pad[0x5b0];
+	unsigned char unk_0[0x5b0];
 	FReleasable* Resource5B0;           // 0x5b0
-	INT Pad5B4;
+	INT unk_5b4;
 	FReleasable* Resource5B8;           // 0x5b8
 	void ReleaseResources();
 };

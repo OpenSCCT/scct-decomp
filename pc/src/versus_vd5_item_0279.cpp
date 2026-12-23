@@ -119,7 +119,7 @@ struct FFieldHash { INT HashCount; FFieldHashEntry *Entries; };
 class UStruct : public UObject {
 public:
     UStruct *SuperField;            // +0x28
-    unsigned char Pad2C[0x80 - 0x2c];
+    unsigned char unk_2c[0x80 - 0x2c];
     FFieldHash FieldHash;           // +0x80
     DWORD Flags;                    // +0x88 (class flags when a UClass)
 };
@@ -141,7 +141,7 @@ public:
     UnnamedNameRecord_fd230 Names[20];      // +0x2c
     UnnamedString_fd230 Slots[255];        // +0x16c
     UnnamedContext_fd420 *Context;          // +0xd60
-    INT Pad[68];
+    INT unk_d64[68];
     UnnamedItemArray_fd230 SlotItems[255];  // +0xe74
     UnnamedItemArray_fd230 NameItems[20];   // +0x1a68
     INT Loaded;                             // +0x1b58

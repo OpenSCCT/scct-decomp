@@ -7,14 +7,14 @@
 class UnnamedClass_4bc0
 {
 public:
-    char Pad00[0x20];
+    char unk_0[0x20];
     int Index;                   // +0x20
     UnnamedClass_4bc0* Children; // +0x24
     UnnamedClass_4bc0* Next;     // +0x28
     int Contains(UnnamedClass_4bc0* Other);
 };
 
-struct UnnamedEntry_4bb0 { char Pad00[0xc]; int Payload; };
+struct UnnamedEntry_4bb0 { char unk_0[0xc]; int Payload; };
 extern UnnamedClass_4bc0 UnnamedSingleton_4c60;
 extern UnnamedEntry_4bb0** UnnamedTable_4bb0;
 

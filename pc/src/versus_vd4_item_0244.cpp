@@ -48,16 +48,16 @@ INT* FObjectMap::Find(UObject* const& Key)
 // Entry of the array at +0x28 (0x44 bytes): a range Base..Base+Count.
 struct UnnamedEntry_5a890
 {
-    char Pad0[0x28];
+    char unk_0[0x28];
     INT  Base;      // +0x28
     INT  Count;     // +0x2c
-    char Pad1[0x14];
+    char unk_30[0x14];
 };
 
 // Record passed in: an object and an index relative to that object's range.
 struct UnnamedKey_5a890
 {
-    char     Pad0[0x10];
+    char     unk_0[0x10];
     UObject* Object;    // +0x10
     INT      Index;     // +0x14
 };
@@ -74,9 +74,9 @@ public:
 class UnnamedClass_5a890
 {
 public:
-    char                Pad0[0x28];
+    char                unk_0[0x28];
     TEntryArray_5a890   Entries;   // +0x28
-    char                Pad1[0x14];
+    char                unk_34[0x14];
     FObjectMap          EntryMap;  // +0x48
 
     INT GetIndex(UnnamedKey_5a890* K);

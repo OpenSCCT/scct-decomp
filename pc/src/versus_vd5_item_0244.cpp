@@ -59,7 +59,7 @@ public:
     virtual void Slot44();
     virtual void Prime();                        // 0xb4
 
-    BYTE Pad04[0x84 - 4];
+    BYTE unk_4[0x84 - 4];
     FLOAT MinFrameRate;     // 0x84
     FLOAT MaxFrameRate;     // 0x88
     FLOAT Accumulator;      // 0x8c
@@ -89,10 +89,10 @@ void UTexture::Tick(FLOAT DeltaSeconds)
 }
 
 // 0xf24e0: neutral names; layout of the global and the object are not recovered.
-struct UnnamedInfo_f24e0 { BYTE Pad[0x34]; INT Size; };
+struct UnnamedInfo_f24e0 { BYTE unk_0[0x34]; INT Size; };
 struct UnnamedGlobal_f24e0
 {
-    BYTE Pad00[0x7c];
+    BYTE unk_0[0x7c];
     INT Offsets[9];                 // 0x7c
     UnnamedInfo_f24e0 *Info;        // 0xa0
 };
@@ -100,11 +100,11 @@ extern UnnamedGlobal_f24e0 *GUnnamed_10c9245c;
 
 struct UnnamedClass_f24e0
 {
-    BYTE Pad00[0x90];
+    BYTE unk_0[0x90];
     INT Position;   // 0x90
     INT MinPos;     // 0x94
     INT MaxPos;     // 0x98
-    BYTE Pad9c[0xb8 - 0x9c];
+    BYTE unk_9c[0xb8 - 0x9c];
     BYTE Slot;      // 0xb8
     __declspec(noinline) INT GetClampedPosition();
 };

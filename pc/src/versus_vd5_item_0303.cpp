@@ -42,11 +42,11 @@ public:
 class AERainVolume : public AActor
 {
 public:
-    char Pad[0x2f8 - 4];
+    char unk_4[0x2f8 - 4];
     FLOAT Dir_2f8, Dir_2fc, Dir_300;
-    char Pad304[0x314 - 0x304];
+    char unk_304[0x314 - 0x304];
     FLOAT RainValue_314; // defaults to 80 when left at zero
-    char Pad318[0x324 - 0x318];
+    char unk_318[0x324 - 0x318];
     struct UnnamedRainData *Data_324;
     struct FRainPair Coords_328;
     void UpdateRain();   // 0x105fe0, LTCG (this in EAX); body below approximates it so the linker can choose EAX
@@ -72,7 +72,7 @@ void AERainVolume::VFunc8()
     UpdateRain();
 }
 
-struct UnnamedRainData { char Pad[0x5c]; INT A_5c; char Pad60[0x78 - 0x60]; INT A_78; char Pad7c[0x8c - 0x7c]; INT A_8c; };
+struct UnnamedRainData { char unk_0[0x5c]; INT A_5c; char unk_60[0x78 - 0x60]; INT A_78; char unk_7c[0x8c - 0x7c]; INT A_8c; };
    // 0x81ad0 lives in another LTCG object; approximated so the call shapes match
 extern FVector *GRainVecA, *GRainVecB;
 // 0x81ad0 lives in another LTCG object; body approximated so the call shape matches.
@@ -105,7 +105,7 @@ public:
     virtual void VFunc2(); virtual void VFunc3(); virtual void VFunc4(); virtual void VFunc5(); virtual void VFunc6();
     virtual void VFunc7(INT Mode);
 };
-struct UnnamedViewport_104d30 { char Pad[0x154]; INT Flag_154; };
+struct UnnamedViewport_104d30 { char unk_0[0x154]; INT Flag_154; };
 struct FLevelSceneNode { INT Field0; UnnamedViewport_104d30 *Viewport; };
 
 void __stdcall RenderRainVolume_104d70(AActor *Actor, FLevelSceneNode *Frame, FRenderInterface *RI);

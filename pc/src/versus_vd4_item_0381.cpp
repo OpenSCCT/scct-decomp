@@ -43,9 +43,9 @@ public:
     ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
 };
 
-struct Unnamed_Elem90 { char Pad[0x90]; };
-struct Unnamed_Elem3c { char Pad[0x3c]; };
-struct Unnamed_Elem30 { char Pad[0x30]; };
+struct Unnamed_Elem90 { char unk_0[0x90]; };
+struct Unnamed_Elem3c { char unk_0[0x3c]; };
+struct Unnamed_Elem30 { char unk_0[0x30]; };
 
 template class TArray<Unnamed_Elem90>;
 template class TArray<Unnamed_Elem3c>;

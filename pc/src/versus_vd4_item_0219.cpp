@@ -195,7 +195,7 @@ class UStruct : public UField
 {
 public:
 	UField* Children;
-	INT Pad34[12];
+	INT unk_34[12];
 	UProperty* ConstructorLink;
 	virtual UStruct* GetInheritanceSuper();
 
@@ -203,9 +203,9 @@ public:
 class UClass : public UStruct
 {
 public:
-	INT Pad68[8];
+	INT unk_68[8];
 	DWORD ClassFlags;
-	INT Pad8C[8];
+	INT unk_8c[8];
 	TArray<BYTE> Defaults;
 };
 class UProperty : public UField
@@ -214,9 +214,9 @@ public:
 	SWORD ArrayDim;
 	SWORD ElementSize;
 	DWORD PropertyFlags;
-	INT Pad38;
+	INT unk_38;
 	INT Offset;
-	INT Pad40[2];
+	INT unk_40[2];
 	UProperty* ConstructorLinkNext;
 	INT GetSize() const { return ArrayDim * ElementSize; }
 	virtual void UPropertyVirtual27();
@@ -484,7 +484,7 @@ inline const TCHAR* GetObjName( const UObject* Obj ) { return ((FNameEntry**)FNa
 class UFunction : public UStruct
 {
 public:
-	BYTE Pad68[0x79 - 0x68];
+	BYTE unk_68[0x79 - 0x68];
 	BYTE NumParms;
 };
 

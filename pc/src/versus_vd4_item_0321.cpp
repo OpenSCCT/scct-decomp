@@ -54,14 +54,14 @@ public:
 class UActorChannel : public UObject
 {
 public:
-    BYTE Pad0[0x7e];
+    BYTE unk_0[0x7e];
     BYTE bActorMustStayDirty;
 };
 
 class UProperty : public UObject
 {
 public:
-    BYTE Pad0[0x56];
+    BYTE unk_0[0x56];
     _WORD RepIndex;
 };
 
@@ -98,11 +98,11 @@ struct FAnimRep
 class AActor : public UObject
 {
 public:
-    BYTE     Pad0[0x2a8 - 4];
+    BYTE     unk_4[0x2a8 - 4];
     FAnimRep SimAnim;                         // 0x2a8
-    BYTE     Pad1[0x2de - 0x2b0];
+    BYTE     unk_2b0[0x2de - 0x2b0];
     BYTE     Role;                            // 0x2de
-    BYTE     Pad2[0x2e8 - 0x2df];
+    BYTE     unk_2df[0x2e8 - 0x2df];
     DWORD    Bits2e8_0 : 12;
     DWORD    bReplicatedFlag : 1;             // 0x2e8 bit 12, property 0x7f6 (neutral name)
     DWORD    Bits2e8_13 : 19;
@@ -110,7 +110,7 @@ public:
     DWORD    bNetDirty : 1;
     DWORD    Bits2ec_3 : 7;
     DWORD    bReplicateAnimations : 1;
-    DWORD    Pad2f0;
+    DWORD    unk_2f0;
 
     virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr, UPackageMap *Map, UActorChannel *Channel);
     void ReplicateAnim(INT Channel, FName SequenceName, FLOAT Rate, FLOAT Frame, FLOAT TweenRate, FLOAT Last, UBOOL bLooping);
@@ -121,7 +121,7 @@ class UnnamedActor_8e8e0 : public AActor
 {
 public:
     DWORD bRepCondition : 1;                  // 0x2f4 bit 0
-    BYTE  Pad3[0x330 - 0x2f8];
+    BYTE  unk_2f8[0x330 - 0x2f8];
     INT   RepValue;                           // 0x330, property 0xdf0
 
     virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr, UPackageMap *Map, UActorChannel *Channel);
@@ -145,7 +145,7 @@ INT *UnnamedActor_8e8e0::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *
 class ALight : public AActor
 {
 public:
-    DWORD Pad3;
+    DWORD unk_2f4;
     FLOAT RangeMin;                           // 0x2f8
     FLOAT RangeMax;                           // 0x2fc
 
@@ -204,7 +204,7 @@ INT *ASImpactEffectBase::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *
 class AZoneInfo : public AActor
 {
 public:
-    DWORD    Pad3;
+    DWORD    unk_2f4;
     UObject *ZoneObject;                      // 0x2f8, property 0xbc2 (neutral name)
 
     virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr, UPackageMap *Map, UActorChannel *Channel);
@@ -253,15 +253,15 @@ INT *Driver_8e8e0(AActor *A, BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr
 // Mirrors the retail caller at 0x10982170 (an animation channel object).
 struct FAnimChannelCaller
 {
-    BYTE    Pad0[0x54];
+    BYTE    unk_0[0x54];
     AActor *Actor;
-    BYTE    Pad1[0xb0 - 0x58];
+    BYTE    unk_58[0xb0 - 0x58];
     FName   Sequence;
     FLOAT   Rate;
     FLOAT   Frame;
     FLOAT   Last;
     FLOAT   Tween;
-    BYTE    Pad2[0xd8 - 0xc4];
+    BYTE    unk_c4[0xd8 - 0xc4];
     UBOOL   bLoop;
 };
 

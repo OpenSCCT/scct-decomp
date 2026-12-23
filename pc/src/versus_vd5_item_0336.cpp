@@ -10,9 +10,9 @@ void appMemcpy(void *Dest, const void *Src, INT Count); // FUN_109040a0
 class UnnamedClass_10ea50
 {
 public:
-    BYTE Pad0[0x1cc];
+    BYTE unk_0[0x1cc];
     FLOAT BytesWritten;          // 0x1cc
-    BYTE Pad1[0x47bc - 0x1d0];
+    BYTE unk_1d0[0x47bc - 0x1d0];
     INT BufferCount;             // 0x47bc
     BYTE Buffer[0x200];          // 0x47c0
 

@@ -64,7 +64,7 @@ UnnamedEntry_6140::UnnamedEntry_6140(INT InA, INT InB, const UnnamedRecord_6200 
 // Scaffolding for the LTCG link, not part of the unit.
 void Escape(void *);
 void *operator new(unsigned int Size);
-struct UnnamedOwner { INT Pad0, Pad1; INT A; };
+struct UnnamedOwner { INT unk_0, unk_4; INT A; };
 void Driver_6140(UnnamedOwner *O, const UnnamedRecord_6200 *R)
 {
     Escape(new UnnamedEntry_6140(O->A, (INT)O, *R));

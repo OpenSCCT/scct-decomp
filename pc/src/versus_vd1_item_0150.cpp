@@ -55,7 +55,7 @@ public:
 
 struct FStateFrame
 {
-	char Pad[0x1c];
+	char unk_0[0x1c];
 	QWORD ProbeMask;
 };
 

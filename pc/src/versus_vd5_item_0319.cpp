@@ -56,7 +56,7 @@ public:
 
 /* 0x9e5b80: LTCG convention, Ar in ECX, object in EAX. Defined so the
  * linker picks a register convention; its body is not part of this unit. */
-struct UnnamedPair_a6c0 { DWORD Data; INT Num; INT Max; BYTE Pad[12]; };
+struct UnnamedPair_a6c0 { DWORD Data; INT Num; INT Max; BYTE unk_c[12]; };
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedPair_a6c0 &P)
 {
 	INT SeekPos = 0;

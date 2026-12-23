@@ -3,9 +3,9 @@
 typedef int INT;
 
 struct FMeshAnimEntry_110 {          // 0x110-byte element of the mesh array at +0x1ac
-    char Pad0[0x18];
+    char unk_0[0x18];
     INT Value18;
-    char Pad1[0x110 - 0x1c];
+    char unk_1c[0x110 - 0x1c];
 };
 
 template<class T> struct TArray {
@@ -16,7 +16,7 @@ template<class T> struct TArray {
 };
 
 struct USkeletalMesh_Partial {
-    char Pad[0x1ac];
+    char unk_0[0x1ac];
     TArray<FMeshAnimEntry_110> Entries;
 };
 
@@ -31,7 +31,7 @@ struct USkeletalMeshInstance {
     virtual void V28(); virtual void V29(); virtual void V30(); virtual void V31();
     virtual USkeletalMesh_Partial *GetMesh();   // slot 32 (+0x80)
 
-    char Pad[0xf0 - 4];
+    char unk_4[0xf0 - 4];
     INT CurrentIndex;                 // +0xf0
 
     INT GetEntryValue();              // slot 77

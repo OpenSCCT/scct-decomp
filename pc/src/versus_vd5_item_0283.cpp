@@ -31,7 +31,7 @@ template <class T> struct TArray
 class UInput
 {
 public:
-    BYTE Pad0[0xd68 - 4];
+    BYTE unk_4[0xd68 - 4];
     INT CurrentAction;                          // 0xd68
     FLOAT CurrentDelta;                         // 0xd6c
     BYTE KeyDownTable[0xe74 - 0xd70];           // 0xd70

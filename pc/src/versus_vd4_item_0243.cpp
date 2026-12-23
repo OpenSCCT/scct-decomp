@@ -81,15 +81,15 @@ public:
 class UnnamedClass_5a0a0
 {
 public:
-    char Pad00[0x28];
+    char unk_0[0x28];
     INT Field28;
-    char Pad2C[0x08];
+    char unk_2c[0x08];
     DWORD Flags;            // +0x34
-    char Pad38[0x18];
+    char unk_38[0x18];
     FQuad_5a0a0 Quad;       // +0x50
-    char Pad60[0x34];
+    char unk_60[0x34];
     FString Text;           // +0x94
-    char PadA0[0x4f8 - 0xa0];
+    char unk_a0[0x4f8 - 0xa0];
     UnnamedSub_5a0a0 *Sub;  // +0x4f8
 
 };
@@ -131,7 +131,7 @@ FInfo_5a0a0::FInfo_5a0a0(UnnamedClass_5a0a0 *InOwner)
 class UnnamedBase_5a1a0
 {
 public:
-    char Pad00[0x0c];
+    char unk_0[0x0c];
     ~UnnamedBase_5a1a0();
 };
 
@@ -161,7 +161,7 @@ struct UnnamedMember_5a210
 class UnnamedClass_5a210
 {
 public:
-    INT Pad00, Pad04;
+    INT unk_0, unk_4;
     INT Value;                     // +0x08
     FString List;                  // +0x0c (3-dword array, empty-constructed)
     UnnamedMember_5a210 Member;    // +0x18
@@ -221,7 +221,7 @@ struct FObjArray_5a260 : public FArray
 class UnnamedClass_5a260
 {
 public:
-    char Pad00[0x28];
+    char unk_0[0x28];
     FObjArray_5a260 Objects;   // +0x28
     FMap_5a260 MapA;           // +0x34
     FMap_5a260 MapB;           // +0x48

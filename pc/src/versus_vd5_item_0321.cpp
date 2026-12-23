@@ -108,23 +108,23 @@ class AActor
 {
 public:
     virtual void Slot00();
-    BYTE Pad04[0x1a0 - 0x04];
+    BYTE unk_4[0x1a0 - 0x04];
     void *Region;                                                  // +0x1a0
 };
 
 class ALevelInfo
 {
 public:
-    BYTE Pad[0x344];
+    BYTE unk_0[0x344];
     FLOAT Effect344;                                               // +0x344
 };
 
 class ULevel
 {
 public:
-    BYTE Pad00[0x2c];
+    BYTE unk_0[0x2c];
     ALevelInfo **Actors;                                           // +0x2c (Actors.Data)
-    BYTE Pad30[0x13c - 0x30];
+    BYTE unk_30[0x13c - 0x30];
     void *Model;                                                   // +0x13c
 };
 
@@ -146,43 +146,43 @@ public:
     virtual void V120();     virtual void V124();     virtual void V128();     virtual void V12c();     virtual void V130();     virtual void V134();
     virtual void V138();     virtual void V13c();     virtual void V140();     virtual void V144();     virtual void V148();
     virtual void PlayerCalcView(AActor *&ViewActor, FVector &CameraLocation, FRotator &CameraRotation, UBOOL Flag); // +0x14c
-    BYTE Pad04[0x80 - 0x04];
+    BYTE unk_4[0x80 - 0x04];
     FVector Location;                                              // +0x80
-    BYTE Pad8c[0xe0 - 0x8c];
+    BYTE unk_8c[0xe0 - 0x8c];
     FRotator Rotation;                                             // +0xe0
-    BYTE Padec[0x1a4 - 0xec];
+    BYTE unk_ec[0x1a4 - 0xec];
     ULevel *XLevel;                                                // +0x1a4
-    BYTE Pad1a8[0x308 - 0x1a8];
+    BYTE unk_1a8[0x308 - 0x1a8];
     FLOAT FovAngle;                                                // +0x308
-    BYTE Pad30c[0x4fc - 0x30c];
+    BYTE unk_30c[0x4fc - 0x30c];
     INT ViewState;                                                 // +0x4fc
-    BYTE Pad500[0x518 - 0x500];
+    BYTE unk_500[0x518 - 0x500];
     FLOAT EffectFade;                                              // +0x518
-    BYTE Pad51c[0x524 - 0x51c];
+    BYTE unk_51c[0x524 - 0x51c];
     FLOAT EffectAmount;                                            // +0x524
-    BYTE Pad528[0x5f0 - 0x528];
+    BYTE unk_528[0x5f0 - 0x528];
     DWORD ViewFlags;                                               // +0x5f0
 };
 
 class UViewport
 {
 public:
-    BYTE Pad00[0x30];
+    BYTE unk_0[0x30];
     APlayerController *Actor;                                      // +0x30
-    BYTE Pad34[0x80 - 0x34];
+    BYTE unk_34[0x80 - 0x34];
     TArray<FViewportEntry> Entries;                                // +0x80
-    BYTE Pad8c[0xa0 - 0x8c];
+    BYTE unk_8c[0xa0 - 0x8c];
     INT SizeX;                                                     // +0xa0
     INT SizeY;                                                     // +0xa4
-    BYTE Pada8[0xe4 - 0xa8];
+    BYTE unk_a8[0xe4 - 0xa8];
     FRenderTarget RenderTarget;                                    // +0xe4
-    BYTE Pade8[0x140 - 0xe8];
+    BYTE unk_e8[0x140 - 0xe8];
     FRenderInterface *RI;                                          // +0x140
-    BYTE Pad144[0x14c - 0x144];
+    BYTE unk_144[0x14c - 0x144];
     INT Precaching;                                                // +0x14c
-    BYTE Pad150[0x154 - 0x150];
+    BYTE unk_150[0x154 - 0x150];
     INT Suspended;                                                 // +0x154
-    BYTE Pad158[0x18c - 0x158];
+    BYTE unk_158[0x18c - 0x158];
     void *PendingView;                                             // +0x18c
 
     void UpdateScreenEffects();                                    // 0x10af70
@@ -230,16 +230,16 @@ public:
     FRenderTarget *RenderTarget;                                   // +0x08
     FSceneNode *Parent;                                            // +0x0c
     INT Recursion;                                                 // +0x10
-    BYTE Pad14[0x194 - 0x14];
+    BYTE unk_14[0x194 - 0x14];
     FVector ViewOrigin;                                            // +0x194
-    BYTE Pad1a0[0x1bc - 0x1a0];
+    BYTE unk_1a0[0x1bc - 0x1a0];
     ULevel *Level;                                                 // +0x1bc
     void *Model;                                                   // +0x1c0
     AActor *ViewActor;                                             // +0x1c4
     INT ViewZone;                                                  // +0x1c8
     INT InvisibleZone;                                             // +0x1cc
     INT Flags;                                                     // +0x1d0
-    BYTE Pad1d4[0x1d8 - 0x1d4];
+    BYTE unk_1d4[0x1d8 - 0x1d4];
     FRotator ViewRotation;                                         // +0x1d8
     FLOAT FovAngle;                                                // +0x1e4
 

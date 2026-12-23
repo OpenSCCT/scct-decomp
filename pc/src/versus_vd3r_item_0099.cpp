@@ -41,7 +41,7 @@ public:
     void __stdcall SaveConfig(DWORD Flags = CPF_Config, const TCHAR *Filename = 0, UBOOL Unknown = 1);
     static void GlobalSetProperty(const TCHAR *Value, UClass *Class, class UProperty *Property, INT Offset, UBOOL Immediate);
     static TArray<UObject *> GObjObjects;
-    INT Pad04[8];
+    INT unk_4[8];
     UClass *Class;                       // +0x24
 };
 
@@ -55,7 +55,7 @@ public:
 class UClass : public UField
 {
 public:
-    BYTE Pad30[0xac - 0x30];
+    BYTE unk_30[0xac - 0x30];
     TArray<BYTE> Defaults;               // +0xac
     UBOOL IsChildOf(const UClass *SomeBase) const
     {

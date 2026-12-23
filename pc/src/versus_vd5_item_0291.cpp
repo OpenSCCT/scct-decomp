@@ -58,7 +58,7 @@ class UMaterial;
 class UCanvas : public UObject
 {
 public:
-    BYTE Pad04[0x2c - 0x04];
+    BYTE unk_4[0x2c - 0x04];
     FLOAT OrgX;      // 0x2c
     FLOAT OrgY;      // 0x30
     FLOAT ClipX;     // 0x34
@@ -103,8 +103,8 @@ void UCanvas::execDrawTile(FFrame &Stack, RESULT_DECL)
 // only their conventions matter here).
 typedef char *va_list;
 typedef unsigned int size_t;
-struct FLogFilter { INT Pad[1]; DWORD Flags; };
-struct FLogOwner { BYTE Pad[0x930]; FLogFilter *Filter; };
+struct FLogFilter { INT unk_0[1]; DWORD Flags; };
+struct FLogOwner { BYTE unk_0[0x930]; FLogFilter *Filter; };
 extern UBOOL GLogFilterActive;
 extern FLogOwner *GLogOwner;
 extern TCHAR GCmdLine[];

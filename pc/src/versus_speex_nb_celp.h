@@ -10,6 +10,7 @@
 #include "versus_speex_arch.h"
 #include "versus_speex_filters.h"
 #include "versus_speex_stack.h"
+#include "versus_speex_callbacks.h"
 
 #define PUSHS(stack, type) \
     (ALIGN((stack), sizeof(long)), (stack) += (sizeof(type)), \
@@ -32,17 +33,6 @@ typedef struct VBRState {
     float noise_accum_count;
     int consec_noise;
 } VBRState;
-
-/* A handler for in-band requests. */
-typedef int (*speex_callback_func)(SpeexBits *bits, void *state, void *data);
-
-typedef struct SpeexCallback {
-    int callback_id;
-    speex_callback_func func;
-    void *data;
-    void *reserved1;
-    int reserved2;
-} SpeexCallback;
 
 #define SPEEX_MAX_CALLBACKS 16
 

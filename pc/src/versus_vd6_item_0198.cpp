@@ -124,10 +124,10 @@ public:
     INT ArLicenseeVer;  // +0x0c
     UBOOL ArIsLoading;  // +0x10
     UBOOL ArIsSaving;   // +0x14
-    INT Pad18[5];       // +0x18..+0x2b
+    INT unk_18[5];      // +0x18..+0x2b
     UBOOL ArIsError;    // +0x2c
     UBOOL ArIsCriticalError; // +0x30
-    INT Pad34;          // +0x34
+    INT unk_34;         // +0x34
     INT ArMaxSerializeSize; // +0x38
 
     UBOOL IsLoading() const { return ArIsLoading; }
@@ -397,7 +397,7 @@ extern UBOOL GLazyLoadEnabled;
 template<class T> class TLazyArray : public FLazyLoader, public TArray<T>
 {
 public:
-    INT Pad18;
+    INT unk_18;
 
     friend FArchive &operator<<(FArchive &Ar, TLazyArray<T> &This)
     {

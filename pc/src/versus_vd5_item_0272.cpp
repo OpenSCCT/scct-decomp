@@ -40,13 +40,13 @@ struct FVector
 // The actor fields used below. Offsets from retail; names are guesses.
 struct AActor
 {
-    BYTE Pad0[0x80];
+    BYTE unk_0[0x80];
     FVector Location;           // 0x80
     FVector Velocity;           // 0x8c
-    BYTE Pad98[0x29c - 0x98];
+    BYTE unk_98[0x29c - 0x98];
     FLOAT CollisionRadius;      // 0x29c
     FLOAT Field_2a0;            // 0x2a0, scales the push
-    BYTE Pad2a4[0x2e6 - 0x2a4];
+    BYTE unk_2a4[0x2e6 - 0x2a4];
     BYTE Physics;               // 0x2e6
 };
 
@@ -54,13 +54,13 @@ struct AActor
 struct FParticle
 {
     FVector Location;           // 0x00
-    BYTE Pad0c[0x18 - 0x0c];
+    BYTE unk_c[0x18 - 0x0c];
     FVector Velocity;           // 0x18
-    BYTE Pad24[0xb4 - 0x24];
+    BYTE unk_24[0xb4 - 0x24];
     FLOAT Field_b4;             // 0xb4
-    BYTE Padb8[0xbc - 0xb8];
+    BYTE unk_b8[0xbc - 0xb8];
     DWORD Flags;                // 0xbc
-    BYTE Padc0[0xc8 - 0xc0];
+    BYTE unk_c0[0xc8 - 0xc0];
 };
 
 template<class T> struct TArray
@@ -76,7 +76,7 @@ template<class T> struct TArray
 class UParticleEmitter
 {
 public:
-    BYTE Pad4[0x3a4 - 4];
+    BYTE unk_4[0x3a4 - 4];
     TArray<FParticle> Particles;    // 0x3a4
     INT ActiveParticles;            // 0x3b0
 
@@ -177,14 +177,14 @@ UnnamedClass_fbf60::~UnnamedClass_fbf60()
 // 0xfbf90: set or clear a byte flag in an object's property block.
 struct UnnamedOwner_fbf90
 {
-    BYTE Pad0[0x30];
+    BYTE unk_0[0x30];
     BYTE *Block;                // 0x30
 };
 struct UnnamedContext_fbf90
 {
-    BYTE Pad0[0xd60];
+    BYTE unk_0[0xd60];
     UnnamedOwner_fbf90 *Owner;  // 0xd60
-    BYTE Padd64[4];
+    BYTE unk_d64[4];
     INT Mode;                   // 0xd68
 };
 struct UnnamedClass_fbf90

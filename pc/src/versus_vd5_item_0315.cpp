@@ -141,7 +141,7 @@ struct FUnnamedVec4_86060 { FLOAT X, Y, Z, W; };
 FArchive &operator<<(FArchive &Ar, FUnnamedVec4_86060 &V);   // 0x86060, item 0314
 struct FRecordA
 {
-    BYTE Pad[0x18];
+    BYTE unk_0[0x18];
     UObject *ObjA;      // 0x18
     UObject *ObjB;      // 0x1c
     friend FArchive &operator<<(FArchive &Ar, FRecordA *R) { return Ar << R->ObjA << R->ObjB; }
@@ -216,7 +216,7 @@ class UnnamedClass_109e10
 {
 public:
     virtual void Slot0();
-    BYTE Pad4[0x88];
+    BYTE unk_4[0x88];
     TArray<INT> ListA;          // 0x8c
     TArray<INT> ListB;          // 0x98
     UnnamedClass_109e10();
@@ -297,7 +297,7 @@ FArchive &operator<<(FArchive &Ar, UnnamedElement_5c &R)
 // 0x107560 (archive in EAX, element in EBX), from item w3 0308.
 struct FPlatformInfo_46cc
 {
-    BYTE Pad[0x80];
+    BYTE unk_0[0x80];
     INT  Platform;      // 0x80
 };
 extern FPlatformInfo_46cc *GPlatformInfo;
@@ -415,11 +415,11 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 void Escape(void *);
 struct FUnnamedOwner_107c00
 {
-    BYTE Pad[0x54];
+    BYTE unk_0[0x54];
     TArray<UnnamedElement_5c> A;        // 0x54
-    BYTE Pad60[4];
+    BYTE unk_60[4];
     TArray<UnnamedWord_109d00> C;       // 0x64
-    BYTE Pad70[0x94 - 0x70];
+    BYTE unk_70[0x94 - 0x70];
     TArray<UnnamedElement_2c> B;        // 0x94
 };
 void Driver_107c00(FArchive &Ar, FUnnamedOwner_107c00 *O)

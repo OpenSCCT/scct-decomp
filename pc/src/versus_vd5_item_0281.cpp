@@ -221,20 +221,20 @@ public:
 // Retail walks a linked list of objects reachable from the viewport's actor.
 struct FUnnamedNode_fd0c0
 {
-    char Pad00[0x2c];
+    char unk_0[0x2c];
     FUnnamedNode_fd0c0 *Next;           // +0x2c
     DWORD Flags;                        // +0x34
 };
 class AActor
 {
 public:
-    char Pad00[0x24];
+    char unk_0[0x24];
     FUnnamedNode_fd0c0 *FirstNode;      // +0x24 (neutral name)
 };
 class UViewport
 {
 public:
-    char Pad00[0x30];
+    char unk_0[0x30];
     AActor *Actor;                      // +0x30
 };
 
@@ -266,12 +266,12 @@ struct FInputCommand;                   // compiled command (opaque here)
 class UInput : public USubsystem
 {
 public:
-    char Pad04[0x28];                                       // UObject/USubsystem fields
+    char unk_4[0x28];                                       // UObject/USubsystem fields
     FInputAlias Aliases[20];                                // +0x2c
     FString Bindings[255];                                  // +0x16c, one per key
     UViewport *Viewport;                                    // +0xd60
     FName CurrentName;                                      // +0xd64 (neutral name)
-    char PadD68[0xe74 - 0xd68];
+    char unk_d68[0xe74 - 0xd68];
     TShrinkArray<FInputCommand *> CompiledBindings[255];    // +0xe74
     TShrinkArray<FInputCommand *> CompiledAliases[20];      // +0x1a68
     UBOOL AliasesCompiled;                                  // +0x1b58

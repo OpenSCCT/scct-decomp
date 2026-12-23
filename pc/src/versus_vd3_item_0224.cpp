@@ -100,7 +100,7 @@ public:
 	DWORD PropertyFlags;  // +0x34
 	INT Category;         // +0x38
 	INT Offset;           // +0x3c
-	INT Pad40[6];
+	INT unk_40[6];
 
 	virtual void v01(); virtual void v02(); virtual void v03();
 	virtual void ProcessEvent(); virtual void ProcessDelegate(); virtual void ProcessState(); virtual void ProcessRemoteFunction();

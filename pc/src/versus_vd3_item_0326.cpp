@@ -72,7 +72,7 @@ struct UnnamedRecord_8ffe0
 class UClass
 {
 public:
-    BYTE Pad00[0x88];
+    BYTE unk_0[0x88];
     DWORD ClassFlags;               // 0x88
 };
 
@@ -142,7 +142,7 @@ public:
     INT Field04;
     FCheckResult *Field08;
     FMemStack *Field0C;
-    BYTE Pad10[0x58 - 0x10];
+    BYTE unk_10[0x58 - 0x10];
     DWORD Field58;
     DWORD Field5C;
     AActor *Field60;
@@ -154,7 +154,7 @@ public:
 class ULevel
 {
 public:
-    BYTE Pad0000[0x3a48];
+    BYTE unk_0[0x3a48];
     FCollisionHash *Hash;           // 0x3a48
 };
 
@@ -178,7 +178,7 @@ public:
 class UnnamedObject_238 : public UObjectBase
 {
 public:
-    BYTE Pad28[0x50 - 0x28];
+    BYTE unk_28[0x50 - 0x28];
     UObjectBase *Field50;           // 0x50
 };
 
@@ -186,31 +186,31 @@ class AActor : public UObjectBase
 {
 public:
     virtual UBOOL IsBlockedBy(const AActor *Other) const;   // slot 26
-    BYTE Pad028[0x80 - 0x28];
+    BYTE unk_28[0x80 - 0x28];
     FVector Location;               // 0x80
-    BYTE Pad08C[0xe0 - 0x8c];
+    BYTE unk_8c[0xe0 - 0x8c];
     FRotator Rotation;              // 0xe0
-    BYTE Pad0EC[0x108 - 0xec];
+    BYTE unk_ec[0x108 - 0xec];
     AActor *Base;                   // 0x108 (presumed)
-    BYTE Pad10C[0x134 - 0x10c];
+    BYTE unk_10c[0x134 - 0x10c];
     INT Field134;                   // 0x134
-    BYTE Pad138[0x1a0 - 0x138];
+    BYTE unk_138[0x1a0 - 0x138];
     AActor *Level;                  // 0x1a0
     ULevel *XLevel;                 // 0x1a4
-    BYTE Pad1A8[0x1dc - 0x1a8];
+    BYTE unk_1a8[0x1dc - 0x1a8];
     TArray<AActor *> Touching;      // 0x1dc
-    BYTE Pad1E8[0x200 - 0x1e8];
+    BYTE unk_1e8[0x200 - 0x1e8];
     INT JoinTag;                    // 0x200 (neutral)
     TArray<AActor *> Attached;      // 0x204 (presumed)
-    BYTE Pad210[0x238 - 0x210];
+    BYTE unk_210[0x238 - 0x210];
     UnnamedObject_238 *Field238;    // 0x238
     FLOAT Field23C;                 // 0x23c (DrawScale, presumed)
-    BYTE Pad240[0x250 - 0x240];
+    BYTE unk_240[0x250 - 0x240];
     DWORD Field250;                 // 0x250
-    BYTE Pad254[0x268 - 0x254];
+    BYTE unk_254[0x268 - 0x254];
     FLOAT Field268;                 // 0x268
     FLOAT Field26C;                 // 0x26c
-    BYTE Pad270[0x2ec - 0x270];
+    BYTE unk_270[0x2ec - 0x270];
     DWORD Flags2EC;                 // 0x2ec (bit 2: bNetDirty)
     union
     {
@@ -358,8 +358,8 @@ __declspec(noinline) void FCollisionHash::AddActor(AActor *Actor)
     if (Actor->Field134 > 0)
         FCollisionHash_RemoveActor(this, Actor);
     struct FBig { DWORD D[16]; };
-    *(FBig *)&Actor->Pad028 = *(FBig *)Actor->Class;
-    *(FBig *)&Actor->Pad1A8 = *(FBig *)Actor->XLevel;
+    *(FBig *)&Actor->unk_28 = *(FBig *)Actor->Class;
+    *(FBig *)&Actor->unk_1a8 = *(FBig *)Actor->XLevel;
     Escape(Actor->Class);
     Actor->Flags2EC &= 0x7fffffff;
     FCollisionHash_RemoveActor(this, Actor);

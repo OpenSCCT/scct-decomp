@@ -35,34 +35,34 @@ public:
     virtual void v1b(); virtual void v1c(); virtual void v1d(); virtual void v1e();
     virtual void DestroyStruct(BYTE *Data);   // slot 31 (0x7c)
 
-    BYTE Pad04[0x18 - 0x04];
+    BYTE unk_4[0x18 - 0x04];
     UObject *Outer;                           // 0x18
 };
 
 class UStruct : public UObject
 {
 public:
-    BYTE Pad1C[0x34 - 0x1C];
+    BYTE unk_1c[0x34 - 0x1C];
     short PropertiesSize;                     // 0x34
-    BYTE Pad36[0x64 - 0x36];
+    BYTE unk_36[0x64 - 0x36];
     UProperty *ConstructorLink;               // 0x64
 };
 
 class UProperty : public UObject
 {
 public:
-    BYTE Pad1C[0x30 - 0x1C];
+    BYTE unk_1c[0x30 - 0x1C];
     short ArrayDim;                           // 0x30
     short ElementSize;                        // 0x32
     DWORD PropertyFlags;                      // 0x34
-    BYTE Pad38[0x3C - 0x38];
+    BYTE unk_38[0x3C - 0x38];
     INT Offset;                               // 0x3c
 };
 
 class UStructProperty : public UProperty
 {
 public:
-    BYTE Pad40[0x58 - 0x40];
+    BYTE unk_40[0x58 - 0x40];
     UStruct *Struct;                          // 0x58
 
     void DestroyValue(void *Dest);

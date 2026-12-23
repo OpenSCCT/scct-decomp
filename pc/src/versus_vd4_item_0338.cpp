@@ -12,7 +12,7 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 // counter at 0x110 (evidence too thin for an Unreal name).
 struct UnnamedTick_92b40
 {
-    char Pad[0x10c];
+    char unk_0[0x10c];
     DWORD Period;   // 0x10c
     DWORD Counter;  // 0x110
 };
@@ -21,7 +21,7 @@ struct UnnamedTick_92b40
 class UnnamedClass_92b40
 {
 public:
-    char Pad[0x24];
+    char unk_0[0x24];
     UnnamedTick_92b40 *Current; // 0x24
     UBOOL IsInPhase(UnnamedTick_92b40 *Other);
 };
@@ -56,11 +56,11 @@ UBOOL FString::operator!=(const FString &Other) const
 class UnnamedActor_92b80
 {
 public:
-    char Pad0[0x100];
+    char unk_0[0x100];
     void *Ref100;        // 0x100
-    char Pad1[0x238 - 0x104];
+    char unk_104[0x238 - 0x104];
     void *Ref238;        // 0x238
-    char Pad2[0x2f0 - 0x23c];
+    char unk_23c[0x2f0 - 0x23c];
     DWORD Flags2F0;      // 0x2f0
     DWORD Flags2F4;      // 0x2f4
     UBOOL CheckA();

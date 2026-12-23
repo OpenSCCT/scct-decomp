@@ -91,14 +91,14 @@ struct FBox
 class AActor
 {
 public:
-    BYTE Pad0[0x80];
+    BYTE unk_0[0x80];
     FVector Location;          // 0x80
-    BYTE Pad8C[0xb0 - 0x8c];
+    BYTE unk_8c[0xb0 - 0x8c];
     FVector DrawScale3D;       // 0xb0
     FVector PrePivot;          // 0xbc
-    BYTE PadC8[0xe0 - 0xc8];
+    BYTE unk_c8[0xe0 - 0xc8];
     FRotator Rotation;         // 0xe0
-    BYTE PadEC[0x23c - 0xec];
+    BYTE unk_ec[0x23c - 0xec];
     FLOAT DrawScale;           // 0x23c
     FMatrix LocalToWorld() const;
 };
@@ -139,17 +139,17 @@ public:
     DWORD Field50;
     AActor *Actor;             // 0x54
     FLOAT Field58;
-    DWORD Pad5C[2];
+    DWORD unk_5c[2];
     DWORD Field64;
-    DWORD Pad68[2];
+    DWORD unk_68[2];
     FArray Array70, Array7C, Array88, Array94, ArrayA0, ArrayAC;
-    DWORD PadB8[(0x100 - 0xb8) / 4];
+    DWORD unk_b8[(0x100 - 0xb8) / 4];
     DWORD Field100, Field104;
-    DWORD Pad108[3];
+    DWORD unk_108[3];
     FLOAT Field114, Field118;
     FArray Array11C;           // 0x11c
     FLOAT Field128, Field12C, Field130, Field134;
-    DWORD Pad138;
+    DWORD unk_138;
     FVector Location;          // 0x13c
     FRotator Rotation;         // 0x148
     INT Field154;
@@ -222,12 +222,12 @@ struct FPatchUV
 
 struct UnnamedPatchOwner
 {
-    BYTE Pad0[8];
+    BYTE unk_0[8];
     DOUBLE StartTime;          // 0x08
     DOUBLE EndTime;            // 0x10
-    BYTE Pad18[0x24 - 0x18];
+    BYTE unk_18[0x24 - 0x18];
     FMatrix Matrix;            // 0x24
-    BYTE Pad64[0x15c - 0x64];
+    BYTE unk_64[0x15c - 0x64];
     DWORD Flags;               // 0x15c
 };
 
@@ -252,7 +252,7 @@ class UnnamedVertexStream_99810
 {
 public:
     virtual void Slot0();
-    DWORD Pad4[2];
+    DWORD unk_4[2];
     UnnamedPatchData *Data;    // 0x0c
     virtual void GetStreamData(void *Dest);
 };

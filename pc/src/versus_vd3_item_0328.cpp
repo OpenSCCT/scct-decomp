@@ -236,7 +236,7 @@ public:
 #pragma pack(push, 4)
 struct FStateFrame
 {
-    char Pad0[0x1c];
+    char unk_0[0x1c];
     QWORD ProbeMask;        // 0x1c
 };
 #pragma pack(pop)
@@ -277,21 +277,21 @@ public:
 class UEngine
 {
 public:
-    char Pad0[0x2c];
+    char unk_0[0x2c];
     UPrimitive *Cylinder;           // 0x2c
 };
 
 class ULevel
 {
 public:
-    char Pad0[0xf0];
+    char unk_0[0xf0];
     UEngine *Engine;                // 0xf0
 };
 
 // Records kept in the two serialized arrays at 0x210 / 0x21c (types unknown).
 struct FUnnamedRecord_90b00
 {
-    char Pad0[0x18];
+    char unk_0[0x18];
     UObject *A;                     // 0x18
     UObject *B;                     // 0x1c
 };
@@ -304,11 +304,11 @@ struct FUnnamedLink_90b00
 // Global object read by Serialize (retail 0x10c946cc); type not recovered.
 struct FUnnamedSettings_90b00
 {
-    char Pad0[0x68];
+    char unk_0[0x68];
     INT Field68;                    // 0x68
-    char Pad6c[0x78 - 0x6c];
+    char unk_6c[0x78 - 0x6c];
     INT Field78;                    // 0x78
-    char Pad7c[0x80 - 0x7c];
+    char unk_7c[0x80 - 0x7c];
     INT Field80;                    // 0x80
 };
 extern FUnnamedSettings_90b00 *GUnnamedSettings_90b00;
@@ -327,23 +327,23 @@ inline FArchive &operator<<(FArchive &Ar, FUnnamedLink_90b00 *L)
 class AActor : public UObject
 {
 public:
-    char Pad2c[0x100 - 0x2c];
+    char unk_2c[0x100 - 0x2c];
     UPrimitive *Mesh;               // 0x100
-    char Pad104[0x1a4 - 0x104];
+    char unk_104[0x1a4 - 0x104];
     ULevel *XLevel;                 // 0x1a4
-    char Pad1a8[0x1bc - 0x1a8];
+    char unk_1a8[0x1bc - 0x1a8];
     UPrimitive *StaticMesh;         // 0x1bc
-    char Pad1c0[0x1dc - 0x1c0];
+    char unk_1c0[0x1dc - 0x1c0];
     TArray<AActor *> Touching;      // 0x1dc
-    char Pad1e8[0x210 - 0x1e8];
+    char unk_1e8[0x210 - 0x1e8];
     TArray<FUnnamedRecord_90b00 *> Records;     // 0x210
     TArray<FUnnamedLink_90b00 *> Links;         // 0x21c
-    char Pad228[0x22c - 0x228];
+    char unk_228[0x22c - 0x228];
     UObject *Current;               // 0x22c
     UObject *Saved1;                // 0x230
     UObject *Saved2;                // 0x234
     UPrimitive *VolumePrimitive;    // 0x238 (used by AVolume)
-    char Pad23c[0x250 - 0x23c];
+    char unk_23c[0x250 - 0x23c];
     UPrimitive *Brush;              // 0x250
 
     UPrimitive *GetPrimitive();

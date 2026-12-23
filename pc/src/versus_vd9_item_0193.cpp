@@ -23,9 +23,9 @@ class UnnamedBase_15ee0
 {
 public:
     INT Index;          // +0x04
-    INT Pad08[5];
+    INT unk_8[5];
     DWORD Flags;        // +0x1c
-    INT Pad20[3];
+    INT unk_20[3];
     virtual ~UnnamedBase_15ee0();
     virtual void V1(); virtual void V2(); virtual void V3();
     virtual void V4(); virtual void V5(); virtual void V6(); virtual void V7();
