@@ -1,6 +1,7 @@
 """Padding is left out of a target's total only where it is proven to be fill between two functions."""
 
 from pathlib import Path
+import struct
 import tempfile
 import unittest
 
@@ -158,17 +159,131 @@ class FindTests(unittest.TestCase):
         self.assertIsNone(padding_map.instructions(code, 0, 4))
 
 
+class ExceptionTests(unittest.TestCase):
+    """The two narrow forms: long filler between listed routines and int3 in front of an aligned object."""
+
+    LEA7 = "8da42400000000"
+
+    def routines(self, run, code=b"\x55\xc3", behind=b"\x55\xc3", end=96, listed=None, aligned=None, head=b"", tail=b"", **more):
+        """What is found for the run between a listed routine that ends in `code` and a listed routine at `end`."""
+        run = bytes.fromhex(run)
+        begin = end - len(run) - len(code)
+        body = head.ljust(begin, b"\0") + code + run + behind + tail
+        body = body.ljust(end + 200, b"\0")
+        routines = [(begin, begin + len(code)), (end, end + len(behind))] if listed is None else listed(begin, len(code), end)
+        return padding_map.find_exceptions(body, [(0, len(body))], more.get("functions", []), more.get("units", []), [],
+                                           routines, aligned or {}, more.get("origin", 0x10000000), decode)
+
+    def test_no_operations_between_two_listed_routines(self):
+        for text in (self.LEA7 * 2 + "8bff", self.LEA7 * 3 + "8d4900", self.LEA7 * 4 + "8bff"):
+            size = len(text) // 2
+            with self.subTest(size=size):
+                self.assertEqual(self.routines(text), [(96 - size, 96, "routine")])
+
+    def test_other_long_runs_are_refused(self):
+        good = self.LEA7 * 3 + "8d4900"
+        self.assertEqual(len(self.routines(good)), 1)
+        for text in (self.LEA7 * 2,                         # 14 bytes: the older kinds decide about it
+                     self.LEA7 * 7,                         # 49 bytes: over the limit
+                     "8d4901" + self.LEA7 * 3,              # not a no-operation
+                     self.LEA7 * 2 + "0500000000",          # add eax, 0 changes the flags
+                     self.LEA7 * 3 + "8d49",                # cut short
+                     "00" * 24, "cc" * 24):
+            with self.subTest(text=text):
+                self.assertEqual(self.routines(text), [])
+        self.assertEqual(self.routines(good, end=80), [])                                   # a 16-byte boundary only
+        self.assertEqual(self.routines(good, behind=b"\x90\x55\xc3"), [])                   # the start behind it is wrong
+        self.assertEqual(self.routines(good, listed=lambda a, n, b: [(b, b + 2)]), [])      # nothing listed before it
+        self.assertEqual(self.routines(good, listed=lambda a, n, b: [(a, a + n)]), [])      # nothing listed behind it
+        # Ordinary functions are not enough on either side.
+        begin = 96 - 24 - 2
+        self.assertEqual(self.routines(good, listed=lambda a, n, b: [], functions=[(begin, [(begin, begin + 2)]), (96, [(96, 98)])]), [])
+        self.assertEqual(self.routines(good, listed=lambda a, n, b: [(b, b + 2)], units=[(begin, begin + 2)]), [])
+        self.assertEqual(self.routines(good, units=[(80, 84)]), [])                         # a unit inside the run
+
+    def test_int3_behind_the_no_operations_needs_an_aligned_section(self):
+        text = self.LEA7 + "cc" * 32                        # 39 bytes; the no-operations end at 128 - 32
+        find = lambda text, **more: self.routines(text, end=128, **more)
+        self.assertEqual(find(text, aligned={128: 64}), [(89, 128, "routine")])
+        self.assertEqual(find(text), [])                                    # no known section starts there
+        self.assertEqual(find(text, aligned={128: 32}), [])                 # as long as the alignment
+        self.assertEqual(find(self.LEA7 * 2 + "8d4900" + "cc" * 15, aligned={128: 64}), [])  # the section would end off a boundary
+        self.assertEqual(find("cc" * 32, aligned={128: 64}), [])            # no no-operations
+        self.assertEqual(find("cc" * 16 + self.LEA7 * 2 + "8bff", aligned={128: 64}), [])    # the wrong order
+        self.assertEqual(find(self.LEA7 * 2 + "8bff" + "cc" * 32, aligned={128: 64}), [])    # 48 bytes
+
+    def test_a_run_that_something_enters_is_refused(self):
+        good = self.LEA7 * 3 + "8d4900"                     # from 72 to 96
+        self.assertEqual(len(self.routines(good)), 1)
+        for name, more in (
+                ("falls through", dict(code=b"\xc3\x55")),
+                ("ends in a call", dict(code=b"\xe8\0\0\0\0")),
+                ("jumps into it", dict(code=b"\x74\x01\xc3")),
+                ("jumps behind the next start", dict(code=b"\x74\x1a\xc3")),
+                ("the next routine jumps back", dict(behind=b"\xeb\xf0")),
+                ("a call from far away", dict(tail=b"\0" * 100 + b"\xe8" + struct.pack("<i", 72 - (98 + 100 + 5)))),
+                ("a conditional jump from far away", dict(tail=b"\0" * 100 + b"\x0f\x84" + struct.pack("<i", 95 - (98 + 100 + 6)))),
+                ("a short jump in unknown code", dict(tail=b"\xeb" + struct.pack("<b", 80 - (98 + 2)))),
+                ("an address", dict(tail=struct.pack("<I", 0x10000000 + 72)))):
+            with self.subTest(name):
+                self.assertEqual(self.routines(good, **more), [])
+        # References to the routine behind the run are fine.
+        self.assertEqual(len(self.routines(good, tail=struct.pack("<I", 0x10000000 + 96))), 1)
+        self.assertEqual(len(self.routines(good, code=b"\x74\x19\xc3")), 1)
+
+    def objects(self, run, alignment, end, code=b"\x55\xc3", behind=b"\xff\x25\0\0\0\0", **more):
+        """What is found for the run between a function and a function at `end`, whose object has that alignment."""
+        begin = end - len(run) - len(code)
+        body = (bytes(begin) + code + run + behind).ljust(end + 200, b"\0")
+        body += more.get("extra", b"")
+        functions = [(begin, [(begin, begin + len(code))]), (end, [(end, end + len(behind))])]
+        return padding_map.find_exceptions(body, [(0, len(body))], functions, [], [], [],
+                                           {end: alignment} if alignment else {}, 0x10000000, decode)
+
+    def test_int3_in_front_of_an_aligned_object(self):
+        self.assertEqual(self.objects(b"\xcc", 2, 102), [(101, 102, "object")])
+        self.assertEqual(self.objects(b"\xcc", 2, 100), [(99, 100, "object")])
+        for size in (1, 2, 3):
+            self.assertEqual(self.objects(b"\xcc" * size, 4, 100), [(100 - size, 100, "object")])
+
+    def test_other_bytes_in_front_of_an_object_are_refused(self):
+        for name, found in (
+                ("a 0x90 byte", self.objects(b"\x90", 2, 102)),
+                ("a 0x90 byte among them", self.objects(b"\xcc\x90", 4, 100)),
+                ("another no-operation", self.objects(b"\x8d\x49\x00", 4, 100)),
+                ("as long as the alignment", self.objects(b"\xcc" * 2, 2, 102)),
+                ("as long as the alignment", self.objects(b"\xcc" * 4, 4, 100)),
+                ("a plain function follows", self.objects(b"\xcc", 0, 102)),
+                ("an object with a larger alignment", self.objects(b"\xcc", 64, 192)),
+                ("off the boundary", self.objects(b"\xcc", 2, 101)),
+                ("off the boundary", self.objects(b"\xcc", 4, 102)),
+                ("the code falls through", self.objects(b"\xcc", 2, 102, code=b"\xc3\x55")),
+                ("the code ends in a call", self.objects(b"\xcc", 2, 102, code=b"\xe8\0\0\0\0")),
+                ("the code jumps to it", self.objects(b"\xcc", 2, 102, code=b"\x74\x01\xc3")),
+                ("an address leads to it", self.objects(b"\xcc", 2, 102, extra=struct.pack("<I", 0x10000000 + 101)))):
+            with self.subTest(name):
+                self.assertEqual(found, [])
+
+    def test_the_older_kinds_keep_their_runs(self):
+        self.assertEqual(self.objects(b"\xcc", 2, 112), [])          # a 16-byte boundary: find() lists it
+
+
 class MapTests(unittest.TestCase):
     def test_invalid_maps_are_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "map.txt"
             head = "# Image SHA-256 " + "a" * 64 + "\n"
             path.write_text(head + "a-10\n1f-20\n21-24\n")
-            self.assertEqual(padding_map.load(path, "a" * 64), [(10, 16), (31, 32), (33, 36)])
+            self.assertEqual(padding_map.load(path, "a" * 64), [(10, 16, ""), (31, 32, ""), (33, 36, "")])
+            path.write_text(head + "1f-20\n21-22 object\n2d-30 object\n31-60 routine\n70-80 routine\n")
+            self.assertEqual(padding_map.load(path, "a" * 64)[1:],
+                             [(33, 34, "object"), (45, 48, "object"), (49, 96, "routine"), (112, 128, "routine")])
             with self.assertRaisesRegex(ValueError, "another image"):
                 padding_map.load(path, "b" * 64)
             for bad in ("1f-20\na-10\n", "a-11\n", "0-10\n", "10-10\n", "0xa-10\n", "a-10\nc-10\n", "a\n",
-                        "10-14\n", "f-14\n", "11-13\n", "21-24 table\n"):
+                        "10-14\n", "f-14\n", "11-13\n", "21-24 table\n",
+                        "20-22 object\n", "20-24 object\n", "22-23 object\n", "21-22  object\n", "21-22 object x\n",
+                        "30-60 routine\n", "51-60 routine\n", "40-50 routine\n", "31-60\n"):
                 path.write_text(head + bad)
                 with self.assertRaisesRegex(ValueError, "invalid padding interval"):
                     padding_map.load(path, "a" * 64)
@@ -225,6 +340,31 @@ class MapTests(unittest.TestCase):
             self.assertEqual(padding((0x400, 0x412)), [(0x41D, 0x420)])       # a unit takes the bytes back
             del unit["match"]                                                   # no receipt proves the table
             self.assertEqual(padding((0x400, 0x40E)), [(0x40E, 0x410), (0x41D, 0x420)])
+
+    def test_the_exceptions_need_their_neighbours(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name in ("padding_maps", "assembly_maps"):
+                (folder / name).mkdir()
+            item = target(pe())
+            head = f"# Image SHA-256 {item['image']['sha256']}\n"
+            jump = dict(id="jump", offset=0x446, size=6, match={}, import_thunk={})
+            item["units"] = [jump]
+            (folder / "padding_maps/synthetic.txt").write_text(head + "408-420 routine\n432-434 object\n445-446 object\n")
+            maps = folder / "assembly_maps/synthetic.tsv"
+            padding = lambda: padding_map.target_padding(folder, item, [(0x446, 0x44C)])
+            rows = "400-408\ta\tx\n420-430\tb\tx\n434-440\t%s\tx\n"
+            maps.write_text(head + rows % "__EH_prolog")
+            self.assertEqual(padding(), [(0x408, 0x420), (0x432, 0x434), (0x445, 0x446)])
+            maps.write_text(head + rows % "other")                      # a routine whose alignment nobody proved
+            self.assertEqual(padding(), [(0x408, 0x420), (0x445, 0x446)])
+            maps.write_text(head + "420-430\tb\tx\n")                   # one neighbour is gone
+            self.assertEqual(padding(), [(0x445, 0x446)])
+            del jump["match"]                                           # no receipt proves the jump
+            self.assertEqual(padding(), [])
+            jump["match"] = {}
+            del jump["import_thunk"]                                    # an ordinary function
+            self.assertEqual(padding(), [])
 
 
 if __name__ == "__main__":

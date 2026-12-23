@@ -352,8 +352,30 @@ Made by the project owner: "don't worry about the padding - ignore that for the 
 - A multi-byte run and a run in front of a table need one proof more. The retail bytes must show that the code before
   the run never runs into it. A run without that proof stays in the total.
 - Everything else stays in the total: jump tables, alignment inside a function, longer runs and code nobody has
-  identified. A listed byte that a unit covers counts as code again.
+  identified. A listed byte that a unit covers counts as code again. The decision of 2026-12-23 below makes two narrow
+  exceptions.
 - Campaign has no padding map, so its total still includes padding.
+
+### Decision, 2026-12-23: the last padding
+
+Made by the orchestrator under the project owner's padding ruling of 2026-12-22. It is no new answer from the owner,
+who can revisit it. [versus-last-padding.md](pc/evidence/versus-last-padding.md) proves each run.
+
+- **Filler of 16 to 47 bytes between two listed D3DX8 math routines leaves the total: 8 runs, 201 bytes.** Both
+  neighbours must be on the assembly map or the library map. The second one must start on a 32-byte boundary. The run is
+  a sequence of the documented no-operations. Linker fill (`0xcc`) may follow them only where the library object behind
+  it states its alignment. One run has that form.
+- **1 to 3 bytes of linker fill in front of an object with a 2-byte or 4-byte boundary leave the total: 4 runs, 5
+  bytes.** All bytes are `0xcc`, fewer than that alignment. Behind them stands a proved import jump or a listed
+  assembly routine whose library object states its alignment.
+- In both forms the code before the run must stop. Nothing may lead into the run. A run that fails one test
+  stays in the total.
+- The map marks these runs with the word `routine` or `object`. The rule for all other padding is unchanged.
+- Twelve map rows were corrected as well. Four rows of `pc/function_maps/steam-252084-versus.tables.txt` ran two functions
+  together. Three more included a switch table. Three routines on the assembly map started 16 bytes too early, in the
+  filler. Two others left out six bytes of filler inside the routine.
+- This removed 214 bytes from the total: 250 bytes more padding, 36 bytes less assembly. It raised the matched
+  percentage by 0.0075 points without any new match.
 
 ### Decision, 2026-12-22: import jumps
 
