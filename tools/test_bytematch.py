@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from bytematch import build_report, source_name, virtual_address
+from bytematch import build_report, source_group, source_name, virtual_address
 from progress import inputs_digest
 from test_progress import pe, target
 
@@ -21,6 +21,15 @@ class NamingTests(unittest.TestCase):
         self.assertEqual(virtual_address(item, 0x480), 0x10001080)
         with self.assertRaises(ValueError):
             virtual_address(item, 0x2000)
+
+
+class SourceGroupTests(unittest.TestCase):
+    def test_both_programs_lose_their_folder(self):
+        for source, expected in (("src/campaign/lib/crt/atexit.c", ("lib/crt/atexit", "runtime")),
+                                 ("src/versus/lib/crt/atexit.c", ("lib/crt/atexit", "runtime")),
+                                 ("src/crt_atexit.c", ("crt_atexit", "runtime")),
+                                 ("src/campaign/core/names.cpp", ("core/names", "game"))):
+            self.assertEqual(source_group(source), expected)
 
 
 class ReportTests(unittest.TestCase):

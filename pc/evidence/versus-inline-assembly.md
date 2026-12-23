@@ -132,7 +132,7 @@ spellings, all with the intrinsics on, gave no `fsincos`. The name is invented.
 | `appSeconds` in `versus/core/app_clock.cpp`, `versus/core/app_platform_init.cpp` | `rdtsc` blocks written into the function itself. They store both halves, `appSeconds` the low one first and `appPlatformInit` the high one first: they are not two copies of one helper |
 | `appCycles` at 0x4000, `appMemzero` at 0x42a0 | the unit is the helper |
 | the empty `__asm` block in `versus/render/light_map_update.cpp` | marked `FAKEMATCH`: it steers the compiler |
-| `vorbis_ftoi` in `campaign_vorbis_os.h` | `fld / fistp` is also what 13.10 makes of a cast with `/QIfist`: the bytes prove nothing |
+| `vorbis_ftoi` in `campaign/lib/vorbis/os.h` | `fld / fistp` is also what 13.10 makes of a cast with `/QIfist`: the bytes prove nothing |
 
 The breakpoints in `UD3DRenderDevice::SetRes` (0x5c330) were `__asm int 3`. The intrinsic `__debugbreak` of 13.00
 gives the same bytes. That source holds no assembly now.

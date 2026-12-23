@@ -4,16 +4,16 @@
     "size": 87,
     "offset": 4522016,
     "inputs": [
-      "src/campaign_tree_iteration.c",
+      "src/campaign/lib/quazal/tree_iteration.c",
       "src/tree_iteration.h"
     ],
     "rebuilt_symbol": "@tree_next_450020@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_iteration.obj src/campaign_tree_iteration.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_iteration.obj src/campaign/lib/quazal/tree_iteration.c",
     "identification": "Direct call at retail VA 0x10d50143. Iterator traverses children or ascends parent links and checks the sentinel at offset 53.",
     "match": {
       "bytes_sha256": "9f5c36a85b720b1cce4e09f3c468d1443b0516a5e44db67c3b36e8f765f91278",
-      "inputs_sha256": "7bda77accdf00d05f3b7063a493695deeaa49397e374a081b6f79b3dfb723952"
+      "inputs_sha256": "16bb47b0347218426df2f453a5b8416a4433feaafc6c09a8d629f6d2cd100639"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -29,12 +29,12 @@
     "offset": 4522304,
     "size": 12,
     "inputs": [
-      "src/campaign_tree_prefix.c",
+      "src/campaign/lib/quazal/tree_iterator_steps.c",
       "src/tree_iteration.h"
     ],
     "rebuilt_symbol": "@tree_next_450020_prefix_450140@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_prefix.obj src/campaign_tree_prefix.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_iterator_steps.obj src/campaign/lib/quazal/tree_iterator_steps.c",
     "link_bindings": {
       "@tree_next_450020@4": {
         "va": 282394656,
@@ -44,7 +44,7 @@
     "identification": "Complete prefix iterator step returning its receiver after the traversal call at retail VA 0x10d50143.",
     "match": {
       "bytes_sha256": "1212a5e5a78c9175e875d348db77f508999f0f7858308c4c28dedb3d0fbf13c8",
-      "inputs_sha256": "68ab98aef470380814c2eb6c2dede8955e79226baf73818896ee7c9560f11854"
+      "inputs_sha256": "84a7e858d8c09224ff9c3c075ebfad32196ec76fa32578619bff16cd300b96c7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -60,14 +60,14 @@
     "size": 74,
     "offset": 4522336,
     "inputs": [
-      "src/campaign_vector_initialize.cpp",
-      "src/campaign_vector_initialization.h",
-      "src/campaign_container_allocator.h",
+      "src/campaign/magma/vector_initialize.cpp",
+      "src/campaign/magma/vector_initialization.h",
+      "src/campaign/magma/container_allocator.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?Initialize@?$CampaignVectorStorage@UUnkType_10d50160@@@@QAE_NI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_vector_initialize.obj src/campaign_vector_initialize.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_initialize.obj src/campaign/magma/vector_initialize.cpp",
     "link_bindings": {
       "?GContainerTag@@3PBGB": {
         "va": 288456496,
@@ -81,7 +81,7 @@
     "identification": "Aligned vector initialization entry at RVA 0x450160. Initializes three storage pointers and checks the 32-byte element limit before allocation. Both return paths pop the count argument. The C++ specialization uses an address-based placeholder for the element whose stride the retail code gives.",
     "match": {
       "bytes_sha256": "5533cc3d05f00a9414c31ab756294fd906349de463d7f34fede45024106a6c73",
-      "inputs_sha256": "c1787daef74f6adb068bfdc7c89fd0753063654fd54e44e86238048d5ce49ae1"
+      "inputs_sha256": "fc60e0ebd03ed5062cf7462a23eeee0a106b56eb099e38386ed980fd235beff4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -97,11 +97,11 @@
     "size": 81,
     "offset": 4522448,
     "inputs": [
-      "src/campaign_tree_family_plain.cpp"
+      "src/campaign/lib/quazal/tree_family.cpp"
     ],
     "rebuilt_symbol": "?Init@?$Tree@V?$MapTraits@HUFItem_4501d0@@U?$Less@H@stl@@$0A@@stl@@VTContainerAllocator@@@stl@@IAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_family_plain.obj src/campaign_tree_family_plain.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_family.obj src/campaign/lib/quazal/tree_family.cpp",
     "link_bindings": {
       "?GContainerTag@@3PBGB": {
         "va": 288456496,
@@ -123,7 +123,7 @@
     },
     "match": {
       "bytes_sha256": "eaa9b5ddc7814ca96140c4d804dbf0a4c3561cecf403cc482723e246174b43f1",
-      "inputs_sha256": "0314eb263a75bf788f310cc539b92d148d54b08d298fbf0dd227964c8a835af6"
+      "inputs_sha256": "5a50aa984c96755c1628a8572927cc00268c398ff0b94f6d53259318a77fc3e1"
     }
   },
   {
@@ -131,12 +131,12 @@
     "offset": 4522560,
     "size": 12,
     "inputs": [
-      "src/campaign_tree_prefix.c",
+      "src/campaign/lib/quazal/tree_iterator_steps.c",
       "src/tree_iteration.h"
     ],
     "rebuilt_symbol": "@tree_next_450020_prefix_450240@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_prefix.obj src/campaign_tree_prefix.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_iterator_steps.obj src/campaign/lib/quazal/tree_iterator_steps.c",
     "link_bindings": {
       "@tree_next_450020@4": {
         "va": 282394656,
@@ -146,7 +146,7 @@
     "identification": "Complete prefix iterator step returning its receiver after the traversal call at retail VA 0x10d50243.",
     "match": {
       "bytes_sha256": "86ac08031542a216d154471fd97cfdc6405062ec0402a2fa0f36fd84ba2d9651",
-      "inputs_sha256": "c5ae5804e0a870237d9e6d0b9533220680087fcb4ddcc418a0d7e3f1fd068883"
+      "inputs_sha256": "19b93ed6a3076fbe8db54342f115f295a10d91b1afdc38be92651087021ddd2e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -163,10 +163,10 @@
     "offset": 4531792,
     "rebuilt_symbol": "@clear_storage_r452650@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -176,7 +176,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x452650, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "e8ba5d3dcda22ff82e58a96f7285cf7cab71ce1fbcbcfbf88e6e5444a7a6ec7b",
-      "inputs_sha256": "5c48fde24975bbcc666233f9f3cf1768e29ad0c6dce7a2d311608dd813c3fa5d"
+      "inputs_sha256": "aad3284f95b3f2d31413d1f03b9db968fade597d8406575fca5c11ad1e762a96"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -192,13 +192,13 @@
     "size": 30,
     "offset": 4531904,
     "inputs": [
-      "src/campaign_nested_heap_cleanup.c",
+      "src/campaign/containers/nested_heap_cleanup.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@delete_members_4526c0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_nested_heap_cleanup.obj src/campaign_nested_heap_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/nested_heap_cleanup.obj src/campaign/containers/nested_heap_cleanup.c",
     "link_bindings": {
       "_release_1dd0d0": {
         "va": 279826640,
@@ -212,7 +212,7 @@
     "identification": "Default Ghidra extent. Calls the listed cleanup targets on the receiver or its members before testing the flag and releasing the receiver through heap slot two.",
     "match": {
       "bytes_sha256": "e12381e5a7d7c3b478efdb315be3f47ce554b25116179acf2f68b58b022de165",
-      "inputs_sha256": "a9f814a79d015a2dfeb707914e2a4f02c6b9eb6da3901146a00ff49ae7172ded"
+      "inputs_sha256": "24f93c1935abeb908c7ba6284b571c11537e75855e390b70b98312b25e6e1da1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -229,10 +229,10 @@
     "offset": 4532992,
     "rebuilt_symbol": "@clear_storage_r452b00@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -242,7 +242,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x452b00, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "09b3a8e3d6a95e2a6516e71cee76898d9454ba0b4f2bbc2d30311d7d21c5c809",
-      "inputs_sha256": "2af2770fa37411c307311bab47c677ce216753ad94d9f12ca1ee25ca1f8c2518"
+      "inputs_sha256": "bc75e2f568195948bf1b676256cf75d80f77d634b2593376bea2d544f0f9f32a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -258,11 +258,11 @@
     "size": 58,
     "offset": 4533040,
     "inputs": [
-      "src/campaign_string_deletion.c"
+      "src/campaign/magma/string_deletion.c"
     ],
     "rebuilt_symbol": "@delete_named_record@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_string_deletion.obj src/campaign_string_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/string_deletion.obj src/campaign/magma/string_deletion.c",
     "link_bindings": {
       "_release": {
         "va": 279826640,
@@ -276,7 +276,7 @@
     "identification": "Complete indexed Campaign scalar deleting destructor RVA 0x452b30: record holding basic_string storage at offset 0xc; releases a heap buffer, resets the small-string state and conditionally releases the record through its class deallocator. The local type name StringDeleteFlags is analyst-invented for the 32-bit scalar delete flags argument.",
     "match": {
       "bytes_sha256": "edb5fac3e83795c27a64977ac53c4449d74d9df7747ddb590dbeab3f89864231",
-      "inputs_sha256": "6c2ac689d39c5b4876674fcf56a90e444d4fcb57582a086e658e4ad538c6bbf7"
+      "inputs_sha256": "ba7a498fdd8b9d6f07c2337153b4dc020592c36033824f08b15a74dc31ae8db9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -293,10 +293,10 @@
     "offset": 4533120,
     "rebuilt_symbol": "@clear_storage_r452b80@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -306,7 +306,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x452b80, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "aa92a242e964dc51c930874c59b9af7cda21ed776281fea42886073a5f5d8e4c",
-      "inputs_sha256": "432b96896ee01b57dd03efd8b034d550f63186da3ac657395e16a770f7e1ecdd"
+      "inputs_sha256": "ded9f55befb0281d013f5d09f29ce5eedae9efe20ce4fce22e54bfb095cf62ba"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -322,11 +322,11 @@
     "size": 43,
     "offset": 4538272,
     "inputs": [
-      "src/campaign_managed_tree_clear.c"
+      "src/campaign/lib/quazal/tree_clear.c"
     ],
     "rebuilt_symbol": "@clear_453fa0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_managed_tree_clear.obj src/campaign_managed_tree_clear.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_clear.obj src/campaign/lib/quazal/tree_clear.c",
     "link_bindings": {
       "@erase_453f40@8": {
         "va": 282410816,
@@ -336,7 +336,7 @@
     "identification": "Default Ghidra extent. Erases the subtree via RVA 0x453f40, clears the count and restores three sentinel links. The local type names ManagedTreeNode and ManagedTree are analyst-invented labels for the three-link tree node and its head/count wrapper.",
     "match": {
       "bytes_sha256": "ae0e101a6df27c9a01eb615d6ccf3ce0c0c890c08a7dece461b707fddcb71472",
-      "inputs_sha256": "1496292d0759c1a3e6b163fc3cb7e2e8aca9e6e3c7aca7e8ef9e9107cb1c836c"
+      "inputs_sha256": "d5f7d9bbe090141e26d5b5329121e22cdda9248ff17706467744af67b794a274"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -352,12 +352,12 @@
     "size": 12,
     "offset": 4541328,
     "inputs": [
-      "src/campaign_tree_prefix.c",
+      "src/campaign/lib/quazal/tree_iterator_steps.c",
       "src/tree_iteration.h"
     ],
     "rebuilt_symbol": "@tree_next_380710_prefix_383710@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_prefix.obj src/campaign_tree_prefix.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_iterator_steps.obj src/campaign/lib/quazal/tree_iterator_steps.c",
     "link_bindings": {
       "@tree_next_380710@4": {
         "va": 282395088,
@@ -367,7 +367,7 @@
     "identification": "Complete indexed Campaign function RVA 0x454b90. Its masked instruction shape equals matched unit tree-next-380710-prefix-383710, and the same committed C rebuilds every byte with the retail operands bound here.",
     "match": {
       "bytes_sha256": "26855b346a346182925391bc0a66cd4f098942cb2718534d228da8ac5d335a15",
-      "inputs_sha256": "3f04ea3e0067b9fd2915a0c5b2e7f73ae30a2f83f291471130758e51a607851a"
+      "inputs_sha256": "09a87dc9df0c872fc0f005dc10cc5363356b8ae7cbc127f2b6bdfd08b45539d3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -383,12 +383,12 @@
     "size": 12,
     "offset": 4541344,
     "inputs": [
-      "src/campaign_tree_prefix.c",
+      "src/campaign/lib/quazal/tree_iterator_steps.c",
       "src/tree_iteration.h"
     ],
     "rebuilt_symbol": "@tree_next_380710_prefix_383710@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_prefix.obj src/campaign_tree_prefix.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_iterator_steps.obj src/campaign/lib/quazal/tree_iterator_steps.c",
     "link_bindings": {
       "@tree_next_380710@4": {
         "va": 282395088,
@@ -398,7 +398,7 @@
     "identification": "Complete indexed Campaign function RVA 0x454ba0. Its masked instruction shape equals matched unit tree-next-380710-prefix-383710, and the same committed C rebuilds every byte with the retail operands bound here.",
     "match": {
       "bytes_sha256": "8cdf7ef5901b1c3b981ef16f9bd6af28bf5b9f6932956bfb4cc3aa81fb20b628",
-      "inputs_sha256": "f109641d5a7229721e3252f351a3c9bae72d1f4924988524f3e80679407247e7"
+      "inputs_sha256": "dfd3f5c1c5ef7146d6456a2db87500705d0d311eecbaa6fc860c9f91eb64e793"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -414,13 +414,13 @@
     "size": 30,
     "offset": 4541488,
     "inputs": [
-      "src/campaign_nested_heap_cleanup.c",
+      "src/campaign/containers/nested_heap_cleanup.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@delete_members_454c30@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_nested_heap_cleanup.obj src/campaign_nested_heap_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/nested_heap_cleanup.obj src/campaign/containers/nested_heap_cleanup.c",
     "link_bindings": {
       "_release_1dd0d0": {
         "va": 279826640,
@@ -434,7 +434,7 @@
     "identification": "Default Ghidra extent. Calls the listed cleanup targets on the receiver or its members before testing the flag and releasing the receiver through heap slot two.",
     "match": {
       "bytes_sha256": "46a411b962fbefe4f87223a351732af0c0adfa9844350c47928f05f1e23e7fc5",
-      "inputs_sha256": "15d40844323a99ffd7e80187b90821d6b83491d6a7e4880cb233a5f3aaf8d1b6"
+      "inputs_sha256": "fa574f10163e98953b5039a837694c7c86810371799cdf488d796bb9e02a9631"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -450,15 +450,15 @@
     "size": 18,
     "offset": 4542288,
     "inputs": [
-      "src/campaign_typed_cursor.c"
+      "src/campaign/magma/typed_cursor.c"
     ],
     "rebuilt_symbol": "@advance_32@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_cursor.obj src/campaign_typed_cursor.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_cursor.obj src/campaign/magma/typed_cursor.c",
     "identification": "Aligned complete cursor advance routine at RVA 0x454f50 with a 32-byte element size and callee cleanup of the stack argument. Majority choice, not evidence: the element member is named bytes, the spelling the hand-written vector copies and the vector initialize macro use; this source's cursor macro had storage.",
     "match": {
       "bytes_sha256": "eb0e469dfe6035b0e76e9d8d1aa30d88355298b1e13bd822f3b12b1cd3e72be5",
-      "inputs_sha256": "554eec2f8f0a03578b84705e10b4f54e90b072b098c22d3a6f788956990d87a0"
+      "inputs_sha256": "6b68a219295e7ef3712d62554895fef3b2c39505dc150b7bac2dc7702d685b45"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -474,15 +474,15 @@
     "size": 18,
     "offset": 4542336,
     "inputs": [
-      "src/campaign_typed_cursor.c"
+      "src/campaign/magma/typed_cursor.c"
     ],
     "rebuilt_symbol": "@advance_32@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_cursor.obj src/campaign_typed_cursor.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_cursor.obj src/campaign/magma/typed_cursor.c",
     "identification": "Aligned complete cursor advance routine at RVA 0x454f80 with a 32-byte element size and callee cleanup of the stack argument. Majority choice, not evidence: the element member is named bytes, the spelling the hand-written vector copies and the vector initialize macro use; this source's cursor macro had storage.",
     "match": {
       "bytes_sha256": "eb0e469dfe6035b0e76e9d8d1aa30d88355298b1e13bd822f3b12b1cd3e72be5",
-      "inputs_sha256": "6ec0d5b053160e6e48c9de0af2266c4a3ecb978fecbc41e5c7ef65f6b2d0b9f0"
+      "inputs_sha256": "98aa729e17c7c591439dcdb786236305e173d529520235743859738fc91523ca"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -498,16 +498,16 @@
     "size": 93,
     "offset": 4542448,
     "inputs": [
-      "src/campaign_tree_iteration.c",
+      "src/campaign/lib/quazal/tree_iteration.c",
       "src/tree_iteration.h"
     ],
     "rebuilt_symbol": "@tree_prev_454ff0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_iteration.obj src/campaign_tree_iteration.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_iteration.obj src/campaign/lib/quazal/tree_iteration.c",
     "identification": "Direct call at retail VA 0x10d55333. Iterator traverses children or ascends parent links and checks the sentinel at offset 53.",
     "match": {
       "bytes_sha256": "c01e2f57f29101644a6c66382b41adab74e0dea217803515540a677d93afc54b",
-      "inputs_sha256": "2c9560e5080ffd4320b3cc0ecd4cef5109f545049e7dd61e1f53ae8b76d09462"
+      "inputs_sha256": "ba1f00b34ac15a11ae96cd24e499557de02b50f6f781e1ab0dab5d8579befe4d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -523,16 +523,16 @@
     "size": 41,
     "offset": 4542560,
     "inputs": [
-      "src/campaign_record_copy.c",
+      "src/campaign/magma/record_copy.c",
       "src/record_copy.h"
     ],
     "rebuilt_symbol": "_assign_range_r455060",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_copy.obj src/campaign_record_copy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_copy.obj src/campaign/magma/record_copy.c",
     "identification": "Direct call at retail VA 0x10d560a7 in the separately decoded function at RVA 0x455f20. Independent automatic analysis agrees with the exact extent. The complete routine operates on fixed-width 32-byte records. Majority choice, not evidence: the Record16 member takes the majority name word, spelled unsigned int, from the other copies. CopyRangeRecord32 is an analyst-invented name for the 32-byte record with eight 32-bit fields.",
     "match": {
       "bytes_sha256": "b287121a3bc6dd6e70e577b5279a7a1974c1da2abf0e923568ceedee28a0de0e",
-      "inputs_sha256": "39ba6e90bc51d6a1dd965bc76b7bcef951b75ff541666acadab57ecf69e2b5e9"
+      "inputs_sha256": "b3ecc514692b3cc517099cf2de6cb43550227e20a7e7164b8d78ffb2d56f4280"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -548,15 +548,15 @@
     "size": 20,
     "offset": 4543168,
     "inputs": [
-      "src/campaign_cursor_offsets.c"
+      "src/campaign/containers/cursor_offsets.c"
     ],
     "rebuilt_symbol": "@offset_32@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_cursor_offsets.obj src/campaign_cursor_offsets.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/cursor_offsets.obj src/campaign/containers/cursor_offsets.c",
     "identification": "Aligned complete cursor offset routine at RVA 0x4552c0 with a 32-byte element size and callee cleanup of the stack argument. Majority choice, not evidence: the element member is named bytes, the spelling the hand-written vector copies and the vector initialize macro use; this source's cursor macro had storage.",
     "match": {
       "bytes_sha256": "3e492d50392a956f215d89869d86a73b78c33380409c5326a865c8e0045ef585",
-      "inputs_sha256": "9693f5993f4ed05ee171f45ced2fbad0b74b1594d6d80c1670d5ba8e03626661"
+      "inputs_sha256": "f962a7293203388f0f7719593934df928d9164b0ab8e69c8d052952e783ebd53"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -572,15 +572,15 @@
     "size": 20,
     "offset": 4543200,
     "inputs": [
-      "src/campaign_cursor_offsets.c"
+      "src/campaign/containers/cursor_offsets.c"
     ],
     "rebuilt_symbol": "@offset_32@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_cursor_offsets.obj src/campaign_cursor_offsets.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/cursor_offsets.obj src/campaign/containers/cursor_offsets.c",
     "identification": "Aligned complete cursor offset routine at RVA 0x4552e0 with a 32-byte element size and callee cleanup of the stack argument. Majority choice, not evidence: the element member is named bytes, the spelling the hand-written vector copies and the vector initialize macro use; this source's cursor macro had storage.",
     "match": {
       "bytes_sha256": "3e492d50392a956f215d89869d86a73b78c33380409c5326a865c8e0045ef585",
-      "inputs_sha256": "f6b7d1d050c39b21a130f4ff379972c60587fbd2ec7c6f295d4f5777c22bb5f6"
+      "inputs_sha256": "3f3258fabf4246e45cfac155aeccc49f77b0a8cbb8be0216cfea1e61b4104c0e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -596,12 +596,12 @@
     "offset": 4543280,
     "size": 12,
     "inputs": [
-      "src/campaign_tree_prefix.c",
+      "src/campaign/lib/quazal/tree_iterator_steps.c",
       "src/tree_iteration.h"
     ],
     "rebuilt_symbol": "@tree_prev_454ff0_prefix_455330@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_prefix.obj src/campaign_tree_prefix.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_iterator_steps.obj src/campaign/lib/quazal/tree_iterator_steps.c",
     "link_bindings": {
       "@tree_prev_454ff0@4": {
         "va": 282415088,
@@ -611,7 +611,7 @@
     "identification": "Complete prefix iterator step returning its receiver after the traversal call at retail VA 0x10d55333.",
     "match": {
       "bytes_sha256": "be686c399b47f28f36c4c90c5e105f3540af70f9adfd61b3df1d440215a5217f",
-      "inputs_sha256": "042226fef633cfa05042ab266d3f1301577aab710e4fd65223ea70a65d630d81"
+      "inputs_sha256": "8f3976aa9749e229278c60ddf46b9d079b0dd9ac4bf534f698e3959f3b26d314"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -627,15 +627,15 @@
     "size": 22,
     "offset": 4543296,
     "inputs": [
-      "src/campaign_range_and_cursor.c"
+      "src/campaign/containers/range_and_cursor.c"
     ],
     "rebuilt_symbol": "@cursor_differs@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_range_and_cursor.obj src/campaign_range_and_cursor.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/range_and_cursor.obj src/campaign/containers/range_and_cursor.c",
     "identification": "Aligned complete Campaign routine at RVA 0x455340. Compares the stored positions of two cursors and returns a byte boolean.",
     "match": {
       "bytes_sha256": "3e5f1961ab83ce257cba0431c7d9119ecc31d17d45d1bf10493929765a5b76c0",
-      "inputs_sha256": "c63337a43041513a3c07f05f32e6a843022069f54ee0f2b08e125ca5af44812c"
+      "inputs_sha256": "76907b67ebeb50ad67e6f9a62d47b076e48671ce222caed2e50beb62b6818366"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -651,16 +651,16 @@
     "size": 44,
     "offset": 4543376,
     "inputs": [
-      "src/campaign_record_copy.c",
+      "src/campaign/magma/record_copy.c",
       "src/record_copy.h"
     ],
     "rebuilt_symbol": "_copy_backward_r455390",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_copy.obj src/campaign_record_copy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_copy.obj src/campaign/magma/record_copy.c",
     "identification": "Direct call at retail VA 0x10d560d2 in the separately decoded function at RVA 0x455f20. Independent automatic analysis agrees with the exact extent. The complete routine operates on fixed-width 32-byte records. Majority choice, not evidence: the Record16 member takes the majority name word, spelled unsigned int, from the other copies. CopyRangeRecord32 is an analyst-invented name for the 32-byte record with eight 32-bit fields.",
     "match": {
       "bytes_sha256": "ac231d3161fb40e6a226b8622783e5e6a25f45afbf360d199026d99647123a3d",
-      "inputs_sha256": "f7123b3ca80a322ec8db8c8a204b48cacd84c895b6f9a113f34568922b3907bf"
+      "inputs_sha256": "f4bddcb97d0778170ca21ed5149389c67ac2271f2f7a858db8ecd7133a02e8b2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -676,16 +676,16 @@
     "size": 46,
     "offset": 4543488,
     "inputs": [
-      "src/campaign_shared_record_construction.c",
+      "src/campaign/magma/shared_record_construction.c",
       "src/record_copy.h"
     ],
     "rebuilt_symbol": "_construct_copies_r455400",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_shared_record_construction.obj src/campaign_shared_record_construction.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shared_record_construction.obj src/campaign/magma/shared_record_construction.c",
     "identification": "Aligned Campaign function with return and compiler padding on both boundaries. Its whole record construction loop matches Versus RVA 0x2b7fe0.",
     "match": {
       "bytes_sha256": "314819b05ab66085218acaf95402b8a45c003bc283175d0e48751448b31cf026",
-      "inputs_sha256": "5ab10424ebe8a512176d336c25c7ac49885b4c498c5936b996164551d668b617"
+      "inputs_sha256": "a828b119d78fb63850cb3b23b96e0a989e52d300163ca4e9f6ae9e51e59dbdaa"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -701,12 +701,12 @@
     "offset": 4543776,
     "size": 12,
     "inputs": [
-      "src/campaign_tree_prefix.c",
+      "src/campaign/lib/quazal/tree_iterator_steps.c",
       "src/tree_iteration.h"
     ],
     "rebuilt_symbol": "@tree_prev_454ff0_prefix_455520@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_prefix.obj src/campaign_tree_prefix.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_iterator_steps.obj src/campaign/lib/quazal/tree_iterator_steps.c",
     "link_bindings": {
       "@tree_prev_454ff0@4": {
         "va": 282415088,
@@ -716,7 +716,7 @@
     "identification": "Complete prefix iterator step returning its receiver after the traversal call at retail VA 0x10d55523.",
     "match": {
       "bytes_sha256": "27be1197145f4bb120ca8aa27010750f1ec31492b2327b6efd9b4019dd659ee0",
-      "inputs_sha256": "73e7efbcb0257c13c4e4d8cac96fd0b0fd1478b8bd7d22456a1bf2c4e1fc61ed"
+      "inputs_sha256": "b7fecec0a79a16d21ef663a6ff7edeceb2662692900e2305951afe9b01a00d7c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -733,10 +733,10 @@
     "offset": 4546256,
     "rebuilt_symbol": "@clear_storage_r455ed0@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -746,7 +746,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x455ed0, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "3a09096d8adf2096bdd61355bf54f6050068f3b1c4c740904db5617fcead5214",
-      "inputs_sha256": "c5205ccfc092896309bc5c3d66a37a1f505aef007692b9853111db9dfbf002d6"
+      "inputs_sha256": "2ec0c82d1669ab108983357290e556fc2323a22e540edeb787550ac36aeedfcc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -763,10 +763,10 @@
     "size": 27,
     "rebuilt_symbol": "?Unk_10d56940@UnkType_10d56940@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_456940.cpp"
+      "src/campaign/magma/markup_release.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_456940.obj src/campaign_leaf_456940.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/markup_release.obj src/campaign/magma/markup_release.cpp",
     "identification": "Thiscall at VA 0x10d56940; when the pointer at offset 0x58 is set, replaces it with the result of the stdcall function at VA 0x10d565e0 called with it and returns true; otherwise returns false. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -784,7 +784,7 @@
     },
     "match": {
       "bytes_sha256": "dcb3aa2d14c6717da7a11ee7e2e5359af79b5587f491c6215eeb4cd502e91cad",
-      "inputs_sha256": "3e8bf4a9fa43e526b311dc6395139d36252a3022d1154e8a251b1444f9799582"
+      "inputs_sha256": "4653bdad289cee0fee258d09e36adbcb73e9cead67c9fb4830bc25c662b21a21"
     }
   },
   {
@@ -792,15 +792,15 @@
     "size": 15,
     "offset": 4560512,
     "inputs": [
-      "src/versus_visitor_methods.c"
+      "src/campaign/magma/visitor_forwards.c"
     ],
     "rebuilt_symbol": "@forward_26@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_visitor_methods.obj src/versus_visitor_methods.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/visitor_forwards.obj src/campaign/magma/visitor_forwards.c",
     "identification": "Complete table-referenced Campaign method at RVA 0x459680. Passes the original receiver as the argument and tail-calls visitor slot 26.",
     "match": {
       "bytes_sha256": "325a51e16dd0a651d37813158ec61be9e2d637d572004bd3ef5e351a9a48937b",
-      "inputs_sha256": "231fc7ce8475c6bbcc7170d1c9152f17bf2599ce5c01d7ddd65bffbc69a59374"
+      "inputs_sha256": "af055bd5a5fab88e0210f8023d6ecaa7e685127445f51bbfb93da3a86546ff4e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -816,14 +816,14 @@
     "size": 74,
     "offset": 4561120,
     "inputs": [
-      "src/campaign_vector_initialize.cpp",
-      "src/campaign_vector_initialization.h",
-      "src/campaign_container_allocator.h",
+      "src/campaign/magma/vector_initialize.cpp",
+      "src/campaign/magma/vector_initialization.h",
+      "src/campaign/magma/container_allocator.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?Initialize@?$CampaignVectorStorage@UUnkType_10d598e0@@@@QAE_NI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_vector_initialize.obj src/campaign_vector_initialize.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_initialize.obj src/campaign/magma/vector_initialize.cpp",
     "link_bindings": {
       "?GContainerTag@@3PBGB": {
         "va": 288456636,
@@ -837,7 +837,7 @@
     "identification": "Aligned vector initialization entry at RVA 0x4598e0. Initializes three storage pointers and checks the 16-byte element limit before allocation. Both return paths pop the count argument. The C++ specialization uses an address-based placeholder for the element whose stride the retail code gives.",
     "match": {
       "bytes_sha256": "11babbbd5641a20707b1445a7f4659cbdd2f7d7f17ef20bb2b8c282fbf2c343e",
-      "inputs_sha256": "766698d4ffd03cd43134dfe24dc15dc99758920ac79dbaf21d4530fab8a3b1ae"
+      "inputs_sha256": "c2230be76be67485c2d0863fd571f10876cf2a739d131c600ffcef656121bf5a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -854,10 +854,10 @@
     "offset": 4561216,
     "rebuilt_symbol": "@clear_storage_r459940@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -867,7 +867,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x459940, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "e83fa3c1379fcf884e6efe3c6dfb496085c6057370d7ee5387880f56b1296321",
-      "inputs_sha256": "bda2688acbc9559c6f3061bab2f24736d1c90f13730c476b8d982a1b2d8b80c1"
+      "inputs_sha256": "e50551f6ab3ba3193503e63a8dae3fb349df3510cf47570c7106a6cd7a000563"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -884,10 +884,10 @@
     "offset": 4561264,
     "rebuilt_symbol": "@clear_storage_r459970@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -897,7 +897,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x459970, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "46ad677c498fda29caf275bef80508b262fbbc2a5ea6140e4d7df63fc880b321",
-      "inputs_sha256": "a4b28b30fc2d745d08ecd423f8f85b0b518f4d68e75b175319da41e501e43a1e"
+      "inputs_sha256": "f52a43909e172091b90fbf22005dfd1337fa5799c66d79dc1b2189da3f5f852f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -914,10 +914,10 @@
     "offset": 4561328,
     "rebuilt_symbol": "@clear_storage_r4599b0@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -927,7 +927,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x4599b0, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "4f23a70b02f8736f6c1de049277ae59aba2ffb6f0c255a19e8ecf51ff7a21031",
-      "inputs_sha256": "7ea2a95bbc601a7d6cdc3318a2008195fd052e55b9dc6da5e0ffa3e1cec36307"
+      "inputs_sha256": "f7322aa48d943330fdd4bd89dbd2c4febad7550da300ccc00fc2688981c40605"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -943,11 +943,11 @@
     "size": 31,
     "offset": 4561376,
     "inputs": [
-      "src/campaign_simple_table_destroy.c"
+      "src/campaign/containers/simple_table_destroy.c"
     ],
     "rebuilt_symbol": "@destroy_4599e0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_simple_table_destroy.obj src/campaign_simple_table_destroy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/simple_table_destroy.obj src/campaign/containers/simple_table_destroy.c",
     "link_bindings": {
       "_methods_7dad24": {
         "va": 286108964,
@@ -961,7 +961,7 @@
     "identification": "Read-only method pointer at RVA 0x83b4c0. Installs a read-only method table, optionally deallocates the receiver, and returns its address.",
     "match": {
       "bytes_sha256": "dabd17b70504a47180bc1a65a5518461611e848dc4fb25055904758db0dd22be",
-      "inputs_sha256": "02e60f8944087c516118a5dca96378611213fb1ce0875a00506eed209af4e975"
+      "inputs_sha256": "27ae9352fc74967321aee41b8f19c79592fe051123b5ee148ce553172300d948"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -977,11 +977,11 @@
     "size": 43,
     "offset": 4561408,
     "inputs": [
-      "src/campaign_additional_pool_routes.c"
+      "src/campaign/magma/pool_routes.c"
     ],
     "rebuilt_symbol": "_release_459a00",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_additional_pool_routes.obj src/campaign_additional_pool_routes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pool_routes.obj src/campaign/magma/pool_routes.c",
     "identification": "Default Ghidra extent. Both branches and their callees identify this active-block release routine. Routes the pointer through its active block pool or directly to the heap.",
     "link_bindings": {
       "_pool_a17fe4": {
@@ -1003,7 +1003,7 @@
     },
     "match": {
       "bytes_sha256": "fc69e683561a1587b8e7defbff20d73e9cb45fcb568093f91d6d40646f8584a2",
-      "inputs_sha256": "73ac093165b64727d88684d023e58f409942fd0071dc1f52e2179604523957ae"
+      "inputs_sha256": "c5d702996b7cb7e9673f3538f7a5549ec2165158d78e912afb173642464154c8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1019,15 +1019,15 @@
     "size": 53,
     "offset": 4561456,
     "inputs": [
-      "src/campaign_block_pool.c"
+      "src/campaign/magma/block_pool.c"
     ],
     "rebuilt_symbol": "@contains_459a30@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_block_pool.obj src/campaign_block_pool.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/block_pool.obj src/campaign/magma/block_pool.c",
     "identification": "Direct call at RVA 0x459a0b in the independently delineated function at RVA 0x459a00. Checks the address against the half-open range of the last active block. The local type names BlockPoolBlock, BlockPoolPointer, and BlockPoolRanges are analyst-invented labels for a tracked block range, its by-value pointer wrapper, and the array that holds the ranges.",
     "match": {
       "bytes_sha256": "edc469c846002c2dee494b1a5cd9331e4e1327f7559d407142f5480fb29d6b44",
-      "inputs_sha256": "9d5c3fd287612272afe7724fdb93fcfba108d1b3e3f9852548b327c195d9743b"
+      "inputs_sha256": "568df6f51a553972df356a2203b0c9224eaa8952cad1b13016fae0886b74f6fc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1043,11 +1043,11 @@
     "size": 54,
     "offset": 4561520,
     "inputs": [
-      "src/campaign_pool_drop_reference.c"
+      "src/campaign/magma/pool_drop_reference.c"
     ],
     "rebuilt_symbol": "@drop_459a70@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_pool_drop_reference.obj src/campaign_pool_drop_reference.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pool_drop_reference.obj src/campaign/magma/pool_drop_reference.c",
     "link_bindings": {
       "_release_buffer": {
         "va": 279826640,
@@ -1061,7 +1061,7 @@
     "identification": "Direct call at RVA 0x459a1a. Drops one reference from the last active descriptor and frees its backing store and pops the descriptor when the count reaches zero.",
     "match": {
       "bytes_sha256": "e6a4fed104fae7cbcfe640f9ec8a86fc386bc3f0038e9a113c4a498196c5beb3",
-      "inputs_sha256": "970e54b2953fb202c81f3fd4a32db900228a95751ec1b8dd9c57686536676aed"
+      "inputs_sha256": "980ebf3db18e59bc453328dba598ed2753971607cc2adf046abcc905d4df9fde"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1077,15 +1077,15 @@
     "size": 30,
     "offset": 4561584,
     "inputs": [
-      "src/campaign_block_pool.c"
+      "src/campaign/magma/block_pool.c"
     ],
     "rebuilt_symbol": "@pop_459ab0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_block_pool.obj src/campaign_block_pool.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/block_pool.obj src/campaign/magma/block_pool.c",
     "identification": "Direct call at RVA 0x459a9d in the independently delineated function at RVA 0x459a70. Pops the last 16-byte block descriptor when the pool is nonempty. The local type names BlockPoolBlock, BlockPoolPointer, and BlockPoolRanges are analyst-invented labels for a tracked block range, its by-value pointer wrapper, and the array that holds the ranges.",
     "match": {
       "bytes_sha256": "7de6d23eceae7841f4b21a27b9ab8f16fdbe8e7297128d2a7be59a19f42d9f9b",
-      "inputs_sha256": "39f52f080f462d677256ca1050c855c862b10f5e9dc83361629f0ff83ef63c09"
+      "inputs_sha256": "b36379ce0e099eef7b064706fde76adbe88b998293391d5ca6a1817bf231bfa4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1102,10 +1102,10 @@
     "offset": 4561648,
     "rebuilt_symbol": "@clear_storage_r459af0@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -1115,7 +1115,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x459af0, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "3a59f09e034036ed2a86b0d1ed5e604b4191940f26ee34690beafc8e4801d6c1",
-      "inputs_sha256": "32fa5194104c58fd36e58487a04c9b8a83a57e277a6c4894eb7d8b466d188c12"
+      "inputs_sha256": "3fb95ac0eca78328366f77a2eef714618dc3323d2bc801396bb38ba16847114e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1131,15 +1131,15 @@
     "size": 15,
     "offset": 4561728,
     "inputs": [
-      "src/versus_visitor_methods.c"
+      "src/campaign/magma/visitor_forwards.c"
     ],
     "rebuilt_symbol": "@forward_9@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_visitor_methods.obj src/versus_visitor_methods.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/visitor_forwards.obj src/campaign/magma/visitor_forwards.c",
     "identification": "Complete table-referenced Campaign method at RVA 0x459b40. Passes the original receiver as the argument and tail-calls visitor slot 9.",
     "match": {
       "bytes_sha256": "db4bf568514c3aee3491bce5b60e4602efa4073259d7a1247a13bd9a4b068b21",
-      "inputs_sha256": "8c06f7ab22106e808d7d8dea47b60c205a62cb673ec59cd5ea69dc7ab158a8a8"
+      "inputs_sha256": "1d2fd306e6ec2f7a8c0b4d71d668a90a7f126cd74f42ca34567eb7343b67bc26"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1155,13 +1155,13 @@
     "size": 25,
     "offset": 4562272,
     "inputs": [
-      "src/campaign_element_allocation.cpp",
-      "src/campaign_container_allocator.h",
+      "src/campaign/magma/element_allocation.cpp",
+      "src/campaign/magma/container_allocator.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?Allocate@?$TContainerAllocator@UUnkType_10d59d60@@@@QAEPAUUnkType_10d59d60@@I@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_element_allocation.obj src/campaign_element_allocation.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/element_allocation.obj src/campaign/magma/element_allocation.cpp",
     "link_bindings": {
       "?GContainerTag@@3PBGB": {
         "va": 288456696,
@@ -1175,7 +1175,7 @@
     "identification": "Complete aligned typed allocation method at RVA 0x459d60; converts the element count into bytes at a stride of 32, loads the allocation label and returns the shared allocator result. The C++ specialization uses an address-based placeholder for the element whose stride the retail code gives.",
     "match": {
       "bytes_sha256": "dcbf51b1a59fdd81dae005d52874f2bed4e3855c6627278ea09dd7a3aaadd4d3",
-      "inputs_sha256": "24d8121ca3906afc2b0d774bc85b40335ee9d569535015c49a4d91cfb12bfd20"
+      "inputs_sha256": "278cc3b3331b6c3a5f48a8a82e6d9a32203476008bd0cbf731272ed27603f271"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1191,13 +1191,13 @@
     "size": 29,
     "offset": 4562352,
     "inputs": [
-      "src/campaign_element_allocation.cpp",
-      "src/campaign_container_allocator.h",
+      "src/campaign/magma/element_allocation.cpp",
+      "src/campaign/magma/container_allocator.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?Allocate@?$TContainerAllocator@UUnkType_10d59db0@@@@QAEPAUUnkType_10d59db0@@I@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_element_allocation.obj src/campaign_element_allocation.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/element_allocation.obj src/campaign/magma/element_allocation.cpp",
     "link_bindings": {
       "?GContainerTag@@3PBGB": {
         "va": 288456696,
@@ -1211,7 +1211,7 @@
     "identification": "Complete aligned typed allocation method at RVA 0x459db0; converts the element count into bytes at a stride of 8, loads the allocation label and returns the shared allocator result. The C++ specialization uses an address-based placeholder for the element whose stride the retail code gives.",
     "match": {
       "bytes_sha256": "3ea9e21f697765266b720f6d5492ca5ae7a647ebf654653de608857e0c5aef49",
-      "inputs_sha256": "eab8c32b0f3476be01f127fe0d1eb424a77da9584d525af1780cbcdc5e9ed603"
+      "inputs_sha256": "383b3ce047a11681c0faf8933f31fab85e750684895200750f73e09f61aa0857"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1227,15 +1227,15 @@
     "size": 18,
     "offset": 4562464,
     "inputs": [
-      "src/campaign_typed_cursor.c"
+      "src/campaign/magma/typed_cursor.c"
     ],
     "rebuilt_symbol": "@advance_32@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_cursor.obj src/campaign_typed_cursor.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_cursor.obj src/campaign/magma/typed_cursor.c",
     "identification": "Aligned complete cursor advance routine at RVA 0x459e20 with a 32-byte element size and callee cleanup of the stack argument. Majority choice, not evidence: the element member is named bytes, the spelling the hand-written vector copies and the vector initialize macro use; this source's cursor macro had storage.",
     "match": {
       "bytes_sha256": "eb0e469dfe6035b0e76e9d8d1aa30d88355298b1e13bd822f3b12b1cd3e72be5",
-      "inputs_sha256": "f7ada7e812542276a759be55fe722907eb12a199eb44f9e99b8c53325510ac8b"
+      "inputs_sha256": "0ef708a2dc56214e22d38c8f4fcac98dcde551668d9611120e8cebbc23a737d7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1251,15 +1251,15 @@
     "size": 14,
     "offset": 4562496,
     "inputs": [
-      "src/campaign_typed_cursor.c"
+      "src/campaign/magma/typed_cursor.c"
     ],
     "rebuilt_symbol": "@distance_32@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_cursor.obj src/campaign_typed_cursor.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_cursor.obj src/campaign/magma/typed_cursor.c",
     "identification": "Aligned complete cursor distance routine at RVA 0x459e40 with a 32-byte element size and callee cleanup of the stack argument. Majority choice, not evidence: the element member is named bytes, the spelling the hand-written vector copies and the vector initialize macro use; this source's cursor macro had storage.",
     "match": {
       "bytes_sha256": "77f2350bfd8b673a53e8c1827eb82a7839eaad63806168e8cd51c2098833ef98",
-      "inputs_sha256": "c52886f53a677861855282839f289d2917b19a65b421642bf48b1250288e01d9"
+      "inputs_sha256": "7036a78cafd6ad01ee77b7f8c9d0461923cec912d61116f9a9027ee2e9059bc4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1275,15 +1275,15 @@
     "size": 18,
     "offset": 4562512,
     "inputs": [
-      "src/campaign_typed_cursor.c"
+      "src/campaign/magma/typed_cursor.c"
     ],
     "rebuilt_symbol": "@advance_8@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_cursor.obj src/campaign_typed_cursor.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_cursor.obj src/campaign/magma/typed_cursor.c",
     "identification": "Aligned complete cursor advance routine at RVA 0x459e50 with a 8-byte element size and callee cleanup of the stack argument. Majority choice, not evidence: the element member is named bytes, the spelling the hand-written vector copies and the vector initialize macro use; this source's cursor macro had storage.",
     "match": {
       "bytes_sha256": "a6b370728e3e01879ae18cab651c40c67b32e14610e22747646664f14841c77a",
-      "inputs_sha256": "1062cd8943415438315aacf42b41deef6d54389cd15419caad6bef0879ad7cfc"
+      "inputs_sha256": "09045d6279050c59e698491eb0371139bf6cd307344c610ca90bc0ccbe616239"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1299,15 +1299,15 @@
     "size": 14,
     "offset": 4562544,
     "inputs": [
-      "src/campaign_typed_cursor.c"
+      "src/campaign/magma/typed_cursor.c"
     ],
     "rebuilt_symbol": "@distance_8@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_cursor.obj src/campaign_typed_cursor.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_cursor.obj src/campaign/magma/typed_cursor.c",
     "identification": "Aligned complete cursor distance routine at RVA 0x459e70 with a 8-byte element size and callee cleanup of the stack argument. Majority choice, not evidence: the element member is named bytes, the spelling the hand-written vector copies and the vector initialize macro use; this source's cursor macro had storage.",
     "match": {
       "bytes_sha256": "5d626aedab412edf16511fc726af754cbf2870e603ebb0a7c1b60ac2088a806a",
-      "inputs_sha256": "def737ca85dad12c1342cfde8aa7d986971c106c63c6dec59f37f85951b8c0b0"
+      "inputs_sha256": "b657d96d5b1a320d08f23795a6026a8c97b0fa7702b8c25a1c109ea635c07124"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1323,16 +1323,16 @@
     "size": 36,
     "offset": 4562560,
     "inputs": [
-      "src/campaign_record_copy.c",
+      "src/campaign/magma/record_copy.c",
       "src/record_copy.h"
     ],
     "rebuilt_symbol": "_assign_range_r459e80",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_copy.obj src/campaign_record_copy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_copy.obj src/campaign/magma/record_copy.c",
     "identification": "Direct call at retail VA 0x10d5aa5c in the separately decoded function at RVA 0x45a8d0. Independent automatic analysis agrees with the exact extent. The complete routine operates on fixed-width 8-byte records. Majority choice, not evidence: the Record16 member takes the majority name word, spelled unsigned int, from the other copies. CopyRangeRecord8 is an analyst-invented name for the 8-byte record with two 32-bit fields.",
     "match": {
       "bytes_sha256": "50d69d54b8aa663e515794293cb968e215715a6e7552f516cca75c987dc96a37",
-      "inputs_sha256": "645cabb836f59f021c83a4d72a08ebb2ce39d7080e03adb2fc50c1727e67f1f1"
+      "inputs_sha256": "94d87ab482b10513800314a16534d46186b5a95ee6ab309eb9257fa4e8084a1e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1348,15 +1348,15 @@
     "size": 22,
     "offset": 4562832,
     "inputs": [
-      "src/campaign_range_and_cursor.c"
+      "src/campaign/containers/range_and_cursor.c"
     ],
     "rebuilt_symbol": "@cursor_differs@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_range_and_cursor.obj src/campaign_range_and_cursor.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/range_and_cursor.obj src/campaign/containers/range_and_cursor.c",
     "identification": "Aligned complete Campaign routine at RVA 0x459f90. Compares the stored positions of two cursors and returns a byte boolean.",
     "match": {
       "bytes_sha256": "3e5f1961ab83ce257cba0431c7d9119ecc31d17d45d1bf10493929765a5b76c0",
-      "inputs_sha256": "5b4a13cfe8ddebd8ead85ffbe4a937e0b1832fb3cc73276995aa1e4d5336a641"
+      "inputs_sha256": "f847edad66d09fddfe010387f55b0dfdee46f118eb282aea3e46de49e1fd7cdb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1372,15 +1372,15 @@
     "size": 22,
     "offset": 4562912,
     "inputs": [
-      "src/campaign_range_and_cursor.c"
+      "src/campaign/containers/range_and_cursor.c"
     ],
     "rebuilt_symbol": "@cursor_differs@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_range_and_cursor.obj src/campaign_range_and_cursor.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/range_and_cursor.obj src/campaign/containers/range_and_cursor.c",
     "identification": "Aligned complete Campaign routine at RVA 0x459fe0. Compares the stored positions of two cursors and returns a byte boolean.",
     "match": {
       "bytes_sha256": "3e5f1961ab83ce257cba0431c7d9119ecc31d17d45d1bf10493929765a5b76c0",
-      "inputs_sha256": "0e092491a136bec550fd361997ff12d97163b696aa2aabfaedd09386e99bbc94"
+      "inputs_sha256": "bc43456815eac53a6546c96676f86400bf699ce746f6229b24441e373e6ae8c0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1396,15 +1396,15 @@
     "size": 20,
     "offset": 4563072,
     "inputs": [
-      "src/campaign_cursor_offsets.c"
+      "src/campaign/containers/cursor_offsets.c"
     ],
     "rebuilt_symbol": "@offset_32@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_cursor_offsets.obj src/campaign_cursor_offsets.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/cursor_offsets.obj src/campaign/containers/cursor_offsets.c",
     "identification": "Aligned complete cursor offset routine at RVA 0x45a080 with a 32-byte element size and callee cleanup of the stack argument. Majority choice, not evidence: the element member is named bytes, the spelling the hand-written vector copies and the vector initialize macro use; this source's cursor macro had storage.",
     "match": {
       "bytes_sha256": "3e492d50392a956f215d89869d86a73b78c33380409c5326a865c8e0045ef585",
-      "inputs_sha256": "c7c07d66e58d2f859d52133f914a834bbdbf1417270ddf63f2afbe29cac78c45"
+      "inputs_sha256": "2f5b8defdb7a44bd4ae955411d39c1f3eaddba03f3e47ad48dd0fb8d66f44d1f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1420,15 +1420,15 @@
     "size": 14,
     "offset": 4563104,
     "inputs": [
-      "src/campaign_typed_cursor.c"
+      "src/campaign/magma/typed_cursor.c"
     ],
     "rebuilt_symbol": "@distance_32@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_cursor.obj src/campaign_typed_cursor.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_cursor.obj src/campaign/magma/typed_cursor.c",
     "identification": "Aligned complete cursor distance routine at RVA 0x45a0a0 with a 32-byte element size and callee cleanup of the stack argument. Majority choice, not evidence: the element member is named bytes, the spelling the hand-written vector copies and the vector initialize macro use; this source's cursor macro had storage.",
     "match": {
       "bytes_sha256": "77f2350bfd8b673a53e8c1827eb82a7839eaad63806168e8cd51c2098833ef98",
-      "inputs_sha256": "71f6b3c7a7cb39cc1a492d013b587fbece3348d8501a08b196112177b658cecf"
+      "inputs_sha256": "1ed7d0a178d23f8a71f5bdf16c37eb7ca27f4916ac1a8a04ba66a307381af3af"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1444,15 +1444,15 @@
     "size": 18,
     "offset": 4563120,
     "inputs": [
-      "src/campaign_cursor_offsets.c"
+      "src/campaign/containers/cursor_offsets.c"
     ],
     "rebuilt_symbol": "@offset_8@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_cursor_offsets.obj src/campaign_cursor_offsets.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/cursor_offsets.obj src/campaign/containers/cursor_offsets.c",
     "identification": "Aligned complete cursor offset routine at RVA 0x45a0b0 with a 8-byte element size and callee cleanup of the stack argument. Majority choice, not evidence: the element member is named bytes, the spelling the hand-written vector copies and the vector initialize macro use; this source's cursor macro had storage.",
     "match": {
       "bytes_sha256": "802dea7f8c5a8139d4772e35cab5462e53963d5b60bff10a30367904fa4639b3",
-      "inputs_sha256": "a481e11a855355258380434296e3bfc3486cc63371abc1b7dbe0bcaae1caace5"
+      "inputs_sha256": "9e2719a4fb2019a93d03f53524da8958149c56b6ce53665cb76c75b24cf25c39"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1468,15 +1468,15 @@
     "size": 14,
     "offset": 4563152,
     "inputs": [
-      "src/campaign_typed_cursor.c"
+      "src/campaign/magma/typed_cursor.c"
     ],
     "rebuilt_symbol": "@distance_8@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_cursor.obj src/campaign_typed_cursor.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_cursor.obj src/campaign/magma/typed_cursor.c",
     "identification": "Aligned complete cursor distance routine at RVA 0x45a0d0 with a 8-byte element size and callee cleanup of the stack argument. Majority choice, not evidence: the element member is named bytes, the spelling the hand-written vector copies and the vector initialize macro use; this source's cursor macro had storage.",
     "match": {
       "bytes_sha256": "5d626aedab412edf16511fc726af754cbf2870e603ebb0a7c1b60ac2088a806a",
-      "inputs_sha256": "42491ce92d9c4c01a6c1ba18de8b65ecb222aaf6186d22aea8233ff879253517"
+      "inputs_sha256": "2005fddb7d39bcc5f180178d2de85740ebc178751f814a05fa5ba185ca2786cc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1492,13 +1492,13 @@
     "size": 40,
     "offset": 4563168,
     "inputs": [
-      "src/campaign_vector_insert.cpp",
-      "src/campaign_container_allocator.h",
+      "src/campaign/magma/vector_insert.cpp",
+      "src/campaign/magma/container_allocator.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "??$CopyBackward@PAUFItem_45a8d0@@PAU1@@stl@@YAPAUFItem_45a8d0@@PAU1@00@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_vector_insert.obj src/campaign_vector_insert.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_insert.obj src/campaign/magma/vector_insert.cpp",
     "identification": "Complete indexed Campaign function at RVA 0x45a0e0. Direct call at RVA 0x45aa80 from the vector insertion at RVA 0x45a8d0, rebuilt in this unit; identified as stl::CopyBackward for 8-byte elements.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1510,7 +1510,7 @@
     },
     "match": {
       "bytes_sha256": "c82aa963ffeb4e812f4391f9bdd41004a48e6b67519db11e2606c73ca45ba1b6",
-      "inputs_sha256": "b9d68b7ff8b97cf815437c24aa555bb8a3ad380126721cd529a6ac4174092b2f"
+      "inputs_sha256": "9ff69e93863e64dcfb9b5c080578728d367386a3e541d4e3f7b25533a237869e"
     }
   },
   {
@@ -1518,16 +1518,16 @@
     "size": 43,
     "offset": 4563248,
     "inputs": [
-      "src/campaign_shared_record_construction.c",
+      "src/campaign/magma/shared_record_construction.c",
       "src/record_copy.h"
     ],
     "rebuilt_symbol": "_construct_range_r45a130",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_shared_record_construction.obj src/campaign_shared_record_construction.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shared_record_construction.obj src/campaign/magma/shared_record_construction.c",
     "identification": "Aligned Campaign function with return and compiler padding on both boundaries. Its whole record construction loop matches Versus RVA 0x2a9140.",
     "match": {
       "bytes_sha256": "84a2cae803d15cb5aeb9bc50413e86944f8c026781f6e534471bd4cd3336cd06",
-      "inputs_sha256": "be53acc9abfa27b673566578eb839e40ccc1a26af81e16e8391dbfddaff345f6"
+      "inputs_sha256": "66c98dbb920cdc658ab71822ebeee65912b84263283c88652b807dd6f6cb330c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1543,14 +1543,14 @@
     "size": 74,
     "offset": 4563392,
     "inputs": [
-      "src/campaign_vector_initialize.cpp",
-      "src/campaign_vector_initialization.h",
-      "src/campaign_container_allocator.h",
+      "src/campaign/magma/vector_initialize.cpp",
+      "src/campaign/magma/vector_initialization.h",
+      "src/campaign/magma/container_allocator.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?Initialize@?$CampaignVectorStorage@UUnkType_10d5a1c0@@@@QAE_NI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_vector_initialize.obj src/campaign_vector_initialize.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_initialize.obj src/campaign/magma/vector_initialize.cpp",
     "link_bindings": {
       "?GContainerTag@@3PBGB": {
         "va": 288456696,
@@ -1564,7 +1564,7 @@
     "identification": "Aligned vector initialization entry at RVA 0x45a1c0. Initializes three storage pointers and checks the 32-byte element limit before allocation. Both return paths pop the count argument. The C++ specialization uses an address-based placeholder for the element whose stride the retail code gives.",
     "match": {
       "bytes_sha256": "43865b9c82423283f0854ab07c33486a2db62e35b87c4c29500e2ee6f759d657",
-      "inputs_sha256": "9d8e6d5b5521b0f17fd25db3f76a11b1d642b04ecedf063efa0e23db7be2fd69"
+      "inputs_sha256": "0b2a0e652f402e222859abc4de22047de8f1f29cc723b77f212ab358d622ced0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1580,14 +1580,14 @@
     "size": 76,
     "offset": 4563472,
     "inputs": [
-      "src/campaign_vector_initialize.cpp",
-      "src/campaign_vector_initialization.h",
-      "src/campaign_container_allocator.h",
+      "src/campaign/magma/vector_initialize.cpp",
+      "src/campaign/magma/vector_initialization.h",
+      "src/campaign/magma/container_allocator.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?Initialize@?$CampaignVectorStorage@UUnkType_10d5a210@@@@QAE_NI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_vector_initialize.obj src/campaign_vector_initialize.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_initialize.obj src/campaign/magma/vector_initialize.cpp",
     "link_bindings": {
       "?GContainerTag@@3PBGB": {
         "va": 288456696,
@@ -1601,7 +1601,7 @@
     "identification": "Aligned vector initialization entry at RVA 0x45a210. Initializes three storage pointers and checks the 8-byte element limit before allocation. Both return paths pop the count argument. The C++ specialization uses an address-based placeholder for the element whose stride the retail code gives.",
     "match": {
       "bytes_sha256": "546657ae7da9763e3d91c2b62478674affb54e5da655e30bb113c48f40f1db7f",
-      "inputs_sha256": "7744f4c8b894b6c3b34bb02e74a63082d412fa6d5a1580b85a3971c18a033c31"
+      "inputs_sha256": "0032f403f2d6bdae3dfd5c0a168e355b806f99e098b370a5ccb193fbb0ad5029"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1617,14 +1617,14 @@
     "size": 74,
     "offset": 4563552,
     "inputs": [
-      "src/campaign_vector_initialize.cpp",
-      "src/campaign_vector_initialization.h",
-      "src/campaign_container_allocator.h",
+      "src/campaign/magma/vector_initialize.cpp",
+      "src/campaign/magma/vector_initialization.h",
+      "src/campaign/magma/container_allocator.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?Initialize@?$CampaignVectorStorage@UUnkType_10d5a260@@@@QAE_NI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_vector_initialize.obj src/campaign_vector_initialize.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_initialize.obj src/campaign/magma/vector_initialize.cpp",
     "link_bindings": {
       "?GContainerTag@@3PBGB": {
         "va": 288456696,
@@ -1638,7 +1638,7 @@
     "identification": "Aligned vector initialization entry at RVA 0x45a260. Initializes three storage pointers and checks the 16-byte element limit before allocation. Both return paths pop the count argument. The C++ specialization uses an address-based placeholder for the element whose stride the retail code gives.",
     "match": {
       "bytes_sha256": "c04092fd14105e2970aa6d7055f6a85373a9af62d501835758e654f7a9b96b53",
-      "inputs_sha256": "2aafd928e8db5061daae9c9952484d7c8acf8f35ecf09e7b13d0a147855bdfba"
+      "inputs_sha256": "6281f36b0f37a3516c7a5736ad2a2757cb1fca9eefad18b73261b5eddd47daa9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1654,16 +1654,16 @@
     "size": 41,
     "offset": 4563632,
     "inputs": [
-      "src/campaign_shared_record_construction.c",
+      "src/campaign/magma/shared_record_construction.c",
       "src/record_copy.h"
     ],
     "rebuilt_symbol": "_construct_copies_r45a2b0",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_shared_record_construction.obj src/campaign_shared_record_construction.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shared_record_construction.obj src/campaign/magma/shared_record_construction.c",
     "identification": "Aligned Campaign function with return and compiler padding on both boundaries. Its whole record construction loop matches Versus RVA 0x29f610.",
     "match": {
       "bytes_sha256": "81ef6e45cd03000a57958845a5a859ba708a2c6300f4c9c6ae7dbffd63cc56ef",
-      "inputs_sha256": "20ef00d4dba52cca7c309e2dfa19dbad320a34688900dee9deb7ddb5a5f887c9"
+      "inputs_sha256": "58aa34b78405495648c2a41914bf4be7cd7b4c078d8d5846e4e95c4024185509"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1679,13 +1679,13 @@
     "size": 49,
     "offset": 4564144,
     "inputs": [
-      "src/campaign_vector_insert.cpp",
-      "src/campaign_container_allocator.h",
+      "src/campaign/magma/vector_insert.cpp",
+      "src/campaign/magma/container_allocator.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "??$UCopy@PAUFItem_45a8d0@@@?$Vector@UFItem_45a8d0@@V?$TContainerAllocator@UFItem_45a8d0@@@@@stl@@IAEPAUFItem_45a8d0@@PAU2@00@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_vector_insert.obj src/campaign_vector_insert.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_insert.obj src/campaign/magma/vector_insert.cpp",
     "identification": "Complete indexed Campaign function at RVA 0x45a4b0. Direct call at RVA 0x45a9a4 from the vector insertion at RVA 0x45a8d0, rebuilt in this unit; identified as stl::UCopy for 8-byte elements.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1697,7 +1697,7 @@
     },
     "match": {
       "bytes_sha256": "dbea0f1d15a4fea574c86ff42141ec66c103cd84af498a173d2f8cf9de2dfb2f",
-      "inputs_sha256": "7ac9e3f969cfea3bf8bf4cd79506bd8c0e96bd7b81b7eda1ca582597facfaec9"
+      "inputs_sha256": "22f01086c647b6864ee49a1dd38e84d3c3ccf8fbf610dad624851b3e8e41dd97"
     }
   },
   {
@@ -1706,10 +1706,10 @@
     "offset": 4564224,
     "rebuilt_symbol": "@clear_storage_r45a500@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -1719,7 +1719,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45a500, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "1332a66c2c9fe18656d2e6f66394f57ec79894712ddeeb3b4a2d7aa9d8a67215",
-      "inputs_sha256": "50b03b2a1b69c4094ecfa9fbeaa7305438e30d7bec6fe76bbc4d056d969916ee"
+      "inputs_sha256": "b0fd0e428d469c8a74d09c113080e7ac9a20b6c641d89c71c91b767f64eff56c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1735,13 +1735,13 @@
     "size": 52,
     "offset": 4565120,
     "inputs": [
-      "src/campaign_vector_insert.cpp",
-      "src/campaign_container_allocator.h",
+      "src/campaign/magma/vector_insert.cpp",
+      "src/campaign/magma/container_allocator.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?UFill@?$Vector@UFItem_45a8d0@@V?$TContainerAllocator@UFItem_45a8d0@@@@@stl@@IAEPAUFItem_45a8d0@@PAU3@IABU3@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_vector_insert.obj src/campaign_vector_insert.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_insert.obj src/campaign/magma/vector_insert.cpp",
     "identification": "Complete indexed Campaign function at RVA 0x45a880. Direct call at RVA 0x45a9b2 from the vector insertion at RVA 0x45a8d0, rebuilt in this unit; identified as stl::UFill for 8-byte elements.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1753,7 +1753,7 @@
     },
     "match": {
       "bytes_sha256": "b9d919c83a247a085e8cea6b43212756744fc0edf4199e1017d6bf9a32189895",
-      "inputs_sha256": "54a36b646e2a7630967b2facb135d185911badf51866691f23b2efb752bdf579"
+      "inputs_sha256": "e3abdec90708abe652144583256d681aa2e84a2400db9e3f0e822344112e2341"
     }
   },
   {
@@ -1761,13 +1761,13 @@
     "size": 468,
     "offset": 4565200,
     "inputs": [
-      "src/campaign_vector_insert.cpp",
-      "src/campaign_container_allocator.h",
+      "src/campaign/magma/vector_insert.cpp",
+      "src/campaign/magma/container_allocator.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?InsertN@?$Vector@UFItem_45a8d0@@V?$TContainerAllocator@UFItem_45a8d0@@@@@stl@@QAEXVIterator@12@IABUFItem_45a8d0@@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_vector_insert.obj src/campaign_vector_insert.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_insert.obj src/campaign/magma/vector_insert.cpp",
     "link_bindings": {
       "?GContainerTag@@3PBGB": {
         "va": 288456696,
@@ -1809,7 +1809,7 @@
     },
     "match": {
       "bytes_sha256": "5a67540054a279c721da9ec3201b0b641022279955a6804418c9010d264e502a",
-      "inputs_sha256": "636183dd23880a553ade7061354843534b7754628955bb6a1988d141cdb0e53c"
+      "inputs_sha256": "8a296405c66dd632c2e39f4c342bb9890c05a6946f38ac1a9c9ccb68b6d04e93"
     }
   },
   {
@@ -1818,10 +1818,10 @@
     "offset": 4565680,
     "rebuilt_symbol": "@clear_storage_r45aab0@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -1831,7 +1831,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45aab0, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "a833669aa017f77472afaf60699c972c8fcf167869b3a72bb072a5475b8dd23e",
-      "inputs_sha256": "fc671f80418a526c4e6ef73f466acb7e7bd40cd741accb2139f1cdd832b7500d"
+      "inputs_sha256": "a374334aa424d5a2b817c25b56d98d5b35b0ae4840d63c6423687f9d8ee384d3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1847,11 +1847,11 @@
     "size": 70,
     "offset": 4565792,
     "inputs": [
-      "src/campaign_record_insert_one.c"
+      "src/campaign/magma/record_insert_one.c"
     ],
     "rebuilt_symbol": "@insert_45ab20@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_insert_one.obj src/campaign_record_insert_one.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_insert_one.obj src/campaign/magma/record_insert_one.c",
     "link_bindings": {
       "@copies_45a8d0_8@16": {
         "va": 282437840,
@@ -1861,7 +1861,7 @@
     "identification": "Aligned entry bounded by a preceding return and compiler padding. Saves the insertion index for 8-byte records, inserts one element, and recomputes the returned position from the updated start pointer. Majority choice, not evidence: in this source Record4 takes unsigned int data[1] and Record16 takes unsigned int word[4] from the other copies, where the file had unsigned char bytes; no record element is read here, and the gate confirms identical bytes under either type. Majority choice, not evidence: the StackWord union here takes the majority float name argument from the other copies, where this source had stack, which its code reads.",
     "match": {
       "bytes_sha256": "0bd6a1960478f7707293de1f5a49a4e03c395012e6e742801fc89ee7e01bd221",
-      "inputs_sha256": "32f53e0c367e04227e799829018052ee3c9815e8bc28098654e19f1060b861ad"
+      "inputs_sha256": "0047da7299d50e4012978d8d4b613bfb5f07188b6e89c19cb1d87f0a4d2c98df"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1878,10 +1878,10 @@
     "offset": 4565872,
     "rebuilt_symbol": "@clear_storage_r45ab70@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -1891,7 +1891,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45ab70, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "160513ce7181fc7f6a77c33e5aa67c969cc7fe2f9c852eb6d8ca3d0287088f8b",
-      "inputs_sha256": "4b865494f69e692ee3f415478faaa7e685def052526043f7c484465b33f353cd"
+      "inputs_sha256": "e4d2947e5ad1837999e43be6a760ef72633fb7613718b1ddb123536877d244b3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1908,10 +1908,10 @@
     "offset": 4565984,
     "rebuilt_symbol": "@clear_storage_r45abe0@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -1921,7 +1921,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45abe0, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "a9b9a456469667eea03f49b70687403ee96a185cb47a91b3645641ed377abdd6",
-      "inputs_sha256": "942f556ee3def50c302d30ae2ab5c7aaa34981c904484bfaa5fb246d4c2661ac"
+      "inputs_sha256": "3f089770d288a66b14ba6ef1914f00173a1ff6e590d98230e69a61295cc0648f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1938,10 +1938,10 @@
     "offset": 4566240,
     "rebuilt_symbol": "@clear_storage_r45ace0@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -1951,7 +1951,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45ace0, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "5ba3c8c6f204c5baa0d737181641be2782b1ecfe216d4c6c4616f1b5962292ae",
-      "inputs_sha256": "f34a60f435a8ea03428441eca876bb7f78e70ed5508d18b72dffcb34821e6c85"
+      "inputs_sha256": "6a2474e51f5e2c1a50e9573ccf776e9beb6479f0b1fea89abc8b060e09b7c3a5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1968,10 +1968,10 @@
     "offset": 4566416,
     "rebuilt_symbol": "@clear_storage_r45ad90@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -1981,7 +1981,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45ad90, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "751040a8daeea4ed4fa394f65bf51464cee577692a45d78c2d2b86968520faa7",
-      "inputs_sha256": "bffd6225aca65d4fd0efc673399b3a04e83a4e672c138f63e3b367e34541f79b"
+      "inputs_sha256": "3e0a5ae9244ebd70661e09f2bf8a302380f3f626ccac499b09a4190d7abbab9b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1997,11 +1997,11 @@
     "size": 34,
     "offset": 4566688,
     "inputs": [
-      "src/campaign_range_dispatch.c"
+      "src/campaign/magma/range_dispatch.c"
     ],
     "rebuilt_symbol": "_dispatch_copy",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_range_dispatch.obj src/campaign_range_dispatch.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/range_dispatch.obj src/campaign/magma/range_dispatch.c",
     "link_bindings": {
       "_copy_range": {
         "va": 282438784,
@@ -2011,7 +2011,7 @@
     "identification": "Aligned range copy wrapper at RVA 0x45aea0, identified by both boundaries and its indexed loop target. It passes an additional empty category argument.",
     "match": {
       "bytes_sha256": "bce71b83dcd90e413d59801f3a6e92f5cd276da441c06d9b2cce282508dd6ec2",
-      "inputs_sha256": "e9e05fc3d291eddba3a11447e53dbc91ffc8997687be8779a417e36fbe5d19f3"
+      "inputs_sha256": "e978ec97eb55cf105b8fbc08c3e6da37da6ef4bd8154fe932644d7b1b3f64c2c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2028,10 +2028,10 @@
     "offset": 4566976,
     "rebuilt_symbol": "@clear_storage_r45afc0@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -2041,7 +2041,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45afc0, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "52cfe805d301ad48af3f69cc0d0101a182f5ee7a00a2957fc238251c5d07be2b",
-      "inputs_sha256": "c374c3ce840189f6d1ba946353a6431cab9d2a19f52c81a399826126ca94813b"
+      "inputs_sha256": "7ba4899e256fdfcc0851d8a7de20d3c74a65bdede925ef6afae86b3608c10e7c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2057,11 +2057,11 @@
     "size": 34,
     "offset": 4567040,
     "inputs": [
-      "src/campaign_range_dispatch.c"
+      "src/campaign/magma/range_dispatch.c"
     ],
     "rebuilt_symbol": "_dispatch_fill",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_range_dispatch.obj src/campaign_range_dispatch.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/range_dispatch.obj src/campaign/magma/range_dispatch.c",
     "link_bindings": {
       "_fill_count": {
         "va": 282439152,
@@ -2071,7 +2071,7 @@
     "identification": "Aligned range fill wrapper at RVA 0x45b000, identified by both boundaries and its indexed loop target. It passes an additional empty category argument.",
     "match": {
       "bytes_sha256": "5d4192bdbd90a027ef28fa5836ae4f282658cd45a9969c1ed938d9dec6b1790c",
-      "inputs_sha256": "c6f423bd2a6caa748434cac7bcd43393fae77d7af25ac651a92283446f924a1b"
+      "inputs_sha256": "21af52f431a10c0759929f908ae7581a30151c3b2f57c58a6c653da8b58ab661"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2087,11 +2087,11 @@
     "size": 29,
     "offset": 4567088,
     "inputs": [
-      "src/campaign_iterator_dispatch.c"
+      "src/campaign/magma/iterator_dispatch.c"
     ],
     "rebuilt_symbol": "_dispatch_destroy",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_iterator_dispatch.obj src/campaign_iterator_dispatch.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/iterator_dispatch.obj src/campaign/magma/iterator_dispatch.c",
     "link_bindings": {
       "_destroy_range": {
         "va": 282439248,
@@ -2101,7 +2101,7 @@
     "identification": "Aligned destroy iterator wrapper at RVA 0x45b030 forwards the three stack arguments and appends the empty category object. The target contains the element loop.",
     "match": {
       "bytes_sha256": "641a9b48ed4af31ac0632d35dcfb1534a9698d1910d79b53ddc5362ba96bb6c4",
-      "inputs_sha256": "4926ad4e9a70141864893bb5b2a6f4875e53a3f50fd9326648e6d430743e0350"
+      "inputs_sha256": "3124e15b666b315f5c2d0762ea5f75d87420324bf0c1ccaf64163cfa849cdb46"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2117,11 +2117,11 @@
     "size": 29,
     "offset": 4567216,
     "inputs": [
-      "src/campaign_iterator_dispatch.c"
+      "src/campaign/magma/iterator_dispatch.c"
     ],
     "rebuilt_symbol": "_dispatch_backward",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_iterator_dispatch.obj src/campaign_iterator_dispatch.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/iterator_dispatch.obj src/campaign/magma/iterator_dispatch.c",
     "link_bindings": {
       "_copy_backward": {
         "va": 282439376,
@@ -2131,7 +2131,7 @@
     "identification": "Aligned backward iterator wrapper at RVA 0x45b0b0 forwards the three stack arguments and appends the empty category object. The target contains the element loop.",
     "match": {
       "bytes_sha256": "641a9b48ed4af31ac0632d35dcfb1534a9698d1910d79b53ddc5362ba96bb6c4",
-      "inputs_sha256": "1f4703a2e3ed13d25c9dcb9a608548f55feabac72ac2b0f2fa7efdad0c0c103c"
+      "inputs_sha256": "5be85542d9a0b9e7f697936b25daefe77546727a5d262ae478ba3d2d4b7a51dc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2147,11 +2147,11 @@
     "size": 72,
     "offset": 4568176,
     "inputs": [
-      "src/campaign_record_insert_one.c"
+      "src/campaign/magma/record_insert_one.c"
     ],
     "rebuilt_symbol": "@insert_45b470@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_insert_one.obj src/campaign_record_insert_one.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_insert_one.obj src/campaign/magma/record_insert_one.c",
     "link_bindings": {
       "@copies_45b1f0_32@16": {
         "va": 282440176,
@@ -2161,7 +2161,7 @@
     "identification": "Aligned entry bounded by a preceding return and compiler padding. Saves the insertion index for 32-byte records, inserts one element, and recomputes the returned position from the updated start pointer. Majority choice, not evidence: in this source Record4 takes unsigned int data[1] and Record16 takes unsigned int word[4] from the other copies, where the file had unsigned char bytes; no record element is read here, and the gate confirms identical bytes under either type. Majority choice, not evidence: the StackWord union here takes the majority float name argument from the other copies, where this source had stack, which its code reads.",
     "match": {
       "bytes_sha256": "af267e826bf13337059c4cfb654d5a15ac81f167c699088822d4418e624adc91",
-      "inputs_sha256": "8151e84a44c5febd969d4514957b4eae64a382d0fd94bd0ae30d8b28b2e063d1"
+      "inputs_sha256": "6bf918c962c46965f725fd117eed4196007d4cc8beb07c6bd2c2db35796ae12e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2177,12 +2177,12 @@
     "size": 63,
     "offset": 4568256,
     "inputs": [
-      "src/campaign_container_methods.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/quazal/list_methods.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@destroy_vector@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_container_methods.obj src/campaign_container_methods.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/list_methods.obj src/campaign/lib/quazal/list_methods.c",
     "link_bindings": {
       "_destroy_range": {
         "va": 282439248,
@@ -2193,10 +2193,10 @@
         "basis": "Shared Campaign buffer release."
       }
     },
-    "identification": "Aligned container method at RVA 0x45b4c0. Destroys the occupied range, releases its storage, and clears all three pointers. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names.",
+    "identification": "Aligned container method at RVA 0x45b4c0. Destroys the occupied range, releases its storage, and clears all three pointers. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names.",
     "match": {
       "bytes_sha256": "f423f9da68fa6046ff982b7572716b54fba75b0b34f5788ef48d9828f1ddd56a",
-      "inputs_sha256": "81d2aed89fda76ec65f3e8b75c23e284b0d6faecb28f4417437c560313f838b9"
+      "inputs_sha256": "f1d11fb123eb4b99aef4ab45b2a82e30e6f6f66dd5bf81ae93b36cab0866f8bf"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2212,12 +2212,12 @@
     "size": 63,
     "offset": 4568320,
     "inputs": [
-      "src/campaign_container_methods.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/quazal/list_methods.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@destroy_vector@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_container_methods.obj src/campaign_container_methods.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/list_methods.obj src/campaign/lib/quazal/list_methods.c",
     "link_bindings": {
       "_destroy_range": {
         "va": 282439248,
@@ -2228,10 +2228,10 @@
         "basis": "Shared Campaign buffer release."
       }
     },
-    "identification": "Aligned container method at RVA 0x45b500. Destroys the occupied range, releases its storage, and clears all three pointers. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names.",
+    "identification": "Aligned container method at RVA 0x45b500. Destroys the occupied range, releases its storage, and clears all three pointers. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names.",
     "match": {
       "bytes_sha256": "a131b0883f0792750c2e9d64822e692c1f36e5e6819e1b524e80be0700a911e7",
-      "inputs_sha256": "74b7fc0e9d28303e6fcb1c783a58e014625479bd34bb29522fe7c8f621c8885e"
+      "inputs_sha256": "1f3387be89cb55577de67c19f37bedeb6754a4c6e3f910440ea222d86607ac23"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2247,12 +2247,12 @@
     "size": 63,
     "offset": 4568496,
     "inputs": [
-      "src/campaign_container_methods.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/quazal/list_methods.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@destroy_vector@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_container_methods.obj src/campaign_container_methods.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/list_methods.obj src/campaign/lib/quazal/list_methods.c",
     "link_bindings": {
       "_destroy_range": {
         "va": 282439248,
@@ -2263,10 +2263,10 @@
         "basis": "Shared Campaign buffer release."
       }
     },
-    "identification": "Aligned container method at RVA 0x45b5b0. Destroys the occupied range, releases its storage, and clears all three pointers. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names.",
+    "identification": "Aligned container method at RVA 0x45b5b0. Destroys the occupied range, releases its storage, and clears all three pointers. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names.",
     "match": {
       "bytes_sha256": "4f5ffdcdfa08fb08315d3420b3d4d7e27599a016eaeb7822ec3f9f22edb9c53e",
-      "inputs_sha256": "ed78e8e360bbb971704466186c235d3cdc2605bd915a37fd44157d2ece62736b"
+      "inputs_sha256": "54b4b19aa893c4435a0c32c5e43d6615505301f920542f43edb11fafdebacb61"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2316,11 +2316,11 @@
     "size": 43,
     "offset": 4569328,
     "inputs": [
-      "src/campaign_block_pool.c"
+      "src/campaign/magma/block_pool.c"
     ],
     "rebuilt_symbol": "_release_45b8f0",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_block_pool.obj src/campaign_block_pool.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/block_pool.obj src/campaign/magma/block_pool.c",
     "identification": "Direct call at RVA 0x45b8e0 in the independently delineated function at RVA 0x45b8d0. Routes the pointer through its active block pool or directly to the heap. The local type names BlockPoolBlock, BlockPoolPointer, and BlockPoolRanges are analyst-invented labels for a tracked block range, its by-value pointer wrapper, and the array that holds the ranges.",
     "link_bindings": {
       "_pool_a18020": {
@@ -2342,7 +2342,7 @@
     },
     "match": {
       "bytes_sha256": "0c21eaa030f4368f597becf7d5131dd37ce6cec74cef7990c677f73ffd8e99d8",
-      "inputs_sha256": "3de4115a02ca0047d82a836d858ff77fce096bde8a80e659c7b424057e4b2d20"
+      "inputs_sha256": "b988621d2f0d14f29a10dfea92f3e5e0d8138a4fd2ff809893c8a0d74a6bd4fe"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2358,15 +2358,15 @@
     "size": 53,
     "offset": 4569376,
     "inputs": [
-      "src/campaign_block_pool.c"
+      "src/campaign/magma/block_pool.c"
     ],
     "rebuilt_symbol": "@contains_45b920@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_block_pool.obj src/campaign_block_pool.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/block_pool.obj src/campaign/magma/block_pool.c",
     "identification": "Direct call at RVA 0x45b8fb in the independently delineated function at RVA 0x45b8f0. Checks the address against the half-open range of the last active block. The local type names BlockPoolBlock, BlockPoolPointer, and BlockPoolRanges are analyst-invented labels for a tracked block range, its by-value pointer wrapper, and the array that holds the ranges.",
     "match": {
       "bytes_sha256": "edc469c846002c2dee494b1a5cd9331e4e1327f7559d407142f5480fb29d6b44",
-      "inputs_sha256": "954d05f37ec76431dc732f33209590039673d833070470bbe163d48c50167d2b"
+      "inputs_sha256": "150cf1fc2c53b604f1db19cb1069f48238a596d99ec7cfb1be3e4b8845ad28fe"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2382,11 +2382,11 @@
     "size": 54,
     "offset": 4569440,
     "inputs": [
-      "src/campaign_pool_drop_reference.c"
+      "src/campaign/magma/pool_drop_reference.c"
     ],
     "rebuilt_symbol": "@drop_45b960@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_pool_drop_reference.obj src/campaign_pool_drop_reference.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pool_drop_reference.obj src/campaign/magma/pool_drop_reference.c",
     "link_bindings": {
       "_release_buffer": {
         "va": 279826640,
@@ -2400,7 +2400,7 @@
     "identification": "Direct call at RVA 0x45b90a. Drops one reference from the last active descriptor and frees its backing store and pops the descriptor when the count reaches zero.",
     "match": {
       "bytes_sha256": "4e6e42178b33771e57ead65709a6fec5a18dcd80bee56cb8d7a5be5b73e3e2dc",
-      "inputs_sha256": "dd63331d9e07510d3e993cdfc52d5535b9dd056474d3c3f7ca7df696b24be062"
+      "inputs_sha256": "385b6b9b71d7041a4b8cce3727afb2e199bdb100641831973d7ad8a03d98e78d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2416,15 +2416,15 @@
     "size": 30,
     "offset": 4569504,
     "inputs": [
-      "src/campaign_block_pool.c"
+      "src/campaign/magma/block_pool.c"
     ],
     "rebuilt_symbol": "@pop_45b9a0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_block_pool.obj src/campaign_block_pool.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/block_pool.obj src/campaign/magma/block_pool.c",
     "identification": "Direct call at RVA 0x45b98d in the independently delineated function at RVA 0x45b960. Pops the last 16-byte block descriptor when the pool is nonempty. The local type names BlockPoolBlock, BlockPoolPointer, and BlockPoolRanges are analyst-invented labels for a tracked block range, its by-value pointer wrapper, and the array that holds the ranges.",
     "match": {
       "bytes_sha256": "7de6d23eceae7841f4b21a27b9ab8f16fdbe8e7297128d2a7be59a19f42d9f9b",
-      "inputs_sha256": "afcb048e68c7e7fd757e55d4276f5e9dcbc3b74932146ab4a95f068c41570728"
+      "inputs_sha256": "13d913d1531e55541ec4a22283b9c4f322598ee2e9d80f4ddd635f45215cc4de"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2440,11 +2440,11 @@
     "size": 31,
     "offset": 4570320,
     "inputs": [
-      "src/campaign_simple_table_destroy.c"
+      "src/campaign/containers/simple_table_destroy.c"
     ],
     "rebuilt_symbol": "@destroy_45bcd0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_simple_table_destroy.obj src/campaign_simple_table_destroy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/simple_table_destroy.obj src/campaign/containers/simple_table_destroy.c",
     "link_bindings": {
       "_methods_83b52c": {
         "va": 286504236,
@@ -2458,7 +2458,7 @@
     "identification": "Read-only method pointer at RVA 0x83b52c. Installs a read-only method table, optionally deallocates the receiver, and returns its address.",
     "match": {
       "bytes_sha256": "277c117016c2531eef66c5a03b91a411f4b6fc680419b7f6341337519493e138",
-      "inputs_sha256": "b327cf99536eb873944e3a30d3f1d3382a0181d12a68cb81fdb0fe0fdc050aa5"
+      "inputs_sha256": "3f72447963b45104f9da1a94c9bcbd0e3675b1c4995c824652fb205b6d883d6d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2474,11 +2474,11 @@
     "size": 31,
     "offset": 4570400,
     "inputs": [
-      "src/campaign_simple_table_destroy.c"
+      "src/campaign/containers/simple_table_destroy.c"
     ],
     "rebuilt_symbol": "@destroy_45bd20@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_simple_table_destroy.obj src/campaign_simple_table_destroy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/simple_table_destroy.obj src/campaign/containers/simple_table_destroy.c",
     "link_bindings": {
       "_methods_7dad2c": {
         "va": 286108972,
@@ -2492,7 +2492,7 @@
     "identification": "Read-only method pointer at RVA 0x83b570. Installs a read-only method table, optionally deallocates the receiver, and returns its address.",
     "match": {
       "bytes_sha256": "bed82b886dd68b18036541f074b348fc5ee7acc6ea68fba251c4c19fb10bd52f",
-      "inputs_sha256": "e11b8aedf4b1e389cfb174498df785ae08d24afb1a528b5448ee28a8699096d7"
+      "inputs_sha256": "7cab96fa58426f42406eecf5b97d655e874dcc3d960a18b1c8ccb1fda4e69696"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2508,11 +2508,11 @@
     "size": 31,
     "offset": 4570432,
     "inputs": [
-      "src/campaign_simple_table_destroy.c"
+      "src/campaign/containers/simple_table_destroy.c"
     ],
     "rebuilt_symbol": "@destroy_45bd40@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_simple_table_destroy.obj src/campaign_simple_table_destroy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/simple_table_destroy.obj src/campaign/containers/simple_table_destroy.c",
     "link_bindings": {
       "_methods_7dad2c": {
         "va": 286108972,
@@ -2526,7 +2526,7 @@
     "identification": "Read-only method pointer at RVA 0x83b578. Installs a read-only method table, optionally deallocates the receiver, and returns its address.",
     "match": {
       "bytes_sha256": "a95b53fe5ce55a4ff939c2017711a7f5952bcc50f4faddbaa37a676f781c2f2f",
-      "inputs_sha256": "376c5afed4cba31bae2c2f88b4dfc60cf7ccc991692a1230682c1843eff06e53"
+      "inputs_sha256": "d429ecd5216874293e2f6fab09e688183252898e15039d52a5c133d39f131717"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2542,15 +2542,15 @@
     "size": 15,
     "offset": 4573376,
     "inputs": [
-      "src/versus_visitor_methods.c"
+      "src/campaign/magma/visitor_forwards.c"
     ],
     "rebuilt_symbol": "@forward_2@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_visitor_methods.obj src/versus_visitor_methods.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/visitor_forwards.obj src/campaign/magma/visitor_forwards.c",
     "identification": "Complete table-referenced Campaign method at RVA 0x45c8c0. Passes the original receiver as the argument and tail-calls visitor slot 2.",
     "match": {
       "bytes_sha256": "ce4a1d235a96d85fc8332932abbc85e5578924b86782a2ecd8f3ae8a719c422a",
-      "inputs_sha256": "6acc112646d5f76aa9bcabd43900a87762c32d73aeec7d178b58fc475b257b08"
+      "inputs_sha256": "814130ecdc6e2001939a7aa8581fd3876a74d7a0b69630678f391fbc62c33c32"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2566,15 +2566,15 @@
     "offset": 4573392,
     "size": 10,
     "inputs": [
-      "src/campaign_field_access.c"
+      "src/campaign/containers/field_access.c"
     ],
     "rebuilt_symbol": "@write_word_45c8d0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_field_access.obj src/campaign_field_access.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/field_access.obj src/campaign/containers/field_access.c",
     "identification": "Direct call at RVA 0x24392c in the independently delineated function at RVA 0x243750. The receiver field is at byte offset 44.",
     "match": {
       "bytes_sha256": "a639a128feb1ae38b52f55276d7ca51324ce2668e53e1d2073c4282c568521e1",
-      "inputs_sha256": "a240d5cfdd9f1002930938bf44b88d2b35fad0987942290dd79d6adf67c54d63"
+      "inputs_sha256": "6e61c0f40c5e0371cdee4f6bba33e30a9907dd4cd8847cb05b68049bc074caee"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2590,14 +2590,14 @@
     "size": 74,
     "offset": 4574656,
     "inputs": [
-      "src/campaign_vector_initialize.cpp",
-      "src/campaign_vector_initialization.h",
-      "src/campaign_container_allocator.h",
+      "src/campaign/magma/vector_initialize.cpp",
+      "src/campaign/magma/vector_initialization.h",
+      "src/campaign/magma/container_allocator.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?Initialize@?$CampaignVectorStorage@UUnkType_10d5cdc0@@@@QAE_NI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_vector_initialize.obj src/campaign_vector_initialize.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_initialize.obj src/campaign/magma/vector_initialize.cpp",
     "link_bindings": {
       "?GContainerTag@@3PBGB": {
         "va": 288465032,
@@ -2611,7 +2611,7 @@
     "identification": "Aligned vector initialization entry at RVA 0x45cdc0. Initializes three storage pointers and checks the 16-byte element limit before allocation. Both return paths pop the count argument. The C++ specialization uses an address-based placeholder for the element whose stride the retail code gives.",
     "match": {
       "bytes_sha256": "3155843668095360bf757c3b96f7c4c01f2312ad4bcec21971b65308698468fa",
-      "inputs_sha256": "358974c4fc42199c21f12b9442c70a34378c11469343e6f55536578912a8e573"
+      "inputs_sha256": "90b6890c17f23b9cc6eadfa3b88865bf14ca49067ff08a88c096e218fa87cfc2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2628,10 +2628,10 @@
     "offset": 4575904,
     "rebuilt_symbol": "@clear_storage_r45d2a0@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -2641,7 +2641,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45d2a0, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "fccba65d178728b60559b7eb07ca9d12ae0a69be5c79a949d313f1290ad34f0e",
-      "inputs_sha256": "2a5669473dffe5aa73dd984f5e504da6e689799af902ad175c2fd6d9ffd65874"
+      "inputs_sha256": "d8baa57aa345bf79ec76a4dc5b29c6c7eefaba13cfdbc820f643627d3da1d105"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2658,10 +2658,10 @@
     "offset": 4576384,
     "rebuilt_symbol": "@clear_storage_r45d480@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -2671,7 +2671,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45d480, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "c449a673170c9e5ab408de36f329690479c6876781960080ccbde8a9403f65cb",
-      "inputs_sha256": "0887dd81250a0d0c42c77a67ecabd9d2da301d8d4963fc27fd93ab1e1c1c2a75"
+      "inputs_sha256": "d0d8b65fea896511a093eeea37c5c585742861937136e2d43c0f7b13e3c3710f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2688,10 +2688,10 @@
     "offset": 4577072,
     "rebuilt_symbol": "@clear_storage_r45d730@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -2701,7 +2701,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45d730, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "9421ab31b3e1b9f41b896bec2014d37395790719c1675f03a375d701edaeab34",
-      "inputs_sha256": "73ba0385c6bee220170e2b0a95c67efe818f4c1fb0aecc297b458b61b8792e3e"
+      "inputs_sha256": "250d856192c01e34a5361fcc28d02762cc2a4b1303a718b1648fe95ba7fe9fa6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2717,11 +2717,11 @@
     "size": 43,
     "offset": 4577344,
     "inputs": [
-      "src/campaign_block_pool.c"
+      "src/campaign/magma/block_pool.c"
     ],
     "rebuilt_symbol": "_release_45d840",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_block_pool.obj src/campaign_block_pool.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/block_pool.obj src/campaign/magma/block_pool.c",
     "identification": "Direct call at RVA 0x45d828 in the independently delineated function at RVA 0x45d7e0. Routes the pointer through its active block pool or directly to the heap. The local type names BlockPoolBlock, BlockPoolPointer, and BlockPoolRanges are analyst-invented labels for a tracked block range, its by-value pointer wrapper, and the array that holds the ranges.",
     "link_bindings": {
       "_pool_a1a0b0": {
@@ -2743,7 +2743,7 @@
     },
     "match": {
       "bytes_sha256": "89850f7ff24f77e4a4d2005930def1725bf17c9b73b127f855847c03fa28e57f",
-      "inputs_sha256": "eda24c0a67f94fb77476f2bdbb0df56d7384c4946121f040a91cc29d1e605d4f"
+      "inputs_sha256": "1ed96588a1e703a261d57b941639cab65759b2e5012c292a6f69d10a19344542"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2759,15 +2759,15 @@
     "size": 53,
     "offset": 4577392,
     "inputs": [
-      "src/campaign_block_pool.c"
+      "src/campaign/magma/block_pool.c"
     ],
     "rebuilt_symbol": "@contains_45d870@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_block_pool.obj src/campaign_block_pool.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/block_pool.obj src/campaign/magma/block_pool.c",
     "identification": "Direct call at RVA 0x45d84b in the independently delineated function at RVA 0x45d840. Checks the address against the half-open range of the last active block. The local type names BlockPoolBlock, BlockPoolPointer, and BlockPoolRanges are analyst-invented labels for a tracked block range, its by-value pointer wrapper, and the array that holds the ranges.",
     "match": {
       "bytes_sha256": "edc469c846002c2dee494b1a5cd9331e4e1327f7559d407142f5480fb29d6b44",
-      "inputs_sha256": "37e971f0bbffa8714db203884c9c82b27981de6758a05d8d2a8871286e686ce9"
+      "inputs_sha256": "5ae4576bf4577e512688615d9cb64137c14bf058dc6075b1938b0e97744017fd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2783,11 +2783,11 @@
     "size": 54,
     "offset": 4577456,
     "inputs": [
-      "src/campaign_pool_drop_reference.c"
+      "src/campaign/magma/pool_drop_reference.c"
     ],
     "rebuilt_symbol": "@drop_45d8b0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_pool_drop_reference.obj src/campaign_pool_drop_reference.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pool_drop_reference.obj src/campaign/magma/pool_drop_reference.c",
     "link_bindings": {
       "_release_buffer": {
         "va": 279826640,
@@ -2801,7 +2801,7 @@
     "identification": "Direct call at RVA 0x45d85a. Drops one reference from the last active descriptor and frees its backing store and pops the descriptor when the count reaches zero.",
     "match": {
       "bytes_sha256": "a378db0753b717718d60620ae023a8c4ea8074d5bc3bbda63db4bd16ba69fd46",
-      "inputs_sha256": "4bc67f262a5f0ec8e663f391b19f079ef7d2040723812bf120037dca62f34aea"
+      "inputs_sha256": "14f0ac4f5b05b7d369b9a4ba50b2493e9eb1a33bcb509b468074c5bcafec9deb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2817,15 +2817,15 @@
     "size": 30,
     "offset": 4577520,
     "inputs": [
-      "src/campaign_block_pool.c"
+      "src/campaign/magma/block_pool.c"
     ],
     "rebuilt_symbol": "@pop_45d8f0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_block_pool.obj src/campaign_block_pool.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/block_pool.obj src/campaign/magma/block_pool.c",
     "identification": "Direct call at RVA 0x45d8dd in the independently delineated function at RVA 0x45d8b0. Pops the last 16-byte block descriptor when the pool is nonempty. The local type names BlockPoolBlock, BlockPoolPointer, and BlockPoolRanges are analyst-invented labels for a tracked block range, its by-value pointer wrapper, and the array that holds the ranges.",
     "match": {
       "bytes_sha256": "7de6d23eceae7841f4b21a27b9ab8f16fdbe8e7297128d2a7be59a19f42d9f9b",
-      "inputs_sha256": "614de833985ff0c5f3891bea0d3c9c7cddb2b077eea2090c5eb70ba50a943608"
+      "inputs_sha256": "573055f7c56afc2682e69b6fddc384d3bf1b0eb5e475adf95b95decfd108669b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2842,10 +2842,10 @@
     "offset": 4579920,
     "rebuilt_symbol": "@clear_storage_r45e250@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -2855,7 +2855,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45e250, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "2ed2c2bf314c4fa38aa8ee96f83378a7c45bda68e2f9134ec38f3dd75cd3a1f3",
-      "inputs_sha256": "b88a36520f68b311a06bdcf32445e9ede6707966d3db1798c26f9dc76b060bce"
+      "inputs_sha256": "458a257cc1ae2782b7dd5c6988fae1ce64d74bff49c762c6aea0a9dbcb72a57c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2871,15 +2871,15 @@
     "size": 15,
     "offset": 4580256,
     "inputs": [
-      "src/versus_visitor_methods.c"
+      "src/campaign/magma/visitor_forwards.c"
     ],
     "rebuilt_symbol": "@forward_8@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_visitor_methods.obj src/versus_visitor_methods.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/visitor_forwards.obj src/campaign/magma/visitor_forwards.c",
     "identification": "Complete table-referenced Campaign method at RVA 0x45e3a0. Passes the original receiver as the argument and tail-calls visitor slot 8.",
     "match": {
       "bytes_sha256": "d34cf22397b463cefa404ba8d7a767e9c1d4eb100ba59b6780fb990e1f759a0d",
-      "inputs_sha256": "b689fd5777b3eb85f3e98253733ba24e2e80b6c9ada0f760bfb745cf5cc8a79e"
+      "inputs_sha256": "1d23f69220dc1d661ffd4db268f9429a004656b43f6c75a0bdc98f028edfc7a0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2895,15 +2895,15 @@
     "size": 22,
     "offset": 4584256,
     "inputs": [
-      "src/campaign_range_and_cursor.c"
+      "src/campaign/containers/range_and_cursor.c"
     ],
     "rebuilt_symbol": "@cursor_differs@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_range_and_cursor.obj src/campaign_range_and_cursor.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/range_and_cursor.obj src/campaign/containers/range_and_cursor.c",
     "identification": "Aligned complete Campaign routine at RVA 0x45f340. Compares the stored positions of two cursors and returns a byte boolean.",
     "match": {
       "bytes_sha256": "3e5f1961ab83ce257cba0431c7d9119ecc31d17d45d1bf10493929765a5b76c0",
-      "inputs_sha256": "3d37f92e2cf9abe208f5084c2e4bdee48c7f57f6aaaf4721f5f499b7b151c05f"
+      "inputs_sha256": "d47847b61ffe652f4de0f00b787db01ee7e309843dfec149bbb0ae0a69ec3c37"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2919,14 +2919,14 @@
     "size": 76,
     "offset": 4584736,
     "inputs": [
-      "src/campaign_vector_initialize.cpp",
-      "src/campaign_vector_initialization.h",
-      "src/campaign_container_allocator.h",
+      "src/campaign/magma/vector_initialize.cpp",
+      "src/campaign/magma/vector_initialization.h",
+      "src/campaign/magma/container_allocator.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?Initialize@?$CampaignVectorStorage@UUnkType_10d5f520@@@@QAE_NI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_vector_initialize.obj src/campaign_vector_initialize.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_initialize.obj src/campaign/magma/vector_initialize.cpp",
     "link_bindings": {
       "?GContainerTag@@3PBGB": {
         "va": 288465092,
@@ -2940,7 +2940,7 @@
     "identification": "Aligned vector initialization entry at RVA 0x45f520. Initializes three storage pointers and checks the 4-byte element limit before allocation. Both return paths pop the count argument. The C++ specialization uses an address-based placeholder for the element whose stride the retail code gives.",
     "match": {
       "bytes_sha256": "20e256b22eb01be96990191cb4affbae39a9ee5bd25f0a7213c3a69a0b84a341",
-      "inputs_sha256": "4187a25fe7c496e6677b10cf274be410dea4e761322108804e473aecd0623691"
+      "inputs_sha256": "6d3efcdcd091bef46fe3317a61a3f8cc633242464f6a78b0507d797cbc7973fd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2957,10 +2957,10 @@
     "offset": 4584816,
     "rebuilt_symbol": "@clear_storage_r45f570@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -2970,7 +2970,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45f570, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "1802bb3109a8668cdfbe9207bbe75ecb613b5577abed7498f60e19569150ee82",
-      "inputs_sha256": "a60ea6154b0e37989586b377c683b740c457bb43802539c0273f35f5934de711"
+      "inputs_sha256": "b08ab50235d25a33593a28e8022e01d0d2a05d8a9ae9754a3d0e68d5f9464b23"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2986,14 +2986,14 @@
     "size": 74,
     "offset": 4584864,
     "inputs": [
-      "src/campaign_vector_initialize.cpp",
-      "src/campaign_vector_initialization.h",
-      "src/campaign_container_allocator.h",
+      "src/campaign/magma/vector_initialize.cpp",
+      "src/campaign/magma/vector_initialization.h",
+      "src/campaign/magma/container_allocator.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?Initialize@?$CampaignVectorStorage@UUnkType_10d5f5a0@@@@QAE_NI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_vector_initialize.obj src/campaign_vector_initialize.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_initialize.obj src/campaign/magma/vector_initialize.cpp",
     "link_bindings": {
       "?GContainerTag@@3PBGB": {
         "va": 288465092,
@@ -3007,7 +3007,7 @@
     "identification": "Aligned vector initialization entry at RVA 0x45f5a0. Initializes three storage pointers and checks the 16-byte element limit before allocation. Both return paths pop the count argument. The C++ specialization uses an address-based placeholder for the element whose stride the retail code gives.",
     "match": {
       "bytes_sha256": "98007b571a0c296ca37a95d4cec1ea098513573225004f9f0f9fcf4850087699",
-      "inputs_sha256": "5634c09ffaf74cb9a2d02b86f836ced7c4df48c2e67f56073584a10464a5728a"
+      "inputs_sha256": "85c531f56d51d41b3ce58b1ffeb27281cee3e1d6007c3bb0d110f9c545dc0343"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3054,10 +3054,10 @@
     "offset": 4585824,
     "rebuilt_symbol": "@clear_storage_r45f960@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -3067,7 +3067,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45f960, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "81642569eabfd30cc6b4658412e2881d1645d58cc2f0726bc632c66feea7b3c8",
-      "inputs_sha256": "ec514db27aeaeefc524150181a7d2249cbc27654a361bd6d0c30608bfb3753c1"
+      "inputs_sha256": "e19b233c094b2c985f0cdc2cf492269a6bd5404cec0474f8a8c87cc5ff7ca979"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3084,10 +3084,10 @@
     "offset": 4585936,
     "rebuilt_symbol": "@clear_storage_r45f9d0@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -3097,7 +3097,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45f9d0, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "fb1386e2582f4628c6b461ddbb286ff93ccdd6abe9c43a9c3840538e219af7c7",
-      "inputs_sha256": "46f6bde5dd8507670864d7f1b978e54fcdbec61f9be6e16f4916c0e1e5708a79"
+      "inputs_sha256": "d2ba00084479b74c9f159e4252ab90a8db912874dfe10d1b7cb79f234e6c77bb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3114,10 +3114,10 @@
     "offset": 4586000,
     "rebuilt_symbol": "@clear_storage_r45fa10@4",
     "inputs": [
-      "src/campaign_clear_storage.c"
+      "src/campaign/magma/clear_storage.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_clear_storage.obj src/campaign_clear_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/clear_storage.obj src/campaign/magma/clear_storage.c",
     "link_bindings": {
       "_release_engine_buffer": {
         "va": 279826640,
@@ -3127,7 +3127,7 @@
     "identification": "Unique 42-byte function in the stock code section at RVA 0x45fa10, from an independent default-analysis entry through RET. Releases the allocation at offset 4 via RVA 0x1dd0d0 and clears the three fields at offsets 4, 8 and 12.",
     "match": {
       "bytes_sha256": "c12ed4f1acb7c4764e901a6f9a87f38ac42dbc0d01c9ffb07a6f9b321fb6c840",
-      "inputs_sha256": "b5db4ffa537922129ed70071e65d7cfacf212a0cccb2e5705bc4d6fa2d831c69"
+      "inputs_sha256": "086a408379b87b07e2e9855159ec145d1a95c9739cb3c6af9c6aa542e7020eb1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3144,10 +3144,11 @@
     "size": 65,
     "rebuilt_symbol": "?Unk_10d5fc50@UnkType_10d5fc50@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_45fc50.cpp"
+      "src/campaign/magma/slider.cpp",
+      "src/campaign/magma/magma_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_45fc50.obj src/campaign_leaf_45fc50.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/slider.obj src/campaign/magma/slider.cpp",
     "identification": "Method at VA 0x10d5fc50: calls the method at VA 0x10d5f5f0 with the float at 0x8c plus one, limited to the integer at 0x88. The class, member and method names are invented; the offsets and the address are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3169,7 +3170,7 @@
     },
     "match": {
       "bytes_sha256": "2885d6354e63fd554e7d034b0dc05f9b8ecf1a88b9c840023f0b7d4af70e1afe",
-      "inputs_sha256": "4c061685ddd502245444bd57848f51b71315bf01771ed135293a259b9ea124e5"
+      "inputs_sha256": "fbfd6a51322988397c9542e9f17238aa7226f9aa1374a7366b8f94659ba30d71"
     }
   },
   {
@@ -3178,10 +3179,11 @@
     "size": 65,
     "rebuilt_symbol": "?Unk_10d5fca0@UnkType_10d5fca0@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_45fca0.cpp"
+      "src/campaign/magma/slider.cpp",
+      "src/campaign/magma/magma_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_45fca0.obj src/campaign_leaf_45fca0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/slider.obj src/campaign/magma/slider.cpp",
     "identification": "Method at VA 0x10d5fca0: calls the method at VA 0x10d5f5f0 with the float at 0x8c less one, at least the integer at 0x84. The class, member and method names are invented; the offsets and the address are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3203,7 +3205,7 @@
     },
     "match": {
       "bytes_sha256": "910836baaf7eb13428ca9db7b6b7ad347ed136c2d03745d00a3e4d123c302362",
-      "inputs_sha256": "34e595ea59724c13ba22397896074f5fc6e1f41adeeceb72cdc031e2c0b90eb3"
+      "inputs_sha256": "7878eedaf417f77a7e128942662edbf16d2efb85b884e498ad99dade1c0bcdf6"
     }
   }
 ]

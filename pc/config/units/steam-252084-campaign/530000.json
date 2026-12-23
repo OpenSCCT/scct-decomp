@@ -4,11 +4,11 @@
     "size": 31,
     "offset": 5440288,
     "inputs": [
-      "src/campaign_simple_table_destroy.c"
+      "src/campaign/containers/simple_table_destroy.c"
     ],
     "rebuilt_symbol": "@destroy_530320@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_simple_table_destroy.obj src/campaign_simple_table_destroy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/simple_table_destroy.obj src/campaign/containers/simple_table_destroy.c",
     "link_bindings": {
       "_methods_84af5c": {
         "va": 286568284,
@@ -22,7 +22,7 @@
     "identification": "Read-only method pointer at RVA 0x84afe4. Installs a read-only method table, optionally deallocates the receiver, and returns its address.",
     "match": {
       "bytes_sha256": "b99a306c19de778665098614ef170b47e98d807aa7d7b3212d54ea0f61947dc7",
-      "inputs_sha256": "e6fd56c5c132f7cdf9b41f81c293803c45b5111e4abbea28f07e74611e612544"
+      "inputs_sha256": "40b14bd5b94cf40f976f4130163b5b3584294af4b7f092d368b4446199b3751e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -38,13 +38,13 @@
     "size": 36,
     "offset": 5441680,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_530890@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -54,7 +54,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 2-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "41079970d3c7c27ac4359630e2726ff40a8ed895519ca35c756e2d8f226bc77e",
-      "inputs_sha256": "3ed53ef3ba9658ff7185b1ce63ba546c71c47a36cdccafebaefeb6b6ab0736f1"
+      "inputs_sha256": "75d7f629657711d61a3c8fd5d1eb80b95fc6df662f81b03d9c06aca1d7371678"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -70,12 +70,12 @@
     "size": 55,
     "offset": 5441888,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "_collect_530960_1",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "_query_52fc50": {
         "va": 283311184,
@@ -89,7 +89,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x52fc50.",
     "match": {
       "bytes_sha256": "61a609a6f86f4f2973f1d4fa4b458ffa46b9fb1679893d78d58c1fcfb123e083",
-      "inputs_sha256": "18711cedbad6bdd594539719f6e45150114e66bc7fe7a688ede1996084fd5276"
+      "inputs_sha256": "84b356eadb1db130c267c8dd5b0d2820aa501b6e022f48938dceadb8e09f3906"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -105,13 +105,13 @@
     "size": 49,
     "offset": 5441952,
     "inputs": [
-      "src/campaign_embedded_array_cleanup.c",
+      "src/campaign/lib/havok/embedded_array_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@destroy_5309a0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_embedded_array_cleanup.obj src/campaign_embedded_array_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/embedded_array_cleanup.obj src/campaign/lib/havok/embedded_array_cleanup.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -129,7 +129,7 @@
     "identification": "Indexed destructor checks ownership of the array at offset 12, releases 2-byte elements and installs the base method table. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "8b2bd30d6099bb2fcda02d2b4934b248000da948cf6760a1e3543560c642e9bd",
-      "inputs_sha256": "a7a09d57b43a3ad08a18bcac2b9804fe0fd2140b55758cfcddd8dcc8d8c1064c"
+      "inputs_sha256": "716dfed64a846073fc1cc7780063eb30a5a7736eead3103b772764dea82fd6f7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -145,13 +145,13 @@
     "size": 79,
     "offset": 5443872,
     "inputs": [
-      "src/campaign_physics_array_release.c",
+      "src/campaign/lib/havok/array_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_531120@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_release.obj src/campaign_physics_array_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/lib/havok/array_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -169,7 +169,7 @@
     "identification": "Read-only method pointer at RVA 0x84b024. Releases owned storage at member offset 12 for 2-byte elements before checking the deletion flag. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "83d0753e7c02b21cfbcc0d51856b0166818b7dbf3c39cc120fff03fb587b4225",
-      "inputs_sha256": "232ec4aba73ec9b750172acb627897f03e976bed29767100ddd3d6a8cfb5e4ac"
+      "inputs_sha256": "54dc7cc330d60d8fa4c8477e3649d195f67c6d7455c9a3ff63d900d06bcb8a86"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -185,13 +185,13 @@
     "size": 49,
     "offset": 5444512,
     "inputs": [
-      "src/campaign_embedded_array_cleanup.c",
+      "src/campaign/lib/havok/embedded_array_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@destroy_5313a0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_embedded_array_cleanup.obj src/campaign_embedded_array_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/embedded_array_cleanup.obj src/campaign/lib/havok/embedded_array_cleanup.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -209,7 +209,7 @@
     "identification": "Indexed destructor checks ownership of the array at offset 12, releases 2-byte elements and installs the base method table. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "8b2bd30d6099bb2fcda02d2b4934b248000da948cf6760a1e3543560c642e9bd",
-      "inputs_sha256": "6573168641676b46e0178ee8948f8e1dfc90efc27e460bb9da32f7d4b3cf5a0b"
+      "inputs_sha256": "f30da8f8bbfc69d5e5dd66af9bf5bdc2aba4ea7f148c06af226e6b82bc0b35f7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -225,11 +225,11 @@
     "size": 102,
     "offset": 5444640,
     "inputs": [
-      "src/campaign_reversed_contacts.c"
+      "src/campaign/lib/havok/reversed_collision_agents.c"
     ],
     "rebuilt_symbol": "@collide_reversed@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_reversed_contacts.obj src/campaign_reversed_contacts.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/reversed_collision_agents.obj src/campaign/lib/havok/reversed_collision_agents.c",
     "link_bindings": {
       "@collide@20": {
         "va": 283314656,
@@ -239,7 +239,7 @@
     "identification": "Aligned reversed collision method at RVA 0x531420; captures initial count, swaps pair arguments, and negates four floats in each new 48-byte contact. Full body ends in ret 16. The local type name ContactOutput is analyst-invented; it describes the wrapper holding the contact array.",
     "match": {
       "bytes_sha256": "840ac85a0b33ae58e32e1d5d77f83624243c81d2c6bb6d1443d6beb92691496e",
-      "inputs_sha256": "e42a291fa1c9bebbae7085a2075bbd9a98dbe22537fdabeda6fe9be3f2ea31f6"
+      "inputs_sha256": "d2f0355bc8611aa8340a6f7f9ee215871b468f42ef4c55bc45c2d425b650df78"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -255,13 +255,13 @@
     "size": 79,
     "offset": 5444880,
     "inputs": [
-      "src/campaign_physics_array_release.c",
+      "src/campaign/lib/havok/array_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_531510@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_release.obj src/campaign_physics_array_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/lib/havok/array_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -279,7 +279,7 @@
     "identification": "Read-only method pointer at RVA 0x84b044. Releases owned storage at member offset 12 for 2-byte elements before checking the deletion flag. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "83d0753e7c02b21cfbcc0d51856b0166818b7dbf3c39cc120fff03fb587b4225",
-      "inputs_sha256": "c4247798eecaa23da0c9fc77e46b34a6eaf018addbc1cabefc6c71c7b31a438f"
+      "inputs_sha256": "1703951d2bab7f048c454efc1582bd6881ecebc00477229f4392a6dd4838a513"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -295,11 +295,11 @@
     "size": 40,
     "offset": 5445312,
     "inputs": [
-      "src/campaign_pool_deletion.c"
+      "src/campaign/lib/havok/pool_deletion.c"
     ],
     "rebuilt_symbol": "@delete_pool_5316c0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_pool_deletion.obj src/campaign_pool_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pool_deletion.obj src/campaign/lib/havok/pool_deletion.c",
     "link_bindings": {
       "_pool": {
         "va": 288469976,
@@ -313,7 +313,7 @@
     "identification": "The read-only pointer at RVA 0x84b064 resolves to this complete deleting destructor. The release uses the unsigned short at receiver offset four and allocation kind 26.",
     "match": {
       "bytes_sha256": "c75a6cc4421f4702ffe1c933eed343fd676a47681d205d63e47513328402dff6",
-      "inputs_sha256": "68b6597f4de871f7c272e0680f703cf134f13dae8705c14ebd04af37ee4ae8c7"
+      "inputs_sha256": "0f6adac747a696d501b34ab3ef0e97cc290c392d5d0ee203adf1cf24a5f1d799"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -330,10 +330,10 @@
     "size": 109,
     "rebuilt_symbol": "?Unk_10e31730@@YAXPAVUnkType_10e31730_Dispatcher@@@Z",
     "inputs": [
-      "src/campaign_leaf_531730.cpp"
+      "src/campaign/lib/havok/hk_height_field_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_531730.obj src/campaign_leaf_531730.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_height_field_agent.obj src/campaign/lib/havok/hk_height_field_agent.cpp",
     "identification": "Cdecl function at VA 0x10e31730: registers two sets of four handler functions with the object it is given (method at VA 0x10e38960), one for the pair of kinds (0xd, 0x10) and one for (0x10, 0xd). guess: fills the pairwise dispatch tables. The handlers' signatures are not recovered; all names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -383,7 +383,7 @@
     },
     "match": {
       "bytes_sha256": "e736617cf63df17c766ab57d37fafff19468eaf1880faffc10229e4bb33d0502",
-      "inputs_sha256": "219a9178b09c13b6c156b79310f2f6df036b6d7755bdee569730e74917d20b79"
+      "inputs_sha256": "83b6a324dfa68d96df62e78c9e5e2807ae97f8f5526e0422127aef062f6a66f6"
     }
   },
   {
@@ -391,17 +391,17 @@
     "size": 31,
     "offset": 5445584,
     "inputs": [
-      "src/campaign_array_storage_binding.c",
+      "src/campaign/lib/havok/array_storage_binding.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@use_buffer@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_storage_binding.obj src/campaign_array_storage_binding.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_binding.obj src/campaign/lib/havok/array_storage_binding.c",
     "identification": "Complete Campaign method at RVA 0x5317d0. Sets the data pointer and size, and marks the supplied capacity as externally owned. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "b87abc9aa220dba7b3a9c8741ecd0fc59ecb279624b5e472d975b8f04d3f1abd",
-      "inputs_sha256": "07178d3fbfed3f79652e9e9323f3a0189a5110e94efb5003eb31b684789a584e"
+      "inputs_sha256": "97eaf384237812e152025a3ac9938074f7e5d2ec9f16542473ee2809bba84c18"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -417,11 +417,11 @@
     "size": 30,
     "offset": 5445632,
     "inputs": [
-      "src/campaign_physics_buffer_release.c"
+      "src/campaign/lib/havok/buffer_release.c"
     ],
     "rebuilt_symbol": "_release_531800",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_buffer_release.obj src/campaign_physics_buffer_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/buffer_release.obj src/campaign/lib/havok/buffer_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -431,7 +431,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Releases the supplied buffer through allocator slot five using count times 4 bytes and the caller-supplied category.",
     "match": {
       "bytes_sha256": "c2e6e11b171f0c03e97fd3901487ef50ed8b83a17f7f7db312057f7f7d1973dd",
-      "inputs_sha256": "59065f824d4229e62015c032d8800ea7d719fca7a2f76d6294df0939b4b7b264"
+      "inputs_sha256": "00b6cf5d891ecde0d0b4eac22b480a5d547e143630d37bca344a765ae5c92613"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -448,10 +448,10 @@
     "size": 95,
     "rebuilt_symbol": "?Unk_10e318b0@UnkType_10e318b0@@QAEXPAUUnkType_10e318b0_Source@@HHH@Z",
     "inputs": [
-      "src/campaign_leaf_5318b0.cpp"
+      "src/campaign/lib/havok/hk_multi_object_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_5318b0.obj src/campaign_leaf_5318b0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_multi_object_agent.obj src/campaign/lib/havok/hk_multi_object_agent.cpp",
     "identification": "Thiscall method at VA 0x10e318b0: for every object in the array at 0x0c (count at 0x10), fills a four-word context (the first word of the matching pair in the list its first argument points to, the index, the argument's member at 0x08 and the argument itself) and passes it with the other three arguments to the object's virtual method at slot 4. All names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -463,7 +463,7 @@
     },
     "match": {
       "bytes_sha256": "7adb51242fdaaf3a916e65673b6134a9deb71723ca76b7c9a1789e5753300b9e",
-      "inputs_sha256": "2f9c0e07a8659c8ade7b0df57633082a26cd8498f1cd7dde3cd15e265e7a8533"
+      "inputs_sha256": "283fb50c14a8a5306224c29767412746004328de6a3aba26c559d1d938acbd16"
     }
   },
   {
@@ -472,10 +472,10 @@
     "size": 95,
     "rebuilt_symbol": "?Unk_10e31910@UnkType_10e31910@@QAEXPAUUnkType_10e31910_Source@@HHH@Z",
     "inputs": [
-      "src/campaign_leaf_531910.cpp"
+      "src/campaign/lib/havok/hk_multi_object_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_531910.obj src/campaign_leaf_531910.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_multi_object_agent.obj src/campaign/lib/havok/hk_multi_object_agent.cpp",
     "identification": "Thiscall method at VA 0x10e31910: for every object in the array at 0x0c (count at 0x10), fills a four-word context (the first word of the matching pair in the list its first argument points to, the index, the argument's member at 0x08 and the argument itself) and passes it with the other three arguments to the object's virtual method at slot 2. All names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -487,7 +487,7 @@
     },
     "match": {
       "bytes_sha256": "62a4dc323f2516d71eb1d58c10cb269f28c1bffe8ba8546179a78dbdf2908516",
-      "inputs_sha256": "87c9f270e2d407a54e8a6d72322343cd617877146fa13ecfed553e75a6d53a2e"
+      "inputs_sha256": "dc4829a5ad775da9f47ed0dc95351ee6cd1a15c0816fdf8aa54affc94967d631"
     }
   },
   {
@@ -496,10 +496,10 @@
     "size": 100,
     "rebuilt_symbol": "?Unk_10e31970@UnkType_10e31970@@QAEXPAUUnkType_10e31970_Source@@HHHH@Z",
     "inputs": [
-      "src/campaign_leaf_531970.cpp"
+      "src/campaign/lib/havok/hk_multi_object_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_531970.obj src/campaign_leaf_531970.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_multi_object_agent.obj src/campaign/lib/havok/hk_multi_object_agent.cpp",
     "identification": "Thiscall method at VA 0x10e31970: for every object in the array at 0x0c (count at 0x10), fills a four-word context (the first word of the matching pair in the list its first argument points to, the index, the argument's member at 0x08 and the argument itself) and passes it with the other four arguments to the object's virtual method at slot 3. All names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -511,7 +511,7 @@
     },
     "match": {
       "bytes_sha256": "3ce6a7af799dcd7a82bea5989da23999d643f07430fa40ce9913a592fbb0cef1",
-      "inputs_sha256": "96c35e387105640904ec36911e1a5fbb138caf153186945c7b9178e0eb11ad02"
+      "inputs_sha256": "ac9e125ca866e6c75e6fe8770a7fddb1ef213f6f8c7d023682ad88c0d3e98ff9"
     }
   },
   {
@@ -520,10 +520,10 @@
     "size": 105,
     "rebuilt_symbol": "?Unk_10e319e0@UnkType_10e319e0@@QAEXPAUUnkType_10e319e0_Source@@HHPAUUnkType_10e319e0_Result@@@Z",
     "inputs": [
-      "src/campaign_leaf_5319e0.cpp"
+      "src/campaign/lib/havok/hk_multi_object_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_5319e0.obj src/campaign_leaf_5319e0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_multi_object_agent.obj src/campaign/lib/havok/hk_multi_object_agent.cpp",
     "identification": "Thiscall method at VA 0x10e319e0: for every object in the array at 0x0c (count at 0x10), fills a four-word context (the first word of the matching pair in the list its first argument points to, the index, the argument's member at 0x08 and the argument itself) and passes it with the other three arguments to the object's second virtual method, stopping once the byte at 0x04 of the last argument is set. All names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -535,7 +535,7 @@
     },
     "match": {
       "bytes_sha256": "99a432d36098b19cb9af28b73becac64eb8abcbfbeaf8098183c805b39249d2a",
-      "inputs_sha256": "d73ff2c748697a68574d0c7f9e9c35f0f8faaee24a505270baebe3b11c9134ad"
+      "inputs_sha256": "a5e766b4214e462526548c313eab76c3dac79ce7dffef8fc96e6eae43649a547"
     }
   },
   {
@@ -543,12 +543,12 @@
     "size": 55,
     "offset": 5446592,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "_collect_531bc0_1",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "_query_5338d0": {
         "va": 283326672,
@@ -562,7 +562,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x5338d0.",
     "match": {
       "bytes_sha256": "095edbbaea8f2de6e170d4a87a9cd1eeea4f80bbf7272ab0ca5988fd620b7d5b",
-      "inputs_sha256": "31143d26d72ea7fd10bf28c8339e9a9a7600267d32eaf0b283c3a791cb6a044e"
+      "inputs_sha256": "38ff742688bc3953a5d5f133e0d32d93c491cc0a60293bf681eda4dabae2fd54"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -578,13 +578,13 @@
     "size": 39,
     "offset": 5446656,
     "inputs": [
-      "src/campaign_physics_array_reserve.c",
+      "src/campaign/lib/havok/array_reserve.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@reserve_531c00@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_reserve.obj src/campaign_physics_array_reserve.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_reserve.obj src/campaign/lib/havok/array_reserve.c",
     "link_bindings": {
       "_grow": {
         "va": 283100096,
@@ -594,7 +594,7 @@
     "identification": "Aligned entry bounded by a previous return and INT3 padding. Grows capacity to the greater of the requested count and double the current capacity, using 4-byte elements. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "658481f31e3baa709fd0f5f3dd69950b278cd1bcc65eb187e54e3c75cdc258bf",
-      "inputs_sha256": "dc736d1dffcd73cc61cd90f1e318bf8586d4ea99a5e9cbb84cff34392a147715"
+      "inputs_sha256": "a92b739efecef792a8b6f31918bc67a0b82a65e41a5a9405cc81fad3704391bb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -610,13 +610,13 @@
     "size": 37,
     "offset": 5446704,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_531c30@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -626,7 +626,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 4-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "d47cb30c172d601f64754ebab20ad1587ff1b99aac997e5f21183d6b1d24d0a2",
-      "inputs_sha256": "5cc448e9d8440c6f53822adc5d44e150df4996936f72fee130dfd26dc993c99d"
+      "inputs_sha256": "0ab632fa8c1468bef67b89eab964e51182f8f742c8048eb6e2189bf1e76a2e07"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -642,13 +642,13 @@
     "size": 37,
     "offset": 5446752,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_531c60@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -658,7 +658,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 4-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "d47cb30c172d601f64754ebab20ad1587ff1b99aac997e5f21183d6b1d24d0a2",
-      "inputs_sha256": "683c4d6b8c57bcd376ed9cbfdc65feb8f5b9d22ffd0a033c211853cfcfad51b4"
+      "inputs_sha256": "6bebc4b0b7e3055d2aa3f19bf2255d359fdce0fececfe5c471ac71f3aae9c18f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -674,17 +674,17 @@
     "size": 24,
     "offset": 5446848,
     "inputs": [
-      "src/campaign_array_storage_binding.c",
+      "src/campaign/lib/havok/array_storage_binding.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@use_inline_4@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_storage_binding.obj src/campaign_array_storage_binding.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_binding.obj src/campaign/lib/havok/array_storage_binding.c",
     "identification": "Complete Campaign method at RVA 0x531cc0. Sets the data pointer to inline storage, saves the size, and marks the 4-element capacity as externally owned. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "2b40184ecee6943840ddcfa76913f5175a3b29eeff660254da99332cd6197b35",
-      "inputs_sha256": "425550594d664bcbc6c4ead33ad09e199a1ed792c8a3e668a68e10f385c2886d"
+      "inputs_sha256": "fe873a7c7bb0816a2cf94ef057234f1871f7fab1addeab0cd8d40b56c266bc23"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -700,13 +700,13 @@
     "size": 37,
     "offset": 5446880,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_531ce0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -716,7 +716,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 4-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "d47cb30c172d601f64754ebab20ad1587ff1b99aac997e5f21183d6b1d24d0a2",
-      "inputs_sha256": "cf0055b31a5c70437e4825529b621116d116f3deb9bc97fbf6599a292fb17e99"
+      "inputs_sha256": "69cd69d4b321b6f6b6a9a7b81b4366d24b4f0f3bfa35d244cb0d0424162191ff"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -732,13 +732,13 @@
     "size": 44,
     "offset": 5447520,
     "inputs": [
-      "src/campaign_embedded_array_cleanup.c",
+      "src/campaign/lib/havok/embedded_array_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@destroy_531f60@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_embedded_array_cleanup.obj src/campaign_embedded_array_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/embedded_array_cleanup.obj src/campaign/lib/havok/embedded_array_cleanup.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -752,7 +752,7 @@
     "identification": "Indexed destructor checks ownership of the array at offset 12, releases 4-byte elements and installs the base method table. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "defd6f6d65a5ca1f52c893a78e7f0a15040c21da7cb5fe88849352217d33b7fe",
-      "inputs_sha256": "0947c80aff5961e54897254639c650f1d5831ba2f00acd496e1399195326f758"
+      "inputs_sha256": "5b67279fc9c7e552a094a47bbd1285c857592ce9c20f572acd77e5a44f1a51fc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -768,13 +768,13 @@
     "size": 44,
     "offset": 5447568,
     "inputs": [
-      "src/campaign_embedded_array_cleanup.c",
+      "src/campaign/lib/havok/embedded_array_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@destroy_531f90@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_embedded_array_cleanup.obj src/campaign_embedded_array_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/embedded_array_cleanup.obj src/campaign/lib/havok/embedded_array_cleanup.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -788,7 +788,7 @@
     "identification": "Indexed destructor checks ownership of the array at offset 12, releases 4-byte elements and installs the base method table. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "defd6f6d65a5ca1f52c893a78e7f0a15040c21da7cb5fe88849352217d33b7fe",
-      "inputs_sha256": "0b06fcacda523d96332d0ae22c37b85ef224ec24e9a60fc0a4cf6343e4b1a5fc"
+      "inputs_sha256": "6ffb4309ad57e64ea3b7e61fc33542d323dc5ccc0dce4ba722bf946b19f1163d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -804,12 +804,12 @@
     "size": 57,
     "offset": 5447728,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@collect_532030_1@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "@query_531910@20": {
         "va": 283318544,
@@ -823,7 +823,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x531910.",
     "match": {
       "bytes_sha256": "00273f974eb242045fc912607ec4bfb618559cba7bcacf5a13d006e49e15953b",
-      "inputs_sha256": "acbdb687228867998ee7dc03900e4659b0dd11e461c08493103585efc0235915"
+      "inputs_sha256": "bdd8ea38ef05b5f728fcdbceb1b1f2d41557ef881e8d3725ab823467fca98c15"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -839,11 +839,11 @@
     "size": 102,
     "offset": 5447792,
     "inputs": [
-      "src/campaign_reversed_contacts.c"
+      "src/campaign/lib/havok/reversed_collision_agents.c"
     ],
     "rebuilt_symbol": "@collide_reversed@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_reversed_contacts.obj src/campaign_reversed_contacts.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/reversed_collision_agents.obj src/campaign/lib/havok/reversed_collision_agents.c",
     "link_bindings": {
       "@collide@20": {
         "va": 283318448,
@@ -853,7 +853,7 @@
     "identification": "Aligned reversed collision method at RVA 0x532070; captures initial count, swaps pair arguments, and negates four floats in each new 48-byte contact. Full body ends in ret 16. The local type name ContactOutput is analyst-invented; it describes the wrapper holding the contact array.",
     "match": {
       "bytes_sha256": "4c53532bfe882057dbf6a5a108456e43d64e28a39be9baa47dad5c57073d5bd0",
-      "inputs_sha256": "16c1cd4204b47a2a24dbfbfd2f3e4a329bf260da2c37563fa7343f4aa0dad174"
+      "inputs_sha256": "0e23a60007e17cd723de866ef6903e2ef72c782fcc1274913cf3e1c72c60cdcb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -869,13 +869,13 @@
     "size": 74,
     "offset": 5447936,
     "inputs": [
-      "src/campaign_physics_array_release.c",
+      "src/campaign/lib/havok/array_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_532100@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_release.obj src/campaign_physics_array_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/lib/havok/array_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -889,7 +889,7 @@
     "identification": "Read-only method pointer at RVA 0x84b0a8. Releases owned storage at member offset 12 for 4-byte elements before checking the deletion flag. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "e2f24e301655b6f269e87d52323630d817a0b12199387a4f0a4a832d705bf81a",
-      "inputs_sha256": "edb7588e2fa80cbb8cff7850c9086e9f36874246f8cf2c994d381c324984aa08"
+      "inputs_sha256": "a2af27f6196de13920e6ada82a31119655565af94b3a319c7ca195cfc1efc0bc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -905,13 +905,13 @@
     "size": 74,
     "offset": 5448080,
     "inputs": [
-      "src/campaign_physics_array_release.c",
+      "src/campaign/lib/havok/array_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_532190@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_release.obj src/campaign_physics_array_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/lib/havok/array_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -925,7 +925,7 @@
     "identification": "Read-only method pointer at RVA 0x84b088. Releases owned storage at member offset 12 for 4-byte elements before checking the deletion flag. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "e2f24e301655b6f269e87d52323630d817a0b12199387a4f0a4a832d705bf81a",
-      "inputs_sha256": "d380d1beaa166fcff6ddc3a2f0e59bd659a88fa81c6af678ee1b9a4ae1052f1d"
+      "inputs_sha256": "85feceebb89ea8e004d94087990bef237658db14421512e59e51ad533dba6051"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -941,11 +941,11 @@
     "size": 40,
     "offset": 5448480,
     "inputs": [
-      "src/campaign_pool_deletion.c"
+      "src/campaign/lib/havok/pool_deletion.c"
     ],
     "rebuilt_symbol": "@delete_pool_532320@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_pool_deletion.obj src/campaign_pool_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pool_deletion.obj src/campaign/lib/havok/pool_deletion.c",
     "link_bindings": {
       "_pool": {
         "va": 288469976,
@@ -959,7 +959,7 @@
     "identification": "The read-only pointer at RVA 0x84b0c8 resolves to this complete deleting destructor. The release uses the unsigned short at receiver offset four and allocation kind 26.",
     "match": {
       "bytes_sha256": "d1a7364a68df83bef6c1b6428a46536b8df8ed35dcb7ab5ab7d9f8dfdf831672",
-      "inputs_sha256": "5140cc9e23d95dd635c5b170bff91dbd89dc912d14cd0e506436c33618991f02"
+      "inputs_sha256": "a19080e8ce8d9948ae4e54fb2af84d55a54e8f4110e2a05ec356bb484f425d74"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -976,10 +976,10 @@
     "size": 109,
     "rebuilt_symbol": "?Unk_10e32390@@YAXPAVUnkType_10e32390_Dispatcher@@@Z",
     "inputs": [
-      "src/campaign_leaf_532390.cpp"
+      "src/campaign/lib/havok/hk_transform_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_532390.obj src/campaign_leaf_532390.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_transform_agent.obj src/campaign/lib/havok/hk_transform_agent.cpp",
     "identification": "Cdecl function at VA 0x10e32390: registers two sets of four handler functions with the object it is given (method at VA 0x10e38960), one for the pair of kinds (0xa, -1) and one for (-1, 0xa). guess: fills the pairwise dispatch tables. The handlers' signatures are not recovered; all names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1029,7 +1029,7 @@
     },
     "match": {
       "bytes_sha256": "4bda69143575ce5ceca28ebc430b7d3d4855f24c7e362c8b274fbcb7e87b9b54",
-      "inputs_sha256": "c20b9316000d50afba00cf3792e956d8311685727bd1ad29395014b40f145cd8"
+      "inputs_sha256": "c97bcca0763fd729dcb17a50ad2c435bc4332726df07388cc7818c7ac4a49494"
     }
   },
   {
@@ -1038,10 +1038,10 @@
     "size": 77,
     "rebuilt_symbol": "?Unk_10e326a0@@YAXPAVUnkType_10e326a0_Dispatcher@@@Z",
     "inputs": [
-      "src/campaign_leaf_5326a0.cpp"
+      "src/campaign/lib/havok/hk_transform_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_5326a0.obj src/campaign_leaf_5326a0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_transform_agent.obj src/campaign/lib/havok/hk_transform_agent.cpp",
     "identification": "Cdecl function at VA 0x10e326a0: registers one set of four handler functions with the object it is given (method at VA 0x10e38960) for both orders of the pair of kinds (0x16, -1). guess: fills the pairwise dispatch tables. The handlers' signatures are not recovered; all names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1075,7 +1075,7 @@
     },
     "match": {
       "bytes_sha256": "68fcdd4d2045de2494978546cc1f537c3228c24eb1b10a5c30619139e0f99693",
-      "inputs_sha256": "3681ae8a2617d61060b698e0dc2affb15de69bd5e83309fd3de061d3800162f6"
+      "inputs_sha256": "e6db02b2782fc48dfd7cb063e91d942a239bf63fd37a9a22c332ed397f12626a"
     }
   },
   {
@@ -1083,11 +1083,11 @@
     "size": 41,
     "offset": 5449456,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_5326f0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -1101,7 +1101,7 @@
     "identification": "Read-only method pointer at RVA 0x84b0e8. Restores the base table, conditionally releases the receiver with the stored allocation size and category 26, then returns the receiver.",
     "match": {
       "bytes_sha256": "40532e88fae15ba585504110416d0b530f415aa9f09b43f4576e44755dcb092f",
-      "inputs_sha256": "29fb83b9c4e14f28ccda3ce876f1dad9a9145e44096ae5d8be8c1fd4adf35053"
+      "inputs_sha256": "e7813cdbf5959421ce515ce5d4f07305ee797f22a6ec4c1dac9a103fb91a2b48"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1118,10 +1118,10 @@
     "size": 21,
     "rebuilt_symbol": "?Unk_10e32720@UnkType_10e32720@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_532720.cpp"
+      "src/campaign/lib/havok/hk_transform_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_532720.obj src/campaign_leaf_532720.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_transform_agent.obj src/campaign/lib/havok/hk_transform_agent.cpp",
     "identification": "Thiscall method at VA 0x10e32720: calls the sixth virtual method of the object at 0x0c, then deletes this object through its virtual destructor. The class and method names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1133,7 +1133,7 @@
     },
     "match": {
       "bytes_sha256": "8016951bb877989973ebfc94a86e00f32cd231e0f43bdefc70a4806a07ab88eb",
-      "inputs_sha256": "e5a55291d54f57acbb24974af134e4ba052d16514f4efc8a50b977974de3ea9a"
+      "inputs_sha256": "5e9c6481f79338fae14093b059973311b1c7ca69fc151a97ead766352792ac09"
     }
   },
   {
@@ -1141,12 +1141,12 @@
     "size": 55,
     "offset": 5451072,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "_collect_532d40_1",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "_query_532a60": {
         "va": 283322976,
@@ -1160,7 +1160,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x532a60.",
     "match": {
       "bytes_sha256": "c9594e20e72aa16af0549389378042e98a8a0c3a7eaa76885beff96dfb41eb97",
-      "inputs_sha256": "bb9c58c24a7e1321a77562677f0c23db1311ea1b79a6ed0e5d18c5065770b7d6"
+      "inputs_sha256": "2391d7422729bddc477e7f1899c77615f35441d6d18054e96591def0b7802554"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1176,11 +1176,11 @@
     "size": 41,
     "offset": 5451488,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_532ee0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -1194,7 +1194,7 @@
     "identification": "Read-only method pointer at RVA 0x84b10c. Restores the base table, conditionally releases the receiver with the stored allocation size and category 26, then returns the receiver.",
     "match": {
       "bytes_sha256": "40532e88fae15ba585504110416d0b530f415aa9f09b43f4576e44755dcb092f",
-      "inputs_sha256": "f061b36fc56c5d0a4e0f3b330d660e1fea942499d304f7388478c91a7a7b6a39"
+      "inputs_sha256": "f70a55825bdf4c3b56f3e9f9a94bf396b8412dce2f15951ac94d941249bfc195"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1210,12 +1210,12 @@
     "size": 57,
     "offset": 5452272,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@collect_5331f0_1@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "@query_5329c0@20": {
         "va": 283322816,
@@ -1229,7 +1229,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x5329c0.",
     "match": {
       "bytes_sha256": "72ac1ef4453400291d66b21c47dc9f96d8625aa7e0cdf349416ef66f3a31a68c",
-      "inputs_sha256": "f245a7dfaee42aaaadcda897e82b0b1680c1ba44b63c8673d89de9d9382fd4e4"
+      "inputs_sha256": "cc441b7298da127aca35e95ca2d277d8bca8f533d41f304bfcb5c96749afd9e5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1245,11 +1245,11 @@
     "size": 102,
     "offset": 5452336,
     "inputs": [
-      "src/campaign_reversed_contacts.c"
+      "src/campaign/lib/havok/reversed_collision_agents.c"
     ],
     "rebuilt_symbol": "@collide_reversed@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_reversed_contacts.obj src/campaign_reversed_contacts.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/reversed_collision_agents.obj src/campaign/lib/havok/reversed_collision_agents.c",
     "link_bindings": {
       "@collide@20": {
         "va": 283322288,
@@ -1259,7 +1259,7 @@
     "identification": "Aligned reversed collision method at RVA 0x533230; captures initial count, swaps pair arguments, and negates four floats in each new 48-byte contact. Full body ends in ret 16. The local type name ContactOutput is analyst-invented; it describes the wrapper holding the contact array.",
     "match": {
       "bytes_sha256": "6d116d00b622ca89e5b9bdf52f545e4a005eddcc64988f6c2f7d3b774eec9123",
-      "inputs_sha256": "b0b8dd5ef4a7c5dc3800f68249fe67893a64facfd9f98ba1321bdf0759962d34"
+      "inputs_sha256": "e9bf9b4ca6cdc74ec6c521b732c4eea6d9cddfe867e7e86fd70f8d79397db52b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1275,11 +1275,11 @@
     "size": 41,
     "offset": 5452480,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_5332c0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -1293,7 +1293,7 @@
     "identification": "Read-only method pointer at RVA 0x84b12c. Restores the base table, conditionally releases the receiver with the stored allocation size and category 26, then returns the receiver.",
     "match": {
       "bytes_sha256": "40532e88fae15ba585504110416d0b530f415aa9f09b43f4576e44755dcb092f",
-      "inputs_sha256": "f65c615e734dcdef96dbd2100ef3dc085a054fbd082fef1d4799a1e8c4f2b8f0"
+      "inputs_sha256": "7073970051ef7acb64b4959ce1522eb4bbf4f44d3ec8d21132cd9f5311b986aa"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1309,11 +1309,11 @@
     "size": 41,
     "offset": 5452736,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_5333c0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -1327,7 +1327,7 @@
     "identification": "Read-only method pointer at RVA 0x84b14c. Restores the base table, conditionally releases the receiver with the stored allocation size and category 26, then returns the receiver.",
     "match": {
       "bytes_sha256": "40532e88fae15ba585504110416d0b530f415aa9f09b43f4576e44755dcb092f",
-      "inputs_sha256": "5e2984ff75d275b7edf6801db5931fdb9b94df8d4d0f8cf3ddb98da72fe856af"
+      "inputs_sha256": "c512ced656e7c77d45824268180cd02555477b2d4edb98dc0fe657d78bd47073"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1344,10 +1344,10 @@
     "size": 109,
     "rebuilt_symbol": "?Unk_10e335c0@@YAXPAVUnkType_10e335c0_Dispatcher@@@Z",
     "inputs": [
-      "src/campaign_leaf_5335c0.cpp"
+      "src/campaign/lib/havok/hk_shape_collection_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_5335c0.obj src/campaign_leaf_5335c0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_shape_collection_agent.obj src/campaign/lib/havok/hk_shape_collection_agent.cpp",
     "identification": "Cdecl function at VA 0x10e335c0: registers two sets of four handler functions with the object it is given (method at VA 0x10e38960), one for the pair of kinds (-1, 0x15) and one for (0x15, -1). guess: fills the pairwise dispatch tables. The handlers' signatures are not recovered; all names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1397,7 +1397,7 @@
     },
     "match": {
       "bytes_sha256": "7bb65d27eee1dffb223df81646510d4e618cf2ade70e0c0e01de71028e74c47e",
-      "inputs_sha256": "3d9b6bf9d62bd9b50d15f7f7b945d61f0c5d7341165b7fc6608ef3fab2cfe557"
+      "inputs_sha256": "78eec652eaa447d9e8e76878ea04247f98a4f4b0cdf35caedf94921ea331bd8a"
     }
   },
   {
@@ -1405,17 +1405,17 @@
     "size": 31,
     "offset": 5453456,
     "inputs": [
-      "src/campaign_array_storage_binding.c",
+      "src/campaign/lib/havok/array_storage_binding.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@use_buffer@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_storage_binding.obj src/campaign_array_storage_binding.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_binding.obj src/campaign/lib/havok/array_storage_binding.c",
     "identification": "Complete Campaign method at RVA 0x533690. Sets the data pointer and size, and marks the supplied capacity as externally owned. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "b87abc9aa220dba7b3a9c8741ecd0fc59ecb279624b5e472d975b8f04d3f1abd",
-      "inputs_sha256": "0ca7976af0e58d4e77af606b51897b3038c49d1142d9ac3ebf4193843261e6d3"
+      "inputs_sha256": "f8f47fad936dee1b0aa3743278c84ce6070417dd03dd56e6df6b26905cdcd011"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1431,11 +1431,11 @@
     "size": 30,
     "offset": 5453504,
     "inputs": [
-      "src/campaign_physics_buffer_release.c"
+      "src/campaign/lib/havok/buffer_release.c"
     ],
     "rebuilt_symbol": "_release_5336c0",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_buffer_release.obj src/campaign_physics_buffer_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/buffer_release.obj src/campaign/lib/havok/buffer_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -1445,7 +1445,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Releases the supplied buffer through allocator slot five using count times 8 bytes and the caller-supplied category.",
     "match": {
       "bytes_sha256": "8591106efeacd23f84f74842782a9cc18ad322a64c4deb4a43eb04f7d49ec29c",
-      "inputs_sha256": "7cd4bdb0ea27f9d59f150b8e27f7c10e30dc99d87f6ff4c0892a4e57e8da51f6"
+      "inputs_sha256": "b76685b36cbde6049a1793febc2743d0294010f60d9b9d15465f030eb8e57f55"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1461,13 +1461,13 @@
     "size": 39,
     "offset": 5455312,
     "inputs": [
-      "src/campaign_physics_array_reserve.c",
+      "src/campaign/lib/havok/array_reserve.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@reserve_533dd0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_reserve.obj src/campaign_physics_array_reserve.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_reserve.obj src/campaign/lib/havok/array_reserve.c",
     "link_bindings": {
       "_grow": {
         "va": 283100096,
@@ -1477,7 +1477,7 @@
     "identification": "Aligned entry bounded by a previous return and INT3 padding. Grows capacity to the greater of the requested count and double the current capacity, using 8-byte elements. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "e7f977157fa228c949cfd72b1bd1a18e051a794e6ef20e9ad8940beab7b706af",
-      "inputs_sha256": "654b9c996071bf52c7eb5b8cac3226379a28e23296e6af83db58ebe16f012ec3"
+      "inputs_sha256": "7388a7acf4719f2bb1d20367a6629213f6d1a97b24ee26b5fb3241e233e5e4ff"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1493,13 +1493,13 @@
     "size": 37,
     "offset": 5455408,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_533e30@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -1509,7 +1509,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 8-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "d0048e1a68d64fb61162ccef11ac2688db0ad9fe574bc40c82c46f4fff1c7104",
-      "inputs_sha256": "f890ca50e40140e9a0ec42c2b696b9c9817fee046977f974e2e7158e38dfc33f"
+      "inputs_sha256": "9bbd522620c652c1abbb4c9f9d57a085736560e109a43636bba9a0209edee3fb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1525,13 +1525,13 @@
     "size": 37,
     "offset": 5455888,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_534010@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -1541,7 +1541,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 8-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "d0048e1a68d64fb61162ccef11ac2688db0ad9fe574bc40c82c46f4fff1c7104",
-      "inputs_sha256": "7e875084f91fe29a135958bd31b85fc0c4b6096d952b79e22568fe4249cb49e4"
+      "inputs_sha256": "c23f1e8a9a367c1eef46d1b14687a22c7a8e2463b0c884f0aafaa69fe3fc2d95"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1557,17 +1557,17 @@
     "size": 24,
     "offset": 5455936,
     "inputs": [
-      "src/campaign_array_storage_binding.c",
+      "src/campaign/lib/havok/array_storage_binding.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@use_inline_4@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_storage_binding.obj src/campaign_array_storage_binding.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_binding.obj src/campaign/lib/havok/array_storage_binding.c",
     "identification": "Complete Campaign method at RVA 0x534040. Sets the data pointer to inline storage, saves the size, and marks the 4-element capacity as externally owned. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "2b40184ecee6943840ddcfa76913f5175a3b29eeff660254da99332cd6197b35",
-      "inputs_sha256": "0e812d5576c5ac782049663f95350cc17597cdb96fc681fb0ab73d73ed4ae70b"
+      "inputs_sha256": "628c65a47a4c1f53eb51f3b69b1b632461238f836a6d9b13bf2fbf06cf0bac27"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1583,13 +1583,13 @@
     "size": 37,
     "offset": 5455968,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_534060@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -1599,7 +1599,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 8-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "d0048e1a68d64fb61162ccef11ac2688db0ad9fe574bc40c82c46f4fff1c7104",
-      "inputs_sha256": "46671c99f3c04a2aae7bfd03a1de4a3f018a2813e954b6cecbf0b1091fdbbeb9"
+      "inputs_sha256": "229cba88d460319807f49b2ac88bb4c20bc00e33240a796f2eb3d11f10f6c6cd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1615,13 +1615,13 @@
     "size": 44,
     "offset": 5456384,
     "inputs": [
-      "src/campaign_embedded_array_cleanup.c",
+      "src/campaign/lib/havok/embedded_array_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@destroy_534200@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_embedded_array_cleanup.obj src/campaign_embedded_array_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/embedded_array_cleanup.obj src/campaign/lib/havok/embedded_array_cleanup.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -1635,7 +1635,7 @@
     "identification": "Indexed destructor checks ownership of the array at offset 12, releases 8-byte elements and installs the base method table. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "59096bd1e0e14a13f587934c45ff8ec82eb4891077be32c46cc6fb59bbb0d73f",
-      "inputs_sha256": "48c098c38f2ea67bca9fe304b6a4fac3ec42ff6283fb270f6daed649d00a6e70"
+      "inputs_sha256": "177fad8e88358f00dbd641305da3bff53860a72cb10ceff5e3eba8b3075272e0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1651,13 +1651,13 @@
     "size": 44,
     "offset": 5456432,
     "inputs": [
-      "src/campaign_embedded_array_cleanup.c",
+      "src/campaign/lib/havok/embedded_array_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@destroy_534230@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_embedded_array_cleanup.obj src/campaign_embedded_array_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/embedded_array_cleanup.obj src/campaign/lib/havok/embedded_array_cleanup.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -1671,7 +1671,7 @@
     "identification": "Indexed destructor checks ownership of the array at offset 12, releases 8-byte elements and installs the base method table. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "59096bd1e0e14a13f587934c45ff8ec82eb4891077be32c46cc6fb59bbb0d73f",
-      "inputs_sha256": "472a22e2c4f8e3c44ca8fb8252fa986fa35eb5b170a96a99501f1fb809549a31"
+      "inputs_sha256": "d643e4a4f78ef5d94cdda489a7a65b35a8ce61dc476e31250512e34c0e8d4cc9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1687,12 +1687,12 @@
     "size": 57,
     "offset": 5456592,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@collect_5342d0_1@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "@query_5337f0@20": {
         "va": 283326448,
@@ -1706,7 +1706,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x5337f0.",
     "match": {
       "bytes_sha256": "6f89c3dfbb35abbe0b1ff1e4a15ffbaff28f2eecbd91f892a773f9e461bc14eb",
-      "inputs_sha256": "b65e13109ad9e3bad8b99a4e6688f5a81d82d27c0ac7b2272599baa562f450cd"
+      "inputs_sha256": "36f5f0fd89cd8a848497d7d963fd30e5d8e05536db12db1474029d75a4cffb23"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1722,11 +1722,11 @@
     "size": 102,
     "offset": 5456656,
     "inputs": [
-      "src/campaign_reversed_contacts.c"
+      "src/campaign/lib/havok/reversed_collision_agents.c"
     ],
     "rebuilt_symbol": "@collide_reversed@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_reversed_contacts.obj src/campaign_reversed_contacts.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/reversed_collision_agents.obj src/campaign/lib/havok/reversed_collision_agents.c",
     "link_bindings": {
       "@collide@20": {
         "va": 283326224,
@@ -1736,7 +1736,7 @@
     "identification": "Aligned reversed collision method at RVA 0x534310; captures initial count, swaps pair arguments, and negates four floats in each new 48-byte contact. Full body ends in ret 16. The local type name ContactOutput is analyst-invented; it describes the wrapper holding the contact array.",
     "match": {
       "bytes_sha256": "a65d76d9989a5a4bfb84aee12295edf36fb409d2e70b17272b24d14d24889a11",
-      "inputs_sha256": "55ad99a9efd0566552366a51d961654abe984cc57843e5f2431e260cdfdbcdb9"
+      "inputs_sha256": "97c547dae6815eddcca47e444cd74e16bd22a5c79eb152c4201db5c7368c33a7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1752,13 +1752,13 @@
     "size": 74,
     "offset": 5456800,
     "inputs": [
-      "src/campaign_physics_array_release.c",
+      "src/campaign/lib/havok/array_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_5343a0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_release.obj src/campaign_physics_array_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/lib/havok/array_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -1772,7 +1772,7 @@
     "identification": "Read-only method pointer at RVA 0x84b1a4. Releases owned storage at member offset 12 for 8-byte elements before checking the deletion flag. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "c9cc3facca828ac9ee7130c8bec733d48ad8de03ee0f91b4552c0998239bed0e",
-      "inputs_sha256": "8e95dc3657b84fcadb2031441b0f3f41a9878f26fcdf90373e1e369b05880062"
+      "inputs_sha256": "98ac798f54032da29ce7bfce0a91093ad311edb8e1efeeac795f9ad3a8175756"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1788,13 +1788,13 @@
     "size": 74,
     "offset": 5456944,
     "inputs": [
-      "src/campaign_physics_array_release.c",
+      "src/campaign/lib/havok/array_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_534430@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_release.obj src/campaign_physics_array_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/lib/havok/array_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -1808,7 +1808,7 @@
     "identification": "Read-only method pointer at RVA 0x84b184. Releases owned storage at member offset 12 for 8-byte elements before checking the deletion flag. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "c9cc3facca828ac9ee7130c8bec733d48ad8de03ee0f91b4552c0998239bed0e",
-      "inputs_sha256": "374ec26b3e3fb3ba86c76df688a1d67c84041205b658916174191d805e3db7cf"
+      "inputs_sha256": "da46af319f73f46763aa8de43c8e54f2f69325b2a9a577aedf358b01172db5d2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1824,11 +1824,11 @@
     "size": 40,
     "offset": 5457344,
     "inputs": [
-      "src/campaign_pool_deletion.c"
+      "src/campaign/lib/havok/pool_deletion.c"
     ],
     "rebuilt_symbol": "@delete_pool_5345c0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_pool_deletion.obj src/campaign_pool_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pool_deletion.obj src/campaign/lib/havok/pool_deletion.c",
     "link_bindings": {
       "_pool": {
         "va": 288469976,
@@ -1842,7 +1842,7 @@
     "identification": "The read-only pointer at RVA 0x84b1c4 resolves to this complete deleting destructor. The release uses the unsigned short at receiver offset four and allocation kind 26.",
     "match": {
       "bytes_sha256": "d1a7364a68df83bef6c1b6428a46536b8df8ed35dcb7ab5ab7d9f8dfdf831672",
-      "inputs_sha256": "2ffdf7aa64f2bf8740648075a0192ba59657b9c5c0f5e0b7284ed5a49464eb62"
+      "inputs_sha256": "170c9a6d902d327a6ae86e4c9741e2a3eb2bfec452542b3a237c5e5de2b679ef"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1859,10 +1859,10 @@
     "size": 109,
     "rebuilt_symbol": "?Unk_10e34630@@YAXPAVUnkType_10e34630_Dispatcher@@@Z",
     "inputs": [
-      "src/campaign_leaf_534630.cpp"
+      "src/campaign/lib/havok/hk_mopp_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_534630.obj src/campaign_leaf_534630.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_mopp_agent.obj src/campaign/lib/havok/hk_mopp_agent.cpp",
     "identification": "Cdecl function at VA 0x10e34630: registers two sets of four handler functions with the object it is given (method at VA 0x10e38960), one for the pair of kinds (-1, 2) and one for (2, -1). guess: fills the pairwise dispatch tables. The handlers' signatures are not recovered; all names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1912,7 +1912,7 @@
     },
     "match": {
       "bytes_sha256": "6db434fd51eb2f894fb381b82ff226b8e5b942b7060a828879d111b2fbf50acb",
-      "inputs_sha256": "31ef06179c0e7a2a5cd0c319c24c1e37f0b9c58c768ef922616550b6fc78baee"
+      "inputs_sha256": "a05540190c0b8ba304fa7b79444b0ab2704c83c46f29d8388c273c4610256e7b"
     }
   },
   {
@@ -1920,12 +1920,12 @@
     "size": 55,
     "offset": 5457712,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "_collect_534730_1",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "_query_5375c0": {
         "va": 283342272,
@@ -1939,7 +1939,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x5375c0.",
     "match": {
       "bytes_sha256": "ffb3cd4df0b3f88a542ca0124bbaf3b82205fa6901319e7f31e38c891cfa3f99",
-      "inputs_sha256": "5a1f806294d713036199c1aba146a0bb1a17a43762c3ffb97842d08c0e9513f7"
+      "inputs_sha256": "193a55dbe39a62ba263c985ca877cbcc3aa08396b86ee05287f958859d9440df"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1955,13 +1955,13 @@
     "size": 53,
     "offset": 5458288,
     "inputs": [
-      "src/campaign_embedded_array_cleanup.c",
+      "src/campaign/lib/havok/embedded_array_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@destroy_534970@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_embedded_array_cleanup.obj src/campaign_embedded_array_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/embedded_array_cleanup.obj src/campaign/lib/havok/embedded_array_cleanup.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -1979,7 +1979,7 @@
     "identification": "Indexed destructor checks ownership of the array at offset 12, releases 12-byte elements and installs the base method table. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "5455b10df6de3322f9fa436552790a7c094583b659b5b8ee6329e95145748b98",
-      "inputs_sha256": "faebee9a5a1b21702ac2175fa5c738ca944e41a0f645cfdd1b65785311f9c53b"
+      "inputs_sha256": "5a74011bece49a221f92689cf1dd00ed54850697bdc9b6c05103fc71b265204f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1995,13 +1995,13 @@
     "size": 53,
     "offset": 5458352,
     "inputs": [
-      "src/campaign_embedded_array_cleanup.c",
+      "src/campaign/lib/havok/embedded_array_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@destroy_5349b0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_embedded_array_cleanup.obj src/campaign_embedded_array_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/embedded_array_cleanup.obj src/campaign/lib/havok/embedded_array_cleanup.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -2019,7 +2019,7 @@
     "identification": "Indexed destructor checks ownership of the array at offset 12, releases 12-byte elements and installs the base method table. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "5455b10df6de3322f9fa436552790a7c094583b659b5b8ee6329e95145748b98",
-      "inputs_sha256": "a73b9b972a5a32aac8ad5c2d7e899963e75515c081f1bf5a47c8c4c1e36be22c"
+      "inputs_sha256": "6302158b313859e0480b42bf0d031fff0c67e5bc774a73cd2c9e4e33ec141788"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2035,12 +2035,12 @@
     "size": 57,
     "offset": 5458544,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@collect_534a70_1@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "@query_5374b0@20": {
         "va": 283342000,
@@ -2054,7 +2054,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x5374b0.",
     "match": {
       "bytes_sha256": "c84430930da3932aa73ac6bae5c8c9bfb92cffa827d4004e5b16d02fd906a4e4",
-      "inputs_sha256": "c19ac97a319e1a176b8fbfc0456ded4f51c7e4abfccfbe75a3325f1693235d53"
+      "inputs_sha256": "b183984b0c137dfbf4cba58d10db46440136c7e6a48484868bc88e742caaa631"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2070,11 +2070,11 @@
     "size": 102,
     "offset": 5458608,
     "inputs": [
-      "src/campaign_reversed_contacts.c"
+      "src/campaign/lib/havok/reversed_collision_agents.c"
     ],
     "rebuilt_symbol": "@collide_reversed@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_reversed_contacts.obj src/campaign_reversed_contacts.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/reversed_collision_agents.obj src/campaign/lib/havok/reversed_collision_agents.c",
     "link_bindings": {
       "@collide@20": {
         "va": 283341008,
@@ -2084,7 +2084,7 @@
     "identification": "Aligned reversed collision method at RVA 0x534ab0; captures initial count, swaps pair arguments, and negates four floats in each new 48-byte contact. Full body ends in ret 16. The local type name ContactOutput is analyst-invented; it describes the wrapper holding the contact array.",
     "match": {
       "bytes_sha256": "32115f9a5e83d4eb2b9f9cbb575002ed2fdaa3722e8fdf598155221af8c704a5",
-      "inputs_sha256": "95137f2c411bda813117c167254f3d45654d34716d26fac1dcb18218de40860f"
+      "inputs_sha256": "955977d0f0d876134b9fe17034564785d04295f2c5574bdd9907a7c47b92f8d6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2100,13 +2100,13 @@
     "size": 83,
     "offset": 5458720,
     "inputs": [
-      "src/campaign_physics_array_release.c",
+      "src/campaign/lib/havok/array_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_534b20@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_release.obj src/campaign_physics_array_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/lib/havok/array_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -2124,7 +2124,7 @@
     "identification": "Read-only method pointer at RVA 0x84b210. Releases owned storage at member offset 12 for 12-byte elements before checking the deletion flag. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "0fde202d5d75c57f4532e19c25a2bedf813107fa3cef1609ec5064d4d6845f05",
-      "inputs_sha256": "8c0882ce7e1d9f5c12eddb04498ce372f8b65e825e759ea8932e00e252681b47"
+      "inputs_sha256": "e49dfb7dd881c9943316aca22d554566061ee9bb073d4bcd257fe6520afc68de"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2140,13 +2140,13 @@
     "size": 83,
     "offset": 5459088,
     "inputs": [
-      "src/campaign_physics_array_release.c",
+      "src/campaign/lib/havok/array_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_534c90@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_release.obj src/campaign_physics_array_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/lib/havok/array_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -2164,7 +2164,7 @@
     "identification": "Read-only method pointer at RVA 0x84b1f0. Releases owned storage at member offset 12 for 12-byte elements before checking the deletion flag. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "0fde202d5d75c57f4532e19c25a2bedf813107fa3cef1609ec5064d4d6845f05",
-      "inputs_sha256": "b9d33e4977ce38209ba26720a9912bf3efca669a2eda7a4628e6a242d46cd7bb"
+      "inputs_sha256": "b5d1599a39accde1a94e05fafbffafee3363a42ef882a88690bb948808c6aaf7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2180,11 +2180,11 @@
     "size": 40,
     "offset": 5459488,
     "inputs": [
-      "src/campaign_pool_deletion.c"
+      "src/campaign/lib/havok/pool_deletion.c"
     ],
     "rebuilt_symbol": "@delete_pool_534e20@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_pool_deletion.obj src/campaign_pool_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pool_deletion.obj src/campaign/lib/havok/pool_deletion.c",
     "link_bindings": {
       "_pool": {
         "va": 288469976,
@@ -2198,7 +2198,7 @@
     "identification": "The read-only pointer at RVA 0x84b230 resolves to this complete deleting destructor. The release uses the unsigned short at receiver offset four and allocation kind 26.",
     "match": {
       "bytes_sha256": "6b29546943017d5a5aa18e8cec693bfad065ee7d4c4e665da1d2a2e491093e41",
-      "inputs_sha256": "7b69a065f5cb245c84d42f6af7878d3906a8513c09953c8f4a6b580d933d126e"
+      "inputs_sha256": "ffebe2ce860d7138a34bd845ce1ba23663148175f37b2b402479e4afcf816dfd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2214,17 +2214,17 @@
     "size": 23,
     "offset": 5459952,
     "inputs": [
-      "src/campaign_empty_physics_array.c",
+      "src/campaign/lib/havok/array_initialize_empty.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@initialize_array@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_empty_physics_array.obj src/campaign_empty_physics_array.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_initialize_empty.obj src/campaign/lib/havok/array_initialize_empty.c",
     "identification": "Aligned entry bounded by a previous return and compiler padding. Initializes a physics array with a null buffer, zero count and the high capacity bit set. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "82830a7097035643fa51b56e948587147e0e537510d4c0e154c0e73ec5871934",
-      "inputs_sha256": "84fcb53072f018d28632e524ca42c20b87f46b904cb94b996b255063a2dc7969"
+      "inputs_sha256": "99d3b01802bcfa54104ab0a28884c11e6d4c3b4d8a21b892922bff0db1e6c425"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2240,17 +2240,17 @@
     "size": 31,
     "offset": 5460128,
     "inputs": [
-      "src/campaign_array_storage_binding.c",
+      "src/campaign/lib/havok/array_storage_binding.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@use_buffer@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_storage_binding.obj src/campaign_array_storage_binding.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_binding.obj src/campaign/lib/havok/array_storage_binding.c",
     "identification": "Complete Campaign method at RVA 0x5350a0. Sets the data pointer and size, and marks the supplied capacity as externally owned. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "b87abc9aa220dba7b3a9c8741ecd0fc59ecb279624b5e472d975b8f04d3f1abd",
-      "inputs_sha256": "84a61af35d38733ae1dc0664e489a2ffb16f63715904a8d14c2503d4646da00b"
+      "inputs_sha256": "7fc03c79ab2c15cd1f141f743b5f85a29f02444aa15495335d5bbde247f44a6d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2266,13 +2266,13 @@
     "size": 39,
     "offset": 5460304,
     "inputs": [
-      "src/campaign_physics_array_reserve.c",
+      "src/campaign/lib/havok/array_reserve.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@reserve_535150@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_reserve.obj src/campaign_physics_array_reserve.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_reserve.obj src/campaign/lib/havok/array_reserve.c",
     "link_bindings": {
       "_grow": {
         "va": 283100096,
@@ -2282,7 +2282,7 @@
     "identification": "Aligned entry bounded by a previous return and INT3 padding. Grows capacity to the greater of the requested count and double the current capacity, using 12-byte elements. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "8a437f10a096eb6a096023ca64a56a79e45f61192dbf919c646155013a9818e8",
-      "inputs_sha256": "79ef86cdabc668a28de9873d6236e112bbe9200e5868e60d88a6869886527b17"
+      "inputs_sha256": "c23c5c8c0befb7656d5d8d3ad46c72f64d8b51a10741f04449b635bab8e28ba0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2298,11 +2298,11 @@
     "size": 30,
     "offset": 5460512,
     "inputs": [
-      "src/campaign_physics_buffer_release.c"
+      "src/campaign/lib/havok/buffer_release.c"
     ],
     "rebuilt_symbol": "_release_535220",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_buffer_release.obj src/campaign_physics_buffer_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/buffer_release.obj src/campaign/lib/havok/buffer_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -2312,7 +2312,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Releases the supplied buffer through allocator slot five using count times 4 bytes and the caller-supplied category.",
     "match": {
       "bytes_sha256": "c2e6e11b171f0c03e97fd3901487ef50ed8b83a17f7f7db312057f7f7d1973dd",
-      "inputs_sha256": "e255cb784d741f7e1e842e0b515c5ca0b880083fd60394b0773a9acae2f82360"
+      "inputs_sha256": "730bdaf6c0ee7a4e1b8f882db678fa7376331bd7a880b58856c21d6e49b503a9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2328,13 +2328,13 @@
     "size": 37,
     "offset": 5462096,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_535850@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -2344,7 +2344,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 4-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "d47cb30c172d601f64754ebab20ad1587ff1b99aac997e5f21183d6b1d24d0a2",
-      "inputs_sha256": "7cd56aef0ae22be8a050f71e1c9fe93a34504f52051e2c2714da04b89a679864"
+      "inputs_sha256": "c7dc0214537502d4b3dc584495c135cc5565ecc94390d34aac0eda65d6fd5e19"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2360,13 +2360,13 @@
     "size": 37,
     "offset": 5462272,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_535900@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -2376,7 +2376,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 4-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "d47cb30c172d601f64754ebab20ad1587ff1b99aac997e5f21183d6b1d24d0a2",
-      "inputs_sha256": "7c90c0eb949fe92294a28262b096a4adda407b7af42f2ffccfbcaea48e966c2a"
+      "inputs_sha256": "8fe8b6ba530c66855b1ef2deaa7671cc0df332773303cfd1282a69f6cef954f5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2392,17 +2392,17 @@
     "size": 24,
     "offset": 5462320,
     "inputs": [
-      "src/campaign_array_storage_binding.c",
+      "src/campaign/lib/havok/array_storage_binding.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@use_inline_128@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_storage_binding.obj src/campaign_array_storage_binding.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_binding.obj src/campaign/lib/havok/array_storage_binding.c",
     "identification": "Complete Campaign method at RVA 0x535930. Sets the data pointer to inline storage, saves the size, and marks the 128-element capacity as externally owned. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "9a332567ec6ad2fcab51ede72e2ad41a880c3c280db3b2c0a08a1669af753795",
-      "inputs_sha256": "ae4ebc2eec68d4615b720f56a1a36f8eeea1183ea4b451f97c9a46b25cd4b690"
+      "inputs_sha256": "240fb62501fe201a4466abc48c157bcc63a30df241c340aac4039c5f1c37e792"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2418,14 +2418,14 @@
     "size": 108,
     "offset": 5462976,
     "inputs": [
-      "src/campaign_scratch_array_construct.c",
+      "src/campaign/lib/havok/scratch_array_construct.c",
       "src/campaign_array_storage.h",
-      "src/campaign_array_with_original.h",
+      "src/campaign/lib/havok/array_with_original.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@construct_535bc0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_scratch_array_construct.obj src/campaign_scratch_array_construct.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scratch_array_construct.obj src/campaign/lib/havok/scratch_array_construct.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -2435,7 +2435,7 @@
     "identification": "Indexed scratch array constructor for 12-byte elements. Rounds the allocation to 16 bytes, advances the allocator cursor or calls its allocation method, and stores the original pointer and element count. Majority choice, not evidence: the Count member here takes unsigned from the other copies, where this source had int.",
     "match": {
       "bytes_sha256": "449362281f00787f87ef07aebc0a1d06100604444da54b698eadb4fbd4235641",
-      "inputs_sha256": "f1a79bffd839503cbffd86f229e0eb014365f857180ea85286a687dc04b945f3"
+      "inputs_sha256": "c3cedd92087d1af8497da754e0039137396bc845714c88b4e111a0727758e991"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2451,24 +2451,24 @@
     "size": 105,
     "offset": 5463088,
     "inputs": [
-      "src/campaign_scratch_array_destroy.c",
+      "src/campaign/lib/havok/scratch_array_destroy.c",
       "src/campaign_array_storage.h",
-      "src/campaign_array_with_original.h",
+      "src/campaign/lib/havok/array_with_original.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@destroy_535c30@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_scratch_array_destroy.obj src/campaign_scratch_array_destroy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scratch_array_destroy.obj src/campaign/lib/havok/scratch_array_destroy.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
         "basis": "Physics allocation manager used for both releases."
       }
     },
-    "identification": "Indexed scratch array destructor for 12-byte elements. Releases the original aligned stack allocation and conditionally frees separately owned storage. Majority choice, not evidence: the 20-byte scratch layout is the shared struct ArrayWithOriginal of campaign_array_with_original.h (an Array, then original and original_count); those names are invented.",
+    "identification": "Indexed scratch array destructor for 12-byte elements. Releases the original aligned stack allocation and conditionally frees separately owned storage. Majority choice, not evidence: the 20-byte scratch layout is the shared struct ArrayWithOriginal of campaign/lib/havok/array_with_original.h (an Array, then original and original_count); those names are invented.",
     "match": {
       "bytes_sha256": "3d65798be08629f8c57182e0993c6f799baa8d21098cfae8c3b5227d46eadd7b",
-      "inputs_sha256": "066d51e90b55aa23008e42288d9359be4878017e6cb54b99b1cdde3d588e1419"
+      "inputs_sha256": "e259b6bded34cfc81df4c303a985659033e92036849a181b27728020eee34431"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2484,13 +2484,13 @@
     "size": 37,
     "offset": 5463520,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_535de0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -2500,7 +2500,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 4-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "d47cb30c172d601f64754ebab20ad1587ff1b99aac997e5f21183d6b1d24d0a2",
-      "inputs_sha256": "9cf3565d37f7051478926a7813bea2c86af6e1f7468b2ef9d1ac8db134d408cf"
+      "inputs_sha256": "e13b6299ced1f1472f22ada69a455f958f9b06c5621363f931c2e78c89a90f5a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2516,13 +2516,13 @@
     "size": 53,
     "offset": 5463568,
     "inputs": [
-      "src/campaign_embedded_array_cleanup.c",
+      "src/campaign/lib/havok/embedded_array_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@destroy_535e10@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_embedded_array_cleanup.obj src/campaign_embedded_array_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/embedded_array_cleanup.obj src/campaign/lib/havok/embedded_array_cleanup.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -2540,7 +2540,7 @@
     "identification": "Indexed destructor checks ownership of the array at offset 12, releases 12-byte elements and installs the base method table. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "5455b10df6de3322f9fa436552790a7c094583b659b5b8ee6329e95145748b98",
-      "inputs_sha256": "4c0a4576f0395a494e0c008094b6ff5c72d862786ba1259d5c8d91415005cf07"
+      "inputs_sha256": "bb9d7587e8f1002435b3b4b48db76591ac504de8d74ad4ec3608d13cbd819c8f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2556,13 +2556,13 @@
     "size": 83,
     "offset": 5463728,
     "inputs": [
-      "src/campaign_physics_array_release.c",
+      "src/campaign/lib/havok/array_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_535eb0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_release.obj src/campaign_physics_array_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/lib/havok/array_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -2580,7 +2580,7 @@
     "identification": "Read-only method pointer at RVA 0x84b254. Releases owned storage at member offset 12 for 12-byte elements before checking the deletion flag. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "0fde202d5d75c57f4532e19c25a2bedf813107fa3cef1609ec5064d4d6845f05",
-      "inputs_sha256": "4a79b0503d5c1dfef7e18704c83d4f2bf2f2864f2b4997031f9115f3e36aa958"
+      "inputs_sha256": "b025c04272202877fc433fac5e04be0f7f0ba16d0d518b3ed03bf1f68103d6e1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2596,11 +2596,11 @@
     "size": 40,
     "offset": 5471664,
     "inputs": [
-      "src/campaign_pool_deletion.c"
+      "src/campaign/lib/havok/pool_deletion.c"
     ],
     "rebuilt_symbol": "@delete_pool_537db0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_pool_deletion.obj src/campaign_pool_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pool_deletion.obj src/campaign/lib/havok/pool_deletion.c",
     "link_bindings": {
       "_pool": {
         "va": 288469976,
@@ -2614,7 +2614,7 @@
     "identification": "The read-only pointer at RVA 0x84b298 resolves to this complete deleting destructor. The release uses the unsigned short at receiver offset four and allocation kind 26.",
     "match": {
       "bytes_sha256": "c3d6d00d7b70001246e40bd6d9c6cb3f0bfbc52dff7c26748a6cd7dd27c20f79",
-      "inputs_sha256": "584f88e466bfdb1225fd9fefffe44f5c45556b64b01789acf3dbafe65f1f8ff0"
+      "inputs_sha256": "5c24d62299467e36e1b45c6ccf85ec0a12a2af557cfb89c80a2e2b91c7bf31ca"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2630,12 +2630,12 @@
     "size": 57,
     "offset": 5471840,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@collect_537e60_1@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "@query_5374b0@20": {
         "va": 283342000,
@@ -2649,7 +2649,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x5374b0.",
     "match": {
       "bytes_sha256": "fdb08bb1a1a2321222f99e80c5e794406ab704d9c7c14d5e9d9636fbf3f49b65",
-      "inputs_sha256": "50808a8d750c037a703a192458758345b4c1e6eb499c68ebce29ee1c8fabf498"
+      "inputs_sha256": "da942a559f4a72b7420acd5a9980aad134dc4a022523c6d9f6115ccb76c083dc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2665,12 +2665,12 @@
     "size": 55,
     "offset": 5471904,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "_collect_537ea0_1",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "_query_5375c0": {
         "va": 283342272,
@@ -2684,7 +2684,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x5375c0.",
     "match": {
       "bytes_sha256": "2c69a396fa1b725bffd31add88b73b4255901c6ade3729944f676e31e60e0661",
-      "inputs_sha256": "af54576e8638609637efdd80760e64cfa312503d84b88b536b1576191f0f7481"
+      "inputs_sha256": "0d631491b5a6c4581f8287c3d90928fa73df4533ac26b5fbf893dba682820d84"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2700,11 +2700,11 @@
     "size": 102,
     "offset": 5472240,
     "inputs": [
-      "src/campaign_reversed_contacts.c"
+      "src/campaign/lib/havok/reversed_collision_agents.c"
     ],
     "rebuilt_symbol": "@collide_reversed@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_reversed_contacts.obj src/campaign_reversed_contacts.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/reversed_collision_agents.obj src/campaign/lib/havok/reversed_collision_agents.c",
     "link_bindings": {
       "@collide@20": {
         "va": 283341008,
@@ -2714,7 +2714,7 @@
     "identification": "Aligned reversed collision method at RVA 0x537ff0; captures initial count, swaps pair arguments, and negates four floats in each new 48-byte contact. Full body ends in ret 16. The local type name ContactOutput is analyst-invented; it describes the wrapper holding the contact array.",
     "match": {
       "bytes_sha256": "9201de41305ec1dadc9a53d974aebe621df17f30d6ba94a124d4b8d43532f02d",
-      "inputs_sha256": "5a51be23cc60ea65d140fe87915b02c117f85bbb31fde312d7a541f3d01e7ed3"
+      "inputs_sha256": "a9513ff38c480902262778774d280fb2ad1d9bd316ab2a0c32b1f5d495c0ea25"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2731,10 +2731,10 @@
     "size": 109,
     "rebuilt_symbol": "?Unk_10e381b0@@YAXPAVUnkType_10e381b0_Dispatcher@@@Z",
     "inputs": [
-      "src/campaign_leaf_5381b0.cpp"
+      "src/campaign/lib/havok/hk_bv_tree_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_5381b0.obj src/campaign_leaf_5381b0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_bv_tree_agent.obj src/campaign/lib/havok/hk_bv_tree_agent.cpp",
     "identification": "Cdecl function at VA 0x10e381b0: registers two sets of four handler functions with the object it is given (method at VA 0x10e38960), one for the pair of kinds (3, -1) and one for (-1, 3). guess: fills the pairwise dispatch tables. The handlers' signatures are not recovered; all names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2784,7 +2784,7 @@
     },
     "match": {
       "bytes_sha256": "bded73a8592723c10fb9358077fa7c99577157887cb107cb43ff1f0ee7f0dc67",
-      "inputs_sha256": "8e6e7aeddb827b0b9f074418a1e714fd063b1f8ed0742732e20be2d3f92485c0"
+      "inputs_sha256": "d8ee712ac0fe978c5f124991d74744d7078ac120a5175fde72669cc4765021fe"
     }
   },
   {
@@ -2793,10 +2793,10 @@
     "size": 98,
     "rebuilt_symbol": "?Unk_10e38360@UnkType_10e38360@@QAEXPAVUnkType_10e38360_Item@@H@Z",
     "inputs": [
-      "src/campaign_leaf_538360.cpp"
+      "src/campaign/lib/havok/hk_collision_dispatcher.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_538360.obj src/campaign_leaf_538360.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_collision_dispatcher.obj src/campaign/lib/havok/hk_collision_dispatcher.cpp",
     "identification": "Thiscall method at VA 0x10e38360: stores the object it is given in every cell of one row and one column (both chosen by the index it is given) of the 8 by 8 grid of reference-counted object pointers at 0x0c, taking a reference for each store and dropping the one held by the replaced object (count at 0x06, deleted at zero). All names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2808,7 +2808,7 @@
     },
     "match": {
       "bytes_sha256": "adb255319792dd635deb1b5c57995584910d3f3008562a72f6eaef8c7a835714",
-      "inputs_sha256": "2f8544d17aeac96a04959d023c699c4f68263e6d8409ff89446f9580665abe96"
+      "inputs_sha256": "16c900e63d7760ec2321a23f95699f1b35398f35073af63e3740a985053ea756"
     }
   },
   {
@@ -2816,17 +2816,17 @@
     "size": 23,
     "offset": 5473232,
     "inputs": [
-      "src/campaign_empty_physics_array.c",
+      "src/campaign/lib/havok/array_initialize_empty.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@initialize_array@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_empty_physics_array.obj src/campaign_empty_physics_array.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_initialize_empty.obj src/campaign/lib/havok/array_initialize_empty.c",
     "identification": "Aligned entry bounded by a previous return and compiler padding. Initializes a physics array with a null buffer, zero count and the high capacity bit set. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "82830a7097035643fa51b56e948587147e0e537510d4c0e154c0e73ec5871934",
-      "inputs_sha256": "c056b3da4d593d9f829320bccaee132313c7d185be440859a1bb4a0064ea86fc"
+      "inputs_sha256": "ee61727e3b00bdfb315eb689453b5cdb9fc4bd0cc688a7f6c3a23ec66c89aed3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2842,17 +2842,17 @@
     "size": 23,
     "offset": 5473344,
     "inputs": [
-      "src/campaign_empty_physics_array.c",
+      "src/campaign/lib/havok/array_initialize_empty.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@initialize_array@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_empty_physics_array.obj src/campaign_empty_physics_array.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_initialize_empty.obj src/campaign/lib/havok/array_initialize_empty.c",
     "identification": "Aligned entry bounded by a previous return and compiler padding. Initializes a physics array with a null buffer, zero count and the high capacity bit set. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "82830a7097035643fa51b56e948587147e0e537510d4c0e154c0e73ec5871934",
-      "inputs_sha256": "59fd29b45450c5333eda94188a21c8aa35adbf53959c8dba5d854e9453a0c404"
+      "inputs_sha256": "60206a4cee3d402937f16838e357f1934068b22a7dfda52da86cafb066decae3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2868,11 +2868,11 @@
     "size": 30,
     "offset": 5473504,
     "inputs": [
-      "src/campaign_physics_buffer_release.c"
+      "src/campaign/lib/havok/buffer_release.c"
     ],
     "rebuilt_symbol": "_release_5384e0",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_buffer_release.obj src/campaign_physics_buffer_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/buffer_release.obj src/campaign/lib/havok/buffer_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -2882,7 +2882,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Releases the supplied buffer through allocator slot five using count times 8 bytes and the caller-supplied category.",
     "match": {
       "bytes_sha256": "8591106efeacd23f84f74842782a9cc18ad322a64c4deb4a43eb04f7d49ec29c",
-      "inputs_sha256": "a2a507cf26448939c56b7abe02cf08859f7d79fd118f1cd664b382e1e4b312bf"
+      "inputs_sha256": "4f98802d07dc4f4091ce1b385941649ff75d50aabfb8ea40863791c9922f0439"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2898,11 +2898,11 @@
     "size": 30,
     "offset": 5473536,
     "inputs": [
-      "src/campaign_physics_buffer_release.c"
+      "src/campaign/lib/havok/buffer_release.c"
     ],
     "rebuilt_symbol": "_release_538500",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_buffer_release.obj src/campaign_physics_buffer_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/buffer_release.obj src/campaign/lib/havok/buffer_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -2912,7 +2912,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Releases the supplied buffer through allocator slot five using count times 28 bytes and the caller-supplied category.",
     "match": {
       "bytes_sha256": "a8abece3dac2a41897014aab5782ec54616e5a0d4c779a39b8c0d02912f09915",
-      "inputs_sha256": "8b93ed2e150c174787d875ecdf8c7ba67b8fcde8acb03c8efde342b2a6e7bdcc"
+      "inputs_sha256": "c7a33eb695051dbac825c8ad7a8365f3dd7214fa557c1f2dd337e07c6998728e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2929,10 +2929,10 @@
     "size": 98,
     "rebuilt_symbol": "?Unk_10e38770@UnkType_10e38770@@QAEXHHH@Z",
     "inputs": [
-      "src/campaign_leaf_538770.cpp"
+      "src/campaign/lib/havok/hk_collision_dispatcher.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_538770.obj src/campaign_leaf_538770.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_collision_dispatcher.obj src/campaign/lib/havok/hk_collision_dispatcher.cpp",
     "identification": "Thiscall method at VA 0x10e38770: ORs the mask word of the second index into that of the first (words at 0x10c), then repeats for every pair in the array at 0x4d90 (count at 0x4d94) whose second member is the first index, one level deeper. guess: propagates a set of flags along links. All names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2950,7 +2950,7 @@
     },
     "match": {
       "bytes_sha256": "fe5fb342ba2a54e7395eb94bf7839981db8edfece5b9ce63ccd15b580b059baf",
-      "inputs_sha256": "c8c64e4b6b21cbde457bc6a251e1ae7d57c2c42827c0f4c03486db6fc5acc5d5"
+      "inputs_sha256": "024cb698df04a5812c9d7349dd2e244158db3e642a7b14ad8c033dc0369ce888"
     }
   },
   {
@@ -2958,13 +2958,13 @@
     "size": 37,
     "offset": 5474560,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_538900@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -2974,7 +2974,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 8-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "d0048e1a68d64fb61162ccef11ac2688db0ad9fe574bc40c82c46f4fff1c7104",
-      "inputs_sha256": "724437fb37c11843a1f41a5cad58ccc9056a866e67194d8ffff56c12997456a1"
+      "inputs_sha256": "54200f90e344db8dd28ae0799abe3e039bf77c20fe3eb15c0a378d3779e78106"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2990,13 +2990,13 @@
     "size": 37,
     "offset": 5474608,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_538930@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -3006,7 +3006,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 28-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "49e26089bf1a0baa7024de0cf26ea45ef04159815bbb9618c537e2c71eaaf5d9",
-      "inputs_sha256": "7cc39642c0328d90f177920d8cd25732b540681217b2e9a3ae1a66dc5ca0bd5d"
+      "inputs_sha256": "1ce5e0f7bbcd66b769a29ea2dbfcf73e5e66a4a5b5bb0aa56914192d48f2e09a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3022,13 +3022,13 @@
     "size": 37,
     "offset": 5475248,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_538bb0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -3038,7 +3038,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 8-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "d0048e1a68d64fb61162ccef11ac2688db0ad9fe574bc40c82c46f4fff1c7104",
-      "inputs_sha256": "fddca61078058f406bb82cb22ce2b88d21c8abd492001d4803d30d18a4568d2b"
+      "inputs_sha256": "45cad6810cac6701c84c059afc7a52742de054339784f40de4c5f23ea699d021"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3054,13 +3054,13 @@
     "size": 37,
     "offset": 5475296,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_538be0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -3070,7 +3070,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 28-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "49e26089bf1a0baa7024de0cf26ea45ef04159815bbb9618c537e2c71eaaf5d9",
-      "inputs_sha256": "7591708e4a4402fefec1fc900a37f7cf99798f1265cec1dda2b83714f1a76dcf"
+      "inputs_sha256": "86fb3f27a80300ca4564770ebc402f48952c40177ce7900b3c1dd5bcbc0324df"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3086,11 +3086,11 @@
     "size": 40,
     "offset": 5475680,
     "inputs": [
-      "src/campaign_pool_deletion.c"
+      "src/campaign/lib/havok/pool_deletion.c"
     ],
     "rebuilt_symbol": "@delete_pool_538d60@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_pool_deletion.obj src/campaign_pool_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pool_deletion.obj src/campaign/lib/havok/pool_deletion.c",
     "link_bindings": {
       "_pool": {
         "va": 288469976,
@@ -3104,7 +3104,7 @@
     "identification": "The read-only pointer at RVA 0x84b3a8 resolves to this complete deleting destructor. The release uses the unsigned short at receiver offset four and allocation kind 34.",
     "match": {
       "bytes_sha256": "0e62963436f57c4af711127a1ad3880caa8d72401cb3045a2c104c4a7bfae22e",
-      "inputs_sha256": "255c20f785cb3494a4851417817257c3e76375f592bb2a1c51a3dc8b0c00374b"
+      "inputs_sha256": "1043fc59063a818593e7c93d1c3ddc1e6d40abdd9728d2fe5e111c02314da03c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3120,17 +3120,17 @@
     "size": 31,
     "offset": 5475776,
     "inputs": [
-      "src/campaign_array_storage_binding.c",
+      "src/campaign/lib/havok/array_storage_binding.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@use_buffer@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_storage_binding.obj src/campaign_array_storage_binding.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_binding.obj src/campaign/lib/havok/array_storage_binding.c",
     "identification": "Complete Campaign method at RVA 0x538dc0. Sets the data pointer and size, and marks the supplied capacity as externally owned. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "b87abc9aa220dba7b3a9c8741ecd0fc59ecb279624b5e472d975b8f04d3f1abd",
-      "inputs_sha256": "19eecde3a7217eef108450141e39821e3ea6ce8bf3c93941ef87d9729ce4849e"
+      "inputs_sha256": "4c500a1335b7c65f0f5fa6aa80caef679a6c7936642c934696ada9ea3b66c1c4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3146,11 +3146,11 @@
     "size": 30,
     "offset": 5475824,
     "inputs": [
-      "src/campaign_physics_buffer_release.c"
+      "src/campaign/lib/havok/buffer_release.c"
     ],
     "rebuilt_symbol": "_release_538df0",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_buffer_release.obj src/campaign_physics_buffer_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/buffer_release.obj src/campaign/lib/havok/buffer_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -3160,7 +3160,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Releases the supplied buffer through allocator slot five using count times 8 bytes and the caller-supplied category.",
     "match": {
       "bytes_sha256": "8591106efeacd23f84f74842782a9cc18ad322a64c4deb4a43eb04f7d49ec29c",
-      "inputs_sha256": "e7d6b08accc27712415e34fb0e33602f1313905bd063adfe6e7f745f24a84c56"
+      "inputs_sha256": "10fbd3673d134481e4cb09650e741b23eb53bb8a525668e3e0498344363588e4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3176,13 +3176,13 @@
     "size": 39,
     "offset": 5475904,
     "inputs": [
-      "src/campaign_physics_array_reserve.c",
+      "src/campaign/lib/havok/array_reserve.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@reserve_538e40@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_reserve.obj src/campaign_physics_array_reserve.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_reserve.obj src/campaign/lib/havok/array_reserve.c",
     "link_bindings": {
       "_grow": {
         "va": 283100096,
@@ -3192,7 +3192,7 @@
     "identification": "Aligned entry bounded by a previous return and INT3 padding. Grows capacity to the greater of the requested count and double the current capacity, using 8-byte elements. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "470608a53ed01c2740cad578d4dc18f176f3b15d7051caf58c8e7245ec87881b",
-      "inputs_sha256": "1754c51d2fc4b242c435e800b44e7b07996a4e504afbfbb0a12851d6d7880a84"
+      "inputs_sha256": "2f72c5bcea862010228e19abcee753a6bbb43722f6c9dbe8cc3f4936d1ed8ce6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3208,13 +3208,13 @@
     "size": 37,
     "offset": 5476000,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_538ea0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -3224,7 +3224,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 8-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "d0048e1a68d64fb61162ccef11ac2688db0ad9fe574bc40c82c46f4fff1c7104",
-      "inputs_sha256": "995e11f50b79c752da1cd56b391f5616e2a0e0b53651b7006802efeff1cd89b6"
+      "inputs_sha256": "fa317ae0e8d8c02738c568c4407970fffa92a9175c59fe7f645b6515733ae978"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3240,13 +3240,13 @@
     "size": 37,
     "offset": 5478624,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_5398e0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -3256,7 +3256,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 8-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "d0048e1a68d64fb61162ccef11ac2688db0ad9fe574bc40c82c46f4fff1c7104",
-      "inputs_sha256": "b19569cd73f914437a9e3c1a107a8f9b4e0165ec836ab54ad7b9dedda94adfa4"
+      "inputs_sha256": "91157bd302db1e5a12d951a1d2f9f3345df51470fc1d0e5bb101294121e84f51"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3272,17 +3272,17 @@
     "size": 24,
     "offset": 5478672,
     "inputs": [
-      "src/campaign_array_storage_binding.c",
+      "src/campaign/lib/havok/array_storage_binding.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@use_inline_4@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_storage_binding.obj src/campaign_array_storage_binding.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_binding.obj src/campaign/lib/havok/array_storage_binding.c",
     "identification": "Complete Campaign method at RVA 0x539910. Sets the data pointer to inline storage, saves the size, and marks the 4-element capacity as externally owned. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "2b40184ecee6943840ddcfa76913f5175a3b29eeff660254da99332cd6197b35",
-      "inputs_sha256": "8430fde8e52ddde0e387218118eccfdbf44642a00baee2031fdf5abae65ed65a"
+      "inputs_sha256": "c6ac88ae2a18bab2a3db774764b8e4e73676234f9dfa648939940cf1193cfe58"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3298,12 +3298,12 @@
     "size": 55,
     "offset": 5478768,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "_collect_539970_1",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "_query_539190": {
         "va": 283349392,
@@ -3317,7 +3317,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x539190.",
     "match": {
       "bytes_sha256": "55200760b30494f5509666d7880e657d8dae7e6ce0e3e973a3bfe930e614bfa7",
-      "inputs_sha256": "da19e92966c2a300d8008f90f7de2b97df15a9cb31adcde5f8585d09788463b1"
+      "inputs_sha256": "6494cbf7ae59a178fdd0261afb3f803d7b673d4e97090d3beb31e9d4bd54ac69"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3333,13 +3333,13 @@
     "size": 37,
     "offset": 5478832,
     "inputs": [
-      "src/campaign_owned_array_storage.c",
+      "src/campaign/lib/havok/array_storage_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_5399b0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_owned_array_storage.obj src/campaign_owned_array_storage.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_storage_release.obj src/campaign/lib/havok/array_storage_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -3349,7 +3349,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Frees owned storage for 8-byte elements via allocator slot five. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "d0048e1a68d64fb61162ccef11ac2688db0ad9fe574bc40c82c46f4fff1c7104",
-      "inputs_sha256": "5ad2044772a8c006535729c7fa9a633ae72c421b22906a25da84f3d820d29e9e"
+      "inputs_sha256": "e9c7c2128e4a2b12820b936ed2eeaafe85c81345f12a43854e630ee144506e6e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3365,13 +3365,13 @@
     "size": 44,
     "offset": 5479696,
     "inputs": [
-      "src/campaign_embedded_array_cleanup.c",
+      "src/campaign/lib/havok/embedded_array_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@destroy_539d10@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_embedded_array_cleanup.obj src/campaign_embedded_array_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/embedded_array_cleanup.obj src/campaign/lib/havok/embedded_array_cleanup.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -3385,7 +3385,7 @@
     "identification": "Indexed destructor checks ownership of the array at offset 12, releases 8-byte elements and installs the base method table. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "59096bd1e0e14a13f587934c45ff8ec82eb4891077be32c46cc6fb59bbb0d73f",
-      "inputs_sha256": "85c81cdb8a5fc15846491ed47c6375899da28eb982839c1b89708ffed87ddc03"
+      "inputs_sha256": "dbfa61098d27b91a52527856a25af438e5f940220e97fe38ebce46171fac5f59"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3401,13 +3401,13 @@
     "size": 44,
     "offset": 5479744,
     "inputs": [
-      "src/campaign_embedded_array_cleanup.c",
+      "src/campaign/lib/havok/embedded_array_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@destroy_539d40@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_embedded_array_cleanup.obj src/campaign_embedded_array_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/embedded_array_cleanup.obj src/campaign/lib/havok/embedded_array_cleanup.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -3421,7 +3421,7 @@
     "identification": "Indexed destructor checks ownership of the array at offset 12, releases 8-byte elements and installs the base method table. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "59096bd1e0e14a13f587934c45ff8ec82eb4891077be32c46cc6fb59bbb0d73f",
-      "inputs_sha256": "d3fcbf1a6a1011c5ec336aa35bd182d4394c61e83fb8357d2cd2b8610dc987ea"
+      "inputs_sha256": "3f00abada0a8707a0c686408d2ba85220a8db7ba4d3854c81645fff3497ef475"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3437,12 +3437,12 @@
     "size": 57,
     "offset": 5479920,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@collect_539df0_1@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "@query_539030@20": {
         "va": 283349040,
@@ -3456,7 +3456,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x539030.",
     "match": {
       "bytes_sha256": "8c77ff7f70912b99b8438b7800814aabd05a7760a44ae4db27058ce33549328e",
-      "inputs_sha256": "f7a84b2c063e613e2bc844ae266086bd72323ee7dc3ff38cace64c8e8142e717"
+      "inputs_sha256": "1eaa5fae75ecfd1720d354338b083ef41d4ec6ff6e0e92becdaeb2c6de77d010"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3472,11 +3472,11 @@
     "size": 102,
     "offset": 5479984,
     "inputs": [
-      "src/campaign_reversed_contacts.c"
+      "src/campaign/lib/havok/reversed_collision_agents.c"
     ],
     "rebuilt_symbol": "@collide_reversed@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_reversed_contacts.obj src/campaign_reversed_contacts.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/reversed_collision_agents.obj src/campaign/lib/havok/reversed_collision_agents.c",
     "link_bindings": {
       "@collide@20": {
         "va": 283348688,
@@ -3486,7 +3486,7 @@
     "identification": "Aligned reversed collision method at RVA 0x539e30; captures initial count, swaps pair arguments, and negates four floats in each new 48-byte contact. Full body ends in ret 16. The local type name ContactOutput is analyst-invented; it describes the wrapper holding the contact array.",
     "match": {
       "bytes_sha256": "6e1e7348b5c8cb8a0b7f36c9980534063afe8e8832653dde127560834ae372af",
-      "inputs_sha256": "c7df6e4c85a2c154a1c1cdad5cbfbd9b29276b2edb3ffcec7008ae49ea40d118"
+      "inputs_sha256": "3857362f4c2fc0f82d878305aaa5bd11a94f040e75b8f00d4c8d21b71db4cb7c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3502,13 +3502,13 @@
     "size": 74,
     "offset": 5480096,
     "inputs": [
-      "src/campaign_physics_array_release.c",
+      "src/campaign/lib/havok/array_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_539ea0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_release.obj src/campaign_physics_array_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/lib/havok/array_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -3522,7 +3522,7 @@
     "identification": "Read-only method pointer at RVA 0x84b3d0. Releases owned storage at member offset 12 for 8-byte elements before checking the deletion flag. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "c9cc3facca828ac9ee7130c8bec733d48ad8de03ee0f91b4552c0998239bed0e",
-      "inputs_sha256": "02f1d5559b92cacf5c29189118bfa8380b56ed22520ee641fe93da62fabd67eb"
+      "inputs_sha256": "3ce6c52fe0f0463c0e1cb334e84e10c863c4d133d6a730726b3ed4f8ddbc635f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3538,13 +3538,13 @@
     "size": 74,
     "offset": 5480240,
     "inputs": [
-      "src/campaign_physics_array_release.c",
+      "src/campaign/lib/havok/array_release.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@release_539f30@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_array_release.obj src/campaign_physics_array_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/lib/havok/array_release.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -3558,7 +3558,7 @@
     "identification": "Read-only method pointer at RVA 0x84b3b0. Releases owned storage at member offset 12 for 8-byte elements before checking the deletion flag. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "c9cc3facca828ac9ee7130c8bec733d48ad8de03ee0f91b4552c0998239bed0e",
-      "inputs_sha256": "3bf245894eeb1e9431c079df9cf8007262263da36bd35d843d5aa04217bab82b"
+      "inputs_sha256": "ca4aaf14411e8575df7882bfbd9e1a68a61118ce47da5f85092172439f2a84b0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3574,11 +3574,11 @@
     "size": 40,
     "offset": 5480640,
     "inputs": [
-      "src/campaign_pool_deletion.c"
+      "src/campaign/lib/havok/pool_deletion.c"
     ],
     "rebuilt_symbol": "@delete_pool_53a0c0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_pool_deletion.obj src/campaign_pool_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pool_deletion.obj src/campaign/lib/havok/pool_deletion.c",
     "link_bindings": {
       "_pool": {
         "va": 288469976,
@@ -3592,7 +3592,7 @@
     "identification": "The read-only pointer at RVA 0x84b3f0 resolves to this complete deleting destructor. The release uses the unsigned short at receiver offset four and allocation kind 26.",
     "match": {
       "bytes_sha256": "e75dee90b5ee5c81036e3a0618a9ba7a23f291f367d515a2626acfb572d05ebe",
-      "inputs_sha256": "7a66192c5fa3e5e9c7fd0fa41861d148da4b1212fbb0fe13bf3af7b3cf5ae2c8"
+      "inputs_sha256": "07626bcd6c2c0605ce46ded66c6240afab19213bd84168d74a6ac6fc95878ea2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3609,10 +3609,10 @@
     "size": 109,
     "rebuilt_symbol": "?Unk_10e3a130@@YAXPAVUnkType_10e3a130_Dispatcher@@@Z",
     "inputs": [
-      "src/campaign_leaf_53a130.cpp"
+      "src/campaign/lib/havok/hk_bv_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_53a130.obj src/campaign_leaf_53a130.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_bv_agent.obj src/campaign/lib/havok/hk_bv_agent.cpp",
     "identification": "Cdecl function at VA 0x10e3a130: registers two sets of four handler functions with the object it is given (method at VA 0x10e38960), one for the pair of kinds (-1, 9) and one for (9, -1). guess: fills the pairwise dispatch tables. The handlers' signatures are not recovered; all names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3662,7 +3662,7 @@
     },
     "match": {
       "bytes_sha256": "ba404b286d5ba6b4750aec778b921a5b29cccc52eb3696ef7f4e641cc55ac342",
-      "inputs_sha256": "195045b0b13ba51ff80cc1cadfd134f4c68d89f9789518d6cd6a9c51c82fa431"
+      "inputs_sha256": "331bf82dd314f33a550a530d244e59805f53e16a6f2ccd0235af48a2d6ddf242"
     }
   },
   {
@@ -3670,11 +3670,11 @@
     "size": 13,
     "offset": 5480960,
     "inputs": [
-      "src/campaign_table_field_init.c"
+      "src/campaign/classes/table_field_initializers.c"
     ],
     "rebuilt_symbol": "@init_53a200@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_table_field_init.obj src/campaign_table_field_init.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/table_field_initializers.obj src/campaign/classes/table_field_initializers.c",
     "link_bindings": {
       "_methods_84b414": {
         "va": 286569492,
@@ -3684,7 +3684,7 @@
     "identification": "Aligned entry bounded by a previous return and compiler padding. Installs the method table, initializes the receiver fields and returns its address.",
     "match": {
       "bytes_sha256": "8fb0df3e4f620a7782accd3cbad6ac9ab388c4c9bfe14ddba8aab64ea97b88f0",
-      "inputs_sha256": "b6c3b75dd482872a6ff40d373b45635622023e6d760a456c788a9fe1146a16eb"
+      "inputs_sha256": "8a4cefa250f30e917e60451577d3de3461433e2dd0b6698fd69ec02a8612130e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3700,11 +3700,11 @@
     "size": 41,
     "offset": 5481216,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_53a300@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -3718,7 +3718,7 @@
     "identification": "Read-only method pointer at RVA 0x84b424. Restores the base table, conditionally releases the receiver with the stored allocation size and category 26, then returns the receiver.",
     "match": {
       "bytes_sha256": "40532e88fae15ba585504110416d0b530f415aa9f09b43f4576e44755dcb092f",
-      "inputs_sha256": "34a5092fa45026740262744c896e9a1fcef62ecad37bac1c02a561a36be976d2"
+      "inputs_sha256": "002c9c1b4aeab093ea0ecbba5b04f5f8405351cf8e3b1e48179dcef56f558f24"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3734,12 +3734,12 @@
     "size": 55,
     "offset": 5483664,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "_collect_53ac90_1",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "_query_53a930": {
         "va": 283355440,
@@ -3753,7 +3753,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x53a930.",
     "match": {
       "bytes_sha256": "ff1852e2c763dc902a20436bd6700249c4c2b42027582c09a8931d84d2d86c54",
-      "inputs_sha256": "9fabef812b87f003af2736e17f611a92dde1403fc8a11f8dcaf30ab0386ff84a"
+      "inputs_sha256": "17e26c22fbcaea653a05195f4465f3b4c2a0b0bd7a8591ccd357e3ce9e4b43b7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3769,12 +3769,12 @@
     "size": 57,
     "offset": 5483856,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@collect_53ad50_1@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "@query_53a7c0@20": {
         "va": 283355072,
@@ -3788,7 +3788,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x53a7c0.",
     "match": {
       "bytes_sha256": "d9b3706c5cef9fd9f312629229553a966f4d3897f70a777cc36812d2b530bccb",
-      "inputs_sha256": "c072a8c6238f4692a20246c108ba21bf1dce14ea4f4649ac0d1314bd28fdcef9"
+      "inputs_sha256": "2cf3567701ccb787ae7db0b92b28c550f1ac86342b4baac75ee536998cd6785d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3804,11 +3804,11 @@
     "size": 102,
     "offset": 5483920,
     "inputs": [
-      "src/campaign_reversed_contacts.c"
+      "src/campaign/lib/havok/reversed_collision_agents.c"
     ],
     "rebuilt_symbol": "@collide_reversed@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_reversed_contacts.obj src/campaign_reversed_contacts.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/reversed_collision_agents.obj src/campaign/lib/havok/reversed_collision_agents.c",
     "link_bindings": {
       "@collide@20": {
         "va": 283353968,
@@ -3818,7 +3818,7 @@
     "identification": "Aligned reversed collision method at RVA 0x53ad90; captures initial count, swaps pair arguments, and negates four floats in each new 48-byte contact. Full body ends in ret 16. The local type name ContactOutput is analyst-invented; it describes the wrapper holding the contact array.",
     "match": {
       "bytes_sha256": "33667fbc8214987d839027928a4999997e77c9dc78e520ee531b2cadbc79cef7",
-      "inputs_sha256": "7684f47085bde6433b9891ebc8a433643407ff5caa46160b57a12721f6a9473b"
+      "inputs_sha256": "0196c6081e14d405c346b41d95d937d45dcac4dd29ac4d42b1d103dcbefc5b47"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3834,11 +3834,11 @@
     "size": 41,
     "offset": 5484064,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_53ae20@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -3852,7 +3852,7 @@
     "identification": "Read-only method pointer at RVA 0x84b474. Restores the base table, conditionally releases the receiver with the stored allocation size and category 26, then returns the receiver.",
     "match": {
       "bytes_sha256": "40532e88fae15ba585504110416d0b530f415aa9f09b43f4576e44755dcb092f",
-      "inputs_sha256": "eb4004d94d649cda775cef9fa7a4d5fc520338ee62301707e5f5cf5a9aff2f5f"
+      "inputs_sha256": "50f8f202335c7bdf2efca4cb5ef0be6c1e0b08ed78a719c63d3c75b04c5542a7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3868,11 +3868,11 @@
     "size": 38,
     "offset": 5484112,
     "inputs": [
-      "src/campaign_physics_release.c"
+      "src/campaign/lib/havok/object_release.c"
     ],
     "rebuilt_symbol": "@release_53ae50@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_release.obj src/campaign_physics_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/object_release.obj src/campaign/lib/havok/object_release.c",
     "link_bindings": {
       "_methods_84aa70": {
         "va": 286567024,
@@ -3886,7 +3886,7 @@
     "identification": "Read-only method pointer at RVA 0x84b414. Restores the base table, conditionally releases the receiver with size 8 and category 26, then returns the receiver.",
     "match": {
       "bytes_sha256": "363c0c61d8465776a5edb0ade3092769335ae6bdcd8608208b02e8d73297f570",
-      "inputs_sha256": "fc2afd408dc82cf83f92fe2ff5fa03755a4c7f87765f64aac1ebd560860cee75"
+      "inputs_sha256": "919f10e4c661dc9dd5081686da2732c9935a2142470e2e2642ceb78b2355011d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3902,11 +3902,11 @@
     "size": 38,
     "offset": 5484160,
     "inputs": [
-      "src/campaign_physics_release.c"
+      "src/campaign/lib/havok/object_release.c"
     ],
     "rebuilt_symbol": "@release_53ae80@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_release.obj src/campaign_physics_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/object_release.obj src/campaign/lib/havok/object_release.c",
     "link_bindings": {
       "_methods_84aa68": {
         "va": 286567016,
@@ -3920,7 +3920,7 @@
     "identification": "Read-only method pointer at RVA 0x84b41c. Restores the base table, conditionally releases the receiver with size 8 and category 26, then returns the receiver.",
     "match": {
       "bytes_sha256": "2fb355d69bc053460ae29730b9f008224e978c0afa820de61627dc2513b7a259",
-      "inputs_sha256": "7af024c17eaabace6aca12aaadf0c28db5fb3fc30e63daf2feaab27ee551b84c"
+      "inputs_sha256": "4513d8d417631c50b164e1778af2dca23a38881a2ff1aae29a6dce52c380e80a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3936,11 +3936,11 @@
     "size": 41,
     "offset": 5484272,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_53aef0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -3954,7 +3954,7 @@
     "identification": "Read-only method pointer at RVA 0x84b494. Restores the base table, conditionally releases the receiver with the stored allocation size and category 26, then returns the receiver.",
     "match": {
       "bytes_sha256": "40532e88fae15ba585504110416d0b530f415aa9f09b43f4576e44755dcb092f",
-      "inputs_sha256": "8ed4c51282ff4c4f8c6e47a52c3d52cf75869b2ec4ccdb97680d18c3b28aa8f1"
+      "inputs_sha256": "be0259150710b2295bfd86ba8b98e411f89dd56d23c094656e2597be60cafe37"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3971,10 +3971,10 @@
     "size": 109,
     "rebuilt_symbol": "?Unk_10e3b170@@YAXPAVUnkType_10e3b170_Dispatcher@@@Z",
     "inputs": [
-      "src/campaign_leaf_53b170.cpp"
+      "src/campaign/lib/havok/hk_bv_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_53b170.obj src/campaign_leaf_53b170.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_bv_agent.obj src/campaign/lib/havok/hk_bv_agent.cpp",
     "identification": "Cdecl function at VA 0x10e3b170: registers two sets of four handler functions with the object it is given (method at VA 0x10e38960), one for the pair of kinds (-1, 0x11) and one for (0x11, -1). guess: fills the pairwise dispatch tables. The handlers' signatures are not recovered; all names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4024,7 +4024,7 @@
     },
     "match": {
       "bytes_sha256": "306e0c42ddd13024db00d2e37f003fbe36cd672efc02a3d3aa19703c600e894d",
-      "inputs_sha256": "04840d45d5f5cd4ea86262a0d38e6a73b639182a9105d3cf7b6f6d3f89c2afb4"
+      "inputs_sha256": "cf18e741caab1247edf22d015e405ae125e5c8f01fe7142825da8c72ac03de46"
     }
   },
   {
@@ -4033,10 +4033,10 @@
     "size": 21,
     "rebuilt_symbol": "?Unk_10e3b1e0@UnkType_10e3b1e0@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_53b1e0.cpp"
+      "src/campaign/lib/havok/hk_bv_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_53b1e0.obj src/campaign_leaf_53b1e0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_bv_agent.obj src/campaign/lib/havok/hk_bv_agent.cpp",
     "identification": "Thiscall method at VA 0x10e3b1e0: calls the sixth virtual method of the object at 0x0c, then deletes this object through its virtual destructor. The class and method names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4048,7 +4048,7 @@
     },
     "match": {
       "bytes_sha256": "8016951bb877989973ebfc94a86e00f32cd231e0f43bdefc70a4806a07ab88eb",
-      "inputs_sha256": "d8ea504c62e2ece0a3b2f65c505cf9a409525718b813ee0bc90a9b403ccdf69f"
+      "inputs_sha256": "033644a7fa40ad00928765d6231d3738302a548e6750505a30b77904148d8375"
     }
   },
   {
@@ -4057,10 +4057,10 @@
     "size": 97,
     "rebuilt_symbol": "?Unk_10e3b2f0@@YAHPAUUnkType_10e3b2f0_Record@@PAUUnkType_10e3b2f0_Holder@@PAUUnkType_10e3b2f0_Dispatcher@@H@Z",
     "inputs": [
-      "src/campaign_leaf_53b2f0.cpp"
+      "src/campaign/lib/havok/hk_bv_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_53b2f0.obj src/campaign_leaf_53b2f0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_bv_agent.obj src/campaign/lib/havok/hk_bv_agent.cpp",
     "identification": "Cdecl function at VA 0x10e3b2f0: builds a four-word context from the record it is given (the object reached through its first member, its second and third members and the record itself) and calls the handler that the table at 0x118c of the dispatcher selects by the kinds (sixth virtual method) of that object and of the object its second argument holds, returning the handler's result. guess: a pairwise dispatch. All names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4072,7 +4072,7 @@
     },
     "match": {
       "bytes_sha256": "5470517760babcfdf63cfe47b71df24929abd7f1bfab755328af2dfcc61a2c4c",
-      "inputs_sha256": "0f9dabb5dfdb54f004a3b3bbd2c38d69852103cba04347270f852fc0b4b2c711"
+      "inputs_sha256": "63b658fba8b6026aa25d96611d3e51498e4ccc95ca10b6e63db8c3545fb3135e"
     }
   },
   {
@@ -4081,10 +4081,10 @@
     "size": 97,
     "rebuilt_symbol": "?Unk_10e3b3b0@@YAHPAUUnkType_10e3b3b0_Record@@PAUUnkType_10e3b3b0_Holder@@PAUUnkType_10e3b3b0_Dispatcher@@H@Z",
     "inputs": [
-      "src/campaign_leaf_53b3b0.cpp"
+      "src/campaign/lib/havok/hk_bv_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_53b3b0.obj src/campaign_leaf_53b3b0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_bv_agent.obj src/campaign/lib/havok/hk_bv_agent.cpp",
     "identification": "Cdecl function at VA 0x10e3b3b0: builds a four-word context from the record it is given (the object reached through its first member, its second and third members and the record itself) and calls the handler that the table at 0x218c of the dispatcher selects by the kinds (sixth virtual method) of that object and of the object its second argument holds, returning the handler's result. guess: a pairwise dispatch. All names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4096,7 +4096,7 @@
     },
     "match": {
       "bytes_sha256": "4033a776f83bf0bdea2345dbdfd272b98a3348a04514f7de490f339336061fce",
-      "inputs_sha256": "edb02c7337dd5e29bacf70b5df3344765964c6a255e67e9155b3d530e7a8823e"
+      "inputs_sha256": "bba77b6d65fd3154566ef31204a78e0919c90850d551e08d6c808a83d4e94735"
     }
   },
   {
@@ -4105,10 +4105,10 @@
     "size": 102,
     "rebuilt_symbol": "?Unk_10e3b470@@YAHPAUUnkType_10e3b470_Record@@PAUUnkType_10e3b470_Holder@@PAUUnkType_10e3b470_Dispatcher@@HH@Z",
     "inputs": [
-      "src/campaign_leaf_53b470.cpp"
+      "src/campaign/lib/havok/hk_bv_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_53b470.obj src/campaign_leaf_53b470.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_bv_agent.obj src/campaign/lib/havok/hk_bv_agent.cpp",
     "identification": "Cdecl function at VA 0x10e3b470: builds a four-word context from the record it is given (the object reached through its first member, its second and third members and the record itself) and calls the handler that the table at 0x318c of the dispatcher selects by the kinds (sixth virtual method) of that object and of the object its second argument holds, returning the handler's result. guess: a pairwise dispatch. All names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4120,7 +4120,7 @@
     },
     "match": {
       "bytes_sha256": "c7962a1a6486097023ea7e1e82faad2d9cd6fb48dc695658f06e8eb26b4be26a",
-      "inputs_sha256": "506990e2f9a9fecf48ede941d6997d29449ee63f1aa53e9a6b55eb5f7c6cf000"
+      "inputs_sha256": "2fb1c09c37f32011d060ed5842d3542493cfc77112def9e826e588478de17a24"
     }
   },
   {
@@ -4128,12 +4128,12 @@
     "size": 55,
     "offset": 5486064,
     "inputs": [
-      "src/campaign_collector_queries.c",
+      "src/campaign/lib/havok/collector_queries.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "_collect_53b5f0_1",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_collector_queries.obj src/campaign_collector_queries.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/collector_queries.obj src/campaign/lib/havok/collector_queries.c",
     "link_bindings": {
       "_query_53b3b0": {
         "va": 283358128,
@@ -4147,7 +4147,7 @@
     "identification": "Default Ghidra range. Builds a local collector containing a maximum finite float and the provided output pointer before calling the query at RVA 0x53b3b0.",
     "match": {
       "bytes_sha256": "8aee5805233b269ee9e3d58d3220775a7081049dcbf236fce8a0a35e50785ab7",
-      "inputs_sha256": "c75000a79be1a813578f3e1bf0ccdeff82f69486dec407b50aee5c58bb28bfdd"
+      "inputs_sha256": "ecaeb14a6635f2505fffc2c86c67f416b7fc37b8ef5ab20d2ef3a8a3e9980464"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4163,11 +4163,11 @@
     "size": 41,
     "offset": 5486592,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_53b800@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -4181,7 +4181,7 @@
     "identification": "Read-only method pointer at RVA 0x84b4d8. Restores the base table, conditionally releases the receiver with the stored allocation size and category 26, then returns the receiver.",
     "match": {
       "bytes_sha256": "40532e88fae15ba585504110416d0b530f415aa9f09b43f4576e44755dcb092f",
-      "inputs_sha256": "d6b6557e3db7ea873b29c7f7e11b1e07b0b0bf84e1f91a9ac1e9e1b40aeec0e6"
+      "inputs_sha256": "e5edf6eb87ec4bf95a74d4a04d36e7375bda45297f744f92cbe7a011bbc25833"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4197,11 +4197,11 @@
     "size": 41,
     "offset": 5486640,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_53b830@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -4215,7 +4215,7 @@
     "identification": "Read-only method pointer at RVA 0x84b4b8. Restores the base table, conditionally releases the receiver with the stored allocation size and category 26, then returns the receiver.",
     "match": {
       "bytes_sha256": "40532e88fae15ba585504110416d0b530f415aa9f09b43f4576e44755dcb092f",
-      "inputs_sha256": "08f767a5d583b9f41b13f45b0bf0fe6f7922accdbf0bc602571e139952bf2436"
+      "inputs_sha256": "78e31da7e25423348875aabe7cbffbbde841a094b7e5176b606353e20c9c366d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4231,11 +4231,11 @@
     "size": 41,
     "offset": 5486752,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_53b8a0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -4249,7 +4249,7 @@
     "identification": "Read-only method pointer at RVA 0x84b4f8. Restores the base table, conditionally releases the receiver with the stored allocation size and category 26, then returns the receiver.",
     "match": {
       "bytes_sha256": "40532e88fae15ba585504110416d0b530f415aa9f09b43f4576e44755dcb092f",
-      "inputs_sha256": "25f5d73cc7fe0bacd6801b80727674bbc40cc13573ef25130a71fcd053e48e97"
+      "inputs_sha256": "dfbbbca1e355268243d9c4408905db8ce6ed70eb6426cd392964c21999f90340"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4266,10 +4266,10 @@
     "size": 109,
     "rebuilt_symbol": "?Unk_10e3bb70@@YAXPAVUnkType_10e3bb70_Dispatcher@@@Z",
     "inputs": [
-      "src/campaign_leaf_53bb70.cpp"
+      "src/campaign/lib/havok/hk_bv_agent.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_53bb70.obj src/campaign_leaf_53bb70.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_bv_agent.obj src/campaign/lib/havok/hk_bv_agent.cpp",
     "identification": "Cdecl function at VA 0x10e3bb70: registers two sets of four handler functions with the object it is given (method at VA 0x10e38960), one for the pair of kinds (-1, 0x14) and one for (0x14, -1). guess: fills the pairwise dispatch tables. The handlers' signatures are not recovered; all names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4319,7 +4319,7 @@
     },
     "match": {
       "bytes_sha256": "30c3f96f37c2550d6034114a29941d345c2fcc7592db195e21cee79453d323ea",
-      "inputs_sha256": "fbaf38ef3787551dcca16cd1636ac8b0c36a2e6e6f72f15c4850da1db6af418c"
+      "inputs_sha256": "a4fa4ff3c1638cde5ca9ebbbbfa33228a1656be744b2526c43a961420245f22c"
     }
   },
   {
@@ -4328,10 +4328,10 @@
     "size": 139,
     "rebuilt_symbol": "?Unk_10e3bbe0@@YAXPAVUnkType_10e3bbe0_Target@@@Z",
     "inputs": [
-      "src/campaign_leaf_53bbe0.cpp"
+      "src/campaign/lib/havok/hk_collision_dispatcher.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_53bbe0.obj src/campaign_leaf_53bbe0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_collision_dispatcher.obj src/campaign/lib/havok/hk_collision_dispatcher.cpp",
     "identification": "Function at VA 0x10e3bbe0: calls the method at VA 0x10e38a80 on Target twelve times with fixed pairs of small numbers. guess: registers a table of pairings. All names are invented; the addresses and the numbers are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4349,7 +4349,7 @@
     },
     "match": {
       "bytes_sha256": "e100960baf8e21859fa37f4d9d63688e9314ca9a231997bd4d32f327a9cbb582",
-      "inputs_sha256": "6ddc44fe945fbe43062650ce94ee4463cb92a94ada66f3584a811e4b3dc09a03"
+      "inputs_sha256": "3ae041899464094092e4e4889145d60974f87ce4886c2d594afd2672716642ee"
     }
   },
   {
@@ -4357,11 +4357,11 @@
     "size": 34,
     "offset": 5488192,
     "inputs": [
-      "src/campaign_physics_object_factories.c"
+      "src/campaign/lib/havok/object_factories.c"
     ],
     "rebuilt_symbol": "_create_53be40",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_object_factories.obj src/campaign_physics_object_factories.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/object_factories.obj src/campaign/lib/havok/object_factories.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -4375,7 +4375,7 @@
     "identification": "Read-only entry pointer at RVA 0x84b794. Allocates 32 bytes with category 34, stores the size in the object and invokes its constructor.",
     "match": {
       "bytes_sha256": "9f569d2e9d0785e9a25a77341fe58c991aae602ce8760c47cb0f672510640f31",
-      "inputs_sha256": "feaa552bdf6041fb81010d3956e5ca0807671299e549071b37783e9c06ba05f9"
+      "inputs_sha256": "4a639163c0b0a329aa3b2407e5fe72419ac955fa0d55aff6394d2c1d7e908efe"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4391,11 +4391,11 @@
     "size": 37,
     "offset": 5488592,
     "inputs": [
-      "src/campaign_physics_object_factories.c"
+      "src/campaign/lib/havok/object_factories.c"
     ],
     "rebuilt_symbol": "_create_53bfd0",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_object_factories.obj src/campaign_physics_object_factories.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/object_factories.obj src/campaign/lib/havok/object_factories.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -4409,7 +4409,7 @@
     "identification": "Read-only entry pointer at RVA 0x84b7e4. Allocates 224 bytes with category 34, stores the size in the object and invokes its constructor.",
     "match": {
       "bytes_sha256": "74a5b5c3291c0e71ff6c830a1f7ca552ae23d5e59275cf9c8838db8b0bbad93b",
-      "inputs_sha256": "652ac5cb98c49b22a518c293eb3651d3f6c88fed1253521d1526b333b12688a7"
+      "inputs_sha256": "e08f2825dbb32c6fa4f16c95d97a838f596a12bc500084d9f2e3e93a263df428"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4425,13 +4425,13 @@
     "size": 94,
     "offset": 5488816,
     "inputs": [
-      "src/campaign_array_block_cleanup.c",
+      "src/campaign/lib/havok/array_block_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@destroy_53c0b0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_block_cleanup.obj src/campaign_array_block_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_block_cleanup.obj src/campaign/lib/havok/array_block_cleanup.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -4441,7 +4441,7 @@
     "identification": "Indexed deleting destructor checks ownership and releases 2 embedded array(s) before optional receiver block deallocation. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "cdb029e9c974ae61cc57ed7bb9e5c4341c3f24bac5153e933746a00094299c1e",
-      "inputs_sha256": "71f9769bf9564a877ae07255181b13a49b75bbba37389636fe6d95a478d0a2c2"
+      "inputs_sha256": "0ef381d3b6dda928ac820073db6c97e1275b72a09e29e690b32cbd4741c7f014"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4457,11 +4457,11 @@
     "size": 34,
     "offset": 5489104,
     "inputs": [
-      "src/campaign_physics_object_factories.c"
+      "src/campaign/lib/havok/object_factories.c"
     ],
     "rebuilt_symbol": "_create_53c1d0",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_object_factories.obj src/campaign_physics_object_factories.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/object_factories.obj src/campaign/lib/havok/object_factories.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -4475,7 +4475,7 @@
     "identification": "Read-only entry pointer at RVA 0x84b850. Allocates 48 bytes with category 34, stores the size in the object and invokes its constructor.",
     "match": {
       "bytes_sha256": "0ea6039fd092d247b93def0d192bda4d2a4a3d1e67eb66aef6a32870076e75f2",
-      "inputs_sha256": "f8f000f5f55fd5114824d6e48ed1c89022898a2be9282c6e6d9128baabc5fbbd"
+      "inputs_sha256": "83c27539e9151e45ac690497ff2dd7cc5d5c3efd414689a8ea3679dc92f62729"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4491,12 +4491,12 @@
     "size": 12,
     "offset": 5489216,
     "inputs": [
-      "src/campaign_tree_prefix.c",
+      "src/campaign/lib/quazal/tree_iterator_steps.c",
       "src/tree_iteration.h"
     ],
     "rebuilt_symbol": "@tree_next_380710_prefix_383710@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_prefix.obj src/campaign_tree_prefix.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_iterator_steps.obj src/campaign/lib/quazal/tree_iterator_steps.c",
     "link_bindings": {
       "@tree_next_380710@4": {
         "va": 283187728,
@@ -4506,7 +4506,7 @@
     "identification": "Complete indexed Campaign function RVA 0x53c240. Its masked instruction shape equals matched unit tree-next-380710-prefix-383710, and the same committed C rebuilds every byte with the retail operands bound here.",
     "match": {
       "bytes_sha256": "415ef6286da8f5b6cd8f28395187c93d37d9a97d971999e81c59fe0b59aa11fe",
-      "inputs_sha256": "35b77598c8ffd4ebb81cccb363d6b07208c7017808ffea03487f0fa1a52670e4"
+      "inputs_sha256": "c7ca56d1ed8c0e84a749c2b2ada668d830ff81edf1cf2a5ee8e8d3a83f4d2084"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4522,11 +4522,11 @@
     "size": 34,
     "offset": 5489296,
     "inputs": [
-      "src/campaign_physics_object_factories.c"
+      "src/campaign/lib/havok/object_factories.c"
     ],
     "rebuilt_symbol": "_create_53c290",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_object_factories.obj src/campaign_physics_object_factories.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/object_factories.obj src/campaign/lib/havok/object_factories.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -4540,7 +4540,7 @@
     "identification": "Read-only entry pointer at RVA 0x84b878. Allocates 16 bytes with category 34, stores the size in the object and invokes its constructor.",
     "match": {
       "bytes_sha256": "311f3578d7ef3b773d3efd7f49322e26c189722326a1312a2bfaa66cd70d854e",
-      "inputs_sha256": "2773d8cdf18bcd045fc6d6a9dfaecd3664db949b93c3b8e46efcbb14a0bcdbda"
+      "inputs_sha256": "3930771cef491d699a294079fc0c0b237b534c55fa92ef47bb52f7a5be2ad426"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4556,17 +4556,17 @@
     "size": 23,
     "offset": 5489616,
     "inputs": [
-      "src/campaign_empty_physics_array.c",
+      "src/campaign/lib/havok/array_initialize_empty.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@initialize_array@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_empty_physics_array.obj src/campaign_empty_physics_array.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_initialize_empty.obj src/campaign/lib/havok/array_initialize_empty.c",
     "identification": "Aligned entry bounded by a previous return and compiler padding. Initializes a physics array with a null buffer, zero count and the high capacity bit set. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "82830a7097035643fa51b56e948587147e0e537510d4c0e154c0e73ec5871934",
-      "inputs_sha256": "49d884c723f811493fd6b123df75c3921304b5e478ac31c565e9e78ff217b4c5"
+      "inputs_sha256": "30b3a7df0fe7e63f627810f654d33fec4be014d66aac18867b2b36c9c727608f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4582,11 +4582,11 @@
     "size": 34,
     "offset": 5489648,
     "inputs": [
-      "src/campaign_physics_object_factories.c"
+      "src/campaign/lib/havok/object_factories.c"
     ],
     "rebuilt_symbol": "_create_53c3f0",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_object_factories.obj src/campaign_physics_object_factories.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/object_factories.obj src/campaign/lib/havok/object_factories.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -4600,7 +4600,7 @@
     "identification": "Read-only entry pointer at RVA 0x84b924. Allocates 56 bytes with category 34, stores the size in the object and invokes its constructor.",
     "match": {
       "bytes_sha256": "0195e722139f46e093332cc13e269554c41c76f3a3a9b3948ccd1d61e21223f0",
-      "inputs_sha256": "d45ab8eb2363b388bbc99bf8c6ce70569244a4557cbad29b1bb784e956ff167b"
+      "inputs_sha256": "2396b764bbdfe938df07e5e1bef8d7a84219dcc394ae198856076bb92f2cda13"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4616,13 +4616,13 @@
     "size": 94,
     "offset": 5489872,
     "inputs": [
-      "src/campaign_array_block_cleanup.c",
+      "src/campaign/lib/havok/array_block_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@destroy_53c4d0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_block_cleanup.obj src/campaign_array_block_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_block_cleanup.obj src/campaign/lib/havok/array_block_cleanup.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -4632,7 +4632,7 @@
     "identification": "Indexed deleting destructor checks ownership and releases 2 embedded array(s) before optional receiver block deallocation. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "b85032760c952574e6d5ee915b6cd8a317b1d0726abcae12ceef1f4aa33200c1",
-      "inputs_sha256": "df0748641098b3def92090269a7f38a8d14d1f77279999c84ef04b363ed2815d"
+      "inputs_sha256": "c24ebf199f8480733ff077fd5505ea83533dd4e4bfc540d1bb8102eb0c025ca1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4648,11 +4648,11 @@
     "size": 41,
     "offset": 5490128,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_53c5d0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -4666,7 +4666,7 @@
     "identification": "Read-only method pointer at RVA 0x84b96c. Restores the base table, conditionally releases the receiver with the stored allocation size and category 35, then returns the receiver.",
     "match": {
       "bytes_sha256": "71f22e37a69b5c1adb6be188b32fee359778ba3ea84497146f3ce5e93f54ef15",
-      "inputs_sha256": "5df34ab8483669b6f20f5726f7e545c69503a7a95fc4c62261539dba6b4ba4be"
+      "inputs_sha256": "151e76537c22a32e928021d67d30ae12df1a734859ebfa8deae67c92fe7d742c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4683,10 +4683,10 @@
     "size": 75,
     "rebuilt_symbol": "?Unk_10e3c680@UnkType_10e3c680@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_53c680.cpp"
+      "src/campaign/lib/havok/hk_mopp_code_box.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_53c680.obj src/campaign_leaf_53c680.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_mopp_code_box.obj src/campaign/lib/havok/hk_mopp_code_box.cpp",
     "identification": "One function at file offset 0x53c680, preferred VA 0x10e3c680. It snaps three low/high pairs of words (0xc/0x10, 0x14/0x18, 0x1c/0x20) to a grid of 2^n, n being the word at 0x24: each low is rounded down into 0x48-0x50 and each high rounded up past its cell into 0x54-0x5c. The class, method and member names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4698,7 +4698,7 @@
     },
     "match": {
       "bytes_sha256": "8e705873c2a17e87b937fd7765698bfe7c88cc2e94f65a207c3c405362fe0b82",
-      "inputs_sha256": "8b930cc377631e4981f24b6b7cf5ead4d95e890b0445e598f62a852aae1c5a19"
+      "inputs_sha256": "72b6f633bbc812ca6d70d3b6836bfe2a8cc2e3f88083f88301434a4ce9dda4d9"
     }
   },
   {
@@ -4739,10 +4739,10 @@
     "size": 107,
     "rebuilt_symbol": "?Unk_10e3c830@UnkType_10e3c830@@QBEXABUUnkType_10e3c830_Source@@ABUUnkType_10e3c830_Range@@AAU3@@Z",
     "inputs": [
-      "src/campaign_leaf_53c830.cpp"
+      "src/campaign/lib/havok/hk_mopp_code_box.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_53c830.obj src/campaign_leaf_53c830.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_mopp_code_box.obj src/campaign/lib/havok/hk_mopp_code_box.cpp",
     "identification": "One function at file offset 0x53c830, preferred VA 0x10e3c830. It copies From's word at 0x34 to To, then replaces it with Source's word at 0x24 when the grown size (To's word at 0x38, less From's word at 0x34, plus that word) reaches 0x20, and 0x100 when To's size is at most 2, and To's size is below one of the limits 0x20, 0x100 and 0x10000 that From's size at 0x38 reaches. It never reads its this pointer. The class, method, structure, member and parameter names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4754,7 +4754,7 @@
     },
     "match": {
       "bytes_sha256": "2e0ceb2170ac4eead5257b4bcfba67270514dea1f47c139192f3fe0ecc69fc52",
-      "inputs_sha256": "2075b7e08a827550c8ed892eb7322fa31ae3675a7abfc3c7e9e09b2256657262"
+      "inputs_sha256": "00895c8cf3ddf04f89a1cdd09445607fa2f3e6b258b7a13e7659ef544a42e000"
     }
   },
   {
@@ -4762,11 +4762,11 @@
     "size": 41,
     "offset": 5495984,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_53dcb0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -4780,7 +4780,7 @@
     "identification": "Read-only method pointer at RVA 0x84b99c. Restores the base table, conditionally releases the receiver with the stored allocation size and category 35, then returns the receiver.",
     "match": {
       "bytes_sha256": "71f22e37a69b5c1adb6be188b32fee359778ba3ea84497146f3ce5e93f54ef15",
-      "inputs_sha256": "5ba2f00a664772d173e616afa24c13fc4c64443fe2f38821d31f440bf69c2e70"
+      "inputs_sha256": "18c51ede161ba25666536036f7209394b0a5cdc94bf2fa84f0825f4efd863306"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4796,11 +4796,11 @@
     "size": 17,
     "offset": 5498096,
     "inputs": [
-      "src/campaign_physics_heap_forward.c"
+      "src/campaign/lib/havok/memory_forward.c"
     ],
     "rebuilt_symbol": "_entry_53e4f0",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_heap_forward.obj src/campaign_physics_heap_forward.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/memory_forward.obj src/campaign/lib/havok/memory_forward.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -4810,7 +4810,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Passes the block to the manager for release.",
     "match": {
       "bytes_sha256": "80b631302a2cf06cbab4de0b72a4f1df0f44807997b7303f68811810d8b5eb06",
-      "inputs_sha256": "efce4aebd49ab1d3ab0afce7ff8593304a4e68a274f7b51f072f6fa33c4ebb79"
+      "inputs_sha256": "d171218bd5a86551dc1e3b1a5e332dd8f0a74fe46d9502df2573c13a3fa187ed"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4826,11 +4826,11 @@
     "size": 41,
     "offset": 5498176,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_53e540@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -4844,7 +4844,7 @@
     "identification": "Read-only method pointer at RVA 0x84b9b0. Restores the base table, conditionally releases the receiver with the stored allocation size and category 35, then returns the receiver.",
     "match": {
       "bytes_sha256": "71f22e37a69b5c1adb6be188b32fee359778ba3ea84497146f3ce5e93f54ef15",
-      "inputs_sha256": "4f29ad550212f31696f53c0a70521e308dc059e99a58e70ba2456fec4266920e"
+      "inputs_sha256": "3b407a2a80344da2a6a0eaa02dc1bce9b6224aeba128e0fe7f5309030e97dd51"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4861,10 +4861,10 @@
     "size": 101,
     "rebuilt_symbol": "?Unk_10e3e9c0@UnkType_10e3e9c0@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_53e9c0.cpp"
+      "src/campaign/lib/havok/hk_mopp_code_box.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_53e9c0.obj src/campaign_leaf_53e9c0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/hk_mopp_code_box.obj src/campaign/lib/havok/hk_mopp_code_box.cpp",
     "identification": "One function at file offset 0x53e9c0, preferred VA 0x10e3e9c0. It clears the 32 words at 0x38. The class, method and member names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4876,7 +4876,7 @@
     },
     "match": {
       "bytes_sha256": "bb993bd971c0c3497aa1313eb4ac93ff173e059f811ec41425a8c5382703fb98",
-      "inputs_sha256": "0c53e139bb342374031bfb4103e91a11e6e67d1baf3a74bf07f375c18c3d0851"
+      "inputs_sha256": "2e08582750705521d8acee1a38249bfe4cdc6cbe261a672630c4f61652d9c8ec"
     }
   },
   {
@@ -4884,11 +4884,11 @@
     "size": 17,
     "offset": 5501536,
     "inputs": [
-      "src/campaign_physics_heap_forward.c"
+      "src/campaign/lib/havok/memory_forward.c"
     ],
     "rebuilt_symbol": "_entry_53f260",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_heap_forward.obj src/campaign_physics_heap_forward.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/memory_forward.obj src/campaign/lib/havok/memory_forward.c",
     "link_bindings": {
       "_manager": {
         "va": 288469976,
@@ -4898,7 +4898,7 @@
     "identification": "Aligned entry between INT3 padding runs, following a preceding return. Passes the block to the manager for release.",
     "match": {
       "bytes_sha256": "80b631302a2cf06cbab4de0b72a4f1df0f44807997b7303f68811810d8b5eb06",
-      "inputs_sha256": "01aabe1da23d2c069670e93da8cd4c9b60edf6d17d75f2ed84b79d4b4416cf4e"
+      "inputs_sha256": "598c5d210f7a659458305b1423c6d61e3e6de50b0529756862f4c45593480599"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4914,11 +4914,11 @@
     "size": 41,
     "offset": 5501680,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_53f2f0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -4932,7 +4932,7 @@
     "identification": "Read-only method pointer at RVA 0x84b9b4. Restores the base table, conditionally releases the receiver with the stored allocation size and category 16, then returns the receiver.",
     "match": {
       "bytes_sha256": "941f7696208f4a5dc928ff411a16642d3f4d6f1ce84ae71c534b0ba6fbce43e8",
-      "inputs_sha256": "aecb29c7b2a1b8026553a77d2025525ecdf20ee40ea4ca8cabb89a1e659d8f26"
+      "inputs_sha256": "2db8454b6d57d4068f83d2cd228f5a5a2c0178fef01b55ee5bde996db166de02"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4948,11 +4948,11 @@
     "size": 41,
     "offset": 5503040,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_53f840@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -4966,7 +4966,7 @@
     "identification": "Read-only method pointer at RVA 0x84b9c0. Restores the base table, conditionally releases the receiver with the stored allocation size and category 16, then returns the receiver.",
     "match": {
       "bytes_sha256": "941f7696208f4a5dc928ff411a16642d3f4d6f1ce84ae71c534b0ba6fbce43e8",
-      "inputs_sha256": "6f138f0edde39eabc8072fc2f19e2f87d5d59e7635e54b32d3ff0425204bc886"
+      "inputs_sha256": "f781a796e0efa92f56b31aee971b6804586157d70d99f1afba69af928e5b6ff8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5014,11 +5014,11 @@
     "size": 41,
     "offset": 5503440,
     "inputs": [
-      "src/campaign_physics_sized_release.c"
+      "src/campaign/lib/havok/sized_release.c"
     ],
     "rebuilt_symbol": "@release_53f9d0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_physics_sized_release.obj src/campaign_physics_sized_release.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sized_release.obj src/campaign/lib/havok/sized_release.c",
     "link_bindings": {
       "_methods_7c1d60": {
         "va": 286006624,
@@ -5032,7 +5032,7 @@
     "identification": "Read-only method pointer at RVA 0x84b9d0. Restores the base table, conditionally releases the receiver with the stored allocation size and category 25, then returns the receiver.",
     "match": {
       "bytes_sha256": "35430c0dbe50f17af762c99f3fd4de4a2341563bf9778b43608e34ab77daaf6b",
-      "inputs_sha256": "11c7fb1d4b825ab6f7383d794560f83bd129c971682f519e810bf504ccafd439"
+      "inputs_sha256": "535f43f14b7fc8d7d03183149c43603c6422141c0aca554d41943d7e1b927680"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

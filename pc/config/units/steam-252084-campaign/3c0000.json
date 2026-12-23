@@ -4,14 +4,14 @@
     "size": 75,
     "offset": 3934688,
     "inputs": [
-      "src/campaign_class_allocation.c",
-      "src/campaign_class_singletons.h",
+      "src/campaign/classes/class_allocation.c",
+      "src/campaign/classes/class_singletons.h",
       "src/campaign_globals.h",
-      "src/campaign_name_index.h"
+      "src/campaign/object/name_index.h"
     ],
     "rebuilt_symbol": "_allocate_UWindowsViewport",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_class_allocation.obj src/campaign_class_allocation.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_allocation.obj src/campaign/classes/class_allocation.c",
     "link_bindings": {
       "_allocation_context": {
         "va": 287082644,
@@ -41,7 +41,7 @@
     "identification": "Complete UWindowsViewport allocation wrapper at aligned RVA 0x3c09e0. Class singleton RVA 0x1b70 independently binds its descriptor, package, creation and registration calls.",
     "match": {
       "bytes_sha256": "d663b41c2d5f2dbab743759bcb25e911808b54980ce0167bbf0ea2ef7d0fca71",
-      "inputs_sha256": "0d5f3aa442444d5676d3549eab15f046f3dd7ac2fecb352f79fbb13d94061066"
+      "inputs_sha256": "69c2f97474df50fc94b22ccc757a13b81cc3edbaa3650d18819474b7ffaeb2f1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -57,14 +57,14 @@
     "size": 75,
     "offset": 3934768,
     "inputs": [
-      "src/campaign_class_allocation.c",
-      "src/campaign_class_singletons.h",
+      "src/campaign/classes/class_allocation.c",
+      "src/campaign/classes/class_singletons.h",
       "src/campaign_globals.h",
-      "src/campaign_name_index.h"
+      "src/campaign/object/name_index.h"
     ],
     "rebuilt_symbol": "_allocate_UWinJoystickMgr",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_class_allocation.obj src/campaign_class_allocation.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_allocation.obj src/campaign/classes/class_allocation.c",
     "link_bindings": {
       "_allocation_context": {
         "va": 287082644,
@@ -94,7 +94,7 @@
     "identification": "Complete UWinJoystickMgr allocation wrapper at aligned RVA 0x3c0a30. Class singleton RVA 0x1ba0 independently binds its descriptor, package, creation and registration calls.",
     "match": {
       "bytes_sha256": "f65cabe56d529283b4726cc8e7a7b5c418ee07f7c652df10cd33bb9dd2fd2c6d",
-      "inputs_sha256": "73449ec7aa5ccda7f323735ac0a0089bc35e97dc01d953f1e52209159603fdb1"
+      "inputs_sha256": "97d304887adf5982a21079385e458c412b38bd088ab11b11b0b6a02feaa51f78"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -111,12 +111,12 @@
     "size": 264,
     "rebuilt_symbol": "_register_UWindowsClient",
     "inputs": [
-      "src/campaign_class_registration_1.c",
-      "src/campaign_class_registration.h",
-      "src/campaign_class_singletons.h"
+      "src/campaign/classes/class_registration.c",
+      "src/campaign/classes/class_registration.h",
+      "src/campaign/classes/class_singletons.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_registration_1.obj src/campaign_class_registration_1.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_registration.obj src/campaign/classes/class_registration.c",
     "link_bindings": {
       "_class_UWindowsClient": {
         "va": 287507716,
@@ -174,7 +174,7 @@
     "identification": "Class registration for UWindowsClient at RVA 0x3c0a90, called immediately after the class factory at RVA 0x3c1460 in the singleton initialization path. Sets superclass UClient, within-class UObject, and metaclass UClass. Both the virtual tail call and plain return are covered.",
     "match": {
       "bytes_sha256": "d37ab2384080fa8881f9cb1002b6b7cf3318a4e5db2b714ca506e007e383449f",
-      "inputs_sha256": "3927152c0832770ccb8d7a615e017afdc7067289e2316d538e98926deaef27fe"
+      "inputs_sha256": "c68b69bcee978e61c75bd90bb4e1bb33425120aa10e3d117bf2363aae8a65f85"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -191,11 +191,12 @@
     "size": 80,
     "rebuilt_symbol": "??1UnkType_10cc12c0@@UAE@XZ",
     "inputs": [
-      "src/campaign_leaf_3c12c0.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/windrv/windows_client.cpp",
+      "src/campaign/core/allocator_global.h",
+      "src/campaign/lib/win32/user32.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3c12c0.obj src/campaign_leaf_3c12c0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/windows_client.obj src/campaign/windrv/windows_client.cpp",
     "identification": "One function at file offset 0x3c12c0, preferred VA 0x10cc12c0. A destructor: it installs the vtable at 0x110d6ba0, calls the method at 0x10cd7a30, destroys the array at 0x2c (removing its elements with the method at 0x10a46380 and freeing its data through the allocator at 0x111c88a0) and ends in the base destructor at 0x10cdc460. The class, method and member names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -229,7 +230,7 @@
     },
     "match": {
       "bytes_sha256": "35cdb31c15c8ed2084091dff4cf769c8aea6e76d1ede69958b70e14ab613badb",
-      "inputs_sha256": "70552d0cbe0961ab375ce961be02f4338effee13bf07a9b052cb250c5ada5b70"
+      "inputs_sha256": "f6935ecbd87b432644dd0dd64dcaa0dddac13e101696e5a43330c0feefa9b872"
     }
   },
   {
@@ -238,11 +239,11 @@
     "size": 14,
     "rebuilt_symbol": "_place_UWindowsClient",
     "inputs": [
-      "src/campaign_placement.c",
+      "src/campaign/classes/placement.c",
       "src/campaign_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_placement.obj src/campaign_placement.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/placement.obj src/campaign/classes/placement.c",
     "link_bindings": {
       "@initialize_UWindowsClient@4": {
         "va": 281809680,
@@ -252,7 +253,7 @@
     "identification": "Placement callback passed to the UWindowsClient class factory at RVA 0x3c1460. The callback at RVA 0x3c1450 covers construction and the null-storage return. ",
     "match": {
       "bytes_sha256": "c61d93e197ad1251363c7a4207a5cbb347878c590f3a7d3bbb046dc9f8384c14",
-      "inputs_sha256": "3be7845676e184de16a2f62a310a99bb718ff472681b5225fb56170c46020e09"
+      "inputs_sha256": "b0c127aa58fd29b0fc761e7944a9a25bbe335803a94e6d34799b5f54e25cd7cd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -269,14 +270,14 @@
     "size": 106,
     "rebuilt_symbol": "_create_UWindowsClient",
     "inputs": [
-      "src/campaign_class_factories.cpp",
-      "src/campaign_class_factory_symbols.h",
-      "src/unreal_containers.h",
+      "src/campaign/classes/class_factories.cpp",
+      "src/campaign/classes/class_factory_symbols.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_factories.obj src/campaign_class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -306,7 +307,7 @@
     "identification": "Native class factory at RVA 0x3c1460; its allocation tag and reflected class name identify UWindowsClient. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "b25bc41a2cda18d6efb03ae32fdb307e165e69419428ff62b7e1484d333dd56c",
-      "inputs_sha256": "7837ca10512873211099dd6573436d92cd28de0a845241381e745cb60c00f78a"
+      "inputs_sha256": "08dbbb965af64bb06f2cbec110992d7e6e72e9cc8515e4c56d47fca89e7d4f7a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -323,15 +324,12 @@
     "size": 96,
     "rebuilt_symbol": "?Unk_10cc16a0@UnkType_10cc16a0@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_3c16a0.cpp",
-      "src/campaign_import_GetMenu.h",
-      "src/campaign_import_HMENU.h",
-      "src/campaign_import_HWND.h",
-      "src/campaign_import_GetMenuState.h",
-      "src/campaign_import_SetWindowPos.h"
+      "src/campaign/windrv/windows_client.cpp",
+      "src/campaign/core/allocator_global.h",
+      "src/campaign/lib/win32/user32.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3c16a0.obj src/campaign_leaf_3c16a0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/windows_client.obj src/campaign/windrv/windows_client.cpp",
     "identification": "One function at file offset 0x3c16a0, preferred VA 0x10cc16a0. Through SetWindowPos it puts the window at 0x4 of the object at 0x1f0 topmost when its menu item 0x8031 is checked, not topmost otherwise. The class, method and member names are invented; the imports are the retail import table's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -357,7 +355,7 @@
     },
     "match": {
       "bytes_sha256": "592e9007dd804b2fa233711f079edaa56f479ec796ef51edd26ec4be9b523a50",
-      "inputs_sha256": "2d3b55e6df3fca523c1dadab2fadd63ac75c33723b5f971f44b22cb1e65bfbce"
+      "inputs_sha256": "74e91de5715ce79f57918708ca2208b1ca9921702d54ca059acdf19f6626370a"
     }
   },
   {
@@ -366,12 +364,11 @@
     "size": 97,
     "rebuilt_symbol": "?Unk_10cc1a10@UnkType_10cc1a10@@QAEHHH@Z",
     "inputs": [
-      "src/campaign_leaf_3c1a10.cpp",
-      "src/campaign_import_IsWindow.h",
-      "src/campaign_import_HWND.h"
+      "src/campaign/windrv/windows_viewport.cpp",
+      "src/campaign/lib/win32/user32.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3c1a10.obj src/campaign_leaf_3c1a10.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/windows_viewport.obj src/campaign/windrv/windows_viewport.cpp",
     "identification": "One function at file offset 0x3c1a10, preferred VA 0x10cc1a10. When the window at 0x4 of the object at 0x1f0 is unset or IsWindow accepts it, 0x200 is clear and 0x8c, 0x90 and 0x60 are set, it copies 0x8c to 0x18c and returns the method at 0x10a45910; otherwise 0. The class, method, member and parameter names are invented; the import is the retail import table's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -393,7 +390,7 @@
     },
     "match": {
       "bytes_sha256": "b5ab381d00847a694acaf84fddea44b458364724316d11895206cc0fc1e756df",
-      "inputs_sha256": "9a787c6179409833120dc47ae63ab676a36080441212d643f6f9c5d158d24da4"
+      "inputs_sha256": "1c003668d54ec7ac4572c22a48df8f2f9867e232b83d58fffe52c95c067e631e"
     }
   },
   {
@@ -402,10 +399,10 @@
     "size": 45,
     "rebuilt_symbol": "?Unk_10cc1c20@@YANNNN@Z",
     "inputs": [
-      "src/campaign_leaf_3c1c20.cpp"
+      "src/campaign/windrv/clamp_double.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3c1c20.obj src/campaign_leaf_3c1c20.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/clamp_double.obj src/campaign/windrv/clamp_double.cpp",
     "identification": "One function at file offset 0x3c1c20, preferred VA 0x10cc1c20. It clamps a double: Low when Value is below Low, High when it is not below High, otherwise Value. It has no this pointer. The function and parameter names are invented; the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -417,7 +414,7 @@
     },
     "match": {
       "bytes_sha256": "8022222513ab159cef786a530cc7e64c908f3e8f3a959fee45a05f814df6c81e",
-      "inputs_sha256": "1cccfd41e328ffb74256e544fbff85bc33e30841b50ce67b0ce04a38e7eed692"
+      "inputs_sha256": "dad5a2c9ea8d93b7df27449f84701c7c5bf443abd01826ebcc9fd351d21373ea"
     }
   },
   {
@@ -426,12 +423,12 @@
     "size": 264,
     "rebuilt_symbol": "_register_UWindowsViewport",
     "inputs": [
-      "src/campaign_class_registration_2.c",
-      "src/campaign_class_registration.h",
-      "src/campaign_class_singletons.h"
+      "src/campaign/classes/class_registration.c",
+      "src/campaign/classes/class_registration.h",
+      "src/campaign/classes/class_singletons.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_registration_2.obj src/campaign_class_registration_2.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_registration.obj src/campaign/classes/class_registration.c",
     "link_bindings": {
       "_class_UWindowsViewport": {
         "va": 287507720,
@@ -493,7 +490,7 @@
     "identification": "Class registration for UWindowsViewport at RVA 0x3c1e40, called immediately after the class factory at RVA 0x3c71d0 in the singleton initialization path. Sets superclass UViewport, within-class UWindowsClient, and metaclass UClass. Both the virtual tail call and plain return are covered.",
     "match": {
       "bytes_sha256": "0264053db0d09a7006ea4989069f7454af99a163138d3f431656304a79d2400f",
-      "inputs_sha256": "5f8842a6cc643a4931c0afe1545093dda76130bfb1c7abf76dae3f4df221d12b"
+      "inputs_sha256": "6849e644aceccf2869557fdf24bde37993bbc8a3ec0df5a88e05127243ab90e0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -509,17 +506,17 @@
     "size": 37,
     "offset": 3944272,
     "inputs": [
-      "src/campaign_word_index.c",
+      "src/campaign/containers/word_array_index.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@find_word@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_word_index.obj src/campaign_word_index.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/word_array_index.obj src/campaign/containers/word_array_index.c",
     "identification": "Aligned complete array search at RVA 0x3c2f50. Compares four-byte values and returns the first matching index or -1. Majority choice, not evidence: this copy of struct Array is replaced by the shared declaration in campaign_array_storage.h; the names Array, buffer, count and capacity are invented.",
     "match": {
       "bytes_sha256": "7d8d833b43c305c42140db0772cde78939910d895d58dfb3d473f32e44a33b39",
-      "inputs_sha256": "b3f60e19287fb4924190801ad9150c3badaaac53c680b7d9cdef2a2cf0b439e9"
+      "inputs_sha256": "acfe1c090009513fca7377eef2cc732c07ad275a066d406741d0fe5d4fef5068"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -536,10 +533,11 @@
     "size": 105,
     "rebuilt_symbol": "?Unk_10cc3740@UnkType_10cc3740@@QBEHE@Z",
     "inputs": [
-      "src/campaign_leaf_3c3740.cpp"
+      "src/campaign/windrv/windows_viewport.cpp",
+      "src/campaign/lib/win32/user32.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3c3740.obj src/campaign_leaf_3c3740.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/windows_viewport.obj src/campaign/windrv/windows_viewport.cpp",
     "identification": "One function at file offset 0x3c3740, preferred VA 0x10cc3740. It translates bits 0, 1, 4, 5 and 6 of Flags, and the low bits of the three bytes at 0xf8c to 0xf8e of the object at 0x5c, into another flag word. The class, method, structure, member and parameter names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -551,7 +549,7 @@
     },
     "match": {
       "bytes_sha256": "3b21304b5d88e72a78d5b4daa2aa5e66f38f4c05cf1a6274fc49dd86bb215240",
-      "inputs_sha256": "267701322e8b35cc5aec0b624d03b134f623c8689365b37449f1e8b56dd76a1b"
+      "inputs_sha256": "73c2fabc5f96c024dfb891bc3306959598aa5c5ab2f388f4de13d45d52af4031"
     }
   },
   {
@@ -559,11 +557,11 @@
     "size": 46,
     "offset": 3959008,
     "inputs": [
-      "src/campaign_derived_deletions.c"
+      "src/campaign/window/derived_deletions.c"
     ],
     "rebuilt_symbol": "@delete_derived@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_derived_deletions.obj src/campaign_derived_deletions.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/derived_deletions.obj src/campaign/window/derived_deletions.c",
     "link_bindings": {
       "_object_methods": {
         "va": 286457528,
@@ -585,7 +583,7 @@
     "identification": "Complete indexed Campaign destructor at RVA 0x3c68e0. Installs the method table, invokes two cleanup routines on the same receiver, and conditionally releases it at allocator slot 2.",
     "match": {
       "bytes_sha256": "44c5b929ec3b98c67392e9065bcf785f13f4598cac937fb029ea23dd6a4c515a",
-      "inputs_sha256": "9ad5fe32472059a929216ac49e8e543d13164f6e38ca4ce17872ac9908f68c8e"
+      "inputs_sha256": "529c17ec456f494086d02cc82f46dda654c4e79ce9a2c59115ee4127aa1ac026"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -602,14 +600,14 @@
     "size": 106,
     "rebuilt_symbol": "_create_UWindowsViewport",
     "inputs": [
-      "src/campaign_class_factories.cpp",
-      "src/campaign_class_factory_symbols.h",
-      "src/unreal_containers.h",
+      "src/campaign/classes/class_factories.cpp",
+      "src/campaign/classes/class_factory_symbols.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_factories.obj src/campaign_class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -639,7 +637,7 @@
     "identification": "Native class factory at RVA 0x3c71d0; its allocation tag and reflected class name identify UWindowsViewport. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "ec7be03539c81aefb4607efeeb4a63b78adffc700ded7cf819d2d0914778db6e",
-      "inputs_sha256": "359496d7e6cfc93a9124d08312ce6baa26f098d1137eaac4836de343f3d17b66"
+      "inputs_sha256": "ecee3c20a1f0686757e9564ac6724d66bc3cc45df85a2bf54374dee39f489f29"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -656,10 +654,11 @@
     "size": 85,
     "rebuilt_symbol": "?Unk_10cc7280@UnkType_10cc7280@@QBEHPAVUnkType_10cc7280_Object@@PAVUnkType_10cc7280_Device@@@Z",
     "inputs": [
-      "src/campaign_leaf_3c7280.cpp"
+      "src/campaign/windrv/joystick_manager.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3c7280.obj src/campaign_leaf_3c7280.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/joystick_manager.obj src/campaign/windrv/joystick_manager.cpp",
     "identification": "One function at file offset 0x3c7280, preferred VA 0x10cc7280. It fills a six-word block (0x18, 0x10, Object's word at 0x18, 2, -32768, 32767) and passes 4 and its address to stdcall virtual slot 6 of Device, returning 1 when the result is not negative. It never reads its this pointer. The class, method, structure, member and parameter names are invented; the offsets, the constants, the slot and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -671,7 +670,7 @@
     },
     "match": {
       "bytes_sha256": "869f790662804af12bbfe329c41dd9352a74f67be7c511ca8c6787662d890259",
-      "inputs_sha256": "9a1e0774f88139d611c39479a93ad202aa71998655fa96a6792246c754681972"
+      "inputs_sha256": "76770c80937663c2e674a75dc3d76fef6a792e8140b26e45aab66f6fe513ba2c"
     }
   },
   {
@@ -679,15 +678,15 @@
     "size": 43,
     "offset": 3961680,
     "inputs": [
-      "src/campaign_array_release.cpp",
+      "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "@array_release_r3c7350@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_release.obj src/campaign_array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -697,7 +696,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "63a5c4a377213c306c3c8d5bcb30f1e57f1ac56ac1004e2527ebbc068db72cbe"
+      "inputs_sha256": "0241644c7c52cf41039b48d048ccb393b0fab8780b1dd78f6d117ddcf669ce9e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -714,12 +713,12 @@
     "size": 264,
     "rebuilt_symbol": "_register_UWinJoystickMgr",
     "inputs": [
-      "src/campaign_class_registration_2.c",
-      "src/campaign_class_registration.h",
-      "src/campaign_class_singletons.h"
+      "src/campaign/classes/class_registration.c",
+      "src/campaign/classes/class_registration.h",
+      "src/campaign/classes/class_singletons.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_registration_2.obj src/campaign_class_registration_2.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_registration.obj src/campaign/classes/class_registration.c",
     "link_bindings": {
       "_class_UWinJoystickMgr": {
         "va": 287507760,
@@ -777,7 +776,7 @@
     "identification": "Class registration for UWinJoystickMgr at RVA 0x3c73c0, called immediately after the class factory at RVA 0x3c87e0 in the singleton initialization path. Sets superclass UObject, within-class UWindowsClient, and metaclass UClass. Both the virtual tail call and plain return are covered.",
     "match": {
       "bytes_sha256": "f6ce32a18bf970b69c5b3096631148a20f243e17a4832da7c9315b0de00d83a0",
-      "inputs_sha256": "b7aa0b83ea0b21435e42283fb27b9d122ecec7229fc8d0edb12eac860b2163ba"
+      "inputs_sha256": "c334952800df7dfa9ec981eddf859e59c540895a0d53ed270532f75ce846fc40"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -793,7 +792,7 @@
     "size": 37,
     "offset": 3962816,
     "inputs": [
-      "src/campaign_array_resize.c",
+      "src/campaign/containers/array_resize.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -801,7 +800,7 @@
     ],
     "rebuilt_symbol": "@resize_array_r3c77c0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_resize.obj src/campaign_array_resize.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_resize.obj src/campaign/containers/array_resize.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -815,7 +814,7 @@
     "identification": "Complete independently analyzed stock FArray method at RVA 0x3c77c0 through its RET. Resizes the existing allocation to capacity times the incoming element size and stores the returned pointer. The heap and exact allocation-tag address agree with other rebuilt array methods.",
     "match": {
       "bytes_sha256": "5a8746e0d8bd32113ecc92e0c27329b209e558722df63524f5da70acabfabcc0",
-      "inputs_sha256": "e60908e38fa54780074435e2bde3775bd1111e0e8d9c633e21dd158297c7d7f8"
+      "inputs_sha256": "b196838870d622bfbaaf70f16b05643469e00d63ea5e4e42fd22be314d8444c7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -831,7 +830,7 @@
     "size": 52,
     "offset": 3962864,
     "inputs": [
-      "src/campaign_aligned_array_reset.c",
+      "src/campaign/containers/aligned_array_reset.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -839,7 +838,7 @@
     ],
     "rebuilt_symbol": "@reset_3c77f0@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_aligned_array_reset.obj src/campaign_aligned_array_reset.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_array_reset.obj src/campaign/containers/aligned_array_reset.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -853,7 +852,7 @@
     "identification": "Aligned entry between INT3 padding runs following a previous return. Resets the count and resizes the array with caller-supplied element size and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "c92ec39039b40cef4edbe972b1e3cf4255142b9709fb68d13f6698d040a02a68",
-      "inputs_sha256": "23e0d63882ce96dc1b9d2e262b9695014da5093f99bdf0decf1961cc0f0df763"
+      "inputs_sha256": "9c6552877c91e35f3da791ede77c0a5863333c279550aa128543fff9db22e76e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -869,14 +868,14 @@
     "size": 75,
     "offset": 3962928,
     "inputs": [
-      "src/campaign_aligned_array_growth.c",
-      "src/campaign_array_growth.h",
+      "src/campaign/containers/aligned_array_growth.c",
+      "src/campaign/containers/array_growth.h",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@grow_3c7830@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_aligned_array_growth.obj src/campaign_aligned_array_growth.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_array_growth.obj src/campaign/containers/aligned_array_growth.c",
     "link_bindings": {
       "_array_allocator": {
         "va": 287082656,
@@ -890,7 +889,7 @@
     "identification": "Aligned entry between INT3 padding runs following a previous return. Grows the array with caller-supplied element size and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "98ee88503043dca8091fc80c0452408b76162318d7f3ea2193f195bbb6f42591",
-      "inputs_sha256": "e4baf75a9ef11e7341e8ae3bff0b6b1383b92a088157e3b21c01beee6f8db8b9"
+      "inputs_sha256": "33c098f42e63f5c77e269b509166e67c9132304f98923ea2f31c63b51d325d48"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -907,14 +906,14 @@
     "offset": 3963008,
     "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "inputs": [
-      "src/campaign_array_remove.cpp",
+      "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_array_remove.obj src/campaign_array_remove.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
@@ -933,7 +932,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x3c7880, including RET. Incoming transfer decoded within analyzed function code at RVA 0x3c84c1. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "5b4cf8f1d9b40258e1cc1ea1df79f5200397719b859d4047856bfddba6257ed5",
-      "inputs_sha256": "6c53ad3070175a38fbf3e13b01e04632ca9903ba7c81d20a1172b74aaf16ab19"
+      "inputs_sha256": "59d62024f06862cd7a017f8a10fdb7814384ede8c9e8e74d3f7a53b706546c66"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -949,14 +948,14 @@
     "offset": 3963200,
     "size": 84,
     "inputs": [
-      "src/campaign_record_arrays.c",
-      "src/campaign_fixed_record_growth.h",
+      "src/campaign/containers/record_arrays.c",
+      "src/campaign/containers/record_growth.h",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
       "src/campaign_array_object.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_arrays.obj src/campaign_record_arrays.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_arrays.obj src/campaign/containers/record_arrays.c",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "rebuilt_symbol": "_place_record_r3c7940",
     "link_bindings": {
@@ -972,7 +971,7 @@
     "identification": "Stock FArray operation at RVA 0x3c7940. Its independent function extent agrees with the compiler contribution and the allocation tag is shared with other matched operations. Record size is 156 bytes. Appends an uninitialized slot and returns its address.",
     "match": {
       "bytes_sha256": "36bb5425c0744f6610408813d70e14fafab579879d52fa1a92418ec45f17d950",
-      "inputs_sha256": "e65502ea4ae873df1a41bc5cce4497f09d7dea0d21c346af8244f894aa052bba"
+      "inputs_sha256": "8235fae96a05d13238ebd827ed4aa6b069f2c8ae1b492a63e8094b2b7c16c2f1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -989,11 +988,11 @@
     "size": 103,
     "rebuilt_symbol": "??1UnkType_10cc8300@@QAE@XZ",
     "inputs": [
-      "src/campaign_leaf_3c8300.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/windrv/joystick_manager.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3c8300.obj src/campaign_leaf_3c8300.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/joystick_manager.obj src/campaign/windrv/joystick_manager.cpp",
     "identification": "One function at file offset 0x3c8300, preferred VA 0x10cc8300. A destructor: it destroys the members at 0x88, 0x7c, 0x70 and 0x64 (destructor at 0x1090ba70), the array at 0x58 (removing its elements with the method at 0x1090d050 and freeing its data through the allocator at 0x111c88a0) and the member at 0x34. The class, method and member names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1019,7 +1018,7 @@
     },
     "match": {
       "bytes_sha256": "438ba7290a1d0a1bc41427f7e08f92be0ecf4cc7e1f97089bfff50ba1d6c8aca",
-      "inputs_sha256": "c1ed802c11f299a51c23f7fba20716a9cc30fd1ef4468d795c17c7148b3e6c5b"
+      "inputs_sha256": "1f128a0ab02de92f81ec31829e85aad9404c094f7542fcaf6a91e952a5a58283"
     }
   },
   {
@@ -1027,12 +1026,12 @@
     "offset": 3965808,
     "size": 33,
     "inputs": [
-      "src/campaign_scalar_cleanup.c",
+      "src/campaign/containers/scalar_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_record_3c8370@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_scalar_cleanup.obj src/campaign_scalar_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scalar_cleanup.obj src/campaign/containers/scalar_cleanup.c",
     "link_bindings": {
       "@destroy_3c8300@4": {
         "va": 281838336,
@@ -1046,7 +1045,7 @@
     "identification": "Default Ghidra extent. Calls the cleanup function at RVA 0x3c8300 on the receiver. Tests flag bit zero before releasing the receiver and returns its original address. Class identity is unknown.",
     "match": {
       "bytes_sha256": "e1b8f2475aeb8a2a94e74750ce9fce0a0a72cdc990b7ff94c554c0e2568afaf7",
-      "inputs_sha256": "01f53d0c3acc5d5fc2918328ac84284792a04605dca3f4463ba42f1b307b9882"
+      "inputs_sha256": "27ccada954fc1dd0bc1d5e80781399d0e575d45813ff5d368b807b6ebee00655"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1063,11 +1062,11 @@
     "size": 87,
     "rebuilt_symbol": "?Unk_10cc8420@UnkType_10cc8420@@QAEXH@Z",
     "inputs": [
-      "src/campaign_leaf_3c8420.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/windrv/joystick_array.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3c8420.obj src/campaign_leaf_3c8420.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/joystick_array.obj src/campaign/windrv/joystick_array.cpp",
     "identification": "One function at file offset 0x3c8420, preferred VA 0x10cc8420. It empties an array of 0x9c-byte elements (data at 0x0, count at 0x4, capacity at 0x8): it destroys every element (destructor at 0x10cc8300), sets the capacity to Slack and the count to 0, and reallocates the data through virtual slot 1 of the allocator at 0x111c88a0 with the retail tag \"FArray\". The class, method, member and parameter names are invented; the offsets, the slot and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1093,7 +1092,7 @@
     },
     "match": {
       "bytes_sha256": "30456c957c198a8cddede8e30815e01bc9e9715b67d26ff2478d721a5fd15390",
-      "inputs_sha256": "74ddaa41a543da17e205635143d3d9b091eb0d1cf984e809136e184623b98cc5"
+      "inputs_sha256": "cbab322532f366fe89647d076227d398c1b29019b571455edc367990096a06e2"
     }
   },
   {
@@ -1102,16 +1101,16 @@
     "offset": 3966272,
     "rebuilt_symbol": "@destroy_typed_r3c8540@4",
     "inputs": [
-      "src/campaign_typed_array_destroy.cpp",
-      "src/campaign_typed_array_object.h",
+      "src/campaign/containers/typed_array_destroy.cpp",
+      "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_array_destroy.obj src/campaign_typed_array_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_destroy.obj src/campaign/containers/typed_array_destroy.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -1125,7 +1124,7 @@
     "identification": "Complete typed-array destructor at RVA 0x3c8540; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "f8ce623b87d2f0741c3cbf241e5a6c4ee16dff602bcf6fabfda80545cae8256c",
-      "inputs_sha256": "007fec9870a5be767078a8bf39b09d4ea8c07f42ff7298f8802011c74be0bc51"
+      "inputs_sha256": "c1cfe1c0ceecefc8ceea8a959a06ab1de5961dc531bbeace5b9a7a22b4375bba"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1142,11 +1141,11 @@
     "size": 14,
     "rebuilt_symbol": "_place_UWinJoystickMgr",
     "inputs": [
-      "src/campaign_placement.c",
+      "src/campaign/classes/placement.c",
       "src/campaign_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_placement.obj src/campaign_placement.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/placement.obj src/campaign/classes/placement.c",
     "link_bindings": {
       "@initialize_UWinJoystickMgr@4": {
         "va": 281838976,
@@ -1156,7 +1155,7 @@
     "identification": "Placement callback passed to the UWinJoystickMgr class factory at RVA 0x3c87e0. The callback at RVA 0x3c8790 covers construction and the null-storage return. ",
     "match": {
       "bytes_sha256": "e7e53374e13e520b5cbbd882018fbdf54e6486b9d4c99b487fb0d8d001ffc4a6",
-      "inputs_sha256": "eb98900716d396681be41cbe29306aa632a7c5dae1d70786e35c5b1a3d168951"
+      "inputs_sha256": "09a6c49ab7c02257320aac10af30d63feb21fbfc7d8293805ae9c1b846f4614d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1172,13 +1171,13 @@
     "size": 54,
     "offset": 3966880,
     "inputs": [
-      "src/campaign_member_cleanup.c",
+      "src/campaign/containers/member_cleanup.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@delete_members_3c87a0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_member_cleanup.obj src/campaign_member_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/member_cleanup.obj src/campaign/containers/member_cleanup.c",
     "link_bindings": {
       "_engine_heap": {
         "va": 287082656,
@@ -1204,7 +1203,7 @@
     "identification": "Default Ghidra extent. Calls the listed cleanup targets on the receiver or its members before testing the flag and releasing the receiver through heap slot two.",
     "match": {
       "bytes_sha256": "9e74a7280bd3edd5579edf1836312b8fef999a7fda59db00012ee054c9f7a7a1",
-      "inputs_sha256": "3a8e88df935e991bc6be7b46871ebd624b785dd0d2b670646bb80f7bf8703fa3"
+      "inputs_sha256": "5b97154fd529cd6dfc9b558eae268674bc7bff61657793480debd3673fc3892f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1221,14 +1220,14 @@
     "size": 106,
     "rebuilt_symbol": "_create_UWinJoystickMgr",
     "inputs": [
-      "src/campaign_class_factories.cpp",
-      "src/campaign_class_factory_symbols.h",
-      "src/unreal_containers.h",
+      "src/campaign/classes/class_factories.cpp",
+      "src/campaign/classes/class_factory_symbols.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_factories.obj src/campaign_class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -1258,7 +1257,7 @@
     "identification": "Native class factory at RVA 0x3c87e0; its allocation tag and reflected class name identify UWinJoystickMgr. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "31b1a296b86870a782d8dec0a7fba5104b29cf90190ce5ba1dcc7d57b87e5eb6",
-      "inputs_sha256": "4d229998ef154bff561b3be8c1ca94806894f2e2ae3619222b5f5270f9362100"
+      "inputs_sha256": "b8a74744664e288bd001218ac3eaf49618bafdfe618cfb7419b3f9083e68c3a8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1275,10 +1274,10 @@
     "size": 3,
     "rebuilt_symbol": "?Unk_10cca050@@YAHXZ",
     "inputs": [
-      "src/campaign_leaf_3ca050.cpp"
+      "src/campaign/core/empty_core_calls.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3ca050.obj src/campaign_leaf_3ca050.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/empty_core_calls.obj src/campaign/core/empty_core_calls.cpp",
     "identification": "Function at file offset 0x3ca050, preferred VA 0x10cca050. The three retail bytes zero EAX and return integer zero. The matched constructor at VA 0x10909b30 calls this no-argument function at +0x46 and stores EAX at member 0x10. Its descriptive name and broader purpose are unknown; the Unk_ symbol is a placeholder.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1290,7 +1289,7 @@
     },
     "match": {
       "bytes_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
-      "inputs_sha256": "1ff0d0ecaff3b5b8a0afce41d04aacdd0ad39b45260f329949ddffb1d3d19ac5"
+      "inputs_sha256": "336b98c695464cdbca2a31ba9a08a8c97406452530d12c36a712d1e57bf433a3"
     }
   },
   {
@@ -1299,10 +1298,10 @@
     "size": 3,
     "rebuilt_symbol": "?Unk_10cca060@@YAHXZ",
     "inputs": [
-      "src/campaign_leaf_3ca050.cpp"
+      "src/campaign/core/empty_core_calls.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3ca050.obj src/campaign_leaf_3ca050.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/empty_core_calls.obj src/campaign/core/empty_core_calls.cpp",
     "identification": "Function at file offset 0x3ca060, preferred VA 0x10cca060. The three retail bytes zero EAX and return integer zero. The matched constructor at VA 0x10909b30 calls this no-argument function at +0x4e and stores EAX at member 0x14. Its descriptive name and broader purpose are unknown; the Unk_ symbol is a placeholder.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1314,7 +1313,7 @@
     },
     "match": {
       "bytes_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
-      "inputs_sha256": "c6c14697014bd585102258eab4bfa76f8bb0bf589c9c632f5444e0d699ac0be2"
+      "inputs_sha256": "1c4befdfa6ecaf588fbab42be36558dda3fdec68aee311b1e86f9a1d78206141"
     }
   },
   {
@@ -1323,10 +1322,10 @@
     "size": 103,
     "rebuilt_symbol": "?Unk_10cca290@@YA_NPBG@Z",
     "inputs": [
-      "src/campaign_leaf_3ca290.cpp"
+      "src/campaign/core/data_folders.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3ca290.obj src/campaign_leaf_3ca290.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/data_folders.obj src/campaign/core/data_folders.cpp",
     "identification": "One function at file offset 0x3ca290, preferred VA 0x10cca290. It returns whether the function at 0x10ccb5a0 matches Path against any of the retail folder names \"..\\textures\", \"..\\animations\", \"..\\maps\", \"..\\staticmeshes\" and \"..\\sounds\". The function and parameter names are invented; the strings and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1364,7 +1363,7 @@
     },
     "match": {
       "bytes_sha256": "23ccfbf5c721537cfd6140d7f53b9210b2c5ed111c5246f351401c924e0b340d",
-      "inputs_sha256": "cf8e1ad743755607a5ef39416f567fdc7c183b56504d5ed255e9d8f68036878f"
+      "inputs_sha256": "6ea79b92d695c0ab7cd2d43ecea0f2a732f6cfb5e5113ab4ef0544901b8d8af3"
     }
   },
   {
@@ -1372,15 +1371,15 @@
     "size": 43,
     "offset": 3974272,
     "inputs": [
-      "src/campaign_array_release.cpp",
+      "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "@array_release_r3ca480@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_release.obj src/campaign_array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -1390,7 +1389,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "e1ed326c8376dcc613eb9997705efbd5c05c6f9816af02192feeda4765831f92"
+      "inputs_sha256": "7dd73f5b0a363758f4c0d7d2cbf2a628346d1f9b6431c77e826cc71b8be26594"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1406,13 +1405,13 @@
     "size": 34,
     "offset": 3974896,
     "inputs": [
-      "src/campaign_heap_table_destroy.c",
+      "src/campaign/containers/heap_table_destroy.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@destroy_3ca6f0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_heap_table_destroy.obj src/campaign_heap_table_destroy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/heap_table_destroy.obj src/campaign/containers/heap_table_destroy.c",
     "link_bindings": {
       "_methods_7b7e68": {
         "va": 285965928,
@@ -1426,7 +1425,7 @@
     "identification": "Read-only method pointer at RVA 0x8309c0. Installs a read-only method table, optionally deallocates the receiver, and returns its address.",
     "match": {
       "bytes_sha256": "789c94d14feefcb413d8bcfcc6778c2146fbb30614d20be25a299d75ae844712",
-      "inputs_sha256": "0f3038aca813afe728745de4716cba01ab91a3ada47b7ec57790c5ca803c1042"
+      "inputs_sha256": "b639be75e617bfd7230cfed5f4e1b4f02a003df7730586c47d5f407da700fae1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1442,7 +1441,7 @@
     "size": 37,
     "offset": 3974960,
     "inputs": [
-      "src/campaign_array_resize.c",
+      "src/campaign/containers/array_resize.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -1450,7 +1449,7 @@
     ],
     "rebuilt_symbol": "@resize_array_r3ca730@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_resize.obj src/campaign_array_resize.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_resize.obj src/campaign/containers/array_resize.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -1464,7 +1463,7 @@
     "identification": "Complete independently analyzed stock FArray method at RVA 0x3ca730 through its RET. Resizes the existing allocation to capacity times the incoming element size and stores the returned pointer. The heap and exact allocation-tag address agree with other rebuilt array methods.",
     "match": {
       "bytes_sha256": "5a8746e0d8bd32113ecc92e0c27329b209e558722df63524f5da70acabfabcc0",
-      "inputs_sha256": "9dd78bdff9d34c409f40662fd47166bd7099dac7ecc343d12fd6a01d4a2547e4"
+      "inputs_sha256": "855722ae1fedb995f38566d5a116bddedf801c497a37e5e729a83020f9d12125"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1481,14 +1480,14 @@
     "offset": 3975056,
     "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "inputs": [
-      "src/campaign_array_remove.cpp",
+      "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_array_remove.obj src/campaign_array_remove.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
@@ -1507,7 +1506,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x3ca790, including RET. Incoming transfer decoded within analyzed function code at RVA 0x3caa5e. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "ecab9fe36a03cd8fe59588df173904236954c1fd725c6b38d0535866a33ea353",
-      "inputs_sha256": "3c522e38809f01fac864cbfd82ebf7d2ae29c4a9afd1fdb8b6de89c8779965f6"
+      "inputs_sha256": "1bd9e3e08f1f6bc0fe266b7919e03edba93190e90dc1cbe646f81f6de867b692"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1524,10 +1523,10 @@
     "size": 23,
     "rebuilt_symbol": "?Unk_10cca830@UnkType_10cca830@@QAE?AVUnkType_1090ba00@@XZ",
     "inputs": [
-      "src/campaign_leaf_3ca830.cpp"
+      "src/campaign/core/empty_fstring.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3ca830.obj src/campaign_leaf_3ca830.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/empty_fstring.obj src/campaign/core/empty_fstring.cpp",
     "identification": "A member function at VA 0x10cca830 that returns, by value, a string built from the empty wide string (constructor at VA 0x1090ba00). The destructor at VA 0x1090ba70 names the string class. It does not read this. The class and method names are invented; the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1549,7 +1548,7 @@
     },
     "match": {
       "bytes_sha256": "38fb81869216ede6640d35d546ef1556baaa6bf887a2aa510fd45827d908e30e",
-      "inputs_sha256": "31d2c6f748af97dc27f77a6842ddc5574d160eca1d13fb2aa6cf401528301a7f"
+      "inputs_sha256": "fe6d45f46c9eabe8ed8f20c765765105b15f760f3dbaaaa757f0a3a55bcfc9fc"
     }
   },
   {
@@ -1557,13 +1556,13 @@
     "size": 36,
     "offset": 3975584,
     "inputs": [
-      "src/campaign_member_cleanup.c",
+      "src/campaign/containers/member_cleanup.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@delete_members_3ca9a0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_member_cleanup.obj src/campaign_member_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/member_cleanup.obj src/campaign/containers/member_cleanup.c",
     "link_bindings": {
       "_engine_heap": {
         "va": 287082656,
@@ -1577,7 +1576,7 @@
     "identification": "Default Ghidra extent. Calls the listed cleanup targets on the receiver or its members before testing the flag and releasing the receiver through heap slot two.",
     "match": {
       "bytes_sha256": "11f7f60b1954b76f12ce859d5bec3e44210738722d46a423ebd3c312870ac868",
-      "inputs_sha256": "67dde3b20afc8a62ddefd3301cfae41c2982eb5d686aa6198f50d5ad1e53dab4"
+      "inputs_sha256": "518df522431946e04dcfb4f400b79ddd01687ab5a21b765be8895cac022662ac"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1594,16 +1593,16 @@
     "offset": 3975824,
     "rebuilt_symbol": "@destroy_typed_r3caa90@4",
     "inputs": [
-      "src/campaign_typed_array_destroy.cpp",
-      "src/campaign_typed_array_object.h",
+      "src/campaign/containers/typed_array_destroy.cpp",
+      "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_array_destroy.obj src/campaign_typed_array_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_destroy.obj src/campaign/containers/typed_array_destroy.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -1617,7 +1616,7 @@
     "identification": "Complete typed-array destructor at RVA 0x3caa90; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "f8ce623b87d2f0741c3cbf241e5a6c4ee16dff602bcf6fabfda80545cae8256c",
-      "inputs_sha256": "a7c5c27d6f329ac3d906f2dc52a1754a2b96f70fb4e028bfc726bb3332364b24"
+      "inputs_sha256": "e449d0b4bdcc8c2c6bf4a6796ba31ba0e60474ea17c673f0f9eda787cc64badb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1633,13 +1632,13 @@
     "size": 25,
     "offset": 3975952,
     "inputs": [
-      "src/campaign_core_math_2.cpp",
+      "src/campaign/math/app_math.cpp",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?appExp@@YANN@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_core_math_2.obj src/campaign_core_math_2.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/app_math.obj src/campaign/math/app_math.cpp",
     "identification": "Complete indexed Campaign function at RVA 0x3cab10. Direct call at RVA 0x3f1d90 in the published unit vm-object-exp; identified as appExp.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1651,7 +1650,7 @@
     },
     "match": {
       "bytes_sha256": "5c423cc54b68b7ab7b004adfed1d8734ca7c8f0553a9118b94cc85f147772a0c",
-      "inputs_sha256": "1ffabaa4e4970274e2123711dee9d8ff1ac6a1e28c0b98ea4bd3c1bf0312bf32"
+      "inputs_sha256": "397abc6195ca8914749f56c9a86ae21217135d7bab28246380b13db0c0862846"
     }
   },
   {
@@ -1659,13 +1658,13 @@
     "size": 11,
     "offset": 3975984,
     "inputs": [
-      "src/campaign_core_math_2.cpp",
+      "src/campaign/math/app_math.cpp",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?appLoge@@YANN@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_core_math_2.obj src/campaign_core_math_2.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/app_math.obj src/campaign/math/app_math.cpp",
     "identification": "Complete indexed Campaign function at RVA 0x3cab30. Direct call at RVA 0x3f1e00 in the published unit vm-object-loge; identified as appLoge.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1677,7 +1676,7 @@
     },
     "match": {
       "bytes_sha256": "d37910c3f63311c470dd125e16b92c826fc5057c77dba715a2c4981376095aab",
-      "inputs_sha256": "e16ee2d2cc2ef412791119edeea33c960d340af4fdc1ae9c0d6447205740a636"
+      "inputs_sha256": "ba28eb3e73d0aeae421617f2f3617629c1df56c53a2135573e5e79ba417bf02d"
     }
   },
   {
@@ -1685,13 +1684,13 @@
     "size": 7,
     "offset": 3976016,
     "inputs": [
-      "src/campaign_core_math_2.cpp",
+      "src/campaign/math/app_math.cpp",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?appSin@@YANN@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_core_math_2.obj src/campaign_core_math_2.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/app_math.obj src/campaign/math/app_math.cpp",
     "identification": "Complete indexed Campaign function at RVA 0x3cab50. Direct call at RVA 0x3f1790 in the published unit vm-object-sin; identified as appSin.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1703,7 +1702,7 @@
     },
     "match": {
       "bytes_sha256": "9b25ab0a64faccb4edf4714dd77aaaacc79d2a236bfb59766f7eaa1b6c937789",
-      "inputs_sha256": "9171c0b410063ded46f5959700fc3c44a361cfb77ffcd51c981e64103577252c"
+      "inputs_sha256": "0a80eaacccca3405bb270c9bb1e40d4676432485ad60ae46b434f57d420ec163"
     }
   },
   {
@@ -1711,13 +1710,13 @@
     "size": 7,
     "offset": 3976032,
     "inputs": [
-      "src/campaign_core_math_2.cpp",
+      "src/campaign/math/app_math.cpp",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?appCos@@YANN@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_core_math_2.obj src/campaign_core_math_2.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/app_math.obj src/campaign/math/app_math.cpp",
     "identification": "Complete indexed Campaign function at RVA 0x3cab60. Direct call at RVA 0x3f1800 in the published unit vm-object-cos; identified as appCos.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1729,7 +1728,7 @@
     },
     "match": {
       "bytes_sha256": "8a2e9d56c94b58c5e037f920ad063c091abd980df3c3d42bbf40b82cc69f2275",
-      "inputs_sha256": "17c56b33b5ed7c59ad5a9392aad37d9b63d9f5f5f40a5779aac9c2f5b5195b3f"
+      "inputs_sha256": "a86c66da409f5dd2465e40a5273f2a881875932268b81a5e7cbaadf78ba40478"
     }
   },
   {
@@ -1737,13 +1736,13 @@
     "size": 9,
     "offset": 3976064,
     "inputs": [
-      "src/campaign_core_math_2.cpp",
+      "src/campaign/math/app_math.cpp",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?appAsin@@YANN@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_core_math_2.obj src/campaign_core_math_2.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/app_math.obj src/campaign/math/app_math.cpp",
     "link_bindings": {
       "__CIasin": {
         "va": 284374256,
@@ -1761,7 +1760,7 @@
     },
     "match": {
       "bytes_sha256": "a7b4212868abf9d72e868d67a3a2d4fec49ba6d364bc563af0fbb8b06da21786",
-      "inputs_sha256": "7a5ffa219fe740c311d77fce56881664bed335c2e81ef1ab47d0290f0a71ee8c"
+      "inputs_sha256": "6f0f2d2c8b85b704bdb3862f0bcf60df8c796375b957ce711456a0945c9caa41"
     }
   },
   {
@@ -1769,13 +1768,13 @@
     "size": 9,
     "offset": 3976080,
     "inputs": [
-      "src/campaign_core_math_2.cpp",
+      "src/campaign/math/app_math.cpp",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?appTan@@YANN@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_core_math_2.obj src/campaign_core_math_2.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/app_math.obj src/campaign/math/app_math.cpp",
     "identification": "Complete indexed Campaign function at RVA 0x3cab90. Direct call at RVA 0x3f1870 in the published unit vm-object-tan; identified as appTan.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1787,7 +1786,7 @@
     },
     "match": {
       "bytes_sha256": "00d7690e4c8beab64e9c3443ab19fe5fa81d668662abf00716868f1debb4b07d",
-      "inputs_sha256": "ff94b7142a0d2d1ed847acf7cbffa4ea5715cac100f8e5f7401de0a83502a622"
+      "inputs_sha256": "c1fb50484e4669eb8fe42356ebd44b187fdb70430dd4575a492ea1ba7d75b5b2"
     }
   },
   {
@@ -1795,13 +1794,13 @@
     "size": 9,
     "offset": 3976096,
     "inputs": [
-      "src/campaign_core_math_2.cpp",
+      "src/campaign/math/app_math.cpp",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?appAtan@@YANN@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_core_math_2.obj src/campaign_core_math_2.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/app_math.obj src/campaign/math/app_math.cpp",
     "identification": "Complete indexed Campaign function at RVA 0x3caba0. Direct call at RVA 0x3f18e0 in the published unit vm-object-atan; identified as appAtan.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1813,7 +1812,7 @@
     },
     "match": {
       "bytes_sha256": "3a18250c673b1ef048a4f51233b5adfbef2450e64a9bb65560d939955c7d33e2",
-      "inputs_sha256": "0fa0bdbbd01be34d39c1086e671b3343d22c609d666a491ffb1cfda96e52aa4d"
+      "inputs_sha256": "ca49dbbcd4962ff4e6335f4e84d1713d228fac724e2a647ba4c2abb403323a75"
     }
   },
   {
@@ -1821,13 +1820,13 @@
     "size": 11,
     "offset": 3976112,
     "inputs": [
-      "src/campaign_core_math.cpp",
+      "src/campaign/math/app_math.cpp",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?appAtan2@@YANNN@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_core_math.obj src/campaign_core_math.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/app_math.obj src/campaign/math/app_math.cpp",
     "identification": "Complete indexed Campaign function at RVA 0x3cabb0. Direct call at RVA 0x3f8853 in the published unit campaign-engine-helpers-2-3f8840; identified as appAtan2.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1839,7 +1838,7 @@
     },
     "match": {
       "bytes_sha256": "2a8372ba45ed90acd15dda137e5d3bfdb8018a72e649fc1c5ba31260ff0fad61",
-      "inputs_sha256": "df0f401407cbad1168bd17229f277425d600ce6e965ca7aabed881f22b9ea0de"
+      "inputs_sha256": "9e55d89ee0becd9ac3689483912c4f9e1b956d72efd2754ed1c87b04b11baa4b"
     }
   },
   {
@@ -1847,13 +1846,13 @@
     "size": 7,
     "offset": 3976128,
     "inputs": [
-      "src/campaign_core_math.cpp",
+      "src/campaign/math/app_math.cpp",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?appSqrt@@YANN@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_core_math.obj src/campaign_core_math.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/app_math.obj src/campaign/math/app_math.cpp",
     "identification": "Complete indexed Campaign function at RVA 0x3cabc0. Direct call at RVA 0x3f1e70 in the published unit vm-object-sqrt; identified as appSqrt.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1865,7 +1864,7 @@
     },
     "match": {
       "bytes_sha256": "056b8d6bc63216271510cb6329049ccc4669dfe81784a344f5c9c54d0f2be144",
-      "inputs_sha256": "f4dedf2a49a4e70ffb1361bb8c6c7adcfde5dd54a6312e5ef1ebfa948a321961"
+      "inputs_sha256": "567910baef1a0c7d804ae3810e4070c47d13fc6d3d7d395e5acef8037229be83"
     }
   },
   {
@@ -1874,10 +1873,10 @@
     "size": 25,
     "rebuilt_symbol": "?Unk_10ccabe0@@YAHN@Z",
     "inputs": [
-      "src/campaign_leaf_3cabe0.cpp"
+      "src/campaign/core/platform_math.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3cabe0.obj src/campaign_leaf_3cabe0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/platform_math.obj src/campaign/core/platform_math.cpp",
     "identification": "A free function at VA 0x10ccabe0 that returns whether the function at VA 0x10f330c5 returns 1 for its double argument. The function names are invented; the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1895,7 +1894,7 @@
     },
     "match": {
       "bytes_sha256": "dd75aef607666e131a298f9c25483dbf0ebcb63f8980c6c3fe1aabbca8025508",
-      "inputs_sha256": "5d015f09de70b5c674da6a5de08ed31ff1d34ba0ef26dde1697e76fc933a002b"
+      "inputs_sha256": "d54d58906458d0153ba9b209a4f514c5a96c5d0701f835944058219f34db0567"
     }
   },
   {
@@ -1904,10 +1903,10 @@
     "size": 20,
     "rebuilt_symbol": "?Unk_10ccac70@@YAMXZ",
     "inputs": [
-      "src/campaign_leaf_3cac70.cpp"
+      "src/campaign/core/platform_math.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3cac70.obj src/campaign_leaf_3cac70.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/platform_math.obj src/campaign/core/platform_math.cpp",
     "identification": "A free function at VA 0x10ccac70 that returns rand() scaled by 1/32767, a float from 0 to 1. The function name is invented; rand is the C runtime's (its object is named in pc/evidence/library-functions.tsv).",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1929,7 +1928,7 @@
     },
     "match": {
       "bytes_sha256": "dd077ecc0ea75f344be0746517aa6b1f0a8773c23c12373e3ee39c2429068036",
-      "inputs_sha256": "a109de27cc30351a8267cebf92ae20270d1428ef561ef95c5659ded0c588ff2a"
+      "inputs_sha256": "223166fe010c80038b352cc06ac906f49dd3e77296b2b93baf79264a38579f13"
     }
   },
   {
@@ -1938,10 +1937,10 @@
     "size": 23,
     "rebuilt_symbol": "?Unk_10ccaca0@@YAHM@Z",
     "inputs": [
-      "src/campaign_leaf_3caca0.cpp"
+      "src/campaign/core/platform_math.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3caca0.obj src/campaign_leaf_3caca0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/platform_math.obj src/campaign/core/platform_math.cpp",
     "identification": "A free function at VA 0x10ccaca0 that widens its float argument to double, passes it to the function at VA 0x10f333d0 and returns the result converted to int. guess: rounds down (floor). The function names are invented; the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1963,7 +1962,7 @@
     },
     "match": {
       "bytes_sha256": "1e619246a0e899faf49bd8f58a053c1dbc8c41d7d554f2720de598efc4fe4c8a",
-      "inputs_sha256": "21d6b079b3f59302347abdcb2e96637257efd9ce7ca92a7655d320fd551b9b70"
+      "inputs_sha256": "e8353ebeab363b5fa3a3e35ed4a95f4dea904c7d9178ce1a01596c7bb3f2ce5b"
     }
   },
   {
@@ -1972,10 +1971,10 @@
     "size": 5,
     "rebuilt_symbol": "_array_move",
     "inputs": [
-      "src/campaign_array_move.c"
+      "src/campaign/core/array_move.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_array_move.obj src/campaign_array_move.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_move.obj src/campaign/core/array_move.c",
     "identification": "Function at file offset 0x3cad30, preferred VA 0x10ccad30. Its five retail bytes are a tail jump to VA 0x10f31b90, bound as _memmove by a matched Campaign caller. The target takes destination, source and byte count as cdecl stack arguments, copies safely when ranges overlap, and returns the original destination in EAX. The 467 matched callers bind this entry as _array_move, consistent with the shared array_move declaration and its destination/source/byte-count call sites.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1996,7 +1995,7 @@
     },
     "match": {
       "bytes_sha256": "b7616fa64eb60c5dba60009a3f375e93b4b88074555421cda731c0e9e389f90f",
-      "inputs_sha256": "01784c67ddd1b02eff909a31fe43c10bf2c41bc70c06f18e646e5b9546136ec5"
+      "inputs_sha256": "e6b867953c8168bb4cfa1c02ba8384808d53819bcd939c17d7244fefa8317eda"
     }
   },
   {
@@ -2005,10 +2004,10 @@
     "size": 43,
     "rebuilt_symbol": "?Unk_10ccad40@@YAXPAXHI@Z",
     "inputs": [
-      "src/campaign_leaf_3cad40.cpp"
+      "src/campaign/core/app_memory_fill.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3cad40.obj src/campaign_leaf_3cad40.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/app_memory_fill.obj src/campaign/core/app_memory_fill.cpp",
     "identification": "One function at file offset 0x3cad40, preferred VA 0x10ccad40. It fills Count bytes at Dest with Value, through the compiler's inline memset. It has no this pointer. The function and parameter names are invented; the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2020,7 +2019,7 @@
     },
     "match": {
       "bytes_sha256": "8ae619a7715dbb7cf103dbbb8c9d9ba7167598ae2180480cf338e1394fe076de",
-      "inputs_sha256": "19bce4752924614316736920c90b53593f0f0ad8e50c0352b77d35aaed593e98"
+      "inputs_sha256": "5b844bea60ddb6c4772c3c6380a18d4ce77c77fcb5d48a378d633eadd0b39610"
     }
   },
   {
@@ -2029,10 +2028,10 @@
     "size": 30,
     "rebuilt_symbol": "?Unk_10ccada0@@YAHPAGHPAPBG@Z",
     "inputs": [
-      "src/campaign_leaf_3cada0.cpp"
+      "src/campaign/core/app_text_format.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3cada0.obj src/campaign_leaf_3cada0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/app_text_format.obj src/campaign/core/app_text_format.cpp",
     "identification": "A free function at VA 0x10ccada0 that passes its destination buffer, its count, the first pointer of the argument list its third argument points to, and the address of the rest of that list to the free function at VA 0x10f33887, returning its result. guess: a wide-character vsnprintf over an argument list that starts with the format. The function and parameter names are invented; the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2050,7 +2049,7 @@
     },
     "match": {
       "bytes_sha256": "ab7ebfccb18d88a7fc93c977ae7d027559f1f1eb09fa9aeb3382dce291e9d402",
-      "inputs_sha256": "2e1cc800251df1de131a483057d3537efa3bdfdad69e3ed42814b478d5124058"
+      "inputs_sha256": "f5f0bd02298709241f697159fb61fa91d27e39cba2d0560bfc060d60c870ab3b"
     }
   },
   {
@@ -2059,13 +2058,13 @@
     "size": 5,
     "rebuilt_symbol": "?Unk_10ccadc0@@YAHPBG@Z",
     "inputs": [
-      "src/campaign_3c_crt_string_thunks.cpp",
-      "src/unreal_containers.h",
+      "src/campaign/core/app_strings.cpp",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_3c_crt_string_thunks.obj src/campaign_3c_crt_string_thunks.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/app_strings.obj src/campaign/core/app_strings.cpp",
     "link_bindings": {
       "_wcslen": {
         "va": 284370752,
@@ -2083,7 +2082,7 @@
     },
     "match": {
       "bytes_sha256": "ec07d1e91b02f94f4a2c0d955caa0379cc8a0f1bb06a09b74e3cd8cb9e77612a",
-      "inputs_sha256": "adb1203c5a35ab186f588edd73d3cbf79cb2f6120bf8a6401667c0f110d4f588"
+      "inputs_sha256": "fabad47ab5b62c3f64c4d51460611f8c669bfd6b1246fd4737adbd6ce89e2071"
     }
   },
   {
@@ -2092,13 +2091,13 @@
     "size": 5,
     "rebuilt_symbol": "?appStrstr@@YAPBGPBG0@Z",
     "inputs": [
-      "src/campaign_3c_crt_string_thunks.cpp",
-      "src/unreal_containers.h",
+      "src/campaign/core/app_strings.cpp",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_3c_crt_string_thunks.obj src/campaign_3c_crt_string_thunks.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/app_strings.obj src/campaign/core/app_strings.cpp",
     "link_bindings": {
       "_wcsstr": {
         "va": 284375286,
@@ -2116,7 +2115,7 @@
     },
     "match": {
       "bytes_sha256": "371888748075bb814b1655c340c6a3ff7af27cf7c07d3dbc8890d5ff8cf67f58",
-      "inputs_sha256": "967aa416454b62d58931b9ecaf33df672791889d42eddce9a8bfdb6093248863"
+      "inputs_sha256": "86f8762358a69e8e61b666e5eb4b0e34d2e84837f85f74341ac0d84caf73e3e4"
     }
   },
   {
@@ -2125,13 +2124,13 @@
     "size": 5,
     "rebuilt_symbol": "?Unk_10ccae10@@YAPAGPAGPBG@Z",
     "inputs": [
-      "src/campaign_3c_crt_string_thunks.cpp",
-      "src/unreal_containers.h",
+      "src/campaign/core/app_strings.cpp",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_3c_crt_string_thunks.obj src/campaign_3c_crt_string_thunks.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/app_strings.obj src/campaign/core/app_strings.cpp",
     "link_bindings": {
       "_wcscat": {
         "va": 284373391,
@@ -2149,7 +2148,7 @@
     },
     "match": {
       "bytes_sha256": "9c2a319886e9453de6cc59072458d856eb31e13a90458aed3a606aa9de2d8e47",
-      "inputs_sha256": "65ce0056a247262b1a39c403e4dccc7feff41abd23f22f75b56e326cc1788371"
+      "inputs_sha256": "ab7fa1c1a807bd56061d782835f388a7826a214ae74c76b4035404f148150ace"
     }
   },
   {
@@ -2157,12 +2156,14 @@
     "offset": 3976736,
     "size": 5,
     "inputs": [
-      "src/campaign_app_strcmp.cpp",
-      "src/unreal_types.h"
+      "src/campaign/core/app_strings.cpp",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h"
     ],
     "rebuilt_symbol": "?appStrcmp@@YAHPBG0@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_app_strcmp.obj src/campaign_app_strcmp.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/app_strings.obj src/campaign/core/app_strings.cpp",
     "link_bindings": {
       "_wcscmp": {
         "va": 284375414,
@@ -2180,7 +2181,7 @@
     },
     "match": {
       "bytes_sha256": "4c37fb877ea7e4d93bbca19d29c083f8ac618d4123c90061223c90310583cfae",
-      "inputs_sha256": "1ab9f5b372ccf934b008b843edae15f5fcd9aed90bc0a2ae6f8f879cd6f03ee6"
+      "inputs_sha256": "304da36ccaaa9ba0f6e7f20c31dfe00a5fbfe7d3b17e4dc1a1fc1bca512d4efa"
     }
   },
   {
@@ -2188,19 +2189,21 @@
     "offset": 3976752,
     "size": 5,
     "inputs": [
-      "src/campaign_app_stricmp.cpp",
-      "src/unreal_types.h"
+      "src/campaign/core/app_strings.cpp",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h"
     ],
     "rebuilt_symbol": "?appStricmp@@YAHPBG0@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_app_stricmp.obj src/campaign_app_stricmp.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/app_strings.obj src/campaign/core/app_strings.cpp",
     "link_bindings": {
       "__wcsicmp": {
         "va": 284375464,
         "basis": "The retail jump from VA 0x10ccae30 targets VA 0x10f339a8; its 173-byte body matches Toolkit 2003 libcmt.lib wcsicmp.obj::__wcsicmp after resolving its five relocations."
       }
     },
-    "identification": "Function at VA 0x10ccae30 is appStricmp: it takes two const TCHAR* arguments and returns INT. Its jump target at VA 0x10f339a8 is Toolkit 2003 libcmt.lib wcsicmp.obj::__wcsicmp, whose complete 173-byte body matches retail after its five relocations are resolved; this is a case-insensitive wide-character comparison with the CRT's locale-aware lowercase path. The existing appStricmp declaration in unreal_containers.h and two matched script natives identify the wrapper; twelve more matched callers use it for string-key comparisons.",
+    "identification": "Function at VA 0x10ccae30 is appStricmp: it takes two const TCHAR* arguments and returns INT. Its jump target at VA 0x10f339a8 is Toolkit 2003 libcmt.lib wcsicmp.obj::__wcsicmp, whose complete 173-byte body matches retail after its five relocations are resolved; this is a case-insensitive wide-character comparison with the CRT's locale-aware lowercase path. The existing appStricmp declaration in campaign/core/containers.h and two matched script natives identify the wrapper; twelve more matched callers use it for string-key comparisons.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -2211,7 +2214,7 @@
     },
     "match": {
       "bytes_sha256": "c1b67cd453f14b2baab88a13e69a4ed8a4b9d583a946cf21552b16ae081e189e",
-      "inputs_sha256": "c33fe02c70149fbcb55842eac7abfd0a93b9c8ef634b50cc8b8b13ca72d75d1c"
+      "inputs_sha256": "04108a74acfae21ba6946f56f272a30a8eb7dc6bac80622de78295965635e793"
     }
   },
   {
@@ -2220,13 +2223,13 @@
     "size": 5,
     "rebuilt_symbol": "?Unk_10ccae40@@YAHPBD0@Z",
     "inputs": [
-      "src/campaign_3c_crt_string_thunks.cpp",
-      "src/unreal_containers.h",
+      "src/campaign/core/app_strings.cpp",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_3c_crt_string_thunks.obj src/campaign_3c_crt_string_thunks.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/app_strings.obj src/campaign/core/app_strings.cpp",
     "link_bindings": {
       "__stricmp": {
         "va": 284380746,
@@ -2244,7 +2247,7 @@
     },
     "match": {
       "bytes_sha256": "b4f007fab8f833640447ccd05b4ebaa2b04dbb36301519f5d5be62b024a526a5",
-      "inputs_sha256": "9db88fed15fa6c95c135576d97ab6105c0f8815c7e50450cf7bfc756d340d83c"
+      "inputs_sha256": "d84625fd6ae32c9c8c07ebf76e6e7e3502a85e405f38015382ae85bcd7612625"
     }
   },
   {
@@ -2253,13 +2256,13 @@
     "size": 5,
     "rebuilt_symbol": "?Unk_10ccae50@@YAPAGPAGPBG@Z",
     "inputs": [
-      "src/campaign_3c_crt_string_thunks.cpp",
-      "src/unreal_containers.h",
+      "src/campaign/core/app_strings.cpp",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_3c_crt_string_thunks.obj src/campaign_3c_crt_string_thunks.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/app_strings.obj src/campaign/core/app_strings.cpp",
     "link_bindings": {
       "_wcscpy": {
         "va": 284373433,
@@ -2277,7 +2280,7 @@
     },
     "match": {
       "bytes_sha256": "c7bc0214d6d50e36f8edea2ffd65569f427619d79de3b0fb8601666492d589e7",
-      "inputs_sha256": "9b64aee8736e5654417aa3dd55d09646f331deeee8a8fc8b9e484dae78900f71"
+      "inputs_sha256": "d4b558ba6af6df129890d973ffa5551ebbc04a9e5047d0e18ada2ce90cc63d5c"
     }
   },
   {
@@ -2286,13 +2289,13 @@
     "size": 5,
     "rebuilt_symbol": "?appAtoi@@YAHPBG@Z",
     "inputs": [
-      "src/campaign_app_atoi.cpp",
-      "src/unreal_containers.h",
+      "src/campaign/core/app_atoi.cpp",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_app_atoi.obj src/campaign_app_atoi.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/app_atoi.obj src/campaign/core/app_atoi.cpp",
     "identification": "Function at file offset 0x3caea0, preferred VA 0x10ccaea0. Its five retail bytes tail-jump to VA 0x10f3296f, a CRT forwarder that jumps to the matched __wtol implementation at VA 0x10f32910. The Campaign header declares INT appAtoi(const TCHAR *); four matched script callers bind ?appAtoi@@YAHPBG@Z here, and a matched text parser calls the same entry. Toolkit stdlib.h declares _wtoi, whose 32-bit signed result follows the CRT parser: locale whitespace, one optional sign, decimal wide digits, stop at the first nondigit, zero when no digits, and two's-complement wrap on overflow with no saturation check.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2313,7 +2316,7 @@
     },
     "match": {
       "bytes_sha256": "2c7956230e4e2b7c69c8c53032956e8dbd421660a6d09fd835ef0614878d14dc",
-      "inputs_sha256": "c388291b68697860a4330f9b5c55158a34be2e78e45615b4aed086caa9c52ebb"
+      "inputs_sha256": "fd27d7da09f8d9579ad5432500a018fc15e3eee482b8a2f254136048e0b26d8a"
     }
   },
   {
@@ -2322,10 +2325,10 @@
     "size": 22,
     "rebuilt_symbol": "?Unk_10ccaec0@@YANPBG@Z",
     "inputs": [
-      "src/campaign_leaf_3caec0.cpp"
+      "src/campaign/core/app_text_to_number.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3caec0.obj src/campaign_leaf_3caec0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/app_text_to_number.obj src/campaign/core/app_text_to_number.cpp",
     "identification": "A free function at VA 0x10ccaec0 that converts its wide string argument with the function at VA 0x10cccc70 and returns atof (the C runtime's, named in pc/evidence/library-functions.tsv) of the result. The function names other than atof are invented; the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2347,7 +2350,7 @@
     },
     "match": {
       "bytes_sha256": "7ce479c0468333a99962f0ee62c25c94ebe6cb98b7a7e648ed198d6f62cfc6ee",
-      "inputs_sha256": "48285854fab7b07d3df2e5a5ba7ea3c2f276deb34f9b7ddc87189fec9783924c"
+      "inputs_sha256": "5da2f4c6251129ed7ab1bbaa3029ada9f9ac186ebbec2e443436fa17183a2805"
     }
   },
   {
@@ -2356,10 +2359,10 @@
     "size": 29,
     "rebuilt_symbol": "?Unk_10ccb0d0@@YAHPAGPBGZZ",
     "inputs": [
-      "src/campaign_leaf_3cb0d0.cpp"
+      "src/campaign/core/app_text_format.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3cb0d0.obj src/campaign_leaf_3cb0d0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/app_text_format.obj src/campaign/core/app_text_format.cpp",
     "identification": "A variadic free function at VA 0x10ccb0d0 that passes its destination buffer, the count 0x400, its format and the address of the arguments after the format to the free function at VA 0x10f33887, returning its result. guess: a wide-character sprintf over a 1024-character buffer. The function and parameter names are invented; the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2377,7 +2380,7 @@
     },
     "match": {
       "bytes_sha256": "b40e3eaa78181acc83244a378fd82dc075054bd46fd534652a808f071d914e06",
-      "inputs_sha256": "76e00e2a0c5001e16eb068ba51e4873ccd4cc6fca99c14c36cd283b7844341c0"
+      "inputs_sha256": "4121a462e0bd9afd5bd6c0ee24a17d39061e7c6efd74ce2b9eba1a70d3f14ef6"
     }
   },
   {
@@ -2385,16 +2388,16 @@
     "size": 37,
     "offset": 3978176,
     "inputs": [
-      "src/campaign_fsarray.c",
+      "src/campaign/core/fsarray.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
-      "src/campaign_fsarray.h",
+      "src/campaign/core/fsarray.h",
       "src/campaign_globals.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@resize_fsarray@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_fsarray.obj src/campaign_fsarray.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/fsarray.obj src/campaign/core/fsarray.c",
     "identification": "Direct call at retail VA 0x1097fd3f. The FSArray allocation tag and the use of the count at receiver offset four identify the exact-size resize operation.",
     "link_bindings": {
       "_resize_heap": {
@@ -2408,7 +2411,7 @@
     },
     "match": {
       "bytes_sha256": "75bd7ba62d28d40ba8b9e6515d317dd62f2ca9f65e8d335936ef6b7dd80586da",
-      "inputs_sha256": "0465b197429c275a11135c49d79f85c9ba51cb7f0311f0249c0e3d0c8f3b083e"
+      "inputs_sha256": "e060b84a588b568a50a38384ce3f9de7112a9d803dddaa7bdcecf7597aabe00e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2424,8 +2427,8 @@
     "size": 96,
     "offset": 3978224,
     "inputs": [
-      "src/campaign_fsarray_remove.c",
-      "src/campaign_fsarray.h",
+      "src/campaign/core/fsarray.c",
+      "src/campaign/core/fsarray.h",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -2433,7 +2436,7 @@
     ],
     "rebuilt_symbol": "@remove_fsarray_range@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_fsarray_remove.obj src/campaign_fsarray_remove.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/fsarray.obj src/campaign/core/fsarray.c",
     "identification": "Direct call at RVA 0x8002b. Moves the remaining elements down, subtracts the removed count, and resizes the FSArray allocation to its exact new byte length.",
     "link_bindings": {
       "_array_allocator": {
@@ -2451,7 +2454,7 @@
     },
     "match": {
       "bytes_sha256": "b57312bbd0755a43717f5793ebe57b71ef252adbf6ae824e3997f551d7579179",
-      "inputs_sha256": "93eb2b3aa22a4504b108a2be9fbfadc7de8ec4110b64963eb835d7fdd27275ff"
+      "inputs_sha256": "c8ad728f0bbf0206c5a7ab994a21770a19db52237c17942f182d48f55843747a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2468,11 +2471,12 @@
     "size": 24,
     "rebuilt_symbol": "?Unk_10ccb9d0@@YAXPBGZZ",
     "inputs": [
-      "src/campaign_leaf_3cb9d0.cpp",
-      "src/campaign_global_112d5158.h"
+      "src/campaign/core/global_message_buffer.cpp",
+      "src/campaign/core/core_globals.h",
+      "src/campaign/lib/win32/kernel32.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3cb9d0.obj src/campaign_leaf_3cb9d0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/global_message_buffer.obj src/campaign/core/global_message_buffer.cpp",
     "identification": "A variadic free function at VA 0x10ccb9d0 that passes the global buffer at VA 0x112d5158, its size 0x1000 and the address of its argument list to the free function at VA 0x10ccada0. guess: formats a message into a global buffer. The function, parameter and global names are invented; the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2494,7 +2498,7 @@
     },
     "match": {
       "bytes_sha256": "8d88c46090be71471cdbc494658847233db8c24fdd2434f9b12e339d42cd74c4",
-      "inputs_sha256": "aaafc69a52f01924dd4004eafafb5fc6ca4ac357e7f55d74cfe397d1e077c652"
+      "inputs_sha256": "bcac074d0a61bb52f03b709b4d4d39d02d472d558d01ac6923da743f694fc95c"
     }
   },
   {
@@ -2503,10 +2507,10 @@
     "size": 83,
     "rebuilt_symbol": "?Unk_10ccbae0@@YAHPBG0@Z",
     "inputs": [
-      "src/campaign_leaf_3cbae0.cpp"
+      "src/campaign/core/app_parse_param.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3cbae0.obj src/campaign_leaf_3cbae0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/app_parse_param.obj src/campaign/core/app_parse_param.cpp",
     "identification": "One function at file offset 0x3cbae0, preferred VA 0x10ccbae0. It returns 1 when Param occurs in Stream, past its first character, right after a '-' or '/' (searching with the function at 0x10ccb5a0), and 0 otherwise or when Stream is empty. The function and parameter names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2524,7 +2528,7 @@
     },
     "match": {
       "bytes_sha256": "52adbea0d8b6d8959444be696f89858ea8ae788e24f917acc99ad2fc8647b76a",
-      "inputs_sha256": "2115f782f9676ca90be8e92f9adc477a1c5f326553bf111c2b0155f126486716"
+      "inputs_sha256": "904749ea69605a7c97844a12ae0c0a1992fc5e013025d8d783d34e1c7385deb9"
     }
   },
   {
@@ -2533,10 +2537,10 @@
     "size": 33,
     "rebuilt_symbol": "?Unk_10ccc600@@YAXHHH@Z",
     "inputs": [
-      "src/campaign_leaf_3cc600.cpp"
+      "src/campaign/core/localize.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3cc600.obj src/campaign_leaf_3cc600.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/localize.obj src/campaign/core/localize.cpp",
     "identification": "A free function at VA 0x10ccc600 that passes the wide string L\"Errors\", its three arguments, 0 and 0 to the free function at VA 0x10ccc4b0. The function and parameter names are invented; the addresses and the string are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2558,7 +2562,7 @@
     },
     "match": {
       "bytes_sha256": "e1f375da79da554f80e704aa751cccc9ec362ab39ba98515ebd41a58813c6ef7",
-      "inputs_sha256": "3868e625bc774ed402238129317d7fc2951510a6d82a6a10d39172ab8f7cdc0b"
+      "inputs_sha256": "e20d6513e8ebdcdeb56333f1ab2aa45fa2be81b43344a0f69323391e9dfeb318"
     }
   },
   {
@@ -2566,16 +2570,16 @@
     "size": 57,
     "offset": 3984864,
     "inputs": [
-      "src/campaign_notify_text.c",
-      "src/campaign_name_index.h"
+      "src/campaign/mesh/animation_notify_text.c",
+      "src/campaign/object/name_index.h"
     ],
     "rebuilt_symbol": "_widen_name",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_notify_text.obj src/campaign_notify_text.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/animation_notify_text.obj src/campaign/mesh/animation_notify_text.c",
     "identification": "Indexed whole function called from the animation notify method at RVA 0xd1d90. Converts a byte string to 16-bit code units and adds a terminator.",
     "match": {
       "bytes_sha256": "7d2b3fabacaf2407611effa61ba89e95769a1f53ae322cf25122bf8493c94349",
-      "inputs_sha256": "53007173a3289a8ec643e8b3ae4b8cdd19d098c908b33e6d35439fa4d192aa46"
+      "inputs_sha256": "7100ad35a362bdb1567d3a261487964f42fb09290ab51b4e0e562bd0c4f4c2bd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2592,10 +2596,10 @@
     "size": 67,
     "rebuilt_symbol": "?Unk_10ccce20@@YAPADPADPBG@Z",
     "inputs": [
-      "src/campaign_leaf_3cce20.cpp"
+      "src/campaign/core/ansi_text.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3cce20.obj src/campaign_leaf_3cce20.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/ansi_text.obj src/campaign/core/ansi_text.cpp",
     "identification": "One function at file offset 0x3cce20, preferred VA 0x10ccce20. It narrows a zero-terminated sixteen-bit string into the bytes at Dest, replacing characters above 0xff with 0x7f, and returns Dest; a null Source returns null. It has no this pointer. The function and parameter names are invented; the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2607,7 +2611,7 @@
     },
     "match": {
       "bytes_sha256": "60bcaa926fbff8afefcbcb4d3f721838813faa898f4d5d27ece9c1d18675b549",
-      "inputs_sha256": "d5a64b8407ed6a19f39048f79a408693b25575fad284f3fe17e0b22a982ba2ec"
+      "inputs_sha256": "13402de88fff87da6ed69634ebb701439e519a14eb7e34a0e0e6a861c32e515f"
     }
   },
   {
@@ -2616,10 +2620,10 @@
     "size": 4,
     "rebuilt_symbol": "?GetUnk40@UnkType_10cccf70@@QAEHXZ",
     "inputs": [
-      "src/campaign_band2_field_40.cpp"
+      "src/campaign/core/unidentified_accessors.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band2_field_40.obj src/campaign_band2_field_40.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/unidentified_accessors.obj src/campaign/core/unidentified_accessors.cpp",
     "identification": "File offset 0x3ccf70, preferred VA 0x10cccf70. Called directly; returns the word at offset 0x40 of this. The class name UnkType_10cccf70 and the method name GetUnk40 are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2631,7 +2635,7 @@
     },
     "match": {
       "bytes_sha256": "68b70ba1e6ad2356c69cac8e846649e599945994fa7690a0bf4af28fa25c24a5",
-      "inputs_sha256": "a334e353122b4754f423b880552dcfdecb977a08ab3e94bc80c3fce0d419e328"
+      "inputs_sha256": "c3dde394cda33877f9a90baf1f2cd4cfa4d4809ea75130cdcc4c6dd39ed2d87e"
     }
   },
   {
@@ -2639,15 +2643,15 @@
     "size": 43,
     "offset": 3985424,
     "inputs": [
-      "src/campaign_array_release.cpp",
+      "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "@array_release_r3cd010@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_release.obj src/campaign_array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -2657,7 +2661,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "fe1e1387e1d4486942470331e9e40d098fce3b938f2babf755ce865a771eb83e"
+      "inputs_sha256": "844fc76089500736965ef4bfa1217628c5588160b0c44cc3fd15b00ecb61e3d7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2673,13 +2677,13 @@
     "size": 34,
     "offset": 3988848,
     "inputs": [
-      "src/campaign_heap_table_destroy.c",
+      "src/campaign/containers/heap_table_destroy.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@destroy_3cdd70@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_heap_table_destroy.obj src/campaign_heap_table_destroy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/heap_table_destroy.obj src/campaign/containers/heap_table_destroy.c",
     "link_bindings": {
       "_methods_7b7e68": {
         "va": 285965928,
@@ -2693,7 +2697,7 @@
     "identification": "Read-only method pointer at RVA 0x830c58. Installs a read-only method table, optionally deallocates the receiver, and returns its address.",
     "match": {
       "bytes_sha256": "789c94d14feefcb413d8bcfcc6778c2146fbb30614d20be25a299d75ae844712",
-      "inputs_sha256": "6aab66436c325aab3b46a98cfc05e6f9b65b7a583feeb8cf8abecfe6f0c9cba3"
+      "inputs_sha256": "d3155f08672d89c2607417c9c61b753b45549cc475778bd596b17a9e8ba23cb3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2709,13 +2713,13 @@
     "size": 34,
     "offset": 3988896,
     "inputs": [
-      "src/campaign_heap_table_destroy.c",
+      "src/campaign/containers/heap_table_destroy.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@destroy_3cdda0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_heap_table_destroy.obj src/campaign_heap_table_destroy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/heap_table_destroy.obj src/campaign/containers/heap_table_destroy.c",
     "link_bindings": {
       "_methods_7b7e68": {
         "va": 285965928,
@@ -2729,7 +2733,7 @@
     "identification": "Read-only method pointer at RVA 0x830cb8. Installs a read-only method table, optionally deallocates the receiver, and returns its address.",
     "match": {
       "bytes_sha256": "789c94d14feefcb413d8bcfcc6778c2146fbb30614d20be25a299d75ae844712",
-      "inputs_sha256": "974e64e0e409d0bb2bda56c721196b84daacf6552558647317a0ebe92aa1d86f"
+      "inputs_sha256": "6653953b4e533ac61f880bfe827e63f61d18970f80163ce8cd858cf07135577b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2745,7 +2749,7 @@
     "size": 37,
     "offset": 3989120,
     "inputs": [
-      "src/campaign_array_resize.c",
+      "src/campaign/containers/array_resize.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -2753,7 +2757,7 @@
     ],
     "rebuilt_symbol": "@resize_array_r3cde80@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_resize.obj src/campaign_array_resize.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_resize.obj src/campaign/containers/array_resize.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -2767,7 +2771,7 @@
     "identification": "Complete independently analyzed stock FArray method at RVA 0x3cde80 through its RET. Resizes the existing allocation to capacity times the incoming element size and stores the returned pointer. The heap and exact allocation-tag address agree with other rebuilt array methods.",
     "match": {
       "bytes_sha256": "5a8746e0d8bd32113ecc92e0c27329b209e558722df63524f5da70acabfabcc0",
-      "inputs_sha256": "2d86ba6f2f20dab112753e8ba181b65ebec29dba1252e9dd88ca19eaf4915d53"
+      "inputs_sha256": "ec1af14cc176c702e2fa5c84c898a86554407811f82e868045b9abd667a30f8f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2783,13 +2787,13 @@
     "size": 51,
     "offset": 3989168,
     "inputs": [
-      "src/campaign_array_allocate_init.c",
+      "src/campaign/containers/array_allocate.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@initialize_3cdeb0@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_allocate_init.obj src/campaign_array_allocate_init.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_allocate.obj src/campaign/containers/array_allocate.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -2803,7 +2807,7 @@
     "identification": "Aligned entry bounded by a preceding return and compiler padding. Sets count and capacity and allocates fresh storage with caller-supplied element size and the retail allocation label FArray::ANSICHAR.",
     "match": {
       "bytes_sha256": "89adf533a42d690f142d9910d14f51ab553457ca0665bdc2bcff9c572050fd61",
-      "inputs_sha256": "8209715c0e7c794076393206f37b069aa116f64f92f6642b634e61b9aeb35085"
+      "inputs_sha256": "f0bdacde923b047cd984e707407b391e174368075c628cfe977d3c3b0c0c4d87"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2820,14 +2824,14 @@
     "offset": 3989232,
     "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "inputs": [
-      "src/campaign_array_remove.cpp",
+      "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_array_remove.obj src/campaign_array_remove.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
@@ -2846,7 +2850,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x3cdef0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x3cf3ec. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "94aa3243a07c9e2fd41813ec1266574e499c454923f966a5c0e0fedff6f0fef4",
-      "inputs_sha256": "802c899e2103303cc4372a88fc40e0eb6159e53a4147f183d55bf7005756dd66"
+      "inputs_sha256": "0d314a8348f5e81fe7ded7a4d9066837ecd1c99e9462379d8cd69b046e266644"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2862,17 +2866,17 @@
     "size": 118,
     "offset": 3989632,
     "inputs": [
-      "src/campaign_output_logf.cpp",
-      "src/unreal_script.h",
+      "src/campaign/core/output_device_logf.cpp",
+      "src/campaign/script/script_frame.h",
       "src/unreal_types.h",
-      "src/unreal_name.h",
-      "src/unreal_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/object.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h"
     ],
     "rebuilt_symbol": "?Logf@FOutputDevice@@QAAXW4EName@@PBGZZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GS /c /Folocal/campaign_output_logf.obj src/campaign_output_logf.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GS /c /Folocal/output_device_logf.obj src/campaign/core/output_device_logf.cpp",
     "link_bindings": {
       "__chkstk": {
         "va": 284365296,
@@ -2902,7 +2906,7 @@
     "identification": "Complete indexed Campaign function at RVA 0x3ce080. Direct call at RVA 0x3eed05 in the published unit campaign-script-natives-2-3eecc0; identified as FOutputDevice::Logf.",
     "match": {
       "bytes_sha256": "34d578aac5627e7e31e225c868dfab43490895a1d41b1152a7ae46ec9bdd5bdb",
-      "inputs_sha256": "bfe7b8e682c50e891a4a1c3e6f3e203e1fd2093c3206f3a62f848057b19ca699"
+      "inputs_sha256": "b1334509f2e9586cf811471d777b1f22320b0bf73aad7c0bc1e4ffe71b23ba75"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2919,17 +2923,17 @@
     "size": 116,
     "offset": 3989760,
     "inputs": [
-      "src/campaign_output_logf.cpp",
-      "src/unreal_script.h",
+      "src/campaign/core/output_device_logf.cpp",
+      "src/campaign/script/script_frame.h",
       "src/unreal_types.h",
-      "src/unreal_name.h",
-      "src/unreal_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/object.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h"
     ],
     "rebuilt_symbol": "?Logf@FOutputDevice@@QAAXPBGZZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GS /c /Folocal/campaign_output_logf.obj src/campaign_output_logf.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GS /c /Folocal/output_device_logf.obj src/campaign/core/output_device_logf.cpp",
     "link_bindings": {
       "__chkstk": {
         "va": 284365296,
@@ -2959,7 +2963,7 @@
     "identification": "Complete indexed Campaign function at RVA 0x3ce100. Direct call at RVA 0x3f71a4 in the published unit campaign-script-natives-3-3f7140; identified as FOutputDevice::Logf.",
     "match": {
       "bytes_sha256": "ed0e854f6ce26348c82d3744aeebcb9bee810ccdeb69909588825656720e85dc",
-      "inputs_sha256": "e94df9b65a202a163865aa0f29934c2fc70c16f6a4d83c9770d225c3885da220"
+      "inputs_sha256": "804bf117ab52d369f4e2728218ef3eb320ce4fcae6a42be07905152ecf3177db"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2976,13 +2980,13 @@
     "size": 20,
     "offset": 3990496,
     "inputs": [
-      "src/campaign_typed_array_remove.cpp",
+      "src/campaign/containers/typed_array_remove.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "??$RemoveTyped@$1?array_tag_7b8f84@@3QBGB$00@Array@@QAEXHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_array_remove.obj src/campaign_typed_array_remove.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_remove.obj src/campaign/containers/typed_array_remove.cpp",
     "link_bindings": {
       "??$Remove@$1?array_tag_7b8f84@@3QBGB@Array@@QAEXHHH@Z": {
         "va": 277946112,
@@ -2992,7 +2996,7 @@
     "identification": "Complete typed FArray range wrapper at RVA 0x3ce3e0. Calls the matching Array::Remove<Tag> specialization with fixed element width 1.",
     "match": {
       "bytes_sha256": "93743a66b1878360687d2d7c431d7c5cea4bc7fbc2a41bfc402f9f8f54035d14",
-      "inputs_sha256": "4690952a2ff6e9fa54affe57f67c8ccef77fabf46d4f91a17d267f869ce3779e"
+      "inputs_sha256": "6620354de71de5d3b071dae1e269f1569646c864b4c451492aeb028fb072a49b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3008,17 +3012,17 @@
     "size": 90,
     "offset": 3991840,
     "inputs": [
-      "src/campaign_output_logf.cpp",
-      "src/unreal_script.h",
+      "src/campaign/core/output_device_logf.cpp",
+      "src/campaign/script/script_frame.h",
       "src/unreal_types.h",
-      "src/unreal_name.h",
-      "src/unreal_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/object.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h"
     ],
     "rebuilt_symbol": "?Printf@FString@@SA?AV1@PBGZZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GS /c /Folocal/campaign_output_logf.obj src/campaign_output_logf.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GS /c /Folocal/output_device_logf.obj src/campaign/core/output_device_logf.cpp",
     "link_bindings": {
       "__chkstk": {
         "va": 284365296,
@@ -3044,7 +3048,7 @@
     "identification": "Complete indexed Campaign function at RVA 0x3ce920. Direct call at RVA 0x3f568b in the published unit campaign-script-natives-5-3f5650; identified as FString::Printf.",
     "match": {
       "bytes_sha256": "f7ed291b06cb1295450093388bf2a80ac6fddfa824fc899605d18212dc0464de",
-      "inputs_sha256": "9e495198c55fc226f3869385eb0520def5e971e8ec520e06661669c5a6c9bc36"
+      "inputs_sha256": "1bedfc0cdcc3696f4180d91185f9707f522c70b59440e55c7bb820a6405c92f1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3061,12 +3065,12 @@
     "offset": 3994416,
     "size": 33,
     "inputs": [
-      "src/campaign_scalar_cleanup.c",
+      "src/campaign/containers/scalar_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_record_3cf330@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_scalar_cleanup.obj src/campaign_scalar_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scalar_cleanup.obj src/campaign/containers/scalar_cleanup.c",
     "link_bindings": {
       "@destroy_00ba70@4": {
         "va": 277920368,
@@ -3080,7 +3084,7 @@
     "identification": "Default Ghidra extent. Calls the cleanup function at RVA 0xba70 on the receiver. Tests flag bit zero before releasing the receiver and returns its original address. Class identity is unknown.",
     "match": {
       "bytes_sha256": "a5cde2e6319cbce436179fa69f51689fb02d3baca55785919e87506b8481818c",
-      "inputs_sha256": "1b5eb669e858bd0fc890b0d6691cd2af9f22f0de80c4a369de7f7a5e60639c57"
+      "inputs_sha256": "490c61d14a26b7fde72d15c9213ff28f76cc92f937b9e77ae34384745175b044"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3097,16 +3101,16 @@
     "offset": 3994624,
     "rebuilt_symbol": "@destroy_typed_r3cf400@4",
     "inputs": [
-      "src/campaign_typed_array_destroy.cpp",
-      "src/campaign_typed_array_object.h",
+      "src/campaign/containers/typed_array_destroy.cpp",
+      "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_array_destroy.obj src/campaign_typed_array_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_destroy.obj src/campaign/containers/typed_array_destroy.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -3120,7 +3124,7 @@
     "identification": "Complete typed-array destructor at RVA 0x3cf400; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "b1c0cd2e310ef1df1fb4c0c0d9638ef3f04aa844798a261c89e71652c2107481",
-      "inputs_sha256": "29d475c2b3cfece064d4540f0cf0d7a4a0cc5ed79155206cf49e622ee942a1e7"
+      "inputs_sha256": "5109bb3ab5d50ecf1d977897f73869de679aa2cd9350691cdd9f853502f5a0df"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

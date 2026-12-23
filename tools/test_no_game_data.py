@@ -8,7 +8,7 @@ from no_game_data import problems
 
 class GameDataGuardTests(unittest.TestCase):
     def test_sources_and_manifests_pass(self):
-        self.assertEqual(problems("pc/src/campaign_string_deletion.c", b"struct S;\n"), [])
+        self.assertEqual(problems("pc/src/campaign/magma/string_deletion.c", b"struct S;\n"), [])
         self.assertEqual(problems("pc/config/units/steam-252084-versus/000000.json", b"[]\n"), [])
 
     def test_game_files_and_build_output_fail(self):

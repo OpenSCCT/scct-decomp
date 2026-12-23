@@ -89,12 +89,12 @@ A two-level switch has a byte selector table directly behind its jump table. It 
 
 ## Compile and compare
 
-The first independent [campaign C source](src/sound_texture_count.c) implements the sound catalogue's count query. Put the Visual C++ Toolkit 2003 compiler (13.10.3052) on `PATH` and install the [objdiff 3.8.3 CLI](https://github.com/encounter/objdiff/releases/tag/v3.8.3). Supply the CLI path using `--objdiff` if your executable is outside `PATH`.
+The first independent [campaign C source](src/campaign/lib/dare/texture_count.c) implements the sound catalogue's count query. Put the Visual C++ Toolkit 2003 compiler (13.10.3052) on `PATH` and install the [objdiff 3.8.3 CLI](https://github.com/encounter/objdiff/releases/tag/v3.8.3). Supply the CLI path using `--objdiff` if your executable is outside `PATH`.
 
 ```powershell
 New-Item -ItemType Directory -Force local | Out-Null
-cl /nologo /O2 /Gy /c /Folocal/sound_texture_count.obj src/sound_texture_count.c
-python workflow.py steam-252084-campaign $game diff sound-texture-count local/sound_texture_count.obj
+cl /nologo /O2 /Gy /c /Folocal/texture_count.obj src/campaign/lib/dare/texture_count.c
+python workflow.py steam-252084-campaign $game diff sound-texture-count local/texture_count.obj
 ```
 
 The comparison puts a single-function retail COFF target and the objdiff JSON report under `local/steam-252084-campaign/sound-texture-count/`. Open this directory's [objdiff project](objdiff.json) to inspect the named target and rebuilt instructions. The CLI also checks the entire rebuilt function for byte equality and pending relocations. Comparison output can guide the next source change.
@@ -119,7 +119,7 @@ identify the VC6 frontend and backend and the Clang revision used for these buil
 ```powershell
 python pc/verify_build.py $game --cl $toolkit2003Cl --cl $vc6Cl --cl $vc5Cl --cl $modernCl --clang $clang
 python pc/verify_build.py $game --cl $toolkit2003Cl --skip-unavailable
-python pc/verify_build.py $game --cl $toolkit2003Cl --skip-unavailable --source 'src/sound_*' --update-receipts
+python pc/verify_build.py $game --cl $toolkit2003Cl --skip-unavailable --source 'src/campaign/lib/dare/*' --update-receipts
 ```
 
 `--source` limits the gate to units with a matching input. `--update-receipts`

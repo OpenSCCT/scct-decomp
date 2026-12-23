@@ -5,10 +5,10 @@
     "size": 19,
     "rebuilt_symbol": "?Unk_10c70910@UnkType_10c70910@@QAEXPAVUnkType_10929980@@@Z",
     "inputs": [
-      "src/campaign_leaf_370910.cpp"
+      "src/campaign/game/pawn/uav_drone.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_370910.obj src/campaign_leaf_370910.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/uav_drone.obj src/campaign/game/pawn/uav_drone.cpp",
     "identification": "A member function at VA 0x10c70910 that passes the address of its member at 0xe8 to the member at VA 0x10929980 of the object its first argument points to. The class, method and member names are invented; the offsets and addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -26,7 +26,7 @@
     },
     "match": {
       "bytes_sha256": "ffc423621044e14d5199008aebef310eb52769ed61822262a93aaa661b1d8b2e",
-      "inputs_sha256": "8d5c891312ad43bf7f47351bee4359805e0f2c8f7445c95671d6eb2577e02173"
+      "inputs_sha256": "002942778f258424dc617a2b1bc2dae60b457ce462dcaebce75bbe36411bdb9d"
     }
   },
   {
@@ -34,13 +34,13 @@
     "size": 22,
     "offset": 3606832,
     "inputs": [
-      "src/campaign_class_destructors.c",
+      "src/campaign/classes/class_destructors.c",
       "src/campaign_globals.h",
-      "src/campaign_class_destructors_vtables.h"
+      "src/campaign/classes/class_destructor_tables.h"
     ],
     "rebuilt_symbol": "@destroy_AEAIPawn@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_class_destructors.obj src/campaign_class_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_destructors.obj src/campaign/classes/class_destructors.c",
     "link_bindings": {
       "_vtable_AEAIPawn": {
         "va": 286230744,
@@ -66,7 +66,7 @@
     },
     "match": {
       "bytes_sha256": "eb9ebc1ea63ad2dc59702fe9823dbba6bee913ad2fabdc85a07547c5b5347ff8",
-      "inputs_sha256": "ec3cccc79b1d26bd5495e5adcf013dcb72e1c01589d02bab48b3ddb38a93980c"
+      "inputs_sha256": "05cf98153441fedaf58517244d9d3fb77145e994aa869eaa2afb13d64c49c9a2"
     }
   },
   {
@@ -75,11 +75,11 @@
     "size": 48,
     "rebuilt_symbol": "@construct_AEUAVDrone@4",
     "inputs": [
-      "src/campaign_actor_constructors.c",
+      "src/campaign/classes/actor_constructors.c",
       "src/campaign_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_actor_constructors.obj src/campaign_actor_constructors.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/actor_constructors.obj src/campaign/classes/actor_constructors.c",
     "link_bindings": {
       "@construct_object_base@4": {
         "va": 281901360,
@@ -93,7 +93,7 @@
     "identification": "Stock AEUAVDrone constructor at RVA 0x370950. Its complete default-analysis extent agrees with the C contribution. It calls the shared base constructor, initializes four actor fields and installs the same vtable as the class's independently registered placement callback.",
     "match": {
       "bytes_sha256": "e135425eaaf7864fe9e88d1d4a09bcb9810b5a1ab827604e9efa1695222f9358",
-      "inputs_sha256": "260f0123cad29a17888a6c2ccb57e8af3091cd2797bb218f3865b1a32338f097"
+      "inputs_sha256": "dab6ecd92fd8382b188489d33434cd005bd434ad7f8c537a8556d4699cef566c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -109,15 +109,15 @@
     "size": 7,
     "offset": 3606912,
     "inputs": [
-      "src/campaign_virtual_methods.c"
+      "src/campaign/classes/virtual_methods.c"
     ],
     "rebuilt_symbol": "@AEUAVDrone_slot_140_r370980@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_virtual_methods.obj src/campaign_virtual_methods.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/virtual_methods.obj src/campaign/classes/virtual_methods.c",
     "identification": "Virtual entry at RVA 0x370980. The named class factory RVA 0x370a10 and its placement callback at RVA 0x3709d0 identifies the AEUAVDrone table stored at RVA 0x370a08. Slot 140 in that table (RVA 0x80f610) contains the entry address. Reads the 1-byte field at receiver offset 0x1710.",
     "match": {
       "bytes_sha256": "114ecc6409dd67b1f8467e3952a4232adfc468fdbb490ca6b63d5698e6cea395",
-      "inputs_sha256": "b298062de9fe8837df4b897f9aaee33a29310fc780f17d054a8754ebf660a7f2"
+      "inputs_sha256": "64f62b6c1aafb671fd4aa8aad5320f5fd6ba5943841f9546144b00a1ad458572"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -133,15 +133,15 @@
     "size": 3,
     "offset": 3606928,
     "inputs": [
-      "src/campaign_virtual_methods.c"
+      "src/campaign/classes/virtual_methods.c"
     ],
     "rebuilt_symbol": "@AEUAVDrone_slot_28_r370990@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_virtual_methods.obj src/campaign_virtual_methods.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/virtual_methods.obj src/campaign/classes/virtual_methods.c",
     "identification": "Virtual entry at RVA 0x370990. The named class factory RVA 0x370a10 and its placement callback at RVA 0x3709d0 identifies the AEUAVDrone table stored at RVA 0x370a08. Slot 28 in that table (RVA 0x80f610) contains the entry address. Returns directly without changing the receiver or writing a result.",
     "match": {
       "bytes_sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
-      "inputs_sha256": "92f557d662f85f7d2aa8295552a55aae3d83106881411e7d587b569246772735"
+      "inputs_sha256": "b667f21fa8e795387909ae3d4ff453db89dbc72d01906209cc72a2c66e25439b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -157,12 +157,12 @@
     "offset": 3606944,
     "size": 46,
     "inputs": [
-      "src/campaign_class_destruction.c",
-      "src/campaign_engine_allocator.h"
+      "src/campaign/classes/class_deleting_destructors.c",
+      "src/campaign/core/engine_allocator.h"
     ],
     "rebuilt_symbol": "@delete_AEUAVDrone@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_destruction.obj src/campaign_class_destruction.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors.obj src/campaign/classes/class_deleting_destructors.c",
     "identification": "Stock AEUAVDrone UClass factory at RVA 0x370a10 references the named placement constructor at RVA 0x3709d0. That constructor installs the vtable at RVA 0x80f610, whose slot 3 points to this deleting destructor at RVA 0x3709a0. Both paths converge before the final RET 4.",
     "link_bindings": {
       "_vtable_AEUAVDrone": {
@@ -184,7 +184,7 @@
     },
     "match": {
       "bytes_sha256": "609d80dffe01e10801ffa15a16fda2eb2927853d36bc12aac6d9ef1e0d82b9aa",
-      "inputs_sha256": "1d8c08a0198bcf9ee53bf8c21f43e7c5a11b21955d60c8a3a608fb9806caa49b"
+      "inputs_sha256": "aade518d9ca816294ddf69c15cc41a32d569c92697a9ea1b4b28c440cb9b9d94"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -201,11 +201,11 @@
     "size": 64,
     "rebuilt_symbol": "_place_AEUAVDrone",
     "inputs": [
-      "src/campaign_placement.c",
+      "src/campaign/classes/placement.c",
       "src/campaign_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_placement.obj src/campaign_placement.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/placement.obj src/campaign/classes/placement.c",
     "link_bindings": {
       "@initialize_object@4": {
         "va": 281901360,
@@ -219,7 +219,7 @@
     "identification": "Placement callback passed to the AEUAVDrone class factory at RVA 0x370a10. The callback at RVA 0x3709d0 covers construction and the null-storage return. ",
     "match": {
       "bytes_sha256": "c2b03b6576b87da0298f241e82ca71f9b784aa9f076569e5f2aadf12b901cdd3",
-      "inputs_sha256": "61916c4ccf32e04abd2c38a103a4ea985fdb565e3b9321d09818fe0f9868a321"
+      "inputs_sha256": "be1c89d31dd24613f29ec0b14810431a1bc52d4254ecbc746789728ad09cf6ae"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -236,14 +236,14 @@
     "size": 109,
     "rebuilt_symbol": "_create_AEUAVDrone",
     "inputs": [
-      "src/campaign_class_factories.cpp",
-      "src/campaign_class_factory_symbols.h",
-      "src/unreal_containers.h",
+      "src/campaign/classes/class_factories.cpp",
+      "src/campaign/classes/class_factory_symbols.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_factories.obj src/campaign_class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -273,7 +273,7 @@
     "identification": "Native class factory at RVA 0x370a10; its allocation tag and reflected class name identify AEUAVDrone. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "976f7cde0158517241ca3ad17bc784349fae5ac3183cdde3c8783aac5cf0d8c7",
-      "inputs_sha256": "2366756a794196ff57d5bebeb87d0e3f5fd5c1631542c85e6fe4549a63d11a8a"
+      "inputs_sha256": "b434f0790a5890dafcd16c4223dbb119ff27e3378996691badcee03d1610514d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -289,17 +289,17 @@
     "size": 36,
     "offset": 3607616,
     "inputs": [
-      "src/campaign_archive_array_size.c",
+      "src/campaign/containers/archive_array_size.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@count_storage@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_archive_array_size.obj src/campaign_archive_array_size.c",
-    "identification": "Aligned entry bounded by a previous return and compiler padding. Passes used and allocated bytes, each scaled by element size, to archive method slot five. Majority choice, not evidence: Word's member takes unsigned from the other copies. The campaign_pool_reserve.c bytes fail with int, so unsigned is the proven body for the type; this source had int, and its bytes are the same either way.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/archive_array_size.obj src/campaign/containers/archive_array_size.c",
+    "identification": "Aligned entry bounded by a previous return and compiler padding. Passes used and allocated bytes, each scaled by element size, to archive method slot five. Majority choice, not evidence: Word's member takes unsigned from the other copies. The campaign/magma/pool_reserve.c bytes fail with int, so unsigned is the proven body for the type; this source had int, and its bytes are the same either way.",
     "match": {
       "bytes_sha256": "724334169d6b6419c69aa9f38f4fb4b23cfa80c29b8af3bb7dd57056ece38fee",
-      "inputs_sha256": "f396eda903ec6fed4193c943c48f9fcf69c1eb1e0e1f57bdca33d999489ff90d"
+      "inputs_sha256": "6dfda790f4339a5fc3c2cc4e5d7171b6aecbc889488197ab03aa9f0ff7ea2f21"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -315,17 +315,17 @@
     "size": 36,
     "offset": 3607664,
     "inputs": [
-      "src/campaign_archive_array_size.c",
+      "src/campaign/containers/archive_array_size.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@count_storage@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_archive_array_size.obj src/campaign_archive_array_size.c",
-    "identification": "Aligned entry bounded by a previous return and compiler padding. Passes used and allocated bytes, each scaled by element size, to archive method slot five. Majority choice, not evidence: Word's member takes unsigned from the other copies. The campaign_pool_reserve.c bytes fail with int, so unsigned is the proven body for the type; this source had int, and its bytes are the same either way.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/archive_array_size.obj src/campaign/containers/archive_array_size.c",
+    "identification": "Aligned entry bounded by a previous return and compiler padding. Passes used and allocated bytes, each scaled by element size, to archive method slot five. Majority choice, not evidence: Word's member takes unsigned from the other copies. The campaign/magma/pool_reserve.c bytes fail with int, so unsigned is the proven body for the type; this source had int, and its bytes are the same either way.",
     "match": {
       "bytes_sha256": "724334169d6b6419c69aa9f38f4fb4b23cfa80c29b8af3bb7dd57056ece38fee",
-      "inputs_sha256": "51d6699a245e8f49c24eccbd3fb170cafc45956890761a386f719350d37a4577"
+      "inputs_sha256": "77befab048cc3c2b9cc942f839b1f5e59b42ab76a0628438c780f5cd097d8108"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -341,17 +341,17 @@
     "size": 36,
     "offset": 3607712,
     "inputs": [
-      "src/campaign_archive_array_size.c",
+      "src/campaign/containers/archive_array_size.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@count_storage@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_archive_array_size.obj src/campaign_archive_array_size.c",
-    "identification": "Aligned entry bounded by a previous return and compiler padding. Passes used and allocated bytes, each scaled by element size, to archive method slot five. Majority choice, not evidence: Word's member takes unsigned from the other copies. The campaign_pool_reserve.c bytes fail with int, so unsigned is the proven body for the type; this source had int, and its bytes are the same either way.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/archive_array_size.obj src/campaign/containers/archive_array_size.c",
+    "identification": "Aligned entry bounded by a previous return and compiler padding. Passes used and allocated bytes, each scaled by element size, to archive method slot five. Majority choice, not evidence: Word's member takes unsigned from the other copies. The campaign/magma/pool_reserve.c bytes fail with int, so unsigned is the proven body for the type; this source had int, and its bytes are the same either way.",
     "match": {
       "bytes_sha256": "724334169d6b6419c69aa9f38f4fb4b23cfa80c29b8af3bb7dd57056ece38fee",
-      "inputs_sha256": "163fef6d3bc582ac509f8f53d67bd0f4112c0d8f964de8eb00ab9882d47165b5"
+      "inputs_sha256": "7e1538a733987531a6c326364c8a9a013027bdcdcf2ffcd2c97276bc56c7372f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -367,17 +367,17 @@
     "size": 36,
     "offset": 3607760,
     "inputs": [
-      "src/campaign_archive_array_size.c",
+      "src/campaign/containers/archive_array_size.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@count_storage@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_archive_array_size.obj src/campaign_archive_array_size.c",
-    "identification": "Aligned entry bounded by a previous return and compiler padding. Passes used and allocated bytes, each scaled by element size, to archive method slot five. Majority choice, not evidence: Word's member takes unsigned from the other copies. The campaign_pool_reserve.c bytes fail with int, so unsigned is the proven body for the type; this source had int, and its bytes are the same either way.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/archive_array_size.obj src/campaign/containers/archive_array_size.c",
+    "identification": "Aligned entry bounded by a previous return and compiler padding. Passes used and allocated bytes, each scaled by element size, to archive method slot five. Majority choice, not evidence: Word's member takes unsigned from the other copies. The campaign/magma/pool_reserve.c bytes fail with int, so unsigned is the proven body for the type; this source had int, and its bytes are the same either way.",
     "match": {
       "bytes_sha256": "724334169d6b6419c69aa9f38f4fb4b23cfa80c29b8af3bb7dd57056ece38fee",
-      "inputs_sha256": "a0dc10313b4d676504db3011732f2f4a1189febfc4d586013fb60da6bccd4adb"
+      "inputs_sha256": "ca9a4c5b4a39a273435c269e33254dcbd292df3cd2b73323509771c0308dfe27"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -393,15 +393,15 @@
     "size": 43,
     "offset": 3609536,
     "inputs": [
-      "src/campaign_array_release.cpp",
+      "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "@array_release_r3713c0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_release.obj src/campaign_array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -411,7 +411,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "4c8c6678b4bcecb77e8aa94b6acd62a0622332a0806e04c53ba95c7d254f88ae"
+      "inputs_sha256": "046fdb5d3c9d06d37b05fbcb3b2aa728bbce673cb2640786623faa9823105084"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -427,15 +427,15 @@
     "size": 43,
     "offset": 3609584,
     "inputs": [
-      "src/campaign_array_release.cpp",
+      "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "@array_release_r3713f0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_release.obj src/campaign_array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -445,7 +445,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "5b64ce43c016c1970d6848e33b474982ea2d4663107fdd5e236759177176e45b"
+      "inputs_sha256": "09c1ba8120114c75a960379007e4411531481ba548afacbc78754e11af330410"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -461,15 +461,15 @@
     "size": 43,
     "offset": 3609632,
     "inputs": [
-      "src/campaign_array_release.cpp",
+      "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "@array_release_r371420@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_release.obj src/campaign_array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -479,7 +479,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "7b6c3928f0876a96b6e82f3500ad54b3445f034b6e78da3425171fcf487cb1f0"
+      "inputs_sha256": "425a3d6f2b29b13ce34710c85bbee1deccec173900e19512ff7dded7622aa2b3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -495,15 +495,15 @@
     "size": 43,
     "offset": 3609680,
     "inputs": [
-      "src/campaign_array_release.cpp",
+      "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "@array_release_r371450@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_release.obj src/campaign_array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -513,7 +513,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "92993c52348c3546a72c7cf79727c6223fc335b481d32b93b81c89c42f437f3b"
+      "inputs_sha256": "5e58b83a88093e9ea08e4932688d5752c4ed3369af56f2a30363edd41894b927"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -530,12 +530,12 @@
     "size": 264,
     "rebuilt_symbol": "_register_UESBCustom",
     "inputs": [
-      "src/campaign_class_registration_1.c",
-      "src/campaign_class_registration.h",
-      "src/campaign_class_singletons.h"
+      "src/campaign/classes/class_registration.c",
+      "src/campaign/classes/class_registration.h",
+      "src/campaign/classes/class_singletons.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_registration_1.obj src/campaign_class_registration_1.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_registration.obj src/campaign/classes/class_registration.c",
     "link_bindings": {
       "_class_UESBCustom": {
         "va": 287506112,
@@ -593,7 +593,7 @@
     "identification": "Class registration for UESBCustom at RVA 0x371540, called immediately after the class factory at RVA 0x3745f0 in the singleton initialization path. Sets superclass UESoftBody, within-class UObject, and metaclass UClass. Both the virtual tail call and plain return are covered.",
     "match": {
       "bytes_sha256": "feb2859e2b73d5e5a9a47e681e9f94983900fbd38bbfcee8d0f98fd9b519db55",
-      "inputs_sha256": "e9ed0e29e986c90a848adbbaca2616e8fbaab0b2fab4864c31d4819f02d87652"
+      "inputs_sha256": "93cd3ea2f6e240205b08558b9ee580ccfb5af78fda7ca92ad3aaa37acac9f50d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -609,17 +609,17 @@
     "size": 30,
     "offset": 3611248,
     "inputs": [
-      "src/campaign_fixed_archive_sizes.c",
+      "src/campaign/containers/archive_fixed_sizes.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@count_371a70@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_fixed_archive_sizes.obj src/campaign_fixed_archive_sizes.c",
-    "identification": "Aligned entry bounded by a previous return and compiler padding. Passes used and allocated bytes for 60-byte elements to archive method slot five. Majority choice, not evidence: Word's member takes unsigned from the other copies. The campaign_pool_reserve.c bytes fail with int, so unsigned is the proven body for the type; this source had int, and its bytes are the same either way.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/archive_fixed_sizes.obj src/campaign/containers/archive_fixed_sizes.c",
+    "identification": "Aligned entry bounded by a previous return and compiler padding. Passes used and allocated bytes for 60-byte elements to archive method slot five. Majority choice, not evidence: Word's member takes unsigned from the other copies. The campaign/magma/pool_reserve.c bytes fail with int, so unsigned is the proven body for the type; this source had int, and its bytes are the same either way.",
     "match": {
       "bytes_sha256": "8108b9a18a23b3dd0ea9ec03d9f5f2ede4bf89e28ee19033a870708dc9285da3",
-      "inputs_sha256": "cbf00e54eefafdf621d745e7f14c566ec25c5e2ee0a872d05339ac817bec5e51"
+      "inputs_sha256": "ccd977c31d186ebbb3adfef2d2092eb1b435500b1aac062480087f8639f92135"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -635,17 +635,17 @@
     "size": 30,
     "offset": 3611376,
     "inputs": [
-      "src/campaign_fixed_archive_sizes.c",
+      "src/campaign/containers/archive_fixed_sizes.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@count_371af0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_fixed_archive_sizes.obj src/campaign_fixed_archive_sizes.c",
-    "identification": "Aligned entry bounded by a previous return and compiler padding. Passes used and allocated bytes for 64-byte elements to archive method slot five. Majority choice, not evidence: Word's member takes unsigned from the other copies. The campaign_pool_reserve.c bytes fail with int, so unsigned is the proven body for the type; this source had int, and its bytes are the same either way.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/archive_fixed_sizes.obj src/campaign/containers/archive_fixed_sizes.c",
+    "identification": "Aligned entry bounded by a previous return and compiler padding. Passes used and allocated bytes for 64-byte elements to archive method slot five. Majority choice, not evidence: Word's member takes unsigned from the other copies. The campaign/magma/pool_reserve.c bytes fail with int, so unsigned is the proven body for the type; this source had int, and its bytes are the same either way.",
     "match": {
       "bytes_sha256": "b4ceac342223e442ebcbcfc8e55df44f4ccf45563de0cd4c50c56a23412637f1",
-      "inputs_sha256": "c9346c266bcb7dbf2867463c6d43529c0da50743044ef733c0583e624faa8525"
+      "inputs_sha256": "40c4ae2cb38a8ca9c18e553b233c9bbaf8528d2f07109d2853a573dff85d8c96"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -661,7 +661,7 @@
     "size": 37,
     "offset": 3611408,
     "inputs": [
-      "src/campaign_array_resize.c",
+      "src/campaign/containers/array_resize.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -669,7 +669,7 @@
     ],
     "rebuilt_symbol": "@resize_array_r371b10@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_resize.obj src/campaign_array_resize.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_resize.obj src/campaign/containers/array_resize.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -683,7 +683,7 @@
     "identification": "Complete independently analyzed stock FArray method at RVA 0x371b10 through its RET. Resizes the existing allocation to capacity times the incoming element size and stores the returned pointer. The heap and exact allocation-tag address agree with other rebuilt array methods.",
     "match": {
       "bytes_sha256": "5a8746e0d8bd32113ecc92e0c27329b209e558722df63524f5da70acabfabcc0",
-      "inputs_sha256": "ba99eb0546ed06c278cf04f7cb051b351bcbe505a0f5f45c0405267de9b47e51"
+      "inputs_sha256": "6d192231c11a170462f09f509012eb8d5d9b6f136c6ca16ce8ada2868234b882"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -699,7 +699,7 @@
     "size": 37,
     "offset": 3611456,
     "inputs": [
-      "src/campaign_array_resize.c",
+      "src/campaign/containers/array_resize.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -707,7 +707,7 @@
     ],
     "rebuilt_symbol": "@resize_array_r371b40@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_resize.obj src/campaign_array_resize.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_resize.obj src/campaign/containers/array_resize.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -721,7 +721,7 @@
     "identification": "Complete independently analyzed stock FArray method at RVA 0x371b40 through its RET. Resizes the existing allocation to capacity times the incoming element size and stores the returned pointer. The heap and exact allocation-tag address agree with other rebuilt array methods.",
     "match": {
       "bytes_sha256": "5a8746e0d8bd32113ecc92e0c27329b209e558722df63524f5da70acabfabcc0",
-      "inputs_sha256": "4cbe349156088101fd76bc2ec31b77b949e257d88d26f2b30b408575c0bf0cfc"
+      "inputs_sha256": "aec8974ddc249e8b264bed578c3807f7d160337be7c4820a85af15b93804edc0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -737,7 +737,7 @@
     "size": 37,
     "offset": 3611504,
     "inputs": [
-      "src/campaign_array_resize.c",
+      "src/campaign/containers/array_resize.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -745,7 +745,7 @@
     ],
     "rebuilt_symbol": "@resize_array_r371b70@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_resize.obj src/campaign_array_resize.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_resize.obj src/campaign/containers/array_resize.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -759,7 +759,7 @@
     "identification": "Complete independently analyzed stock FArray method at RVA 0x371b70 through its RET. Resizes the existing allocation to capacity times the incoming element size and stores the returned pointer. The heap and exact allocation-tag address agree with other rebuilt array methods.",
     "match": {
       "bytes_sha256": "5a8746e0d8bd32113ecc92e0c27329b209e558722df63524f5da70acabfabcc0",
-      "inputs_sha256": "bf7ba64ccb9449299877568549a4051996659a5d17872d10a3420774d83aaa1f"
+      "inputs_sha256": "fa9a86360db5adee622a7f6ee90e997dc1629611ea8e3deb044dec2ce28ac73a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -775,7 +775,7 @@
     "size": 37,
     "offset": 3611552,
     "inputs": [
-      "src/campaign_array_resize.c",
+      "src/campaign/containers/array_resize.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -783,7 +783,7 @@
     ],
     "rebuilt_symbol": "@resize_array_r371ba0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_resize.obj src/campaign_array_resize.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_resize.obj src/campaign/containers/array_resize.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -797,7 +797,7 @@
     "identification": "Complete independently analyzed stock FArray method at RVA 0x371ba0 through its RET. Resizes the existing allocation to capacity times the incoming element size and stores the returned pointer. The heap and exact allocation-tag address agree with other rebuilt array methods.",
     "match": {
       "bytes_sha256": "5a8746e0d8bd32113ecc92e0c27329b209e558722df63524f5da70acabfabcc0",
-      "inputs_sha256": "f639ea08317beba9a59daa69e57d74f4b76885f58731af74a489f22acc201eea"
+      "inputs_sha256": "a4515528ec9c3ad64f8bcab993a45ea65f7caa4b2a3bfaac4a1116a114b71d21"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -813,7 +813,7 @@
     "size": 52,
     "offset": 3612592,
     "inputs": [
-      "src/campaign_aligned_array_reset.c",
+      "src/campaign/containers/aligned_array_reset.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -821,7 +821,7 @@
     ],
     "rebuilt_symbol": "@reset_371fb0@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_aligned_array_reset.obj src/campaign_aligned_array_reset.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_array_reset.obj src/campaign/containers/aligned_array_reset.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -835,7 +835,7 @@
     "identification": "Aligned entry between INT3 padding runs following a previous return. Resets the count and resizes the array with caller-supplied element size and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "c92ec39039b40cef4edbe972b1e3cf4255142b9709fb68d13f6698d040a02a68",
-      "inputs_sha256": "f5ceac0c2e6447ce0ebd0728d389208ff77c18cadda49bf9218262228e065c42"
+      "inputs_sha256": "9b75123061b38669746915e90cd557caeccd6b13d940d62392e5642891970584"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -851,7 +851,7 @@
     "size": 52,
     "offset": 3612656,
     "inputs": [
-      "src/campaign_aligned_array_reset.c",
+      "src/campaign/containers/aligned_array_reset.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -859,7 +859,7 @@
     ],
     "rebuilt_symbol": "@reset_371ff0@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_aligned_array_reset.obj src/campaign_aligned_array_reset.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_array_reset.obj src/campaign/containers/aligned_array_reset.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -873,7 +873,7 @@
     "identification": "Aligned entry between INT3 padding runs following a previous return. Resets the count and resizes the array with caller-supplied element size and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "c92ec39039b40cef4edbe972b1e3cf4255142b9709fb68d13f6698d040a02a68",
-      "inputs_sha256": "8bf443ed0b24e87ef66e29304d45e81357ba06a06073d4ae882e293ffb0519f2"
+      "inputs_sha256": "6f0fe6dd3b61cc57db0bc4eca61498e61d2fc32c7fc2ed925eed118bae4b3452"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -889,7 +889,7 @@
     "size": 52,
     "offset": 3612720,
     "inputs": [
-      "src/campaign_aligned_array_reset.c",
+      "src/campaign/containers/aligned_array_reset.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -897,7 +897,7 @@
     ],
     "rebuilt_symbol": "@reset_372030@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_aligned_array_reset.obj src/campaign_aligned_array_reset.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_array_reset.obj src/campaign/containers/aligned_array_reset.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -911,7 +911,7 @@
     "identification": "Aligned entry between INT3 padding runs following a previous return. Resets the count and resizes the array with caller-supplied element size and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "c92ec39039b40cef4edbe972b1e3cf4255142b9709fb68d13f6698d040a02a68",
-      "inputs_sha256": "5ed78a8251263671fafff52bb218c17b01e7328d00a7aee216d2467ebc091ee1"
+      "inputs_sha256": "14b818f6c54a380b526b18a844387245940abf82d7462a6dbd6764007e77b62e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -927,7 +927,7 @@
     "size": 52,
     "offset": 3612784,
     "inputs": [
-      "src/campaign_aligned_array_reset.c",
+      "src/campaign/containers/aligned_array_reset.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -935,7 +935,7 @@
     ],
     "rebuilt_symbol": "@reset_372070@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_aligned_array_reset.obj src/campaign_aligned_array_reset.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_array_reset.obj src/campaign/containers/aligned_array_reset.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -949,7 +949,7 @@
     "identification": "Aligned entry between INT3 padding runs following a previous return. Resets the count and resizes the array with caller-supplied element size and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "c92ec39039b40cef4edbe972b1e3cf4255142b9709fb68d13f6698d040a02a68",
-      "inputs_sha256": "7ee3ef5aff1d5cf1d1e29598a7190d626abedd418bfb8366006da6915b864c92"
+      "inputs_sha256": "82d8ca362d76af36f53ce691b19d8d8651bd8647d0f2bbbb38ef197048883553"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -965,14 +965,14 @@
     "size": 75,
     "offset": 3612848,
     "inputs": [
-      "src/campaign_aligned_array_growth.c",
-      "src/campaign_array_growth.h",
+      "src/campaign/containers/aligned_array_growth.c",
+      "src/campaign/containers/array_growth.h",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@grow_3720b0@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_aligned_array_growth.obj src/campaign_aligned_array_growth.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_array_growth.obj src/campaign/containers/aligned_array_growth.c",
     "link_bindings": {
       "_array_allocator": {
         "va": 287082656,
@@ -986,7 +986,7 @@
     "identification": "Aligned entry between INT3 padding runs following a previous return. Grows the array with caller-supplied element size and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "98ee88503043dca8091fc80c0452408b76162318d7f3ea2193f195bbb6f42591",
-      "inputs_sha256": "c5d83288c3e9413468da9e56bc3629865d6aa9fb73a00b60b83d10888a20e07d"
+      "inputs_sha256": "adbd002e4973bbafab197a8e20122e8e72fb6cb33c9cc3007f85e25770fcb561"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1002,14 +1002,14 @@
     "size": 75,
     "offset": 3612928,
     "inputs": [
-      "src/campaign_aligned_array_growth.c",
-      "src/campaign_array_growth.h",
+      "src/campaign/containers/aligned_array_growth.c",
+      "src/campaign/containers/array_growth.h",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@grow_372100@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_aligned_array_growth.obj src/campaign_aligned_array_growth.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_array_growth.obj src/campaign/containers/aligned_array_growth.c",
     "link_bindings": {
       "_array_allocator": {
         "va": 287082656,
@@ -1023,7 +1023,7 @@
     "identification": "Aligned entry between INT3 padding runs following a previous return. Grows the array with caller-supplied element size and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "98ee88503043dca8091fc80c0452408b76162318d7f3ea2193f195bbb6f42591",
-      "inputs_sha256": "8f17095ac8b0a664b962b91d899238b2a499edff632cc6fab260d6fdd1a85a32"
+      "inputs_sha256": "7cb4bc7e1d4f32e4bcc9328e60ac470447e1e8383de42a93a2e017bdae8f4419"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1039,14 +1039,14 @@
     "size": 75,
     "offset": 3613008,
     "inputs": [
-      "src/campaign_aligned_array_growth.c",
-      "src/campaign_array_growth.h",
+      "src/campaign/containers/aligned_array_growth.c",
+      "src/campaign/containers/array_growth.h",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@grow_372150@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_aligned_array_growth.obj src/campaign_aligned_array_growth.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_array_growth.obj src/campaign/containers/aligned_array_growth.c",
     "link_bindings": {
       "_array_allocator": {
         "va": 287082656,
@@ -1060,7 +1060,7 @@
     "identification": "Aligned entry between INT3 padding runs following a previous return. Grows the array with caller-supplied element size and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "98ee88503043dca8091fc80c0452408b76162318d7f3ea2193f195bbb6f42591",
-      "inputs_sha256": "ab2de15dba3fdfaf316666f3b132a578595232932afb74895cc674f021ef82ce"
+      "inputs_sha256": "ee2ca6c4ad29256895ebe5f011606a4cf5f0b27386b27a8bf3c82f60e3cb26b0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1076,14 +1076,14 @@
     "size": 75,
     "offset": 3613088,
     "inputs": [
-      "src/campaign_aligned_array_growth.c",
-      "src/campaign_array_growth.h",
+      "src/campaign/containers/aligned_array_growth.c",
+      "src/campaign/containers/array_growth.h",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@grow_3721a0@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_aligned_array_growth.obj src/campaign_aligned_array_growth.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_array_growth.obj src/campaign/containers/aligned_array_growth.c",
     "link_bindings": {
       "_array_allocator": {
         "va": 287082656,
@@ -1097,7 +1097,7 @@
     "identification": "Aligned entry between INT3 padding runs following a previous return. Grows the array with caller-supplied element size and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "98ee88503043dca8091fc80c0452408b76162318d7f3ea2193f195bbb6f42591",
-      "inputs_sha256": "6f58fd229efe02a4eb0ab9a6a11f7f4735155e7eac2fbe8e537002a201ea2bda"
+      "inputs_sha256": "a2cb59aeb122105c71c9f14da43685c03ecc3f96d699d8ebec1fa1bd0f198f79"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1113,14 +1113,14 @@
     "offset": 3613168,
     "size": 78,
     "inputs": [
-      "src/campaign_record_arrays.c",
-      "src/campaign_fixed_record_growth.h",
+      "src/campaign/containers/record_arrays.c",
+      "src/campaign/containers/record_growth.h",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
       "src/campaign_array_object.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_arrays.obj src/campaign_record_arrays.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_arrays.obj src/campaign/containers/record_arrays.c",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "rebuilt_symbol": "_place_record_r3721f0",
     "link_bindings": {
@@ -1136,7 +1136,7 @@
     "identification": "Stock FArray operation at RVA 0x3721f0. Its independent function extent agrees with the compiler contribution and the allocation tag is shared with other matched operations. Record size is 60 bytes. Appends an uninitialized slot and returns its address.",
     "match": {
       "bytes_sha256": "5f732f77e429e819170f4528058b102b2ee79e2be1ba1891fffedcb4ec09149d",
-      "inputs_sha256": "fb2dfafbd01dada9de36fde3ab1873294d3ccb6f1a5a8b058f750c6107394636"
+      "inputs_sha256": "b4e54e7379675703017c1f34321a870db50eb0af90f4ad51b21a508f4d0e9c8f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1152,14 +1152,14 @@
     "offset": 3613248,
     "size": 80,
     "inputs": [
-      "src/campaign_record_arrays.c",
-      "src/campaign_fixed_record_growth.h",
+      "src/campaign/containers/record_arrays.c",
+      "src/campaign/containers/record_growth.h",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
       "src/campaign_array_object.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_arrays.obj src/campaign_record_arrays.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_arrays.obj src/campaign/containers/record_arrays.c",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "rebuilt_symbol": "_place_record_r372240",
     "link_bindings": {
@@ -1175,7 +1175,7 @@
     "identification": "Stock FArray operation at RVA 0x372240. Its independent function extent agrees with the compiler contribution and the allocation tag is shared with other matched operations. Record size is 40 bytes. Appends an uninitialized slot and returns its address.",
     "match": {
       "bytes_sha256": "c48fb5272fc9ce61dfa5edc4c738bc680d0b70275d51fd966573e3f5f2a3f2db",
-      "inputs_sha256": "ace167c8214d3d0e8f0f129ebf1fd2aeee7904ae999d3c68308b841f91744ef3"
+      "inputs_sha256": "69579671e1139dfbb1a5978e702dcfd0f1cff79a034117085cf2bed04ef3f466"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1191,14 +1191,14 @@
     "offset": 3613328,
     "size": 80,
     "inputs": [
-      "src/campaign_record_arrays.c",
-      "src/campaign_fixed_record_growth.h",
+      "src/campaign/containers/record_arrays.c",
+      "src/campaign/containers/record_growth.h",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
       "src/campaign_array_object.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_arrays.obj src/campaign_record_arrays.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_arrays.obj src/campaign/containers/record_arrays.c",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "rebuilt_symbol": "_place_record_r372290",
     "link_bindings": {
@@ -1214,7 +1214,7 @@
     "identification": "Stock FArray operation at RVA 0x372290. Its independent function extent agrees with the compiler contribution and the allocation tag is shared with other matched operations. Record size is 12 bytes. Appends an uninitialized slot and returns its address.",
     "match": {
       "bytes_sha256": "8ff31ce2366b0d946d8625d02fe2bbe5048fc8385c2fa4a9f14c564d3264c49c",
-      "inputs_sha256": "28c6dbf9ce85bdd1f775a3cefcc1846af535f9169ed9c213f7e893369d371732"
+      "inputs_sha256": "61d81dee29ac54aec249850bc3d96b7beefca6e25346296ec0e9bca043748ebd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1230,14 +1230,14 @@
     "offset": 3613408,
     "size": 78,
     "inputs": [
-      "src/campaign_record_arrays.c",
-      "src/campaign_fixed_record_growth.h",
+      "src/campaign/containers/record_arrays.c",
+      "src/campaign/containers/record_growth.h",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
       "src/campaign_array_object.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_arrays.obj src/campaign_record_arrays.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_arrays.obj src/campaign/containers/record_arrays.c",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "rebuilt_symbol": "_place_record_r3722e0",
     "link_bindings": {
@@ -1253,7 +1253,7 @@
     "identification": "Stock FArray operation at RVA 0x3722e0. Its independent function extent agrees with the compiler contribution and the allocation tag is shared with other matched operations. Record size is 64 bytes. Appends an uninitialized slot and returns its address.",
     "match": {
       "bytes_sha256": "9b34f4322b74db8dbcd847fd1646feca9830eb03a64f2a1009597655d04dfb80",
-      "inputs_sha256": "fac8e66e438ca728c25860cced673890e7d32e167ceca6f874fdbfd4e967ce98"
+      "inputs_sha256": "44fe5f28e535d331415c483af769917aeb6c88660cdb6cdeaa530b581ffd9115"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1269,13 +1269,13 @@
     "size": 79,
     "offset": 3613488,
     "inputs": [
-      "src/campaign_array_owner_cleanup.c",
+      "src/campaign/containers/array_owner_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@cleanup_372330@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_owner_cleanup.obj src/campaign_array_owner_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_owner_cleanup.obj src/campaign/containers/array_owner_cleanup.c",
     "link_bindings": {
       "@remove_029170@16": {
         "va": 278040944,
@@ -1289,7 +1289,7 @@
     "identification": "Default Ghidra range. Clears 4-byte elements through the independently rebuilt removal routine at RVA 0x29170. Both storage releases dispatch through the engine heap. Majority choice, not evidence: the StackWord union here takes the majority body unsigned value and float argument from the other copies; this source had int integer, and its code reads only the float member.",
     "match": {
       "bytes_sha256": "33d183136a85a78cbad6a7a45d3b69271c887af2259b381ec5c4d4575f301003",
-      "inputs_sha256": "30515ae3ddcc01f9fbb1a4e464b66b0f471455b3a54f4a38d6274a5272e979ec"
+      "inputs_sha256": "718e472670d085ec5ebadfd6974cb6f82553d821022492c279888877bc117b22"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1306,14 +1306,14 @@
     "offset": 3613568,
     "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "inputs": [
-      "src/campaign_array_remove.cpp",
+      "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_array_remove.obj src/campaign_array_remove.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
@@ -1332,7 +1332,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x372380, including RET. Incoming transfer decoded within analyzed function code at RVA 0x37407b, 0x374446. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "d7fc06c51432b9f55dec465416fd63eeda65b3c94952a09425c6902b01f1a07d",
-      "inputs_sha256": "f52ffec2caf22446c5db376dfa52d85fc56a2d36cbce67cdbf297025a427ba96"
+      "inputs_sha256": "e281e82ec1ecc54a2c4e5f25da3df551d2b6b010e4f495070954fe80d4d5401f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1349,14 +1349,14 @@
     "offset": 3613712,
     "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "inputs": [
-      "src/campaign_array_remove.cpp",
+      "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_array_remove.obj src/campaign_array_remove.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
@@ -1375,7 +1375,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x372410, including RET. Incoming transfer decoded within analyzed function code at RVA 0x3740bb, 0x374415. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "327dd45df3641d69c8ac81975b62056a172626fcbe0911fb857800f275f2d91c",
-      "inputs_sha256": "c97e856b8b6327ab8ad85132b07243f4b6814880434a76b9786d97a6e12a8112"
+      "inputs_sha256": "636f86bc83af468066309f5884aa1f008b53e033845aa87236b7163c7105e517"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1392,14 +1392,14 @@
     "offset": 3613856,
     "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "inputs": [
-      "src/campaign_array_remove.cpp",
+      "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_array_remove.obj src/campaign_array_remove.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
@@ -1418,7 +1418,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x3724a0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x373bbb. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "6f7b3a71c151d10a0d92643ce7936f8a70809fd01d21f84eafb75157a5cedc64",
-      "inputs_sha256": "ae6b878893cbb5df186c44e19e384161318cb465cf50a486958f70910d33b0ea"
+      "inputs_sha256": "03830a0e6ab9b1adf1eedfd45adc65bb60a54c518f89eea93738b0153b90f42a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1435,14 +1435,14 @@
     "offset": 3614000,
     "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "inputs": [
-      "src/campaign_array_remove.cpp",
+      "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_array_remove.obj src/campaign_array_remove.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
@@ -1461,7 +1461,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x372530, including RET. Incoming transfer decoded within analyzed function code at RVA 0x37413b, 0x3743b5. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "668b1a71c1a28558a41e75de835e8a9ba455a8e33c772c4ef6fb92f02cd6cae9",
-      "inputs_sha256": "659501894eb2c315a9b3e04256ecf74f1eab461bdbcf19567ea4d7d9930070c8"
+      "inputs_sha256": "7fa6432aaf0c3808e6708336fd7b2e59167295ae67fa31d6b63f54930068a4da"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1477,7 +1477,7 @@
     "size": 46,
     "offset": 3618992,
     "inputs": [
-      "src/campaign_typed_capacity_reset.c",
+      "src/campaign/containers/typed_capacity_reset.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -1485,7 +1485,7 @@
     ],
     "rebuilt_symbol": "@reset_3738b0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_capacity_reset.obj src/campaign_typed_capacity_reset.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_capacity_reset.obj src/campaign/containers/typed_capacity_reset.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -1499,7 +1499,7 @@
     "identification": "Default Ghidra extent. Sets capacity, zeros the count and resizes the buffer in units of 60 bytes. Heap slot one receives the UTF-16 tag FArray at RVA 0x7b7b08.",
     "match": {
       "bytes_sha256": "a08390dd077f2441112eeced7c489fc4fe669620495c9f2037a961523b54ef61",
-      "inputs_sha256": "0d6bbd374c9150c46c6643b5321df73ff7749ab372c45d51fd4599bbf305ac60"
+      "inputs_sha256": "d451207a26b1717f6fab5e966f082feaef3ea47a229afad5e07de1dccc798dbf"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1515,7 +1515,7 @@
     "size": 49,
     "offset": 3619040,
     "inputs": [
-      "src/campaign_typed_capacity_reset.c",
+      "src/campaign/containers/typed_capacity_reset.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -1523,7 +1523,7 @@
     ],
     "rebuilt_symbol": "@reset_3738e0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_capacity_reset.obj src/campaign_typed_capacity_reset.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_capacity_reset.obj src/campaign/containers/typed_capacity_reset.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -1537,7 +1537,7 @@
     "identification": "Default Ghidra extent. Sets capacity, zeros the count and resizes the buffer in units of 40 bytes. Heap slot one receives the UTF-16 tag FArray at RVA 0x7b7b08.",
     "match": {
       "bytes_sha256": "21e4b200d104c0bdc2b886a0768da457fd9969bda8b10a077cd5b90fa42237e2",
-      "inputs_sha256": "384354c1a50f4e17174c509fb219c1fcb27f1561872b1d1f6543cd28ec2725f8"
+      "inputs_sha256": "9b74f4f6c2ee86a9ae5b79bbbeae1ffb3d3ee33ea260588228f363fd2b264b32"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1554,11 +1554,11 @@
     "size": 125,
     "rebuilt_symbol": "?Unk_10c73920@UnkType_10c73920@@QAEXH@Z",
     "inputs": [
-      "src/campaign_leaf_373920.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/softbody/chain_body_link_array.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_373920.obj src/campaign_leaf_373920.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/chain_body_link_array.obj src/campaign/softbody/chain_body_link_array.cpp",
     "identification": "One function at file offset 0x373920, preferred VA 0x10c73920. It empties the array at 0x0 of 12-byte array elements (each emptied by the method at 0x10929170 and freed through the allocator at 0x111c88a0), sets the capacity at 0x8 to Slack and the count to 0, and reallocates the data with the retail tag \"FArray\". The class, method, local and parameter names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1584,7 +1584,7 @@
     },
     "match": {
       "bytes_sha256": "de738abd21f96c13a8ced0776e8d6edd82078e2eb398a7860d009062064ae38e",
-      "inputs_sha256": "87f81b3c4f12512fb4f3b392c09f9c6264c2205494bd9de51f3da41222b03dc5"
+      "inputs_sha256": "4da05fd86e6d1f2ac5b0fea2667a15caaea08fbfd562aa8bafffbe720060e47b"
     }
   },
   {
@@ -1592,7 +1592,7 @@
     "size": 46,
     "offset": 3619232,
     "inputs": [
-      "src/campaign_typed_capacity_reset.c",
+      "src/campaign/containers/typed_capacity_reset.c",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
@@ -1600,7 +1600,7 @@
     ],
     "rebuilt_symbol": "@reset_3739a0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_capacity_reset.obj src/campaign_typed_capacity_reset.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_capacity_reset.obj src/campaign/containers/typed_capacity_reset.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -1614,7 +1614,7 @@
     "identification": "Default Ghidra extent. Sets capacity, zeros the count and resizes the buffer in units of 64 bytes. Heap slot one receives the UTF-16 tag FArray at RVA 0x7b7b08.",
     "match": {
       "bytes_sha256": "74a471f1743db9c458ad4ddc911e82018073e31e3ce42593792a4f52e4553624",
-      "inputs_sha256": "4bed60f4d9772c476cb86768674e3bdbb7ff383bc859f3f9e95c0669e2950163"
+      "inputs_sha256": "733520e328d81d4f5013c086912d0166a44e2b167a0bd822c07c4e782f31767d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1630,14 +1630,14 @@
     "size": 73,
     "offset": 3619280,
     "inputs": [
-      "src/campaign_aligned_array_growth.c",
-      "src/campaign_array_growth.h",
+      "src/campaign/containers/aligned_array_growth.c",
+      "src/campaign/containers/array_growth.h",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@grow_3739d0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_aligned_array_growth.obj src/campaign_aligned_array_growth.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_array_growth.obj src/campaign/containers/aligned_array_growth.c",
     "link_bindings": {
       "_array_allocator": {
         "va": 287082656,
@@ -1651,7 +1651,7 @@
     "identification": "Aligned entry between INT3 padding runs following a previous return. Grows the array with 60-byte elements and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "f75973d4d05f06f71326e4214545d9f116f6d10f4b15d01b7d38fca532f080d2",
-      "inputs_sha256": "f4f3b939a9446e9582dec3cdbe46d10e2be43c98a928567f563c83f3f58f6f5d"
+      "inputs_sha256": "82cbe863007b9383ef4d6bb13d11d832676ad9bbdd3425686855478e0dac738d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1667,15 +1667,15 @@
     "size": 76,
     "offset": 3619360,
     "inputs": [
-      "src/campaign_aligned_record_growth.c",
-      "src/campaign_fixed_record_growth.h",
+      "src/campaign/containers/aligned_record_growth.c",
+      "src/campaign/containers/record_growth.h",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@grow_373a20@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_aligned_record_growth.obj src/campaign_aligned_record_growth.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_record_growth.obj src/campaign/containers/aligned_record_growth.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -1689,7 +1689,7 @@
     "identification": "Aligned entry between INT3 padding runs following a previous return. Grows the array with 40-byte elements and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "91491ea3a9ea12816a712a0dd2a99a39c81db8f15ff20bd22550ab900a6be91e",
-      "inputs_sha256": "0fa1ff15a0b6ec766f15576adab19c8c997311e52f4efd9977c8906435767b57"
+      "inputs_sha256": "cd91869468f085e90998e33e336a7cdd54b303ca9283ca58aae949c10933650b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1705,15 +1705,15 @@
     "size": 76,
     "offset": 3619440,
     "inputs": [
-      "src/campaign_aligned_record_growth.c",
-      "src/campaign_fixed_record_growth.h",
+      "src/campaign/containers/aligned_record_growth.c",
+      "src/campaign/containers/record_growth.h",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@grow_373a70@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_aligned_record_growth.obj src/campaign_aligned_record_growth.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_record_growth.obj src/campaign/containers/aligned_record_growth.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -1727,7 +1727,7 @@
     "identification": "Aligned entry between INT3 padding runs following a previous return. Grows the array with 12-byte elements and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "2f155427d9101e674662f26c73353dd839889dd7a56eca46ed724f1773c022da",
-      "inputs_sha256": "ba59a7845b0e7214d57c32b21b153fe96265bce4730ebe4a763c00b914004893"
+      "inputs_sha256": "03b7b4b66cf28fb98b6989bc6d8daddc0c81677eee09d4376ae7c54c07c25217"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1743,15 +1743,15 @@
     "size": 73,
     "offset": 3619520,
     "inputs": [
-      "src/campaign_aligned_record_growth.c",
-      "src/campaign_fixed_record_growth.h",
+      "src/campaign/containers/aligned_record_growth.c",
+      "src/campaign/containers/record_growth.h",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@grow_373ac0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_aligned_record_growth.obj src/campaign_aligned_record_growth.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_record_growth.obj src/campaign/containers/aligned_record_growth.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -1765,7 +1765,7 @@
     "identification": "Aligned entry between INT3 padding runs following a previous return. Grows the array with 64-byte elements and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "b4e348c19b76ea17d54eb2f05cd9938e827ff4b48ce842f5bd01f108a4baa903",
-      "inputs_sha256": "2a84c3a539e0f15135089ec151281189572154f1f307c1681a289f2ebc8d9786"
+      "inputs_sha256": "137017616b96e6dac911aa218e7daed6c3788894a8aed2e278ed8cb0e96aa955"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1781,13 +1781,13 @@
     "size": 20,
     "offset": 3619600,
     "inputs": [
-      "src/campaign_typed_array_remove.cpp",
+      "src/campaign/containers/typed_array_remove.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "??$RemoveTyped@$1?array_tag_7b7b08@@3QBGB$0DM@@Array@@QAEXHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_array_remove.obj src/campaign_typed_array_remove.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_remove.obj src/campaign/containers/typed_array_remove.cpp",
     "link_bindings": {
       "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z": {
         "va": 281486208,
@@ -1797,7 +1797,7 @@
     "identification": "Complete typed FArray range wrapper at RVA 0x373b10. Calls the matching Array::Remove<Tag> specialization with fixed element width 60.",
     "match": {
       "bytes_sha256": "de4c32af5fd2bc3b2aed5332e9a2ebfe71fccf049d8f45eb9afd8082626a3c5c",
-      "inputs_sha256": "905f47c7a57724e494d024c9272d2876cb3da1ddcaa3e412f1faa8de7f3fd66e"
+      "inputs_sha256": "99172c813cf38bcc10232309c90c3882042d532118e0abb2666a6cd0c9d65cdb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1813,13 +1813,13 @@
     "size": 20,
     "offset": 3619632,
     "inputs": [
-      "src/campaign_typed_array_remove.cpp",
+      "src/campaign/containers/typed_array_remove.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "??$RemoveTyped@$1?array_tag_7b7b08@@3QBGB$0CI@@Array@@QAEXHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_array_remove.obj src/campaign_typed_array_remove.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_remove.obj src/campaign/containers/typed_array_remove.cpp",
     "link_bindings": {
       "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z": {
         "va": 281486352,
@@ -1829,7 +1829,7 @@
     "identification": "Complete typed FArray range wrapper at RVA 0x373b30. Calls the matching Array::Remove<Tag> specialization with fixed element width 40.",
     "match": {
       "bytes_sha256": "ac14a03ee5e112f2b78568057c80ffb52b3208f517f843a52594d095057298c3",
-      "inputs_sha256": "78a78621e453c68197f70f784b4a9d334d9e425a632d8f66f843b72a55695bba"
+      "inputs_sha256": "cdb0d4209e46345f22e341fdacfe879083568b7d796952fdc6a9695e7eb482ef"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1846,11 +1846,11 @@
     "size": 117,
     "rebuilt_symbol": "?Unk_10c73b50@UnkType_10c73b50@@QAEXHH@Z",
     "inputs": [
-      "src/campaign_leaf_373b50.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/softbody/chain_body_link_removal.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_373b50.obj src/campaign_leaf_373b50.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/chain_body_link_removal.obj src/campaign/softbody/chain_body_link_removal.cpp",
     "identification": "One function at file offset 0x373b50, preferred VA 0x10c73b50. It removes Count 12-byte elements from Index of the array at 0x0; each is an array whose 4-byte elements it removes with the method at 0x10929170 before freeing its data through the allocator at 0x111c88a0, and the method at 0x10c724a0 then removes the elements. The class, method, local and parameter names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1876,7 +1876,7 @@
     },
     "match": {
       "bytes_sha256": "f5a1fb7c2858c90d1800e8baedc89c3d2eaa8c6c271ca0043a615acfedd7206a",
-      "inputs_sha256": "535631e28ce996914a333c277123454677606c96d504d931b8fdd13bca3c75c8"
+      "inputs_sha256": "37a06ee5ff741e2c083f4521480f6250f5150c23ef07a9a2c476c5c09a7008e9"
     }
   },
   {
@@ -1884,13 +1884,13 @@
     "size": 20,
     "offset": 3619792,
     "inputs": [
-      "src/campaign_typed_array_remove.cpp",
+      "src/campaign/containers/typed_array_remove.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "??$RemoveTyped@$1?array_tag_7b7b08@@3QBGB$0EA@@Array@@QAEXHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_array_remove.obj src/campaign_typed_array_remove.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_remove.obj src/campaign/containers/typed_array_remove.cpp",
     "link_bindings": {
       "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z": {
         "va": 281486640,
@@ -1900,7 +1900,7 @@
     "identification": "Complete typed FArray range wrapper at RVA 0x373bd0. Calls the matching Array::Remove<Tag> specialization with fixed element width 64.",
     "match": {
       "bytes_sha256": "82fdf5b0951948dc5dcf4544d90c94efe5a37eb1f7d7a7d5c366ee58a1459bea",
-      "inputs_sha256": "282d0021d85f27eee99f5a39b10424f89fed738896b3fdf5179061694be65dad"
+      "inputs_sha256": "31c990e34731914a5224a2d60d3e77864970d48565d4556fa03162c39f293919"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1917,14 +1917,14 @@
     "offset": 3620976,
     "rebuilt_symbol": "??$Empty@$1?array_tag_7b7b08@@3QBGB$0DM@@Array@@QAEXXZ",
     "inputs": [
-      "src/campaign_array_destroy.cpp",
+      "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_destroy.obj src/campaign_array_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy.obj src/campaign/containers/array_destroy.cpp",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
@@ -1939,7 +1939,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x374070, 0x3740a8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x372380. Removes every element with stride 60 and releases remaining storage.",
     "match": {
       "bytes_sha256": "7c3137ce03bd303da0474695e54d1c0e3a9fa2d23db0e6f3239fe610d5d7887a",
-      "inputs_sha256": "a41610747336bfb7ae7ee45070c31f13d62f58f6ef71d3dd65a3bcfd6ec541e4"
+      "inputs_sha256": "12bbaea5b2c1a811de7a5bf82c885a8cdc4e17a1c2893bc33078e2751282c9a1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1956,14 +1956,14 @@
     "offset": 3621040,
     "rebuilt_symbol": "??$Empty@$1?array_tag_7b7b08@@3QBGB$0CI@@Array@@QAEXXZ",
     "inputs": [
-      "src/campaign_array_destroy.cpp",
+      "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_destroy.obj src/campaign_array_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy.obj src/campaign/containers/array_destroy.cpp",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
@@ -1978,7 +1978,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x3740b0, 0x3740e8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x372410. Removes every element with stride 40 and releases remaining storage.",
     "match": {
       "bytes_sha256": "2ea9f3be4b53fbed1b7f013fa05dea1a6b10f4081a8334f4eded85d1da12557f",
-      "inputs_sha256": "12259a0a1046064b59906e4a46c005671296ce091d0aa324aaeeab1be4454099"
+      "inputs_sha256": "59c4605c68f8d77d5c7fd1b231c30b8e91f82524fa68cbac009a73823dbf3896"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1995,16 +1995,16 @@
     "offset": 3621104,
     "rebuilt_symbol": "@destroy_typed_r3740f0@4",
     "inputs": [
-      "src/campaign_typed_array_destroy.cpp",
-      "src/campaign_typed_array_object.h",
+      "src/campaign/containers/typed_array_destroy.cpp",
+      "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_array_destroy.obj src/campaign_typed_array_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_destroy.obj src/campaign/containers/typed_array_destroy.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -2018,7 +2018,7 @@
     "identification": "Complete typed-array destructor at RVA 0x3740f0; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "0d631ebf10bf1b48763f17ac0275083212f7e1fe02bb78a59551af23b230552d",
-      "inputs_sha256": "7cb34c9c2d3bcd9267b351026dd0ecbc5ad93026c06e770008530d9caaaa11b1"
+      "inputs_sha256": "f882f02efd89864eedcf101f67344e12891372aa822f4fabe1e7042cb710924e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2035,14 +2035,14 @@
     "offset": 3621168,
     "rebuilt_symbol": "??$Empty@$1?array_tag_7b7b08@@3QBGB$0EA@@Array@@QAEXXZ",
     "inputs": [
-      "src/campaign_array_destroy.cpp",
+      "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_destroy.obj src/campaign_array_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy.obj src/campaign/containers/array_destroy.cpp",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
@@ -2057,7 +2057,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x374130, 0x374168). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x372530. Removes every element with stride 64 and releases remaining storage.",
     "match": {
       "bytes_sha256": "da7ae742d0d99a2f45c26afd2719b844fe0c5b9eda3ff7969e70181047c75ec6",
-      "inputs_sha256": "84d1bca7321c4b3d6866142f5cfdc51d8dffd78f18c0119c56bc7fcb44efae71"
+      "inputs_sha256": "9876fa4c2ed5baecf78815a60cc9c24f6688da8331d14cadfb3e1203981c86a4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2073,13 +2073,13 @@
     "offset": 3621680,
     "size": 33,
     "inputs": [
-      "src/campaign_record_deletion.c",
+      "src/campaign/containers/record_deletion.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@delete_record_374330@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_deletion.obj src/campaign_record_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_deletion.obj src/campaign/containers/record_deletion.c",
     "link_bindings": {
       "@destroy_374360@4": {
         "va": 281494368,
@@ -2093,7 +2093,7 @@
     "identification": "The read-only pointer at RVA 0x80f99c resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
     "match": {
       "bytes_sha256": "02df6e269ab907fa6c1ce35d9acd246a7fd54e3510f6bd369851da9175482aa0",
-      "inputs_sha256": "649ff01a6b44ff6dd2b22215caf842e9cbe4de7d79ff896fb1edd8f3fe3548ff"
+      "inputs_sha256": "d0b56e3f6d53aa9a07b5cbf1e05083d29a2a81ad7fd232a41aa158a8999c9b2a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2110,11 +2110,11 @@
     "size": 369,
     "rebuilt_symbol": "??1UnkType_10c74360@@UAE@XZ",
     "inputs": [
-      "src/campaign_leaf_374360.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/softbody/chain_body.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_374360.obj src/campaign_leaf_374360.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/chain_body.obj src/campaign/softbody/chain_body.cpp",
     "identification": "One function at file offset 0x374360, preferred VA 0x10c74360. A destructor: it installs the vtable at 0x1110f990, calls the method at 0x10cd7a30, destroys 0x27c (removing its 4-byte elements with the method at 0x10929170) and 0x270 (removing its 0x40-byte elements with the method at 0x10c72530) and 0x264 (emptying it with the method at 0x10c73b50) and 0x258 (removing its 0x28-byte elements with the method at 0x10c72410) and 0x24c (removing its 0x3c-byte elements with the method at 0x10c72380) and 0x234 (removing its 2-byte elements with the method at 0x10907710) and 0x210 (removing its 0x1c-byte elements with the method at 0x10a54a40), freeing their data through the allocator at 0x111c88a0, and ends in the base destructor at 0x10a53b70. The class, method and member names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2172,7 +2172,7 @@
     },
     "match": {
       "bytes_sha256": "89b04db1520c80fc6c8c690c4487834195b12eaae043beb481569de7da8eb7ff",
-      "inputs_sha256": "36f507f7d67a445ea4faa162312c93a0358e79abff352695acdf438a53808a27"
+      "inputs_sha256": "354418eebbc4a4f1803db69b824fdb556db2cc6e731e8c85591bd125ccce5b6c"
     }
   },
   {
@@ -2181,11 +2181,11 @@
     "size": 14,
     "rebuilt_symbol": "_place_UESBCustom",
     "inputs": [
-      "src/campaign_placement.c",
+      "src/campaign/classes/placement.c",
       "src/campaign_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_placement.obj src/campaign_placement.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/placement.obj src/campaign/classes/placement.c",
     "link_bindings": {
       "@initialize_UESBCustom@4": {
         "va": 281494096,
@@ -2195,7 +2195,7 @@
     "identification": "Placement callback passed to the UESBCustom class factory at RVA 0x3745f0. The callback at RVA 0x3745e0 covers construction and the null-storage return. ",
     "match": {
       "bytes_sha256": "a5b4e3fa375de1ccf1d0437d1e0412a2627ecdcc511c5952eca004bc50a39f38",
-      "inputs_sha256": "3bd2e7ca8bad565ee5e07270c15d500a99b899b48abd9b42fc6749e1c6cbb672"
+      "inputs_sha256": "dca53521963465b9028b9961a498b4a99a0647b570970bbe58c9ae4ce4d021dc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2212,14 +2212,14 @@
     "size": 105,
     "rebuilt_symbol": "_create_UESBCustom",
     "inputs": [
-      "src/campaign_class_factories.cpp",
-      "src/campaign_class_factory_symbols.h",
-      "src/unreal_containers.h",
+      "src/campaign/classes/class_factories.cpp",
+      "src/campaign/classes/class_factory_symbols.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_factories.obj src/campaign_class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -2249,7 +2249,7 @@
     "identification": "Native class factory at RVA 0x3745f0; its allocation tag and reflected class name identify UESBCustom. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "71f8f9df96282f1b98cdf52f93d2a6d29ca07c45d1908e0e0182b98773c8fc62",
-      "inputs_sha256": "2f7140dd08109cb35791b7d07c187893fe64a502273f9ef51b6c910a3cb19375"
+      "inputs_sha256": "e2d8c4fbd91a629661450e74324ccba23b83eeca3e76ca5fd6da027e4bbd5bb0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2266,12 +2266,12 @@
     "size": 264,
     "rebuilt_symbol": "_register_UESBPatch",
     "inputs": [
-      "src/campaign_class_registration_1.c",
-      "src/campaign_class_registration.h",
-      "src/campaign_class_singletons.h"
+      "src/campaign/classes/class_registration.c",
+      "src/campaign/classes/class_registration.h",
+      "src/campaign/classes/class_singletons.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_registration_1.obj src/campaign_class_registration_1.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_registration.obj src/campaign/classes/class_registration.c",
     "link_bindings": {
       "_class_UESBPatch": {
         "va": 287506116,
@@ -2329,7 +2329,7 @@
     "identification": "Class registration for UESBPatch at RVA 0x374730, called immediately after the class factory at RVA 0x378880 in the singleton initialization path. Sets superclass UESoftBody, within-class UObject, and metaclass UClass. Both the virtual tail call and plain return are covered.",
     "match": {
       "bytes_sha256": "aa02f5b8e57273229e45e5268b9ac68770e077ee714da33a0e3866723bae7a0a",
-      "inputs_sha256": "f477fbf2d028e5b7b87ea864e004d5a10b22325c7ea3880ed8c678e0799b34b2"
+      "inputs_sha256": "c741c8c969532e1b3f12620accc1a80d4068466a6f2ef7d1ca29110abc349e0f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2346,10 +2346,11 @@
     "size": 83,
     "rebuilt_symbol": "?Unk_10c78630@UnkType_10c78630@@QAEXAAVUnkType_10c78630_Archive@@@Z",
     "inputs": [
-      "src/campaign_leaf_378630.cpp"
+      "src/campaign/softbody/patch_body.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_378630.obj src/campaign_leaf_378630.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/patch_body.obj src/campaign/softbody/patch_body.cpp",
     "identification": "One function at file offset 0x378630, preferred VA 0x10c78630. It serializes this object through Ar: the method at 0x10a4b4f0 first; then, unless Ar's words at 0x1c or 0x18 are set, the member at 0x220 with the function at 0x10a56210, the word at 0x22c through the returned archive's virtual slot 1 and the member at 0x230 with the function at 0x10aa73c0. The class, method, member and parameter names are invented; the offsets, the slot and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2375,7 +2376,7 @@
     },
     "match": {
       "bytes_sha256": "729ba0e39a55b0eac62a0e5d7254febb83b09d0506c7029058071bc0c94dcb2b",
-      "inputs_sha256": "13c2647a2f97ede9c904c452645048bec2f1a655918e3b04cd7ee28e4fcf5344"
+      "inputs_sha256": "7ef3abd5ed3d3f53e595ade0e8bfa4c7839538e03d77671754bdf22cb880a1bf"
     }
   },
   {
@@ -2383,13 +2384,13 @@
     "offset": 3639056,
     "size": 33,
     "inputs": [
-      "src/campaign_record_deletion.c",
+      "src/campaign/containers/record_deletion.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@delete_record_378710@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_deletion.obj src/campaign_record_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_deletion.obj src/campaign/containers/record_deletion.c",
     "link_bindings": {
       "@destroy_378740@4": {
         "va": 281511744,
@@ -2403,7 +2404,7 @@
     "identification": "The read-only pointer at RVA 0x80fac4 resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
     "match": {
       "bytes_sha256": "02df6e269ab907fa6c1ce35d9acd246a7fd54e3510f6bd369851da9175482aa0",
-      "inputs_sha256": "e48e73987c8d5931ab8ba6ba39097eda9eda3d3384fb4126f4f5a986a73e1260"
+      "inputs_sha256": "495c56ed807748f700921d2187c3d5bc1928203db278204f62a6ef5b22b7f193"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2420,11 +2421,11 @@
     "size": 126,
     "rebuilt_symbol": "??1UnkType_10c78740@@UAE@XZ",
     "inputs": [
-      "src/campaign_leaf_378740.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/softbody/patch_body.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_378740.obj src/campaign_leaf_378740.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/patch_body.obj src/campaign/softbody/patch_body.cpp",
     "identification": "One function at file offset 0x378740, preferred VA 0x10c78740. A destructor: it installs the vtable at 0x1110fab8, calls the method at 0x10cd7a30, destroys the arrays at 0x244 (removing its 2-byte elements with the method at 0x10907710) and 0x220 (removing its 0x1c-byte elements with the method at 0x10a54a40), freeing their data through the allocator at 0x111c88a0, and ends in the base destructor at 0x10a53b70. The class, method and member names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2462,7 +2463,7 @@
     },
     "match": {
       "bytes_sha256": "8bf6e8edb1ae4333777ca51dc0c88bf6ba336e8ba0734a8d0940a921e025c339",
-      "inputs_sha256": "2212b4f3658d18daba80a73914ddab87c5de37164f4f3eb49939cb082552345d"
+      "inputs_sha256": "f9a7ebb734636de76197cccb55a0e97b7b9fba31396297c2752a1cbd6d1de986"
     }
   },
   {
@@ -2471,11 +2472,11 @@
     "size": 14,
     "rebuilt_symbol": "_place_UESBPatch",
     "inputs": [
-      "src/campaign_placement.c",
+      "src/campaign/classes/placement.c",
       "src/campaign_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_placement.obj src/campaign_placement.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/placement.obj src/campaign/classes/placement.c",
     "link_bindings": {
       "@initialize_UESBPatch@4": {
         "va": 281511568,
@@ -2485,7 +2486,7 @@
     "identification": "Placement callback passed to the UESBPatch class factory at RVA 0x378880. The callback at RVA 0x378870 covers construction and the null-storage return. ",
     "match": {
       "bytes_sha256": "e387f1df9d779ddfac3337715bc898104d8dbddd9814995d007abe86fabbbf89",
-      "inputs_sha256": "101d69ff2aa0e580e3a3fbe710d2e1619feed5c8dede5f988e8639810732ac16"
+      "inputs_sha256": "3f1fdd8eab9097aff8a08bad4fc1b0b6d2faed7aab7603e52680ab3211827b83"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2502,14 +2503,14 @@
     "size": 105,
     "rebuilt_symbol": "_create_UESBPatch",
     "inputs": [
-      "src/campaign_class_factories.cpp",
-      "src/campaign_class_factory_symbols.h",
-      "src/unreal_containers.h",
+      "src/campaign/classes/class_factories.cpp",
+      "src/campaign/classes/class_factory_symbols.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_factories.obj src/campaign_class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -2539,7 +2540,7 @@
     "identification": "Native class factory at RVA 0x378880; its allocation tag and reflected class name identify UESBPatch. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "7c23b720ca45bde2fafcc409ad3a7cea856e6f5fb4f2fc1132e498e24e910d60",
-      "inputs_sha256": "a361cc13ba029ce0d0ddade0ea7d5334632af33e153dde94ffe1681829c3d8b4"
+      "inputs_sha256": "c5ae2d627cda5eb80ce11842c7d15f7f39edf72063efff8219d1f582193a597b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2555,15 +2556,15 @@
     "size": 3,
     "offset": 3639536,
     "inputs": [
-      "src/campaign_virtual_methods.c"
+      "src/campaign/classes/virtual_methods.c"
     ],
     "rebuilt_symbol": "@UESBStripDoor_slot_61_r3788f0@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_virtual_methods.obj src/campaign_virtual_methods.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/virtual_methods.obj src/campaign/classes/virtual_methods.c",
     "identification": "Virtual entry at RVA 0x3788f0. The named class factory RVA 0x37aed0 and its placement callback at RVA 0x37aeb0 identifies the UESBStripDoor table stored at RVA 0x37aec0. Slot 61 in that table (RVA 0x80fbd8) contains the entry address. Returns directly without changing the receiver or writing a result.",
     "match": {
       "bytes_sha256": "3ad36c6eeda528589a7a06f48684d3318576059d93d51f445ab60d280620edc7",
-      "inputs_sha256": "c5638f23dc082b4844606e9c9e80cde9ac7e3d5b6c8ea8e58f605380ca31b15c"
+      "inputs_sha256": "1a879aec32535e4a7e0c832e38ea12de19bfa0ea58252786a5be3c1569317aac"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2580,12 +2581,12 @@
     "size": 264,
     "rebuilt_symbol": "_register_UESBStripDoor",
     "inputs": [
-      "src/campaign_class_registration_2.c",
-      "src/campaign_class_registration.h",
-      "src/campaign_class_singletons.h"
+      "src/campaign/classes/class_registration.c",
+      "src/campaign/classes/class_registration.h",
+      "src/campaign/classes/class_singletons.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_registration_2.obj src/campaign_class_registration_2.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_registration.obj src/campaign/classes/class_registration.c",
     "link_bindings": {
       "_class_UESBStripDoor": {
         "va": 287506120,
@@ -2643,7 +2644,7 @@
     "identification": "Class registration for UESBStripDoor at RVA 0x378910, called immediately after the class factory at RVA 0x37aed0 in the singleton initialization path. Sets superclass UESBPatch, within-class UObject, and metaclass UClass. Both the virtual tail call and plain return are covered.",
     "match": {
       "bytes_sha256": "6e8595e46bd0e4e1dd4dcfa52b1ce82663143c297a9ad598eac03e638d9e2784",
-      "inputs_sha256": "a5eb1e7e0505df6fdb54753060e90b6c359d2388b3caebd3eb3654548b83b0f2"
+      "inputs_sha256": "7fc4af531ebbdf42e5e2d94ad4e7d4679cfa41e95176c440707260d5c2397192"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2659,13 +2660,13 @@
     "size": 18,
     "offset": 3649088,
     "inputs": [
-      "src/campaign_table_initializers.c",
+      "src/campaign/classes/table_initializers.c",
       "src/campaign_globals.h",
-      "src/campaign_table_method_globals.h"
+      "src/campaign/classes/table_symbols.h"
     ],
     "rebuilt_symbol": "@init_37ae40@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_table_initializers.obj src/campaign_table_initializers.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/table_initializers.obj src/campaign/classes/table_initializers.c",
     "link_bindings": {
       "@initialize_378690@4": {
         "va": 281511568,
@@ -2679,7 +2680,7 @@
     "identification": "Independent Ghidra extent. Calls RVA 0x378690 before installing the methods table at RVA 0x80fbd8. Its first slot points to function RVA 0x3d6af0. Returns the original receiver. TableInitializerObject is an analyst-invented local view of the method-table prefix written by these initializers.",
     "match": {
       "bytes_sha256": "1b95d64e3bf408ca18d707bebc6925b4b9acb9938b72130d8fc23b0cd2881de7",
-      "inputs_sha256": "387c569de73917f17dfc0ca2f0a692f4e57b9ec07561cb99f800dea6bce1b09e"
+      "inputs_sha256": "204f63d00af3f699e0ddffc6d6c9780cbe9d92b9293baec2cb7c72d042a14b69"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2695,12 +2696,12 @@
     "offset": 3649120,
     "size": 46,
     "inputs": [
-      "src/campaign_class_destruction.c",
-      "src/campaign_engine_allocator.h"
+      "src/campaign/classes/class_deleting_destructors.c",
+      "src/campaign/core/engine_allocator.h"
     ],
     "rebuilt_symbol": "@delete_UESBStripDoor@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_destruction.obj src/campaign_class_destruction.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors.obj src/campaign/classes/class_deleting_destructors.c",
     "identification": "Stock UESBStripDoor UClass factory at RVA 0x37aed0 references the named placement constructor at RVA 0x37aeb0. That constructor installs the vtable at RVA 0x80fbd8, whose slot 3 points to this deleting destructor at RVA 0x37ae60. Both paths converge before the final RET 4.",
     "link_bindings": {
       "_vtable_UESBStripDoor": {
@@ -2722,7 +2723,7 @@
     },
     "match": {
       "bytes_sha256": "34cf8f5f1fa660bf6554c56791ccabf47e87a0b1b337b232654847e69dbe7181",
-      "inputs_sha256": "3545803ade6bc9a7b764de2d6305d6f62b4e79484fb6d87c3354dd45a3d8a530"
+      "inputs_sha256": "7c33057f96ad74a63ee4445b0caa2f60618875e82b5bbedd3044e1e34af1a43b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2739,11 +2740,11 @@
     "size": 24,
     "rebuilt_symbol": "_place_UESBStripDoor",
     "inputs": [
-      "src/campaign_placement.c",
+      "src/campaign/classes/placement.c",
       "src/campaign_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_placement.obj src/campaign_placement.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/placement.obj src/campaign/classes/placement.c",
     "link_bindings": {
       "@initialize_base_of_UESBStripDoor@4": {
         "va": 281511568,
@@ -2757,7 +2758,7 @@
     "identification": "Placement callback passed to the UESBStripDoor class factory at RVA 0x37aed0. The callback at RVA 0x37aeb0 covers construction and the null-storage return. ",
     "match": {
       "bytes_sha256": "5f9d3b4c0af3283059fd259a909df84840eb55a8f719653ea49b65a20da4a09f",
-      "inputs_sha256": "63af056420333c0b880ee79c278469971d759efa5a67ee765ca2044ae9462f31"
+      "inputs_sha256": "bc92af6736bf3403882e4be8a42ff981b612f75a2a0ea34e8d6c266d94a81f15"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2774,14 +2775,14 @@
     "size": 105,
     "rebuilt_symbol": "_create_UESBStripDoor",
     "inputs": [
-      "src/campaign_class_factories.cpp",
-      "src/campaign_class_factory_symbols.h",
-      "src/unreal_containers.h",
+      "src/campaign/classes/class_factories.cpp",
+      "src/campaign/classes/class_factory_symbols.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_factories.obj src/campaign_class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -2811,7 +2812,7 @@
     "identification": "Native class factory at RVA 0x37aed0; its allocation tag and reflected class name identify UESBStripDoor. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "b5b7c1e31a1c4407dca3753272ed19f02cca7be717a6e0191bad7c0113c91ab6",
-      "inputs_sha256": "6b353ace0e8fddcf2ae6ed32024a3a77cb149e5d264ced679a856a2a1fb6d4ec"
+      "inputs_sha256": "477f89bce2aec5a7665837fd49b0abe459aefc25071d2d2cc05cad9e5f321431"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2827,15 +2828,15 @@
     "size": 3,
     "offset": 3649344,
     "inputs": [
-      "src/campaign_virtual_methods.c"
+      "src/campaign/classes/virtual_methods.c"
     ],
     "rebuilt_symbol": "@UESBRopeClimb_slot_61_r37af40@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_virtual_methods.obj src/campaign_virtual_methods.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/virtual_methods.obj src/campaign/classes/virtual_methods.c",
     "identification": "Virtual entry at RVA 0x37af40. The named class factory RVA 0x37e8e0 and its placement callback at RVA 0x37e8c0 identifies the UESBRopeClimb table stored at RVA 0x37e8d0. Slot 61 in that table (RVA 0x80fe38) contains the entry address. Returns directly without changing the receiver or writing a result.",
     "match": {
       "bytes_sha256": "3ad36c6eeda528589a7a06f48684d3318576059d93d51f445ab60d280620edc7",
-      "inputs_sha256": "cace1774e251109e333e27a1697f500b96cbd3b2d5a275757e38ad7ed60f60fb"
+      "inputs_sha256": "e50c13096a943b599dfddcecfeac4b65ffd1f3d9d868f39f7b57d418d7c1eef4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2852,12 +2853,12 @@
     "size": 264,
     "rebuilt_symbol": "_register_UESBRope",
     "inputs": [
-      "src/campaign_class_registration_1.c",
-      "src/campaign_class_registration.h",
-      "src/campaign_class_singletons.h"
+      "src/campaign/classes/class_registration.c",
+      "src/campaign/classes/class_registration.h",
+      "src/campaign/classes/class_singletons.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_registration_1.obj src/campaign_class_registration_1.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_registration.obj src/campaign/classes/class_registration.c",
     "link_bindings": {
       "_class_UESBRope": {
         "va": 287506124,
@@ -2915,7 +2916,7 @@
     "identification": "Class registration for UESBRope at RVA 0x37b010, called immediately after the class factory at RVA 0x37d420 in the singleton initialization path. Sets superclass UESoftBody, within-class UObject, and metaclass UClass. Both the virtual tail call and plain return are covered.",
     "match": {
       "bytes_sha256": "45bb4b275cc4737e7995db8014194c1d081ea424c01670e865dd5fa60f59f52f",
-      "inputs_sha256": "7bd74b655b9c2b0592f0f08772e2e3f5fb9759881745a0b26d4d0c5588910e3f"
+      "inputs_sha256": "8b4137a7db75205c8f53489523be58d47a62e148bca45534fd4df19ca9f9242a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2931,13 +2932,13 @@
     "offset": 3658368,
     "size": 33,
     "inputs": [
-      "src/campaign_record_deletion.c",
+      "src/campaign/containers/record_deletion.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@delete_record_37d280@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_deletion.obj src/campaign_record_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_deletion.obj src/campaign/containers/record_deletion.c",
     "link_bindings": {
       "@destroy_37d2b0@4": {
         "va": 281531056,
@@ -2951,7 +2952,7 @@
     "identification": "The read-only pointer at RVA 0x80fd0c resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
     "match": {
       "bytes_sha256": "02df6e269ab907fa6c1ce35d9acd246a7fd54e3510f6bd369851da9175482aa0",
-      "inputs_sha256": "adfecff9d35a5ba4e8704da720a4c6fa1cb33a080d4a349a6030b25f18d0050c"
+      "inputs_sha256": "9042a8269b599ae8f4d33c69cad8fd22b912aa6b5c574180252057a1a3d7868d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2968,11 +2969,11 @@
     "size": 126,
     "rebuilt_symbol": "??1UnkType_10c7d2b0@@UAE@XZ",
     "inputs": [
-      "src/campaign_leaf_37d2b0.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/softbody/rope_body.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_37d2b0.obj src/campaign_leaf_37d2b0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/rope_body.obj src/campaign/softbody/rope_body.cpp",
     "identification": "One function at file offset 0x37d2b0, preferred VA 0x10c7d2b0. A destructor: it installs the vtable at 0x1110fd00, calls the method at 0x10cd7a30, destroys the arrays at 0x24c (removing its 2-byte elements with the method at 0x10907710) and 0x228 (removing its 0x1c-byte elements with the method at 0x10a54a40), freeing their data through the allocator at 0x111c88a0, and ends in the base destructor at 0x10a53b70. The class, method and member names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3010,7 +3011,7 @@
     },
     "match": {
       "bytes_sha256": "f3062fda953c55496655b748df205dcbd7051af071de2028a6fe1ede7b096652",
-      "inputs_sha256": "c5eb2eeb4292dfe8ef7e21f56b22c0dc9c58dc9c22c6a2833987057e29ac6ed8"
+      "inputs_sha256": "02fc82cb2f13f0b9fcaf1afbc6f3b58e8bc8cfe44b4278893af90c37b7db9908"
     }
   },
   {
@@ -3019,11 +3020,11 @@
     "size": 14,
     "rebuilt_symbol": "_place_UESBRope",
     "inputs": [
-      "src/campaign_placement.c",
+      "src/campaign/classes/placement.c",
       "src/campaign_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_placement.obj src/campaign_placement.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/placement.obj src/campaign/classes/placement.c",
     "link_bindings": {
       "@initialize_UESBRope@4": {
         "va": 281530880,
@@ -3033,7 +3034,7 @@
     "identification": "Placement callback passed to the UESBRope class factory at RVA 0x37d420. The callback at RVA 0x37d410 covers construction and the null-storage return. ",
     "match": {
       "bytes_sha256": "e7e53374e13e520b5cbbd882018fbdf54e6486b9d4c99b487fb0d8d001ffc4a6",
-      "inputs_sha256": "12c1366728210c63e246435bc61c575b03838d30024164266e16adad0d47ba45"
+      "inputs_sha256": "3226db1da090ac050864598158c6a817e6224edbc09c729356a9889079180671"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3050,14 +3051,14 @@
     "size": 105,
     "rebuilt_symbol": "_create_UESBRope",
     "inputs": [
-      "src/campaign_class_factories.cpp",
-      "src/campaign_class_factory_symbols.h",
-      "src/unreal_containers.h",
+      "src/campaign/classes/class_factories.cpp",
+      "src/campaign/classes/class_factory_symbols.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_factories.obj src/campaign_class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -3087,7 +3088,7 @@
     "identification": "Native class factory at RVA 0x37d420; its allocation tag and reflected class name identify UESBRope. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "32c896925e30a6d5037df0ef6557a31b2a9a5ee49059a8f496b272961a4b0f98",
-      "inputs_sha256": "73f4c11145413660d66261c00f0f5462c906458f7ae90e111f97073a50d577b0"
+      "inputs_sha256": "44955f4dde0fa220e054e4e9dd491a792183c8f36c344404411ec0ba6bef8e97"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3104,12 +3105,12 @@
     "size": 264,
     "rebuilt_symbol": "_register_UESBRopeClimb",
     "inputs": [
-      "src/campaign_class_registration_2.c",
-      "src/campaign_class_registration.h",
-      "src/campaign_class_singletons.h"
+      "src/campaign/classes/class_registration.c",
+      "src/campaign/classes/class_registration.h",
+      "src/campaign/classes/class_singletons.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_registration_2.obj src/campaign_class_registration_2.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_registration.obj src/campaign/classes/class_registration.c",
     "link_bindings": {
       "_class_UESBRopeClimb": {
         "va": 287506128,
@@ -3167,7 +3168,7 @@
     "identification": "Class registration for UESBRopeClimb at RVA 0x37d4b0, called immediately after the class factory at RVA 0x37e8e0 in the singleton initialization path. Sets superclass UESBRope, within-class UObject, and metaclass UClass. Both the virtual tail call and plain return are covered.",
     "match": {
       "bytes_sha256": "dc6b3722b2c45d494b0eb20eeacaba1ef959b389111dbb2b8b4747c16e591895",
-      "inputs_sha256": "08b3fbbde55730638a00913fd9f504615a1e25464d75797956edbdeaec6a9980"
+      "inputs_sha256": "3de4220fc2c7f4d595909f8c77812ca3e3a922f5e38147c4aac880dbb5afb7f2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3184,10 +3185,11 @@
     "size": 88,
     "rebuilt_symbol": "?Unk_10c7d670@UnkType_10c7d670@@QAEXAAVUnkType_10c7d670_Archive@@@Z",
     "inputs": [
-      "src/campaign_leaf_37d670.cpp"
+      "src/campaign/softbody/rope_body.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_37d670.obj src/campaign_leaf_37d670.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/rope_body.obj src/campaign/softbody/rope_body.cpp",
     "identification": "One function at file offset 0x37d670, preferred VA 0x10c7d670. It passes Ar to the method at 0x10c7d160; when the word at 0x54 is above 15 it passes the word at 0x268 to virtual slot 6 of Ar and writes the four-byte words at 0x26c and 0x270 through virtual slot 1 of the archive that returns. It then copies the word at 0x370 of the object at 0x58 to 0x264. The class, method, member and parameter names are invented; the offsets, the slots and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3205,7 +3207,7 @@
     },
     "match": {
       "bytes_sha256": "5b9b45fc248f83b9636e83e5f6848a25aa78d5ccc24f1d103574f27efe957429",
-      "inputs_sha256": "655c161dbb93fdb1f2d3a33e4a700a4d716ef80931882bba7f1b9ded31264e35"
+      "inputs_sha256": "1ae319652596f5d440f7a97cecc178c4fa268bb113962f0695cf1750de20169f"
     }
   },
   {
@@ -3213,13 +3215,13 @@
     "size": 18,
     "offset": 3663904,
     "inputs": [
-      "src/campaign_table_initializers.c",
+      "src/campaign/classes/table_initializers.c",
       "src/campaign_globals.h",
-      "src/campaign_table_method_globals.h"
+      "src/campaign/classes/table_symbols.h"
     ],
     "rebuilt_symbol": "@init_37e820@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_table_initializers.obj src/campaign_table_initializers.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/table_initializers.obj src/campaign/classes/table_initializers.c",
     "link_bindings": {
       "@initialize_37d200@4": {
         "va": 281530880,
@@ -3233,7 +3235,7 @@
     "identification": "Independent Ghidra extent. Calls RVA 0x37d200 before installing the methods table at RVA 0x80fe38. Its first slot points to function RVA 0x3d6af0. Returns the original receiver. TableInitializerObject is an analyst-invented local view of the method-table prefix written by these initializers.",
     "match": {
       "bytes_sha256": "88bc13d8383e8f8f63fe1bf01dc63c5a7199ef866ed73bec97cb743559c26139",
-      "inputs_sha256": "c32b4e06befbb82c6651b2daed9071e7e2ab7317858239fe7ecf78317473c7f8"
+      "inputs_sha256": "79fa5d82b95c45dc3a05e4c042854fb3f68fdf6eeca7071b2fba48455af14dec"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3249,12 +3251,12 @@
     "offset": 3663936,
     "size": 46,
     "inputs": [
-      "src/campaign_class_destruction.c",
-      "src/campaign_engine_allocator.h"
+      "src/campaign/classes/class_deleting_destructors.c",
+      "src/campaign/core/engine_allocator.h"
     ],
     "rebuilt_symbol": "@delete_UESBRopeClimb@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_destruction.obj src/campaign_class_destruction.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors.obj src/campaign/classes/class_deleting_destructors.c",
     "identification": "Stock UESBRopeClimb UClass factory at RVA 0x37e8e0 references the named placement constructor at RVA 0x37e8c0. That constructor installs the vtable at RVA 0x80fe38, whose slot 3 points to this deleting destructor at RVA 0x37e840. Both paths converge before the final RET 4.",
     "link_bindings": {
       "_vtable_UESBRopeClimb": {
@@ -3276,7 +3278,7 @@
     },
     "match": {
       "bytes_sha256": "93dbf2e63c3f848e2572c24e213bd9ff880b0c37ae35ff532eb5a68e51281b9c",
-      "inputs_sha256": "b6e5bbd206d23119bc20181851f8c63af0c42efaf1ab1cbd415a28769e2c5541"
+      "inputs_sha256": "de6f91221c1a771590ece03ca391edd8f9a9d1fc921b0c32346f9753fca5e44b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3293,11 +3295,11 @@
     "size": 24,
     "rebuilt_symbol": "_place_UESBRopeClimb",
     "inputs": [
-      "src/campaign_placement.c",
+      "src/campaign/classes/placement.c",
       "src/campaign_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_placement.obj src/campaign_placement.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/placement.obj src/campaign/classes/placement.c",
     "link_bindings": {
       "@initialize_base_of_UESBRopeClimb@4": {
         "va": 281530880,
@@ -3311,7 +3313,7 @@
     "identification": "Placement callback passed to the UESBRopeClimb class factory at RVA 0x37e8e0. The callback at RVA 0x37e8c0 covers construction and the null-storage return. ",
     "match": {
       "bytes_sha256": "32824e1319b7d64b84253bd446984e4840cbf3079a9fa7fe2b968c1dd0d51bc4",
-      "inputs_sha256": "6cfca4ac5af53607041635861d94c49bb6773ed9c0c012f9ef8c494f6c2b4560"
+      "inputs_sha256": "03235a7e27d126d4ab7e50054f753bd1299d86e88b54e7aee629e42ee23b8172"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3328,14 +3330,14 @@
     "size": 105,
     "rebuilt_symbol": "_create_UESBRopeClimb",
     "inputs": [
-      "src/campaign_class_factories.cpp",
-      "src/campaign_class_factory_symbols.h",
-      "src/unreal_containers.h",
+      "src/campaign/classes/class_factories.cpp",
+      "src/campaign/classes/class_factory_symbols.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_factories.obj src/campaign_class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -3365,7 +3367,7 @@
     "identification": "Native class factory at RVA 0x37e8e0; its allocation tag and reflected class name identify UESBRopeClimb. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "d4622e3dfe9eeda13bb1dbe0dc483c6c5754c9bd4d84066f15a83dbebc8f1320",
-      "inputs_sha256": "f75d3af3f2816ea5497766f6d8ffc437c049aa3f8ce02546f94548736eb24bdc"
+      "inputs_sha256": "268c9529165546671dfeb6da9d63fa4ca6886a8e4d207f25bf6e1ea15463847d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3381,15 +3383,15 @@
     "size": 3,
     "offset": 3664208,
     "inputs": [
-      "src/campaign_virtual_methods.c"
+      "src/campaign/classes/virtual_methods.c"
     ],
     "rebuilt_symbol": "@UESBChain_slot_61_r37e950@20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_virtual_methods.obj src/campaign_virtual_methods.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/virtual_methods.obj src/campaign/classes/virtual_methods.c",
     "identification": "Virtual entry at RVA 0x37e950. The named class factory RVA 0x37f270 and its placement callback at RVA 0x37f250 identifies the UESBChain table stored at RVA 0x37f260. Slot 61 in that table (RVA 0x80ff60) contains the entry address. Returns directly without changing the receiver or writing a result.",
     "match": {
       "bytes_sha256": "3ad36c6eeda528589a7a06f48684d3318576059d93d51f445ab60d280620edc7",
-      "inputs_sha256": "685488c278ce2c8ea59ff92f7ff865676e51c60668e71bae2d05c425fa6a1017"
+      "inputs_sha256": "804c7e92ef09bba634661426d4356f7bff02de868bafda322d3c027336e709af"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3406,12 +3408,12 @@
     "size": 264,
     "rebuilt_symbol": "_register_UESBChain",
     "inputs": [
-      "src/campaign_class_registration_2.c",
-      "src/campaign_class_registration.h",
-      "src/campaign_class_singletons.h"
+      "src/campaign/classes/class_registration.c",
+      "src/campaign/classes/class_registration.h",
+      "src/campaign/classes/class_singletons.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_registration_2.obj src/campaign_class_registration_2.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_registration.obj src/campaign/classes/class_registration.c",
     "link_bindings": {
       "_class_UESBChain": {
         "va": 287506132,
@@ -3469,7 +3471,7 @@
     "identification": "Class registration for UESBChain at RVA 0x37e970, called immediately after the class factory at RVA 0x37f270 in the singleton initialization path. Sets superclass UESBRope, within-class UObject, and metaclass UClass. Both the virtual tail call and plain return are covered.",
     "match": {
       "bytes_sha256": "28dcd55d27f1f4d224296d0b880f883ec45b3e20033bcd9a0afe5703a8631f33",
-      "inputs_sha256": "53a0ca1406027d715ce4aad70e3ff1f5891908c5e15513ea026270c640e7b39e"
+      "inputs_sha256": "b7def4b24358cccb1ff2f786432723204c452396baa2f3c1e8af1fd64442d74f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3485,13 +3487,13 @@
     "size": 18,
     "offset": 3666384,
     "inputs": [
-      "src/campaign_table_initializers.c",
+      "src/campaign/classes/table_initializers.c",
       "src/campaign_globals.h",
-      "src/campaign_table_method_globals.h"
+      "src/campaign/classes/table_symbols.h"
     ],
     "rebuilt_symbol": "@init_37f1d0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_table_initializers.obj src/campaign_table_initializers.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/table_initializers.obj src/campaign/classes/table_initializers.c",
     "link_bindings": {
       "@initialize_37d200@4": {
         "va": 281530880,
@@ -3505,7 +3507,7 @@
     "identification": "Independent Ghidra extent. Calls RVA 0x37d200 before installing the methods table at RVA 0x80ff60. Its first slot points to function RVA 0x3d6af0. Returns the original receiver. TableInitializerObject is an analyst-invented local view of the method-table prefix written by these initializers.",
     "match": {
       "bytes_sha256": "67782b3240257e9fa66d9f49d79dfc9f369c4aafe5064121be3050de87c10dc9",
-      "inputs_sha256": "24339f249e603b6d1b06abdf7a20d94e42ebc73a0fd0d274107c5ce5e2e10ad3"
+      "inputs_sha256": "ffac0433f87769e10c04eb745abc87ff6d6500f84b4bff46b34dea5feacccfab"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3521,15 +3523,15 @@
     "size": 1,
     "offset": 3666416,
     "inputs": [
-      "src/campaign_virtual_methods.c"
+      "src/campaign/classes/virtual_methods.c"
     ],
     "rebuilt_symbol": "@UESBChain_slot_33_r37f1f0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_virtual_methods.obj src/campaign_virtual_methods.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/virtual_methods.obj src/campaign/classes/virtual_methods.c",
     "identification": "Virtual entry at RVA 0x37f1f0. The named class factory RVA 0x37f270 and its placement callback at RVA 0x37f250 identifies the UESBChain table stored at RVA 0x37f260. Slot 33 in that table (RVA 0x80ff60) contains the entry address. Returns directly without changing the receiver or writing a result.",
     "match": {
       "bytes_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-      "inputs_sha256": "da854f49fc77359335820b2ef749b0e8bf93488cad0f5f62cb4da0434c6a3fe7"
+      "inputs_sha256": "ddafdc2e8b6acd1b41cb29b3c13ace6434ce448fe6428d5b4c22d6a0ffba35d2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3545,12 +3547,12 @@
     "offset": 3666432,
     "size": 46,
     "inputs": [
-      "src/campaign_class_destruction.c",
-      "src/campaign_engine_allocator.h"
+      "src/campaign/classes/class_deleting_destructors.c",
+      "src/campaign/core/engine_allocator.h"
     ],
     "rebuilt_symbol": "@delete_UESBChain@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_destruction.obj src/campaign_class_destruction.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors.obj src/campaign/classes/class_deleting_destructors.c",
     "identification": "Stock UESBChain UClass factory at RVA 0x37f270 references the named placement constructor at RVA 0x37f250. That constructor installs the vtable at RVA 0x80ff60, whose slot 3 points to this deleting destructor at RVA 0x37f200. Both paths converge before the final RET 4.",
     "link_bindings": {
       "_vtable_UESBChain": {
@@ -3572,7 +3574,7 @@
     },
     "match": {
       "bytes_sha256": "ed05b10accdc660bc6e5f9ee795906e438ebc0f13ad6a5ff712aa743f79c30e6",
-      "inputs_sha256": "09f18916e63bf2dea07e3af9e3a8963f0be41ede58b7666ea5204cb8532b9d38"
+      "inputs_sha256": "a98199e73d0c9e1fb34b9c670999eb5f8301a3d84cf34f98d89ef8bd5e0c7f85"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3589,11 +3591,11 @@
     "size": 24,
     "rebuilt_symbol": "_place_UESBChain",
     "inputs": [
-      "src/campaign_placement.c",
+      "src/campaign/classes/placement.c",
       "src/campaign_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_placement.obj src/campaign_placement.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/placement.obj src/campaign/classes/placement.c",
     "link_bindings": {
       "@initialize_base_of_UESBChain@4": {
         "va": 281530880,
@@ -3607,7 +3609,7 @@
     "identification": "Placement callback passed to the UESBChain class factory at RVA 0x37f270. The callback at RVA 0x37f250 covers construction and the null-storage return. ",
     "match": {
       "bytes_sha256": "c3dd1edc3d724acda5707632e614caa6b3c58c1702420bdf2114dfaf5a3008fb",
-      "inputs_sha256": "6dcebb028740e1c654af5252549afd988fb5883776e6e6a5f919a14660001a77"
+      "inputs_sha256": "962289c0fa15c7cf8cbdf8b32bc8d193e50bb3e17c3b6122e848d08cc28f3cb5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3624,14 +3626,14 @@
     "size": 105,
     "rebuilt_symbol": "_create_UESBChain",
     "inputs": [
-      "src/campaign_class_factories.cpp",
-      "src/campaign_class_factory_symbols.h",
-      "src/unreal_containers.h",
+      "src/campaign/classes/class_factories.cpp",
+      "src/campaign/classes/class_factory_symbols.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_factories.obj src/campaign_class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -3661,7 +3663,7 @@
     "identification": "Native class factory at RVA 0x37f270; its allocation tag and reflected class name identify UESBChain. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "36342ec2745c14194d59d0be6a22e70bbc92ab6de2ed58f285040bf17518cc14",
-      "inputs_sha256": "3abc97a0aa91d90cf290e2a240098f6cf330ad117c3f5c22d718c1bfef595292"
+      "inputs_sha256": "4b6c1072cc046344a277582e60c8c0c3bf41242c819a84c5162882633486858a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3678,10 +3680,10 @@
     "size": 29,
     "rebuilt_symbol": "?Unk_10c7f7b0@UnkType_10c7f7b0@@QAEXHH@Z",
     "inputs": [
-      "src/campaign_leaf_37f7b0.cpp"
+      "src/campaign/d3d/render_device_images.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_37f7b0.obj src/campaign_leaf_37f7b0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/render_device_images.obj src/campaign/d3d/render_device_images.cpp",
     "identification": "A member function at VA 0x10c7f7b0 that passes its two arguments to the member at VA 0x10c7f770 and, when the result is not null, calls virtual slot 5 of the object it points to. The class, method and parameter names are invented; the addresses and slot are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3699,7 +3701,7 @@
     },
     "match": {
       "bytes_sha256": "76aed2574ad53746d2e76aa8f1e8b5820963bd5a55f8667959480fca748a8d42",
-      "inputs_sha256": "a46b3c9ea7179855281e9bd3817da6eaf96f26f74a96f8e3ec865929a763175f"
+      "inputs_sha256": "24df5a5da46916f8f3c1c016bf60c4dc9b43e2fccf29dfe9f862546ef4ac6259"
     }
   },
   {
@@ -3707,12 +3709,12 @@
     "offset": 3669920,
     "size": 33,
     "inputs": [
-      "src/campaign_scalar_cleanup.c",
+      "src/campaign/containers/scalar_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_record_37ffa0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_scalar_cleanup.obj src/campaign_scalar_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scalar_cleanup.obj src/campaign/containers/scalar_cleanup.c",
     "link_bindings": {
       "@destroy_3a3a20@4": {
         "va": 281688608,
@@ -3726,7 +3728,7 @@
     "identification": "Default Ghidra extent. Calls the cleanup function at RVA 0x3a3a20 on the receiver. Tests flag bit zero before releasing the receiver and returns its original address. Class identity is unknown.",
     "match": {
       "bytes_sha256": "f50f13b1324c80e8f9ca5304222f547ae196df12a8ecd7e23903f658fe62b8a1",
-      "inputs_sha256": "b015e7e9599ee18fd70abc36570e4c345c36e9842b93008a90e5afa0554f26eb"
+      "inputs_sha256": "f1fbcf22b79b01025e9c47b5f39a387668de5ee9747b78ce7ea9a75b98e52eef"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

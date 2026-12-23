@@ -32,6 +32,12 @@ def source_name(symbol):
     return match[1] if match and not symbol.startswith("?") else None
 
 
+def source_group(source):
+    """The folder and name of a source without its program, ending and src/, and the category it counts in."""
+    stem = re.sub(r"^src/((versus|campaign)/)?|\.\w+$", "", source)
+    return stem, "runtime" if stem.startswith(("crt_", "lib/crt/")) else "game"
+
+
 def virtual_address(target, offset):
     for section in target["image"]["executable_sections"]:
         if section["offset"] <= offset < section["offset"] + section["size"]:
@@ -61,8 +67,7 @@ def build_report(folder, target):
             details["demangled_name"] = source_name(symbol)
         function = dict(name=symbol, size=str(size), fuzzy_match_percent=100 if verified else 0, metadata=details)
         # Units are grouped by the source file that rebuilds them, as the map draws folders.
-        stem = re.sub(r"^src/(versus/)?|\.\w+$", "", source)
-        category = "runtime" if stem.startswith(("crt_", "lib/crt/")) else "game"
+        stem, category = source_group(source)
         totals[category][0] += size
         totals[category][1] += size if verified else 0
         totals[category][2] += 1

@@ -4,13 +4,13 @@
     "size": 49,
     "offset": 3812592,
     "inputs": [
-      "src/campaign_array_allocate_init.c",
+      "src/campaign/containers/array_allocate.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@initialize_3a2cf0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_allocate_init.obj src/campaign_array_allocate_init.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_allocate.obj src/campaign/containers/array_allocate.c",
     "link_bindings": {
       "_resize_heap": {
         "va": 287082656,
@@ -24,7 +24,7 @@
     "identification": "Aligned entry bounded by a preceding return and compiler padding. Sets count and capacity and allocates fresh storage with 4-byte elements and the retail allocation label FArray.",
     "match": {
       "bytes_sha256": "ba8bd35191358555a62006605321044af9f2c1a356db2b0996a768eaf70c167c",
-      "inputs_sha256": "e7f56d3f16a6d1ebf7919d45da5925b242e0044ad44bbedaf2459f00ee710846"
+      "inputs_sha256": "13c2c5a05974734e142241077d07ef40ae37b7e23ac7eb8094efb2c916f74de8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -40,13 +40,13 @@
     "size": 20,
     "offset": 3812736,
     "inputs": [
-      "src/campaign_typed_array_remove.cpp",
+      "src/campaign/containers/typed_array_remove.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "??$RemoveTyped@$1?array_tag_7b7b08@@3QBGB$03@Array@@QAEXHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_array_remove.obj src/campaign_typed_array_remove.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_remove.obj src/campaign/containers/typed_array_remove.cpp",
     "link_bindings": {
       "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z": {
         "va": 281654624,
@@ -56,7 +56,7 @@
     "identification": "Complete typed FArray range wrapper at RVA 0x3a2d80. Calls the matching Array::Remove<Tag> specialization with fixed element width 4.",
     "match": {
       "bytes_sha256": "8690adb9dd320ec9fe25eb2d5ee4edf5602c63104471444621463daecc155072",
-      "inputs_sha256": "8bfe7cc810fb083056d63336166671c7ae52ba34031a360b675602d01333c9de"
+      "inputs_sha256": "42cf6851b862b7d35de4386906603dac793fe193ae4ae98b9b36533716f1f840"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -72,14 +72,14 @@
     "offset": 3813808,
     "size": 99,
     "inputs": [
-      "src/campaign_record_arrays.c",
-      "src/campaign_fixed_record_growth.h",
+      "src/campaign/containers/record_arrays.c",
+      "src/campaign/containers/record_growth.h",
       "src/campaign_array_resize_abi.h",
       "src/campaign_array_storage.h",
       "src/campaign_globals.h",
       "src/campaign_array_object.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_arrays.obj src/campaign_record_arrays.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_arrays.obj src/campaign/containers/record_arrays.c",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "rebuilt_symbol": "@append_record_r3a31b0@8",
     "link_bindings": {
@@ -95,7 +95,7 @@
     "identification": "Stock FArray operation at RVA 0x3a31b0. Its independent function extent agrees with the compiler contribution and the allocation tag is shared with other matched operations. Record size is 376 bytes. Appends a copy of the input record and returns its index.",
     "match": {
       "bytes_sha256": "df6f5b337c98f0af1b0059ea15b7144787bd5fe6822d8383ddd85e90ec9ec546",
-      "inputs_sha256": "e4b83c9b20fd4b964106b262c872b819216e5916b21dce0207d5b89d9f949022"
+      "inputs_sha256": "3d7ae9eb69395cc4d1dbf7ce7d05df4926a1070ba9e3459e70128ac4aae675de"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -112,14 +112,14 @@
     "offset": 3813920,
     "rebuilt_symbol": "??$Empty@$1?array_tag_7b7b08@@3QBGB$03@Array@@QAEXXZ",
     "inputs": [
-      "src/campaign_array_destroy.cpp",
+      "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_destroy.obj src/campaign_array_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy.obj src/campaign/containers/array_destroy.cpp",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
@@ -134,7 +134,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x3a3220, 0x3a3258). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x39b560. Removes every element with stride 4 and releases remaining storage.",
     "match": {
       "bytes_sha256": "7d4b18704793b4f0f3517c1f61ef6eb389b2c46722c1b721e32f7faa0e05b70e",
-      "inputs_sha256": "f9e9a4a92254df0fef4a4db51db4957a0836cacd3f3a645a80610947d51a0ea9"
+      "inputs_sha256": "99ad63c0b7630cb6a97fa830cc46c600cf7e3db89783030d2bd07fb8abf8ab4f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -151,10 +151,10 @@
     "size": 107,
     "rebuilt_symbol": "?Unk_10ca3830@UnkType_10ca3830@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_3a3830.cpp"
+      "src/campaign/d3d/shader_cache.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3a3830.obj src/campaign_leaf_3a3830.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/shader_cache.obj src/campaign/d3d/shader_cache.cpp",
     "identification": "One function at file offset 0x3a3830, preferred VA 0x10ca3830. It empties a hash table: for each of the word at 0x10 buckets in the table at 0x14 it releases the interface at 0x0 of every chained node (next node at 0x8) through stdcall virtual slot 2 and frees the node through the function at 0x109014a0; it then zeroes the bucket table and the word at 0x1c. The class, function, structure, member and local names are invented; the offsets, the slot and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -172,7 +172,7 @@
     },
     "match": {
       "bytes_sha256": "834a0948f522a9f8aeb3005717e216c63f69af44b7cb7add4327a6335490d316",
-      "inputs_sha256": "469b4a70e353efaf8eaa6117d3092818785ddf86dca4d47bc3f705804e18e4ed"
+      "inputs_sha256": "209e55f3088ba9f100859d423a80c47c1f9fc32f69547f04086e4965dc5a708a"
     }
   },
   {
@@ -181,10 +181,10 @@
     "size": 41,
     "rebuilt_symbol": "?Unk_10ca39f0@@YAHPBHH@Z",
     "inputs": [
-      "src/campaign_leaf_3a39f0.cpp"
+      "src/campaign/d3d/shader_flags.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3a39f0.obj src/campaign_leaf_3a39f0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/shader_flags.obj src/campaign/d3d/shader_flags.cpp",
     "identification": "One function at file offset 0x3a39f0, preferred VA 0x10ca39f0. It packs an array of Count flags into a bit mask, bit i set when flag i is nonzero. It has no this pointer. The function and parameter names are invented; the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -196,7 +196,7 @@
     },
     "match": {
       "bytes_sha256": "96a19628821fc55d7072bea82ddb35784ecf1e3b01f690ee9f4a2f1a8db70354",
-      "inputs_sha256": "0141260c8de464eab7221f07f1c22df82d864ba3ede0cd7d5224519b46c17162"
+      "inputs_sha256": "dc84b514aea5f85120c6d33eb3475871d3effceb7a761518b02eea2867922735"
     }
   },
   {
@@ -205,10 +205,10 @@
     "size": 22,
     "rebuilt_symbol": "?Unk_10ca3a20@UnkType_10ca3a20@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_3a3a20.cpp"
+      "src/campaign/d3d/shader_cache.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3a3a20.obj src/campaign_leaf_3a3a20.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/shader_cache.obj src/campaign/d3d/shader_cache.cpp",
     "identification": "A member function at VA 0x10ca3a20 that calls the member at VA 0x10ca3830 and then passes the pointer at 0x14 to the free function at VA 0x109014a0. The class, method and member names are invented; the offsets and addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -230,7 +230,7 @@
     },
     "match": {
       "bytes_sha256": "6bca27a7be9873d4e4cb281ec312ad2701b64e77267d0b1cf11036ef4cbb1a1c",
-      "inputs_sha256": "a5acc86797918fc1907f5bd040c12e706ca699ba775e8344aa8a82dd0a67047b"
+      "inputs_sha256": "26b5a67669f8e7fc696b06c1aefbdbb37e524ddb2797595b145c4b4314df7914"
     }
   },
   {
@@ -239,10 +239,10 @@
     "size": 111,
     "rebuilt_symbol": "?Unk_10ca4850@@YAXPAUUnkType_10ca4850_Record@@PBU1@@Z",
     "inputs": [
-      "src/campaign_leaf_3a4850.cpp"
+      "src/campaign/d3d/shader_keys.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3a4850.obj src/campaign_leaf_3a4850.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/shader_keys.obj src/campaign/d3d/shader_keys.cpp",
     "identification": "One function at file offset 0x3a4850, preferred VA 0x10ca4850. It copies the bytes at 0x4 to 0x14 from In to Out. The function, structure, member and parameter names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -254,7 +254,7 @@
     },
     "match": {
       "bytes_sha256": "87ae0e207e1b194f470c4d1d76985cb3423ef57032f498f936a34f60d3a7f0fd",
-      "inputs_sha256": "ca5f120f582db67104e9fc3d1cf365365d3b0438745965411035df0b5f71ad10"
+      "inputs_sha256": "896e59a1c78ff8edde4ecc25e0a19cb6df00ecbf07caed459e3b6719e0af8117"
     }
   },
   {
@@ -263,10 +263,10 @@
     "size": 102,
     "rebuilt_symbol": "?Unk_10ca4d80@UnkType_10ca4d80@@QAEHPAVUnkType_10ca4d80_Source@@@Z",
     "inputs": [
-      "src/campaign_leaf_3a4d80.cpp"
+      "src/campaign/d3d/render_interface_values.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3a4d80.obj src/campaign_leaf_3a4d80.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/render_interface_values.obj src/campaign/d3d/render_interface_values.cpp",
     "identification": "Method at VA 0x10ca4d80: gathers the bytes at 0x86, 0xb7 and 0xcf of Source into three values and returns the blend, truncated, of the value the index at 0x160 selects and the one the index at 0x164 selects, weighted by the float at 0x168. The class, member, method and local names are invented; the offsets are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -288,7 +288,7 @@
     },
     "match": {
       "bytes_sha256": "fb79d4850bf5237193035d4a30561495cfff35030e593c6e31d15c4ccd545b9b",
-      "inputs_sha256": "59ac6f8337a89c63baab77d84bb3a55911001790aca09f74f9f1dad3ac5259ca"
+      "inputs_sha256": "0c4c1c2e261bbb86f391eb3730b58821962a0c3a180657236f5b0e7781e10753"
     }
   },
   {
@@ -297,10 +297,10 @@
     "size": 93,
     "rebuilt_symbol": "?Unk_10cae0a0@@YAXPAUUnkType_10cae0a0_Record@@PBUUnkType_10cae0a0_Source@@@Z",
     "inputs": [
-      "src/campaign_leaf_3ae0a0.cpp"
+      "src/campaign/d3d/shader_keys.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3ae0a0.obj src/campaign_leaf_3ae0a0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/shader_keys.obj src/campaign/d3d/shader_keys.cpp",
     "identification": "One function at file offset 0x3ae0a0, preferred VA 0x10cae0a0. It copies In's byte at 0x60 and its bytes at 0x68 to 0x74 to Out's bytes at 0x4 to 0x11. The function, structure, member and parameter names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -312,7 +312,7 @@
     },
     "match": {
       "bytes_sha256": "d7accc920aaaa3396e9f9acec1ed41f347e647852c28199e2027fb2ad7a2cac4",
-      "inputs_sha256": "5b20d40b97cf087f30790648f259d8ee999b1afef8c1e3fa480fa16d35a76708"
+      "inputs_sha256": "3a09c586c24b2ea1a9ef9afbf8d8e1b51336e59ede6dbcd18aef164de70a91e6"
     }
   },
   {
@@ -321,10 +321,10 @@
     "size": 93,
     "rebuilt_symbol": "?Unk_10cae100@@YAXPAUUnkType_10cae100_Record@@PBU1@@Z",
     "inputs": [
-      "src/campaign_leaf_3ae100.cpp"
+      "src/campaign/d3d/shader_keys.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3ae100.obj src/campaign_leaf_3ae100.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/shader_keys.obj src/campaign/d3d/shader_keys.cpp",
     "identification": "One function at file offset 0x3ae100, preferred VA 0x10cae100. It copies the byte at 0x4 and the bytes at 0x5 to 0x11 from In to Out. The function, structure, member and parameter names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -336,7 +336,7 @@
     },
     "match": {
       "bytes_sha256": "ef8b6932eb31c81219ac8bfedab76d7ec57fb7a14ad23d4cc7a6a0364930ebe5",
-      "inputs_sha256": "795167422d9c3dc8ed6d919d20473b17f1538a6e611e25b90663cb0a1bcc3585"
+      "inputs_sha256": "2caa46db8fcd00505f721ca0a3485ad74950d6c97c259320df279454298b6372"
     }
   }
 ]

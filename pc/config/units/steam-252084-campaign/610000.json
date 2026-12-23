@@ -4,12 +4,12 @@
     "size": 27,
     "offset": 6357120,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_610080@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_739a40@4": {
         "va": 285448768,
@@ -23,7 +23,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x739a40. The receiver cleanup function at RVA 0x6100a0 precedes the deletion flag test.",
     "match": {
       "bytes_sha256": "efd7c0af53d761ed94dd897743c78727b6dcacb9e761df2d013f2287f86c8c6f",
-      "inputs_sha256": "5d394411958170f85203c4ae9b6f01132a02c19d570eb371de3967883954e4c3"
+      "inputs_sha256": "348eb2b150a9c07b1f874b6e5fbf4c1ef1d0077c23eb5b7e9150b77d07ca5ba5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -39,22 +39,22 @@
     "size": 48,
     "offset": 6357328,
     "inputs": [
-      "src/campaign_sentinel_list_cleanup.c",
-      "src/campaign_list_link.h"
+      "src/campaign/ubi/list_destroy.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@destroy_list_610150@4",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /G5 /Gy /c /Folocal/campaign_sentinel_list_cleanup.obj src/campaign_sentinel_list_cleanup.c",
+    "build_command": "cl /nologo /O2 /G5 /Gy /c /Folocal/list_destroy.obj src/campaign/ubi/list_destroy.c",
     "link_bindings": {
       "_release_739a40@4": {
         "va": 285448768,
         "basis": "Same heap release routine called for every node and the sentinel."
       }
     },
-    "identification": "Indexed circular list destructor releases each node followed by its sentinel. The full compiler contribution includes two trailing alignment NOPs after the return. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. SentinelCleanupList is an analyst-invented local name for the wrapper holding the sentinel link.",
+    "identification": "Indexed circular list destructor releases each node followed by its sentinel. The full compiler contribution includes two trailing alignment NOPs after the return. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. SentinelCleanupList is an analyst-invented local name for the wrapper holding the sentinel link.",
     "match": {
       "bytes_sha256": "dad4f07f7175b609a1b52b7a20b100a7a51095f1868899a9590af5e8cd099e83",
-      "inputs_sha256": "cb3fe787ae1b06667e025b82aaf6c03d17fe19a2f52330e469b2e18002fa49b4"
+      "inputs_sha256": "8e179ac5091d326ae5d8a726cfa0ab5a776218ebf32b2c8b2fdf9e1e94ed2a58"
     }
   },
   {
@@ -63,10 +63,10 @@
     "size": 25,
     "rebuilt_symbol": "?Unk_10f10870@UnkType_10f10870@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_610870.cpp"
+      "src/campaign/ubi/connection.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_610870.obj src/campaign_leaf_610870.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/connection.obj src/campaign/ubi/connection.cpp",
     "identification": "Thiscall method at VA 0x10f10870: deletes the object at 0x04 through its virtual destructor and clears the pointer. The class and method names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -78,7 +78,7 @@
     },
     "match": {
       "bytes_sha256": "82c24d198e6dd233173df63bb315f258dfb43ccde7be6e86f888dba264c3c20c",
-      "inputs_sha256": "abc78403f461b657e58a7b790ee7dd499ec964b40c57076e634f8063e3cb6e01"
+      "inputs_sha256": "c85a2c11a8e740d2e2a553df1c0c5e2676b58f4691eae2732d3370d48939b42c"
     }
   },
   {
@@ -87,10 +87,10 @@
     "size": 27,
     "rebuilt_symbol": "?Unk_10f10960@UnkType_10f10960@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_610960.cpp"
+      "src/campaign/ubi/connection.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_610960.obj src/campaign_leaf_610960.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/connection.obj src/campaign/ubi/connection.cpp",
     "identification": "Thiscall method at VA 0x10f10960: when the pointer at 0x04 is set, deletes that object through its virtual destructor and clears the pointer; returns true. The class and method names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -102,7 +102,7 @@
     },
     "match": {
       "bytes_sha256": "85f92b5cc8e550886583a40a519f3a1820863759795fddaa0823a8bc782c5d13",
-      "inputs_sha256": "07b7367a07d99ba19f62d4d0d9e971d76711f006578197ddf23a1092c43f1d9e"
+      "inputs_sha256": "fb96af17bdf9a02ce04b0bffeaccb96c595a059bea36d102c9c658b7a2023cf5"
     }
   },
   {
@@ -110,12 +110,12 @@
     "size": 27,
     "offset": 6360016,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_610bd0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_739a40@4": {
         "va": 285448768,
@@ -129,7 +129,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x739a40. The receiver cleanup function at RVA 0x610ab0 precedes the deletion flag test.",
     "match": {
       "bytes_sha256": "b28347c64304fad73e9c5949d48ac3f933fd5a8bbb427d60861e94b58ea19a6b",
-      "inputs_sha256": "7fdc411fef6454a2ddd886d67b99413e2ee517f27c19bacfb93588d00aaf3ae7"
+      "inputs_sha256": "ff0409249fddce38e4d02da06e5c76c31945b557d61977508df47d3944a89001"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -145,12 +145,12 @@
     "size": 27,
     "offset": 6360224,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_610ca0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_739a40@4": {
         "va": 285448768,
@@ -164,7 +164,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x739a40. The receiver cleanup function at RVA 0x6110b0 precedes the deletion flag test.",
     "match": {
       "bytes_sha256": "62ebaa4dd1e14ff0172e0f30bfe73c94dd8a645e2940671a52e0e2b19d2f9b96",
-      "inputs_sha256": "8ad86f8972a46a284ed6620eafb2bc2f68c241b7e24ee5c0153479fbd8cd40c2"
+      "inputs_sha256": "7f0bd04198c5166459ab38479ac694e0c86ccbb9ee5f8a87bfd35e5c96fee00d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -180,22 +180,22 @@
     "size": 48,
     "offset": 6360256,
     "inputs": [
-      "src/campaign_sentinel_list_cleanup.c",
-      "src/campaign_list_link.h"
+      "src/campaign/ubi/list_destroy.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@destroy_list_610cc0@4",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /G5 /Gy /c /Folocal/campaign_sentinel_list_cleanup.obj src/campaign_sentinel_list_cleanup.c",
+    "build_command": "cl /nologo /O2 /G5 /Gy /c /Folocal/list_destroy.obj src/campaign/ubi/list_destroy.c",
     "link_bindings": {
       "_release_739a40@4": {
         "va": 285448768,
         "basis": "Same heap release routine called for every node and the sentinel."
       }
     },
-    "identification": "Indexed circular list destructor releases each node followed by its sentinel. The full compiler contribution includes two trailing alignment NOPs after the return. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. SentinelCleanupList is an analyst-invented local name for the wrapper holding the sentinel link.",
+    "identification": "Indexed circular list destructor releases each node followed by its sentinel. The full compiler contribution includes two trailing alignment NOPs after the return. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. SentinelCleanupList is an analyst-invented local name for the wrapper holding the sentinel link.",
     "match": {
       "bytes_sha256": "0cb688565903df0ceb9a0905a51e6b960b3e3df2157fa219f8579030573f8366",
-      "inputs_sha256": "f5d0061771dc9a7d6fd6127fb9ab539a035edbb9e61b4975eea7ac5f2dff0bea"
+      "inputs_sha256": "784daad6badd605c5533bc569244b01f08ffc3f0f9c7dc69a2b13a97ef411e0f"
     }
   },
   {
@@ -203,12 +203,12 @@
     "size": 27,
     "offset": 6360304,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_610cf0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_739a40@4": {
         "va": 285448768,
@@ -222,7 +222,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x739a40. The receiver cleanup function at RVA 0x6112e0 precedes the deletion flag test.",
     "match": {
       "bytes_sha256": "3d5b0ead7d0a9ec0c62c15be072ea0597cbfec17fcad10329e97f509eec2d8c2",
-      "inputs_sha256": "e6d342b7df6ba5fdf4f980ba6d5be3e852a3f222f9a83e7017b837e01f8dbc3b"
+      "inputs_sha256": "8f437c10e648ddb629b67ec18ea62a137877173d766ddd7bf08c94d77294103e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -238,17 +238,17 @@
     "offset": 6361808,
     "size": 13,
     "inputs": [
-      "src/campaign_tree_range_helpers.c",
-      "src/campaign_word.h"
+      "src/campaign/ubi/tree_range_helpers.c",
+      "src/campaign/core/word.h"
     ],
     "rebuilt_symbol": "@copy_6112d0@8",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_range_helpers.obj src/campaign_tree_range_helpers.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_range_helpers.obj src/campaign/ubi/tree_range_helpers.c",
     "identification": "Direct call at RVA 0x610d99 in the independently delineated retail function at RVA 0x610d10. The complete 13-byte function copies one word and returns the output pointer.",
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "9c375493fe6e8516cd7ebdc429fa91c81045e81d62b4225dc8b83f1e3b160f39",
-      "inputs_sha256": "ea2eeec43d9d28e1001d18504fa43032d53a88ba4d8cdc4506749c3114d35026"
+      "inputs_sha256": "9ded66d2a57d2290b11c48cda6e1120e1a63825bf5490aafc7c3d6529ff7fa62"
     }
   },
   {
@@ -256,17 +256,17 @@
     "offset": 6362416,
     "size": 13,
     "inputs": [
-      "src/campaign_tree_range_helpers.c",
-      "src/campaign_word.h"
+      "src/campaign/ubi/tree_range_helpers.c",
+      "src/campaign/core/word.h"
     ],
     "rebuilt_symbol": "@copy_611530@8",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_range_helpers.obj src/campaign_tree_range_helpers.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_range_helpers.obj src/campaign/ubi/tree_range_helpers.c",
     "identification": "Direct call at RVA 0x6114aa in the independently delineated retail function at RVA 0x611470. The complete 13-byte function copies one word and returns the output pointer.",
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "9c375493fe6e8516cd7ebdc429fa91c81045e81d62b4225dc8b83f1e3b160f39",
-      "inputs_sha256": "768d3091fe38260570fa0af4b166feeeb7fb6faefcfc5d14b60da5769219ba3d"
+      "inputs_sha256": "64570651d61bbd045c1510f0374b466d1712091efec2ae3cfebe79609e5abb55"
     }
   },
   {
@@ -274,12 +274,12 @@
     "size": 13,
     "offset": 6362464,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@release_block_611560@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_739a40@4": {
         "va": 285448768,
@@ -289,7 +289,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x739a40. Forwards the allocation pointer and returns while discarding both incoming stack arguments.",
     "match": {
       "bytes_sha256": "39b5c34499c76c1aa6006b369b8fc3897a115483e16ceb79879c3ec0ef181f06",
-      "inputs_sha256": "1abd91e3c4ce49f6ab750c098f54f9fa624ab09db18a8354f6a287d71f3d5fd9"
+      "inputs_sha256": "daa93232d8b8685094bde74c96c3c17ec6659cc6c48173cc40b67d0bf8753a93"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -306,10 +306,10 @@
     "size": 38,
     "rebuilt_symbol": "?Unk_10f12630@UnkType_10f12630@@QAE_NPAEH@Z",
     "inputs": [
-      "src/campaign_leaf_612630.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_612630.obj src/campaign_leaf_612630.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f12630 (VC6 object): calls a sibling method with the constant 0x4e, then returns whether a second sibling method, called with 0x4e and its own two arguments, returns true. Class, method and parameter names invented.",
     "link_bindings": {
       "?Unk_10f11610@UnkType_10f12630@@QAEXH@Z": {
@@ -324,7 +324,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "11db2acc3687c4dae90717600236692392ce691e7c2082ac0c69d709cb1913fc",
-      "inputs_sha256": "2ce9afbc6f4e1cc759b67738ac5e265c30dc9625901a535b84d88fc76b9462b5"
+      "inputs_sha256": "26ec7dbc64edac6bb56aa9cf6e793fb3af9b79c7d515b6abbb52e0c7bb5f05b2"
     }
   },
   {
@@ -333,10 +333,10 @@
     "size": 44,
     "rebuilt_symbol": "?Unk_10f12ee0@UnkType_10f12ee0@@QAE_NPAEH@Z",
     "inputs": [
-      "src/campaign_leaf_612ee0.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_612ee0.obj src/campaign_leaf_612ee0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f12ee0 (VC6 object): calls a sibling method with the constant 0x85, then returns whether a second sibling method, called with 0x85 and its own two arguments, returns true. Class, method and parameter names invented.",
     "link_bindings": {
       "?Unk_10f11610@UnkType_10f12ee0@@QAEXH@Z": {
@@ -351,7 +351,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "54aec332eef28b18af216266a48055f794221505b3be71ab5893e2734445a3ef",
-      "inputs_sha256": "8652a28d679e63f2a0404aaedaefca3f9c36919e94254f627dd316e1b5469d81"
+      "inputs_sha256": "3f8ac75335c676f275b0de7a1a8dabb41fb94528c9dc1d42f6abc642bc3376c7"
     }
   },
   {
@@ -360,10 +360,10 @@
     "size": 38,
     "rebuilt_symbol": "?Unk_10f12f10@UnkType_10f12f10@@QAE_NPAEH@Z",
     "inputs": [
-      "src/campaign_leaf_612f10.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_612f10.obj src/campaign_leaf_612f10.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f12f10 (VC6 object): calls a sibling method with the constant 0x51, then returns whether a second sibling method, called with 0x51 and its own two arguments, returns true. Class, method and parameter names invented.",
     "link_bindings": {
       "?Unk_10f11610@UnkType_10f12f10@@QAEXH@Z": {
@@ -378,7 +378,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "0fc42aa742e1cff2f7f4354288aa02c64cb8b7e8a64910ade4070c36244f7094",
-      "inputs_sha256": "d28c97f7d4ef2b5e97efb6dfe13e74a60966bc6f92cf611634a856326e808e8a"
+      "inputs_sha256": "47836d691d060369be865d197643c9880e5975c55389c6b4370060b2b4f354fc"
     }
   },
   {
@@ -387,10 +387,10 @@
     "size": 58,
     "rebuilt_symbol": "?Unk_10f13640@UnkType_10f13640@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_613640.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_613640.obj src/campaign_leaf_613640.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f13640 (VC6 object): fills 2 locals through the method at VA 0x10f12630 and, when it returns true, passes them to virtual slot 0 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f12630@UnkType_10f13640@@QAE_NPAH0@Z": {
@@ -401,7 +401,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "33db10db1720bf9f9b5f12950a14b5036e6f5940cc7ab6f6aaa1dc439f705aba",
-      "inputs_sha256": "7e7afd5d2de846b628781efc07c2823a06a34813918eb6acb74e0d1204707e59"
+      "inputs_sha256": "3865d2d6a591a599c3cfdf4198a924a395f2da51789b31f62324a07ea5a55e86"
     }
   },
   {
@@ -410,10 +410,10 @@
     "size": 69,
     "rebuilt_symbol": "?Unk_10f13770@UnkType_10f13770@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_613770.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_613770.obj src/campaign_leaf_613770.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f13770 (VC6 object): fills 3 locals through the method at VA 0x10f12810 and, when it returns true, passes them to virtual slot 8 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f12810@UnkType_10f13770@@QAE_NPAH0PAUUnkType_10f13770_Third@@@Z": {
@@ -424,7 +424,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "a710d4bd2aa4e46be82ad57c494f6e26b125f38700b50b3f976ef3eb01b6c4cf",
-      "inputs_sha256": "925061fa89bfde72d9a51387680fe1cb027f3dea84d0e4b7b947431c64d7452e"
+      "inputs_sha256": "5bf956e24dac9e81145785c60c16bc778718c6b27968d1df24d026998f09386b"
     }
   },
   {
@@ -433,10 +433,10 @@
     "size": 69,
     "rebuilt_symbol": "?Unk_10f13820@UnkType_10f13820@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_613820.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_613820.obj src/campaign_leaf_613820.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f13820 (VC6 object): fills 3 locals through the method at VA 0x10f12ca0 and, when it returns true, passes them to virtual slot 10 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f12ca0@UnkType_10f13820@@QAE_NPAH0PAUUnkType_10f13820_Third@@@Z": {
@@ -447,7 +447,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "0615642a582e6c7998bf88fa9d8efb9e8de3c64d331ff86e6fb850edfa5a578c",
-      "inputs_sha256": "e976fd9b085d8e45f55851d7ad24489b15b4378a0504c7e99936c827122d3e70"
+      "inputs_sha256": "ffca7137c9f3005bda7cd8c77176c9f4cef6adc7e0010a1c3b1739c67b02b3a6"
     }
   },
   {
@@ -456,10 +456,10 @@
     "size": 59,
     "rebuilt_symbol": "?Unk_10f13870@UnkType_10f13870@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_613870.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_613870.obj src/campaign_leaf_613870.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f13870 (VC6 object): fills 2 locals through the method at VA 0x10f12ee0 and, when it returns true, passes them to virtual slot 11 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f12ee0@UnkType_10f13870@@QAE_NPAH0@Z": {
@@ -470,7 +470,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "0a5887580877eca98993dc8ed57904247d8481b45e6065252244762616f5814d",
-      "inputs_sha256": "a5fdfce18e4af879b4b6ee6b943175ad6ee92155a23d0c0ccc1c9366f1a1a47b"
+      "inputs_sha256": "0502457e7357bcbfc38b62b5d252679c7a309c9b5e2c091b14b3286a0148082b"
     }
   },
   {
@@ -479,10 +479,10 @@
     "size": 59,
     "rebuilt_symbol": "?Unk_10f138b0@UnkType_10f138b0@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_6138b0.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_6138b0.obj src/campaign_leaf_6138b0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f138b0 (VC6 object): fills 2 locals through the method at VA 0x10f12f10 and, when it returns true, passes them to virtual slot 12 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f12f10@UnkType_10f138b0@@QAE_NPAH0@Z": {
@@ -493,7 +493,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "f82366ccddefb9c20461d77015e3e61f09234ee02765a45f755d8c78c7920823",
-      "inputs_sha256": "f46bf51f1eff77799002d7384dc4143859ff61ce12b35515537841dd172e4ecd"
+      "inputs_sha256": "37780046109217f672006bcb528d25604fb90abe3949af5aa2236facba6e0842"
     }
   },
   {
@@ -502,10 +502,10 @@
     "size": 108,
     "rebuilt_symbol": "?Unk_10f138f0@UnkType_10f138f0@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_6138f0.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_6138f0.obj src/campaign_leaf_6138f0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f138f0 (VC6 object): fills 6 locals through the method at VA 0x10f12f40 and, when it returns true, passes them to virtual slot 13 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f12f40@UnkType_10f138f0@@QAE_NPAUUnkType_10f138f0_First@@PAHPAUUnkType_10f138f0_Third@@11PAUUnkType_10f138f0_Sixth@@@Z": {
@@ -516,7 +516,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "4939c7ef727db34e110f113510453e101149703a9188c1c25c7c862b7503f09a",
-      "inputs_sha256": "7f04d3e16a4a21f057353e7a3c1cefd92bb94ceed42d8cb296c12631cc9eac1d"
+      "inputs_sha256": "52544ce658b1e4b16bedb8d5aff867d6897c99efd9cfa9c7b77588af12825e96"
     }
   },
   {
@@ -525,10 +525,10 @@
     "size": 98,
     "rebuilt_symbol": "?Unk_10f13960@UnkType_10f13960@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_613960.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_613960.obj src/campaign_leaf_613960.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f13960 (VC6 object): fills 5 locals through the method at VA 0x10f13070 and, when it returns true, passes them to virtual slot 14 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f13070@UnkType_10f13960@@QAE_NPAH0PAUUnkType_10f13960_Third@@0PAUUnkType_10f13960_Fifth@@@Z": {
@@ -539,7 +539,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "125548cf66937874b1d829bfa9e69c827e3a17479a5ec691eb5b74d29d450cd8",
-      "inputs_sha256": "af70449d35dea724dc3d141516fdb2dfcb35e98ed94638c0b9da2d8c5f95ef30"
+      "inputs_sha256": "7f033ed4401dafe11b8a33a0c58610f8ec41453b9580a6ec20fdbe2a969db6da"
     }
   },
   {
@@ -548,10 +548,10 @@
     "size": 98,
     "rebuilt_symbol": "?Unk_10f139d0@UnkType_10f139d0@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_6139d0.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_6139d0.obj src/campaign_leaf_6139d0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f139d0 (VC6 object): fills 5 locals through the method at VA 0x10f13290 and, when it returns true, passes them to virtual slot 15 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f13290@UnkType_10f139d0@@QAE_NPAH0PAUUnkType_10f139d0_Third@@PAUUnkType_10f139d0_Fourth@@PAUUnkType_10f139d0_Fifth@@@Z": {
@@ -562,7 +562,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "62f54711e7e00f27d46dc838bc7890be4b0f4e857b09edf1acd30dbd02da1cde",
-      "inputs_sha256": "968c86aa5e40130b69a47c2d5f71e3ff023446564f1d86c2fd67a1929827e1f0"
+      "inputs_sha256": "b957b91104a6aeba5721c487180be415a87704199eac28c1ef6563070b807ec8"
     }
   },
   {
@@ -571,10 +571,10 @@
     "size": 59,
     "rebuilt_symbol": "?Unk_10f14350@UnkType_10f14350@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_614350.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_614350.obj src/campaign_leaf_614350.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f14350 (VC6 object): fills 2 locals through the method at VA 0x10f13e50 and, when it returns true, passes them to virtual slot 3 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f13e50@UnkType_10f14350@@QAE_NPAHPAUUnkType_10f14350_Second@@@Z": {
@@ -585,7 +585,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "b45cae285d4d2f96419ab40a83fe6a3d7b0334f5f58535cd3a232555eeacdbf4",
-      "inputs_sha256": "871c0453e0d358eba3f621e99f05c324e8866cd819315eea9d550b4c7a7db5d6"
+      "inputs_sha256": "adebca3ab73ff157f5d254b3344eb5a1120d58e9e29c6b9a7a7d16248e1a2960"
     }
   },
   {
@@ -594,10 +594,10 @@
     "size": 59,
     "rebuilt_symbol": "?Unk_10f14390@UnkType_10f14390@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_614390.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_614390.obj src/campaign_leaf_614390.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f14390 (VC6 object): fills 2 locals through the method at VA 0x10f14080 and, when it returns true, passes them to virtual slot 4 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f14080@UnkType_10f14390@@QAE_NPAHPAUUnkType_10f14390_Second@@@Z": {
@@ -608,7 +608,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "c0ee68196a9e2878365204f9764ebba854fb7183072aade562d8d12cb1a5c2b6",
-      "inputs_sha256": "d6d6be56862b361d421016c758e0e7000805e681b4a535ea4f25452f5bc40196"
+      "inputs_sha256": "e6f923d0415a7d3c57752ccdb2059c7b9abe7b3249fc4da002dc5eef10042929"
     }
   },
   {
@@ -617,10 +617,10 @@
     "size": 41,
     "rebuilt_symbol": "?Unk_10f143d0@UnkType_10f143d0@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_6143d0.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_6143d0.obj src/campaign_leaf_6143d0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f143d0 (VC6 object): fills 1 locals through the method at VA 0x10f142a0 and, when it returns true, passes them to virtual slot 5 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f142a0@UnkType_10f143d0@@QAE_NPAH@Z": {
@@ -631,7 +631,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "fce9af749f526b719e967b8254bf26c5d5d1741d605acc555d6073e6088469f3",
-      "inputs_sha256": "37b91931f9fc5258c68651ec81f7fa010782ff5e9b3798adf5a6db6349c632d6"
+      "inputs_sha256": "9374cdd48cf68b915f4dfb924bf8edbc31d2eae3df7b5fdcbaf44dd78d6a4a48"
     }
   },
   {
@@ -640,10 +640,10 @@
     "size": 47,
     "rebuilt_symbol": "?Unk_10f14400@UnkType_10f14400@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_614400.cpp"
+      "src/campaign/ubi/friends_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_614400.obj src/campaign_leaf_614400.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/friends_client.obj src/campaign/ubi/friends_client.cpp",
     "identification": "Thiscall method at VA 0x10f14400 (VC6 object): fills 1 locals through the method at VA 0x10f14310 and, when it returns true, passes them to virtual slot 6 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f14310@UnkType_10f14400@@QAE_NPAUUnkType_10f14400_First@@@Z": {
@@ -654,7 +654,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "959c4127a2d5d39e478acc58ef2720985f27fbf9614570f2122fb67aa59ff6dc",
-      "inputs_sha256": "035456d02844ee2f5d06873e13839e430bd2c682a1da9f7ba4f54efeea51be30"
+      "inputs_sha256": "6612136d8c0887342a67db8592a1e6fca0e663be7f1cd05e5506920bfa199565"
     }
   },
   {
@@ -663,10 +663,10 @@
     "size": 21,
     "rebuilt_symbol": "?Unk_10f14750@UnkType_10f14750@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_614750.cpp"
+      "src/campaign/ubi/account_client_calls.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_614750.obj src/campaign_leaf_614750.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/account_client_calls.obj src/campaign/ubi/account_client_calls.cpp",
     "identification": "Thiscall method at VA 0x10f14750: returns false when the pointer at 0x08 is null, otherwise whether the method at VA 0x10f10960 on it returns true. The class and method names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -684,7 +684,7 @@
     },
     "match": {
       "bytes_sha256": "1ff39e22e8358fee82a1e4eedbd43b2fb8ea1902f7a6c229ab5d027279677cd9",
-      "inputs_sha256": "dc5680ddd52a806171b3629e488ab3514d87e5f38d601e4d1e4822163d4d9e87"
+      "inputs_sha256": "ef4740817b8c49b84bf8793f2ce25ded10960a6cc392276620801d4b696ec957"
     }
   },
   {
@@ -693,10 +693,10 @@
     "size": 152,
     "rebuilt_symbol": "?Unk_10f15340@UnkType_10f15340@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_615340.cpp"
+      "src/campaign/ubi/account_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_615340.obj src/campaign_leaf_615340.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/account_client.obj src/campaign/ubi/account_client.cpp",
     "identification": "Thiscall method at VA 0x10f15340 (VC6 object): fills 9 locals through the method at VA 0x10f15610 and, when it returns true, passes them to virtual slot 0 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f15610@UnkType_10f15340@@QAE_NPAHPAUUnkType_10f15340_Second@@PAUUnkType_10f15340_Third@@PAUUnkType_10f15340_Fourth@@PAUUnkType_10f15340_Fifth@@PAUUnkType_10f15340_Sixth@@PAUUnkType_10f15340_Seventh@@PAUUnkType_10f15340_Eighth@@0@Z": {
@@ -707,7 +707,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "4f9fc51938556dc2ba323bcfbdd950e15c8848c2fee5e9db36ad9a80b5f05b8d",
-      "inputs_sha256": "9c8a74b038f8ce160e1fb5b31523bf0c96e5c0cd82fb1ed1386c8f6a7d58fc53"
+      "inputs_sha256": "8b1497cd43a17e07ed4950355ba6fee71df102ebdd21605319e5ca4dd8c14c32"
     }
   },
   {
@@ -716,10 +716,10 @@
     "size": 88,
     "rebuilt_symbol": "?Unk_10f153e0@UnkType_10f153e0@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_6153e0.cpp"
+      "src/campaign/ubi/account_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_6153e0.obj src/campaign_leaf_6153e0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/account_client.obj src/campaign/ubi/account_client.cpp",
     "identification": "Thiscall method at VA 0x10f153e0 (VC6 object): fills 4 locals through the method at VA 0x10f15850 and, when it returns true, passes them to virtual slot 1 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f15850@UnkType_10f153e0@@QAE_NPAHPAUUnkType_10f153e0_Value1@@00@Z": {
@@ -730,7 +730,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "b9312ecf7235b3079b27c3e0e4cc02df478b10985e5fdc88f7335303fc07fa45",
-      "inputs_sha256": "c0368056ef4508f06569d379781b22dd211f31f453ce00701a536b16199b46ea"
+      "inputs_sha256": "5c58b80e703bf2d4ceb7de6d2a4fcfee9540d0742d5c8f208bc0932879e5df83"
     }
   },
   {
@@ -739,10 +739,10 @@
     "size": 59,
     "rebuilt_symbol": "?Unk_10f15480@UnkType_10f15480@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_615480.cpp"
+      "src/campaign/ubi/account_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_615480.obj src/campaign_leaf_615480.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/account_client.obj src/campaign/ubi/account_client.cpp",
     "identification": "Thiscall method at VA 0x10f15480 (VC6 object): fills 2 locals through the method at VA 0x10f15aa0 and, when it returns true, passes them to virtual slot 3 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f15aa0@UnkType_10f15480@@QAE_NPAH0@Z": {
@@ -753,7 +753,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "05f125f86b4a8798c31d219df93595ac8bf0da679daa0755a5f8ba9f2a5b1194",
-      "inputs_sha256": "2e989c4f8f53f539b54db970f8c1e699cc8583ba88480ed3c3bfdf0d298ee791"
+      "inputs_sha256": "0b6f8b5cbc0b60d9061c6f30c67d2be03f48e8d67dc2fad9c1f1521a62854811"
     }
   },
   {
@@ -762,10 +762,10 @@
     "size": 68,
     "rebuilt_symbol": "?Unk_10f154c0@UnkType_10f154c0@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_6154c0.cpp"
+      "src/campaign/ubi/account_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_6154c0.obj src/campaign_leaf_6154c0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/account_client.obj src/campaign/ubi/account_client.cpp",
     "identification": "Thiscall method at VA 0x10f154c0 (VC6 object): fills 2 locals through the method at VA 0x10f15ad0 and, when it returns true, passes them to virtual slot 4 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f15ad0@UnkType_10f154c0@@QAE_NPAHPAUUnkType_10f154c0_Second@@@Z": {
@@ -776,7 +776,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "9224f963de47f19aac3fcb4f2c64a584eb3e51cde9926809d2fb6cb2ceb34a95",
-      "inputs_sha256": "7a1eb1be426ada95d5def8de4bde655ebac1be70fc7c1a3e8503358ba5ea5c22"
+      "inputs_sha256": "4e2287ed8259a7796471b747c3ebb07d9e6d003a1f13436b5236077295e449aa"
     }
   },
   {
@@ -785,10 +785,10 @@
     "size": 59,
     "rebuilt_symbol": "?Unk_10f15510@UnkType_10f15510@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_615510.cpp"
+      "src/campaign/ubi/account_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_615510.obj src/campaign_leaf_615510.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/account_client.obj src/campaign/ubi/account_client.cpp",
     "identification": "Thiscall method at VA 0x10f15510 (VC6 object): fills 2 locals through the method at VA 0x10f15b50 and, when it returns true, passes them to virtual slot 6 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f15b50@UnkType_10f15510@@QAE_NPAH0@Z": {
@@ -799,7 +799,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "3b7c7877621e09290e44c718a4c794a09895816581d90afb406d12313674bc11",
-      "inputs_sha256": "b0688c3f7a095c5799a3af0231c91ef341cb20dbab3b76dac51c64cf2e9e1deb"
+      "inputs_sha256": "ab7256ed649b1aa4f4cad534e6f7110e422d1bb250adffc091eb7e859f35ccee"
     }
   },
   {
@@ -808,10 +808,10 @@
     "size": 59,
     "rebuilt_symbol": "?Unk_10f15550@UnkType_10f15550@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_615550.cpp"
+      "src/campaign/ubi/account_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_615550.obj src/campaign_leaf_615550.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/account_client.obj src/campaign/ubi/account_client.cpp",
     "identification": "Thiscall method at VA 0x10f15550 (VC6 object): fills 2 locals through the method at VA 0x10f15b80 and, when it returns true, passes them to virtual slot 7 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f15b80@UnkType_10f15550@@QAE_NPAH0@Z": {
@@ -822,7 +822,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "87e069b43ea3c57310d707151485654f98747d2cc67e071fd225865daa3c8f55",
-      "inputs_sha256": "9ee00edfcbf65b826b8f13d8b513c6e1558f3b3aeb8d61425f17579a324904bf"
+      "inputs_sha256": "89496a604d3059d3bce72f26b9d7a2eaf9a8d94e86ccc1021c885006567aa647"
     }
   },
   {
@@ -831,10 +831,10 @@
     "size": 94,
     "rebuilt_symbol": "?Unk_10f15590@UnkType_10f15590@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_615590.cpp"
+      "src/campaign/ubi/account_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_615590.obj src/campaign_leaf_615590.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/account_client.obj src/campaign/ubi/account_client.cpp",
     "identification": "Thiscall method at VA 0x10f15590 (VC6 object): fills 4 locals through the method at VA 0x10f15bb0 and, when it returns true, passes them to virtual slot 8 of the object at 0x10. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f15bb0@UnkType_10f15590@@QAE_NPAHPAUUnkType_10f15590_Second@@PAUUnkType_10f15590_Third@@0@Z": {
@@ -845,7 +845,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "d6e0bb0c4a67289570ebcc5992b48286f4b7125160a04d79588c903f1acfc0d0",
-      "inputs_sha256": "761a72cbfa3df0f9d787f0a63fd9b2a74e10c4b6aab6d191fec78c2384c2c4b4"
+      "inputs_sha256": "229abe5beb1be45c6923b0c847ab12f35a785ef0446174bcaa1ad01273972bad"
     }
   },
   {
@@ -854,10 +854,10 @@
     "size": 22,
     "rebuilt_symbol": "?Unk_10f155f0@UnkType_10f155f0@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_6155f0.cpp"
+      "src/campaign/ubi/account_client_calls.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_6155f0.obj src/campaign_leaf_6155f0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/account_client_calls.obj src/campaign/ubi/account_client_calls.cpp",
     "identification": "Thiscall method at VA 0x10f155f0: calls the method at VA 0x10f14470 with -1, then the sixth virtual method of the object at 0x10, and returns true. The class and method names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -875,7 +875,7 @@
     },
     "match": {
       "bytes_sha256": "725a8e45dea1eeea391c1b716999219cc8cd24e9f40d706d735daa25126d7a92",
-      "inputs_sha256": "44583b86253d1cea80aab64205619cb0cb7185f7a37c06c60befdfc585cddb5f"
+      "inputs_sha256": "a79b3d1240111c9d0e0335fef1d02f964386907316dedd2f4f169df791c225ae"
     }
   },
   {
@@ -884,10 +884,10 @@
     "size": 38,
     "rebuilt_symbol": "?Unk_10f15a70@UnkType_10f15a70@@QAE_NPAEH@Z",
     "inputs": [
-      "src/campaign_leaf_615a70.cpp"
+      "src/campaign/ubi/account_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_615a70.obj src/campaign_leaf_615a70.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/account_client.obj src/campaign/ubi/account_client.cpp",
     "identification": "Thiscall method at VA 0x10f15a70 (VC6 object): calls a sibling method with the constant 0x66, then returns whether a second sibling method, called with 0x66 and its own two arguments, returns true. Class, method and parameter names invented.",
     "link_bindings": {
       "?Unk_10f14470@UnkType_10f15a70@@QAEXH@Z": {
@@ -902,7 +902,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "ee623eb16e5a2e69a2a9e2c595fb7a4022e673938a2f192b9ec58d2924feb0b5",
-      "inputs_sha256": "2653ed04bfc93c4484b631433b477429676922e6d583fc887fcad4cfb3857869"
+      "inputs_sha256": "a23be700ac86d2667dc1542ab803039b97a1d26e20f5ccf3511b130fbf29f05a"
     }
   },
   {
@@ -911,10 +911,10 @@
     "size": 38,
     "rebuilt_symbol": "?Unk_10f15aa0@UnkType_10f15aa0@@QAE_NPAEH@Z",
     "inputs": [
-      "src/campaign_leaf_615aa0.cpp"
+      "src/campaign/ubi/account_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_615aa0.obj src/campaign_leaf_615aa0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/account_client.obj src/campaign/ubi/account_client.cpp",
     "identification": "Thiscall method at VA 0x10f15aa0 (VC6 object): calls a sibling method with the constant 0x4d, then returns whether a second sibling method, called with 0x4d and its own two arguments, returns true. Class, method and parameter names invented.",
     "link_bindings": {
       "?Unk_10f14470@UnkType_10f15aa0@@QAEXH@Z": {
@@ -929,7 +929,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "ce5558a94c70a74f3de9ea7e6bc5828a67f86ab59eb4e4ad5637f371d0990777",
-      "inputs_sha256": "0b6ec3afdb6fdcdc75a1f8c8f9ed46df80a467b5bdb11814c029fc3fdad25e29"
+      "inputs_sha256": "f45ae1798568dd78024138e4ddbc70d1d90a9ecda604c5f7a74ef04d2f525458"
     }
   },
   {
@@ -938,10 +938,10 @@
     "size": 38,
     "rebuilt_symbol": "?Unk_10f15b50@UnkType_10f15b50@@QAE_NPAEH@Z",
     "inputs": [
-      "src/campaign_leaf_615b50.cpp"
+      "src/campaign/ubi/account_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_615b50.obj src/campaign_leaf_615b50.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/account_client.obj src/campaign/ubi/account_client.cpp",
     "identification": "Thiscall method at VA 0x10f15b50 (VC6 object): calls a sibling method with the constant 0x01, then returns whether a second sibling method, called with 0x01 and its own two arguments, returns true. Class, method and parameter names invented.",
     "link_bindings": {
       "?Unk_10f14470@UnkType_10f15b50@@QAEXH@Z": {
@@ -956,7 +956,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "1b565f5e77e965590fcaed4bd149175a831baa2fe6e7be9b1a976ef6b95328bb",
-      "inputs_sha256": "156d60a96c79511f5c0a6a877e19129916563eccce15662a9cbb7783729217c1"
+      "inputs_sha256": "9cea0a54504cf4e3163c2462ac9890d0e4abacfc1d39e2a976eecf4190d41ce2"
     }
   },
   {
@@ -965,10 +965,10 @@
     "size": 38,
     "rebuilt_symbol": "?Unk_10f15b80@UnkType_10f15b80@@QAE_NPAEH@Z",
     "inputs": [
-      "src/campaign_leaf_615b80.cpp"
+      "src/campaign/ubi/account_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_615b80.obj src/campaign_leaf_615b80.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/account_client.obj src/campaign/ubi/account_client.cpp",
     "identification": "Thiscall method at VA 0x10f15b80 (VC6 object): calls a sibling method with the constant 0x62, then returns whether a second sibling method, called with 0x62 and its own two arguments, returns true. Class, method and parameter names invented.",
     "link_bindings": {
       "?Unk_10f14470@UnkType_10f15b80@@QAEXH@Z": {
@@ -983,7 +983,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "2b0210c1ec545456a439a84a0b5dffc5fdf65dbc03d835a5fc7d851982716e82",
-      "inputs_sha256": "2f36305e0785ce4ebacc34fb3c53e6833d262351a8363c2a459bf76ec9e68a9b"
+      "inputs_sha256": "632972fa48bdf51e7c4574b2e4b0088d4cc3a80f2ad479bec00b33a595785aae"
     }
   },
   {
@@ -991,22 +991,22 @@
     "size": 48,
     "offset": 6381360,
     "inputs": [
-      "src/campaign_sentinel_list_cleanup.c",
-      "src/campaign_list_link.h"
+      "src/campaign/ubi/list_destroy.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@destroy_list_615f30@4",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /G5 /Gy /c /Folocal/campaign_sentinel_list_cleanup.obj src/campaign_sentinel_list_cleanup.c",
+    "build_command": "cl /nologo /O2 /G5 /Gy /c /Folocal/list_destroy.obj src/campaign/ubi/list_destroy.c",
     "link_bindings": {
       "_release_739a40@4": {
         "va": 285448768,
         "basis": "Same heap release routine called for every node and the sentinel."
       }
     },
-    "identification": "Indexed circular list destructor releases each node followed by its sentinel. The full compiler contribution includes two trailing alignment NOPs after the return. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. SentinelCleanupList is an analyst-invented local name for the wrapper holding the sentinel link.",
+    "identification": "Indexed circular list destructor releases each node followed by its sentinel. The full compiler contribution includes two trailing alignment NOPs after the return. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. SentinelCleanupList is an analyst-invented local name for the wrapper holding the sentinel link.",
     "match": {
       "bytes_sha256": "51ab09c3f34fe86a518b6ae6a660a126dd589429dab3eaabe8ad6ca4e4feadc3",
-      "inputs_sha256": "92448d3a25e264507ff61dfd08fd778d5419c01b1abfe3add09e863090efa412"
+      "inputs_sha256": "bd2ec491afbf783c47f473f161c8a27391ae67856f5d8dab17906cd4f9c731a2"
     }
   },
   {
@@ -1056,17 +1056,17 @@
     "offset": 6391376,
     "size": 13,
     "inputs": [
-      "src/campaign_tree_range_helpers.c",
-      "src/campaign_word.h"
+      "src/campaign/ubi/tree_range_helpers.c",
+      "src/campaign/core/word.h"
     ],
     "rebuilt_symbol": "@copy_618650@8",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_range_helpers.obj src/campaign_tree_range_helpers.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_range_helpers.obj src/campaign/ubi/tree_range_helpers.c",
     "identification": "Direct call at RVA 0x6166fd in the independently delineated retail function at RVA 0x616570. The complete 13-byte function copies one word and returns the output pointer.",
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "9c375493fe6e8516cd7ebdc429fa91c81045e81d62b4225dc8b83f1e3b160f39",
-      "inputs_sha256": "c777a73a630686c9f0df5265729056a114e417d8c1d4e7d03da75e2636752d37"
+      "inputs_sha256": "2a86dcad30f1c6ad8b1e96204d9c5e673b62eaf9c89b9558ce41bdf82037d3b9"
     }
   },
   {
@@ -1074,12 +1074,12 @@
     "size": 13,
     "offset": 6391888,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@release_block_618850@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_739a40@4": {
         "va": 285448768,
@@ -1089,7 +1089,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x739a40. Forwards the allocation pointer and returns while discarding both incoming stack arguments.",
     "match": {
       "bytes_sha256": "a7e6af859eb8421252311307850aeb59e0061bcd4db60fabe194a2831224caf1",
-      "inputs_sha256": "6d9724090e81c7bfbf4dc2cf836bd7e6215cb0e2b74d949f095bf6c66176f8d0"
+      "inputs_sha256": "6c69f44f5d93d2ed68157b09c691202c5126bda579706eff737753cb08afe583"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1105,12 +1105,12 @@
     "size": 13,
     "offset": 6391952,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@release_block_618890@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_739a40@4": {
         "va": 285448768,
@@ -1120,7 +1120,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x739a40. Forwards the allocation pointer and returns while discarding both incoming stack arguments.",
     "match": {
       "bytes_sha256": "a8f3ecb996046e61ae03a5e3bf4fcd90305ed7122c32f6d3cc219bff854f218f",
-      "inputs_sha256": "1f7e752a7127ad198855dbc193cc89334ed7387304573fb33c89fc339207b10a"
+      "inputs_sha256": "6292bc1210831d0aa5873cfba040605d838b9daf066b73ac2363a7065b27b710"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1137,11 +1137,11 @@
     "size": 45,
     "coff_alignment": 16,
     "inputs": [
-      "src/campaign_tree_recursive_cleanup.c"
+      "src/campaign/ubi/tree_erase_branch.c"
     ],
     "rebuilt_symbol": "@erase_branch_618a20@8",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_recursive_cleanup.obj src/campaign_tree_recursive_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_erase_branch.obj src/campaign/ubi/tree_erase_branch.c",
     "link_bindings": {
       "@erase_branch_618a20@8": {
         "va": 284264992,
@@ -1155,7 +1155,7 @@
     "identification": "Direct call at retail VA 0x10f166a1. Frees the right subtree recursively and walks the left branch until null. The local type name EraseBranchNode is an analyst-invented label for the linked node traversed while clearing tree branches.",
     "match": {
       "bytes_sha256": "c8c0de19c3939b4879bd293e5f69bd9666d9d28d7bb1d1cced29fdc6ef1badfc",
-      "inputs_sha256": "3dc09fa744c082ad3e428bd59555627faf30a0841332b635ce7190653dfb5b87"
+      "inputs_sha256": "7da10477809af1f83b94c01d7c84f878ee85a8ff8d777a0acc00f18473f12c03"
     }
   },
   {
@@ -1164,11 +1164,11 @@
     "size": 53,
     "coff_alignment": 16,
     "inputs": [
-      "src/campaign_tree_recursive_cleanup.c"
+      "src/campaign/ubi/tree_erase_branch.c"
     ],
     "rebuilt_symbol": "@erase_branch_618a80@8",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_recursive_cleanup.obj src/campaign_tree_recursive_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_erase_branch.obj src/campaign/ubi/tree_erase_branch.c",
     "link_bindings": {
       "@erase_branch_618a80@8": {
         "va": 284265088,
@@ -1186,7 +1186,7 @@
     "identification": "Direct call at retail VA 0x10f15fa8. Frees the right subtree recursively and walks the left branch until null. The local type name EraseBranchNode is an analyst-invented label for the linked node traversed while clearing tree branches.",
     "match": {
       "bytes_sha256": "1b805cda0b4403df7cdf2536625d35f18a663edcb53bd3edf0cb5f437a35cdda",
-      "inputs_sha256": "fb01c79816d698e5e0b54cb49aca7dedfe0762f2e70f9407531ba82bf8dd5ade"
+      "inputs_sha256": "48ad1b8a4b1d5f8845dc117b0df7f152467507df1b7ddae0ebc57fc2827cb160"
     }
   },
   {
@@ -1194,17 +1194,17 @@
     "offset": 6393776,
     "size": 14,
     "inputs": [
-      "src/campaign_tree_positions.c",
-      "src/campaign_color_tree.h",
+      "src/campaign/ubi/tree_positions.c",
+      "src/campaign/containers/color_tree.h",
       "src/campaign_color_node.h"
     ],
     "rebuilt_symbol": "@tree_begin_618fb0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_positions.obj src/campaign_tree_positions.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_positions.obj src/campaign/ubi/tree_positions.c",
     "identification": "Tree routine at RVA 0x618ac0 calls this position accessor at RVA 0x618dab and a tree operation at RVA 0x618f0c. Returns the leftmost node through the supplied iterator. Majority choice, not evidence: the colour tree node is the shared struct ColorNode of campaign_color_node.h (color, parent, left, right); ColorNode is an invented name.",
     "match": {
       "bytes_sha256": "0fb5d965086e7a3a39603d8a0510fc815c9e34148c6de33224b72a8c3b57dcdb",
-      "inputs_sha256": "27fa4b8e5f8f18729ca90dc6dca3b055c995c3d84ee52616169355e9587e09ff"
+      "inputs_sha256": "87821c9412affeb234fbe1ee20590d96622a1f1882d0b999302e61d7845ab9c1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1220,13 +1220,13 @@
     "size": 30,
     "offset": 6393872,
     "inputs": [
-      "src/campaign_nested_heap_cleanup.c",
+      "src/campaign/containers/nested_heap_cleanup.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@delete_members_619010@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_nested_heap_cleanup.obj src/campaign_nested_heap_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/nested_heap_cleanup.obj src/campaign/containers/nested_heap_cleanup.c",
     "link_bindings": {
       "_release_0014a0": {
         "va": 277877920,
@@ -1240,7 +1240,7 @@
     "identification": "Default Ghidra extent. Calls the listed cleanup targets on the receiver or its members before testing the flag and releasing the receiver through heap slot two.",
     "match": {
       "bytes_sha256": "a5e3375dac3b9c9c051ea20b0ae786fc64bb13a4e099b1f9b24b675bdd3853c5",
-      "inputs_sha256": "94f425f1fc2292db504bc271a05b658eaf947f9b8e57457d6fab0fc0f45ff35a"
+      "inputs_sha256": "ea0ad3895f44c496d9cd6281a2df5d504dc1dd74d74d3ca2d04e469fa3e24202"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1256,12 +1256,12 @@
     "size": 46,
     "offset": 6393936,
     "inputs": [
-      "src/campaign_linked_node_copy.c",
-      "src/linked_node_copy.h"
+      "src/campaign/ubi/tree_node_copy.c",
+      "src/campaign/ubi/tree_node_copy.h"
     ],
     "rebuilt_symbol": "@make_node_619050@8",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_linked_node_copy.obj src/campaign_linked_node_copy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_node_copy.obj src/campaign/ubi/tree_node_copy.c",
     "link_bindings": {
       "_allocate_node@4": {
         "va": 285448704,
@@ -1272,7 +1272,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "086e1a56444ebbb86da77b0929b37bbeeb6b9c55fadb997204c381214f5e3d93",
-      "inputs_sha256": "1b05ba581b4c329b7db29edf60f5c4c29076c8f79e7dbf183b27b2f0db54d714"
+      "inputs_sha256": "2bcfaed25b38af46bf0d4e5bf70bb504c0946c962c3307cc3525d3b1866e9ba7"
     }
   },
   {
@@ -1281,12 +1281,12 @@
     "size": 450,
     "coff_alignment": 16,
     "inputs": [
-      "src/campaign_tree_insert_rebalance.c",
+      "src/campaign/ubi/tree_insert.c",
       "src/linked_tree_insert.h"
     ],
     "rebuilt_symbol": "@insert_node_619080@24",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_insert_rebalance.obj src/campaign_tree_insert_rebalance.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_insert.obj src/campaign/ubi/tree_insert.c",
     "link_bindings": {
       "@make_node_619050@8": {
         "va": 284266576,
@@ -1304,7 +1304,7 @@
     "identification": "Direct call at retail VA 0x10f16c32. Inserts an unsigned 16-bit key using placement hints, updates root and extreme links, then recolors and rotates the tree. The local type names InsertTreeKey, InsertTreeNode, InsertTree, InsertTreePosition, and InsertTreeArgs are analyst-invented labels for the key storage, red-black tree node, head/count wrapper, output node position, and insertion argument bundle.",
     "match": {
       "bytes_sha256": "878d37f1341600d1d1bf4f34f6d054317ebd968f96bff1e296d1f3da78f3a689",
-      "inputs_sha256": "fb90f284e9002735c77bf3bd728334d34e4a10c3654030f584d2911a010228b9"
+      "inputs_sha256": "97bef036bbea5b531790d8bb222ebb38dc6aab44f8fd94f4ea64021669fbb23d"
     }
   },
   {
@@ -1313,12 +1313,12 @@
     "size": 450,
     "coff_alignment": 16,
     "inputs": [
-      "src/campaign_tree_insert_rebalance.c",
+      "src/campaign/ubi/tree_insert.c",
       "src/linked_tree_insert.h"
     ],
     "rebuilt_symbol": "@insert_node_619250@24",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_insert_rebalance.obj src/campaign_tree_insert_rebalance.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_insert.obj src/campaign/ubi/tree_insert.c",
     "link_bindings": {
       "@make_node_619640@8": {
         "va": 284268096,
@@ -1336,7 +1336,7 @@
     "identification": "Direct call at retail VA 0x10f18b42. Inserts an unsigned 16-bit key using placement hints, updates root and extreme links, then recolors and rotates the tree. The local type names InsertTreeKey, InsertTreeNode, InsertTree, InsertTreePosition, and InsertTreeArgs are analyst-invented labels for the key storage, red-black tree node, head/count wrapper, output node position, and insertion argument bundle.",
     "match": {
       "bytes_sha256": "54f4535f675c33651c2553085694017335419a5f271224db71eb37ecc60fe5be",
-      "inputs_sha256": "10a5118419ca29d2ef94bf2ea628a64814b5cb49b692a28e173e4bcb03b67847"
+      "inputs_sha256": "a658e0da58d533be2ba57a671b47e9210b4f212bdd7632a9d199da711331d307"
     }
   },
   {
@@ -1345,10 +1345,10 @@
     "size": 83,
     "rebuilt_symbol": "?Unk_10f1a690@UnkType_10f1a690@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_61a690.cpp"
+      "src/campaign/ubi/persistent_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_61a690.obj src/campaign_leaf_61a690.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/persistent_client.obj src/campaign/ubi/persistent_client.cpp",
     "identification": "Thiscall method at VA 0x10f1a690 (VC6 object): fetches a byte and two values through the method at VA 0x10f1a1d0 and, on success, passes them to virtual slot 3 of the object at 0x18. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f1a1d0@UnkType_10f1a690@@QAE_NPADPAH1@Z": {
@@ -1359,7 +1359,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "30da5c80faec51b8bf2400ec5ab38d4032cd442ad8761bfb8bb77ead87d23c92",
-      "inputs_sha256": "e3d3234eb46675f59bb9c87eb55622dd31017c0fa28c53b4172f50e6d4c565e9"
+      "inputs_sha256": "8dd9d2705c99425217c29029e96d5d8d6e15c1ffcd8406a637e0adbf3da9cd7b"
     }
   },
   {
@@ -1368,10 +1368,10 @@
     "size": 83,
     "rebuilt_symbol": "?Unk_10f1b430@UnkType_10f1b430@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_61b430.cpp"
+      "src/campaign/ubi/ladder_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_61b430.obj src/campaign_leaf_61b430.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/ladder_client.obj src/campaign/ubi/ladder_client.cpp",
     "identification": "Thiscall method at VA 0x10f1b430 (VC6 object): fetches a byte (preset to 0x27) and two values through the method at VA 0x10f1b490 and, on success, passes them to virtual slot 0 of the object at 0x20. Class, method and member names invented.",
     "link_bindings": {
       "?Unk_10f1b490@UnkType_10f1b430@@QAE_NPADPAH1@Z": {
@@ -1382,7 +1382,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "48d898476104b91f6430ed1c881e990eae394b890d563e152221a8db5fb5ab42",
-      "inputs_sha256": "c73c9482657e95ce5ee2d115018908321929af7a4d71e8656bca3fd003c2ade9"
+      "inputs_sha256": "072c3cf1b21bbf460d92fb9e3d2f7b5ba295b012344fdd7ac6ea0696de322bb4"
     }
   },
   {
@@ -1390,12 +1390,12 @@
     "size": 33,
     "offset": 6407056,
     "inputs": [
-      "src/campaign_linked_node_copy.c",
-      "src/linked_node_copy.h"
+      "src/campaign/ubi/tree_node_copy.c",
+      "src/campaign/ubi/tree_node_copy.h"
     ],
     "rebuilt_symbol": "@make_node_61c390@8",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_linked_node_copy.obj src/campaign_linked_node_copy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_node_copy.obj src/campaign/ubi/tree_node_copy.c",
     "link_bindings": {
       "_allocate_node@4": {
         "va": 285448704,
@@ -1406,7 +1406,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "097e2f065a3123b69e4769bf187fb3e135d073c4d603bcae4d59774b2f3c67c9",
-      "inputs_sha256": "35da3e2bd635eaf351ff12704c690d9b86864b9e8ba7601275c699df93049c5c"
+      "inputs_sha256": "538f43e5b79c4c73a767efad7281887d312e7e0fcd9d937bd4491a3d1ada82a5"
     }
   },
   {
@@ -1414,12 +1414,12 @@
     "size": 33,
     "offset": 6407104,
     "inputs": [
-      "src/campaign_linked_node_copy.c",
-      "src/linked_node_copy.h"
+      "src/campaign/ubi/tree_node_copy.c",
+      "src/campaign/ubi/tree_node_copy.h"
     ],
     "rebuilt_symbol": "@make_node_61c3c0@8",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_linked_node_copy.obj src/campaign_linked_node_copy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_node_copy.obj src/campaign/ubi/tree_node_copy.c",
     "link_bindings": {
       "_allocate_node@4": {
         "va": 285448704,
@@ -1430,7 +1430,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "354230a62d4e3296f701976d7049de034cf141375c28328533f71df713ea8630",
-      "inputs_sha256": "d560ef723038346557f94d5e6454eaf2db220d511bc6ba5557ecfe626505530e"
+      "inputs_sha256": "ddcdb8d0e556a7a6424815611c537af224971e0c4d9fa5fc83d2eb7f8e1977b9"
     }
   },
   {
@@ -1438,12 +1438,12 @@
     "size": 33,
     "offset": 6407152,
     "inputs": [
-      "src/campaign_linked_node_copy.c",
-      "src/linked_node_copy.h"
+      "src/campaign/ubi/tree_node_copy.c",
+      "src/campaign/ubi/tree_node_copy.h"
     ],
     "rebuilt_symbol": "@make_node_61c3f0@8",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_linked_node_copy.obj src/campaign_linked_node_copy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_node_copy.obj src/campaign/ubi/tree_node_copy.c",
     "link_bindings": {
       "_allocate_node@4": {
         "va": 285448704,
@@ -1454,7 +1454,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "c5789ba44ade69bf0d67cd3933e5db3fe31b069009f1061440acae37c4f5de8d",
-      "inputs_sha256": "7b77dc105d3af23fcde3868040140e8d29f514b39483f34e8128b6760897befe"
+      "inputs_sha256": "6496eac77fb4cdd1d5344bf4d4ed3d2009898653f089633cf6ea98a8698a0349"
     }
   },
   {
@@ -1462,11 +1462,11 @@
     "offset": 6408352,
     "size": 5,
     "inputs": [
-      "src/campaign_cleanup_aliases.c"
+      "src/campaign/ubi/cleanup_thunks.c"
     ],
     "rebuilt_symbol": "@cleanup_61c8a0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_cleanup_aliases.obj src/campaign_cleanup_aliases.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/cleanup_thunks.obj src/campaign/ubi/cleanup_thunks.c",
     "link_bindings": {
       "@cleanup_604690@4": {
         "va": 284182160,
@@ -1484,7 +1484,7 @@
     },
     "match": {
       "bytes_sha256": "0804dde6a70bfbe7bf7cdaefe585c6f1716239cb15b1fa692998c647bb75417f",
-      "inputs_sha256": "758ecafa11b6aab72dcf2181d27c3fd90a884fbae0d8e15e2ea73e38eecb1b7d"
+      "inputs_sha256": "abe7c25b49084fd38333fc394417f4128ee8d94e211f751c2fee743bbe218c12"
     }
   },
   {
@@ -1493,10 +1493,10 @@
     "size": 25,
     "rebuilt_symbol": "?Unk_10f1ce20@UnkType_10f1ce20@@QAEXDH@Z",
     "inputs": [
-      "src/campaign_leaf_61ce20.cpp"
+      "src/campaign/ubi/algorithm_client.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_61ce20.obj src/campaign_leaf_61ce20.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/algorithm_client.obj src/campaign/ubi/algorithm_client.cpp",
     "identification": "Thiscall method at VA 0x10f1ce20 taking a character and a second argument it does not read: for '&' it sets the member at 0x74 to 3, otherwise it calls the method at VA 0x10f1ce40. The class and method names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1514,7 +1514,7 @@
     },
     "match": {
       "bytes_sha256": "7f65b350e831ed9f70cfb95059b5bd3df2af128a75b4bc27905762b5aa28ef87",
-      "inputs_sha256": "10b51adc1d5ed6be7c9a8b983aa9067f2d96944e9f5950a1f8d19bceb5bb52ce"
+      "inputs_sha256": "e53578b701ad17ec3fb15828c6ebea3eaa8c60b86c362c16930295d2167a61f5"
     }
   },
   {
@@ -1522,12 +1522,12 @@
     "size": 27,
     "offset": 6411728,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_61d5d0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_739a40@4": {
         "va": 285448768,
@@ -1541,7 +1541,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x739a40. The receiver cleanup function at RVA 0x61d5f0 precedes the deletion flag test.",
     "match": {
       "bytes_sha256": "8b24269cf9b3e654b518867ff0438abb85c6b9fb5938e62a50fcf70ed2cf05e7",
-      "inputs_sha256": "ec6c72ec30e84b14c51e17b537f792dbc9a1a05cae0c93f41d4f80241e810dd0"
+      "inputs_sha256": "90bdb26666c4d0f9c96ca6d42ae0806e3ee663971f0467e57a5fb7e3d75dfbfb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1557,12 +1557,12 @@
     "size": 27,
     "offset": 6412400,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_61d870@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_739a40@4": {
         "va": 285448768,
@@ -1576,7 +1576,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x739a40. The receiver cleanup function at RVA 0x604690 precedes the deletion flag test.",
     "match": {
       "bytes_sha256": "7ccadce099b48f2a4767c712f78ec57931ece90becb9e90688f4528f36bc11dd",
-      "inputs_sha256": "5898ace1feb65fda238989b426070631db90d4b25ed23f01808fa8c1996d63be"
+      "inputs_sha256": "df975bac542a53b0170c11022e7a1a9435a3b882fc3b50fb12f5b9272417dcf5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1593,10 +1593,10 @@
     "size": 10,
     "rebuilt_symbol": "@clPersistentCB_slot_1_r61dba0@4",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61dba0 (preferred VA 0x10f1dba0), slot 1 of the clPersistentCB vtable at VA 0x11154e10; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0xc with its 0 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1608,7 +1608,7 @@
     },
     "match": {
       "bytes_sha256": "f13422ae144b3dc84f9e78858326126301d4506947828293f6c679428dbd03a7",
-      "inputs_sha256": "11319c24f48cc1429a448c4821cf909dad15fe72d3eacd446786952f085032d3"
+      "inputs_sha256": "7402a3e2c5b397a695a3be5a324a3a30bf67fd76caaab1714217a7559fa1eca9"
     }
   },
   {
@@ -1617,10 +1617,10 @@
     "size": 12,
     "rebuilt_symbol": "@clLobbyCB_slot_1_r61dd90@12",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61dd90 (preferred VA 0x10f1dd90), slot 1 of the clLobbyCB vtable at VA 0x11154e44; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0xc with its 1 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1632,7 +1632,7 @@
     },
     "match": {
       "bytes_sha256": "bfc7525e1ba7f5485f79e1f6d9072de2683b9c88da92c81c3001a70dbe4a7c6a",
-      "inputs_sha256": "7aa4513320c40dd9e36971cfaf7d07d5e1745c74d96c95f8d174f15a4d61da53"
+      "inputs_sha256": "fbad4999569d139f4d9ce520b3856f984133d67fa759c75c99050500732ca96f"
     }
   },
   {
@@ -1641,10 +1641,10 @@
     "size": 10,
     "rebuilt_symbol": "@clLobbyCB_slot_2_r61dda0@4",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61dda0 (preferred VA 0x10f1dda0), slot 2 of the clLobbyCB vtable at VA 0x11154e44; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0x10 with its 0 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1656,7 +1656,7 @@
     },
     "match": {
       "bytes_sha256": "deede215f19b1c46d5f0c60cee2e473208dc6e8a4d9124dcf72e4d4338422c15",
-      "inputs_sha256": "e7b547f54aa0fac288ad920235bc6c0f2f535254c63336c7c6ab7e27e0504b20"
+      "inputs_sha256": "a78c6750809f1679166e57cf8dd859c46470b04be10f31b3f43a7889b458bb69"
     }
   },
   {
@@ -1665,10 +1665,10 @@
     "size": 12,
     "rebuilt_symbol": "@clLobbyCB_slot_13_r61def0@20",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61def0 (preferred VA 0x10f1def0), slot 13 of the clLobbyCB vtable at VA 0x11154e44; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0x38 with its 3 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1680,7 +1680,7 @@
     },
     "match": {
       "bytes_sha256": "b239d4b92597ad18be6c79d90b8108fa96da24ce4727cfbac95fccbf3ac3047a",
-      "inputs_sha256": "27979a9ecaf8d6aab5fc974b2f115dc4e5ae11ce00c9a1241e2985265a7e1e7e"
+      "inputs_sha256": "0ecc8721308d40e1a5a36028cd4944506e5b8891f9a1cbec37c16d2ecf7beb7c"
     }
   },
   {
@@ -1689,10 +1689,10 @@
     "size": 12,
     "rebuilt_symbol": "@clLobbyCB_slot_11_r61df00@16",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61df00 (preferred VA 0x10f1df00), slot 11 of the clLobbyCB vtable at VA 0x11154e44; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0x3c with its 2 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1704,7 +1704,7 @@
     },
     "match": {
       "bytes_sha256": "d031f6deafd1d11f14b9d03ff69fb90956b15d8e45df59c911ffb78646979c8e",
-      "inputs_sha256": "4c59b54e9497ccba04ed41023c177a2d3acbf793087b34e391c7dc2d7fd186f4"
+      "inputs_sha256": "7f7a60ecd54d8ab4017ed5b731555f1d787a77e347c087a450d585491f6bafc6"
     }
   },
   {
@@ -1713,10 +1713,10 @@
     "size": 12,
     "rebuilt_symbol": "@clLobbyCB_slot_16_r61df30@28",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61df30 (preferred VA 0x10f1df30), slot 16 of the clLobbyCB vtable at VA 0x11154e44; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0x44 with its 5 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1728,7 +1728,7 @@
     },
     "match": {
       "bytes_sha256": "4f8e4836a9692953d56e1584d081daa82d136b04a3c21c1b653e815c725d3434",
-      "inputs_sha256": "462a55371edbb64389ca4f143cb0938a7e5bd61189ba584a0513cda474ea9435"
+      "inputs_sha256": "125e3e05945c0e460976163d6b06c7079ff5ec2faf45cfede7effc4fb86717c5"
     }
   },
   {
@@ -1737,10 +1737,10 @@
     "size": 12,
     "rebuilt_symbol": "@clLobbyCB_slot_18_r61dfa0@20",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61dfa0 (preferred VA 0x10f1dfa0), slot 18 of the clLobbyCB vtable at VA 0x11154e44; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0x54 with its 3 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1752,7 +1752,7 @@
     },
     "match": {
       "bytes_sha256": "22954129fa331fbeccc13c4f4d50742f845b73b8be2398d78f95aca93d73c618",
-      "inputs_sha256": "f0e56f1507cbfcbf9039463040244ba8bb1e3779d9858d84ed5054b7bd8c1e51"
+      "inputs_sha256": "c91cab86c65a727a0330749858c15cdaed7bd9ea71d242fc0b2c534ccfc768cc"
     }
   },
   {
@@ -1761,10 +1761,10 @@
     "size": 12,
     "rebuilt_symbol": "@clLobbyCB_slot_23_r61e010@20",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61e010 (preferred VA 0x10f1e010), slot 23 of the clLobbyCB vtable at VA 0x11154e44; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0x64 with its 3 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1776,7 +1776,7 @@
     },
     "match": {
       "bytes_sha256": "32784b0d223f6ccab67d2a25f9ab127803410259de365dec57084966176a0543",
-      "inputs_sha256": "3369e369429a54aa0db0e096a2f9b9d9474e8bdc422efeeb96a69db9bc8181c4"
+      "inputs_sha256": "783d49c007627c128f47a3dc8f4dd83fa9d9452c474d4318d70731e023556eaf"
     }
   },
   {
@@ -1785,10 +1785,10 @@
     "size": 12,
     "rebuilt_symbol": "@clLobbyCB_slot_24_r61e020@20",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61e020 (preferred VA 0x10f1e020), slot 24 of the clLobbyCB vtable at VA 0x11154e44; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0x68 with its 3 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1800,7 +1800,7 @@
     },
     "match": {
       "bytes_sha256": "7cdf617629c6895f9e3a7af94a17bf426185a7be77f9233e298e1b403ee648bd",
-      "inputs_sha256": "46a7a4c1b6ad90db09b616ad426396882636ca21a707dbda34260bb85041a58e"
+      "inputs_sha256": "bbc27eda7460c9ea94b0c3f0594eb61678cf630e589dd7166aa5f208f3852600"
     }
   },
   {
@@ -1809,10 +1809,10 @@
     "size": 15,
     "rebuilt_symbol": "@clLobbyCB_slot_35_r61e170@20",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61e170 (preferred VA 0x10f1e170), slot 35 of the clLobbyCB vtable at VA 0x11154e44; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0x94 with its 3 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1824,7 +1824,7 @@
     },
     "match": {
       "bytes_sha256": "7a395f68ada35462f4c3277ad1c8cad4b63f584c6ecc82ec3cb95931170c0660",
-      "inputs_sha256": "99836647ec3a90efbc836c09102fc3bdf0df6c7a648b06cad6095d182c8400d8"
+      "inputs_sha256": "997a94483c50d5f61836f96600f703d97046227e35a1130ad355a0e210a52859"
     }
   },
   {
@@ -1833,10 +1833,10 @@
     "size": 15,
     "rebuilt_symbol": "@clLobbyCB_slot_36_r61e180@20",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61e180 (preferred VA 0x10f1e180), slot 36 of the clLobbyCB vtable at VA 0x11154e44; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0x98 with its 3 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1848,7 +1848,7 @@
     },
     "match": {
       "bytes_sha256": "b74ff6a3b657c03e2fffbf7d6505a6b369d3a3544d7ccf9f93f4ba947e40e659",
-      "inputs_sha256": "55c8d405407f153ed5671572e7ced987ebcf7405a0dfa39a98b964192a648bcb"
+      "inputs_sha256": "5b2304fa21bf4adfd0d0837e31debdbd3a8907b83e5a8df76a7e2aaa6edb6165"
     }
   },
   {
@@ -1857,10 +1857,10 @@
     "size": 15,
     "rebuilt_symbol": "@clLobbyCB_slot_37_r61e190@16",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61e190 (preferred VA 0x10f1e190), slot 37 of the clLobbyCB vtable at VA 0x11154e44; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0x9c with its 2 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1872,7 +1872,7 @@
     },
     "match": {
       "bytes_sha256": "1e6373c80621950698a7272b0786f7f914e963de887314be3b8fae27b2b4e5ca",
-      "inputs_sha256": "1d81e09103cf575e5fecdc30e6749f1e619454b7cdb2eec8e8ed808d1ff39291"
+      "inputs_sha256": "4502e6b46de8e6ae9a5d5b2327910e19d7d38eaa93edbf8b7090070836c4cad9"
     }
   },
   {
@@ -1881,10 +1881,10 @@
     "size": 15,
     "rebuilt_symbol": "@clLobbyCB_slot_38_r61e1a0@12",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61e1a0 (preferred VA 0x10f1e1a0), slot 38 of the clLobbyCB vtable at VA 0x11154e44; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0xa0 with its 1 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1896,7 +1896,7 @@
     },
     "match": {
       "bytes_sha256": "4920054a1f5e453151d713541a122d64948ef5830d7dbcb70f41cd85d9544b4c",
-      "inputs_sha256": "6eb8c8f40c6dc038def3859270c403c473817940382017109c2457961caa7fc5"
+      "inputs_sha256": "90d90348ea30a2016df4ea3040c8e2b14f34acffa569106fc1b3793fd010367b"
     }
   },
   {
@@ -1905,10 +1905,10 @@
     "size": 15,
     "rebuilt_symbol": "@clLobbyCB_slot_40_r61e1d0@20",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61e1d0 (preferred VA 0x10f1e1d0), slot 40 of the clLobbyCB vtable at VA 0x11154e44; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0xa8 with its 3 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1920,7 +1920,7 @@
     },
     "match": {
       "bytes_sha256": "8eeeba350e9b49bfdf5e0ebbcdb8ff2c7279f5595fa9bb4dce2d464b04606c22",
-      "inputs_sha256": "44067be640aaaa5b6aef2d1b70fc11fe08c6e822f610d4ea12e328f87a9bbb17"
+      "inputs_sha256": "7db62da8c76023e72cac7074305126171f219e13fac0f505430d34a28d57698b"
     }
   },
   {
@@ -1929,10 +1929,10 @@
     "size": 15,
     "rebuilt_symbol": "@clLobbyCB_slot_41_r61e1e0@20",
     "inputs": [
-      "src/campaign_band3_ubi_callbacks.c"
+      "src/campaign/ubi/callback_slots.c"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band3_ubi_callbacks.obj src/campaign_band3_ubi_callbacks.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/callback_slots.obj src/campaign/ubi/callback_slots.c",
     "identification": "Virtual method at file offset 0x61e1e0 (preferred VA 0x10f1e1e0), slot 41 of the clLobbyCB vtable at VA 0x11154e44; the class name is the type descriptor of the run-time type information before that vtable. It jumps to the __stdcall function pointer at offset 0xac with its 3 stack argument(s) when the pointer is set, and returns otherwise. The method name, the argument meanings and the member name are unknown: the function is named by class and slot, the member by offset.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1944,7 +1944,7 @@
     },
     "match": {
       "bytes_sha256": "d4a3062117842d0d24babe68b7f7fedfb2fd2f7b5fde4335bcc11738f9d9ef54",
-      "inputs_sha256": "562675708260e0f6fc6a68a7d4b9848aa0809e473b707497f3871c88a922ffef"
+      "inputs_sha256": "e50e8dfffc09905d7166c41ae3e076a7ae59bd0253fc67ebd620ebabe74ec33d"
     }
   },
   {
@@ -1952,12 +1952,12 @@
     "size": 27,
     "offset": 6415984,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_61e670@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_739a40@4": {
         "va": 285448768,
@@ -1971,7 +1971,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x739a40. The receiver cleanup function at RVA 0x61e6d0 precedes the deletion flag test.",
     "match": {
       "bytes_sha256": "102c52497055b70209885be1e4a9fba70f64688fec73cb2dc97eb8571f006caf",
-      "inputs_sha256": "40eed0150940d17a08e8a91485b05adb35ff7e2952fefeb165637f38e750c6a4"
+      "inputs_sha256": "cb2f23c3686142d836dc0bb5c5ea88178d0281aa7f1f6d2d52fc0005f50d926f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1987,22 +1987,22 @@
     "size": 48,
     "offset": 6416032,
     "inputs": [
-      "src/campaign_sentinel_list_cleanup.c",
-      "src/campaign_list_link.h"
+      "src/campaign/ubi/list_destroy.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@destroy_list_61e6a0@4",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /G5 /Gy /c /Folocal/campaign_sentinel_list_cleanup.obj src/campaign_sentinel_list_cleanup.c",
+    "build_command": "cl /nologo /O2 /G5 /Gy /c /Folocal/list_destroy.obj src/campaign/ubi/list_destroy.c",
     "link_bindings": {
       "_release_739a40@4": {
         "va": 285448768,
         "basis": "Same heap release routine called for every node and the sentinel."
       }
     },
-    "identification": "Indexed circular list destructor releases each node followed by its sentinel. The full compiler contribution includes two trailing alignment NOPs after the return. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. SentinelCleanupList is an analyst-invented local name for the wrapper holding the sentinel link.",
+    "identification": "Indexed circular list destructor releases each node followed by its sentinel. The full compiler contribution includes two trailing alignment NOPs after the return. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. SentinelCleanupList is an analyst-invented local name for the wrapper holding the sentinel link.",
     "match": {
       "bytes_sha256": "2066e7d7cfd9e0ca798fe7fe3bee30d44d58818739486a1601e1b7bfec4455ff",
-      "inputs_sha256": "13d3c3e5f0ee53a63fa898fda9707e6456688ccaee1f82a53643b04dfff51051"
+      "inputs_sha256": "35578e8a8ac01197a843d5fbf0ff7dd5d4a2f8122957175d66350c9358e7fba1"
     }
   }
 ]

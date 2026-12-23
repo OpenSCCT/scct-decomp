@@ -156,8 +156,8 @@ Node allocators of the engine's `std::list` and `std::map`/`std::set` keep a
 `try`/`catch (...)` around their link construction even though nothing in it
 can throw, and keep every local in the try region in memory. Only
 asynchronous exception handling (`/EHa`) reproduces that: with `/GX` the
-compiler removes the try block. `src/container_nodes.cpp` builds these with
-`/O2 /Gy /EHa`, and `src/container_algorithms.cpp` builds the uninitialized fill
+compiler removes the try block. `src/campaign/lib/quazal/container_nodes.cpp` builds these with
+`/O2 /Gy /EHa`, and `src/campaign/containers/container_algorithms.cpp` builds the uninitialized fill
 and copy loops of `std::vector` storage the same way.
 
 MSVC places a catch block after the function's return in the same section,
@@ -282,5 +282,5 @@ No program or library of our own stands between them. The VC6 driver loads `c1xx
 
 The driver defines `_MSC_VER` as 1200 and `_MSC_FULL_VER`. The verifier adds `/D_MSC_VER=1100 /U_MSC_FULL_VER` in front of the recorded switches of every such unit, so records do not repeat them. A folder with only `c2.exe` never gets a VC6 name, and the names of the VC6 toolsets are unchanged.
 
-**Clang 19.1.0, official release build (37 Campaign units).** The official Windows x64 build, `clang+llvm-19.1.0-x86_64-pc-windows-msvc.tar.xz` (844,572,776 bytes) from the `llvmorg-19.1.0` GitHub release that llvm.org links to, has `clang.exe` SHA-256 `e6936af3d8a4e2badd139699816f40235e724e2131ee05651c94c1c371f7fb53`. Its `--version` prints `clang version 19.1.0` with no revision, and The verifier accepts that exact banner only with this binary's SHA-256, as `compiler_identity` checks. Rebuilt through the verifier's own rebuild and compare functions, all 37 units (in `campaign_virtual_base_events.c`, `campaign_adjusted_destructors.c` and `campaign_virtual_base_flags.c`) reproduce their recorded bytes and receipts. That probe was a scratch script that wrote no receipts and is not committed. The earlier-recorded revision `2cfe42ea` binary is not available, and this official build reproduces all 37 units byte for byte; the 37 records now name it `Clang 19.1.0 for i686-pc-windows-msvc`. The release tag points at commit `a4bf6cd`, so this equivalence covers the bytes of these functions, not the source revision `2cfe42ea`.
+**Clang 19.1.0, official release build (37 Campaign units).** The official Windows x64 build, `clang+llvm-19.1.0-x86_64-pc-windows-msvc.tar.xz` (844,572,776 bytes) from the `llvmorg-19.1.0` GitHub release that llvm.org links to, has `clang.exe` SHA-256 `e6936af3d8a4e2badd139699816f40235e724e2131ee05651c94c1c371f7fb53`. Its `--version` prints `clang version 19.1.0` with no revision, and The verifier accepts that exact banner only with this binary's SHA-256, as `compiler_identity` checks. Rebuilt through the verifier's own rebuild and compare functions, all 37 units (in `campaign/classes/virtual_base_events.c`, `campaign/classes/adjusted_destructors.c` and `campaign/classes/virtual_base_flags.c`) reproduce their recorded bytes and receipts. That probe was a scratch script that wrote no receipts and is not committed. The earlier-recorded revision `2cfe42ea` binary is not available, and this official build reproduces all 37 units byte for byte; the 37 records now name it `Clang 19.1.0 for i686-pc-windows-msvc`. The release tag points at commit `a4bf6cd`, so this equivalence covers the bytes of these functions, not the source revision `2cfe42ea`.
 

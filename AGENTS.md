@@ -138,6 +138,14 @@ the checker reports them.
   address or a work item number. Functions of one class stand together. Functions nobody has identified go to the
   folder's `unidentified.cpp`. Includes are relative to the including file. Files that Campaign units read stay
   directly in `pc/src`.
+- **Campaign files lie in `pc/src/campaign/<folder>/`,** with the same rules for names and includes. An area that both
+  programs have carries the folder name of Versus. Campaign alone has `navigation`, `physics` (the engine's side of
+  Havok), `terrain`, `water` and `netz` (the co-op session over Quazal Net-Z and the ubi.com lobby). `lib/` holds
+  `havok`, `humanik`, `quazal`, `dare` (the sound library with the `SND_` exports), `vorbis`, `ogg`, `win32`
+  (declarations of imported functions) and others by name. `containers` holds template instances whose owners lie in
+  many folders. `classes` holds generated constructors, destructors and registrations of many classes. A folder's
+  `<folder>_globals.h` declares the globals nobody has named yet. Files that Versus units read as well stay directly in
+  `pc/src` under their old names.
 - A unit opens with `/* unit.c -- purpose */` (or `//` in C++), then its includes, its data, its
   functions in binary order.
 - Every function has a header comment naming it. Say what it does only when that is known;
@@ -162,7 +170,7 @@ Set `$game` to the Steam folder and `$cl` to the Toolkit 2003 `cl.exe`
 | step | command |
 | --- | --- |
 | per-function check | `python pc/workflow.py <target> $game diff <unit> <object>` |
-| byte gate, one lane | `python pc/verify_build.py $game --cl $cl --skip-unavailable --source 'src/sound_*'` |
+| byte gate, one lane | `python pc/verify_build.py $game --cl $cl --skip-unavailable --source 'src/campaign/lib/dare/*'` |
 | byte gate, everything this compiler builds | `python pc/verify_build.py $game --cl $cl --skip-unavailable` |
 | byte gate, complete | `python pc/verify_build.py $game --cl … --cl … --clang …` with every recorded compiler |
 | build the rule checker | `cc -std=c99 -O2 -Wall -Wextra -o local/bin/rules tools/rules/rules.c` |
@@ -266,12 +274,12 @@ made on them are in "Decisions, 2026-11-22" below. The open questions are kept h
    generation ([toolchain notes](pc/TOOLCHAIN.md#link-time-code-generation-versus)), and the
    verifier can now rebuild such a unit through a link step (`ltcg_link`, with the 13.00.9466
    compiler and its linker). Forty Versus classes still reproduce a link-time destructor
-   convention through a stand-in compiled alone (`TArrayLtcg` in `versus_ltcg.h`, marked
+   convention through a stand-in compiled alone (`TArrayLtcg` in `campaign/containers/link_time_arrays.h`, marked
    `FAKEMATCH`). Their real source is a plain `TArray<T>` member built with `ltcg_link`;
    whether to keep the per-file receipts until then is not decided.
 8. **Standard library code typed in again.** The verifier builds a unit from its listed
    inputs only, with no SDK include path, so units that instantiate the compiler's own
-   containers retype them (`campaign_vector_insert.cpp`, the `container_*.cpp` units) and the
+   containers retype them (`campaign/magma/vector_insert.cpp`, `container_algorithms.cpp`, `container_nodes.cpp`) and the
    sound and runtime units declare the few Win32 and C functions they call. R6 asks for the
    real header. Until the verifier can take the Toolkit's include directory, the checker
    holds such a unit to the same rows as any other: the vector insert's

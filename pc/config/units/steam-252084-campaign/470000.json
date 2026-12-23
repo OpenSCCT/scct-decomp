@@ -4,12 +4,12 @@
     "size": 27,
     "offset": 4662704,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_4725b0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460592,
@@ -23,7 +23,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x73c870. The receiver cleanup function at RVA 0x4723d0 precedes the deletion flag test.",
     "match": {
       "bytes_sha256": "6808b0d29902374b2d627660cdbe6cb12efae379d5bc04bcebbdb88c90d19f20",
-      "inputs_sha256": "dd19bf3fcc50268bbe2598900256d6c18b74ebfd2f7a59d041661d7dcbec8021"
+      "inputs_sha256": "53d2ce9e5fc77ffe470332c0e2f4794b2a0b61377db143fea59f6ecb8e07cfeb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -40,10 +40,10 @@
     "size": 19,
     "rebuilt_symbol": "??1UnkType_10d72620@@QAE@XZ",
     "inputs": [
-      "src/campaign_leaf_472620.cpp"
+      "src/campaign/lib/dare/occlusion_path_lists.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_472620.obj src/campaign_leaf_472620.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_path_lists.obj src/campaign/lib/dare/occlusion_path_lists.cpp",
     "identification": "Destructor at VA 0x10d72620 of a class with two 12-byte members at 0 and 0x0c, each destroyed by the destructor at VA 0x10d6fff0. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -61,7 +61,7 @@
     },
     "match": {
       "bytes_sha256": "b818a732be95cf26b000c5b8201a94bddff5d832c0adfe7fa88b89de04b3aa8d",
-      "inputs_sha256": "5fe7607cb0bbe92330f689743dcf9fd17253bd13c86cf3bf880d8b923f339dda"
+      "inputs_sha256": "d18a65a71cfe70079213612253faf3c655131e0024ecf3668acce28c94c85ff9"
     }
   },
   {
@@ -70,10 +70,10 @@
     "size": 138,
     "rebuilt_symbol": "?Unk_10d727f0@UnkType_10d727f0@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_4727f0.cpp"
+      "src/campaign/lib/dare/occlusion_manager.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_4727f0.obj src/campaign_leaf_4727f0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_manager.obj src/campaign/lib/dare/occlusion_manager.cpp",
     "identification": "Unidentified thiscall method at VA 0x10d727f0 (called by 0x10d72880) unlinking and releasing the list entries at 0x138 whose objects are idle and refused by 0x11043bf0; class, method and member names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -99,7 +99,7 @@
     },
     "match": {
       "bytes_sha256": "f58b67169a025e93a2a0a576590b57aadd18bb52dc4d1ec908ccd52b976a7dc2",
-      "inputs_sha256": "c3d1dc3baa0508a232739a40752566a9e43c2f692bd263bd26f8dbd9e023c1dc"
+      "inputs_sha256": "726dcbe05f1361c479adc6a6ad01aa1c3916b5fe580fd682a2da0a488f1d6fcc"
     }
   },
   {
@@ -108,10 +108,10 @@
     "size": 113,
     "rebuilt_symbol": "?Unk_10d72880@UnkType_10d72880@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_472880.cpp"
+      "src/campaign/lib/dare/occlusion_manager.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_472880.obj src/campaign_leaf_472880.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_manager.obj src/campaign/lib/dare/occlusion_manager.cpp",
     "identification": "Thiscall method at VA 0x10d72880; after its own 0x10d6c450 walks the list at 0x138 and per item calls 0x10d6c510 (word at 0x64 or 0x70 set), the item's 0x10d6eea0 (0x9c and 0x70 set) and 0x10d6f050 (0x64 above 10), then calls 0x10d727f0 and passes the word at 0xf0 to 0x110478c0. Class, method and member names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -149,7 +149,7 @@
     },
     "match": {
       "bytes_sha256": "b3e946ac66f566ac1da44cc20ad41e26703e72453242e80772110aa4ec52ee17",
-      "inputs_sha256": "05e0da1b3c11edb8add310720184d8bc40265a734874e35c54c2146293401600"
+      "inputs_sha256": "5b6772167ccea7b79c34b59cd83027bf35845d3684b0cd042b05ee72bc324784"
     }
   },
   {
@@ -158,10 +158,10 @@
     "size": 32,
     "rebuilt_symbol": "?Unk_10d74780@UnkType_10d74780@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_474780.cpp"
+      "src/campaign/lib/dare/occlusion_buffers.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_474780.obj src/campaign_leaf_474780.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_buffers.obj src/campaign/lib/dare/occlusion_buffers.cpp",
     "identification": "Thiscall at VA 0x10d74780; when the dword at offset 8 is set, passes it to the stdcall function at VA 0x1103c870 and clears the dwords at offsets 8 and 0x0c. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -179,7 +179,7 @@
     },
     "match": {
       "bytes_sha256": "4b577c0d9c8bc35091e39e148babbe6a113c7cbda9cb1edb531745f52c98c0fa",
-      "inputs_sha256": "33f2d46cee5c3840e6b7f1382f44ef7dc552f9d2879cd71cd4e97cf61dfe48de"
+      "inputs_sha256": "fa0b2a9c064433e4b211ec653e96b6d351fce79a4c1447ead5100a99afb09a30"
     }
   },
   {
@@ -188,10 +188,10 @@
     "size": 93,
     "rebuilt_symbol": "?Unk_10d74890@UnkType_10d74890@@QBEHII@Z",
     "inputs": [
-      "src/campaign_leaf_474890.cpp"
+      "src/campaign/lib/dare/zone_distance_table.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_474890.obj src/campaign_leaf_474890.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/zone_distance_table.obj src/campaign/lib/dare/zone_distance_table.cpp",
     "identification": "One function at file offset 0x474890, preferred VA 0x10d74890. It looks up the pair (First, Second) in a packed upper-triangular table of three-word entries (data at 0x8, dimension at 0xc) and returns the entry's word at 0x4 when First is the larger index, its word at 0x0 otherwise. The class, method, structure, member and parameter names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -203,7 +203,7 @@
     },
     "match": {
       "bytes_sha256": "e99183b0ea4f9a5e1e7f9849b95594cdfc6c13f603b80dc86b080d3d526d957c",
-      "inputs_sha256": "702fdbec8b3d555d344e5aafe3aecf7fd01caa1d3d8158ea642e83f2bde38d07"
+      "inputs_sha256": "ec060130eac1bd3f68266651471b8a36258271628974fc4766a2dedb0b357d89"
     }
   },
   {
@@ -212,10 +212,10 @@
     "size": 32,
     "rebuilt_symbol": "?Unk_10d75310@UnkType_10d75310@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_475310.cpp"
+      "src/campaign/lib/dare/occlusion_buffers.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_475310.obj src/campaign_leaf_475310.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_buffers.obj src/campaign/lib/dare/occlusion_buffers.cpp",
     "identification": "Thiscall at VA 0x10d75310; when the dword at offset 8 is set, passes it to the stdcall function at VA 0x1103c870 and clears the dwords at offsets 8 and 0x0c. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -233,7 +233,7 @@
     },
     "match": {
       "bytes_sha256": "21eebe00a9e6efebc11162a611e74d7a33af9d825a887e8a84d1bdc22dd3d37d",
-      "inputs_sha256": "5b136a086303827f91b107cd76546170f66687b2a83ba8cd46e67c5fdd04b606"
+      "inputs_sha256": "6541df0fedf21159c43d75dcc6df9b06edf1417c1f34f3179be3e65cdb69c709"
     }
   },
   {
@@ -242,10 +242,10 @@
     "size": 92,
     "rebuilt_symbol": "?Unk_10d75360@UnkType_10d75360@@QBEHPAI@Z",
     "inputs": [
-      "src/campaign_leaf_475360.cpp"
+      "src/campaign/lib/dare/sound_zone.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_475360.obj src/campaign_leaf_475360.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/sound_zone.obj src/campaign/lib/dare/sound_zone.cpp",
     "identification": "One function at file offset 0x475360, preferred VA 0x10d75360. It counts the 0x18-byte entries at 0x28 (count at 0x30) whose two object pointers at 0x4 and 0x8 are both set and disagree in their words at 0x1c, stores the count through Count when that is not null, and returns 1 when every entry was counted. The class, method, structure, member and parameter names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -257,7 +257,7 @@
     },
     "match": {
       "bytes_sha256": "ca5ac24ac37b2c05b4a230b5ef4fe93a5d2d74a66c70e68db32b34d741a08757",
-      "inputs_sha256": "21ce2e5d2492d48ec61f4b765e58c4e1cf20eb4ed91b77e9cf711166e0b244f7"
+      "inputs_sha256": "d27c4b8a791eb2f7a90c935ec6a4724b6c7f0826b93fc834ec4f5a9935d35fa3"
     }
   },
   {
@@ -266,10 +266,10 @@
     "size": 51,
     "rebuilt_symbol": "?Unk_10d75500@UnkType_10d75500@@QBEHABV1@@Z",
     "inputs": [
-      "src/campaign_leaf_475500.cpp"
+      "src/campaign/lib/dare/sound_zone.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_475500.obj src/campaign_leaf_475500.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/sound_zone.obj src/campaign/lib/dare/sound_zone.cpp",
     "identification": "One function at file offset 0x475500, preferred VA 0x10d75500. It returns whichever of the words at 0x80 and 0x84 also appears at 0x80 or 0x84 of Other, the first one checked first, or 0. The class, method and member names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -281,7 +281,7 @@
     },
     "match": {
       "bytes_sha256": "17c7af50f0fb43999f4f79e6353c47df2bb3c82be261434303c4f6211b19d7d8",
-      "inputs_sha256": "4f87ec0a4c1d3bbcdab7e5272cabd50dae3e877fd8a9172691d53eaec0aa548c"
+      "inputs_sha256": "55bf648b8c168d81903cd73b3e9c2ce8d8bd1aa8281e0d603fd853b8370d2bb3"
     }
   },
   {
@@ -290,10 +290,10 @@
     "size": 47,
     "rebuilt_symbol": "?Unk_10d75570@UnkType_10d75570@@QBEHABV1@@Z",
     "inputs": [
-      "src/campaign_leaf_475570.cpp"
+      "src/campaign/lib/dare/sound_zone.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_475570.obj src/campaign_leaf_475570.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/sound_zone.obj src/campaign/lib/dare/sound_zone.cpp",
     "identification": "One function at file offset 0x475570, preferred VA 0x10d75570. It returns 1 unless the floats at 0x4 and 0x8 equal the argument's. The class, method and member names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -305,7 +305,7 @@
     },
     "match": {
       "bytes_sha256": "39bcfac8d6a014e04460c0051d45709410843bf81bb13542d84a96cc0dc3b2f5",
-      "inputs_sha256": "002a62bf930157a0eb1e9782a71aa974e0a80e258f7ca4d34a09e2866a4f9339"
+      "inputs_sha256": "5c9f4947758f4d38f258def5ed214a23d98fdb071b6215f999c95ce7e86c0bb4"
     }
   },
   {
@@ -313,22 +313,22 @@
     "size": 34,
     "offset": 4675104,
     "inputs": [
-      "src/campaign_counted_nodes.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@allocate_12@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_counted_nodes.obj src/campaign_counted_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
     "link_bindings": {
       "_allocate_node@4": {
         "va": 285460528,
         "basis": "Indexed engine allocator entry."
       }
     },
-    "identification": "Complete Campaign method at RVA 0x475620. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "identification": "Complete Campaign method at RVA 0x475620. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
     "match": {
       "bytes_sha256": "782ff6729bf12eb0bbd16f29480e10b6ade8bf2a81e98e0d48d817e7ad9a4a62",
-      "inputs_sha256": "5fe4d41428f1dbf7ccec72f695db7932f0515c45667c6cfec0cb77513857286d"
+      "inputs_sha256": "896438ce54a1eedf3c49d84f5d5e3d9c26be181169caa24185511ef528f5f095"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -344,22 +344,22 @@
     "size": 24,
     "offset": 4675152,
     "inputs": [
-      "src/campaign_counted_nodes.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@release_counted_node@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_counted_nodes.obj src/campaign_counted_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
     "link_bindings": {
       "_release_node@4": {
         "va": 285460592,
         "basis": "Indexed engine buffer release."
       }
     },
-    "identification": "Complete Campaign method at RVA 0x475650. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "identification": "Complete Campaign method at RVA 0x475650. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
     "match": {
       "bytes_sha256": "775c1c44c4f6e5ad790ac632b694aeb2e84cd9a614f49bf08d52c0a1273008f7",
-      "inputs_sha256": "6761ddbff9f5b2df4022aea8534c047b1a654c779d2edc5cd222d7ca4eaa526a"
+      "inputs_sha256": "ad0f13166beba3bf889db387ac785173ff3d36f2accd38056031307e1d0c2bf9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -375,22 +375,22 @@
     "size": 24,
     "offset": 4675200,
     "inputs": [
-      "src/campaign_counted_nodes.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@release_counted_node@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_counted_nodes.obj src/campaign_counted_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
     "link_bindings": {
       "_release_node@4": {
         "va": 285460592,
         "basis": "Indexed engine buffer release."
       }
     },
-    "identification": "Complete Campaign method at RVA 0x475680. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "identification": "Complete Campaign method at RVA 0x475680. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
     "match": {
       "bytes_sha256": "47ef7ecc71a9c98c7d1b47c1fb0831f71dd5fdd5c8aab0eb087bd7fc7479071e",
-      "inputs_sha256": "ad7f4548b0d9f4f2b87d2098c7c2ca7997f5da5580d3e3fd9a0f3e0aa8067608"
+      "inputs_sha256": "e1e0cddff2c5d6d17adee6e7c59039f5599522692323642aad81bd535837aec6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -406,12 +406,12 @@
     "size": 27,
     "offset": 4675600,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_475810@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460592,
@@ -425,7 +425,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x73c870. The receiver cleanup function at RVA 0x47b460 precedes the deletion flag test.",
     "match": {
       "bytes_sha256": "a255d085467613927954b0498627420560bf22cee8cff1ec59901bfc8b072697",
-      "inputs_sha256": "d7787e7a42699b4bc05101a8e7b62947d722a9a1d0686c05cbe3d5cc54cb3d9d"
+      "inputs_sha256": "b5fbfdef0f0044c0a426fe72980001f9c1ff6197d3e66534fa64be1370ce3f05"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -442,10 +442,10 @@
     "size": 81,
     "rebuilt_symbol": "?Unk_10d766d0@UnkType_10d766d0@@QAEHHH@Z",
     "inputs": [
-      "src/campaign_leaf_4766d0.cpp"
+      "src/campaign/lib/dare/sound_zone.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_4766d0.obj src/campaign_leaf_4766d0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/sound_zone.obj src/campaign/lib/dare/sound_zone.cpp",
     "identification": "Thiscall method at VA 0x10d766d0; builds a local 16-byte polymorphic query (vtable 0x1113bd60) from its two arguments and walks the list at 0x48, returning 0 at the first item whose 0x10d75a90 accepts the query, else 1. Class, method and parameter names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -467,7 +467,7 @@
     },
     "match": {
       "bytes_sha256": "c67b9c988a97a5a4fea1b600ae53cce7876708d0955dd510e2eb0ff750b1d332",
-      "inputs_sha256": "bed7d5055634d21669f7959279bb5c0f55bb5c09a11d2e810aebf4b9905dc2dc"
+      "inputs_sha256": "8f10cababbddc9ca8085588690f129bfc10f0223bf740682075d6eccac73f932"
     }
   },
   {
@@ -475,14 +475,14 @@
     "size": 53,
     "offset": 4679792,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_pop_first_pointer_r476870@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_vFreeSnd@4": {
         "va": 285460592,
@@ -492,7 +492,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x476870. Removes the first node and returns its stored pointer. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "b0af211dcb99347729d5f7cd4fb3565fd56b80965e815b8e68590bc51a9cd522",
-      "inputs_sha256": "ff5937d2b4f435eca89f17f80b15861e9133e63560f41c208deeba89ef274423"
+      "inputs_sha256": "81a2a543d60253c68ab1ee2dfdd3debc09ddd13dc5f3e29be75329fef05d6296"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -508,14 +508,14 @@
     "size": 64,
     "offset": 4679856,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_append_pointer_r4768b0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_pvMallocSnd@4": {
         "va": 285460528,
@@ -525,7 +525,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x4768b0. Appends a pointer-sized item and updates the last node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "009f6e0dc72618f4809cec4dd3512dbecc3bf5982c1c56af4629476daa5d79b9",
-      "inputs_sha256": "a8153589db9c2c6e44d1c9cae5ef9e26f2a8da8869658bc19161c0dce43aedcc"
+      "inputs_sha256": "cd68efdb363b1e260e86ce50d0d52adce9b16a71963d4d1e7e071119b580d1c6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -541,13 +541,13 @@
     "size": 56,
     "offset": 4679920,
     "inputs": [
-      "src/sound_callback_queue.c",
+      "src/campaign/lib/dare/sound_callback_queue.c",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_clear_nodes_r4768f0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/sound_callback_queue.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
     "link_bindings": {
       "_SND_fn_vFreeSnd@4": {
         "va": 285460592,
@@ -557,7 +557,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x4768f0. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "544639fa3419eca7bebb5621af2d233f359fab5176e77ac31942d6ed9bf81094",
-      "inputs_sha256": "f6d4253fc3d04a6de929368dda2434cc2374743ecbd5a600720278c41f77ac11"
+      "inputs_sha256": "e7062f9e8f5e0dc708ace14e9dddeac77d4fe415ad48b8cc52008c92677aa186"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -573,14 +573,14 @@
     "size": 53,
     "offset": 4679984,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_pop_first_pointer_r476930@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_vFreeSnd@4": {
         "va": 285460592,
@@ -590,7 +590,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x476930. Removes the first node and returns its stored pointer. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "273d8d975294512c448b31570768927e2dc97a10f23404279fa8d22e5a9194cf",
-      "inputs_sha256": "f66dd2ab7a2b5c63a350f6c485b72543adf550d6ebcd00176d740ae715e30044"
+      "inputs_sha256": "eaa632d6b05cd41bf97a868321685d44190edad472a3c35e225c6fca61bc68a7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -606,13 +606,13 @@
     "size": 56,
     "offset": 4683520,
     "inputs": [
-      "src/sound_callback_queue.c",
+      "src/campaign/lib/dare/sound_callback_queue.c",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_clear_nodes_r477700@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/sound_callback_queue.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
     "link_bindings": {
       "_SND_fn_vFreeSnd@4": {
         "va": 285460592,
@@ -622,7 +622,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x477700. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "8af33876c5e03fbf2ce1ca33cd4905964ef0257f5b639bfd7fa685b2819b48ee",
-      "inputs_sha256": "5706aa3b39390e855bd820ca8c81788c305b492ccaa0f2a9f214681fc076b3bf"
+      "inputs_sha256": "ae85a38b6f7047f8c95a36fd9f9c5de1699c636d2fd51e510f13135f8f61acc6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -639,10 +639,10 @@
     "size": 19,
     "rebuilt_symbol": "??1UnkType_10d78650@@QAE@XZ",
     "inputs": [
-      "src/campaign_leaf_478650.cpp"
+      "src/campaign/lib/dare/occlusion_path_lists.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_478650.obj src/campaign_leaf_478650.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_path_lists.obj src/campaign/lib/dare/occlusion_path_lists.cpp",
     "identification": "Destructor at VA 0x10d78650 of a class with two 12-byte members at 0 and 0x0c, each destroyed by the destructor at VA 0x10d77700. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -660,7 +660,7 @@
     },
     "match": {
       "bytes_sha256": "d796657b9e35f56ed86be1eaa87ac6bfcd2fdeef8a3cabb260e125a99f395dc8",
-      "inputs_sha256": "32804f76343baa83722176deb59b609ab7352a1f53305163e4c686d340ed079a"
+      "inputs_sha256": "c8de41598857e9a49cf966c9147dd8b32d3162915c86e39df79fb5e8056d5bcf"
     }
   },
   {
@@ -668,12 +668,12 @@
     "size": 27,
     "offset": 4688368,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_4789f0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460592,
@@ -687,7 +687,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x73c870. The receiver cleanup function at RVA 0x478540 precedes the deletion flag test.",
     "match": {
       "bytes_sha256": "5f921f4a128c24620cf341f1d8c3fc467c50cfb017fe03c5f0a03cb6097d07e6",
-      "inputs_sha256": "ad8d8d7afd6a6f19a3ba3f4d86f8056be23dc78b00b4af6ea8fc54a72400234a"
+      "inputs_sha256": "0dff9f971d3ca66cdd7e96c6d3b7f609349b60ae2a39e23e31060477c9c85eda"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -703,12 +703,12 @@
     "size": 27,
     "offset": 4689344,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_478dc0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460592,
@@ -722,7 +722,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x73c870. The receiver cleanup function at RVA 0x478ce0 precedes the deletion flag test.",
     "match": {
       "bytes_sha256": "9712d6da830aa42bd7a8d8346bc7da36d06e706960122efbb034bae570a04dfe",
-      "inputs_sha256": "22b0fc65b6d76124777f64953f3fe7aa6687f0b50da46de9edde7f108c65113b"
+      "inputs_sha256": "4dc75c10974c410a578382968de0d85c860e696959110049cd4d555f6a3eb76f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -739,10 +739,10 @@
     "size": 44,
     "rebuilt_symbol": "?Unk_10d78e70@UnkType_10d78e70@@QBEHMM@Z",
     "inputs": [
-      "src/campaign_leaf_478e70.cpp"
+      "src/campaign/lib/dare/occlusion_vector.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_478e70.obj src/campaign_leaf_478e70.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_vector.obj src/campaign/lib/dare/occlusion_vector.cpp",
     "identification": "One function at file offset 0x478e70, preferred VA 0x10d78e70. It returns 1 when the floats at 0x0 and 0x4 equal its two arguments. The class, method, member and parameter names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -754,7 +754,7 @@
     },
     "match": {
       "bytes_sha256": "0360fc93ad91685166a7f99beb2513490fde3786b4b250e19eff99d503044536",
-      "inputs_sha256": "8560bb821de18c04be6d68a310dd50e58b812eeb9a9fdac13923f50d1752f193"
+      "inputs_sha256": "54c0a77baf1d9efdbd339ddbca1a1ee916da8c030260f38c7473186e569a598e"
     }
   },
   {
@@ -763,10 +763,10 @@
     "size": 20,
     "rebuilt_symbol": "??0UnkType_10d790c0@@QAE@XZ",
     "inputs": [
-      "src/campaign_leaf_4790c0.cpp"
+      "src/campaign/lib/dare/occlusion_search.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_4790c0.obj src/campaign_leaf_4790c0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_search.obj src/campaign/lib/dare/occlusion_search.cpp",
     "identification": "Constructor at VA 0x10d790c0; runs the base constructor at VA 0x10d78e00, then constructs the member at offset 8 with the constructor at VA 0x10d79b20. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -788,7 +788,7 @@
     },
     "match": {
       "bytes_sha256": "f3aeb4a2b0564b4a7eadf13e657be7c29ae7f6dc0874ad539f044e2252ad9b26",
-      "inputs_sha256": "9de74c66a85c5039cfe72a076e2526ddb73b98cad5ec512107a1a1dd6db81917"
+      "inputs_sha256": "be2292cd3cbf8853276df4f9210674d6503a30bec721002eeb33efc1ebb8461d"
     }
   },
   {
@@ -797,10 +797,10 @@
     "size": 87,
     "rebuilt_symbol": "?Unk_10d798b0@UnkType_10d798b0@@QBE?AUUnkType_10d798b0_Vector@@ABV1@@Z",
     "inputs": [
-      "src/campaign_leaf_4798b0.cpp"
+      "src/campaign/lib/dare/occlusion_vector.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_4798b0.obj src/campaign_leaf_4798b0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_vector.obj src/campaign/lib/dare/occlusion_vector.cpp",
     "identification": "One function at file offset 0x4798b0, preferred VA 0x10d798b0. It returns the cross product of the three floats at 0x0 with Other's. The class, method and member names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -812,7 +812,7 @@
     },
     "match": {
       "bytes_sha256": "cdd5abdbbf77404de63af3f3b596a50db7f537043573828fc857945684a7cdad",
-      "inputs_sha256": "cdb0a293ccbc86915afb258ce51ad52bfacf23c366e70bd2e55398de6ebf263d"
+      "inputs_sha256": "d8002438dc6428c387cddd98fc9dd32a5cac8a5548380b43ad7c9f2ff80d3729"
     }
   },
   {
@@ -820,22 +820,22 @@
     "size": 34,
     "offset": 4693728,
     "inputs": [
-      "src/campaign_counted_nodes.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@allocate_12@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_counted_nodes.obj src/campaign_counted_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
     "link_bindings": {
       "_allocate_node@4": {
         "va": 285460528,
         "basis": "Indexed engine allocator entry."
       }
     },
-    "identification": "Complete Campaign method at RVA 0x479ee0. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "identification": "Complete Campaign method at RVA 0x479ee0. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
     "match": {
       "bytes_sha256": "f2be5eb172c6fb372f37f53b3d9211b7df58dd472f2f21c9123816bd05d5a8fb",
-      "inputs_sha256": "d363b4d88f1402fccba39643a9aa51d381e8a4fe842302c1e153e2deb93ad44e"
+      "inputs_sha256": "07c1361012598987a5173f527e37ce173aef5893c7049422d05868c621e50162"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -851,22 +851,22 @@
     "size": 34,
     "offset": 4693776,
     "inputs": [
-      "src/campaign_counted_nodes.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@allocate_12@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_counted_nodes.obj src/campaign_counted_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
     "link_bindings": {
       "_allocate_node@4": {
         "va": 285460528,
         "basis": "Indexed engine allocator entry."
       }
     },
-    "identification": "Complete Campaign method at RVA 0x479f10. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "identification": "Complete Campaign method at RVA 0x479f10. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
     "match": {
       "bytes_sha256": "7600f1fff75f13aaf59820bbbf073801975e50aef5a97a271aa6d01918eb8faa",
-      "inputs_sha256": "755400da1b5d59f5d687697095789aeeeef1dfc5c243e0d5da7ec03d9bc5c24c"
+      "inputs_sha256": "afcb059921ae88bf663a56a6ac5beed564004bf629235b7a165cd4c2186ffea7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -882,14 +882,14 @@
     "size": 62,
     "offset": 4693824,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_prepend_pointer_r479f40@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_pvMallocSnd@4": {
         "va": 285460528,
@@ -899,7 +899,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x479f40. Prepends a pointer-sized item and updates the first node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "e57dfbd54b2331d2f0e07fd03ee21e7b4b391d69562363795e334d57e70f55ae",
-      "inputs_sha256": "ead2dffe18b337d6e896fc2d0527e85190e613da90fc116370a62061bdb37edf"
+      "inputs_sha256": "86738b10255b8df0e197ac17c9b21579022b4a58c58d53928e854d2df351df1c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -915,14 +915,14 @@
     "size": 64,
     "offset": 4693888,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_append_pointer_r479f80@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_pvMallocSnd@4": {
         "va": 285460528,
@@ -932,7 +932,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x479f80. Appends a pointer-sized item and updates the last node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "bd39c24902254fb83f718f0201339ce36671cef7ab0cf994f296a62a506edd79",
-      "inputs_sha256": "7eeb2e4fe5432fffa3961cd95eb72021f491a811dba988d2a83e0d8b62b631a6"
+      "inputs_sha256": "d40d7e19ade0a41442fc4ea8d43b7b1eb67195ca89e42b676dc37ef241bde63d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -948,14 +948,14 @@
     "size": 62,
     "offset": 4694016,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_prepend_pointer_r47a000@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_pvMallocSnd@4": {
         "va": 285460528,
@@ -965,7 +965,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47a000. Prepends a pointer-sized item and updates the first node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "59461d168825fadee9c8c0b932237e0de785c9377ba21a7f79663803e5b01057",
-      "inputs_sha256": "2487abdfbdbbc6d756106c358cdd645e907102516d4725aa7fe93f7a96fc16bc"
+      "inputs_sha256": "b63b4a6ba8add1a651860b3f4d3b4e889fb671847e23a30431baf43d19d448f6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -981,14 +981,14 @@
     "size": 64,
     "offset": 4694080,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_append_pointer_r47a040@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_pvMallocSnd@4": {
         "va": 285460528,
@@ -998,7 +998,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47a040. Appends a pointer-sized item and updates the last node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "4fdbd9d6855787ab594221eae1bf378166594482f52b30952dad2ebaaec6c62c",
-      "inputs_sha256": "99eedf35f51747f1969b7bd4eb52e30433d66a6057fb0e7493476ac59dcf9434"
+      "inputs_sha256": "5503eb84a76aa365ee5ad3d78784b7adca871ad0d6b8a499988a925c0738fb58"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1015,10 +1015,10 @@
     "size": 91,
     "rebuilt_symbol": "??1UnkType_10d7abd0@@UAE@XZ",
     "inputs": [
-      "src/campaign_leaf_47abd0.cpp"
+      "src/campaign/lib/dare/occlusion_search.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47abd0.obj src/campaign_leaf_47abd0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_search.obj src/campaign/lib/dare/occlusion_search.cpp",
     "identification": "Destructor at VA 0x10d7abd0 (vtable 0x1113c2d8); deletes the arrays of polymorphic objects at 0x10 and 0x14, then the inline base destructor restores the base vtable 0x1113bcfc. Class and member names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1044,7 +1044,7 @@
     },
     "match": {
       "bytes_sha256": "9b3ec0fa4d35e2383e6105fb43e30db75b4651ba8d983cf47bba0a2fa24d1e61",
-      "inputs_sha256": "f8705bf8ea28d935ed96b8b5690ad500cc29ecd14ee8aa10559b28428ab5f3d0"
+      "inputs_sha256": "49e8952c547d25743ba1b65c3ade1c05ce1ed8fedef1ece238e4965855d56c4a"
     }
   },
   {
@@ -1052,12 +1052,12 @@
     "size": 27,
     "offset": 4697168,
     "inputs": [
-      "src/campaign_dispatch_cleanup.c",
+      "src/campaign/ubi/dispatch_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_47ac50@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_dispatch_cleanup.obj src/campaign_dispatch_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/dispatch_cleanup.obj src/campaign/ubi/dispatch_cleanup.c",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460592,
@@ -1071,7 +1071,7 @@
     "identification": "Default Ghidra extent. Calls the separately linked heap release wrapper at RVA 0x73c870. The receiver cleanup function at RVA 0x47abd0 precedes the deletion flag test.",
     "match": {
       "bytes_sha256": "767505cdd43d8462bc5828f6bad8e5d91b3e4346b0ebcf1838048a948214a6e8",
-      "inputs_sha256": "7481b254f0fbef6602bfee4c5156f090a5f4ccf5afbc1eac09d894686c677394"
+      "inputs_sha256": "0bde0568d6dcf98ba41756fe4452de81b970c5ca6065c06f3a712c5d812a9ddd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1087,22 +1087,22 @@
     "size": 34,
     "offset": 4698752,
     "inputs": [
-      "src/campaign_counted_nodes.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@allocate_12@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_counted_nodes.obj src/campaign_counted_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
     "link_bindings": {
       "_allocate_node@4": {
         "va": 285460528,
         "basis": "Indexed engine allocator entry."
       }
     },
-    "identification": "Complete Campaign method at RVA 0x47b280. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "identification": "Complete Campaign method at RVA 0x47b280. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
     "match": {
       "bytes_sha256": "68011c668c437c21e053ab60a7bc55743d7bfb37648c1aa41243daa7d54dcfbc",
-      "inputs_sha256": "d2aa2c191c12578a799ba346cc350e6e65e46dad6277cc9f44b79a4da2358a3f"
+      "inputs_sha256": "c0299c76f9b85fa29f556f9721dec1dbee3a9d2e764139e82bfee1fd4b76f5ae"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1118,22 +1118,22 @@
     "size": 34,
     "offset": 4698800,
     "inputs": [
-      "src/campaign_counted_nodes.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@allocate_12@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_counted_nodes.obj src/campaign_counted_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
     "link_bindings": {
       "_allocate_node@4": {
         "va": 285460528,
         "basis": "Indexed engine allocator entry."
       }
     },
-    "identification": "Complete Campaign method at RVA 0x47b2b0. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "identification": "Complete Campaign method at RVA 0x47b2b0. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
     "match": {
       "bytes_sha256": "eeb5d419f6afef9177f954e8a78c03bd01cf1da61da2d9febbf5c2dff3d9c3f4",
-      "inputs_sha256": "ae6d82306e4434a38710ffd4a787bfcf5a441268f66faff07fa657a2030e99ba"
+      "inputs_sha256": "2644156a5a89f777094abc07bc770c413ef1c81d185b700c57877b53bffbbabe"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1149,22 +1149,22 @@
     "size": 34,
     "offset": 4698848,
     "inputs": [
-      "src/campaign_counted_nodes.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@allocate_12@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_counted_nodes.obj src/campaign_counted_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
     "link_bindings": {
       "_allocate_node@4": {
         "va": 285460528,
         "basis": "Indexed engine allocator entry."
       }
     },
-    "identification": "Complete Campaign method at RVA 0x47b2e0. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "identification": "Complete Campaign method at RVA 0x47b2e0. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
     "match": {
       "bytes_sha256": "1a8704c5ae22ceff2a9c623629defbed2c4a3aa1da7b7a2cb7611fc6f31786ee",
-      "inputs_sha256": "00a02da7f7153fafddd61270520d964f2fc7ce239bcd38c633632e6917c18e27"
+      "inputs_sha256": "fa9792a0b2c3737196968ce47c89a31d79ba716bc6c9ad99130fcfb1caf03c63"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1180,14 +1180,14 @@
     "size": 62,
     "offset": 4698896,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_prepend_pointer_r47b310@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_pvMallocSnd@4": {
         "va": 285460528,
@@ -1197,7 +1197,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47b310. Prepends a pointer-sized item and updates the first node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "70695b61137dc435d8e3a81d6eaeb38e58fb51980ec37124ef4884dfda9cea7d",
-      "inputs_sha256": "edf13faf82f6866dfee805b603e7849d65dd896f1220b84ddf575953cd2470eb"
+      "inputs_sha256": "73254a92ad5540d2c3b02d5ad1696d0a208a30d2fa7888c4065309ae62a2ae71"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1213,22 +1213,22 @@
     "size": 24,
     "offset": 4698960,
     "inputs": [
-      "src/campaign_counted_nodes.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@release_counted_node@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_counted_nodes.obj src/campaign_counted_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
     "link_bindings": {
       "_release_node@4": {
         "va": 285460592,
         "basis": "Indexed engine buffer release."
       }
     },
-    "identification": "Complete Campaign method at RVA 0x47b350. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "identification": "Complete Campaign method at RVA 0x47b350. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
     "match": {
       "bytes_sha256": "1d32e262097b648e2a49c1f00eec9d2d2eba46d5254339219bc291893175b0d3",
-      "inputs_sha256": "2570640ab96151a5a1723de739b8d54849446479ab46d668bbbc13bc7b0bf6c0"
+      "inputs_sha256": "66516e6fca84df22481637c1908a5b646be5d590f78db18723b4b6d2c888f819"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1244,14 +1244,14 @@
     "size": 62,
     "offset": 4698992,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_prepend_pointer_r47b370@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_pvMallocSnd@4": {
         "va": 285460528,
@@ -1261,7 +1261,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47b370. Prepends a pointer-sized item and updates the first node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "2b1f516263ff056da39b9189e40644a9681180f462f90ccb1b771e404499bb31",
-      "inputs_sha256": "41ee87ea26b67fb70843f40614998703fa1c0dda1446598a6c6e8a0f682785f4"
+      "inputs_sha256": "c0f93fd822011d5133938820929dbb41259b24ce89b308f200bfc590e9550c47"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1277,22 +1277,22 @@
     "size": 24,
     "offset": 4699056,
     "inputs": [
-      "src/campaign_counted_nodes.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@release_counted_node@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_counted_nodes.obj src/campaign_counted_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
     "link_bindings": {
       "_release_node@4": {
         "va": 285460592,
         "basis": "Indexed engine buffer release."
       }
     },
-    "identification": "Complete Campaign method at RVA 0x47b3b0. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "identification": "Complete Campaign method at RVA 0x47b3b0. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
     "match": {
       "bytes_sha256": "914354d09f11ca2ede91c391cb9d0f36868e2ca6e942137dc940723add23d64e",
-      "inputs_sha256": "50d360fe2d0a559ab0a487f0b9c1cd6d2cabda8b26396ae360e318c507e8e8a0"
+      "inputs_sha256": "154a7a87a1939f910fdd8bd4b4b0fb9e37d7748520aa9650d6b1d5fc38abb00e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1308,14 +1308,14 @@
     "size": 62,
     "offset": 4699088,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_prepend_pointer_r47b3d0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_pvMallocSnd@4": {
         "va": 285460528,
@@ -1325,7 +1325,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47b3d0. Prepends a pointer-sized item and updates the first node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "1befaca0c9905e7b73e446a19a6c93760a640e58b93faf7ce8958d906430b926",
-      "inputs_sha256": "ea04720ae560b740791a4ca7876b07600ab4847aa80ef3a035701be0ea956a82"
+      "inputs_sha256": "bc2194f26e385fe280e77060b6162c1ba8600cf72b3e4fbd98949b97e541e88e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1341,22 +1341,22 @@
     "size": 24,
     "offset": 4699152,
     "inputs": [
-      "src/campaign_counted_nodes.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@release_counted_node@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_counted_nodes.obj src/campaign_counted_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
     "link_bindings": {
       "_release_node@4": {
         "va": 285460592,
         "basis": "Indexed engine buffer release."
       }
     },
-    "identification": "Complete Campaign method at RVA 0x47b410. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "identification": "Complete Campaign method at RVA 0x47b410. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
     "match": {
       "bytes_sha256": "99e7f9e26c5d58da5ad88ea0b514b29503aec5d2472b0b229d6a0f675d7c305a",
-      "inputs_sha256": "75d0e182ed0dc5eaa8d042f90fc3419d5220eefb1f371dd2eb6a5fa7df1e3337"
+      "inputs_sha256": "b2b0861909fac4707567499f11b74083342e46e58f481bd86f37fe070084a88f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1372,14 +1372,14 @@
     "size": 53,
     "offset": 4699968,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_pop_first_pointer_r47b740@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_vFreeSnd@4": {
         "va": 285460592,
@@ -1389,7 +1389,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47b740. Removes the first node and returns its stored pointer. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "d834ee2e768bf4f719656e4b220be8453748580a2f47716796da1f813ac84c17",
-      "inputs_sha256": "395a72ba7e8d1a85cb53f55c0645bfe15520628fda996dd71cf56dcaec3a1654"
+      "inputs_sha256": "747fbcf91bcbf53d474dd7267dd3ecbfbf2e74a7a39f0becde4405e77c845961"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1405,14 +1405,14 @@
     "size": 64,
     "offset": 4700032,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_append_pointer_r47b780@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_pvMallocSnd@4": {
         "va": 285460528,
@@ -1422,7 +1422,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47b780. Appends a pointer-sized item and updates the last node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "281407f4b0106db68c3583fe39a31286bccdb8bb053e3f6736184f2f42333b77",
-      "inputs_sha256": "33c8d7ce08b38511718b01b0a83d09335da5e666daed24fdc5d1ad0d7de1ffe3"
+      "inputs_sha256": "ffa1be11072b6e067c3a365ba204479253e4669b740a7bf53af81f3f9710620e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1438,14 +1438,14 @@
     "size": 128,
     "offset": 4700096,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_insert_before_r47b7c0@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_pvMallocSnd@4": {
         "va": 285460528,
@@ -1455,7 +1455,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47b7c0. Inserts a pointer-sized item before the given node, or at the front for a null position. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "b8a5dc4d56cbdccaf82e8066848d444ccada3abeb14a9b07a5fe15e820ca8d3b",
-      "inputs_sha256": "d9869040316039407ad3149f65a3b55a769d67f26552f9920d7559594638a95d"
+      "inputs_sha256": "60f12594586fe116986bb7393b89f3ffe4c410f3d3e2c247e199fe84f41f4644"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1471,14 +1471,14 @@
     "size": 53,
     "offset": 4700224,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_pop_first_pointer_r47b840@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_vFreeSnd@4": {
         "va": 285460592,
@@ -1488,7 +1488,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47b840. Removes the first node and returns its stored pointer. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "577b5b42845ac43a5e971976ef23568ec9b499331fa7e10d2d1e9041a37a2fff",
-      "inputs_sha256": "2b9daa78b77c16314163187f93f70cf7144115627f853511354e0e660f32265b"
+      "inputs_sha256": "80e22d90b502c61978884d36164fe7e4bb656c0b45d95a344bd95d2af6ef7fc3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1504,14 +1504,14 @@
     "size": 64,
     "offset": 4700288,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_append_pointer_r47b880@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_pvMallocSnd@4": {
         "va": 285460528,
@@ -1521,7 +1521,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47b880. Appends a pointer-sized item and updates the last node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "12d29b9ae82e66caaef1407d6dd014cca7d8453e04a8cbcd68963954a481b29b",
-      "inputs_sha256": "71d3b61d4abd51ce8e081ac8b738b7ff8cbe6cbbd80618b1354e53b4098b0829"
+      "inputs_sha256": "4f650db99ab227a91397d012741875027ba8597f8319b2b133767994b3609a65"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1537,14 +1537,14 @@
     "size": 128,
     "offset": 4700352,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_insert_before_r47b8c0@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_pvMallocSnd@4": {
         "va": 285460528,
@@ -1554,7 +1554,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47b8c0. Inserts a pointer-sized item before the given node, or at the front for a null position. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "e2d7a48e018b0e42a45dcceaf2c25d73b648220932d48403a1d72eab0b9ab8c0",
-      "inputs_sha256": "17fdfa7c3b8dc6ceba077ed815e7b2257fb7bf86f5a4476b54eecc5622d8d6df"
+      "inputs_sha256": "758fba139f11f71d37934d648809f41fa26bc886ee4fe7c35d94aa0e7cb7d951"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1570,14 +1570,14 @@
     "size": 53,
     "offset": 4700480,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_pop_first_pointer_r47b940@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_vFreeSnd@4": {
         "va": 285460592,
@@ -1587,7 +1587,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47b940. Removes the first node and returns its stored pointer. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "c1c8888fbc3d6bb73cefca36557f4d6d98cec6a5e6422df6aa9a4e72ef40956d",
-      "inputs_sha256": "aafede18a0dc13bad407229c56365b547cbf7268ee481cf1418fbd67d306ce91"
+      "inputs_sha256": "7a4ec79db106cad6d8f0beec344fa0b08507fce1b6028a56255bf6758a87f4c9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1603,14 +1603,14 @@
     "size": 64,
     "offset": 4700544,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_append_pointer_r47b980@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_pvMallocSnd@4": {
         "va": 285460528,
@@ -1620,7 +1620,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47b980. Appends a pointer-sized item and updates the last node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "b1b1ccb954b7b2fce7d6f3cec35e9ef123c27e6e78f29dfcf8ca7718b8cbf6cb",
-      "inputs_sha256": "7e4873600c100b390188753d7d492fe3fbb05e81817b7b515d13e30244274ea0"
+      "inputs_sha256": "7183fba719461fa0197b4487cbdab55ff98519892c2c903ed5a0c356745bb9f1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1636,14 +1636,14 @@
     "size": 128,
     "offset": 4700608,
     "inputs": [
-      "src/sound_cache_nodes.c",
+      "src/campaign/lib/dare/sound_cache_nodes.c",
       "src/sound_cache.h",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_insert_before_r47b9c0@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/sound_cache_nodes.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
     "link_bindings": {
       "_SND_fn_pvMallocSnd@4": {
         "va": 285460528,
@@ -1653,7 +1653,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47b9c0. Inserts a pointer-sized item before the given node, or at the front for a null position. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "bed0cbd1374f2133ec5259022a83cf84644f4f910d24b4922df17e638654be0b",
-      "inputs_sha256": "cbaae5fa47cb9861651a15b1103dc41229dbba7c48e9b4008784c2bc629636c4"
+      "inputs_sha256": "fdd6e1b77dec20a41dbca72b3ccef0f81a6681841c0467b88d4e18f8ae4bf39f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1669,13 +1669,13 @@
     "size": 56,
     "offset": 4700736,
     "inputs": [
-      "src/sound_callback_queue.c",
+      "src/campaign/lib/dare/sound_callback_queue.c",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_clear_nodes_r47ba40@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/sound_callback_queue.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
     "link_bindings": {
       "_SND_fn_vFreeSnd@4": {
         "va": 285460592,
@@ -1685,7 +1685,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47ba40. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "0cc5a82ffc36e64795a2caac4c9df55563e23fadb410c2927e4b926c763d3f29",
-      "inputs_sha256": "d6008f5f1ba0ed1c3b0286ededc98d0d9e68833f72279f4fefb4485ac669d900"
+      "inputs_sha256": "95c9cf33cdea38a36a5310786a1bcbe625e1cf251b512edb00eaeb1609b63372"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1701,13 +1701,13 @@
     "size": 56,
     "offset": 4700800,
     "inputs": [
-      "src/sound_callback_queue.c",
+      "src/campaign/lib/dare/sound_callback_queue.c",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_clear_nodes_r47ba80@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/sound_callback_queue.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
     "link_bindings": {
       "_SND_fn_vFreeSnd@4": {
         "va": 285460592,
@@ -1717,7 +1717,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47ba80. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "24cfbdf27c44f6bc665c20181111b8fdf3c844ead6f81cd2cc54ff48d0eb5180",
-      "inputs_sha256": "f53eecaa4747b302e5bfec1519ee530e23e69775d26080b176d0fd801268a3f7"
+      "inputs_sha256": "e9d16bbe9f74216d8814c1fc0f8326a012ee61d95be58761dca6a30c9b207d73"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1733,13 +1733,13 @@
     "size": 56,
     "offset": 4700864,
     "inputs": [
-      "src/sound_callback_queue.c",
+      "src/campaign/lib/dare/sound_callback_queue.c",
       "src/sound_list.h",
       "src/sound_memory.h"
     ],
     "rebuilt_symbol": "@list_clear_nodes_r47bac0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/sound_callback_queue.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
     "link_bindings": {
       "_SND_fn_vFreeSnd@4": {
         "va": 285460592,
@@ -1749,7 +1749,7 @@
     "identification": "Independent contiguous stock list function at RVA 0x47bac0. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
     "match": {
       "bytes_sha256": "241117b5690fb851674a3a480db1379296db5108039e608796aceca589583cf7",
-      "inputs_sha256": "cd7d67f76d9d705e98df091b2ab29ab3db736a6d0de72cc7694af8c32a2ac6da"
+      "inputs_sha256": "7f70120d57b54b9d95e630b3fd142f14616672157fe75911c4d699f133fb55bb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1765,13 +1765,13 @@
     "size": 30,
     "offset": 4702208,
     "inputs": [
-      "src/campaign_nested_heap_cleanup.c",
+      "src/campaign/containers/nested_heap_cleanup.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@delete_members_47c000@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_nested_heap_cleanup.obj src/campaign_nested_heap_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/nested_heap_cleanup.obj src/campaign/containers/nested_heap_cleanup.c",
     "link_bindings": {
       "_release_0014a0": {
         "va": 277877920,
@@ -1785,7 +1785,7 @@
     "identification": "Default Ghidra extent. Calls the listed cleanup targets on the receiver or its members before testing the flag and releasing the receiver through heap slot two.",
     "match": {
       "bytes_sha256": "72f7b5b27bdef992678e8f671e30b89e525d65970bf69f0b7e97fd0a8e9f9e85",
-      "inputs_sha256": "edc762c88e15cdf3ade4c8f4b31a918013d43376390ce8d80c32cf8b1f600896"
+      "inputs_sha256": "de13efd06dcae933a024cb2c7800e63449cb099bc9ea1e93a618e3843340ca88"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1801,13 +1801,13 @@
     "size": 30,
     "offset": 4702240,
     "inputs": [
-      "src/campaign_nested_heap_cleanup.c",
+      "src/campaign/containers/nested_heap_cleanup.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@delete_members_47c020@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_nested_heap_cleanup.obj src/campaign_nested_heap_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/nested_heap_cleanup.obj src/campaign/containers/nested_heap_cleanup.c",
     "link_bindings": {
       "_release_0014a0": {
         "va": 277877920,
@@ -1821,7 +1821,7 @@
     "identification": "Default Ghidra extent. Calls the listed cleanup targets on the receiver or its members before testing the flag and releasing the receiver through heap slot two.",
     "match": {
       "bytes_sha256": "c8b43ceb34e5515a7256f4cc77fc7d0472750f7187d94ea1397f50a99791e65b",
-      "inputs_sha256": "58c3072bd2564d113f9defa5c96543e975d82973e277af6c7e8d455049609e6b"
+      "inputs_sha256": "a917d42305cd7656e8a0debfb89c24446b3da07c08da47fec0d1dc176fd0ab96"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1838,10 +1838,10 @@
     "size": 47,
     "rebuilt_symbol": "?Unk_10d7c3f0@UnkType_10d7c3f0@@QBEHABV1@@Z",
     "inputs": [
-      "src/campaign_leaf_47c3f0.cpp"
+      "src/campaign/lib/dare/occlusion_vector.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47c3f0.obj src/campaign_leaf_47c3f0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_vector.obj src/campaign/lib/dare/occlusion_vector.cpp",
     "identification": "One function at file offset 0x47c3f0, preferred VA 0x10d7c3f0. It returns 1 when the floats at 0x4 and 0x8 equal the argument's. The class, method and member names are invented; the offsets and the bytes are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1853,7 +1853,7 @@
     },
     "match": {
       "bytes_sha256": "3578a9ee92a6efe7d93e57165a3645add415b13e7569577172d8fb41d1a91608",
-      "inputs_sha256": "07effa4be4d9fbc95a465fce4c66c7ca2dae497b16c58eab1d3d37b083533953"
+      "inputs_sha256": "233ed2e448099bfd1c305fbfc07aef07deb7d955dbb006aec12c2fb913479bdd"
     }
   },
   {
@@ -1862,10 +1862,10 @@
     "size": 17,
     "rebuilt_symbol": "?Unk_10d7ccc0@UnkType_10d7ccc0@@QAEHXZ",
     "inputs": [
-      "src/campaign_leaf_47ccc0.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47ccc0.obj src/campaign_leaf_47ccc0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
     "identification": "Thiscall at VA 0x10d7ccc0; returns 0 when the pointer at offset 0 is null, else the result of passing it to the free function at VA 0x10f32740. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1883,7 +1883,7 @@
     },
     "match": {
       "bytes_sha256": "ee3e8b25e792d45f4b9b0395a4919918bf453bde1a5541ee0fdff7e2ee838a70",
-      "inputs_sha256": "40002008a61fed896a7be044e3299ca8cf2af2d30ece43e4581a8c58fc88bd35"
+      "inputs_sha256": "378883118b368589517c172cdc1f88fff3d3f77d755ddca134c027f4884869ad"
     }
   },
   {
@@ -1892,10 +1892,10 @@
     "size": 92,
     "rebuilt_symbol": "?Unk_10d7cd80@@YAXPAPAGPBD@Z",
     "inputs": [
-      "src/campaign_leaf_47cd80.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47cd80.obj src/campaign_leaf_47cd80.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
     "identification": "Cdecl function at VA 0x10d7cd80 (String.cpp line 47, from the wide file name and line passed to the allocator); converts a byte string to a newly allocated length-prefixed 16-bit buffer with MultiByteToWideChar, or stores null for no text. Function and parameter names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1925,7 +1925,7 @@
     },
     "match": {
       "bytes_sha256": "4b1c4faffd11f31d5fcc2895dd409a0a99e76a052c7f78b8d2d500f61069c056",
-      "inputs_sha256": "8f466c1a305bbf5870abf2f3e92bea3bf5ac79eb6343831cfbc9564d390b22e4"
+      "inputs_sha256": "8cb1633d06768f44bacaf02868fb554c2ffcb431a2b13e13e23ea8e1d690df26"
     }
   },
   {
@@ -1934,10 +1934,10 @@
     "size": 90,
     "rebuilt_symbol": "?Unk_10d7cde0@@YAXPAPADPBG@Z",
     "inputs": [
-      "src/campaign_leaf_47cde0.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47cde0.obj src/campaign_leaf_47cde0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
     "identification": "Cdecl function at VA 0x10d7cde0 (String.cpp line 57, from the wide file name and line passed to the allocator); converts a 16-bit string to a newly allocated length-prefixed byte buffer with WideCharToMultiByte, or stores null for no text. Function and parameter names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1971,7 +1971,7 @@
     },
     "match": {
       "bytes_sha256": "bd1da2b648e49b237054ee1d5877fd6843c4c82ebd851447773c247e1e7df39f",
-      "inputs_sha256": "201df62c99abdb39d912e157c692e84e731809c46d6dec965a3bca68bca12784"
+      "inputs_sha256": "ffa0c4efdce98cea204ca496f92bbfee11328840ec27c04c020e5e867fbf0db0"
     }
   },
   {
@@ -1980,10 +1980,10 @@
     "size": 23,
     "rebuilt_symbol": "?Unk_10d7cee0@UnkType_10d7cee0@@QAEAAV1@H@Z",
     "inputs": [
-      "src/campaign_leaf_47cee0.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47cee0.obj src/campaign_leaf_47cee0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
     "identification": "Thiscall at VA 0x10d7cee0; calls the free function at VA 0x10d7cd80 with the object and its argument, and returns the object. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2001,7 +2001,7 @@
     },
     "match": {
       "bytes_sha256": "adcd5f3cc8c913687a47a6f4941ee32d5f21e7ac50d0740ac8c6320e09160759",
-      "inputs_sha256": "729089f7d5d132ca286029eaca0be29ea3e488e023442eda521085d07b7856a6"
+      "inputs_sha256": "777b3af779b38a391049dd26b40815fc8783519af71c9b8f00f6bef63a607dc4"
     }
   },
   {
@@ -2010,10 +2010,10 @@
     "size": 23,
     "rebuilt_symbol": "?Unk_10d7cf00@UnkType_10d7cf00@@QAEAAV1@H@Z",
     "inputs": [
-      "src/campaign_leaf_47cf00.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47cf00.obj src/campaign_leaf_47cf00.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
     "identification": "Thiscall at VA 0x10d7cf00; calls the free function at VA 0x10d7ce40 with the object and its argument, and returns the object. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2031,7 +2031,7 @@
     },
     "match": {
       "bytes_sha256": "c008634dd4dfea66945e5824d5690bbf4015a6638d289aa70afe0dddd5f9eb16",
-      "inputs_sha256": "51efdca2e713b55c45f5be5511ae1d91124766259a824837bda50a74456be045"
+      "inputs_sha256": "430ef07acbee1c74a247fce3c327cdcb82ee9f2987279416bff7441482d61de0"
     }
   },
   {
@@ -2040,10 +2040,10 @@
     "size": 25,
     "rebuilt_symbol": "?Unk_10d7cf20@UnkType_10d7cf20@@QAEAAV1@ABH@Z",
     "inputs": [
-      "src/campaign_leaf_47cf20.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47cf20.obj src/campaign_leaf_47cf20.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
     "identification": "Thiscall at VA 0x10d7cf20; calls the free function at VA 0x10d7ce40 with the object and the dword its argument refers to, and returns the object. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2061,7 +2061,7 @@
     },
     "match": {
       "bytes_sha256": "9f1b2e895d33d365aab4ed9778a4607b5e533e1cedc6e5a6443b2663490440df",
-      "inputs_sha256": "33f351b178b6f3bf2e97db43e6fc08a6a59736aef4ba41c65885c2b5041c106d"
+      "inputs_sha256": "fe4587090715506e5928ea34197f6d5f1a157a5cfdc20ebe845d097a6b8d80d6"
     }
   },
   {
@@ -2070,10 +2070,10 @@
     "size": 82,
     "rebuilt_symbol": "?Unk_10d7d160@UnkType_10d7d160@@QAEXH@Z",
     "inputs": [
-      "src/campaign_leaf_47d160.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47d160.obj src/campaign_leaf_47d160.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
     "identification": "Thiscall method at VA 0x10d7d160 (String.cpp line 191, from the wide file name and line passed to the allocator); frees the length-prefixed 16-bit buffer at 0x00 and allocates an empty one for the given length. Class, method and parameter names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2103,7 +2103,7 @@
     },
     "match": {
       "bytes_sha256": "87680671dbcad8a2ef3b86ae527875446faa4c612c2284da67a9dd08b6503397",
-      "inputs_sha256": "d8b46c49be0fb913a6d3d8efdf1a54c0c62d595e381f582949fbe67b07eeb7f9"
+      "inputs_sha256": "f46b88ccae80306cb273695a10ced704d9d6c1df1d2582f6dfc819479dbea045"
     }
   },
   {
@@ -2112,10 +2112,10 @@
     "size": 19,
     "rebuilt_symbol": "?Unk_10d7d1c0@UnkType_10d7d1c0@@QAEXH@Z",
     "inputs": [
-      "src/campaign_leaf_47d1c0.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47d1c0.obj src/campaign_leaf_47d1c0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
     "identification": "Thiscall at VA 0x10d7d1c0; calls the free function at VA 0x10d7cde0 with its argument and the dword at offset 0. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2133,7 +2133,7 @@
     },
     "match": {
       "bytes_sha256": "4ee33fec57135907cc12b559f153c553bf8b5497ab742a8fc5dc325037e08e38",
-      "inputs_sha256": "aa079aaf288c2f82cc2ea755e76f7344df88fd83cae24b27f17cc3e680a37111"
+      "inputs_sha256": "417eee0d534a811b2b1ba8371dfe9eae354580b28488a2d9594d9d4016d1fe16"
     }
   },
   {
@@ -2142,10 +2142,10 @@
     "size": 108,
     "rebuilt_symbol": "?Unk_10d7d200@@YAXPAUUnkType_10d7d200_String@@PBGZZ",
     "inputs": [
-      "src/campaign_leaf_47d200.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47d200.obj src/campaign_leaf_47d200.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
     "identification": "Variadic cdecl function at VA 0x10d7d200; formats into a 0x1000-character local buffer with 0x10f33887 and, unless the string already points at it, frees the string's length-prefixed buffer and copies the text in with 0x10d7ce40. Function, class and parameter names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2179,7 +2179,7 @@
     },
     "match": {
       "bytes_sha256": "4888071be308fa0e31f2a84d12cb8db098166c32b7cc13cfff88acb51d38141c",
-      "inputs_sha256": "83e83ab0a13252471023c18d2bc6c336a00993993f15097142318dd55e3be894"
+      "inputs_sha256": "686b16511b66e3d1f2f204e5715938cec1d923ce9c1fc4a85649b089f0635e22"
     }
   },
   {
@@ -2187,15 +2187,15 @@
     "size": 22,
     "offset": 4707472,
     "inputs": [
-      "src/campaign_range_and_cursor.c"
+      "src/campaign/containers/range_and_cursor.c"
     ],
     "rebuilt_symbol": "@cursor_differs@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_range_and_cursor.obj src/campaign_range_and_cursor.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/range_and_cursor.obj src/campaign/containers/range_and_cursor.c",
     "identification": "Aligned complete Campaign routine at RVA 0x47d490. Compares the stored positions of two cursors and returns a byte boolean.",
     "match": {
       "bytes_sha256": "3e5f1961ab83ce257cba0431c7d9119ecc31d17d45d1bf10493929765a5b76c0",
-      "inputs_sha256": "b6f41b891b439a2389a06b145b1fad344af9976bd7f2ba24a6c0a4ffe40e3819"
+      "inputs_sha256": "73e2b44c2442647fc8dc33b73346f912fbbd5f40368501442da81d2cdbca4e09"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2212,10 +2212,12 @@
     "size": 21,
     "rebuilt_symbol": "??0UnkType_10d7d4c0@@QAE@XZ",
     "inputs": [
-      "src/campaign_leaf_47d4c0.cpp"
+      "src/campaign/lib/quazal/station.cpp",
+      "src/campaign/lib/quazal/quazal_globals.h",
+      "src/campaign/lib/quazal/unidentified_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47d4c0.obj src/campaign_leaf_47d4c0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/station.obj src/campaign/lib/quazal/station.cpp",
     "identification": "Constructor at VA 0x10d7d4c0; constructs the member at offset 4 with the constructor at VA 0x10d8b2d0, then clears the dword at offset 0. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2233,7 +2235,7 @@
     },
     "match": {
       "bytes_sha256": "53a5473840dbbea17410b24e1e2c223fad9e5d920179747084c767456db1ecc4",
-      "inputs_sha256": "3afc5493ff543369aac2a2476d618931396ddf401a9addb2fb3d2fcea5aec77e"
+      "inputs_sha256": "9c8d6f15c00ad354eef0913092642c9cc73996fc06bb989c7e7524fd6f83dc53"
     }
   },
   {
@@ -2242,11 +2244,11 @@
     "size": 27,
     "rebuilt_symbol": "??0UnkType_10d7d5b0@@QAE@XZ",
     "inputs": [
-      "src/campaign_leaf_47d5b0.cpp",
-      "src/campaign_leaf_49d560_base.h"
+      "src/campaign/lib/quazal/string_pairs.cpp",
+      "src/campaign/lib/quazal/root_object.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47d5b0.obj src/campaign_leaf_47d5b0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/string_pairs.obj src/campaign/lib/quazal/string_pairs.cpp",
     "identification": "Constructor at VA 0x10d7d5b0; runs the empty base constructor at VA 0x10d9d560, then constructs the members at offsets 0 and 4 with the constructor at VA 0x10d7ce90. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2268,7 +2270,7 @@
     },
     "match": {
       "bytes_sha256": "720841e0e58436c922d407fafc156b06d50b0f58392cd0b09c4a6e80af66250f",
-      "inputs_sha256": "3600a9594b667d41c0685c6d88c5fc2765d11baba51fe975eb1e440c9b4ff92e"
+      "inputs_sha256": "7b3a802ad31bbf86aa0072752297caee9314d6bacb2b6c5d9c6b62958dd2648b"
     }
   },
   {
@@ -2277,10 +2279,11 @@
     "size": 26,
     "rebuilt_symbol": "??1UnkType_10d7d600@@QAE@XZ",
     "inputs": [
-      "src/campaign_leaf_47d600.cpp"
+      "src/campaign/lib/quazal/string_pairs.cpp",
+      "src/campaign/lib/quazal/root_object.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47d600.obj src/campaign_leaf_47d600.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/string_pairs.obj src/campaign/lib/quazal/string_pairs.cpp",
     "identification": "Destructor at VA 0x10d7d600; destroys the members at offsets 4 and 0 with the destructor at VA 0x10d7cf40, then runs the empty base destructor at VA 0x10d9d570. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2302,7 +2305,7 @@
     },
     "match": {
       "bytes_sha256": "1d52c826c44cab36cb54041073b868d1f50c91f9f159b19ce25be86a5cbdf663",
-      "inputs_sha256": "2cb37320124016624e52a63e66115150c1a76cd03700cac95f73af056eba1b69"
+      "inputs_sha256": "a627c5fcec0c42e18506a99d96ae57efdb9887a4d19b688be9a4b349bd2a8e75"
     }
   },
   {
@@ -2311,10 +2314,10 @@
     "size": 8,
     "rebuilt_symbol": "?SetUnkB8@UnkType_10d7d6d0@@QAEXXZ",
     "inputs": [
-      "src/campaign_band2_flag_b8.cpp"
+      "src/campaign/lib/quazal/unidentified_accessors.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band2_flag_b8.obj src/campaign_band2_flag_b8.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/unidentified_accessors.obj src/campaign/lib/quazal/unidentified_accessors.cpp",
     "identification": "File offset 0x47d6d0, preferred VA 0x10d7d6d0. Stores 1 in the byte at offset 0xb8 of this. The class name UnkType_10d7d6d0 and the method name are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2326,7 +2329,7 @@
     },
     "match": {
       "bytes_sha256": "f0a9630ff7466647de560190c17f5858663562bbf8ae5635936c280298a31e82",
-      "inputs_sha256": "278c544ef52395ac6f4e2350c902f5f3e0fa36cf0546dff123b802e6709e05c7"
+      "inputs_sha256": "f89b29381dd0db8afadf537745130e1d99b45a4ac4885f7eafc1b505f1b7e878"
     }
   },
   {
@@ -2335,10 +2338,10 @@
     "size": 8,
     "rebuilt_symbol": "?ClearUnkB8@UnkType_10d7d6d0@@QAEXXZ",
     "inputs": [
-      "src/campaign_band2_flag_b8.cpp"
+      "src/campaign/lib/quazal/unidentified_accessors.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band2_flag_b8.obj src/campaign_band2_flag_b8.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/unidentified_accessors.obj src/campaign/lib/quazal/unidentified_accessors.cpp",
     "identification": "File offset 0x47d6e0, preferred VA 0x10d7d6e0. Stores 0 in the byte at offset 0xb8 of this. The class name UnkType_10d7d6d0 and the method name are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2350,7 +2353,7 @@
     },
     "match": {
       "bytes_sha256": "60ef6935892a576d579ffec6763b7c74613c2eeea1fb2874eeed1c4732496eff",
-      "inputs_sha256": "83295447b41a516707ee5c3b5d7e693f3a0e56859334fcf672262dd27d37ac54"
+      "inputs_sha256": "9e2eb6cb8a5c9c253c508e2a724903b8c93f5a47a8089e876fb695b4cf118340"
     }
   },
   {
@@ -2359,10 +2362,10 @@
     "size": 7,
     "rebuilt_symbol": "?GetUnkB8@UnkType_10d7d6d0@@QAEEXZ",
     "inputs": [
-      "src/campaign_band2_flag_b8.cpp"
+      "src/campaign/lib/quazal/unidentified_accessors.cpp"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_band2_flag_b8.obj src/campaign_band2_flag_b8.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/unidentified_accessors.obj src/campaign/lib/quazal/unidentified_accessors.cpp",
     "identification": "File offset 0x47d6f0, preferred VA 0x10d7d6f0. Returns the byte at offset 0xb8 of this. The class name UnkType_10d7d6d0 and the method name are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2374,7 +2377,7 @@
     },
     "match": {
       "bytes_sha256": "b57adf4574c0c3a0fb5beb9121a63b241c816888dc582c4356107669fd72e8a9",
-      "inputs_sha256": "8e29f0c92d9e8b291b9103a5277591720405e0881a62d750191f4102bdfc71d4"
+      "inputs_sha256": "f8f02885e67f1bd2e3c143dc290f7971156c5f04b04b41c67aa604ad2c15f3d8"
     }
   },
   {
@@ -2382,15 +2385,15 @@
     "offset": 4708224,
     "size": 7,
     "inputs": [
-      "src/campaign_field_access.c"
+      "src/campaign/containers/field_access.c"
     ],
     "rebuilt_symbol": "@read_word_47d780@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_field_access.obj src/campaign_field_access.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/field_access.obj src/campaign/containers/field_access.c",
     "identification": "Direct call at RVA 0x4bad70 in the independently delineated function at RVA 0x4bacc0. The receiver field is at byte offset 136.",
     "match": {
       "bytes_sha256": "5476eda4edbb9461e6f52b7c7e8237d3c04cb2321a42d9b5a1f362c237c2ce8a",
-      "inputs_sha256": "c9fbcf78c128b14adeffef3a8bb2d926f8cdb0fae377cdbed605fcc344abc8a5"
+      "inputs_sha256": "4a744f8e8d0d77e1153b0bab40851c947f1370b188471ce8b4444307c572f72a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2407,10 +2410,12 @@
     "size": 87,
     "rebuilt_symbol": "?Unk_10d7d7b0@UnkType_10d7d7b0@@QAEXPAVUnkType_10d7d7b0_Base@@@Z",
     "inputs": [
-      "src/campaign_leaf_47d7b0.cpp"
+      "src/campaign/lib/quazal/station.cpp",
+      "src/campaign/lib/quazal/quazal_globals.h",
+      "src/campaign/lib/quazal/unidentified_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47d7b0.obj src/campaign_leaf_47d7b0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/station.obj src/campaign/lib/quazal/station.cpp",
     "identification": "Thiscall method at VA 0x10d7d7b0; calls its own method 0x10d85930 with the object, then for state 4 or 5 at 0x80 calls the object's 0x10da4810 when its virtual slot 1 returns 2, or 10 with the flag at 0x2c set. Class, method and parameter names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2432,7 +2437,7 @@
     },
     "match": {
       "bytes_sha256": "4e190e912ea5eb0aec1c11020808fc569821f577e094c2d2724407a66de3ae57",
-      "inputs_sha256": "ac877c31fc7cdb9569139de7c18736afa7191079466f928b03905bf2fe71d4d8"
+      "inputs_sha256": "1d68fe8ce7d200208784ea5d678138c7b61fd5c19f4dc6a40250e13fbc30cb74"
     }
   },
   {
@@ -2440,15 +2445,15 @@
     "offset": 4708544,
     "size": 4,
     "inputs": [
-      "src/campaign_field_access.c"
+      "src/campaign/containers/field_access.c"
     ],
     "rebuilt_symbol": "@read_word_47d8c0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_field_access.obj src/campaign_field_access.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/field_access.obj src/campaign/containers/field_access.c",
     "identification": "Direct call at RVA 0x4f1340 in the independently delineated function at RVA 0x4f1220. The receiver field is at byte offset 92.",
     "match": {
       "bytes_sha256": "e8a390f77a2c35edee25e41f4902293a876d5b3af20791cc05da79c2f55d4983",
-      "inputs_sha256": "bf5b8bc71dc5e9b35be3e107030eb548f3eb775e08c79b029a45e97e9c27ab25"
+      "inputs_sha256": "15be305d63ce52c7c80f17576d4a0d4d31dc4a3925aa51e6e7086a3895b8f3dc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2464,15 +2469,15 @@
     "offset": 4708560,
     "size": 4,
     "inputs": [
-      "src/campaign_field_access.c"
+      "src/campaign/containers/field_access.c"
     ],
     "rebuilt_symbol": "@read_word_47d8d0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_field_access.obj src/campaign_field_access.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/field_access.obj src/campaign/containers/field_access.c",
     "identification": "Direct call at RVA 0x4f134b in the independently delineated function at RVA 0x4f1220. The receiver field is at byte offset 100.",
     "match": {
       "bytes_sha256": "6ffefd5a9a063cdcc897e922db1b401a2a6c8a8fd3c47617ed3ec2fe7dd373d8",
-      "inputs_sha256": "d6e2c46d917d6b60b2be7187881e7bb546e3e464ad89cccfc144007153c0949b"
+      "inputs_sha256": "af89c0f8fea9cf7f2605c92e72a1c4f36c8a1c8c9a1015d39ecd3fb3aeb91e15"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2489,11 +2494,12 @@
     "size": 53,
     "rebuilt_symbol": "?Unk_10d7d980@@YA?AUUnkType_10d7d980_Key@@U1@@Z",
     "inputs": [
-      "src/campaign_leaf_47d980.cpp",
-      "src/campaign_global_1131a698.h"
+      "src/campaign/lib/quazal/station.cpp",
+      "src/campaign/lib/quazal/quazal_globals.h",
+      "src/campaign/lib/quazal/unidentified_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47d980.obj src/campaign_leaf_47d980.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/station.obj src/campaign/lib/quazal/station.cpp",
     "identification": "Unidentified function at VA 0x10d7d980 returning a key built from the global at 0x1131a698 and the given key; class, function and parameter names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2519,7 +2525,7 @@
     },
     "match": {
       "bytes_sha256": "6d28af7ce2b148f0619f90ff49bd919820fbd7d157824dcbfacc76485fb52c61",
-      "inputs_sha256": "005ff7b34861207ac21e5ab153c72f12e4ddc65efa1a26b1225411c5b7498d9a"
+      "inputs_sha256": "e83e7d4d22884bd64c800ef4e830ea88914cf246c50ca3c7e947f4588700df5f"
     }
   },
   {
@@ -2527,12 +2533,12 @@
     "offset": 4709056,
     "size": 30,
     "inputs": [
-      "src/campaign_scalar_cleanup.c",
+      "src/campaign/containers/scalar_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_record_47dac0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_scalar_cleanup.obj src/campaign_scalar_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scalar_cleanup.obj src/campaign/containers/scalar_cleanup.c",
     "link_bindings": {
       "@destroy_49d610@4": {
         "va": 282711568,
@@ -2546,7 +2552,7 @@
     "identification": "Default Ghidra extent. Calls the cleanup function at RVA 0x49d610 on the receiver. Tests flag bit zero before releasing the receiver and returns its original address. Class identity is unknown.",
     "match": {
       "bytes_sha256": "759a327133ad81ac8965c7850bc87e26d3203abc7d8bb0e8cae7d3fd3a5c49c9",
-      "inputs_sha256": "75d6c4028c7784a8828e1ef7685aff5513bb0a5e7f4321b853100169d132deff"
+      "inputs_sha256": "117b1756d918f1313f8a85f011acad010779a1a00cb0651e227c519cab23ee71"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2562,15 +2568,15 @@
     "offset": 4709088,
     "size": 4,
     "inputs": [
-      "src/campaign_field_access.c"
+      "src/campaign/containers/field_access.c"
     ],
     "rebuilt_symbol": "@read_word_47dae0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_field_access.obj src/campaign_field_access.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/field_access.obj src/campaign/containers/field_access.c",
     "identification": "Direct call at RVA 0x485f3c in the independently delineated function at RVA 0x485e90. The receiver field is at byte offset 112.",
     "match": {
       "bytes_sha256": "6adcb7ca87b78d8ea2260c2586dbba1ec45af1f7781b84427c334943708e2b7f",
-      "inputs_sha256": "de9c97b1e516f79c0a71180a7da6c93ead73463ed99916ea94fc2ae44b325b8a"
+      "inputs_sha256": "865c17b263d5cffb8ade09598fc08abe735bb9ceebcc975aad676669e99b5708"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2587,11 +2593,12 @@
     "size": 16,
     "rebuilt_symbol": "?Unk_10d7db50@@YAXH@Z",
     "inputs": [
-      "src/campaign_global_1131a5f4.h",
-      "src/campaign_leaf_47db50.cpp"
+      "src/campaign/lib/quazal/station.cpp",
+      "src/campaign/lib/quazal/quazal_globals.h",
+      "src/campaign/lib/quazal/unidentified_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47db50.obj src/campaign_leaf_47db50.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/station.obj src/campaign/lib/quazal/station.cpp",
     "identification": "Free function at VA 0x10d7db50; passes its argument to the method at VA 0x10d7cfe0 of the global object at VA 0x1131a5f4. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2613,7 +2620,7 @@
     },
     "match": {
       "bytes_sha256": "ae0c1810513debb63e91fdef68a6bf6461fbbd8de78579b120dcd8b55732ed1a",
-      "inputs_sha256": "7f652dfb6a5f7fcc491bd42d5f976f2987836769af10c18f797ca20035e8c96c"
+      "inputs_sha256": "812bdb24e7e60477ea0e3ffc2b1b307223a62b6f87d1380fa997b1f26c8e82cd"
     }
   },
   {
@@ -2621,15 +2628,15 @@
     "offset": 4709264,
     "size": 7,
     "inputs": [
-      "src/campaign_field_access.c"
+      "src/campaign/containers/field_access.c"
     ],
     "rebuilt_symbol": "@read_word_47db90@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_field_access.obj src/campaign_field_access.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/field_access.obj src/campaign/containers/field_access.c",
     "identification": "Direct call at RVA 0x4984c0 in the independently delineated function at RVA 0x498490. The receiver field is at byte offset 136.",
     "match": {
       "bytes_sha256": "5476eda4edbb9461e6f52b7c7e8237d3c04cb2321a42d9b5a1f362c237c2ce8a",
-      "inputs_sha256": "9de4cf0ec23059944db1fe979d9d0956d92c26afec48d6dc41fe0ca570b63ac0"
+      "inputs_sha256": "1f9b037fe9a04731112718da1c841d2eced6d7b8eb520680615127531afd8238"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2645,12 +2652,12 @@
     "size": 12,
     "offset": 4709296,
     "inputs": [
-      "src/campaign_tree_prefix.c",
+      "src/campaign/lib/quazal/tree_iterator_steps.c",
       "src/tree_iteration.h"
     ],
     "rebuilt_symbol": "@tree_next_380710_prefix_383710@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_prefix.obj src/campaign_tree_prefix.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_iterator_steps.obj src/campaign/lib/quazal/tree_iterator_steps.c",
     "link_bindings": {
       "@tree_next_380710@4": {
         "va": 282651600,
@@ -2660,7 +2667,7 @@
     "identification": "Complete indexed Campaign function RVA 0x47dbb0. Its masked instruction shape equals matched unit tree-next-380710-prefix-383710, and the same committed C rebuilds every byte with the retail operands bound here.",
     "match": {
       "bytes_sha256": "20dfeb032f29dc848225e93fffc7fbe1f1d4e3d9d199c14ecba32c5d5c49cbc0",
-      "inputs_sha256": "a82b464f604bd2d521549f8849caa4b80600c3440bcadaee7cd1512ca6528e1e"
+      "inputs_sha256": "307320383e14e29216997081c009b91b38f6595fe2977cf9b0f48b118ca617b4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2677,10 +2684,12 @@
     "size": 25,
     "rebuilt_symbol": "?Unk_10d7dbc0@UnkType_10d7dbc0@@QAEAAV1@VUnkType_10d7dbc0_Param@@@Z",
     "inputs": [
-      "src/campaign_leaf_47dbc0.cpp"
+      "src/campaign/lib/quazal/station.cpp",
+      "src/campaign/lib/quazal/quazal_globals.h",
+      "src/campaign/lib/quazal/unidentified_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47dbc0.obj src/campaign_leaf_47dbc0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/station.obj src/campaign/lib/quazal/station.cpp",
     "identification": "Thiscall at VA 0x10d7dbc0; passes its four-byte by-value argument (a class with a copy constructor) to the method at VA 0x10d8ef70 on the same object, and returns the object. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2698,7 +2707,7 @@
     },
     "match": {
       "bytes_sha256": "b986ad458eb39889a79e2657b6775328da55a5cd8d8ccc78c8ef30fad109745c",
-      "inputs_sha256": "1ca338fa3e28ad0d3307dbc76e3c06339e0a401a9af92081b6d193f6e5475041"
+      "inputs_sha256": "adc1319b63ac967a94cb1c4961724478b11fb19ed00e78e326e817cf2cbda283"
     }
   },
   {
@@ -2707,11 +2716,12 @@
     "size": 83,
     "rebuilt_symbol": "?Unk_10d7dbf0@UnkType_10d7dbf0@@QAE_NXZ",
     "inputs": [
-      "src/campaign_leaf_47dbf0.cpp",
-      "src/campaign_global_1131a698.h"
+      "src/campaign/lib/quazal/station.cpp",
+      "src/campaign/lib/quazal/quazal_globals.h",
+      "src/campaign/lib/quazal/unidentified_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47dbf0.obj src/campaign_leaf_47dbf0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/station.obj src/campaign/lib/quazal/station.cpp",
     "identification": "Thiscall method at VA 0x10d7dbf0; with no object at 0x00 reports code 0xa0030004 through 0x10d977f0 and returns false, else asks the object found by 0x10d83ac0 (top ten bits of its word at 0x2c) through virtual slot 15 with the global at 0x1131a698, reporting 0xe003000c on refusal. Same shape as several siblings. Class and method names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2737,7 +2747,7 @@
     },
     "match": {
       "bytes_sha256": "7ff17b172d10ca313d753d068a30c5e6dafedb2d5539c9fef0f509616308286a",
-      "inputs_sha256": "9a592b0dc274f9937cfb50f71781756ebe9b0ddd2fecbf01d21957cc0ecd5abf"
+      "inputs_sha256": "c805f1fc131174bc40ffb26abafb41da487451563137a0d7871380c483e9d3c2"
     }
   },
   {
@@ -2745,12 +2755,12 @@
     "size": 24,
     "offset": 4709680,
     "inputs": [
-      "src/campaign_typed_allocator_adapters.c",
+      "src/campaign/lib/quazal/allocator_adapters.c",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "_release_47dd30@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_allocator_adapters.obj src/campaign_typed_allocator_adapters.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/allocator_adapters.obj src/campaign/lib/quazal/allocator_adapters.c",
     "link_bindings": {
       "_context": {
         "va": 282637408,
@@ -2764,7 +2774,7 @@
     "identification": "Aligned entry bounded by a preceding return and compiler padding. Releases the supplied block through the shared allocation context with category 7.",
     "match": {
       "bytes_sha256": "eb5531f1e8cd217bc0d3564e058dd09cc00fb200b5d758abbb56ce8b72e7e7d1",
-      "inputs_sha256": "10599a52fb34d7fdfe680a57e0e122588d962cf59119f55bb79e82e1eb286437"
+      "inputs_sha256": "7b5fc47dca1aca510f35f800bac574650fc4770f434236b625c5edce03a7d8c3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2781,11 +2791,11 @@
     "size": 27,
     "rebuilt_symbol": "??0UnkType_10d7deb0@@QAE@XZ",
     "inputs": [
-      "src/campaign_leaf_47deb0.cpp",
-      "src/campaign_leaf_49d560_base.h"
+      "src/campaign/lib/quazal/station_string_pair.cpp",
+      "src/campaign/lib/quazal/root_object.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47deb0.obj src/campaign_leaf_47deb0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/station_string_pair.obj src/campaign/lib/quazal/station_string_pair.cpp",
     "identification": "Constructor at VA 0x10d7deb0; runs the empty base constructor at VA 0x10d9d560, then constructs the members at offsets 0 and 4 with the constructor at VA 0x10d7ce90. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2807,7 +2817,7 @@
     },
     "match": {
       "bytes_sha256": "2e8ce2c36286ffd833cbb2e7c79da5c201136d90a8ec7ac31d58e495c121b1c4",
-      "inputs_sha256": "d2ee23e2449f1c2f76452b4daa5bf4e79055627d98c21d52a2476ae37f061714"
+      "inputs_sha256": "a8f7d47acde8b44388a21b1533f55a9a332c0677a9a4f875b5fb948980fa5492"
     }
   },
   {
@@ -2816,10 +2826,11 @@
     "size": 26,
     "rebuilt_symbol": "??1UnkType_10d7ded0@@QAE@XZ",
     "inputs": [
-      "src/campaign_leaf_47ded0.cpp"
+      "src/campaign/lib/quazal/station_string_pair.cpp",
+      "src/campaign/lib/quazal/root_object.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47ded0.obj src/campaign_leaf_47ded0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/station_string_pair.obj src/campaign/lib/quazal/station_string_pair.cpp",
     "identification": "Destructor at VA 0x10d7ded0; destroys the members at offsets 4 and 0 with the destructor at VA 0x10d7cf40, then runs the empty base destructor at VA 0x10d9d570. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2841,7 +2852,7 @@
     },
     "match": {
       "bytes_sha256": "6c41689e5ec5ec4ad7a46ccd9d04e5f20869de9a4641554a760142ac938165df",
-      "inputs_sha256": "e690b3968e0011f86411bd34919415a4faf717a234eedcedf39c63624db405e3"
+      "inputs_sha256": "c42e15b147afc531ba01203b40f99b5dac133aa986fb4f3c58944d27021c70e8"
     }
   },
   {
@@ -2850,10 +2861,12 @@
     "size": 54,
     "rebuilt_symbol": "?Unk_10d7e050@UnkType_10d7e050@@QAEXXZ",
     "inputs": [
-      "src/campaign_leaf_47e050.cpp"
+      "src/campaign/lib/quazal/station.cpp",
+      "src/campaign/lib/quazal/quazal_globals.h",
+      "src/campaign/lib/quazal/unidentified_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47e050.obj src/campaign_leaf_47e050.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/station.obj src/campaign/lib/quazal/station.cpp",
     "identification": "Unidentified thiscall method at VA 0x10d7e050 resetting its reference at 0x8c to one built from the key 0; class and method names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2879,7 +2892,7 @@
     },
     "match": {
       "bytes_sha256": "5bf3b443a3e0ef43cf9ed8eb984c2060ca552348f610457e05685cc9e7337d83",
-      "inputs_sha256": "1818de53d0f15badf3901c0bfd6aa0355991dd3b52a00528b5979ca78b062ce6"
+      "inputs_sha256": "8086032254c2108fb9fee5e3ef2077e92a3d9818fa647ee58ec0bf325c148a42"
     }
   },
   {
@@ -2888,10 +2901,12 @@
     "size": 20,
     "rebuilt_symbol": "?Unk_10d7e390@UnkType_10d7e390@@QAEPAXXZ",
     "inputs": [
-      "src/campaign_leaf_47e390.cpp"
+      "src/campaign/lib/quazal/station.cpp",
+      "src/campaign/lib/quazal/quazal_globals.h",
+      "src/campaign/lib/quazal/unidentified_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47e390.obj src/campaign_leaf_47e390.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/station.obj src/campaign/lib/quazal/station.cpp",
     "identification": "Thiscall at VA 0x10d7e390; returns the pointer at offset 0 when the boolean method at VA 0x10d7dbf0 on the same object returns true, else null. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2909,7 +2924,7 @@
     },
     "match": {
       "bytes_sha256": "07afb179dc05641b729c07450b0d78a45aa802cf301bf6a2c4261dce2383b2c2",
-      "inputs_sha256": "2fc5b238bb43d47b59836e6b72c9b8d1428fcedb7d20a9e9a65c702543756086"
+      "inputs_sha256": "2b3745d0f5cc27710ed3421ed95f10b81aa110d13f1023fe410f3e57ee906cc3"
     }
   },
   {
@@ -2918,10 +2933,12 @@
     "size": 20,
     "rebuilt_symbol": "?Unk_10d7e3b0@UnkType_10d7e3b0@@QAEPAXXZ",
     "inputs": [
-      "src/campaign_leaf_47e3b0.cpp"
+      "src/campaign/lib/quazal/station.cpp",
+      "src/campaign/lib/quazal/quazal_globals.h",
+      "src/campaign/lib/quazal/unidentified_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47e3b0.obj src/campaign_leaf_47e3b0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/station.obj src/campaign/lib/quazal/station.cpp",
     "identification": "Thiscall at VA 0x10d7e3b0; returns the pointer at offset 0 when the boolean method at VA 0x10d7dbf0 on the same object returns true, else null. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2939,7 +2956,7 @@
     },
     "match": {
       "bytes_sha256": "8f82967b221f72c61fcf955ee7c56b2f41f73a7ce652c703058163999ff446f9",
-      "inputs_sha256": "2aabe0e8967aad0b6b0e1495d64b58dd217516b3cb28becbb25e7d61982f123d"
+      "inputs_sha256": "b8544d5c86be9e9842cf027d3dc0b2b4272a0eccc66093a6e91035566aa93ed9"
     }
   },
   {
@@ -2947,13 +2964,13 @@
     "size": 33,
     "offset": 4711808,
     "inputs": [
-      "src/campaign_nested_heap_cleanup.c",
+      "src/campaign/containers/nested_heap_cleanup.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@delete_members_47e580@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_nested_heap_cleanup.obj src/campaign_nested_heap_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/nested_heap_cleanup.obj src/campaign/containers/nested_heap_cleanup.c",
     "link_bindings": {
       "_release_0014a0": {
         "va": 277877920,
@@ -2967,7 +2984,7 @@
     "identification": "Default Ghidra extent. Calls the listed cleanup targets on the receiver or its members before testing the flag and releasing the receiver through heap slot two.",
     "match": {
       "bytes_sha256": "a13ed22f6583420ccda449d05e414bb541f5680d1dcb16b04e54f1bf721018e0",
-      "inputs_sha256": "930cf8d1d4ebf907f4010a2e8673aeabacff9095c9423d571bb70a8009c7d8fe"
+      "inputs_sha256": "59797526a89b2ffa64a5b4513c7db87f007e6c63493dde4a969a713d492df264"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2983,12 +3000,12 @@
     "size": 151,
     "offset": 4711856,
     "inputs": [
-      "src/container_nodes.cpp",
-      "src/container_nodes.h"
+      "src/campaign/lib/quazal/container_nodes.cpp",
+      "src/campaign/lib/quazal/container_nodes.h"
     ],
     "rebuilt_symbol": "?BuyNode@?$ListStorage@U?$ListNode@$03@@U?$Element@$03@@@@QAEPAU?$ListNode@$03@@PAU2@0ABU?$Element@$03@@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /EHa /c /Folocal/container_nodes.obj src/container_nodes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /EHa /c /Folocal/container_nodes.obj src/campaign/lib/quazal/container_nodes.cpp",
     "link_bindings": {
       "__ehhandler$?BuyNode@?$ListStorage@U?$ListNode@$03@@U?$Element@$03@@@@QAEPAU?$ListNode@$03@@PAU2@0ABU?$Element@$03@@@Z": {
         "va": 285834608,
@@ -3026,7 +3043,7 @@
     "identification": "Engine container list node: allocate and run the out-of-line node constructor in place; the catch block returns the node to the allocator and rethrows. Section includes the catch block named by the retail FuncInfo.",
     "match": {
       "bytes_sha256": "cdf8091c9d068b7db752e8af117dbf7ec8cf50914a375f6c32553c885a04aed3",
-      "inputs_sha256": "42dfd72df994012e34afe231963e3d40722ac7b0b09f6a296511a7e5f8256ec5"
+      "inputs_sha256": "13b9a2194fedb99fc316c2e74bb9c3ae8f70ec008a177fbb1101af4ab9f0f583"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3043,11 +3060,11 @@
     "size": 59,
     "offset": 4712656,
     "inputs": [
-      "src/campaign_registry_member_cleanup.c"
+      "src/campaign/lib/quazal/registry_member_cleanup.c"
     ],
     "rebuilt_symbol": "@cleanup_47e8d0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_registry_member_cleanup.obj src/campaign_registry_member_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/registry_member_cleanup.obj src/campaign/lib/quazal/registry_member_cleanup.c",
     "link_bindings": {
       "_registry_a1b188": {
         "va": 288469384,
@@ -3077,7 +3094,7 @@
     "identification": "Indexed function unregisters itself, releases its allocation, tail-calls parent cleanup.",
     "match": {
       "bytes_sha256": "db32fcc598773ef5c88e49d4569be77dfaa61a6635069d597521b7327b51db2f",
-      "inputs_sha256": "839916e7ac0b6e8ae7f53ef2e0f2c00aeed8d96fda21d7688447adc0638e936b"
+      "inputs_sha256": "6a4c8df39aef3aca32a733e5516eca17e2a5be73e23bba1bad37b43e3304db8b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3093,11 +3110,11 @@
     "size": 59,
     "offset": 4712896,
     "inputs": [
-      "src/campaign_registry_member_cleanup.c"
+      "src/campaign/lib/quazal/registry_member_cleanup.c"
     ],
     "rebuilt_symbol": "@cleanup_47e9c0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_registry_member_cleanup.obj src/campaign_registry_member_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/registry_member_cleanup.obj src/campaign/lib/quazal/registry_member_cleanup.c",
     "link_bindings": {
       "_registry_a1b188": {
         "va": 288469384,
@@ -3127,7 +3144,7 @@
     "identification": "Indexed function unregisters itself, releases its allocation, tail-calls parent cleanup.",
     "match": {
       "bytes_sha256": "ca43b6e2b8811d9f92cb6015151e6a7437ec0cbbe43539a0f0c2895ed69a22a5",
-      "inputs_sha256": "84ed7123016171fa2c368c0bf0595968882a52c8a83326f398f9d91426a7df1b"
+      "inputs_sha256": "0e2fe9a831c3bd76f5de61144c5cae6bc601306de5d3bf4f670ae787dd852b1c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3143,11 +3160,11 @@
     "size": 80,
     "offset": 4712960,
     "inputs": [
-      "src/campaign_registry_cleanup.c"
+      "src/campaign/lib/quazal/registry_cleanup.c"
     ],
     "rebuilt_symbol": "@cleanup_47ea00@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_registry_cleanup.obj src/campaign_registry_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/registry_cleanup.obj src/campaign/lib/quazal/registry_cleanup.c",
     "link_bindings": {
       "_registry_a1b188": {
         "va": 288469384,
@@ -3181,7 +3198,7 @@
     "identification": "Indexed function unregisters itself, releases its allocation, calls parent cleanup and checks its deletion flag.",
     "match": {
       "bytes_sha256": "b904efafcb71dd373b0a2bfd228e9ab12c47866e0fa8a20f9ed7a952914eca03",
-      "inputs_sha256": "7c89c142b2f764e6128e4459a56abdb42dad268d14579a68ef29a08ad9a2d7e2"
+      "inputs_sha256": "5013a1d706ed3a48ae92f48f4ad1eb4ec209e08f5ac436bab59956dbe3d51ba8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3197,11 +3214,11 @@
     "size": 80,
     "offset": 4713040,
     "inputs": [
-      "src/campaign_registry_cleanup.c"
+      "src/campaign/lib/quazal/registry_cleanup.c"
     ],
     "rebuilt_symbol": "@cleanup_47ea50@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_registry_cleanup.obj src/campaign_registry_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/registry_cleanup.obj src/campaign/lib/quazal/registry_cleanup.c",
     "link_bindings": {
       "_registry_a1b188": {
         "va": 288469384,
@@ -3235,7 +3252,7 @@
     "identification": "Indexed function unregisters itself, releases its allocation, calls parent cleanup and checks its deletion flag.",
     "match": {
       "bytes_sha256": "34940be5efb95dfe29485eab6285d4f048f5dd14931ddc739bc1c35e024cd53a",
-      "inputs_sha256": "3c35b03a1e39f54a03e8ade4b7ed2e859c8bd403c0edc9df865f6b06041d65c6"
+      "inputs_sha256": "7531c969292c160f4da67e3555f496a023efb8335017fa853220c809a9afb856"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3252,11 +3269,12 @@
     "size": 19,
     "rebuilt_symbol": "?Unk_10d7eb70@@YAXXZ",
     "inputs": [
-      "src/campaign_global_1131b110.h",
-      "src/campaign_leaf_47eb70.cpp"
+      "src/campaign/lib/quazal/station.cpp",
+      "src/campaign/lib/quazal/quazal_globals.h",
+      "src/campaign/lib/quazal/unidentified_globals.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_47eb70.obj src/campaign_leaf_47eb70.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/station.obj src/campaign/lib/quazal/station.cpp",
     "identification": "Free function at VA 0x10d7eb70; calls the method at VA 0x10961930 of the global object at VA 0x1131b110 with 6 and the result of the free function at VA 0x10d98f30. All names invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3282,7 +3300,7 @@
     },
     "match": {
       "bytes_sha256": "4ceb6bf073c40d8deb0adee8cf114ff89e352147e9a4937d72d3de593ac42407",
-      "inputs_sha256": "f89a9a85e1a91505dcc95b88b9ab034fafb35863cda390fdedce4868f89e9f90"
+      "inputs_sha256": "64b41d284cef25ec0dade883236d94ca7e9c8483aa2a64246dbaeb6b11bc2cd3"
     }
   },
   {
@@ -3290,13 +3308,13 @@
     "offset": 4717184,
     "size": 30,
     "inputs": [
-      "src/campaign_record_deletion.c",
+      "src/campaign/containers/record_deletion.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@delete_record_47fa80@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_deletion.obj src/campaign_record_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_deletion.obj src/campaign/containers/record_deletion.c",
     "link_bindings": {
       "@destroy_47f590@4": {
         "va": 282588560,
@@ -3310,7 +3328,7 @@
     "identification": "The read-only pointer at RVA 0x83c4b0 resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
     "match": {
       "bytes_sha256": "a206b0f774ce6f3a71be33ef130f8bb079a993c498dae80b384ec50afceea241",
-      "inputs_sha256": "5a0975930a3a088860b63417a8159fe2685b6d03e564579b73bfb37502025d66"
+      "inputs_sha256": "e9f5647e0c26b22d38618394027ec0df1ebfe7cf4cf3573d62417811d4b8c6f7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3326,11 +3344,11 @@
     "size": 140,
     "offset": 4717216,
     "inputs": [
-      "src/campaign_list_growth.c"
+      "src/campaign/lib/quazal/list_growth.c"
     ],
     "rebuilt_symbol": "@grow_4@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_list_growth.obj src/campaign_list_growth.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/list_growth.obj src/campaign/lib/quazal/list_growth.c",
     "link_bindings": {
       "_list_message": {
         "va": 285993056,
@@ -3368,7 +3386,7 @@
     "identification": "List growth for a 4-byte element at RVA 0x47faa0; checks remaining capacity, throws list<T> too long on overflow and otherwise adds the count. Full compiled section includes the register restore after the throw.",
     "match": {
       "bytes_sha256": "21ddee7adb470eb38e7ad315d3b2663d45c6bbd10e23a384366fe1fc3834c7f3",
-      "inputs_sha256": "a6590f3c71789ad9f1865e6e35737cea008cd21b53b745635f8e25d05daae341"
+      "inputs_sha256": "c0f58cc230770713b4957b3bda08931b164a90d2b9e5700a060160e5df941dba"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3384,12 +3402,12 @@
     "size": 51,
     "offset": 4717360,
     "inputs": [
-      "src/campaign_list_insert.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/quazal/list_insert.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@insert_before@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_list_insert.obj src/campaign_list_insert.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/list_insert.obj src/campaign/lib/quazal/list_insert.c",
     "link_bindings": {
       "@construct_node@20": {
         "va": 282584496,
@@ -3400,10 +3418,10 @@
         "basis": "Byte-identical capacity check and size increment for this list type."
       }
     },
-    "identification": "List insertion before the supplied node at RVA 0x47fb30; creates a node, increments the list size and updates both adjacent links. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names.",
+    "identification": "List insertion before the supplied node at RVA 0x47fb30; creates a node, increments the list size and updates both adjacent links. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names.",
     "match": {
       "bytes_sha256": "58b047a5f88c60f80af88c1a107f2ad40dc38ac61499270ee8f439f53378e423",
-      "inputs_sha256": "ad5e1c0459f1790312868848bf23c022d73e4d351a608290406c6524311547bc"
+      "inputs_sha256": "ade1875f388e8843c4e2ded285906f7708683a785ca2e2a2d6fdc82a9336d75e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3419,12 +3437,12 @@
     "size": 50,
     "offset": 4717424,
     "inputs": [
-      "src/campaign_container_methods.c",
-      "src/campaign_list_link.h"
+      "src/campaign/lib/quazal/list_methods.c",
+      "src/campaign/containers/list_link.h"
     ],
     "rebuilt_symbol": "@append_node@12",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_container_methods.obj src/campaign_container_methods.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/list_methods.obj src/campaign/lib/quazal/list_methods.c",
     "link_bindings": {
       "@construct_node@20": {
         "va": 282584496,
@@ -3435,10 +3453,10 @@
         "basis": "Matched container size increment and overflow check."
       }
     },
-    "identification": "Aligned container method at RVA 0x47fb70. Appends a constructed node before the list sentinel and increases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign_list_link.h (next and previous); ListLink, next and previous are invented names.",
+    "identification": "Aligned container method at RVA 0x47fb70. Appends a constructed node before the list sentinel and increases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names.",
     "match": {
       "bytes_sha256": "689f21ee45e359b19b69808867207e75c81030c3eeef3cf236350cb7ccdb6786",
-      "inputs_sha256": "67310f07e5cb09155fe92f000dbbea252c612d642c8485f02fca816a1e2277e5"
+      "inputs_sha256": "f54286fb3cfce19a72813b4f2359a7c95fbcf36fd85f7fe7b3a703bd218c6ab3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3454,11 +3472,11 @@
     "size": 31,
     "offset": 4718400,
     "inputs": [
-      "src/campaign_simple_table_destroy.c"
+      "src/campaign/containers/simple_table_destroy.c"
     ],
     "rebuilt_symbol": "@destroy_47ff40@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_simple_table_destroy.obj src/campaign_simple_table_destroy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/simple_table_destroy.obj src/campaign/containers/simple_table_destroy.c",
     "link_bindings": {
       "_methods_83c63c": {
         "va": 286508604,
@@ -3472,7 +3490,7 @@
     "identification": "Read-only method pointer at RVA 0x83c63c. Installs a read-only method table, optionally deallocates the receiver, and returns its address.",
     "match": {
       "bytes_sha256": "58ef3e838d30304140f216c1c40a0bff2584aaa1f36904e7acc6665f677897ec",
-      "inputs_sha256": "4c487504a48e3052f887236239fbc9d523d0071d023cb7955ad0c132b21d7f71"
+      "inputs_sha256": "826d6cdb30f1bc17abc1c3f0c260c2d9f45065e63a3ccd30c4a384dc213bf686"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

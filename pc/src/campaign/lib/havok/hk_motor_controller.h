@@ -1,0 +1,10 @@
+#ifndef CAMPAIGN_LIB_HAVOK_HK_MOTOR_CONTROLLER_H
+#define CAMPAIGN_LIB_HAVOK_HK_MOTOR_CONTROLLER_H
+
+class UnkType_10e6d280
+{
+public:
+    UnkType_10e6d280();
+};
+
+#endif

@@ -68,7 +68,7 @@ chooses such a convention only for a `static` function.
 
 A unit compiled alone can therefore reproduce only the functions whose convention the link
 step left alone. The units that imitate a link-time convention through a stand-in
-(`TArrayLtcg` in `src/versus_ltcg.h`) are fakematches, marked as such; with the `ltcg_link`
+(`TArrayLtcg` in `src/campaign/containers/link_time_arrays.h`) are fakematches, marked as such; with the `ltcg_link`
 recipe they can be rebuilt from a plain `TArray<T>` member instead.
 
 ## Decision needed

@@ -1,0 +1,19 @@
+#include "vm_frame.h"
+
+HANDLER(execObjectConst, struct ScriptObject *)
+{
+    struct ScriptObject *object = *(struct ScriptObject *const *)frame->code;
+    frame->code += sizeof(object);
+    *result = object;
+}
+
+HANDLER(execNameConst, int)
+{
+    int name = *(const int *)frame->code;
+    frame->code += sizeof(name);
+    *result = name;
+}
+
+HANDLER(execTrue, int) { *result = 1; }
+HANDLER(execFalse, int) { *result = 0; }
+HANDLER(execNoObject, struct ScriptObject *) { *result = 0; }

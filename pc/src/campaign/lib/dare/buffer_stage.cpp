@@ -1,0 +1,99 @@
+// buffer_stage.cpp -- functions at file offsets 0x76eae0 to 0x76ec50.
+
+// File offset 0x76eae0, VA 0x1106eae0: Given a pointer to an object pointer, it deletes the object
+// through its virtual destructor (vtable slot 16, called with the deleting flag 1) when the pointer
+// is set, and clears the pointer. It has no this pointer. The class and function names are
+// invented; the offset and the slot are the binary's.
+
+class UnkType_1106eae0
+{
+public:
+    virtual void VirtualSlot0();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
+    virtual void VirtualSlot3();
+    virtual void VirtualSlot4();
+    virtual void VirtualSlot5();
+    virtual void VirtualSlot6();
+    virtual void VirtualSlot7();
+    virtual void VirtualSlot8();
+    virtual void VirtualSlot9();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual ~UnkType_1106eae0();
+};
+
+// Unk_1106eae0
+void Unk_1106eae0(UnkType_1106eae0** Object)
+{
+    if ( *Object != 0 )
+    {
+        delete *Object;
+        *Object = 0;
+    }
+}
+
+// File offset 0x76ec50, VA 0x1106ec50: it returns -1 when the count at 0xc is set; otherwise it
+// fills a 0x10-byte block through the source's method at VA 0x1105ef80 and returns -1 when the
+// fourth virtual method rejects the block. It then increments the count, stores the source at 0x20
+// and the block's word at 0x8 at 0x2c and, doubled, at 0x24, and returns 0. The class, method and
+// member names are invented; the offsets and the addresses are the binary's.
+
+struct UnkType_1106ec50_Block
+{
+    int unk_0;
+    int unk_4;
+    int unk_8;
+    int unk_c;
+};
+
+class UnkType_1106ec50_Source
+{
+public:
+    void Unk_1105ef80(UnkType_1106ec50_Block* Block);
+};
+
+class UnkType_1106ec50
+{
+public:
+    virtual void VirtualSlot0();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
+    virtual int VirtualSlot3(UnkType_1106ec50_Block* Block);
+
+    int Unk_1106ec50(UnkType_1106ec50_Source* Source);
+
+    int unk_4;
+    int unk_8;
+    int unk_c;
+    unsigned char unk_10[0x20 - 0x10];
+    UnkType_1106ec50_Source* unk_20;
+    int unk_24;
+    int unk_28;
+    int unk_2c;
+};
+
+// UnkType_1106ec50::Unk_1106ec50
+int UnkType_1106ec50::Unk_1106ec50(UnkType_1106ec50_Source* Source)
+{
+    UnkType_1106ec50_Block Block;
+
+    if ( unk_c != 0 )
+    {
+        return -1;
+    }
+    Source->Unk_1105ef80(&Block);
+    if ( VirtualSlot3(&Block) == 0 )
+    {
+        return -1;
+    }
+    unk_c++;
+    unk_20 = Source;
+    unk_2c = Block.unk_8;
+    unk_24 = Block.unk_8 * 2;
+    return 0;
+}

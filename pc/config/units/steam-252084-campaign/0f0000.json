@@ -5,11 +5,11 @@
     "size": 116,
     "rebuilt_symbol": "?Unk_109f2a30@UnkType_109f2a30@@QAEXH@Z",
     "inputs": [
-      "src/campaign_leaf_0f2a30.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/mesh/skeletal_array_cleanup.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0f2a30.obj src/campaign_leaf_0f2a30.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_cleanup.obj src/campaign/mesh/skeletal_array_cleanup.cpp",
     "identification": "draft",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -31,7 +31,7 @@
     },
     "match": {
       "bytes_sha256": "ab021794f66545f55370f1e63eadd95b6428eac9881b426bc023e61dcc8d98d7",
-      "inputs_sha256": "e55051e400b43423c4b8dfa926f6552ac35a1c85ec876c32f349dc1efde064e3"
+      "inputs_sha256": "0d5c341a501665cfa7823d52ccdcfdc0ba0e9e72c146d7bb3ce5144221fa0666"
     }
   },
   {
@@ -40,16 +40,16 @@
     "offset": 994224,
     "rebuilt_symbol": "@destroy_typed_r0f2bb0@4",
     "inputs": [
-      "src/campaign_typed_array_destroy.cpp",
-      "src/campaign_typed_array_object.h",
+      "src/campaign/containers/typed_array_destroy.cpp",
+      "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_array_destroy.obj src/campaign_typed_array_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_destroy.obj src/campaign/containers/typed_array_destroy.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -63,7 +63,7 @@
     "identification": "Complete typed-array destructor at RVA 0xf2bb0; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "8135952b817c6911f107251bb334058a72511ebfc17e4647ef0c4556a978b943",
-      "inputs_sha256": "cbf67872ef559bb327a407fee7255c72de039f042cc57fb9d0686fe7bcfb0c20"
+      "inputs_sha256": "529fa49d9b48b4c8b03eb72f57aa36d8b0ddc4b6511f2fc1f56976d89404ca5e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -80,10 +80,11 @@
     "size": 202,
     "rebuilt_symbol": "?Unk_109f2bf0@@YAAAVUnkType_109f2bf0_Archive@@AAV1@AAVUnkType_109f2bf0@@@Z",
     "inputs": [
-      "src/campaign_leaf_0f2bf0.cpp"
+      "src/campaign/mesh/skeletal_array_serializers.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0f2bf0.obj src/campaign_leaf_0f2bf0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_serializers.obj src/campaign/mesh/skeletal_array_serializers.cpp",
     "identification": "Free function at VA 0x109f2bf0 taking an archive and a dynamic array of 0x18-byte elements (data pointer at 0x00, count at 0x04, capacity at 0x08): calls virtual slot 5 of the archive with the byte sizes of the count and the capacity; when the word at 0x18 of the archive is set, reads a count through the function at VA 0x10cd80b0, passes it to the method at VA 0x109eabd0, and reads that many elements, each placed by the allocation function at VA 0x109d87b0 and passed to the function at VA 0x109e0d90; otherwise writes the count through VA 0x10cd80b0 and passes every element to VA 0x109e0d90. Returns the archive. guess: an instance of the engine's operator<< for a TArray. The class, member and function names are invented; the offsets, the slot and the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -113,7 +114,7 @@
     },
     "match": {
       "bytes_sha256": "35ca68255af7b3aad13a1175be60f931963b5f073d51788f8ff8534ba418e838",
-      "inputs_sha256": "20934aab5c1560db87a68e993e7bee2bd20bbc2391f3c8f086cd662726620613"
+      "inputs_sha256": "f881d6ae3fdb4a8accbe3957fb55d239ea2301d8799941c1db1a93a4699b8062"
     }
   },
   {
@@ -122,11 +123,11 @@
     "size": 125,
     "rebuilt_symbol": "?Unk_109f2cc0@UnkType_109f2cc0@@QAEXH@Z",
     "inputs": [
-      "src/campaign_leaf_0f2cc0.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/mesh/skeletal_array_cleanup.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0f2cc0.obj src/campaign_leaf_0f2cc0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_cleanup.obj src/campaign/mesh/skeletal_array_cleanup.cpp",
     "identification": "draft",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -152,7 +153,7 @@
     },
     "match": {
       "bytes_sha256": "c69e561c28fc0a2ca431a9b493ec8407c3dea8327a199acaf00d83d3b0a83ad6",
-      "inputs_sha256": "e1034ba37c643434e3391ffaa66bbb5a2348a771630fa08ded75d9f760114976"
+      "inputs_sha256": "63ebe21ca18a754a264f0e01770dc19e4bb7a31bc9286a7d961b3fd1dabed6de"
     }
   },
   {
@@ -161,11 +162,11 @@
     "size": 84,
     "rebuilt_symbol": "?Unk_109f2d40@UnkType_109f2d40@@QAEXH@Z",
     "inputs": [
-      "src/campaign_leaf_0f2d40.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/mesh/skeletal_array_cleanup.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0f2d40.obj src/campaign_leaf_0f2d40.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_cleanup.obj src/campaign/mesh/skeletal_array_cleanup.cpp",
     "identification": "Method at VA 0x109f2d40 of a dynamic array (data pointer at 0x00, count at 0x04, capacity at 0x08) of 0x48-byte elements: runs the destructor at VA 0x109e4e20 on every element, stores its argument as the capacity, zeroes the count and reallocates the data to the new capacity through the allocator global at VA 0x111c88a0 with the tag \"FArray\". guess: an instance of the engine's TArray<T>::Empty. The class, member and method names are invented; the offsets, the sizes and the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -191,7 +192,7 @@
     },
     "match": {
       "bytes_sha256": "05e951efebc0bbbdad814caf2a430b8e0c93fb869a31b0f7ec13f97c041d0405",
-      "inputs_sha256": "06865d92b0c5e2345d6d18ec0412a21683694492c3dbccd5b21f9c7576ddb840"
+      "inputs_sha256": "1ed79196db19cccd23cb1b83ba6713506591f46c6b8ef4c23a10362cc533a163"
     }
   },
   {
@@ -200,11 +201,11 @@
     "size": 529,
     "rebuilt_symbol": "??1UnkType_109f2da0@@UAE@XZ",
     "inputs": [
-      "src/campaign_leaf_0f2da0.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/mesh/lod_mesh.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0f2da0.obj src/campaign_leaf_0f2da0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/lod_mesh.obj src/campaign/mesh/lod_mesh.cpp",
     "identification": "draft",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -270,7 +271,7 @@
     },
     "match": {
       "bytes_sha256": "84d610bcc609f52d0949da00bfbbc9918614d1c2f5540540d1157f9ff17f1348",
-      "inputs_sha256": "cbac24726869b6b796786c5fd1f07b0aeb8ef07b2e3829d45a196936b8730a9a"
+      "inputs_sha256": "a3be1a0915463991845302be5a6e94bcc87c7ebfc0025bc6da0b2640a4600c4f"
     }
   },
   {
@@ -279,11 +280,11 @@
     "size": 38,
     "rebuilt_symbol": "_get_class_ULodMeshInstance",
     "inputs": [
-      "src/campaign_class_singletons.c",
-      "src/campaign_class_singletons.h"
+      "src/campaign/classes/class_singletons.c",
+      "src/campaign/classes/class_singletons.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_class_singletons.obj src/campaign_class_singletons.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_singletons.obj src/campaign/classes/class_singletons.c",
     "link_bindings": {
       "_class_ULodMeshInstance": {
         "va": 287286496,
@@ -305,7 +306,7 @@
     "identification": "Class singleton accessor at campaign RVA 0xf2fc0, at a 16-byte-aligned entry with INT3 padding after its return. The constructor at RVA 0x16cb60 names ULodMeshInstance. Both branches end at the return before alignment.",
     "match": {
       "bytes_sha256": "dd6502972783fa92b5d7379cf084cbee714d901702ccf9f5417cc12a86862ea3",
-      "inputs_sha256": "d84da107dae7736503550c801323370285b25e971a47e5a4d81a3880153a7507"
+      "inputs_sha256": "229ebd33e5a35c1eb71329add5a6dc9614cb572be383785edcb78b464d5e1aeb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -321,13 +322,13 @@
     "offset": 995504,
     "size": 33,
     "inputs": [
-      "src/campaign_record_deletion.c",
+      "src/campaign/containers/record_deletion.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@delete_record_0f30b0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_deletion.obj src/campaign_record_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_deletion.obj src/campaign/containers/record_deletion.c",
     "link_bindings": {
       "@destroy_0f2da0@4": {
         "va": 278867360,
@@ -341,7 +342,7 @@
     "identification": "The read-only pointer at RVA 0x7cfacc resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
     "match": {
       "bytes_sha256": "76870389053e5479084e714736b9cb9fb6e29ea2dbc96d8a795bd135e96e002f",
-      "inputs_sha256": "98ce97c5fdcbcc583958cc9dac81a20e3bdc4aaa640f8d26699721d6857b592c"
+      "inputs_sha256": "1ce1d378c5b5c0a2ddebd6d6138187e6cac5223f20c5f91f117b2b6d2572e677"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -357,13 +358,13 @@
     "size": 74,
     "offset": 995920,
     "inputs": [
-      "src/campaign_array_owner_cleanup.c",
+      "src/campaign/containers/array_owner_cleanup.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h"
     ],
     "rebuilt_symbol": "@cleanup_0f3250@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_owner_cleanup.obj src/campaign_array_owner_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_owner_cleanup.obj src/campaign/containers/array_owner_cleanup.c",
     "link_bindings": {
       "@remove_0d9db0@16": {
         "va": 278764976,
@@ -377,7 +378,7 @@
     "identification": "Default Ghidra range. Clears 8-byte elements through the independently rebuilt removal routine at RVA 0xd9db0. Both storage releases dispatch through the engine heap. Majority choice, not evidence: the StackWord union here takes the majority body unsigned value and float argument from the other copies; this source had int integer, and its code reads only the float member.",
     "match": {
       "bytes_sha256": "a8ef1063751f4284afd791da40f3b9fee7863edfaafb765c043ea745e06b3d05",
-      "inputs_sha256": "b73aaf06737c27ecaf8f1478ea77870d0e7182012b50992e2350bc8145145111"
+      "inputs_sha256": "00954d3d71d23cc8285f00d2d078398988be973c1721076b07fc879604f1d55e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -394,10 +395,11 @@
     "size": 195,
     "rebuilt_symbol": "?Unk_109f32a0@@YAAAVUnkType_109f32a0_Archive@@AAV1@AAVUnkType_109f32a0@@@Z",
     "inputs": [
-      "src/campaign_leaf_0f32a0.cpp"
+      "src/campaign/mesh/skeletal_array_serializers.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0f32a0.obj src/campaign_leaf_0f32a0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_serializers.obj src/campaign/mesh/skeletal_array_serializers.cpp",
     "identification": "Free function at VA 0x109f32a0 taking an archive and a dynamic array of 0xc-byte elements (data pointer at 0x00, count at 0x04, capacity at 0x08): calls virtual slot 5 of the archive with the byte sizes of the count and the capacity; when the word at 0x18 of the archive is set, reads a count through the function at VA 0x10cd80b0, passes it to the method at VA 0x1090d670, and reads that many elements, each placed by the allocation function at VA 0x10966d00 and passed to the function at VA 0x10cce480; otherwise writes the count through VA 0x10cd80b0 and passes every element to VA 0x10cce480. Returns the archive. guess: an instance of the engine's operator<< for a TArray. The class, member and function names are invented; the offsets, the slot and the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -427,7 +429,7 @@
     },
     "match": {
       "bytes_sha256": "bf8a9ebc219efd850eeff4fb0bffa015596c6c3ea20dedfd214def9a7b81df5e",
-      "inputs_sha256": "e8e70c56cad2185c9550866e614d1f0467019a6fa77fdbfcb4977df6ecd4958a"
+      "inputs_sha256": "10beeb33e4e57824d16be0f779df4ee72cb1077238989fa4fd5153d820bbcb19"
     }
   },
   {
@@ -436,11 +438,11 @@
     "size": 47,
     "rebuilt_symbol": "??1UnkType_109f3370@@QAE@XZ",
     "inputs": [
-      "src/campaign_leaf_0f3370.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/mesh/skeletal_array_cleanup.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0f3370.obj src/campaign_leaf_0f3370.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_cleanup.obj src/campaign/mesh/skeletal_array_cleanup.cpp",
     "identification": "Destructor at VA 0x109f3370 of a two-member array (data pointer at 0x00, count at 0x04): calls the method at VA 0x109eb8a0 with 0 and the count, frees the data (when set) through virtual slot 2 of the allocator global at VA 0x111c88a0, then zeroes both members. The class, member and method names are invented; the offsets and the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -462,7 +464,7 @@
     },
     "match": {
       "bytes_sha256": "d8f9571f2fcd83121b2ea533563e363ff447c54efeccc29b4c031fb5e4092069",
-      "inputs_sha256": "b5990c04adee14a525e26c7c90896843d2ca6bcfaf1f3d4da4769cffad53c835"
+      "inputs_sha256": "6336a753d76480d5c8d18db5bece282f759565b7ab35ea91d342ba425c44f41b"
     }
   },
   {
@@ -471,16 +473,16 @@
     "offset": 996256,
     "rebuilt_symbol": "@destroy_typed_r0f33a0@4",
     "inputs": [
-      "src/campaign_typed_array_destroy.cpp",
-      "src/campaign_typed_array_object.h",
+      "src/campaign/containers/typed_array_destroy.cpp",
+      "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_array_destroy.obj src/campaign_typed_array_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_destroy.obj src/campaign/containers/typed_array_destroy.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -494,7 +496,7 @@
     "identification": "Complete typed-array destructor at RVA 0xf33a0; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "89e019629f5d2bd75bee5e2c05039d8b932411d96a0eec69d810ea458b658b34",
-      "inputs_sha256": "68c7ad2bc6003654fa2c6cf6e7b687e2993b1988b5a4233fd7cf4d0fad55b195"
+      "inputs_sha256": "8ee329ed4495d1629b2ad5a0fe8cc80f66245082b0612a6faf6cfeca035516a8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -511,11 +513,11 @@
     "size": 119,
     "rebuilt_symbol": "?Unk_109f33e0@UnkType_109f33e0@@QAEXHH@Z",
     "inputs": [
-      "src/campaign_leaf_0f33e0.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/mesh/skeletal_array_removals.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0f33e0.obj src/campaign_leaf_0f33e0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_removals.obj src/campaign/mesh/skeletal_array_removals.cpp",
     "identification": "draft",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -541,7 +543,7 @@
     },
     "match": {
       "bytes_sha256": "1aedf6eb5253e247c4b5860e5e777586c501f399d05ec87a0e73ca973d9ce536",
-      "inputs_sha256": "4fe6a3bf3a03afdc9f4abd70cb562666c5d345fcd893caf8548c5da529cc88ab"
+      "inputs_sha256": "8749515214ea392e054895b75485a75fa3e2e47d1fb894fdbfdadca7948e0c6f"
     }
   },
   {
@@ -549,14 +551,14 @@
     "size": 86,
     "offset": 996784,
     "inputs": [
-      "src/campaign_array_member_deletion.c",
+      "src/campaign/containers/array_member_deletion.c",
       "src/campaign_array_storage.h",
       "src/campaign_array_object.h",
-      "src/campaign_engine_allocator.h"
+      "src/campaign/core/engine_allocator.h"
     ],
     "rebuilt_symbol": "@delete_array_member_0f35b0@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_array_member_deletion.obj src/campaign_array_member_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_member_deletion.obj src/campaign/containers/array_member_deletion.c",
     "link_bindings": {
       "@remove_range_0da320@16": {
         "va": 278766368,
@@ -570,7 +572,7 @@
     "identification": "Default Ghidra extent with a call to independently rebuilt array removal at RVA 0xda320. Clears the array at receiver offset 12 using stride 8, releases its allocation, and conditionally releases the receiver. Majority choice, not evidence: the StackWord union here takes the majority float name argument from the other copies, where this source had stack_word, which its code reads.",
     "match": {
       "bytes_sha256": "4c3d0b28557cc780273f44f310aaf8e64ee1c5a7ef4307e53a5f7208f981fa44",
-      "inputs_sha256": "4517e15155f52e6fbe534ba286749b121d1df0a9ca2ac52a4e2361c0c530ef42"
+      "inputs_sha256": "599b17aeb76b3ca51ab9ae94a9a92c1f7f61c46482c4726fbcce26b492600bd4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -586,12 +588,12 @@
     "offset": 996880,
     "size": 33,
     "inputs": [
-      "src/campaign_scalar_cleanup.c",
+      "src/campaign/containers/scalar_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_record_0f3610@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_scalar_cleanup.obj src/campaign_scalar_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scalar_cleanup.obj src/campaign/containers/scalar_cleanup.c",
     "link_bindings": {
       "@destroy_0ebb20@4": {
         "va": 278838048,
@@ -605,7 +607,7 @@
     "identification": "Default Ghidra extent. Calls the cleanup function at RVA 0xebb20 on the receiver. Tests flag bit zero before releasing the receiver and returns its original address. Class identity is unknown.",
     "match": {
       "bytes_sha256": "4c9ab4e5d5f3644b06fc29b3f2f0d277a15c79cd4e421d9c7652a276474fac49",
-      "inputs_sha256": "e92fdd9c88fc1a9752d6e2206ad112b1f858249044d125273bfa9b788330e497"
+      "inputs_sha256": "374438e5fffec89de6bc4f9000773e996aaeb80b8febbdc82b492d9f2bb8c078"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -622,11 +624,11 @@
     "size": 165,
     "rebuilt_symbol": "??1UnkType_109f3640@@QAE@XZ",
     "inputs": [
-      "src/campaign_leaf_0f3640.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/mesh/skeletal_mesh_records.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0f3640.obj src/campaign_leaf_0f3640.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_mesh_records.obj src/campaign/mesh/skeletal_mesh_records.cpp",
     "identification": "draft",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -656,7 +658,7 @@
     },
     "match": {
       "bytes_sha256": "f18884d06632598eb41c0e72b37632957d778da9d31f79dd818f8d04dad6a03d",
-      "inputs_sha256": "794f3b2f18f5148e26508b3beda3e08476318bcf49ac985c184e8833c5f39066"
+      "inputs_sha256": "6b51b0ca4e72ebe35afd5d5b7787c79f92d5b06bb6d367a9c9ab9ae38e0afb4d"
     }
   },
   {
@@ -665,10 +667,11 @@
     "size": 195,
     "rebuilt_symbol": "?Unk_109fce90@@YAAAVUnkType_109fce90_Archive@@AAV1@AAVUnkType_109fce90@@@Z",
     "inputs": [
-      "src/campaign_leaf_0fce90.cpp"
+      "src/campaign/mesh/skeletal_array_serializers.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0fce90.obj src/campaign_leaf_0fce90.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_serializers.obj src/campaign/mesh/skeletal_array_serializers.cpp",
     "identification": "Free function at VA 0x109fce90 taking an archive and a dynamic array of 0xc-byte elements (data pointer at 0x00, count at 0x04, capacity at 0x08): calls virtual slot 5 of the archive with the byte sizes of the count and the capacity; when the word at 0x18 of the archive is set, reads a count through the function at VA 0x10cd80b0, passes it to the method at VA 0x109f2cc0, and reads that many elements, each placed by the allocation function at VA 0x109df180 and passed to the function at VA 0x109e45a0; otherwise writes the count through VA 0x10cd80b0 and passes every element to VA 0x109e45a0. Returns the archive. guess: an instance of the engine's operator<< for a TArray. The class, member and function names are invented; the offsets, the slot and the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -698,7 +701,7 @@
     },
     "match": {
       "bytes_sha256": "623f7362051e0c96d1fbfd43554f7b24d9fe4b5a015c7b43c680fa9b07c99034",
-      "inputs_sha256": "506bcba905b6ec3c14d9c3f6f0920594362b95d7426809fdb85b68df669b2d85"
+      "inputs_sha256": "09e88799e612cb23fbdbc2424111633c0f15df581a6cff9c1fddfabef1b9f12a"
     }
   },
   {
@@ -707,10 +710,11 @@
     "size": 195,
     "rebuilt_symbol": "?Unk_109fcf60@@YAAAVUnkType_109fcf60_Archive@@AAV1@AAVUnkType_109fcf60@@@Z",
     "inputs": [
-      "src/campaign_leaf_0fcf60.cpp"
+      "src/campaign/mesh/skeletal_array_serializers.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0fcf60.obj src/campaign_leaf_0fcf60.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_serializers.obj src/campaign/mesh/skeletal_array_serializers.cpp",
     "identification": "Free function at VA 0x109fcf60 taking an archive and a dynamic array of 0x48-byte elements (data pointer at 0x00, count at 0x04, capacity at 0x08): calls virtual slot 5 of the archive with the byte sizes of the count and the capacity; when the word at 0x18 of the archive is set, reads a count through the function at VA 0x10cd80b0, passes it to the method at VA 0x109f2d40, and reads that many elements, each placed by the allocation function at VA 0x109df2c0 and passed to the function at VA 0x109f1990; otherwise writes the count through VA 0x10cd80b0 and passes every element to VA 0x109f1990. Returns the archive. guess: an instance of the engine's operator<< for a TArray. The class, member and function names are invented; the offsets, the slot and the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -744,7 +748,7 @@
     },
     "match": {
       "bytes_sha256": "3f868f2810119df8c40b2b8ccee0db3d0a0c4c2957ebdf20a189080c8f43d3b9",
-      "inputs_sha256": "4f06006312b771ba2575069f0b05c25241c3bdcbf14077f57b8bc49c42e6264c"
+      "inputs_sha256": "9d9848a61327b1d085feb67eeb4382e0fe7f73953c23065eb1a5bf7ac109653f"
     }
   },
   {
@@ -753,11 +757,11 @@
     "size": 81,
     "rebuilt_symbol": "?Unk_109fd0b0@UnkType_109fd0b0@@QAEXH@Z",
     "inputs": [
-      "src/campaign_leaf_0fd0b0.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/mesh/skeletal_array_cleanup.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0fd0b0.obj src/campaign_leaf_0fd0b0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_cleanup.obj src/campaign/mesh/skeletal_array_cleanup.cpp",
     "identification": "Method at VA 0x109fd0b0 of a dynamic array (data pointer at 0x00, count at 0x04, capacity at 0x08) of 0x3c-byte elements: runs the destructor at VA 0x109ebb20 on every element, stores its argument as the capacity, zeroes the count and reallocates the data to the new capacity through the allocator global at VA 0x111c88a0 with the tag \"FArray\". guess: an instance of the engine's TArray<T>::Empty. The class, member and method names are invented; the offsets, the sizes and the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -783,7 +787,7 @@
     },
     "match": {
       "bytes_sha256": "b206ea333f318dca5b01f52505afc06ad1adf5176cc27be47d8aa29cf4a85e43",
-      "inputs_sha256": "f57e079def26cc40865e31fe832d7b88976e08fe27be49fc79b5c9192faacef3"
+      "inputs_sha256": "691c8657b1fd872837dc8a5b2b103078e73901c5f995f5f82285a260c3fabd17"
     }
   },
   {
@@ -792,11 +796,11 @@
     "size": 47,
     "rebuilt_symbol": "??1UnkType_109fd320@@QAE@XZ",
     "inputs": [
-      "src/campaign_leaf_0fd320.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/mesh/skeletal_array_cleanup.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0fd320.obj src/campaign_leaf_0fd320.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_cleanup.obj src/campaign/mesh/skeletal_array_cleanup.cpp",
     "identification": "Destructor at VA 0x109fd320 of a two-member array (data pointer at 0x00, count at 0x04): calls the method at VA 0x109f33e0 with 0 and the count, frees the data (when set) through virtual slot 2 of the allocator global at VA 0x111c88a0, then zeroes both members. The class, member and method names are invented; the offsets and the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -818,7 +822,7 @@
     },
     "match": {
       "bytes_sha256": "d8eceb5ee018445a9793bb7efcfe157da3ed0bc43f146a5712e3d4304cef1962",
-      "inputs_sha256": "f75aa4ffdad96df27b2cfbfa46300727bf687f42701d0a4f139e1274c26e501c"
+      "inputs_sha256": "4bad1bf9930d0b5a48c4aa22108dc51cdbe445444870b62ebed0254631ddfd5c"
     }
   },
   {
@@ -827,16 +831,16 @@
     "offset": 1037136,
     "rebuilt_symbol": "@destroy_typed_r0fd350@4",
     "inputs": [
-      "src/campaign_typed_array_destroy.cpp",
-      "src/campaign_typed_array_object.h",
+      "src/campaign/containers/typed_array_destroy.cpp",
+      "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_array_destroy.obj src/campaign_typed_array_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_destroy.obj src/campaign/containers/typed_array_destroy.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -850,7 +854,7 @@
     "identification": "Complete typed-array destructor at RVA 0xfd350; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "bb6970449837a417741e0e930a73c02b9cfc0b726c3754be26180c13872c5f1c",
-      "inputs_sha256": "14a0ea502720d2d8e7a3796eb4d0386be72bf32d5de1170693b5ed1b2b95cfa3"
+      "inputs_sha256": "d55e157d806f7d803ca9e96e792d28ca608e759424ce82541496efb676a6cb72"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -867,16 +871,16 @@
     "offset": 1037200,
     "rebuilt_symbol": "@destroy_typed_r0fd390@4",
     "inputs": [
-      "src/campaign_typed_array_destroy.cpp",
-      "src/campaign_typed_array_object.h",
+      "src/campaign/containers/typed_array_destroy.cpp",
+      "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_array_destroy.obj src/campaign_typed_array_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_destroy.obj src/campaign/containers/typed_array_destroy.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -890,7 +894,7 @@
     "identification": "Complete typed-array destructor at RVA 0xfd390; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "7a53fe1e25702d71371f309456601aab89739fc05086cddd887833f128712141",
-      "inputs_sha256": "6fedd710ed958911a91f1cac405109d0f28afe3bf5cd4ac8d71297fe4b420d50"
+      "inputs_sha256": "1cdba021de7b0ccd1e5cfe2491c4bf69517180d17cec915a8a971df1389918ac"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -907,10 +911,11 @@
     "size": 195,
     "rebuilt_symbol": "?Unk_109fd3d0@@YAAAVUnkType_109fd3d0_Archive@@AAV1@AAVUnkType_109fd3d0@@@Z",
     "inputs": [
-      "src/campaign_leaf_0fd3d0.cpp"
+      "src/campaign/mesh/skeletal_array_serializers.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0fd3d0.obj src/campaign_leaf_0fd3d0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_serializers.obj src/campaign/mesh/skeletal_array_serializers.cpp",
     "identification": "Free function at VA 0x109fd3d0 taking an archive and a dynamic array of 0x18-byte elements (data pointer at 0x00, count at 0x04, capacity at 0x08): calls virtual slot 5 of the archive with the byte sizes of the count and the capacity; when the word at 0x18 of the archive is set, reads a count through the function at VA 0x10cd80b0, passes it to the method at VA 0x109f3530, and reads that many elements, each placed by the allocation function at VA 0x109da5f0 and passed to the function at VA 0x109eaf60; otherwise writes the count through VA 0x10cd80b0 and passes every element to VA 0x109eaf60. Returns the archive. guess: an instance of the engine's operator<< for a TArray. The class, member and function names are invented; the offsets, the slot and the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -940,7 +945,7 @@
     },
     "match": {
       "bytes_sha256": "f7696ff43b5e93ed485e54abc46e1f34d1e94c7ba6abc4dc6f48001f52853153",
-      "inputs_sha256": "0d006673d48ae659057d37640ffe28748ab57c682d3727ddff51c33b8839c429"
+      "inputs_sha256": "71dd1bff64d0ac11d840f0dfeec6d4d814fcc26c6210d02cd739e28e154797a8"
     }
   },
   {
@@ -948,12 +953,12 @@
     "offset": 1037680,
     "size": 33,
     "inputs": [
-      "src/campaign_scalar_cleanup.c",
+      "src/campaign/containers/scalar_cleanup.c",
       "src/record_deletion.h"
     ],
     "rebuilt_symbol": "@delete_record_0fd570@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_scalar_cleanup.obj src/campaign_scalar_cleanup.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scalar_cleanup.obj src/campaign/containers/scalar_cleanup.c",
     "link_bindings": {
       "@destroy_0f3640@4": {
         "va": 278869568,
@@ -967,7 +972,7 @@
     "identification": "Default Ghidra extent. Calls the cleanup function at RVA 0xf3640 on the receiver. Tests flag bit zero before releasing the receiver and returns its original address. Class identity is unknown.",
     "match": {
       "bytes_sha256": "f3b6de87de8ddd42f82a032b4ad1109ad835c1774b3140c0a6fcdcc85fff5bae",
-      "inputs_sha256": "96787ee0809ea559b631edc26f91783e538a28d5da91f3679e964555f7575648"
+      "inputs_sha256": "08a558a1ac16e1bb55b513b0434bc9f66c47e656017de52555bab4e87f819710"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -984,10 +989,11 @@
     "size": 118,
     "rebuilt_symbol": "?Unk_109fe4b0@UnkType_109fe4b0@@QAEAAV1@ABV1@@Z",
     "inputs": [
-      "src/campaign_leaf_0fe4b0.cpp"
+      "src/campaign/mesh/skeletal_array_assignments.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0fe4b0.obj src/campaign_leaf_0fe4b0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_assignments.obj src/campaign/mesh/skeletal_array_assignments.cpp",
     "identification": "draft",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1013,7 +1019,7 @@
     },
     "match": {
       "bytes_sha256": "d8b60b939f27f2ea84af075bf73d83494288dfaa683ea4908839dc10d6130838",
-      "inputs_sha256": "58a81d18a3cf60c7b67732a4bcf03cf34302598eb6a3dbcb8e1692aac3b7efeb"
+      "inputs_sha256": "2ca1be9287fa683bd7721074a9b73831413ff2bd176f7df6cc21e13af5292046"
     }
   },
   {
@@ -1022,10 +1028,11 @@
     "size": 200,
     "rebuilt_symbol": "?Unk_109fe530@@YAAAVUnkType_109fe530_Archive@@AAV1@AAVUnkType_109fe530@@@Z",
     "inputs": [
-      "src/campaign_leaf_0fe530.cpp"
+      "src/campaign/mesh/skeletal_array_serializers.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0fe530.obj src/campaign_leaf_0fe530.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_serializers.obj src/campaign/mesh/skeletal_array_serializers.cpp",
     "identification": "Free function at VA 0x109fe530 taking an archive and a dynamic array of 0x3c-byte elements (data pointer at 0x00, count at 0x04, capacity at 0x08): calls virtual slot 5 of the archive with the byte sizes of the count and the capacity; when the word at 0x18 of the archive is set, reads a count through the function at VA 0x10cd80b0, passes it to the method at VA 0x109fd0b0, and reads that many elements, each placed by the allocation function at VA 0x109df270 and passed to the function at VA 0x109f36f0; otherwise writes the count through VA 0x10cd80b0 and passes every element to VA 0x109f36f0. Returns the archive. guess: an instance of the engine's operator<< for a TArray. The class, member and function names are invented; the offsets, the slot and the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1055,7 +1062,7 @@
     },
     "match": {
       "bytes_sha256": "e4f800b1bde0df650772c6b2236bda1db0c0d39fff8c25296e661a4f096b0ec5",
-      "inputs_sha256": "00c2f25e5a017fddca387efa6ce45bfdb3bd31c529bcc4bc3fc829a4346334c7"
+      "inputs_sha256": "1ea5807cdd696778f5ee85d6611c0571afc50101c5c1be98f6d2067b78b958a8"
     }
   },
   {
@@ -1064,11 +1071,11 @@
     "size": 47,
     "rebuilt_symbol": "??1UnkType_109fe620@@QAE@XZ",
     "inputs": [
-      "src/campaign_leaf_0fe620.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/mesh/skeletal_array_cleanup.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0fe620.obj src/campaign_leaf_0fe620.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_cleanup.obj src/campaign/mesh/skeletal_array_cleanup.cpp",
     "identification": "Destructor at VA 0x109fe620 of a two-member array (data pointer at 0x00, count at 0x04): calls the method at VA 0x109fd4a0 with 0 and the count, frees the data (when set) through virtual slot 2 of the allocator global at VA 0x111c88a0, then zeroes both members. The class, member and method names are invented; the offsets and the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1090,7 +1097,7 @@
     },
     "match": {
       "bytes_sha256": "492ecf5173b0b7a663092b691c64d68b6351af6e6297737d4422b4c322220101",
-      "inputs_sha256": "9c857175557b215ddfb54b1ea6ab63aa68e66e11be8f00c80e5beae03507e2c7"
+      "inputs_sha256": "49d218b6a0220357e6d9ad118f85b4bfa3c06af7440edad181f63dec38b8d0fc"
     }
   },
   {
@@ -1099,16 +1106,16 @@
     "offset": 1042000,
     "rebuilt_symbol": "@destroy_typed_r0fe650@4",
     "inputs": [
-      "src/campaign_typed_array_destroy.cpp",
-      "src/campaign_typed_array_object.h",
+      "src/campaign/containers/typed_array_destroy.cpp",
+      "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/unreal_containers.h",
+      "src/campaign/core/containers.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_typed_array_destroy.obj src/campaign_typed_array_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_destroy.obj src/campaign/containers/typed_array_destroy.cpp",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -1122,7 +1129,7 @@
     "identification": "Complete typed-array destructor at RVA 0xfe650; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "0a5f09ec0d56cae375849cc161f52968080fa5224b449d33e4a7a97a6427714a",
-      "inputs_sha256": "43edf882d107e380545ad68c6eb97bd0f87b366656ef73b67d4bb3814ae1c145"
+      "inputs_sha256": "817e34d4229cc20c9210848b2bc7be713c8d7a31bc535ca4af9457ead59eb187"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1139,11 +1146,11 @@
     "size": 87,
     "rebuilt_symbol": "?Unk_109fe6e0@UnkType_109fe6e0@@QAEXH@Z",
     "inputs": [
-      "src/campaign_leaf_0fe6e0.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/mesh/skeletal_array_cleanup.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0fe6e0.obj src/campaign_leaf_0fe6e0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_array_cleanup.obj src/campaign/mesh/skeletal_array_cleanup.cpp",
     "identification": "Method at VA 0x109fe6e0 of a dynamic array (data pointer at 0x00, count at 0x04, capacity at 0x08) of 0x88-byte elements: runs the destructor at VA 0x109f3640 on every element, stores its argument as the capacity, zeroes the count and reallocates the data to the new capacity through the allocator global at VA 0x111c88a0 with the tag \"FArray\". guess: an instance of the engine's TArray<T>::Empty. The class, member and method names are invented; the offsets, the sizes and the addresses are the binary's.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1169,7 +1176,7 @@
     },
     "match": {
       "bytes_sha256": "2e41625206ab1178a48de27d60cf91ded251e70945b05067fd453988bea134f9",
-      "inputs_sha256": "7b4fcc74c317a1bf6e3a8e3b537cf50f68263b3527c48d39aeb7662a7617ff5a"
+      "inputs_sha256": "d4d24e38e4aeba00e5095f613ea6db8812e89f26f17dd84561027f516079a541"
     }
   },
   {
@@ -1178,10 +1185,11 @@
     "size": 50,
     "rebuilt_symbol": "?UnkFind@UnkType_109fe780@@QBEPAUUnkType_109fe780_Elem@@H@Z",
     "inputs": [
-      "src/campaign_leaf_0fe780.cpp"
+      "src/campaign/mesh/mesh_animation.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0fe780.obj src/campaign_leaf_0fe780.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/mesh_animation.obj src/campaign/mesh/mesh_animation.cpp",
     "identification": "File offset 0xfe780, preferred VA 0x109fe780. It returns a pointer to the first element of the array at offset 0x44 whose first word equals its argument, or 0 when there is none. The class and method names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1193,7 +1201,7 @@
     },
     "match": {
       "bytes_sha256": "f85f8e8d7c7e4bf17afbade976bebdd2cb0c8431efc5d31b954ed9e456603080",
-      "inputs_sha256": "6ed2803ac6abbc33b4e100158e389f0b6dc5243ff8bf340895d0812799eb9dce"
+      "inputs_sha256": "0e9a081d1e5e2f2fea19614b116b67b490e850fc5da281b69c90284bfd21841f"
     }
   },
   {
@@ -1202,10 +1210,11 @@
     "size": 50,
     "rebuilt_symbol": "?UnkFindOther@UnkType_109fe7c0@@QBEPAUUnkType_109fe7c0_Other@@H@Z",
     "inputs": [
-      "src/campaign_leaf_0fe7c0.cpp"
+      "src/campaign/mesh/mesh_animation.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0fe7c0.obj src/campaign_leaf_0fe7c0.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/mesh_animation.obj src/campaign/mesh/mesh_animation.cpp",
     "identification": "File offset 0xfe7c0, preferred VA 0x109fe7c0. It returns the element of the array at offset 0x38 at the position of the first element of the array at offset 0x44 whose first word equals its argument, or 0 when there is none. The class and method names are invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1217,7 +1226,7 @@
     },
     "match": {
       "bytes_sha256": "6d98ed9fdaccda798de40e695a73cdea4e861d6b894dfd940d8a23d9900cede5",
-      "inputs_sha256": "c1dd34d5ea9515cc80ab1ddd5e29fdde47e53af823210908ebc034add5a3eeb9"
+      "inputs_sha256": "983fa231b4a42fef76d13f410b554bbdcb51334a4a63c8f705cf3f94d90c9426"
     }
   },
   {
@@ -1225,13 +1234,13 @@
     "offset": 1047808,
     "size": 33,
     "inputs": [
-      "src/campaign_record_deletion.c",
+      "src/campaign/containers/record_deletion.c",
       "src/record_deletion.h",
       "src/campaign_globals.h"
     ],
     "rebuilt_symbol": "@delete_record_0ffd00@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_record_deletion.obj src/campaign_record_deletion.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_deletion.obj src/campaign/containers/record_deletion.c",
     "link_bindings": {
       "@destroy_0ffd30@4": {
         "va": 278920496,
@@ -1245,7 +1254,7 @@
     "identification": "The read-only pointer at RVA 0x7cfc0c resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
     "match": {
       "bytes_sha256": "02df6e269ab907fa6c1ce35d9acd246a7fd54e3510f6bd369851da9175482aa0",
-      "inputs_sha256": "d5b95814ec741448f1a164cd0109d282e05eb0897b128814df4dd7b325506db6"
+      "inputs_sha256": "3b708f716309b902ebc50c6efb629e3765ba13ca5908183d2beffae9dc7274e2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1262,11 +1271,11 @@
     "size": 1507,
     "rebuilt_symbol": "??1UnkType_109ffd30@@UAE@XZ",
     "inputs": [
-      "src/campaign_leaf_0ffd30.cpp",
-      "src/campaign_global_111c88a0.h"
+      "src/campaign/mesh/skeletal_mesh_instance.cpp",
+      "src/campaign/core/allocator_global.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0ffd30.obj src/campaign_leaf_0ffd30.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/skeletal_mesh_instance.obj src/campaign/mesh/skeletal_mesh_instance.cpp",
     "identification": "draft",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1396,7 +1405,7 @@
     },
     "match": {
       "bytes_sha256": "eb5fcd5c8a36d6eb03b36c0576e1bcdacb1a35f601f56d18fd58c626284bac51",
-      "inputs_sha256": "339ab4159ef5d23ee86576dba54eecbf6fcccad847eef222a7e65b47c53c1892"
+      "inputs_sha256": "fdfb5b6164483366e860f6df60e16a6c4ef5a0247d63c21c305663d2c91329c9"
     }
   }
 ]
