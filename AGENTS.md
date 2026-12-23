@@ -343,11 +343,16 @@ it. The checker is unchanged.
 Made by the project owner: "don't worry about the padding - ignore that for the total".
 
 - **Alignment padding between functions is not part of the Versus total.** `pc/padding_maps/` lists it and
-  [`tools/padding_map.py`](tools/padding_map.py) defines it: 1 to 15 bytes of `0x90` or `0xcc`, between the end
-  of one function and a function that starts there on a 16-byte boundary. It is linker fill that no source
-  produces. `reports/progress.json` shows it as `padding_bytes`.
-- Everything else stays in the total: jump tables, alignment inside a function, multi-byte no-operations and code
-  nobody has identified. A listed byte that a unit covers counts as code again.
+  [`tools/padding_map.py`](tools/padding_map.py) defines it: 1 to 15 bytes between the end of one function and a
+  function that starts there on a 16-byte boundary. No source produces it. `reports/progress.json` shows it as
+  `padding_bytes`.
+- The bytes are all `0x90`, all `0xcc`, or a sequence of the multi-byte no-operations that compilers and assemblers
+  document as filler. The same no-operations, 1 to 3 bytes long, count in front of a switch table that a unit's
+  receipt proves. The orchestrator added both forms on 2026-12-23 as part of this ruling. The owner can revisit them.
+- A multi-byte run and a run in front of a table need one proof more. The retail bytes must show that the code before
+  the run never runs into it. A run without that proof stays in the total.
+- Everything else stays in the total: jump tables, alignment inside a function, longer runs and code nobody has
+  identified. A listed byte that a unit covers counts as code again.
 - Campaign has no padding map, so its total still includes padding.
 
 ### Decision, 2026-12-22: import jumps

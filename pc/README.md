@@ -64,8 +64,9 @@ fragment. They only shape the map; they never affect the matched byte counts.
 
 ## Padding maps
 
-`padding_maps/<target>.txt` lists the alignment padding between functions, which the total of a target leaves out.
-`tools/padding_map.py` holds the exact rule. A run directly behind a proved switch table is padding too, so regenerate the map after recording units with switches. To regenerate it from the retail executable:
+`padding_maps/<target>.txt` lists the alignment padding between functions, which the total of a target leaves out. It also lists the filler between a function and its own switch table.
+`tools/padding_map.py` holds the exact rule. A run is made of fill bytes (`0x90` or `0xcc`) or of documented no-operations such as `8d 49 00`. For no-operations the tool disassembles the function before the run. It lists the run only when the function cannot run into it. Install Capstone 5.0.7 for that step, as described above.
+A run next to a proved switch table is padding too. Regenerate the map after recording units with switches. A run in front of a table leaves the total only while a receipt proves that table. The tool skips every run inside a routine of an assembly map or a library map. To regenerate it from the retail executable:
 
 ```powershell
 python ../tools/padding_map.py config/steam-252084-versus.json (Join-Path $game $t.file) padding_maps/steam-252084-versus.txt function_maps/steam-252084-versus.txt function_maps/steam-252084-versus.tables.txt
