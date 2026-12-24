@@ -1,6 +1,7 @@
 // mouse_release.cpp -- what a click does to a control
 #include "script_layout.h"
 #include "../input/input_globals.h"
+#include "component_on_click.h"
 
 // When the mouse was last released over a control. The name is invented.
 
@@ -10,7 +11,7 @@ UBOOL UGUIComponent::MouseReleased()
     if (MenuState == 4)
         return 1;
 
-    if (!bRequireReleaseClick && !PerformInBounds(Controller->MouseX, Controller->MouseY)) {
+    if (!bRequireReleaseClick && !PerformHitTest(Controller->MouseX, Controller->MouseY)) {
         UBOOL bFocused = MenuOwner && Cast<UGUIMultiComponent>(MenuOwner)
             && Cast<UGUIMultiComponent>(MenuOwner)->FocusedControl == this;
         if (bFocused)
@@ -24,7 +25,7 @@ UBOOL UGUIComponent::MouseReleased()
             eventSetFocus(0);
 
         if (!bRepeatClick) {
-            Controller->PlayInterfaceSound(OnClickSound);
+            Controller->PlayClickSound(OnClickSound);
             UBOOL bDoubleClick = __OnDblClick__Delegate.Object
                 && !__OnDblClick__Delegate.Object->IsPendingKill()
                 && appSeconds() < Controller->DblClickWindow + LastMouseReleaseTime
@@ -45,7 +46,7 @@ UBOOL UGUIComponent::MouseReleased()
     }
 
     delegateOnMouseRelease(this);
-    Controller->SetMoveTarget(0, 0);
+    Controller->LookUnderCursor(0, 0);
     return 1;
 }
 
@@ -55,7 +56,7 @@ UBOOL UGUIVertList::MouseReleased()
     if (MenuState == 4)
         return 1;
 
-    if (!bRequireReleaseClick && !PerformInBounds(Controller->MouseX, Controller->MouseY)) {
+    if (!bRequireReleaseClick && !PerformHitTest(Controller->MouseX, Controller->MouseY)) {
         UBOOL bFocused = MenuOwner && Cast<UGUIMultiComponent>(MenuOwner)
             && Cast<UGUIMultiComponent>(MenuOwner)->FocusedControl == this;
         if (bFocused)
@@ -69,7 +70,7 @@ UBOOL UGUIVertList::MouseReleased()
             eventSetFocus(0);
 
         if (!bRepeatClick) {
-            Controller->PlayInterfaceSound(OnClickSound);
+            Controller->PlayClickSound(OnClickSound);
             INT OldItem = (INT)floor((Controller->LastClickY - ClientBounds[1]) / ItemHeight) + Top;
             INT NewItem = (INT)floor((Controller->MouseY - ClientBounds[1]) / ItemHeight) + Top;
             if (OldItem >= ItemCount)
@@ -110,7 +111,7 @@ UBOOL UGUIVertList::MouseReleased()
     }
 
     delegateOnMouseRelease(this);
-    Controller->SetMoveTarget(0, 0);
+    Controller->LookUnderCursor(0, 0);
     return 1;
 }
 

@@ -402,3 +402,17 @@ void Driver_CacheTarget(FD3DTexture *Texture, FBaseTexture *Source)
     Texture->Cache(Source);
     Texture->LastFrameUsed = 2;
 }
+
+// The link reads the functions below as context. Other sources record them.
+
+// operator new (0x42e0)
+void *operator new(unsigned int Size)
+{
+    return GMalloc->Malloc(Size, L"new");
+}
+
+// operator delete, which the link expands where it is called
+void operator delete(void *Data)
+{
+    GMalloc->Free(Data);
+}

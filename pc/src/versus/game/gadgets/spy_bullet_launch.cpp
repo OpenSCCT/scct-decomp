@@ -1,4 +1,5 @@
 // spy_bullet_launch.cpp -- ASSpyBulletLauncher::execUseSpyBullet
+
 #include "spy_bullet_launch.h"
 
 // ASSpyBulletLauncher::execUseSpyBullet: throws a bullet from the right hand of the player. An
@@ -38,4 +39,25 @@ void Driver_SpyBullet()
     void (ASSpyBulletLauncher::*Use)(FFrame &, RESULT_DECL) =
         &ASSpyBulletLauncher::execUseSpyBullet;
     Escape(&Use);
+}
+
+// Never a unit of its own: retail has the function at 0x1a2cf0, recorded from
+// script/event_parameter_thunks.cpp under a placeholder class. The launcher passes this in
+// the register the link chooses for this body.
+
+// The link reads the functions below as context. Other sources record them.
+
+struct ASSpyBulletLauncher_eventThrowBullet_Parms {
+    FVector GrOrigin;
+    FVector GrRotation;
+};
+
+// ASSpyBulletLauncher::eventThrowBullet, 0x1a2cf0
+__declspec(noinline) void ASSpyBulletLauncher::eventThrowBullet(FVector GrOrigin,
+                                                                FVector GrRotation)
+{
+    ASSpyBulletLauncher_eventThrowBullet_Parms Parms;
+    Parms.GrOrigin = GrOrigin;
+    Parms.GrRotation = GrRotation;
+    ProcessEvent(FindFunctionChecked(NAME_ThrowBullet, 0), &Parms, 0);
 }

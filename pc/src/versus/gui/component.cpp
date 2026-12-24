@@ -8,6 +8,8 @@
 #include "../input/input_keys.h"
 #include "../sound/audio_subsystem.h"
 #include "../math/core_math.h"
+#include "gui_core.h"
+#include "component_on_click.h"
 
 enum EMenuState
 {
@@ -21,16 +23,6 @@ enum EMenuState
 class UClass;
 class UFunction;
 class USound;
-class UGUIController;
-class UGUIComponent;
-class UGUIMultiComponent;
-class UGUIPage;
-
-struct FScriptDelegate
-{
-    UObject *Object;
-    FName FunctionName;
-};
 
 class UClass
 {
@@ -63,48 +55,14 @@ public:
     ULevel *XLevel; // +0x1a4
 };
 
-class UViewport
+class UPlayer
 {
 public:
     BYTE unk_00[0x30];
     APlayerController *Actor; // +0x30
 };
 
-class UGUIController : public UObject
-{
-public:
-    virtual void VSlot22();
-    virtual void VSlot23();
-    virtual void VSlot24();
-    virtual void VSlot25();
-    virtual void VSlot26();
-    virtual void VSlot27();
-    virtual void SetMoveTarget(UGUIComponent *Target, UBOOL bFlag); // +0x70 (slot 28)
-
-    BYTE unk_28[0x04];
-    UViewport *ViewportOwner; // +0x2c
-    BYTE unk_30[0xc9c];
-    INT MouseX; // +0xccc
-    INT MouseY; // +0xcd0
-    BYTE unk_cd4[0x08];
-    BITFIELD ShiftPressed : 1; // +0xcdc bit 0
-    BITFIELD AltPressed : 1;   // +0xcdc bit 1
-    BITFIELD CtrlPressed : 1;  // +0xcdc bit 2
-    FLOAT DblClickWindow;      // +0xce0
-    BYTE LastClickTime[0x04];
-    INT LastClickX;            // +0xce8
-    INT LastClickY;            // +0xcec
-    BYTE unk_cf0[0x4c];
-    USound *ClickSound;        // +0xd3c
-    USound *EditSound;         // +0xd40
-    USound *UpSound;           // +0xd44
-    USound *DownSound;         // +0xd48
-
-    void PlaySound(USound *Sound);
-    __declspec(noinline) void PlayInterfaceSound(BYTE SoundNum);
-};
-
-void UGUIController::PlaySound(USound *Sound)
+void UGUIController::PlayInterfaceSound(USound *Sound)
 {
     if (ViewportOwner->Actor &&
         ViewportOwner->Actor->XLevel &&
@@ -116,7 +74,7 @@ void UGUIController::PlaySound(USound *Sound)
     }
 }
 
-__declspec(noinline) void UGUIController::PlayInterfaceSound(BYTE SoundNum)
+__declspec(noinline) void UGUIController::PlayClickSound(BYTE SoundNum)
 {
     USound *Sound;
     switch (SoundNum)
@@ -128,271 +86,8 @@ __declspec(noinline) void UGUIController::PlayInterfaceSound(BYTE SoundNum)
     default: return;
     }
     if (Sound)
-        PlaySound(Sound);
+        PlayInterfaceSound(Sound);
 }
-
-struct UGUIComponent_eventSetFocus_Parms
-{
-    UGUIComponent *Who;
-};
-
-struct UGUIComponent_eventMenuStateChange_Parms
-{
-    BYTE NewState;
-};
-
-struct UGUIComponent_eventOnMousePressed_Parms
-{
-    UGUIComponent *Sender;
-    BITFIELD bRepeat;
-};
-
-struct UGUIComponent_eventOnMouseRelease_Parms
-{
-    UGUIComponent *Sender;
-};
-
-struct UGUIComponent_eventOnClick_Parms
-{
-    UGUIComponent *Sender;
-    BITFIELD ReturnValue;
-};
-
-struct UGUIComponent_eventOnDblClick_Parms
-{
-    UGUIComponent *Sender;
-    BITFIELD ReturnValue;
-};
-
-struct UGUIComponent_eventOnHitTest_Parms
-{
-    FLOAT MouseX;
-    FLOAT MouseY;
-};
-
-struct UGUIComponent_eventOnCapturedMouseMove_Parms
-{
-    FLOAT deltaX;
-    FLOAT deltaY;
-    BITFIELD ReturnValue;
-};
-
-struct UGUIComponent_eventOnKeyEvent_Parms
-{
-    BYTE Key;
-    BYTE State;
-    FLOAT delta;
-    BITFIELD ReturnValue;
-};
-
-struct UGUIComponent_eventOnKeyType_Parms
-{
-    BYTE Key;
-    FString Unicode;
-    BITFIELD ReturnValue;
-};
-
-struct UGUIComponent_eventNextPage_Parms
-{
-    BITFIELD ReturnValue;
-};
-
-struct UGUIComponent_eventPrevPage_Parms
-{
-    BITFIELD ReturnValue;
-};
-
-struct UGUIComponent_eventNextControl_Parms
-{
-    UGUIComponent *Sender;
-    BITFIELD ReturnValue;
-};
-
-struct UGUIComponent_eventPrevControl_Parms
-{
-    UGUIComponent *Sender;
-    BITFIELD ReturnValue;
-};
-
-class UGUIComponent : public UObject
-{
-public:
-    virtual void VSlot22();
-    virtual void VSlot23();
-    virtual UBOOL PerformHitTest(INT MouseX, INT MouseY); // +0x60 (slot 24)
-    virtual void VSlot25();
-    virtual FLOAT ActualWidth();  // +0x68 (slot 26)
-    virtual FLOAT ActualHeight(); // +0x6c (slot 27)
-    virtual FLOAT ActualLeft();   // +0x70 (slot 28)
-    virtual FLOAT ActualTop();    // +0x74 (slot 29)
-    virtual void VSlot30();
-    virtual void VSlot31();
-    virtual void VSlot32();
-    virtual UBOOL MouseMove(INT Xdelta, INT Ydelta);                       // +0x84 (slot 33)
-    virtual UBOOL MousePressed(UBOOL IsRepeat);                            // +0x88 (slot 34)
-    virtual UBOOL MouseReleased();                                         // +0x8c (slot 35)
-    virtual void VSlot36();
-    virtual UBOOL NativeKeyType(BYTE &iKey, TCHAR Unicode);                // +0x94 (slot 37)
-    virtual UBOOL NativeKeyEvent(BYTE &iKey, BYTE &State, FLOAT Delta);    // +0x98 (slot 38)
-
-    UGUIController *Controller; // +0x28
-    UGUIComponent *MenuOwner;   // +0x2c
-    BYTE MenuState;             // +0x30
-    BYTE unk_31[0x1b];
-    FLOAT WinTop;               // +0x4c
-    FLOAT WinLeft;              // +0x50
-    FLOAT WinWidth;             // +0x54
-    FLOAT WinHeight;            // +0x58
-    BITFIELD bFlag0 : 1;        // +0x5c bit 0
-    BITFIELD bFlag1 : 1;        // +0x5c bit 1
-    BITFIELD bFlag2 : 1;        // +0x5c bit 2
-    BITFIELD bFlag3 : 1;        // +0x5c bit 3
-    BITFIELD bFlag4 : 1;        // +0x5c bit 4
-    BITFIELD bCaptureTabs : 1;         // +0x5c bit 5 (0x20)
-    BITFIELD bCaptureMouse : 1;        // +0x5c bit 6 (0x40)
-    BITFIELD bNeverFocus : 1;          // +0x5c bit 7 (0x80)
-    BITFIELD bRepeatClick : 1;         // +0x5c bit 8 (0x100)
-    BITFIELD bRequireReleaseClick : 1; // +0x5c bit 9 (0x200)
-    BYTE unk_60[0x38];
-    BYTE OnClickSound;          // +0x98
-    BYTE unk_99[0x77];
-    FScriptDelegate __OnHitTest__Delegate;               // +0x110
-    BYTE unk_118[0x18];
-    FScriptDelegate __OnClick__Delegate;              // +0x130
-    FScriptDelegate __OnDblClick__Delegate;           // +0x138
-    BYTE __OnRightClick__Delegate[0x08];
-    FScriptDelegate __OnMousePressed__Delegate;       // +0x148
-    FScriptDelegate __OnMouseRelease__Delegate;       // +0x150
-    BYTE __OnChange__Delegate[0x08];
-    FScriptDelegate __OnKeyType__Delegate;            // +0x160
-    FScriptDelegate __OnKeyEvent__Delegate;           // +0x168
-    FScriptDelegate __OnCapturedMouseMove__Delegate;  // +0x170
-
-    void eventSetFocus(UGUIComponent *Who)
-    {
-        UGUIComponent_eventSetFocus_Parms Parms;
-        Parms.Who = Who;
-        ProcessEvent(FindFunctionChecked(NAME_SetFocus, 0), &Parms, 0);
-    }
-
-    void eventMenuStateChange(BYTE NewState)
-    {
-        UGUIComponent_eventMenuStateChange_Parms Parms;
-        Parms.NewState = NewState;
-        ProcessEvent(FindFunctionChecked(NAME_MenuStateChange, 0), &Parms, 0);
-    }
-
-    void delegateOnMousePressed(UGUIComponent *Sender, BITFIELD bRepeat)
-    {
-        UGUIComponent_eventOnMousePressed_Parms Parms;
-        Parms.Sender = Sender;
-        Parms.bRepeat = bRepeat;
-        ProcessDelegate(NAME_OnMousePressed, &__OnMousePressed__Delegate, &Parms, 0);
-    }
-
-    void delegateOnMouseRelease(UGUIComponent *Sender)
-    {
-        UGUIComponent_eventOnMouseRelease_Parms Parms;
-        Parms.Sender = Sender;
-        ProcessDelegate(NAME_OnMouseRelease, &__OnMouseRelease__Delegate, &Parms, 0);
-    }
-
-    BITFIELD delegateOnClick(UGUIComponent *Sender)
-    {
-        UGUIComponent_eventOnClick_Parms Parms;
-        Parms.ReturnValue = 0;
-        Parms.Sender = Sender;
-        ProcessDelegate(NAME_OnClick, &__OnClick__Delegate, &Parms, 0);
-        return Parms.ReturnValue;
-    }
-
-    BITFIELD delegateOnDblClick(UGUIComponent *Sender)
-    {
-        UGUIComponent_eventOnDblClick_Parms Parms;
-        Parms.Sender = Sender;
-        Parms.ReturnValue = 0;
-        ProcessDelegate(NAME_OnDblClick, &__OnDblClick__Delegate, &Parms, 0);
-        return Parms.ReturnValue;
-    }
-
-    void delegateOnHitTest(FLOAT MouseX, FLOAT MouseY);
-    BITFIELD delegateOnCapturedMouseMove(FLOAT deltaX, FLOAT deltaY);
-
-    __declspec(noinline) BITFIELD delegateOnKeyEvent(BYTE &Key, BYTE &State, FLOAT delta)
-    {
-        UGUIComponent_eventOnKeyEvent_Parms Parms;
-        Parms.Key = Key;
-        Parms.State = State;
-        Parms.delta = delta;
-        Parms.ReturnValue = 0;
-        ProcessDelegate(NAME_OnKeyEvent, &__OnKeyEvent__Delegate, &Parms, 0);
-        Key = Parms.Key;
-        State = Parms.State;
-        return Parms.ReturnValue;
-    }
-
-    BITFIELD delegateOnKeyType(BYTE &Key, const FString &Unicode)
-    {
-        UGUIComponent_eventOnKeyType_Parms Parms;
-        Parms.Key = Key;
-        Parms.Unicode = Unicode;
-        Parms.ReturnValue = 0;
-        ProcessDelegate(NAME_OnKeyType, &__OnKeyType__Delegate, &Parms, 0);
-        Key = Parms.Key;
-        return Parms.ReturnValue;
-    }
-
-    BITFIELD eventNextPage()
-    {
-        UGUIComponent_eventNextPage_Parms Parms;
-        Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(NAME_NextPage, 0), &Parms, 0);
-        return Parms.ReturnValue;
-    }
-
-    BITFIELD eventPrevPage()
-    {
-        UGUIComponent_eventPrevPage_Parms Parms;
-        Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(NAME_PrevPage, 0), &Parms, 0);
-        return Parms.ReturnValue;
-    }
-
-    BITFIELD eventNextControl(UGUIComponent *Sender)
-    {
-        UGUIComponent_eventNextControl_Parms Parms;
-        Parms.Sender = Sender;
-        Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(NAME_NextControl, 0), &Parms, 0);
-        return Parms.ReturnValue;
-    }
-
-    BITFIELD eventPrevControl(UGUIComponent *Sender)
-    {
-        UGUIComponent_eventPrevControl_Parms Parms;
-        Parms.Sender = Sender;
-        Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(NAME_PrevControl, 0), &Parms, 0);
-        return Parms.ReturnValue;
-    }
-};
-
-class UGUIMultiComponent : public UGUIComponent
-{
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UGUIPage : public UGUIMultiComponent
-{
-public:
-    BYTE unk_178[0x24];
-    UGUIComponent *FocusedControl; // +0x19c
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 template <class T>
 T *Cast(UObject *Src)
@@ -416,7 +111,7 @@ UBOOL UGUIComponent::MousePressed(UBOOL IsRepeat)
     delegateOnMousePressed(this, IsRepeat);
     if (bRepeatClick)
     {
-        Controller->PlayInterfaceSound(OnClickSound);
+        Controller->PlayClickSound(OnClickSound);
         delegateOnClick(this);
     }
     return 1;
@@ -444,7 +139,7 @@ UBOOL UGUIComponent::MouseReleased()
 
         if (!bRepeatClick)
         {
-            Controller->PlayInterfaceSound(OnClickSound);
+            Controller->PlayClickSound(OnClickSound);
 
             if (__OnDblClick__Delegate.Object && !__OnDblClick__Delegate.Object->IsPendingKill() &&
                 appSeconds() < Controller->DblClickWindow + MouseReleased_LastClickTime &&
@@ -467,7 +162,7 @@ UBOOL UGUIComponent::MouseReleased()
     }
 
     delegateOnMouseRelease(this);
-    Controller->SetMoveTarget(0, 0);
+    Controller->LookUnderCursor(0, 0);
     return 1;
 }
 
@@ -482,14 +177,14 @@ UBOOL UGUIComponent::MouseMove(INT Xdelta, INT Ydelta)
 // RVA 0x1595e0: UGUIComponent::NativeKeyEvent
 UBOOL UGUIComponent::NativeKeyEvent(BYTE &iKey, BYTE &State, FLOAT Delta)
 {
-    if (WinTop == 0.f)
-        WinTop = ActualTop();
-    if (WinHeight == 0.f)
-        WinHeight = ActualHeight();
-    if (WinWidth == 0.f)
-        WinWidth = ActualWidth();
-    if (WinLeft == 0.f)
-        WinLeft = ActualLeft();
+    if (SelTop == 0.f)
+        SelTop = ActualTop();
+    if (SelHeight == 0.f)
+        SelHeight = ActualHeight();
+    if (SelWidth == 0.f)
+        SelWidth = ActualWidth();
+    if (SelLeft == 0.f)
+        SelLeft = ActualLeft();
 
     if (iKey == IK_Tab && Controller->CtrlPressed && (State == IST_Press || State == IST_Hold))
     {
@@ -529,21 +224,37 @@ UBOOL UGUIComponent::NativeKeyType(BYTE &iKey, TCHAR Unicode)
     return delegateOnKeyType(iKey, FString::Printf(L"%c", Unicode));
 }
 
+// UGUIComponent::delegateOnHitTest
 void UGUIComponent::delegateOnHitTest(FLOAT MouseX, FLOAT MouseY)
 {
-    UGUIComponent_eventOnHitTest_Parms Parms;
+    FGUIComponent_OnHitTest_Parms Parms;
     Parms.MouseX = MouseX;
     Parms.MouseY = MouseY;
     ProcessDelegate(NAME_OnHitTest, &__OnHitTest__Delegate, &Parms, 0);
 }
 
-BITFIELD UGUIComponent::delegateOnCapturedMouseMove(FLOAT deltaX, FLOAT deltaY)
+// UGUIComponent::delegateOnCapturedMouseMove
+BITFIELD UGUIComponent::delegateOnCapturedMouseMove(FLOAT DeltaX, FLOAT DeltaY)
 {
-    UGUIComponent_eventOnCapturedMouseMove_Parms Parms;
+    FGUIComponent_OnCapturedMouseMove_Parms Parms;
     Parms.ReturnValue = 0;
-    Parms.deltaX = deltaX;
-    Parms.deltaY = deltaY;
+    Parms.DeltaX = DeltaX;
+    Parms.DeltaY = DeltaY;
     ProcessDelegate(NAME_OnCapturedMouseMove, &__OnCapturedMouseMove__Delegate, &Parms, 0);
+    return Parms.ReturnValue;
+}
+
+// UGUIComponent::delegateOnKeyEvent
+__declspec(noinline) BITFIELD UGUIComponent::delegateOnKeyEvent(BYTE &Key, BYTE &State, FLOAT Delta)
+{
+    FGUIComponent_OnKeyEvent_Parms Parms;
+    Parms.Key = Key;
+    Parms.State = State;
+    Parms.Delta = Delta;
+    Parms.ReturnValue = 0;
+    ProcessDelegate(NAME_OnKeyEvent, &__OnKeyEvent__Delegate, &Parms, 0);
+    Key = Parms.Key;
+    State = Parms.State;
     return Parms.ReturnValue;
 }
 

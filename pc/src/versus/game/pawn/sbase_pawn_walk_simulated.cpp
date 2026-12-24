@@ -1,8 +1,9 @@
 // sbase_pawn_walk_simulated.cpp -- the walk of a pawn that nobody controls here
+
 #include "../gadgets/mine_types.h"
 #include "../../math/down_vector.h"
-#pragma intrinsic(sqrt)
 
+#pragma intrinsic(sqrt)
 
 // The distances a pawn keeps from the floor it walks on. Names invented.
 static const FLOAT MinFloorDistance = 1.39f;
@@ -88,4 +89,21 @@ void Driver_WalkSimulated(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
     Pawn->physWalkingSimulated(DeltaTime, 0);
     Pawn->physWalkingSimulated(DeltaTime, 1);
+}
+
+// The link reads the functions below as context. Other sources record them.
+
+// FVector::IsNearlyZero: true when every component is below 0.0001.
+__declspec(noinline) UBOOL FVector::IsNearlyZero() const
+{
+    return Abs(X) < 0.0001f && Abs(Y) < 0.0001f && Abs(Z) < 0.0001f;
+}
+
+// Scaffolding for the link, not part of a unit: the member's address escapes here, which keeps the
+// ordinary calling convention that retail's copy has.
+UBOOL Escape(void *Address);
+void Driver_IsNearlyZero()
+{
+    UBOOL (FVector::*Member)() const = &FVector::IsNearlyZero;
+    Escape(&Member);
 }

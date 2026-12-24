@@ -203,13 +203,82 @@ void FWaveModInfo::Reduce16to8()
     NoiseGate = 1;
 }
 
+// FWaveModInfo::HalveRate: keeps every second sample, each blended with its neighbours. The
+// rounding error of one sample goes into the next. The names of the locals decide their places
+// in the frame.
+void FWaveModInfo::HalveRate()
+{
+    if (*pBitsPerSample == 16) {
+        INT Sum;
+        DWORD k;
+        INT Carry;
+        INT Next;
+        DWORD Pairs;
+        DWORD NumWords;
+        INT Value;
+        INT Out;
+        INT Last;
+        SWORD *SrcPtr;
+        INT Mid;
+        NumWords = SampleDataSize >> 1;
+        Carry = 0;
+        Pairs = NumWords >> 1;
+        Last = *(SWORD *)SampleDataStart;
+        SrcPtr = (SWORD *)SampleDataStart;
+        for (k = 0; k < Pairs; k++) {
+            Mid = SrcPtr[k * 2];
+            Next = SrcPtr[k * 2 + 1];
+            Sum = Last + 0x20000 + Mid + Mid + Next;
+            Last = Next;
+            Value = Carry + Sum;
+            Out = (Value + 2) & 0x3fffc;
+            if (Out > 0x3fffc)
+                Out = 0x3fffc;
+            SrcPtr[k] = (SWORD)((Out >> 2) - 0x8000);
+            Carry = Value - Out;
+        }
+        NewDataSize = Pairs * 2;
+        *pSamplesPerSec = *pSamplesPerSec >> 1;
+    } else if (*pBitsPerSample == 8) {
+        INT Sum;
+        DWORD k;
+        INT Carry;
+        INT Next;
+        INT Value;
+        INT Out;
+        INT Last;
+        DWORD NumOut;
+        BYTE *SrcPtr;
+        INT Mid;
+        Carry = 0;
+        NumOut = SampleDataSize >> 1;
+        SrcPtr = (BYTE *)SampleDataStart;
+        Last = *SrcPtr;
+        for (k = 0; k < NumOut; k++) {
+            Mid = SrcPtr[k * 2];
+            Next = SrcPtr[k * 2 + 1];
+            Sum = Last + Mid + Mid + Next;
+            Last = Next;
+            Value = Carry + Sum;
+            Out = (Value + 2) & 0x3fc;
+            if (Out > 0x3fc)
+                Out = 0x3fc;
+            SrcPtr[k] = (BYTE)(Out >> 2);
+            Carry = Value - Out;
+        }
+        NewDataSize = NumOut;
+        *pSamplesPerSec = *pSamplesPerSec >> 1;
+    }
+}
+
 #pragma optimize("", on)
 
 // Scaffolding for the link, not part of the unit.
-void Driver_e5230(FWaveModInfo *W, TArray<BYTE> *A)
+void Driver_WaveInfo(FWaveModInfo *W, TArray<BYTE> *A)
 {
     W->ReadWaveInfo(*A);
     W->UpdateWave(*A);
     W->HalveReduce16to8();
     W->Reduce16to8();
+    W->HalveRate();
 }

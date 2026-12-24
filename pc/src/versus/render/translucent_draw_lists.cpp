@@ -1,21 +1,9 @@
 // translucent_draw_lists.cpp -- draws a level's translucent surfaces and actors from back to front
 //
-// The function as in render/translucent_render.cpp. This file gives its exception clean-up too.
+// Only the exception clean-up of DrawTranslucent comes from this file. DrawActor is called at every
+// place here. The function's own bytes come from render/translucent_render.cpp, because this form
+// does not give them: retail expands the last of those calls.
 #include "translucent_draw_lists.h"
-
-// FAKEMATCH: the original calls DrawActor, and the inliner expands only that last call. A second
-// copy of its body stands in for the expanded one.
-inline void DrawPostActor(FLevelRenderState *State, FDynamicActor *Actor, UBOOL UpdateLights,
-                          INT Pass)
-{
-    State->RI->PushState();
-    State->RI->SetCullMode(State->SceneNode->Determinant * Actor->Determinant < 0.f);
-    if (UpdateLights && Actor->Lights)
-        Actor->UpdateLightFade(State->SceneNode);
-    Actor->Render(State->SceneNode, Actor->Lights, Actor->Projectors, State->RI, Pass,
-                  &State->PostActors);
-    State->RI->PopState();
-}
 
 // DrawTranslucent
 void DrawTranslucent(FLevelRenderState &State, TList<FProjectorRenderBatch *> *SavedProjectors,
@@ -78,7 +66,7 @@ void DrawTranslucent(FLevelRenderState &State, TList<FProjectorRenderBatch *> *S
     GProjectorList = SavedProjectors;
 
     for (TList<FDynamicActor *> *Post = State.PostActors; Post; Post = Post->Next)
-        DrawPostActor(&State, Post->Element, 1, 0);
+        DrawActor(&State, Post->Element, 1, 0);
 
     if (!SceneNode->Parent) {
         RI->PushState();

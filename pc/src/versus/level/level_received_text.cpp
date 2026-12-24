@@ -1,6 +1,8 @@
 // level_received_text.cpp -- how a level answers the control lines of its connections
+
 #include "level_received_text.h"
 #include "../core/array_destroy.h"
+#include "../core/memory_allocator.h"
 
 const TCHAR *GetLocalizedPackageName(FName Name);
 
@@ -152,4 +154,36 @@ ULevel::ULevel() : URL(0, L"", TRAVEL_Absolute) {}
 void Driver_level_received_text(void *Mem)
 {
     Escape(new (Mem) ULevel);
+}
+
+// The body follows the retail function. Never a unit of its own.
+
+// The link reads the functions below as context. Other sources record them.
+
+extern "C" __declspec(dllimport) UINT __cdecl wcslen(const TCHAR *Text);
+void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);
+
+// FString::operator=
+__declspec(noinline) FString &FString::operator=(const TCHAR *Other)
+{
+    if ((const void *)Other != (const TCHAR *)Data) {
+        if (*Other == 0) {
+            if (Data) {
+                ArrayNum = 0;
+                ArrayMax = 0;
+                GMalloc->Free(Data);
+                Data = 0;
+            }
+        } else {
+            if (Data == 0) {
+                ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
+                Data = GMalloc->Malloc(ArrayMax * sizeof(TCHAR), L"FString::=");
+            } else {
+                ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
+                Data = GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), L"FArray");
+            }
+            appMemcpy(Data, Other, ArrayNum * sizeof(TCHAR));
+        }
+    }
+    return *this;
 }

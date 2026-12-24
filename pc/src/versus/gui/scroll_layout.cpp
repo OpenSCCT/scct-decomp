@@ -1,5 +1,6 @@
 // scroll_layout.cpp -- layout of scroll bars and of the boxes that hold a list
 #include "script_layout.h"
+#include "component_on_captured_mouse_move.h"
 
 // UGUIHorzScrollBar::PreDraw -- the zone, the two buttons, then the grip
 // BUG: the second button is sized Width by Width and the third is placed one Width too far
@@ -10,9 +11,9 @@ void UGUIHorzScrollBar::PreDraw(UCanvas *Canvas)
     if (bVisible && MyList && MyList->ItemCount) {
         FLOAT Width = ActualWidth();
         FLOAT Height = ActualHeight();
-        Controls(0)->SetPosition(Width - Height * 2, Height, ActualLeft() + Height, ActualTop());
-        Controls(1)->SetPosition(Width, Width, ActualLeft(), ActualTop());
-        Controls(2)->SetPosition(Height, Height, ActualLeft() + Height - Width, ActualTop());
+        Controls(0)->SetDims(Width - Height * 2, Height, ActualLeft() + Height, ActualTop());
+        Controls(1)->SetDims(Width, Width, ActualLeft(), ActualTop());
+        Controls(2)->SetDims(Height, Height, ActualLeft() + Height - Width, ActualTop());
 
         FLOAT ZoneWidth = Controls(0)->ActualWidth();
         GripWidth = (FLOAT)MyList->ItemsPerPage / MyList->ItemCount * ZoneWidth;
@@ -21,7 +22,7 @@ void UGUIHorzScrollBar::PreDraw(UCanvas *Canvas)
         UGUIComponent *Zone = Controls(0);
         FLOAT Offset = (FLOAT)floor((ZoneWidth - GripWidth) * GripLeft);
         FLOAT X = Zone->ActualLeft() + (INT)Offset;
-        Controls(3)->SetPosition(GripWidth, Height, X, ActualTop());
+        Controls(3)->SetDims(GripWidth, Height, X, ActualTop());
     }
 }
 
@@ -32,13 +33,13 @@ void UGUIMultiColumnListBox::PreDraw(UCanvas *Canvas)
     if (bVisible) {
         FLOAT BarHeight = Controls(2)->ActualHeight();
         Controls(1)->WinWidth = BarHeight;
-        Controls(0)->SetPosition(ActualWidth(), ActualHeight() - BarHeight, ActualLeft(),
+        Controls(0)->SetDims(ActualWidth(), ActualHeight() - BarHeight, ActualLeft(),
             ActualTop() + BarHeight);
         Controls(0)->bVisible = Controls(0)->WinHeight > 0.f;
-        Controls(1)->SetPosition(BarHeight, ActualHeight() - BarHeight,
+        Controls(1)->SetDims(BarHeight, ActualHeight() - BarHeight,
             ActualLeft() + 3.f + Controls(0)->ActualWidth(), ActualTop() + BarHeight + 1.f);
         Controls(2)->bVisible = ActualHeight() > BarHeight;
-        Controls(2)->SetPosition(ActualWidth(), BarHeight, ActualLeft(), ActualTop());
+        Controls(2)->SetDims(ActualWidth(), BarHeight, ActualLeft(), ActualTop());
     }
 }
 
@@ -78,9 +79,9 @@ void UGUIMultiPageLabelBox::PreDraw(UCanvas *Canvas)
             BarWidth = Controls(1)->ActualWidth();
         else
             BarWidth = 0.f;
-        Controls(0)->SetPosition(ActualWidth() - BarWidth, ActualHeight(), ActualLeft(),
+        Controls(0)->SetDims(ActualWidth() - BarWidth, ActualHeight(), ActualLeft(),
             ActualTop());
-        Controls(1)->SetPosition(Controls(1)->ActualWidth(), ActualHeight(),
+        Controls(1)->SetDims(Controls(1)->ActualWidth(), ActualHeight(),
             Controls(0)->ActualLeft() + Controls(0)->ActualWidth(), ActualTop());
     }
 }

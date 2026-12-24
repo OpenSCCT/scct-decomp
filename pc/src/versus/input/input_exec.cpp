@@ -1,4 +1,5 @@
 // input_exec.cpp -- UInput: the console commands that bindings and menus use
+
 #include "input_commands.h"
 
 FLOAT Abs_4f020(FLOAT Value);
@@ -128,4 +129,31 @@ UBOOL UInput::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
         return 1;
     }
     return 0;
+}
+
+// The link expands Parse at every call in UInput::Exec. Its own copy is a unit of
+// core/parse_ubool.cpp.
+
+// The link reads the functions below as context. Other sources record them.
+
+extern "C" __declspec(dllimport) double __cdecl atof(const char *Text);
+char *appToAnsi(const TCHAR *Text, char *Buffer);
+
+const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
+
+// appAtof
+inline FLOAT appAtof(const TCHAR *Text)
+{
+    return static_cast<FLOAT>(atof(appToAnsi(Text, 0)));
+}
+
+// Parse
+UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FLOAT &Value)
+{
+    const TCHAR *Temp = appStrfind(Stream, Match);
+    if (Temp == 0)
+        return 0;
+    Temp += appStrlen(Match);
+    Value = appAtof(Temp);
+    return 1;
 }

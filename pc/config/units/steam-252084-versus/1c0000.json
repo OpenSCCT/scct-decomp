@@ -179,25 +179,23 @@
     "offset": 1835952,
     "size": 48,
     "inputs": [
-      "src/versus/script/event_parameter_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/script/script_event_thunks.cpp",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
-    "rebuilt_symbol": "?eventNotifyTaken@UnkType_10ac03b0@@QAEXHH@Z",
+    "rebuilt_symbol": "?eventNotifyTaken@UnkType_10ac03b0@@QAEXPAVAController@@PAVASObjectiveTrigger@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/event_parameter_thunks.obj src/versus/script/event_parameter_thunks.cpp",
-    "identification": "Script event thunk for NotifyTaken. It fills a parameter block of INT, INT, passes hardcoded name 182835 (NotifyTaken in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1c00b0 (function 0x1bffb0); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ac03b0, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchScriptEventParameters is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASObjective::eventNotifyTaken, the C++ side of a script event. Retail call sites: 0x1c00b0 (function 0x1bffb0). The script packages declare it as void eventNotifyTaken(AController *Scorer, ASObjectiveTrigger *Trigger); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10ac03b0. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -206,14 +204,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchScriptEventParameters@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1@Z"
+        "?CallGameEvents@@YAHPAVUObject@@HPAVASPlayerController@@PAVUClass@@PAVAPawn@@3UFVector@@4UFRotator@@HPAVAActor@@PAVASPAWNDEFENSE@@EPAVAPlayerReplicationInfo@@80KMPAVASBasePawn@@PAVUSound@@PAVAController@@PAVASObjectiveTrigger@@@Z"
       ],
       "stubs": [
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "__fltused"
       ],
-      "rebuilt_offset": 1776,
-      "rebuilt_address": 268440304,
+      "rebuilt_offset": 2512,
+      "rebuilt_address": 268441040,
       "fields": [
         [
           32,
@@ -222,7 +220,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440896
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268442176
       }
     },
     "recipe_evidence": {
@@ -235,7 +233,7 @@
     },
     "match": {
       "bytes_sha256": "c27cd5f6826bfb03a5b7631e7674e406e80fb05ec72075f95b68e671bbcd58e6",
-      "inputs_sha256": "fceaa896884fccee68fc170c041e89855b40984dcf81251ccefc32dc9cb03af5"
+      "inputs_sha256": "4b4d88c0bbef04fcdeaf41bf32f33f711f42e528bf26c221e3b9172aaf3b55f5"
     }
   },
   {
@@ -244,24 +242,22 @@
     "size": 40,
     "inputs": [
       "src/versus/script/script_event_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
     "rebuilt_symbol": "?eventDoBroadcastLocalizedMessage@UnkType_10ac03e0@@QAEXH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks.obj src/versus/script/script_event_thunks.cpp",
-    "identification": "Script event thunk for DoBroadcastLocalizedMessage. It passes hardcoded name 182858 (DoBroadcastLocalizedMessage in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1c009b (function 0x1bffb0); the object arrives in ESI and the parameter in EAX. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ac03e0, named after the retail address, which is not an original name. guess: the single four-byte parameter is an INT; its name param_1 is a placeholder. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASMission::eventDoBroadcastLocalizedMessage, the C++ side of a script event. It passes hardcoded name 182858 (DoBroadcastLocalizedMessage in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1c009b (function 0x1bffb0). The script packages declare it as void eventDoBroadcastLocalizedMessage(INT i); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10ac03e0. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -270,13 +266,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+        "?CallGameEvents@@YAHPAVUObject@@HPAVASPlayerController@@PAVUClass@@PAVAPawn@@3UFVector@@4UFRotator@@HPAVAActor@@PAVASPAWNDEFENSE@@EPAVAPlayerReplicationInfo@@80KMPAVASBasePawn@@PAVUSound@@PAVAController@@PAVASObjectiveTrigger@@@Z"
       ],
       "stubs": [
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
       ],
-      "rebuilt_offset": 2080,
-      "rebuilt_address": 268440608,
+      "rebuilt_offset": 2560,
+      "rebuilt_address": 268441088,
       "fields": [
         [
           26,
@@ -285,7 +282,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268442176
       }
     },
     "recipe_evidence": {
@@ -298,7 +295,7 @@
     },
     "match": {
       "bytes_sha256": "902bb5606bad921eead628609c45a816dfb3a3f37e9186c3fc01e8408b987599",
-      "inputs_sha256": "2dbc5ea52a74a21451338848352ef7fb9119fe82daaedc3cd271d73039603f5a"
+      "inputs_sha256": "085f7d0ef07dc318b02fc096b88ddeba38351a2337a07ff5311b5c554854b80c"
     }
   },
   {
@@ -1351,7 +1348,6 @@
       "src/versus/core/array_remove.h",
       "src/versus/actor/actor_types.h",
       "src/versus/actor/event_parms.h",
-      "src/versus/game/gadgets/mine_script_call_link.cpp",
       "src/versus/game/gadgets/mine_prox_script_call.cpp",
       "src/versus/core/name_table.h",
       "src/versus/game/gadgets/mine_level_link.cpp",
@@ -1444,8 +1440,8 @@
         "__imp__wcsstr",
         "__imp__wcstoul"
       ],
-      "rebuilt_offset": 6064,
-      "rebuilt_address": 268441520,
+      "rebuilt_offset": 6208,
+      "rebuilt_address": 268441664,
       "fields": [
         [
           15,
@@ -1454,7 +1450,7 @@
         ]
       ],
       "symbols": {
-        "?Explosion@ASMineProx@@QAEXXZ": 268439552
+        "?Explosion@ASMineProx@@QAEXXZ": 268439696
       }
     },
     "ltcg_callees": [
@@ -1462,35 +1458,6 @@
       "versus-outputdevice-logf-text"
     ],
     "ltcg_context": [
-      {
-        "id": "ctx-game-gadgets-mine-script-call-link",
-        "inputs": [
-          "src/versus/game/gadgets/mine_script_call_link.cpp",
-          "src/versus/game/gadgets/mine_prox_script_call.cpp",
-          "src/versus/game/mission/mission_types.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/math/core_math.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_add_item.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h",
-          "src/versus/core/name_table.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/mine_script_call_link_ctx.obj src/versus/game/gadgets/mine_script_call_link.cpp"
-      },
       {
         "id": "ctx-game-gadgets-mine-level-link",
         "inputs": [
@@ -1563,7 +1530,7 @@
     },
     "match": {
       "bytes_sha256": "b2add67b68aa670dd2d8c7f721e6bbb7b5a8f706ae9a1c7f2955a2740a31242b",
-      "inputs_sha256": "f83006784a7a954b899bc8a6b401401a53abfbd9152cae911796adcd278028c5"
+      "inputs_sha256": "ba866a733e5edf1327445263753fd408c0786f8043e759d082ad661b33f10422"
     }
   },
   {
@@ -1593,7 +1560,6 @@
       "src/versus/core/array_remove.h",
       "src/versus/actor/actor_types.h",
       "src/versus/actor/event_parms.h",
-      "src/versus/game/gadgets/mine_script_call_link.cpp",
       "src/versus/game/gadgets/mine_prox_script_call.cpp",
       "src/versus/core/name_table.h",
       "src/versus/game/gadgets/mine_level_link.cpp",
@@ -1798,8 +1764,8 @@
         "__imp__wcsstr",
         "__imp__wcstoul"
       ],
-      "rebuilt_offset": 4096,
-      "rebuilt_address": 268439552,
+      "rebuilt_offset": 4240,
+      "rebuilt_address": 268439696,
       "fields": [
         [
           49,
@@ -2053,8 +2019,8 @@
         ]
       ],
       "symbols": {
-        "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@VFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z": 268441664,
-        "?CallScriptFunc@ASMineProx@@QAEXPAVUObject@@VFName@@PAX@Z": 268445328,
+        "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@VFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z": 268441808,
+        "?CallScriptFunc@ASMineProx@@QAEXPAVUObject@@VFName@@PAX@Z": 268439552,
         "__ftol2": 268445641,
         "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": 268445619,
         "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c": 268445887,
@@ -2064,8 +2030,8 @@
         "__real@3f666666": 268447976,
         "__real@3fe0000000000000": 268447968,
         "__real@41f00000": 268447960,
-        "?Cast@?$@VASPlayerController@@@@YAPAVASPlayerController@@PAVUObject@@@Z": 268441568,
-        "?Cast@?$@VAPawn@@@@YAPAVAPawn@@PAVUObject@@@Z": 268441616,
+        "?Cast@?$@VASPlayerController@@@@YAPAVASPlayerController@@PAVUObject@@@Z": 268441712,
+        "?Cast@?$@VAPawn@@@@YAPAVAPawn@@PAVUObject@@@Z": 268441760,
         "?PrivateStaticClass@APawn@@2VUClass@@A": 268445618,
         "?PrivateStaticClass@ASPlayerController@@2VUClass@@A": 268445623,
         "?PrivateStaticClass@ASBasicGamePlayObject@@2VUClass@@A": 268445620,
@@ -2096,35 +2062,6 @@
       "versus-outputdevice-logf-text"
     ],
     "ltcg_context": [
-      {
-        "id": "ctx-game-gadgets-mine-script-call-link",
-        "inputs": [
-          "src/versus/game/gadgets/mine_script_call_link.cpp",
-          "src/versus/game/gadgets/mine_prox_script_call.cpp",
-          "src/versus/game/mission/mission_types.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/math/core_math.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_add_item.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h",
-          "src/versus/core/name_table.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/mine_script_call_link_ctx.obj src/versus/game/gadgets/mine_script_call_link.cpp"
-      },
       {
         "id": "ctx-game-gadgets-mine-level-link",
         "inputs": [
@@ -2197,7 +2134,7 @@
     },
     "match": {
       "bytes_sha256": "adbd927434c5c7bd74520592b373cce8bc4e7c45fba8e0037c2e77cc41ddf0ba",
-      "inputs_sha256": "46b6872e5b38ee9491ac23bedd2ac2d0bd2b0449c3954cc04fdf2a8f77e5bb32"
+      "inputs_sha256": "9e6deda77ab362c3a6dd37a5fab13ac61896e7df4111b148c1384cecd0f29f82"
     }
   },
   {
@@ -2372,9 +2309,9 @@
         ]
       ],
       "symbols": {
-        "__real@00000000": 268447948,
-        "?CheckMovingSpies@ASMineProx@@QAEXXZ": 268442000,
-        "?Explosion@ASMineProx@@QAEXXZ": 268439888,
+        "__real@00000000": 268447952,
+        "?CheckMovingSpies@ASMineProx@@QAEXXZ": 268442144,
+        "?Explosion@ASMineProx@@QAEXXZ": 268440032,
         "?Tick@AActor@@UAEKMW4ELevelTick@@@Z": 268446495
       },
       "constants": {
@@ -2395,7 +2332,7 @@
     },
     "match": {
       "bytes_sha256": "67214131ce716619572ee0eb8edd35db9bc213c630712c5707d409757669bd88",
-      "inputs_sha256": "be56b652872ed535c1b66d883760c3654e37c8492699758bea699a3686f136d8"
+      "inputs_sha256": "1e741df697264fa7c48846e7675ebd8ab343762bcf0f8554e6d36e1b800ad997"
     }
   },
   {
@@ -2962,7 +2899,6 @@
       "src/versus/core/array_insert.h",
       "src/versus/core/array_remove.h",
       "src/versus/actor/actor_types.h",
-      "src/versus/game/objects/mate_link.cpp",
       "src/versus/core/program_size_link.cpp"
     ],
     "rebuilt_symbol": "?CanUse@ASMateInteraction@@UAEKPAVASPlayerController@@@Z",
@@ -3118,33 +3054,6 @@
     },
     "ltcg_context": [
       {
-        "id": "ctx-game-objects-mate-link",
-        "inputs": [
-          "src/versus/game/objects/mate_link.cpp",
-          "src/versus/math/core_math.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/game/gadgets/mine_types.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_add_item.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/mate_link_ctx.obj src/versus/game/objects/mate_link.cpp"
-      },
-      {
         "id": "ctx-core-program-size-link",
         "inputs": [
           "src/versus/core/program_size_link.cpp"
@@ -3163,7 +3072,7 @@
     },
     "match": {
       "bytes_sha256": "28538aa1ad47e0038d343b2005b5e6dbf97f487306384f20312b149b67256713",
-      "inputs_sha256": "d6ac796df0a918f029355c6daf77ee8bcfa00d642a572a7ec552c0655f58d758"
+      "inputs_sha256": "b43637e7b9b593d43a99938335eac7dc6a3c4b02f369bf952ceb59f68e4defaa"
     }
   },
   {
@@ -7683,8 +7592,7 @@
       "src/versus/geometric/ledge.h",
       "src/versus/level/level_checks_users.cpp",
       "src/versus/collision/level_trace_link.cpp",
-      "src/versus/collision/level_trace_users.cpp",
-      "src/versus/game/pawn/sbase_pawn_walk_link.cpp"
+      "src/versus/collision/level_trace_users.cpp"
     ],
     "rebuilt_symbol": "?physWalkingSimulated@ASBasePawn@@QAEXMH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -7989,11 +7897,11 @@
         "__real@3d4ccccd": 268443684,
         "__real@3f000000": 268443680,
         "__real@38d1b717": 268443660,
-        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268441184,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268441296,
         "__real@3f800000": 268443664,
-        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268441344,
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268441456,
         "__real@3f333333": 268443676,
-        "?IsNearlyZero@FVector@@QBEKXZ": 268441456,
+        "?IsNearlyZero@FVector@@QBEKXZ": 268441184,
         "__real@42080000": 268443672,
         "__real@bf800000": 268443668,
         "__fltused+0x4824": 268443652,
@@ -8119,33 +8027,6 @@
           "src/versus/geometric/ledge.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/level_trace_users_ctx.obj src/versus/collision/level_trace_users.cpp"
-      },
-      {
-        "id": "ctx-game-pawn-sbase-pawn-walk-link",
-        "inputs": [
-          "src/versus/game/pawn/sbase_pawn_walk_link.cpp",
-          "src/versus/game/gadgets/mine_types.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/math/core_math.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_add_item.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/sbase_pawn_walk_link_ctx.obj src/versus/game/pawn/sbase_pawn_walk_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -8158,7 +8039,7 @@
     },
     "match": {
       "bytes_sha256": "4764c5fce5909413bd0d3653edf168e2b18f29868513fec938e734393b34a043",
-      "inputs_sha256": "cfd3c684ef128184f1ffca94f463bd41bc55b80b27d6bdfc5dfbe4b93984d6a6"
+      "inputs_sha256": "209e51e5c0e16efb667581365c2c0f90ffced7dad9becce295c6f01e63052d35"
     }
   },
   {
@@ -8625,7 +8506,6 @@
       "src/versus/geometric/geometric_base.h",
       "src/versus/geometric/ledge.h",
       "src/versus/render/render_globals.h",
-      "src/versus/game/pawn/pawn_walking_step_link.cpp",
       "src/versus/game/pawn/pawn_calc_velocity.cpp",
       "src/versus/game/pawn/pawn_physics_layout.h",
       "src/versus/math/core_math.h",
@@ -9745,12 +9625,12 @@
       ],
       "symbols": {
         "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": 268458572,
-        "?IsA@UObject@@QBEKPAVUClass@@@Z": 268450592,
-        "?eventCanBeDropAttacked@AController@@QAEKXZ": 268450816,
-        "?eventStickyBlast@AController@@QAEXPAVAActor@@@Z": 268450720,
+        "?IsA@UObject@@QBEKPAVUClass@@@Z": 268448784,
+        "?eventCanBeDropAttacked@AController@@QAEKXZ": 268449008,
+        "?eventStickyBlast@AController@@QAEXPAVAActor@@@Z": 268448912,
         "?UnCrouch@ASBasePawn@@QAEEK@Z": 268452688,
-        "?eventDropAttack@AController@@QAEXPAVASBasePawn@@@Z": 268450768,
-        "?IsZero@FVector@@QBEKXZ": 268450416,
+        "?eventDropAttack@AController@@QAEXPAVASBasePawn@@@Z": 268448960,
+        "?IsZero@FVector@@QBEKXZ": 268451312,
         "?SafeNormal@FVector@@QBE?AU1@XZ": 268458320,
         "?calcVelocity@APawn@@QAEXABUFVector@@MMMHH@Z": 268451376,
         "?GDownVector@@3ABUFVector@@B": 268458565,
@@ -9761,7 +9641,7 @@
         "__real@3f000000": 268460064,
         "__real@3f800000": 268460056,
         "?WallMargin@@3MA": 268458579,
-        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268448768,
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268449664,
         "__real@38d1b717": 268460052,
         "?IsOwnedBy@AActor@@QBEKPBV1@@Z": 268439792,
         "??ZFVector@@QAE?AU0@ABU0@@Z": 268439744,
@@ -9770,14 +9650,14 @@
         "??YFVector@@QAE?AU0@ABU0@@Z": 268439696,
         "?Size@FVector@@QBEMXZ": 268439920,
         "__real@3d4ccccd": 268460140,
-        "?IsNearlyZero@FVector@@QBEKXZ": 268450480,
+        "?IsNearlyZero@FVector@@QBEKXZ": 268448672,
         "?CheckForLedges@ASBasePawn@@QAE?AUFVector@@U2@00AAHAAPAVAActor@@@Z": 268453216,
         "__real@3c1374bc": 268460136,
-        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKPAU3@@Z": 268451040,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKPAU3@@Z": 268449232,
         "_$E2+0x5b4": 268460036,
         "__real@3dcccccd": 268460132,
         "__real@3f333333": 268460084,
-        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": 268451312,
+        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": 268449504,
         "__real@42080000": 268460092,
         "__real@bf800000": 268460076,
         "__real@41000000": 268460128,
@@ -9785,12 +9665,12 @@
         "__real@c4bb8000": 268460120,
         "__real@3d800000": 268460116,
         "_$E2+0x5b0": 268460032,
-        "?IsProbing@UObject@@QBEKVFName@@@Z": 268450640,
-        "?eventMayFall@AController@@QAEXXZ": 268450928,
+        "?IsProbing@UObject@@QBEKVFName@@@Z": 268448832,
+        "?eventMayFall@AController@@QAEXXZ": 268449120,
         "__real@42000000": 268460112,
-        "?eventFalling@AActor@@QAEXXZ": 268450864,
-        "?Min@@YAMMM@Z": 268448672,
-        "?eventMyFalling@AController@@QAEXM@Z": 268450992
+        "?eventFalling@AActor@@QAEXXZ": 268449056,
+        "?Min@@YAMMM@Z": 268449568,
+        "?eventMyFalling@AController@@QAEXM@Z": 268449184
       },
       "constants": {
         "__real@42100000": 4,
@@ -9817,33 +9697,6 @@
       "versus-level-single-line-check"
     ],
     "ltcg_context": [
-      {
-        "id": "ctx-game-pawn-pawn-walking-step-link",
-        "inputs": [
-          "src/versus/game/pawn/pawn_walking_step_link.cpp",
-          "src/versus/math/core_math.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/game/pawn/pawn_walking_step_layout.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/geometric/geometric_base.h",
-          "src/versus/geometric/ledge.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/pawn_walking_step_link_ctx.obj src/versus/game/pawn/pawn_walking_step_link.cpp"
-      },
       {
         "id": "ctx-game-pawn-pawn-calc-velocity",
         "inputs": [
@@ -10001,7 +9854,7 @@
     },
     "match": {
       "bytes_sha256": "1a062543250b008d388610d39ea475412f60f228e3233a82b700782f4796ac6c",
-      "inputs_sha256": "364074b5efd7e31757de6fac4a2893f95af34cd436f1a572cea9724f736c384e"
+      "inputs_sha256": "abb13f9fca63bc1aef8ba093eccade30f290310e9a37fd36f9b47b70444164b0"
     }
   },
   {
@@ -10594,9 +10447,7 @@
       "src/versus/game/pawn/pawn_math_link.cpp",
       "src/versus/game/pawn/pawn_math_users.cpp",
       "src/versus/math/point_dist_link.cpp",
-      "src/versus/game/pawn/pawn_ledge_link.cpp",
       "src/versus/game/pawn/pawn_ledge_users.cpp",
-      "src/versus/game/pawn/pawn_ledge_math_link.cpp",
       "src/versus/collision/level_trace_escape_link.cpp",
       "src/versus/game/pawn/pawn_ledge_calls_users.cpp",
       "src/versus/game/pawn/pawn_climbables.cpp",
@@ -11491,12 +11342,12 @@
       "symbols": {
         "__real@00000000": 268451840,
         "?GMath@@3UFGlobalMath@@A": 268448997,
-        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268447136,
-        "?SafeNormal@FVector@@QBE?AU1@XZ": 268445824,
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268447520,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268446208,
         "__real@42c80000": 268451948,
-        "?PointDistToLine@@YAMAAUFVector@@ABU1@11@Z": 268447328,
-        "?Normalize@FVector@@QAEKXZ": 268447696,
-        "__real@4622f8e0": 268451856,
+        "?PointDistToLine@@YAMAAUFVector@@ABU1@11@Z": 268447712,
+        "?Normalize@FVector@@QAEKXZ": 268445968,
+        "__real@4622f8e0": 268451848,
         "__ftol2": 268449007,
         "__real@421c0000": 268451944,
         "$cases_0": 268445768,
@@ -11506,9 +11357,9 @@
         "__real@43fa0000": 268451928,
         "__real@3dcccccd": 268451924,
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268448996,
-        "??0FCheckResult@@QAE@MPAU0@@Z": 268446832,
-        "?FixedTurnTo@@YAHHMH@Z": 268445968,
-        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268446672,
+        "??0FCheckResult@@QAE@MPAU0@@Z": 268447216,
+        "?FixedTurnTo@@YAHHMH@Z": 268446352,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268447056,
         "__real@3f800000": 268451844,
         "?GMath_Zero@@3UFConstantVector@@A": 268448999,
         "__real@42100000": 268451920,
@@ -11518,31 +11369,31 @@
         "__real@42480000": 268451916,
         "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268447936,
         "__real@3f34fdf4": 268451912,
-        "?eventMyNotifyLanded@AController@@QAEKUFVector@@MPAVAActor@@@Z": 268447040,
-        "?eventNotifyHitWall@AController@@QAEKUFVector@@PAVAActor@@@Z": 268446928,
+        "?eventMyNotifyLanded@AController@@QAEKUFVector@@MPAVAActor@@@Z": 268447424,
+        "?eventNotifyHitWall@AController@@QAEKUFVector@@PAVAActor@@@Z": 268447312,
         "?FindClimbables@ASBasePawn@@QAEXAAPAVFGeometricElement@@0@Z": 268448128,
         "??GFVector@@QBE?AU0@ABU0@@Z": 268439600,
         "?SizeSquared@FVector@@QBEMXZ": 268439792,
         "?eventNoGE@AController@@QAEXXZ": 268439888,
-        "?IsNearlyZero@FVector@@QBEKXZ": 268447792,
+        "?IsNearlyZero@FVector@@QBEKXZ": 268446064,
         "__real@420c0000": 268451908,
         "__real@42140000": 268451904,
-        "?FDist@@YAMABUFVector@@0@Z": 268446496,
+        "?FDist@@YAMABUFVector@@0@Z": 268446880,
         "__real@4000000000000000": 268451896,
-        "?OrderLedgeEnds@@YAXAAPBUFVector@@0ABU1@1@Z": 268446192,
-        "?UnsafeNormal@FVector@@QBE?AU1@XZ": 268447856,
+        "?OrderLedgeEnds@@YAXAAPBUFVector@@0ABU1@1@Z": 268446576,
+        "?UnsafeNormal@FVector@@QBE?AU1@XZ": 268446128,
         "??T@YA?AUFVector@@ABU0@0@Z": 268439552,
         "__real@3a83126f": 268451888,
         "__real@0000000000000000": 268451880,
         "?GMath_UnitZ@@3UFConstantVector@@A": 268448998,
         "__real@42960000": 268451872,
-        "?eventChangeLedge@AController@@QAEXHUFVector@@0@Z": 268447552,
+        "?eventChangeLedge@AController@@QAEXHUFVector@@0@Z": 268445824,
         "??8FVector@@QBEKABU0@@Z": 268439744,
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z": 268448064,
         "__real@42380000": 268451868,
         "__real@40000000": 268451864,
         "__real@41800000": 268451860,
-        "?eventTopPipe@AController@@QAEXK@Z": 268447648
+        "?eventTopPipe@AController@@QAEXK@Z": 268445920
       },
       "constants": {
         "__real@00000000": 4,
@@ -11823,34 +11674,6 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/point_dist_link_ctx.obj src/versus/math/point_dist_link.cpp"
       },
       {
-        "id": "ctx-game-pawn-pawn-ledge-link",
-        "inputs": [
-          "src/versus/game/pawn/pawn_ledge_link.cpp",
-          "src/versus/game/pawn/pawn_ledge_layout.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/math/core_math.h",
-          "src/versus/geometric/geometric_base.h",
-          "src/versus/geometric/ladder.h",
-          "src/versus/geometric/ledge.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_ledge_link_ctx.obj src/versus/game/pawn/pawn_ledge_link.cpp"
-      },
-      {
         "id": "ctx-game-pawn-pawn-ledge-users",
         "inputs": [
           "src/versus/game/pawn/pawn_ledge_users.cpp",
@@ -11877,34 +11700,6 @@
           "src/versus/geometric/ledge.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/pawn_ledge_users_ctx.obj src/versus/game/pawn/pawn_ledge_users.cpp"
-      },
-      {
-        "id": "ctx-game-pawn-pawn-ledge-math-link",
-        "inputs": [
-          "src/versus/game/pawn/pawn_ledge_math_link.cpp",
-          "src/versus/game/pawn/pawn_ledge_layout.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/math/core_math.h",
-          "src/versus/geometric/geometric_base.h",
-          "src/versus/geometric/ladder.h",
-          "src/versus/geometric/ledge.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_ledge_math_link_ctx.obj src/versus/game/pawn/pawn_ledge_math_link.cpp"
       },
       {
         "id": "ctx-collision-level-trace-escape-link",
@@ -12000,7 +11795,7 @@
     },
     "match": {
       "bytes_sha256": "11e34c9f2f2adfae4315c15924cf6d12ba6fa28a8d913335788062ca44ceb501",
-      "inputs_sha256": "e6a37250d46f8b54f8c138bc666e7f0b3888591001f30a6535135b05f9228fe4"
+      "inputs_sha256": "29187d985a9d81216dad4eb6159f6da6d36a02883a490fc3eb0b322b379afe71"
     }
   },
   {
@@ -13072,8 +12867,7 @@
       "src/versus/actor/actor_types.h",
       "src/versus/geometric/geometric_base.h",
       "src/versus/geometric/ledge.h",
-      "src/versus/core/core_globals.h",
-      "src/versus/game/pawn/pawn_tick_link.cpp"
+      "src/versus/core/core_globals.h"
     ],
     "rebuilt_symbol": "?Tick@ASBasePawn@@UAEKMW4ELevelTick@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13397,7 +13191,7 @@
         "__real@4014000000000000": 268443672,
         "?PrivateStaticClass@AERainVolume@@2VUClass@@A": 268442635,
         "?PrivateStaticClass@AERainVolume@@2VUClass@@A+0x10c": 268442903,
-        "?PointInside@UERainPrimitive@@QAE_NABUFVector@@@Z": 268442576,
+        "?PointInside@UERainPrimitive@@QAE_NABUFVector@@@Z": 268442000,
         "__real@3f800000": 268443668,
         "__real@42c80000": 268443664,
         "?PrivateStaticClass@ASGadTorche@@2VUClass@@A": 268442637,
@@ -13407,12 +13201,12 @@
         "?GetUniqueIDByClass@ASGadget@@QAEHXZ": 268442633,
         "$cases_0": 268441980,
         "?GIsScriptable@@3KA": 268442631,
-        "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z": 268442304,
+        "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z": 268442352,
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268442629,
         "__real@406fe00000000000": 268443656,
         "__ftol2": 268442642,
         "?PrivateStaticClass@APlayerController@@2VUClass@@A": 268442636,
-        "?UpdateTimers@AActor@@QAEXM@Z": 268442112,
+        "?UpdateTimers@AActor@@QAEXM@Z": 268442160,
         "__real@3dcccccd": 268443652,
         "__real@00000000": 268443648
       },
@@ -13432,37 +13226,6 @@
       "versus-vd-130400",
       "versus-vd-158d0"
     ],
-    "ltcg_context": [
-      {
-        "id": "ctx-game-pawn-pawn-tick-link",
-        "inputs": [
-          "src/versus/game/pawn/pawn_tick_link.cpp",
-          "src/versus/game/pawn/pawn_tick.h",
-          "src/versus/game/pawn/pawn_modes_layout.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/math/core_math.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h",
-          "src/versus/geometric/geometric_base.h",
-          "src/versus/geometric/ledge.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/pawn_tick_link_ctx.obj src/versus/game/pawn/pawn_tick_link.cpp"
-      }
-    ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13474,7 +13237,7 @@
     },
     "match": {
       "bytes_sha256": "9ac1158a55f99eb0dbb492d36b3e32692d68a8c9388d8d5e22aeb2db069964e7",
-      "inputs_sha256": "cbf315d2d88fcfbcd804d281bdb45c86c6b067369643d2dbf837e8392d9d1ed5"
+      "inputs_sha256": "54436b8698d3ee0c081876d4c496f10273bb0a4e0db6acb8d96bbd365252b00b"
     }
   },
   {
@@ -13509,7 +13272,6 @@
       "src/versus/collision/level_trace_types.h",
       "src/versus/game/pawn/pawn_modes_link.cpp",
       "src/versus/game/pawn/pawn_modes_users.cpp",
-      "src/versus/game/pawn/pawn_tick_simulated_link.cpp",
       "src/versus/game/pawn/pawn_tick_simulated_users.cpp"
     ],
     "rebuilt_symbol": "?TickSimulated@ASBasePawn@@UAEXM@Z",
@@ -13984,15 +13746,15 @@
         ]
       ],
       "symbols": {
-        "?ReinitBecauseOfDivergences@ASBasePawn@@QAEXXZ": 268444592,
+        "?ReinitBecauseOfDivergences@ASBasePawn@@QAEXXZ": 268444080,
         "?ExecuteAction@ASBasePawn@@QAEXH@Z": 268445010,
         "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": 268445011,
         "?Normalize@FVector@@QAEKXZ": 268445015,
         "$cases_0": 268443108,
-        "?SafeNormal@FVector@@QBE?AU1@XZ": 268443168,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268444496,
         "__real@44bb8000": 268447808,
         "?GMath_Zero@@3PBUFVector@@B": 268445020,
-        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268443312,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268444640,
         "?Size@FVector@@QBEMXZ": 268439648,
         "__real@00000000": 268447752,
         "__real@40c00000": 268447804,
@@ -14000,15 +13762,15 @@
         "??HFVector@@QBE?AU0@ABU0@@Z": 268439552,
         "__real@43480000": 268447800,
         "__real@43c80000": 268447796,
-        "??KFVector@@QBE?AU0@M@Z": 268443680,
-        "?physWalkingSimulated@ASBasePawn@@QAEXMH@Z": 268443776,
-        "?moveSmooth@ASBasePawn@@QAEXABUFVector@@@Z": 268444256,
-        "??ZFVector@@QAE?AU0@ABU0@@Z": 268443728,
+        "??KFVector@@QBE?AU0@M@Z": 268443168,
+        "?physWalkingSimulated@ASBasePawn@@QAEXMH@Z": 268443264,
+        "?moveSmooth@ASBasePawn@@QAEXABUFVector@@@Z": 268443744,
+        "??ZFVector@@QAE?AU0@ABU0@@Z": 268443216,
         "?IsZero@FVector@@QBEKXZ": 268445014,
         "__real@41200000": 268447792,
         "__real@40fffff000000000": 268447784,
         "__real@40efffe000000000": 268447776,
-        "?FixedTurnTo@@YAHHMH@Z": 268444816,
+        "?FixedTurnTo@@YAHHMH@Z": 268444304,
         "__real@3e99999a": 268447772,
         "__real@40555555": 268447768,
         "__ftol2": 268445018,
@@ -14104,34 +13866,6 @@
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/pawn_modes_users_ctx.obj src/versus/game/pawn/pawn_modes_users.cpp"
       },
       {
-        "id": "ctx-game-pawn-pawn-tick-simulated-link",
-        "inputs": [
-          "src/versus/game/pawn/pawn_tick_simulated_link.cpp",
-          "src/versus/math/core_math.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/game/pawn/pawn_modes_layout.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h",
-          "src/versus/geometric/geometric_base.h",
-          "src/versus/geometric/ledge.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/pawn_tick_simulated_link_ctx.obj src/versus/game/pawn/pawn_tick_simulated_link.cpp"
-      },
-      {
         "id": "ctx-game-pawn-pawn-tick-simulated-users",
         "inputs": [
           "src/versus/game/pawn/pawn_tick_simulated_users.cpp",
@@ -14171,7 +13905,7 @@
     },
     "match": {
       "bytes_sha256": "34c131597010dc868302043a8dc440704101462eb8121c716f45bc647e8615f3",
-      "inputs_sha256": "35f5df8df8086573f1b5be1b3e44799fc66755ab216fccc47aa5fb4472f77858"
+      "inputs_sha256": "b3ddab0c20d3f2bac5a15f2e17b4098a74af1423f78047ab9739fb072c293c03"
     }
   },
   {
@@ -17356,8 +17090,7 @@
       "src/versus/core/array_insert.h",
       "src/versus/core/array_remove.h",
       "src/versus/geometric/geometric_base.h",
-      "src/versus/geometric/ledge.h",
-      "src/versus/game/pawn/pawn_human_link.cpp"
+      "src/versus/geometric/ledge.h"
     ],
     "rebuilt_symbol": "?performPhysics@ASBasePawn@@UAEXM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17392,7 +17125,8 @@
       ],
       "stubs": [
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
-        "__allshl"
+        "__allshl",
+        "__fltused"
       ],
       "rebuilt_offset": 1280,
       "rebuilt_address": 268439808,
@@ -17429,35 +17163,6 @@
         "__real@3e4ccccd": 4
       }
     },
-    "ltcg_context": [
-      {
-        "id": "ctx-game-pawn-pawn-human-link",
-        "inputs": [
-          "src/versus/game/pawn/pawn_human_link.cpp",
-          "src/versus/game/pawn/pawn_physics_layout.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/math/core_math.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/geometric/geometric_base.h",
-          "src/versus/geometric/ledge.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_human_link_ctx.obj src/versus/game/pawn/pawn_human_link.cpp"
-      }
-    ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17468,7 +17173,7 @@
     },
     "match": {
       "bytes_sha256": "3d744a8e92043fe3f2e4290c597c7178466773acdddee022368aa089f94289b1",
-      "inputs_sha256": "16f37a80588fff8bbecc9c601afe7c495a0c94650515755d76b99920db70cae5"
+      "inputs_sha256": "7b073197fe2e12edb30e91e0a58a639e0c2133f431feb567292f46c889f22899"
     }
   },
   {

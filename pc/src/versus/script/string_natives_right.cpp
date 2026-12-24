@@ -153,7 +153,7 @@ void UObject::execAsc(FFrame &Stack, void *const Result)
 void UObject::execLog(FFrame &Stack, void *const Result)
 {
     P_GET_STR(S);
-    P_GET_NAME_OPTX(N, NAME_ScriptLog);
+    P_GET_NAME_OPTX(Tag, NAME_ScriptLog);
     P_FINISH;
 }
 

@@ -1,5 +1,6 @@
 // device_init.cpp -- the Direct3D render device's start: it lists the video cards,
 // reads the capabilities of the chosen one and settles the options that follow from them
+
 #include "device_detail.h"
 #include "../core/app_from_ansi.h"
 #include "shadow_globals.h"
@@ -7,6 +8,8 @@
 #include "../launch/machine_info.h"
 #include "../core/debug_log.h"
 #include "../core/array_destroy.h"
+#include "../build.h"
+#include "../../unreal_types.h"
 
 extern "C" __declspec(dllimport) HWND __stdcall GetDesktopWindow();
 extern "C" __declspec(dllimport) HDC __stdcall GetDC(HWND Window);
@@ -252,4 +255,24 @@ UBOOL Driver_5b900(const TCHAR *Text, UD3DRenderDevice *Device)
     Escape(&GMalloc);
     Device->UD3DRenderDevice::Init();
     return ParseParam(Text, DriverSwitch) && ParseParam(Text + 1, DriverSwitch);
+}
+
+// Never a unit of its own. The body follows the unit versus-vd-121c0; noinline stands for the
+// callers this link does not have.
+
+// The link reads the functions below as context. Other sources record them.
+
+const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
+
+// ParseParam
+__declspec(noinline) UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
+{
+    const TCHAR *Start = Stream;
+    if (*Stream) {
+        while ((Start = appStrfind(Start + 1, Param)) != 0) {
+            if (Start > Stream && (Start[-1] == '-' || Start[-1] == '/'))
+                return 1;
+        }
+    }
+    return 0;
 }

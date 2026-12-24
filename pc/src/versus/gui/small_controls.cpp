@@ -1,5 +1,6 @@
 // small_controls.cpp -- overrides of the splitter, tab button, title bar and spin edit
 #include "control_layout.h"
+#include "component_on_click.h"
 
 enum { SPLIT_Vertical, SPLIT_Horizontal };
 enum { TXTA_Left, TXTA_Center, TXTA_Right };
@@ -47,12 +48,12 @@ void UGUINumericEdit::Draw(UCanvas *Canvas)
 }
 
 // UGUITabControl, slot 41: asks the panel of the active tab when the control itself declines
-UBOOL UGUITabControl::VirtualSlot41()
+UBOOL UGUITabControl::SpecialHit()
 {
-    if (UGUIComponent::VirtualSlot41())
+    if (UGUIComponent::SpecialHit())
         return 1;
     if (ActiveTab && ActiveTab->MyPanel)
-        return ActiveTab->MyPanel->VirtualSlot41();
+        return ActiveTab->MyPanel->SpecialHit();
     return 0;
 }
 
@@ -177,7 +178,7 @@ UBOOL UGUISplitter::MousePressed(UBOOL IsRepeat)
 UBOOL UGUITabButton::MousePressed(UBOOL IsRepeat)
 {
     if (!IsRepeat) {
-        Controller->PlayInterfaceSound(OnClickSound);
+        Controller->PlayClickSound(OnClickSound);
         eventSetFocus(0);
         eventMenuStateChange(3);
         delegateOnClick(this);

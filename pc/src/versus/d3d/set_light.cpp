@@ -181,3 +181,12 @@ void Driver_set_light(void *Memory)
 {
     Escape(new(Memory) FD3DLitSetup);
 }
+
+// The link reads the functions below as context. Other sources record them.
+
+FLOAT MaxOf(FLOAT A, FLOAT B) { return Max(A, B); }
+FLOAT ClampTo(FLOAT X, FLOAT A, FLOAT B) { return Clamp(X, A, B); }
+FLOAT AbsOf(FLOAT A) { return Abs(A); }
+FLOAT (*MaxAddress)(const FLOAT, const FLOAT) = &Max<FLOAT>;
+FLOAT (*ClampAddress)(const FLOAT, const FLOAT, const FLOAT) = &Clamp<FLOAT>;
+FLOAT (*AbsAddress)(const FLOAT) = &Abs<FLOAT>;

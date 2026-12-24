@@ -35,8 +35,8 @@ struct FFrame {
 // UObject::execPSX2McCheckPort
 void UObject::execPSX2McCheckPort(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_INT_REF(A);
-    P_GET_INT_REF(B);
+    P_GET_INT_REF(Port0);
+    P_GET_INT_REF(Port1);
     P_FINISH;
     *(UBOOL *)Result = 0;
 }

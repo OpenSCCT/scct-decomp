@@ -1,8 +1,8 @@
 // level_drop_to_floor.cpp -- drops an actor to the ground below it
+
 #include "level_drop_to_floor.h"
 #include "../math/core_math.h"
 #include "../math/down_vector.h"
-
 
 enum { WORLD_MAX = 524288 };
 enum { DT_StaticMesh = 8 };
@@ -55,4 +55,21 @@ void Driver_f74a0(ULevel *Level, AActor *Actor, INT bAlign, AActor *Volume)
 {
     if (!Level->DropToFloor(Actor, bAlign, Volume))
         Level->DestroyActor(Actor, 0);
+}
+
+// The link reads the functions below as context. Other sources record them.
+
+extern "C" double __cdecl sqrt(double);
+extern "C" double __cdecl atan2(double, double);
+#pragma intrinsic(sqrt, atan2)
+
+// FVector::Rotation
+__declspec(noinline) FRotator FVector::Rotation()
+{
+    FRotator R;
+    R.Yaw = (INT)((FLOAT)atan2(Y, X) * (FLOAT)MAXWORD / (2.f * 3.1415926535897932f));
+    R.Pitch = (INT)((FLOAT)atan2(Z, (FLOAT)sqrt(X * X + Y * Y)) * (FLOAT)MAXWORD
+                    / (2.f * 3.1415926535897932f));
+    R.Roll = 0;
+    return R;
 }

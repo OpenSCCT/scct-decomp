@@ -1,4 +1,5 @@
 // shotgun_pellets.cpp -- one shot of the shotgun: nine pellets in a fixed pattern
+
 #define VERSUS_VECTOR_IS_ZERO_CALLED   // defined below
 #include "../../math/core_math.h"
 
@@ -243,4 +244,31 @@ void RegisterShotgunNative(void (ASWeaponDefense_Shotgun::*Native)(FFrame &, voi
 void Driver_ShotgunTraceFire()
 {
     RegisterShotgunNative(&ASWeaponDefense_Shotgun::execTraceFire);
+}
+
+struct AController_eventPawnTakeDamage_Parms {
+    INT     Damage;
+    APawn  *InstigatedBy;
+    FVector HitLocation;
+    FVector Momentum;
+    BYTE    DamageType;
+    INT     PillTag;
+    INT     PercentDamageRefillable;
+};
+
+// The controllers' eventPawnTakeDamage (0x1861c0)
+// FAKEMATCH: the original is the script event call AController::eventPawnTakeDamage, 0x1861c0
+__declspec(noinline) void AControllerEvents::eventPawnTakeDamage(
+    INT Damage, APawn *InstigatedBy, FVector HitLocation, FVector Momentum, BYTE DamageType,
+    INT PillTag, INT PercentDamageRefillable)
+{
+    AController_eventPawnTakeDamage_Parms Parms;
+    Parms.Damage = Damage;
+    Parms.InstigatedBy = InstigatedBy;
+    Parms.HitLocation = HitLocation;
+    Parms.Momentum = Momentum;
+    Parms.DamageType = DamageType;
+    Parms.PillTag = PillTag;
+    Parms.PercentDamageRefillable = PercentDamageRefillable;
+    ProcessEvent(FindFunctionChecked(NAME_PawnTakeDamage, 0), &Parms, 0);
 }

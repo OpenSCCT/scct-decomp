@@ -30,7 +30,9 @@ public:
     ULevel *GetLevel();
 };
 
-// The actor a player controls. The event is the script function ServerChangeVoiceChatter.
+class APlayerController;
+
+// The player controller. The event is the script function ServerChangeVoiceChatter.
 class UnkType_10b0b070 {
 public:
 #define SLOTS_10(n) virtual void Unk_##n##0(); virtual void Unk_##n##1(); \
@@ -49,7 +51,7 @@ public:
     virtual void Unk_77();
     virtual void Unk_78();
     virtual AActor *UnkSlot79();        // +0x13c
-    void eventServerChangeVoiceChatter(INT Player, INT bEnabled);
+    void eventServerChangeVoiceChatter(APlayerController *Player, UBOOL Add);
 };
 
 // The local player.
@@ -469,12 +471,12 @@ void FVoiceChat::OpenDevice()
                 DeviceFlags |= 1;
                 LogVoiceEvent();
                 GVoiceEngine->UnkSlot49()->Actor->eventServerChangeVoiceChatter(
-                    (INT)GVoiceEngine->UnkSlot49()->Actor, 1);
+                    (APlayerController *)GVoiceEngine->UnkSlot49()->Actor, 1);
             }
         } else {
             LogVoiceEvent();
             GVoiceEngine->UnkSlot49()->Actor->eventServerChangeVoiceChatter(
-                (INT)GVoiceEngine->UnkSlot49()->Actor, 0);
+                (APlayerController *)GVoiceEngine->UnkSlot49()->Actor, 0);
         }
     }
 }

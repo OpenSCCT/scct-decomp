@@ -1,5 +1,6 @@
 // lan_client_traffic.cpp -- how the script class SBase.SLANClientLink reads the answers of
 // the servers on the local network
+
 #include "lan_links.h"
 
 // ASLANClientLink::FindServer: the index of a server in the list, which grows when bAdd is set.
@@ -102,4 +103,14 @@ void Driver_LanClient(Native *Natives)
 {
     Escape(GNatives);
     Natives[0] = (Native)&ASLANClientLink::execReceivedBinary;
+}
+
+// The link reads the functions below as context. Other sources record them.
+
+// ASLANClientLink::eventEventSLANClientLink
+__declspec(noinline) void ASLANClientLink::eventEventSLANClientLink(BYTE EventType)
+{
+    SLANClientLink_eventEventSLANClientLink_Parms Parms;
+    Parms.EventType = EventType;
+    ProcessEvent(FindFunctionChecked(NAME_EventSLANClientLink), &Parms, 0);
 }

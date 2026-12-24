@@ -1,6 +1,7 @@
 // controller_map_list.cpp -- the map list native of GUI.GUIController
 #include "gui_controller_layout.h"
 #include "../core/global_context.h"
+#include "list_elem_destroy.h"
 
 // Every map name the game found on disk. The names are invented.
 struct FMapListManager {

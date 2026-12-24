@@ -1,4 +1,5 @@
 // load_localized_struct.cpp -- a structure's localized properties, read from its file
+
 #include "class_core.h"
 
 // Retail keeps these texts in writable data, apart from the pooled literals.
@@ -51,4 +52,30 @@ void Driver_LoadLocalizedStruct(UStruct *Struct, const TCHAR *IntName, FName A, 
 {
     LoadLocalizedStruct(Struct, IntName, A, B, C, 0);
     LoadLocalizedStruct(Struct, IntName, B, A, C, 0);
+}
+
+// The function is a unit of object/object_config_load_localized_prop.cpp; noinline stands for the
+// callers this link does not have.
+
+// The link reads the functions below as context. Other sources record them.
+
+const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package,
+    const TCHAR *LangExt, UBOOL bOptional);
+
+// LoadLocalizedProp
+__declspec(noinline) void LoadLocalizedProp(UProperty *Property, const TCHAR *IntName,
+    const TCHAR *KeyName, FName Prefix, FName SectionName, BYTE *Data)
+{
+    if (Property->PropertyFlags & CPF_Localized) {
+        const TCHAR *Value;
+        if (Prefix.Index != NAME_None) {
+            TCHAR Section[128];
+            appSprintf(Section, L"%s.%s", Prefix, SectionName);
+            Value = Localize(Section, KeyName, IntName, 0, 1);
+        } else {
+            Value = Localize(FName::Names(SectionName.Index)->Name, KeyName, IntName, 0, 1);
+        }
+        if (*Value)
+            Property->ImportText(Value, Data, 0);
+    }
 }

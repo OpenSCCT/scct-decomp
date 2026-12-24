@@ -9,6 +9,7 @@
 #include "../core/member_array_types.h"
 #include "../core/containers.h"
 #include "../core/string_no_init.h"
+#include "../gui/gui_controls.h"
 
 class AActor : public UObject {
 public:
@@ -72,27 +73,6 @@ public:
     TArrayNoInit<FLOAT>     floatValues;
     TArrayNoInit<FString>   StringValues;
     TArrayNoInit<FLogTimer> TimerValues;
-};
-
-class UGUIVertList : public UObject {
-public:
-    virtual ~UGUIVertList();
-    BYTE unk_28[0x1d0 - 0x28];
-};
-
-// GUI.GUI.GUIListElem
-struct FGUIListElem {
-    FString  Item;
-    UObject *ExtraData;
-    FString  ExtraStrData;
-};
-
-class UGUIList : public UGUIVertList {
-public:
-    virtual ~UGUIList();
-
-    BYTE                       TextAlign;
-    TArrayNoInit<FGUIListElem> Elements;
 };
 
 #endif

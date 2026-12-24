@@ -4,6 +4,9 @@
 // compiler emit them.
 #include "script_layout.h"
 
+// FGUIListElem::~FGUIListElem: out of line in retail
+__declspec(noinline) FGUIListElem::~FGUIListElem() {}
+
 // Scaffolding for the link, not part of the unit.
 void Driver_Events(UGUIMultiColumnList *Columns, UGUISlider *Slider, UGUIList *List,
     UGUIController *Controller, UGUIPage *Page, FString &A, FString &B, UmoListEditBox *Box,

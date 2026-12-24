@@ -4,6 +4,7 @@
 // its deleting destructor follows at 0x971a0): a TArray member at 0x28 and an
 // inlined UObject::AddToRoot() (GObjRoot.AddItem(this), with FArray::Add out
 // of line). It is an LTCG function: "this" arrives on the stack (ret 4).
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/core_globals.h"
@@ -39,8 +40,6 @@ UGlobalTempObjects::UGlobalTempObjects()
 // RVA 0x96ec0: UGameEngine::InputEvent (UGameEngine vtable slot 31).
 // UInteractionMaster::MasterProcessKeyEvent at 0x10fb70 takes "this" in ESI
 // (LTCG). The flag at InteractionMaster+0x40 bit 0 is unnamed.
-
-class FOutputDevice;
 
 class UViewport : public UObject
 {
@@ -120,4 +119,29 @@ inline void operator delete(void *, EInternal *) {}
 void UGlobalTempObjects::InternalConstructor(void *Storage)
 {
     new((EInternal *)Storage) UGlobalTempObjects;
+}
+
+// Never a unit of its own. The body follows the recorded unit
+// versus-array-actor-pointer-destructor, which retail shares among all arrays of four-byte
+// elements. With the body in the link the clean-up of a constructor passes the array on the stack,
+// as retail does.
+
+template<class T> TArray<T>::~TArray()
+{
+    FArray::Remove(0, ArrayNum, sizeof(T));
+}
+
+template class TArray<INT>;
+template class TArray<UObject **>;
+
+// Scaffolding for the link, not part of the units.
+void Driver_DestroyArrays(TArray<INT> *Integers, TArray<UObject **> *Pointers)
+{
+    Integers->~TArray();
+    Pointers->~TArray();
+}
+void Driver_DestroyMoreArrays(TArray<INT> *Integers, TArray<UObject **> *Pointers)
+{
+    Pointers->~TArray();
+    Integers->~TArray();
 }

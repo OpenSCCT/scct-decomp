@@ -5,6 +5,7 @@
 #include "../service/travel_globals.h"
 #include "../input/input_globals.h"
 #include "../service/travel_classes.h"
+#include "../gui/gui_core.h"
 
 #define TRAVEL_DELAY 0.75           // seconds between asking for a level and leaving for it
 #define JOIN_DELAY 0.25
@@ -53,24 +54,6 @@ public:
     }
     void eventTravelInfo(BYTE Reason);
 };
-
-// The menu controller of a viewport.
-class UGUIController : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
-    virtual void NativeTick(FLOAT DeltaTime);       // +0x64
-    virtual void VirtualSlot26();
-    virtual void NativePostRender(UCanvas *Canvas); // +0x6c
-
-    BYTE     unk_28[0xe64 - 0x28];
-    BITFIELD bDebugMode : 1;                        // +0xe64
-    BITFIELD bLaunched : 1;
-    BITFIELD bCanHandleRJ45Events : 1;
-};
-
 
 // FAKEMATCH: the original is the assignment itself, which the link inlines in this one place.
 inline void AssignTravelInfo(FTravelInfo &Info, const FTravelInfo &Other)

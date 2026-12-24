@@ -1,5 +1,6 @@
 // scroll_text_link.cpp -- what the scrolling text calls, linked in as context
 #include "script_layout.h"
+#include "list_elem_destroy.h"
 
 // FString::operator!=: the texts differ, without regard to case
 __declspec(noinline) UBOOL FString::operator!=(const FString &Other) const

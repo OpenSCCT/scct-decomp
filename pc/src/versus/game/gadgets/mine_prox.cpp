@@ -4,6 +4,7 @@
 
 #include "../mission/mission_types.h"
 #include "../../actor/event_parms.h"
+#include "mine_prox_script_call.cpp"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
@@ -177,3 +178,6 @@ void Driver_Explosion()
 {
     RegisterNative((Native)&ASMineProx::execExplosion);
 }
+
+// The link reads the functions below as context. Other sources record them.
+

@@ -9,6 +9,7 @@
 #include "../core/output_device.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
+#include "../sound/audio_subsystem.h"
 
 // Only its one table pointer matters here.
 class FNetworkNotify {
@@ -37,11 +38,6 @@ public:
 class UEngine : public USubsystem, public FExec {
 public:
     virtual ~UEngine();
-};
-
-class UAudioSubsystem : public USubsystem, public FExec {
-public:
-    virtual ~UAudioSubsystem();
 };
 
 class UMatchmakingSubsystem : public USubsystem, public FExec {
