@@ -96,12 +96,16 @@ public:
     BYTE unk_30[0x4];
     FString Description;        // 0x34
     INT DescFlags;              // 0x40
-    BYTE unk_44[0x58 - 0x44];
+    BYTE unk_44[0x4];
+    UBOOL unk_48;               // 0x48, set when the device draws on the whole screen only, a guess
+    BYTE unk_4c[0x58 - 0x4c];
     UBOOL IsPrecaching;         // 0x58
     BYTE unk_5c[0x64 - 0x5c];
     UBOOL ForceSetRes;          // 0x64
     BYTE unk_68[0xa8 - 0x68];
     FD3DResource *ResourceList; // 0xa8
+
+    DECLARE_LAZY_CLASS_IN(URenderDevice, L"Engine")
 };
 
 #endif // CAMPAIGN_RENDER_RENDER_DEVICE_H

@@ -56,8 +56,8 @@ INT AECruiseMissile::GetChosenWire(AECruiseMissileHead *missileHead)
 UBOOL AECruiseMissile::CollectStaticMeshes(TArray<UStaticMesh *> &sm, const FZoneBits *_zonebits)
 {
     if (AEGameplayObject::CollectStaticMeshes(sm, _zonebits)) {
-        AddPartMesh(HeadInfo, sm);
-        AddPartMesh(TubeInfo, sm);
+        AEGameplayObject::CollectStaticMeshes(HeadInfo, sm);
+        AEGameplayObject::CollectStaticMeshes(TubeInfo, sm);
         return 1;
     }
     return 0;

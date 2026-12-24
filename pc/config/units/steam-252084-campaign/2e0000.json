@@ -9915,11 +9915,89 @@
     }
   },
   {
-    "id": "add-part-mesh-2ee990",
+    "id": "ae-gameplay-object-collect-static-meshes-2ee910",
+    "offset": 3074320,
+    "size": 121,
+    "inputs": [
+      "src/campaign/game/objects/used_meshes.cpp",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/objects/swinging_door.h",
+      "src/campaign/game/objects/base_door.h",
+      "src/campaign/game/objects/key_pad.h",
+      "src/campaign/game/objects/door_opener.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/elevator_panel.h",
+      "src/campaign/game/objects/med_kit.h",
+      "src/campaign/game/objects/base_cam.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/part_meshes.h",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h"
+    ],
+    "rebuilt_symbol": "?CollectStaticMeshes@AEGameplayObject@@UAEHAAV?$TArray@PAVUStaticMesh@@@@PBUFZoneBits@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/used_meshes_71.obj src/campaign/game/objects/used_meshes.cpp",
+    "identification": "AEGameplayObject::CollectStaticMeshes: overrides the virtual function in slot 143. Adds the meshes that the object changes to.",
+    "link_bindings": {
+      "?CollectStaticMeshes@AActor@@UAEHAAV?$TArray@PAVUStaticMesh@@@@PBUFZoneBits@@@Z": {
+        "va": 278485936,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddUniqueItem@?$TArray@PAVUStaticMesh@@@@QAEHABQAVUStaticMesh@@@Z": {
+        "va": 278476320,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "463b7eba13e30b0179652b6d48021fbd8c8a5b6dc682700b44329a22a52a80d2",
+      "inputs_sha256": "b7c413bc5102296ac7ec27f8431696d7169cdec80ee3f239c974fb90097cb351"
+    }
+  },
+  {
+    "id": "ae-gameplay-object-collect-static-meshes-2ee990",
     "offset": 3074448,
     "size": 50,
     "inputs": [
       "src/campaign/game/objects/part_meshes.cpp",
+      "src/campaign/game/objects/part_meshes.h",
       "src/campaign/mesh/static_mesh.h",
       "src/campaign/core/lazy_array.h",
       "src/campaign/core/archive.h",
@@ -9949,14 +10027,13 @@
       "src/campaign/render/vertex_streams.h",
       "src/campaign/core/array_archive.h",
       "src/campaign/core/mem_cache.h",
-      "src/campaign/game/objects/part_meshes.h",
       "src/campaign/game/objects/gameplay_object.h",
       "src/campaign/game/event_names.h"
     ],
-    "rebuilt_symbol": "?AddPartMesh@@YAHABUFsPartInfo@@AAV?$TArray@PAVUStaticMesh@@@@@Z",
+    "rebuilt_symbol": "?CollectStaticMeshes@AEGameplayObject@@SAHAAUFsPartInfo@@AAV?$TArray@PAVUStaticMesh@@@@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/part_meshes_71.obj src/campaign/game/objects/part_meshes.cpp",
-    "identification": "An instance of a template of core/containers.h. The element type is that of the functions that use it.",
+    "identification": "AEGameplayObject::CollectStaticMeshes: adds the mesh of a part to the list. Returns whether the part has a mesh.",
     "link_bindings": {
       "?AddUniqueItem@?$TArray@PAVUStaticMesh@@@@QAEHABQAVUStaticMesh@@@Z": {
         "va": 278476320,
@@ -9973,7 +10050,7 @@
     },
     "match": {
       "bytes_sha256": "e6a185076b1e65e73102554175195060d3287301c941bc3951e4a9c7b7452f05",
-      "inputs_sha256": "e1aa12a0a12bd5e0abacc258ecc69b36b6b9a97e0899c0fe30df7a934ac74be5"
+      "inputs_sha256": "b45c5266c375323756fd441673ea96b8e91c2170fd0dd054781e8722363e29ca"
     }
   },
   {

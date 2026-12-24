@@ -99,7 +99,7 @@ INT FFileManagerPacked::VirtualSlot27(INT A, INT B, INT C)
 FArchive *FFileManagerPacked::CreateFileReader(const TCHAR *Name, DWORD Flags, FOutputDevice *Error)
 {
     FPackedFile *File = FindPackedFile(Name);
-    return File ? new(L"new") FArchivePackedReader(this, File->Offset, File->Size)
+    return File ? new FArchivePackedReader(this, File->Offset, File->Size)
                 : Next->CreateFileReader(Name, Flags, Error);
 }
 

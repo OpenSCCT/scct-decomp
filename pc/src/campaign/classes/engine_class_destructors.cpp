@@ -1,14 +1,13 @@
-// engine_class_destructors.cpp -- destructors of engine classes the script natives use
-#include "../object/object_partial.h"
-#include "../core/containers_partial.h"
-#include "../object/class_partial.h"
-#include "../object/property_partial.h"
-#include "../actor/actor_partial.h"
-#include "../actor/pawn.h"
-#include "../actor/level_info.h"
-#include "../engine/engine_native_classes.h"
-#include "../input/interaction.h"
-#include "../canvas/canvas.h"
+// engine_class_destructors.cpp -- destructors of engine classes the script natives use, and the functions that construct
+// the same classes: a class's vtable, and with it its destructors, comes out where the class is constructed
+#include "../actor/controllers.h"
+#include "../actor/level_infos.h"
+#include "../actor/volumes.h"
+#include "../canvas/ucanvas.h"
+#include "../input/interactions.h"
+#include "../object/class.h"
+#include "../object/property.h"
+#include "../sound/sound.h"
 
 // UInteractions::~UInteractions
 UInteractions::~UInteractions()
@@ -16,44 +15,62 @@ UInteractions::~UInteractions()
     ConditionalDestroy();
 }
 
-// UCanvas::~UCanvas
-UCanvas::~UCanvas()
+// Constructs a brush over a copy of its defaults (0x95d90). The name is invented.
+void ConstructBrush(void *Place)
 {
-    ConditionalDestroy();
+    new(Place) ABrush;
 }
 
-// UState::~UState
-UState::~UState()
+// Constructs a controller over a copy of its defaults (0x95ef0). The name is invented.
+void ConstructController(void *Place)
 {
-    ConditionalDestroy();
+    new(Place) AController;
 }
 
-// UBoolProperty::~UBoolProperty
-UBoolProperty::~UBoolProperty()
+// Constructs a controller of a player over a copy of its defaults (0x95f70). The name is invented.
+void ConstructPlayerController(void *Place)
 {
-    ConditionalDestroy();
+    new(Place) APlayerController;
 }
 
-// AController::~AController
-AController::~AController()
+// Constructs an information actor over a copy of its defaults (0x96070). The name is invented.
+void ConstructInfo(void *Place)
 {
-    ConditionalDestroy();
+    new(Place) AInfo;
 }
 
-// AInfo::~AInfo
-AInfo::~AInfo()
+// Constructs a zone over a copy of its defaults (0x96130). The name is invented.
+void ConstructZoneInfo(void *Place)
 {
-    ConditionalDestroy();
+    new(Place) AZoneInfo;
 }
 
-// USound::~USound
-USound::~USound()
+// Constructs an interaction list over a copy of its defaults (0x10b7f0). The name is invented.
+void ConstructInteractions(void *Place)
 {
-    ConditionalDestroy();
+    new(Place) UInteractions;
 }
 
-// ABrush::~ABrush
-ABrush::~ABrush()
+// Constructs a canvas over a copy of its defaults (0x149a60). The name is invented.
+void ConstructCanvas(void *Place)
 {
-    ConditionalDestroy();
+    new(Place) UCanvas;
+}
+
+// Constructs a sound over a copy of its defaults (0x16dc20). The name is invented.
+void ConstructSound(void *Place)
+{
+    new(Place) USound;
+}
+
+// Constructs a state over a copy of its defaults (0x3e6400). The name is invented.
+void ConstructState(void *Place)
+{
+    new(Place) UState;
+}
+
+// Constructs a boolean property over a copy of its defaults (0x3ec300). The name is invented.
+void ConstructBoolProperty(void *Place)
+{
+    new(Place) UBoolProperty;
 }

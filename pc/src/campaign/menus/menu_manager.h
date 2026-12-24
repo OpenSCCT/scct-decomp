@@ -115,6 +115,7 @@ public:
     magma::Page *GetTopPage();                                                      // 0x1d4790
     void AddCursor(magma::Page *Page);                                              // 0x1d5cb0
     void ShowBackVideo(bool bShow);                                                 // 0x1d4260
+    void SetCursorPosition(const magma::Point &Position);                           // 0x1d5b50
     void SetTyping(bool bTyping);                                                   // 0x1d4650: takes the keys
     void OfferValues(const TArray<FString> &Values, INT Selected, COptionListener *Listener);       // 0x1d7c20
     void AskText(const FString &Text, INT MaxLength, COptionListener *Listener);    // 0x1d9d70

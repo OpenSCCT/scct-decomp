@@ -39,22 +39,22 @@ int ComparePlaces(unsigned int first, unsigned int second, const CCodeTables *ta
     if (left->Variable > right->Variable) {
         return 1;
     }
-    if (left->unk_8 < right->unk_8) {
+    if (left->Register < right->Register) {
         return -1;
     }
-    if (left->unk_8 > right->unk_8) {
+    if (left->Register > right->Register) {
         return 1;
     }
-    if (left->unk_4 < right->unk_4) {
+    if (left->Address < right->Address) {
         return -1;
     }
-    if (left->unk_4 > right->unk_4) {
+    if (left->Address > right->Address) {
         return 1;
     }
-    if (left->unk_c < right->unk_c) {
+    if (left->Component < right->Component) {
         return -1;
     }
-    if (left->unk_c > right->unk_c) {
+    if (left->Component > right->Component) {
         return 1;
     }
     return 0;
@@ -75,10 +75,10 @@ int CompareIndices(unsigned int first, unsigned int second, const CCodeTables *t
 // Compares two instructions by the member at 0x2c, then by place. Invented name.
 int CompareInstructions(unsigned int first, unsigned int second, const CCodeTables *tables)
 {
-    if (tables->Instructions[first]->unk_2c < tables->Instructions[second]->unk_2c) {
+    if (tables->Instructions[first]->Priority < tables->Instructions[second]->Priority) {
         return -1;
     }
-    if (tables->Instructions[first]->unk_2c > tables->Instructions[second]->unk_2c) {
+    if (tables->Instructions[first]->Priority > tables->Instructions[second]->Priority) {
         return 1;
     }
     if (first < second) {
@@ -94,19 +94,19 @@ int CompareInstructions(unsigned int first, unsigned int second, const CCodeTabl
 CShaderCompiler::CShaderCompiler()
 {
     unk_28 = 0;
-    unk_2c = 0;
-    unk_30 = 0;
-    unk_34 = 0;
+    Errors = NULL;
+    Version = 0;
+    CompileFlags = 0;
     Name = NULL;
-    unk_3c = 0;
+    bOptimized = 0;
     unk_40 = 0;
-    unk_4c = -1;
-    unk_50 = -1;
-    unk_54 = -1;
-    unk_58 = -1;
-    unk_5c = -1;
-    unk_60 = -1;
-    unk_64 = -1;
+    NothingVariable = -1;
+    LiteralVariable = -1;
+    ConstantVariable = -1;
+    InputVariable = -1;
+    OutputVariable = -1;
+    TemporaryVariable = -1;
+    AddressVariable = -1;
 }
 
 // Deletes the name. Invented name.

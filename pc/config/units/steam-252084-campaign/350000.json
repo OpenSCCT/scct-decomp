@@ -2517,7 +2517,7 @@
     },
     "match": {
       "bytes_sha256": "afc32743416fe6e8f7ccd882b3c0108d2248ea7bc2f46d42ca2228a9ba8b44fc",
-      "inputs_sha256": "4d002aadad551b38e28e1960670308df2aacbcba4662b7c0cdda35b343c387ac"
+      "inputs_sha256": "1220ad963f02b1df20db4cb3dbee50564f8a211a58905e731c68d17bad6a37f6"
     }
   },
   {
@@ -2616,7 +2616,7 @@
     },
     "match": {
       "bytes_sha256": "a6dc5dacb80d38735b64deafbfb82725ffa4bfe3282f9ad24aace87d5b671cc5",
-      "inputs_sha256": "c02b02741cd89b7433ac0e7e824579a9865c04e0572acc92392087c4810f1645"
+      "inputs_sha256": "2366a9b56a3d5404d5c2ee4cfacff58148cc29669592e3aea013f46b199e16d2"
     }
   },
   {
@@ -5470,6 +5470,87 @@
     "match": {
       "bytes_sha256": "5a5c8ad863af57eda64dd9427d0b33cd822c5b0b8cc38f5ab5c9c2f50df8f43c",
       "inputs_sha256": "72d871d3392c69ba2f03ec0f9ab35ef5457a7a8d484cb6518ad740de3fe7fe0f"
+    }
+  },
+  {
+    "id": "ae-med-kit-collect-static-meshes-354ee0",
+    "offset": 3493600,
+    "size": 131,
+    "inputs": [
+      "src/campaign/game/objects/used_meshes.cpp",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/objects/swinging_door.h",
+      "src/campaign/game/objects/base_door.h",
+      "src/campaign/game/objects/key_pad.h",
+      "src/campaign/game/objects/door_opener.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/elevator_panel.h",
+      "src/campaign/game/objects/med_kit.h",
+      "src/campaign/game/objects/base_cam.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/part_meshes.h",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h"
+    ],
+    "rebuilt_symbol": "?CollectStaticMeshes@AEMedKit@@UAEHAAV?$TArray@PAVUStaticMesh@@@@PBUFZoneBits@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/used_meshes_71.obj src/campaign/game/objects/used_meshes.cpp",
+    "identification": "AEMedKit::CollectStaticMeshes: overrides the virtual function in slot 143. Adds the meshes that the object changes to.",
+    "link_bindings": {
+      "?CollectStaticMeshes@AEGameplayObject@@UAEHAAV?$TArray@PAVUStaticMesh@@@@PBUFZoneBits@@@Z": {
+        "va": 280946960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddUniqueItem@?$TArray@PAVUStaticMesh@@@@QAEHABQAVUStaticMesh@@@Z": {
+        "va": 278476320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CollectStaticMeshes@AEGameplayObject@@SAHAAUFsPartInfo@@AAV?$TArray@PAVUStaticMesh@@@@@Z": {
+        "va": 280947088,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "c26154056d0ee878601242757d48f458d9c394eefc60a3680ce23abd700e9eb7",
+      "inputs_sha256": "772df7855c49a09b67b0c69bb84984bc0c293fad558c9623852fef80c96fddee"
     }
   },
   {
@@ -8677,6 +8758,71 @@
     }
   },
   {
+    "id": "ae-base-cam-post-script-destroyed-3585b0",
+    "offset": 3507632,
+    "size": 34,
+    "inputs": [
+      "src/campaign/game/objects/base_cam_methods.cpp",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/game/objects/base_cam.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ingredient_event_names.h"
+    ],
+    "rebuilt_symbol": "?PostScriptDestroyed@AEBaseCam@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_cam_methods_71.obj src/campaign/game/objects/base_cam_methods.cpp",
+    "identification": "AEBaseCam::PostScriptDestroyed: overrides the virtual function in slot 61. The cone goes with the camera.",
+    "link_bindings": {
+      "?PostScriptDestroyed@AESensor@@UAEXXZ": {
+        "va": 281372160,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "dcbe460af9d8e882987e40191279c5d70b212cf93dd13d9b4389cf749f19414c",
+      "inputs_sha256": "695012b9eb0490a76e6250eac8e8a2a7f0df60935ffb3b1344e97c11bb8c0bfa"
+    }
+  },
+  {
     "id": "campaign-leaf-3585e0",
     "offset": 3507680,
     "size": 34,
@@ -8708,6 +8854,71 @@
     "match": {
       "bytes_sha256": "640086236349cdb13e085f40e5aaf9ca9fc9fa3b4072afa877258b9dec127365",
       "inputs_sha256": "c4f19cb43b6dee6af15cfd5fbb935e55bfa307810905c2a7ce4e6f9e3ce85f2a"
+    }
+  },
+  {
+    "id": "ae-base-cam-entered-state-358610",
+    "offset": 3507728,
+    "size": 124,
+    "inputs": [
+      "src/campaign/game/objects/base_cam_methods.cpp",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/game/objects/base_cam.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ingredient_event_names.h"
+    ],
+    "rebuilt_symbol": "?EnteredState@AEBaseCam@@UAEXABW4eSensorState@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_cam_methods_71.obj src/campaign/game/objects/base_cam_methods.cpp",
+    "identification": "AEBaseCam::EnteredState: overrides the virtual function in slot 186. The state shows on the camera. The cone is seen at night while the camera works.",
+    "link_bindings": {
+      "?EnteredState@AESensor@@UAEXABW4eSensorState@@@Z": {
+        "va": 281372384,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "ce5f7f19d73e51d3f7c92254d28d070c62b49a4da2c48e342465d36d1efd93fc",
+      "inputs_sha256": "8c30f447f914c6d89402f9abeb208d510bc67f3f1524c55a3bedd5f64d21834c"
     }
   },
   {
@@ -8942,7 +9153,81 @@
     },
     "match": {
       "bytes_sha256": "bf3c42c95fe8f986713f5a26965f43ed56fb3a9c697d49ba33cabd4c4fa71a01",
-      "inputs_sha256": "a3265fe3d00eb8ce996d0f0530b9d13b73365905b85dd4271068e00077137b9a"
+      "inputs_sha256": "2b2493a031fe0196c80c2af84e390612fc39f3817388c25d2e11528203d4b3ef"
+    }
+  },
+  {
+    "id": "ae-ceiling-camera-set-sensor-rotation-3589a0",
+    "offset": 3508640,
+    "size": 197,
+    "inputs": [
+      "src/campaign/game/objects/ceiling_camera_methods.cpp",
+      "src/campaign/mesh/skeletal_mesh.h",
+      "src/campaign/mesh/analog_track.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/mesh/compressed_quat.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/game/objects/ceiling_camera.h",
+      "src/campaign/game/objects/base_cam.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ingredient_event_names.h"
+    ],
+    "rebuilt_symbol": "?SetSensorRotation@AECeilingCamera@@UAEXABUFRotator@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ceiling_camera_methods_71.obj src/campaign/game/objects/ceiling_camera_methods.cpp",
+    "identification": "AECeilingCamera::SetSensorRotation: overrides the virtual function in slot 184. The arm turns sideways, the head follows the whole rotation.",
+    "link_bindings": {
+      "??$Cast@VUSkeletalMeshInstance@@@@YAPAVUSkeletalMeshInstance@@PAVUObject@@@Z": {
+        "va": 278090736,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GDefaultVector@@3UFVector@@A": {
+        "va": 288451064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetBoneDirection@USkeletalMeshInstance@@QAEHUFName@@UFRotator@@UFVector@@MH@Z": {
+        "va": 278730768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "d32f924a5ce3504da394fb8a02d378acca48082941c4e59bba2ee5ee1a3c026a",
+      "inputs_sha256": "548dffe3e465c548a1bb7debaf95d702c1a76a95d2c6ed7e78afa479b6c5dc54"
     }
   },
   {
@@ -9139,6 +9424,83 @@
     "match": {
       "bytes_sha256": "57e6b5a930a121b59b8b212df5e8b9dd087ee361155e49ea322243ec6a297d7b",
       "inputs_sha256": "9e0f6c83a48b7354578f56c72d4eabde11f0698895b42940b6a118eac5ab1658"
+    }
+  },
+  {
+    "id": "ae-base-cam-collect-static-meshes-358b50",
+    "offset": 3509072,
+    "size": 76,
+    "inputs": [
+      "src/campaign/game/objects/used_meshes.cpp",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/objects/swinging_door.h",
+      "src/campaign/game/objects/base_door.h",
+      "src/campaign/game/objects/key_pad.h",
+      "src/campaign/game/objects/door_opener.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/elevator_panel.h",
+      "src/campaign/game/objects/med_kit.h",
+      "src/campaign/game/objects/base_cam.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/part_meshes.h",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h"
+    ],
+    "rebuilt_symbol": "?CollectStaticMeshes@AEBaseCam@@UAEHAAV?$TArray@PAVUStaticMesh@@@@PBUFZoneBits@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/used_meshes_71.obj src/campaign/game/objects/used_meshes.cpp",
+    "identification": "AEBaseCam::CollectStaticMeshes: overrides the virtual function in slot 143. Adds the meshes that the object changes to.",
+    "link_bindings": {
+      "?CollectStaticMeshes@AESensor@@UAEHAAV?$TArray@PAVUStaticMesh@@@@PBUFZoneBits@@@Z": {
+        "va": 281379984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddUniqueItem@?$TArray@PAVUStaticMesh@@@@QAEHABQAVUStaticMesh@@@Z": {
+        "va": 278476320,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "481d1fa1929919ae70d1ebacab21428cc2667c51f299548e1ab9e24eab975073",
+      "inputs_sha256": "5d4fdb4ead7667cef4afcf4cc6904b30ce82546bf7f99786df996871d9e704c2"
     }
   },
   {
@@ -9816,6 +10178,86 @@
     }
   },
   {
+    "id": "aeifv-tank-decide-know-location-359a20",
+    "offset": 3512864,
+    "size": 52,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?DecideKnowLocation@AEIFVTank@@QAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::DecideKnowLocation: forgets the target when it was not seen for long enough.",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "2d9a40db855411de64b0acc848c64d9ef74470fd5395a07d1dcca522bf298809",
+      "inputs_sha256": "752e6d250e736ef1f238fa5aeb533d81b497bf4a3c0e7da9e20dd286e893a90b"
+    }
+  },
+  {
     "id": "campaign-leaf-359a60",
     "offset": 3512928,
     "size": 86,
@@ -9843,6 +10285,83 @@
     "match": {
       "bytes_sha256": "883a654d7293a7d379ea4386a62a93208f97a0fe57017e6b99d64c44a0b22ae2",
       "inputs_sha256": "630383aafcef86eee3ba010e4cfecc363ae0a1c6955b74cf5efa8477090c6a05"
+    }
+  },
+  {
+    "id": "aeifv-tank-collect-static-meshes-359ac0",
+    "offset": 3513024,
+    "size": 69,
+    "inputs": [
+      "src/campaign/game/objects/used_meshes.cpp",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/objects/swinging_door.h",
+      "src/campaign/game/objects/base_door.h",
+      "src/campaign/game/objects/key_pad.h",
+      "src/campaign/game/objects/door_opener.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/elevator_panel.h",
+      "src/campaign/game/objects/med_kit.h",
+      "src/campaign/game/objects/base_cam.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/part_meshes.h",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h"
+    ],
+    "rebuilt_symbol": "?CollectStaticMeshes@AEIFVTank@@UAEHAAV?$TArray@PAVUStaticMesh@@@@PBUFZoneBits@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/used_meshes_71.obj src/campaign/game/objects/used_meshes.cpp",
+    "identification": "AEIFVTank::CollectStaticMeshes: overrides the virtual function in slot 143. Adds the meshes that the object changes to.",
+    "link_bindings": {
+      "?CollectStaticMeshes@AESensor@@UAEHAAV?$TArray@PAVUStaticMesh@@@@PBUFZoneBits@@@Z": {
+        "va": 281379984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CollectStaticMeshes@AEGameplayObject@@SAHAAUFsPartInfo@@AAV?$TArray@PAVUStaticMesh@@@@@Z": {
+        "va": 280947088,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "2c2e20f01d53c4fa47cc732679bf0cbb30516c48fd4311fa37ce42319656e783",
+      "inputs_sha256": "04c9995faa8f4729305123dbe73f518a7c31f30a74978e2e157647b3495d589c"
     }
   },
   {
@@ -9950,6 +10469,134 @@
     }
   },
   {
+    "id": "aeifv-tank-post-begin-play-359c60",
+    "offset": 3513440,
+    "size": 255,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?PostBeginPlay@AEIFVTank@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::PostBeginPlay: overrides the virtual function in slot 81. Turret and gun point to the front.",
+    "link_bindings": {
+      "?PostBeginPlay@AEBaseTurret@@UAEXXZ": {
+        "va": 281382848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@AActor@@2PAVUClass@@A": {
+        "va": 287271032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@OIKEGNDA@?$AAE?$AAn?$AAg?$AAi?$AAn?$AAe?$AA?$AA@": {
+        "va": 285964612,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassAActor@AActor@@SAPAVUClass@@PBG@Z": {
+        "va": 278488448,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassAActor@AActor@@SAXXZ": {
+        "va": 278458352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1DE@PNFFABMG@?$AAE?$AAc?$AAh?$AAe?$AAl?$AAo?$AAn?$AAI?$AAn?$AAg?$AAr?$AAe?$AAd?$AAi?$AAe?$AAn?$AAt?$AA?4?$AAE?$AAT@": {
+        "va": 286291512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticLoadClass@UObject@@SAPAVUClass@@PAV2@PAV1@PBG2KPAX@Z": {
+        "va": 281950512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@43b40000": {
+        "va": 285986704,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@477fff00": {
+        "va": 286077296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetRelativeRotation@AActor@@QAEHABUFRotator@@@Z": {
+        "va": 278463616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appFrand@@YAMXZ": {
+        "va": 281848944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@40a00000": {
+        "va": 285975100,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b89a8ad88f94587c2bfb64ed5d4601faa9f851bf9822c18ba4003855f35892f8",
+      "inputs_sha256": "faddb6c98c3d0c48e58c18e698bead5320342266611351fac2fc4e11687a39bd"
+    }
+  },
+  {
     "id": "campaign-leaf-359d60",
     "offset": 3513696,
     "size": 113,
@@ -9977,6 +10624,166 @@
     "match": {
       "bytes_sha256": "186b43468224dea6b34d21fb8db0705934c32da8b41ac1d2551091895d92d0df",
       "inputs_sha256": "25e4aa46651969a2cd9b89b5039dbd8ab707c75d47fe2d35380c5fedb5ef0332"
+    }
+  },
+  {
+    "id": "aeifv-tank-see-point-359ee0",
+    "offset": 3514080,
+    "size": 222,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?SeePoint@AEIFVTank@@UAEHAAUFVector@@PAVAActor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::SeePoint: overrides the virtual function in slot 125. Whether nothing stands between the turret and a place, apart from the target and what is fixed on it.",
+    "link_bindings": {
+      "?GDefaultVector@@3UFVector@@A": {
+        "va": 288451064,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f90c646137e0ea8adbe1605402b00397df5d426998aeb9f637198737769578a9",
+      "inputs_sha256": "21016f4b2806e455d7b66beec1fb3f9e4d65c5ec47e910d983f4ce2b11b6481e"
+    }
+  },
+  {
+    "id": "aeifv-tank-get-fire-start-359fc0",
+    "offset": 3514304,
+    "size": 62,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?GetFireStart@AEIFVTank@@UAEPAVAActor@@AAUFVector@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::GetFireStart: overrides the virtual function in slot 193. The muzzle belongs to the gun, but the turret fires.",
+    "link_bindings": {
+      "?ToWorld@AActor@@QBE?AUFVector@@ABU2@@Z": {
+        "va": 278064352,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "7739815a408dd0b0a35b87a4409adebfb0ac6c32098e41d68c33d4561045447e",
+      "inputs_sha256": "a6dbf26f8c8ff61a82a4920bcb9b5c033ed2c2d7287e30e0b45a05a85cc25bae"
     }
   },
   {
@@ -10010,6 +10817,506 @@
     }
   },
   {
+    "id": "aeifv-tank-is-within-rotation-range-35a020",
+    "offset": 3514400,
+    "size": 120,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?IsWithinRotationRange@AEIFVTank@@UAEHABUFRotator@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::IsWithinRotationRange: overrides the virtual function in slot 189. Whether the turret may turn so far.",
+    "link_bindings": {
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "70d191cbe394528aa3843d1e5b60a1018f7a73c2505a8852415efd05e36bf202",
+      "inputs_sha256": "91f220926a8e6ce220cf80b0313a3fe98fa3ab6f23321439761fbe7de4995879"
+    }
+  },
+  {
+    "id": "aeifv-tank-decide-yaw-rotation-35a0a0",
+    "offset": 3514528,
+    "size": 715,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?DecideYawRotation@AEIFVTank@@QAEXMAAUFRotator@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::DecideYawRotation: turns the turret on patrol. By turns it moves and rests. It searches where the target was seen last. A shooting master shows it the way.",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appFrand@@YAMXZ": {
+        "va": 281848896,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3fc00000": {
+        "va": 285985596,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41a00000": {
+        "va": 285985576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3dcccccd": {
+        "va": 285969056,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@40400000": {
+        "va": 285975096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 285985376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@bf800000": {
+        "va": 285985396,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WrapAngle@@YAHH@Z": {
+        "va": 281385744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@442f0000": {
+        "va": 285986772,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@40a00000": {
+        "va": 285975100,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41700000": {
+        "va": 285986736,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3e800000": {
+        "va": 286001928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@c7000000": {
+        "va": 286291568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@47000000": {
+        "va": 286291564,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "1420a15e7d6ca3b774f6cbab4e0e21ad9d47c72cce24d5dc3f3c73dcb6feb0c1",
+      "inputs_sha256": "35a142f8e6eae224343dc679dfecf0afe613379e32b2eb8d7ce1ce1720794979"
+    }
+  },
+  {
+    "id": "aeifv-tank-decide-pitch-rotation-35a370",
+    "offset": 3515248,
+    "size": 226,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?DecidePitchRotation@AEIFVTank@@QAEXMAAUFRotator@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::DecidePitchRotation: chooses now and then another height for the gun while no target is known.",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appFrand@@YAMXZ": {
+        "va": 281848896,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appRand@@YAHXZ": {
+        "va": 281848832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 285985376,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5da6ddec6c68e91fe74a8180c50a6896b4440121e370bdda53e9ca8c3a9f6308",
+      "inputs_sha256": "7479714f2f4876326992314cec5489b9f33b5812e463ddf10a7f4af941545d9a"
+    }
+  },
+  {
+    "id": "aeifv-tank-validate-aiming-35a460",
+    "offset": 3515488,
+    "size": 194,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?ValidateAiming@AEIFVTank@@QAEXMAAUFRotator@@0@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::ValidateAiming: brings the gun a step nearer to its wanted height.",
+    "link_bindings": {
+      "__real@3dcccccd": {
+        "va": 285969056,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "29daf7ef306e682e0436adcf6715be42a1662c5bea1b4f799e15fa62f40aef75",
+      "inputs_sha256": "3dc99eb1fe018f00b98ff793b28d2918d16d6676af0dda97242fbbe81e70b0a2"
+    }
+  },
+  {
+    "id": "aeifv-tank-rotate-into-valid-range-35a530",
+    "offset": 3515696,
+    "size": 331,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?RotateIntoValidRange@AEIFVTank@@UAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::RotateIntoValidRange: overrides the virtual function in slot 190. The tank patrols: turret and gun look about.",
+    "link_bindings": {
+      "?RotateIntoValidRange@AESensor@@UAEXM@Z": {
+        "va": 281373424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DecideYawRotation@AEIFVTank@@QAEXMAAUFRotator@@@Z": {
+        "va": 281387168,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DecidePitchRotation@AEIFVTank@@QAEXMAAUFRotator@@@Z": {
+        "va": 281387888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ValidateAiming@AEIFVTank@@QAEXMAAUFRotator@@0@Z": {
+        "va": 281388128,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "c8f75c63c1376f3de809c69daa02f3ee591f6db159a29f01b8825927bc4d4d9b",
+      "inputs_sha256": "07112ddfa461f28e033bc430d87af14ec67837597c9f6a021e988ce9f6c9e766"
+    }
+  },
+  {
     "id": "campaign-leaf-35a680",
     "offset": 3516032,
     "size": 63,
@@ -10031,6 +11338,694 @@
     "match": {
       "bytes_sha256": "1ad09d294e9a5614ea602720d826990860c08cbe3914861ba64e8404e75b5d09",
       "inputs_sha256": "273c2eef38f9ca93e2a23dca114393ae2548a3b06fad2d932663c055a841016d"
+    }
+  },
+  {
+    "id": "aeifv-tank-set-sensor-rotation-35a6c0",
+    "offset": 3516096,
+    "size": 137,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?SetSensorRotation@AEIFVTank@@UAEXABUFRotator@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::SetSensorRotation: overrides the virtual function in slot 184. The turret turns sideways, the gun also up and down.",
+    "link_bindings": {
+      "?SetRotation@AActor@@QAEHABUFRotator@@@Z": {
+        "va": 278463456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "0bc714995181e1f99a4552b62559ea4656db347a569454870440d75070e1e1a9",
+      "inputs_sha256": "54a7f7371c7984ff1c9f1cee83a9aa4be7a626999e47388695fde7cef227eca2"
+    }
+  },
+  {
+    "id": "aeifv-tank-process-detect-movement-35a750",
+    "offset": 3516240,
+    "size": 230,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?ProcessDetectMovement@AEIFVTank@@UAEHPAVAActor@@AAM@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::ProcessDetectMovement: overrides the virtual function in slot 180. Sees pawns that move, and near ones that do not.",
+    "link_bindings": {
+      "__real@495bba00": {
+        "va": 286170252,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSqrt@@YANN@Z": {
+        "va": 281848768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@491c4000": {
+        "va": 286233680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveTarget@AESensor@@QAEXPAVAActor@@@Z": {
+        "va": 281378864,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "939ee3d8eac2b72afd1b7c9ee0ca5972ee4f424936ae2bb16175b471de3fb7f2",
+      "inputs_sha256": "728c9eeade58f9676f806e6ad0e7bc4470950a85f255ed1d7f3c874fc80feed7"
+    }
+  },
+  {
+    "id": "aeifv-tank-process-detect-heat-35a840",
+    "offset": 3516480,
+    "size": 211,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?ProcessDetectHeat@AEIFVTank@@UAEHPAVAActor@@AAM@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::ProcessDetectHeat: overrides the virtual function in slot 181. Sees warm pawns and those that move.",
+    "link_bindings": {
+      "__real@358637be": {
+        "va": 286100660,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSqrt@@YANN@Z": {
+        "va": 281848768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3fb999999999999a": {
+        "va": 286082528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveTarget@AESensor@@QAEXPAVAActor@@@Z": {
+        "va": 281378864,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "a702cd457f947de423bb041f29e489c28be2458ffbbca76f2e30c99c111e06e3",
+      "inputs_sha256": "ba2fad89b575fd9b46d953458b0f0dff2641174d243ddfed671feb9694b0348d"
+    }
+  },
+  {
+    "id": "aeifv-tank-fire-effect-35b000",
+    "offset": 3518464,
+    "size": 243,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?FireEffect@AEIFVTank@@UAEXABUFVector@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::FireEffect: overrides the virtual function in slot 196. The flash sits on the gun.",
+    "link_bindings": {
+      "?GDefaultVector@@3UFVector@@A": {
+        "va": 288451064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@AEMuzzleFlash@@2PAVUClass@@A": {
+        "va": 287502664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@LFAGIDN@?$AAE?$AAc?$AAh?$AAe?$AAl?$AAo?$AAn?$AA?$AA@": {
+        "va": 285964944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassAEMuzzleFlash@AEMuzzleFlash@@SAPAVUClass@@PBG@Z": {
+        "va": 281049168,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassAEMuzzleFlash@AEMuzzleFlash@@SAXXZ": {
+        "va": 281048736,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??$Cast@VAEMuzzleFlash@@@@YAPAVAEMuzzleFlash@@PAVUObject@@@Z": {
+        "va": 280988016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetDrawScale@AActor@@QAEXM@Z": {
+        "va": 278485680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?eventSetupRelative@AEMuzzleFlash@@QAEXPAVAActor@@UFVector@@PAVUStaticMesh@@@Z": {
+        "va": 280988336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FireEffect@AEBaseTurret@@UAEXABUFVector@@@Z": {
+        "va": 281384496,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "3564e87346040ad8bebd14b7d404ed7e166d1778b7b7c7602a3946971e27ec81",
+      "inputs_sha256": "b09b413f03ba49fededf712683774b9cb078ef01a4af67fd9c6345f5fcb453ff"
+    }
+  },
+  {
+    "id": "aeifv-tank-update-part-35b100",
+    "offset": 3518720,
+    "size": 328,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?UpdatePart@AEIFVTank@@QAEXPAPAVAEGameplayObject@@ABUFsPartInfo@@PAV2@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::UpdatePart: makes a part when it is not there yet and gives it its mesh and its place.",
+    "link_bindings": {
+      "?GDefaultVector@@3UFVector@@A": {
+        "va": 288451064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticClass@AEGameplayObject@@SAPAVUClass@@XZ": {
+        "va": 277880624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??$Cast@VAEGameplayObject@@@@YAPAVAEGameplayObject@@PAVUObject@@@Z": {
+        "va": 280774384,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStaticMesh@AActor@@QAEXPAVUStaticMesh@@@Z": {
+        "va": 279470224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetCollisionPrim@AActor@@QAEXPAVUStaticMesh@@@Z": {
+        "va": 279470352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetRelativeLocation@AActor@@QAEHABUFVector@@@Z": {
+        "va": 278463088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetRelativeRotation@AActor@@QAEHABUFRotator@@@Z": {
+        "va": 278463616,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "1b8f12cf92b9817b92a69246aa4e036956fafa831251513a57d187b1e4129fad",
+      "inputs_sha256": "bb6f8c6dc41a234015c6546cf40a9fdb2cf33bf7cf6120750b324bc2688e6546"
+    }
+  },
+  {
+    "id": "aeifv-tank-refresh-all-parts-35b250",
+    "offset": 3519056,
+    "size": 312,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?RefreshAllParts@AEIFVTank@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::RefreshAllParts: overrides the virtual function in slot 168. Makes the turret and the gun. The gun can spin.",
+    "link_bindings": {
+      "__real@43b40000": {
+        "va": 285986704,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@477fff00": {
+        "va": 286077296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdatePart@AEIFVTank@@QAEXPAPAVAEGameplayObject@@ABUFsPartInfo@@PAV2@@Z": {
+        "va": 281391360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@URotationComponent@@2PAVUClass@@A": {
+        "va": 287285000,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@OIKEGNDA@?$AAE?$AAn?$AAg?$AAi?$AAn?$AAe?$AA?$AA@": {
+        "va": 285964612,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassURotationComponent@URotationComponent@@SAPAVUClass@@PBG@Z": {
+        "va": 279095840,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassURotationComponent@URotationComponent@@SAXXZ": {
+        "va": 279095536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetTransientPackage@UObject@@SAPAV1@XZ": {
+        "va": 281898928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GError@@3PAVFOutputDevice@@A": {
+        "va": 287082644,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticConstructObject@UObject@@SAPAV1@PAVUClass@@PAV1@UFName@@K1PAVFOutputDevice@@1@Z": {
+        "va": 281937664,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "3d583ed0cad944dea5ebd625cc0bcf93de317349707c8a2658983d30b34a29a1",
+      "inputs_sha256": "150522159adfcfb3cd2830f907844481db3562063b005ab538d696d28a2f3f47"
+    }
+  },
+  {
+    "id": "aeifv-tank-select-linked-35b390",
+    "offset": 3519376,
+    "size": 63,
+    "inputs": [
+      "src/campaign/game/objects/ifv_tank_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/rotation_component.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/ifv_tank.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/ingredient_event_names.h",
+      "src/campaign/game/objects/muzzle_flash.h",
+      "src/campaign/game/objects/tracer.h"
+    ],
+    "rebuilt_symbol": "?SelectLinked@AEIFVTank@@UAEXAAV?$TArray@PAVAActor@@@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ifv_tank_methods_71.obj src/campaign/game/objects/ifv_tank_methods.cpp",
+    "identification": "AEIFVTank::SelectLinked: overrides the virtual function in slot 106. The parts belong to the tank.",
+    "link_bindings": {
+      "?SelectLinked@AEGameplayObject@@UAEXAAV?$TArray@PAVAActor@@@@@Z": {
+        "va": 280944368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddUniqueItem@?$TArray@PAVAActor@@@@QAEHABQAVAActor@@@Z": {
+        "va": 278447344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "839c42786b51d16e4a9c122d5fb7edc1e4195fa50bbe723200d671d79a6741ef",
+      "inputs_sha256": "fd505ba2cccc3cdde7064d69cc9a073945a93fd4f6a0cd5bac470ec25db55721"
     }
   },
   {
@@ -10273,6 +12268,84 @@
     "match": {
       "bytes_sha256": "da8c1a6f5f4b172c4660ed48ee10da89cf7f647a106222cada88113ad5175acd",
       "inputs_sha256": "4e5c118e0f242b69e51caae34899744c0f6d42ece14bbc1a34ee14c24e0355f1"
+    }
+  },
+  {
+    "id": "ae-mobile-turret-post-begin-play-35b580",
+    "offset": 3519872,
+    "size": 56,
+    "inputs": [
+      "src/campaign/game/objects/mobile_turret_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/mesh/skeletal_mesh.h",
+      "src/campaign/mesh/analog_track.h",
+      "src/campaign/mesh/compressed_quat.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/objects/mobile_turret.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ingredient_event_names.h"
+    ],
+    "rebuilt_symbol": "?PostBeginPlay@AEMobileTurret@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mobile_turret_methods_71.obj src/campaign/game/objects/mobile_turret_methods.cpp",
+    "identification": "AEMobileTurret::PostBeginPlay: overrides the virtual function in slot 81. The time of a move is given in full turns.",
+    "link_bindings": {
+      "?PostBeginPlay@AEBaseTurret@@UAEXXZ": {
+        "va": 281382848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3e22f983": {
+        "va": 286271472,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "582e2e4752936a2c2d50afd92a3ef0c086823cf57b297d0c47f179f7d24be20f",
+      "inputs_sha256": "5fd42691c89db6885b023f52a699762f25325619300169a1f4b698cedb262f00"
     }
   },
   {
@@ -10593,6 +12666,88 @@
     }
   },
   {
+    "id": "ae-mobile-turret-set-sensor-rotation-35bb30",
+    "offset": 3521328,
+    "size": 197,
+    "inputs": [
+      "src/campaign/game/objects/mobile_turret_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/mesh/skeletal_mesh.h",
+      "src/campaign/mesh/analog_track.h",
+      "src/campaign/mesh/compressed_quat.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/objects/mobile_turret.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ingredient_event_names.h"
+    ],
+    "rebuilt_symbol": "?SetSensorRotation@AEMobileTurret@@UAEXABUFRotator@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mobile_turret_methods_71.obj src/campaign/game/objects/mobile_turret_methods.cpp",
+    "identification": "AEMobileTurret::SetSensorRotation: overrides the virtual function in slot 184. The arm turns sideways, the head follows the whole rotation.",
+    "link_bindings": {
+      "??$Cast@VUSkeletalMeshInstance@@@@YAPAVUSkeletalMeshInstance@@PAVUObject@@@Z": {
+        "va": 278090736,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GDefaultVector@@3UFVector@@A": {
+        "va": 288451064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetBoneDirection@USkeletalMeshInstance@@QAEHUFName@@UFRotator@@UFVector@@MH@Z": {
+        "va": 278730768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "dad7adf0cee2e7cf7f4c04860aa68c62af62beb001b292aec8ed0b0aa84485a5",
+      "inputs_sha256": "070326a170e53c3197df0c461f2185d4b678b75b814b2f5d08d5b9fb4afde6aa"
+    }
+  },
+  {
     "id": "array-remove-35bc00",
     "offset": 3521536,
     "size": 138,
@@ -10714,6 +12869,85 @@
     "match": {
       "bytes_sha256": "26750c28d50f9d2f56a9b29724ae19941bd29e3f2c22f5d33a35d27a63fc2c3a",
       "inputs_sha256": "4e5eca797ed90ec64c244f7f6ed824ce3edd609611fac14b4c9823fa8b3f70a4"
+    }
+  },
+  {
+    "id": "ae-turret-entered-state-35bcf0",
+    "offset": 3521776,
+    "size": 272,
+    "inputs": [
+      "src/campaign/game/objects/turret_methods.cpp",
+      "src/campaign/engine/engine.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/objects/turret.h",
+      "src/campaign/game/objects/base_turret.h",
+      "src/campaign/game/objects/sensor.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ingredient_event_names.h"
+    ],
+    "rebuilt_symbol": "?EnteredState@AETurret@@UAEXABW4eSensorState@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/turret_methods_71.obj src/campaign/game/objects/turret_methods.cpp",
+    "identification": "AETurret::EnteredState: overrides the virtual function in slot 186. Screen, glow and light show the state. The noise of a burst ends.",
+    "link_bindings": {
+      "?EnteredState@AESensor@@UAEXABW4eSensorState@@@Z": {
+        "va": 281372384,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": {
+        "va": 285965064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddZeroed@?$TArrayStorage@PAVUMaterial@@@@QAEHHH@Z": {
+        "va": 280851920,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "6ed79856721669b8050cf1a0af854f0999bf5e1d293a24569c132ea1bf246c0e",
+      "inputs_sha256": "b8afc7c88fd53e36091f6baf6cfb1c6cd5cac5c84e0bf89a751c974213f1a1f2"
     }
   },
   {

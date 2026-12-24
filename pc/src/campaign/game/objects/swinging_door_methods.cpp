@@ -3,12 +3,16 @@
 #include "../../script/script_frame.h"
 #include "../../actor/pawns.h"
 #include "../../actor/level_infos.h"
+#include "../../engine/game_info_class.h"
 #include "../../engine/rotation_component.h"
 #include "../../level/level.h"
 #include "../../mesh/static_mesh.h"
 #include "../mission/echelon_game_info.h"
 #include "../interactions/door_interaction.h"
+#include "../pawn/echelon_pawn.h"
 #include "../player/echelon_player_controller.h"
+#include "../hud/eev.h"
+#include "laser_mic_volume.h"
 #include "knob.h"
 #include "key_pad.h"
 #include "swinging_door.h"
@@ -155,4 +159,134 @@ void AESwingingDoor::UpdateOpeners()
     }
     if (HandleType == 1)
         HandleType = 0;
+}
+
+// AESwingingDoor::PostScriptDestroyed: overrides the virtual function in slot 61. The handle goes
+// with it.
+void AESwingingDoor::PostScriptDestroyed()
+{
+    AEBaseDoor::PostScriptDestroyed();
+    if (handle)
+        XLevel->DestroyActor(handle);
+}
+
+// AESwingingDoor::IsLinked: whether something opens the door from afar.
+UBOOL AESwingingDoor::IsLinked()
+{
+    return FrontOpener || BackOpener;
+}
+
+// AESwingingDoor::GetRelativeZ: how high the handle sits above the origin of the door.
+FLOAT AESwingingDoor::GetRelativeZ()
+{
+    UStaticMesh *Mesh = CollisionPrimitive ? CollisionPrimitive : StaticMesh;
+    FBox Box = Mesh->GetRenderBoundingBox(this);
+    return DrawScale3D.Z * DrawScale * Box.Min.Z + 95.0f;
+}
+
+// AESwingingDoor::ForceStatus: overrides the virtual function in slot 185. An open door stays on
+// the side to which it was opened.
+void AESwingingDoor::ForceStatus(const eDoorStatus &status, const eDoorSide &side)
+{
+    AEBaseDoor::ForceStatus(status, side);
+    switch (status) {
+    case DST_Opened:
+        OpenedRotation = GetOpenedRotation(side);
+        break;
+    }
+}
+
+// AESwingingDoor::DoOpen: overrides the virtual function in slot 187. The door swings away from the
+// character that opens it.
+void AESwingingDoor::DoOpen()
+{
+    if (!bInterpolating && Instigator && Instigator->bIsPawn)
+        SetOpeningDirection(Instigator);
+    AEBaseDoor::DoOpen();
+}
+
+// AESwingingDoor::DoClose: overrides the virtual function in slot 188. The door keeps the time that
+// its class gives it.
+void AESwingingDoor::DoClose()
+{
+    StayOpenTime = ((AEBaseDoor *)GetClass()->Defaults.Data)->StayOpenTime;
+    AEBaseDoor::DoClose();
+}
+
+// AESwingingDoor::OpenerTrigger: overrides the virtual function in slot 193.
+void AESwingingDoor::OpenerTrigger(AEDoorOpener *other, APawn *instigator)
+{
+    if (other) {
+        if (instigator->bIsNPCPawn)
+            ToggledByNpc = 1;
+        AEBaseDoor::OpenerTrigger(other, instigator);
+    }
+}
+
+// AESwingingDoor::physTrailer: overrides the virtual function in slot 180. The door follows the
+// hand of the character that opens it slowly. The character is told when something holds the door.
+void AESwingingDoor::physTrailer(FLOAT DeltaTime)
+{
+    static FName s_RHand(L"B R Hand", FNAME_Intrinsic);
+    static FName s_LHand(L"B L Hand", FNAME_Intrinsic);
+    static FName s_RFinger1(L"B R Finger1", FNAME_Intrinsic);
+    static FName s_LFinger1(L"B L Finger1", FNAME_Intrinsic);
+
+    UBOOL bBack = GetLocationSide(Instigator->Location) == eSide_Back;
+    FVector Hand;
+    Instigator->GetBoneLocation(Instigator->bIsPlayerPawn
+        ? bBack ? Instigator->bIsCrouched ? s_LHand : s_LFinger1 : Instigator->bIsCrouched ? s_RHand
+            : s_RFinger1
+        : bBack ? s_LHand : s_RHand, Hand, 1);
+    Hand.Z = Location.Z;
+    if (handle) {
+        FCoords Coords = handle->ToWorld();
+        Hand += (Instigator->bIsCrouched ? 11.0f : 7.0f) * (bBack ? -Coords.YAxis : Coords.YAxis);
+    }
+    FVector Way = Hand - Location;
+    FCheckResult Hit(1.0f);
+    ((AEPawn *)Instigator)->bBlockedDoor =
+        !XLevel->MoveActor(this, GDefaultVector, Way.Rotation(), Hit);
+}
+
+// AESwingingDoor::TurnHandle: overrides the virtual function in slot 182. The handle turns down,
+// less far when the lock holds.
+void AESwingingDoor::TurnHandle(AEPawn *pawn, UBOOL bOpen)
+{
+    if (HandleType == SWHT_Normal && handle && handle->RotationComponent) {
+        INT Pitch = IsLocked(pawn) ? 4000 : 12000;
+        if (bOpen && handle->RotationComponent->DesiredRotation.Pitch == Pitch)
+            bOpen = 0;
+        handle->SetPhysics(PHYS_Rotating, handle->Base, FVector(0, 0, 1), 0);
+        handle->RotationComponent->DesiredRotation.Pitch = bOpen ? Pitch : 0;
+    }
+}
+
+// AESwingingDoor::UpdateDock: hangs one of the two dock stations on the door, or beside it when the
+// other wing is missing.
+void AESwingingDoor::UpdateDock(AEGameplayObject **dock, UStaticMesh *mesh, UBOOL bPrimary)
+{
+    if (!*dock)
+        *dock = Cast<AEGameplayObject>(XLevel->SpawnActor(
+            AEGameplayObject::StaticClass(), NAME_None, GDefaultVector, FRotator(0, 0, 0)));
+    (*dock)->bDamageable = 0;
+    (*dock)->SetCollisionSize(1.0f, 1.0f, 0);
+    (*dock)->SetStaticMesh(mesh);
+    (*dock)->bForceOwnZoneVisibility = 0;
+    (*dock)->bUseSimpleCol = 0;
+    (*dock)->bElectricObject = 0;
+
+    FVector Place(107.0f, 0, GetRelativeZ());
+    FRotator Turn(0, 16383, 0);
+    if (!bPrimary && !LinkedDoor) {
+        FCheckResult Hit(1.0f);
+        XLevel->FarMoveActor(*dock, ToWorld(Place));
+        XLevel->MoveActor(*dock, GDefaultVector, Rotation + Turn, Hit);
+        return;
+    }
+    (*dock)->SetBase(this);
+    (*dock)->SetRelativeLocation(Place);
+    (*dock)->SetRelativeRotation(Turn);
+    if (!bPrimary && LinkedDoor)
+        (*dock)->SetBase(LinkedDoor);
 }

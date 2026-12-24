@@ -54,14 +54,15 @@ struct ShaderToken {
     int unk_4;
     union {
         int Integer;
+        unsigned int Unsigned;
         double Float;
         const char *Name;
         char Character[8];
     };
     const char *File;
     int Line;
-    int unk_18;
-    int unk_1c;
+    const char *Text;       // where the token stands in the source
+    unsigned int Length;
 };
 
 // The base of every node. Next is used by lists only, but each node owns what stands there.
@@ -425,6 +426,7 @@ struct ShaderValue {
     int Type;
     union {
         int Integer;
+        unsigned int Unsigned;
         double Float;
         CNode *Node;
         ID3DXBuffer *String;

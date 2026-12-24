@@ -3575,8 +3575,8 @@
     ],
     "rebuilt_symbol": "?StartClock@@YG_NXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/elapsed_clock_6xgz.obj src/campaign/ubi/elapsed_clock.cpp",
-    "identification": "StartClock: marks the time the next measurement counts from; false when the machine has no counter. The same code as Versus 0x25c950 (versus-ubi-start-clock). Class and function names are invented unless the type information of the program has them.",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/elapsed_clock_6gxgz.obj src/campaign/ubi/elapsed_clock.cpp",
+    "identification": "StartClock: marks the time the next measurement counts from; false when the machine has no counter.",
     "coff_alignment": 16,
     "link_bindings": {
       "?GClockStart@@3T_LARGE_INTEGER@@A": {
@@ -3600,9 +3600,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "97d356b2271bd4b105564a0c7929d95762066b13b049f0295b697fcddaaa1235",
-      "inputs_sha256": "1900c6e94248271049a1ce35439633562f6c1a4ca37fb0264909d330b020811e"
+      "inputs_sha256": "dbbbc6b4e6b864646086ef77786162ffdd5e2ab6f807d82ba98d691f16e4e84b"
     }
   },
   {
@@ -3616,8 +3625,8 @@
     ],
     "rebuilt_symbol": "?GetElapsedMilliseconds@@YGIXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/elapsed_clock_6xgz.obj src/campaign/ubi/elapsed_clock.cpp",
-    "identification": "GetElapsedMilliseconds: the time since the last call. The same code as Versus 0x25c980 (versus-ubi-elapsed-milliseconds). Class and function names are invented unless the type information of the program has them.",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/elapsed_clock_6gxgz.obj src/campaign/ubi/elapsed_clock.cpp",
+    "identification": "GetElapsedMilliseconds: the time since the last call.",
     "coff_alignment": 16,
     "link_bindings": {
       "?GClockStopped@@3_NA": {
@@ -3649,9 +3658,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "b02e928288806a3694c345576babdc814ead7f54c389ebbe8a18ff3698f4b887",
-      "inputs_sha256": "faaa522c255f870a9bca3e10e817ec17d13daa21d1bf424271b2d4b2d53b6724"
+      "inputs_sha256": "c5f10af99dfbd49cd62691507a07f11dbf9331459e67c155bd4cbfff711ac441"
     }
   },
   {
@@ -4582,9 +4600,16 @@
       }
     },
     "identification": "Indexed circular list destructor releases each node followed by its sentinel. The full compiler contribution includes two trailing alignment NOPs after the return. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. SentinelCleanupList is an analyst-invented local name for the wrapper holding the sentinel link.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "9cde0902049f822b7578ce938d78bf3ff152a84ca919ff70621f92428d414bff",
-      "inputs_sha256": "38049772cb4c4c9c6108f0c27aac6f3703143ee474690f8c8b25d43f954e9cac"
+      "inputs_sha256": "55ded2a05bcd2f5c15f90d7f8b406a3aa724d2e89e43b846da223e71f39938ad"
     }
   },
   {

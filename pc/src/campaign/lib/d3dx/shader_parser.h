@@ -7,12 +7,13 @@
 #ifndef CAMPAIGN_LIB_D3DX_SHADER_PARSER_H
 #define CAMPAIGN_LIB_D3DX_SHADER_PARSER_H
 
+#include "d3dx_error.h"
+#include "shader_assembler.h"
 #include "shader_nodes.h"
 #include "shader_tokenizer.h"
 
 // Windows' own answer for "done, but with nothing to show for it".
 #define S_FALSE 1
-#define D3DERR_INVALIDCALL 0x8876086c
 
 // How wide a base type is and with which others it goes together: 1 bool, 2 signed, 4 unsigned,
 // 8 fractions, 16 objects. The table stands at 0x1116b380.
@@ -235,17 +236,6 @@ public:
 
     CShaderParser *Parser;
     CNodeScope *Scope;
-};
-
-// Translates an asm block (0x68658f, 0x688a07, 0x689655).
-class CShaderAssembler {
-public:
-    CShaderAssembler();
-    ~CShaderAssembler();
-    int Assemble(CShaderTokenizer *tokenizer, unsigned int flags, CShaderNameLookup *lookup,
-        ID3DXBuffer **code);
-
-    int unk_0[32];
 };
 
 // A shader model: "vs_1_1" is 0xfffe0101. The table with them stands at 0x11162c98.

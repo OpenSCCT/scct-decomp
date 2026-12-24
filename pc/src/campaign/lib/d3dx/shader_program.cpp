@@ -9,41 +9,42 @@
 #include "buffer.h"
 #include "shader_program.h"
 
-// Constructs an empty value node. Invented name.
+// Constructs an empty instruction node. Invented name.
 CNodeCode::CNodeCode() : CNode(NODE_CODE)
 {
-    unk_30 = 0;
-    unk_34 = 0;
-    unk_38 = 0;
-    unk_3c = NULL;
-    unk_40 = NULL;
-    unk_54 = 0;
-    unk_58 = 0;
+    Opcode = 0;
+    Modifiers = 0;
+    Controls = 0;
+    Destination = NULL;
+    Predicate = NULL;
+    bCoissue = 0;
+    Offset = 0;
     memset(&Token, 0, sizeof(Token));
-    memset(unk_44, 0, sizeof(unk_44));
+    memset(Sources, 0, sizeof(Sources));
 }
 
-// Constructs the node of a value. Invented name.
-CNodeCode::CNodeCode(const ShaderToken *token, int unk30, int unk34, int unk38) : CNode(NODE_CODE)
+// Constructs the node of an instruction. Invented name.
+CNodeCode::CNodeCode(const ShaderToken *token, int opcode, int modifiers, int controls) :
+    CNode(NODE_CODE)
 {
     Token = *token;
-    unk_30 = unk30;
-    unk_34 = unk34;
-    unk_38 = unk38;
-    unk_3c = NULL;
-    unk_40 = NULL;
-    unk_54 = 0;
-    unk_58 = 0;
-    memset(unk_44, 0, sizeof(unk_44));
+    Opcode = opcode;
+    Modifiers = modifiers;
+    Controls = controls;
+    Destination = NULL;
+    Predicate = NULL;
+    bCoissue = 0;
+    Offset = 0;
+    memset(Sources, 0, sizeof(Sources));
 }
 
 // Deletes the operands. Invented name.
 CNodeCode::~CNodeCode()
 {
-    delete unk_3c;
-    delete unk_40;
+    delete Destination;
+    delete Predicate;
     for (unsigned int i = 0; i < 4; i++) {
-        delete unk_44[i];
+        delete Sources[i];
     }
 }
 
@@ -55,22 +56,22 @@ CNode *CNodeCode::Copy()
         return NULL;
     }
     copy->Token = Token;
-    copy->unk_30 = unk_30;
-    copy->unk_34 = unk_34;
-    copy->unk_38 = unk_38;
-    copy->unk_54 = unk_54;
-    copy->unk_58 = unk_58;
-    if (unk_3c && !(copy->unk_3c = unk_3c->Copy())) {
+    copy->Opcode = Opcode;
+    copy->Modifiers = Modifiers;
+    copy->Controls = Controls;
+    copy->bCoissue = bCoissue;
+    copy->Offset = Offset;
+    if (Destination && !(copy->Destination = Destination->Copy())) {
         delete copy;
         return NULL;
     }
-    if (unk_40 && !(copy->unk_40 = unk_40->Copy())) {
+    if (Predicate && !(copy->Predicate = Predicate->Copy())) {
         delete copy;
         return NULL;
     }
     unsigned int i;
     for (i = 0; i < 4; i++) {
-        if (unk_44[i] && !(copy->unk_44[i] = unk_44[i]->Copy())) {
+        if (Sources[i] && !(copy->Sources[i] = Sources[i]->Copy())) {
             delete copy;
             return NULL;
         }
@@ -81,32 +82,33 @@ CNode *CNodeCode::Copy()
 // Constructs an empty register node. Invented name.
 CNodeRegister::CNodeRegister() : CNode(NODE_REGISTER)
 {
-    unk_10 = 0;
-    unk_14 = 0;
-    unk_18 = 0;
-    unk_1c = 0;
+    RegisterType = 0;
+    Modifier = 0;
+    Index = 0;
+    bScalar = 0;
     WriteMask = 0xf0000;
     Swizzle = 0xe40000;
-    unk_28 = NULL;
+    Relative = NULL;
 }
 
 // Constructs a register node. Invented name.
-CNodeRegister::CNodeRegister(int unk10, int unk14, int unk18, int unk1c, CNode *unk28) :
+CNodeRegister::CNodeRegister(int registerType, int modifier, int index, int bScalar_,
+    CNode *relative) :
     CNode(NODE_REGISTER)
 {
-    unk_10 = unk10;
-    unk_14 = unk14;
-    unk_18 = unk18;
-    unk_1c = unk1c;
+    RegisterType = registerType;
+    Modifier = modifier;
+    Index = index;
+    bScalar = bScalar_;
     WriteMask = 0xf0000;
     Swizzle = 0xe40000;
-    unk_28 = unk28;
+    Relative = relative;
 }
 
 // Deletes the index. Invented name.
 CNodeRegister::~CNodeRegister()
 {
-    delete unk_28;
+    delete Relative;
 }
 
 // Copies the register node. Invented name.
@@ -116,13 +118,13 @@ CNode *CNodeRegister::Copy()
     if (!copy) {
         return NULL;
     }
-    copy->unk_10 = unk_10;
-    copy->unk_14 = unk_14;
-    copy->unk_18 = unk_18;
-    copy->unk_1c = unk_1c;
+    copy->RegisterType = RegisterType;
+    copy->Modifier = Modifier;
+    copy->Index = Index;
+    copy->bScalar = bScalar;
     copy->WriteMask = WriteMask;
     copy->Swizzle = Swizzle;
-    if (unk_28 && !(copy->unk_28 = unk_28->Copy())) {
+    if (Relative && !(copy->Relative = Relative->Copy())) {
         delete copy;
         return NULL;
     }
@@ -181,7 +183,7 @@ int CCodeTables::AddValue(CCodeValue *value)
         Values = values;
         ValueCapacity = capacity;
     }
-    if (value && (Variables[value->Variable]->Flags & VARIABLE_LITERAL) && value->unk_4 == -1) {
+    if (value && (Variables[value->Variable]->Flags & VARIABLE_LITERAL) && value->Address == -1) {
         value->Flags |= VALUE_LITERAL;
         if (0.0 == value->Number || 1.0 == value->Number) {
             value->Flags |= VALUE_ZERO_OR_ONE;
@@ -226,13 +228,14 @@ int CCodeTables::AddInstruction(CCodeInstruction *instruction)
 }
 
 // Makes a variable. Returns its number, or -1. Invented name.
-int CCodeTables::AddVariable(int unk0, unsigned int flags, int unk8, unsigned int columns)
+int CCodeTables::AddVariable(const char *name, unsigned int flags, unsigned int registers,
+    unsigned int columns)
 {
     CCodeVariable *variable = new CCodeVariable;
     if (!variable) {
         return -1;
     }
-    if (FAILED(variable->Initialize(unk0, flags, unk8, columns))) {
+    if (FAILED(variable->Initialize(name, flags, registers, columns))) {
         delete variable;
         return -1;
     }
@@ -240,14 +243,14 @@ int CCodeTables::AddVariable(int unk0, unsigned int flags, int unk8, unsigned in
 }
 
 // Makes a value. Returns its number, or -1. Invented name.
-int CCodeTables::AddValue(unsigned int variable, unsigned int unk8, unsigned int unkc,
+int CCodeTables::AddValue(unsigned int variable, unsigned int reg, unsigned int component,
     double number)
 {
     CCodeValue *value = new CCodeValue;
     if (!value) {
         return -1;
     }
-    if (FAILED(value->Initialize(variable, unk8, unkc, number))) {
+    if (FAILED(value->Initialize(variable, reg, component, number))) {
         delete value;
         return -1;
     }

@@ -91,6 +91,13 @@ int CShaderComment::Add(const void *data, unsigned int size, unsigned int flags,
     return S_OK;
 }
 
+// Returns how many words of the code the comment takes: its instruction, its tag and its data.
+// Invented name.
+unsigned int CShaderComment::GetWordCount()
+{
+    return (Size + 3) / 4 + 2;
+}
+
 // Writes the comment as an instruction of a number of words; -1 stands for as many as it needs.
 // Invented name.
 int CShaderComment::Write(unsigned int *code, unsigned int count)

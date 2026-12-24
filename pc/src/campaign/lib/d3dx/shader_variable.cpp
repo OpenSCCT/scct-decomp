@@ -17,24 +17,25 @@ CCodeVariable::~CCodeVariable()
 }
 
 // Sets a variable up. Invented name.
-int CCodeVariable::Initialize(int unk0, unsigned int flags, int unk8, unsigned int columns)
+int CCodeVariable::Initialize(const char *name, unsigned int flags, unsigned int registers,
+    unsigned int columns)
 {
     if (columns > 4) {
         columns = 4;
     }
-    unk_0 = unk0;
+    Name = name;
     Flags = flags;
-    unk_8 = unk8;
+    Registers = registers;
     Columns = columns;
-    unk_10 = 0;
+    FirstRegister = 0;
     unk_14 = 0;
-    unk_18 = -1;
+    Target = -1;
     unk_1c = 0;
-    unk_20 = 0;
-    unk_24 = -1;
-    unk_28 = -1;
-    unk_2c = 0;
-    unk_30 = 0;
+    Writers = NULL;
+    FirstWrite = -1;
+    FirstUse = -1;
+    LastUse = 0;
+    UseCount = 0;
     return S_OK;
 }
 
@@ -44,18 +45,18 @@ int CCodeVariable::Initialize(const CCodeVariable *source)
     if (!source) {
         return E_FAIL;
     }
-    unk_0 = source->unk_0;
+    Name = source->Name;
     Flags = source->Flags;
-    unk_8 = source->unk_8;
+    Registers = source->Registers;
     Columns = source->Columns;
-    unk_10 = source->unk_10;
+    FirstRegister = source->FirstRegister;
     unk_14 = source->unk_14;
-    unk_18 = source->unk_18;
+    Target = source->Target;
     unk_1c = source->unk_1c;
-    unk_20 = source->unk_20;
-    unk_24 = source->unk_24;
-    unk_28 = source->unk_28;
-    unk_2c = source->unk_2c;
-    unk_30 = source->unk_30;
+    Writers = source->Writers;
+    FirstWrite = source->FirstWrite;
+    FirstUse = source->FirstUse;
+    LastUse = source->LastUse;
+    UseCount = source->UseCount;
     return S_OK;
 }

@@ -23020,9 +23020,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc71-o2-unwind.md"
+    },
     "match": {
       "bytes_sha256": "480fded4733840ad35447f8511e2a1641cc11aba17d012e398fae90f439f5ae8",
-      "inputs_sha256": "224465eead7af64e7004b592431e18b2713752576deefc04fc850d4c5409f416"
+      "inputs_sha256": "f9f284653cd11fbbdbbb1657a7ed5b15abe68bf0b269f8e77e45096c550a730c"
     }
   },
   {
@@ -23478,9 +23487,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc71-o2-unwind.md"
+    },
     "match": {
       "bytes_sha256": "2772ce2958d6838796c5bdd3b08dafdc3a98bcaed30f214ba9a7902f1618ff12",
-      "inputs_sha256": "2889b2f8e44843155d3439bc2c63f772c9b95273ce5fab2c0f7836eeab75c953"
+      "inputs_sha256": "e9b53e137e80f58ee964793c6b24d413e9e148f1f34ca865613d3f5f2af328fe"
     }
   },
   {
@@ -25650,6 +25668,69 @@
     }
   },
   {
+    "id": "w-control-destructor-f2a0",
+    "offset": 62112,
+    "size": 100,
+    "inputs": [
+      "src/campaign/window/control_classes.cpp",
+      "src/campaign/window/window.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/core/notify_hook.h",
+      "src/campaign/window/window_api.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/win32/gdi32.h",
+      "src/campaign/window/geometry.h",
+      "src/campaign/window/delegate.h",
+      "src/campaign/window/window_resources.h"
+    ],
+    "rebuilt_symbol": "??1WControl@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/control_classes_71gx.obj src/campaign/window/control_classes.cpp",
+    "identification": "WControl::~WControl: the owner forgets the control.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "__ehhandler$??1WControl@@UAE@XZ": {
+        "va": 285826568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7WControl@@6B@": {
+        "va": 285967408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveItem@?$TArray@PAVWWindow@@@@QAEHABQAVWWindow@@@Z": {
+        "va": 277925312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1WWindow@@UAE@XZ": {
+        "va": 277932928,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "b7f2245259d51996a22e98380c7c4fb557ebf94c146e9ab94641d955bdbde0a0",
+      "inputs_sha256": "c61f00187db5e5d880b23202d5394c4c020b2e0590ed98a1e91f307c1d684e45"
+    }
+  },
+  {
     "id": "delete-record-00f310",
     "offset": 62224,
     "size": 33,
@@ -25683,6 +25764,74 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "w-label-get-window-class-name-f3a0",
+    "offset": 62368,
+    "size": 32,
+    "inputs": [
+      "src/campaign/window/control_classes.cpp",
+      "src/campaign/window/window.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/core/notify_hook.h",
+      "src/campaign/window/window_api.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/win32/gdi32.h",
+      "src/campaign/window/geometry.h",
+      "src/campaign/window/delegate.h",
+      "src/campaign/window/window_resources.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WLabel@@UAEXPAG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/control_classes_71g.obj src/campaign/window/control_classes.cpp",
+    "identification": "made by WINDOW_FUNCTIONS; the class name is the text the function gives, the name of the function that of Versus",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "??_C@_1O@NMMJADMO@?$AAW?$AAL?$AAa?$AAb?$AAe?$AAl?$AA?$AA@": {
+        "va": 285967868,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 281879072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 285965080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 281850064,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "3dc0e6cdf12e704be4578d3b9655de8d0cd84dac81c9d1dd45df6ba6f5894bc0",
+      "inputs_sha256": "74a5393f6bfa43871fc85e99ee60bd083a9a41d9bb1f8403147eed001e724d31"
     }
   },
   {
@@ -25722,6 +25871,133 @@
     }
   },
   {
+    "id": "w-button-get-window-class-name-f490",
+    "offset": 62608,
+    "size": 32,
+    "inputs": [
+      "src/campaign/window/control_classes.cpp",
+      "src/campaign/window/window.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/core/notify_hook.h",
+      "src/campaign/window/window_api.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/win32/gdi32.h",
+      "src/campaign/window/geometry.h",
+      "src/campaign/window/delegate.h",
+      "src/campaign/window/window_resources.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WButton@@UAEXPAG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/control_classes_71g.obj src/campaign/window/control_classes.cpp",
+    "identification": "made by WINDOW_FUNCTIONS; the class name is the text the function gives, the name of the function that of Versus",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "??_C@_1BA@MPDJMGDE@?$AAW?$AAB?$AAu?$AAt?$AAt?$AAo?$AAn?$AA?$AA@": {
+        "va": 285968120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 281879072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 285965080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 281850064,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "5ce455730912d34155fab1a2b04b158c68278f32beaab672ca1da004a6fe35d0",
+      "inputs_sha256": "c80bc7ea5514c245394d77ff1ab4555e8bf46092ed4ec9d5acc08fe878ab2032"
+    }
+  },
+  {
+    "id": "w-button-constructor-f4c0",
+    "offset": 62656,
+    "size": 126,
+    "inputs": [
+      "src/campaign/window/control_classes.cpp",
+      "src/campaign/window/window.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/core/notify_hook.h",
+      "src/campaign/window/window_api.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/win32/gdi32.h",
+      "src/campaign/window/geometry.h",
+      "src/campaign/window/delegate.h",
+      "src/campaign/window/window_resources.h"
+    ],
+    "rebuilt_symbol": "??0WButton@@QAE@PAVWWindow@@HVFDelegate@@P6GJPAUHWND__@@IIJ@Z@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/control_classes_71gx.obj src/campaign/window/control_classes.cpp",
+    "identification": "WButton::WButton",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?SuperProc@WButton@@2P6GJPAUHWND__@@IIJ@ZA": {
+        "va": 288451120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0WControl@@QAE@PAVWWindow@@HP6GJPAUHWND__@@IIJ@Z@Z": {
+        "va": 277934480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7WButton@@6B@": {
+        "va": 285967888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FDelegate@@6B@": {
+        "va": 285965104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "01116b4e2ed776b6ebce2e95f11944fe19f0f1c6899044466737696aa72635ae",
+      "inputs_sha256": "c54a7ac34c71d3b86b2f3437059ad4f003aebeec46584dcb36a6696120fd76e4"
+    }
+  },
+  {
     "id": "delete-record-00f540",
     "offset": 62784,
     "size": 33,
@@ -25758,6 +26034,74 @@
     }
   },
   {
+    "id": "w-cool-button-get-window-class-name-f5d0",
+    "offset": 62928,
+    "size": 32,
+    "inputs": [
+      "src/campaign/window/control_classes.cpp",
+      "src/campaign/window/window.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/core/notify_hook.h",
+      "src/campaign/window/window_api.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/win32/gdi32.h",
+      "src/campaign/window/geometry.h",
+      "src/campaign/window/delegate.h",
+      "src/campaign/window/window_resources.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WCoolButton@@UAEXPAG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/control_classes_71g.obj src/campaign/window/control_classes.cpp",
+    "identification": "made by WINDOW_FUNCTIONS; the class name is the text the function gives, the name of the function that of Versus",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "??_C@_1BI@PCDGPJGD@?$AAW?$AAC?$AAo?$AAo?$AAl?$AAB?$AAu?$AAt?$AAt?$AAo?$AAn?$AA?$AA@": {
+        "va": 285968368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 281879072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 285965080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 281850064,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "7de0810f6516ce66f7cc0252d5510c94928f49191ff70cbb031feca4ed3bbfc9",
+      "inputs_sha256": "4b405362c086b910cfc0c44a3da2b4b38610296b643a4b0cab51e1d4a58e424a"
+    }
+  },
+  {
     "id": "delete-record-00f660",
     "offset": 63072,
     "size": 33,
@@ -25791,6 +26135,74 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "w-edit-get-window-class-name-f6f0",
+    "offset": 63216,
+    "size": 32,
+    "inputs": [
+      "src/campaign/window/control_classes.cpp",
+      "src/campaign/window/window.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/core/notify_hook.h",
+      "src/campaign/window/window_api.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/win32/gdi32.h",
+      "src/campaign/window/geometry.h",
+      "src/campaign/window/delegate.h",
+      "src/campaign/window/window_resources.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WEdit@@UAEXPAG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/control_classes_71g.obj src/campaign/window/control_classes.cpp",
+    "identification": "made by WINDOW_FUNCTIONS; the class name is the text the function gives, the name of the function that of Versus",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "??_C@_1M@CLFNIBOP@?$AAW?$AAE?$AAd?$AAi?$AAt?$AA?$AA@": {
+        "va": 285968628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 281879072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 285965080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 281850064,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "627695835315d8847e4e76b146aa6eef367447047786b2cbf8fed04cf3fd84e0",
+      "inputs_sha256": "4198041ffa7644009751b60a57373c260ded05aa13e7b62c8de56cae204a79e6"
     }
   }
 ]

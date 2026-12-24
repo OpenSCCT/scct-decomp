@@ -13,6 +13,7 @@
 namespace Quazal {
 
 class CallContextRegister;
+class CallerStack;
 class Scheduler;
 
 // What the context's main object knows. Core.cpp names the class; its members' names are invented.
@@ -22,6 +23,7 @@ public:
 
     Scheduler *GetScheduler() const { return m_pScheduler; }
     CallContextRegister *GetCallContextRegister() const { return m_pCallContextRegister; }
+    CallerStack *GetCallerStack() const { return m_pCallerStack; }
 
     static void BeginDispatch();                            // 0x4c1980
     static void EndDispatch();                              // 0x4c1a10
@@ -31,6 +33,8 @@ private:
     unsigned int unk_04;            // +0x04
     Scheduler *m_pScheduler;        // +0x08
     CallContextRegister *m_pCallContextRegister;  // +0x0c
+    unsigned int unk_10;            // +0x10
+    CallerStack *m_pCallerStack;    // +0x14
 };
 
 // The threads that work for a scheduler. The names are invented.

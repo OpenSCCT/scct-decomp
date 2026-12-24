@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "lookup_tables.h"
 /* Disable the CRT's non-standard min/max macros. */
 #ifdef min
 #undef min
@@ -747,14 +748,6 @@ long vorbis_book_codelen(codebook *book,int entry){
    sequential
 */
 
-extern long full_quantlist1[];
-#if 0 /* the library definition; the retail copy is bound instead */
-static long full_quantlist1[]={0,1,2,3,    4,5,6,7, 8,3,6,1};
-#endif
-extern long partial_quantlist1[];
-#if 0 /* the library definition; the retail copy is bound instead */
-static long partial_quantlist1[]={0,7,2};
-#endif
 
 /* no mapping */
 static_codebook test1={
@@ -776,10 +769,6 @@ static_codebook test2={
   full_quantlist1,
   NULL,NULL
 };
-extern float test2_result[];
-#if 0 /* the library definition; the retail copy is bound instead */
-static float test2_result[]={-3,-2,-1,0, 1,2,3,4, 5,0,3,-2};
-#endif
 
 /* linear, full mapping, sequential */
 static_codebook test3={
@@ -790,10 +779,6 @@ static_codebook test3={
   full_quantlist1,
   NULL,NULL
 };
-extern float test3_result[];
-#if 0 /* the library definition; the retail copy is bound instead */
-static float test3_result[]={-3,-5,-6,-6, 1,3,6,10, 5,5,8,6};
-#endif
 
 /* linear, algorithmic mapping, nonsequential */
 static_codebook test4={
@@ -804,18 +789,6 @@ static_codebook test4={
   partial_quantlist1,
   NULL,NULL
 };
-extern float test4_result[];
-#if 0 /* the library definition; the retail copy is bound instead */
-static float test4_result[]={-3,-3,-3, 4,-3,-3, -1,-3,-3,
-                              -3, 4,-3, 4, 4,-3, -1, 4,-3,
-                              -3,-1,-3, 4,-1,-3, -1,-1,-3,
-                              -3,-3, 4, 4,-3, 4, -1,-3, 4,
-                              -3, 4, 4, 4, 4, 4, -1, 4, 4,
-                              -3,-1, 4, 4,-1, 4, -1,-1, 4,
-                              -3,-3,-1, 4,-3,-1, -1,-3,-1,
-                              -3, 4,-1, 4, 4,-1, -1, 4,-1,
-                              -3,-1,-1, 4,-1,-1, -1,-1,-1};
-#endif
 
 /* linear, algorithmic mapping, sequential */
 static_codebook test5={
@@ -826,18 +799,6 @@ static_codebook test5={
   partial_quantlist1,
   NULL,NULL
 };
-extern float test5_result[];
-#if 0 /* the library definition; the retail copy is bound instead */
-static float test5_result[]={-3,-6,-9, 4, 1,-2, -1,-4,-7,
-                              -3, 1,-2, 4, 8, 5, -1, 3, 0,
-                              -3,-4,-7, 4, 3, 0, -1,-2,-5,
-                              -3,-6,-2, 4, 1, 5, -1,-4, 0,
-                              -3, 1, 5, 4, 8,12, -1, 3, 7,
-                              -3,-4, 0, 4, 3, 7, -1,-2, 2,
-                              -3,-6,-7, 4, 1, 0, -1,-4,-5,
-                              -3, 1, 0, 4, 8, 7, -1, 3, 2,
-                              -3,-4,-5, 4, 3, 2, -1,-2,-3};
-#endif
 
 /* run_test, libvorbis 1.0, sharedbook.c */
 void run_test(static_codebook *b,float *comp){

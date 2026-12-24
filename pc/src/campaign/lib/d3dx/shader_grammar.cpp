@@ -1010,7 +1010,7 @@ int CShaderParser::Parse(CShaderTokenizer *tokenizer, unsigned int flags, CNode 
     FunctionCount = 0;
     NextComponent = 0;
     GrammarParser = this;
-    int hr = Tokenizer->SetEndOfLine(1);
+    int hr = Tokenizer->EnterBlock(1);
     if (FAILED(hr)) {
         return hr;
     }
@@ -1018,7 +1018,7 @@ int CShaderParser::Parse(CShaderTokenizer *tokenizer, unsigned int flags, CNode 
     if (ParseGrammar()) {
         bError = 1;
     }
-    hr = Tokenizer->SkipLine();
+    hr = Tokenizer->LeaveBlock();
     if (FAILED(hr)) {
         return hr;
     }

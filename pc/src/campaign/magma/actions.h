@@ -65,6 +65,7 @@ public:
 
     AreaLink &GetLink() { return link; }
     void SetTopLevel(bool value) { topLevel = value; }
+    bool IsTopLevel() const { return topLevel; }
     void SetPriority(unsigned char value) { priority = value; }
 
     AreaLink link;

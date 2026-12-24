@@ -13,6 +13,8 @@ namespace magma {
 // A picture of a package, found by its number.
 class Material : public Object {
 public:
+    DECLARE_MAGMA_POOL(Material)
+
     Material() : textureWidth(0), textureHeight(0) {}
     virtual void Accept(Visitor &visitor) { visitor.VisitMaterial(*this); }
     virtual void Load(Package *package, const char *directory, const char *fileName) = 0;
@@ -20,12 +22,18 @@ public:
     // Takes one default material for another where the picture is missing.
     virtual void ChangeDefaultMaterial(Material *material, Material *previous) = 0;
 
-    virtual int GetFormat() const { return 0; }
-    virtual void OnSlot5(int, int) {}
+    // The picture in the terms of the program.
+    virtual void *GetTexture() const { return 0; }
+    virtual void SetTexture(void *texture, int) {}
 
     Id GetId() const { return id; }
     void SetId(Id value) { id = value; }
     void SetRegion(const Region &value) { region = value; }
+    void SetTextureSize(unsigned short width, unsigned short height)
+    {
+        textureWidth = width;
+        textureHeight = height;
+    }
 
     int GetTextureWidth() const;
     int GetTextureHeight() const;
@@ -44,14 +52,6 @@ public:
     Region region;
     unsigned short textureWidth;
     unsigned short textureHeight;
-};
-
-// The material of the program: a Magma picture shown by one of the engine's.
-class MaterialUnreal : public Material {
-public:
-    DECLARE_MAGMA_POOL(MaterialUnreal)
-
-    virtual void Load(Package *package, const char *directory, const char *fileName);
 };
 
 } // namespace magma

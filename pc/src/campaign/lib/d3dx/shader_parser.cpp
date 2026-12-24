@@ -866,8 +866,8 @@ CNode *CShaderParser::MakeLoop(CNode *first, CNodeExpression *condition, CNode *
 // Drops the rest of the line.
 CNode *CShaderParser::SkipLine()
 {
-    Tokenizer->SetEndOfLine(1);
-    Tokenizer->SkipLine();
+    Tokenizer->EnterBlock(1);
+    Tokenizer->LeaveBlock();
     return NULL;
 }
 

@@ -2,15 +2,6 @@
 #include "havok_base.h"
 #include "singleton.h"
 
-// Constructor of the memory manager. The name is invented.
-hkMemory::hkMemory() : m_referenceCount(1)
-{
-    m_stack.m_current = 0;
-    m_stack.m_remaining = 0;
-    m_stack.m_previous = 0;
-    m_stack.m_base = (char*)-1;
-}
-
 // Sets the area from which short-lived blocks are cut. The name is invented.
 void hkMemory::setStackArea(void* area, int numBytes)
 {

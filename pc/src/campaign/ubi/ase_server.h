@@ -75,6 +75,8 @@ void AseStop();
 int AseStart(int Port, int bHeartbeat, const char *Address, int QueryPort, const char *Game,
     unsigned int KeyLow, unsigned int KeyHigh);
 int AseStart(int Port, int bHeartbeat, const char *Address);
+int AseStart(int Port, int bHeartbeat, const char *Address, int QueryPort);
+int AseStart(int Port, int bHeartbeat);
 void AseWriteServer(const char *Name, const char *GameType, const char *Map, const char *Version,
     int bPassword, int Players, int MaxPlayers);
 void AseWriteRule(const char *Name, const char *Value);

@@ -11,36 +11,36 @@ extern "C" {
 // CEventNameConverter and bGetEventListOffsetAndNbOfEvent are names from an error message. The rest is invented.
 
 // A binary search tree that keeps itself balanced by the level of its nodes.
-template <class T> struct TreeNode {
+template <class T> struct EventNameNode {
     T element;
-    TreeNode *left;
-    TreeNode *right;
+    EventNameNode *left;
+    EventNameNode *right;
     long unk_14;
     long level;
 
-    TreeNode() : left(0), right(0), unk_14(1), level(1) {}
-    // TreeNode::TreeNode: a node that holds a copy of an element (invented name)
-    TreeNode(const T &element, TreeNode *left, TreeNode *right)
+    EventNameNode() : left(0), right(0), unk_14(1), level(1) {}
+    // EventNameNode::EventNameNode: a node that holds a copy of an element (invented name)
+    EventNameNode(const T &element, EventNameNode *left, EventNameNode *right)
         : element(element), left(left), right(right), unk_14(1), level(1) {}
 
-    // TreeNode::operator new: takes the memory of a node from the sound library
+    // EventNameNode::operator new: takes the memory of a node from the sound library
     static void *operator new(unsigned int size) { return SND_fn_pvMallocSnd(size); }
-    // TreeNode::operator delete: gives the memory of a node back
+    // EventNameNode::operator delete: gives the memory of a node back
     static void operator delete(void *memory) { SND_fn_vFreeSnd(memory); }
 };
 
-template <class T> class Tree {
+template <class T> class EventNameTree {
 public:
-    typedef TreeNode<T> Node;
+    typedef EventNameNode<T> Node;
 
-    Tree();
-    ~Tree();
+    EventNameTree();
+    ~EventNameTree();
     int IsFound();
     int IsEmpty();
     void Find(const T &element);
-    // Tree::Insert: adds an element to the tree (invented name)
+    // EventNameTree::Insert: adds an element to the tree (invented name)
     int Insert(const T &element) { return Insert(element, root); }
-    // Tree::Remove: removes an element from the tree (invented name)
+    // EventNameTree::Remove: removes an element from the tree (invented name)
     int Remove(const T &element) { return Remove(element, root); }
     void Clear();
 
@@ -58,8 +58,8 @@ private:
     static Node *RotateLeft(Node *node);
 };
 
-// Tree::RotateRight: lifts the left child above its parent (invented name)
-template <class T> TreeNode<T> *Tree<T>::RotateRight(Node *node)
+// EventNameTree::RotateRight: lifts the left child above its parent (invented name)
+template <class T> EventNameNode<T> *EventNameTree<T>::RotateRight(Node *node)
 {
     Node *child = node->left;
 
@@ -68,8 +68,8 @@ template <class T> TreeNode<T> *Tree<T>::RotateRight(Node *node)
     return child;
 }
 
-// Tree::RotateLeft: lifts the right child above its parent (invented name)
-template <class T> TreeNode<T> *Tree<T>::RotateLeft(Node *node)
+// EventNameTree::RotateLeft: lifts the right child above its parent (invented name)
+template <class T> EventNameNode<T> *EventNameTree<T>::RotateLeft(Node *node)
 {
     Node *child = node->right;
 
@@ -78,16 +78,16 @@ template <class T> TreeNode<T> *Tree<T>::RotateLeft(Node *node)
     return child;
 }
 
-// Tree::Skew: removes a left link between two nodes of one level (invented name)
-template <class T> void Tree<T>::Skew(Node *&link)
+// EventNameTree::Skew: removes a left link between two nodes of one level (invented name)
+template <class T> void EventNameTree<T>::Skew(Node *&link)
 {
     if (link->left->level == link->level) {
         link = RotateRight(link);
     }
 }
 
-// Tree::Split: removes two right links in a row between nodes of one level (invented name)
-template <class T> void Tree<T>::Split(Node *&link)
+// EventNameTree::Split: removes two right links in a row between nodes of one level (invented name)
+template <class T> void EventNameTree<T>::Split(Node *&link)
 {
     if (link->right->right->level == link->level) {
         link = RotateLeft(link);
@@ -95,20 +95,20 @@ template <class T> void Tree<T>::Split(Node *&link)
     }
 }
 
-// Tree::IsFound: whether the last search found an element (invented name)
-template <class T> int Tree<T>::IsFound()
+// EventNameTree::IsFound: whether the last search found an element (invented name)
+template <class T> int EventNameTree<T>::IsFound()
 {
     return cursor != sentinel;
 }
 
-// Tree::IsEmpty: whether the tree has no element (invented name)
-template <class T> int Tree<T>::IsEmpty()
+// EventNameTree::IsEmpty: whether the tree has no element (invented name)
+template <class T> int EventNameTree<T>::IsEmpty()
 {
     return root == sentinel;
 }
 
-// Tree::Free: frees a node with the nodes below it (invented name)
-template <class T> void Tree<T>::Free(Node *node)
+// EventNameTree::Free: frees a node with the nodes below it (invented name)
+template <class T> void EventNameTree<T>::Free(Node *node)
 {
     if (node != sentinel) {
         Free(node->left);
@@ -117,22 +117,22 @@ template <class T> void Tree<T>::Free(Node *node)
     }
 }
 
-// Tree::Clear: removes every element of the tree (invented name)
-template <class T> void Tree<T>::Clear()
+// EventNameTree::Clear: removes every element of the tree (invented name)
+template <class T> void EventNameTree<T>::Clear()
 {
     Free(root);
     root = sentinel;
 }
 
-// Tree::~Tree: frees the nodes and the sentinel (invented name)
-template <class T> Tree<T>::~Tree()
+// EventNameTree::~EventNameTree: frees the nodes and the sentinel (invented name)
+template <class T> EventNameTree<T>::~EventNameTree()
 {
     Free(root);
     delete sentinel;
 }
 
-// Tree::Insert: adds an element below a link and balances the tree (invented name)
-template <class T> int Tree<T>::Insert(const T &element, Node *&link)
+// EventNameTree::Insert: adds an element below a link and balances the tree (invented name)
+template <class T> int EventNameTree<T>::Insert(const T &element, Node *&link)
 {
     if (link == sentinel) {
         link = new Node(element, sentinel, sentinel);
@@ -150,8 +150,8 @@ template <class T> int Tree<T>::Insert(const T &element, Node *&link)
     return 1;
 }
 
-// Tree::Remove: removes an element below a link and balances the tree (invented name)
-template <class T> int Tree<T>::Remove(const T &element, Node *&link)
+// EventNameTree::Remove: removes an element below a link and balances the tree (invented name)
+template <class T> int EventNameTree<T>::Remove(const T &element, Node *&link)
 {
     static int removed;
     static Node *deleted;
@@ -222,7 +222,7 @@ public:
     int IsEmpty() { return names.IsEmpty(); }
 
 private:
-    Tree<EventName> names;
+    EventNameTree<EventName> names;
 
     int bOpenEventTable(const char *file_name, SndFile *file);
     int bGetEventListOffsetAndNbOfEvent(SndFile file, const char *map, unsigned long *count,

@@ -159,6 +159,18 @@ int AseStart(int Port, int bHeartbeat, const char *Address)
     return AseStart(Port, bHeartbeat, Address, 0, 0, 0, 0);
 }
 
+// AseStart: the form without a game name.
+int AseStart(int Port, int bHeartbeat, const char *Address, int QueryPort)
+{
+    return AseStart(Port, bHeartbeat, Address, QueryPort, 0, 0, 0);
+}
+
+// AseStart: the form without an address.
+int AseStart(int Port, int bHeartbeat)
+{
+    return AseStart(Port, bHeartbeat, 0, 0, 0, 0, 0);
+}
+
 enum { ASE_MAX_DIGITS = 16 };
 
 // WriteNumber: writes a number in decimal and returns its length.

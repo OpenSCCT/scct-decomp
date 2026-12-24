@@ -13,7 +13,5 @@ inline void AddUsedMesh(UStaticMesh *Mesh, TArray<UStaticMesh *> &Meshes)
         Meshes.AddUniqueItem(Used);
     }
 }
-// Adds the mesh of a part to the list. Returns whether the part has a mesh; the name is invented.         0x2ee990
-UBOOL AddPartMesh(const FsPartInfo &Part, TArray<UStaticMesh *> &Meshes);
 
 #endif // CAMPAIGN_GAME_OBJECTS_PART_MESHES_H

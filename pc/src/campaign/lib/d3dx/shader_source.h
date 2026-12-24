@@ -6,8 +6,8 @@
 
 #include "shader_nodes.h"
 
-struct MemoryBlock {
-    MemoryBlock *Next;
+struct ShaderMemoryBlock {
+    ShaderMemoryBlock *Next;
 };
 
 // Memory that lives until its owner goes.
@@ -18,7 +18,7 @@ public:
     void *Allocate(unsigned int size);  // 0x684e57
     void Free(void *data);              // 0x684e79
 
-    MemoryBlock *First;
+    ShaderMemoryBlock *First;
 };
 
 struct ShaderMessage {

@@ -5,6 +5,26 @@
 #include "dynamic_light.h"
 #include "helicopter.h"
 
+// AEHelicopter::Tick: overrides the virtual function in slot 44. The ground shakes near the helicopter. When it
+// shall move smoothly it swings to and fro.
+UBOOL AEHelicopter::Tick(FLOAT DeltaTime, ELevelTick TickType)
+{
+    if (!AEGameplayObject::Tick(DeltaTime, TickType))
+        return 0;
+    if (Level)
+        Level->DistantRumble(Location, 1600.0f, 0.6f, 0.35f);
+    if (!ShowSmoothMovement)
+        return 0;
+    static FLOAT SwingTime = 0;
+    static FVector Middle = Location;
+    SwingTime += DeltaTime;
+    FLOAT Swing = appSin(SwingTime);
+    FCheckResult Hit(1.0f);
+    XLevel->FarMoveActor(this, Middle + FVector(1.0f, 0, 0) * Swing * 200.0f, 0, 0, 1);
+    XLevel->MoveActor(this, GDefaultVector, FRotator(0, 0, Swing * -12000.0f), Hit);
+    return 1;
+}
+
 // AEHelicopter::UpdatePart: puts one part in its place and makes it when it is missing.
 void AEHelicopter::UpdatePart(AEGameplayObject **part, const FsPartInfo &info)
 {

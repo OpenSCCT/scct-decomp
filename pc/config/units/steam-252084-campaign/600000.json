@@ -7312,9 +7312,16 @@
       }
     },
     "identification": "Indexed circular list destructor releases each node followed by its sentinel. The full compiler contribution includes two trailing alignment NOPs after the return. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. SentinelCleanupList is an analyst-invented local name for the wrapper holding the sentinel link.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "0225f12b01cd70ee099ebb4bb2407933ff1909dc14cb58a0dc67bdd174d919c1",
-      "inputs_sha256": "c41a1f49d89c3dd90d492a2f9f7392910e49677ab0d82bec0ba775f62aca74ef"
+      "inputs_sha256": "27d0d0ec548e340f316ec8254f6e8ef55f57e596da3a8f8caa454fae63dc40d5"
     }
   },
   {
@@ -7982,8 +7989,8 @@
     ],
     "rebuilt_symbol": "??_GclExtalloc_Override_Baseclass@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/rsa_cipher_6x.obj src/campaign/ubi/rsa_cipher.cpp",
-    "identification": "clExtalloc_Override_Baseclass::deleting destructor: Deleting destructor of clExtalloc_Override_Baseclass, which the compiler emits for its virtual destructor. The same code as Versus 0x23f750 (versus-cl-extalloc-scalar-deleting-destructor-copy-23f750). Class and function names are invented unless the type information of the program has them.",
+    "build_command": "cl /nologo /O2 /Gy /GX /Yccrypto.h /Fplocal/ubi_rsa_cipher.pch /c /Folocal/rsa_cipher_6gxyccryptohfplocalubi_rsa_cipherpch.obj src/campaign/ubi/rsa_cipher.cpp",
+    "identification": "Deleting destructor of clExtalloc_Override_Baseclass, which the compiler emits for its virtual destructor.",
     "system_headers": {
       "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
       "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
@@ -8000,9 +8007,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "e794c6c0bd8bed0521d1ae4e8edf08a690be0cfc75dc6e312b60665e6a28b434",
-      "inputs_sha256": "f82b72c0821a9c97bc045f0370538d5a1088e3d927f318ec0b6635e2098b976a"
+      "inputs_sha256": "ec58c6e29d4bc9ffc6008449e6f27577550f60aa44eed26a983294e7a5cc44e7"
     }
   },
   {
@@ -8227,9 +8242,16 @@
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_range_helpers.obj src/campaign/ubi/tree_range_helpers.c",
     "identification": "Direct call at RVA 0x601b32 in the independently delineated retail function at RVA 0x601b00. The complete 13-byte function copies one word and returns the output pointer.",
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "9c375493fe6e8516cd7ebdc429fa91c81045e81d62b4225dc8b83f1e3b160f39",
-      "inputs_sha256": "e6aaa5fc388765cff1d0ad7936b82a00af5eb4da040a8c58479676d3f0ca0892"
+      "inputs_sha256": "e028f09c634116710c856d54c11c13383f4098c402719785c9daefe1055c299f"
     }
   },
   {
@@ -8534,9 +8556,16 @@
       }
     },
     "identification": "Direct call at retail VA 0x10f01bd4. Frees the right subtree recursively and walks the left branch until null. The local type name EraseBranchNode is an analyst-invented label for the linked node traversed while clearing tree branches.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "41fc2bfe5a2352563f5b7c9f9b41c0ccd5ae654e7c51596bec30351d5108e33e",
-      "inputs_sha256": "fda24a5e87c74239ccb1acca1f233c594c29916077b6bd6dc3b56b51fef04727"
+      "inputs_sha256": "71e0284d4f64e69e9b43d3d8e8f2f0010f462c6ad58fc4285a0081097b23156b"
     }
   },
   {
@@ -9058,9 +9087,16 @@
       }
     },
     "identification": "Direct call at retail VA 0x10f01f64. Frees the right subtree recursively and walks the left branch until null. The local type name EraseBranchNode is an analyst-invented label for the linked node traversed while clearing tree branches.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "faf5ad47977db1af16c20c9b184d012d1217a97c4bad7f14a36cda2830ad6219",
-      "inputs_sha256": "524db4536bd395e9e1ddffcba095f4c0c513492b165a407dbc3147c8a7974f9f"
+      "inputs_sha256": "f4b151000eb7fa4b81abaa7b25c42c18653f01bf5c4a4616ca99a9688e0a0eef"
     }
   },
   {
@@ -9407,6 +9443,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -9440,9 +9477,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "79c507f5dc01271dd9e93d5633aabf0169a830914b9428fa3da7182a50f6f260",
-      "inputs_sha256": "0e9f17dc2059d107cabca7b430bde4751a03ae915fa4ae603522be3f6c588db0"
+      "inputs_sha256": "ed9bb38a11ebb7e70cc33d3e55f860104e620372ee38620bf9df80a233ba054c"
     }
   },
   {
@@ -9485,6 +9531,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -9518,9 +9565,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "d9ea952053b90525e26a6834b95261b59fa5c02e8fa58dd6d9e8680da5592f24",
-      "inputs_sha256": "8817d2faeaada702503eeb811e5e9045ed1bb667f123408c77362b6c613b3c8c"
+      "inputs_sha256": "d793c26b7c278b38e05ee8fb9b40fc319bbbd910cff24eb6a2993a0a6d72f054"
     }
   },
   {
@@ -9563,6 +9619,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -9596,9 +9653,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "05e3d945330541d07bd20c0fdddaf195365e4256141be9ef00e97070fd092876",
-      "inputs_sha256": "8ccc49cb72bedc90da45b70f3c967217da89b8162d925fa26924f789ae906f9a"
+      "inputs_sha256": "960d0408ffff4850baa03e60a73f4cb159722cd4bf4d88503d82a8ac66cd5a5b"
     }
   },
   {
@@ -10241,6 +10307,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -10282,9 +10349,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "da57dafd1a264bb62ad846f77080745381f13ada526287f2a9c7b2b7625ff2f6",
-      "inputs_sha256": "4a053004508454b982aa2b7547044501f7801108e64fe9d41f3a6862d59370ee"
+      "inputs_sha256": "61a6dea29d7f0cf7b663b3d0c6e96b086d39b3dde066411d64a6d3a7377cf4db"
     }
   },
   {
@@ -10457,6 +10533,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -10490,9 +10567,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "6b6f1fded5c67c7a2fd98433f8accb64aa92afe9dad2bc87f40116474e397d5d",
-      "inputs_sha256": "9153cdec51ba9e87b48b60c56a3486babcb653dfa7bf496c5ec180a4449076ee"
+      "inputs_sha256": "cbe5bd35cb668ed06a76a4268d85c1ce3219dd17369d550e5f4cfa31f2e5ef46"
     }
   },
   {
@@ -10625,6 +10711,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -10662,9 +10749,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "9379bb3dcfe4b6e0602660f0bee5a2b587bb6434ec57e993e14361d3252e27ad",
-      "inputs_sha256": "0b101ca8f816b40214cb275dca59d7f37b1c00e0b0ee0658101417d79ed43751"
+      "inputs_sha256": "c9be1c377d2f8eb073afe0235e33ac0e3e3b64393fc00e90aa05aed677d6b23a"
     }
   },
   {
@@ -10707,6 +10803,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -10740,9 +10837,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "924c194953ee32de2a1211a3df917fb0b6ad44876ab2e529ebe6fc9176ce7218",
-      "inputs_sha256": "7ce0f6941935a5a89a27d74bae365383ffbe026e1c0dfdf30bb983e88fa2d5b5"
+      "inputs_sha256": "a640ede93e80a12ce76ff2755a08bbcc8d140d1fc2eb845c54c64d60ea78f8ee"
     }
   },
   {
@@ -11223,6 +11329,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -11256,9 +11363,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "6ad8165bf162eafcc698178d1e1f21ec87fc17fc8abb8593eb41acf516258659",
-      "inputs_sha256": "63e6578e60904da0360960e36a0b44a6e9127a6c09dc2cf90d13dd4a3d42c806"
+      "inputs_sha256": "fa236a68111848cd8b508f334bfd79c8e45e1c068a2084159d7b12e3676e85bb"
     }
   },
   {
@@ -11301,6 +11417,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -11334,9 +11451,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "a922b17f6c64703d89334a900539f7518b1f1b59db7dae67e1bb06a26c7dd726",
-      "inputs_sha256": "b2185d34f829224271b38edaad16a1f669453213d5f3dc1af6dc1513c0cfa217"
+      "inputs_sha256": "fc9ca64bc0d0e39d0f0fe988b357f39a94ce19bdc63d6c45c21d50bd5677ae40"
     }
   },
   {
@@ -11844,6 +11970,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -11876,9 +12003,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "ea03d5eecd756c9825ea6a2340e3fa4833e02948575e0b94d9770311f67ecda4",
-      "inputs_sha256": "c6a1a39171259d12ad55e926274602cd57fad3ed2c84051152dc841a3d2f3af1"
+      "inputs_sha256": "205681169e58007a70e8f8a657b4c0995c31ec273984d96a81488cbf75b7ad71"
     }
   },
   {
@@ -12770,6 +12906,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -12803,9 +12940,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "c457d4af9d8dcde31d8efb58799397c5154bb8909468088a3a9010c4f131921d",
-      "inputs_sha256": "f08196f6201bfa185c4c03db9373c1abc4d812eedd8c6d5a65ee23ddfe531223"
+      "inputs_sha256": "4697eb651838be96d2b7256a3181396e5ec024145a085fe0e7596d2ecdcc8676"
     }
   },
   {
@@ -12875,6 +13021,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -12908,9 +13055,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "ec7d2aa54ab353ae3e298f2752ca2bce4eae1ebdb8c1ddeefde03cd044576859",
-      "inputs_sha256": "7d157e6a07f923d0c46ceceeb0da6e74018c4a84cf18e83e5f5d36a72d7a9359"
+      "inputs_sha256": "91d6b752f745f883c35b564e9339da13e93c66b661aacb0deff2fa838782e08d"
     }
   },
   {
@@ -12997,6 +13153,89 @@
     }
   },
   {
+    "id": "shared-pointer-base-destructor-604280",
+    "offset": 6308480,
+    "size": 1,
+    "inputs": [
+      "src/campaign/ubi/algorithm_answers.cpp",
+      "src/campaign/ubi/call_stl.h",
+      "src/campaign/lib/stlport/stlport_list.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/ubi/services.h",
+      "src/campaign/ubi/ubi_callbacks.h",
+      "src/campaign/ubi/cl_extalloc.h",
+      "src/campaign/ubi/message_data.h",
+      "src/campaign/ubi/ubi_string.h",
+      "src/campaign/ubi/stl.h",
+      "src/campaign/lib/stlport/stlport_string.h",
+      "src/campaign/lib/stlport/stlport_vector.h",
+      "src/campaign/ubi/pointer_list.h",
+      "src/campaign/ubi/data_classes.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/ladder_request.h",
+      "src/campaign/ubi/ladder_results.h",
+      "src/campaign/ubi/text_stl.h",
+      "src/campaign/lib/stlport/vector_members.h",
+      "src/campaign/ubi/service_proxy.h",
+      "src/campaign/ubi/connection.h",
+      "src/campaign/ubi/connect_elem.h",
+      "src/campaign/ubi/cl_message_queue.h",
+      "src/campaign/ubi/cl_message.h",
+      "src/campaign/ubi/message_types.h",
+      "src/campaign/ubi/data_serialize.h",
+      "src/campaign/ubi/data_list.h",
+      "src/campaign/ubi/data_text.h",
+      "src/campaign/ubi/datagram_socket.h",
+      "src/campaign/ubi/socket.h",
+      "src/campaign/core/windows_sockets.h",
+      "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
+      "src/campaign/ubi/message_keys.h",
+      "src/campaign/ubi/rsa_keys.h",
+      "src/campaign/ubi/tcp_protocol.h",
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/proxy_connection.h",
+      "src/campaign/ubi/elapsed_clock.h",
+      "src/campaign/ubi/shared_pointer.h"
+    ],
+    "rebuilt_symbol": "??1?$SharedPointerBase@VclDataList@@@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/algorithm_answers_6gxgz.obj src/campaign/ubi/algorithm_answers.cpp",
+    "identification": "SharedPointerBase::~SharedPointerBase: Class and function names are invented unless the type information of the program has them.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
+    "match": {
+      "bytes_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "inputs_sha256": "1675057e6e629c13a08f8a9c7a1afa0f0f6f7bf317b8528bd6b6137a6981df39"
+    }
+  },
+  {
     "id": "copy-word-6042a0",
     "offset": 6308512,
     "size": 13,
@@ -13009,9 +13248,16 @@
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_range_helpers.obj src/campaign/ubi/tree_range_helpers.c",
     "identification": "Direct call at RVA 0x603c31 in the independently delineated retail function at RVA 0x603be0. The complete 13-byte function copies one word and returns the output pointer.",
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "9c375493fe6e8516cd7ebdc429fa91c81045e81d62b4225dc8b83f1e3b160f39",
-      "inputs_sha256": "e422b040bd1fed1078b62dc3d9da83835d71f67abe033feef3695e03b92f78fa"
+      "inputs_sha256": "904e16df213e3031328630b391aa1f9a27af516c5825abb5fec125aee48239dc"
     }
   },
   {
@@ -13054,6 +13300,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -13087,9 +13334,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "cbe704dbaa34a00fa79823f731af61ed2c24bf0519d74529228533836b81e893",
-      "inputs_sha256": "96243cc0a4be4ad3e29b6642cc692512bbfc1befbea42f48698de5c83d5a9992"
+      "inputs_sha256": "3702f5a94c69cd6220e2775b3af9e1e4d5e7c7e7f3fae3c1f1d01286da3ba6c3"
     }
   },
   {
@@ -13131,9 +13387,16 @@
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/tree_range_helpers.obj src/campaign/ubi/tree_range_helpers.c",
     "identification": "Direct call at RVA 0x603fd1 in the independently delineated retail function at RVA 0x603f80. The complete 13-byte function copies one word and returns the output pointer.",
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "9c375493fe6e8516cd7ebdc429fa91c81045e81d62b4225dc8b83f1e3b160f39",
-      "inputs_sha256": "f070c1b92ee376ade47bd62aab900f8f93c3fac4e44156dcd85f7c5f2cae24a7"
+      "inputs_sha256": "f54b036e5e6603da37cf516568a2799df0c417964611a95996df3183df65a122"
     }
   },
   {
@@ -13176,6 +13439,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -13213,9 +13477,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "4f26ab89fc14990455ef3789cfdb77f9af96738413a65e57b5afb032c4567864",
-      "inputs_sha256": "fbfc4977458bf6e1f0f59c19cbe3c41791c5d10d61b6a016e4b3857496746ce7"
+      "inputs_sha256": "33248206a414762ffeff217b98d2c70d4538d06ae62b6de1568fac08e3615af5"
     }
   },
   {
@@ -13258,6 +13531,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -13291,9 +13565,100 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "3c9043be8cbe9c318bac1531f64f659461cf44cd9014290167eda6bd5619eb75",
-      "inputs_sha256": "bc5fe4d1b8f411960af3e80aaa8ba8f90bf657459b449cae45345cfb7a0b31ab"
+      "inputs_sha256": "77e98fc3e69c4ddb06419afdd9c01ee816b0ffd7bfbc0000b6864274b6a59773"
+    }
+  },
+  {
+    "id": "allocator-destructor-604380",
+    "offset": 6308736,
+    "size": 1,
+    "inputs": [
+      "src/campaign/ubi/services_client.cpp",
+      "src/campaign/ubi/services.h",
+      "src/campaign/ubi/ubi_callbacks.h",
+      "src/campaign/ubi/cl_extalloc.h",
+      "src/campaign/ubi/allocation.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/message_data.h",
+      "src/campaign/ubi/ubi_string.h",
+      "src/campaign/ubi/stl.h",
+      "src/campaign/lib/stlport/stlport_list.h",
+      "src/campaign/lib/stlport/stlport_string.h",
+      "src/campaign/lib/stlport/stlport_vector.h",
+      "src/campaign/ubi/pointer_list.h",
+      "src/campaign/ubi/data_classes.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/ladder_request.h",
+      "src/campaign/ubi/ladder_results.h",
+      "src/campaign/ubi/text_stl.h",
+      "src/campaign/lib/stlport/vector_members.h",
+      "src/campaign/ubi/service_proxy.h",
+      "src/campaign/ubi/connection.h",
+      "src/campaign/ubi/connect_elem.h",
+      "src/campaign/ubi/cl_message_queue.h",
+      "src/campaign/ubi/cl_message.h",
+      "src/campaign/ubi/message_types.h",
+      "src/campaign/ubi/data_serialize.h",
+      "src/campaign/ubi/data_list.h",
+      "src/campaign/ubi/data_text.h",
+      "src/campaign/ubi/datagram_socket.h",
+      "src/campaign/ubi/socket.h",
+      "src/campaign/core/windows_sockets.h",
+      "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
+      "src/campaign/ubi/message_keys.h",
+      "src/campaign/ubi/rsa_keys.h",
+      "src/campaign/ubi/tcp_protocol.h",
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/proxy_connection.h",
+      "src/campaign/ubi/elapsed_clock.h",
+      "src/campaign/ubi/shared_pointer.h"
+    ],
+    "rebuilt_symbol": "??1?$Allocator@VAlgorithmCall@@@ExtAlloc@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/services_client_6xgz.obj src/campaign/ubi/services_client.cpp",
+    "identification": "Allocator::~Allocator: Class and function names are invented unless the type information of the program has them.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
+    "match": {
+      "bytes_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "inputs_sha256": "e1b62d64b85abe292122dcb2a541fc2a0ee568acc55eede86fcf44181bc91ea9"
     }
   },
   {
@@ -13369,9 +13734,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "8ee43ab315e69e4d9b17566384b02146d58b4bc53fe559f522481114a1f37b64",
-      "inputs_sha256": "cac06145270e92fe5846948e3537950ae21ec16daaa9b00a72bfaccbc5568ef7"
+      "inputs_sha256": "36e9e3de08ea21d0bf8794deef48b261e5b5f6873bbff7d1c343af248cdff63e"
     }
   },
   {
@@ -13414,6 +13788,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -13447,9 +13822,100 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "9bb3e3a874e5a33281654b0f9629032a990db7bd063aad14f0ed66a830be1dd2",
-      "inputs_sha256": "87e1f10bbd53bcd1c01ebd3ab7deaac8e3eb6ff156627f9ea0578f58335cce54"
+      "inputs_sha256": "5eea5ab8dc58b1fad4034a5636dbc6b0f5f7199094ad1b88ced0734b531eddf5"
+    }
+  },
+  {
+    "id": "stlp-alloc-proxy-destructor-604400",
+    "offset": 6308864,
+    "size": 1,
+    "inputs": [
+      "src/campaign/ubi/services_client.cpp",
+      "src/campaign/ubi/services.h",
+      "src/campaign/ubi/ubi_callbacks.h",
+      "src/campaign/ubi/cl_extalloc.h",
+      "src/campaign/ubi/allocation.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/message_data.h",
+      "src/campaign/ubi/ubi_string.h",
+      "src/campaign/ubi/stl.h",
+      "src/campaign/lib/stlport/stlport_list.h",
+      "src/campaign/lib/stlport/stlport_string.h",
+      "src/campaign/lib/stlport/stlport_vector.h",
+      "src/campaign/ubi/pointer_list.h",
+      "src/campaign/ubi/data_classes.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/ladder_request.h",
+      "src/campaign/ubi/ladder_results.h",
+      "src/campaign/ubi/text_stl.h",
+      "src/campaign/lib/stlport/vector_members.h",
+      "src/campaign/ubi/service_proxy.h",
+      "src/campaign/ubi/connection.h",
+      "src/campaign/ubi/connect_elem.h",
+      "src/campaign/ubi/cl_message_queue.h",
+      "src/campaign/ubi/cl_message.h",
+      "src/campaign/ubi/message_types.h",
+      "src/campaign/ubi/data_serialize.h",
+      "src/campaign/ubi/data_list.h",
+      "src/campaign/ubi/data_text.h",
+      "src/campaign/ubi/datagram_socket.h",
+      "src/campaign/ubi/socket.h",
+      "src/campaign/core/windows_sockets.h",
+      "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
+      "src/campaign/ubi/message_keys.h",
+      "src/campaign/ubi/rsa_keys.h",
+      "src/campaign/ubi/tcp_protocol.h",
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/proxy_connection.h",
+      "src/campaign/ubi/elapsed_clock.h",
+      "src/campaign/ubi/shared_pointer.h"
+    ],
+    "rebuilt_symbol": "??1?$_STLP_alloc_proxy@PAU?$_List_node@VAlgorithmCall@@@_STL@@U12@V?$Allocator@U?$_List_node@VAlgorithmCall@@@_STL@@@ExtAlloc@@@_STL@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/services_client_6xgz.obj src/campaign/ubi/services_client.cpp",
+    "identification": "_STLP_alloc_proxy::~_STLP_alloc_proxy: Destructor of _STLP_alloc_proxy as the compiler generates it from the members and bases. Class and function names are invented unless the type information of the program has them.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
+    "match": {
+      "bytes_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "inputs_sha256": "ccc98f41713c69ab6f92fe45817b7e9c7c7604ceecc77cee8b8cf8a92ddad169"
     }
   },
   {
@@ -13547,6 +14013,88 @@
     }
   },
   {
+    "id": "allocator-destructor-604470",
+    "offset": 6308976,
+    "size": 1,
+    "inputs": [
+      "src/campaign/ubi/services_client.cpp",
+      "src/campaign/ubi/services.h",
+      "src/campaign/ubi/ubi_callbacks.h",
+      "src/campaign/ubi/cl_extalloc.h",
+      "src/campaign/ubi/allocation.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/message_data.h",
+      "src/campaign/ubi/ubi_string.h",
+      "src/campaign/ubi/stl.h",
+      "src/campaign/lib/stlport/stlport_list.h",
+      "src/campaign/lib/stlport/stlport_string.h",
+      "src/campaign/lib/stlport/stlport_vector.h",
+      "src/campaign/ubi/pointer_list.h",
+      "src/campaign/ubi/data_classes.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/ladder_request.h",
+      "src/campaign/ubi/ladder_results.h",
+      "src/campaign/ubi/text_stl.h",
+      "src/campaign/lib/stlport/vector_members.h",
+      "src/campaign/ubi/service_proxy.h",
+      "src/campaign/ubi/connection.h",
+      "src/campaign/ubi/connect_elem.h",
+      "src/campaign/ubi/cl_message_queue.h",
+      "src/campaign/ubi/cl_message.h",
+      "src/campaign/ubi/message_types.h",
+      "src/campaign/ubi/data_serialize.h",
+      "src/campaign/ubi/data_list.h",
+      "src/campaign/ubi/data_text.h",
+      "src/campaign/ubi/datagram_socket.h",
+      "src/campaign/ubi/socket.h",
+      "src/campaign/core/windows_sockets.h",
+      "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
+      "src/campaign/ubi/message_keys.h",
+      "src/campaign/ubi/rsa_keys.h",
+      "src/campaign/ubi/tcp_protocol.h",
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/proxy_connection.h",
+      "src/campaign/ubi/elapsed_clock.h",
+      "src/campaign/ubi/shared_pointer.h"
+    ],
+    "rebuilt_symbol": "??1?$Allocator@U?$pair@$$CBII@_STL@@@ExtAlloc@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/services_client_6xgz.obj src/campaign/ubi/services_client.cpp",
+    "identification": "Allocator::~Allocator: Class and function names are invented unless the type information of the program has them.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
+    "match": {
+      "bytes_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "inputs_sha256": "fee88447a4d90e63b29380398e8553de6a1d6f130b52d74fb120b3f8e8d0e47a"
+    }
+  },
+  {
     "id": "list-base-constructor-604480",
     "offset": 6308992,
     "size": 35,
@@ -13586,6 +14134,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -13623,9 +14172,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "13d49e3e5257a81832651700907afd06b772d3673660cdea5608616aec525c56",
-      "inputs_sha256": "8b01c67ffaf7f1c15a62641bfeb3a314228fc20aa127374d705daca2aa1f58a8"
+      "inputs_sha256": "0ccd1b58770884f0252018800a045f04ca1bc61c43666e137e1b3369176ee12e"
     }
   },
   {
@@ -13692,6 +14250,88 @@
     }
   },
   {
+    "id": "allocator-destructor-604500",
+    "offset": 6309120,
+    "size": 1,
+    "inputs": [
+      "src/campaign/ubi/services_client.cpp",
+      "src/campaign/ubi/services.h",
+      "src/campaign/ubi/ubi_callbacks.h",
+      "src/campaign/ubi/cl_extalloc.h",
+      "src/campaign/ubi/allocation.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/message_data.h",
+      "src/campaign/ubi/ubi_string.h",
+      "src/campaign/ubi/stl.h",
+      "src/campaign/lib/stlport/stlport_list.h",
+      "src/campaign/lib/stlport/stlport_string.h",
+      "src/campaign/lib/stlport/stlport_vector.h",
+      "src/campaign/ubi/pointer_list.h",
+      "src/campaign/ubi/data_classes.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/ladder_request.h",
+      "src/campaign/ubi/ladder_results.h",
+      "src/campaign/ubi/text_stl.h",
+      "src/campaign/lib/stlport/vector_members.h",
+      "src/campaign/ubi/service_proxy.h",
+      "src/campaign/ubi/connection.h",
+      "src/campaign/ubi/connect_elem.h",
+      "src/campaign/ubi/cl_message_queue.h",
+      "src/campaign/ubi/cl_message.h",
+      "src/campaign/ubi/message_types.h",
+      "src/campaign/ubi/data_serialize.h",
+      "src/campaign/ubi/data_list.h",
+      "src/campaign/ubi/data_text.h",
+      "src/campaign/ubi/datagram_socket.h",
+      "src/campaign/ubi/socket.h",
+      "src/campaign/core/windows_sockets.h",
+      "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
+      "src/campaign/ubi/message_keys.h",
+      "src/campaign/ubi/rsa_keys.h",
+      "src/campaign/ubi/tcp_protocol.h",
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/proxy_connection.h",
+      "src/campaign/ubi/elapsed_clock.h",
+      "src/campaign/ubi/shared_pointer.h"
+    ],
+    "rebuilt_symbol": "??1?$Allocator@U?$pair@$$CBIVAlgorithmCall@@@_STL@@@ExtAlloc@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/services_client_6xgz.obj src/campaign/ubi/services_client.cpp",
+    "identification": "Allocator::~Allocator: Class and function names are invented unless the type information of the program has them.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
+    "match": {
+      "bytes_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "inputs_sha256": "d74337139167d5583b1af9eb043ee652a47a867f11826b64248669de16571cef"
+    }
+  },
+  {
     "id": "stlp-alloc-proxy-constructor-604510",
     "offset": 6309136,
     "size": 11,
@@ -13731,6 +14371,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -13743,7 +14384,7 @@
     "rebuilt_symbol": "??0?$_STLP_alloc_proxy@PAU?$_List_node@VAlgorithmCall@@@_STL@@U12@V?$Allocator@U?$_List_node@VAlgorithmCall@@@_STL@@@ExtAlloc@@@_STL@@QAE@ABV?$Allocator@U?$_List_node@VAlgorithmCall@@@_STL@@@ExtAlloc@@PAU?$_List_node@VAlgorithmCall@@@1@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/services_client_6gxgz.obj src/campaign/ubi/services_client.cpp",
-    "identification": "_STLP_alloc_proxy::_STLP_alloc_proxy: The same code as Versus 0x275920 (versus-ubi-config-tree-insert-unique-hint). Class and function names are invented unless the type information of the program has them.",
+    "identification": "_STLP_alloc_proxy::_STLP_alloc_proxy: Class and function names are invented unless the type information of the program has them.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -13758,9 +14399,18 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "3fa318550366b41a29ef33e6da57566a7a0c4da3c67bbdc6af35b122a798fca6",
-      "inputs_sha256": "c2b13d0aff988413d19f30e3ef91240ef9e39a3ec70bffae01b682e6fdd5c43e"
+      "inputs_sha256": "5fa83ecceb0cc00d57a8810280f3812fd805dca997bd353561f6ec0ffad6964a"
     }
   },
   {
@@ -13785,9 +14435,16 @@
       }
     },
     "identification": "Direct call at retail VA 0x10f0263d. Frees the right subtree recursively and walks the left branch until null. The local type name EraseBranchNode is an analyst-invented label for the linked node traversed while clearing tree branches.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "9de006959246450ad18d98c676c481f01c3f45dc192554dbc11b99fb7d5889c7",
-      "inputs_sha256": "d06f0255b3ca11d08f19d3dbc623fa3d33010a2b071f58b66d0707237c9bc8b6"
+      "inputs_sha256": "f43597bd295a4f9cd752bd345211b84e75fecca5020b1917d1160d7408269fdf"
     }
   },
   {
@@ -13812,9 +14469,16 @@
       }
     },
     "identification": "Direct call at retail VA 0x10f026cd. Frees the right subtree recursively and walks the left branch until null. The local type name EraseBranchNode is an analyst-invented label for the linked node traversed while clearing tree branches.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "3432aca00fb948d16268f703aa163da30ce551bac38ca5d0c2bc67ef401add89",
-      "inputs_sha256": "3d727557444c9149b118f9ac832988d01be0ca13691df19e4f4b38ca0de63049"
+      "inputs_sha256": "8bf13171ee670489849491edccbd46f04df5e774a781fa75de7d0a50dacb3f68"
     }
   },
   {
@@ -13839,9 +14503,16 @@
       }
     },
     "identification": "Direct call at retail VA 0x10f022fd. Frees the right subtree recursively and walks the left branch until null. The local type name EraseBranchNode is an analyst-invented label for the linked node traversed while clearing tree branches.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "c668bdb4b73c698e45bc2ee14938d6b0a2fbdfca28beef428c60f4db69c3354a",
-      "inputs_sha256": "ec6eb82d0fa92193af555309ee2296d708e25ae932867feead65c8a2baef5258"
+      "inputs_sha256": "d35741c9a200463c2d5ccd4c5c40593480b884fdd3bda2c5a8fd553b3b2e30e1"
     }
   },
   {
@@ -13884,6 +14555,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -13920,9 +14592,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "1f7e131a178902c6fa061f3116e4229fa34d8297a7206bdf7a25a59c045219c8",
-      "inputs_sha256": "903c2e05c0cc8e729aea64efe9f9e22b5068f5debab81660a17d1ca788827322"
+      "inputs_sha256": "fd9536cdad7190e0bb0f30c59fd33f4363f72e38608959f402885f7ba5d1eec4"
     }
   },
   {
@@ -13951,9 +14632,16 @@
       }
     },
     "identification": "Direct call at retail VA 0x10f023fd. Frees the right subtree recursively and walks the left branch until null. The local type name EraseBranchNode is an analyst-invented label for the linked node traversed while clearing tree branches.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "ec3fca83a439349269dcc36543ecd46823c1c894e11cf66abfd4b256a331b15d",
-      "inputs_sha256": "22a1b954fd474523e914c3fd033c2e322a0f40f72bf494fcebcf048ac68f5a19"
+      "inputs_sha256": "cb4bc8f707d06c1e05dcbf00df9fe5ff639c8883735107c582e3857f71d572fb"
     }
   },
   {
@@ -14033,6 +14721,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -14060,9 +14749,18 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "73972c3af9cf35cceb9ff01240eb323c87a9e4ac4997f6e775e3feddcde3cc45",
-      "inputs_sha256": "8f2735cec1a921f6d188cff73b8ab404d7b097f0f0e4b379e92713abc3803fc1"
+      "inputs_sha256": "cf3ed52280f74bb675480a84acf54f7944f72688e2b26d1734db3e0a3aeea3b8"
     }
   },
   {
@@ -14105,6 +14803,7 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
@@ -14132,9 +14831,18 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "a1bd88a5de0099ac936d5d2fd21d0ddf7c2c55edc3b6e72b19e345de0b367556",
-      "inputs_sha256": "bf7724fe6eff9c7667626993180a6a66642f516446a3dd0e2bb387e692a196ce"
+      "inputs_sha256": "420474db1cbaeb5a79cc0fa005f7b18d6d238150f5287a9df5008487d8bf3b9c"
     }
   },
   {
@@ -18603,9 +19311,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "ec1af82d85201e8d66ce67886e37ffc35f5439c6df510066d69c26b28d57b18b",
-      "inputs_sha256": "a5f0597662b03266b48ee1b66d3e4a6530215ab3fe491964f5ebfd4e9a675763"
+      "inputs_sha256": "0b1fa253703a3b0ed49d9363c395bc7bcdc2c1e83402d205b35cb3b27c870440"
     }
   },
   {
@@ -22874,9 +23589,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "baea7986c9ec7263ebd3edb196d74137838767fe2e583bf7b16a115f5343b232",
-      "inputs_sha256": "26e85acdc6d950437ba6ceebc4a94d1768259c8148b806d9eeb2e11f2e06c8dc"
+      "inputs_sha256": "4048fa1f1a7b98cf307b6ffa42b832bed4353e96db17f1a505e480bd36dc3284"
     }
   },
   {
@@ -23471,9 +24193,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "2af405d5a343401a17c0353b17cd9c3a2f001ee90796fe66538e23f8b9da9151",
-      "inputs_sha256": "6d66b82f92976a1b9c296ff14762e959c3f53544001d1e0cf081139778e4476d"
+      "inputs_sha256": "4e3057b44dda5ccac46abe183a9cf8240251b61e803d5237322e86d6ff1ce111"
     }
   },
   {
@@ -23494,9 +24223,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "f8c5de3d9dec9f6e084df240b590d337de7043d2e8f3c7bbf521cd1b07bf29dd",
-      "inputs_sha256": "35c8081ab17566afe47b1dacbfa4d86f026ff4f830ad7bd4a5e3c45c123ce45c"
+      "inputs_sha256": "c20620192a03906e08a402657062248cff6e6dcdefa1d98870a8128c8f020344"
     }
   },
   {
@@ -23517,9 +24253,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "e753f2a3cca2b3028b66ae515b53e01a956d488a11f21bc7252ff3f410749458",
-      "inputs_sha256": "fe329b4410fbc3afdbaae7756d77066d3c5ee49d7e1e941d46472f660b52b5d7"
+      "inputs_sha256": "90e9c9f6a2a72c7803ea47f6807c24863f6d82737ba61b8b1bed8f5eb8bcc49c"
     }
   },
   {
@@ -23540,9 +24283,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "4aa6337805048bfe459646bf26701cbe9d92b92a5c426a997e3c26cbffc79db2",
-      "inputs_sha256": "2f1b6e20a7b73a0f0c3121c5fd99f116512d6e015a531fc56d881e2e2b4e4b3d"
+      "inputs_sha256": "c1e457af874aacb2b68bcb7eedd853c8f749a4137a19f847c9e2a5c5ffc2083e"
     }
   },
   {
@@ -23861,9 +24611,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "eb79ef9e5ce8a1ab932f02eb5147c96a421d07fe094db5665f69f2d17cc2219c",
-      "inputs_sha256": "215dd3eab87d45c85353f3ae784867b550977adb4467344b4377098b3ae1dd66"
+      "inputs_sha256": "ac9b2ca6e0a45ae6b991f7cd059bd01436a398dd04ec83fadb74530fe06bac9c"
     }
   },
   {
@@ -23884,9 +24641,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "a4d7059c398524a0a2e0f3f189d88acecbc005784b28d47b4aea5985f84af67f",
-      "inputs_sha256": "dbb8f614cab4e17e2b4fc774f57b2502c591535f61cc5d3bec1a042dc5b352dd"
+      "inputs_sha256": "b83b6acd814f63a695527f8cf0de068cfac1e2f73e0328979ff0af3249c1282c"
     }
   },
   {
@@ -23907,9 +24671,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "bd4214fe327cb12a6c44fb757926eb1e1f68726440d707c04dfc1b849ed40c1f",
-      "inputs_sha256": "4702d868750b8cad64b3ffbb16d33cfb9744e8f2551cd87319a7b8e4da71c024"
+      "inputs_sha256": "bb59ef7e7f124c6c46bf8309779572260ebe4c1dbb35e890c8cd430235c2f7c2"
     }
   },
   {
@@ -23930,9 +24701,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "43e1e3ebf72b0771b0891fb464341c3d347046c70d51d186660fb7b460ae8d79",
-      "inputs_sha256": "e36011d416225bc1a0f08cc14f830994b8a3ec847290913d277d6a9ebb5eef75"
+      "inputs_sha256": "b8c24ff4247a320d8932d11d5ecb7cbc4519b68e36b1d65c7f74c6527663ff26"
     }
   },
   {
@@ -24123,9 +24901,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "4ed73da4c6f4a5043331b78fb5e9f5161deb069cf1bcfa88f2bccf4fa63a16dc",
-      "inputs_sha256": "2990f9e5e3cc50abff4fa693dc3b09dfea8e09c02cf3ddad9d03b5b8d7098894"
+      "inputs_sha256": "24844fab9401e061ef2e08726842030b90996ce4b8dd5aa530ac9b88a9188e93"
     }
   },
   {
@@ -24146,9 +24931,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "8f58f822573eb6f994988f393ede1e3fa3aad2d38a3e301860086c9cf53a3f94",
-      "inputs_sha256": "150f43d1852cafd55e24b697819efa33ac8568259462667c0801948868f8aac4"
+      "inputs_sha256": "1bbc73314b2305d9b5e4bb14e684db284392c290b3359bbed072c1f20207672c"
     }
   },
   {
@@ -24169,9 +24961,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "b18970e6ef49061aa7fefe32e0390a27dac32edfe098a48f58299488309b6808",
-      "inputs_sha256": "b48f2251413abb1dd080e0192ba9d2476a69b077acfc8505cd483779bd03747a"
+      "inputs_sha256": "2a9fb0b1db55b4b09796513d46097e3b6b9e75f5fe0c30274d03199c9547cd23"
     }
   },
   {
@@ -24293,9 +25092,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "3950e81da3224279a7cbab775ad77f8f0a3245643bde735fc2f79349229b7e81",
-      "inputs_sha256": "59cc9241c4cfd5d9fb14a4e690f06894c870f98a5edbeeda26c5019c91dccfb2"
+      "inputs_sha256": "32b4ce0abb1b2c2a46e56f4a3b23f5f80225480e72236e927957e37f095a29d1"
     }
   },
   {
@@ -24316,9 +25122,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "9a8f8fec088bc93ad3ef71f4929d59feac69587e99c0e240d9d3e0559b6beb16",
-      "inputs_sha256": "6a27cdae0ae672ada0c98ac746248d7548d4f905309800a8726253340f78e185"
+      "inputs_sha256": "4cad14b8d51ec26b28db9ea5d0fba30dcf210ca27951f57dfe7f48abd3035fe0"
     }
   },
   {
@@ -24339,9 +25152,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "9ae244adaef2d77d773b0d17af33178ef39b246bc88530a370073dc83d360b38",
-      "inputs_sha256": "ffbee53486612ba31dc2038853be67390e67611b2ed6705a50a180f413f3011d"
+      "inputs_sha256": "5c5d1172449aa0a0c91a8786aaa0989c152a297bf45a7173897270f00107ce06"
     }
   },
   {
@@ -24362,9 +25182,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "5318d584a194e84fe9e6dc71c1385e4688a2a442f90db0bfc5f6455b502cee00",
-      "inputs_sha256": "83b4244de6c011aff5d2a1d281a31119539e573b252fbb0e9a0fca81ab9b3f21"
+      "inputs_sha256": "5d1e9d34e4b18c4eab28a4d0c87a5215f6c1f8e0b465cdc69c274d4e3621fd82"
     }
   },
   {
@@ -24385,9 +25212,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "ad2bb2aaabd9ba16903d1caaa5d4fd1b1badb4799671d4ec198981acca6441c6",
-      "inputs_sha256": "5e4a6d028655d7dc596069d6e10f4e1b66629953ad9ca8ba4722229574a6c0fb"
+      "inputs_sha256": "c8bdb11a9af8c3e4681ec1e5809f1e678190d5490555ccbcdbc6143d2f5ad9e0"
     }
   },
   {
@@ -24481,9 +25315,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "c5f1e53a84520fe230fe4d49c54bf0473bbfad5a811b2efe486c19a96995bf41",
-      "inputs_sha256": "6b9f09baeee0c00c6336b0131bd4e1f498c2952d2ee18fb5c8d7d97ec1af631a"
+      "inputs_sha256": "283c49e071d184a02dc94895fddab3e241e2cd619d3ddd13c1bb1270e991eb6d"
     }
   },
   {
@@ -24504,9 +25345,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "b87029f3ded4e17621512b149b5604615589004dd81ff5e02c6db27ce8c4cb5c",
-      "inputs_sha256": "21a8d2fdb44a69d8326676047d364b6bf719df2750f466a94df7e10400523fd2"
+      "inputs_sha256": "8342d914eb0c40ffaf1578186ea66f7075ff2e17f39949a412eb2c0333c57640"
     }
   },
   {
@@ -24749,9 +25597,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "29a2b0a567a46f9704d3c4f148e6c4d3301cdc44fc95db71903e3851ff33f5b7",
-      "inputs_sha256": "b19ce77da1324d98fb42f65ab2b040dbdc9b12064dfea3af12c767d8926f86db"
+      "inputs_sha256": "d4a755078b0e534ea01176dd1bfdff4508e51507b45c674efa70d3155d5a4265"
     }
   },
   {
@@ -24772,9 +25627,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "0df95aaf991c842cdd81d377bde72617f0bee4450df658a9fefb6fa798890c2d",
-      "inputs_sha256": "210ab7160055fdad8d59131c8fbcbbf49662ed61d7b5e3900d5763d4547d44bf"
+      "inputs_sha256": "97eb63febee3b236e33ce61aa258dd02bb8a2cf34b4384d03253bf8b6b012b5e"
     }
   },
   {
@@ -24795,9 +25657,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "23a200bf1d429c4210f8f723ffd2459498a59c018148d87c7e03cd2ac2024550",
-      "inputs_sha256": "41965042c366ebebdf6921083ed17cb3cc314947468fdd11a067d604e2135283"
+      "inputs_sha256": "98c9a7440c773d842d07ff47937434596fb8258f4325da81a10a5bf7ae80434c"
     }
   },
   {
@@ -24951,9 +25820,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "ab3efe793d2506b603b59018c9503b96d604c3d3067004bb663b54ec8f65d88c",
-      "inputs_sha256": "315743b4c5a424ec1e4234ac1e5bc6d039db0aab3fe316b9cea1273f1fba13e4"
+      "inputs_sha256": "13ec60fea87c98cf955d83b0fe1affe459dcf19765b2b9a29c440dcc2315dda4"
     }
   },
   {
@@ -24974,9 +25850,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "eacffa84bbb9c82b08f8e1fe2573e3682cf1b30843915de8080e5d7416bcad91",
-      "inputs_sha256": "0af3fdc8e695bc63795a1c3387745018fbff2d1ef9cbdb862a2ac32cab7eb07d"
+      "inputs_sha256": "c94037059781f56a54c2213d2097c3141371697d7d430678aae78d72baec3584"
     }
   },
   {
@@ -24997,9 +25880,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "bbf2ad90f47967b65f00ba144bf0d34c6e13e4921f855a0318aca98da6223ee9",
-      "inputs_sha256": "d0327fa7db46fc42fb768daef87be365cd212c7eeb798c9e163a3bff8352ea47"
+      "inputs_sha256": "750ad875e96d8d9a01b632df76f1a847fec23bb2882fdb7f672ef218b2d9136a"
     }
   },
   {
@@ -25020,9 +25910,16 @@
       }
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "0532d439e4e2b5ee5c11ae9d05306082419da1cfc8558a0dd27925cb45825a63",
-      "inputs_sha256": "c8a9f6723efdd7d75ae473b0da857faef83cc6c5913f96ef917a44ba33e0f260"
+      "inputs_sha256": "a2ecbb87db95e6388646320ff1eea882b10a7881609a6de5ba5cf32cae5ae167"
     }
   },
   {
@@ -25923,9 +26820,18 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "f54a56445137f7fab7a64395dabb7b3378be87b48368583f8ca6ccc23416f2f4",
-      "inputs_sha256": "3bb679d72aa8f8df4e5ffefbfb0129e2a7a5f1c0fbce9017aaa1538b8099d50b"
+      "inputs_sha256": "a87067bce8e08ed1c3dec5b8113565e075503d21bbbc72d8df6aa369d9de0f8d"
     }
   },
   {
@@ -26086,9 +26992,16 @@
       }
     },
     "identification": "Indexed circular list destructor releases each node followed by its sentinel. The full compiler contribution includes two trailing alignment NOPs after the return. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. SentinelCleanupList is an analyst-invented local name for the wrapper holding the sentinel link.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "757edaaa4537e743fa5adc455b0aa64e8aadd32dbb886b7c60bfbc89caff0834",
-      "inputs_sha256": "52dbf1bdcd0173031a0bf91c61ce5660035b819d666b500262b1ef148e9151d6"
+      "inputs_sha256": "a8683ffad9a6f67f930b225f5428f7fd0d35696ecdde163e2bdf2006bb035ef1"
     }
   },
   {
@@ -26280,9 +27193,16 @@
       }
     },
     "identification": "Direct call at retail VA 0x10f04784. Frees the right subtree recursively and walks the left branch until null. The local type name EraseBranchNode is an analyst-invented label for the linked node traversed while clearing tree branches.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "2db096d929197e667155de5a3c66fdfd511038227febd7bb937457e39dda3793",
-      "inputs_sha256": "e0688c4ae11adf5696ad2fee83e36ba6333032aeb4d85205150125767daebf5e"
+      "inputs_sha256": "1ac84dd776016960a997ea0bcfc0b38218d368d4ca190443498d87bfa6e14e93"
     }
   },
   {
@@ -26414,9 +27334,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "f9f0e484b393c7e023c08b5d49418077c96bcd923f7953ff81641b51e79bdda8",
-      "inputs_sha256": "d83fa35a963c6a0b3c17160ebf2114a5b6175b893ac7ceed87b325ee142d158c"
+      "inputs_sha256": "1889ad05d3a418d0fe388588bb25608690a19f5a6576e32527347231c9d15f6a"
     }
   },
   {
@@ -26684,7 +27613,7 @@
     "rebuilt_symbol": "??0clFriendsCB@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clFriendsCB::clFriendsCB: no function is given yet. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clFriendsCB::clFriendsCB: no function is given yet.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -26719,9 +27648,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "45d3083e05f06dd47d149e39d19b136a350471ea776eee6cc32bc5400b55df88",
-      "inputs_sha256": "90224738bd13019eb8126629abbb9fd62dd4b03319877a8903651ebfbe19ab38"
+      "inputs_sha256": "5bb7f69bd880aba4cbf966554fe6d0c55a7f983f47b6af19a7ac427634c14b2a"
     }
   },
   {
@@ -26746,7 +27683,7 @@
     "rebuilt_symbol": "??_GclFriendsCB@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clFriendsCB::deleting destructor: Deleting destructor of clFriendsCB, which the compiler emits for its virtual destructor. Class and function names are invented unless the type information of the program has them.",
+    "identification": "Deleting destructor of clFriendsCB, which the compiler emits for its virtual destructor.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -26773,9 +27710,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "13778fe9c8f6212ef71438bc0ec6042d37f387187165fa4e3afb3a45a68fd3a2",
-      "inputs_sha256": "7178982fe632f14495fe9233ccdaafec1cb5bbf323718175704f355e1ad71c78"
+      "inputs_sha256": "88cd9a200cee04f8435ab65100916132459ea2702f063f3ab53c85e17021eb0b"
     }
   },
   {
@@ -26800,7 +27745,7 @@
     "rebuilt_symbol": "??1clFriendsCB@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clFriendsCB::~clFriendsCB: nothing of its own to release. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clFriendsCB::~clFriendsCB: nothing of its own to release.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -26823,9 +27768,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "d58e60f565691c6f8333c3699f39d9eed22d73d38c9aa9d43a227ad1be1e428d",
-      "inputs_sha256": "1ddc40198b8e782ac8d43d7529c084ed497c13437ccb5024ddc7e2e4ea86cc8c"
+      "inputs_sha256": "7a2684654059f9c680506cfd573f009a42df9e9a4aff89d03977a8d3806ca113"
     }
   },
   {
@@ -26850,7 +27803,7 @@
     "rebuilt_symbol": "?OnAddFriend@clFriendsCB@@UAEXEHPBD@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clFriendsCB::OnAddFriend. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clFriendsCB::OnAddFriend",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -26863,9 +27816,17 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "e85f592b7a371143dd8dd6405ba5456f3e3904cf3aceb1ce40e02154f32698a9",
-      "inputs_sha256": "9f4932b853320917637c5759ea865929c2417b85f0f5afc05fee0f2249d394bc"
+      "inputs_sha256": "f7475d41caf7d6f6576abdedeee0f8372a876f03727caf6865bb7c7ae10ff3c5"
     }
   },
   {
@@ -27010,7 +27971,7 @@
     "rebuilt_symbol": "?OnPagePlayer@clFriendsCB@@UAEXEHPBD@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clFriendsCB::OnPagePlayer. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clFriendsCB::OnPagePlayer",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27023,9 +27984,17 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "c9f6f97bddd34113beb8a319de94da3c48d913a048cd81f39abe6f1b07cf986b",
-      "inputs_sha256": "5db27590749ccab4edf897296dea9a1b36b62dc96f9283c18ab2de4862a61fb4"
+      "inputs_sha256": "15835a1f4b00a9fc5c6820d0c9e4d878a022091c2354bb2b5099f60ed715ffc2"
     }
   },
   {
@@ -27074,7 +28043,7 @@
     "rebuilt_symbol": "?OnPeerPlayer@clFriendsCB@@UAEXEHPBD@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clFriendsCB::OnPeerPlayer. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clFriendsCB::OnPeerPlayer",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27087,9 +28056,17 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "0605d8cc753e8e5f47634f5e50f858a8300eb8c4dabeed461adf117092ae7f97",
-      "inputs_sha256": "cbba41752eeda0c4b49e422e5d3ac1f051e4fb4a515e6deefef0b987529a1a02"
+      "inputs_sha256": "e694c62aa56129bc0c8cf44bcdcf1ab22c496c41f3b2e0c7e4d18a053ba61839"
     }
   },
   {
@@ -27114,7 +28091,7 @@
     "rebuilt_symbol": "?OnChangeFriend@clFriendsCB@@UAEXEH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clFriendsCB::OnChangeFriend. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clFriendsCB::OnChangeFriend",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27127,9 +28104,17 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "3e98800282ace35b439f95457d7690f594cc329d941faaac1ba19ea208eede9b",
-      "inputs_sha256": "684ca23996823889513e6eb82053178fbb6cd60b8c0eaf00915a4bc4c76d851f"
+      "inputs_sha256": "9c61e9a4b1f483d409b2e68f619a6f0ecbecd68eceebf6b8a67b0195067a3b3f"
     }
   },
   {
@@ -27154,7 +28139,7 @@
     "rebuilt_symbol": "?OnStatusChange@clFriendsCB@@UAEXEH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clFriendsCB::OnStatusChange. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clFriendsCB::OnStatusChange",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27167,9 +28152,17 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "8078bf82eda036ec42643e1dff1a2cafb416309bd6e19ad67ca213e8338abe4d",
-      "inputs_sha256": "7ab3c67ce23a8d2e56ba6f3e52f1df1343a3e850763f3a456ec46153fb4539a0"
+      "inputs_sha256": "57c288cb36d6fa3ba88940ebaca50703f6d28f81c7d08c9c98baabcba638b38c"
     }
   },
   {
@@ -27218,7 +28211,7 @@
     "rebuilt_symbol": "?OnSearchPlayer@clFriendsCB@@UAEXEHPBDH0@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clFriendsCB::OnSearchPlayer. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clFriendsCB::OnSearchPlayer",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27231,9 +28224,17 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "70dd3dfc0998d6bb57f5add779c45622481710464320f450de6e76acf17c9714",
-      "inputs_sha256": "f1337b177cbb2de8679aa1effd849084a33561bbfcf98c33115097dababd505a"
+      "inputs_sha256": "53ae401b6d2d5ac4b887f33c14a5e67d58acbd34fe3c3aeef726da4dfe41054e"
     }
   },
   {
@@ -27258,7 +28259,7 @@
     "rebuilt_symbol": "?OnMessage98@clFriendsCB@@UAEXEHPBD00@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clFriendsCB::OnMessage98. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clFriendsCB::OnMessage98",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27271,9 +28272,17 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "2c2af10a5dce82d5b9f33e9558243afd05ec75155cc557d24295e9960b252ef4",
-      "inputs_sha256": "8dfddaa7aa444a299af7fe76f4869478a2701b7983a38d59e1e06cdfaa5788c4"
+      "inputs_sha256": "5a7d4e0941697ffb60bbd1238d1baa3df9e3cda3e4b334c7cf80d1a179833543"
     }
   },
   {
@@ -27298,7 +28307,7 @@
     "rebuilt_symbol": "??0clLoginCB@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clLoginCB::clLoginCB: no function is given yet. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clLoginCB::clLoginCB: no function is given yet.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27333,9 +28342,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "efd4829bf0497a27571ffd23e96435a0cf767919a6a37d8ec2b70bd1f0f694d7",
-      "inputs_sha256": "1d1da6fb30e9b06f6a0081593f208fe33c7f02c297d2db696b4f676b28a787d9"
+      "inputs_sha256": "900f1ea93eb4c96c34e9ccf32c43166fc23502b445762f59c0bb8141707fda78"
     }
   },
   {
@@ -27360,7 +28377,7 @@
     "rebuilt_symbol": "??_GclLoginCB@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clLoginCB::deleting destructor: Deleting destructor of clLoginCB, which the compiler emits for its virtual destructor. Class and function names are invented unless the type information of the program has them.",
+    "identification": "Deleting destructor of clLoginCB, which the compiler emits for its virtual destructor.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27387,9 +28404,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "eac699c04687eef6b79f34e7baad862237a0b3f1f01d2201b107a0f2cf70eb83",
-      "inputs_sha256": "966e128513e1f87ad39d46065d43b5dba1c96f99de7d0823b313f8c60bb39525"
+      "inputs_sha256": "1c75775a5197f0a32146a22c5507a7a5f7f2ad3485e73fecd5356505d2b13163"
     }
   },
   {
@@ -27414,7 +28439,7 @@
     "rebuilt_symbol": "??1clLoginCB@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clLoginCB::~clLoginCB: nothing of its own to release. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clLoginCB::~clLoginCB: nothing of its own to release.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27437,9 +28462,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "54c676e1b0a6b456498d4cb6a8002ad9e1573bc7f3c1a1aad256a4972433fffc",
-      "inputs_sha256": "80c08df36c6c3b5365a0790231b7ec5a30f3a3ce4f190e50e3a2e28b8c90d768"
+      "inputs_sha256": "50b31011444b6206d90c16ecf3005d6212b4f4c29fa8bb5a7e38920b1132af04"
     }
   },
   {
@@ -27464,7 +28497,7 @@
     "rebuilt_symbol": "?OnPlayerInfo@clLoginCB@@UAEXEPBD000000H@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clLoginCB::OnPlayerInfo. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clLoginCB::OnPlayerInfo",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27477,9 +28510,17 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "00c4f494281ae0be8b1acd09a758201f3fb9eedfb0e3432145fe5a8371a269e9",
-      "inputs_sha256": "49edeb6f14466ee9aa985d01ab472ef271f6a475f45dde094726e76aed8a6e06"
+      "inputs_sha256": "71b83983f17d015ac46506b32540c253d83836cd78be7494cf88b2610ab97c5b"
     }
   },
   {
@@ -27504,7 +28545,7 @@
     "rebuilt_symbol": "?OnJoinWaitModule@clLoginCB@@UAEXEPBDEH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clLoginCB::OnJoinWaitModule. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clLoginCB::OnJoinWaitModule",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27517,9 +28558,17 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "23a5de91eba6506f18c4e8a22ec9db629b4fb64ca878b54de1b3e3bf9bc0ea18",
-      "inputs_sha256": "54b3ed651ca4a9e9985bc4aa01ad15e6ec745039fd89711d5a4f85bacfb4f571"
+      "inputs_sha256": "3a336aba725e01e4f14a64b550773ab8094cdf7bbe42b27aeb9179720efdfe4b"
     }
   },
   {
@@ -27544,7 +28593,7 @@
     "rebuilt_symbol": "?OnLogin@clLoginCB@@UAEXEH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clLoginCB::OnLogin. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clLoginCB::OnLogin",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27557,9 +28606,17 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "265257743f1216f397cf5ed3b3ef7a7cd83ab2942cdceb158ff59001cabb5155",
-      "inputs_sha256": "7b8a96538caf233e78e7aa5f593005f089502354928acbc46c6395628bee47d9"
+      "inputs_sha256": "4f64f2b61e502c18e6705ce2f9efcad3704a78095c326cc75a92be4eaf966a8f"
     }
   },
   {
@@ -27584,7 +28641,7 @@
     "rebuilt_symbol": "?OnLoginWaitModule@clLoginCB@@UAEXEH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clLoginCB::OnLoginWaitModule. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clLoginCB::OnLoginWaitModule",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27597,9 +28654,17 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "58dff12a0a6daf1f43b433c76ae7e333b6bca532789b682471778243f34aa11f",
-      "inputs_sha256": "50ec5cefbcc90fbebdd2b67afa391cb1150001e4379564026d7a2690b5a0cb0b"
+      "inputs_sha256": "7d20020229623ad6cbac6d6717e0a9775e04e061f4b355f5a761b153e0f8931f"
     }
   },
   {
@@ -27672,7 +28737,7 @@
     "rebuilt_symbol": "?OnNewUserRequest@clLoginCB@@UAEXEH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clLoginCB::OnNewUserRequest. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clLoginCB::OnNewUserRequest",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27685,9 +28750,17 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "86b3868333946df08d3988591591493dce690e4a48579c6e3c72a8bcdf7aee1a",
-      "inputs_sha256": "682afc2a84ef2cdb6d391cad84dd57b075e2ffee8152fe4637525ba4dded9d9e"
+      "inputs_sha256": "c42007aea0e69854a0aa703ecc3c2b130f67fbcca4f21f98429edb3323ba68f8"
     }
   },
   {
@@ -27712,7 +28785,7 @@
     "rebuilt_symbol": "?OnModifyUser@clLoginCB@@UAEXEH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clLoginCB::OnModifyUser. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clLoginCB::OnModifyUser",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27725,9 +28798,17 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "4b2a1e1b124ac2ad57bf9c7bf34fd910b241baf5095894e67d2f8e53c1b74fe5",
-      "inputs_sha256": "96ee24ce721af553cb53e33bd98ec0ed25dc8d44f43f6ff14056111b8e3033d3"
+      "inputs_sha256": "d6c89c4aaac9a13ad67c956023ea6fc0ef896d55e20a61d39fee23e21f04854e"
     }
   },
   {
@@ -27752,7 +28833,7 @@
     "rebuilt_symbol": "?OnMessageOfTheDay@clLoginCB@@UAEXEPBD0H@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/client_callbacks_6x.obj src/campaign/ubi/client_callbacks.cpp",
-    "identification": "clLoginCB::OnMessageOfTheDay. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clLoginCB::OnMessageOfTheDay",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -27765,9 +28846,17 @@
       "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
     },
     "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "654887c88be2615c6d45cacb37fa735fadcc33120682866c66cb1633eaec1d39",
-      "inputs_sha256": "fc78057dd3d84c80b4fd13206261a18eb93aafd64eb4dbff4dc6f072fd9d96d3"
+      "inputs_sha256": "80cd8e30c2178e862f8b2acac172d392c485bde7cc2f8567e15cda6616884d3a"
     }
   }
 ]

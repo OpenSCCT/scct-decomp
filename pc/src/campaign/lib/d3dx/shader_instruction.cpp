@@ -11,20 +11,20 @@
 // Constructs an instruction without operands. Invented name.
 CCodeInstruction::CCodeInstruction()
 {
-    unk_2c = -1;
+    Priority = -1;
     Code = CODE_NOTHING;
     InputCount = 0;
     Inputs = NULL;
     OutputCount = 0;
     Outputs = NULL;
-    unk_14 = 0;
-    unk_18 = NULL;
-    unk_1c = 0;
-    unk_20 = NULL;
-    unk_24 = 0;
+    NeedCount = 0;
+    Needs = NULL;
+    UserCount = 0;
+    Users = NULL;
+    bPlaced = 0;
     unk_28 = 0;
-    unk_30 = 0;
-    unk_34 = 0;
+    Visit = 0;
+    Node = NULL;
 }
 
 // Deletes the operands and the lists of neighbours. Invented name.
@@ -32,8 +32,8 @@ CCodeInstruction::~CCodeInstruction()
 {
     delete[] Inputs;
     delete[] Outputs;
-    delete[] unk_18;
-    delete[] unk_20;
+    delete[] Needs;
+    delete[] Users;
 }
 
 // Makes this instruction a copy of another. Invented name.
@@ -50,9 +50,9 @@ int CCodeInstruction::Initialize(const CCodeInstruction *source)
     }
     memcpy(Inputs, source->Inputs, InputCount * sizeof(int));
     memcpy(Outputs, source->Outputs, OutputCount * sizeof(int));
-    unk_24 = source->unk_24;
-    unk_2c = source->unk_2c;
-    unk_34 = source->unk_34;
+    bPlaced = source->bPlaced;
+    Priority = source->Priority;
+    Node = source->Node;
     return S_OK;
 }
 
@@ -62,7 +62,7 @@ int CCodeInstruction::CopyUse(const CCodeInstruction *source)
     if (!source) {
         return E_FAIL;
     }
-    unk_34 = source->unk_34;
+    Node = source->Node;
     return S_OK;
 }
 
@@ -214,31 +214,31 @@ CCodeValue::~CCodeValue()
 }
 
 // Sets a value up. Invented name.
-int CCodeValue::Initialize(unsigned int variable, unsigned int unk8, unsigned int unkc,
+int CCodeValue::Initialize(unsigned int variable, unsigned int reg, unsigned int component,
     double number)
 {
     Variable = variable;
-    unk_4 = -1;
-    unk_8 = unk8;
-    unk_c = unkc;
+    Address = -1;
+    Register = reg;
+    Component = component;
     Number = number;
     Flags = 0;
-    unk_1c = -1;
-    Modifiers = -1;
+    Index = -1;
+    Next = -1;
     Source = -1;
     unk_28 = -1;
     Instruction = -1;
-    unk_30 = -1;
-    unk_34 = -1;
-    unk_38 = -1;
-    unk_3c = -1;
-    unk_50 = -1;
+    PreviousWriter = -1;
+    NextWriter = -1;
+    FirstUse = -1;
+    LastUse = -1;
+    Place = -1;
     unk_58 = -1;
-    unk_40 = 0;
+    UseCount = 0;
     Node = NULL;
     unk_48 = 0;
-    unk_4c = 0;
-    unk_54 = 0;
+    Semantic = NULL;
+    SemanticOffset = 0;
     return S_OK;
 }
 
@@ -249,26 +249,26 @@ int CCodeValue::Initialize(const CCodeValue *source)
         return E_FAIL;
     }
     Variable = source->Variable;
-    unk_4 = source->unk_4;
-    unk_8 = source->unk_8;
-    unk_c = source->unk_c;
+    Address = source->Address;
+    Register = source->Register;
+    Component = source->Component;
     Number = source->Number;
     Flags = source->Flags;
-    unk_1c = source->unk_1c;
-    Modifiers = source->Modifiers;
+    Index = source->Index;
+    Next = source->Next;
     Source = source->Source;
     unk_28 = source->unk_28;
     Instruction = source->Instruction;
-    unk_30 = source->unk_30;
-    unk_34 = source->unk_34;
-    unk_38 = source->unk_38;
-    unk_3c = source->unk_3c;
-    unk_40 = source->unk_40;
+    PreviousWriter = source->PreviousWriter;
+    NextWriter = source->NextWriter;
+    FirstUse = source->FirstUse;
+    LastUse = source->LastUse;
+    UseCount = source->UseCount;
     Node = source->Node;
     unk_48 = source->unk_48;
-    unk_4c = source->unk_4c;
-    unk_50 = source->unk_50;
-    unk_54 = source->unk_54;
+    Semantic = source->Semantic;
+    Place = source->Place;
+    SemanticOffset = source->SemanticOffset;
     unk_58 = source->unk_58;
     return S_OK;
 }
@@ -281,9 +281,9 @@ int CCodeValue::CopyUse(const CCodeValue *source)
     }
     Node = source->Node;
     unk_48 = source->unk_48;
-    unk_4c = source->unk_4c;
-    unk_50 = source->unk_50;
-    unk_54 = source->unk_54;
+    Semantic = source->Semantic;
+    Place = source->Place;
+    SemanticOffset = source->SemanticOffset;
     unk_58 = source->unk_58;
     return S_OK;
 }

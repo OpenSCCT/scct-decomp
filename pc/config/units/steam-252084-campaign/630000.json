@@ -11,7 +11,7 @@
     "rebuilt_symbol": "?AseStart@@YAHHHPBD@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /G6 /c /Folocal/ase_server_6g6.obj src/campaign/ubi/ase_server.cpp",
-    "identification": "AseStart: the short form, with the default address, query port, game name and key. The same code as Versus 0x2b9e20 (ase-server-start-default). Class and function names are invented unless the type information of the program has them.",
+    "identification": "AseStart: the short form, with the default address, query port, game name and key. Class and function names are invented unless the type information of the program has them.",
     "system_headers": {
       "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
     },
@@ -23,7 +23,63 @@
     },
     "match": {
       "bytes_sha256": "25431f8093b7edb0833def7ec8c2a6fccca4398293c2bfb2cbd0d2b2ada3fd0e",
-      "inputs_sha256": "bc78d83b1960ba103bd914ebb02f003673e443e5b31b4c309f396e1612a1f700"
+      "inputs_sha256": "989f484c4992da81b1ccfef796d83357e1b8b83709cc42260ea110826a17a9da"
+    }
+  },
+  {
+    "id": "ase-start-6300e0",
+    "offset": 6488288,
+    "size": 35,
+    "inputs": [
+      "src/campaign/ubi/ase_server.cpp",
+      "src/campaign/ubi/ase_server.h",
+      "src/campaign/core/windows_sockets.h"
+    ],
+    "rebuilt_symbol": "?AseStart@@YAHHHPBDH@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /G6 /c /Folocal/ase_server_6g6.obj src/campaign/ubi/ase_server.cpp",
+    "identification": "AseStart: the form without a game name. Class and function names are invented unless the type information of the program has them.",
+    "system_headers": {
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?AseStart@@YAHHHPBDH0II@Z": {
+        "va": 284360000,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "aa1270d0593216198d213ac231585c5cb18bc3d33b808dffea49047cd09c2298",
+      "inputs_sha256": "58b0cf0fc1eadf603956cdc258d1486a1d152b56ee4861b951e8bd3bc7097cd5"
+    }
+  },
+  {
+    "id": "ase-start-630110",
+    "offset": 6488336,
+    "size": 29,
+    "inputs": [
+      "src/campaign/ubi/ase_server.cpp",
+      "src/campaign/ubi/ase_server.h",
+      "src/campaign/core/windows_sockets.h"
+    ],
+    "rebuilt_symbol": "?AseStart@@YAHHH@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /G6 /c /Folocal/ase_server_6g6.obj src/campaign/ubi/ase_server.cpp",
+    "identification": "AseStart: the form without an address. Class and function names are invented unless the type information of the program has them.",
+    "system_headers": {
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?AseStart@@YAHHHPBDH0II@Z": {
+        "va": 284360000,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "c69d36385ce3da3d4bf424a563799d6857ab4904f0708980607a49e36093bbfe",
+      "inputs_sha256": "286f2ac667252e083e5fd8d0cec628094273c3c50d53631df4ce375e83d2d881"
     }
   },
   {
@@ -71,9 +127,17 @@
       }
     },
     "identification": "The complete 18-byte function at RVA 0x6317a9 matches the named _atexit section in both Toolkit libc.lib and libcmt.lib (onexit.obj), including the relative call. Stock cleanup registrations pass their callback to this entry.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "e26840bcbd3b97895ffd5e9c994a73e054e4531ede72f93c35364d9990295c01",
-      "inputs_sha256": "158feaba2c029cd97ce62399a8090e52b733e4c0c3a998f48450786a75850d4b"
+      "inputs_sha256": "b525cb39a3f246e68a01635f21aa8a9cfcd0b3402cc31b772a0cc0a740b9d6c3"
     }
   },
   {
@@ -97,9 +161,18 @@
         "basis": "The campaign target is the separately identified __winput function in CRT archive member build\\intel\\mt_obj\\winput.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "c4ec0d170dd48bddcdc735735eea20714d053fca335735c06348bfce5fa06ad6",
-      "inputs_sha256": "b4fc711b039ec46f31d8bed0dc6aca697fde46ae5933e26f41737c128fdb37c2"
+      "inputs_sha256": "26cce82590e645e07dd1ea07e8e7103450d043762e854dc3e5d33e918b8f74b8"
     }
   },
   {
@@ -235,9 +308,18 @@
         "basis": "The campaign target is the separately identified __flsbuf function in CRT archive member build\\intel\\mt_obj\\_flsbuf.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "4a04a19f4915d4e6fee8ba4a8603cd863df9c260016362a081fd8168374bcf5d",
-      "inputs_sha256": "d76d5c57b1f109687e68e8cfd812c80e6c969e0aeba8d0d9138f47e004ad0cf8"
+      "inputs_sha256": "2640fe62b2e53643fdf281b15c3d364e63792088850c627093f73888c8e341a0"
     }
   },
   {
@@ -262,9 +344,18 @@
         "basis": "The campaign target is the separately identified ___crtGetStringTypeW function in CRT archive member build\\intel\\st_obj\\w_str.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "cfd8546bba1fc45714868b8df4c6d2f2bbc3a694b18414f92716359b6de5e4b4",
-      "inputs_sha256": "f127e5814202ea5c6331925c9077c03e3d8261a41c87ee2b728309e8bf786009"
+      "inputs_sha256": "37b300f99e3d0d6592bc63fae9522e54bb033ceebbef2a2ac1e559176fb07a15"
     }
   },
   {
@@ -301,9 +392,18 @@
         "basis": "The campaign target is the separately identified ___iswctype_mt function in CRT archive member build\\intel\\mt_obj\\iswctype.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "dee389d28b82410731a28cd1b211c5d6a23f4415525480bc956bf45c95a0b5dd",
-      "inputs_sha256": "4f39d88c702346ee297bff78faa34381c20c17d5d749915887892b8aaaed53d2"
+      "inputs_sha256": "faa725c04f36f75839fb0c9c0c7d5920bbd21728e4b8622c6a83b72e7d6ffe6b"
     }
   },
   {
@@ -317,9 +417,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/wide_strings.pdb /Folocal/wide_strings.obj src/campaign/lib/crt/wide_strings.c",
     "identification": "Signed Visual C++ Toolkit 2003 CRT release member build\\intel\\st_obj\\wcslen.obj (object SHA-256 f594b06e1b3e5c1c9b57b0c6b032792a8bb6ff47612129f1925b274e3dd9ef7d). Its zero-relocation function section matches exactly once in the retail image.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "ab4bab194aae7751eae686a11b9b3777dd65c29138d9a7d064cc8a88cb137299",
-      "inputs_sha256": "af29059dc3a9ad8e98cc744f779ab055ac12f1a3c5bb89905b7fee7dba970601"
+      "inputs_sha256": "e8981832cd7214e1879360ed64d449b769314006002387dc9918d7f5a2693b08"
     }
   },
   {
@@ -343,9 +452,18 @@
         "basis": "The campaign target is the separately identified __flsbuf function in CRT archive member build\\intel\\mt_obj\\_flsbuf.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "3a667456c13acfaaac4a8dec25149101c0c4fe0a4253eb09da74883c919aa802",
-      "inputs_sha256": "319ccf4dc5d98f9abf7eef12f9e701c53a55ed90efa7aac6f50cedb0521319c5"
+      "inputs_sha256": "74427bbca0150fc403f1d1ee835184c015b29e59efa701ff5cd6cc4b699e707b"
     }
   },
   {
@@ -369,9 +487,18 @@
         "basis": "The campaign target is the separately identified __flsbuf function in CRT archive member build\\intel\\mt_obj\\_flsbuf.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "db9f95bda817b65c655999776b62113e7af39f8d4c22450d4cea580ed462fc7d",
-      "inputs_sha256": "f79394b80544776c39e7a6dd07f5e24b6978cedfe6921e1097f47bd88edbaf9a"
+      "inputs_sha256": "5af38a6e8766424829ad66b62afc739bc783f2c27e622c283457def78c8101b2"
     }
   },
   {
@@ -391,9 +518,18 @@
         "basis": "The campaign target is the separately identified __output function in CRT archive member build\\intel\\st_obj\\output.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "ee2bc46028fac804edfd0644ae23a3fb7f8d99497f831e3f4043ec187cc48e60",
-      "inputs_sha256": "f8b3d10a19176c6846bee2b84ac74283c06df8db33e0b96cea1a9d027c198db2"
+      "inputs_sha256": "a6c3e105066056072ea30e49bb299bdf21911b9bfa3d97042bc1e000a533840c"
     }
   },
   {
@@ -417,9 +553,18 @@
         "basis": "The campaign target is the separately identified __flsbuf function in CRT archive member build\\intel\\mt_obj\\_flsbuf.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "d66baf5adf37e478f9379b3293fb0cca23911cc55b140b15f7ad43fb6d39b71a",
-      "inputs_sha256": "acce09b174570bb25c9c838c8be57de8a9004891c8268d301a0d2c25a6f4b212"
+      "inputs_sha256": "ff7e9b92b2979337213aa6ba0bdffaf892976bc0b6a07f70172fa8ee6e81de37"
     }
   },
   {
@@ -443,9 +588,18 @@
         "basis": "The campaign target is the separately identified __wchartodigit function in CRT archive member build\\intel\\st_obj\\wchtodig.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "e2d9edc397eaac94397a3242054da35de960bfda27100f55c000de48363e3afd",
-      "inputs_sha256": "fe57c6f8c2c818f232d33e3f136562d4a2fd0360fd3d13d8c65391031dcecaaa"
+      "inputs_sha256": "fafcede779919fc17abb3dd7a80fbbb8c41a415e250b1c8c31fdb4d79c04393b"
     }
   },
   {
@@ -465,9 +619,17 @@
       }
     },
     "identification": "Toolkit CRT _wtoi forwarder at VA 0x10f3296f. The named __wtoi function in Toolkit 2003 libc.lib member build\\intel\\st_obj\\wtox.obj (COFF SHA-256 87b7151a772a32b12b2d98f668897d35f2c822cb72888d1435e9873a3f3fe4b6) contains a five-byte jump with one REL32 relocation to __wtol. The adjoining Campaign __wtol and __wtoi64 functions identify the same member. appAtoi at VA 0x10ccaea0 jumps to this entry. The retail CRT member's original compiler switches remain open.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "48d95f5fc2dfc7ce80144ef7afc5ec0c489dccc007f229e361fa99e862972332",
-      "inputs_sha256": "e38f739420748363ddcb832e63f9e136d8a5908454d74db532e0a3cb9308716a"
+      "inputs_sha256": "9d5a017850398810e0d6894f4172283f8a83a1352523052f60d83d33141e3ebb"
     }
   },
   {
@@ -495,9 +657,18 @@
         "basis": "The campaign target is the separately identified __wchartodigit function in CRT archive member build\\intel\\st_obj\\wchtodig.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "974e8a45a97a8dc310bc30335a980cbb11f093a2444cd96db919636276150fe8",
-      "inputs_sha256": "e1cc4b041d36b87cbbd7ee1482963cb80906203578aabe5acc078fb0c4fdefe7"
+      "inputs_sha256": "612c24f4f5db51439f05bad31798cb62d9616720e78c0a9acbc6f72710e9fc9b"
     }
   },
   {
@@ -511,9 +682,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/fp_class.pdb /Folocal/fp_class.obj src/campaign/lib/crt/fp_class.c",
     "identification": "The Microsoft Visual C++ Toolkit 2003 libc.lib member ..\\build\\intel\\st_obj\\ieeemisc.obj (COFF SHA-256 6fae8b569ad8cdc528edfdbbedddebe0d1e4be3a9d3cdc984b9f15a953aa95a6) names the complete __copysign function. Its nonrelocation bytes and field positions identify this single campaign location. The independently reconstructed C reproduces all 33 linked bytes.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "c3f4c8bdb1d08fc8b24f65b1fe8101ec14eefbdc92c3ad338d0b2f7b04bf7dfe",
-      "inputs_sha256": "96d8d56e29d129908317ed783d7451c451f07328a7b2b82543485cb89cd902c1"
+      "inputs_sha256": "a2fdd0db54be7a107b25764592050d9b327ddf08d9031e946d0eb3dbe184b325"
     }
   },
   {
@@ -527,9 +707,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/fp_class.pdb /Folocal/fp_class.obj src/campaign/lib/crt/fp_class.c",
     "identification": "The Microsoft Visual C++ Toolkit 2003 libc.lib member ..\\build\\intel\\st_obj\\ieeemisc.obj (COFF SHA-256 6fae8b569ad8cdc528edfdbbedddebe0d1e4be3a9d3cdc984b9f15a953aa95a6) names the complete __chgsign function. Its nonrelocation bytes and field positions identify this single campaign location. The independently reconstructed C reproduces all 38 linked bytes.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "42193aee8624bd514c4c8aaba7b77de36d0fbbb18c260de2cf90cc7cdebdae9f",
-      "inputs_sha256": "e82d8a38ccf1da6740f734187a45a8d9efd02fcc6a9614fef8c07cc247cc53c7"
+      "inputs_sha256": "0d73c62f0e4ff5e36ebaf3e9599d4fde2ab6535df7c8d737a643134412376c08"
     }
   },
   {
@@ -543,9 +732,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/fp_class.pdb /Folocal/fp_class.obj src/campaign/lib/crt/fp_class.c",
     "identification": "The Microsoft Visual C++ Toolkit 2003 libc.lib member ..\\build\\intel\\st_obj\\ieeemisc.obj (COFF SHA-256 6fae8b569ad8cdc528edfdbbedddebe0d1e4be3a9d3cdc984b9f15a953aa95a6) names the complete __isnan function. Its nonrelocation bytes and field positions identify this single campaign location. The independently reconstructed C reproduces all 46 linked bytes.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "ad72c73354292e8447906bb0835c4dcc5c6590a8917547973ddb029863c6b36a",
-      "inputs_sha256": "d5b4be48a9b4fa74ce45596ead4ec08a8377c9e4483fd3623d05d3c9f1e492e0"
+      "inputs_sha256": "02ff01babdb518428a4c20c9d641db89673ad65e2567f5c4e97d3bd2a8aa9e68"
     }
   },
   {
@@ -569,9 +767,18 @@
         "basis": "The named __real@0000000000000000 COFF relocation in ..\\build\\intel\\st_obj\\ieeemisc.obj resolves here in the campaign, using the member's own addend at +0x6e."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "6b1fbbbddf20a4f29f1e6101fb199ddec834ed36a7326479203cbf0e5e937077",
-      "inputs_sha256": "c26609881d831483d60f9bbd8b8b5a1b2b310f7577a678ad09480bc2a967c5e5"
+      "inputs_sha256": "f349fbe355787c94fccd6c2a0edb05acb2e2f9025e696f1432238870cde66a3e"
     }
   },
   {
@@ -585,9 +792,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/string_operations.pdb /Folocal/string_operations.obj src/campaign/lib/crt/string_operations.c",
     "identification": "Microsoft Visual C++ Toolkit 2003 release CRT member build\\intel\\st_obj\\wcscat.obj (COFF SHA-256 c992f3439b38ce66980e8b14dbc8e287a0fe04403b256c3a938c096cc6e2d95a). Its named complete function also matches the 13.10.3077 reference archive and occurs once in the Steam campaign image.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "2794a8ea379ab4431435ac317b3ad107f17c73de4f460c280eb765f960249e33",
-      "inputs_sha256": "fc7c2dd22130ab683e1c92d9249cdf0f037f6e71de906374b0a7df0bb3cd037d"
+      "inputs_sha256": "3638c785b5eaaa2ee6dd20d9041fa871e00c94d16c57a1a45f22ea96b3e0f4b8"
     }
   },
   {
@@ -601,9 +817,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/string_operations.pdb /Folocal/string_operations.obj src/campaign/lib/crt/string_operations.c",
     "identification": "Microsoft Visual C++ Toolkit 2003 release CRT member build\\intel\\st_obj\\wcscat.obj (COFF SHA-256 c992f3439b38ce66980e8b14dbc8e287a0fe04403b256c3a938c096cc6e2d95a). Its named complete function also matches the 13.10.3077 reference archive and occurs once in the Steam campaign image.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "400344dea9c2f17d367bb487e75495fffd970dcaa7975ca8d615cb510105d0ce",
-      "inputs_sha256": "4d6afa3fa52c9a29170f4461df2d532ff142f97f111f117f8e3eb1890f962e09"
+      "inputs_sha256": "38bf6a1256c67a805d277096ccb50182fcab528aa1b59818370f92cf98149d1e"
     }
   },
   {
@@ -617,9 +842,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/string_operations.pdb /Folocal/string_operations.obj src/campaign/lib/crt/string_operations.c",
     "identification": "Microsoft Visual C++ Toolkit 2003 release CRT member build\\intel\\st_obj\\wcsncpy.obj (COFF SHA-256 9763b371cd6bb7dbb6269417cd681c177247147934581cfc1ce035812eaa9787). Its named complete function also matches the 13.10.3077 reference archive and occurs once in the Steam campaign image.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "35235fb5a6f350890633579106299eb2564e42c7f667b4a02839fbba3e31cb39",
-      "inputs_sha256": "cc19d7c600cee456af80ff3ab230833a66aca8b7e716d7363c636d04a6f94250"
+      "inputs_sha256": "f4e40f495ddc9d420496f00779b4f3ee134d06ed105549c4f03e9b6e9a3c2031"
     }
   },
   {
@@ -643,9 +877,18 @@
         "basis": "The campaign target is the separately identified __flsbuf function in CRT archive member build\\intel\\mt_obj\\_flsbuf.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "41dd78259d6cae77408b63d1787db52ae0c8c9d8abb24b9c442b3d74b7ffc61e",
-      "inputs_sha256": "5f8785f3e4ecaf64d8d77ba0c5f78740d591fd81bbe278bb9394bf7f81ac115c"
+      "inputs_sha256": "1ec7232bb4969dc78b27857833264c42a74aa33235d3c8321999a3e00c619310"
     }
   },
   {
@@ -659,9 +902,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/string_operations.pdb /Folocal/string_operations.obj src/campaign/lib/crt/string_operations.c",
     "identification": "Microsoft Visual C++ Toolkit 2003 release CRT member build\\intel\\st_obj\\wcsstr.obj (COFF SHA-256 0c15b6a001c14e69a7c4d87e4ce924f451217048896edf392a5ff51c0d703b60). Its named complete function also matches the 13.10.3077 reference archive and occurs once in the Steam campaign image.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "1375f1d9e4548ae56a29ece864f13a6fd2d2aafd5945e1fcbdc719e22fe0f6cc",
-      "inputs_sha256": "e885da803c1df8068c4c6940f09d25a7df71ed9045f1928ec374bc2e84ce3344"
+      "inputs_sha256": "3600f877eca8e583177ae3603c1408618686774c2d318d2399ecdbe45c53b8be"
     }
   },
   {
@@ -675,9 +927,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/wide_strings.pdb /Folocal/wide_strings.obj src/campaign/lib/crt/wide_strings.c",
     "identification": "Signed Visual C++ Toolkit 2003 CRT release member build\\intel\\st_obj\\wcschr.obj (object SHA-256 d5d88e3038388570057d056cb66d5026f5e994d6a849732915705e1884221a34). Its zero-relocation function section matches exactly once in the retail image.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "2cef2a46aed18bbe9b60645eeb805adc3609c594390b2be35c630df1de97ae10",
-      "inputs_sha256": "14ede1b3c188dddcdb0dd1d9ed109177cecebcea2eb075242a0f397e639cd4e0"
+      "inputs_sha256": "5b605c8a8084af2e2fced651e1b1dfcefadd0407930b72eece28f8593380c541"
     }
   },
   {
@@ -691,9 +952,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/string_operations.pdb /Folocal/string_operations.obj src/campaign/lib/crt/string_operations.c",
     "identification": "Microsoft Visual C++ Toolkit 2003 release CRT member build\\intel\\st_obj\\wcscmp.obj (COFF SHA-256 63fd9603b0d08440cd64c3ac91bdcd64b1fa6d210e1d749f6f0999206bed6e2f). Its named complete function also matches the 13.10.3077 reference archive and occurs once in the Steam campaign image.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "27b69ac2a74e5cc8348050bc9bc35a46505b9497f71d03833f886ded75409c29",
-      "inputs_sha256": "53ec265674b12db595b86f27ec7bfd9b33d6e7fd7f3b1cce9ba225d5b0ad7871"
+      "inputs_sha256": "ded3161e8ce243f2d8a5d0f9529fa7f7b7656886b234386f9529cbb3e0f28ba3"
     }
   },
   {
@@ -707,9 +977,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/string_operations.pdb /Folocal/string_operations.obj src/campaign/lib/crt/string_operations.c",
     "identification": "Microsoft Visual C++ Toolkit 2003 release CRT member build\\intel\\st_obj\\wcsncmp.obj (COFF SHA-256 22c9e8be45eb2836f6fac4389e678da88e95240fe2f4709e65eaf4d68eac8d55). Its named complete function also matches the 13.10.3077 reference archive and occurs once in the Steam campaign image.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "ededa41b5aab23d5f0e6d5418bde779046e5ea1aeab8ed69b2a9f91793113b9a",
-      "inputs_sha256": "479e55b3e3d7a7f180a1b64bac90d81a53caa1c5f55be0662540c49f15119aa2"
+      "inputs_sha256": "49cef747bcd6e8f08d596c21e758507ea564adb534e9919f9acb61ed64e33341"
     }
   },
   {
@@ -741,9 +1020,18 @@
         "basis": "The campaign target is the separately identified _free function in CRT archive member build\\intel\\mt_obj\\free.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "842b07f2de9fa56ab6e0736243ee96859f8ca2b9bfd52a1cf87ae31171db485e",
-      "inputs_sha256": "8f4a6c26de58d33762719a64ac77f522084425c9ea3173afa4c6ab2b6b40f4eb"
+      "inputs_sha256": "643469b93d8870fc3d1291680e6fc652c3081d033e109c4ef74c1a28a1869268"
     }
   },
   {
@@ -763,9 +1051,18 @@
         "basis": "Campaign PE import table names GetLocalTime at this IAT slot."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "8df947d1d0b6436b4f8695f6cf79ee17ca223581dc36fe29c135120f1f24e13e",
-      "inputs_sha256": "7b9e1048da52ed54698b4188b4062168aaa430dd9989636f422b109cd28f6368"
+      "inputs_sha256": "dfe569960114995c6a6c3d321eac4a70e7ae305a20206a3af1b9eb0c5d93f1cb"
     }
   },
   {
@@ -785,9 +1082,18 @@
         "basis": "Campaign PE import table names GetLocalTime at this IAT slot."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "69bcdd529dc54e7c0a7aaddb94d9d8a5efbce759061c470e02d5bce5ca3b0447",
-      "inputs_sha256": "4fbc225ce05ebfe5108beb1332466165eafc5307f33cce9d2963b1b5eb298ef3"
+      "inputs_sha256": "689468dcf20cf79becf39014fe659f695350f98a79ee6e991263ffc739c4fd2c"
     }
   },
   {
@@ -807,9 +1113,18 @@
         "basis": "Campaign PE import table names GetLocalTime at this IAT slot."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "4c20cb3f146a93eac1547ac461cd5550a5a9210fd8b71502e78d2bf3d6de49db",
-      "inputs_sha256": "4397b43c287a06ab401b2799a40a7a07863a55e23658e94428f22d2261966f3e"
+      "inputs_sha256": "0ae4948a6513d4925990d1a72e680ef490c35ecba6620e2f88f44fd4946cd72e"
     }
   },
   {
@@ -829,9 +1144,18 @@
         "basis": "Campaign PE import table names GetLocalTime at this IAT slot."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "201efc6d7497d0f777a76b7b9dfe36b8110edfcb863c195732c103bc5cd3411a",
-      "inputs_sha256": "4328d3495d1b99971c3788648ff6fb6d9cd2c0167147b0c22c25810cf5e10b6e"
+      "inputs_sha256": "a6485ae66940a5696c04426874a2434554cef5b1661089f31b90b9c46fae70ab"
     }
   },
   {
@@ -868,9 +1192,18 @@
         "basis": "The named __days COFF relocation in build\\intel\\mt_obj\\gmtime.obj resolves here in the campaign, using the member's own addend at +0x9b."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "77b91277a5575d110c5118736e49fa50c3de7a5750137225543ec6626209a7b2",
-      "inputs_sha256": "9b3d160fabc6f776dc443f20ebe722aea5fc0c69d97d85085a56a57f22c1923a"
+      "inputs_sha256": "237fae817b489e0231cc6a77baf3e54f333782d9ffb9bebdc66bbd71a433f1da"
     }
   },
   {
@@ -895,9 +1228,18 @@
         "basis": "The campaign target is the separately identified __aulldiv function in CRT archive member build\\intel\\st_obj\\ulldiv.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "401553a73cce176efef86c2b3217143e926bc502c88fe7e826030de9ec50b310",
-      "inputs_sha256": "04c522bf4b3523b17562594f75e097122d1dd5752e8e92669a8d1bf36214bbd7"
+      "inputs_sha256": "59f664fcd5caab8493be0c8e35d1228e4aee43b03cbd720494126786fea04df7"
     }
   },
   {
@@ -912,9 +1254,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/utc_time.pdb /Folocal/utc_time.obj src/campaign/lib/crt/utc_time.c",
     "identification": "The Microsoft Visual C++ Toolkit 2003 libc.lib member build\\intel\\st_obj\\difftime.obj (COFF SHA-256 f467e5409b29e34f2b9d7f62ad956bb6c99149073235e2e2ffe6bc5add827622) names the complete _difftime function. Its nonrelocation bytes and field positions identify this single campaign location. The independently reconstructed C reproduces all 17 linked bytes.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "be5eee852397bcdd8abd4a3fbb66e8029409a162995b4a3b81047cc9b8c4918e",
-      "inputs_sha256": "f5875adfabb4abc714cb17028ac832bc717d4001fff6e5fdce37f15c082ea52f"
+      "inputs_sha256": "a1fe981630f12de8e7acb4c27b96ef4064a0cfb147a7294370bab67e5b90f743"
     }
   },
   {
@@ -950,9 +1301,18 @@
         "basis": "The campaign target is the separately identified ___tolower_mt function in CRT archive member build\\intel\\mt_obj\\tolower.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "7f1ea886ed625e1dc4b97a28dca98d3f7d255028a3d528c35e338e256252e616",
-      "inputs_sha256": "05993550725a300014ec3842ba269ae05868490ab7e8b296cdf512589f6f28a2"
+      "inputs_sha256": "c805aa788846d81e1aad27b695756a7915ae763346495ba69ed2884a79470f5b"
     }
   },
   {
@@ -984,9 +1344,18 @@
         "basis": "The campaign target is the separately identified ___isctype_mt function in CRT archive member build\\intel\\mt_obj\\isctype.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "61a609fa6d4e6b5107db21a4e38a03f8585a61e049e6a74f697d370c90dfe8dc",
-      "inputs_sha256": "504fee586ea9599f7a52fc942ade80b829a3331c918adf25727b2cb30e378a37"
+      "inputs_sha256": "897772dce1555789f443f496ab1ecf7d3759f6eb7f6c478f9919dbe02bfb6430"
     }
   },
   {
@@ -1022,9 +1391,18 @@
         "basis": "The campaign target is the separately identified __allmul function in CRT archive member build\\intel\\st_obj\\llmul.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "fbd897fbfd9c898da0ee8ad69ac52fcb8c978cb382d80bbac575085e69e61ee6",
-      "inputs_sha256": "6c033af0377f047ca1d49c227a3486afc07b19dc53a3702b219c728dd1ac619c"
+      "inputs_sha256": "e504487d490c5ab470f6c71f0d1ba8618b092f75ad331ae00f7dd9de44f9d3bf"
     }
   },
   {
@@ -1056,9 +1434,18 @@
         "basis": "The campaign target is the separately identified ___isctype_mt function in CRT archive member build\\intel\\mt_obj\\isctype.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "27156c4ad8ac6b7b24e6f863e0a86bda85478f828aab9309116b44396c77f989",
-      "inputs_sha256": "16b9cd8d33691499f8e523958ad18fd0f4638bb3cf3c19f9aae6ae0260b68ebf"
+      "inputs_sha256": "6810251b152a92ce9c95ce6bed89635d08d3ce28c2ac46141a038e8bc0610164"
     }
   },
   {
@@ -1090,9 +1477,18 @@
         "basis": "The campaign target is the separately identified ___isctype_mt function in CRT archive member build\\intel\\mt_obj\\isctype.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "caafd88ec15fc62f80894d93b6c486abaa761781d99b98cb874a5e53ccdeed0a",
-      "inputs_sha256": "e9c30cfe2e436c23089f0f6c42ab1be9312e64ecad17b76565c251714c420e79"
+      "inputs_sha256": "ee8bb0c1c7987ec9f85f3084fe7d7cd3e79881a9c52acc15dc9b13e933b1b614"
     }
   },
   {
@@ -1124,9 +1520,18 @@
         "basis": "The campaign target is the separately identified ___isctype_mt function in CRT archive member build\\intel\\mt_obj\\isctype.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "4e7cc9657d44252800d5d8f9f04bc7afc449e7f3b65752d29a9e8f113dbb05ed",
-      "inputs_sha256": "255d6f01c6d4dd6f45ade783079a61ca836ca7a77f1b8f10c1812db93e7ed7fb"
+      "inputs_sha256": "b6b2595d9c7bd697bf37a572d62ae05d0eb113d3b39a70dba5738119d128791f"
     }
   },
   {
@@ -1158,9 +1563,18 @@
         "basis": "The campaign target is the separately identified ___isctype_mt function in CRT archive member build\\intel\\mt_obj\\isctype.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "d65e999933be04d93b047aaa86b49872e358e9e8aa9abd34b82b5931497fcd0a",
-      "inputs_sha256": "f286ad232dac512ae1abac922f88ca0d43ad677027dbe392e45bd9e3980bb011"
+      "inputs_sha256": "dd71f67306b7315195db716adf5ca13348535cad397b1daef35281da0d89fa9a"
     }
   },
   {
@@ -1192,9 +1606,18 @@
         "basis": "The campaign target is the separately identified ___isctype_mt function in CRT archive member build\\intel\\mt_obj\\isctype.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "4ab818160f1038ffa7d52900d5d7aae14848982d81585b666e50b7c97c41c5bc",
-      "inputs_sha256": "d908c4b709c767af8daf1707198186d5cba03c548c317680a2809fb3480e9391"
+      "inputs_sha256": "dffd02031fdaee5736b7da7b3785008527e3fa092c1b5d89a1ae706045607ce2"
     }
   },
   {
@@ -1226,9 +1649,18 @@
         "basis": "The campaign target is the separately identified ___isctype_mt function in CRT archive member build\\intel\\mt_obj\\isctype.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "ce11e984c2389c1687939f5342c36131aa9889cdb182fb53a2faf02d4b167aa2",
-      "inputs_sha256": "84099fb22e987debb3604aef88342bc63a6516b738059f4ae1559a1d50be481a"
+      "inputs_sha256": "15f9763092bdac5c51afd61887bf6c317e86663ac6ef94484254e0e502e5accd"
     }
   },
   {
@@ -1260,9 +1692,18 @@
         "basis": "The campaign target is the separately identified ___isctype_mt function in CRT archive member build\\intel\\mt_obj\\isctype.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "6f8ec59043b649dc902b1cc88c94b3d28289f0be96b89327df5059ae191f4705",
-      "inputs_sha256": "051b93a1e4af217da26aac9298f67aefef27896bd2de65eb48af1d9c79b73d6d"
+      "inputs_sha256": "96ae8687930a3c8925335309ee1a89a9d66a2798fb700d8d351b20f62e6f3172"
     }
   },
   {
@@ -1294,9 +1735,18 @@
         "basis": "The campaign target is the separately identified ___isctype_mt function in CRT archive member build\\intel\\mt_obj\\isctype.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "c875fab98579d4e588d9cba55ca0cac61fe99782eee7ecf5a0b726104e1ef826",
-      "inputs_sha256": "9de1e41d5ed7334bb5ed556e996ddd48beb2765fd560ec56377ac3ddcf197a85"
+      "inputs_sha256": "70662dec5ab07778e3c90c5dbd001e054079240fa64930177ff61fdad33f308e"
     }
   },
   {
@@ -1328,9 +1778,18 @@
         "basis": "The campaign target is the separately identified ___isctype_mt function in CRT archive member build\\intel\\mt_obj\\isctype.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "b558210f4dfc2062fcee0eb0047c5f56f512a0064f73d3ab0c8bda7094e99c48",
-      "inputs_sha256": "1552747d6d559901e291630ae8b1a975866244432e3bcabc8c8852a19f918e11"
+      "inputs_sha256": "8ccd1cca5b854314ebd0a7361ecf8eca958511a6d930dc66e87698c07984e080"
     }
   },
   {
@@ -1362,9 +1821,18 @@
         "basis": "The campaign target is the separately identified ___isctype_mt function in CRT archive member build\\intel\\mt_obj\\isctype.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "98a4bd6722041b85931589febbf7021f758a34c36db5ae4b373be092c4af6140",
-      "inputs_sha256": "29822f684954d8a959cb0c502c3afb440055f7be5bb0b67c0a4fbfb00237825e"
+      "inputs_sha256": "c8224a291c2beb5d63d76e02f3462919b0f134d25944b2b36fec64071d4904e1"
     }
   },
   {
@@ -1396,9 +1864,18 @@
         "basis": "The campaign target is the separately identified ___isctype_mt function in CRT archive member build\\intel\\mt_obj\\isctype.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "b90d7bf08b2e0bfa5f7ed5d13f210e3603c5708166ce4284b9ce4426df2629d5",
-      "inputs_sha256": "6e8cb47af4dd174ec5329495f54c92cbe424980ffa5ee3014d92477d7624bf5a"
+      "inputs_sha256": "bb507c33ea47600c929880139c06817df95db152e9b87574e30206cc8449cc8a"
     }
   },
   {
@@ -1422,9 +1899,18 @@
         "basis": "The campaign target is the separately identified ___crtLCMapStringW function in CRT archive member build\\intel\\st_obj\\w_map.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "cfe17df86b81a207cfe2c500d0ca1f8d227906cc6dfa5846daca5d88d2a119ec",
-      "inputs_sha256": "10cbeaa3d15c3deff4f500cc357dd08c8f21f51778407b1e3322050d5166a11c"
+      "inputs_sha256": "422487658c88a42ef292bf5d614310f94f66981a12efd018fcd9edfa96678e03"
     }
   },
   {
@@ -1457,9 +1943,18 @@
         "basis": "The campaign target is the separately identified ___towupper_mt function in CRT archive member build\\intel\\mt_obj\\towupper.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "380b6e2b24d4fc03cddf83c5e48fc3ca356ed120eadde3e6164bb1c2f67bfa4a",
-      "inputs_sha256": "35d1c2b8cd1ff160772ba8a5b220ff032a8a06ca843bd9e6cec1be136f86a1b6"
+      "inputs_sha256": "bc90251d9b27e7289fc84f172ab8021308407d1c0021755988a80f0543d6f576"
     }
   },
   {
@@ -1483,9 +1978,18 @@
         "basis": "The campaign target is the separately identified __input function in CRT archive member build\\intel\\mt_obj\\input.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "9de5665391f829476aad158eeed6a18ae023b98a15ee581a22218e9c919fa7ba",
-      "inputs_sha256": "30eef82da3c43cf7d337d05e903bd913a754446f65ea77086cc1fee8af522daa"
+      "inputs_sha256": "f1b9f67a2c316958a79839a7df392eba9750c399402a24257d5606b3182619cd"
     }
   },
   {
@@ -1521,9 +2025,18 @@
         "basis": "The campaign target is the separately identified ___tolower_mt function in CRT archive member build\\intel\\mt_obj\\tolower.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "37ea4827d41be0ca380358ea52b2cb6baaa01a992c4bebc29428badfb5e68863",
-      "inputs_sha256": "305b37fad88574f8589873563d946b2aa7941349648130487af5fcc54b4b3a26"
+      "inputs_sha256": "63213f959bb5c40e81e402c1085b93005f25eeb00427edfe2074ec224211c49c"
     }
   },
   {
@@ -1547,9 +2060,18 @@
         "basis": "The campaign target is the separately identified __flsbuf function in CRT archive member build\\intel\\mt_obj\\_flsbuf.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "a31e7394e50f0f6b02edf359c2f02b361fe08fc50e6c3c5b1c8840360c6bb672",
-      "inputs_sha256": "b869e0b01c75b6c0da46c5cb7c3f31541987b78cde974b6e8fa8bc3957bb2168"
+      "inputs_sha256": "e21d5c1c493bdc114c6ff6373504c1de9a7fb1d31771f8afe3af06315c19f9ab"
     }
   },
   {
@@ -1563,9 +2085,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/string_operations.pdb /Folocal/string_operations.obj src/campaign/lib/crt/string_operations.c",
     "identification": "Microsoft Visual C++ Toolkit 2003 release CRT member build\\intel\\st_obj\\wcsncat.obj (COFF SHA-256 ae6e191574432eab9cc129639dc64ad3e852ef824b8587cb9cea0949877640aa). Its named complete function also matches the 13.10.3077 reference archive and occurs once in the Steam campaign image.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "e5d84fe788de297e3724ac6466990085984a0f4c618a835dab80b209a16aa24b",
-      "inputs_sha256": "a437266c2285d80782b4b3a308f8edc11db6c71d9497da1b69eb0a30ae4087e1"
+      "inputs_sha256": "9dcc3c82667e7b78869d67be828d5f86092397d8fbd72027849e6ccf6a2fde7f"
     }
   },
   {
@@ -1589,9 +2120,18 @@
         "basis": "The campaign target is the separately identified __flsbuf function in CRT archive member build\\intel\\mt_obj\\_flsbuf.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "5f537f7de2ce1d0a09704be660a6a5778d5c23e4de400e37050cb91190eec5c7",
-      "inputs_sha256": "9797222259254a99eb5251f7b3246506c63c591f160d15459e929888ba952f4e"
+      "inputs_sha256": "2fa9b7af2a87d6f07f1e77373ab9af38144ff7e2d58016757f12cf9b31f1ed9f"
     }
   },
   {
@@ -1612,9 +2152,18 @@
         "basis": "The named __write COFF relocation in build\\intel\\st_obj\\fflush.obj resolves here in the campaign, using the member's own addend at +0x2d."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "0242b9a643a64a64cbce4c780a811ce39daed5a090eafdde664406954485f27e",
-      "inputs_sha256": "e4b553426ec8d6f26d92bc4613d2a0ffda9cb7640ddf22e53e1f47ec794542a4"
+      "inputs_sha256": "93f8d8d5a5358b4014565b69627a260d3f319e019609e6207ca15e9562cf5719"
     }
   },
   {
@@ -1638,9 +2187,18 @@
         "basis": "The campaign target is the separately identified __commit function in CRT archive member build\\intel\\mt_obj\\commit.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "dee3e93415555aebfe9519ec27310055d28404fc71f1160145e62e02d6e6afcb",
-      "inputs_sha256": "5a7bb6b29ea8875f6e6daf3d44da4ffa2938820d419e31235976c2642e6aa214"
+      "inputs_sha256": "06d343d77f98e802e6feb1a62f6e50a66c2d57e82967b7688c450592b1334f95"
     }
   },
   {
@@ -1669,9 +2227,18 @@
         "basis": "The campaign target is the separately identified __filbuf function in CRT archive member build\\intel\\mt_obj\\_filbuf.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "4548bd56f61df286cc5204e2e08691a88424fe765a237bb5e4c680f953637c70",
-      "inputs_sha256": "4240818d3d60b2608c2ee64d9e87b57b0535bb17dd3d482d0a9feb509fc1c66c"
+      "inputs_sha256": "4649e7002dcef186937e1bdb11009c95db2796bda624365d36317046fe10f32c"
     }
   },
   {
@@ -1703,9 +2270,18 @@
         "basis": "The named __errno COFF relocation in build\\intel\\mt_obj\\fseek.obj resolves here in the campaign, using the member's own addend at +0x7f."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "77611857c795385213dc86d5519b27b2c20053e9b3184ec42376866c465f2669",
-      "inputs_sha256": "d5518939e7b3fe051d251bc9e44d93e47f9c74e8d5777535442c1f6cc52597f4"
+      "inputs_sha256": "043873a0794d85ac89b3f61180d05e7390e6ea5825fb2726f30e3b89183d2d3c"
     }
   },
   {
@@ -1733,9 +2309,18 @@
         "basis": "The named __errno COFF relocation in build\\intel\\mt_obj\\ftell.obj resolves here in the campaign, using the member's own addend at +0x93."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "d1b85aa9c18239cf5043e5b148d9c8eaa64a38942f8179e75962168bd6eb23e7",
-      "inputs_sha256": "a55178880b95b41a07eb45061d5446b1c1dbd5a86ae963c98883fbe116e20697"
+      "inputs_sha256": "f32376373cc241c71b2f2576379d13c9644e1400888c41681d0555a47f833973"
     }
   },
   {
@@ -1768,9 +2353,18 @@
         "basis": "The campaign target is the separately identified __flsbuf function in CRT archive member build\\intel\\mt_obj\\_flsbuf.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "74fd036dfaafa1c99c9ca31dd72c125baa41c204318cee8a6e411531845f8789",
-      "inputs_sha256": "66882b656ef5194bcc20852a74fe665c7aadd4f1362a0c751b4536c1d75a1d19"
+      "inputs_sha256": "00c5db1954f54a59e53dc6497a3a0a3103539456e7daafccc1859776ae92666a"
     }
   },
   {
@@ -1795,9 +2389,18 @@
         "basis": "The campaign target is the separately identified ___crtLCMapStringA function in CRT archive member build\\intel\\st_obj\\a_map.obj."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "d26a3a6022ef6faca27b89f9e5460f8fa04c68918626fe2e953f394551570218",
-      "inputs_sha256": "7a2c51677a242423e34dde01830d6c244775ba45c9ef605acc721c106a55b018"
+      "inputs_sha256": "cd5cfefd752dff49dc50f2ebaa469acca8b3e49771b9a317ba4eedc34ea90a0f"
     }
   },
   {
@@ -1841,9 +2444,18 @@
         "basis": "The named __lseek COFF relocation in build\\intel\\mt_obj\\_flsbuf.obj resolves here in the campaign, using the member's own addend at +0xd1."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "3bd27b7b47443bf97f8dae350f66abed974f2526030c5d23b573e06ef2c48eda",
-      "inputs_sha256": "9c409eeb373dd06fcd23260a928116d90ab525115bd594076b2bdb8daa504641"
+      "inputs_sha256": "a726fdc49c381da4436e7cd08630e37ac773ef74b9167ce09ac2677eaf86a66d"
     }
   },
   {
@@ -1857,9 +2469,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/unicode_digit.pdb /Folocal/unicode_digit.obj src/campaign/lib/crt/unicode_digit.c",
     "identification": "Microsoft Visual C++ Toolkit 2003 release CRT member build\\intel\\st_obj\\wchtodig.obj (COFF SHA-256 9f759900138b9e51bbd001e2108d1487d3c11d938f46594d16c8e369e263e8fd). Its named complete function also matches the 13.10.3077 reference archive and occurs once in the Steam campaign image.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "ab061ecd5a973949dd2402d078342213950ccccad26ccb0bac8fe4017c56bbbe",
-      "inputs_sha256": "6038bc7f3a7104ed80eb388b35affd18f3bd090c2bf2fcb53c8d9008c8422c75"
+      "inputs_sha256": "ee9b0060b7ed776afc022538f28a0e957f87501511bc9efaba62937009487d62"
     }
   },
   {
@@ -1873,9 +2494,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/fp_class.pdb /Folocal/fp_class.obj src/campaign/lib/crt/fp_class.c",
     "identification": "The Microsoft Visual C++ Toolkit 2003 libc.lib member ..\\build\\intel\\st_obj\\util.obj (COFF SHA-256 b0c3ad5cf316b75f66c5f898047df4eb033fd15a591ebe34c21282e76c6730cb) names the complete __set_exp function. Its nonrelocation bytes and field positions identify this single campaign location. The independently reconstructed C reproduces all 42 linked bytes.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "a96bd4239072bf5565794cce8917077abafd7d0ed2db860514d23aeac84bec3f",
-      "inputs_sha256": "b2654ed05bcd125fe1816438c496f2131166f64af804a060b54520bcb58f1c00"
+      "inputs_sha256": "1b0b90f3c0d60fcfde7fcce52da239508b61f442854e383df1ee16785622da95"
     }
   },
   {
@@ -1889,9 +2519,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/fp_class.pdb /Folocal/fp_class.obj src/campaign/lib/crt/fp_class.c",
     "identification": "The Microsoft Visual C++ Toolkit 2003 libc.lib member ..\\build\\intel\\st_obj\\util.obj (COFF SHA-256 b0c3ad5cf316b75f66c5f898047df4eb033fd15a591ebe34c21282e76c6730cb) names the complete __get_exp function. Its nonrelocation bytes and field positions identify this single campaign location. The independently reconstructed C reproduces all 21 linked bytes.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "e4c9b7a029f66a3091f3775e4efc6ed9e6503b772ada2a512f5dce60a9b13ab2",
-      "inputs_sha256": "45593240365d53077ea20fa1a0c991a810168a3a3e0c41ec0f6dac85686e2bf6"
+      "inputs_sha256": "a274461c2c33212833f62107671ad82d2107d3e1843ba0f5d488ab7466bf92cb"
     }
   },
   {
@@ -1905,9 +2544,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/fp_class.pdb /Folocal/fp_class.obj src/campaign/lib/crt/fp_class.c",
     "identification": "The Microsoft Visual C++ Toolkit 2003 libc.lib member ..\\build\\intel\\st_obj\\util.obj (COFF SHA-256 b0c3ad5cf316b75f66c5f898047df4eb033fd15a591ebe34c21282e76c6730cb) names the complete __set_bexp function. Its nonrelocation bytes and field positions identify this single campaign location. The independently reconstructed C reproduces all 37 linked bytes.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "c4bff28a70406b5b90e7780dd78384959f83fb3d7eb66ef559423b0d5cbcefe4",
-      "inputs_sha256": "95bd080d048e8b758f5c048620816de48fe1aec2bbb947f6984ba728601c3453"
+      "inputs_sha256": "3efc5fde4dc129f729b47d3601fbfef74cce5031ee69782c0c8b0c8a6781c36a"
     }
   },
   {
@@ -1921,9 +2569,18 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /c /Zelp8 /W3 /WX /GFy /DWIN32 /GB /Gi- /GS /Zc:wchar_t /Zc:forScope /DWIN32_LEAN_AND_MEAN /DNOSERVICE /D_MBCS /D_MB_MAP_DIRECT /D_CRTBLD /O1 /Zi /Wp64 /Fdlocal/fp_class.pdb /Folocal/fp_class.obj src/campaign/lib/crt/fp_class.c",
     "identification": "The Microsoft Visual C++ Toolkit 2003 libc.lib member ..\\build\\intel\\st_obj\\util.obj (COFF SHA-256 b0c3ad5cf316b75f66c5f898047df4eb033fd15a591ebe34c21282e76c6730cb) names the complete __sptype function. Its nonrelocation bytes and field positions identify this single campaign location. The independently reconstructed C reproduces all 91 linked bytes.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-crt.md"
+    },
     "match": {
       "bytes_sha256": "e632cfb78318f7e0ae996e6808e4c9557d29f58d2af89eab749aead15963af66",
-      "inputs_sha256": "116bd7ad83c031edb42c5af0a37257d93c14571e4e032c8c88b82443bb326135"
+      "inputs_sha256": "67d7914de2cea9a863e99f910e9d355b26b7a6e1397964ace9b170beeb57f20a"
     }
   }
 ]

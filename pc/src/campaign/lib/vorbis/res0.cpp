@@ -71,21 +71,7 @@ extern "C" {
 
  ********************************************************************/
 
-#ifndef _V_REG_H_
-#define _V_REG_H_
-
-#define VI_TRANSFORMB 1
-#define VI_WINDOWB 1
-#define VI_TIMEB 1
-#define VI_FLOORB 2
-#define VI_RESB 3
-#define VI_MAPB 1
-
-extern vorbis_func_floor     *_floor_P[];
-extern vorbis_func_residue   *_residue_P[];
-extern vorbis_func_mapping   *_mapping_P[];
-
-#endif
+#include "registry.h"
 
 /* ---- end registry.h ---- */
 
@@ -408,8 +394,6 @@ static long **_01class(vorbis_block *vb,vorbis_look_residue *vl,
   long i,j,k;
   vorbis_look_residue0 *look=(vorbis_look_residue0 *)vl;
   vorbis_info_residue0 *info=look->info;
-  vorbis_info           *vi=vb->vd->vi;
-  codec_setup_info      *ci=(codec_setup_info *)vi->codec_setup;
 
   /* move all this setup out later */
   int samples_per_partition=info->grouping;

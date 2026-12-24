@@ -1,5 +1,6 @@
 // volume_tables.cpp -- converts volumes between decibels and factors through tables of straight lines
 
+#include "volume_tables.h"
 #include "sound_library.h"
 
 extern "C" {
@@ -7,17 +8,6 @@ extern "C" {
 }
 
 #define SEGMENT_COUNT 128
-
-// A straight line. All names of this file are invented.
-struct VolumeLine {
-    long slope;
-    long offset;
-};
-
-extern long GDecibelLimits[];
-extern VolumeLine GDecibelLines[];
-extern long GFactorLimits[];
-extern VolumeLine GFactorLines[];
 
 // FindDecibelLine: finds the line for a volume in decibels
 static long FindDecibelLine(long volume)

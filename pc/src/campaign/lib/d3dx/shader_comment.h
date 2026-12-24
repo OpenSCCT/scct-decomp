@@ -27,6 +27,7 @@ public:
     ~CShaderComment();                                                              // 0x6b426b
     int Add(const void *data, unsigned int size, unsigned int flags,
         unsigned int *offset);                                                      // 0x6b42a1
+    unsigned int GetWordCount();                                                    // 0x6b43d8
     int Write(unsigned int *code, unsigned int count);                              // 0x6b43e4
 
     unsigned int Tag;

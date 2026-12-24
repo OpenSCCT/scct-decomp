@@ -128,18 +128,6 @@ void AEPlayerController::execGetPushingForce(FFrame &Stack, void *const Result)
     *(FLOAT *)Result = (FLOAT)appSqrt(Square(aStrafe) + Square(aForward));
 }
 
-// AEPlayerController::IsPushingToward (0x2bd960) -- whether the stick is pushed into a direction of the world.
-UBOOL AEPlayerController::IsPushingToward(const FVector &dir, FLOAT Angle)
-{
-    INT Yaw = Rotation.Yaw;
-    if (IsPushingHarderThan(eGame->m_minForce)) {
-        if (((FVector(aForward, aStrafe, 0.0f).SafeNormal().Rotation() + FRotator(0, Yaw, 0)).Vector() | dir)
-            > Angle)
-            return 1;
-    }
-    return 0;
-}
-
 // AEPlayerController::execCheckNGCrouchExit (0x2bddb0) -- script native 3500.
 void AEPlayerController::execCheckNGCrouchExit(FFrame &Stack, void *const Result)
 {

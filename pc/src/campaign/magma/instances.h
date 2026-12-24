@@ -115,6 +115,7 @@ public:
     virtual bool OnMouseEnter(Widget &widget);
     virtual bool OnMouseLeave(Widget &widget);
     virtual void OnStateChanged(Widget &widget);
+    void SetTakesInput(bool value) { takesInput = value; }
 
     bool takesInput;
     bool hoversFocused;

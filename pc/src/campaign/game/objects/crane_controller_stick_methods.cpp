@@ -13,8 +13,8 @@ UBOOL AECraneControllerStick::CollectStaticMeshes(TArray<UStaticMesh *> &sm,
     const FZoneBits *_zonebits)
 {
     if (AEGameplayObject::CollectStaticMeshes(sm, _zonebits)) {
-        AddPartMesh(StickInfo, sm);
-        AddPartMesh(LevelerInfo, sm);
+        AEGameplayObject::CollectStaticMeshes(StickInfo, sm);
+        AEGameplayObject::CollectStaticMeshes(LevelerInfo, sm);
         return 1;
     }
     return 0;
