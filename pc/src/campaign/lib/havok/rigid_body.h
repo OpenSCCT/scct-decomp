@@ -95,6 +95,8 @@ public:
         m_motion->applyTorque(torque);
     }
     const hkTransform& getTransform() const { return m_motion->m_transform; }
+    const hkQuaternion& getRotation() const { return m_motion->m_rotation; }
+    hkBool isFixed() const { return m_isFixed; }
     void getPointVelocity(const hkVector4& point, hkVector4& velocity) const
     {
         m_motion->getPointVelocity(point, velocity);
@@ -102,7 +104,7 @@ public:
 
     int unk_08[13];
     hkMotion* m_motion;
-    int unk_40;
+    hkBool m_isFixed;
     void* m_simulationIsland;
 };
 

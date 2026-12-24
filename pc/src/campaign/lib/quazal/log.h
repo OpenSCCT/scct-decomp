@@ -20,7 +20,7 @@ public:
     static Log *GetTraceLog();                                      // 0x497fe0
     static void Printf(int level, const wchar_t *format, ...);      // 0x497ba0
 
-    bool IsTraced(unsigned int kinds) const { return (m_level & kinds) != 0; }
+    unsigned int IsTraced(unsigned int kinds) const { return m_level & kinds; }
 
 private:
     void *unk_00;                   // +0x00

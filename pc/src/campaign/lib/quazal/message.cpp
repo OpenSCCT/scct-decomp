@@ -172,8 +172,8 @@ bool Message::Extract(float *values, unsigned int count)
     return ExtractRaw(values, count, sizeof(*values));
 }
 
-// Message::Extract -- reads values of the type unsigned __int64. The name is invented.
-bool Message::Extract(unsigned __int64 *values, unsigned int count)
+// Message::Extract -- reads values of the type double. The name is invented.
+bool Message::Extract(double *values, unsigned int count)
 {
     return ExtractRaw(values, count, sizeof(*values));
 }
@@ -184,8 +184,8 @@ bool Message::Extract(__int64 *values, unsigned int count)
     return ExtractRaw(values, count, sizeof(*values));
 }
 
-// Message::Extract -- reads values of the type double. The name is invented.
-bool Message::Extract(double *values, unsigned int count)
+// Message::Extract -- reads values of the type unsigned __int64. The name is invented.
+bool Message::Extract(unsigned __int64 *values, unsigned int count)
 {
     return ExtractRaw(values, count, sizeof(*values));
 }
@@ -227,15 +227,15 @@ Message &Message::operator>>(short &value)
     return *this;
 }
 
-// Message::operator>> -- reads a value of the type unsigned int. Message.cpp names the class.
-Message &Message::operator>>(unsigned int &value)
+// Message::operator>> -- reads a value of the type int. Message.cpp names the class.
+Message &Message::operator>>(int &value)
 {
     Extract(&value, 1);
     return *this;
 }
 
-// Message::operator>> -- reads a value of the type int. Message.cpp names the class.
-Message &Message::operator>>(int &value)
+// Message::operator>> -- reads a value of the type unsigned int. Message.cpp names the class.
+Message &Message::operator>>(unsigned int &value)
 {
     Extract(&value, 1);
     return *this;
@@ -248,8 +248,8 @@ Message &Message::operator>>(float &value)
     return *this;
 }
 
-// Message::operator>> -- reads a value of the type unsigned __int64. Message.cpp names the class.
-Message &Message::operator>>(unsigned __int64 &value)
+// Message::operator>> -- reads a value of the type double. Message.cpp names the class.
+Message &Message::operator>>(double &value)
 {
     Extract(&value, 1);
     return *this;
@@ -262,8 +262,8 @@ Message &Message::operator>>(__int64 &value)
     return *this;
 }
 
-// Message::operator>> -- reads a value of the type double. Message.cpp names the class.
-Message &Message::operator>>(double &value)
+// Message::operator>> -- reads a value of the type unsigned __int64. Message.cpp names the class.
+Message &Message::operator>>(unsigned __int64 &value)
 {
     Extract(&value, 1);
     return *this;
@@ -402,8 +402,8 @@ void Message::Append(const float *values, unsigned int count)
     AppendRaw(values, count, sizeof(*values));
 }
 
-// Message::Append -- writes values of the type unsigned __int64. The name is invented.
-void Message::Append(const unsigned __int64 *values, unsigned int count)
+// Message::Append -- writes values of the type double. The name is invented.
+void Message::Append(const double *values, unsigned int count)
 {
     AppendRaw(values, count, sizeof(*values));
 }
@@ -414,8 +414,8 @@ void Message::Append(const __int64 *values, unsigned int count)
     AppendRaw(values, count, sizeof(*values));
 }
 
-// Message::Append -- writes values of the type double. The name is invented.
-void Message::Append(const double *values, unsigned int count)
+// Message::Append -- writes values of the type unsigned __int64. The name is invented.
+void Message::Append(const unsigned __int64 *values, unsigned int count)
 {
     AppendRaw(values, count, sizeof(*values));
 }
@@ -477,8 +477,8 @@ Message &Message::operator<<(float value)
     return *this;
 }
 
-// Message::operator<< -- writes a value of the type unsigned __int64. Message.cpp names the class.
-Message &Message::operator<<(unsigned __int64 value)
+// Message::operator<< -- writes a value of the type double. Message.cpp names the class.
+Message &Message::operator<<(double value)
 {
     Append(&value, 1);
     return *this;
@@ -491,8 +491,8 @@ Message &Message::operator<<(__int64 value)
     return *this;
 }
 
-// Message::operator<< -- writes a value of the type double. Message.cpp names the class.
-Message &Message::operator<<(double value)
+// Message::operator<< -- writes a value of the type unsigned __int64. Message.cpp names the class.
+Message &Message::operator<<(unsigned __int64 value)
 {
     Append(&value, 1);
     return *this;

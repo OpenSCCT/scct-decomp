@@ -29,6 +29,10 @@ ANSICHAR *appAnsiStaticString1024();                            // 0x3cb560
 extern TCHAR GStaticStrings[256][1024];                         // 0x11254f50, name invented
 extern DWORD GStaticStringIndex;                                // 0x112d4f50, name invented
 
+bool IsFolderWritable(const TCHAR *Folder);                      // 0x3cb260, name invented
+const TCHAR *appDataFolder();                                   // 0x3ca070, name invented: such as "Data\\"
+const ANSICHAR *appAnsiDataFolder();                            // 0x3ca1b0, name invented
+const TCHAR *appPackageExtension();                             // 0x3ca300, name invented: such as ".u"
 UBOOL appIsPureAnsi(const TCHAR *Str);                          // 0x3cb450
 const ANSICHAR *appToAnsi(const TCHAR *Str);                    // 0x3ccc70
 const ANSICHAR *appToAnsi(const ANSICHAR *Str);                 // 0x3ccd20
@@ -63,9 +67,17 @@ UBOOL ParseLine(const TCHAR **Stream, TCHAR *Result, INT MaxLen, UBOOL Exact);  
 // language that is set. Without a text the result names the place that lacks it, unless it is optional.
 const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt,
                       UBOOL Optional, UBOOL bPlatformFolder);                          // 0x3cc4b0
+const TCHAR *LocalizeError(const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt);       // 0x3cc600
 const TCHAR *LocalizeProgress(const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt);
 const TCHAR *LocalizeQuery(const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt);
 const TCHAR *LocalizeGeneral(const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt);
+// The same with keys in one-byte characters.
+const TCHAR *Localize(const ANSICHAR *Section, const ANSICHAR *Key, const TCHAR *Package, const TCHAR *LangExt,
+                      UBOOL Optional, UBOOL bPlatformFolder);                           // 0x3cdb50
+const TCHAR *LocalizeError(const ANSICHAR *Key, const TCHAR *Package, const TCHAR *LangExt);    // 0x3cdb90
+const TCHAR *LocalizeProgress(const ANSICHAR *Key, const TCHAR *Package, const TCHAR *LangExt); // 0x3cdbc0
+const TCHAR *LocalizeQuery(const ANSICHAR *Key, const TCHAR *Package, const TCHAR *LangExt);    // 0x3cdbf0
+const TCHAR *LocalizeGeneral(const ANSICHAR *Key, const TCHAR *Package, const TCHAR *LangExt);  // 0x3cdc20
 
 inline UBOOL appIsUpper(TCHAR Ch) { return Ch >= 'A' && Ch <= 'Z'; }
 inline UBOOL appIsAlpha(TCHAR Ch) { return (Ch >= 'a' && Ch <= 'z') || (Ch >= 'A' && Ch <= 'Z'); }

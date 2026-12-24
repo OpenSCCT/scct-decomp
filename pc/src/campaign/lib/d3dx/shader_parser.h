@@ -12,6 +12,7 @@
 
 // Windows' own answer for "done, but with nothing to show for it".
 #define S_FALSE 1
+#define D3DERR_INVALIDCALL 0x8876086c
 
 // How wide a base type is and with which others it goes together: 1 bool, 2 signed, 4 unsigned,
 // 8 fractions, 16 objects. The table stands at 0x1116b380.
@@ -21,9 +22,184 @@ struct BaseTraits {
 };
 extern const BaseTraits TypeTraits[BASE_COUNT];
 
+// The symbols that the lexer hands to the grammar; single characters stand for themselves.
+enum GrammarSymbol {
+    SYMBOL_END = -1,
+    SYMBOL_ASM = 0x101,
+    SYMBOL_ASM_FRAGMENT,
+    SYMBOL_BOOL,
+    SYMBOL_COLUMN_MAJOR,
+    SYMBOL_COMPILE,
+    SYMBOL_COMPILE_FRAGMENT,
+    SYMBOL_CONST,
+    SYMBOL_DECL,
+    SYMBOL_DOUBLE,
+    SYMBOL_DO,
+    SYMBOL_ELSE,
+    SYMBOL_EXTERN,
+    SYMBOL_FALSE,
+    SYMBOL_FLOAT,
+    SYMBOL_FOR,
+    SYMBOL_HALF,
+    SYMBOL_IF,
+    SYMBOL_IN,
+    SYMBOL_INLINE,
+    SYMBOL_INOUT,
+    SYMBOL_INT,
+    SYMBOL_MATRIX,
+    SYMBOL_OUT,
+    SYMBOL_PASS,
+    SYMBOL_PIXELFRAGMENT,
+    SYMBOL_PIXELSHADER,
+    SYMBOL_REGISTER,
+    SYMBOL_RETURN,
+    SYMBOL_ROW_MAJOR,
+    SYMBOL_SAMPLER,
+    SYMBOL_SAMPLER_1D,
+    SYMBOL_SAMPLER_2D,
+    SYMBOL_SAMPLER_3D,
+    SYMBOL_SAMPLER_CUBE,
+    SYMBOL_SAMPLER_STATE,
+    SYMBOL_SHARED,
+    SYMBOL_STATIC,
+    SYMBOL_STRING,
+    SYMBOL_STRUCT,
+    SYMBOL_TECHNIQUE,
+    SYMBOL_TEXTURE,
+    SYMBOL_TEXTURE_1D,
+    SYMBOL_TEXTURE_2D,
+    SYMBOL_TEXTURE_3D,
+    SYMBOL_TEXTURE_CUBE,
+    SYMBOL_TRUE,
+    SYMBOL_TYPEDEF,
+    SYMBOL_UNIFORM,
+    SYMBOL_VECTOR,
+    SYMBOL_VERTEXFRAGMENT,
+    SYMBOL_VERTEXSHADER,
+    SYMBOL_VOID,
+    SYMBOL_VOLATILE,
+    SYMBOL_WHILE,
+    SYMBOL_INCREMENT,
+    SYMBOL_DECREMENT,
+    SYMBOL_LESS_EQUAL,
+    SYMBOL_GREATER_EQUAL,
+    SYMBOL_EQUAL,
+    SYMBOL_NOT_EQUAL,
+    SYMBOL_AND,
+    SYMBOL_OR,
+    SYMBOL_MULTIPLY_ASSIGN,
+    SYMBOL_DIVIDE_ASSIGN,
+    SYMBOL_MODULO_ASSIGN,
+    SYMBOL_ADD_ASSIGN,
+    SYMBOL_SUBTRACT_ASSIGN,
+    SYMBOL_INTEGER,
+    SYMBOL_UNSIGNED,
+    SYMBOL_BOOLEAN,
+    SYMBOL_HALF_NUMBER,
+    SYMBOL_FLOAT_NUMBER,
+    SYMBOL_DOUBLE_NUMBER,
+    SYMBOL_NUMBER,
+    SYMBOL_STRING_LITERAL,
+    SYMBOL_TYPE_NAME,
+    SYMBOL_NAME,
+    SYMBOL_UNKNOWN
+};
+
 // How messages call the kinds of declarations (0x1116b684): "type", "variable", "function",
 // "techinque" (the library's own spelling) and "pass".
 extern const char *const DeclarationNames[5];
+
+// The functions that the language itself brings along, in the order of their numbers. The table
+// at 0x11167dc8 has the names of most of them. It leaves out the four that end in GRADIENT as
+// well as DDX, DDY, DST and FWIDTH; those names were guessed from their neighbours.
+enum Intrinsic {
+    INTRINSIC_ABS,
+    INTRINSIC_ACOS,
+    INTRINSIC_ALL,
+    INTRINSIC_ANY,
+    INTRINSIC_ASIN,
+    INTRINSIC_ATAN,
+    INTRINSIC_ATAN2,
+    INTRINSIC_CEIL,
+    INTRINSIC_CLAMP,
+    INTRINSIC_CLIP,
+    INTRINSIC_COS,
+    INTRINSIC_COSH,
+    INTRINSIC_CROSS,
+    INTRINSIC_DDX,
+    INTRINSIC_DDY,
+    INTRINSIC_DEGREES,
+    INTRINSIC_DETERMINANT,
+    INTRINSIC_DISTANCE,
+    INTRINSIC_DOT,
+    INTRINSIC_DST,
+    INTRINSIC_EXP,
+    INTRINSIC_EXP2,
+    INTRINSIC_FACEFORWARD,
+    INTRINSIC_FLOOR,
+    INTRINSIC_FMOD,
+    INTRINSIC_FRAC,
+    INTRINSIC_FREXP,
+    INTRINSIC_FWIDTH,
+    INTRINSIC_ISFINITE,
+    INTRINSIC_ISINF,
+    INTRINSIC_ISNAN,
+    INTRINSIC_LDEXP,
+    INTRINSIC_LENGTH,
+    INTRINSIC_LERP,
+    INTRINSIC_LIT,
+    INTRINSIC_LOG,
+    INTRINSIC_LOG10,
+    INTRINSIC_LOG2,
+    INTRINSIC_MAX,
+    INTRINSIC_MIN,
+    INTRINSIC_MODF,
+    INTRINSIC_MUL_SCALARS,
+    INTRINSIC_MUL_SCALAR_VECTOR,
+    INTRINSIC_MUL_SCALAR_MATRIX,
+    INTRINSIC_MUL_VECTOR_SCALAR,
+    INTRINSIC_MUL_VECTORS,
+    INTRINSIC_MUL_VECTOR_MATRIX,
+    INTRINSIC_MUL_MATRIX_SCALAR,
+    INTRINSIC_MUL_MATRIX_VECTOR,
+    INTRINSIC_MUL_MATRICES,
+    INTRINSIC_NOISE,
+    INTRINSIC_NORMALIZE,
+    INTRINSIC_POW,
+    INTRINSIC_RADIANS,
+    INTRINSIC_REFLECT,
+    INTRINSIC_REFRACT,
+    INTRINSIC_ROUND,
+    INTRINSIC_RSQRT,
+    INTRINSIC_SATURATE,
+    INTRINSIC_SIGN,
+    INTRINSIC_SIN,
+    INTRINSIC_SINCOS,
+    INTRINSIC_SINH,
+    INTRINSIC_SMOOTHSTEP,
+    INTRINSIC_SQRT,
+    INTRINSIC_STEP,
+    INTRINSIC_TAN,
+    INTRINSIC_TANH,
+    INTRINSIC_TEX_1D,
+    INTRINSIC_TEX_1D_GRADIENT,
+    INTRINSIC_TEX_1D_PROJ,
+    INTRINSIC_TEX_1D_BIAS,
+    INTRINSIC_TEX_2D,
+    INTRINSIC_TEX_2D_GRADIENT,
+    INTRINSIC_TEX_2D_PROJ,
+    INTRINSIC_TEX_2D_BIAS,
+    INTRINSIC_TEX_3D,
+    INTRINSIC_TEX_3D_GRADIENT,
+    INTRINSIC_TEX_3D_PROJ,
+    INTRINSIC_TEX_3D_BIAS,
+    INTRINSIC_TEX_CUBE,
+    INTRINSIC_TEX_CUBE_GRADIENT,
+    INTRINSIC_TEX_CUBE_PROJ,
+    INTRINSIC_TEX_CUBE_BIAS,
+    INTRINSIC_TRANSPOSE,
+    INTRINSIC_COLOR_TO_BYTES
+};
 
 class CShaderParser;
 
@@ -115,7 +291,8 @@ public:
         CNode **values);  // 0x6c3ddb
     CNode *MakeMember(CNode *left, CNode *name);                                    // 0x6c4fe3
     int LookUp(int declaration, const ShaderToken *name, CNode *profile, CNode *arguments,
-        CNodeScope *scope, int flags, CNode **found, CNode **values);                                  // 0x6c6ecf
+        CNodeScope *scope, int flags, CNode **found,
+            CNode **values);                                  // 0x6c6ecf
     CNode *MakeVariable(CNode *node, CNodeVariable *variable);                      // 0x6c766e
     CNode *MakeCast(CNode *type, CNode *value, int bConstructor, int bImplicit);    // 0x6c778e
     CNode *MakeConditional(CNode *condition, CNode *positive, CNode *negative);     // 0x6c79dc
@@ -136,9 +313,11 @@ public:
     CNode *MakeCall(CNode *name, CNode *arguments, int bCompile);                   // 0x6cac34
     CNode *MakeCompile(CNode *profile, CNode *function, CNode *arguments,
         int bFragment);  // 0x6cb0ff
+    int NextSymbol();                                                               // 0x6c8703
     CNode *DeclareVariable(CNode *name, CNode *dimensions, CNode *semantics,
         CNode *value);                                                              // 0x6ca266
     void Production(unsigned int production, unsigned int count);                   // 0x6cb2e3
+    int Parse(CShaderTokenizer *tokenizer, unsigned int flags, CNode **program);    // 0x6cd995
 
     unsigned int Flags;
     CShaderTokenizer *Tokenizer;

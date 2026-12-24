@@ -263,8 +263,8 @@ public:
             AController *Instigator;
             UBOOL ReturnValue;
         } Parms;
-        Parms.Instigator = Instigator;
         Parms.ReturnValue = 0;
+        Parms.Instigator = Instigator;
         ProcessEvent(FindFunctionChecked(ECHELON_NotifyPickup), &Parms);
         return Parms.ReturnValue;
     }
@@ -287,8 +287,8 @@ public:
             FVector HitNormal;
             FRotator ReturnValue;
         } Parms;
-        Parms.HitNormal = HitNormal;
         Parms.ReturnValue = FRotator(0, 0, 0);
+        Parms.HitNormal = HitNormal;
         ProcessEvent(FindFunctionChecked(ECHELON_GetStillRotation), &Parms);
         return Parms.ReturnValue;
     }
@@ -324,8 +324,8 @@ public:
             UBOOL bJammer;
             UBOOL ReturnValue;
         } Parms;
-        Parms.bJammer = bJammer;
         Parms.ReturnValue = 0;
+        Parms.bJammer = bJammer;
         ProcessEvent(FindFunctionChecked(ECHELON_IsOCPActive), &Parms);
         return Parms.ReturnValue;
     }
@@ -410,8 +410,8 @@ public:
             AController *Instigator;
             UBOOL ReturnValue;
         } Parms;
-        Parms.Instigator = Instigator;
         Parms.ReturnValue = 0;
+        Parms.Instigator = Instigator;
         ProcessEvent(FindFunctionChecked(ECHELON_NotifyPrePickup), &Parms);
         return Parms.ReturnValue;
     }

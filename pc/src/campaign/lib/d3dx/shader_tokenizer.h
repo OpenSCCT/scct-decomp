@@ -19,8 +19,9 @@ public:
 // Reads the source of a shader and hands out tokens.
 class CShaderTokenizer {
 public:
-    void SetEndOfLine(int bEnable);     // 0x682484
-    void SkipLine();                    // 0x684dda
+    int SetEndOfLine(int bEnable);      // 0x682484
+    int NextToken(ShaderToken *token);  // 0x684ad7: after the directives of the preprocessor
+    int SkipLine();                     // 0x684dda
     void *Allocate(unsigned int size);  // 0x684e57: memory that lives as long as the source
 
     unsigned int unk_0;

@@ -634,8 +634,8 @@ CNodeFunction::CNodeFunction()
     Type = NULL;
     Parameters = NULL;
     Body = NULL;
-    unk_2c = NULL;
-    unk_30 = NULL;
+    Result = NULL;
+    SemanticName = NULL;
     Semantic = NULL;
     unk_38 = 0;
     bBody = 0;
@@ -643,7 +643,7 @@ CNodeFunction::CNodeFunction()
 
 // The parser's constructor.
 CNodeFunction::CNodeFunction(int id, unsigned int size, int usage, CNode *profile, CNode *type,
-    CNode *parameters, CNode *body, CNode *unk2c, CNode *unk30, CNode *semantic)
+    CNode *parameters, CNode *body, CNode *result, CNode *semanticName, CNode *semantic)
     : CNode(NODE_FUNCTION)
 {
     Id = id;
@@ -653,8 +653,8 @@ CNodeFunction::CNodeFunction(int id, unsigned int size, int usage, CNode *profil
     Type = type;
     Parameters = parameters;
     Body = body;
-    unk_2c = unk2c;
-    unk_30 = unk30;
+    Result = result;
+    SemanticName = semanticName;
     Semantic = semantic;
     unk_38 = 0;
     bBody = 0;
@@ -667,8 +667,8 @@ CNodeFunction::~CNodeFunction()
     delete Type;
     delete Parameters;
     delete Body;
-    delete unk_2c;
-    delete unk_30;
+    delete Result;
+    delete SemanticName;
     delete Semantic;
 }
 
@@ -686,8 +686,8 @@ int CNodeFunction::IsEqual(CNode *node)
         || !NodesEqual(Type, other->Type)
         || !NodesEqual(Parameters, other->Parameters)
         || !NodesEqual(Body, other->Body)
-        || !NodesEqual(unk_2c, other->unk_2c)
-        || !NodesEqual(unk_30, other->unk_30)
+        || !NodesEqual(Result, other->Result)
+        || !NodesEqual(SemanticName, other->SemanticName)
         || !NodesEqual(Semantic, other->Semantic)) {
         return 0;
     }
@@ -711,8 +711,8 @@ CNode *CNodeFunction::Copy()
         || ((child = Type) && !(node->Type = child->Copy()))
         || ((child = Parameters) && !(node->Parameters = child->Copy()))
         || ((child = Body) && !(node->Body = child->Copy()))
-        || ((child = unk_2c) && !(node->unk_2c = child->Copy()))
-        || ((child = unk_30) && !(node->unk_30 = child->Copy()))
+        || ((child = Result) && !(node->Result = child->Copy()))
+        || ((child = SemanticName) && !(node->SemanticName = child->Copy()))
         || ((child = Semantic) && !(node->Semantic = child->Copy()))) {
         delete node;
         return NULL;
@@ -731,31 +731,31 @@ CNodeVariable::CNodeVariable()
 {
     Id = 0;
     Size = 0;
-    Variable = 0;
+    ScopeKind = 0;
     Usage = 0;
     Type = NULL;
-    unk_24 = NULL;
-    unk_28 = NULL;
-    unk_2c = NULL;
-    unk_30 = NULL;
+    Value = NULL;
+    Default = NULL;
+    Semantic = NULL;
+    Semantics = NULL;
     RegisterCount = 0;
     Registers = NULL;
 }
 
 // The parser's constructor.
-CNodeVariable::CNodeVariable(int id, unsigned int size, int variable, int usage, CNode *type,
-    CNode *unk24, CNode *unk28, CNode *unk2c, CNode *unk30)
+CNodeVariable::CNodeVariable(int id, unsigned int size, int scopeKind, int usage, CNode *type,
+    CNode *initial, CNode *defaultValue, CNode *semantic, CNode *semantics)
     : CNode(NODE_VARIABLE)
 {
     Id = id;
     Size = size;
-    Variable = variable;
+    ScopeKind = scopeKind;
     Usage = usage;
     Type = type;
-    unk_24 = unk24;
-    unk_28 = unk28;
-    unk_2c = unk2c;
-    unk_30 = unk30;
+    Value = initial;
+    Default = defaultValue;
+    Semantic = semantic;
+    Semantics = semantics;
     RegisterCount = 0;
     Registers = NULL;
 }
@@ -764,10 +764,10 @@ CNodeVariable::CNodeVariable(int id, unsigned int size, int variable, int usage,
 CNodeVariable::~CNodeVariable()
 {
     delete Type;
-    delete unk_24;
-    delete unk_28;
-    delete unk_2c;
-    delete unk_30;
+    delete Value;
+    delete Default;
+    delete Semantic;
+    delete Semantics;
     delete Registers;
 }
 
@@ -778,14 +778,14 @@ int CNodeVariable::IsEqual(CNode *node)
     if (!CNode::IsEqual(node)
         || Id != other->Id
         || Size != other->Size
-        || Variable != other->Variable
+        || ScopeKind != other->ScopeKind
         || Usage != other->Usage
         || RegisterCount != other->RegisterCount
         || !NodesEqual(Type, other->Type)
-        || !NodesEqual(unk_24, other->unk_24)
-        || !NodesEqual(unk_28, other->unk_28)
-        || !NodesEqual(unk_2c, other->unk_2c)
-        || !NodesEqual(unk_30, other->unk_30)) {
+        || !NodesEqual(Value, other->Value)
+        || !NodesEqual(Default, other->Default)
+        || !NodesEqual(Semantic, other->Semantic)
+        || !NodesEqual(Semantics, other->Semantics)) {
         return 0;
     }
     return memcmp(Registers, other->Registers, RegisterCount * sizeof(int)) == 0;
@@ -800,15 +800,15 @@ CNode *CNodeVariable::Copy()
     }
     node->Id = Id;
     node->Size = Size;
-    node->Variable = Variable;
+    node->ScopeKind = ScopeKind;
     node->Usage = Usage;
     node->RegisterCount = RegisterCount;
     CNode *child;
     if (((child = Type) && !(node->Type = child->Copy()))
-        || ((child = unk_24) && !(node->unk_24 = child->Copy()))
-        || ((child = unk_28) && !(node->unk_28 = child->Copy()))
-        || ((child = unk_2c) && !(node->unk_2c = child->Copy()))
-        || ((child = unk_30) && !(node->unk_30 = child->Copy()))) {
+        || ((child = Value) && !(node->Value = child->Copy()))
+        || ((child = Default) && !(node->Default = child->Copy()))
+        || ((child = Semantic) && !(node->Semantic = child->Copy()))
+        || ((child = Semantics) && !(node->Semantics = child->Copy()))) {
         delete node;
         return NULL;
     }

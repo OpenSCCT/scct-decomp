@@ -1,5 +1,27 @@
 // vehicle.cpp -- hkHavokVehicle: holds the parts of a vehicle and steps them in order
 #include "vehicle.h"
+#include "vehicle_classes.h"
+
+// hkHavokVehicle::Cinfo::Cinfo: the values a new construction record has, no parts.
+hkHavokVehicle::Cinfo::Cinfo()
+{
+    m_chassis = 0;
+    m_wheels = 0;
+    m_driverInput = 0;
+    m_steering = 0;
+    m_engine = 0;
+    m_transmission = 0;
+    m_brake = 0;
+    m_aerodynamics = 0;
+    m_suspension = 0;
+    m_chassisMotionState = 0;
+}
+
+// hkHavokVehicle::getClass: the class description.
+const hkClass* hkHavokVehicle::getClass() const
+{
+    return &hkHavokVehicleClass;
+}
 
 // hkHavokVehicle::updateComponents: computes the results of all parts for one step. The name is invented.
 void hkHavokVehicle::updateComponents(const hkVehicleStepInfo& stepInfo)

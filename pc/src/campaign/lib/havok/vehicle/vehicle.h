@@ -42,6 +42,7 @@ public:
     // Gives the forces of all parts to the body.
     virtual void applyForces(const hkVehicleStepInfo& stepInfo) = 0;
 
+    void getCinfo(Cinfo& cinfo) const;
     void setTime(hkReal time);
     void setMembers(const Cinfo& cinfo);
     void updateComponents(const hkVehicleStepInfo& stepInfo);

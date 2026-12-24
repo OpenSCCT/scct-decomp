@@ -5,6 +5,8 @@
 #include "../hk_math.h"
 #include "vehicle_component.h"
 
+class hkRigidBody;
+
 // The table is at 0x11151cd0. The class description at 0x1131c43c names and places the members of Cinfo; the members
 // that are copied from it carry the same names. The other names are invented.
 class hkWheelsComponent : public hkSerializable {
@@ -29,35 +31,35 @@ public:
     struct Wheel {
         Wheel()
         {
-            unk_a4 = 0.0f;
+            m_contactBody = 0;
             m_isInContact = false;
             m_contactPoint.setZero();
             m_contactNormal.setZero();
             m_spinVelocity = 0.0f;
-            unk_90 = 0.0f;
+            m_spinAngle = 0.0f;
             m_skidEnergy = 0.0f;
             unk_9c = 0.0f;
         }
 
-        hkVector4 unk_00;
-        hkVector4 unk_10;
+        hkVector4 m_hardpoint;
+        hkVector4 m_rayEnd;
         hkVector4 m_contactPoint;
         hkVector4 m_contactNormal;
-        hkVector4 unk_40;
-        hkVector4 unk_50;
-        hkVector4 unk_60;
-        hkVector4 unk_70;
+        hkVector4 m_spinAxisCS;
+        hkVector4 m_suspensionDirection;
+        hkVector4 m_spinAxis;
+        hkQuaternion m_steeringRotation;
         bool m_isInContact;
         hkReal m_mass;
-        int unk_88;
+        hkReal m_contactFriction;
         hkReal m_spinVelocity;
-        hkReal unk_90;
+        hkReal m_spinAngle;
         hkReal m_skidEnergy;
         hkReal unk_98;
         hkReal unk_9c;
         hkReal unk_a0;
-        hkReal unk_a4;
-        bool unk_a8;
+        hkRigidBody* m_contactBody;
+        hkBool m_isOnFixedBody;
         hkReal m_forceScale;
         hkReal m_suspensionLength;
         hkReal m_closingSpeed;

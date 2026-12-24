@@ -84,14 +84,18 @@ public:
                 int m_size;
                 int m_capacityAndFlags;
             };
-            Storage old = { m_data, m_size, m_capacityAndFlags };
+            Storage old;
+            old.m_data = m_data;
             m_data = 0;
+            old.m_size = m_size;
             m_size = 0;
+            old.m_capacityAndFlags = m_capacityAndFlags;
             m_capacityAndFlags = NOT_OWNED;
             reserveDoubling(newCapacity);
             const T* oldData = old.m_data;
             T* data = m_data;
-            for (int i = 0; i < old.m_size; ++i) {
+            int oldSize = old.m_size;
+            for (int i = 0; i < oldSize; ++i) {
                 new (&data[i]) T(oldData[i]);
             }
             destroy(old.m_data, old.m_size);

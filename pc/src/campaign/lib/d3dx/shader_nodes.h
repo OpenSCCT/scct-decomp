@@ -126,7 +126,7 @@ enum ScopeKind {
     SCOPE_FUNCTION,
     SCOPE_BLOCK,
     SCOPE_LOOP,
-    SCOPE_PARAMETERS,
+    SCOPE_ANNOTATION,
     SCOPE_TECHNIQUE,
     SCOPE_PASS
 };
@@ -171,6 +171,17 @@ public:
     int Id;
     int bWarned;
     int bHidden;
+};
+
+enum UsageFlags {
+    USAGE_EXTERN = 1,
+    USAGE_STATIC = 2,
+    USAGE_VOLATILE = 4,
+    USAGE_SHARED = 8,
+    USAGE_IN = 0x10,
+    USAGE_OUT = 0x20,
+    USAGE_UNIFORM = 0x40,
+    USAGE_INLINE = 0x100
 };
 
 class CNodeUsage : public CNode {
@@ -269,7 +280,7 @@ public:
     CNodeFunction();
     CNodeFunction(int id, unsigned int size, int usage, CNode *profile, CNode *type,
         CNode *parameters,
-        CNode *body, CNode *unk2c, CNode *unk30, CNode *semantic);
+        CNode *body, CNode *result, CNode *semanticName, CNode *semantic);
     virtual ~CNodeFunction();
     virtual int IsEqual(CNode *node);
     virtual CNode *Copy();
@@ -282,8 +293,8 @@ public:
     CNode *Type;
     CNode *Parameters;
     CNode *Body;
-    CNode *unk_2c;
-    CNode *unk_30;
+    CNode *Result;
+    CNode *SemanticName;
     CNode *Semantic;
     int unk_38;
     int bBody;
@@ -292,8 +303,8 @@ public:
 class CNodeVariable : public CNode {
 public:
     CNodeVariable();
-    CNodeVariable(int id, unsigned int size, int variable, int usage, CNode *type, CNode *unk24,
-        CNode *unk28, CNode *unk2c, CNode *unk30);
+    CNodeVariable(int id, unsigned int size, int scopeKind, int usage, CNode *type, CNode *initial,
+        CNode *defaultValue, CNode *semantic, CNode *semantics);
     virtual ~CNodeVariable();
     virtual int IsEqual(CNode *node);
     virtual CNode *Copy();
@@ -301,13 +312,13 @@ public:
 
     int Id;
     unsigned int Size;
-    int Variable;
+    int ScopeKind;
     int Usage;
     CNode *Type;
-    CNode *unk_24;
-    CNode *unk_28;
-    CNode *unk_2c;
-    CNode *unk_30;
+    CNode *Value;
+    CNode *Default;
+    CNode *Semantic;
+    CNode *Semantics;
     unsigned int RegisterCount;
     int *Registers;
 };

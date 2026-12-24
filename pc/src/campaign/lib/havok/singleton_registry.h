@@ -55,6 +55,4 @@ public:
     static T* s_instance;
 };
 
-template<class T> T* hkLazySingleton<T>::s_instance;
-
 #endif // CAMPAIGN_LIB_HAVOK_SINGLETON_REGISTRY_H

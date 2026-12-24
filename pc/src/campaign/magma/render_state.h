@@ -76,6 +76,8 @@ public:
     const LinearColor &GetColor() const { return colors[colorCount]; }
     void SetColor(const LinearColor &color) { colors[colorCount] = color; }
 
+    short GetCanvasHeight() const { return canvasHeight; }
+    const wchar_t *GetTextOverride() const { return textOverride; }
     void SetTextOverride(const wchar_t *text) { textOverride = text; }
     void SetMaterialOverride(Material *material) { materialOverride = material; }
 

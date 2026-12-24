@@ -95,9 +95,9 @@ public:
             FName State;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.A = A;
         Parms.State = State;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ENGINE_ActorIsInState), &Parms);
         return Parms.ReturnValue;
     }
@@ -127,8 +127,8 @@ public:
             BYTE openType;
             UBOOL ReturnValue;
         } Parms;
-        Parms.openType = openType;
         Parms.ReturnValue = 0;
+        Parms.openType = openType;
         ProcessEvent(FindFunctionChecked(ENGINE_CanUseOpenDoorType), &Parms);
         return Parms.ReturnValue;
     }

@@ -5,6 +5,7 @@
 #include "../math/core_math.h"
 
 class FRenderTarget;
+class FVertexStream;
 class USCX_ALL_unlit_material;
 class USCX_BSP_basic_material;
 class USCX_CHR_basic_material;
@@ -28,10 +29,23 @@ class USCX_unlit_material;
 class USCX_volumetric_material;
 class USCX_water_material;
 
-// What a shader material is drawn with. The name is invented.
+class FRenderInterface;
+
+// One draw call as a material sees it. The derived classes know what to draw. All names are invented.
 struct FMaterialPass {
-    INT unk_00[6];
-    INT State;                  // 0 the default look, 1 switched off, 2 damaged
+    FMaterialPass(INT InKind, const void *InConstants, bool Option1, bool Option2);     // 0x1a4e00
+
+    virtual ~FMaterialPass() {}
+    virtual void VirtualSlot1(INT, INT) {}
+    virtual void Draw(FRenderInterface *RI) = 0;
+
+    INT Kind;                   // 0x4: 9 for the canvas
+    const void *Constants;      // 0x8
+    bool unk_c;
+    bool unk_d;
+    INT unk_10;                 // 1 at first
+    INT unk_14;
+    INT State;                  // 0x18: 0 the default look, 1 switched off, 2 damaged
 };
 
 // Its functions carry the names of the Versus twin where the code agrees, the others are invented.
@@ -50,10 +64,10 @@ public:
     virtual void VirtualSlot10(INT);
     virtual void VirtualSlot11(INT, INT, INT, INT, INT, INT);
     virtual void VirtualSlot12(INT, INT, INT, INT, INT, INT);
-    virtual void VirtualSlot13(INT, INT, INT, INT);
+    virtual void SetTransform(INT Type, const FMatrix &Matrix, FLOAT, FLOAT);   // 13
     virtual void VirtualSlot14(INT, INT, INT, INT);
-    virtual void VirtualSlot15(INT, INT, INT);
-    virtual void VirtualSlot16(INT, INT, INT);
+    virtual INT SetDynamicStream(FVertexStream *Stream, INT, INT);  // 15: returns the first vertex
+    virtual void DrawPrimitive(INT Type, INT FirstVertex, INT Count);   // 16
     virtual void VirtualSlot17(INT, INT, INT, INT, INT);
     virtual void VirtualSlot18(INT);
     virtual void VirtualSlot19(INT);

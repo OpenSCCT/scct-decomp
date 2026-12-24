@@ -7,9 +7,10 @@
 #include "../../level/level.h"
 #include "../../materials/material.h"
 #include "../../math/app_math.h"
+#include "../../mesh/skeletal_mesh.h"
 #include "../../object/class.h"
-#include "../../script/script_params.h"
 #include "../../particles/emitter.h"
+#include "../../script/script_params.h"
 #include "../mission/echelon_level_info.h"
 #include "../objects/flash_light.h"
 #include "../objects/gameplay_object.h"
@@ -61,6 +62,19 @@ void AEPawn::execApplyHavokImpulse(FFrame &Stack, void *const Result)
     P_FINISH;
 
     ApplyHavokImpulse(havokIndex, Impulse);
+}
+
+// AEPawn::execSetNumFeetIKFloorNormal (0x27f8d0) -- script native 2516.
+void AEPawn::execSetNumFeetIKFloorNormal(FFrame &Stack, void *const Result)
+{
+    P_GET_INT(in_num);
+    P_FINISH;
+
+    if (Mesh && Mesh->IsA(USkeletalMesh::StaticClass())) {
+        Mesh->MeshGetInstance(this);
+        if (MeshInstance)
+            ((USkeletalMeshInstance *)MeshInstance)->AllocateBoneWeights(in_num);
+    }
 }
 
 // AEPawn::execStartLipSynch (0x2807d0) -- script native 1167.
@@ -138,6 +152,19 @@ void AEPawn::execIsBodyEffected(FFrame &Stack, void *const Result)
     P_FINISH;
 
     *(DWORD *)Result = IsBodyEffected();
+}
+
+// AEPawn::execIsDisableFeetIKFlag (0x281710) -- script native 2519.
+void AEPawn::execIsDisableFeetIKFlag(FFrame &Stack, void *const Result)
+{
+    P_FINISH;
+
+    *(DWORD *)Result = 0;
+    if (Mesh && Mesh->IsA(USkeletalMesh::StaticClass())) {
+        Mesh->MeshGetInstance(this);
+        if (MeshInstance && (((USkeletalMeshInstance *)MeshInstance)->GetFlags4000() & 0x4000))
+            *(DWORD *)Result = 1;
+    }
 }
 
 // AEPawn::execGetAttachedItems (0x2817d0) -- script native 2523.
@@ -238,6 +265,28 @@ void AEPawn::execResetRelax(FFrame &Stack, void *const Result)
     P_FINISH;
 
     ResetRelax(in_time);
+}
+
+// AEPawn::execIsAnimTweening (0x284cf0) -- script native 1549.
+void AEPawn::execIsAnimTweening(FFrame &Stack, void *const Result)
+{
+    P_GET_INT(in_channel);
+    P_FINISH;
+
+    Mesh->MeshGetInstance(this);
+    *(DWORD *)Result = Cast<USkeletalMeshInstance>(MeshInstance)->IsAnimTweening(in_channel);
+}
+
+// AEPawn::execCopyAnimation (0x286fd0) -- script native 2301.
+void AEPawn::execCopyAnimation(FFrame &Stack, void *const Result)
+{
+    P_GET_INT(FromChannel);
+    P_GET_INT(ToChannel);
+    P_FINISH;
+
+    Mesh->MeshGetInstance(this);
+    USkeletalMeshInstance *Instance = Cast<USkeletalMeshInstance>(MeshInstance);
+    Instance->CopyChannel(FromChannel, ToChannel);
 }
 
 // AEPawn::execFadeAll (0x288370) -- script native 1660.

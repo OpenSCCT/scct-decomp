@@ -7,7 +7,19 @@ namespace magma {
 
 // TextCursor::TextCursor
 TextCursor::TextCursor()
-    : first(0), last(0), position(0), text(0), scale(1.0f), spacing(0.0f), font(0), changed(false)
+{
+    scale = 1.0f;
+    spacing = 0.0f;
+    font = 0;
+    text = 0;
+    first = 0;
+    last = 0;
+    position = 0;
+    changed = false;
+}
+
+// TextCursor::~TextCursor
+TextCursor::~TextCursor()
 {
 }
 
@@ -81,16 +93,17 @@ void TextCursor::TextChanged()
 }
 
 // TextCursor::FindFirst
-unsigned short TextCursor::FindFirst(unsigned short end, bool &filled) const
+unsigned short TextCursor::FindFirst(unsigned short end, bool &hasRoom) const
 {
+    float used = 0.0f;
     float limit = width;
+    unsigned short result = 0;
     int total = 0;
     unsigned short count = 0;
-    double used = 0.0;
     int index = end;
     if (index > 0) {
         --index;
-        while (used < limit && index >= 0) {
+        while (used <= limit && index >= 0) {
             ++count;
             total += font->GetCharacterWidth((*text)[index]);
             used = ceil(total * scale + (count - 1) * spacing);
@@ -99,27 +112,28 @@ unsigned short TextCursor::FindFirst(unsigned short end, bool &filled) const
         ++index;
         if (used > limit)
             ++index;
-        filled = used >= limit;
-        return index;
+        hasRoom = used < limit;
+        result = index;
     }
-    return 0;
+    return result;
 }
 
 // TextCursor::FindLast
-unsigned short TextCursor::FindLast(unsigned short start, bool &filled) const
+unsigned short TextCursor::FindLast(unsigned short start, bool &hasRoom) const
 {
+    float used = 0.0f;
     float limit = width;
-    unsigned short length = text->length();
     int total = 0;
     unsigned short count = 0;
-    double used = 0.0;
-    while (used < limit && start < length) {
+    unsigned short length = text->length();
+    while (used <= limit && start < length) {
         ++count;
         total += font->GetCharacterWidth((*text)[start]);
+        used = ceil(total * scale);
         used = ceil(total * scale + (count - 1) * spacing);
         ++start;
     }
-    filled = used >= limit;
+    hasRoom = used < limit;
     if (used > limit)
         return start - 1;
     return start;
@@ -130,8 +144,8 @@ void TextCursor::Update()
 {
     last = position = text->length();
     if (text->length()) {
-        bool filled;
-        first = FindFirst(last, filled);
+        bool hasRoom;
+        first = FindFirst(last, hasRoom);
     } else {
         first = 0;
     }
@@ -140,36 +154,36 @@ void TextCursor::Update()
 // TextCursor::CharacterInserted
 void TextCursor::CharacterInserted()
 {
-    bool filled;
+    bool hasRoom;
     ++position;
     if (text->length() == 1) {
         first = 0;
         last = 1;
     } else if ((position > 0 && position - 1 >= last) || position == text->length()) {
         last = position;
-        first = FindFirst(last, filled);
+        first = FindFirst(last, hasRoom);
     } else {
-        last = FindLast(first, filled);
+        last = FindLast(first, hasRoom);
     }
 }
 
 // TextCursor::CharacterDeleted
 void TextCursor::CharacterDeleted()
 {
-    bool filled;
+    bool hasRoom;
     if (text->length() == 0) {
         first = position = last = 0;
     } else {
-        last = FindLast(first, filled);
+        last = FindLast(first, hasRoom);
         if (last == text->length())
-            first = FindFirst(last, filled);
+            first = FindFirst(last, hasRoom);
     }
 }
 
 // TextCursor::CharacterErased
 void TextCursor::CharacterErased()
 {
-    bool filled;
+    bool hasRoom;
     if (position > 0) {
         if (text->length() == 0) {
             first = 0;
@@ -182,18 +196,18 @@ void TextCursor::CharacterErased()
                     first = position - 1;
                 else
                     first = 0;
-                last = FindLast(first, filled);
+                last = FindLast(first, hasRoom);
             } else if (alignment == ALIGN_Left) {
-                last = FindLast(first, filled);
-                if (filled) {
+                last = FindLast(first, hasRoom);
+                if (hasRoom) {
                     last = text->length();
-                    first = FindFirst(last, filled);
+                    first = FindFirst(last, hasRoom);
                 }
             } else {
                 --last;
-                first = FindFirst(last, filled);
-                if (filled)
-                    last = FindLast(first, filled);
+                first = FindFirst(last, hasRoom);
+                if (hasRoom)
+                    last = FindLast(first, hasRoom);
             }
         }
     }
@@ -205,9 +219,9 @@ void TextCursor::MoveRight()
     if (position < text->length()) {
         ++position;
         if (position > last) {
-            bool filled;
+            bool hasRoom;
             last = position;
-            first = FindFirst(last, filled);
+            first = FindFirst(last, hasRoom);
         }
     }
 }
@@ -218,9 +232,9 @@ void TextCursor::MoveLeft()
     if (position > 0) {
         --position;
         if (position < first) {
-            bool filled;
+            bool hasRoom;
             first = position;
-            last = FindLast(first, filled);
+            last = FindLast(first, hasRoom);
         }
     }
 }
@@ -229,9 +243,9 @@ void TextCursor::MoveLeft()
 void TextCursor::MoveHome()
 {
     if (text->length()) {
-        bool filled;
+        bool hasRoom;
         first = position = 0;
-        last = FindLast(first, filled);
+        last = FindLast(first, hasRoom);
     }
 }
 
@@ -239,9 +253,9 @@ void TextCursor::MoveHome()
 void TextCursor::MoveEnd()
 {
     if (text->length()) {
-        bool filled;
+        bool hasRoom;
         last = position = text->length();
-        first = FindFirst(last, filled);
+        first = FindFirst(last, hasRoom);
     }
 }
 

@@ -72,11 +72,17 @@ Material *AreaInst::FindMaterial(Id id) const
 void AreaInst::SetOverrides(const Child *child) const
 {
     const wchar_t *text = FindText(child->GetId());
-    if (!text)
-        text = defaultText.empty() ? 0 : defaultText.c_str();
-    renderState->SetTextOverride(text);
+    if (text)
+        renderState->SetTextOverride(text);
+    else if (defaultText.empty())
+        renderState->SetTextOverride(0);
+    else
+        renderState->SetTextOverride(defaultText.c_str());
     Material *material = FindMaterial(child->GetId());
-    renderState->SetMaterialOverride(material ? material : defaultMaterial);
+    if (material)
+        renderState->SetMaterialOverride(material);
+    else
+        renderState->SetMaterialOverride(defaultMaterial);
 }
 
 // AreaInst::FindText

@@ -18,7 +18,7 @@ void FArchive::SerializeBits(void *Data, INT NumBits)
 // FArchive::SerializeInt: a whole word, whatever the largest value. Vtable slot 3.
 void FArchive::SerializeInt(DWORD &Value, DWORD Max)
 {
-    ByteOrderSerialize(&Value, sizeof(Value));
+    Serialize(&Value, sizeof(Value));
 }
 
 // FArchive::AtEnd: whether the position is known and at the end. Vtable slot 12.

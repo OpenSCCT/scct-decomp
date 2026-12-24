@@ -13,7 +13,7 @@ namespace magma {
 
 // How a font draws a run of characters.
 struct TextStyle {
-    TextStyle(float inScale, const Color &inColor, bool inBold, bool inItalics, bool inUnderlined, float inSpacing)
+    TextStyle(float inScale, Color inColor, bool inBold, bool inItalics, bool inUnderlined, float inSpacing)
         : scale(inScale), color(inColor), spacing(inSpacing), bold(inBold), italics(inItalics),
           underlined(inUnderlined)
     {
@@ -39,8 +39,7 @@ class Font : public ReferenceCounted {
 public:
     virtual ~Font() {}
     virtual bool Load(const char *directory, const char *inName, Package *package) = 0;
-    virtual void DrawText(const wchar_t *text, int x, int y, const TextStyle &style, float spaceWidth, int length,
-        bool shadow) = 0;
+    virtual void DrawText(const wchar_t *text, int x, int y, const TextStyle &style, float spaceWidth, int length) = 0;
     virtual int GetCharacterWidth(unsigned short character) = 0;
     virtual int GetLineWidth(const wchar_t *text) = 0;
     virtual bool IsScalable() = 0;

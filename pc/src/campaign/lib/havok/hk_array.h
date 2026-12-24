@@ -128,6 +128,15 @@ public:
         }
         return m_data[m_size++];
     }
+    // Some more elements, which the caller fills in; returns the first of them.
+    __forceinline T* expandBy(int numElements)
+    {
+        int oldSize = m_size;
+        int newSize = oldSize + numElements;
+        reserveDoubling(newSize);
+        m_size = newSize;
+        return m_data + oldSize;
+    }
     void popBack() { --m_size; }
 
     T* m_data;

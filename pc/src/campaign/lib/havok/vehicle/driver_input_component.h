@@ -23,7 +23,7 @@ public:
     hkReal m_brakeInput;
     hkReal m_steeringInput;
     bool m_handbrakeInput;
-    bool m_reverseInput;
+    hkBool m_reverseInput;
 };
 
 // The table is at 0x11151520, the class description at 0x1131c11c. The members that Cinfo has too carry the names of
@@ -51,6 +51,7 @@ public:
     hkReal getSteering() const;
     hkReal getAcceleration() const;
     hkReal getBraking() const;
+    hkBool getReverse() const;
 
     hkReal m_stickX;
     hkReal m_stickY;
@@ -64,6 +65,7 @@ public:
     bool m_autoReverse;
 
 private:
+    hkReal getForwardStick() const;
     void setMembers(const Cinfo& cinfo);
 };
 

@@ -46,24 +46,16 @@ __declspec(dllimport) long __stdcall EAXDirectSoundCreate8(const GUID *device, I
 }
 
 // The state of the renderer that is not kept in the object.
-static const EAXVECTOR GNoPan = { 0.0f, 0.0f, 0.0f };
-__declspec(selectany) D3DVECTOR GListenerVelocity = { 0.0f, 0.0f, 0.0f };
-__declspec(selectany) MicroParam GListener = { 0 };
+extern const EAXVECTOR GNoPan = { 0.0f, 0.0f, 0.0f };
+extern D3DVECTOR GListenerVelocity;
+extern MicroParam GListener;
 static long GVoiceCount = 0;
 static long GVoiceCountEntries = 1;
-__declspec(selectany) int GTimerRunning = 0;
-__declspec(selectany) long GReverbTimer = SND_TIMER_NONE;
-__declspec(selectany) long GReverbStart = 0;
-__declspec(selectany) long GReverbStepTime = 0x1999;
-__declspec(selectany) long GReverbStep = 1 << 16;
-__declspec(selectany) RDSound3D *RDSound3D::instance = 0;
-__declspec(selectany) IDirectSound8 *RDSound3D::m_lpDSObject8 = 0;
-__declspec(selectany) int RDSound3D::eax_supported = 0;
-__declspec(selectany) int RDSound3D::created = 0;
-__declspec(selectany) int RDSound3D::software_only = 0;
-static GUID G3DAlgorithm = { 0 };
-__declspec(selectany) LinkedList<Voice> RDSound3D::voices = { 0 };
-__declspec(selectany) SoundList<CHWStreamTool *> RDSound3D::streams;
+extern int GTimerRunning;
+extern long GReverbTimer;
+extern long GReverbStart;
+extern long GReverbStepTime;
+extern long GReverbStep;
 extern const long GPanToMillibels[129];
 extern const VoicePoolCallbacks GVoicePoolCallbacks;
 
@@ -556,7 +548,7 @@ void SetBufferFrequency(DSBufferEx *lpDSBufferEx, const VoiceParam *param, unsig
     }
 }
 
-// SetBufferParam
+// SetBufferParam: gives a buffer the volume, frequency, place and occlusion of a voice
 void SetBufferParam(DSBufferEx *lpDSBufferEx, const VoiceParam *param, unsigned long rate)
 {
     if (IsValid(lpDSBufferEx)) {
@@ -1005,40 +997,6 @@ int RDSound3D::EnableEAX(int enable)
     }
     SND_fn_vDisplayError(E_uwSndFatalErr, "Cannot enable EAX, DirectSound object is not created yet");
     return 0;
-}
-
-// RDSound3D::Get3DAlgorithm
-GUID RDSound3D::Get3DAlgorithm()
-{
-    return G3DAlgorithm;
-}
-
-// RDSound3D::SetSoftwareOnly
-void RDSound3D::SetSoftwareOnly(int software)
-{
-    software_only = software;
-}
-
-// RDSound3D::IsSoftwareOnly
-int RDSound3D::IsSoftwareOnly()
-{
-    return software_only;
-}
-
-// RDSound3D::Set3DAlgorithm
-void RDSound3D::Set3DAlgorithm(int quality)
-{
-    switch (quality) {
-    case 0:
-        G3DAlgorithm = DS3DALG_HRTF_FULL;
-        break;
-    case 1:
-        G3DAlgorithm = DS3DALG_HRTF_LIGHT;
-        break;
-    case 2:
-        G3DAlgorithm = DS3DALG_NO_VIRTUALIZATION;
-        break;
-    }
 }
 
 // RDSound3D::GetOpenDevice
@@ -1709,7 +1667,7 @@ void RDSound3D::DeleteStreams()
 }
 
 // UpdateRenderer: the multimedia timer calls it, and it sets the timer for the next call
-static void __stdcall UpdateRenderer(UINT timer, UINT message, DWORD user, DWORD unused1, DWORD unused2)
+void __stdcall UpdateRenderer(UINT timer, UINT message, DWORD user, DWORD unused1, DWORD unused2)
 {
     RDSound3D *renderer = (RDSound3D *)user;
 
@@ -1734,7 +1692,7 @@ static void __stdcall UpdateRenderer(UINT timer, UINT message, DWORD user, DWORD
 }
 
 // RendererThread: owns the timer and waits for the message that ends it
-static DWORD __stdcall RendererThread(LPVOID parameter)
+DWORD __stdcall RendererThread(LPVOID parameter)
 {
     RDSound3D *renderer = (RDSound3D *)parameter;
     MSG message;
@@ -1897,7 +1855,7 @@ int RDSound3D::Start(const MixFormat *output, HWND hwnd)
     return 0;
 }
 
-// CloseRenderer
+// CloseRenderer: stops the DirectSound renderer and deletes it
 void CloseRenderer(RDSound3D **holder)
 {
     RDSound3D *renderer = *holder;
@@ -1925,7 +1883,7 @@ struct RendererSettings {
     HWND window;
 };
 
-// OpenRenderer
+// OpenRenderer: creates the DirectSound renderer and starts it
 int OpenRenderer(RDSound3D **holder, const MixFormat *format, const RendererSettings *settings)
 {
     RDSound3D::software_only = 0;

@@ -5,6 +5,11 @@
 #include <time.h>
 #include <wchar.h>
 #include "app_text.h"
+#include "../math/app_math.h"
+#include "../object/object.h"
+#include "config_cache.h"
+#include "containers.h"
+#include "program_state.h"
 
 // Whether the system knows wide characters. The name is invented.
 extern UBOOL GUnicodeOS;
@@ -182,22 +187,33 @@ void appTrimSpaces(ANSICHAR *Text)
         Text[Last--] = 0;
 }
 
-// LocalizeProgress: a text of the section Progress. The name is that of the same function in Versus.
-const TCHAR *LocalizeProgress(const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt)
+// Localize: the text of a key in the .int files, see app_text.h.
+// The name is that of the same function in Versus.
+const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt,
+                      UBOOL Optional, UBOOL bPlatformFolder)
 {
-    return Localize(L"Progress", Key, Package, LangExt, 0, 0);
-}
-
-// LocalizeQuery: a text of the section Query. The name is that of the same function in Versus.
-const TCHAR *LocalizeQuery(const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt)
-{
-    return Localize(L"Query", Key, Package, LangExt, 0, 0);
-}
-
-// LocalizeGeneral: a text of the section General. The name is that of the same function in Versus.
-const TCHAR *LocalizeGeneral(const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt)
-{
-    return Localize(L"General", Key, Package, LangExt, 0, 0);
+    TCHAR *Result = appStaticString1024();
+    if (!GIsStarted || !GConfig) {
+        appStrcpy(Result, Key);
+        return Result;
+    }
+    if (!LangExt)
+        LangExt = UObject::GetLanguage();
+    TCHAR Filename[256];
+TryAgain:
+    if (bPlatformFolder == 1)
+        appSprintf(Filename, L"..\\%sSystem\\%s.%s", appDataFolder(), Package, LangExt);
+    else
+        appSprintf(Filename, L"%s.%s", Package, LangExt);
+    if (!GConfig->GetString(Section, Key, Result, 1024, Filename)) {
+        if (appStricmp(LangExt, L"int") != 0) {
+            LangExt = L"int";
+            goto TryAgain;
+        }
+        if (!Optional)
+            appSprintf(Result, L"<?%s?%s.%s.%s?>", LangExt, Package, Section, Key);
+    }
+    return Result;
 }
 
 // appToAnsi: a text in one-byte characters. The name is that of the same function in Versus.
@@ -231,4 +247,42 @@ TCHAR *appFromAnsi(const ANSICHAR *Str)
     }
     Result[Count] = 0;
     return Result;
+}
+
+// The archive operator of strings: first the length, below 0 for two-byte characters, then the characters
+FArchive &operator<<(FArchive &Ar, FString &String)
+{
+    Ar.CountBytes(String.Num() * sizeof(TCHAR), String.ArrayMax * sizeof(TCHAR));
+    INT SaveNum = appIsPureAnsi(*String) ? String.Num() : -String.Num();
+    Ar << *(FCompactIndex *)&SaveNum;
+    if (Ar.IsLoading()) {
+        String.ArrayMax = String.ArrayNum = Abs(SaveNum);
+        String.Realloc(sizeof(TCHAR));
+        if (SaveNum >= 0) {
+            for (INT i = 0; i < String.Num(); i++) {
+                BYTE Ch;
+                Ar << Ch;
+                String(i) = Ch;
+            }
+        } else {
+            for (INT i = 0; i < String.Num(); i++) {
+                _WORD Ch;
+                Ar << Ch;
+                String(i) = Ch;
+            }
+        }
+        if (Ar.IsLoading() && String.Num() == 1)
+            String.Empty();
+    } else if (SaveNum >= 0) {
+        for (INT i = 0; i < String.Num(); i++) {
+            BYTE Ch = String(i) < 0x100 ? String(i) : 0x7f;
+            Ar << Ch;
+        }
+    } else {
+        for (INT i = 0; i < String.Num(); i++) {
+            _WORD Ch = String(i);
+            Ar << Ch;
+        }
+    }
+    return Ar;
 }

@@ -5,6 +5,7 @@
 // from.
 
 #include <stdarg.h>
+#include <ctype.h>
 #include <math.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -1852,15 +1853,15 @@ object:
                 if (!variable) {
                     return E_OUTOFMEMORY;
                 }
-                variable->Variable = 0;
+                variable->ScopeKind = 0;
                 variable->Size = 1;
                 variable->Usage = 0x202;
                 variable->Type = new CNodeType(CLASS_OBJECT, BASE_NULL, 1, 1, TYPE_CONST);
                 if (!variable->Type) {
                     return E_OUTOFMEMORY;
                 }
-                variable->unk_24 = new CNodeValue(VALUE_STRING, (ID3DXBuffer *)NULL, name);
-                if (!variable->unk_24) {
+                variable->Value = new CNodeValue(VALUE_STRING, (ID3DXBuffer *)NULL, name);
+                if (!variable->Value) {
                     return E_OUTOFMEMORY;
                 }
                 *found = variable;
@@ -1897,8 +1898,8 @@ CNode *CShaderParser::MakeVariable(CNode *node, CNodeVariable *variable)
     if (!expression) {
         goto fail2;
     }
-    if (source->unk_24) {
-        expression->Left = source->unk_24->Copy();
+    if (source->Value) {
+        expression->Left = source->Value->Copy();
     } else {
         expression->Left = new CNodeValue(VALUE_VARIABLE, source->Id, source->Size, token);
     }
@@ -2488,6 +2489,412 @@ CNode *CShaderParser::MakeTest(CNodeExpression *condition, CNode *positive, CNod
     return list;
 }
 
+// Reads the next symbol for the grammar. The words of C++ that shaders do not know are reserved.
+// The name is invented.
+int CShaderParser::NextSymbol()
+{
+    while (SUCCEEDED(Tokenizer->NextToken(&Token))) {
+        switch (Token.Type) {
+        case TOKEN_VERSION:
+            return SYMBOL_UNKNOWN;
+        case TOKEN_CHARACTER:
+            if (Token.Character[1] == 0) {
+                return Token.Character[0];
+            }
+            if (Token.Character[2] != 0) {
+                return SYMBOL_UNKNOWN;
+            }
+            if (Token.Character[1] == '=') {
+                switch (Token.Character[0]) {
+                case '+':
+                    return SYMBOL_ADD_ASSIGN;
+                case '*':
+                    return SYMBOL_MULTIPLY_ASSIGN;
+                case '%':
+                    return SYMBOL_MODULO_ASSIGN;
+                case '!':
+                    return SYMBOL_NOT_EQUAL;
+                case '-':
+                    return SYMBOL_SUBTRACT_ASSIGN;
+                case '>':
+                    return SYMBOL_GREATER_EQUAL;
+                case '=':
+                    return SYMBOL_EQUAL;
+                case '<':
+                    return SYMBOL_LESS_EQUAL;
+                case '/':
+                    return SYMBOL_DIVIDE_ASSIGN;
+                }
+            } else if (Token.Character[0] == Token.Character[1]) {
+                switch (Token.Character[0]) {
+                case '|':
+                    return SYMBOL_OR;
+                case '-':
+                    return SYMBOL_DECREMENT;
+                case '+':
+                    return SYMBOL_INCREMENT;
+                case '&':
+                    return SYMBOL_AND;
+                }
+            }
+            return SYMBOL_UNKNOWN;
+        case TOKEN_INTEGER:
+            return SYMBOL_INTEGER;
+        case TOKEN_UNSIGNED:
+            return SYMBOL_UNSIGNED;
+        case TOKEN_BOOLEAN:
+            return SYMBOL_BOOLEAN;
+        case TOKEN_HALF:
+            return SYMBOL_HALF_NUMBER;
+        case TOKEN_FLOAT:
+            return SYMBOL_FLOAT_NUMBER;
+        case TOKEN_DOUBLE:
+            return SYMBOL_DOUBLE_NUMBER;
+        case TOKEN_FLOAT_LITERAL:
+            return SYMBOL_NUMBER;
+        case TOKEN_IDENTIFIER: {
+            int first = Token.Name[0];
+            switch (first) {
+            case 'a':
+                if (strcmp(Token.Name, "auto") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "asm_fragment") == 0) {
+                    return SYMBOL_ASM_FRAGMENT;
+                }
+                break;
+            case 'b':
+                if (strcmp(Token.Name, "bool") == 0) {
+                    return SYMBOL_BOOL;
+                }
+                if (strcmp(Token.Name, "break") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                break;
+            case 'c':
+                if (strcmp(Token.Name, "case") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "catch") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "char") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "class") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "column_major") == 0) {
+                    return SYMBOL_COLUMN_MAJOR;
+                }
+                if (strcmp(Token.Name, "compile") == 0) {
+                    return SYMBOL_COMPILE;
+                }
+                if (strcmp(Token.Name, "compile_fragment") == 0) {
+                    return SYMBOL_COMPILE_FRAGMENT;
+                }
+                if (strcmp(Token.Name, "const") == 0) {
+                    return SYMBOL_CONST;
+                }
+                if (strcmp(Token.Name, "const_cast") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "continue") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                break;
+            case 'd':
+                if (strcmp(Token.Name, "default") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "delete") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "do") == 0) {
+                    return SYMBOL_DO;
+                }
+                if (strcmp(Token.Name, "double") == 0) {
+                    return SYMBOL_DOUBLE;
+                }
+                if (strcmp(Token.Name, "dynamic_cast") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                break;
+            case 'e':
+                if (strcmp(Token.Name, "else") == 0) {
+                    return SYMBOL_ELSE;
+                }
+                if (strcmp(Token.Name, "enum") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "explicit") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "extern") == 0) {
+                    return SYMBOL_EXTERN;
+                }
+                break;
+            case 'f':
+                if (strcmp(Token.Name, "false") == 0) {
+                    return SYMBOL_FALSE;
+                }
+                if (strcmp(Token.Name, "float") == 0) {
+                    return SYMBOL_FLOAT;
+                }
+                if (strcmp(Token.Name, "for") == 0) {
+                    return SYMBOL_FOR;
+                }
+                if (strcmp(Token.Name, "friend") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                break;
+            case 'g':
+                if (strcmp(Token.Name, "goto") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                break;
+            case 'h':
+                if (strcmp(Token.Name, "half") == 0) {
+                    return SYMBOL_HALF;
+                }
+                break;
+            case 'i':
+                if (strcmp(Token.Name, "if") == 0) {
+                    return SYMBOL_IF;
+                }
+                if (strcmp(Token.Name, "in") == 0) {
+                    return SYMBOL_IN;
+                }
+                if (strcmp(Token.Name, "inline") == 0) {
+                    return SYMBOL_INLINE;
+                }
+                if (strcmp(Token.Name, "inout") == 0) {
+                    return SYMBOL_INOUT;
+                }
+                if (strcmp(Token.Name, "int") == 0) {
+                    return SYMBOL_INT;
+                }
+                break;
+            case 'l':
+                if (strcmp(Token.Name, "long") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                break;
+            case 'm':
+                if (strcmp(Token.Name, "matrix") == 0) {
+                    return SYMBOL_MATRIX;
+                }
+                if (strcmp(Token.Name, "mutable") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                break;
+            case 'n':
+                if (strcmp(Token.Name, "namespace") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "new") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                break;
+            case 'o':
+                if (strcmp(Token.Name, "out") == 0) {
+                    return SYMBOL_OUT;
+                }
+                if (strcmp(Token.Name, "operator") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                break;
+            case 'p':
+                if (strcmp(Token.Name, "pixelfragment") == 0) {
+                    return SYMBOL_PIXELFRAGMENT;
+                }
+                if (strcmp(Token.Name, "private") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "protected") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "public") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (bStates && strcmp(Token.Name, "pixelshader") == 0) {
+                    return SYMBOL_PIXELSHADER;
+                }
+                break;
+            case 'r':
+                if (strcmp(Token.Name, "register") == 0) {
+                    return SYMBOL_REGISTER;
+                }
+                if (strcmp(Token.Name, "reinterpret_cast") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "row_major") == 0) {
+                    return SYMBOL_ROW_MAJOR;
+                }
+                if (strcmp(Token.Name, "return") == 0) {
+                    return SYMBOL_RETURN;
+                }
+                break;
+            case 's':
+                if (strcmp(Token.Name, "sampler1D") == 0) {
+                    return SYMBOL_SAMPLER_1D;
+                }
+                if (strcmp(Token.Name, "sampler2D") == 0) {
+                    return SYMBOL_SAMPLER_2D;
+                }
+                if (strcmp(Token.Name, "sampler3D") == 0) {
+                    return SYMBOL_SAMPLER_3D;
+                }
+                if (strcmp(Token.Name, "samplerCUBE") == 0) {
+                    return SYMBOL_SAMPLER_CUBE;
+                }
+                if (strcmp(Token.Name, "sampler_state") == 0) {
+                    return SYMBOL_SAMPLER_STATE;
+                }
+                if (strcmp(Token.Name, "shared") == 0) {
+                    return SYMBOL_SHARED;
+                }
+                if (strcmp(Token.Name, "short") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "signed") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "sizeof") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "static") == 0) {
+                    return SYMBOL_STATIC;
+                }
+                if (strcmp(Token.Name, "static_cast") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "string") == 0) {
+                    return SYMBOL_STRING;
+                }
+                if (strcmp(Token.Name, "struct") == 0) {
+                    return SYMBOL_STRUCT;
+                }
+                if (strcmp(Token.Name, "switch") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (bStates && strcmp(Token.Name, "sampler") == 0) {
+                    return SYMBOL_SAMPLER;
+                }
+                break;
+            case 't':
+                if (strcmp(Token.Name, "template") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "texture1D") == 0) {
+                    return SYMBOL_TEXTURE_1D;
+                }
+                if (strcmp(Token.Name, "texture2D") == 0) {
+                    return SYMBOL_TEXTURE_2D;
+                }
+                if (strcmp(Token.Name, "texture3D") == 0) {
+                    return SYMBOL_TEXTURE_3D;
+                }
+                if (strcmp(Token.Name, "textureCUBE") == 0) {
+                    return SYMBOL_TEXTURE_CUBE;
+                }
+                if (strcmp(Token.Name, "this") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "throw") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "true") == 0) {
+                    return SYMBOL_TRUE;
+                }
+                if (strcmp(Token.Name, "try") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "typedef") == 0) {
+                    return SYMBOL_TYPEDEF;
+                }
+                if (strcmp(Token.Name, "typename") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (bStates && strcmp(Token.Name, "texture") == 0) {
+                    return SYMBOL_TEXTURE;
+                }
+                break;
+            case 'u':
+                if (strcmp(Token.Name, "uniform") == 0) {
+                    return SYMBOL_UNIFORM;
+                }
+                if (strcmp(Token.Name, "union") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "unsigned") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "using") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                break;
+            case 'v':
+                if (strcmp(Token.Name, "vector") == 0) {
+                    return SYMBOL_VECTOR;
+                }
+                if (strcmp(Token.Name, "vertexfragment") == 0) {
+                    return SYMBOL_VERTEXFRAGMENT;
+                }
+                if (strcmp(Token.Name, "virtual") == 0) {
+                    return SYMBOL_UNKNOWN;
+                }
+                if (strcmp(Token.Name, "void") == 0) {
+                    return SYMBOL_VOID;
+                }
+                if (strcmp(Token.Name, "volatile") == 0) {
+                    return SYMBOL_VOLATILE;
+                }
+                if (bStates && strcmp(Token.Name, "vertexshader") == 0) {
+                    return SYMBOL_VERTEXSHADER;
+                }
+                break;
+            case 'w':
+                if (strcmp(Token.Name, "while") == 0) {
+                    return SYMBOL_WHILE;
+                }
+                break;
+            }
+            switch (tolower(first)) {
+            case 'a':
+                if (_stricmp(Token.Name, "asm") == 0) {
+                    return SYMBOL_ASM;
+                }
+                break;
+            case 'd':
+                if (_stricmp(Token.Name, "decl") == 0) {
+                    return SYMBOL_DECL;
+                }
+                break;
+            case 'p':
+                if (_stricmp(Token.Name, "pass") == 0) {
+                    return SYMBOL_PASS;
+                }
+                break;
+            case 't':
+                if (_stricmp(Token.Name, "technique") == 0) {
+                    return SYMBOL_TECHNIQUE;
+                }
+                break;
+            }
+            return LookUp(DECLARATION_TYPE, &Token, NULL, NULL, Scope, 0, NULL, NULL) == S_OK
+                ? SYMBOL_TYPE_NAME : SYMBOL_NAME;
+        }
+        case TOKEN_STRING:
+            return SYMBOL_STRING_LITERAL;
+        case TOKEN_END_OF_FILE:
+            return SYMBOL_END;
+        }
+    }
+    bError = 1;
+    return SYMBOL_END;
+}
+
 // Declares a function and makes it the one whose statements follow.
 CNode *CShaderParser::DeclareFunction(CNode *name, CNode *parameters, CNode *semantic)
 {
@@ -2575,8 +2982,8 @@ CNode *CShaderParser::DeclareFunction(CNode *name, CNode *parameters, CNode *sem
         }
         do {
             if (semantic->Value && semantic->Value->Kind == NODE_TOKEN) {
-                function->unk_30 = CopyNode(semantic->Value);
-                if (!function->unk_30) {
+                function->SemanticName = CopyNode(semantic->Value);
+                if (!function->SemanticName) {
                     goto fail;
                 }
             }
@@ -2613,11 +3020,11 @@ CNode *CShaderParser::DeclareFunction(CNode *name, CNode *parameters, CNode *sem
     result.Id = function->Id;
     result.Size = function->Size;
     result.Usage = 0;
-    result.Variable = 3;
+    result.ScopeKind = SCOPE_BLOCK;
     result.Type = CopyNode(function->Type);
-    result.unk_2c = CopyNode(semantic);
+    result.Semantic = CopyNode(semantic);
     SetConst(result.Type, 0);
-    function->unk_2c = MakeVariable(name, &result);
+    function->Result = MakeVariable(name, &result);
     if (!previous) {
         scope = Scope;
         Scope = (CNodeScope *)scope->Parent;
@@ -3007,7 +3414,7 @@ CNode *CShaderParser::MakeReturn(CNode *value)
         ErrorAt(this, &Token, 3080, "'%s': function must return a value",
             (const char *)Scope->Context);
     } else if (value) {
-        statement->First = MakeOperator(OPERATION_ASSIGN, Function->unk_2c, value, 1);
+        statement->First = MakeOperator(OPERATION_ASSIGN, Function->Result, value, 1);
     }
     CNodeList *list = new CNodeList(statement, NULL, "Stmts");
     if (!list) {
@@ -3015,6 +3422,320 @@ CNode *CShaderParser::MakeReturn(CNode *value)
         return NULL;
     }
     return list;
+}
+
+// Declares a variable of the current scope with the type of the innermost usage and returns the
+// statements that this takes. The name is invented.
+CNode *CShaderParser::DeclareVariable(CNode *name, CNode *semantics, CNode *annotations,
+    CNode *value)
+{
+    const char *scopeNames[] = { "global variables", "structure members", "function parameters",
+        "local variables", "loop control variables", "annotation members" };
+    const char *valueNames[] = { "initial value", "initializer", "default value", "initial value",
+        "initial value", "value" };
+    CNodeUsage *usage = TopUsage();
+    if (!usage || !Scope || !name) {
+        return NULL;
+    }
+    CNode *type = usage->Type;
+    CNodeList *statements = new CNodeList(NULL, NULL, "Stmts");
+    if (!statements) {
+        return NULL;
+    }
+    CNodeVariable *variable;
+    CNodeExpression *assignment;
+    const ShaderToken *token;
+    unsigned int *implicit;
+    unsigned int count;
+    unsigned int total;
+    int problem;
+    int scope;
+    int flags;
+    CNodeDeclaration *declaration = new CNodeDeclaration(DECLARATION_VARIABLE, NULL, NULL, NULL);
+    if (!declaration) {
+        goto fail;
+    }
+    statements->Value = declaration;
+    variable = new CNodeVariable;
+    if (!variable) {
+        goto fail;
+    }
+    declaration->Type = variable;
+    if (annotations && !(declaration->Annotations = CopyNode(annotations))) {
+        goto fail;
+    }
+    if (semantics) {
+        if (!(variable->Semantics = CopyNode(semantics))) {
+            goto fail;
+        }
+        for (CNode *list = semantics; list; list = list->Next) {
+            if (list->Value && list->Value->Kind == NODE_TOKEN
+                && !(variable->Semantic = CopyNode(list->Value))) {
+                goto fail;
+            }
+        }
+    }
+    if (value && value->Kind != NODE_EXPRESSION) {
+        variable->Value = MakeValueList(name, value);
+    }
+    count = 1;
+    implicit = NULL;
+    problem = 0;
+    if (type && !(variable->Type = CopyNode(type))) {
+        goto fail;
+    }
+    while (name->Kind != NODE_TOKEN) {
+        CNodeArray *array = new CNodeArray;
+        if (!array) {
+            goto fail;
+        }
+        if (implicit) {
+            problem = 3073;
+        }
+        array->Type = variable->Type;
+        if (name->Next) {
+            if (FAILED(EvaluateDimension(name->Next, &array->Count))) {
+                problem = 3058;
+                array->Count = 1;
+            }
+        } else {
+            implicit = &array->Count;
+            array->Count = 1;
+        }
+        count *= array->Count;
+        variable->Type = array;
+        name = name->Value;
+    }
+    if (!(declaration->Name = CopyNode(name))) {
+        goto fail;
+    }
+    scope = Scope->Scope;
+    token = &((CNodeToken *)name)->Token;
+    switch (problem) {
+    case 3058:
+        ErrorAt(this, token, 3058, "'%s': array dimensions must be literal scalar expressions",
+            token->Name);
+        goto fail;
+    case 3073:
+        ErrorAt(this, token, 3073, "'%s': secondary array dimensions must be explicit",
+            token->Name);
+        goto fail;
+    }
+    if (implicit) {
+        if (scope != SCOPE_GLOBAL && scope != SCOPE_BLOCK && scope != SCOPE_LOOP
+            && scope != SCOPE_ANNOTATION) {
+            ErrorAt(this, token, 3072, "'%s': array dimensions of %s must be explicit",
+                token->Name, scopeNames[scope]);
+            goto fail;
+        }
+        unsigned int size = CountComponents(type) * count;
+        if (size) {
+            if (variable->Value && variable->Value->Kind == NODE_EXPRESSION) {
+                unsigned int components = CountComponents(
+                    ((CNodeExpression *)variable->Value)->Type);
+                if (components % size) {
+                    ErrorAt(this, token, 3075, "'%s': implicit array type does not match %s",
+                        token->Name, valueNames[scope]);
+                    goto fail;
+                }
+                *implicit = components / size;
+                total = *implicit * count;
+            } else {
+                ErrorAt(this, token, 3074, "'%s': implicit array missing %s", token->Name,
+                    valueNames[scope]);
+                goto fail;
+            }
+        } else {
+            total = *implicit = 0;
+        }
+    } else {
+        total = count;
+    }
+    if (total < 1 || total > 65536) {
+        ErrorAt(this, token, 3059, "'%s': array dimension must be between 1 and 65536",
+            token->Name);
+        goto fail;
+    }
+    variable->Size = CountComponents(variable->Type);
+    variable->ScopeKind = Scope->Scope;
+    if (Scope->Scope != SCOPE_STRUCTURE) {
+        variable->Id = NextComponent;
+        NextComponent += variable->Size;
+    } else {
+        variable->Id = -1;
+    }
+    flags = usage->Flags;
+    if (usage->Token) {
+        ErrorAt(this, token, 3039, "'%s': %s cannot be target specific", token->Name,
+            scopeNames[scope]);
+    }
+    if (flags & USAGE_INLINE) {
+        ErrorAt(this, token, 3055, "'%s': %s cannot be declared 'inline'", token->Name,
+            scopeNames[scope]);
+    }
+    if (scope == SCOPE_STRUCTURE && IsConst(variable->Type)) {
+        ErrorAt(this, token, 3035, "'%s': %s cannot be declared 'const'", token->Name,
+            "structure members");
+    }
+    if (scope == SCOPE_FUNCTION && !(flags & USAGE_IN) && IsConst(variable->Type)) {
+        ErrorAt(this, token, 3046, "'%s': output paramaters cannot be declared 'const'",
+            token->Name);
+    }
+    if ((scope == SCOPE_BLOCK || scope == SCOPE_LOOP) && !IsNumeric(variable->Type)) {
+        ErrorAt(this, token, 3038, "'%s': %s must be numeric", token->Name, scopeNames[scope]);
+    }
+    if (scope == SCOPE_GLOBAL) {
+        if ((flags & USAGE_STATIC) && (flags & USAGE_EXTERN)) {
+            ErrorAt(this, token, 3007, "'%s': extern %s cannot be declared 'static'",
+                token->Name, "global variables");
+            flags &= ~USAGE_STATIC;
+        }
+        if ((flags & USAGE_STATIC) && (flags & USAGE_UNIFORM)) {
+            ErrorAt(this, token, 3007, "'%s': uniform %s cannot be declared 'static'",
+                token->Name, "global variables");
+            flags &= ~USAGE_STATIC;
+        }
+        if (!(flags & USAGE_STATIC)) {
+            flags |= USAGE_EXTERN | USAGE_UNIFORM;
+        }
+    } else {
+        if ((flags & USAGE_STATIC) && scope != SCOPE_BLOCK && scope != SCOPE_LOOP) {
+            ErrorAt(this, token, 3007, "'%s': %s cannot be declared 'static'", token->Name,
+                scopeNames[scope]);
+            flags &= ~USAGE_STATIC;
+        }
+        if ((flags & USAGE_UNIFORM) && scope != SCOPE_FUNCTION) {
+            ErrorAt(this, token, 3047, "'%s': %s cannot be declared 'uniform'", token->Name,
+                scopeNames[scope]);
+            flags &= ~USAGE_UNIFORM;
+        }
+        if ((flags & USAGE_UNIFORM) && (flags & USAGE_OUT)) {
+            ErrorAt(this, token, 3062, "'%s': %s cannot be declared 'uniform out'", token->Name,
+                scopeNames[scope]);
+            flags &= ~USAGE_UNIFORM;
+        }
+        if (flags & USAGE_EXTERN) {
+            ErrorAt(this, token, 3006, "'%s': %s cannot be declared 'extern'", token->Name,
+                scopeNames[scope]);
+            flags &= ~USAGE_EXTERN;
+        }
+        if ((flags & USAGE_VOLATILE) && scope != SCOPE_BLOCK && scope != SCOPE_LOOP
+            && scope != SCOPE_FUNCTION) {
+            ErrorAt(this, token, 3008, "'%s': %s cannot be declared 'volatile'", token->Name,
+                scopeNames[scope]);
+            flags &= ~USAGE_VOLATILE;
+        }
+        if (flags & USAGE_SHARED) {
+            ErrorAt(this, token, 3054, "'%s': %s cannot be declared 'shared'", token->Name,
+                scopeNames[scope]);
+            flags &= ~USAGE_SHARED;
+        }
+        if (scope == SCOPE_ANNOTATION) {
+            SetConst(variable->Type, 1);
+            flags |= USAGE_UNIFORM;
+        }
+    }
+    variable->Usage = flags;
+    assignment = NULL;
+    if (value) {
+        if (value->Kind == NODE_EXPRESSION) {
+            variable->Value = MakeCast(variable->Type, value, 0, 0);
+        } else {
+            CNode *list = variable->Value;
+            CNode *valueType = list ? ((CNodeExpression *)list)->Type : NULL;
+            if (variable->Size == CountComponents(valueType)) {
+                variable->Value = MakeCast(variable->Type, list, 0, 1);
+            } else {
+                ConversionError(token, token->Name, variable->Type, valueType, 1);
+                variable->Value = NULL;
+            }
+            delete list;
+        }
+    } else if ((scope == SCOPE_BLOCK || scope == SCOPE_LOOP) && (flags & USAGE_STATIC)) {
+        variable->Value = MakeConstant(BASE_UNSIGNED_LITERAL, 0, 0.0, token);
+    }
+    if (variable->Value) {
+        if (scope == SCOPE_STRUCTURE) {
+            ErrorAt(this, token, 3009, "'%s': %s cannot have %ss", token->Name,
+                "structure members", "initializer");
+            delete variable->Value;
+            variable->Value = NULL;
+        } else if (scope == SCOPE_FUNCTION && !IsNumeric(variable->Type)) {
+            ErrorAt(this, token, 3009, "'%s': non-numeric uniform %s cannot have %ss",
+                token->Name, "function parameters", "default value");
+            delete variable->Value;
+            variable->Value = NULL;
+        } else if (!(flags & USAGE_IN) && (flags & USAGE_OUT)) {
+            ErrorAt(this, token, 3045, "'%s': output only %s cannot have %ss", token->Name,
+                scopeNames[scope], valueNames[scope]);
+            delete variable->Value;
+            variable->Value = NULL;
+        } else if ((flags & (USAGE_IN | USAGE_UNIFORM))
+            && !IsConstantExpression(variable->Value)) {
+            ErrorAt(this, token, 3011, "'%s': %s must be a literal expression", token->Name,
+                valueNames[scope]);
+            delete variable->Value;
+            variable->Value = NULL;
+        } else if (!IsConvertible(variable->Type, ((CNodeExpression *)variable->Value)->Type,
+            0)) {
+            ConversionError(token, token->Name, variable->Type,
+                ((CNodeExpression *)variable->Value)->Type, 0);
+            delete variable->Value;
+            variable->Value = NULL;
+        } else {
+            if (flags & USAGE_UNIFORM) {
+                variable->Default = Fold(variable->Value);
+            }
+            if (!(flags & (USAGE_IN | USAGE_UNIFORM)) && IsConst(variable->Type)) {
+                CNode *folded = Fold(variable->Value);
+                delete variable->Value;
+                variable->Value = folded;
+            } else if ((flags & USAGE_IN) || !(flags & USAGE_UNIFORM)) {
+                CNode *initial = variable->Value;
+                variable->Value = NULL;
+                CNode *target = MakeVariable(name, variable);
+                assignment = (CNodeExpression *)MakeOperator(OPERATION_INITIALIZE, target,
+                    initial, 1);
+                delete target;
+                delete initial;
+            } else {
+                delete variable->Value;
+                variable->Value = NULL;
+            }
+        }
+    } else if ((scope == SCOPE_GLOBAL && IsConst(variable->Type) && (flags & USAGE_STATIC))
+        || ((scope == SCOPE_BLOCK || scope == SCOPE_LOOP) && IsConst(variable->Type))
+        || scope == SCOPE_ANNOTATION) {
+        ErrorAt(this, token, 3012, "'%s': missing %s", token->Name, valueNames[scope]);
+    }
+    if (scope != SCOPE_GLOBAL && scope != SCOPE_STRUCTURE && scope != SCOPE_FUNCTION
+        && variable->Semantic) {
+        ErrorAt(this, token, 3043, "'%s': %s cannot have semantics", token->Name,
+            scopeNames[scope]);
+        delete variable->Value;
+        variable->Value = NULL;
+    }
+    if (declaration->Annotations && scope != SCOPE_GLOBAL && scope != SCOPE_FUNCTION) {
+        ErrorAt(this, token, 3040, "'%s': %s cannot have annotations", token->Name,
+            scopeNames[scope]);
+        delete declaration->Annotations;
+        declaration->Annotations = NULL;
+    }
+    if (FAILED(Declare(declaration, 0))) {
+        delete assignment;
+        goto fail;
+    }
+    if (assignment) {
+        statements->Next = MakeStatement(assignment);
+        delete assignment;
+        if (!statements->Next) {
+            goto fail;
+        }
+    }
+    return statements;
+fail:
+    delete statements;
+    return NULL;
 }
 
 // Makes an expression that compiles a function for a shader model: "compile vs_1_1 name(...)".

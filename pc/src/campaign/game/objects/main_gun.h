@@ -86,8 +86,8 @@ public:
             FRotator ViewRotation;
             UBOOL ReturnValue;
         } Parms;
-        Parms.ViewRotation = ViewRotation;
         Parms.ReturnValue = 0;
+        Parms.ViewRotation = ViewRotation;
         ProcessEvent(FindFunctionChecked(ECHELON_IsInScopeMode), &Parms);
         ViewRotation = Parms.ViewRotation;
         return Parms.ReturnValue;

@@ -4,6 +4,11 @@
 
 namespace magma {
 
+// Content::~Content
+Content::~Content()
+{
+}
+
 // Content::GetBounds
 Region &Content::GetBounds(Region &bounds)
 {

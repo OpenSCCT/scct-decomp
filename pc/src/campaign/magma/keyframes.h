@@ -79,16 +79,16 @@ public:
     virtual void CopyFrom(const Keyframe &other);
 
     unsigned short GetHeight() const { return height; }
-    float GetScrollOffset() const { return scrollOffset; }
-    short GetTracking() const { return tracking; }
-    short GetSize() const { return size; }
+    float GetOffsetY() const { return offsetY; }
+    short GetScrollOffset() const { return scrollOffset; }
     short GetLeading() const { return leading; }
+    short GetTracking() const { return tracking; }
 
-    short size;
     short leading;
     short tracking;
+    short scrollOffset;
     unsigned short height;
-    float scrollOffset;
+    float offsetY;
 };
 
 struct AxisPair {

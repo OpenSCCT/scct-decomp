@@ -47,21 +47,21 @@ public:
     bool Extract(unsigned int *values, unsigned int count);                         // 0x49da10
     bool Extract(int *values, unsigned int count);                                  // 0x49da30
     bool Extract(float *values, unsigned int count);                                // 0x49da50
-    bool Extract(unsigned __int64 *values, unsigned int count);                     // 0x49da70
+    bool Extract(double *values, unsigned int count);                     // 0x49da70
     bool Extract(__int64 *values, unsigned int count);                              // 0x49db40
-    bool Extract(double *values, unsigned int count);                               // 0x49dc10
+    bool Extract(unsigned __int64 *values, unsigned int count);                               // 0x49dc10
 
     Message &operator>>(bool &value);                                               // 0x49dce0
     Message &operator>>(unsigned char &value);                                      // 0x49dd10
     Message &operator>>(char &value);                                               // 0x49dd30
     Message &operator>>(unsigned short &value);                                     // 0x49dd50
     Message &operator>>(short &value);                                              // 0x49de10
-    Message &operator>>(unsigned int &value);                                       // 0x49ded0
-    Message &operator>>(int &value);                                                // 0x49df90
+    Message &operator>>(int &value);                                                // 0x49ded0
+    Message &operator>>(unsigned int &value);                                       // 0x49df90
     Message &operator>>(float &value);                                              // 0x49e050
-    Message &operator>>(unsigned __int64 &value);                                   // 0x49e110
+    Message &operator>>(double &value);                                   // 0x49e110
     Message &operator>>(__int64 &value);                                            // 0x49e130
-    Message &operator>>(double &value);                                             // 0x49e150
+    Message &operator>>(unsigned __int64 &value);                                             // 0x49e150
     Message &operator>>(Time &value);                                               // 0x49e170
     Message &operator>>(Message &content);                                          // 0x49ec30
     bool ExtractString(wchar_t *text, unsigned short capacity);                       // 0x49eab0
@@ -84,9 +84,9 @@ public:
     void Append(const unsigned int *values, unsigned int count);                    // 0x49e500
     void Append(const int *values, unsigned int count);                             // 0x49e520
     void Append(const float *values, unsigned int count);                           // 0x49e540
-    void Append(const unsigned __int64 *values, unsigned int count);                // 0x49e560
+    void Append(const double *values, unsigned int count);                // 0x49e560
     void Append(const __int64 *values, unsigned int count);                         // 0x49e620
-    void Append(const double *values, unsigned int count);                          // 0x49e6e0
+    void Append(const unsigned __int64 *values, unsigned int count);                          // 0x49e6e0
 
     Message &operator<<(bool value);                                                // 0x49e7c0
     Message &operator<<(unsigned char value);                                       // 0x49e7a0
@@ -96,9 +96,9 @@ public:
     Message &operator<<(unsigned int value);                                        // 0x49e850
     Message &operator<<(int value);                                                 // 0x49e8e0
     Message &operator<<(float value);                                               // 0x49e970
-    Message &operator<<(unsigned __int64 value);                                    // 0x49ea00
+    Message &operator<<(double value);                                    // 0x49ea00
     Message &operator<<(__int64 value);                                             // 0x49ea20
-    Message &operator<<(double value);                                              // 0x49ea40
+    Message &operator<<(unsigned __int64 value);                                              // 0x49ea40
     Message &operator<<(Time value);                                                // 0x49ea60
     Message &operator<<(const Message &message);                                    // 0x49ea80
     bool AppendString(const wchar_t *text, unsigned int capacity, unsigned int length);// 0x49ee10

@@ -34,7 +34,7 @@ bool HasRectKeyframe(int type);
 class Content : public Object {
 public:
     Content(Keyframe *inKeyframe) : keyframe(inKeyframe) {}
-    virtual ~Content() {}
+    virtual ~Content();
     virtual void Draw() = 0;
     virtual int GetType() const = 0;
     virtual Region &GetBounds(Region &bounds);

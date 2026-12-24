@@ -52,6 +52,7 @@ public:
     FStringNoInit LocationName;
 
     void execEncompasses(FFrame &Stack, void *const Result);
+    UBOOL Encompasses(FVector Point);                                       // 0x18f5d0
     void execEncompLoc(FFrame &Stack, void *const Result);
 
     DECLARE_LAZY_CLASS_IN(AVolume, L"Engine")

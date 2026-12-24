@@ -30,6 +30,24 @@ __forceinline D3DXVECTOR3 *__stdcall D3DXVec3Cross(
     return out;
 }
 
+__forceinline D3DXVECTOR3 *__stdcall D3DXVec3Add(
+    D3DXVECTOR3 *out, const D3DXVECTOR3 *a, const D3DXVECTOR3 *b)
+{
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
+    return out;
+}
+
+__forceinline D3DXVECTOR3 *__stdcall D3DXVec3Scale(
+    D3DXVECTOR3 *out, const D3DXVECTOR3 *v, FLOAT s)
+{
+    out->x = v->x * s;
+    out->y = v->y * s;
+    out->z = v->z * s;
+    return out;
+}
+
 __forceinline D3DXVECTOR3 *__stdcall D3DXVec3Subtract(
     D3DXVECTOR3 *out, const D3DXVECTOR3 *a, const D3DXVECTOR3 *b)
 {

@@ -58,7 +58,7 @@ public:
     virtual Point GetAnchor();
 
     int GetNearestValue() const { return int(value + 0.5f); }
-    bool IsReversed() const
+    __forceinline bool IsReversed() const
     {
         return (orientation == ORIENTATION_Vertical && order == ORDER_Ascending)
             || (orientation == ORIENTATION_Horizontal && order == ORDER_Descending);

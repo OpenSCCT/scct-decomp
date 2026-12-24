@@ -13,7 +13,7 @@ namespace magma {
 class TextCursor {
 public:
     TextCursor();
-    virtual ~TextCursor() {}
+    virtual ~TextCursor();
 
     // The caret's place after the first shown character.
     void SetOffset(unsigned short offset);
@@ -29,8 +29,8 @@ public:
     void TextChanged();
 
     // The first character that is shown when the text ends at last, and the end when it starts at first.
-    unsigned short FindFirst(unsigned short end, bool &filled) const;
-    unsigned short FindLast(unsigned short start, bool &filled) const;
+    unsigned short FindFirst(unsigned short end, bool &hasRoom) const;
+    unsigned short FindLast(unsigned short start, bool &hasRoom) const;
     void Update();
     void CharacterInserted();
     void CharacterDeleted();

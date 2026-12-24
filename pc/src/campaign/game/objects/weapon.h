@@ -129,8 +129,8 @@ public:
             BYTE rof;
             UBOOL ReturnValue;
         } Parms;
-        Parms.rof = rof;
         Parms.ReturnValue = 0;
+        Parms.rof = rof;
         ProcessEvent(FindFunctionChecked(ECHELON_IsROFModeAvailable), &Parms);
         return Parms.ReturnValue;
     }

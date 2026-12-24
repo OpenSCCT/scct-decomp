@@ -32,7 +32,8 @@ enum hkMemoryUse {
     HK_USE_CLASS = 0x19,
     HK_USE_AGENT = 0x1a,
     HK_USE_FILTER = 0x22,
-    HK_USE_ACTION = 0x24
+    HK_USE_ACTION = 0x24,
+    HK_USE_CONSTRAINT = 0x27
 };
 
 // Figures of a memory manager. Invented names.
@@ -114,6 +115,17 @@ public:
     void operator delete(void* p)            \
     {                                        \
         hkMemoryInstance->deallocate(p);     \
+    }
+
+// The allocation functions of a class that is neither counted nor able to tell its size.
+#define HK_SIZED_ALLOCATION(CLASS, USE)                                       \
+    void* operator new(unsigned int numBytes)                                 \
+    {                                                                         \
+        return hkMemoryInstance->allocateChunk(numBytes, USE);                \
+    }                                                                         \
+    void operator delete(void* p)                                             \
+    {                                                                         \
+        hkMemoryInstance->deallocateChunk(p, sizeof(CLASS), USE);             \
     }
 
 // The allocation functions of a counted class.

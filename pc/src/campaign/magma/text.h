@@ -44,15 +44,15 @@ public:
     DECLARE_MAGMA_POOL(Text)
 
     Text();
-    virtual ~Text();
+    virtual ~Text() {}
     virtual void Accept(Visitor &visitor);
     virtual void Draw();
-    virtual int GetType() const;
+    virtual int GetType() const { return CONTENT_Text; }
     virtual Region &GetBounds(Region &bounds);
 
-    virtual Id GetSliderId() const;
-    virtual void SetSliderId(Id id);
-    virtual Child *GetSlider() const;
+    virtual Id GetSliderId() const { return sliderId; }
+    virtual void SetSliderId(Id id) { sliderId = id; }
+    virtual Child *GetSlider() const { return slider; }
     virtual void SetSlider(Child *child);
     virtual void SetScrollPosition(short position);
     virtual void ResetScrollRange();
@@ -62,6 +62,9 @@ public:
     void SetObserver(TextObserver *value);
     void ClearObserver();
     TextKeyframe *GetKeyframe() const { return static_cast<TextKeyframe *>(keyframe); }
+
+    // Stops following a slider.
+    void LeaveSlider(Child *child);
 
     // How much larger than its own size the font is drawn, and the space between two characters.
     float GetScale() const;

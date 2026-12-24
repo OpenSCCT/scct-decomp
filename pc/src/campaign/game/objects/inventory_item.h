@@ -62,8 +62,8 @@ public:
             AEInventoryItem *ItemToAdd;
             UBOOL ReturnValue;
         } Parms;
-        Parms.ItemToAdd = ItemToAdd;
         Parms.ReturnValue = 0;
+        Parms.ItemToAdd = ItemToAdd;
         ProcessEvent(FindFunctionChecked(ECHELON_CanAddThisItem), &Parms);
         return Parms.ReturnValue;
     }

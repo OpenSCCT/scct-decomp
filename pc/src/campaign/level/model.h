@@ -56,6 +56,15 @@ struct FBspNodeProjector {
     }
 };
 
+// Bits of NodeFlags. The first two keep a node from parting solid from open space; the last two say on which
+// side of the plane a sphere lies (0x199be0). The names are invented.
+enum {
+    NODEFLAG_Unk01       = 0x01,
+    NODEFLAG_Unk20       = 0x20,
+    NODEFLAG_SphereFront = 0x40,
+    NODEFLAG_SphereBack  = 0x80
+};
+
 // A node of the tree, 0x80 bytes (0x84830, constructor inside 0x85000).
 struct FBspNode {
     FPlane         Plane;           // 0x00
@@ -78,13 +87,24 @@ struct FBspNode {
     INT            unk_7c;          // 0 at first and when a file is read
 
     FBspNode() : unk_7c(0) {}
+
+    // Whether the plane parts solid from open space (0x199180), and whether the space on one side of it is
+    // open when the space around the node is (0x1991b0). The names are those Versus uses; both are invented.
+    UBOOL IsDividing(DWORD ExtraFlags = 0) const
+    {
+        return NumVertices > 0 && !(NodeFlags & (NODEFLAG_Unk20 | NODEFLAG_Unk01 | ExtraFlags));
+    }
+    UBOOL ChildOutside(INT Child, UBOOL Outside, DWORD ExtraFlags = 0) const
+    {
+        return Child ? (Outside || IsDividing(ExtraFlags)) : (Outside && !IsDividing(ExtraFlags));
+    }
 };
 
 // A surface, 0x7c bytes (0x7f520, constructor 0x82540).
 struct FBspSurf {
     UMaterial  *Material;           // 0x00, an object
     DWORD       PolyFlags;          // 0x04, bit 28 is cleared when a file is read
-    INT         unk_8;              // four compact indices
+    INT         pBase;              // 0x08, index into Points of a point on the plane; first of four compact indices
     INT         unk_c;
     INT         unk_10;
     INT         unk_14;
@@ -211,7 +231,9 @@ public:
     virtual UBOOL PointCheck(FCheckResult &Result, AActor *Owner, FVector Location, FVector Extent,
                              DWORD ExtraNodeFlags);         // 0x19aa00
     // Whether nothing of the tree of planes lies between two places. The name is that of the engine's line checks.
-    BYTE FastLineCheck(FVector End, FVector Start);
+    BYTE FastLineCheck(FVector End, FVector Start);            // 0x199400
+    FPointRegion PointRegion(AZoneInfo *Zone, FVector Location) const;  // 0x199ad0
+    void MarkSphereSides(const FSphere &Sphere);                // 0x199c70, name invented
     virtual UBOOL LineCheck(FCheckResult &Result, AActor *Owner, FVector End, FVector Start,
                             FVector Extent, DWORD TraceFlags);  // 0x19b9b0
     virtual FBox GetRenderBoundingBox(const AActor *Owner);     // 0x199070

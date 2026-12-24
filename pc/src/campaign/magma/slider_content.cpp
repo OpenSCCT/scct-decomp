@@ -138,12 +138,16 @@ void Slider::UpdateHeader()
 {
     if (header.area && (header.area->GetType() == AREA_Button || header.area->GetType() == AREA_CheckBox)) {
         ButtonArea *button = static_cast<ButtonArea *>(header.area);
-        int state = STATE_Disabled;
+        int state;
         if (CanMoveHeader() && enabled) {
             if (pressedPart == SLIDER_Header)
                 state = STATE_Pressed;
+            else if (hoverPart == SLIDER_Header)
+                state = STATE_Over;
             else
-                state = hoverPart == SLIDER_Header ? STATE_Over : STATE_Enabled;
+                state = STATE_Enabled;
+        } else {
+            state = STATE_Disabled;
         }
         button->SetState(state, true, header.timing->GetsPlaying());
         headerTime = button->GetTime();
@@ -157,12 +161,16 @@ void Slider::UpdateFooter()
     if (footer.area && (footer.area->GetType() == AREA_Button || footer.area->GetType() == AREA_CheckBox)) {
         // BUG: the header's area, not the footer's, takes the footer's state.
         ButtonArea *button = static_cast<ButtonArea *>(header.area);
-        int state = STATE_Disabled;
+        int state;
         if (CanMoveFooter() && enabled) {
             if (pressedPart == SLIDER_Footer)
                 state = STATE_Pressed;
+            else if (hoverPart == SLIDER_Footer)
+                state = STATE_Over;
             else
-                state = hoverPart == SLIDER_Footer ? STATE_Over : STATE_Enabled;
+                state = STATE_Enabled;
+        } else {
+            state = STATE_Disabled;
         }
         button->SetState(state, true, footer.timing->GetsPlaying());
         footerTime = button->GetTime();
@@ -311,7 +319,7 @@ void Slider::UpdatePart(int part)
 {
     switch (part) {
     case SLIDER_None:
-        break;
+        return;
     case SLIDER_Header:
         UpdateHeader();
         break;
@@ -500,7 +508,12 @@ void Slider::Decrease()
 // Slider::MoveForward
 void Slider::MoveForward()
 {
-    if (orientation == ORIENTATION_Vertical || orientation == ORIENTATION_Horizontal) {
+    if (orientation == ORIENTATION_Vertical) {
+        if (order == ORDER_Ascending && IsBelowMax())
+            Increase();
+        else if (order == ORDER_Descending && IsAboveMin())
+            Decrease();
+    } else if (orientation == ORIENTATION_Horizontal) {
         if (order == ORDER_Ascending && IsBelowMax())
             Increase();
         else if (order == ORDER_Descending && IsAboveMin())
@@ -511,7 +524,12 @@ void Slider::MoveForward()
 // Slider::MoveBack
 void Slider::MoveBack()
 {
-    if (orientation == ORIENTATION_Vertical || orientation == ORIENTATION_Horizontal) {
+    if (orientation == ORIENTATION_Vertical) {
+        if (order == ORDER_Ascending && IsAboveMin())
+            Decrease();
+        else if (order == ORDER_Descending && IsBelowMax())
+            Increase();
+    } else if (orientation == ORIENTATION_Horizontal) {
         if (order == ORDER_Ascending && IsAboveMin())
             Decrease();
         else if (order == ORDER_Descending && IsBelowMax())

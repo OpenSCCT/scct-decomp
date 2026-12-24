@@ -4,8 +4,6 @@
 #include "geometry_importer.h"
 #include "import_world.h"
 
-int hkImportWorld::s_count = 0; // 0x111cf4bc
-
 // The geometry of this name, or null.
 hkImportGeometry* hkImportWorld::findGeometry(const char* name) const
 {

@@ -19,6 +19,8 @@ public:
     virtual void read(hkImportStream& stream, hkImportLog& log) = 0;
     virtual hkAction* getAction() const = 0;
 
+    hkImportSubspace* getSubspace() const { return m_subspace; }
+
     hkImportSubspace* m_subspace;
 };
 
@@ -49,6 +51,16 @@ public:
 
 // The action that a type of the file needs. Each class has one importer.
 template<class T> class hkActionImporterOf : public hkLazySingleton<hkActionImporterOf<T> >, public hkActionImporter {
+public:
+    HK_COUNTED_ALLOCATION(HK_USE_IMPORT)
+
+    virtual hkImportAction* create(const hkImportToken& type, hkImportSubspace* subspace, hkImportLog& log);
+};
+
+typedef hkActionImporterOf<hkImportConstraintSolver> hkConstraintSolverImporter;
+
+// Knows the actions that have no counterpart.
+class hkUnsupportedActionImporter : public hkLazySingleton<hkUnsupportedActionImporter>, public hkActionImporter {
 public:
     HK_COUNTED_ALLOCATION(HK_USE_IMPORT)
 
