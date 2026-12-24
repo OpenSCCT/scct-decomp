@@ -25,8 +25,11 @@ enum ECsgOper {
 // Engine.Brush: 0x340 bytes, 168 virtual functions
 class ABrush : public AActor {
 public:
+    virtual ~ABrush() { ConditionalDestroy(); }
     virtual void CopyPosRotScaleFrom(ABrush *Other);    // 166: 0x94240
     virtual void InitPosRotScale();                     // 167: 0x905e0
+    virtual FCoords ToWorld() const;                    // 57: 0x93c60
+    virtual FCoords ToLocal() const;                    // 58: 0x93f20
 
     BYTE CsgOper;  // ECsgOper
     UObject *UnusedLightMesh;
@@ -38,7 +41,7 @@ public:
     INT PolyFlags;
     DWORD bColored : 1;
     DWORD bClosed : 1;
-    FCoords WorldCoords;
+    mutable FCoords WorldCoords;
 
     DECLARE_LAZY_CLASS_IN(ABrush, L"Engine")
 };

@@ -1,14 +1,16 @@
 // actor_game_natives.cpp -- script native AActor::execPlayerCanSeeMe.
 
-#include "../script/script_frame_partial.h"
-#include "actor_partial.h"
-#include "../engine/engine_classes.h"
+#include "../script/script_frame.h"
+#include "actor.h"
+#include "../engine/engine.h"
+#include "../level/level.h"
+#include "../sound/audio_subsystem.h"
 
-// AActor::execPlayerCanSeeMe: whether the time at 0x50 is less than a second behind the level's
+// AActor::execPlayerCanSeeMe: whether the actor was drawn less than a second ago
 void AActor::execPlayerCanSeeMe(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
-    *(DWORD *)Result = XLevel->TimeSeconds - unk_50 < 1.0;
+    *(DWORD *)Result = XLevel->TimeSeconds - LastRenderTime < 1.0;
 }
 
 // AActor::execDestroy

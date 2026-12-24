@@ -20,53 +20,6 @@ UEGoal::UEGoal(ULevel *L)
     m_iIDNumber = ((AEchelonLevelInfo *)L->GetLevelInfo())->LevelAIManager->GetNextGoalID();
 }
 
-// UEGoal::TypeToString (0x323660) -- the type and the name of the goal. The name is invented.
-FString UEGoal::TypeToString()
-{
-    FString Text;
-    switch (eType) {
-    case GOAL_None:
-        Text = L"GOAL_None";
-        break;
-    case GOAL_Wait:
-        Text = L"GOAL_Wait";
-        break;
-    case GOAL_Patrol:
-        Text = L"GOAL_Patrol";
-        break;
-    case GOAL_Follow:
-        Text = L"GOAL_Follow";
-        break;
-    case GOAL_Anim:
-        Text = L"GOAL_Anim";
-        break;
-    case GOAL_MoveTo:
-        Text = L"GOAL_MoveTo";
-        break;
-    case GOAL_Shoot:
-        Text = L"GOAL_Shoot";
-        break;
-    case GOAL_MoveAndShoot:
-        Text = L"GOAL_MoveAndShoot";
-        break;
-    case GOAL_ThrowGrenade:
-        Text = L"GOAL_ThrowGrenade";
-        break;
-    case GOAL_UseMachinery:
-        Text = L"GOAL_UseMachinery";
-        break;
-    case GOAL_PlaceWallMine:
-        Text = L"GOAL_PlaceWallMine";
-        break;
-    default:
-        Text = L"[Unknown]";
-        break;
-    }
-    Text += L" - ";
-    Text += *GoalID;
-    return Text;
-}
-
 // UEGoal::MoveFlagToString (0x3237d0) -- the name of a way to move. The name is invented.
 FString UEGoal::MoveFlagToString(INT InMoveFlag)
 {
@@ -92,62 +45,6 @@ FString UEGoal::MoveFlagToString(INT InMoveFlag)
         break;
     }
     return Text;
-}
-
-// UEGoal::ToStringLong (0x3238b0) -- the goal with its targets, animations and ways to move, for one line of
-// UEGoalList::ToStringLong. The name is invented.
-FString UEGoal::ToStringLong()
-{
-    FString Text;
-    Text = TypeToString();
-    Text += L" - ";
-    Text += L"Target : ";
-    Text += Target ? Target->GetName() : L"None";
-    Text += L" - ";
-    Text += L"TargetB : ";
-    Text += TargetB ? TargetB->GetName() : L"None";
-    Text += L" - ";
-    Text += L"Tag : ";
-    Text += *Tag;
-    Text += L" - ";
-    Text += L"Anim : ";
-    Text += *Anim;
-    Text += L" - ";
-    Text += L"AnimB : ";
-    Text += *AnimB;
-    Text += L" - ";
-    Text += L"MoveFlag : ";
-    Text += MoveFlagToString(MoveFlag);
-    Text += L" - ";
-    Text += L"WaitFlag : ";
-    Text += MoveFlagToString(WaitFlag);
-    Text += L" - ";
-    return Text;
-}
-
-// UEGoalList::ReplaceDefaultGoal (0x323cf0) -- puts G in the place of the last goal, the default one.
-void UEGoalList::ReplaceDefaultGoal(UEGoal *G)
-{
-    if (!pHead)
-        return;
-
-    G->Priority = 0;
-    G->Next = 0;
-
-    UEGoal *Last = pHead;
-    if (!pHead->Next) {
-        pHead = G;
-        Level->DeleteAIObj(Last);
-    } else {
-        UEGoal *Previous = pHead;
-        while (Last->Next) {
-            Previous = Last;
-            Last = Last->Next;
-        }
-        UEGoal *Old = Previous->Next;
-        Previous->Next = G;
-        Level->DeleteAIObj(Old);
-    }
 }
 
 // UEGoalList::GetDefaultGoal (0x323d80) -- the first goal of priority 0, or null. The name is the block's;
@@ -183,31 +80,6 @@ void UEGoalList::execPopDefault(FFrame &Stack, void *const Result)
     PopDefault();
 }
 
-// UEGoalList::Insert (0x324010) -- adds a goal before the first one of the same or a lower priority, but
-// behind the unfinished transition goal.
-void UEGoalList::Insert(UEGoal *G)
-{
-    if (!pHead) {
-        pHead = G;
-        return;
-    }
-    UEGoal *Previous = pHead;
-    for (UEGoal *Goal = pHead; Goal; Goal = Goal->Next) {
-        UBOOL bCanPrecede = Goal->GoalID != IDTransitionName || !Goal->bInitialized;
-        if (G->Priority >= Goal->Priority && bCanPrecede) {
-            if (Goal == pHead) {
-                G->Next = pHead;
-                pHead = G;
-            } else {
-                G->Next = Goal;
-                Previous->Next = G;
-            }
-            return;
-        }
-        Previous = Goal;
-    }
-}
-
 // UEGoalList::Pop (0x3240a0) -- removes the first goal unless it is the only one.
 void UEGoalList::Pop()
 {
@@ -217,7 +89,7 @@ void UEGoalList::Pop()
     UEGoal *Old = pHead;
     pHead = pHead->Next;
     if (!pHead->bDontReinitializeGoal
-        || (pHead->eType == GOAL_Patrol && (pHead->Direction - m_pOwner->EPawn->Location).Size() > 5.0f)) {
+        || (pHead->eType == GOAL_Patrol && !((pHead->Direction - m_pOwner->EPawn->Location).Size() < 5.0f))) {
         pHead->bInitialized = 0;
         m_pOwner->ClearGoalActor();
     }
@@ -250,73 +122,6 @@ UEGoalList::UEGoalList(ULevel *L, AEAIController *pOwner)
 {
     Level = L->GetLevelInfo();
     m_pOwner = pOwner;
-}
-
-// UEGoalList::ToStringLong (0x324450) -- every goal with its details, one line each.
-FString UEGoalList::ToStringLong()
-{
-    FString Text;
-    for (UEGoal *Goal = pHead; Goal; Goal = Goal->Next) {
-        Text += Goal->ToStringLong();
-        Text += FString(L"\n");
-    }
-    return Text;
-}
-
-// UEGoalList::ToString (0x324640) -- the types and names of all goals in one line.
-FString UEGoalList::ToString()
-{
-    FString Text;
-    for (UEGoal *Goal = pHead; Goal; Goal = Goal->Next) {
-        Text += Goal->TypeToString();
-        if (Goal->Next)
-            Text += FString(L" + ");
-    }
-    return Text;
-}
-
-// UEGoalList::ResetAll (0x3248a0) -- removes every goal but the last.
-void UEGoalList::ResetAll()
-{
-    TArray<UEGoal *> Removed;
-    UEGoal *Previous = pHead;
-    UEGoal *Goal = pHead;
-    while (Goal && Goal->Next) {
-        Removed.AddItem(Goal);
-        if (Goal == pHead) {
-            pHead = Goal->Next;
-        } else {
-            Previous->Next = Goal->Next;
-        }
-        Goal = Goal->Next;
-    }
-    for (INT i = 0; i < Removed.Num(); i++)
-        Level->DeleteAIObj(Removed(i));
-}
-
-// UEGoalList::ResetReactions (0x324990) -- removes the default reactions, but never the last goal.
-void UEGoalList::ResetReactions()
-{
-    TArray<UEGoal *> Removed;
-    UEGoal *Previous = pHead;
-    UEGoal *Goal = pHead;
-    while (Goal) {
-        if (Goal->GoalID == NAME_DefaultReact && Goal->Next) {
-            Removed.AddItem(Goal);
-            if (Goal == pHead) {
-                pHead = Goal->Next;
-                Goal = pHead;
-            } else {
-                Previous->Next = Goal->Next;
-                Goal = Goal->Next;
-            }
-        } else {
-            Previous = Goal;
-            Goal = Goal->Next;
-        }
-    }
-    for (INT i = 0; i < Removed.Num(); i++)
-        Level->DeleteAIObj(Removed(i));
 }
 
 // UEGoalList::ResetScriptedPatternGoals (0x324a70) -- removes the goals that a scripted pattern gave.
@@ -358,8 +163,8 @@ void UEGoalList::ResetScriptedPatternGoals(FName ScriptedPatternName)
 void UEGoalList::ResetList(UBOOL bKeepReactions, FName NameID, UBOOL bKeepLowerPriority, INT MinPriority)
 {
     TArray<UEGoal *> Removed;
-    UEGoal *Goal = pHead;
-    if (Goal) {
+    if (pHead) {
+        UEGoal *Goal = pHead;
         UEGoal *OldHead = pHead;
         UEGoal *Previous = pHead;
         while (Goal) {
@@ -396,8 +201,8 @@ void UEGoalList::ResetList(UBOOL bKeepReactions, FName NameID, UBOOL bKeepLowerP
 void UEGoalList::AbsolutelyResetGoal(FName GoalID, GoalType eType, FName AnimName)
 {
     TArray<UEGoal *> Removed;
-    UEGoal *Goal = pHead;
-    if (Goal) {
+    if (pHead) {
+        UEGoal *Goal = pHead;
         UEGoal *OldHead = pHead;
         UEGoal *Previous = pHead;
         while (Goal) {

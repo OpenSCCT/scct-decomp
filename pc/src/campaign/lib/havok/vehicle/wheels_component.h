@@ -6,9 +6,10 @@
 #include "vehicle_component.h"
 
 class hkRigidBody;
+class hkSuspensionComponent;
 
-// The table is at 0x11151cd0. The class description at 0x1131c43c names and places the members of Cinfo; the members
-// that are copied from it carry the same names. The other names are invented.
+// The table is at 0x11151cd0. The class description at 0x1131c43c names and places the members of
+// Cinfo; the members that are copied from it carry the same names. The other names are invented.
 class hkWheelsComponent : public hkSerializable {
 public:
     HK_COUNTED_ALLOCATION(HK_USE_VEHICLE)
@@ -73,6 +74,9 @@ public:
     void getCinfo(Cinfo& cinfo) const;
     void updateFromCinfo(const Cinfo& cinfo);
     void reinitialize(const Cinfo& cinfo);
+    // Where a wheel is and how it is turned, for a picture of the vehicle.
+    void getWheelTransform(const hkRigidBody* chassis, const hkSuspensionComponent* suspension,
+                           int wheel, hkVector4& position, hkQuaternion& rotation) const;
 
     unsigned int m_wheelCollisionFilterInfo;
     int m_numWheels;
@@ -91,7 +95,8 @@ private:
     void setMembers(const Cinfo& cinfo);
 };
 
-// The wheels without anything of their own. The table is at 0x111517f8, the class description at 0x1131c284.
+// The wheels without anything of their own. The table is at 0x111517f8, the class description at
+// 0x1131c284.
 class hkDefaultWheels : public hkWheelsComponent {
 public:
     struct Cinfo : public hkWheelsComponent::Cinfo {

@@ -36,6 +36,7 @@ public:
     UClass(ENativeConstructor, INT InSize, DWORD InClassFlags, FGuid InGuid, const TCHAR *InName,
            const TCHAR *InPackageName, const TCHAR *InConfigName, DWORD InFlags, ConstructorType InClassConstructor,
            StaticConstructorType InClassStaticConstructor);     // 0x3e6240
+    virtual ~UClass() { ConditionalDestroy(); }
 
     void PostLoad();                                    // 0x3e4490
     void Destroy();                                     // 0x3e5050
@@ -101,6 +102,15 @@ template<class T> T *LoadObject(UObject *Outer, const TCHAR *Name, const TCHAR *
                                 void *Sandbox)
 {
     return (T *)UObject::StaticLoadObject(T::StaticClass(), Outer, Name, Filename, LoadFlags, Sandbox);
+}
+
+// Makes an object of class T, in the transient package when no owner is given (AESwingingDoor::PostBeginPlay, 0x33da10).
+template<class T> T *ConstructObject(UClass *Class, UObject *Outer = (UObject *)-1, FName Name = NAME_None,
+                                     DWORD SetFlags = 0)
+{
+    if (Outer == (UObject *)-1)
+        Outer = UObject::GetTransientPackage();
+    return (T *)UObject::StaticConstructObject(Class, Outer, Name, SetFlags);
 }
 
 // The default object of class T. Unproved.

@@ -128,7 +128,7 @@ struct FBspSurf {
 
 // A convex piece of the space between the planes, 0x14 bytes (0x7eb40).
 struct FLeaf {
-    INT              unk_0;
+    INT              iZone;         // the zone the leaf belongs to; the name is that of Versus
     INT              unk_4;
     INT              unk_8;
     BYTE             unk_c[0x8];    // saved as one piece of eight bytes
@@ -144,7 +144,7 @@ struct FZoneProperties {
     FZoneSet     unk_38;
     FZoneSet     unk_48;
     FZoneSet     unk_58;
-    TArray<AActor *> unk_68;        // elements of four bytes; not saved
+    TArray<AActor *> Actors;        // 0x68, the actors in the zone; not saved, the name is invented
     TArray<INT>  unk_74;
 };
 
@@ -225,6 +225,7 @@ public:
     virtual ~UModel() { ConditionalDestroy(); }
     void ModifyPolys(UBOOL Unused);                         // 0x7e2c0, name invented
     void ShrinkModel();                                     // 0x830f0
+    void UpdateAfterCopy();                                 // 0x7e310, does nothing; name invented
     virtual void PostLoad();                                // 0x80590
     virtual void Destroy();                                 // 0x84c00
     virtual void Serialize(FArchive &Ar);                   // 0x851c0
@@ -238,7 +239,7 @@ public:
                             FVector Extent, DWORD TraceFlags);  // 0x19b9b0
     virtual FBox GetRenderBoundingBox(const AActor *Owner);     // 0x199070
     virtual FBox GetCollisionBoundingBox(const AActor *Owner);  // 0x199e50
-    virtual UBOOL UseCylinderCollision(const AActor *Owner);    // 0x1b6780
+    virtual void RebuildLighting(AActor *Owner, UBOOL bOption);  // 0x1b6780
     virtual FVector GetEncroachExtent(AActor *Owner);           // 0x199200
     virtual FVector GetEncroachCenter(AActor *Owner);           // 0x199260
     virtual void VirtualSlot32(INT Option1, INT Option2);       // 0xa9e00

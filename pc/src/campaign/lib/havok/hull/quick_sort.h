@@ -4,12 +4,7 @@
 #ifndef CAMPAIGN_LIB_HAVOK_QUICK_SORT_H
 #define CAMPAIGN_LIB_HAVOK_QUICK_SORT_H
 
-#include "../havok_base.h"
-
-// The order of a type's own operator<.
-template<class T> struct hkLess {
-    hkBool operator()(const T& a, const T& b) const { return a < b; }
-};
+#include "../sort.h"
 
 // Sorts the elements first to last. The element in the middle divides them.
 template<class T, class LESS> void hkQuickSortRange(T* data, int first, int last, LESS less)

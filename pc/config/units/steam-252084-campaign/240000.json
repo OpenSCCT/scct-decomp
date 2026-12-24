@@ -772,28 +772,29 @@
   },
   {
     "id": "array-release-246820",
-    "size": 43,
     "offset": 2385952,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r246820@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "2d0f5d0035295d4a03dafab08a632babcad301945b558605da459cf30520f2af"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -802,6 +803,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "e95b45d6bff785faece9f083b6d1731e683d041e5658a28763a62baeb124f374"
     }
   },
   {
@@ -1136,37 +1141,38 @@
   },
   {
     "id": "array-remove-246ff0",
-    "size": 138,
     "offset": 2387952,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0x246ff0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x247e8b, 0x248349. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "96d4ee7cb890e35b67c21a970ba0a15859ff654ed79342ee01b738c2d3391845",
-      "inputs_sha256": "ff14bb5d59ea77a000c9c4b07fff05d91d371b36e49d2945c13c373a6f76da03"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1175,6 +1181,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "96d4ee7cb890e35b67c21a970ba0a15859ff654ed79342ee01b738c2d3391845",
+      "inputs_sha256": "7f1191f9e8b4c799d114c0758ac82cd34d87e2cb0ada588a66c38aea8c426c8f"
     }
   },
   {
@@ -1249,33 +1259,34 @@
   },
   {
     "id": "array-destroy-247e80",
-    "size": 56,
     "offset": 2391680,
-    "rebuilt_symbol": "??$Empty@$1?array_tag_7b7b08@@3QBGB$03@Array@@QAEXXZ",
+    "size": 56,
     "inputs": [
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
-      "src/campaign_globals.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy.obj src/campaign/containers/array_destroy.cpp",
+    "rebuilt_symbol": "??$Empty@$1?array_tag_7b7b08@@3QBGB$03@Array@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy_71.obj src/campaign/containers/array_destroy.cpp",
+    "identification": "Default Ghidra analysis independently identified the isolated range [0x414370, 0x4143a8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x412700. Removes every element with stride 4 and releases remaining storage.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator used by the recovered FArray removal and release functions."
-      },
       "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z": {
         "va": 280260592,
-        "basis": "Direct call to the independently compiled Array::Remove<Tag> specialization in array-remove-246ff0. The call passes index zero, the current count and element size 4."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra analysis independently identified the isolated range [0x247e80, 0x247eb8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x246ff0. Removes every element with stride 4 and releases remaining storage.",
-    "match": {
-      "bytes_sha256": "18626d29f04463bb7a14cb7bee20e72a9a2f2b894abe3871655c17aa27f22159",
-      "inputs_sha256": "4a9a672489854c2cd39003a2cb344c8118f75a9d0e05b265d85994b4781338bc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1284,6 +1295,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "18626d29f04463bb7a14cb7bee20e72a9a2f2b894abe3871655c17aa27f22159",
+      "inputs_sha256": "5d17be7eeeaf3f7ba0f2089e14a2bfe6098a18e2a5ea76ea574ce59320a3f2fa"
     }
   },
   {

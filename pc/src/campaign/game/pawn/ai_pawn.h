@@ -82,17 +82,21 @@ public:
     virtual void DrawDebugInfo(FRenderInterface *RI);  // 186: 0x3195a0
     virtual void PutHelmet();  // 189: 0x31dda0
     virtual void ChooseDeath(INT PillTag, const FVector &Momentum, EDamageType DamageType);  // 190: 0x319830
-    virtual void VirtualSlot192(INT);  // 192: 0x318aa0
+    virtual FLOAT GetMoveSpeed(INT MoveFlag);  // 192: 0x318aa0
     virtual void GetEyeInfo(FVector &EyeLocation, FVector &EyeDirection,
         FCoords *pEyeCoords = 0);  // 193: 0x319010
-    virtual void VirtualSlot194(INT, INT);  // 194: 0x31bec0
-    virtual void VirtualSlot197(INT);  // 197: 0x31d2d0
+    virtual UBOOL CheckNearVision(FVector &Point, INT EnemyIndex);  // 194: 0x31bec0
+    virtual void CollectPoints(TArray<FVector> &Points);  // 197: 0x31d2d0
     virtual void VirtualSlot200(INT);  // 200: 0x31d310
     virtual void VirtualSlot201(INT);  // 201: 0x318c90
     virtual void VirtualSlot202();  // 202: 0x318cb0
     virtual void VirtualSlot204();  // 204: 0x318620
-    virtual void VirtualSlot205();  // 205: 0x318bb0
-    virtual void VirtualSlot206();  // 206: 0x31c320
+    virtual void RemoveMesh();  // 205: 0x318bb0
+    virtual void RestoreMesh();  // 206: 0x31c320
+
+    // The names are invented.
+    void GetWalkAnim(INT MoveFlag, AEAIPawn *Other, FLOAT &Rate, FName &Anim);          // 0x31a960
+    FLOAT GetStartFrame(const FName &Anim, FLOAT Speed1, FLOAT Speed2, FLOAT Speed3, FLOAT &Rate);  // 0x31b8f0
 
     // New virtual functions, with their slots.
     virtual UBOOL CheckConeOfVision(FVector &Point, INT EnemyIndex = 0);  // 208: 0x3185f0

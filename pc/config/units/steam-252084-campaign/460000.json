@@ -25062,7 +25062,7 @@
     },
     "match": {
       "bytes_sha256": "d4edfaffb727f02c14b3c373f9ada42f64788ec10396be3f3bff26ac64e6be08",
-      "inputs_sha256": "35acb2851f0050ed8d6465e29ee38ae20161889888bcb53bec96fd16b2334e3e"
+      "inputs_sha256": "9df30873503328302de578bf7b3f42b72872aecb147c87bb872379b49cdc5fa3"
     }
   },
   {
@@ -25133,7 +25133,7 @@
     },
     "match": {
       "bytes_sha256": "ac2c1b68cfdcd347a3cd0cd1ac8b20a90dcd8ac8b223a9c6dbf948a7c383ea7c",
-      "inputs_sha256": "7c0f96000167b2f9c832c23cc6ccf100f202a274a93a9cf21c120e8044e572d8"
+      "inputs_sha256": "10e7721800a1a5f434e4b08e82ffa03b52b8c8fa4f1461820761d83f18fbf2ff"
     }
   },
   {
@@ -25228,7 +25228,7 @@
     },
     "match": {
       "bytes_sha256": "3c55926194f345964f4975a0a55f6e6c1273db02c537af6ef38b978d747a63a6",
-      "inputs_sha256": "e50e95872601c44fcdc857ce6d32580520ba95ffc7d961f8f5f1aaee63cf76da"
+      "inputs_sha256": "7e5bf16a144a5b46dec86339b1b07b29793ee68f760d86571b14e0f410c168a5"
     }
   },
   {
@@ -25333,7 +25333,7 @@
     },
     "match": {
       "bytes_sha256": "2e857c993e9370090f7ef5811beb59f4ebac39fa7775148d2b0b5d84687aa525",
-      "inputs_sha256": "3fc6b98e531b28b9b67a5ee1456736e797f55d181537e14ab68d02a296779e6c"
+      "inputs_sha256": "da2608cd35faab17785e67f95bc4dd4a77bbf42beddec005bb256ad3dd70fb21"
     }
   },
   {
@@ -25418,7 +25418,7 @@
     },
     "match": {
       "bytes_sha256": "91a5aa4754d1f7f4776976cdcbba31be2b53770b3b2da78170430651c7f2b9d6",
-      "inputs_sha256": "35e0ee694d2b534a838050a24fca9898565e545f3d236cf319c55a1bbc506e98"
+      "inputs_sha256": "d6a4610a3a74eb8dd0276c3fa0a076ceafdfcf754db594b34ea0accc497a6535"
     }
   },
   {
@@ -25503,7 +25503,7 @@
     },
     "match": {
       "bytes_sha256": "66f49fe81f26c9722995ec7aff43a3783c86a79034adf98387d00ad25ea9fce0",
-      "inputs_sha256": "18a81395606600372b05c5053ff1ec060184091a9d01ee192bba3be636fa6157"
+      "inputs_sha256": "fa53aad46357dc342ea8d8c57e446c5d56e95558eaeff3985a7874b42cb2b50d"
     }
   },
   {
@@ -25584,7 +25584,7 @@
     },
     "match": {
       "bytes_sha256": "4463d692e8d5d5c2679601b2910951cd86af84c5144d5f82788fa5de629a8e29",
-      "inputs_sha256": "9380413ecef5213097743d6cd8f818d0eebb8c28289bbc56a8476c7fea1ef4f2"
+      "inputs_sha256": "899eac39f1a6d3595d42b55191f17220bfd7794ccaf1436a4d2a3ea94b81a440"
     }
   },
   {
@@ -27023,27 +27023,28 @@
   },
   {
     "id": "release-route-twin-469660",
-    "size": 11,
     "offset": 4626016,
+    "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_469670",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Complete indexed Campaign function RVA 0x76f7a0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460528,
-        "basis": "Retail operand of the complete function at this address; the same committed source rebuilds its twin release-route-469670."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Complete indexed Campaign function RVA 0x469660. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
-    "match": {
-      "bytes_sha256": "b6a07bf1e0cd1ff23676e2055a35ba6c85d3a897dbac9082ad004631b828483e",
-      "inputs_sha256": "9e827de5cef8c4a7aba08863c847bca087ae6a2146e9b0b72270a2b13ce9a445"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -27052,6 +27053,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b6a07bf1e0cd1ff23676e2055a35ba6c85d3a897dbac9082ad004631b828483e",
+      "inputs_sha256": "bfaa5d0c0148fc473238f097888a63880a0a215dc64dbf23543490a27e3c17a2"
     }
   },
   {
@@ -27060,23 +27065,24 @@
     "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_469670",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Complete indexed Campaign function RVA 0x76f7a0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460592,
-        "basis": "Separately linked release wrapper."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Direct call at RVA 0x467a90 in the independently delineated function at RVA 0x467a80. Forwards the allocation pointer to the campaign engine heap.",
-    "match": {
-      "bytes_sha256": "5a1bf13fafc4a878ffc6d73a9b86d66061b55b43ecb6f461041b533ea348b137",
-      "inputs_sha256": "6bbb189465a5b5115c38ab46e1377fccc9f482d93bb46458609705d8d760bfda"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -27085,6 +27091,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5a1bf13fafc4a878ffc6d73a9b86d66061b55b43ecb6f461041b533ea348b137",
+      "inputs_sha256": "01811c2701a170c33e094a4a545a2db7631544c954bebed4449149d5d779db99"
     }
   },
   {

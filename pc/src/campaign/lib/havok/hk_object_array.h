@@ -137,6 +137,19 @@ public:
             }
         }
     }
+    // Changes places with another array.
+    void swap(hkObjectArray& other)
+    {
+        T* data = m_data;
+        m_data = other.m_data;
+        other.m_data = data;
+        int size = m_size;
+        m_size = other.m_size;
+        other.m_size = size;
+        int capacityAndFlags = m_capacityAndFlags;
+        m_capacityAndFlags = other.m_capacityAndFlags;
+        other.m_capacityAndFlags = capacityAndFlags;
+    }
     void reserveDoubling(int numElements)
     {
         int capacity = getCapacity();

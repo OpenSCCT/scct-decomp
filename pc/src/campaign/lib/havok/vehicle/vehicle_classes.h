@@ -1,7 +1,7 @@
 // vehicle_classes.h -- the class descriptions of the vehicle parts
 //
-// Each description carries its class's name in its first member (0x1131c0f4 and on, 0x28 bytes apart). The names of the
-// variables add Class to it, which is invented.
+// Each description carries its class's name in its first member (0x1131c0f4 and on, 0x28 bytes
+// apart). The names of the variables add Class to it, which is invented.
 #ifndef CAMPAIGN_LIB_HAVOK_VEHICLE_CLASSES_H
 #define CAMPAIGN_LIB_HAVOK_VEHICLE_CLASSES_H
 

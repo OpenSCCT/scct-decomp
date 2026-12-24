@@ -5,7 +5,7 @@
 #ifndef CAMPAIGN_MATH_APP_MATH_H
 #define CAMPAIGN_MATH_APP_MATH_H
 
-#include "../../unreal_types.h"
+#include "core_math.h"
 
 DOUBLE appFmod(DOUBLE Y, DOUBLE X);             // 0x3cab40
 DOUBLE appAcos(DOUBLE Value);                   // 0x3cab70
@@ -14,9 +14,23 @@ UBOOL appIsNan(DOUBLE Value);                   // 0x3cabe0
 INT appRand();                                  // 0x3cac00
 FLOAT appFrand();                               // 0x3cac40: 0..1, from the recorded sequence when there is one
 FLOAT appFrandRaw();                            // 0x3cac70: 0..1, always from rand()
-INT appFloor(FLOAT Value);                      // 0x3caca0
+INT appCeil(FLOAT Value);                       // 0x3caca0
 FLOAT appFractional(FLOAT Value);               // 0x3cacc0
+FLOAT DegreesToRadians(FLOAT Degrees);          // 0x3f8470; the name is invented
+FLOAT AngleOfCosine(FLOAT Cosine);              // 0xd22c0: 0..PI, also for a value out of range; the name is invented
 
-template<class T> inline T Abs(const T A) { return A >= 0 ? A : -A; }
+// appFloor: the largest whole number that is not above Value, as long as Value is no whole number itself. The original is
+// written in assembly: the same three instructions stand at 18 places in 12 functions, while a cast calls _ftol2.
+inline INT appFloor(FLOAT Value)
+{
+    static const FLOAT Half = 0.5f;
+    INT Result;
+    __asm {
+        fld     Value
+        fsub    Half
+        fistp   Result
+    }
+    return Result;
+}
 
 #endif // CAMPAIGN_MATH_APP_MATH_H

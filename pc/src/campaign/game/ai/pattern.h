@@ -178,7 +178,7 @@ public:
     virtual void VirtualSlot167();  // 167: 0x28c800
     virtual void VirtualSlot168();  // 168: 0x28cfa0
     virtual void ResetPattern();  // 169: 0x28de40
-    virtual void VirtualSlot170();  // 170: 0x28f950
+    virtual void StopPolling();  // 170: 0x28f950
     virtual BYTE GetOpenDoorType(INT iOutroZone);  // 171: 0x28df60
     virtual UBOOL CheckConeOfVision(FVector &Point, INT EnemyIndex);  // 172: 0x2c990
     virtual void VirtualSlot173();  // 173: 0x2c9a0
@@ -275,6 +275,11 @@ public:
     void execIsCurrentGoalDefault(FFrame &Stack, void *const Result);
     void execIsCurrentGoalFromScriptedPattern(FFrame &Stack, void *const Result);
     void execIsStressed(FFrame &Stack, void *const Result);
+    // The latent functions behind the numbers of EPatternPoll. The names are invented.
+    void execPollWaitToSpeak(FFrame &Stack, void *const Result);
+    void execPollWaitForSound(FFrame &Stack, void *const Result);
+    void execPollWaitForBark(FFrame &Stack, void *const Result);
+    void execPollFallback(FFrame &Stack, void *const Result);
 
     // Functions of the class without an address: the natives of the same names hold them in place.
     UBOOL IsCurrentGoalDefault();
@@ -283,15 +288,31 @@ public:
     void ResetBehaviors();
 
     // Functions of the class with an address. Parameters come from the script natives that call them.
-    // 0x28c810
+    // 0x28c810; names without a script native of the same name are invented
     void MultipleCheck(INT CT1, INT CT2, INT CT3, INT CT4, INT MS1, INT MS2, INT MS3, INT MS4, INT
         FS1, INT FS2, INT FS3, INT FS4, INT FV1, INT FV2, INT FV3, INT FV4, FName JumpLabel);
     // 0x28cf10
     void GotoPatternState(FName State, FName JumpLabel, UBOOL bSafe, UBOOL bUnknown);
+    // 0x28cec0
+    void ShakePlayerCamera(INT Option1, FLOAT Option2, FLOAT Option3);
+    // 0x28cef0
+    void AllowSpeech();
+    // 0x28cfb0
+    void RemoveTransitionGoals(INT MemberIndex, FName TransKey);
+    // 0x28fc10
+    void EndMission(UBOOL bMissionComplete, INT iFailureType);
+    // 0x291510
+    void PlaySpeech(AEPawn *Speaker, USound *Speech, INT Slot);
+    // 0x28cfe0
+    void ResetLastGoal(INT MemberIndex);
+    // 0x28d040
+    void Start();
     // 0x28e050
     void RemoveChangedActorPLUS(FEAIEvent aEAIEvent, UBOOL bRemoveFromChangedActors);
     // 0x28e0f0
     UBOOL IsRelatedEvent(const FEAIEvent &CurrentEvent, const FEAIEvent &IncomingEvent);
+    // 0x28e1f0
+    INT GetStressLevel();
     // 0x28e7b0
     UBOOL IsBodyReachableForRevive(AActor *body, FVector &GoToLocation);
     // 0x28fd20
@@ -299,13 +320,27 @@ public:
     // 0x2913d0
     void ResetGoals(INT CharacterIndex, UBOOL bKeepReactions, FName GoalID, UBOOL
         bKeepLowerPriority, INT MinPriority);
+    // 0x2915c0
+    UBOOL InterruptConversation();
+    // 0x292c20
+    UBOOL HasBehaviorFor(AActor *Target);
+    // 0x293070
+    void RaiseStress();
     // 0x293370
     void Teleport(INT MemberIndex, FName TeleportToActorTag, UBOOL bDisableIt, UBOOL bGhostIt, FName
         EAIZoneActorTag);
     // 0x296070
     void EventJump(FName JumpLabel);
     // 0x296ae0
-    void SendPatternEvent(FName PatternID, FName JumpLabel, UBOOL bUnknown);
+    void SendPatternEvent(FName PatternID, FName JumpLabel, AController *Player);
+    // 0x2970b0
+    void InsertBehavior(FEAIEvent AIEvent, UBOOL bInsertAfterCurrent);
+    // 0x297150
+    void InsertSearchBehavior(FEAIEvent AIEvent, UBOOL bInsertAfterCurrent);
+    // 0x297450
+    void InsertReviveBehavior(FEAIEvent AIEvent, UBOOL bInsertAfterCurrent);
+    // 0x298e30
+    void InsertHelpBehavior(FEAIEvent AIEvent, UBOOL bInsertAfterCurrent);
     // 0x2976f0
     void AddCurrentBehaviorToTop(FName StateName, FName Label, FEAIEvent AIEvent, INT OwnerID);
     // 0x298040
@@ -316,6 +351,16 @@ public:
         bInsertAfterCurrent);
     // 0x299640
     void AddAndGoToNextBehavior(FName StateName, FName Label, FEAIEvent AIEvent, INT OwnerID);
+    // 0x28df30
+    void SendEventTo(AEAIPawn *Target, FEAIEvent Event);
+    // 0x296ed0
+    void RemoveOldBehaviors(UBOOL bRemoveFinished, UBOOL bRemoveChangedActor);
+    // 0x297e80
+    UBOOL ReportLostSpeaker(AEPawn *Speaker);
+    // 0x2989a0
+    void RetrieveStack(AEAIPawn *destPawn, UBOOL bIgnoreCurrentEvent);
+    // 0x2996e0
+    void GoToNextBehavior(UBOOL bArgument);
     // 0x29a020
     void SendPostSearchPatternEvent();
 

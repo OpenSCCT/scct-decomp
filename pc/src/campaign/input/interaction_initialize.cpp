@@ -1,6 +1,6 @@
 // interaction_initialize.cpp -- start script execution and dispatch the Initialized event
-#include "../script/script_frame_partial.h"
-#include "interaction.h"
+#include "../script/script_frame.h"
+#include "interactions.h"
 
 // UInteraction::eventInitialized
 void UInteraction::eventInitialized()

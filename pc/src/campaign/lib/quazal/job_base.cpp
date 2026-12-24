@@ -62,10 +62,10 @@ void Job::SetState(State state)
     }
 }
 
-// Job::Suspend -- takes the job out of the scheduler's work. The state's name comes from the text for it.
-void Job::Suspend()
+// Job::SetReady -- lets the scheduler run the job. The state's name comes from the text for it.
+void Job::SetReady()
 {
-    m_state = Suspended;
+    m_state = Ready;
 }
 
 // Job::SetCallback -- names the function to call when the job is complete. The name is invented.
@@ -90,14 +90,14 @@ void Job::SetCompletionHandler(JobCompletionHandler *handler)
     m_callbackData.m_pointer = handler;
 }
 
-// Job::Job -- makes a job that nobody has queued. Job.cpp names the class.
+// Job::Job -- makes a job that is ready to run. Job.cpp names the class.
 Job::Job(const String &name) : m_name(name), m_profile(L"<unknown>", 0)
 {
     String profileName;
     String::Format(&profileName, L"Job/%s", name.m_szContent);
     m_profile.SetName(profileName.m_szContent);
     m_context = Context::GetCurrent();
-    m_state = Suspended;
+    m_state = Ready;
     m_delay = 0;
     m_runCount = 0;
     m_callback = 0;

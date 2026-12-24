@@ -45,4 +45,14 @@ template<class T> void TFieldIterator<T>::IterateToNext()
     }
 }
 
+// The field of class T with a name, or 0. 0xe41b0 for properties. The name of the function is invented.
+template<class T> T *FindField(UStruct *Owner, const TCHAR *Name)
+{
+    for (TFieldIterator<T> It(Owner); It; ++It) {
+        if (appStricmp(It->GetName(), Name) == 0)
+            return *It;
+    }
+    return 0;
+}
+
 #endif // CAMPAIGN_OBJECT_FIELD_ITERATOR_H

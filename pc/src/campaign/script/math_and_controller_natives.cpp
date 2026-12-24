@@ -1,10 +1,13 @@
 // math_and_controller_natives.cpp -- Campaign script natives: math, sound, controller and logging
-#include "script_frame_partial.h"
-#include "../../unreal_math.h"
-#include "../core/containers_partial.h"
-#include "../actor/actor_partial.h"
-#include "../actor/pawn.h"
-#include "../engine/engine_classes.h"
+#include "script_frame.h"
+#include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../actor/actor.h"
+#include "../actor/controllers.h"
+#include "../actor/pawns.h"
+#include "../engine/engine.h"
+#include "../level/level.h"
+#include "../sound/audio_subsystem.h"
 
 // UObject::execLog
 // The release build compiles out the log output; the native still reads its parameters.

@@ -1,4 +1,5 @@
-// vehicle_component.h -- hkVehicleComponent, the base of the parts of a vehicle that act in every step
+// vehicle_component.h -- hkVehicleComponent, the base of the parts of a vehicle that act in every
+// step
 #ifndef CAMPAIGN_LIB_HAVOK_VEHICLE_COMPONENT_H
 #define CAMPAIGN_LIB_HAVOK_VEHICLE_COMPONENT_H
 
@@ -8,7 +9,8 @@
 
 class hkHavokVehicle;
 
-// The use that the parts of a vehicle give when they ask the memory manager for a block. The name is invented.
+// The use that the parts of a vehicle give when they ask the memory manager for a block. The name
+// is invented.
 enum { HK_USE_VEHICLE = 0x0a };
 
 // The length of a step in two forms. The names are invented.

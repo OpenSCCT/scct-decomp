@@ -1,9 +1,9 @@
 // object_natives.cpp -- functions at file offsets 0x3ee070 to 0x3f4e70.
 
-#include "script_frame_partial.h"
-#include "../object/field_partial.h"
-#include "../object/class_partial.h"
-#include "../core/containers_partial.h"
+#include "script_frame.h"
+#include "../object/field.h"
+#include "../object/class.h"
+#include "../core/containers.h"
 
 // UObject::execSaveConfig
 void UObject::execSaveConfig(FFrame &Stack, RESULT_DECL)

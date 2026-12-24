@@ -5,6 +5,7 @@
 #include "../math/core_math.h"
 
 class FRenderTarget;
+struct FDynamicLight;
 class FIndexBuffer;
 class FVertexStream;
 class USCX_ALL_unlit_material;
@@ -54,8 +55,8 @@ struct FRenderBlend {
     INT First;
     INT Second;
     FLOAT Alpha;
-    INT unk_c;
-    INT unk_10;
+    FLOAT unk_c;
+    FLOAT unk_10;
 
     FRenderBlend() : Alpha(0.f)
     {
@@ -77,7 +78,7 @@ public:
     FMatrix  unk_58;
     FMatrix  unk_98;
     FMatrix  unk_d8;
-    void    *unk_118;
+    FDynamicLight *ShadowLight;     // 0x118: whose shadow map the passes fill; the name is invented
     FPlane   unk_11c;
     INT      unk_12c;
     INT      unk_130;
@@ -101,6 +102,9 @@ public:
     FRenderInterface();                                             // 0x1c4250
 
     void SetMirrored(bool Mirrored);                                // 0x1c4130
+    // How far the rain has come in, 0 where it does not rain. The names are invented.
+    FLOAT GetRainFade() const { return unk_198 ? unk_160.unk_c : 0.f; }
+    FLOAT GetRainFade2() const { return unk_198 ? unk_160.unk_10 : 0.f; }
 
     virtual void PushState() = 0;                                   // 0
     virtual void PopState() = 0;                                    // 1
@@ -172,7 +176,7 @@ public:
     virtual void VirtualSlot59(const FMatrix &Matrix) { unk_58 = Matrix; }
     virtual void VirtualSlot60(const FMatrix &Matrix) { unk_d8 = Matrix; }
     virtual void VirtualSlot61(const FMatrix &Matrix) { unk_98 = Matrix; }
-    virtual void VirtualSlot62(void *Value) { unk_118 = Value; }
+    virtual void SetShadowLight(FDynamicLight *Light) { ShadowLight = Light; }     // 62
     virtual void VirtualSlot63() {}
     virtual void VirtualSlot64(const FPlane &Value) { unk_11c = Value; }
     virtual void VirtualSlot65(INT Value) { unk_12c = Value; }

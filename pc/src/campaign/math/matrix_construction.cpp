@@ -28,3 +28,10 @@ FMatrix::FMatrix(FPlane InX, FPlane InY, FPlane InZ, FPlane InW)
     M[3][2] = InW.Z;
     M[3][3] = InW.W;
 }
+
+// FScaleMatrix::FScaleMatrix: the matrix that scales a point along the three axes
+FScaleMatrix::FScaleMatrix(FVector Scale)
+    : FMatrix(FPlane(Scale.X, 0.f, 0.f, 0.f), FPlane(0.f, Scale.Y, 0.f, 0.f), FPlane(0.f, 0.f, Scale.Z, 0.f),
+              FPlane(0.f, 0.f, 0.f, 1.f))
+{
+}

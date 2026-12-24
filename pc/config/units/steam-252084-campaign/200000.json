@@ -2673,28 +2673,29 @@
   },
   {
     "id": "array-release-20d9d0",
-    "size": 43,
     "offset": 2152912,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r20d9d0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "9e563f07d76ae8f3b9be713c88748e12543599ac52185b7ef5d16c36db040df9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2703,6 +2704,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "30b4e7a98a65a129e0cadc6d44748dabd7a88d8bcf62a24e2f5f9c48833b93d8"
     }
   },
   {
@@ -2858,37 +2863,38 @@
   },
   {
     "id": "array-remove-20e820",
-    "size": 138,
     "offset": 2156576,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0x20e820, including RET. Incoming transfer decoded within analyzed function code at RVA 0x20eadd. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "c5048030292621622816650534de1a12bf34c92db0d32d0bf51ed9abb89ae6a9",
-      "inputs_sha256": "f3190d71abbba90743277b700a9f14eca10b5f2ca173e24c08031c5b76e73c64"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2897,6 +2903,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "c5048030292621622816650534de1a12bf34c92db0d32d0bf51ed9abb89ae6a9",
+      "inputs_sha256": "fa95a6549553182ba0e5dac39d3e4ddc3343504abb9619915d670039e22e924c"
     }
   },
   {
@@ -3068,34 +3078,35 @@
   },
   {
     "id": "typed-array-destroy-20f0f0",
-    "size": 54,
     "offset": 2158832,
-    "rebuilt_symbol": "@destroy_typed_r20f0f0@4",
+    "size": 54,
     "inputs": [
       "src/campaign/containers/typed_array_destroy.cpp",
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
-      "src/campaign_globals.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
+    "rebuilt_symbol": "@destroy_typed_r20f0f0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_destroy.obj src/campaign/containers/typed_array_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/typed_array_destroy_71.obj src/campaign/containers/typed_array_destroy.cpp",
+    "identification": "Complete typed-array destructor at RVA 0x20f0f0; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "The common campaign engine allocator releases the remaining storage through slot 2."
-      },
       "?Remove@TypedArray@@QAEXHH@Z": {
         "va": 280029856,
-        "basis": "Calls the typed array's Remove implementation at RVA 0x20eaa0, which destroys elements then forwards element size 100 to FArray::Remove at RVA 0x4bdf0."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Complete typed-array destructor at RVA 0x20f0f0; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
-    "match": {
-      "bytes_sha256": "b9bafac163a36dcb99ccf425f440f6f70351cbc61cdd0b6f14d1031b190ef622",
-      "inputs_sha256": "7724b07b3396c279a2821384cdc59f715aaed82a0e713071f8f25ee48a093da4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3104,6 +3115,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b9bafac163a36dcb99ccf425f440f6f70351cbc61cdd0b6f14d1031b190ef622",
+      "inputs_sha256": "f2f265ad90f7a1505719a554e2bf61ab3a7019f9d16a6148c7002603293cf8bf"
     }
   },
   {

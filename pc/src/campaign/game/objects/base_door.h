@@ -142,6 +142,7 @@ public:
     virtual EValidToActorReturn ValidToActor(AActor *actor, INT currentStep = 0,
         UBOOL bCheckLuminosity = 1, INT *NextStep = 0);
     virtual FVector GetChangedActorLocation(APawn *aAPawn);
+    virtual void VirtualSlot99();
     virtual INT IsBlockedBy(const AActor *Other, DWORD TraceFlags) const;
     virtual FVector GetVisualLocation();
 

@@ -140,27 +140,33 @@ public:
     }
     void eventActorLeaving(AActor *Other)
     {
-        struct {
-            AActor *Other;
-        } Parms;
-        Parms.Other = Other;
-        ProcessEvent(FindFunctionChecked(ENGINE_ActorLeaving), &Parms);
+        if (IsProbing(NAME_ActorLeaving)) {
+            struct {
+                AActor *Other;
+            } Parms;
+            Parms.Other = Other;
+            ProcessEvent(FindFunctionChecked(ENGINE_ActorLeaving), &Parms);
+        }
     }
     void eventActorEntered(AActor *Other)
     {
-        struct {
-            AActor *Other;
-        } Parms;
-        Parms.Other = Other;
-        ProcessEvent(FindFunctionChecked(ENGINE_ActorEntered), &Parms);
+        if (IsProbing(NAME_ActorEntered)) {
+            struct {
+                AActor *Other;
+            } Parms;
+            Parms.Other = Other;
+            ProcessEvent(FindFunctionChecked(ENGINE_ActorEntered), &Parms);
+        }
     }
     void eventTick(FLOAT DeltaSeconds)
     {
-        struct {
-            FLOAT DeltaSeconds;
-        } Parms;
-        Parms.DeltaSeconds = DeltaSeconds;
-        ProcessEvent(FindFunctionChecked(ENGINE_Tick), &Parms);
+        if (IsProbing(NAME_Tick)) {
+            struct {
+                FLOAT DeltaSeconds;
+            } Parms;
+            Parms.DeltaSeconds = DeltaSeconds;
+            ProcessEvent(FindFunctionChecked(ENGINE_Tick), &Parms);
+        }
     }
 
     DECLARE_LAZY_CLASS_IN(AZoneInfo, L"Engine")
@@ -443,7 +449,7 @@ public:
     virtual void PostLoad();  // 8: 0x1aa7d0
     virtual void PostEditChange();  // 16: 0x1a8ba0
     virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);  // 44: 0x1a96f0
-    virtual void VirtualSlot78(INT, INT);  // 78: 0x1a8340
+    virtual void SetZone(UBOOL bTest, UBOOL bForceRefresh);  // 78: 0x1a8340
     virtual UBOOL IsMyAIZoneDisabled(APawn *NPC);  // 97: 0x1a8560
     virtual void RemoveSubNavMeshReferences(ANavMeshActor *NavMeshActor,
         FName SubNavMeshID);  // 98: 0x1a8510
@@ -466,7 +472,6 @@ public:
         FLOAT ShakeStrength);  // 177: 0x1aaec0
 
     ALevelInfo();
-    void SetZone(UBOOL bTest, UBOOL bForceRefresh);
     void ComputeAttackPoint();
     void ComputeNPCVisibility();
     APhysicsVolume *GetDefaultPhysicsVolume();

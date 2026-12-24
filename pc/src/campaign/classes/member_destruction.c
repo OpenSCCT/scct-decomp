@@ -12,25 +12,25 @@ extern int __fastcall conditional_destroy(void *object);
 /* These classes destroy an embedded member between the UObject cleanup and
    base destructor. The placement constructor establishes each class vtable. */
 #define DEFINE_MEMBER_DESTRUCTION(Type, MemberOffset)                         \
-    struct Type {                                                             \
+    struct Type##_with_member {                                               \
         const void *vtable;                                                   \
         unsigned char before_member[(MemberOffset) - sizeof(void *)];         \
         unsigned char member[1];                                              \
     };                                                                        \
     extern const void *const vtable_##Type[];                                 \
     extern void __fastcall destroy_member_##Type(void *member);               \
-    extern void __fastcall destroy_base_##Type(struct Type *self);            \
-    void *__fastcall delete_##Type(struct Type *self, struct DeleteFlags flags) \
+    extern void __fastcall destroy_base_##Type(struct Type##_with_member *self);\
+    void *__fastcall delete_##Type(struct Type##_with_member *self, struct DeleteFlags flags)\
     {                                                                         \
         self->vtable = vtable_##Type;                                         \
         conditional_destroy(self);                                            \
         destroy_member_##Type(self->member);                                  \
         destroy_base_##Type(self);                                            \
         if (flags.value & 1) {                                                \
-            struct Allocation allocation;                                    \
+            struct Allocation allocation;                                     \
             allocation.object = self;                                         \
             ((struct Allocator *)engine_allocator)->ops->free(                \
-                (struct Allocator *)engine_allocator, allocation);           \
+                (struct Allocator *)engine_allocator, allocation);            \
         }                                                                     \
         return self;                                                          \
     }

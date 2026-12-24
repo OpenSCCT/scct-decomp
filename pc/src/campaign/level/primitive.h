@@ -12,9 +12,10 @@ inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y 
 inline FArchive &operator<<(FArchive &Ar, FRotator &R) { return Ar << R.Pitch << R.Yaw << R.Roll; }
 inline FArchive &operator<<(FArchive &Ar, FPlane &P) { return Ar << P.X << P.Y << P.Z << P.W; }
 FArchive &operator<<(FArchive &Ar, FBox &Box);              // 0x724f0
+FArchive &operator<<(FArchive &Ar, FColor &Color);          // 0x75010
 
 // Engine.Primitive: 0x54 bytes, 32 virtual functions (table at 0x110c0b98). PointCheck and LineCheck return whether
-// nothing was hit. The names from UseCylinderCollision on are invented, as in the Versus sources.
+// nothing was hit. The names from RebuildLighting on are invented; UModel makes its light maps anew in it.
 class UPrimitive : public UObject {
 public:
     FBox    BoundingBox;            // 0x28
@@ -31,7 +32,7 @@ public:
     virtual FBox GetRenderBoundingBox(const AActor *Owner);                                 // 26: 0x72850
     virtual FSphere GetRenderBoundingSphere(const AActor *Owner);                           // 27: 0x728f0
     virtual FBox GetCollisionBoundingBox(const AActor *Owner);                              // 28: 0x72770
-    virtual UBOOL UseCylinderCollision(const AActor *Owner);                                // 29: 0x73310
+    virtual void RebuildLighting(AActor *Owner, UBOOL bOption);                             // 29: 0x73310
     virtual FVector GetEncroachExtent(AActor *Owner);                                       // 30: 0x72970
     virtual FVector GetEncroachCenter(AActor *Owner);                                       // 31: 0x72320
 

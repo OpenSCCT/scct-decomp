@@ -150,4 +150,7 @@ hkBool hkCheckHull(const hkHullTolerances& tolerances, const hkVector4* points, 
     return isOk;
 }
 
-template class hkArray<hkHullPlane>;
+template void hkArray<hkHullPlane>::pushBack(const hkHullPlane& value);
+template void hkArray<hkHullPlane>::setSize(int numElements);
+template hkArray<hkHullPlane>::~hkArray();
+template hkHullPlane* hkArray<hkHullPlane>::expandBy(int numElements);

@@ -8,9 +8,8 @@
 template void hkQuickSort(int* data, int numElements);
 
 // hkHullTopology::hkHullTopology: a hull without points. The name is invented.
-hkHullTopology::hkHullTopology()
+hkHullTopology::hkHullTopology() : m_points(0)
 {
-    m_points = 0;
     m_edges.setSize(0);
 }
 
@@ -30,6 +29,30 @@ void hkHullTopology::initEdge(int a, int b)
     hkHullEdge back(b, 0, 0);
     m_edges.pushBack(there);
     m_edges.pushBack(back);
+}
+
+// hkPrintHullEdges: writes every edge to the stream for messages. The name is invented.
+void hkPrintHullEdges(const hkHullTopology& topology)
+{
+    for (int i = 0; i < topology.m_edges.getSize(); ++i) {
+        const hkHullEdge& edge = topology.m_edges[i];
+        hkErrorHandler* handler = hkErrorHandlerInstance;
+        handler->getStream()->printf("\tEdge %i: next:%i mirror:%i  vertex:%i\n", i, edge.m_next,
+                                     edge.m_mirror, edge.m_vertex);
+    }
+}
+
+// hkPrintHullNextEdges: writes the edge behind every edge into a text that nobody reads. The stack
+// frame is laid out for a vector that nobody reads either. The name is invented.
+void hkPrintHullNextEdges(const hkHullTopology& topology)
+{
+    char* text = static_cast<char*>(hkMemoryInstance->allocate(128, HK_USE_STRING));
+    for (int i = 0; i < topology.m_edges.getSize(); ++i) {
+        const hkHullEdge& edge = topology.m_edges[i];
+        hkVector4 point = topology.m_points[edge.m_vertex];
+        hkString::sprintf(text, "%d(%d)", i, edge.m_next);
+    }
+    hkMemoryInstance->deallocate(text);
 }
 
 // hkGetHullTriangles: the faces, each one from the edge with the lowest number. The name is
@@ -79,5 +102,7 @@ void hkHullTopology::markConnected(hkHullEdge* start)
     }
 }
 
-template class hkArray<hkHullEdge>;
+template void hkArray<hkHullEdge>::pushBack(const hkHullEdge& value);
+template void hkArray<hkHullEdge>::reserve(int numElements);
+template void hkArray<hkHullEdge>::setSize(int numElements);
 template class hkInlineArray<hkHullEdge, 128>;

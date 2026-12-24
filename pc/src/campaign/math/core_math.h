@@ -12,6 +12,7 @@
 
 #define PI (3.1415926535897932)
 #define MAXWORD 0xffff
+#define KINDA_SMALL_NUMBER 1.e-4f
 
 // The C runtime's functions under the engine's names (0x3cab10 to 0x3cabc0).
 DOUBLE appSqrt(DOUBLE Value);
@@ -26,6 +27,7 @@ DOUBLE appAtan(DOUBLE Value);
 
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
+template<class T> inline T Abs(const T A) { return A >= 0 ? A : -A; }
 // Clamp: X limited to the range Min..Max
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
@@ -62,7 +64,8 @@ struct FVector {
     FVector operator+=(const FVector &V);
     FVector operator-=(const FVector &V);
     FVector operator*=(FLOAT Scale);
-    FVector operator*=(const FVector &V)
+    FVector &SetSize(FLOAT NewSize);                // 0x5a990, leaves a zero vector alone; the name is invented
+    FVector &operator*=(const FVector &V)
     {
         X *= V.X;
         Y *= V.Y;
@@ -70,6 +73,13 @@ struct FVector {
         return *this;
     }
     FVector operator/=(FLOAT Scale);
+    FVector &operator/=(const FVector &V)
+    {
+        X /= V.X;
+        Y /= V.Y;
+        Z /= V.Z;
+        return *this;
+    }
     UBOOL operator==(const FVector &V) const;
     UBOOL operator!=(const FVector &V) const;
     FLOAT &operator[](INT Index) { return (&X)[Index]; }
@@ -81,7 +91,7 @@ struct FVector {
     FLOAT Size2D() const { return (FLOAT)appSqrt(X * X + Y * Y); }
     FLOAT SizeSquared2D() const { return X * X + Y * Y; }
     UBOOL IsZero() const;
-    UBOOL IsNearlyZero() const;
+    UBOOL IsNearlyZero() const;             // 0x185bb0, in app_math.h
     FLOAT GetMax() const;
     FLOAT GetMin() const;
     FLOAT GetAbsMax() const;
@@ -107,10 +117,22 @@ struct FVector {
     FVector TransformVectorBy(const FCoords &Coords) const;
 };
 
+// The distance of two points. The name is invented.
+inline FLOAT FDist(const FVector &A, const FVector &B)      // 0x150d0
+{
+    return appSqrt(Square(B.X - A.X) + Square(B.Y - A.Y) + Square(B.Z - A.Z));
+}
+// Where the line through Start and End meets the plane through Origin. The name is invented.
+inline FVector FLinePlaneIntersection(const FVector &Start, const FVector &End, const FVector &Origin,
+                                      const FVector &Normal)    // 0x6f4c0
+{
+    return Start + (End - Start) * (((Origin - Start) | Normal) / ((End - Start) | Normal));
+}
+
 FVector operator*(FLOAT Scale, const FVector &V);
 FVector operator^(const FVector &A, const FVector &B);      // cross product
 
-inline FVector operator^(const FVector &A, const FVector &B)
+__forceinline FVector operator^(const FVector &A, const FVector &B)
 {
     return FVector(A.Y * B.Z - A.Z * B.Y, A.Z * B.X - A.X * B.Z, A.X * B.Y - A.Y * B.X);
 }
@@ -136,7 +158,8 @@ inline FVector FVector::operator/(FLOAT Scale) const
     FLOAT RScale = 1.f / Scale;
     return FVector(X * RScale, Y * RScale, Z * RScale);
 }
-inline FVector FVector::operator+=(const FVector &V)
+// Forced in line: retail holds no copy of its own, not even where the compiler calls smaller functions.
+__forceinline FVector FVector::operator+=(const FVector &V)
 {
     X += V.X;
     Y += V.Y;
@@ -186,7 +209,7 @@ struct FPlane : public FVector {
     FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW);
     FPlane(const FVector &InNormal, FLOAT InW) : FVector(InNormal), W(InW) {}
     FPlane(const FVector &InNormal) : FVector(InNormal), W(0.f) {}
-    FPlane(const FVector &InBase, const FVector &InNormal);
+    FPlane(FVector InBase, const FVector &InNormal);
     FPlane(const FVector &A, const FVector &B, const FVector &C);
 
     void Set(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW)
@@ -226,13 +249,17 @@ struct FPlane : public FVector {
     FPlane Flip() const { return FPlane(-X, -Y, -Z, -W); }
     UBOOL StraddlesBox_51dc0(const FVector *Corners) const;
     FPlane TransformByUsingAdjointT(const FMatrix &M, const FMatrix &TA) const;
+    // A plane seen from a coordinate system whose axes are unit vectors, and one seen from any other. The names are
+    // invented after those of FVector.
+    FPlane TransformPlaneBy(const FCoords &Coords) const;           // 0x182150
+    FPlane TransformScaledPlaneBy(const FCoords &Coords) const;     // 0x199090
 };
 
 inline FPlane::FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW)
     : FVector(InX, InY, InZ), W(InW)
 {
 }
-inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
+inline FPlane::FPlane(FVector InBase, const FVector &InNormal)
     : FVector(InNormal), W(InBase | InNormal)
 {
 }
@@ -245,6 +272,7 @@ struct FSphere : public FPlane {
     FSphere(const FVector &Center, FLOAT Radius) : FPlane(Center, Radius) {}
     FSphere(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FPlane(InX, InY, InZ, InW) {}
     FSphere(const FVector *Points, INT Count);
+    FSphere &operator+=(const FSphere &Other);                  // 0xc8b40
     FSphere TransformBy(const FMatrix &M) const;
 };
 
@@ -259,6 +287,7 @@ struct FColor {
     FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
     FColor(DWORD InValue) : Value(InValue) {}
     FColor(const FPlane &P);
+    FPlane Plane() const;       // 0x750a0: each part divided by 255
     operator DWORD() const { return Value; }
     FColor operator+(FColor C) const;
     void operator+=(FColor C);
@@ -317,6 +346,7 @@ struct FRotator {
         return (Pitch & 65535) == 0 && (Yaw & 65535) == 0 && (Roll & 65535) == 0;
     }
     FRotator Clamp() const { return FRotator(Pitch & 65535, Yaw & 65535, Roll & 65535); }
+    FRotator Normalized() const;                    // 0x32510: each angle in -32768..32767; the name is invented
     FVector Vector();
 };
 
@@ -340,6 +370,11 @@ inline UBOOL FRotator::operator!=(const FRotator &R) const
     return Pitch != R.Pitch || Yaw != R.Yaw || Roll != R.Roll;
 }
 
+inline FRotator operator*(FLOAT Scale, const FRotator &R)
+{
+    return FRotator((INT)(R.Pitch * Scale), (INT)(R.Yaw * Scale), (INT)(R.Roll * Scale));
+}
+
 struct FQuat {
     FLOAT X, Y, Z, W;
 
@@ -360,13 +395,14 @@ struct FCoords {
     FCoords() {}
     FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ);
     FCoords(const FVector &InOrigin); // axes along the world's
-    FCoords(const FQuat &Quat);
+    FCoords(FQuat Quat);                                    // 0xc9a20
 
     FCoords &operator*=(const FCoords &Coords);
     FCoords &operator*=(const FRotator &Rot);
-    FCoords &operator*=(const FScale &Scale);
+    FCoords &operator*=(const FScale &Scale);               // 0x940a0
     FCoords &operator*=(const FVector &Point);
     FCoords &operator/=(const FRotator &Rot);
+    FCoords &operator/=(const FScale &Scale);               // 0x93d80
     FCoords &operator/=(const FVector &Point)
     {
         Origin += Point;
@@ -377,6 +413,7 @@ struct FCoords {
     FCoords operator*(const FScale &Scale) const;
     FCoords operator*(const FVector &Point) const;
     FCoords operator/(const FRotator &Rot) const;
+    FCoords operator/(const FScale &Scale) const;
     FCoords operator/(const FVector &Point) const;
     FCoords operator+(const FVector &Point) const;
 
@@ -422,6 +459,7 @@ inline FCoords FCoords::operator*(const FRotator &Rot) const { return FCoords(*t
 inline FCoords FCoords::operator*(const FScale &Scale) const { return FCoords(*this) *= Scale; }
 inline FCoords FCoords::operator*(const FVector &Point) const { return FCoords(*this) *= Point; }
 inline FCoords FCoords::operator/(const FRotator &Rot) const { return FCoords(*this) /= Rot; }
+inline FCoords FCoords::operator/(const FScale &Scale) const { return FCoords(*this) /= Scale; }
 inline FCoords FCoords::operator/(const FVector &Point) const { return FCoords(*this) /= Point; }
 
 enum ESheerAxis {
@@ -483,7 +521,8 @@ struct FMatrix {
     FCoords Coords();
 };
 
-inline FVector FMatrix::TransformFVector(const FVector &V) const
+// Forced in line: retail holds no copy of its own, not even where the compiler calls smaller functions.
+__forceinline FVector FMatrix::TransformFVector(const FVector &V) const
 {
     return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f));
 }
@@ -494,6 +533,11 @@ inline FPlane FMatrix::TransformNormal(const FVector &V) const
 
 struct FTranslationMatrix : public FMatrix {
     FTranslationMatrix(FVector Delta);                          // 0x2c040
+};
+
+// The matrix that scales a point along the three axes.
+struct FScaleMatrix : public FMatrix {
+    FScaleMatrix(FVector Scale);            // 0x2c270
 };
 
 struct FRotationMatrix : public FMatrix {
@@ -517,6 +561,9 @@ public:
     // An angle is rounded down to a multiple of four.
     FLOAT SinTab(INT i) { return TrigFLOAT[(i >> ANGLE_SHIFT) & (NUM_ANGLES - 1)]; }
     FLOAT CosTab(INT i) { return TrigFLOAT[((i + 16384) >> ANGLE_SHIFT) & (NUM_ANGLES - 1)]; }
+    // The same for an angle in radians.
+    FLOAT SinFloat(FLOAT Angle) { return SinTab((INT)((Angle * 65536.f) / (2.f * PI))); }     // 0x11c1e0
+    FLOAT CosFloat(FLOAT Angle) { return CosTab((INT)((Angle * 65536.f) / (2.f * PI))); }     // 0x11c210
 
 private:
     enum { ANGLE_SHIFT = 2, NUM_ANGLES = 16384, NUM_SQRTS = 16384 };    // the names are invented
@@ -549,15 +596,48 @@ struct FBox {
         IsValid = 0;
     }
 
-    FBox &operator+=(const FVector &Other);         // unproved
-    FBox &operator+=(const FBox &Other);            // unproved
+    FBox &operator+=(const FVector &Other);         // 0x47700
+    FBox &operator+=(const FBox &Other);
     FBox operator+(const FBox &Other) const;        // unproved
     const FVector &GetExtrema(INT Index) const { return (&Min)[Index]; }
     FVector GetCenter() const { return FVector((Min + Max) * 0.5f); }
     FVector GetExtent() const { return (Max - Min) * 0.5f; }
     FBox ExpandBy(FLOAT W) const;                   // unproved
     FBox TransformBy(const FMatrix &M) const;       // unproved
+    FBox TransformBy(const FCoords &Coords) const;  // 0xd2ac0
 };
+
+// FBox::operator+=: grows the box until it holds a point. Retail puts both in line despite their size.
+__forceinline FBox &FBox::operator+=(const FVector &Other)
+{
+    if (IsValid) {
+        Min.X = ::Min(Min.X, Other.X);
+        Min.Y = ::Min(Min.Y, Other.Y);
+        Min.Z = ::Min(Min.Z, Other.Z);
+        Max.X = ::Max(Max.X, Other.X);
+        Max.Y = ::Max(Max.Y, Other.Y);
+        Max.Z = ::Max(Max.Z, Other.Z);
+    } else {
+        Min = Max = Other;
+        IsValid = 1;
+    }
+    return *this;
+}
+
+// FBox::operator+=: grows the box until it holds another one
+__forceinline FBox &FBox::operator+=(const FBox &Other)
+{
+    if (IsValid && Other.IsValid) {
+        Min.X = ::Min(Min.X, Other.Min.X);
+        Min.Y = ::Min(Min.Y, Other.Min.Y);
+        Min.Z = ::Min(Min.Z, Other.Min.Z);
+        Max.X = ::Max(Max.X, Other.Max.X);
+        Max.Y = ::Max(Max.Y, Other.Max.Y);
+        Max.Z = ::Max(Max.Z, Other.Max.Z);
+    } else
+        *this = Other;
+    return *this;
+}
 
 struct FRange {
     FLOAT Min;
@@ -565,17 +645,21 @@ struct FRange {
 
     FRange() {}
     FRange(FLOAT InMin, FLOAT InMax);
-    void operator*=(FLOAT Scale)
+    // Returns a copy.
+    FRange operator*=(FLOAT Scale)                          // 0x11c140
     {
         Min *= Scale;
         Max *= Scale;
+        return *this;
     }
     UBOOL IsZero() const { return Min == 0.f && Max == 0.f; }
     FLOAT GetCenter() const { return (Max + Min) * 0.5f; }
     FLOAT GetMax() const;
     FLOAT GetMin() const;
     FLOAT Size() const;
-    FLOAT GetRand() const;
+    // GetRand draws from the C runtime, GetSynchedRand from the generator the engine seeds itself.
+    FLOAT GetRand() const;                                  // 0xa4740
+    FLOAT GetSynchedRand() const;                           // 0xa4720
 };
 
 struct FRangeVector {
@@ -583,15 +667,29 @@ struct FRangeVector {
     FRange Y;
     FRange Z;
 
-    void operator*=(FLOAT Scale)
+    // Returns a copy.
+    FRangeVector operator*=(FLOAT Scale)                    // 0x11c170
     {
-        X *= Scale;
-        Y *= Scale;
-        Z *= Scale;
+        X.Min *= Scale;
+        X.Max *= Scale;
+        Y.Min *= Scale;
+        Y.Max *= Scale;
+        Z.Min *= Scale;
+        Z.Max *= Scale;
+        return *this;
     }
     FLOAT GetMax() const;
     FLOAT GetMaxSize() const;
-    FVector GetRand() const;
+    FVector GetRand() const;                                // 0xa47d0
+    FVector GetSynchedRand() const;                         // 0xa4770
 };
+
+// Helpers without a class.
+FLOAT PointToLineDistance(const FVector &Point, FVector &LineOrigin, FVector &LineDir);
+FRotator InterpolateRotator(FLOAT Alpha, const FRotator &A, const FRotator &B);
+INT InterpolateRotatorValue(FLOAT Rate, INT Current, INT Desired);                                  // 0x3f8490
+FLOAT DampFloat(FLOAT Current, FLOAT Target, FLOAT Rate, FLOAT DeltaTime);                          // 0x3fc980
+INT DampInt(INT Current, INT Target, FLOAT Rate, FLOAT DeltaTime);                                  // 0x3fc9d0
+FVector DampVec(const FVector &Current, const FVector &Target, FLOAT Rate, FLOAT DeltaTime);        // 0x3fca20
 
 #endif // CAMPAIGN_MATH_CORE_MATH_H

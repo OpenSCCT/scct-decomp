@@ -25,6 +25,8 @@ struct hkHullBridge {
         return m_first == other.m_first && m_second == other.m_second && m_turn == other.m_turn;
     }
 
+    hkBool hasSameEnds(const hkHullBridge& other) const; // 0x591c20
+
     hkHullEdge* m_first;
     hkHullEdge* m_second;
     hkHullBridge* m_next;
@@ -88,6 +90,9 @@ void hkJoinHulls(hkHullTopology& first, hkHullTopology& second, hkArray<hkHullSt
                  hkHullTopology& joined);
 void hkFindHullSteps(hkHullTopology& first, hkHullTopology& second, hkArray<hkHullBridge>& bridges,
                      hkArray<hkHullStep>& steps);
+// Joins the hulls of two point sets that lie beside each other (0x596f60).
+void hkMergeHulls(const hkHullTolerances& tolerances, hkHullTopology& first,
+                  hkHullTopology& second, hkHullTopology& merged);
 void hkDropUnusedHullPoints(hkHullTopology& topology, hkArray<hkVector4>& points);
 
 #endif // CAMPAIGN_LIB_HAVOK_HULL_MERGE_H

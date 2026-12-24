@@ -1,10 +1,10 @@
 // vm_bytecode_natives.cpp -- functions at file offsets 0x3ed920 to 0x3f4f10.
 
-#include "script_frame_partial.h"
-#include "../object/property_partial.h"
-#include "../core/containers_partial.h"
+#include "script_frame.h"
+#include "../object/property.h"
+#include "../core/containers.h"
 #include "script_globals.h"
-#include "../object/class_partial.h"
+#include "../object/class.h"
 
 // UObject::execBoolVariable
 // Executes the variable expression that follows, then reads the property's bit.

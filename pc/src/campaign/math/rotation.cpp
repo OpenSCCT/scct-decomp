@@ -1,5 +1,5 @@
 // rotation.cpp -- InterpolateRotatorValue and FVector::Rotation
-#include "../../unreal_math.h"
+#include "core_math.h"
 
 // FVector::Rotation
 FRotator FVector::Rotation()

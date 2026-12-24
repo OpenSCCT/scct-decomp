@@ -7,6 +7,7 @@
 INT appStrlen(const TCHAR *Text);                               // 0x3cadc0
 TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src);                    // 0x3cae50
 TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT Count);    // 0x3cad70: always ends the text
+TCHAR *appStrcat(TCHAR *Dest, const TCHAR *Src);                // 0x3cae10
 INT appStrcmp(const TCHAR *A, const TCHAR *B);
 INT appStricmp(const TCHAR *A, const TCHAR *B);
 const TCHAR *appStrstr(const TCHAR *String, const TCHAR *Find);
@@ -36,6 +37,9 @@ ANSICHAR *CopyUnicodeToAnsi(ANSICHAR *Dest, const TCHAR *Src);  // 0x3cce20
 extern DWORD GCRCTable[256];                                    // 0x11252b30
 
 #define ARRAY_COUNT(Array) (sizeof(Array) / sizeof((Array)[0]))
+
+// Formats an error. In this build it goes no further than the buffer of the last error.
+void appThrowf(const TCHAR *Fmt, ...);                          // 0x3cb9d0
 
 #define GET_VARARGS(Msg, Len, Fmt) appGetVarArgs(Msg, Len, Fmt)
 

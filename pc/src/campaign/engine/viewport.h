@@ -74,6 +74,9 @@ public:
     ~ActorInputSelector();
 
     INT AddPlayer();            // adds a player and returns its index; the name is invented
+    // The controller or the input of the player with this number, 0 when there is none. The names are invented.
+    APlayerController *GetController(BYTE Player);  // 0x145b50
+    UInput *GetInput(BYTE Player);                  // 0x145c10
 
     TArray<FViewportPlayer *> Players;      // 0x0
     UViewport                *Viewport;     // 0xc

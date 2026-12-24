@@ -8,19 +8,22 @@ void hkTransmissionComponent::setMembers(const Cinfo& cinfo)
     m_wheelsTorque.setSize(m_numWheels, 0.0f);
 }
 
-// hkTransmissionComponent::getCinfo: fills in the number of wheels. The name comes from the class description.
+// hkTransmissionComponent::getCinfo: fills in the number of wheels. The name comes from the class
+// description.
 void hkTransmissionComponent::getCinfo(Cinfo& cinfo) const
 {
     cinfo.m_numWheels = (char)m_numWheels;
 }
 
-// hkTransmissionComponent::updateFromCinfo: takes the number of wheels over. The name comes from the class description.
+// hkTransmissionComponent::updateFromCinfo: takes the number of wheels over. The name comes from
+// the class description.
 void hkTransmissionComponent::updateFromCinfo(const Cinfo& cinfo)
 {
     setMembers(cinfo);
 }
 
-// hkTransmissionComponent::reinitialize: the same once more under a second name. The name is invented.
+// hkTransmissionComponent::reinitialize: the same once more under a second name. The name is
+// invented.
 void hkTransmissionComponent::reinitialize(const Cinfo& cinfo)
 {
     setMembers(cinfo);

@@ -879,13 +879,13 @@ public:
     // Replaced functions of the base classes.
     virtual void PostLoad();  // 8: 0x27e0a0
     virtual void NoiseMotion(FLOAT DeltaSeconds);  // 28: 0x2852d0
-    virtual void VirtualSlot30(INT, INT);  // 30: 0x284f50
+    virtual void PlayOwnedSound(USound *Sound, BYTE Slot);  // 30: 0x284f50
     virtual void HavokListenerContactAdded(hkContactPointAddedEvent &event);  // 39: 0x287110
     virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);  // 44: 0x289dd0
     virtual void VirtualSlot66(INT);  // 66: 0x281d50
     virtual void VirtualSlot67(INT, INT);  // 67: 0x281da0
     virtual void VirtualSlot75();  // 75: 0x28a960
-    virtual void VirtualSlot77(INT, INT);  // 77: 0x27d520
+    virtual void VirtualSlot77(const FVector &OldLocation, const FCoords &NewCoords);  // 77: 0x27d520
     virtual void PostBeginPlay();  // 81: 0x28ad80
     virtual void PlayAnim(INT Channel, FName Sequence, FLOAT Rate, FLOAT TweenTime, INT Option4, INT Option5,
         INT Option6, INT Option7);  // 103: 0x27bd10
@@ -897,7 +897,7 @@ public:
     virtual UBOOL SeePoint(FVector &Point, AActor *TargetActor);  // 125: 0x27f6e0
     virtual void SetActorLightInformation(TArray<AActor *> &ActorLights,
         FColor &AmbientColor);  // 126: 0x28b450
-    virtual void VirtualSlot127(INT);  // 127: 0x27bc60
+    virtual void AIEventCallBack(const FEAIEvent &pAEAIEvent);  // 127: 0x27bc60
     virtual UBOOL CollectTextures(TArray<UTexture *> &tex,
         const FZoneBits *_zonebits = 0);  // 142: 0x2811e0
     virtual void ApplyDamageImpulse(BYTE DamageType, INT PillIndex, const FVector &Impulse,
@@ -917,12 +917,13 @@ public:
     // New virtual functions, with their slots.
     virtual void ChooseDeath(INT PillTag, const FVector &Momentum, EDamageType DamageType);  // 190: 0x28c4e0
     virtual BYTE IsFading();  // 191: 0x284ee0
-    virtual void VirtualSlot192(INT);  // 192: 0x27bd30
-    virtual void VirtualSlot193(INT, INT, INT);  // 193: 0x287eb0
-    virtual void VirtualSlot194(INT, INT);  // 194: 0x28c4f0
-    virtual void VirtualSlot195(INT);  // 195: 0x27bc30
-    virtual void VirtualSlot196();  // 196: 0x27f0d0
-    virtual void VirtualSlot197(INT);  // 197: 0x287cf0
+    virtual FLOAT GetMoveSpeed(INT MoveFlag);  // 192: 0x27bd30
+    virtual void GetEyeInfo(FVector &EyeLocation, FVector &EyeDirection,
+        FCoords *pEyeCoords = 0);  // 193: 0x287eb0
+    virtual UBOOL CheckNearVision(FVector &Point, INT EnemyIndex);  // 194: 0x28c4f0
+    virtual FLOAT GetPointLuminosity(FVector &Point);  // 195: 0x27bc30
+    virtual void SampleBrightness();  // 196: 0x27f0d0
+    virtual void CollectPoints(TArray<FVector> &Points);  // 197: 0x287cf0
     virtual void VirtualSlot198(INT);  // 198: 0x287b20
     virtual void SetFacial(FName FacialName, INT iUnknown1, INT iUnknown2, INT iUnknown3);  // 199: 0x284060
     virtual void VirtualSlot200(INT);  // 200: 0x27ba70
@@ -930,9 +931,9 @@ public:
     virtual void VirtualSlot202();  // 202: 0x27bbc0
     virtual void ApplyHavokImpulse(INT havokIndex, const FVector &Impulse);  // 203: 0x27e600
     virtual void VirtualSlot204();  // 204: 0x28c500
-    virtual void VirtualSlot205();  // 205: 0x27d780
-    virtual void VirtualSlot206();  // 206: 0x27d860
-    virtual void VirtualSlot207(INT);  // 207: 0x27d820
+    virtual void RemoveMesh();  // 205: 0x27d780
+    virtual void RestoreMesh();  // 206: 0x27d860
+    virtual void GetFeetLocation(FVector &Feet);  // 207: 0x27d820
 
     void execHavokReturnSkeletalActorToAnimationSystem(FFrame &Stack, void *const Result);
     void execGetPelvinSpineOrigin(FFrame &Stack, void *const Result);
@@ -999,6 +1000,32 @@ public:
     void execResetRootBone(FFrame &Stack, void *const Result);
 
     // Functions of the class with an address. Parameters come from the script natives that call them.
+    // 0x27c450
+    void GetAnimSet(INT MoveFlag, FAnimSet &Set);
+    // 0x27c290; names without a script native of the same name are invented
+    void UpdateLastAction();
+    // 0x27d130
+    void StartOverlayAnim(FName AnimName, FLOAT GroundSpeed, FLOAT Ratio, FLOAT TargetRatio, FLOAT
+        RatioSpeed, FLOAT Position, bool bStopAtTarget);
+    // 0x27dbd0
+    void RemoveMeshOfNPC();
+    // 0x27dc30
+    void RestoreMeshOfNPC();
+    // 0x27fac0
+    UBOOL InterpolateYaw(const FRotator &Current, const FRotator &Target, FRotator &NewRotation, INT
+        turnSpeed, FLOAT Damping);
+    // 0x27fd00
+    void FadeOutBlendChannels(UBOOL bUpper);
+    // 0x282f50
+    UBOOL HasRootAnimation();
+    // 0x283b70
+    void FadeChannel(INT Channel, FLOAT Alpha, FLOAT Time);
+    // 0x284b40
+    bool AreFeetApart();
+    // 0x284b80
+    UBOOL CanRelax();
+    // 0x285270
+    UBOOL HasNoFlag2000();
     // 0x27c220
     void SpawnSplashEmitter(UClass *EmitterClass, const FVector &Location, FVector &Normal);
     // 0x27e210
@@ -1023,12 +1050,17 @@ public:
         *Normal);
     // 0x281950
     void DropAttachedItems(UBOOL bUnknown);
+    // 0x27f030
+    FLOAT PlayZoneSound(BYTE Slot, INT Unknown1, INT Unknown2);
+    // 0x283fc0
+    void BlendHead(FLOAT Alpha1, FLOAT Time1, FLOAT Alpha2, FLOAT Time2);
+    // 0x2849a0
+    void UpdateWaiting(UBOOL bUnknown, UBOOL bRelax);
     // 0x2836e0
     void FadeAll(FLOAT in_alpha, FLOAT in_time);
     // 0x283a30
     void LoopAnimOnly(const FName &Sequence, FLOAT Rate, FLOAT TweenTime, UBOOL bBackward, UBOOL
         bContinueAtFrame, UBOOL bSkipTweenTarget);
-    void ToggleLight(UBOOL bOn);
     UBOOL IsBodyEffected();
     // 0x283c30
     void PlayBlend(const FSAnimBlend &anims, FRotator lookDir, FVector moveDir, const FLOAT
@@ -1050,6 +1082,8 @@ public:
     void ShowFlashlight(UBOOL bShow);
     // 0x288870
     void PlayWait(FLOAT turnSpeed, FLOAT waitTween, UBOOL in_snapanims);
+    // 0x28ac70
+    void ToggleLight(UBOOL bOn);
     // 0x28b680
     void PlayAnimOnly(const FName &Sequence, FLOAT Rate, FLOAT TweenTime, UBOOL bBackward, UBOOL
         bContinueAtFrame, UBOOL bNoResetAction, UBOOL bNoFade);
@@ -1408,5 +1442,7 @@ public:
 
     DECLARE_LAZY_CLASS_IN(AEPawn, L"Echelon")
 };
+
+extern UBOOL GRemoveUnusedMeshes;  // 0x112327e4, the name is invented
 
 #endif // CAMPAIGN_GAME_PAWN_ECHELON_PAWN_H

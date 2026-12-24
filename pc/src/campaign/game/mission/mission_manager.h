@@ -156,7 +156,15 @@ public:
         const ePSObjectiveRule &rule, const FLOAT &TimeLimit, const INT &ObjectivePriority,
         const FString &detailkey);
     void AddStats(eMMStatAction action, AActor *reference);
-    INT GetStatsPerAction(eMMStatAction action) const;
+    INT GetStatsPerAction(eMMStatAction action) const
+    {
+        INT Count = 0;
+        for (INT i = 0; i < MissionStats.Num(); i++) {
+            if (MissionStats(i).m_statActionType == action)
+                Count++;
+        }
+        return Count;
+    }
     INT GetMissionStats(INT &totalObj, INT &completedObj) const;
     void AddNote(const FString &package, const FString &section, const FString &key);
     void AddNote(const FString &note);

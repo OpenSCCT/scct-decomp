@@ -1,11 +1,13 @@
 // actor_bone_natives.cpp -- Campaign natives: skeletal bones and canvas lines
-#include "../script/script_frame_partial.h"
-#include "../../unreal_math.h"
-#include "../core/containers_partial.h"
-#include "../object/class_partial.h"
-#include "actor_partial.h"
-#include "../mesh/mesh_classes.h"
-#include "../canvas/canvas.h"
+#include "../script/script_frame.h"
+#include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../object/class.h"
+#include "actor.h"
+#include "../mesh/skeletal_mesh.h"
+#include "../canvas/ucanvas.h"
+#include "../game/hud/echelon_canvas.h"
+#include "../game/objects/texture_manager.h"
 
 // UECanvas::execDrawRectangle
 void UECanvas::execDrawRectangle(FFrame &Stack, RESULT_DECL)
@@ -17,9 +19,9 @@ void UECanvas::execDrawRectangle(FFrame &Stack, RESULT_DECL)
     P_GET_INT(Thickness);
     P_GET_STRUCT(FColor, Color);
     P_GET_INT(Alpha);
-    P_GET_OBJECT(UMaterial, Material);
+    P_GET_OBJECT(UETextureManager, Textures);
     P_FINISH;
-    DrawRectangle(X, Y, XL, YL, Thickness, Color, Alpha, Material);
+    DrawRectangle(X, Y, XL, YL, Thickness, Color, Alpha, Textures);
 }
 
 // UECanvas::execDrawLine
@@ -31,9 +33,9 @@ void UECanvas::execDrawLine(FFrame &Stack, RESULT_DECL)
     P_GET_INT(Y2);
     P_GET_STRUCT(FColor, Color);
     P_GET_INT(Alpha);
-    P_GET_OBJECT(UMaterial, Material);
+    P_GET_OBJECT(UETextureManager, Textures);
     P_FINISH;
-    DrawLine(X1, Y1, X2, Y2, Color, Alpha, Material);
+    DrawLine(X1, Y1, X2, Y2, Color, Alpha, Textures);
 }
 
 // AActor::execSetBoneScale
@@ -52,12 +54,13 @@ void AActor::execSetBoneLocation(FFrame &Stack, RESULT_DECL)
 {
     P_GET_NAME(BoneName);
     P_GET_VECTOR_OPTX(BoneTrans, FVector(0, 0, 0));
+    P_GET_FLOAT(FadeIn);
+    P_GET_FLOAT(FadeOut);
     P_GET_FLOAT(Alpha);
-    P_GET_FLOAT(BlendTime);
-    P_GET_INT(Space);
     P_FINISH;
     if (Mesh && Mesh->IsA(USkeletalMesh::StaticClass()))
-        ((USkeletalMeshInstance *)Mesh->MeshGetInstance(this))->SetBoneLocation(BoneName, BoneTrans, Alpha, BlendTime, Space);
+        ((USkeletalMeshInstance *)Mesh->MeshGetInstance(this))->SetBoneLocation(BoneName, BoneTrans, FadeIn, FadeOut,
+                                                                                    Alpha);
 }
 
 // AActor::execSetBoneRotation
@@ -66,12 +69,13 @@ void AActor::execSetBoneRotation(FFrame &Stack, RESULT_DECL)
     P_GET_NAME(BoneName);
     P_GET_ROTATOR_OPTX(BoneTurn, FRotator(0, 0, 0));
     P_GET_INT(Space);
+    P_GET_FLOAT(FadeIn);
+    P_GET_FLOAT(FadeOut);
     P_GET_FLOAT(Alpha);
-    P_GET_FLOAT(BlendTime);
-    P_GET_INT(bAdditive);
     P_FINISH;
     if (Mesh && Mesh->IsA(USkeletalMesh::StaticClass()))
-        ((USkeletalMeshInstance *)Mesh->MeshGetInstance(this))->SetBoneRotation(BoneName, BoneTurn, Space, Alpha, BlendTime, bAdditive, 0);
+        ((USkeletalMeshInstance *)Mesh->MeshGetInstance(this))->SetBoneRotation(BoneName, BoneTurn, Space, FadeIn,
+                                                                                    FadeOut, Alpha, 0);
 }
 
 // AActor::execSetBoneDirection

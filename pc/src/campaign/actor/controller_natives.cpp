@@ -1,14 +1,16 @@
 // controller_natives.cpp -- script native AController::execStopWaiting.
 
-#include "../script/script_frame_partial.h"
-#include "pawn.h"
-#include "level_info.h"
+#include "../script/script_frame.h"
+#include "controllers.h"
+#include "pawns.h"
+#include "level_infos.h"
+#include "latent_actions.h"
 
 // AController::execStopWaiting
 void AController::execStopWaiting(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
-    if (StateFrame->LatentAction == EPOLL_Sleep)
+    if (GetStateFrame()->LatentAction == LATENT_Sleep)
         LatentFloat = -1.0f;
 }
 
@@ -16,7 +18,7 @@ void AController::execStopWaiting(FFrame &Stack, RESULT_DECL)
 void AController::execAddController(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
-    NextController = Level->ControllerList;
+    nextController = Level->ControllerList;
     Level->ControllerList = this;
 }
 
@@ -26,17 +28,17 @@ void AController::execRemoveController(FFrame &Stack, RESULT_DECL)
     P_FINISH;
     AController *Next = Level->ControllerList;
     if (Next == this)
-        Level->ControllerList = Next->NextController;
+        Level->ControllerList = Next->nextController;
     else
     {
         while (Next)
         {
-            if (Next->NextController == this)
+            if (Next->nextController == this)
             {
-                Next->NextController = NextController;
+                Next->nextController = nextController;
                 break;
             }
-            Next = Next->NextController;
+            Next = Next->nextController;
         }
     }
 }
@@ -46,8 +48,8 @@ void AController::execWaitForLanding(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
     LatentFloat = 4.0f;
-    if (Pawn && Pawn->unk_4c == 2)
-        StateFrame->LatentAction = EPOLL_528;
+    if (Pawn && Pawn->Physics == PHYS_Falling)
+        GetStateFrame()->LatentAction = LATENT_WaitForLanding;
 }
 
 // AController::execClearPaths
@@ -62,7 +64,7 @@ void AController::execClearPaths(FFrame &Stack, RESULT_DECL)
 void AController::execFinishRotation(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
-    StateFrame->LatentAction = EPOLL_509;
+    GetStateFrame()->LatentAction = LATENT_FinishRotation;
 }
 
 // AController::execCanSee

@@ -57,8 +57,8 @@ public:
     virtual InputStream &operator>>(unsigned int &value) = 0;
     virtual InputStream &operator>>(short &value) = 0;
     virtual InputStream &operator>>(unsigned short &value) = 0;
-    virtual InputStream &operator>>(unsigned char &value) = 0;
     virtual InputStream &operator>>(char &value) = 0;
+    virtual InputStream &operator>>(unsigned char &value) = 0;
     virtual InputStream &operator>>(float &value) = 0;
     virtual InputStream &operator>>(bool &value) = 0;
     virtual void Read(char *buffer, unsigned int count) = 0;
@@ -79,8 +79,8 @@ public:
     virtual InputStream &operator>>(unsigned int &value);
     virtual InputStream &operator>>(short &value);
     virtual InputStream &operator>>(unsigned short &value);
-    virtual InputStream &operator>>(unsigned char &value);
     virtual InputStream &operator>>(char &value);
+    virtual InputStream &operator>>(unsigned char &value);
     virtual InputStream &operator>>(float &value);
     virtual InputStream &operator>>(bool &value);
     virtual void Read(char *buffer, unsigned int count);

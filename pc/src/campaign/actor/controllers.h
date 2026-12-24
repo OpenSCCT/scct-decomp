@@ -85,14 +85,14 @@ public:
     virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);  // 44: 0x178b30
     virtual void VirtualSlot70();  // 70: 0x179de0
     virtual void VirtualSlot71();  // 71: 0x179e90
-    virtual void VirtualSlot72(INT);  // 72: 0x179860
+    virtual UBOOL AnimationFinished(INT Channel);  // 72: 0x179860
 
     // New virtual functions, with their slots.
     virtual void VirtualSlot166(INT, INT, INT);  // 166: 0x94670
     virtual void VirtualSlot167(INT);  // 167: 0x94680
     virtual void VirtualSlot168();  // 168: 0x1032b0
     virtual void VirtualSlot169(INT);  // 169: 0x103310
-    virtual void VirtualSlot170(INT, INT, INT, INT);  // 170: 0x103340
+    virtual void AvoidWall(FVector HitNormal, AActor *HitActor);  // 170: 0x103340, the name is invented
     virtual void VirtualSlot171(INT, INT, INT);  // 171: 0x103360
     virtual void VirtualSlot172();  // 172: 0x94690
     virtual void VirtualSlot173(INT, INT, INT, INT, INT, INT);  // 173: 0x182090
@@ -101,6 +101,7 @@ public:
 
     // Whether nothing hides Other from the controller's view. The name is an invented one of the Versus sources.
     UBOOL LineOfSightTo(AActor *Other, UBOOL bUseLOSFlag);                   // 0x104410
+    UBOOL CanSee(APawn *Other, INT Option2);                                // 0x105e60, named after execCanSee
 
     void execTestSearchPoint(FFrame &Stack, void *const Result);
     void execMoveToDestination(FFrame &Stack, void *const Result);
@@ -392,7 +393,7 @@ public:
 
     // Replaced functions of the base classes.
     virtual void VirtualSlot169(INT);  // 169: 0x103320
-    virtual void VirtualSlot170(INT, INT, INT, INT);  // 170: 0x103350
+    virtual void AvoidWall(FVector HitNormal, AActor *HitActor);  // 170: 0x103350
     virtual void VirtualSlot171(INT, INT, INT);  // 171: 0x103370
 
     // New virtual functions, with their slots.

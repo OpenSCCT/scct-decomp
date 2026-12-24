@@ -48,19 +48,15 @@ public:
     virtual UBOOL AtLimit();
     virtual void SetLimit(INT Position);
     virtual void Seek(INT Position);
+    virtual void VirtualSlot16(INT);    // empty here; its parameter is not identified
     virtual void AttachLazyLoader(FLazyLoader *LazyLoader);
     virtual void DetachLazyLoader(FLazyLoader *LazyLoader);
-    virtual void VirtualSlot18(INT);    // empty here; its parameter is not identified
     virtual void Precache(INT HintCount);
     virtual void Flush();
     virtual UBOOL Close();
     virtual UBOOL GetError();
 
-    FArchive &ByteOrderSerialize(void *Data, INT Num)
-    {
-        Serialize(Data, Num);
-        return *this;
-    }
+    FArchive &ByteOrderSerialize(void *Data, INT Num);      // 0x67df0: Serialize, always a call
 
     INT Ver() const { return ArVer; }
     INT NetVer() const { return ArNetVer; }

@@ -2,6 +2,7 @@
 #ifndef CAMPAIGN_MESH_SKELETAL_MESH_H
 #define CAMPAIGN_MESH_SKELETAL_MESH_H
 
+#include "analog_track.h"
 #include "../core/mem_cache.h"
 #include "../level/primitive.h"
 
@@ -28,6 +29,12 @@ public:
 };
 
 // Engine.LodMesh: 0x118 bytes, 34 virtual functions
+// The names are invented.
+struct FLodMaterial {
+    INT unk_0;
+    INT MaterialIndex;                      // into Materials
+};
+
 class ULodMesh : public UMesh {
 public:
     BYTE      unk_5c[0x14];
@@ -36,7 +43,8 @@ public:
     FVector   Scale;                        // 0x94
     FVector   Origin;                       // 0xa0
     FRotator  RotOrigin;                    // 0xac
-    BYTE      unk_b8[0x48];
+    BYTE      unk_b8[0x3c];
+    TArray<FLodMaterial> LodMaterials;      // 0xf4, the materials that the sections number; the name is invented
     FLOAT     LodRadius;                    // 0x100, 5/128 of the scaled bounding sphere; the name is invented
     BYTE      unk_104[0x14];
 
@@ -53,15 +61,23 @@ struct FMeshBone {
     BYTE    unk_24[0x1c];
 };
 
+struct FSkinSection {
+    _WORD LodMaterial;                      // into LodMaterials
+    BYTE  unk_2[0x86];
+};
+
 // Engine.SkeletalMesh: 0x3e0 bytes, 34 virtual functions
 class USkeletalMesh : public ULodMesh {
 public:
     TArray<FVector>   Points;               // 0x118, the vertices of the reference pose
     BYTE              unk_124[0x24];
     TArray<FMeshBone> RefSkeleton;          // 0x148
-    BYTE              unk_154[0xbc];
+    BYTE              unk_154[0x2c];
+    TArray<FSkinSection> Sections;          // 0x180, the triangles of one material each; the names are invented
+    BYTE              unk_18c[0x84];
     UMeshAnimation   *Animation;            // 0x210, the set used when an instance has none of its own
-    BYTE              unk_214[0xc];
+    INT               PelvisBone;           // 0x214, read by AEPawn::GetPelvinSpineOrigin; the name is invented
+    BYTE              unk_218[8];
     // The numbers of the bones that aiming turns, found by name when the mesh is loaded.
     INT               AimBone1;             // 0x220; the names are invented
     INT               AimBone2;             // 0x224
@@ -102,16 +118,28 @@ struct FAnimSequence {
     FName Name;         // 0x0
     BYTE unk_4[0x10];
     INT  NumFrames;     // 0x14, read by AActor::execGetAnimNumFrame
-    BYTE unk_18[0x14];
+    BYTE unk_18[0x10];
+    DWORD Flags;        // 0x28, bit 0: moves the root; the name is invented
     BYTE BlendMode;     // 0x2c, copied to FAnimChannel; the name is invented
     BYTE unk_2d[0x1b];
 };
 
+// How the keys of all tracks of an animation are stored. The names are invented.
+enum EMotionFlags {
+    MOTION_ShortQuats = 1,                  // FCompressedQuat32 in place of FCompressedQuat48
+    MOTION_FloatPositions = 2,              // FVector in place of FCompressedPosition
+    MOTION_WordTimes = 4                    // _WORD in place of BYTE
+};
+
 // The keys of all bones for one animation: 0x3c bytes. The name is invented.
 struct FMotionChunk {
-    BYTE unk_0[0x34];
-    INT  unk_34;
-    BYTE unk_38[4];
+    FLOAT TrackTime;                        // 0x0, the last frame; the name is invented
+    BYTE  unk_4[4];
+    DWORD Flags;                            // 0x8, EMotionFlags; the name is invented
+    BYTE  unk_c[0xc];
+    TArray<FAnalogTrackSmall> AnimTracks;   // 0x18, one for each bone; the name is invented
+    FAnalogTrackSmall RootTrack;            // 0x24, the way the whole actor goes; the name is invented
+    TArray<FAnalogTrackSmall> OtherTracks;  // 0x30; the name is invented
 };
 
 // Engine.MeshAnimation: 27 virtual functions. Its members are still open.
@@ -176,8 +204,9 @@ public:
     virtual FLOAT GetActiveAnimFrame(INT Channel);                                          // 69
     virtual FLOAT GetActiveAnimBlend(INT Channel);                                          // 70
     virtual void VirtualSlot71();
-    // Starts Sequence at the frame where the channel is and returns the first notify after it. The name is invented.
-    virtual INT SwitchAnim(FName Sequence, FLOAT MaxTime, INT Channel, UBOOL bLoop);        // 72
+    // Goes on with Sequence at NewFrame and returns its first notify between the old frame and the new one. The name is
+    // invented.
+    virtual INT SwitchAnim(FName Sequence, FLOAT NewFrame, INT Channel, UBOOL bLoop);       // 72
     virtual UMaterial *GetMaterial(INT Index, AActor *Owner);                               // 73
     // Brings the bones of the current frame up to date. The name and the parameters are invented.
     virtual void GetFrame(AActor *Owner, INT unk1, INT unk2, INT unk3, INT &NumBones, INT Option);  // 74
@@ -243,7 +272,12 @@ struct FAnimChannel {
     BYTE  AnimSet;                          // 0x44, an index into AnimSets
     BYTE  BlendMode;                        // 0x45; the name is invented
     BYTE  StartBone;                        // 0x46
-    BYTE  unk_47[0x39];
+    BYTE  unk_47[9];
+    // For the instance's GetRootMotion. The names are invented.
+    FVector  LastRootPosition;              // 0x50
+    FVector  LastRootMove;                  // 0x5c
+    FRotator LastRootRotation;              // 0x68
+    FRotator LastRootTurn;                  // 0x74
 };
 
 // The scale of one bone: 0x3c bytes
@@ -297,38 +331,71 @@ struct FMirroredBones {
     BYTE  unk_4[4];
 };
 
+// Whether aiming turns a bone: 1 byte. The names are invented.
+struct FAimedBone {
+    BYTE bAimed : 1;
+};
+
 // A row of bones that inverse kinematics move together, such as a leg. The names come from the natives of APawn that
 // set the members.
+struct FIKBone {
+    INT   BoneIndex;
+    FLOAT Length;                   // to the next bone; the names are invented
+};
+
+// Bits of FIKBoneChain::Flags. The names are invented.
+enum {
+    IKF_Active  = 1,                // the chain is wanted
+    IKF_Changed = 2,                // Active was set anew
+    IKF_Shown   = 4                 // the chain still moves its bones
+};
+
 struct FIKBoneChain {
-    BYTE    bActive;                // 0x0
-    INT     unk_4;
+    BYTE    Flags;                  // 0x0
+    BYTE    ChainID;                // 0x1; the name comes from the natives
+    BYTE    unk_2[2];
+    FLOAT   ActivationTime;         // 0x4, how long the chain takes to come or to go; the name is invented
     FLOAT   FullExtensionDelta;     // 0x8
-    BYTE    unk_c[0xc];
-    FVector unk_18;
-    FVector unk_24;
-    FVector unk_30;
+    TArray<FIKBone> Bones;          // 0xc; the name is invented
+    FVector WorldPosDelta;          // 0x18
+    FVector WorldPos;               // 0x24
+    FVector WorldNormal;            // 0x30
     FLOAT   LowZVal;                // 0x3c
     FLOAT   CollisionZDelta;        // 0x40
-    INT     unk_44;
+    INT     CompFlag;               // 0x44; the name comes from the natives
     FLOAT   BlendVal;               // 0x48
-    FLOAT   unk_4c;
+    FLOAT   BlendStart;             // 0x4c; the name is invented
     FLOAT   BlendTarget;            // 0x50
     FLOAT   BlendTime;              // 0x54
-    INT     unk_58;
-    INT     unk_5c;
-    INT     unk_60;
-    INT     unk_64;
-    INT     unk_68;
-    INT     unk_6c;
-    INT     unk_70;
+    FLOAT   BlendElapsed;           // 0x58; the name is invented
+    FLOAT   AnimDiffBlendVal;       // 0x5c; the names of the five members for BlendAnimDiffTo are invented
+    FLOAT   AnimDiffBlendStart;     // 0x60
+    FLOAT   AnimDiffBlendTarget;    // 0x64
+    FLOAT   AnimDiffBlendTime;      // 0x68
+    FLOAT   AnimDiffBlendElapsed;   // 0x6c
+    FLOAT   FloorDelta;             // 0x70, follows WorldPosDelta.Z; the name is invented
     INT     unk_74;
 
+    FIKBoneChain() { Init(); }
+
+    // Forgets where the chain has to reach. The name is invented.
+    __forceinline void ResetTarget()
+    {
+        WorldPosDelta = GDefaultVector;
+        WorldPos = GDefaultVector;
+        WorldNormal = GDefaultVector;
+        FloorDelta = 0.f;
+    }
     void Init();                                                                            // 0xca5b0
     void SetTarget(USkeletalMeshInstance *Instance, const FVector &WorldPosDelta, const FVector &WorldPos,
                    const FVector &Normal);                                                  // 0xca640
+    void Activate(USkeletalMeshInstance *Instance, UBOOL bActivate, INT Chain, FLOAT Time); // 0xca720, the name is invented
+    void UpdateActive(USkeletalMeshInstance *Instance);                                     // 0xd5860, the name is invented
+    __forceinline void UpdateBlend(FLOAT DeltaTime);                                        // the name is invented
     void BlendTo(FLOAT Value, FLOAT Time, bool bForceReset);                                // 0xca690
     void BlendAnimDiffTo(FLOAT Value, FLOAT Time, bool bForceReset);
     void AddBone(USkeletalMeshInstance *Instance, FName BoneName);                          // 0xf26c0
+    void AddBoneIndex(USkeletalMeshInstance *Instance, INT BoneIndex);                      // 0xe8920, the name is invented
 };
 
 // Engine.SkeletalMeshInstance: 0x39c bytes, 80 virtual functions
@@ -343,11 +410,16 @@ public:
     TSArray<FBoneControl> BoneDirections;   // 0xac
     TSArray<FTagAnim>     TagAnims;         // 0xb4
     INT                   NotifyChannel;    // 0xbc, read by AActor::execGetNotifyChannel
-    BYTE                  unk_c0[0x10];
+    BYTE                  unk_c0[8];
+    TSArray<FQuat>        BoneQuats;        // 0xc8, how each bone is turned against its parent; the name is invented
     TSArray<FMirroredBones> MirroredBones;  // 0xd0
-    BYTE                  unk_d8[0x48];
+    BYTE                  unk_d8[8];
+    TSArray<FVector>      BonePositions;    // 0xe0, the places of the bones at their parents; the name is invented
+    BYTE                  unk_e8[0x38];
     TSArray<FIKBoneChain> BoneChains;       // 0x120
-    BYTE                  unk_128[0x40];
+    BYTE                  unk_128[0x38];
+    UBOOL                 bMirrored;        // 0x160, left and right change places; the name is invented
+    BYTE                  unk_164[4];
     TSArray<FCoords>      MeshCoords;       // 0x168, the bones in the space of the mesh; the name is invented
     BYTE                  unk_170[0x18];
     TSArray<FCoords>      BoneCoords;       // 0x188; the name is invented
@@ -356,13 +428,28 @@ public:
     BYTE                  unk_19c[4];
     FCoords               RootCoords;       // 0x1a0; the name is invented
     BYTE                  unk_1d0[4];
-    FLOAT                 StepDamping;      // 0x1d4
-    BYTE                  unk_1d8[0x9c];
-    TSArray<BYTE>         AimedBones;       // 0x274, bit 0 for each bone that aiming turns; the name is invented
+    FLOAT                 StepDamping;      // 0x1d4, how far the hips are moved for the feet to reach the floor
+    FLOAT                 StepDampingTarget; // 0x1d8; the name is invented
+    BYTE                  unk_1dc[0x98];
+    TSArray<FAimedBone>   AimedBones;       // 0x274, one for each bone; the name is invented
     BYTE                  unk_27c[0x2c];
-    TSArray<FLOAT>        BoneWeights;      // 0x2a8; the name is invented
-    BYTE                  unk_2b0[0x34];
-    // How the upper body is turned towards what the pawn aims at. The names are invented.
+    // How level the floor was below the feet of late, the newest value last. The name follows the native
+    // SetNumFeetIKFloorNormal.
+    TArray<FLOAT>         FeetIKFloorNormals; // 0x2a8
+    BYTE                  unk_2b4[4];
+    // How the upper body is turned towards what the pawn aims at. The names are invented. Each pair of angles belongs to
+    // one way of aiming; the ways that are not in use return to 0.
+    FLOAT                 AimYaw1;          // 0x2b8
+    FLOAT                 AimPitch1;        // 0x2bc
+    FLOAT                 AimRoll;          // 0x2c0
+    FLOAT                 AimPitch2;        // 0x2c4
+    FLOAT                 AimYaw2;          // 0x2c8
+    FLOAT                 AimYaw3;          // 0x2cc
+    FLOAT                 AimPitch3;        // 0x2d0
+    FLOAT                 AimYaw4;          // 0x2d4
+    FLOAT                 AimPitch4;        // 0x2d8
+    FLOAT                 AimYaw5;          // 0x2dc
+    FLOAT                 AimPitch5;        // 0x2e0
     FLOAT                 AimDeltaTime;     // 0x2e4
     DWORD                 AimFlags;         // 0x2e8
     FLOAT                 AimMinYaw;        // 0x2ec
@@ -374,14 +461,19 @@ public:
     BYTE                  unk_314[0x18];
     FVector               AimYawAxis;       // 0x32c
     FVector               AimRollAxis;      // 0x338
-    BYTE                  unk_344[4];
+    FLOAT                 AimSpeed;         // 0x344
     FLOAT                 AimReturnSpeed;   // 0x348
-    BYTE                  unk_34c[0x50];
+    // The way the animation moves its root is taken out of the bones and given to the actor. The names are invented.
+    UBOOL                 bRootLocked;      // 0x34c
+    BYTE                  unk_350[4];
+    FCoords               RootLockCoords;   // 0x354, from the mesh to the world when the root was locked
+    FVector               RootMove;         // 0x384, since the last call
+    FRotator              RootTurn;         // 0x390
 
     virtual ~USkeletalMeshInstance() { ConditionalDestroy(); }
     virtual void *GetAnimIndexed(INT Index);                                                // 43, 0xd1b50
     virtual UMaterial *GetMaterial(INT Index, AActor *Owner);                               // 73, 0xd5210
-    virtual INT SwitchAnim(FName Sequence, FLOAT MaxTime, INT Channel, UBOOL bLoop);        // 72, 0xdae00
+    virtual INT SwitchAnim(FName Sequence, FLOAT NewFrame, INT Channel, UBOOL bLoop);       // 72, 0xdae00
     virtual FMatrix MeshToWorld(UBOOL bIgnorePivot);                                        // 75, 0xd4ef0
     virtual void SetScale(FVector NewScale);                                                // 77, 0xd0910
     virtual void MeshBuildBounds();                                                         // 78, 0xd1e20
@@ -389,6 +481,7 @@ public:
     // The names of the functions come from the natives that call them.
     INT MatchRefBone(FName BoneName);                                                       // 0xd0850
     UBOOL ValidateAnimChannel(INT Channel);                                                 // 0xd09c0
+    UBOOL IsAnimPastFrame(INT Channel, FLOAT Frame);                                        // 0xd0ba0
     void PauseAnim(INT Channel, UBOOL bPause);                                              // 0xd0cf0
     void SetStartFrame(INT Channel, FLOAT Frame);                                           // 0xd0d60
     void SetStartFrameFromNow(INT Channel, FLOAT Frames);                                   // 0xd0d90
@@ -412,20 +505,29 @@ public:
     DWORD GetBreathingFlags();                                                              // 0xd20a0
     DWORD GetFlags2000();                                                                   // 0xd2160
     DWORD GetFlags4000();                                                                   // 0xd2210
-    void ResetBoneWeights();                                                                // 0xd2310
+    void ResetFeetIKFloorNormals();                                                         // 0xd2310
     UBOOL AreFeetApart();                                                                   // 0xd2350
+    void UpdateBoneChains(FLOAT DeltaTime);                                                 // 0xf42f0, the name is invented
+    void UpdateFeet(FLOAT DeltaTime);                                                       // 0xec5b0, the name is invented
+    void UpdateHands(FLOAT DeltaTime);                                                      // 0xd1fb0, the name is invented
+    void SaveRootCoords();                                                                  // 0xca3e0, the name is invented
     void SwapMirroredBones();                                                               // 0xd23d0
     FCoords GetMeshCoords(INT BoneIndex, UBOOL bUpdate);                                    // 0xd2410
     FVector GetBonePosition(INT BoneIndex, UBOOL bUpdate);                                  // 0xd24b0
     FRotator GetBoneRotation(INT BoneIndex, INT Space);                                     // 0xd2830
     FRotator GetBoneRotation(FName BoneName, INT Space);                                    // 0xd2940
     FCoords GetBoneCoords(INT BoneIndex, UBOOL bUpdate);                                    // 0xd2570
+    FCoords GetBoneCoords(FName BoneName, UBOOL bUpdate);                                   // 0xe1a70
     INT GetMovementField34(INT Channel);                                                    // 0xd29c0
+    // Adds a set of animations to those of the instance. The name is that of its caller, AActor::execLinkSkelAnim.
+    UBOOL LinkSkelAnim(UMeshAnimation *Anim);                                               // 0xdac30
     UBOOL EnableChannelNotify(INT Channel, UBOOL bEnable);                                  // 0xd2a10
     void ReturnAimAngle(FLOAT &Angle);                                                      // 0xd3780
     void ReturnAimAngles(FLOAT &Yaw, FLOAT &Pitch);                                         // 0xd3800
     void UpdateAimPitch(FLOAT Weight, FLOAT Speed, FLOAT &Pitch);                           // 0xd3980
     void UpdateAimYaw(FLOAT Weight, FLOAT Speed, FLOAT &Yaw);                               // 0xd3a60
+    void UpdateAimYawAndPitch(FLOAT Weight, FLOAT Speed, FLOAT &Yaw, FLOAT &Pitch);         // 0xd3c00
+    void UpdateAim();                                                                       // 0xd45c0
     void TurnBoneAboutYawAxis(INT BoneIndex, FLOAT Angle);                                  // 0xd3f00
     void TurnBoneAboutUpAxis(INT BoneIndex, FLOAT Angle);                                   // 0xd3fc0
     void TurnBoneYawUp(INT BoneIndex, FLOAT YawAngle, FLOAT UpAngle);                       // 0xd40a0
@@ -435,13 +537,39 @@ public:
     void AimAt(DWORD Flags, const FVector &Target, const FVector &Forward, FLOAT MinYaw, FLOAT MaxYaw, FLOAT MinPitch,
                FLOAT MaxPitch);                                                             // 0xd4be0
     void SetAnimRate(INT Channel, FLOAT AnimRate);                                          // 0xd52b0
+    void SetBlendAlpha(INT Channel, FLOAT Alpha);                                           // 0xd5310
+    FLOAT GetBlendAlpha(INT Channel);                                                       // 0xd5380
     void ForceBackward(INT Channel, UBOOL bBackward);                                       // 0xd5460
     void ForceFrame(INT Channel, FLOAT Frame);                                              // 0xd54a0
     void SetAnimFrame(INT Channel, FLOAT Frame, INT Option);                                // 0xd54d0
+    void SetTweenTarget(INT Channel, FLOAT TweenTarget);                                    // 0xd55d0
     void SetAnimSequence(INT Channel, FName Sequence);                                      // 0xd5670
     void AnimBlendToAlpha(INT Channel, FLOAT TargetAlpha, FLOAT Time, UBOOL bForce);        // 0xd5740
-    void AllocateBoneWeights(INT Option);                                                   // 0xec400
+    void ClearTagAnim(FName Tag);                                                           // 0xdaa70
+    INT GetNumDummyAttachs(const FName &AnimName);                                          // 0xdb430
+    void SetNumFeetIKFloorNormal(INT Num);                                                  // 0xec400
+    void AddFeetIKFloorNormal(FLOAT NormalZ);                                               // 0xec450, the name is invented
+    FLOAT GetFeetIKFloorNormal();                                                           // 0xec4f0, the name is invented
     UMeshAnimation *FindAnimSet(FName Sequence);                                            // 0xdad90
+
+    // Places in one space given in another. The object is not used. The names are invented.
+    FCoords CoordsFromSpace(const FCoords &Coords, const FCoords &Space);                   // 0xc9810
+    FCoords CoordsToSpace(const FCoords &Coords, const FCoords &Space);                     // 0xc98a0
+    FCoords PivotCoordsFromSpace(const FCoords &Coords, const FCoords &Pivot, const FCoords &Space); // 0xc9980
+    FCoords PivotCoordsToSpace(const FCoords &Coords, const FCoords &Pivot, const FCoords &Space);   // 0xc99c0
+    void ResetRootBone();                                                                   // 0xd3580
+    // The names of these seven are invented.
+    FLOAT GetTrackTime(UBOOL bBackward, UBOOL bLooping, FLOAT Frame, FLOAT LastFrame, FLOAT TrackTime); // 0xd8b30
+    void GetTrackKey(const FAnalogTrackSmall &Track, FLOAT TrackTime, FLOAT Time, FQuat &Quat, FVector &Position,
+                     UBOOL bShortQuats, UBOOL bFloatPositions, UBOOL bWordTimes);           // 0xe5270
+    bool GetRootPlace(FName Sequence, FLOAT Fraction, FVector &Position, FQuat &Quat);      // 0xe57c0
+    UBOOL GetRootTrack(FVector &Position, FRotator &Rotation, INT Channel);                 // 0xecc10
+    UBOOL GetRootTrackStart(FVector &Position, FRotator &Rotation, INT Channel);            // 0xecd20
+    UBOOL GetRootMotion(FVector &Move, FRotator &Turn, UBOOL bUpdate, UBOOL bInWorld, INT Unused); // 0xecdd0
+    UBOOL GetRootMotionFromStart(FVector &Move, FRotator &Turn);                            // 0xed290
+    INT LockRootTrack(UBOOL bLock);                                                         // 0xed480
+    UBOOL GetOtherTrack(BYTE Moment, INT Index, FVector &Position, FRotator &Rotation, FQuat &Quat, FLOAT &Alpha,
+                        UBOOL &bBackward, INT Channel);                                     // 0xed730, the name is invented
 
     // The set of animations that a channel plays from. The name is invented.
     UMeshAnimation *GetChannelAnimSet(INT Channel);                                         // 0xd1af0
@@ -449,5 +577,9 @@ public:
     DECLARE_LAZY_CLASS_IN(USkeletalMeshInstance, L"Engine")
 };
 #pragma pack(pop)
+
+FArchive &operator<<(FArchive &Ar, FCoords &Coords);                                        // 0xc8680
+FArchive &operator<<(FArchive &Ar, FBoneControl &Control);                                  // 0xca160
+FArchive &operator<<(FArchive &Ar, FBoneScaler &Scaler);                                    // 0xce120
 
 #endif // CAMPAIGN_MESH_SKELETAL_MESH_H

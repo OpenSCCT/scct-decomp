@@ -1,8 +1,8 @@
 // cast_natives.cpp -- functions at file offsets 0x3f2420 to 0x3f55b0.
 
-#include "script_frame_partial.h"
-#include "../../unreal_math.h"
-#include "../core/containers_partial.h"
+#include "script_frame.h"
+#include "../math/core_math.h"
+#include "../core/containers.h"
 
 // UObject::execRotatorToBool
 void UObject::execRotatorToBool(FFrame &Stack, RESULT_DECL)

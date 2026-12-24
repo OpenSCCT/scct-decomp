@@ -37,7 +37,8 @@ enum ECppProperty { EC_CppProperty };
 // Core.Property: 0x54 bytes, 43 virtual functions
 class UProperty : public UField {
 public:
-    UProperty() : ArrayDim(1), NextRef(0) {}
+    UProperty() : UField(0), ArrayDim(1), NextRef(0) {}
+    virtual ~UProperty() { ConditionalDestroy(); }
     // 0x3e9fa0. Joins the property to its owner. What the last text means is open.
     UProperty(ECppProperty, INT InOffset, const TCHAR *InCategory, DWORD InFlags, const TCHAR *Text5 = 0);
 
@@ -83,6 +84,7 @@ public:
     UByteProperty() {}
     UByteProperty(ECppProperty, INT InOffset, const TCHAR *InCategory, DWORD InFlags, UEnum *InEnum = 0)
         : UProperty(EC_CppProperty, InOffset, InCategory, InFlags), Enum(InEnum) {}
+    virtual ~UByteProperty() { ConditionalDestroy(); }
 
     void Link(FArchive &Ar, UProperty *Previous);                                       // 0x3ea2c0
     UBOOL Identical(const void *A, const void *B) const;                                // 0x3e9160
@@ -105,6 +107,7 @@ public:
     UIntProperty() {}
     UIntProperty(ECppProperty, INT InOffset, const TCHAR *InCategory, DWORD InFlags)
         : UProperty(EC_CppProperty, InOffset, InCategory, InFlags) {}
+    virtual ~UIntProperty() { ConditionalDestroy(); }
 
     void Link(FArchive &Ar, UProperty *Previous);                                       // 0x3ea320
     UBOOL Identical(const void *A, const void *B) const;                                // 0x3e9210
@@ -124,6 +127,7 @@ public:
     UBoolProperty() {}
     UBoolProperty(ECppProperty, INT InOffset, const TCHAR *InCategory, DWORD InFlags)
         : UProperty(EC_CppProperty, InOffset, InCategory, InFlags), BitMask(1) {}
+    virtual ~UBoolProperty() { ConditionalDestroy(); }
 
     void Link(FArchive &Ar, UProperty *Previous);                                       // 0x3ed7c0
     UBOOL Identical(const void *A, const void *B) const;                                // 0x3e9350
@@ -145,6 +149,7 @@ public:
     UFloatProperty() {}
     UFloatProperty(ECppProperty, INT InOffset, const TCHAR *InCategory, DWORD InFlags)
         : UProperty(EC_CppProperty, InOffset, InCategory, InFlags) {}
+    virtual ~UFloatProperty() { ConditionalDestroy(); }
 
     void Link(FArchive &Ar, UProperty *Previous);                                       // 0x3ea4c0
     UBOOL Identical(const void *A, const void *B) const;                                // 0x3e9460
@@ -161,6 +166,7 @@ public:
 // Core.ObjectProperty: 0x58 bytes
 class UObjectProperty : public UProperty {
 public:
+    virtual ~UObjectProperty() { ConditionalDestroy(); }
     void CleanupDestroyed(BYTE *Data) const;                                            // 0x3e9550
     void Link(FArchive &Ar, UProperty *Previous);                                       // 0x3ea4f0
     UBOOL Identical(const void *A, const void *B) const;                                // 0x3e95b0
@@ -180,6 +186,7 @@ public:
 // Core.ClassProperty: 0x5c bytes
 class UClassProperty : public UObjectProperty {
 public:
+    virtual ~UClassProperty() { ConditionalDestroy(); }
     const TCHAR *ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags) const;      // 0x3eb9f0
     void Serialize(FArchive &Ar);                                                       // 0x3ea630
 
@@ -194,6 +201,7 @@ public:
     UNameProperty() {}
     UNameProperty(ECppProperty, INT InOffset, const TCHAR *InCategory, DWORD InFlags)
         : UProperty(EC_CppProperty, InOffset, InCategory, InFlags) {}
+    virtual ~UNameProperty() { ConditionalDestroy(); }
 
     void Link(FArchive &Ar, UProperty *Previous);                                       // 0x3ea660
     UBOOL Identical(const void *A, const void *B) const;                                // 0x3ea690
@@ -213,6 +221,7 @@ public:
     UStrProperty() {}
     UStrProperty(ECppProperty, INT InOffset, const TCHAR *InCategory, DWORD InFlags)
         : UProperty(EC_CppProperty, InOffset, InCategory, InFlags) {}
+    virtual ~UStrProperty() { ConditionalDestroy(); }
 
     void Link(FArchive &Ar, UProperty *Previous);                                       // 0x3ea730
     UBOOL Identical(const void *A, const void *B) const;                                // 0x3ea770
@@ -230,6 +239,7 @@ public:
 // Core.FixedArrayProperty: 0x5c bytes
 class UFixedArrayProperty : public UProperty {
 public:
+    virtual ~UFixedArrayProperty() { ConditionalDestroy(); }
     void CleanupDestroyed(BYTE *Data) const;                                            // 0x3ea8c0
     void Link(FArchive &Ar, UProperty *Previous);                                       // 0x3ea900
     UBOOL Identical(const void *A, const void *B) const;                                // 0x3e9760
@@ -250,6 +260,7 @@ public:
 // Core.ArrayProperty: 0x58 bytes
 class UArrayProperty : public UProperty {
 public:
+    virtual ~UArrayProperty() { ConditionalDestroy(); }
     void CleanupDestroyed(BYTE *Data) const;                                            // 0x3ea990
     void Link(FArchive &Ar, UProperty *Previous);                                       // 0x3eaa00
     UBOOL Identical(const void *A, const void *B) const;                                // 0x3eaa50
@@ -270,6 +281,7 @@ public:
 // Core.MapProperty: 0x5c bytes
 class UMapProperty : public UProperty {
 public:
+    virtual ~UMapProperty() { ConditionalDestroy(); }
     void Link(FArchive &Ar, UProperty *Previous);                                       // 0x3eac50
     UBOOL Identical(const void *A, const void *B) const;                                // 0x3e9aa0
     void ExportCppItem(FOutputDevice &Out, UBOOL IsStruct) const;                       // 0x3e9ac0
@@ -289,6 +301,7 @@ public:
 // Core.StructProperty: 0x58 bytes
 class UStructProperty : public UProperty {
 public:
+    virtual ~UStructProperty() { ConditionalDestroy(); }
     void CleanupDestroyed(BYTE *Data) const;                                            // 0x3e9b50
     void Link(FArchive &Ar, UProperty *Previous);                                       // 0x3eacf0
     UBOOL Identical(const void *A, const void *B) const;                                // 0x3ecc40

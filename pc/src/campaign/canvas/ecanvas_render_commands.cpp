@@ -1,14 +1,15 @@
 // ecanvas_render_commands.cpp -- ECanvas render commands consumed by the PC interpreter
-#include "../script/script_frame_partial.h"
-#include "canvas.h"
-#include "../object/class_partial.h"
+#include "../script/script_frame.h"
+#include "ucanvas.h"
+#include "../object/class.h"
+#include "../game/hud/echelon_canvas.h"
 
 class APlayerController;
 
-// UECanvas::~UECanvas
-UECanvas::~UECanvas()
+// Constructs the game's canvas over a copy of its defaults (0x332ff0). The name is invented.
+void ConstructECanvas(void *Place)
 {
-    ConditionalDestroy();
+    new(Place) UECanvas;
 }
 
 // UECanvas::execDrawPlayerPortal

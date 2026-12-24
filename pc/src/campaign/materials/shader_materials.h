@@ -43,7 +43,7 @@ struct FTexFlipParams {
 // Engine.TexTransform: 0x4c bytes
 class UTexTransform : public UObject {
 public:
-    virtual void Update();                              // 24, unproved
+    virtual void Update(DOUBLE Time);                   // 24, the name is invented
     virtual void GetFlipParams(FTexFlipParams &Params); // 25
 
     FMatrix24 m_transform;  // 0x28
@@ -924,6 +924,9 @@ public:
                       INT Indent);
     void SetShaderModel3();
     void ClearShaderModel3();
+
+    // The material for the state that a pass asks for. The name is invented.
+    UMaterial *GetStateMaterial(const FMaterialPass *Pass);          // 0x115c30
 
     UMaterial *Default;  // 0x48
     UMaterial *Off;  // 0x4c

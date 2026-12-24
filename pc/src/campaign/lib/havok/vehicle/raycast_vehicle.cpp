@@ -9,7 +9,8 @@ const hkClass* hkRaycastVehicle::getClass() const
     return &hkRaycastVehicleClass;
 }
 
-// hkRaycastVehicle::Cinfo::Cinfo: the values a new construction record has, no parts and a body with a unit inertia.
+// hkRaycastVehicle::Cinfo::Cinfo: the values a new construction record has, no parts and a body
+// with a unit inertia.
 hkRaycastVehicle::Cinfo::Cinfo()
 {
     m_frictionEqualizer = 0.0f;
@@ -33,8 +34,40 @@ const hkClass* hkExternalVehicleController::getClass() const
     return &hkExternalVehicleControllerClass;
 }
 
-// hkRaycastVehicle::getCinfo: fills a construction record with the values of the vehicle. The controllers stay out. The
-// name comes from the class description.
+// hkRayCastOutput::hkRayCastOutput: no hit yet. The name is invented.
+hkRayCastOutput::hkRayCastOutput() : m_hitFraction(1.0f), m_collidable(0) {}
+
+// hkRayCastOutput::hasHit: did the ray meet anything? The name is invented.
+hkBool hkRayCastOutput::hasHit() const
+{
+    return m_collidable != 0;
+}
+
+// hkGetRigidBody: the body of a collidable, or none when it belongs to a phantom. The name is
+// invented.
+hkRigidBody* hkGetRigidBody(const hkCollidable* collidable)
+{
+    return collidable->getRigidBody();
+}
+
+// hkAxleFrictionForces::clear: no forces yet. The name is invented.
+void hkAxleFrictionForces::clear()
+{
+    m_contactPoint.setZero();
+    m_sideDirection.setZero();
+    m_forwardDirection.setZero();
+    m_friction = 0.0f;
+    m_viscosityFriction = 0.0f;
+    m_maxFriction = 0.0f;
+    m_suspensionForce = 0.0f;
+    m_forwardForce = 0.0f;
+    m_isBlocked = false;
+    unk_30 = 0;
+    unk_34 = 0;
+}
+
+// hkRaycastVehicle::getCinfo: fills a construction record with the values of the vehicle. The
+// controllers stay out. The name comes from the class description.
 void hkRaycastVehicle::getCinfo(Cinfo& cinfo) const
 {
     hkHavokVehicle::getCinfo(cinfo);
@@ -50,12 +83,14 @@ void hkRaycastVehicle::getCinfo(Cinfo& cinfo) const
     cinfo.m_normalClippingAngle = m_normalClippingAngle;
 }
 
-// hkRaycastVehicle::adjustFriction: the vehicle itself takes the friction of the ground as it is. The name is invented.
+// hkRaycastVehicle::adjustFriction: the vehicle itself takes the friction of the ground as it is.
+// The name is invented.
 void hkRaycastVehicle::adjustFriction(hkWheelsComponent::Wheel&, const hkRayCastOutput&, hkReal&)
 {
 }
 
-// hkVehicleChassisListener::collidableAdded: keeps the vehicle's own body out. The name is invented.
+// hkVehicleChassisListener::collidableAdded: keeps the vehicle's own body out. The name is
+// invented.
 void hkVehicleChassisListener::collidableAdded(hkPhantomEvent& event)
 {
     if (event.m_collidable == m_chassis) {
@@ -68,13 +103,15 @@ void hkVehicleChassisListener::collidableRemoved(hkPhantomEvent&)
 {
 }
 
-// hkRaycastVehicle::prepare: takes over only what this class adds to its base class. The name is invented.
+// hkRaycastVehicle::prepare: takes over only what this class adds to its base class. The name is
+// invented.
 void hkRaycastVehicle::prepare(const Cinfo& cinfo)
 {
     setMembers(cinfo);
 }
 
-// hkRaycastVehicle::reinitialize: the same as updateFromCinfo under a second name. The name is invented.
+// hkRaycastVehicle::reinitialize: the same as updateFromCinfo under a second name. The name is
+// invented.
 void hkRaycastVehicle::reinitialize(const Cinfo& cinfo)
 {
     hkHavokVehicle::setMembers(cinfo);
@@ -118,4 +155,23 @@ hkRaycastVehicle::hkRaycastVehicle(const Cinfo& cinfo) : hkHavokVehicle(cinfo), 
     }
     m_wheelCollisionFilterInfo = cinfo.m_wheels->m_wheelCollisionFilterInfo;
     m_chassisMotionState->addReference();
+}
+
+// hkRaycastVehicle::~hkRaycastVehicle: takes the phantom out of the world and lets go of the body
+// and the controllers.
+hkRaycastVehicle::~hkRaycastVehicle()
+{
+    if (m_phantom) {
+        if (m_phantom->m_world) {
+            m_world->removePhantom(m_phantom);
+        }
+        m_phantom->removeListener(&m_chassisListener);
+        m_phantom->removeReference();
+    }
+    m_chassisMotionState->removeReference();
+    if (m_externalVehicleControllers.m_size) {
+        for (int i = 0; i < m_externalVehicleControllers.m_size; ++i) {
+            m_externalVehicleControllers[i]->removeReference();
+        }
+    }
 }

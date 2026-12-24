@@ -1,7 +1,8 @@
 // default_steering.cpp -- hkDefaultSteering: a steering that turns the wheels less at high speed
 #include "vehicle.h"
 
-// hkDefaultSteering::getMainSteeringAngle: the angle for the present input and speed. The name is invented.
+// hkDefaultSteering::getMainSteeringAngle: the angle for the present input and speed. The name is
+// invented.
 hkReal hkDefaultSteering::getMainSteeringAngle() const
 {
     hkReal angle = m_vehicle->m_driverInput->m_steeringInput * m_maxSteeringAngle;
@@ -29,7 +30,8 @@ void hkDefaultSteering::update(const hkVehicleStepInfo&)
     }
 }
 
-// hkDefaultSteering::setMembers: takes the values of a construction record over. The name is invented.
+// hkDefaultSteering::setMembers: takes the values of a construction record over. The name is
+// invented.
 void hkDefaultSteering::setMembers(const Cinfo& cinfo)
 {
     m_maxSteeringAngle = cinfo.m_maxSteeringAngle;
@@ -38,8 +40,8 @@ void hkDefaultSteering::setMembers(const Cinfo& cinfo)
     m_numSteeringWheels = m_wheelsDoesSteer.getSize();
 }
 
-// hkDefaultSteering::getCinfo: fills a construction record that makes the same steering. The name comes from the class
-// description.
+// hkDefaultSteering::getCinfo: fills a construction record that makes the same steering. The name
+// comes from the class description.
 void hkDefaultSteering::getCinfo(Cinfo& cinfo) const
 {
     hkSteeringComponent::getCinfo(cinfo);
@@ -48,7 +50,8 @@ void hkDefaultSteering::getCinfo(Cinfo& cinfo) const
     cinfo.m_wheelsDoesSteer = m_wheelsDoesSteer;
 }
 
-// hkDefaultSteering::reinitialize: takes the values of a construction record over. The name is invented.
+// hkDefaultSteering::reinitialize: takes the values of a construction record over. The name is
+// invented.
 void hkDefaultSteering::reinitialize(const Cinfo& cinfo)
 {
     hkSteeringComponent::updateFromCinfo(cinfo);

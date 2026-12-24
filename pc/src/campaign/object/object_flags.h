@@ -1,6 +1,6 @@
 // object_flags.h -- UObject::ObjectFlags
 //
-// Proved in Campaign code: RF_Transactional, RF_StateChanged, RF_InEndState, RF_Destroyed, RF_DebugPostLoad,
+// Proved in Campaign code: RF_Load, RF_Transactional, RF_StateChanged, RF_InEndState, RF_Destroyed, RF_DebugPostLoad,
 // RF_DebugSerialize and RF_DebugDestroy. The others are taken over from the Versus executable, unproved.
 #ifndef CAMPAIGN_OBJECT_OBJECT_FLAGS_H
 #define CAMPAIGN_OBJECT_OBJECT_FLAGS_H
@@ -18,6 +18,7 @@ enum EObjectFlags {
     RF_StateChanged       = 0x00001000,     // it went to another state while a function of the state ran
     RF_InEndState         = 0x00002000,
     RF_Transient          = 0x00004000,     // never saved
+    RF_Preloading         = 0x00008000,     // ULinkerLoad::Preload is reading it
     RF_LoadForClient      = 0x00010000,
     RF_LoadForServer      = 0x00020000,
     RF_LoadForEdit        = 0x00040000,
@@ -35,7 +36,7 @@ enum EObjectFlags {
     RF_DebugSerialize     = 0x40000000,     // UObject::Serialize has run
     RF_DebugDestroy       = 0x80000000,     // UObject::Destroy has run
     RF_LoadContextFlags   = RF_LoadForClient | RF_LoadForServer | RF_LoadForEdit,
-    RF_Load               = 0x067f01a5      // what a package keeps of the flags of an export
+    RF_Load               = 0x067f00a5      // what a package keeps of the flags of an export
 };
 
 #endif // CAMPAIGN_OBJECT_OBJECT_FLAGS_H

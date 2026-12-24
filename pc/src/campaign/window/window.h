@@ -294,12 +294,16 @@ public:
     void OpenPage();                                                    // 0x40aa00
 
     FString Address;
+
+    static WNDPROC SuperProc;                                       // 0x11317014
 };
 
 // A label that draws its text itself.
 class WCustomLabel : public WLabel {
 public:
     virtual void OnPaint();                                             // 0x40b550
+
+    static WNDPROC SuperProc;                                       // 0x11316dfc
 };
 
 // A button that shows a part of a bitmap.
@@ -315,6 +319,8 @@ public:
     FRect DownPart;
     FRect DisabledPart;
     UBOOL bToggles;         // each click changes the state
+
+    static WNDPROC SuperProc;                                       // 0x11317030
 };
 
 // A button filled with one colour.
@@ -326,12 +332,16 @@ public:
     void OpenWindow(UBOOL bVisible, DWORD Style);                       // 0x40c970
 
     INT R, G, B;
+
+    static WNDPROC SuperProc;                                       // 0x11316df0
 };
 
 // A frame with a title around other controls.
 class WGroupBox : public WControl {
 public:
     void OpenWindow(UBOOL bVisible, DWORD Style);                       // 0x40c120
+
+    static WNDPROC SuperProc;                                       // 0x11316a28
 };
 
 // The small text that appears while the mouse rests on a window.
@@ -381,11 +391,15 @@ public:
         UBOOL bToolWindow, DWORD Style);                                // 0x40cb40
 
     UBOOL bToggles;
+
+    static WNDPROC SuperProc;                                       // 0x1131702c
 };
 
 class WScrollBar : public WControl {
 public:
     void OpenWindow(UBOOL bVisible, INT X, INT Y, INT Width, INT Height, UBOOL bVertical);  // 0x40cc10
+
+    static WNDPROC SuperProc;                                       // 0x11316e04
 };
 
 class WEdit : public WControl {
@@ -415,6 +429,14 @@ public:
 };
 
 // An edit box for formatted texts.
+class WTerminalBase;
+
+// The text of a terminal window.
+class WEditTerminal : public WEdit {
+public:
+    WTerminalBase *OwnerTerminal;
+};
+
 class WRichEdit : public WControl {
 public:
     virtual UBOOL InterceptControlCommand(UINT Message, UINT wParam, LONG lParam);
@@ -426,6 +448,8 @@ public:
     void Save(ANSICHAR *Text, INT Size);
 
     FDelegate ChangeDelegate;
+
+    static WNDPROC SuperProc;                                       // 0x11316a20
 };
 
 class WTrackBar : public WControl {
@@ -503,6 +527,7 @@ public:
     void DeleteString(INT Index);
     INT GetCount();
     INT GetItemHeight(INT Index);
+    void SetRedraw(UBOOL bRedraw) { SendMessageX(*this, WM_SETREDRAW, bRedraw, 0); }
     FRect GetItemRect(INT Index);
     void Empty();
     UBOOL GetSelected(INT Index);
@@ -546,13 +571,8 @@ public:
     virtual const TCHAR *GetPackageName();
     virtual void GetWindowClassName(TCHAR *Result);
     void OpenWindow(DWORD Style);
-    INT GetCount();
-    INT GetCurrent();
-    INT FindItem(FTreeItem *Item);
-    FTreeItem *GetItem(INT Index);
-    void AddItem(FTreeItem *Item);
-    void DeleteItem(INT Index);
-    void InsertItemAfter(FTreeItem *Previous, FTreeItem *Item);
+    virtual void DrawItem(DRAWITEMSTRUCT *Info);                        // 0x40a6c0
+    virtual void MeasureItem(MEASUREITEMSTRUCT *Info);                  // 0x40a6f0
 };
 
 // A list whose entries have a check box in front of them.
@@ -565,6 +585,8 @@ public:
 
     HBITMAP ClearPicture;
     HBITMAP CheckedPicture;
+
+    static WNDPROC SuperProc;                                       // 0x1131703c
 };
 
 // Follows the mouse while a splitter or a column edge is dragged.
@@ -662,6 +684,8 @@ public:
     FWindowAnchors *Anchors;
     UBOOL bFitPages;        // the pages take the size of this window
     UBOOL bTabEdge;
+
+    static WNDPROC SuperProc;                                       // 0x11316de4
 };
 
 // A tree of entries, as Windows draws it.
@@ -676,6 +700,8 @@ public:
     FDelegate ExpandDelegate;
     FDelegate SelectionChangeDelegate;
     FDelegate DoubleClickDelegate;
+
+    static WNDPROC SuperProc;                                       // 0x11316ff4
 };
 
 // A list with columns.
@@ -688,6 +714,8 @@ public:
 
     FDelegate DoubleClickDelegate;
     FDelegate SelectionChangeDelegate;
+
+    static WNDPROC SuperProc;                                       // 0x11317034
 };
 
 class WProgressBar : public WControl {
@@ -696,6 +724,8 @@ public:
     void OpenWindow(UBOOL bVisible);                // 0x40d040
 
     INT Percent;
+
+    static WNDPROC SuperProc;                                       // 0x11316de8
 };
 
 // A window that lists tree items.
@@ -716,9 +746,8 @@ public:
     virtual void SetItemFocus(UBOOL bFocus);
     virtual void ForceRefresh();
     virtual void BeginSplitterDrag();
-    virtual void VirtualSlot63();
+    virtual FTreeItem *GetListItem(INT Index);
     virtual void SetValue(const TCHAR *Value);
-    virtual void ExpandAll();
 
     UBOOL ShowTreeLines;
     WItemBox List;

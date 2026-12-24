@@ -1,7 +1,7 @@
 // string_natives.cpp -- Campaign script natives: string conversions and comparisons
-#include "script_frame_partial.h"
-#include "../../unreal_math.h"
-#include "../core/containers_partial.h"
+#include "script_frame.h"
+#include "../math/core_math.h"
+#include "../core/containers.h"
 
 // UObject::execAssert
 void UObject::execAssert(FFrame &Stack, RESULT_DECL)

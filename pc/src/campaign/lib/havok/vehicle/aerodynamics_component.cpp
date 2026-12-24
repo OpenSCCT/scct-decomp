@@ -8,18 +8,21 @@ void hkAerodynamicsComponent::setMembers(const Cinfo&)
     m_force.setZero();
 }
 
-// hkAerodynamicsComponent::getCinfo: there is nothing to fill in. The name comes from the class description.
+// hkAerodynamicsComponent::getCinfo: there is nothing to fill in. The name comes from the class
+// description.
 void hkAerodynamicsComponent::getCinfo(Cinfo&) const
 {
 }
 
-// hkAerodynamicsComponent::updateFromCinfo: starts again without force. The name comes from the class description.
+// hkAerodynamicsComponent::updateFromCinfo: starts again without force. The name comes from the
+// class description.
 void hkAerodynamicsComponent::updateFromCinfo(const Cinfo& cinfo)
 {
     setMembers(cinfo);
 }
 
-// hkAerodynamicsComponent::reinitialize: the same once more under a second name. The name is invented.
+// hkAerodynamicsComponent::reinitialize: the same once more under a second name. The name is
+// invented.
 void hkAerodynamicsComponent::reinitialize(const Cinfo& cinfo)
 {
     setMembers(cinfo);

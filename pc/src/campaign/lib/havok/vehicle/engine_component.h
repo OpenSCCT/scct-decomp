@@ -4,7 +4,8 @@
 
 #include "vehicle_component.h"
 
-// The table is at 0x11151760, the class description at 0x1131c3ec. The names of the members are invented.
+// The table is at 0x11151760, the class description at 0x1131c3ec. The names of the members are
+// invented.
 class hkEngineComponent : public hkVehicleComponent {
 public:
     struct Cinfo : public hkVehicleComponent::Cinfo {

@@ -89,8 +89,11 @@ public:
     AActor *GoToActorToInvestigate;
 
     virtual ~AMover() { ConditionalDestroy(); }
+    virtual void performPhysics(FLOAT DeltaSeconds);  // 83: 0x192cc0
     virtual void VirtualSlot166();  // 166
     virtual void VirtualSlot167();  // 167
+
+    void physMover(FLOAT DeltaTime);  // 0x17fb50, the name is that of Versus
 
     // Events that the scripts define.
     void eventKeyFrameReached()

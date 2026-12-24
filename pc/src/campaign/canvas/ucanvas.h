@@ -28,6 +28,7 @@ public:
 // Engine.Canvas: 0xa0 bytes, 45 virtual functions
 class UCanvas : public UObject {
 public:
+    virtual ~UCanvas() { ConditionalDestroy(); }
     virtual void Init(UViewport *InViewport);                                                       // 24
     virtual void Update();                                                                          // 25
     virtual void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U, FLOAT V,
@@ -88,6 +89,10 @@ public:
     DECLARE_NATIVE(execDrawTextClipped)
     DECLARE_NATIVE(execDrawPortal)
     DECLARE_NATIVE(execVideoOpen)
+    DECLARE_NATIVE(execVideoStop)
+    DECLARE_NATIVE(execSetDrawColor)
+    DECLARE_NATIVE(execDrawText)
+    DECLARE_NATIVE(execTextSize)
 
     DECLARE_LAZY_CLASS(UCanvas)
 };

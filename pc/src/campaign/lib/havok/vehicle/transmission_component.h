@@ -1,10 +1,12 @@
-// transmission_component.h -- hkTransmissionComponent, the gearbox of a vehicle, and hkDefaultTransmission
+// transmission_component.h -- hkTransmissionComponent, the gearbox of a vehicle, and
+// hkDefaultTransmission
 #ifndef CAMPAIGN_LIB_HAVOK_TRANSMISSION_COMPONENT_H
 #define CAMPAIGN_LIB_HAVOK_TRANSMISSION_COMPONENT_H
 
 #include "vehicle_component.h"
 
-// The table is at 0x11151ca0, the class description at 0x1131c3c4. The names of the members are invented.
+// The table is at 0x11151ca0, the class description at 0x1131c3c4. The names of the members are
+// invented.
 class hkTransmissionComponent : public hkVehicleComponent {
 public:
     struct Cinfo : public hkVehicleComponent::Cinfo {

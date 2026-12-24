@@ -271,6 +271,7 @@ public:
 
     DECLARE_LAZY_CLASS(UEGlow)
 };
+UEGlow *FindGlow(UMaterial *Material);                      // 0x6e9d0
 
 enum EPixelShaderType {
     EPST_ThermalScreenBlt,

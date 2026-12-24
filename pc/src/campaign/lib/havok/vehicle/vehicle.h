@@ -13,11 +13,10 @@
 #include "transmission_component.h"
 #include "wheels_component.h"
 
-// The table is at 0x11151c30. The class description at 0x1131c2d4 names the parts, the other names are invented.
+// The table is at 0x11151c30. The class description at 0x1131c2d4 names the parts, the other names
+// are invented.
 class hkHavokVehicle : public hkSerializable {
 public:
-    HK_COUNTED_ALLOCATION(HK_USE_VEHICLE)
-
     struct Cinfo {
         Cinfo();
 
@@ -32,6 +31,8 @@ public:
         hkSuspensionComponent* m_suspension;
         hkRigidBody* m_chassisMotionState;
     };
+
+    HK_COUNTED_ALLOCATION(HK_USE_VEHICLE)
 
     hkHavokVehicle(const Cinfo& cinfo);
     virtual ~hkHavokVehicle();

@@ -997,8 +997,22 @@ public:
     void AdjustHandItem();
     void ShowHandledObject(const eObjectType &Type, UBOOL bShow, UBOOL bKeepView);    // 0x2c3290
 
-    // Methods that retail has only inside its script natives, whose names they carry.
-    UBOOL IsPushingHarderThan(FLOAT Force);
+    UBOOL IsPushingHarderThan(FLOAT Force);                                     // 0x2bc080
+    AActor *TraceBetweenPawns(APawn *From, APawn *To, INT TraceType);           // 0x2bcb30
+    UBOOL IsUsingHighResObject();                                               // 0x2bce00
+    UBOOL AbortHacking(AEGameplayObject *Object);                               // 0x2bce90
+    void ReleaseInput();                                                        // 0x2bd1b0
+    FVector GetPushingDir();                                                    // 0x2bd920
+    void SetObjectLights(const UBOOL &bOn, const eObjectType &Type, AEGameplayObject *Object);  // 0x2be050
+    FstCameraInfo *FindCamera(AActor *Owner);                                   // 0x2c3110
+    void ApplyTopCamera();                                                      // 0x2c3140
+    void PopCamera(AActor *Owner);                                              // 0x2cef80
+    FstObjectInfo *AddObjectInfo(const eObjectType &ObjectType);                // 0x2cf300
+    void WriteProfile(FOutputDevice &Ar);                                       // 0x2cd910
+    void ReadProfile(const TCHAR *Text);                                        // 0x2ce1c0
+    void SetCameraMode(AActor *Owner, const INT &NewRendMap);                   // 0x2cf700
+    void SetCameraView(AActor *Owner, const BYTE &eView);                       // 0x2cf740
+    void SetCameraFOV(AActor *Owner, const FLOAT &FOV);                         // 0x2cf780
 
     DECLARE_LAZY_CLASS_IN(AEPlayerController, L"Echelon")
 };

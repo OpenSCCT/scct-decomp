@@ -4,7 +4,7 @@
 // FBspVertexStream::FBspVertexStream
 FBspVertexStream::FBspVertexStream()
 {
-    CacheId = MakeCacheID(CID_BspVertexStream);
+    CacheId = MakeCacheID(GNextCacheId, CID_BspVertexStream);
     Revision = 0;
 }
 

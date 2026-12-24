@@ -1,8 +1,8 @@
 // chassis_component.cpp -- the axes and the mass of a vehicle's body
 #include "chassis_component.h"
 
-// hkChassisComponent::setMembers: takes the values of a construction record over and derives the three axes of the body from
-// the coordinate system. The name is invented.
+// hkChassisComponent::setMembers: takes the values of a construction record over and derives the
+// three axes of the body from the coordinate system. The name is invented.
 void hkChassisComponent::setMembers(const Cinfo& cinfo)
 {
     m_coordinateSystem = cinfo.m_coordinateSystem;
@@ -71,16 +71,16 @@ void hkChassisComponent::setMembers(const Cinfo& cinfo)
     m_chassisMass = cinfo.m_chassisMass;
 }
 
-// hkChassisComponent::getCinfo: fills a construction record that makes the same body. The name comes from the
-// getCinfoFunc entry of the class description.
+// hkChassisComponent::getCinfo: fills a construction record that makes the same body. The name
+// comes from the getCinfoFunc entry of the class description.
 void hkChassisComponent::getCinfo(Cinfo& cinfo) const
 {
     cinfo.m_coordinateSystem = m_coordinateSystem;
     cinfo.m_chassisMass = m_chassisMass;
 }
 
-// hkChassisComponent::updateFromCinfo: takes the values of a construction record over. The name comes from the
-// updateFromCinfoFunc entry of the class description.
+// hkChassisComponent::updateFromCinfo: takes the values of a construction record over. The name
+// comes from the updateFromCinfoFunc entry of the class description.
 void hkChassisComponent::updateFromCinfo(const Cinfo& cinfo)
 {
     setMembers(cinfo);
@@ -90,22 +90,4 @@ void hkChassisComponent::updateFromCinfo(const Cinfo& cinfo)
 hkChassisComponent::hkChassisComponent(const Cinfo& cinfo)
 {
     setMembers(cinfo);
-}
-
-// hkDefaultChassis::getCinfo: the chassis adds nothing to the base class. The name comes from the class description.
-void hkDefaultChassis::getCinfo(Cinfo& cinfo) const
-{
-    hkChassisComponent::getCinfo(cinfo);
-}
-
-// hkDefaultChassis::updateFromCinfo: the chassis adds nothing to the base class. The name comes from the class
-// description.
-void hkDefaultChassis::updateFromCinfo(const Cinfo& cinfo)
-{
-    hkChassisComponent::updateFromCinfo(cinfo);
-}
-
-// hkDefaultChassis::hkDefaultChassis: makes the chassis a construction record describes.
-hkDefaultChassis::hkDefaultChassis(const Cinfo& cinfo) : hkChassisComponent(cinfo)
-{
 }

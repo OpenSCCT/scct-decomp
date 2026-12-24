@@ -40,6 +40,9 @@ public:
 // Takes the memory of a new object from a memory stack.
 inline void *operator new(unsigned int Size, FMemStack &Mem) { return Mem.PushBytes(Size, 8); }
 inline void operator delete(void *, FMemStack &) {}
+// The same for a row of objects. Only the first one is constructed.
+inline void *operator new(unsigned int Size, FMemStack &Mem, INT Count) { return Mem.PushBytes(Size * Count, 8); }
+inline void operator delete(void *, FMemStack &, INT) {}
 
 extern FMemStack GMem;                      // 0x11230548
 

@@ -1,14 +1,17 @@
 // actor_natives.cpp -- movement, traces, noise.
 
-#include "../script/script_frame_partial.h"
-#include "../../unreal_math.h"
-#include "../core/containers_partial.h"
-#include "actor_partial.h"
-#include "pawn.h"
-#include "../engine/engine_classes.h"
-#include "../mesh/mesh_classes.h"
-#include "../engine/player.h"
-#include "level_info.h"
+#include "../script/script_frame.h"
+#include "../math/core_math.h"
+#include "../core/containers.h"
+#include "actor.h"
+#include "controllers.h"
+#include "pawns.h"
+#include "../engine/engine.h"
+#include "../level/level.h"
+#include "../mesh/skeletal_mesh.h"
+#include "../engine/viewport.h"
+#include "level_infos.h"
+#include "../sound/audio_subsystem.h"
 
 // Campaign natives: movement, traces, noise and animation queries
 
@@ -36,20 +39,20 @@ void AActor::execGetAnimParams(FFrame &Stack, RESULT_DECL)
 }
 
 // AActor::execAttachToBone
-// Parameters after Slot are named by position; the script declaration is not decoded yet.
 void AActor::execAttachToBone(FFrame &Stack, RESULT_DECL)
 {
     P_GET_OBJECT(AActor, Attachment);
     P_GET_NAME(BoneName);
     P_GET_INT_OPTX(Slot, -1);
-    P_GET_INT(Option4);
-    P_GET_INT(Option5);
-    P_GET_INT(Option6);
-    P_GET_INT(Option7);
-    P_GET_VECTOR_OPTX(RelLocation, GDefaultVector);
-    P_GET_ROTATOR_OPTX(RelRotation, FRotator(0, 0, 0));
+    P_GET_INT(Channel);
+    P_GET_NAME(DASource);
+    P_GET_NAME(DATarget);
+    P_GET_NAME(DATransition);
+    P_GET_VECTOR_OPTX(DATransitionRelPos, GDefaultVector);
+    P_GET_ROTATOR_OPTX(DATransitionRelRot, FRotator(0, 0, 0));
     P_FINISH;
-    *(DWORD *)Result = AttachToBone(Attachment, BoneName, Slot, Option4, Option5, Option6, Option7, RelLocation, RelRotation);
+    *(DWORD *)Result = AttachToBone(Attachment, BoneName, Slot, Channel, DASource, DATarget,
+                                     DATransition, DATransitionRelPos, DATransitionRelRot);
 }
 
 // AActor::execDistancePointToLine
@@ -118,11 +121,11 @@ void AActor::execMakeNoise(FFrame &Stack, RESULT_DECL)
     P_GET_FLOAT(Loudness);
     P_GET_BYTE(NoiseType);
     P_GET_VECTOR(NoiseLocation);
-    P_GET_INT(Option4);
-    P_GET_VECTOR_OPTX(Option5, GDefaultVector);
-    P_GET_INT(Option6);
+    P_GET_OBJECT(AActor, NoiseMaker);
+    P_GET_VECTOR_OPTX(Direction, GDefaultVector);
+    P_GET_OBJECT(AActor, NoiseSource);
     P_FINISH;
-    MakeNoise(Loudness, NoiseType, NoiseLocation, Option4, Option5, Option6, 1);
+    MakeNoise(Loudness, NoiseType, NoiseLocation, NoiseMaker, Direction, NoiseSource, 1);
 }
 
 // Latent completion of actor interpolation
@@ -131,7 +134,7 @@ void AActor::execMakeNoise(FFrame &Stack, RESULT_DECL)
 void AActor::execPollFinishInterpolation(FFrame &Stack, RESULT_DECL)
 {
     if (!bInterpolating)
-        StateFrame->LatentAction = 0;
+        GetStateFrame()->LatentAction = 0;
 }
 
 // Campaign natives: spawning, sound and traces
@@ -181,7 +184,7 @@ void AActor::execPlaySound(FFrame &Stack, RESULT_DECL)
     P_GET_FLOAT(Option6);
     P_GET_UBOOL(bOwned);
     P_FINISH;
-    if (!Sound || (XLevel->GetLevelInfo()->unk_4a4 & 0x20))
+    if (!Sound || (XLevel->GetLevelInfo()->bStartup))
         return;
     UAudioSubsystem *Audio = XLevel->Engine->Audio;
     if (!Audio || !Audio->GetViewport()->Actor)

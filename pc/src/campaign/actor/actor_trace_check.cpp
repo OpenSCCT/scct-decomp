@@ -1,10 +1,11 @@
 // actor_trace_check.cpp -- AActor::TraceCheck and skeletal mesh instance methods
-#include "../script/script_frame_partial.h"
-#include "../../unreal_math.h"
-#include "../core/containers_partial.h"
-#include "actor_partial.h"
-#include "../engine/engine_classes.h"
-#include "../mesh/mesh_classes.h"
+#include "../script/script_frame.h"
+#include "../math/core_math.h"
+#include "../core/containers.h"
+#include "actor.h"
+#include "../engine/engine.h"
+#include "../level/level.h"
+#include "../mesh/skeletal_mesh.h"
 
 // AActor::TraceCheck
 AActor *AActor::TraceCheck(FVector &HitLocation, FVector &HitNormal, const FVector &TraceEnd, const FVector &TraceStart, const FVector &Extent, UMaterial **Material, INT TraceFlags, INT bOption8, UPrimitive **Primitive, INT Mode)
@@ -55,14 +56,14 @@ UBOOL USkeletalMeshInstance::SetBoneScale(INT Slot, FLOAT BoneScale, FName BoneN
         if (BoneIdx >= 0)
         {
             Scalers(Slot).Bone = BoneIdx;
-            Scalers(Slot).Name = BoneName;
+            Scalers(Slot).BoneName = BoneName;
             Scalers(Slot).ScaleUniform = BoneScale;
         }
     }
     else
     {
         Scalers(Slot).Bone = -1;
-        Scalers(Slot).Name = NAME_None;
+        Scalers(Slot).BoneName = NAME_None;
     }
     return 1;
 }

@@ -40,7 +40,10 @@ public:
     AEInventoryItem *GetItemByClass(FName ClassName);
     UBOOL Possesses(AEInventoryItem *item);
     void AddOneItem(AEInventoryItem *Item, INT ListIndex);
-    UBOOL IsSelected(AEInventoryItem *item) const;
+    UBOOL IsSelected(AEInventoryItem *item) const
+    {
+        return item == BackPackPrimSelectedItem || item == BackPackSecSelectedItem;
+    }
     void SetSelectedItem(AEInventoryItem *item);
     AEInventoryItem *GetSelectedItem(const UBOOL &bPrimary = 1) const;
     void UnEquipItem(AEInventoryItem *item, const UBOOL &bNoUpdate = 0,

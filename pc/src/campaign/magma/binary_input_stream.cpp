@@ -42,14 +42,14 @@ InputStream &BinaryInputStream::operator>>(unsigned short &value)
 }
 
 // BinaryInputStream::operator>>
-InputStream &BinaryInputStream::operator>>(unsigned char &value)
+InputStream &BinaryInputStream::operator>>(char &value)
 {
     file->Read(&value, sizeof(value));
     return *this;
 }
 
 // BinaryInputStream::operator>>
-InputStream &BinaryInputStream::operator>>(char &value)
+InputStream &BinaryInputStream::operator>>(unsigned char &value)
 {
     file->Read(&value, sizeof(value));
     return *this;

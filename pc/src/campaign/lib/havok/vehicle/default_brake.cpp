@@ -1,7 +1,9 @@
-// default_brake.cpp -- hkDefaultBrake: brakes that block a wheel when the pedal is pressed hard for long enough
+// default_brake.cpp -- hkDefaultBrake: brakes that block a wheel when the pedal is pressed hard for
+// long enough
 #include "vehicle.h"
 
-// hkDefaultBrake::update: the braking torque of each wheel, and which wheels are blocked. The name is invented.
+// hkDefaultBrake::update: the braking torque of each wheel, and which wheels are blocked. The name
+// is invented.
 void hkDefaultBrake::update(const hkVehicleStepInfo& stepInfo)
 {
     const hkWheelsComponent* wheels = m_vehicle->m_wheels;
@@ -53,8 +55,8 @@ void hkDefaultBrake::setMembers(const Cinfo& cinfo)
     m_timeUntilBlock = m_wheelsMinTimeToBlock = cinfo.m_wheelsMinTimeToBlock;
 }
 
-// hkDefaultBrake::getCinfo: fills a construction record that makes the same brakes. The name comes from the class
-// description.
+// hkDefaultBrake::getCinfo: fills a construction record that makes the same brakes. The name comes
+// from the class description.
 void hkDefaultBrake::getCinfo(Cinfo& cinfo) const
 {
     hkBrakeComponent::getCinfo(cinfo);
@@ -64,7 +66,8 @@ void hkDefaultBrake::getCinfo(Cinfo& cinfo) const
     cinfo.m_wheelsMinTimeToBlock = m_wheelsMinTimeToBlock;
 }
 
-// hkDefaultBrake::reinitialize: takes the values of a construction record over. The name is invented.
+// hkDefaultBrake::reinitialize: takes the values of a construction record over. The name is
+// invented.
 void hkDefaultBrake::reinitialize(const Cinfo& cinfo)
 {
     hkBrakeComponent::updateFromCinfo(cinfo);

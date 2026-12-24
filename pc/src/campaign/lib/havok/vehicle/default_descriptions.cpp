@@ -5,7 +5,8 @@
 #include "vehicle_classes.h"
 #include "vehicle_framework.h"
 
-// hkVehicleFramework::Cinfo::Cinfo: the values a new construction record has, no vehicle and no name.
+// hkVehicleFramework::Cinfo::Cinfo: the values a new construction record has, no vehicle and no
+// name.
 hkVehicleFramework::Cinfo::Cinfo()
 {
     m_vehicle = 0;
@@ -24,7 +25,8 @@ const hkClass* hkVehicleFramework::getClass() const
 // The functions of hkVehicleFramework in its class description.
 template struct hkCinfoFunctionsOf<hkVehicleFramework>;
 
-// hkDefaultAnalogDriverInput::Cinfo::Cinfo: the values a new construction record has, an input without a curve.
+// hkDefaultAnalogDriverInput::Cinfo::Cinfo: the values a new construction record has, an input
+// without a curve.
 hkDefaultAnalogDriverInput::Cinfo::Cinfo()
 {
     m_slopeChangePointX = 0.0f;
@@ -109,7 +111,8 @@ const hkClass* hkDefaultTransmission::getClass() const
 // The functions of hkDefaultTransmission in its class description.
 template struct hkCinfoFunctionsOf<hkDefaultTransmission>;
 
-// hkDefaultEngine::Cinfo::Cinfo: the values a new construction record has, an engine of 800 newton metres.
+// hkDefaultEngine::Cinfo::Cinfo: the values a new construction record has, an engine of 800 newton
+// metres.
 hkDefaultEngine::Cinfo::Cinfo()
 {
     m_minRPM = 1000.0f;
@@ -154,14 +157,14 @@ hkVehicleComponent::Cinfo::Cinfo()
 {
 }
 
-// hkVehicleComponent::getCinfo: a part without members adds nothing to the construction record. The name comes from
-// the class description.
+// hkVehicleComponent::getCinfo: a part without members adds nothing to the construction record. The
+// name comes from the class description.
 void hkVehicleComponent::getCinfo(Cinfo&) const
 {
 }
 
-// hkVehicleComponent::updateFromCinfo: a part without members takes nothing over. The name comes from the class
-// description.
+// hkVehicleComponent::updateFromCinfo: a part without members takes nothing over. The name comes
+// from the class description.
 void hkVehicleComponent::updateFromCinfo(const Cinfo&)
 {
 }

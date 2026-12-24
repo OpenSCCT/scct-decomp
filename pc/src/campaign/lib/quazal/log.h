@@ -15,7 +15,7 @@ enum LogLevel {
 // Log.cpp names the class; its members' names are invented.
 class Log {
 public:
-    enum { TRACE_JOBS = 0x400 };
+    enum { TRACE_OPERATIONS = 0x10, TRACE_JOBS = 0x400 };
 
     static Log *GetTraceLog();                                      // 0x497fe0
     static void Printf(int level, const wchar_t *format, ...);      // 0x497ba0

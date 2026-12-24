@@ -11,20 +11,27 @@
 
 class UStaticMesh;
 
+// How buffers are loaded. The names are invented.
+extern UBOOL GSaveCacheIds;         // 0x112327e8: a package holds the cache identifiers too
+extern UBOOL GDeviceCanLoad;        // 0x11232820
+extern UBOOL GLoadToDevice;         // 0x11232824: the contents of a buffer need not stay in memory
+
 // The lowest byte of a cache identifier says what it stands for. The names are invented.
 enum ECacheIDBase {
     CID_DynamicTexture = 0x34,
     CID_BspVertexStream = 0x36,
+    CID_StaticMeshStream = 0x37,
     CID_RawIndexBuffer = 0x39
 };
 
-// Every source file that makes cache identifiers has a counter of its own: 0x111f6818 for the file of
-// UModel, 0x111f8a74 for that of UStaticMesh. The name is invented.
-static DWORD CacheIdCounter;
+// The numbers that the next cache identifier takes. The program has one counter for the buffers of static meshes
+// (0xc1a20, 0xc2010, 0x1a6d50, 0x1a79d0) and one for all other vertex streams. The names are invented.
+extern DWORD GNextCacheId;              // 0x111f6818
+extern DWORD GNextStaticMeshCacheId;    // 0x111f8a74
 
-static inline QWORD MakeCacheID(ECacheIDBase Base)
+inline QWORD MakeCacheID(DWORD &Counter, ECacheIDBase Base)
 {
-    return (QWORD)CacheIdCounter++ * 256 + Base;
+    return (QWORD)Counter++ * 256 + Base;
 }
 
 // The engine packs its structures to four bytes.

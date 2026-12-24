@@ -1,11 +1,12 @@
-// suspension_component.h -- hkSuspensionComponent, the springs of a vehicle, and hkDefaultSuspension
+// suspension_component.h -- hkSuspensionComponent, the springs of a vehicle, and
+// hkDefaultSuspension
 #ifndef CAMPAIGN_LIB_HAVOK_SUSPENSION_COMPONENT_H
 #define CAMPAIGN_LIB_HAVOK_SUSPENSION_COMPONENT_H
 
 #include "vehicle_component.h"
 
-// The table is at 0x11151c58. The class description at 0x1131c34c names the members of Cinfo, the other names are
-// invented.
+// The table is at 0x11151c58. The class description at 0x1131c34c names the members of Cinfo, the
+// other names are invented.
 class hkSuspensionComponent : public hkVehicleComponent {
 public:
     struct Cinfo : public hkVehicleComponent::Cinfo {

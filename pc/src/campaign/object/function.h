@@ -37,7 +37,9 @@ enum {
 // Core.Function: 0x7c bytes, 35 virtual functions (table at 0x11133348)
 class UFunction : public UStruct {
 public:
-    UFunction(UStruct *InSuper = 0);
+    UFunction() {}                                      // 0x3e5c50
+    UFunction(UStruct *InSuper);
+    virtual ~UFunction() { ConditionalDestroy(); }
 
     UBOOL MergeBools();                                 // 0x3e5c70: 0
     void Bind();                                        // 0x3e51d0

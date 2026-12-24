@@ -196,29 +196,25 @@
     ],
     "rebuilt_symbol": "@delete_AMover@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors.obj src/campaign/classes/class_deleting_destructors.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors_71.obj src/campaign/classes/class_deleting_destructors.c",
     "identification": "Stock AMover UClass factory at RVA 0xb03b0 references the named placement constructor at RVA 0xb0370. That constructor installs the vtable at RVA 0x7cda90, whose slot 3 points to this deleting destructor at RVA 0xb0340. Both paths converge before the final RET 4.",
     "link_bindings": {
       "_vtable_AMover": {
         "va": 286055056,
-        "basis": "The placement constructor at RVA 0xb0370 installs this same vtable at RVA 0xb03a8."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@conditional_destroy@4": {
         "va": 281901616,
-        "basis": "Shared UObject helper checks the object index and destruction flag before dispatching virtual slot 9."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@destroy_base_AMover@4": {
         "va": 278048032,
-        "basis": "Second direct destruction call receives the same object, immediately before the release-flag test."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_engine_allocator": {
         "va": 287082656,
-        "basis": "Global allocator read on the conditional release path; slot 2 takes the original receiver."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "match": {
-      "bytes_sha256": "fdd1435baf658342f13361ccc50bb1b40c0134ced3e1200111a55eb3b09f1727",
-      "inputs_sha256": "0ebd8b86c21f828b08e3f51641b1b5000e9e6ce932b461952d54bd84c41de552"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -227,6 +223,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "fdd1435baf658342f13361ccc50bb1b40c0134ced3e1200111a55eb3b09f1727",
+      "inputs_sha256": "cd15c9075b0788d87d74e916d1ed9deca4a05c9dc09bf53e76594814fe3b46a4"
     }
   },
   {
@@ -268,46 +268,47 @@
     "id": "class-factory-amover",
     "offset": 721840,
     "size": 105,
-    "rebuilt_symbol": "_create_AMover",
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers_partial.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
-      "src/unreal_math.h"
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
+    "rebuilt_symbol": "_create_AMover",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories_71.obj src/campaign/classes/class_factories.cpp",
+    "identification": "Native class factory at RVA 0xb03b0; its allocation tag and reflected class name identify AMover. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "The Campaign factory loads GMalloc at VA 0x111c88a0 and calls its first virtual slot, FMalloc::Malloc, for its 0x2e0-byte class descriptor."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_native_name_AMover": {
         "va": 286055728,
-        "basis": "Retail UTF-16 AMover allocation tag. The class-name argument skips the first character of this same string."
-      },
-      "_config_System": {
-        "va": 285983088,
-        "basis": "Retail UTF-16 System configuration name passed to the class descriptor constructor."
-      },
-      "_place_AMover": {
-        "va": 278594416,
-        "basis": "Placement callback passed to the native descriptor constructor for AMover."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@static_init_AMover@4": {
         "va": 281897664,
-        "basis": "Static class callback passed together with the placement callback for AMover."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_place_AMover": {
+        "va": 278594416,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_config_System": {
+        "va": 285983088,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Construct@RuntimeClassBuilder@@QAEPAURuntimeClass@@IIIUEngineGuid@@PBG11IP6AXPAUPlacementObject@@@ZP6IX2@Z@Z": {
         "va": 281961024,
-        "basis": "Common native class descriptor constructor called after the successful 0x2e0-byte allocation."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Native class factory at RVA 0xb03b0; its allocation tag and reflected class name identify AMover. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
-    "match": {
-      "bytes_sha256": "b0371672b5e3873b0a1f80522fb8a8ff6e187b89ae93931731f95e7d63596350",
-      "inputs_sha256": "30bd290ac563e9b103cc31c96a7a19aa1b17077a6ba0da8614d788e74375f441"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -316,6 +317,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b0371672b5e3873b0a1f80522fb8a8ff6e187b89ae93931731f95e7d63596350",
+      "inputs_sha256": "a9ab6427ff63e97ea4807755e6e6db8b2a1fdccf57978fe585b0718f5155e867"
     }
   },
   {
@@ -343,6 +348,78 @@
     }
   },
   {
+    "id": "a-pawn-set-move-timer-b0440",
+    "offset": 721984,
+    "size": 126,
+    "inputs": [
+      "src/campaign/actor/pawn_moves.cpp",
+      "src/campaign/level/check_result.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/pawns.h"
+    ],
+    "rebuilt_symbol": "?SetMoveTimer@APawn@@QAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pawn_moves_71.obj src/campaign/actor/pawn_moves.cpp",
+    "identification": "APawn::SetMoveTimer: how long the controller tries a move over a distance before it gives up. The name is invented.",
+    "link_bindings": {
+      "__real@43480000": {
+        "va": 285983152,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3fc00000": {
+        "va": 285985596,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b446bc06abae3043ca8b5251e5712de8561e92aef88281d15e132aa984829902",
+      "inputs_sha256": "46d50d6ec94e78303c4396c6f61d1b0700ce7c929a95c80c2e80b234cc8d3a5c"
+    }
+  },
+  {
     "id": "virtual-ascout-167-0b04c0",
     "size": 5,
     "offset": 722112,
@@ -364,6 +441,128 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "a-pawn-get-move-flags-b0500",
+    "offset": 722176,
+    "size": 93,
+    "inputs": [
+      "src/campaign/actor/pawn_moves.cpp",
+      "src/campaign/level/check_result.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/pawns.h"
+    ],
+    "rebuilt_symbol": "?GetMoveFlags@APawn@@QAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pawn_moves_71.obj src/campaign/actor/pawn_moves.cpp",
+    "identification": "APawn::GetMoveFlags: what the paths of the level may ask of the character. The name is invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "7ef5d1aa4d1907243e695a074bcafe364e8c397afcf424f70f65ba893811e6cb",
+      "inputs_sha256": "84b6fea0275760dabdd984c23d56ee9ab7e29f36584a8fe8aae8223552e4457f"
+    }
+  },
+  {
+    "id": "a-actor-slide-along-walls-b0560",
+    "offset": 722272,
+    "size": 527,
+    "inputs": [
+      "src/campaign/actor/actor_slide.cpp",
+      "src/campaign/math/core_math.h",
+      "src/unreal_types.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h"
+    ],
+    "rebuilt_symbol": "?SlideAlongWalls@AActor@@QAEXABUFVector@@AAU2@00M@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/actor_slide_71.obj src/campaign/actor/actor_slide.cpp",
+    "identification": "AActor::SlideAlongWalls Turns a move that hit two walls: along the edge between them when they face each other, along the second one otherwise. It never goes against DesiredDir. HitTime is the part of the move that is done. The name is invented.",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SafeNormal@FVector@@QBE?AU1@XZ": {
+        "va": 282039984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@bf800000": {
+        "va": 285985396,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GDefaultVector@@3UFVector@@A": {
+        "va": 288451064,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b434bffd06b6c6f181ba252e4b06ccff1ef94403f153ec77d37b00a73a4b2781",
+      "inputs_sha256": "9bee07f1d7f28df42c0e9b6963dac07027f0d9efe9ea45cc9dfe9d1d077fed22"
     }
   },
   {
@@ -605,23 +804,54 @@
     "id": "campaign-leaf-0b0990",
     "offset": 723344,
     "size": 86,
-    "rebuilt_symbol": "?execPlayerCanSeeMe@AActor@@QAEXAAUFFrame@@QAX@Z",
     "inputs": [
       "src/campaign/actor/actor_game_natives.cpp",
-      "src/campaign/script/script_frame_partial.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
-      "src/campaign/object/name_partial.h",
-      "src/campaign/object/object_partial.h",
-      "src/campaign/actor/actor_partial.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/campaign/containers/link_time_arrays.h",
-      "src/campaign/engine/engine_classes.h",
-      "src/campaign/object/subsystem_partial.h"
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/sound/audio_subsystem.h"
     ],
+    "rebuilt_symbol": "?execPlayerCanSeeMe@AActor@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/actor_game_natives.obj src/campaign/actor/actor_game_natives.cpp",
-    "identification": "Script native AActor::execPlayerCanSeeMe at VA 0x109b0990; the retail native lookup table pairs this address with the name intAActorexecPlayerCanSeeMe. Callee and member names marked Unk_/unk_ are placeholders.",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/actor_game_natives_71.obj src/campaign/actor/actor_game_natives.cpp",
+    "identification": "AActor::execPlayerCanSeeMe: whether the actor was drawn less than a second ago",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3ff0000000000000": {
+        "va": 285966888,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -630,19 +860,9 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     },
-    "link_bindings": {
-      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
-        "va": 288434104,
-        "basis": "Absolute operand at +0x1f of ?execPlayerCanSeeMe@AActor@@QAEXAAUFFrame@@QAX@Z; the retail operand gives VA 0x113127b8."
-      },
-      "__real@3ff0000000000000": {
-        "va": 285966888,
-        "basis": "Absolute operand at +0x32 of ?execPlayerCanSeeMe@AActor@@QAEXAAUFFrame@@QAX@Z; the retail operand gives VA 0x110b8228."
-      }
-    },
     "match": {
       "bytes_sha256": "bf2a5565ab94a9572ce55f708f95a06f29bb4082b2fd1b21ede4282045bfe647",
-      "inputs_sha256": "6864ffb489630210f75d3b5b0e7b6bbb36b1ce12fe02e1c22d3104bf66f777f2"
+      "inputs_sha256": "ca7398b0f1562884018d9ec327588d1c4086d85eb683aa57fba0b95c2fac97fd"
     }
   },
   {
@@ -1005,46 +1225,47 @@
     "id": "class-factory-apawn",
     "offset": 741856,
     "size": 105,
-    "rebuilt_symbol": "_create_APawn",
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers_partial.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
-      "src/unreal_math.h"
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
+    "rebuilt_symbol": "_create_APawn",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories_71.obj src/campaign/classes/class_factories.cpp",
+    "identification": "Native class factory at RVA 0xb51e0; its allocation tag and reflected class name identify APawn. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "The Campaign factory loads GMalloc at VA 0x111c88a0 and calls its first virtual slot, FMalloc::Malloc, for its 0x2e0-byte class descriptor."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_native_name_APawn": {
         "va": 286055852,
-        "basis": "Retail UTF-16 APawn allocation tag. The class-name argument skips the first character of this same string."
-      },
-      "_config_System": {
-        "va": 285983088,
-        "basis": "Retail UTF-16 System configuration name passed to the class descriptor constructor."
-      },
-      "_place_APawn": {
-        "va": 278614432,
-        "basis": "Placement callback passed to the native descriptor constructor for APawn."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@static_init_APawn@4": {
         "va": 281897664,
-        "basis": "Static class callback passed together with the placement callback for APawn."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_place_APawn": {
+        "va": 278614432,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_config_System": {
+        "va": 285983088,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Construct@RuntimeClassBuilder@@QAEPAURuntimeClass@@IIIUEngineGuid@@PBG11IP6AXPAUPlacementObject@@@ZP6IX2@Z@Z": {
         "va": 281961024,
-        "basis": "Common native class descriptor constructor called after the successful 0x2e0-byte allocation."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Native class factory at RVA 0xb51e0; its allocation tag and reflected class name identify APawn. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
-    "match": {
-      "bytes_sha256": "4818db897513ec5ef1c773fd24db1bd55ea2e73fc8ee8947efb9d410a04d52a1",
-      "inputs_sha256": "f53353fac659f433a5800ed849869e88f56b11b7104e3f978e5147f91b476f91"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1053,6 +1274,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "4818db897513ec5ef1c773fd24db1bd55ea2e73fc8ee8947efb9d410a04d52a1",
+      "inputs_sha256": "2e6bb25f1ed0a1348788cfab0c373cb45f61053ea6e641026e2d0ac6c49c16a2"
     }
   },
   {
@@ -1100,9 +1325,65 @@
     }
   },
   {
+    "id": "u-static-mesh-get-render-bounding-box-b57e0",
+    "offset": 743392,
+    "size": 23,
+    "inputs": [
+      "src/campaign/mesh/static_mesh.cpp",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h"
+    ],
+    "rebuilt_symbol": "?GetRenderBoundingBox@UStaticMesh@@UAE?AUFBox@@PBVAActor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_mesh_71.obj src/campaign/mesh/static_mesh.cpp",
+    "identification": "UStaticMesh::GetRenderBoundingBox: the box of the mesh itself, whatever actor shows it.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e9441087a6086d8da70ab6e4a43c4a77cbe3258215a8470d6865a51be08c8f34",
+      "inputs_sha256": "5df769357d681eab528b335533ab1aeecb73251679f0fe65a074b0b442d640d1"
+    }
+  },
+  {
     "id": "campaign-class-destructors-b58b0",
-    "size": 22,
     "offset": 743600,
+    "size": 22,
     "inputs": [
       "src/campaign/classes/class_destructors.c",
       "src/campaign_globals.h",
@@ -1110,22 +1391,22 @@
     ],
     "rebuilt_symbol": "@destroy_members_0b58d0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_destructors.obj src/campaign/classes/class_destructors.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_destructors_71.obj src/campaign/classes/class_destructors.c",
+    "identification": "Complete indexed Campaign function at RVA 0xb58b0. Direct call at RVA 0x3dc5c8 in the published unit delete-uenum. It installs the vtable at RVA 0x7cddd8, which the published deleting destructor delete_members_0b58d0 also installs; identified as the complete members_0b58d0 destructor.",
     "link_bindings": {
       "_vtable_members_0b58d0": {
         "va": 286055896,
-        "basis": "Retail vtable, cleanup routine or base destructor referenced by the complete destructor."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@conditional_destroy@4": {
         "va": 281901616,
-        "basis": "Retail vtable, cleanup routine or base destructor referenced by the complete destructor."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@destroy_base_of_members_0b58d0@4": {
         "va": 281920608,
-        "basis": "Retail vtable, cleanup routine or base destructor referenced by the complete destructor."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Complete indexed Campaign function at RVA 0xb58b0. Direct call at RVA 0x3dc5c8 in the published unit delete-uenum. It installs the vtable at RVA 0x7cddd8, which the published deleting destructor delete_members_0b58d0 also installs; identified as the complete members_0b58d0 destructor.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -1136,7 +1417,7 @@
     },
     "match": {
       "bytes_sha256": "223011b928bf50740afe77c9a67ed8b55841b759c0c8174e7c3a755805b94317",
-      "inputs_sha256": "8581f37356e013211eb45bcd3d3b8589ab579691f9750f0950c840bb51fb0459"
+      "inputs_sha256": "c5710fc1ebcb08f92938f8faa445df58c46323b0acf32c90a1c0247f9677ad55"
     }
   },
   {
@@ -1475,29 +1756,25 @@
     ],
     "rebuilt_symbol": "@delete_UObjectProperty@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors.obj src/campaign/classes/class_deleting_destructors.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors_71.obj src/campaign/classes/class_deleting_destructors.c",
     "identification": "Stock UObjectProperty UClass factory at RVA 0x3ec6a0 references the named placement constructor at RVA 0x3ec360. That constructor installs the vtable at RVA 0x7cdef8, whose slot 3 points to this deleting destructor at RVA 0xb5ab0. Both paths converge before the final RET 4.",
     "link_bindings": {
       "_vtable_UObjectProperty": {
         "va": 286056184,
-        "basis": "The placement constructor at RVA 0x3ec360 installs this same vtable at RVA 0x3ec37f."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@conditional_destroy@4": {
         "va": 281901616,
-        "basis": "Shared UObject helper checks the object index and destruction flag before dispatching virtual slot 9."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@destroy_base_UObjectProperty@4": {
         "va": 278616464,
-        "basis": "Second direct destruction call receives the same object, immediately before the release-flag test."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_engine_allocator": {
         "va": 287082656,
-        "basis": "Global allocator read on the conditional release path; slot 2 takes the original receiver."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "match": {
-      "bytes_sha256": "483c7223e3f51374e9b6c5cb97c5a3b76ed94ac9b3fbc69d095fd0fda1d8e646",
-      "inputs_sha256": "079466ffab976f0842e48d983529f8ce525378a369f0e0ce558d9d65f72fb023"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1506,6 +1783,66 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "483c7223e3f51374e9b6c5cb97c5a3b76ed94ac9b3fbc69d095fd0fda1d8e646",
+      "inputs_sha256": "59ae710346897dab28160e48c1d487d744ecefa97f970600d37e2d8a2bea0666"
+    }
+  },
+  {
+    "id": "u-static-mesh-rebuild-lighting-b5ae0",
+    "offset": 744160,
+    "size": 3,
+    "inputs": [
+      "src/campaign/mesh/static_mesh.cpp",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h"
+    ],
+    "rebuilt_symbol": "?RebuildLighting@UStaticMesh@@UAEXPAVAActor@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_mesh_71.obj src/campaign/mesh/static_mesh.cpp",
+    "identification": "UStaticMesh::RebuildLighting: a static mesh keeps no light maps.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "1d10894625976bca9d8906f3ecf1e766b94e9219ec3bf1c30e02feea5e18e45a",
+      "inputs_sha256": "aef776c1b9bab0a1cadaed9f342932bab5be24d50c1b12dc0f6e0d1990cc1e5b"
     }
   },
   {
@@ -1638,29 +1975,25 @@
     ],
     "rebuilt_symbol": "@delete_UArrayProperty@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors.obj src/campaign/classes/class_deleting_destructors.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors_71.obj src/campaign/classes/class_deleting_destructors.c",
     "identification": "Stock UArrayProperty UClass factory at RVA 0x3ecb60 references the named placement constructor at RVA 0x3ec450. That constructor installs the vtable at RVA 0x7cdfa8, whose slot 3 points to this deleting destructor at RVA 0xb5c20. Both paths converge before the final RET 4.",
     "link_bindings": {
       "_vtable_UArrayProperty": {
         "va": 286056360,
-        "basis": "The placement constructor at RVA 0x3ec450 installs this same vtable at RVA 0x3ec46f."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@conditional_destroy@4": {
         "va": 281901616,
-        "basis": "Shared UObject helper checks the object index and destruction flag before dispatching virtual slot 9."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@destroy_base_UArrayProperty@4": {
         "va": 278616464,
-        "basis": "Second direct destruction call receives the same object, immediately before the release-flag test."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_engine_allocator": {
         "va": 287082656,
-        "basis": "Global allocator read on the conditional release path; slot 2 takes the original receiver."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "match": {
-      "bytes_sha256": "9ee6ae4965bb0bac0421914ab9b5a65a877e4efb0600a6a3f6b891ccfca716e4",
-      "inputs_sha256": "1336263ec88a196c3f7ec87d3b0a94e049f28daed1f57a6d300cf1013e054974"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1669,6 +2002,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "9ee6ae4965bb0bac0421914ab9b5a65a877e4efb0600a6a3f6b891ccfca716e4",
+      "inputs_sha256": "8bf0fb483703ab4ebf3e38b889272ce84656f13b28938030202856194117b555"
     }
   },
   {
@@ -1801,29 +2138,25 @@
     ],
     "rebuilt_symbol": "@delete_UStructProperty@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors.obj src/campaign/classes/class_deleting_destructors.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors_71.obj src/campaign/classes/class_deleting_destructors.c",
     "identification": "Stock UStructProperty UClass factory at RVA 0x3ed320 references the named placement constructor at RVA 0x3ec4b0. That constructor installs the vtable at RVA 0x7ce058, whose slot 3 points to this deleting destructor at RVA 0xb5d50. Both paths converge before the final RET 4.",
     "link_bindings": {
       "_vtable_UStructProperty": {
         "va": 286056536,
-        "basis": "The placement constructor at RVA 0x3ec4b0 installs this same vtable at RVA 0x3ec4cf."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@conditional_destroy@4": {
         "va": 281901616,
-        "basis": "Shared UObject helper checks the object index and destruction flag before dispatching virtual slot 9."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@destroy_base_UStructProperty@4": {
         "va": 278616464,
-        "basis": "Second direct destruction call receives the same object, immediately before the release-flag test."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_engine_allocator": {
         "va": 287082656,
-        "basis": "Global allocator read on the conditional release path; slot 2 takes the original receiver."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "match": {
-      "bytes_sha256": "f33a07c160a76ad26202393f4ebac596b4fc5612134a57c3f84eb5c48dbece2d",
-      "inputs_sha256": "b46e564a31ced3af1f0b613f386578cb32ad12f3590c3155b823dfc869609467"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1832,6 +2165,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f33a07c160a76ad26202393f4ebac596b4fc5612134a57c3f84eb5c48dbece2d",
+      "inputs_sha256": "db59d861809be771dcf72b7ad5573df157bc0a8c5ded9302f5dc888e7a081967"
     }
   },
   {
@@ -1952,28 +2289,29 @@
   },
   {
     "id": "array-release-0b6120",
-    "size": 43,
     "offset": 745760,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r0b6120@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "6eebcc9962c5e427bd153fd7b928425642eea5fe9ae49b2da92d45e3a0068918"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1982,32 +2320,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "68466e45d996e8f62d29d5dc715636f7bc87ad2f342a0979ac91fc3fcde25fbc"
     }
   },
   {
     "id": "array-release-0b6200",
-    "size": 43,
     "offset": 745984,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r0b6200@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "ee5c751b0c21090ace77108eded99a7ef52d07db04b0a577d89101a88d69755d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2016,32 +2359,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "34bee5fcefbac44bec52b1ef1c5a4d5042b92a5e8927c7fbaf499f47378a9938"
     }
   },
   {
     "id": "array-release-0b6240",
-    "size": 43,
     "offset": 746048,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r0b6240@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "3b9fb6e09f8c785ab729e74e16f3440f7da8fb1a3bf692b34e9ff577007595f7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2050,32 +2398,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "1a3500c4e85d26def61d130fbe12336793f71d75aae23ea564c432246144d6bc"
     }
   },
   {
     "id": "array-release-0b6290",
-    "size": 43,
     "offset": 746128,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r0b6290@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "d88fc44b46cc3c0bdb50da798db89a9a794fb4284332681a14a71e85612adc95"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2084,6 +2437,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "26df7a9f923a772cfec48d83680e2d4183096854bf3286be28b0aabbbe1a5203"
     }
   },
   {
@@ -2190,28 +2547,29 @@
   },
   {
     "id": "array-release-0b6410",
-    "size": 43,
     "offset": 746512,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r0b6410@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "8cddad7f3350c426ac40dd177086453e776a43c3a00b69011283592b2416e5dd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2220,6 +2578,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "6a36222e8b53e156ebf4de33570c83ddd33fc60bff0c98a64bcc9d9f671be04c"
     }
   },
   {
@@ -2346,6 +2708,68 @@
     }
   },
   {
+    "id": "operator-write-b6ab0",
+    "offset": 748208,
+    "size": 136,
+    "inputs": [
+      "src/campaign/mesh/static_mesh.cpp",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h"
+    ],
+    "rebuilt_symbol": "??6@YAAAVFArchive@@AAV0@AAUFStaticMeshTriangle@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_mesh_71.obj src/campaign/mesh/static_mesh.cpp",
+    "identification": "operator<<: stores one triangle.",
+    "link_bindings": {
+      "??6@YAAAVFArchive@@AAV0@AAUFStaticMeshVertex@@@Z": {
+        "va": 278620144,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "a1be5b4c9e6363f363baae5787358e3adb2f00ffa19d6387a78a9d504ffc105b",
+      "inputs_sha256": "5bdd14751f2e1ae09bdabfbb9983c5e96126e95500158f7b6b36d6b0be96cebc"
+    }
+  },
+  {
     "id": "campaign-leaf-0b6b40",
     "offset": 748352,
     "size": 41,
@@ -2368,6 +2792,62 @@
     "match": {
       "bytes_sha256": "f34c120f806cd14a8251a4458988ef25ad7cda710022b612e05c881335af9a58",
       "inputs_sha256": "99d44cbaa7f2fc27d1adc5b4328dbc61e55dd05636e3fc9f2bc25b20d171ff98"
+    }
+  },
+  {
+    "id": "operator-write-b6b70",
+    "offset": 748400,
+    "size": 133,
+    "inputs": [
+      "src/campaign/mesh/static_mesh.cpp",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h"
+    ],
+    "rebuilt_symbol": "??6@YAAAVFArchive@@AAV0@AAUFStaticMeshSection@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_mesh_71.obj src/campaign/mesh/static_mesh.cpp",
+    "identification": "operator<<: stores one triangle.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "c66cf626a1f04d04174994c98683435a3956c8759b64f6906b529db40467663e",
+      "inputs_sha256": "52f518f78b05f7bb5f6f2b059cc9eae8d542bd927a45e2c012864cd8fc3d6432"
     }
   },
   {
@@ -2409,29 +2889,53 @@
     }
   },
   {
-    "id": "array-release-0b6e40",
-    "size": 43,
-    "offset": 749120,
+    "id": "ts-array-add-b6e00",
+    "offset": 749056,
+    "size": 27,
     "inputs": [
-      "src/campaign/containers/array_release.cpp",
-      "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/mesh/static_mesh.cpp",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h"
     ],
-    "rebuilt_symbol": "@array_release_r0b6e40@4",
+    "rebuilt_symbol": "?Add@?$TSArray@G@@QAEHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_mesh_71.obj src/campaign/mesh/static_mesh.cpp",
+    "identification": "TSArray::Add: These change the number of elements and construct nothing.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+      "?Realloc@FSArray@@QAEXH@Z": {
+        "va": 281850816,
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "346dc26ed458ad824f652271bb580819109de779b2d5d3b197c252b77db22e24"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2440,32 +2944,76 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b9463294caaa7c6d3a05e85aeff36681fc55c8826880a4ea0e3b552c68d775c8",
+      "inputs_sha256": "682e4ac7ba457ff73a2402bac9499ab38f2d01c885005f9f29d387ce2d9c1796"
+    }
+  },
+  {
+    "id": "array-release-0b6e40",
+    "offset": 749120,
+    "size": 43,
+    "inputs": [
+      "src/campaign/containers/array_release.cpp",
+      "src/campaign_array_object.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "@array_release_r0b6e40@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
+    "link_bindings": {
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "b3cfc5000e1b80ce4fd4e4d1d006491abe4c9823a1014775144101c70b85dde5"
     }
   },
   {
     "id": "array-release-0b6e80",
-    "size": 43,
     "offset": 749184,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r0b6e80@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "34fea20987b434c4dfdc94f2361a3ed2d836429dfdfc551c125345acf79195a2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2474,32 +3022,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "163a1fe42eeebbc5d9fd9f97e631880b0b9901b9fd4644ab7bfe74a6b587560c"
     }
   },
   {
     "id": "array-release-0b6eb0",
-    "size": 43,
     "offset": 749232,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r0b6eb0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "16efc6e0c9e40e284a802a57586175c031c3a0c56753269c4f2baa5a987d785e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2508,32 +3061,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "7623857acb50d3eb161bcf40f4e1739ee6e8d63926276733d9916202adbeb22e"
     }
   },
   {
     "id": "array-release-0b6ee0",
-    "size": 43,
     "offset": 749280,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r0b6ee0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "88ad302706d918e819a74155ab637ca10b723140f763bcfb005c799b86ef4cb5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2542,32 +3100,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "c2c8cf2def43c4969eadf8c0d1ff6c28d12168654d578283725edde16cca1bd0"
     }
   },
   {
     "id": "array-release-0b6f20",
-    "size": 43,
     "offset": 749344,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r0b6f20@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "27693a7278082de4d2af3d59cf1fdd07af49bfbc172af359f575f54ff093bc6d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2576,6 +3139,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "932fbdb28d41ed20e1112b51284d4f511d00d2e545a33bb722cba9d82921cef7"
     }
   },
   {
@@ -2617,29 +3184,86 @@
     }
   },
   {
+    "id": "t-array-operator-b7000",
+    "offset": 749568,
+    "size": 17,
+    "inputs": [
+      "src/campaign/static_mesh/static_mesh.cpp",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h"
+    ],
+    "rebuilt_symbol": "??R?$TArray@UFStaticMeshTriangle@@@@QAEAAUFStaticMeshTriangle@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_mesh_71.obj src/campaign/static_mesh/static_mesh.cpp",
+    "identification": "TArray<FStaticMeshTriangle>::operator(), template in core/containers.h: one of the triangles of 0x84 bytes that UStaticMesh keeps.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "d33449f2b7947818a0e322a9e493c4c0212148612536b9302c5cf916fd52ebdc",
+      "inputs_sha256": "b8210889ba9090c347b0ad71e843fe5cde0c1b6cf800c4e5967b75299a5001a5"
+    }
+  },
+  {
     "id": "array-release-0b7030",
-    "size": 43,
     "offset": 749616,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r0b7030@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "169d4ec7d4724ebeaf66c7e697955af20d876469ab6cb411a78594ccade7cb1d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2648,6 +3272,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "ea1d89369c68eb3140b0455ffaed5336a9435d86649007c6c1c156e367659d63"
     }
   },
   {
@@ -2678,28 +3306,29 @@
   },
   {
     "id": "array-release-0b7110",
-    "size": 43,
     "offset": 749840,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r0b7110@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "88aecfc9a0e625c431cfca121ac99d13434352be99983238b64cb972167971d0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2708,6 +3337,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "0cfcb54703db6ee4a1659e59ac3a626210e877dfd3b10e10a4ed6c5c4b32ad1e"
     }
   },
   {
@@ -2969,17 +3602,48 @@
     }
   },
   {
-    "id": "campaign-leaf-0b7a00",
-    "offset": 752128,
-    "size": 16,
-    "rebuilt_symbol": "?Unk_109b7a00@UnkType_109b7a00@@QAEXXZ",
+    "id": "u-static-mesh-update-material-flags-b77b0",
+    "offset": 751536,
+    "size": 136,
     "inputs": [
-      "src/campaign/static_mesh/static_mesh.cpp",
-      "src/campaign/core/allocator_global.h"
+      "src/campaign/mesh/static_mesh.cpp",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h"
     ],
+    "rebuilt_symbol": "?UpdateMaterialFlags@UStaticMesh@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/static_mesh.obj src/campaign/static_mesh/static_mesh.cpp",
-    "identification": "Method at VA 0x109b7a00: calls the method at VA 0x10cd6ae0 and then the method at VA 0x109b77b0 on the same object. The class and method names are invented; the addresses are the binary's.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_mesh_71.obj src/campaign/mesh/static_mesh.cpp",
+    "identification": "UStaticMesh::UpdateMaterialFlags: notes what the materials do. A section without one counts as opaque.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -2988,19 +3652,255 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     },
+    "match": {
+      "bytes_sha256": "6ca61c755f2648c2d3a4d584a13a623630d163758fbcf0eb3a9af9c4ba27c600",
+      "inputs_sha256": "fffb10968674c5278db5eaad671d6868cfa14e3b1e43c2aa9d7f5b96df0438a7"
+    }
+  },
+  {
+    "id": "u-static-mesh-get-render-bounding-sphere-b7840",
+    "offset": 751680,
+    "size": 40,
+    "inputs": [
+      "src/campaign/mesh/static_mesh.cpp",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h"
+    ],
+    "rebuilt_symbol": "?GetRenderBoundingSphere@UStaticMesh@@UAE?AUFSphere@@PBVAActor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_mesh_71.obj src/campaign/mesh/static_mesh.cpp",
+    "identification": "UStaticMesh::GetRenderBoundingSphere: the sphere of the mesh itself.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5169579efda4045f435da2b71f81b8fb807718f62bdb8266dd6bbbab173c1873",
+      "inputs_sha256": "620ad9c1074253ee41648c7804d00a426a0179bd4067cce5585ef826fc1e2257"
+    }
+  },
+  {
+    "id": "u-static-mesh-get-encroach-extent-b7940",
+    "offset": 751936,
+    "size": 81,
+    "inputs": [
+      "src/campaign/mesh/static_mesh.cpp",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h"
+    ],
+    "rebuilt_symbol": "?GetEncroachExtent@UStaticMesh@@UAE?AUFVector@@PAVAActor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_mesh_71.obj src/campaign/mesh/static_mesh.cpp",
+    "identification": "UStaticMesh::GetEncroachExtent: half the size of the box that collides.",
     "link_bindings": {
-      "?Unk_10cd6ae0@UnkType_109b7a00@@QAEXXZ": {
-        "va": 281897696,
-        "basis": "Call or jump at +0x4 of ?Unk_109b7a00@UnkType_109b7a00@@QAEXXZ; the retail operand gives VA 0x10cd6ae0 (file offset 0x3d6ae0), a function entry in the function map."
-      },
-      "?Unk_109b77b0@UnkType_109b7a00@@QAEXXZ": {
-        "va": 278624176,
-        "basis": "Call or jump at +0xc of ?Unk_109b7a00@UnkType_109b7a00@@QAEXXZ; the retail operand gives VA 0x109b77b0 (file offset 0xb77b0), a function entry in the function map."
+      "__real@3f000000": {
+        "va": 285985376,
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "bbbad01f81ff8a1ec4e6b2c13a88ed66e168e7b901aaef6c6bfd22270eeff639",
+      "inputs_sha256": "6923dce9d3fe13b568efc8d39854b37471ee8a6e02cac08715ca55acefbc25cf"
+    }
+  },
+  {
+    "id": "u-static-mesh-get-encroach-center-b79a0",
+    "offset": 752032,
+    "size": 40,
+    "inputs": [
+      "src/campaign/mesh/static_mesh.cpp",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h"
+    ],
+    "rebuilt_symbol": "?GetEncroachCenter@UStaticMesh@@UAE?AUFVector@@PAVAActor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_mesh_71.obj src/campaign/mesh/static_mesh.cpp",
+    "identification": "UStaticMesh::GetEncroachCenter: the middle of the box that collides.",
+    "link_bindings": {
+      "?GetCenter@FBox@@QBE?AUFVector@@XZ": {
+        "va": 278423824,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "3ade1b28f1b35e9c686811ab4b2e1ab0f7bc79fd65ef8c8470d5308bccaddb65",
+      "inputs_sha256": "cd683e27445858a17130157edabf5d1b5af3ead19b2f71ddb73908e9e50a00f9"
+    }
+  },
+  {
+    "id": "campaign-leaf-0b7a00",
+    "offset": 752128,
+    "size": 16,
+    "inputs": [
+      "src/campaign/static_mesh/static_mesh.cpp",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h"
+    ],
+    "rebuilt_symbol": "?PostEditChange@UStaticMesh@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/static_mesh_71.obj src/campaign/static_mesh/static_mesh.cpp",
+    "identification": "UStaticMesh::PostEditChange: the editor may have changed a material.",
+    "link_bindings": {
+      "?PostEditChange@UObject@@UAEXXZ": {
+        "va": 281897696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateMaterialFlags@UStaticMesh@@QAEXXZ": {
+        "va": 278624176,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
     },
     "match": {
       "bytes_sha256": "a0ecca35bdbc1aef08b3d861aa810be49c4e9a7026212efc451b4b3d8e862589",
-      "inputs_sha256": "5420355d9fdc2237a1ae238a1f6a1c6af22f71003fbd8ddff7d26c5970c9cf0c"
+      "inputs_sha256": "3e6fa5ba1091904e16c0826da1b9fe62c562e2253d001ec4b11544732db59107"
     }
   },
   {
@@ -3621,37 +4521,38 @@
   },
   {
     "id": "array-remove-0b8410",
-    "size": 138,
     "offset": 754704,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7cddbc@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7cddbc@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0xb8410, including RET. Incoming transfer decoded within analyzed function code at RVA 0xbfd1b, 0xbfec3, 0x1322fb. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7cddbc": {
         "va": 286055868,
-        "basis": "UTF-16 allocation label 'FArray::DWORD' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0xb8410, including RET. Incoming transfer decoded within analyzed function code at RVA 0xbfd1b, 0xbfec3, 0x1322fb. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "3efd584f7a4b784c1fa5c7affa530bb128f819ee1990c01a73c4593295e9a77b",
-      "inputs_sha256": "a42bcb9d96b27baf84e33f574f9420d685a399b15793302f19ac88e0efa97dac"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3660,6 +4561,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "3efd584f7a4b784c1fa5c7affa530bb128f819ee1990c01a73c4593295e9a77b",
+      "inputs_sha256": "0eff6a4fd8e67f1600ff0c543f3af872ea8cd4e593c9b665323b8850bbb59e20"
     }
   },
   {
@@ -3879,37 +4784,38 @@
   },
   {
     "id": "array-remove-0b85e0",
-    "size": 138,
     "offset": 755168,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0xb85e0, including RET. Incoming transfer decoded within analyzed function code at RVA 0xc00ae, 0xc0f96. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "1d85ab3495eaa68ebe5564ddc6517bcbd5c6513382b09cc9c45a5731a8fc9a87",
-      "inputs_sha256": "e66b0c8586803f80dd6462b9165f2ab342a7f494bce8ab41e14679c546382603"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3918,6 +4824,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "1d85ab3495eaa68ebe5564ddc6517bcbd5c6513382b09cc9c45a5731a8fc9a87",
+      "inputs_sha256": "ee072fb208e57e0da9f65fbcad0a067bd0e9fc3f1af0bd7be92ca818b6735dd7"
     }
   },
   {
@@ -4069,6 +4979,68 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "u-static-mesh-get-collision-bounding-box-b8bf0",
+    "offset": 756720,
+    "size": 48,
+    "inputs": [
+      "src/campaign/mesh/static_mesh.cpp",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h"
+    ],
+    "rebuilt_symbol": "?GetCollisionBoundingBox@UStaticMesh@@UAE?AUFBox@@PBVAActor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_mesh_71.obj src/campaign/mesh/static_mesh.cpp",
+    "identification": "UStaticMesh::GetCollisionBoundingBox: the box of the mesh, moved to where the actor stands.",
+    "link_bindings": {
+      "?TransformBy@FBox@@QBE?AU1@ABUFMatrix@@@Z": {
+        "va": 278466016,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "812e8128d1d6551aa38c7a5af07e63c62e0c341d2df1f6164541d55c9dcb1285",
+      "inputs_sha256": "d1a80e2194f90cede84408eed68ad9f1763b7e8a3db5922ec34a5c09bf98b14b"
     }
   },
   {
@@ -4542,37 +5514,38 @@
   },
   {
     "id": "array-remove-0beb60",
-    "size": 138,
     "offset": 781152,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0xbeb60, including RET. Incoming transfer decoded within analyzed function code at RVA 0xc0beb, 0xc0d4b, 0xc1990. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "23e3adbc33fb50ca29964f1a788ba335dce76eca1bbe11d318966f7715cfb0b8",
-      "inputs_sha256": "14ea6fa6c3ad11752f66a3d51eea7e1633884dee7b2a45baaf8287c8af55166a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4581,41 +5554,46 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "23e3adbc33fb50ca29964f1a788ba335dce76eca1bbe11d318966f7715cfb0b8",
+      "inputs_sha256": "34d61fda7999715b925a6939fb4fc0527eaf4a26cfc197b1d554d3f77466546c"
     }
   },
   {
     "id": "array-remove-0bebf0",
-    "size": 138,
     "offset": 781296,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0xbebf0, including RET. Incoming transfer decoded within analyzed function code at RVA 0xc19cb. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "9742fc0a90322958f69487a714883ad399b7665917c88392afb34b207178131d",
-      "inputs_sha256": "8d0a6ea019e804ec34fbbb1ab6bdbee8536f3734c322385b972b5ea761c37655"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4624,6 +5602,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "9742fc0a90322958f69487a714883ad399b7665917c88392afb34b207178131d",
+      "inputs_sha256": "e6203adf568e0e3731fb3bd64dae3177415bc73d3ef5d41e46fa15aa30bf5209"
     }
   },
   {
@@ -4665,37 +5647,38 @@
   },
   {
     "id": "array-remove-0becd0",
-    "size": 138,
     "offset": 781520,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0xbecd0, including RET. Incoming transfer decoded within analyzed function code at RVA 0xc0c2b, 0xc2d63. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "5986d34d893f2e1e40a2acf7c0a0389ab0f5d43b4744f2f7f3777d81e15b76f9",
-      "inputs_sha256": "1d721622123f45f02bd05a3f883d623f62ef746807db1d8338453b743b57b76d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4704,41 +5687,46 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5986d34d893f2e1e40a2acf7c0a0389ab0f5d43b4744f2f7f3777d81e15b76f9",
+      "inputs_sha256": "aa76a9e8066fed57b1360eb9a91801519bda95adb3a764e7e4c8b21746a93604"
     }
   },
   {
     "id": "array-remove-0bed60",
-    "size": 138,
     "offset": 781664,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0xbed60, including RET. Incoming transfer decoded within analyzed function code at RVA 0xc0ccb, 0xc133c, 0xc323a. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "036d8911bc07fca02e8c962ab483188e65f57e566af28ae9ef2e69ccfd8cd760",
-      "inputs_sha256": "a667fd13eb98ee675235c454c830c21bef2215d5fe27ea195d4bfb240c7eca64"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4747,41 +5735,46 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "036d8911bc07fca02e8c962ab483188e65f57e566af28ae9ef2e69ccfd8cd760",
+      "inputs_sha256": "2fc9a50bb95122bdb13e44079370706b5dcb6b6994f6dfae84aea3d45bbfe8cb"
     }
   },
   {
     "id": "array-remove-0bedf0",
-    "size": 138,
     "offset": 781808,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0xbedf0, including RET. Incoming transfer decoded within analyzed function code at RVA 0xc0d0b, 0xc1938, 0xc1d28. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "ff378597b83a736d22b29601c359235b615935681003f770940838183dc3754f",
-      "inputs_sha256": "cf393ce2184e836f3c1db7c000ff13a973305fdb7bac25628e6c488156561db2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4790,6 +5783,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "ff378597b83a736d22b29601c359235b615935681003f770940838183dc3754f",
+      "inputs_sha256": "eac0167ea11df5f166dd8f5c4cf50ea618ee5c42f7a76af95d5654065afe5492"
     }
   },
   {
@@ -4947,6 +5944,72 @@
     }
   },
   {
+    "id": "6-g-yaaavf-archive-aav0-aav-ts-array-g-z-bf070",
+    "offset": 782448,
+    "size": 75,
+    "inputs": [
+      "src/campaign/mesh/static_mesh.cpp",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h"
+    ],
+    "rebuilt_symbol": "??$?6G@@YAAAVFArchive@@AAV0@AAV?$TSArray@G@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_mesh_71.obj src/campaign/mesh/static_mesh.cpp",
+    "identification": "operator<< for a TSArray<_WORD>, template in core/array_archive.h: stores the number and then all elements in one piece. The operators of UStaticMesh call it for their triangle lists.",
+    "link_bindings": {
+      "??6@YAAAVFArchive@@AAV0@AAUFCompactIndex@@@Z": {
+        "va": 281903280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Realloc@FSArray@@QAEXH@Z": {
+        "va": 281850816,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "aebc25e955e5258cd4d2bfc215dac948c2fbfb99fc170598f3a8470df4b6d4b9",
+      "inputs_sha256": "34d9afb354710b4f3274c8ea632b604696fbcd73755360cd08ed839602c90c1e"
+    }
+  },
+  {
     "id": "fsarray-cleanup-0bf0c0",
     "size": 49,
     "offset": 782528,
@@ -5094,37 +6157,38 @@
   },
   {
     "id": "array-remove-0bf190",
-    "size": 138,
     "offset": 782736,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0xbf190, including RET. Incoming transfer decoded within analyzed function code at RVA 0xc0e2b, 0xc43d7. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "6442ba4b1eaffe3483dfd16f21f1894fb2f73ca71a8acaa1344799a15e355bd0",
-      "inputs_sha256": "2c64b5e0883ae5ac2607cc5b31ca8c5e0b5bcdec9fd1304feb841bf8d6ea6ee8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5133,6 +6197,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "6442ba4b1eaffe3483dfd16f21f1894fb2f73ca71a8acaa1344799a15e355bd0",
+      "inputs_sha256": "179cdcf0f52b28005b620b2bcc9987f1ed7f6a3aa81fbc731cb01e5a816c4a08"
     }
   },
   {
@@ -5250,37 +6318,38 @@
   },
   {
     "id": "array-remove-0bf310",
-    "size": 138,
     "offset": 783120,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0xbf310, including RET. Incoming transfer decoded within analyzed function code at RVA 0xc0ecb, 0xc4553, 0xc457e. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "5e53c4059621ee70ec7099d44fbb6e0823669970375bb60dd96443693bb60430",
-      "inputs_sha256": "12921c80a44dbceb56b65c5cebe486412766f7d32835e8e6a43b5a4c30b6e678"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5289,41 +6358,46 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5e53c4059621ee70ec7099d44fbb6e0823669970375bb60dd96443693bb60430",
+      "inputs_sha256": "29e42f5e2990ce3fcecf614dad9b55e05a7ac9d0104b35d277c7b0e68b5082c5"
     }
   },
   {
     "id": "array-remove-0bf3a0",
-    "size": 138,
     "offset": 783264,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0xbf3a0, including RET. Incoming transfer decoded within analyzed function code at RVA 0xc008e. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "b7eda4357fae9c2d759af154d3b723d13760d7247e92feee864f0dd0b8fd6d43",
-      "inputs_sha256": "f701398545190bb845c088727391aa2d05c0d19c333da2b65cdacb752180a00e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5332,6 +6406,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b7eda4357fae9c2d759af154d3b723d13760d7247e92feee864f0dd0b8fd6d43",
+      "inputs_sha256": "698114e24c4657b03490595a7d8c08dbdf96237caeba50049dc5e958a69094bb"
     }
   },
   {
@@ -5443,37 +6521,38 @@
   },
   {
     "id": "array-remove-0bf4e0",
-    "size": 138,
     "offset": 783584,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0xbf4e0, including RET. Incoming transfer decoded within analyzed function code at RVA 0xc6229. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "9c99d236407962e2d15e7141c777dffc4c986b15a2698107eac70b56e6ae298d",
-      "inputs_sha256": "8a2d7c0841fa30abb567321588e2ed78766f27468853c0c9cf86f560c2f17921"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5482,6 +6561,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "9c99d236407962e2d15e7141c777dffc4c986b15a2698107eac70b56e6ae298d",
+      "inputs_sha256": "26eabc8527f53405208ea47dda088344b88ec7856e19b6951fc2745566984f54"
     }
   },
   {
@@ -5522,37 +6605,38 @@
   },
   {
     "id": "array-remove-0bf5b0",
-    "size": 138,
     "offset": 783792,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0xbf5b0, including RET. Incoming transfer decoded within analyzed function code at RVA 0xc11fc. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "694e1f65cc56ef4997828bdb845bace839fc37e8ae5d07fdf907d69ab4a32f69",
-      "inputs_sha256": "e4877bd8f1d5eb61380eab889258883e418c8f883f33ba8f74c609d1bc8a330a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5561,6 +6645,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "694e1f65cc56ef4997828bdb845bace839fc37e8ae5d07fdf907d69ab4a32f69",
+      "inputs_sha256": "f6a02f5fc9b75f92a3c9a81bb1d4ba45283867278fe6677a90716ada06830067"
     }
   },
   {
@@ -6033,6 +7121,76 @@
     }
   },
   {
+    "id": "operator-write-bfc10",
+    "offset": 785424,
+    "size": 151,
+    "inputs": [
+      "src/campaign/mesh/static_mesh.cpp",
+      "src/campaign/mesh/static_mesh.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h"
+    ],
+    "rebuilt_symbol": "??6@YAAAVFArchive@@AAV0@AAUFStaticMeshTreeNode@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_mesh_71.obj src/campaign/mesh/static_mesh.cpp",
+    "identification": "operator<<: stores one triangle.",
+    "link_bindings": {
+      "??6@YAAAVFArchive@@AAV0@AAUFCompactIndex@@@Z": {
+        "va": 281903280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Realloc@FSArray@@QAEXH@Z": {
+        "va": 281850816,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAUFBox@@@Z": {
+        "va": 278340848,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "0110cc6fc51e7887276a6723bf31a61d4648874ba566ce78a28597be8d6109d4",
+      "inputs_sha256": "c508ab80b1ab8cb1c2a34345207e0ec80f5ddbe3a913f4ab97708c94a5d1b57c"
+    }
+  },
+  {
     "id": "campaign-leaf-0bfcb0",
     "offset": 785584,
     "size": 86,
@@ -6073,33 +7231,34 @@
   },
   {
     "id": "array-destroy-0bfd10",
-    "size": 56,
     "offset": 785680,
-    "rebuilt_symbol": "??$Empty@$1?array_tag_7cddbc@@3QBGB$03@Array@@QAEXXZ",
+    "size": 56,
     "inputs": [
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
-      "src/campaign_globals.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy.obj src/campaign/containers/array_destroy.cpp",
+    "rebuilt_symbol": "??$Empty@$1?array_tag_7cddbc@@3QBGB$03@Array@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy_71.obj src/campaign/containers/array_destroy.cpp",
+    "identification": "Default Ghidra analysis independently identified the isolated range [0x2f4700, 0x2f4738). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0xb8410. Removes every element with stride 4 and releases remaining storage.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator used by the recovered FArray removal and release functions."
-      },
       "??$Remove@$1?array_tag_7cddbc@@3QBGB@Array@@QAEXHHH@Z": {
         "va": 278627344,
-        "basis": "Direct call to the independently compiled Array::Remove<Tag> specialization in array-remove-0b8410. The call passes index zero, the current count and element size 4."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra analysis independently identified the isolated range [0xbfd10, 0xbfd48). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0xb8410. Removes every element with stride 4 and releases remaining storage.",
-    "match": {
-      "bytes_sha256": "083c958b94dff6f20c59984f97d3feedc3d2d1b157ccd5cc2b59e870dffe2d06",
-      "inputs_sha256": "92561d43da5d6b6faf4651851d8573ef9fe25ba886798d6aa4757aaac9c46f43"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6108,6 +7267,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "083c958b94dff6f20c59984f97d3feedc3d2d1b157ccd5cc2b59e870dffe2d06",
+      "inputs_sha256": "7f1fa43c003ce90a9b77c0a548bcf9b8b4b56a6aa6e00a6d777be63a279fe682"
     }
   },
   {

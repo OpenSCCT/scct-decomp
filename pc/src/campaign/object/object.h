@@ -27,6 +27,7 @@ enum ELoadFlags {
     LOAD_NoFail = 0x0001,       // unproved
     LOAD_NoWarn = 0x0002,
     LOAD_Throw  = 0x0008,       // unproved
+    LOAD_Verify = 0x0010,       // only whether the object exists
     LOAD_Quiet  = 0x2000
 };
 
@@ -103,10 +104,11 @@ public:
     // Defined in line where a class or a state frame is complete.
     UBOOL IsA(UClass *SomeBase) const;              // class.h
     UBOOL IsIn(UObject *SomeOuter) const;           // unproved
-    UBOOL IsProbing(FName ProbeName) const;         // unproved
+    UBOOL IsProbing(FName ProbeName) const;         // script/script_frame.h
 
     // Script functions and states.
-    UBOOL IsInState(FName StateName) const;
+    UBOOL IsInState(const FName &StateName) const;                              // 0x3d72b0
+    FName GetStateName() const;                                                 // 0x3ee180
     UObject *FindObjectField(FName InName, UBOOL Global = 0);
     UFunction *FindFunction(FName InName, UBOOL Global = 0);
     UFunction *FindFunctionChecked(FName InName, UBOOL Global = 0);
@@ -120,6 +122,7 @@ public:
     void ConditionalRegister();
     void ConditionalPostLoad();
     void ConditionalShutdownAfterError();
+    UBOOL IsValid();                                // 0x3d79c0: whether it is an entry of GObjObjects
     void AddObject(INT InIndex);
     void HashObject();
     void UnhashObject(INT OuterIndex);
@@ -133,9 +136,8 @@ public:
 
     // All objects.
     static UBOOL GetInitialized() { return GObjInitialized; }
-    static UObject *GetTransientPackage() { return GObjTransientPkg; }
+    static UObject *GetTransientPackage();                      // 0x3d6fb0, always a call
     static UObject *GetIndexedObject(INT Index);
-    static UBOOL IsValid(UObject *Object);
     static void StaticInit();
     static void StaticExit();
     static void StaticShutdownAfterError();
@@ -147,8 +149,10 @@ public:
     static UObject *StaticAllocateObject(UClass *ObjectClass, UObject *InOuter, FName InName = NAME_None,
                                          DWORD SetFlags = 0, UObject *Template = 0, FOutputDevice *Error = GError,
                                          UObject *Ptr = 0, UObject *SuperObject = 0);
+    // 0x3e0700. Allocates an object and runs the constructor of its class.
     static UObject *StaticConstructObject(UClass *ObjectClass, UObject *InOuter, FName InName = NAME_None,
-                                          DWORD SetFlags = 0, UObject *Template = 0, FOutputDevice *Error = GError);
+                                          DWORD SetFlags = 0, UObject *Template = 0, FOutputDevice *Error = GError,
+                                          UObject *SuperObject = 0);
     static UObject *StaticLoadObject(UClass *ObjectClass, UObject *InOuter, const TCHAR *InName, const TCHAR *Filename,
                                      DWORD LoadFlags, void *Sandbox);
     static UClass *StaticLoadClass(UClass *BaseClass, UObject *InOuter, const TCHAR *InName, const TCHAR *Filename,

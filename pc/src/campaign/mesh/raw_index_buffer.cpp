@@ -26,7 +26,7 @@ void FRawIndexBuffer::GetContents(void *Dest)
 // FRawIndexBuffer::FRawIndexBuffer
 FRawIndexBuffer::FRawIndexBuffer()
 {
-    CacheId = MakeCacheID(CID_RawIndexBuffer);
+    CacheId = MakeCacheID(GNextStaticMeshCacheId, CID_RawIndexBuffer);
     Revision = 0;
     unk_24 = 0;
     unk_28 = 0;

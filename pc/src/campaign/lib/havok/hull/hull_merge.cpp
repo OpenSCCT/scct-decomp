@@ -2,6 +2,13 @@
 #include "hull_merge.h"
 #include "quick_sort.h"
 
+// hkHullBridge::hasSameEnds: do both lines join the same points? The name is invented.
+hkBool hkHullBridge::hasSameEnds(const hkHullBridge& other) const
+{
+    return m_first->m_vertex == other.m_first->m_vertex
+        && m_second->m_vertex == other.m_second->m_vertex && m_turn == other.m_turn;
+}
+
 // hkIsHullAngleBefore: the order of edges by their angles. The name is invented.
 hkBool hkIsHullAngleBefore(const hkHullEdgeAngle& a, const hkHullEdgeAngle& b)
 {
@@ -183,9 +190,19 @@ void hkFindHullSteps(hkHullTopology& first, hkHullTopology& second, hkArray<hkHu
     steps.clear();
 }
 
-template class hkArray<hkHullBridge>;
-template class hkArray<hkHullStep>;
-template class hkArray<hkHullEdgeAngle>;
+template void hkSwap(hkHullEdge*& a, hkHullEdge*& b);
+template void hkSwap(int& a, int& b);
+template void hkArray<hkHullBridge>::pushBack(const hkHullBridge& value);
+template void hkArray<hkHullStep>::setSize(int numElements);
+template hkArray<hkHullStep>::~hkArray();
+template hkHullStep* hkArray<hkHullStep>::expandBy(int numElements);
+template void hkArray<hkHullEdgeAngle>::copy(hkHullEdgeAngle* to, const hkHullEdgeAngle* from,
+                                             int numElements);
+template void hkArray<hkHullEdgeAngle>::pushBack(const hkHullEdgeAngle& value);
+template void hkArray<hkHullEdgeAngle>::setSize(int numElements);
+template hkHullEdgeAngle* hkArray<hkHullEdgeAngle>::expandBy(int numElements);
+template hkArray<hkHullEdgeAngle>&
+hkArray<hkHullEdgeAngle>::operator=(const hkArray<hkHullEdgeAngle>& other);
 template class hkArray<hkUint16>;
 template class hkArray<hkHullEdge*>;
 template class hkInlineArray<hkHullBridge, 16>;

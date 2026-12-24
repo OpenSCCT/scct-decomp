@@ -1,4 +1,5 @@
-// component_descriptions.cpp -- what the base classes of the vehicle parts give their class descriptions
+// component_descriptions.cpp -- what the base classes of the vehicle parts give their class
+// descriptions
 #include "../cinfo_functions.h"
 #include "vehicle.h"
 #include "vehicle_classes.h"
@@ -91,7 +92,8 @@ const hkClass* hkWheelsComponent::getClass() const
 // The functions of hkWheelsComponent in its class description.
 template struct hkCinfoFunctionsOf<hkWheelsComponent>;
 
-// hkChassisComponent::Cinfo::Cinfo: the values a new construction record has, a chassis of 1000 kilograms.
+// hkChassisComponent::Cinfo::Cinfo: the values a new construction record has, a chassis of 1000
+// kilograms.
 hkChassisComponent::Cinfo::Cinfo()
 {
     m_coordinateSystem = hkChassisCoordinateSystem(CCS_Z_UP_POS_X_RIGHT_POS_Y_FORWARD);

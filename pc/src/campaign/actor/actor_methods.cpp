@@ -1,9 +1,11 @@
 // actor_methods.cpp -- AActor methods the script natives call
-#include "../script/script_frame_partial.h"
-#include "../../unreal_math.h"
-#include "../core/containers_partial.h"
-#include "actor_partial.h"
-#include "../engine/engine_classes.h"
+#include "../script/script_frame.h"
+#include "../math/core_math.h"
+#include "../core/containers.h"
+#include "actor.h"
+#include "../engine/engine.h"
+#include "../level/level.h"
+#include "../sound/audio_subsystem.h"
 
 // AActor::SetLocation
 UBOOL AActor::SetLocation(const FVector &NewLocation, UBOOL bNoCheck)
@@ -16,7 +18,7 @@ UBOOL AActor::SetLocation(const FVector &NewLocation, UBOOL bNoCheck)
 UBOOL AActor::PlayActorSound(USound *Sound, BYTE Slot, FLOAT Volume, INT Option4, FLOAT Option5, FLOAT Option6)
 {
     UAudioSubsystem *Audio = XLevel->Engine->Audio;
-    if (Audio && !(unk_28 & 4))
+    if (Audio && !(bDeleteMe))
         return Audio->PlaySound(this, Sound, Slot, Volume, Option4, Option5, Option6);
     return 0;
 }
@@ -31,10 +33,10 @@ UBOOL AActor::SetRotation(const FRotator &NewRotation)
 // AActor::SetDrawScale3D
 void AActor::SetDrawScale3D(FVector NewScale3D)
 {
-    if (bCollideActors && GetLevel()->Hash)
+    if (bUseCollision && GetLevel()->Hash)
         GetLevel()->Hash->RemoveActor(this);
     DrawScale3D = NewScale3D;
-    if (bCollideActors && GetLevel()->Hash)
+    if (bUseCollision && GetLevel()->Hash)
         GetLevel()->Hash->AddActor(this);
     ClearRenderData();
 }

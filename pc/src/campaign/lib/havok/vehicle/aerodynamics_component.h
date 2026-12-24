@@ -1,10 +1,12 @@
-// aerodynamics_component.h -- hkAerodynamicsComponent, the forces of the air on a vehicle, and hkDefaultAerodynamics
+// aerodynamics_component.h -- hkAerodynamicsComponent, the forces of the air on a vehicle, and
+// hkDefaultAerodynamics
 #ifndef CAMPAIGN_LIB_HAVOK_AERODYNAMICS_COMPONENT_H
 #define CAMPAIGN_LIB_HAVOK_AERODYNAMICS_COMPONENT_H
 
 #include "vehicle_component.h"
 
-// The table is at 0x11151c70, the class description at 0x1131c374. The names of the members are invented.
+// The table is at 0x11151c70, the class description at 0x1131c374. The names of the members are
+// invented.
 class hkAerodynamicsComponent : public hkVehicleComponent {
 public:
     struct Cinfo : public hkVehicleComponent::Cinfo {

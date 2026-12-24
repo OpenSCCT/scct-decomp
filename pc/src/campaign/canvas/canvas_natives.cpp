@@ -1,9 +1,10 @@
 // canvas_natives.cpp -- Campaign natives: canvas drawing and object lookup
-#include "../script/script_frame_partial.h"
-#include "../../unreal_math.h"
-#include "../core/containers_partial.h"
-#include "../actor/actor_partial.h"
-#include "canvas.h"
+#include "../script/script_frame.h"
+#include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../actor/actor.h"
+#include "ucanvas.h"
+#include "../game/hud/echelon_canvas.h"
 
 // UObject::execFindObject
 // The release build compiles out the divide-by-zero script warning.
@@ -102,5 +103,5 @@ void UCanvas::execTextSize(FFrame &Stack, RESULT_DECL)
     P_GET_FLOAT_REF(XL);
     P_GET_FLOAT_REF(YL);
     P_FINISH;
-    TextSize(*InText, XL, YL);
+    TextSize(*InText, *XL, *YL);
 }

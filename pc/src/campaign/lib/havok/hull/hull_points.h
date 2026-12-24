@@ -4,7 +4,7 @@
 #ifndef CAMPAIGN_LIB_HAVOK_HULL_POINTS_H
 #define CAMPAIGN_LIB_HAVOK_HULL_POINTS_H
 
-#include "../aabb_phantom.h"
+#include "../aabb.h"
 #include "../hk_array.h"
 #include "../hk_math.h"
 

@@ -1,22 +1,11 @@
-// archive_operators.cpp -- functions at file offsets 0x67df0 to 0x72380.
+// archive_operators.cpp -- storing plain values in an archive, functions that were not put in line
+#include "archive.h"
 
-// Method at VA 0x10967df0: calls virtual slot 1 (vtable offset 0x04) on the same object with its
-// two arguments and returns the object. The class and method names are invented; the slot is the
-// binary's.
-
-class UnkType_10967df0
+// FArchive::ByteOrderSerialize: stores plain memory and returns the archive, so that calls can be
+// chained. This program never swaps bytes.
+FArchive &FArchive::ByteOrderSerialize(void *Data, INT Num)
 {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1(void* Data, int Size);
-
-    UnkType_10967df0& Unk_10967df0(void* Data, int Size);
-};
-
-// UnkType_10967df0::Unk_10967df0
-UnkType_10967df0& UnkType_10967df0::Unk_10967df0(void* Data, int Size)
-{
-    VirtualSlot1(Data, Size);
+    Serialize(Data, Num);
     return *this;
 }
 
@@ -31,7 +20,8 @@ public:
     virtual void VirtualSlot1(void* Data, int Size);
 };
 
-// Unk_10967e20
+// Unk_10967e20: stores two bytes (a _WORD) through FArchive::Serialize and returns the archive. Probably a copy of
+// operator<< that was not put in line. The name is a placeholder.
 UnkType_10967e20& Unk_10967e20(UnkType_10967e20& Target, unsigned short& Value)
 {
     Target.VirtualSlot1(&Value, 2);
@@ -49,7 +39,8 @@ public:
     virtual void VirtualSlot1(void* Data, int Size);
 };
 
-// Unk_10967e40
+// Unk_10967e40: stores four bytes (an INT, a DWORD or a FLOAT) through FArchive::Serialize and returns the archive. Probably a copy of
+// operator<< that was not put in line. The name is a placeholder.
 UnkType_10967e40& Unk_10967e40(UnkType_10967e40& Target, int& Value)
 {
     Target.VirtualSlot1(&Value, 4);
@@ -67,7 +58,8 @@ public:
     virtual void VirtualSlot1(void* Data, int Size);
 };
 
-// Unk_10972360
+// Unk_10972360: stores one byte (a BYTE) through FArchive::Serialize and returns the archive. Probably a copy of
+// operator<< that was not put in line. The name is a placeholder.
 UnkType_10972360& Unk_10972360(UnkType_10972360& Target, unsigned char& Value)
 {
     Target.VirtualSlot1(&Value, 1);
@@ -85,7 +77,8 @@ public:
     virtual void VirtualSlot1(void* Data, int Size);
 };
 
-// Unk_10972380
+// Unk_10972380: stores four bytes (an INT, a DWORD or a FLOAT) through FArchive::Serialize and returns the archive. Probably a copy of
+// operator<< that was not put in line. The name is a placeholder.
 UnkType_10972380& Unk_10972380(UnkType_10972380& Target, int& Value)
 {
     Target.VirtualSlot1(&Value, 4);

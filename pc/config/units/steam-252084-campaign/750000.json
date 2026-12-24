@@ -12148,6 +12148,95 @@
     }
   },
   {
+    "id": "bank-loader-reset-75acc0",
+    "offset": 7711936,
+    "size": 191,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?Reset@BankLoader@@AAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::Reset: forgets the bank and prepares the memory that the file is read to",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CB@JCEDPCKK@Problem?5while?5Allocating?5memory?4@": {
+        "va": 286734476,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vDisplayErrorEx@12": {
+        "va": 285460464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "61b13fb9eb84c9e53f91b9e676f7915a6746861f0ac30fb82f1e24281a6acb19",
+      "inputs_sha256": "741ac3f3d9c156c1d13a8624c2dd74f958e9d8aed99e83367943bc236c051fa9"
+    }
+  },
+  {
     "id": "campaign-leaf-75ad80",
     "offset": 7712128,
     "size": 27,
@@ -12203,27 +12292,28 @@
   },
   {
     "id": "release-route-twin-75adf0",
-    "size": 11,
     "offset": 7712240,
+    "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_469670",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Complete indexed Campaign function RVA 0x76f7a0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460528,
-        "basis": "Retail operand of the complete function at this address; the same committed source rebuilds its twin release-route-469670."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Complete indexed Campaign function RVA 0x75adf0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
-    "match": {
-      "bytes_sha256": "18c2cfb49b71497997b04d47847c52efbb072a4de6bf4aa5bc25ca17f692161f",
-      "inputs_sha256": "6d033fb71f4cc8993f590842c9cc490905e1be35a840fd59e66044e27d6207f6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -12232,6 +12322,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "18c2cfb49b71497997b04d47847c52efbb072a4de6bf4aa5bc25ca17f692161f",
+      "inputs_sha256": "fee2967327c256a8aa0d8f7cbc5f43583f403a639a5903a1f27e4f2068c8d02f"
     }
   },
   {
@@ -12240,23 +12334,24 @@
     "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_75ae00",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Direct call at RVA 0x74d700 in the independently delineated function at RVA 0x74d6f0. Forwards the allocation pointer to the campaign engine heap.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460592,
-        "basis": "Separately linked release wrapper."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Direct call at RVA 0x74d700 in the independently delineated function at RVA 0x74d6f0. Forwards the allocation pointer to the campaign engine heap.",
-    "match": {
-      "bytes_sha256": "fbddb8c7d635914bd6d85180e83f957e9c5e35861c8f728f51368303e24a2794",
-      "inputs_sha256": "3a8c15df0d03eb6dd9c33878f39489fd0b9ba95a0464e202c5e77c328b90ea9d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -12265,6 +12360,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "fbddb8c7d635914bd6d85180e83f957e9c5e35861c8f728f51368303e24a2794",
+      "inputs_sha256": "5f0c46a9ee5fcbedd0508197018ddf1b54e33875c6fd9282ac5fdb5c26fe1c8b"
     }
   },
   {
@@ -12291,6 +12390,710 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "bank-loader-abort-75ae20",
+    "offset": 7712288,
+    "size": 14,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?Abort@BankLoader@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::Abort: gives the load up",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "a2d23313a2d481ce8bdb6426af52cbb85b9891c45850ea986894c8264f66e49b",
+      "inputs_sha256": "dd49d6fde06c2cb438cd160d50ac55a1df1f49d36ef1cc88bbf2cb16375725b9"
+    }
+  },
+  {
+    "id": "bank-loader-begin-75ae30",
+    "offset": 7712304,
+    "size": 17,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?Begin@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::Begin: skips a bank that is already there",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "e96857cacda38d72a059a231e1ec7499a039682169251759ef67ea27a7b9d5ae",
+      "inputs_sha256": "a68a8851b418fd75f5ba08ab07ee007ed628c78498088605a06aeeccfef64cf9"
+    }
+  },
+  {
+    "id": "bank-loader-open-file-75ae50",
+    "offset": 7712336,
+    "size": 243,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?OpenFile@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::OpenFile: opens the file of the bank",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "___security_cookie": {
+        "va": 287127248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vStrncpy@12": {
+        "va": 285512256,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_04JPOILHDJ@?4SBX?$AA@": {
+        "va": 286741864,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPlatformLetter@@YAHPAD@Z": {
+        "va": 285496608,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vResolveFileName@12": {
+        "va": 285503440,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_hCreateStreamAsyncSnd@8": {
+        "va": 285820960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CI@MPCDEIHO@Problem?5while?5opening?5the?5bank?5f@": {
+        "va": 286741824,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_sprintf": {
+        "va": 284369247,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vDisplayErrorEx@12": {
+        "va": 285460464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 284363865,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "db37de9f0c3d9bb0eef75fc2ce6d79ab8192032b7628948140536f7351594608",
+      "inputs_sha256": "767f396cfdc5fe16ffd13e4bb83651cb4f6c237ce3fe8852a59d4a119df99a91"
+    }
+  },
+  {
+    "id": "bank-loader-update-read-75af50",
+    "offset": 7712592,
+    "size": 296,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?UpdateRead@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::UpdateRead: takes the data that arrived",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "___security_cookie": {
+        "va": 287127248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_eSynchStreamAsyncSnd@16": {
+        "va": 285821632,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 284363865,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0DL@ONFEEKHO@Unexpected?5return?5value?5?$CFd?5of?5SN@": {
+        "va": 286741872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_sprintf": {
+        "va": 284369247,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vDisplayErrorEx@12": {
+        "va": 285460464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "8b9e4e71c337704f17a3245088bf72451cd99a7d4fda60299544611cde309e52",
+      "inputs_sha256": "c5002f08c7f0d41da0290508e6edda30fd1e339707626616f7614d45f91668f2"
+    }
+  },
+  {
+    "id": "bank-loader-start-block-read-75b080",
+    "offset": 7712896,
+    "size": 86,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?StartBlockRead@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::StartBlockRead: asks for the next part of a block",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "??_C@_0CB@JCEDPCKK@Problem?5while?5Allocating?5memory?4@": {
+        "va": 286734476,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vDisplayErrorEx@12": {
+        "va": 285460464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "7be80bb37b2e411f498a790070cd82066fac00d1e4bf370e085f9967c02ad299",
+      "inputs_sha256": "4252fdcb0ca491f32c84a99a2e40f5cbe12e4af113ccca946004e7ff50babf82"
+    }
+  },
+  {
+    "id": "bank-loader-start-block-transfer-75b0e0",
+    "offset": 7712992,
+    "size": 91,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?StartBlockTransfer@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::StartBlockTransfer: moves a part of a block to its place",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?BeginTransfer@@YAPAUSoundTransfer@@PBXPAXKJ@Z": {
+        "va": 285518128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CK@KJKLBHID@Problem?5while?5transfering?5data?5t@": {
+        "va": 286741932,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vDisplayErrorEx@12": {
+        "va": 285460464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "dd90a970c709bd7375b2fc6a26a7781ca236002adb412dd62e483ac309dba10a",
+      "inputs_sha256": "5756b2706ee1e5f4085933b68d78b3f3e5633052ef01a36a4be2a5b53d451b87"
+    }
+  },
+  {
+    "id": "bank-loader-update-block-read-75b140",
+    "offset": 7713088,
+    "size": 88,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?UpdateBlockRead@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::UpdateBlockRead: waits for the part of a block that is being read",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?UpdateRead@BankLoader@@AAEXXZ": {
+        "va": 285585232,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "a8541841de0f939524538257ae171510239b761207e55b89435dda70e384de48",
+      "inputs_sha256": "f0c4bc99a7413f5d8221cdb67c209491a20b12531ce243987d8521602f4044c1"
+    }
+  },
+  {
+    "id": "bank-loader-update-block-transfer-75b1a0",
+    "offset": 7713184,
+    "size": 136,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?UpdateBlockTransfer@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::UpdateBlockTransfer: waits for the part of a block that is on its way",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?UpdateTransfer@@YAHPAUSoundTransfer@@@Z": {
+        "va": 285518272,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "96b9d206e978f01e32769038859cb8e88f53c8db76c17633d7e8ce8402798f53",
+      "inputs_sha256": "8049762f985241cfaf0d1f2a228d75b2223d6defd7584d28e42c73a015163cd2"
     }
   },
   {
@@ -12392,6 +13195,313 @@
     }
   },
   {
+    "id": "bank-loader-load-resources-75b590",
+    "offset": 7714192,
+    "size": 294,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?LoadResources@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::LoadResources: loads one resource",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?InitEvents@BankLoader@@AAEXXZ": {
+        "va": 285585968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateResourceLoad@@YAHPAUResourceLoad@@@Z": {
+        "va": 285513264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetDiskResourceSize@@YAKPBU_tdstBlockResourceDisk@@@Z": {
+        "va": 285517616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetBlockKind@@YAJPBU_tdstBlockResourceDisk@@@Z": {
+        "va": 285518496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StartResourceLoad@@YAPAUResourceLoad@@PBU_tdstBlockResourceDisk@@PAU_tdstBlockResourceMem@@PAXPAE@Z": {
+        "va": 285513120,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "356a2b69047165df4b03d3af2203f941924d1f4ed964c5cb0fdd8d51831e763f",
+      "inputs_sha256": "3496254dcab4a7bdb5b5bc0c4d2d2ffdfe5f6365127ff7270288e1b949d67a89"
+    }
+  },
+  {
+    "id": "bank-loader-clean-up-75b6c0",
+    "offset": 7714496,
+    "size": 100,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?CleanUp@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::CleanUp: frees what a bank that failed to load has, step by step",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?CleanUpStream@BankLoader@@AAEXXZ": {
+        "va": 285586272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CleanUpTransfer@BankLoader@@AAEXXZ": {
+        "va": 285586336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CleanUpEvents@BankLoader@@AAEXXZ": {
+        "va": 285586400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CleanUpResources@BankLoader@@AAEXXZ": {
+        "va": 285586496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CleanUpBlocks@BankLoader@@AAEXXZ": {
+        "va": 285586560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CleanUpMemory@BankLoader@@AAEXXZ": {
+        "va": 285586672,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "d3b1c8883d27e773dd6c903d6ff6c88f962ee1e1acd9d3211f1dbb79ba96f541",
+      "inputs_sha256": "32425722e1f685ba801efbb7c929f85c2c653f41a65ce34c79722bcf60aeebb4"
+    }
+  },
+  {
+    "id": "bank-loader-start-block-75b730",
+    "offset": 7714608,
+    "size": 326,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?StartBlock@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::StartBlock: gives the next block its memory",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "___security_cookie": {
+        "va": 287127248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vStartStreamAsyncSnd@12": {
+        "va": 285821520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AllocateBlock@@YAPAXKJJ@Z": {
+        "va": 285518000,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CN@FKNKPDPP@Problem?5while?5Allocating?5memory?5@": {
+        "va": 286741976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_sprintf": {
+        "va": 284369247,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vDisplayErrorEx@12": {
+        "va": 285460464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 284363865,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LoadResources@BankLoader@@AAEXXZ": {
+        "va": 285586832,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "23e1186c966800d20ebe54d62be5befedb60671c3288b439ea3ae9943e636669",
+      "inputs_sha256": "a4ecf4d4c25c0b5fa811fc133a72a8640c2396eb6a9d0b5609418f1d7423d6de"
+    }
+  },
+  {
     "id": "campaign-leaf-75b880",
     "offset": 7714944,
     "size": 95,
@@ -12427,6 +13537,956 @@
     "match": {
       "bytes_sha256": "13d1a86270ee6638f15c5a91bd4c1a55f8d555ad02fb54743ef36fc4a846c5da",
       "inputs_sha256": "034136f6aaa4a21fa277be6899a2ceeeadaca6b87fc8fa6cec290a301f248428"
+    }
+  },
+  {
+    "id": "bank-loader-wait-block-list-75b8e0",
+    "offset": 7715040,
+    "size": 71,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?WaitBlockList@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::WaitBlockList: waits for the list of the blocks",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?UpdateRead@BankLoader@@AAEXXZ": {
+        "va": 285585232,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vMemCopySnd@12": {
+        "va": 285459920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StartBlock@BankLoader@@AAEXXZ": {
+        "va": 285587248,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "2d75c023ea11af79c6190c6984b2db3ddd880c887f6fe906135ca87031876b4e",
+      "inputs_sha256": "bc0f7d23490d0a6b51d2352b3b500684d7f13cf297a8715cfcac493629aec3cb"
+    }
+  },
+  {
+    "id": "bank-loader-continue-block-75b930",
+    "offset": 7715120,
+    "size": 56,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?ContinueBlock@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::ContinueBlock: starts the read and the transfer of the next parts",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?StartBlockRead@BankLoader@@AAEXXZ": {
+        "va": 285585536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StartBlockTransfer@BankLoader@@AAEXXZ": {
+        "va": 285585632,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WaitBlock@BankLoader@@AAEXXZ": {
+        "va": 285587584,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "edc5916e571e4c1631417a14c5e308ad556022ced38e114f3ebc7e365bcb61af",
+      "inputs_sha256": "95670356317a41900b888926d89718a8bcc76c8246ca76d1941fd5d359b2232f"
+    }
+  },
+  {
+    "id": "bank-loader-read-block-list-75b970",
+    "offset": 7715184,
+    "size": 184,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?ReadBlockList@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::ReadBlockList: asks for the list of the blocks",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CB@JCEDPCKK@Problem?5while?5Allocating?5memory?4@": {
+        "va": 286734476,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vDisplayErrorEx@12": {
+        "va": 285460464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vMemsetSnd@12": {
+        "va": 285460048,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WaitBlockList@BankLoader@@AAEXXZ": {
+        "va": 285587680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StartBlock@BankLoader@@AAEXXZ": {
+        "va": 285587248,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "623b3d6e544da9bc198f7a37a06df40c2eec34070977cf878a4e5e2df2f7057d",
+      "inputs_sha256": "eae6cec0dc07121806f5e77dfb8723168ce6a8f0ddabb471c261410a358b9232"
+    }
+  },
+  {
+    "id": "bank-loader-wait-data-75ba30",
+    "offset": 7715376,
+    "size": 68,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?WaitData@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::WaitData: waits for the data of the events and the resources",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?UpdateRead@BankLoader@@AAEXXZ": {
+        "va": 285585232,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vMemCopySnd@12": {
+        "va": 285459920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadBlockList@BankLoader@@AAEXXZ": {
+        "va": 285587824,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "36d9df96e5d574547867fe311df5c969915d2bed0f7e180415c3d6a8502f53e2",
+      "inputs_sha256": "783d00f585ac4e72ce2d4fe206335299c083eec5764ebdf1179938bb2bd3dcd1"
+    }
+  },
+  {
+    "id": "bank-loader-read-data-75ba80",
+    "offset": 7715456,
+    "size": 150,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?ReadData@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::ReadData: asks for the data of the events and the resources",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CB@JCEDPCKK@Problem?5while?5Allocating?5memory?4@": {
+        "va": 286734476,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vDisplayErrorEx@12": {
+        "va": 285460464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WaitData@BankLoader@@AAEXXZ": {
+        "va": 285588016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadBlockList@BankLoader@@AAEXXZ": {
+        "va": 285587824,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "fdda4430d6b27823713790615aa9095ea9a9823b36061d370113651d150d9c13",
+      "inputs_sha256": "b6f4684a6f7f30be9b396dffe629d3858b0295b7188ba7469b20eae13b023c3a"
+    }
+  },
+  {
+    "id": "bank-loader-wait-resources-75bb20",
+    "offset": 7715616,
+    "size": 74,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?WaitResources@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::WaitResources: waits for the descriptions of the resources",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?UpdateRead@BankLoader@@AAEXXZ": {
+        "va": 285585232,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vMemCopySnd@12": {
+        "va": 285459920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadData@BankLoader@@AAEXXZ": {
+        "va": 285588096,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "e06ec3cd409ad3ea760cf71e095e546a50f97563bfb070e9249df46d74ed18ee",
+      "inputs_sha256": "c1bc80e69b32f331e1bd67507df9ec653f55f44a71b21653b838ecf2a94c40f5"
+    }
+  },
+  {
+    "id": "bank-loader-read-resources-75bb70",
+    "offset": 7715696,
+    "size": 249,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?ReadResources@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::ReadResources: asks for the descriptions of the resources",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CB@JCEDPCKK@Problem?5while?5Allocating?5memory?4@": {
+        "va": 286734476,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vDisplayErrorEx@12": {
+        "va": 285460464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WaitResources@BankLoader@@AAEXXZ": {
+        "va": 285588256,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadData@BankLoader@@AAEXXZ": {
+        "va": 285588096,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "4f27e823b70faa5551e1a8ccb561de93627d64a3a07dbec7881b7fd634d1a928",
+      "inputs_sha256": "f3483278407e290f365de7a49b67944e163011f7334eb999f0ea0e7a8d1528be"
+    }
+  },
+  {
+    "id": "bank-loader-wait-events-75bc70",
+    "offset": 7715952,
+    "size": 71,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?WaitEvents@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::WaitEvents: waits for the events",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?UpdateRead@BankLoader@@AAEXXZ": {
+        "va": 285585232,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vMemCopySnd@12": {
+        "va": 285459920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadResources@BankLoader@@AAEXXZ": {
+        "va": 285588336,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "5db7e2eba2281f2983812a5bac224772615010f4dff2aaaedd8637574e1fc37e",
+      "inputs_sha256": "919de3113ce61b32cf2aeed161dd851fd1efc5bcbd88a9e595a77fcc3ba7f086"
+    }
+  },
+  {
+    "id": "bank-loader-read-events-75bcc0",
+    "offset": 7716032,
+    "size": 257,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?ReadEvents@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::ReadEvents: asks for the events and announces the rest of the bank's head",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CB@JCEDPCKK@Problem?5while?5Allocating?5memory?4@": {
+        "va": 286734476,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vDisplayErrorEx@12": {
+        "va": 285460464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vStartStreamAsyncSnd@12": {
+        "va": 285821520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateRead@BankLoader@@AAEXXZ": {
+        "va": 285585232,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vMemCopySnd@12": {
+        "va": 285459920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadResources@BankLoader@@AAEXXZ": {
+        "va": 285588336,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "ce9ec348e5f636c3c7a385441857cf56ddd2fdcc1379a7937854d68d4f286ded",
+      "inputs_sha256": "d1629a100dd1b3c8853caf0e8b474211e9a8a54b1367d95ce60bec5089bd4415"
+    }
+  },
+  {
+    "id": "bank-loader-check-header-75bdd0",
+    "offset": 7716304,
+    "size": 169,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?CheckHeader@BankLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::CheckHeader: refuses a bank of another version",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "___security_cookie": {
+        "va": 287127248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetEngineVersion@@YAXPAH00@Z": {
+        "va": 285490288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CJ@GMHCLJCM@The?5version?5of?5the?5bank?5?$CFs?5is?5in@": {
+        "va": 286742024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_sprintf": {
+        "va": 284369247,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vDisplayErrorEx@12": {
+        "va": 285460464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 284363865,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadEvents@BankLoader@@AAEXXZ": {
+        "va": 285588672,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "1778fdd8e310f755af364b85e450712a57db518ed3d4c67f9ad251f3961c45a9",
+      "inputs_sha256": "210702833178bd10dcac93a4ad7504df2e75e9caae9c45bc9c16b4772a87fabf"
     }
   },
   {
@@ -12514,28 +14574,271 @@
     }
   },
   {
+    "id": "bank-loader-update-75bf30",
+    "offset": 7716656,
+    "size": 332,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?Update@BankLoader@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::Update: does the next step of the load",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?OpenFile@BankLoader@@AAEXXZ": {
+        "va": 285584976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadHeader@BankLoader@@AAEXXZ": {
+        "va": 285589168,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WaitHeader@BankLoader@@AAEXXZ": {
+        "va": 285589120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckHeader@BankLoader@@AAEXXZ": {
+        "va": 285588944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadEvents@BankLoader@@AAEXXZ": {
+        "va": 285588672,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WaitEvents@BankLoader@@AAEXXZ": {
+        "va": 285588592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadResources@BankLoader@@AAEXXZ": {
+        "va": 285588336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WaitResources@BankLoader@@AAEXXZ": {
+        "va": 285588256,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadData@BankLoader@@AAEXXZ": {
+        "va": 285588096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WaitData@BankLoader@@AAEXXZ": {
+        "va": 285588016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadBlockList@BankLoader@@AAEXXZ": {
+        "va": 285587824,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WaitBlockList@BankLoader@@AAEXXZ": {
+        "va": 285587680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StartBlock@BankLoader@@AAEXXZ": {
+        "va": 285587248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ContinueBlock@BankLoader@@AAEXXZ": {
+        "va": 285587760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WaitBlock@BankLoader@@AAEXXZ": {
+        "va": 285587584,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LoadResources@BankLoader@@AAEXXZ": {
+        "va": 285586832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitEvents@BankLoader@@AAEXXZ": {
+        "va": 285585968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FreeEmptyBlocks@BankLoader@@AAEXXZ": {
+        "va": 285586064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CleanUp@BankLoader@@AAEXXZ": {
+        "va": 285587136,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Finish@BankLoader@@AAEXXZ": {
+        "va": 285586176,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "c72aff81b11e8c0c0b0f7128c23634f0b05603c0915570c976b1772ad20f511c",
+      "inputs_sha256": "085b6db0521e5348b95864d1e02f21c1becd12017be5d3c7751c37c91b6a9453"
+    }
+  },
+  {
+    "id": "bank-loader-destructor-75c080",
+    "offset": 7716992,
+    "size": 89,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "??1BankLoader@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankLoader::~BankLoader: gives up the load in progress",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?Update@BankLoader@@QAEXXZ": {
+        "va": 285589296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "8e2dca2060bc463bd36f5625ec4af3c0434b9f055559eaf4141b7f91a25281bd",
+      "inputs_sha256": "ef00536c9a9044de64c1ae1bde630858a4c7e3030f607a28d02ec98704bf2128"
+    }
+  },
+  {
     "id": "release-route-twin-75c0e0",
-    "size": 11,
     "offset": 7717088,
+    "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_469670",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Complete indexed Campaign function RVA 0x76f7a0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460528,
-        "basis": "Retail operand of the complete function at this address; the same committed source rebuilds its twin release-route-469670."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Complete indexed Campaign function RVA 0x75c0e0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
-    "match": {
-      "bytes_sha256": "27e1f763f5e664043990bbd0dbb8ff3f4486ed1ed611d667c2274e3a4b2e3b8b",
-      "inputs_sha256": "7e77a46f91f163bed5ef84a03418f0a055b2a7ce571e013d62d7ed72299de0cf"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -12544,6 +14847,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "27e1f763f5e664043990bbd0dbb8ff3f4486ed1ed611d667c2274e3a4b2e3b8b",
+      "inputs_sha256": "cb7cd21cd8da4456826720c9ba785be4c4c30eb133c75ced57af0f3460566469"
     }
   },
   {
@@ -12552,23 +14859,24 @@
     "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_75c0f0",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Direct call at RVA 0x74d720 in the independently delineated function at RVA 0x74d710. Forwards the allocation pointer to the campaign engine heap.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460592,
-        "basis": "Separately linked release wrapper."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Direct call at RVA 0x74d720 in the independently delineated function at RVA 0x74d710. Forwards the allocation pointer to the campaign engine heap.",
-    "match": {
-      "bytes_sha256": "8321842d5c5458868ad05e5e13cadddde59c86426805bb7c577cf9ba4f6b45b6",
-      "inputs_sha256": "652ef344b10ec1f71c34ac127fa88e9a71fc6bac852ca0ce0b90437228060a42"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -12577,6 +14885,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "8321842d5c5458868ad05e5e13cadddde59c86426805bb7c577cf9ba4f6b45b6",
+      "inputs_sha256": "8701ad3d30122be572c54ed8e0165099a4da114af5d6c57de3046c32da1d3f92"
     }
   },
   {
@@ -12601,6 +14913,480 @@
     "match": {
       "bytes_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
       "inputs_sha256": "71cf4454d29c3bc7663c1b9af7a17f2f6e648260c4f9aa1714f53956c3244348"
+    }
+  },
+  {
+    "id": "bank-unloader-reset-75c110",
+    "offset": 7717136,
+    "size": 21,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?Reset@BankUnloader@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankUnloader::Reset: forgets the bank",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "ac49183da1f6040cf4d1985b9146ae96a17327d35d0e53ace29acb9a03e1348f",
+      "inputs_sha256": "3f622b92382b5a42a7eae14719f3157f8243a848fe814626291fada1b3215b08"
+    }
+  },
+  {
+    "id": "bank-unloader-start-75c130",
+    "offset": 7717168,
+    "size": 23,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?Start@BankUnloader@@QAEXPAUSoundBank@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankUnloader::Start: begins to unload a bank",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "30500c5379074903af172345af8f6a950a08a53a77c13fe270e302afcf55b145",
+      "inputs_sha256": "eebd413bc7778c5fb0222edee16fc0f3c864327cd05e04566bcfefb62a7efba0"
+    }
+  },
+  {
+    "id": "bank-unloader-get-status-75c160",
+    "offset": 7717216,
+    "size": 32,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?GetStatus@BankUnloader@@QAE?AW4LoaderStatus@@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankUnloader::GetStatus: how far the work is; it tells the end only once",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "cab5291294c79fb51a9736ae13e232a83c5767de022b3fd8c24a00685c4c9c33",
+      "inputs_sha256": "8869bb89da9990e9837fde6e5e1ccd1e2636eddc66dceb018047c9ecb8d17881"
+    }
+  },
+  {
+    "id": "bank-unloader-begin-75c180",
+    "offset": 7717248,
+    "size": 17,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?Begin@BankUnloader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankUnloader::Begin: marks the bank as not loaded",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "93c7fe9c07cc7f11072686adbf91a2ffa7b107034a316080a97e34b7d1be2ee8",
+      "inputs_sha256": "eae90951208377b50a464f99d06a988e609ce9645c4c73cbca5390984ae2d12f"
+    }
+  },
+  {
+    "id": "bank-unloader-stop-sounds-75c1a0",
+    "offset": 7717280,
+    "size": 134,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?StopSounds@BankUnloader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankUnloader::StopSounds: stops the sounds that use the bank",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?StopUnloadedEvent@@YAXPBUSoundEvent@@@Z": {
+        "va": 285490320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vStopBeforeUnLoadResSnd@4": {
+        "va": 285513424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SynchronizeSound@@YAXXZ": {
+        "va": 285494944,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "828d5925958f2a945df02b692f105a3802c9d7c6522071c9670b9b11bd133d20",
+      "inputs_sha256": "436b4ed6bcfe9aefda2306bd24f0a5d10ec47a0cfbba7ac9d22560ff90a3970c"
+    }
+  },
+  {
+    "id": "bank-unloader-free-resources-75c230",
+    "offset": 7717424,
+    "size": 166,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?FreeResources@BankUnloader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankUnloader::FreeResources: unloads one resource and, after the last, frees their memory",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "_SND_fn_vUnLoadResBinarySnd@4": {
+        "va": 285513376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "ef3f92f8c96856f1c4c4935a7e4a7f4ce1214f23af54303a004ebb2449850f25",
+      "inputs_sha256": "979aaeb17c4acba882f49f33696930978c9dade302d9d9e5e35059c41fa419ab"
     }
   },
   {
@@ -12669,6 +15455,99 @@
     "match": {
       "bytes_sha256": "3e19b367b0b371ebbe0177dde28ad9b2f57fb607a0e47f16edbcfc1ace2156fc",
       "inputs_sha256": "64611c2042be5d5e78d1e8dabea0153a896c03f736506929a074038dda904b8a"
+    }
+  },
+  {
+    "id": "bank-unloader-update-75c3a0",
+    "offset": 7717792,
+    "size": 124,
+    "inputs": [
+      "src/campaign/lib/dare/sound_bank_loader.cpp",
+      "src/campaign/lib/dare/sound_bank_loader.h",
+      "src/campaign/lib/dare/sound_maps.h",
+      "src/campaign/lib/dare/sound3d_player.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/project_info.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_manager.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/resource_players.h",
+      "src/campaign/lib/dare/multi_layer.h",
+      "src/campaign/lib/dare/resource_voice.h",
+      "src/campaign/lib/dare/sound_settings.h",
+      "src/campaign/lib/dare/bank_layout.h",
+      "src/campaign/lib/dare/random_player.h",
+      "src/campaign/lib/dare/sequence_player.h",
+      "src/campaign/lib/dare/switch_player.h",
+      "src/campaign/lib/dare/theme.h",
+      "src/campaign/lib/dare/synth_player.h",
+      "src/campaign/lib/dare/snddata.h",
+      "src/campaign/lib/dare/sndstr.h",
+      "src/campaign/lib/dare/sndfile.h",
+      "src/campaign/lib/dare/resource_load.h",
+      "src/campaign/lib/dare/sound_transfer.h",
+      "src/campaign/lib/dare/sound_stream.h",
+      "src/campaign/lib/dare/sound_project.h",
+      "src/campaign/lib/dare/sound_banks.h",
+      "src/campaign/lib/dare/sound_files.h"
+    ],
+    "rebuilt_symbol": "?Update@BankUnloader@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sound_bank_loader_71g.obj src/campaign/lib/dare/sound_bank_loader.cpp",
+    "identification": "BankUnloader::Update: does the next step of the work",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?StopSounds@BankUnloader@@AAEXXZ": {
+        "va": 285589920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FreeResources@BankUnloader@@AAEXXZ": {
+        "va": 285590064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FreeBlocks@BankUnloader@@AAEXXZ": {
+        "va": 285590240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "df1c04f808b457081438cf7fc810d9a76d1d42edc46451f5031fd99b340f113b",
+      "inputs_sha256": "38ee34666e1e4097fcce6cab2ea7c7d74972d24f97cad203e57c5270495b9f8a"
     }
   },
   {
@@ -13199,27 +16078,28 @@
   },
   {
     "id": "release-route-twin-75cbb0",
-    "size": 11,
     "offset": 7719856,
+    "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_469670",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Complete indexed Campaign function RVA 0x76f7a0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460528,
-        "basis": "Retail operand of the complete function at this address; the same committed source rebuilds its twin release-route-469670."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Complete indexed Campaign function RVA 0x75cbb0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
-    "match": {
-      "bytes_sha256": "11615a4e0734d3db1ab649575e03df11f39c8eaa178e1421349dcdca3801273d",
-      "inputs_sha256": "6bda72353b1f6a9a9a2799013c19939a96ceb830b3a875f03135162c97aacca6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -13228,6 +16108,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "11615a4e0734d3db1ab649575e03df11f39c8eaa178e1421349dcdca3801273d",
+      "inputs_sha256": "82eaa49fdb0a75303047be2e88861e6454bf6320909f1ab69902fc7cc8a42314"
     }
   },
   {
@@ -13236,23 +16120,24 @@
     "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_75cbc0",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Direct call at RVA 0x750300 in the independently delineated function at RVA 0x7502f0. Forwards the allocation pointer to the campaign engine heap.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460592,
-        "basis": "Separately linked release wrapper."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Direct call at RVA 0x750300 in the independently delineated function at RVA 0x7502f0. Forwards the allocation pointer to the campaign engine heap.",
-    "match": {
-      "bytes_sha256": "c563bb5d797368117c2bd4185ffd8a27426c706283eb4240a211c0582f83b12a",
-      "inputs_sha256": "bc53832cc292ec40a7fcaf64cae85b53fb77567380f970783b2391ceb2dd4a12"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -13261,6 +16146,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "c563bb5d797368117c2bd4185ffd8a27426c706283eb4240a211c0582f83b12a",
+      "inputs_sha256": "5e6e69c10de6e33b49d2286ea2a2c251bb6ca80c472b502813b72db74568eee0"
     }
   },
   {
@@ -14412,27 +17301,28 @@
   },
   {
     "id": "release-route-twin-75d2f0",
-    "size": 11,
     "offset": 7721712,
+    "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_469670",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Complete indexed Campaign function RVA 0x76f7a0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460528,
-        "basis": "Retail operand of the complete function at this address; the same committed source rebuilds its twin release-route-469670."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Complete indexed Campaign function RVA 0x75d2f0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
-    "match": {
-      "bytes_sha256": "9dd89b444960c5ab2225b2e823ce315e66eb9e13d2b37fb705960d201c92e06c",
-      "inputs_sha256": "43bd3f167d18bca4623c79e4ba0f9b5c59812b7d56470e876e3641d3d066482a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -14441,6 +17331,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "9dd89b444960c5ab2225b2e823ce315e66eb9e13d2b37fb705960d201c92e06c",
+      "inputs_sha256": "2122dad5b7a6152e6bc3a06388c6e27fcd8ce8968edb84ca8e2385bcefa1e867"
     }
   },
   {
@@ -14449,23 +17343,24 @@
     "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_75d300",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Direct call at RVA 0x750470 in the independently delineated function at RVA 0x750460. Forwards the allocation pointer to the campaign engine heap.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460592,
-        "basis": "Separately linked release wrapper."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Direct call at RVA 0x750470 in the independently delineated function at RVA 0x750460. Forwards the allocation pointer to the campaign engine heap.",
-    "match": {
-      "bytes_sha256": "e698a634cdcaf92f7672c08deb4deec4387a4abbbc4bc5f32634579c86e61466",
-      "inputs_sha256": "b812ebbbd5104eb27653764e356dfba6eb4d4df3a7f6500212bbe3c391308afd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -14474,6 +17369,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e698a634cdcaf92f7672c08deb4deec4387a4abbbc4bc5f32634579c86e61466",
+      "inputs_sha256": "0dd9d8e6adad75ea4a84588df44d5b01b48f86960363951e67426785fb44a26d"
     }
   },
   {
@@ -15119,6 +18018,57 @@
     "match": {
       "bytes_sha256": "9884bcbf42a7bdac43d36be6822d80e2d0474a858af578fa9cd8b96c298a32a3",
       "inputs_sha256": "09448cead5d9459544a23765a0005e1c052392296c5bdf81f8c1980d4cb5aecb"
+    }
+  },
+  {
+    "id": "voice-pool-update-75dc90",
+    "offset": 7724176,
+    "size": 5,
+    "inputs": [
+      "src/campaign/lib/dare/voice_pool.cpp",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h"
+    ],
+    "rebuilt_symbol": "?Update@VoicePool@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/voice_pool_71g.obj src/campaign/lib/dare/voice_pool.cpp",
+    "identification": "VoicePool::Update",
+    "link_bindings": {
+      "?Share@VoicePool@@AAEXXZ": {
+        "va": 285595568,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "7b58fd031198ae1848386614cd09046ecddce3dbe9095903a55b1658deb9de64",
+      "inputs_sha256": "4be5dfa6930b59491499cd0d1445949fe92b805e53abf414f1f6ee34ff2e34d8"
     }
   },
   {
@@ -16217,27 +19167,28 @@
   },
   {
     "id": "release-route-twin-75eab0",
-    "size": 11,
     "offset": 7727792,
+    "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_469670",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Complete indexed Campaign function RVA 0x76f7a0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460528,
-        "basis": "Retail operand of the complete function at this address; the same committed source rebuilds its twin release-route-469670."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Complete indexed Campaign function RVA 0x75eab0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
-    "match": {
-      "bytes_sha256": "d5750d00290eb815f5b22a885582e427c3ca7af5c95f8a4b17f18f93f2306a0a",
-      "inputs_sha256": "e795bddfb89cb47a342ff661eb13a3be22ed70ad7cb4641a83901ce3edd09257"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16246,6 +19197,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "d5750d00290eb815f5b22a885582e427c3ca7af5c95f8a4b17f18f93f2306a0a",
+      "inputs_sha256": "d8636d0f61fbd832df9070a3d6e37676b5b56dec8363967fb07f111e0cada5b2"
     }
   },
   {
@@ -16254,23 +19209,24 @@
     "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_75eac0",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Direct call at RVA 0x754310 in the independently delineated function at RVA 0x754300. Forwards the allocation pointer to the campaign engine heap.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460592,
-        "basis": "Separately linked release wrapper."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Direct call at RVA 0x754310 in the independently delineated function at RVA 0x754300. Forwards the allocation pointer to the campaign engine heap.",
-    "match": {
-      "bytes_sha256": "93fe18f76e957d591c95d13b65c98adca95885d42b4cba5a1529bc886ef54e96",
-      "inputs_sha256": "3c1916a993fa1ffd93b0fc2bb682440c852b6ab35f4ffbb73a937eca363d1109"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16279,6 +19235,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "93fe18f76e957d591c95d13b65c98adca95885d42b4cba5a1529bc886ef54e96",
+      "inputs_sha256": "618568a28b60e512aae9004aa39cc90155663cf10e6d1d7ffa961aa0e5c6196c"
     }
   },
   {
@@ -16370,27 +19330,28 @@
   },
   {
     "id": "release-route-twin-75ee10",
-    "size": 11,
     "offset": 7728656,
+    "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_469670",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Complete indexed Campaign function RVA 0x76f7a0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460528,
-        "basis": "Retail operand of the complete function at this address; the same committed source rebuilds its twin release-route-469670."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Complete indexed Campaign function RVA 0x75ee10. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
-    "match": {
-      "bytes_sha256": "438a10c483fc15916384dfb882f0f090dbb60c3f07e11c317a1c86f6fea069e2",
-      "inputs_sha256": "cd61d0474230dc4ea741da5b89c38b24339338f6200dacf955fed161864f05d2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16399,6 +19360,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "438a10c483fc15916384dfb882f0f090dbb60c3f07e11c317a1c86f6fea069e2",
+      "inputs_sha256": "3d385d7af8c91b9e94fb6422ad5bff6ea7f7ce0f391ca9ce901081ad33be3458"
     }
   },
   {
@@ -16407,23 +19372,24 @@
     "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_75ee20",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Direct call at RVA 0x7621c6 in the independently delineated function at RVA 0x7621b0. Forwards the allocation pointer to the campaign engine heap.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460592,
-        "basis": "Separately linked release wrapper."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Direct call at RVA 0x7621c6 in the independently delineated function at RVA 0x7621b0. Forwards the allocation pointer to the campaign engine heap.",
-    "match": {
-      "bytes_sha256": "2049052a59926a6a0cbb1c3b34bf0c7931eb7c8661cf473b9164beb1ba97a29a",
-      "inputs_sha256": "115c3f95888602f3235bd129599fe07955310f6b9f39fe64bee88691abcdb5be"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16432,6 +19398,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "2049052a59926a6a0cbb1c3b34bf0c7931eb7c8661cf473b9164beb1ba97a29a",
+      "inputs_sha256": "c3620fbe75880ce561966573a1f748ec189ec0949425a99217a953f1c22e6103"
     }
   },
   {
@@ -16500,7 +19470,7 @@
     "rebuilt_symbol": "?CheckDirectSoundResult@@YAHJPBD@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/hw_stream_tool_71g.obj src/campaign/lib/dare/hw_stream_tool.cpp",
-    "identification": "Turns a DirectSound error code into a message, sends it to the debugger and says whether the call succeeded. The name is invented. Each source file that uses it has its own copy.",
+    "identification": "CheckDirectSoundResult: Shows the text of a failed call; true when the call worked. Every file that calls DirectSound has its own copy. The names of the function and of the macro are invented; the text of the call is the program's.",
     "system_headers": {
       "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -16606,7 +19576,7 @@
     },
     "match": {
       "bytes_sha256": "c4b839eddc3f67f6071f6fcff1f10f5a90924b99d3fee44aab11528b5c3d565e",
-      "inputs_sha256": "489cb8c2f0f389a0046955a6c4d073b174553c717ad0f482d6c13df373115e8f"
+      "inputs_sha256": "0f0d6a913edbdb40ad7debd9f88ef7789be5ded4d4c8da9d59cf34f89d586be7"
     }
   },
   {

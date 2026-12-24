@@ -108,33 +108,34 @@
   },
   {
     "id": "array-destroy-3a3220",
-    "size": 56,
     "offset": 3813920,
-    "rebuilt_symbol": "??$Empty@$1?array_tag_7b7b08@@3QBGB$03@Array@@QAEXXZ",
+    "size": 56,
     "inputs": [
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
-      "src/campaign_globals.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy.obj src/campaign/containers/array_destroy.cpp",
+    "rebuilt_symbol": "??$Empty@$1?array_tag_7b7b08@@3QBGB$03@Array@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy_71.obj src/campaign/containers/array_destroy.cpp",
+    "identification": "Default Ghidra analysis independently identified the isolated range [0x414370, 0x4143a8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x412700. Removes every element with stride 4 and releases remaining storage.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator used by the recovered FArray removal and release functions."
-      },
       "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z": {
         "va": 281654624,
-        "basis": "Direct call to the independently compiled Array::Remove<Tag> specialization in array-remove-39b560. The call passes index zero, the current count and element size 4."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra analysis independently identified the isolated range [0x3a3220, 0x3a3258). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x39b560. Removes every element with stride 4 and releases remaining storage.",
-    "match": {
-      "bytes_sha256": "7d4b18704793b4f0f3517c1f61ef6eb389b2c46722c1b721e32f7faa0e05b70e",
-      "inputs_sha256": "a754526ab6b08282fed08e2d020442dc4e577cb861677f5fa7b5d83a961f23c0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -143,6 +144,578 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "7d4b18704793b4f0f3517c1f61ef6eb389b2c46722c1b721e32f7faa0e05b70e",
+      "inputs_sha256": "608462098336448c461a3d02149ee64899a0bd441df752886a17e360015d6723"
+    }
+  },
+  {
+    "id": "fd3-d-render-interface-virtual-slot97-3a3300",
+    "offset": 3814144,
+    "size": 13,
+    "inputs": [
+      "src/campaign/d3d/d3d_render_interface.cpp",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/shader_materials.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/d3d/d3d_globals.h",
+      "src/campaign/d3d/d3d_resources.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/d3d/d3d_render_device.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/d3d/d3d_render_interface.h",
+      "src/campaign/render/render_interface.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot97@FD3DRenderInterface@@UAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/d3d_render_interface_71.obj src/campaign/d3d/d3d_render_interface.cpp",
+    "identification": "FD3DRenderInterface::VirtualSlot97: keeps a value; what it means is open.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "15c03476c66b5b0b09768d28f9fef636332340e10a20c43a09a94760e84e07f3",
+      "inputs_sha256": "047c13f9f9c3dbc45287c21b28be00ec18a3bfce0204d0e7d52b94aa20e97854"
+    }
+  },
+  {
+    "id": "fd3-d-render-interface-virtual-slot98-3a3310",
+    "offset": 3814160,
+    "size": 13,
+    "inputs": [
+      "src/campaign/d3d/d3d_render_interface.cpp",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/shader_materials.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/d3d/d3d_globals.h",
+      "src/campaign/d3d/d3d_resources.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/d3d/d3d_render_device.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/d3d/d3d_render_interface.h",
+      "src/campaign/render/render_interface.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot98@FD3DRenderInterface@@UAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/d3d_render_interface_71.obj src/campaign/d3d/d3d_render_interface.cpp",
+    "identification": "FD3DRenderInterface::VirtualSlot98: keeps a value; what it means is open.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "bc5b68256ee25bd18c293b5dedbfca8ebfc37e7bc0222458f5c715ed8ecbdc2b",
+      "inputs_sha256": "7925b35f079ee128470ddb6914ccb8a3551adfb2c49f10052325cb46e9b6a25a"
+    }
+  },
+  {
+    "id": "fd3-d-render-interface-virtual-slot101-3a3320",
+    "offset": 3814176,
+    "size": 7,
+    "inputs": [
+      "src/campaign/d3d/d3d_render_interface.cpp",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/shader_materials.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/d3d/d3d_globals.h",
+      "src/campaign/d3d/d3d_resources.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/d3d/d3d_render_device.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/d3d/d3d_render_interface.h",
+      "src/campaign/render/render_interface.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot101@FD3DRenderInterface@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/d3d_render_interface_71.obj src/campaign/d3d/d3d_render_interface.cpp",
+    "identification": "FD3DRenderInterface::VirtualSlot101: hands out a value; what it means is open.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "1faff242cdd2804488133703c762be92b1786862aedabef9723432784c9a406f",
+      "inputs_sha256": "fc2403a75def607e1d40cbed4c4b33caf98dac8e6c3688dde12e9a44f20331ff"
+    }
+  },
+  {
+    "id": "fd3-d-render-interface-virtual-slot84-3a3330",
+    "offset": 3814192,
+    "size": 7,
+    "inputs": [
+      "src/campaign/d3d/d3d_render_interface.cpp",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/shader_materials.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/d3d/d3d_globals.h",
+      "src/campaign/d3d/d3d_resources.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/d3d/d3d_render_device.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/d3d/d3d_render_interface.h",
+      "src/campaign/render/render_interface.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot84@FD3DRenderInterface@@UAE_NXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/d3d_render_interface_71.obj src/campaign/d3d/d3d_render_interface.cpp",
+    "identification": "FD3DRenderInterface::VirtualSlot84: hands out what slot 85 keeps.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "2653e8d356d6b7d8576ffb637a3f16026fc507cf2173c1238c1678fa8adc1654",
+      "inputs_sha256": "9d437df27e10f7311b052e31168b9fcb8de6c0c115b61fa27560a4b71f79d7d5"
+    }
+  },
+  {
+    "id": "fd3-d-render-interface-virtual-slot85-3a3340",
+    "offset": 3814208,
+    "size": 13,
+    "inputs": [
+      "src/campaign/d3d/d3d_render_interface.cpp",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/shader_materials.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/d3d/d3d_globals.h",
+      "src/campaign/d3d/d3d_resources.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/d3d/d3d_render_device.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/d3d/d3d_render_interface.h",
+      "src/campaign/render/render_interface.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot85@FD3DRenderInterface@@UAEX_N@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/d3d_render_interface_71.obj src/campaign/d3d/d3d_render_interface.cpp",
+    "identification": "FD3DRenderInterface::VirtualSlot85: keeps a flag; what it means is open.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e3b6e2747dce12a693cc4238f96dc9e7ac4e4beae58a08c5a4d54c925dca4a1f",
+      "inputs_sha256": "2b259c5f368b980ce7b66c0df39b3f5aff8f96f7bd7baefeb774da09b51b268a"
+    }
+  },
+  {
+    "id": "fd3-d-render-interface-virtual-slot95-3a3350",
+    "offset": 3814224,
+    "size": 13,
+    "inputs": [
+      "src/campaign/d3d/d3d_render_interface.cpp",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/shader_materials.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/d3d/d3d_globals.h",
+      "src/campaign/d3d/d3d_resources.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/d3d/d3d_render_device.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/d3d/d3d_render_interface.h",
+      "src/campaign/render/render_interface.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot95@FD3DRenderInterface@@UAEX_N@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/d3d_render_interface_71.obj src/campaign/d3d/d3d_render_interface.cpp",
+    "identification": "FD3DRenderInterface::VirtualSlot95: keeps a flag; what it means is open.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e71be0c0680c3664678f7f98fe34e8d99000e4e7cd5bfad5c26a5cdb87aa24e6",
+      "inputs_sha256": "f4c83530a09c7530f634189cf6a73acef877414cbbd26ff511e388220f6a1401"
+    }
+  },
+  {
+    "id": "fd3-d-render-interface-push-state-3a3360",
+    "offset": 3814240,
+    "size": 19,
+    "inputs": [
+      "src/campaign/d3d/d3d_render_interface.cpp",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/shader_materials.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/d3d/d3d_globals.h",
+      "src/campaign/d3d/d3d_resources.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/d3d/d3d_render_device.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/d3d/d3d_render_interface.h",
+      "src/campaign/render/render_interface.h"
+    ],
+    "rebuilt_symbol": "?PushState@FD3DRenderInterface@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/d3d_render_interface_71.obj src/campaign/d3d/d3d_render_interface.cpp",
+    "identification": "FD3DRenderInterface::PushState: keeps the targets, transforms and fog. The name is from Versus.",
+    "link_bindings": {
+      "?AddItem@?$TArray@UFD3DRenderState@@@@QAEHABUFD3DRenderState@@@Z": {
+        "va": 281686448,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "262857a5117d00e813c87fa095b0508f659752abd5e454f02a0c5e3ddf632d76",
+      "inputs_sha256": "57b3df45f0372aa549629997a1a993ae387e5495eb189f4ac49c10b79e15beb7"
+    }
+  },
+  {
+    "id": "fd3-d-pixel-shader-family-constructor-3a3790",
+    "offset": 3815312,
+    "size": 92,
+    "inputs": [
+      "src/campaign/d3d/pixel_shader_family.cpp",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h"
+    ],
+    "rebuilt_symbol": "??0FD3DPixelShaderFamily@@QAE@PBDH_N@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pixel_shader_family_71.obj src/campaign/d3d/pixel_shader_family.cpp",
+    "identification": "FD3DPixelShaderFamily::FD3DPixelShaderFamily: makes an empty table for the shaders. The name is invented.",
+    "link_bindings": {
+      "?GShaderHashSizes@@3QBIB": {
+        "va": 286330768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??2@YAPAXI@Z": {
+        "va": 277877888,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "c09c2eb781d2920778ac47f6c69e8ea694c20a11b4d63ae0a6cc57166638c9ed",
+      "inputs_sha256": "6d0927240d9b5a7a8e5f842415d160792b5cd87545bf002c9edc494c7e8162e1"
+    }
+  },
+  {
+    "id": "fd3-d-pixel-shader-family-set-fragments-3a37f0",
+    "offset": 3815408,
+    "size": 53,
+    "inputs": [
+      "src/campaign/d3d/pixel_shader_family.cpp",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h"
+    ],
+    "rebuilt_symbol": "?SetFragments@FD3DPixelShaderFamily@@QAEXPBUFD3DShaderFragment@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pixel_shader_family_71.obj src/campaign/d3d/pixel_shader_family.cpp",
+    "identification": "FD3DPixelShaderFamily::SetFragments: gives the family its parts. The name is invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "a094e7b606eae116fe0b903332408182a9c9832789e91ba50d89165471c219aa",
+      "inputs_sha256": "59cb2523d86f86cea8682930b75b7a2c3e4fd61bbb31f8f3b04a663ce9a4a0b0"
     }
   },
   {
@@ -173,6 +746,47 @@
     "match": {
       "bytes_sha256": "834a0948f522a9f8aeb3005717e216c63f69af44b7cb7add4327a6335490d316",
       "inputs_sha256": "209e55f3088ba9f100859d423a80c47c1f9fc32f69547f04086e4965dc5a708a"
+    }
+  },
+  {
+    "id": "fd3-d-pixel-shader-family-get-shader-3a38a0",
+    "offset": 3815584,
+    "size": 336,
+    "inputs": [
+      "src/campaign/d3d/pixel_shader_family.cpp",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h"
+    ],
+    "rebuilt_symbol": "?GetShader@FD3DPixelShaderFamily@@QAEPAUIDirect3DPixelShader9@@PAUIDirect3DDevice9@@K@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pixel_shader_family_71.obj src/campaign/d3d/pixel_shader_family.cpp",
+    "identification": "FD3DPixelShaderFamily::GetShader: finds the shader for these options or puts it together. The name is invented.",
+    "link_bindings": {
+      "??2@YAPAXI@Z": {
+        "va": 277877888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??3@YAXPAX@Z": {
+        "va": 277877920,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "6bfaacd409e3ef426befe9093bff5f971e5f63ce3543c1ea2b0ac3ca1d291da3",
+      "inputs_sha256": "d077061b52f03cf2d050eac12877468ee3e213e61eec5f8cdde3dfebd944cd89"
     }
   },
   {
@@ -231,6 +845,258 @@
     "match": {
       "bytes_sha256": "6bca27a7be9873d4e4cb281ec312ad2701b64e77267d0b1cf11036ef4cbb1a1c",
       "inputs_sha256": "26b5a67669f8e7fc696b06c1aefbdbb37e524ddb2797595b145c4b4314df7914"
+    }
+  },
+  {
+    "id": "get-vertex-elements-3a3a40",
+    "offset": 3816000,
+    "size": 12,
+    "inputs": [
+      "src/campaign/d3d/shader_tables.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h"
+    ],
+    "rebuilt_symbol": "?GetVertexElements@@YAPBUD3DVERTEXELEMENT9@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shader_tables_71.obj src/campaign/d3d/shader_tables.cpp",
+    "identification": "GetVertexElements: the layout of a kind of vertices. The name is invented.",
+    "link_bindings": {
+      "?GVertexElements@@3QBQBUD3DVERTEXELEMENT9@@B": {
+        "va": 287080384,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "50b64f8d8767820a1b0bc53bfb288e558b9f68b4eaa2fee7b2a02ebe4ed1275f",
+      "inputs_sha256": "0366477a9b82c100a1461d0390c214ee20d0657df11768e5a117d320f2cac79b"
+    }
+  },
+  {
+    "id": "get-vertex-shader-code-3a3a50",
+    "offset": 3816016,
+    "size": 12,
+    "inputs": [
+      "src/campaign/d3d/shader_tables.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h"
+    ],
+    "rebuilt_symbol": "?GetVertexShaderCode@@YAPBKH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shader_tables_71.obj src/campaign/d3d/shader_tables.cpp",
+    "identification": "GetVertexShaderCode: the code of a vertex shader. The name is invented.",
+    "link_bindings": {
+      "?GVertexShaderCode@@3QBQBKB": {
+        "va": 287080440,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "0f7669a342e2b0a6cdee4486164df1738e35f39ece5a2f12aa8cf3691785e7d2",
+      "inputs_sha256": "b3f1226115b6776922723ead7fb8919bd4611b0fb2f38ef32020e570fca8a8ce"
+    }
+  },
+  {
+    "id": "get-vertex-shader2-code-3a3a60",
+    "offset": 3816032,
+    "size": 12,
+    "inputs": [
+      "src/campaign/d3d/shader_tables.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h"
+    ],
+    "rebuilt_symbol": "?GetVertexShader2Code@@YAPBKH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shader_tables_71.obj src/campaign/d3d/shader_tables.cpp",
+    "identification": "GetVertexShader2Code: the code of a vertex shader for shader model 2. The name is invented.",
+    "link_bindings": {
+      "?GVertexShader2Code@@3QBQBKB": {
+        "va": 287080832,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "0ccbc32f3a60397ab639c07a9e86c6674c7226d227b108b73c15bd1b147d72e1",
+      "inputs_sha256": "f0827488254ba2ccf9ca2c964b2098fd5afa5f67360bec1473a4ada8c2af71c3"
+    }
+  },
+  {
+    "id": "get-vertex-shader3-code-3a3a70",
+    "offset": 3816048,
+    "size": 12,
+    "inputs": [
+      "src/campaign/d3d/shader_tables.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h"
+    ],
+    "rebuilt_symbol": "?GetVertexShader3Code@@YAPBKH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shader_tables_71.obj src/campaign/d3d/shader_tables.cpp",
+    "identification": "GetVertexShader3Code: the code of a vertex shader for shader model 3. The name is invented.",
+    "link_bindings": {
+      "?GVertexShader3Code@@3QBQBKB": {
+        "va": 287080904,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "af86cc149b76a60fb9aa6cc7584a954f38803a36ce977888a7b7baeb7b0adda9",
+      "inputs_sha256": "ee1fe8afcbf8d2486a2a9e028df91c225433ffe15764d41051c9f3a23b741a29"
+    }
+  },
+  {
+    "id": "get-pixel-shader-code-3a3a80",
+    "offset": 3816064,
+    "size": 12,
+    "inputs": [
+      "src/campaign/d3d/shader_tables.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h"
+    ],
+    "rebuilt_symbol": "?GetPixelShaderCode@@YAPBKH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shader_tables_71.obj src/campaign/d3d/shader_tables.cpp",
+    "identification": "GetPixelShaderCode: the code of a pixel shader. The name is invented.",
+    "link_bindings": {
+      "?GPixelShaderCode@@3QBQBKB": {
+        "va": 287080992,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "01aa90e480b2e9998f594ae85317372f290f915d6cc129fb5e4d2698c2ac2614",
+      "inputs_sha256": "559d7090e24e75916827c0bd2cab445cd0fc844992e6cf3885b6b5398bf077ef"
+    }
+  },
+  {
+    "id": "get-pixel-shader2-code-3a3a90",
+    "offset": 3816080,
+    "size": 12,
+    "inputs": [
+      "src/campaign/d3d/shader_tables.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h"
+    ],
+    "rebuilt_symbol": "?GetPixelShader2Code@@YAPBKH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shader_tables_71.obj src/campaign/d3d/shader_tables.cpp",
+    "identification": "GetPixelShader2Code: the code of a pixel shader for shader model 2. The name is invented.",
+    "link_bindings": {
+      "?GPixelShader2Code@@3QBQBKB": {
+        "va": 287081304,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "bf1f6f71e0f979245c392a82db00bdf73545612b3794a801a468332403b39a7e",
+      "inputs_sha256": "47c74ed493c50020a924c82de01b9d176e482baa1080b6a00d4d745ea8db2c79"
+    }
+  },
+  {
+    "id": "get-pixel-shader3-code-3a3aa0",
+    "offset": 3816096,
+    "size": 12,
+    "inputs": [
+      "src/campaign/d3d/shader_tables.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h"
+    ],
+    "rebuilt_symbol": "?GetPixelShader3Code@@YAPBKH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shader_tables_71.obj src/campaign/d3d/shader_tables.cpp",
+    "identification": "GetPixelShader3Code: the code of a pixel shader for shader model 3. The name is invented.",
+    "link_bindings": {
+      "?GPixelShader3Code@@3QBQBKB": {
+        "va": 287081504,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "8c48630a1e758fcf82e58f1ffb207e5e1135cfd2909161e85cc2010e440011e1",
+      "inputs_sha256": "82e1f6967657c8ffe0b1ceb0d910bb143deba6d2d31527e873a4afbb19e9d28c"
     }
   },
   {

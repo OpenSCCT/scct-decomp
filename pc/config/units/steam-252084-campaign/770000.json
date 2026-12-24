@@ -6372,23 +6372,24 @@
     "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "_release_route_77c720",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes.obj src/campaign/lib/dare/release_routes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Direct call at RVA 0x778197 in the independently delineated function at RVA 0x778180. Forwards the allocation pointer to the campaign engine heap.",
     "link_bindings": {
       "_release_73c870@4": {
         "va": 285460592,
-        "basis": "Separately linked release wrapper."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Direct call at RVA 0x778197 in the independently delineated function at RVA 0x778180. Forwards the allocation pointer to the campaign engine heap.",
-    "match": {
-      "bytes_sha256": "86d27569a828e563b3cb8a32a7d32a52699d39d390d6d9ebf92eee454051a516",
-      "inputs_sha256": "d3615c5d8601ac2614e2b31193939072dea2e48fbd14294462caa93b58440bbc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6397,6 +6398,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "86d27569a828e563b3cb8a32a7d32a52699d39d390d6d9ebf92eee454051a516",
+      "inputs_sha256": "5836842573185dcfba26a517be5120ed7e0dfc4100bbe6a9f3a6f2320dbff5fa"
     }
   },
   {

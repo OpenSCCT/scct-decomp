@@ -4,7 +4,8 @@
 
 #include "vehicle_component.h"
 
-// The table is at 0x11151c88, the class description at 0x1131c39c. The names of the arrays are invented.
+// The table is at 0x11151c88, the class description at 0x1131c39c. The names of the arrays are
+// invented.
 class hkBrakeComponent : public hkVehicleComponent {
 public:
     struct Cinfo : public hkVehicleComponent::Cinfo {

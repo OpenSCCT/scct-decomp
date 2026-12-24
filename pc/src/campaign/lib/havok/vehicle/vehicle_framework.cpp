@@ -2,7 +2,8 @@
 #include "vehicle_framework.h"
 
 // hkSkidMarkPoint::hkSkidMarkPoint: a pair of points of the same strength. The name is invented.
-hkSkidMarkPoint::hkSkidMarkPoint(const hkVector4& left, const hkVector4& right, const hkReal& strength)
+hkSkidMarkPoint::hkSkidMarkPoint(const hkVector4& left, const hkVector4& right,
+                                 const hkReal& strength)
 {
     m_left = left;
     m_left.w = strength;
@@ -10,18 +11,19 @@ hkSkidMarkPoint::hkSkidMarkPoint(const hkVector4& left, const hkVector4& right, 
     m_right.w = strength;
 }
 
-// hkWheelSkidMarks::addPoint: puts a point into the ring, unless it and the one before it have no strength. The name
-// is invented.
+// hkWheelSkidMarks::addPoint: puts a point into the ring, unless it and the one before it have no
+// strength. The name is invented.
 void hkWheelSkidMarks::addPoint(const hkSkidMarkPoint& point)
 {
-    if (point.m_right.w != 0.0f || m_points[(m_nextPoint + m_numPoints - 1) % m_numPoints].m_right.w != 0.0f) {
+    if (point.m_right.w != 0.0f
+        || m_points[(m_nextPoint + m_numPoints - 1) % m_numPoints].m_right.w != 0.0f) {
         m_points[m_nextPoint] = point;
         m_nextPoint = (m_nextPoint + 1) % m_numPoints;
     }
 }
 
-// hkVehicleFramework::getCinfo: fills a construction record that makes the same vehicle. The name comes from the class
-// description.
+// hkVehicleFramework::getCinfo: fills a construction record that makes the same vehicle. The name
+// comes from the class description.
 void hkVehicleFramework::getCinfo(Cinfo& cinfo) const
 {
     cinfo.m_minSkidmarkEnergy = m_minSkidmarkEnergy;
@@ -33,8 +35,8 @@ void hkVehicleFramework::getCinfo(Cinfo& cinfo) const
     }
 }
 
-// hkVehicleFramework::updateSkidMarks: adds a point to the mark of each wheel, as strong as the wheel's skid. The name
-// is invented.
+// hkVehicleFramework::updateSkidMarks: adds a point to the mark of each wheel, as strong as the
+// wheel's skid. The name is invented.
 void hkVehicleFramework::updateSkidMarks(const hkVector4& offset)
 {
     // How far the marks lie above the ground.
@@ -75,7 +77,8 @@ void hkVehicleFramework::updateSkidMarks(const hkVector4& offset)
     }
 }
 
-// hkVehicleFramework::getSkidMarks: the mark of one wheel, the oldest point first. The name is invented.
+// hkVehicleFramework::getSkidMarks: the mark of one wheel, the oldest point first. The name is
+// invented.
 void hkVehicleFramework::getSkidMarks(int wheel, SkidMark* marks) const
 {
     const hkWheelSkidMarks& skidMarks = m_skidMarks.m_wheels[wheel];
@@ -87,8 +90,8 @@ void hkVehicleFramework::getSkidMarks(int wheel, SkidMark* marks) const
     }
 }
 
-// hkVehicleFramework::setMembers: takes the values of a construction record over and starts new marks. The name is
-// invented.
+// hkVehicleFramework::setMembers: takes the values of a construction record over and starts new
+// marks. The name is invented.
 void hkVehicleFramework::setMembers(const Cinfo& cinfo)
 {
     int numWheels = cinfo.m_vehicle->m_wheels->m_numWheels;
@@ -101,8 +104,8 @@ void hkVehicleFramework::setMembers(const Cinfo& cinfo)
     }
 }
 
-// hkVehicleFramework::updateFromCinfo: takes the values of a construction record over. The name comes from the class
-// description.
+// hkVehicleFramework::updateFromCinfo: takes the values of a construction record over. The name
+// comes from the class description.
 void hkVehicleFramework::updateFromCinfo(const Cinfo& cinfo)
 {
     setMembers(cinfo);
@@ -110,7 +113,8 @@ void hkVehicleFramework::updateFromCinfo(const Cinfo& cinfo)
 
 // hkVehicleFramework::hkVehicleFramework: makes the vehicle a construction record describes.
 hkVehicleFramework::hkVehicleFramework(const Cinfo& cinfo)
-    : m_vehicle(cinfo.m_vehicle), m_skidMarks(cinfo.m_vehicle->m_wheels->m_numWheels, cinfo.m_numSkidPoints)
+    : m_vehicle(cinfo.m_vehicle),
+        m_skidMarks(cinfo.m_vehicle->m_wheels->m_numWheels, cinfo.m_numSkidPoints)
 {
     setMembers(cinfo);
 }

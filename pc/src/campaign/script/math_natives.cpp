@@ -1,7 +1,7 @@
 // math_natives.cpp -- by content; UObject::execAbs.
 
-#include "script_frame_partial.h"
-#include "../../unreal_math.h"
+#include "script_frame.h"
+#include "../math/core_math.h"
 
 // UObject::execAbs
 void UObject::execAbs(FFrame &Stack, RESULT_DECL)

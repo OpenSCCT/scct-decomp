@@ -417,11 +417,11 @@ public:
     virtual void VirtualSlot29();  // 29: 0x2b7760
     virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);  // 44: 0x2bb320
     virtual void PostScriptDestroyed();  // 61: 0x2bc060
-    virtual void VirtualSlot172();  // 172: 0x2a3620
+    virtual FLOAT GetSpeedBonus();  // 172: 0x2a3620
     virtual void VirtualSlot173(INT, INT, INT, INT, INT, INT);  // 173: 0x2a5c50
     virtual void VirtualSlot174(INT, INT);  // 174: 0x2a33a0
     virtual void VirtualSlot175(INT);  // 175: 0x29cbd0
-    virtual void VirtualSlot176(INT);  // 176: 0x29c3f0
+    virtual UBOOL IsTriangleLocked(INT TriangleIdx);  // 176: 0x29c3f0
     virtual void VirtualSlot177(INT);  // 177: 0x2ae940
 
     void execAddGoal(FFrame &Stack, void *const Result);
@@ -451,6 +451,63 @@ public:
     void execTestLadderOutLocation(FFrame &Stack, void *const Result);
 
     void ClearGoalActor();  // the name is invented
+    // Names without a script native of the same name are invented.
+    // 0x29a8f0
+    void ReplaceIdleAnim(FName &Anim, UBOOL &bLookAround);
+    // 0x29b930
+    void GetThrowVelocity(FVector &Velocity, const FVector &From, const FVector &To, FLOAT Time);
+    // 0x29bf40
+    void SetMoveFlag(INT MoveFlag);
+    // 0x29a650
+    UBOOL WasJustRendered();
+    // 0x29bff0
+    INT FindTriangle(FName AreaName, FVector &Place, FVector *Nearest);
+    // 0x29c090
+    void AimTorso(FLOAT Alpha, UBOOL bRight, UBOOL bSnap, FLOAT Time);
+    // 0x29c2f0
+    void EndAim();
+    // 0x29f120
+    UBOOL ShouldStopAtPoint(const struct FsPatrol *Patrol, UEGoal *Goal);
+    // 0x29a700
+    UBOOL IsInChangedActorsList(AActor *Actor);
+    // 0x2a5130
+    UBOOL SwitchBrain(AEAIController *Other);
+    // 0x29c360
+    UBOOL IsJustBelow(AActor *Actor, FVector Place);
+    // 0x29c5d0
+    void ResetShooting();
+    // 0x29cb90
+    UBOOL IsIdle();
+    // 0x29eac0
+    UBOOL UpdateEnemyPlace(AEPawn *EnemyPawn, FVector Place, FLOAT Time);
+    // 0x29eb70
+    FLOAT GetHeightFactor(AActor *Actor, FLOAT Distance, FLOAT MaxDistance);
+    // 0x29ed20
+    FLOAT GetAngleFactor(FVector Place, INT EnemyIndex, INT Unused1, INT Unused2);
+    // 0x29edd0
+    FLOAT GetFogFactor(FLOAT Distance);
+    // 0x29f670
+    FVector GetDefaultFocus(UBOOL bAtFeet);
+    // 0x29f800
+    void ResetFocusPoints(UBOOL bPatrol);
+    // 0x2a10f0
+    UBOOL CanSetOffFeetIK();
+    // 0x2a2850
+    void LeaveDoor();
+    // 0x2a3090
+    AActor *GetTouchedInertNPC();
+    // 0x2a3340
+    void AddShotResult(UBOOL bHit);
+    // 0x2a5a90
+    void FadeOutAim(UBOOL bKeepChannel);
+    // 0x2a61d0
+    FVector GetGoalFocus(UEGoal *Goal);
+    // 0x2a62b0
+    FVector GetFocusInFrontOf(AActor *Actor);
+    // 0x2ac3b0
+    void AddEnemyTriangles(INT Unused, TArray<INT> &TriangleList);
+    // 0x2acda0
+    void GetWholePath(TArray<INT> &Path);
 
     // Functions of the class with an address. Parameters come from the script natives that call them.
     // 0x29b8c0

@@ -14,14 +14,14 @@ const hkClass* hkEngineComponent::getClass() const
     return &hkEngineComponentClass;
 }
 
-// hkEngineComponent::getCinfo: an engine without members adds nothing to the construction record. The name comes from
-// the class description.
+// hkEngineComponent::getCinfo: an engine without members adds nothing to the construction record.
+// The name comes from the class description.
 void hkEngineComponent::getCinfo(Cinfo&) const
 {
 }
 
-// hkEngineComponent::updateFromCinfo: an engine without members takes nothing over. The name comes from the class
-// description.
+// hkEngineComponent::updateFromCinfo: an engine without members takes nothing over. The name comes
+// from the class description.
 void hkEngineComponent::updateFromCinfo(const Cinfo&)
 {
 }
@@ -36,7 +36,8 @@ hkEngineComponent::hkEngineComponent(const Cinfo&)
 // The functions of hkEngineComponent in its class description.
 template struct hkCinfoFunctionsOf<hkEngineComponent>;
 
-// hkDefaultEngine::setMembers: takes the values of a construction record over. The name is invented.
+// hkDefaultEngine::setMembers: takes the values of a construction record over. The name is
+// invented.
 void hkDefaultEngine::setMembers(const Cinfo& cinfo)
 {
     m_minRPM = cinfo.m_minRPM;
@@ -51,13 +52,15 @@ void hkDefaultEngine::setMembers(const Cinfo& cinfo)
     m_clutchSlipRPM = cinfo.m_clutchSlipRPM;
 }
 
-// hkDefaultEngine::reinitialize: takes the values of a construction record over. The name is invented.
+// hkDefaultEngine::reinitialize: takes the values of a construction record over. The name is
+// invented.
 void hkDefaultEngine::reinitialize(const Cinfo& cinfo)
 {
     setMembers(cinfo);
 }
 
-// hkDefaultEngine::getRPM: the speed of the engine; below the lowest speed the clutch slips. The name is invented.
+// hkDefaultEngine::getRPM: the speed of the engine; below the lowest speed the clutch slips. The
+// name is invented.
 hkReal hkDefaultEngine::getRPM() const
 {
     hkReal rpm = m_vehicle->m_transmission->m_rpm;
@@ -74,8 +77,8 @@ hkReal hkDefaultEngine::getRPM() const
     return rpm;
 }
 
-// hkDefaultEngine::getTorque: the torque at the present speed, less the resistance of the engine. The name is
-// invented.
+// hkDefaultEngine::getTorque: the torque at the present speed, less the resistance of the engine.
+// The name is invented.
 hkReal hkDefaultEngine::getTorque() const
 {
     hkReal accelerator = m_vehicle->m_driverInput->m_acceleratorInput;
@@ -84,18 +87,22 @@ hkReal hkDefaultEngine::getTorque() const
     hkReal resistance;
     if (difference < 0.0f) {
         hkReal invRange = 1.0f / (m_minRPM - m_optRPM);
-        resistance = ((m_resistanceFactorAtMinRPM - m_resistanceFactorAtOptRPM) * invRange * difference
+        resistance = ((m_resistanceFactorAtMinRPM
+                       - m_resistanceFactorAtOptRPM) * invRange * difference
             + m_resistanceFactorAtOptRPM) * m_torque;
-        torque = ((m_torqueFactorAtMinRPM - 1.0f) * invRange * invRange * difference * difference + 1.0f) * m_torque;
+        torque = ((m_torqueFactorAtMinRPM - 1.0f) * invRange * invRange * difference * difference
+                  + 1.0f) * m_torque;
         hkReal transmissionRPM = m_vehicle->m_transmission->m_rpm;
         if (transmissionRPM < m_minRPM) {
             resistance = transmissionRPM / m_minRPM;
         }
     } else if (m_rpm < m_maxRPM) {
         hkReal invRange = 1.0f / (m_maxRPM - m_optRPM);
-        resistance = ((m_resistanceFactorAtMaxRPM - m_resistanceFactorAtOptRPM) * invRange * difference
+        resistance = ((m_resistanceFactorAtMaxRPM
+                       - m_resistanceFactorAtOptRPM) * invRange * difference
             + m_resistanceFactorAtOptRPM) * m_torque;
-        torque = ((m_torqueFactorAtMaxRPM - 1.0f) * invRange * invRange * difference * difference + 1.0f) * m_torque;
+        torque = ((m_torqueFactorAtMaxRPM - 1.0f) * invRange * invRange * difference * difference
+                  + 1.0f) * m_torque;
     } else {
         torque = 0.0f;
         resistance = m_resistanceFactorAtMaxRPM * m_torque;

@@ -188,6 +188,8 @@ public:
     FVector GetNPCLastKnownLoc(APawn *Enemy);
     // 0x2dd080
     void GetGroupMembers(AEPawn *EPawn, TArray<AEAIPawn *> &Members, UBOOL a, UBOOL b);
+    // 0x2dd1b0
+    void GetTeamMembers(AEPawn *EPawn, TArray<AEAIPawn *> &Members);
     // 0x2dd590
     void AIEventCallBack(AEAIController *Instigator, const FEAIEvent &Event);
     // 0x2ddaf0
@@ -200,6 +202,8 @@ public:
     UBOOL AmIBestNPCToAdvance(AEAIController *AI);
     // 0x2de380
     UBOOL IsTeamInAttackMode(AEAIController *AI);
+    // 0x2de950
+    UBOOL FindPartner(AEAIController *AI, FEAIEvent Event, INT *Role);
     // 0x2df590
     void AddToGroupAcknowledgeLists(AEPawn *EPawn, AActor *ChangedActor);
     // 0x2e0150

@@ -1,9 +1,11 @@
 // actor_sound_natives.cpp -- script native AActor::execGetSoundDuration.
 
-#include "../script/script_frame_partial.h"
-#include "actor_partial.h"
-#include "../engine/engine_native_classes.h"
-#include "../engine/engine_classes.h"
+#include "../script/script_frame.h"
+#include "actor.h"
+#include "../engine/engine.h"
+#include "../level/level.h"
+#include "../sound/audio_subsystem.h"
+#include "../sound/sound.h"
 
 // AActor::execGetSoundDuration
 void AActor::execGetSoundDuration(FFrame &Stack, RESULT_DECL)

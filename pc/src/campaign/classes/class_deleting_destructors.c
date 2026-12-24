@@ -11,20 +11,22 @@ struct Allocator { const struct AllocatorOps *ops; };
 struct DeleteFlags { unsigned value; };
 extern int __fastcall conditional_destroy(void *object);
 
+/* Only the vtable of the object counts here. The class itself lies in the header of its folder. */
+struct DestroyedObject { const void *vtable; };
+
 #define DEFINE_CLASS_DESTRUCTION(Type)                                        \
-    struct Type { const void *vtable; };                                      \
     extern const void *const vtable_##Type[];                                 \
-    extern void __fastcall destroy_base_##Type(struct Type *self);            \
-    void *__fastcall delete_##Type(struct Type *self, struct DeleteFlags flags) \
+    extern void __fastcall destroy_base_##Type(struct DestroyedObject *self); \
+    void *__fastcall delete_##Type(struct DestroyedObject *self, struct DeleteFlags flags)\
     {                                                                         \
         self->vtable = vtable_##Type;                                         \
         conditional_destroy(self);                                            \
         destroy_base_##Type(self);                                            \
         if (flags.value & 1) {                                                \
-            struct Allocation allocation;                                    \
+            struct Allocation allocation;                                     \
             allocation.object = self;                                         \
             ((struct Allocator *)engine_allocator)->ops->free(                \
-                (struct Allocator *)engine_allocator, allocation);           \
+                (struct Allocator *)engine_allocator, allocation);            \
         }                                                                     \
         return self;                                                          \
     }

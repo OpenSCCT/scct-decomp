@@ -30,7 +30,7 @@ struct FRect {
     INT Width() const { return Max.X - Min.X; }
     INT Height() const { return Max.Y - Min.Y; }
     FPoint Size() const { return FPoint(Max.X - Min.X, Max.Y - Min.Y); }
-    FRect operator+(const FRect &R) const;
+    FRect operator+(const FRect &R) const { return FRect(Min + R.Min, Max + R.Max); }     // 0x16d60
     FRect operator+(const FPoint &P) const { return FRect(Min + P, Max + P); }
     FRect operator-(const FPoint &P) const { return FRect(Min - P, Max - P); }
     FRect Inner(FPoint P) const { return FRect(Min + P, Max - P); }

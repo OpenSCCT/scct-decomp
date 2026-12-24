@@ -317,6 +317,8 @@ __declspec(dllimport) COLORREF __stdcall SetTextColor(HDC, COLORREF);
 __declspec(dllimport) BOOL __stdcall ExtTextOutA(HDC, int, int, UINT, const RECT *, LPCSTR, UINT, const int *);
 __declspec(dllimport) BOOL __stdcall TextOutA(HDC, int, int, LPCSTR, int);
 __declspec(dllimport) BOOL __stdcall TextOutW(HDC, int, int, LPCWSTR, int);
+__declspec(dllimport) BOOL __stdcall GetTextExtentPoint32A(HDC, LPCSTR, int, tagSIZE *);
+__declspec(dllimport) BOOL __stdcall GetTextExtentPoint32W(HDC, LPCWSTR, int, tagSIZE *);
 __declspec(dllimport) HMODULE __stdcall LoadLibraryA(LPCSTR);
 __declspec(dllimport) HMODULE __stdcall LoadLibraryW(LPCWSTR);
 __declspec(dllimport) HMODULE __stdcall GetModuleHandleW(LPCWSTR);
@@ -341,11 +343,26 @@ __declspec(dllimport) HINSTANCE __stdcall ShellExecuteW(HWND, LPCWSTR, LPCWSTR, 
 
 #define SetWindowLongX(Window, Index, Value) \
     WINDOW_CALL(SetWindowLongW(Window, Index, Value), SetWindowLongA(Window, Index, Value))
+#define DefWindowProcX(Window, Message, WParam, LParam)     WINDOW_CALL(DefWindowProcW(Window, Message, WParam, LParam), DefWindowProcA(Window, Message, WParam, LParam))
+#define CallWindowProcX(Procedure, Window, Message, WParam, LParam)     WINDOW_CALL(CallWindowProcW(Procedure, Window, Message, WParam, LParam),         CallWindowProcA(Procedure, Window, Message, WParam, LParam))
+#define GetWindowLongX(Window, Index) WINDOW_CALL(GetWindowLongW(Window, Index), GetWindowLongA(Window, Index))
+#define PostMessageX(Window, Message, WParam, LParam) \
+    WINDOW_CALL(PostMessageW(Window, Message, WParam, LParam), PostMessageA(Window, Message, WParam, LParam))
+#define DrawTextExX(DC, Text, Count, Rect, Format, Params) \
+    WINDOW_CALL(DrawTextExW(DC, Text, Count, Rect, Format, Params), \
+        DrawTextExA(DC, TCHAR_TO_ANSI(Text), Count, Rect, Format, Params))
+#define GetTextExtentPoint32X(DC, Text, Count, Size) \
+    WINDOW_CALL(GetTextExtentPoint32W(DC, Text, Count, Size), \
+        GetTextExtentPoint32A(DC, TCHAR_TO_ANSI(Text), Count, Size))
+#define LoadIconX(Instance, Name) WINDOW_CALL(LoadIconW(Instance, Name), LoadIconA(Instance, (LPCSTR)(Name)))
 #define LoadCursorX(Instance, Name) WINDOW_CALL(LoadCursorW(Instance, Name), LoadCursorA(Instance, (LPCSTR)(Name)))
 #define HIWORD(Value) ((_WORD)((DWORD)(Value) >> 16))
 #define LOWORD(Value) ((_WORD)(Value))
 #define MAKEINTRESOURCE(Id) ((const TCHAR *)(DWORD)(WORD)(Id))
 
 extern HINSTANCE hInstanceWindow;   // 0x11316df8
+
+// DrawTextEx: one line of text, cut off with dots, without the meaning of &. The name is invented.
+#define DT_WINDOW_TEXT 0x8024
 
 #endif // CAMPAIGN_WINDOW_WINDOW_API_H

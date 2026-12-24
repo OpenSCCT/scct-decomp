@@ -24,7 +24,8 @@ const hkClass* hkHavokVehicle::getClass() const
     return &hkHavokVehicleClass;
 }
 
-// hkHavokVehicle::updateComponents: computes the results of all parts for one step. The name is invented.
+// hkHavokVehicle::updateComponents: computes the results of all parts for one step. The name is
+// invented.
 void hkHavokVehicle::updateComponents(const hkVehicleStepInfo& stepInfo)
 {
     m_driverInput->update(stepInfo);
@@ -36,8 +37,8 @@ void hkHavokVehicle::updateComponents(const hkVehicleStepInfo& stepInfo)
     m_aerodynamics->update(stepInfo);
 }
 
-// hkHavokVehicle::applyAction: one step of the vehicle, the wheels first, the forces last. The library's timer calls it
-// "Vehicle". The name is invented.
+// hkHavokVehicle::applyAction: one step of the vehicle, the wheels first, the forces last. The
+// library's timer calls it "Vehicle". The name is invented.
 void hkHavokVehicle::applyAction(const hkVehicleStepInfo& stepInfo)
 {
     HK_TIMER_BEGIN("Vehicle");
@@ -60,7 +61,8 @@ void hkHavokVehicle::setTime(hkReal time)
     m_time = time;
 }
 
-// hkHavokVehicle::setMembers: takes the parts over and tells each one whose part it is. The name is invented.
+// hkHavokVehicle::setMembers: takes the parts over and tells each one whose part it is. The name is
+// invented.
 void hkHavokVehicle::setMembers(const Cinfo& cinfo)
 {
     m_chassis = cinfo.m_chassis;

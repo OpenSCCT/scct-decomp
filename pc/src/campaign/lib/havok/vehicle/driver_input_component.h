@@ -1,11 +1,13 @@
-// driver_input_component.h -- hkDriverInputComponent, what the driver asks for, and hkDefaultAnalogDriverInput, which
+// driver_input_component.h -- hkDriverInputComponent, what the driver asks for, and
+// hkDefaultAnalogDriverInput, which
 // takes it from an analog stick
 #ifndef CAMPAIGN_LIB_HAVOK_DRIVER_INPUT_COMPONENT_H
 #define CAMPAIGN_LIB_HAVOK_DRIVER_INPUT_COMPONENT_H
 
 #include "vehicle_component.h"
 
-// The table is at 0x111514ec, the class description at 0x1131c2fc. The names of the members are invented.
+// The table is at 0x111514ec, the class description at 0x1131c2fc. The names of the members are
+// invented.
 class hkDriverInputComponent : public hkVehicleComponent {
 public:
     struct Cinfo : public hkVehicleComponent::Cinfo {
@@ -26,8 +28,8 @@ public:
     hkBool m_reverseInput;
 };
 
-// The table is at 0x11151520, the class description at 0x1131c11c. The members that Cinfo has too carry the names of
-// the description, the other names are invented.
+// The table is at 0x11151520, the class description at 0x1131c11c. The members that Cinfo has too
+// carry the names of the description, the other names are invented.
 class hkDefaultAnalogDriverInput : public hkDriverInputComponent {
 public:
     struct Cinfo : public hkDriverInputComponent::Cinfo {

@@ -6,6 +6,8 @@
 #include "debug_mute.h"
 #include "pixel_formats.h"
 
+#define D3DX_FILTER_MIRROR 0x70000
+
 // The bits of a usage that only ask what a format can do.
 #define D3DUSAGE_QUERY_MASK 0x1f8000
 // The other bits of a usage that a texture may have.
@@ -21,6 +23,16 @@
 #define D3DPTEXTURECAPS_VOLUMEMAP_POW2 0x40000
 
 #define max(a, b) (((a) > (b)) ? (a) : (b))
+
+// RELEASE: gives up an interface pointer.
+#define RELEASE(object)      \
+    if (object) {            \
+        (object)->Release(); \
+        (object) = 0;        \
+    }
+
+// IS_POWER_OF_TWO: true for zero as well.
+#define IS_POWER_OF_TWO(size) (((size) & ((size) - 1)) == 0)
 
 // RoundUpToPowerOfTwo: raises a size to the next power of two.
 static __forceinline void RoundUpToPowerOfTwo(UINT &size)
@@ -325,4 +337,151 @@ HRESULT __stdcall D3DXCreateVolumeTexture(IDirect3DDevice9 *device, UINT width, 
         return hr;
     }
     return S_OK;
+}
+
+// D3DXFilterTexture: makes the smaller levels of a texture from one of its levels.
+HRESULT __stdcall D3DXFilterTexture(IDirect3DBaseTexture9 *texture, const PALETTEENTRY *palette,
+                                    UINT level, DWORD filter)
+{
+    if (!texture) {
+        return D3DERR_INVALIDCALL;
+    }
+
+    D3DRESOURCETYPE type = texture->GetType();
+    IDirect3DTexture9 *flat;
+    IDirect3DVolumeTexture9 *solid;
+    IDirect3DCubeTexture9 *cube;
+    switch (type) {
+    case D3DRTYPE_TEXTURE:
+        flat = (IDirect3DTexture9 *)texture;
+        break;
+    case D3DRTYPE_VOLUMETEXTURE:
+        solid = (IDirect3DVolumeTexture9 *)texture;
+        break;
+    case D3DRTYPE_CUBETEXTURE:
+        cube = (IDirect3DCubeTexture9 *)texture;
+        break;
+    default:
+        return D3DERR_INVALIDCALL;
+    }
+
+    if (filter == D3DX_DEFAULT) {
+        D3DSURFACE_DESC desc;
+        D3DVOLUME_DESC volumeDesc;
+        BOOL powersOfTwo;
+        switch (type) {
+        case D3DRTYPE_TEXTURE:
+            flat->GetLevelDesc(0, &desc);
+            powersOfTwo = IS_POWER_OF_TWO(desc.Width) && IS_POWER_OF_TWO(desc.Height);
+            break;
+        case D3DRTYPE_VOLUMETEXTURE:
+            solid->GetLevelDesc(0, &volumeDesc);
+            powersOfTwo = IS_POWER_OF_TWO(volumeDesc.Width) && IS_POWER_OF_TWO(volumeDesc.Height)
+                && IS_POWER_OF_TWO(volumeDesc.Depth);
+            break;
+        case D3DRTYPE_CUBETEXTURE:
+            cube->GetLevelDesc(0, &desc);
+            powersOfTwo = IS_POWER_OF_TWO(desc.Width) && IS_POWER_OF_TWO(desc.Height);
+            break;
+        }
+        if (powersOfTwo) {
+            filter = D3DX_FILTER_BOX;
+        } else {
+            filter = D3DX_FILTER_TRIANGLE | D3DX_FILTER_DITHER;
+        }
+    }
+    if (type == D3DRTYPE_CUBETEXTURE) {
+        filter |= D3DX_FILTER_MIRROR;
+    }
+    if (filter & D3DX_FILTER_SRGB_OUT) {
+        filter |= D3DX_FILTER_SRGB_IN | D3DX_FILTER_SRGB_OUT;
+    } else {
+        filter &= ~(D3DX_FILTER_SRGB_IN | D3DX_FILTER_SRGB_OUT);
+    }
+
+    UINT levels = texture->GetLevelCount();
+    if (level == D3DX_DEFAULT) {
+        level = 0;
+    }
+    if (level >= levels) {
+        return D3DERR_INVALIDCALL;
+    }
+
+    HRESULT hr;
+    IDirect3DSurface9 *surface = 0;
+    IDirect3DVolume9 *volume = 0;
+    IDirect3DSurface9 *mipSurface = 0;
+    IDirect3DVolume9 *mipVolume = 0;
+    UINT faces = type == D3DRTYPE_CUBETEXTURE ? 6 : 1;
+    BOOL chained = (filter & 0xff) == D3DX_FILTER_POINT || (filter & 0xff) == D3DX_FILTER_BOX;
+
+    for (UINT face = 0; face < faces; face++) {
+        switch (type) {
+        case D3DRTYPE_TEXTURE:
+            hr = flat->GetSurfaceLevel(level, &surface);
+            break;
+        case D3DRTYPE_VOLUMETEXTURE:
+            hr = solid->GetVolumeLevel(level, &volume);
+            break;
+        case D3DRTYPE_CUBETEXTURE:
+            hr = cube->GetCubeMapSurface((D3DCUBEMAP_FACES)face, level, &surface);
+            break;
+        }
+        if (FAILED(hr)) {
+            goto done;
+        }
+
+        for (UINT mip = level + 1; mip < levels; mip++) {
+            switch (type) {
+            case D3DRTYPE_TEXTURE:
+                hr = flat->GetSurfaceLevel(mip, &mipSurface);
+                break;
+            case D3DRTYPE_VOLUMETEXTURE:
+                hr = solid->GetVolumeLevel(mip, &mipVolume);
+                break;
+            case D3DRTYPE_CUBETEXTURE:
+                hr = cube->GetCubeMapSurface((D3DCUBEMAP_FACES)face, mip, &mipSurface);
+                break;
+            }
+            if (FAILED(hr)) {
+                goto done;
+            }
+
+            switch (type) {
+            case D3DRTYPE_TEXTURE:
+            case D3DRTYPE_CUBETEXTURE:
+                hr = D3DXLoadSurfaceFromSurface(mipSurface, palette, 0, surface, palette, 0, filter,
+                                                0);
+                break;
+            case D3DRTYPE_VOLUMETEXTURE:
+                hr = D3DXLoadVolumeFromVolume(mipVolume, palette, 0, volume, palette, 0, filter, 0);
+                break;
+            }
+            if (FAILED(hr)) {
+                goto done;
+            }
+
+            if (chained) {
+                RELEASE(surface);
+                RELEASE(volume);
+                surface = mipSurface;
+                mipSurface = 0;
+                volume = mipVolume;
+                mipVolume = 0;
+            } else {
+                RELEASE(mipSurface);
+                RELEASE(mipVolume);
+            }
+        }
+        RELEASE(surface);
+        RELEASE(volume);
+    }
+    hr = S_OK;
+
+done:
+    RELEASE(surface);
+    RELEASE(volume);
+    RELEASE(mipSurface);
+    RELEASE(mipVolume);
+    return hr;
 }

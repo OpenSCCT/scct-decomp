@@ -1,4 +1,5 @@
 // instance_bones.cpp -- what scripts and pawns ask of single bones of a USkeletalMeshInstance
+#include "../actor/pawns.h"
 #include "skeletal_mesh.h"
 #include "../math/app_math.h"
 
@@ -206,13 +207,58 @@ FLOAT USkeletalMeshInstance::GetBoneDirectionAlpha(FName BoneName)
     return 0.f;
 }
 
-// USkeletalMeshInstance::ResetBoneWeights: gives every bone the full weight. The name is invented.
-void USkeletalMeshInstance::ResetBoneWeights()
+// USkeletalMeshInstance::ResetFeetIKFloorNormals: takes the floor for level at all places that are remembered. The name is
+// invented.
+void USkeletalMeshInstance::ResetFeetIKFloorNormals()
 {
-    if (!BoneWeights.Num())
-        AllocateBoneWeights(1);
-    for (INT i = 0; i < BoneWeights.Num(); i++)
-        BoneWeights(i) = 1.f;
+    if (!FeetIKFloorNormals.Num())
+        SetNumFeetIKFloorNormal(1);
+    for (INT i = 0; i < FeetIKFloorNormals.Num(); i++)
+        FeetIKFloorNormals(i) = 1.f;
+}
+
+// USkeletalMeshInstance::UpdateHands: tells the pawn when no animation that shows keeps its hands in place any longer. The name
+// is invented.
+void USkeletalMeshInstance::UpdateHands(FLOAT DeltaTime)
+{
+    if (Owner->bIsPawn && BoneChains.Num()) {
+        INT LeftID = ((APawn *)Owner)->LeftArmChainIKID;
+        INT RightID = ((APawn *)Owner)->RightArmChainIKID;
+        if (LeftID >= 0 && RightID >= 0) {
+            FIKBoneChain &Left = BoneChains(LeftID);
+            FIKBoneChain &Right = BoneChains(RightID);
+            if (!(Left.CompFlag & 0x40) && !(Right.CompFlag & 0x40)) {
+                INT i;
+                for (i = Channels.Num() - 1; i >= 0; i--) {
+                    FAnimChannel &Channel = Channels(i);
+                    FLOAT Alpha = i == 0 ? 1.f : Channel.BlendAlpha;
+                    if (Alpha > 0.001f) {
+                        DWORD AnimFlags = GetAnimFlags(GetChannelAnim(i));
+                        if (AnimFlags & 0x100)
+                            goto HandsHeld;
+                    }
+                }
+                ((APawn *)Owner)->VirtualSlot168(i, 0);
+            HandsHeld:
+                if (!(Left.Flags & IKF_Shown) && !(Right.Flags & IKF_Shown))
+                    ((APawn *)Owner)->mbHandIKActive = 0;
+            }
+        } else
+            ((APawn *)Owner)->mbHandIKActive = 0;
+    }
+}
+
+// USkeletalMeshInstance::AreFeetApart: whether both feet stand and one is more than 2 above the other. The name is invented.
+UBOOL USkeletalMeshInstance::AreFeetApart()
+{
+    if (Owner && Owner->bIsPawn && ((APawn *)Owner)->mbFeetIKActive && ((APawn *)Owner)->LeftLegChainIKID >= 0 &&
+        ((APawn *)Owner)->RightLegChainIKID >= 0) {
+        FIKBoneChain &Left = BoneChains(((APawn *)Owner)->LeftLegChainIKID);
+        FIKBoneChain &Right = BoneChains(((APawn *)Owner)->RightLegChainIKID);
+        if (Left.Flags & IKF_Shown && Right.Flags & IKF_Shown && Abs(Left.WorldPos.Z - Right.WorldPos.Z) > 2.f)
+            return 1;
+    }
+    return 0;
 }
 
 // USkeletalMeshInstance::SwapMirroredBones: exchanges the two bones of every pair. The name is invented.

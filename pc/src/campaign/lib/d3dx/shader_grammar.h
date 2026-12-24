@@ -30,8 +30,10 @@ extern int GrammarSymbolValue;                 // 0x1132b4c0
 extern int GrammarRuleValue;                   // 0x1132b4c4
 extern int *GrammarValueTop;                   // 0x1132b4c8
 extern short *GrammarStateTop;                 // 0x1132b4cc
-extern int GrammarLookahead;                   // 0x1132b4d0: -1 when the next symbol is not read yet
-extern int GrammarErrorDepth;                  // 0x1132b4d4: symbols to shift until errors count again
+// 0x1132b4d0: -1 when the next symbol is not read yet
+extern int GrammarLookahead;
+// 0x1132b4d4: symbols to shift until errors count again
+extern int GrammarErrorDepth;
 extern int GrammarErrorCount;                  // 0x1132b4d8
 extern CShaderParser *GrammarParser;           // 0x1132b4e0
 

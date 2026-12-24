@@ -12,10 +12,19 @@ class AStaticMeshActor;
 class UWeather;
 struct FLevelLight;         // the actor at 0, a radius at 0x3c (0x198b00); name invented
 class ABrush;
+class UViewport;
 class APawn;
 class FMemStack;
 class UEngine;
 class UModel;
+
+// One actor in a list on a memory stack; the name is invented.
+struct FActorLink {
+    AActor     *Actor;
+    FActorLink *Next;
+
+    FActorLink(AActor *InActor, FActorLink *InNext) : Actor(InActor), Next(InNext) {}
+};
 
 // Engine.LevelBase: 0x80 bytes, 24 virtual functions
 class ULevelBase : public UObject {
@@ -42,13 +51,19 @@ public:
     virtual void Tick();
     virtual void AddActor(AActor *Actor);
     virtual void RemoveActor(AActor *Actor);
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
+    // What a box that moves from Start to End hits first, as a list on the memory stack. The name is invented.
+    virtual FCheckResult *ActorLineCheck(FMemStack &Mem, FVector End, FVector Start, FVector Extent, DWORD TraceFlags,
+                                         AActor *SourceActor, AActor *AlsoIgnored);
+    // The actors that a box touches and that TraceFlags ask for. The name is that of the Versus function.
+    virtual FCheckResult *ActorPointCheck(FMemStack &Mem, FVector Location, FVector Extent, DWORD TraceFlags,
+                                          AActor *SourceActor);
     // The actors that a box touches, as a list on the memory stack. The name is invented.
     virtual FCheckResult *ActorBoxCheck(FMemStack &Mem, const FVector &Center, const FVector &Extent);
     // The actors within a radius of a place, as a list on the memory stack. The name is that of the Versus function.
     virtual FCheckResult *ActorRadiusCheck(FMemStack &Mem, FVector Location, FLOAT Radius, INT Option);
-    virtual void VirtualSlot8();
+    // What an actor would touch at a place, as a list on the memory stack. The name is that of the Versus function.
+    virtual FCheckResult *ActorEncroachmentCheck(FMemStack &Mem, AActor *Actor, FVector Location, FRotator Rotation,
+                                                 DWORD ExtraNodeFlags);
     virtual void VirtualSlot9();
 
     AABT *StaticActorTree;      // 0x04, the level's tree of the actors that do not move; name invented
@@ -79,36 +94,40 @@ public:
     virtual void RememberActors();                              // 29: 0x1308f0
     virtual UBOOL VirtualSlot30(INT Option1, INT Option2);      // 0x12fd20
     virtual void ShrinkLevel();                                 // 31: 0x12fcb0, name invented
-    virtual void VirtualSlot32();
+    virtual void CompactActors();                               // 32: 0x198740, the name is invented
     virtual UBOOL MoveActor(AActor *Actor, FVector Delta, FRotator NewRotation, FCheckResult &Hit,
                             UBOOL bTest = 0, UBOOL bIgnorePawns = 0, UBOOL bIgnoreBases = 0,
                             UBOOL bNoFail = 0);
     virtual UBOOL FarMoveActor(AActor *Actor, FVector DestLocation, UBOOL bTest = 0, UBOOL bNoCheck = 0,
                                UBOOL bAttachedMove = 0);
-    virtual UBOOL DestroyActor(AActor *ThisActor, UBOOL bNetForce = 0);
-    virtual void VirtualSlot36(INT Option);
+    virtual UBOOL DestroyActor(AActor *ThisActor, UBOOL bNetForce = 0);  // 35: 0x197420
+    // Gives up what refers to destroyed actors, and the actors. The name is that of Versus.
+    virtual void CleanupDestroyed(UBOOL bForce);                // 36: 0x1977f0
     virtual AActor *SpawnActor(UClass *Class, FName InName, FVector Location, FRotator Rotation,
                                AActor *Template = 0, UBOOL bNoCollisionFail = 0, UBOOL bRemoteOwned = 0,
                                AActor *Owner = 0, APawn *Instigator = 0);
     virtual ABrush *SpawnBrush();                               // 38: 0x193940
-    virtual void VirtualSlot39(AActor *Actor);
+    // Gives a viewport of the editor its camera. The name is that of Versus.
+    virtual void SpawnViewActor(UViewport *Viewport);           // 39: 0x194bf0
     virtual void VirtualSlot40(INT Option1, INT Option2, INT Option3, INT Option4, INT Option5);
     // Moves Location to a place near it where a box of this extent fits. The name is invented.
     virtual UBOOL FindSpot(AActor *Actor, FVector Extent, FVector &Location, DWORD TraceFlags);
     // Moves Location off the surface that a box around it touches. The name is invented.
-    virtual UBOOL AdjustSpot(FVector &Location, FVector Extent, FCheckResult *&Hit, DWORD TraceFlags);
+    virtual UBOOL AdjustSpot(FVector &Location, FVector Extent, UBOOL &bKeepTrying, DWORD TraceFlags);
     // Whether the actor would touch something at a place. The name is invented.
     virtual UBOOL CheckEncroachment(AActor *Actor, FVector Location, FRotator Rotation, UBOOL bTouchNotify);
-    virtual UBOOL SinglePointCheck(FCheckResult &Hit, FVector Location, FVector Extent, DWORD TraceFlags,
-                                   INT Option);
-    virtual FCheckResult *MultiPointCheck(FMemStack &Mem, FVector Location, FVector Extent, DWORD TraceFlags,
-                                          INT Option);
+    // Whether nothing that blocks SourceActor lies in a box, and what does when Hit is given.
+    virtual UBOOL SinglePointCheck(FVector Location, FVector Extent, DWORD TraceFlags, AActor *SourceActor,
+                                   FCheckResult *Hit);
+    virtual FCheckResult *MultiPointCheck(FVector Location, FVector Extent, DWORD TraceFlags, AActor *SourceActor,
+                                          FMemStack &Mem);
     // Finds the closest navigation point or light of a place. A guess, the name is invented.
     virtual void VirtualSlot46(FCheckResult &Hit, const FVector &Location, FLOAT Radius);
     virtual void *VirtualSlot47(const FVector &Min, const FVector &Max);
     virtual void VirtualSlot48();
     virtual void VirtualSlot49(const FVector &Start, const FVector &End, INT Option);
-    virtual void VirtualSlot50(INT Option1, INT Option2, INT Option3);
+    // Whether an actor that moved left the level, a guess: MoveActor looks for a backdrop then.
+    virtual UBOOL VirtualSlot50(AActor *Actor, const FVector &Location, const FCheckResult &Hit);
     // Whether rain falls on a place. The name is that of the native.
     virtual UBOOL IsRainingOnLocation(const FVector &Location);
     virtual UBOOL VirtualSlot52(INT Option);
@@ -116,13 +135,15 @@ public:
     // and keep what the last call found. The name is invented.
     virtual FLOAT GetPointLuminosity(const FVector &Point, TArray<AActor *> &RelevantLights, FColor &RelevantAmbientColor,
                                      AActor *Actor);
-    virtual FLOAT GetActorLuminosity(AActor *Actor, INT Option1, INT Option2);
+    // 54: how much light falls on a place, over all lights near it. The name is invented.
+    virtual FLOAT GetLuminosity(const FVector &Point, INT Option1, INT Option2);  // 0x198b00
+    // AlsoIgnored is a second actor that the line passes (0x2a9cf0, 0x27f6e0).
     virtual UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
                                   const FVector &Start, DWORD TraceFlags, FVector Extent = FVector(0, 0, 0),
-                                  INT Option7 = 0, INT Option8 = 0);
+                                  AActor *AlsoIgnored = 0, INT Option8 = 0);
     virtual FCheckResult *MultiLineCheck(FMemStack &Mem, FVector End, FVector Start, FVector Extent,
                                          ALevelInfo *Level, DWORD TraceFlags, AActor *SourceActor,
-                                         INT Option);
+                                         AActor *AlsoIgnored);
     virtual void VirtualSlot57(INT Option);
 
     UModel             *Model;          // 0x80
@@ -148,12 +169,16 @@ public:
     INT                 unk_3a00;
     TArray<AStaticMeshActor *> unk_3a04;    // filled by the renderer (0x1f9f60)
     FCollisionHashBase *Hash;           // 0x3a10
-    AActor             *FirstDeleted;   // 0x3a14, unproved
-    BYTE                unk_3a18[0xc];
+    AActor             *FirstDeleted;   // 0x3a14, a list by AActor::Deleted
+    FActorLink         *NewlySpawned;   // 0x3a18, the actors that were made during a tick; name invented
+    UBOOL               InTick;         // 0x3a1c, name invented
+    UBOOL               Ticked;         // 0x3a20, the value of AActor::bTicked that counts as done; name invented
     INT                 iFirstDynamicActor;     // 0x3a24
     BYTE                unk_3a28[0xc];
     INT                 unk_3a34;
-    BYTE                unk_3a38[0x78];
+    BYTE                unk_3a38[0x64];
+    INT                 NumMoves;       // 0x3a9c, counted by MoveActor; name invented
+    BYTE                unk_3aa0[0x10];
     INT                 unk_3ab0;
     INT                 unk_3ab4;
     INT                 unk_3ab8;
@@ -163,9 +188,18 @@ public:
     INT                 unk_3ac8;
     INT                 unk_3acc;
 
+    void DestroyLight(AActor *Light);                           // 0x194ab0, the name is invented
     void HavokCreateWorld();                                    // 0x8a010, an export
 
     ALevelInfo *GetLevelInfo() { return (ALevelInfo *)Actors(0); }
+    // The place of an actor in the list, or -1. The name is that of Versus.
+    INT GetActorIndex(AActor *Actor)
+    {
+        for (INT i = 0; i < Actors.Num(); i++)
+            if (Actors(i) == Actor)
+                return i;
+        return -1;
+    }
 
     DECLARE_LAZY_CLASS_IN(ULevel, L"Engine")
 };

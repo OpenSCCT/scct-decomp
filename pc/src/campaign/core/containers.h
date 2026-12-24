@@ -16,7 +16,11 @@ class UObject;
 struct AnalogTrack;
 struct FNameEntry;
 
+// The library header <new> has the same function under the same guard.
+#ifndef __PLACEMENT_NEW_INLINE
+#define __PLACEMENT_NEW_INLINE
 inline void *operator new(unsigned int, void *Place) { return Place; }
+#endif
 
 // Names the constructors that leave an object as it is. The name of the constant is invented.
 enum ENoInit { E_NoInit };
@@ -50,7 +54,7 @@ public:
 
     TArrayStorage() : Data(0), ArrayNum(0), ArrayMax(0) {}
     TArrayStorage(ENoInit) {}
-    TArrayStorage(INT InNum, INT ElementSize) : Data(0), ArrayNum(InNum), ArrayMax(InNum) { Realloc(ElementSize); }
+    TArrayStorage(INT InNum, INT ElementSize) : Data(0), ArrayNum(InNum), ArrayMax(InNum) { Resize(ElementSize); }
     ~TArrayStorage()
     {
         if (Data)
@@ -60,20 +64,12 @@ public:
     }
 
     INT Num() const { return ArrayNum; }
-    void Realloc(INT ElementSize)
+    void Resize(INT ElementSize)
     {
         Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, TArrayTag<T>::Text());
     }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        ArrayNum += Count;
-        if (ArrayNum > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 2;
-            Realloc(ElementSize);
-        }
-        return Index;
-    }
+    void Realloc(INT ElementSize);
+    INT Add(INT Count, INT ElementSize);
     INT AddZeroed(INT ElementSize, INT Count)
     {
         INT Index = Add(Count, ElementSize);
@@ -86,19 +82,7 @@ public:
         appMemmove((BYTE *)Data + (Index + Count) * ElementSize, (BYTE *)Data + Index * ElementSize,
                    (OldNum - Index) * ElementSize);
     }
-    void Remove(INT Index, INT Count, INT ElementSize)
-    {
-        if (Count) {
-            appMemmove((BYTE *)Data + Index * ElementSize, (BYTE *)Data + (Index + Count) * ElementSize,
-                       (ArrayNum - Index - Count) * ElementSize);
-            ArrayNum -= Count;
-            if ((3 * ArrayNum < 2 * ArrayMax || (ArrayMax - ArrayNum) * ElementSize >= 16384)
-                && (ArrayMax - ArrayNum > 64 || ArrayNum == 0)) {
-                ArrayMax = ArrayNum;
-                Realloc(ElementSize);
-            }
-        }
-    }
+    void Remove(INT Index, INT Count, INT ElementSize);
     void Empty(INT ElementSize, INT Slack = 0)
     {
         ArrayNum = 0;
@@ -113,6 +97,37 @@ public:
         }
     }
 };
+
+// Not inline: retail keeps a copy for every element type. Resize, whose name is invented, is put in line.
+template<class T> void TArrayStorage<T>::Realloc(INT ElementSize)
+{
+    Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, TArrayTag<T>::Text());
+}
+
+template<class T> INT TArrayStorage<T>::Add(INT Count, INT ElementSize)
+{
+    INT Index = ArrayNum;
+    ArrayNum += Count;
+    if (ArrayNum > ArrayMax) {
+        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 2;
+        Resize(ElementSize);
+    }
+    return Index;
+}
+
+template<class T> void TArrayStorage<T>::Remove(INT Index, INT Count, INT ElementSize)
+{
+    if (Count) {
+        appMemmove((BYTE *)Data + Index * ElementSize, (BYTE *)Data + (Index + Count) * ElementSize,
+                   (ArrayNum - Index - Count) * ElementSize);
+        ArrayNum -= Count;
+        if ((3 * ArrayNum < 2 * ArrayMax || (ArrayMax - ArrayNum) * ElementSize >= 16384)
+            && (ArrayMax - ArrayNum > 64 || ArrayNum == 0)) {
+            ArrayMax = ArrayNum;
+            Resize(ElementSize);
+        }
+    }
+}
 
 // An array whose element type the code does not know, as the script machine handles them.
 class FArray : public TArrayStorage<void> {
@@ -142,6 +157,21 @@ public:
         }
         return *this;
     }
+    // Appends Other to this array itself.
+    TArray &operator+(const TArray &Other)
+    {
+        if (this != &Other) {
+            for (INT i = 0; i < Other.ArrayNum; i++)
+                new (*this) T(Other(i));
+        }
+        return *this;
+    }
+    TArray &operator+=(const TArray &Other)
+    {
+        if (this != &Other)
+            *this = *this + Other;
+        return *this;
+    }
 
     T &operator()(INT i) { return ((T *)Data)[i]; }
     const T &operator()(INT i) const { return ((T *)Data)[i]; }
@@ -167,14 +197,16 @@ public:
         TArrayStorage<T>::Remove(Index, Count, sizeof(T));
     }
     void Empty(INT Slack = 0);
+    // Ends all elements and keeps the memory; the name is invented.
+    void Reset()
+    {
+        for (INT i = 0; i < ArrayNum; i++)
+            (&(*this)(i))->~T();
+        ArrayNum = 0;
+    }
     void Shrink() { TArrayStorage<T>::Shrink(sizeof(T)); }
 
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
+    INT AddItem(const T &Item);
     INT AddUniqueItem(const T &Item)
     {
         for (INT Index = 0; Index < ArrayNum; Index++)
@@ -207,6 +239,13 @@ public:
     }
 };
 
+template<class T> INT TArray<T>::AddItem(const T &Item)
+{
+    INT Index = Add();
+    (*this)(Index) = Item;
+    return Index;
+}
+
 // Not inline: retail keeps a copy for every element type.
 template<class T> void TArray<T>::Empty(INT Slack)
 {
@@ -234,6 +273,7 @@ public:
 
     INT Num() const { return ArrayNum; }
     void Realloc(INT ElementSize);                          // 0x3cb3c0
+    void Remove(INT Index, INT Count, INT ElementSize);     // 0x3cb3f0
     INT Add(INT Count, INT ElementSize)
     {
         INT Index = ArrayNum;
@@ -261,7 +301,14 @@ template<class T> class TSArray : public FSArray {
 public:
     TSArray() {}
     TSArray(ENoInit) : FSArray(E_NoInit) {}
+    ~TSArray() { Remove(0, ArrayNum); }
 
+    void Remove(INT Index, INT Count = 1)
+    {
+        for (INT i = Index; i < Index + Count; i++)
+            (&(*this)(i))->~T();
+        FSArray::Remove(Index, Count, sizeof(T));
+    }
     using FSArray::Empty;
     void Empty(INT Slack);                  // the parameter is not used
     T &operator()(INT i) { return ((T *)Data)[i]; }
@@ -273,6 +320,13 @@ public:
         INT Index = Add();
         (*this)(Index) = Item;
         return Index;
+    }
+    INT FindItemIndex(const T &Item) const                  // 0xd76f0
+    {
+        for (INT Index = 0; Index < ArrayNum; Index++)
+            if ((*this)(Index) == Item)
+                return Index;
+        return -1;
     }
 };
 
@@ -330,6 +384,18 @@ public:
 
     INT Add(INT Count = 1);
     void Empty(INT Slack = 0);
+    // Tells the undo buffer that an element is about to change.
+    void ModifyItem(INT Index)
+    {
+        if (GUndoBuffer)
+            GUndoBuffer->SaveArray(Owner, (FArray *)this, Index, 1, 0, sizeof(T), SerializeItem, DestructItem);
+    }
+    void Remove(INT Index, INT Count = 1)
+    {
+        if (GUndoBuffer)
+            GUndoBuffer->SaveArray(Owner, (FArray *)this, Index, Count, -1, sizeof(T), SerializeItem, DestructItem);
+        TArray<T>::Remove(Index, Count);
+    }
 
 private:
     static void SerializeItem(FArchive &Ar, void *Element) { Ar << *(T *)Element; }
@@ -374,7 +440,7 @@ public:
     {
         if (&(*this)(0) != Other) {
             ArrayNum = ArrayMax = *Other ? appStrlen(Other) + 1 : 0;
-            Realloc(sizeof(TCHAR));
+            Resize(sizeof(TCHAR));
             if (ArrayNum)
                 appMemcpy(&(*this)(0), Other, ArrayNum * sizeof(TCHAR));
         }
@@ -384,14 +450,19 @@ public:
     {
         if (this != &Other) {
             ArrayNum = ArrayMax = Other.Num();
-            Realloc(sizeof(TCHAR));
+            Resize(sizeof(TCHAR));
             if (ArrayNum)
                 appMemcpy(&(*this)(0), *Other, ArrayNum * sizeof(TCHAR));
         }
         return *this;
     }
 
-    void Empty() { TArrayStorage<TCHAR>::Empty(sizeof(TCHAR)); }
+    void Empty()
+    {
+        ArrayNum = 0;
+        ArrayMax = 0;
+        Resize(sizeof(TCHAR));
+    }
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
     INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
 
@@ -414,6 +485,11 @@ public:
     FString Right(INT Count) const { return FString(**this + Len() - Clamp(Count, 0, Len())); }
     FString Mid(INT Start, INT Count = 0x7fffffff) const;   // 0xc960
     INT InStr(const TCHAR *SubStr, UBOOL Right = 0) const;  // 0x7d10
+    // Cuts this string at InStr. Returns 0 when InStr does not occur.
+    UBOOL Split(const FString &InStr, FString *LeftPart, FString *RightPart, UBOOL bFromRight = 0) const;  // 0xc9d0
+    FString LeftPad(INT Count) const;                       // 0x3ce740
+    FString RightPad(INT Count) const;                      // 0x3ce830
+    static FString Chr(TCHAR Ch);                           // 0x3ce710
     static FString Printf(const TCHAR *Fmt, ...);           // 0x3ce920
 };
 

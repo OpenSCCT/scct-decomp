@@ -48,9 +48,9 @@ public:
     {
         T* p = hkAllocateStack<T>(numElements);
         this->m_data = p;
+        this->m_capacityAndFlags = numElements | hkArray<T>::NOT_OWNED;
         m_storage = p;
         m_numStorage = numElements;
-        this->m_capacityAndFlags = numElements | hkArray<T>::NOT_OWNED;
     }
     ~hkStackArray() { hkDeallocateStack(m_storage, m_numStorage); }
 

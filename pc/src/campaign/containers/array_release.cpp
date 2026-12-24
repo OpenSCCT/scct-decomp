@@ -1,5 +1,5 @@
 #include "../../campaign_array_object.h"
-#include "../core/containers_partial.h"
+#include "../core/containers.h"
 
 #define ARRAY_RELEASE(Entry) \
     extern "C" void __fastcall array_release_##Entry(Array *array) \

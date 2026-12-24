@@ -9,10 +9,11 @@
 #include "../math/lin_interpol.h"
 #include "../level/level_tick.h"
 #include "../engine/event_names.h"
+#include "../script/script_frame.h"
 
 class AActor;
-class AActor;
 class AController;
+struct FCheckResult;
 class AEAIZone;
 class AEInfoPoint;
 class AEInteractObject;
@@ -22,6 +23,7 @@ class ANavMeshActor;
 class APawn;
 class APhysicsVolume;
 class APlayerController;
+class AVolume;
 class AZoneInfo;
 class CAdClientTargetInterface;
 class UActorChannel;
@@ -438,6 +440,10 @@ struct FPointRegion {
     AZoneInfo *Zone;  // 0x0
     INT iLeaf;  // 0x4
     BYTE ZoneNumber;  // 0x8
+
+    FPointRegion() {}
+    FPointRegion(AZoneInfo *InZone, INT InLeaf, BYTE InZoneNumber)      // 0x199160
+        : Zone(InZone), iLeaf(InLeaf), ZoneNumber(InZoneNumber) {}
 };
 
 // Engine.Actor.MaterTransit: 0x8 bytes
@@ -828,7 +834,7 @@ public:
     virtual void BackupAttachBone();                          // 27
     virtual void NoiseMotion(FLOAT DeltaSeconds);             // 28
     virtual void VirtualSlot29();                             // 29
-    virtual void VirtualSlot30(INT, INT);                     // 30
+    virtual void PlayOwnedSound(USound *Sound, BYTE Slot);    // 30, execPlaySound; the name is invented
     virtual UBOOL HavokInitActor(UBOOL forceEditor = 0);      // 31
     virtual void VirtualSlot32();                             // 32
     virtual void VirtualSlot33(INT, INT, INT);                // 33
@@ -872,14 +878,18 @@ public:
     virtual void VirtualSlot69(INT);                          // 69
     virtual void VirtualSlot70();                             // 70
     virtual void VirtualSlot71();                             // 71
-    virtual void VirtualSlot72(INT);                          // 72
+    virtual UBOOL AnimationFinished(INT Channel);             // 72, execPollFinishAnim; the name is invented
     virtual UBOOL CheckOwnerUpdated();                        // 73
     virtual void VirtualSlot74(INT);                          // 74
     virtual void VirtualSlot75();                             // 75
     virtual void VirtualSlot76();                             // 76
-    virtual void VirtualSlot77(INT, INT);                     // 77
-    virtual void VirtualSlot78(INT, INT);                     // 78
-    virtual void VirtualSlot79(INT);                          // 79
+    // Told the axes that the base gives the actor before it is moved there.
+    virtual void VirtualSlot77(const FVector &OldLocation, const FCoords &NewCoords);  // 77
+    // Finds the zone and the physics volume that the actor is in; bTest leaves out the events. The names of this one
+    // and the next are those of Versus.
+    virtual void SetZone(UBOOL bTest, UBOOL bForceRefresh);   // 78
+    // Enters the volumes of a list that hold the actor. 0x198f90
+    virtual void SetVolumes(const TArray<AVolume *> &Volumes);  // 79
     virtual void PreBeginPlay();                              // 80
     virtual void PostBeginPlay();                             // 81
     virtual void SetPhysics(BYTE newPhysics, AActor *NewFloor = 0, FVector NewFloorNormal = FVector(0, 0, 1),
@@ -889,12 +899,15 @@ public:
     virtual void processHitWall(FVector HitNormal, AActor *HitActor);  // 85
     virtual void processLanded(FVector HitNormal, AActor *HitActor, FLOAT remainingTime,
         INT Iterations);  // 86
-    virtual void VirtualSlot87(INT, INT);                     // 87
-    virtual void VirtualSlot88(INT);                          // 88
-    virtual void VirtualSlot89(INT);                          // 89
+    // One function for each kind of physics. Their names are those of Versus, that of slot 89 is a guess.
+    virtual void physFalling(FLOAT DeltaTime, INT Iterations);  // 87: 0x18e310
+    virtual void physRootMotion(FLOAT DeltaTime);             // 88: 0x192b90
+    virtual void physHavok(FLOAT DeltaTime);                  // 89
     virtual FRotator FindSlopeRotation(FVector FloorNormal, FRotator NewRotation);  // 90
-    virtual void VirtualSlot91(INT, INT, INT, INT);           // 91
-    virtual void VirtualSlot92(INT, INT, INT, INT, INT, INT, INT, INT, INT, INT);  // 92
+    // Called for a wall that a smooth move ran into. The name is invented.
+    virtual void HitWallWhileSliding(FVector HitNormal, AActor *HitActor);  // 91: 0x18f840
+    // Moves over a small step or along what is in the way. The name is that of Versus.
+    virtual void StepUp(FVector GravDir, FVector DesiredDir, FVector Delta, FCheckResult &Hit);  // 92: 0x18cb20
     virtual void VirtualSlot93(INT);                          // 93
     virtual void VirtualSlot94();                             // 94
     virtual void VirtualSlot95();                             // 95
@@ -908,7 +921,7 @@ public:
     virtual FVector GetChangedActorLocation(APawn *aAPawn);   // 102
     virtual void PlayAnim(INT Channel, FName Sequence, FLOAT Rate, FLOAT TweenTime, INT Option4, INT Option5,
         INT Option6, INT Option7);  // 103
-    virtual void VirtualSlot104(INT Channel, FLOAT Alpha, FLOAT Time);  // 104
+    virtual void AnimBlendToAlpha(INT Channel, FLOAT DestAlpha, FLOAT TweenTime);  // 104
     virtual void CheckForErrors();                            // 105
     virtual void SelectLinked(TArray<AActor *> &LinkedActors);  // 106
     virtual UBOOL HasPatternInfo(const FString &id);          // 107
@@ -942,10 +955,11 @@ public:
     virtual UBOOL IsDeskChair();                              // 129
     virtual void GetEnterSides(UBOOL &_bEnterRight, UBOOL &_bEnterLeft);  // 130
     virtual void VirtualSlot131(INT);                         // 131
-    virtual void MakeNoise(FLOAT Radius, BYTE nType, const FVector &NoiseLoc, AActor *NoiseMaker,
+    // The natives of the same names widen their byte before the call.
+    virtual void MakeNoise(FLOAT Radius, INT nType, const FVector &NoiseLoc, AActor *NoiseMaker,
         const FVector &Direction, AActor *NoiseSource, UBOOL Option);  // 132
     virtual void VirtualSlot133();                            // 133
-    virtual void StopAllSoundsActor(UBOOL bExceptAmbient, FLOAT Fade, BYTE FadeType);  // 134
+    virtual void StopAllSoundsActor(UBOOL bExceptAmbient, FLOAT Fade, INT FadeType);  // 134
     virtual void VirtualSlot135();                            // 135
     virtual FLOAT GetOpeningFactor(UBOOL DontCheckOther = 0);  // 136
     virtual void VirtualSlot137();                            // 137
@@ -1003,6 +1017,11 @@ public:
     // Functions that scripts call. A number is the index of the function in the script code.
     void execGetAnimParams(FFrame &Stack, void *const Result);
     void execSetDrawType(FFrame &Stack, void *const Result);
+    // What a waiting state asks once a frame. The names follow the natives that start to wait.
+    void execPollFinishSequence(FFrame &Stack, void *const Result);  // 0x179f90
+    void execPollSleep(FFrame &Stack, void *const Result);  // 0x179fa0
+    void execPollFinishAnim(FFrame &Stack, void *const Result);  // 0x179fe0
+    void execPollFinishInterpolation(FFrame &Stack, void *const Result);  // 0x17a010
     void execSetDrawScale(FFrame &Stack, void *const Result);
     void execConsoleCommand(FFrame &Stack, void *const Result);
     void execMakeNoise(FFrame &Stack, void *const Result);  // 512
@@ -1150,27 +1169,33 @@ public:
     }
     void eventTrigger(AActor *Other, APawn *EventInstigator, FName EventID)
     {
-        struct {
-            AActor *Other;
-            APawn *EventInstigator;
-            FName EventID;
-        } Parms;
-        Parms.Other = Other;
-        Parms.EventInstigator = EventInstigator;
-        Parms.EventID = EventID;
-        ProcessEvent(FindFunctionChecked(ENGINE_Trigger), &Parms);
+        if (IsProbing(NAME_Trigger)) {
+            struct {
+                AActor *Other;
+                APawn *EventInstigator;
+                FName EventID;
+            } Parms;
+            Parms.Other = Other;
+            Parms.EventInstigator = EventInstigator;
+            Parms.EventID = EventID;
+            ProcessEvent(FindFunctionChecked(ENGINE_Trigger), &Parms);
+        }
     }
     void eventTouch(AActor *Other)
     {
-        struct {
-            AActor *Other;
-        } Parms;
-        Parms.Other = Other;
-        ProcessEvent(FindFunctionChecked(ENGINE_Touch), &Parms);
+        if (IsProbing(NAME_Touch)) {
+            struct {
+                AActor *Other;
+            } Parms;
+            Parms.Other = Other;
+            ProcessEvent(FindFunctionChecked(ENGINE_Touch), &Parms);
+        }
     }
     void eventDestroyed()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_Destroyed), 0);
+        if (IsProbing(NAME_Destroyed)) {
+            ProcessEvent(FindFunctionChecked(ENGINE_Destroyed), 0);
+        }
     }
     void eventPreBeginPlay()
     {
@@ -1178,11 +1203,13 @@ public:
     }
     void eventUnTouch(AActor *Other)
     {
-        struct {
-            AActor *Other;
-        } Parms;
-        Parms.Other = Other;
-        ProcessEvent(FindFunctionChecked(ENGINE_UnTouch), &Parms);
+        if (IsProbing(NAME_UnTouch)) {
+            struct {
+                AActor *Other;
+            } Parms;
+            Parms.Other = Other;
+            ProcessEvent(FindFunctionChecked(ENGINE_UnTouch), &Parms);
+        }
     }
     void eventTakeDamage(INT Damage, APawn *EventInstigator, FVector HitLocation, FVector HitNormal, FVector Momentum, BYTE DamageType, INT PillTag)
     {
@@ -1206,17 +1233,21 @@ public:
     }
     void eventUnTrigger(AActor *Other, APawn *EventInstigator)
     {
-        struct {
-            AActor *Other;
-            APawn *EventInstigator;
-        } Parms;
-        Parms.Other = Other;
-        Parms.EventInstigator = EventInstigator;
-        ProcessEvent(FindFunctionChecked(ENGINE_UnTrigger), &Parms);
+        if (IsProbing(NAME_UnTrigger)) {
+            struct {
+                AActor *Other;
+                APawn *EventInstigator;
+            } Parms;
+            Parms.Other = Other;
+            Parms.EventInstigator = EventInstigator;
+            ProcessEvent(FindFunctionChecked(ENGINE_UnTrigger), &Parms);
+        }
     }
     void eventTimer()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_Timer), 0);
+        if (IsProbing(NAME_Timer)) {
+            ProcessEvent(FindFunctionChecked(ENGINE_Timer), 0);
+        }
     }
     UBOOL eventEncroachingOn(AActor *Other)
     {
@@ -1224,9 +1255,11 @@ public:
             AActor *Other;
             UBOOL ReturnValue;
         } Parms;
-        Parms.Other = Other;
         Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(ENGINE_EncroachingOn), &Parms);
+        if (IsProbing(NAME_EncroachingOn)) {
+            Parms.Other = Other;
+            ProcessEvent(FindFunctionChecked(ENGINE_EncroachingOn), &Parms);
+        }
         return Parms.ReturnValue;
     }
     void eventBeginPlay()
@@ -1235,19 +1268,23 @@ public:
     }
     void eventAttach(AActor *Other)
     {
-        struct {
-            AActor *Other;
-        } Parms;
-        Parms.Other = Other;
-        ProcessEvent(FindFunctionChecked(ENGINE_Attach), &Parms);
+        if (IsProbing(NAME_Attach)) {
+            struct {
+                AActor *Other;
+            } Parms;
+            Parms.Other = Other;
+            ProcessEvent(FindFunctionChecked(ENGINE_Attach), &Parms);
+        }
     }
     void eventTick(FLOAT DeltaTime)
     {
-        struct {
-            FLOAT DeltaTime;
-        } Parms;
-        Parms.DeltaTime = DeltaTime;
-        ProcessEvent(FindFunctionChecked(ENGINE_Tick), &Parms);
+        if (IsProbing(NAME_Tick)) {
+            struct {
+                FLOAT DeltaTime;
+            } Parms;
+            Parms.DeltaTime = DeltaTime;
+            ProcessEvent(FindFunctionChecked(ENGINE_Tick), &Parms);
+        }
     }
     void eventBeginEvent()
     {
@@ -1259,29 +1296,37 @@ public:
     }
     void eventFalling()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_Falling), 0);
+        if (IsProbing(NAME_Falling)) {
+            ProcessEvent(FindFunctionChecked(ENGINE_Falling), 0);
+        }
     }
     void eventBump(AActor *Other, INT Pill)
     {
-        struct {
-            AActor *Other;
-            INT Pill;
-        } Parms;
-        Parms.Other = Other;
-        Parms.Pill = Pill;
-        ProcessEvent(FindFunctionChecked(ENGINE_Bump), &Parms);
+        if (IsProbing(NAME_Bump)) {
+            struct {
+                AActor *Other;
+                INT Pill;
+            } Parms;
+            Parms.Other = Other;
+            Parms.Pill = Pill;
+            ProcessEvent(FindFunctionChecked(ENGINE_Bump), &Parms);
+        }
     }
     void eventBaseChange()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_BaseChange), 0);
+        if (IsProbing(NAME_BaseChange)) {
+            ProcessEvent(FindFunctionChecked(ENGINE_BaseChange), 0);
+        }
     }
     void eventDetach(AActor *Other)
     {
-        struct {
-            AActor *Other;
-        } Parms;
-        Parms.Other = Other;
-        ProcessEvent(FindFunctionChecked(ENGINE_Detach), &Parms);
+        if (IsProbing(NAME_Detach)) {
+            struct {
+                AActor *Other;
+            } Parms;
+            Parms.Other = Other;
+            ProcessEvent(FindFunctionChecked(ENGINE_Detach), &Parms);
+        }
     }
     BYTE eventVisibilityTableLookup(FLOAT BaseVisibility)
     {
@@ -1289,8 +1334,8 @@ public:
             FLOAT BaseVisibility;
             BYTE ReturnValue;
         } Parms;
-        Parms.BaseVisibility = BaseVisibility;
         Parms.ReturnValue = 0;
+        Parms.BaseVisibility = BaseVisibility;
         ProcessEvent(FindFunctionChecked(ENGINE_VisibilityTableLookup), &Parms);
         return Parms.ReturnValue;
     }
@@ -1310,27 +1355,33 @@ public:
     }
     void eventAnimEnd(INT Channel)
     {
-        struct {
-            INT Channel;
-        } Parms;
-        Parms.Channel = Channel;
-        ProcessEvent(FindFunctionChecked(ENGINE_AnimEnd), &Parms);
+        if (IsProbing(NAME_AnimEnd)) {
+            struct {
+                INT Channel;
+            } Parms;
+            Parms.Channel = Channel;
+            ProcessEvent(FindFunctionChecked(ENGINE_AnimEnd), &Parms);
+        }
     }
     void eventGainedChild(AActor *Other)
     {
-        struct {
-            AActor *Other;
-        } Parms;
-        Parms.Other = Other;
-        ProcessEvent(FindFunctionChecked(ENGINE_GainedChild), &Parms);
+        if (IsProbing(NAME_GainedChild)) {
+            struct {
+                AActor *Other;
+            } Parms;
+            Parms.Other = Other;
+            ProcessEvent(FindFunctionChecked(ENGINE_GainedChild), &Parms);
+        }
     }
     void eventLostChild(AActor *Other)
     {
-        struct {
-            AActor *Other;
-        } Parms;
-        Parms.Other = Other;
-        ProcessEvent(FindFunctionChecked(ENGINE_LostChild), &Parms);
+        if (IsProbing(NAME_LostChild)) {
+            struct {
+                AActor *Other;
+            } Parms;
+            Parms.Other = Other;
+            ProcessEvent(FindFunctionChecked(ENGINE_LostChild), &Parms);
+        }
     }
     void eventHitFakeBackDrop()
     {
@@ -1338,21 +1389,25 @@ public:
     }
     void eventHitWall(FVector HitNormal, AActor *HitWall)
     {
-        struct {
-            FVector HitNormal;
-            AActor *HitWall;
-        } Parms;
-        Parms.HitNormal = HitNormal;
-        Parms.HitWall = HitWall;
-        ProcessEvent(FindFunctionChecked(ENGINE_HitWall), &Parms);
+        if (IsProbing(NAME_HitWall)) {
+            struct {
+                FVector HitNormal;
+                AActor *HitWall;
+            } Parms;
+            Parms.HitNormal = HitNormal;
+            Parms.HitWall = HitWall;
+            ProcessEvent(FindFunctionChecked(ENGINE_HitWall), &Parms);
+        }
     }
     void eventLanded(FVector HitNormal)
     {
-        struct {
-            FVector HitNormal;
-        } Parms;
-        Parms.HitNormal = HitNormal;
-        ProcessEvent(FindFunctionChecked(ENGINE_Landed), &Parms);
+        if (IsProbing(NAME_Landed)) {
+            struct {
+                FVector HitNormal;
+            } Parms;
+            Parms.HitNormal = HitNormal;
+            ProcessEvent(FindFunctionChecked(ENGINE_Landed), &Parms);
+        }
     }
     void eventZoneChange(AZoneInfo *NewZone)
     {
@@ -1364,23 +1419,29 @@ public:
     }
     void eventPhysicsVolumeChange(APhysicsVolume *NewVolume)
     {
-        struct {
-            APhysicsVolume *NewVolume;
-        } Parms;
-        Parms.NewVolume = NewVolume;
-        ProcessEvent(FindFunctionChecked(ENGINE_PhysicsVolumeChange), &Parms);
+        if (IsProbing(NAME_PhysicsVolumeChange)) {
+            struct {
+                APhysicsVolume *NewVolume;
+            } Parms;
+            Parms.NewVolume = NewVolume;
+            ProcessEvent(FindFunctionChecked(ENGINE_PhysicsVolumeChange), &Parms);
+        }
     }
     void eventEncroachedBy(AActor *Other)
     {
-        struct {
-            AActor *Other;
-        } Parms;
-        Parms.Other = Other;
-        ProcessEvent(FindFunctionChecked(ENGINE_EncroachedBy), &Parms);
+        if (IsProbing(NAME_EncroachedBy)) {
+            struct {
+                AActor *Other;
+            } Parms;
+            Parms.Other = Other;
+            ProcessEvent(FindFunctionChecked(ENGINE_EncroachedBy), &Parms);
+        }
     }
     void eventEndedRotation()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_EndedRotation), 0);
+        if (IsProbing(NAME_EndedRotation)) {
+            ProcessEvent(FindFunctionChecked(ENGINE_EndedRotation), 0);
+        }
     }
     void eventFellOutOfWorld()
     {
@@ -1404,15 +1465,88 @@ public:
     // The world place of a place that is given in the actor's own axes.
     FVector ToWorld(const FVector &Local) const;                            // 0x2ece0
     FVector ToWorldDir(const FVector &Local) const;                         // 0xa48b0
-    BYTE SetRotation(const FRotator &NewRotation);
-    BYTE SetLocation(const FVector &NewLocation, UBOOL Option2 = 0);
+    UBOOL SetRotation(const FRotator &NewRotation);                         // 0x903e0
+    UBOOL SetLocation(const FVector &NewLocation, UBOOL bNoCheck = 0);      // 0x90230
+    // Where the actor stands in the axes of its base.
+    UBOOL SetRelativeLocation(const FVector &NewLocation);                  // 0x90270
+    UBOOL SetRelativeRotation(const FRotator &NewRotation);                 // 0x90480
+    // What a box hits first on its way, with the kind of trace (ETraceType) that decides what counts.
+    AActor *TraceCheck(FVector &HitLocation, FVector &HitNormal, const FVector &TraceEnd, const FVector &TraceStart,
+        const FVector &Extent = GDefaultVector, UMaterial **Material = 0, INT TraceType = ETT_AsPlayer,
+        UBOOL bNoPawn = 0, UPrimitive **Primitive = 0, INT Mode = 0);       // 0x17c5e0
+    // What TraceCheck calls for the modes 1 and 2. The name is invented.
+    AActor *TraceMode(INT Mode, FVector &HitLocation, FVector &HitNormal, const FVector &TraceEnd, const FVector &TraceStart,
+        const FVector &Extent, UMaterial **Material, INT TraceType, UBOOL bNoPawn, UPrimitive **Primitive);  // 0xb30e0
+    UBOOL FastTraceCheck(const FVector &TraceEnd, const FVector &TraceStart, const FVector &Extent, INT TraceType,
+        UBOOL bNoPawn);                                                     // 0x17c770
+    AActor *TraceBoneCheck(FName &HitBone, FVector &HitLocation, FVector &HitNormal, const FVector &TraceEnd,
+        const FVector &TraceStart, UMaterial **Material = 0, UBOOL bGameplayColl = 0,
+        UBOOL bAsPawn = 0);                                                 // 0x183f00
+    // The names of the next three are invented after the natives and functions with the same work.
+    UBOOL HasAnim(FName Sequence);                                          // 0x1829f0
+    void GetBonePosition(FName BoneName, FVector &OutPosition, UBOOL bUpdate);  // 0x183b90
+    void GetBoneCoords(FName BoneName, FCoords &OutCoords, UBOOL bUpdate);  // 0x183c30
+    // Whether the actor is a mover or a door. The names of the next functions are invented.
+    UBOOL IsMovingBrush() const { return StaticMesh && (bIsMover || bIsDoor); }     // 0x193860
+    // Whether the actor pushes others out of its way when it moves.
+    UBOOL IsEncroacher() const                                              // 0x193890
+    {
+        return bUseCollision && (IsMovingBrush() || (Physics == PHYS_Havok && StaticMesh));
+    }
+    // Whether the actor or one that it stands on is a moving brush. The name is invented.
+    UBOOL IsOnMovingBrush() const                                           // 0x1938d0
+    {
+        for (const AActor *Test = this; Test; Test = Test->Base)
+            if (Test->IsMovingBrush())
+                return 1;
+        return 0;
+    }
+    // Whether the actor is Other or stands on it, with any number of actors between them. The names from here on are
+    // those of Versus.
+    UBOOL IsBasedOn(const AActor *Other) const                              // 0x182270
+    {
+        for (const AActor *Test = this; Test; Test = Test->Base)
+            if (Test == Other)
+                return 1;
+        return 0;
+    }
+    // Whether both stand on the same actor.
+    UBOOL IsJoinedTo(const AActor *Other) const;                            // 0x8e050
+    UBOOL IsBrush() const;                                                  // 0x97f40
+    UBOOL IsVolumeBrush() const;                                            // 0x98be0
+    UBOOL IsOverlapping(AActor *Other, FCheckResult *Hit);                  // 0x991a0
+    UBOOL MoveSmooth(FVector Delta);
+    void BeginTouch(AActor *Other);                                         // 0x92b30
+    // Tells both of two actors that they touch no more. The names of the next functions are invented.
+    void EndTouch(AActor *Other, UBOOL bNoNotifySelf);                      // 0x92b60
+    void RemoveFromLeaves();                                                // 0x92c20
+    void UpdateLeafZones(const TArray<INT> &OldZones);                      // 0x92d60
+    void SetScriptDefaults();                                               // 0x90b80
+    void ClearRenderData();                                                 // 0x93770
+    void FindBase();                                                        // 0x18ace0
+    INT fixedTurn(INT Current, INT Desired, INT DeltaRate);                 // 0x18b020
+    void physicsRotation(FLOAT DeltaTime);                                  // 0x18b6c0
+    void physTrailer(FLOAT DeltaTime);                                      // 0x1928f0
+    void SlideAlongWalls(const FVector &DesiredDir, FVector &Delta, const FVector &HitNormal,
+                         const FVector &OldHitNormal, FLOAT HitTime);       // 0xb0560
+    void UpdateRelativeRotation();                                          // 0x90020
     void SetOwner(AActor *NewOwner);                                        // 0x90140
-    void DetachFromBone(AActor *Attachment);                                // 0x17c440
+    UBOOL DetachFromBone(AActor *Attachment);                               // 0x17c440
+    FLOAT GetAnimNumFrame(FName Sequence);
+    // The box around the collision cylinder. The name is that of Versus.
+    FVector GetCylinderExtent() const { return FVector(CollisionRadius, CollisionRadius, CollisionHeight); }  // 0x725a0
+    UBOOL IsAnimating(INT Channel);                                         // 0x8dbc0
+    FLOAT GetAnimTime(FName Sequence);                                      // 0x181c20
     void StopRigidBody();                                                   // 0x107970, the name is invented
+    // The next three have the names of the natives that call them. The draw type comes as a full word.
+    void SetDrawType(INT NewDrawType);                                      // 0x95b00
+    void SetDrawScale(FLOAT NewScale);                                      // 0x95ab0
+    void SetDrawScale3D(FVector NewScale3D);                                // 0x95b50
+    void SetIKFade(FLOAT Option1, FLOAT Option2);                           // 0x183dc0
     void SetStaticMesh(UStaticMesh *NewStaticMesh);                         // 0x186090
     void SetCollisionPrim(UStaticMesh *NewPrimitive);                       // 0x186110
     void SetCollision(UBOOL NewUseCollision);                               // 0x95870
-    UBOOL SetCollisionSize(FLOAT NewRadius, FLOAT NewHeight, UBOOL Option);  // 0x95a00
+    void SetCollisionSize(FLOAT NewRadius, FLOAT NewHeight, UBOOL Option);  // 0x95a00
     // Binds an actor to a bone of this one.                                 0x17c090
     UBOOL AttachToBone(AActor *Attachment, const FName &BoneName, INT DummyAttachIndex = -1, INT Channel = 0,
         FName DASource = NAME_None, FName DATarget = NAME_None, FName DATransition = NAME_None,
@@ -1421,7 +1555,7 @@ public:
     void SetDASkinGlowIntensity(BYTE A, BYTE R, BYTE G, BYTE B);                   // 0x184ca0
     // A direction somewhere in a cone around RotationDir.
     FVector GetVectorFrom(const FRotator &RotationDir, const INT &ConeAngle);   // 0x183a10
-    UBOOL GetBoneLocation(FName BoneName, FVector &OutLocation, UBOOL Option);  // 0x183ac0
+    void GetBoneLocation(FName BoneName, FVector &OutLocation, UBOOL Option);  // 0x183ac0
     // Whether a box at a place touches nothing. The name is that of the native.
     UBOOL FastPointCheck(const FVector &Center, const FVector &Extent, INT TraceType, UBOOL bNoPawn);  // 0x184160
 

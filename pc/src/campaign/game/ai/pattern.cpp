@@ -1145,7 +1145,7 @@ void AEPattern::EventJump(FName JumpLabel)
 {
     if (CurrConvType == 0) {
         if (GotoLabel(JumpLabel, 1, 1)) {
-            VirtualSlot170();
+            StopPolling();
             ProcessState(0);
         }
     } else {
@@ -1321,4 +1321,71 @@ void AEPattern::execCleanUpAndGoToNextBehavior(FFrame &Stack, void *const Result
     StateEvent.bFinished = 1;
     StateEvent.bFinishedBecauseCleanUp = 1;
     AddAndGoToNextBehavior(StateName, Label, AIEvent, -1);
+}
+
+// AEPattern::AddBehavior (0x299180) -- puts an event with its state and label on the list of behaviours. The help for
+// another character comes first.
+void AEPattern::AddBehavior(FName StateName, FName Label, FEAIEvent AIEvent, INT OwnerID, UBOOL bInsertAfterCurrent)
+{
+    static FName StartSecondBranch(L"StartSecondBranch", FNAME_Intrinsic);
+    static FName Begin(L"Begin", FNAME_Intrinsic);
+
+    if (!AI)
+        return;
+    AIEvent.bFinished = 0;
+    if (AI->CurrentNavMesh) {
+        INT Triangle;
+        FVector Point;
+        AI->CurrentNavMesh->FindTriangle(AI->CurrentSubNavMesh, AIEvent.EventLocation, Triangle, Point, -1, 1, 0, 0,
+            0x1001);
+        if (Triangle < 0)
+            AI->CurrentNavMesh->FindNearestTriangle(AI->CurrentSubNavMesh, AIEvent.EventLocation, Triangle,
+                *(FVector *)0, 0x1001, -1, 0, 0);
+        AIEvent.Zone = AI->CurrentNavMesh->FindZoneOfTriangle(Triangle, -1);
+    } else {
+        AIEvent.Zone = -1;
+    }
+
+    INT i;
+    if (Label == StartSecondBranch && BehaviorList.Num() > 1) {
+        for (i = 0; i < BehaviorList.Num(); i++) {
+            if (AIEvent.Zone == BehaviorList(i).Zone)
+                return;
+        }
+    }
+
+    AI->AIManager->BehaviorID++;
+    AIEvent.BehaviorID = AI->AIManager->BehaviorID;
+    AIEvent.StateName = StateName;
+    AIEvent.Label = Label;
+    AIEvent.OwnerID = OwnerID;
+    if (StateName != StateDoor && StateName != StateLadder) {
+        RemoveOldBehaviors(1, 0);
+    } else {
+        for (i = 0; i < BehaviorList.Num(); i++) {
+            FEAIEvent &Behavior = BehaviorList(i);
+            Behavior.bFinished = 0;
+        }
+    }
+
+    if (AIEvent.EventType == AI_HELP_REQUEST)
+        InsertHelpBehavior(AIEvent, bInsertAfterCurrent);
+    else if (AIEvent.StateName == Search)
+        InsertSearchBehavior(AIEvent, bInsertAfterCurrent);
+    else if (AIEvent.StateName == Revive)
+        InsertReviveBehavior(AIEvent, bInsertAfterCurrent);
+    else
+        InsertBehavior(AIEvent, bInsertAfterCurrent);
+
+    INT Index = 0;
+    while (Index < BehaviorList.Num()) {
+        if (BehaviorList(Index).StateName == StateProvideHelp) {
+            FEAIEvent Event = BehaviorList(Index);
+            BehaviorList.Remove(Index);
+            BehaviorList.Insert(0);
+            BehaviorList(0) = Event;
+            return;
+        }
+        Index++;
+    }
 }

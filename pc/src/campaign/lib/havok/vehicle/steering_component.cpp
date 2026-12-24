@@ -8,13 +8,15 @@ void hkSteeringComponent::setMembers(const Cinfo& cinfo)
     m_wheelsSteeringAngle.setSize(m_numWheels, 0.0f);
 }
 
-// hkSteeringComponent::getCinfo: fills in the number of wheels. The name comes from the class description.
+// hkSteeringComponent::getCinfo: fills in the number of wheels. The name comes from the class
+// description.
 void hkSteeringComponent::getCinfo(Cinfo& cinfo) const
 {
     cinfo.m_numWheels = (char)m_numWheels;
 }
 
-// hkSteeringComponent::updateFromCinfo: takes the number of wheels over. The name comes from the class description.
+// hkSteeringComponent::updateFromCinfo: takes the number of wheels over. The name comes from the
+// class description.
 void hkSteeringComponent::updateFromCinfo(const Cinfo& cinfo)
 {
     setMembers(cinfo);

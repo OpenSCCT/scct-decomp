@@ -50,6 +50,8 @@ struct FMeshBoneDirector {
     FCoords Trafo;
 };
 
+extern UBOOL GPawnZoneChanged;          // 0x111b206c, set when a pawn enters another zone; name invented
+
 // Engine.Pawn: 0x6d8 bytes
 class APawn : public AActor {
 public:
@@ -253,17 +255,17 @@ public:
     virtual void VirtualSlot68(INT);  // 68: 0xb0920
     virtual UBOOL CheckOwnerUpdated();  // 73: 0x178850
     virtual void VirtualSlot76();  // 76: 0x178450
-    virtual void VirtualSlot78(INT, INT);  // 78: 0x1971a0
+    virtual void SetZone(UBOOL bTest, UBOOL bForceRefresh);  // 78: 0x1971a0
     virtual void SetPhysics(BYTE newPhysics, AActor *NewFloor = 0,
         FVector NewFloorNormal = FVector(0, 0, 1), UBOOL SimulateWalking = 1);  // 82: 0x18afc0
     virtual void performPhysics(FLOAT DeltaSeconds);  // 83: 0x192de0
     virtual void processHitWall(FVector HitNormal, AActor *HitActor);  // 85: 0x191ff0
     virtual void processLanded(FVector HitNormal, AActor *HitActor, FLOAT remainingTime,
         INT Iterations);  // 86: 0x1925c0
-    virtual void VirtualSlot87(INT, INT);  // 87: 0x18d150
-    virtual void VirtualSlot88(INT);  // 88: 0x192300
-    virtual void VirtualSlot91(INT, INT, INT, INT);  // 91: 0x18f870
-    virtual void VirtualSlot92(INT, INT, INT, INT, INT, INT, INT, INT, INT, INT);  // 92: 0x18c3e0
+    virtual void physFalling(FLOAT DeltaTime, INT Iterations);  // 87: 0x18d150
+    virtual void physRootMotion(FLOAT DeltaTime);  // 88: 0x192300
+    virtual void HitWallWhileSliding(FVector HitNormal, AActor *HitActor);  // 91: 0x18f870
+    virtual void StepUp(FVector GravDir, FVector DesiredDir, FVector Delta, FCheckResult &Hit);  // 92: 0x18c3e0
     virtual void VirtualSlot94();  // 94: 0x1896b0
     virtual void RemoveSubNavMeshReferences(ANavMeshActor *NavMeshActor,
         FName SubNavMeshID);  // 98: 0x95430
@@ -283,14 +285,14 @@ public:
     virtual void SendPostAttackPatternEvent();  // 177: 0x95460
     virtual void VirtualSlot178();  // 178: 0x95470
     virtual void VirtualSlot179(INT, INT, INT, INT, INT, INT, INT, INT, INT);  // 179: 0x95480
-    virtual void VirtualSlot180();  // 180: 0x18fb40
+    virtual void physWalking(FLOAT DeltaTime, INT Iterations);  // 180: 0x18fb40, the name is that of Versus
     virtual void VirtualSlot181(INT, INT, INT, INT, INT, INT, INT, INT, INT);  // 181: 0x1820a0
     virtual void VirtualSlot182(INT, INT, INT, INT, INT, INT, INT);  // 182: 0x1820b0
     virtual void VirtualSlot183();  // 183: 0x1820c0
     virtual void DisableAIToggled(UBOOL bDisable);  // 184: 0x954a0
     virtual void VirtualSlot185(INT, INT, INT, INT, INT);  // 185: 0x1820d0
     virtual void DrawDebugInfo(FRenderInterface *RI);  // 186: 0x1820e0
-    virtual void VirtualSlot187(INT, INT, INT, INT);  // 187: 0x18b200
+    virtual void physicsRotation(FLOAT DeltaTime, FVector OldVelocity);  // 187: 0x18b200
     virtual void VirtualSlot188();  // 188: 0xb55d0
     virtual void PutHelmet();  // 189: 0x954b0
 
@@ -326,6 +328,35 @@ public:
     // Functions of the class with an address. Parameters come from the script natives that call them.
     // 0xb1920
     UBOOL ReachedDestination(FVector Direction, AActor *GoalActor, UBOOL bUnknown);
+    void ClearPaths();                                                      // 0x1c4bd0
+    UBOOL pointReachable(FVector aPoint, INT bKnowVisible, INT bExtra);     // 0xb0f00
+    // The names of the next two are those of Versus.
+    FVector SuggestJumpVelocity(FVector Dest, FLOAT XYSpeed, FLOAT BaseZ);  // 0xb1cd0
+    UBOOL PickWallAdjust(FVector WallHitNormal);                            // 0xb46f0
+    FLOAT findPathToward(AActor *Goal, FVector Dest, FLOAT (*NodeEval)(ANavigationPoint *), UBOOL bClearPaths,
+        INT bExtra);                                                        // 0x1c5790
+    UBOOL IsAnchorValid();                                                  // 0x1c5130, the name is invented
+    INT GetMoveFlags();                                                     // 0xb0500, the name is invented
+    UBOOL IsPlayerPawn() const;                                             // 0xb0430
+    // How the pawn moves by itself. The names of the first two are those of Versus, the others are invented.
+    UBOOL IsCrouch();                                                       // 0x18a540
+    void Crouch(INT Option);                                                // 0xb11c0
+    void startNewPhysics(FLOAT DeltaTime, INT Iterations);                  // 0x18f930
+    void physFlying(FLOAT DeltaTime, INT Iterations);                       // 0x18ef10
+    void calcVelocity(FVector AccelDir, FLOAT DeltaTime, FLOAT MaxSpeed, FLOAT Friction, INT bFluid, INT bBrake,
+                      INT Option7);                                         // 0x18be50
+    FVector GetFallVelocity(FVector OldVelocity, FVector Accel, FLOAT TimeTick);  // 0x18d0a0, name invented
+    void physLinear(FLOAT DeltaTime);                                       // 0x1885d0
+    void physFence(FLOAT DeltaTime);                                        // 0x187920
+    void physPawnTrailer(FLOAT DeltaTime);                                  // 0x185570
+    void FindFloorAfterMove(FCheckResult &Hit, UBOOL bWalking, const FVector &Move);  // 0x188340
+    void UnCrouch(INT Option);                                              // 0xb12f0
+    void SetMoveTimer(FLOAT Distance);                                      // 0xb0440, the name is invented
+    UBOOL MoveToward(const FVector &Destination, AActor *GoalActor);        // 0xb34b0, the name is invented
+    void MirrorAnim(UBOOL bMirror, UBOOL bMirrorLegOnly);
+    UBOOL IsMirrorAnim();
+    FLOAT GetStepDamping();
+
     void SetBoneChainTarget(INT Chain, const FVector &WorldPosDelta, const FVector &WorldPos, const FVector &Normal);
     void CalculateIKValues(INT CompFlag, FLOAT BlendToAlpha, FLOAT BlendToTime);
     UBOOL CheckFence(FVector *Normal, AActor **Wall, const FVector &Pos, const FRotator &Rot);
@@ -334,6 +365,14 @@ public:
     void ResetHumanIKVars(BYTE BeginEnd);
     void AddDeltaToHumanik(const FVector &Delta);
     void FadeHumanik(FLOAT FadeTo, FLOAT FadeTime);
+    void SetIKCompFlag(INT BoneChainID, INT CompFlag);                      // 0x17ea60
+    INT GetIKCompFlag(INT BoneChainID);                                     // 0x17eb00
+    void ActivateBoneChain(INT BoneChainID, UBOOL bActivate, FLOAT Time);   // 0x17ec10
+    // The names of the next four are invented after the natives beside them.
+    void GetIKWalkZValues(INT BoneChainID, FLOAT *LowZVal, FLOAT *CollisionZDelta);  // 0x17ef00
+    UBOOL IsBoneChainSettled(INT BoneChainID);                              // 0x17efb0
+    void GetBoneChainTarget(INT BoneChainID, FVector &WorldPosDelta, FVector &WorldPos, FVector &Normal);  // 0x17f2a0
+    FLOAT GetBoneChainAnimDiffBlendVal(INT BoneChainID);                    // 0x17f600
     void BlendIKTo(INT BoneChainID, FLOAT Value, FLOAT Time, UBOOL bForceReset);
     void BlendIKAnimDiffTo(INT BoneChainID, FLOAT Value, FLOAT Time, UBOOL bForceReset);
 
@@ -380,9 +419,11 @@ public:
             AActor *Other;
             UBOOL ReturnValue;
         } Parms;
-        Parms.Other = Other;
         Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(ENGINE_EncroachingOn), &Parms);
+        if (IsProbing(NAME_EncroachingOn)) {
+            Parms.Other = Other;
+            ProcessEvent(FindFunctionChecked(ENGINE_EncroachingOn), &Parms);
+        }
         return Parms.ReturnValue;
     }
     FLOAT eventGetHealthPCT()
@@ -406,11 +447,15 @@ public:
     }
     void eventBaseChange()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_BaseChange), 0);
+        if (IsProbing(NAME_BaseChange)) {
+            ProcessEvent(FindFunctionChecked(ENGINE_BaseChange), 0);
+        }
     }
     void eventDestroyed()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_Destroyed), 0);
+        if (IsProbing(NAME_Destroyed)) {
+            ProcessEvent(FindFunctionChecked(ENGINE_Destroyed), 0);
+        }
     }
     void eventPostBeginPlay()
     {
@@ -418,7 +463,9 @@ public:
     }
     void eventFalling()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_Falling), 0);
+        if (IsProbing(NAME_Falling)) {
+            ProcessEvent(FindFunctionChecked(ENGINE_Falling), 0);
+        }
     }
 
     DECLARE_LAZY_CLASS_IN(APawn, L"Engine")

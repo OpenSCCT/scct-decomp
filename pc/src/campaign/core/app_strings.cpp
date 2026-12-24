@@ -1,62 +1,45 @@
-// app_strings.cpp -- functions at file offsets 0x3cadc0 to 0x3cae50.
+// app_strings.cpp -- the C runtime's string functions under the engine's names
+#include "app_strings.h"
+#include <string.h>
 
-#include "containers_partial.h"
-#include "../../unreal_types.h"
-
-// Wrappers for Campaign CRT string routines.
-
-extern "C" unsigned __cdecl wcslen(const TCHAR *text);
-extern "C" const TCHAR *__cdecl wcsstr(const TCHAR *text, const TCHAR *pattern);
-extern "C" TCHAR *__cdecl wcscat(TCHAR *destination, const TCHAR *source);
-extern "C" int __cdecl _stricmp(const char *left, const char *right);
-extern "C" TCHAR *__cdecl wcscpy(TCHAR *destination, const TCHAR *source);
-
-// Unk_10ccadc0 wraps CRT wcslen.
-INT Unk_10ccadc0(const TCHAR *text)
+// appStrlen: the number of characters before the closing zero (wcslen). The name comes from the Versus executable.
+INT appStrlen(const TCHAR *Text)
 {
-    return wcslen(text);
+    return wcslen(Text);
 }
 
-// appStrstr wraps CRT wcsstr.
-const TCHAR *appStrstr(const TCHAR *text, const TCHAR *pattern)
+// appStrstr: the first place of Pattern in Text, or 0 (wcsstr)
+const TCHAR *appStrstr(const TCHAR *Text, const TCHAR *Pattern)
 {
-    return wcsstr(text, pattern);
+    return wcsstr(Text, Pattern);
 }
 
-// Unk_10ccae10 wraps CRT wcscat.
-TCHAR *Unk_10ccae10(TCHAR *destination, const TCHAR *source)
+// appStrcat: appends Src to Dest (wcscat)
+TCHAR *appStrcat(TCHAR *Dest, const TCHAR *Src)
 {
-    return wcscat(destination, source);
+    return wcscat(Dest, Src);
 }
 
-// Unk_10ccae40 wraps CRT _stricmp.
-INT Unk_10ccae40(const char *left, const char *right)
-{
-    return _stricmp(left, right);
-}
-
-// Unk_10ccae50 wraps CRT wcscpy.
-TCHAR *Unk_10ccae50(TCHAR *destination, const TCHAR *source)
-{
-    return wcscpy(destination, source);
-}
-
-// appStrcmp forwards case-sensitive TCHAR ordering to wcscmp.
-
-extern "C" int __cdecl wcscmp(const unsigned short *left, const unsigned short *right);
-
-// appStrcmp
+// appStrcmp: the order of two texts (wcscmp)
 INT appStrcmp(const TCHAR *A, const TCHAR *B)
 {
     return wcscmp(A, B);
 }
 
-// appStricmp forwards case-insensitive TCHAR ordering to _wcsicmp.
-
-extern "C" int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
-
-// appStricmp
+// appStricmp: the order of two texts without regard to capitals (_wcsicmp)
 INT appStricmp(const TCHAR *A, const TCHAR *B)
 {
     return _wcsicmp(A, B);
+}
+
+// appStricmp: the same for a narrow text (_stricmp)
+INT appStricmp(const ANSICHAR *A, const ANSICHAR *B)
+{
+    return _stricmp(A, B);
+}
+
+// appStrcpy: copies Src to Dest with its closing zero (wcscpy)
+TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src)
+{
+    return wcscpy(Dest, Src);
 }

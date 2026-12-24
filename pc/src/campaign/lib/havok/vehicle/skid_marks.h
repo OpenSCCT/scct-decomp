@@ -7,7 +7,8 @@
 #include "../hk_math.h"
 #include "../hk_object_array.h"
 
-// Two points of a mark, one for each side of the wheel, with the strength of the mark in w (table at 0x111514b8).
+// Two points of a mark, one for each side of the wheel, with the strength of the mark in w (table
+// at 0x111514b8).
 class hkSkidMarkPoint : public hkBaseObject {
 public:
     // A point without strength.
@@ -34,7 +35,8 @@ public:
 
     // Makes room for numPoints points without strength.
     // Point 0 is the oldest one.
-    const hkSkidMarkPoint& getPoint(int i) const { return m_points[(m_nextPoint + i) % m_numPoints]; }
+    const hkSkidMarkPoint& getPoint(int i) const { return m_points[(m_nextPoint
+        + i) % m_numPoints]; }
     void setNumPoints(int numPoints);
     void addPoint(const hkSkidMarkPoint& point);
 

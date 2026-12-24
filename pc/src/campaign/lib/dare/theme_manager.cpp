@@ -53,7 +53,7 @@ void ThemeManager::GetStates(ThemeState *states, long count)
             }
             break;
         }
-        ThemeVoice *voice = SoundList<ThemeVoice *>::GetNext(position);
+        ThemeVoice *voice = voices.GetNext(position);
         if (voice->IsActive()) {
             if (voice->GetCurrent()) {
                 states[i].theme_id = (*voice->GetCurrent()->GetResource())->Id;
@@ -83,7 +83,7 @@ ThemeVoice *ThemeManager::GetLinkedVoice(long link, int hardware)
     }
     SoundList<ThemeVoice *>::Node *position = voices.GetFirst();
     while (position) {
-        ThemeVoice *voice = SoundList<ThemeVoice *>::GetNext(position);
+        ThemeVoice *voice = voices.GetNext(position);
         if (voice->GetLink() == link) {
             if (hardware || !voice->IsLinkable()) {
                 SND_fn_vDisplayError(E_uwSndInvalidDynParamForResource, "Hardware Stream Tool Themes are not linkable, new theme will not start");
@@ -178,7 +178,7 @@ void ThemeManager::CheckFadeOuts()
     ENTER_TOOL_LOCK(451);
     SoundList<ThemeVoice *>::Node *position = voices.GetFirst();
     while (position) {
-        SoundList<ThemeVoice *>::GetNext(position)->CheckFadeOut();
+        voices.GetNext(position)->CheckFadeOut();
     }
     QuitCriticalSectionTool();
 }
@@ -204,7 +204,7 @@ ThemeVoice *ThemeManager::FindVoice(Theme *theme)
     ENTER_TOOL_LOCK(535);
     SoundList<ThemeVoice *>::Node *position = voices.GetFirst();
     while (position) {
-        ThemeVoice *voice = SoundList<ThemeVoice *>::GetNext(position);
+        ThemeVoice *voice = voices.GetNext(position);
         if (voice->HasTheme(theme)) {
             QuitCriticalSectionTool();
             return voice;
@@ -236,7 +236,7 @@ void ThemeManager::RemoveEmptyVoices()
     SoundList<ThemeVoice *>::Node *position = voices.GetFirst();
     while (position) {
         SoundList<ThemeVoice *>::Node *node = position;
-        ThemeVoice *voice = SoundList<ThemeVoice *>::GetNext(position);
+        ThemeVoice *voice = voices.GetNext(position);
         if (voice->IsEmpty()) {
             voices.Remove(node);
             delete voice;

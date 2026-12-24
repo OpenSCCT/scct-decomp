@@ -40,7 +40,12 @@ template<class T> FArchive &operator<<(FArchive &Ar, TArray<T> &Array)
 template<class T> FArchive &operator<<(FArchive &Ar, TSArray<T> &Array)
 {
     Ar.CountBytes(Array.ArrayNum * sizeof(T), Array.ArrayNum * sizeof(T));
-    if (Ar.IsLoading()) {
+    if (TPlainElement<T>::Value) {
+        Ar << *(FCompactIndex *)&Array.ArrayNum;
+        if (Ar.IsLoading())
+            Array.Realloc(sizeof(T));
+        Ar.Serialize(Array.Data, Array.ArrayNum * sizeof(T));
+    } else if (Ar.IsLoading()) {
         INT NewNum;
         Ar << *(FCompactIndex *)&NewNum;
         Array.Empty(0);

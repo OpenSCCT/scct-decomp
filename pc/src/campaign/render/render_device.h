@@ -58,18 +58,19 @@ public:
     virtual void Unlock(FRenderInterface *RI);                                // 59
     virtual void Present(UViewport *Viewport, UBOOL Wait);                   // 60
     virtual void FlushAllResources();                                        // 61
-    virtual void VirtualSlot62(INT, INT);                                    // 62
+    virtual void ReadPixels(UViewport *Viewport, FColor *Pixels);                           // 62
     virtual FString VirtualSlot63(INT, INT, INT &Size);                      // 63
-    virtual void VirtualSlot64();                                            // 64
-    virtual void VirtualSlot65(INT, INT, INT, INT);                          // 65
+    virtual INT VirtualSlot64();                                            // 64
+    virtual bool ShowScreen(const TCHAR *Filename, INT, INT, INT);                          // 65
     virtual void OpenVideo(UCanvas *Canvas, const ANSICHAR *FileName, INT Option1, INT Option2, INT Option3, INT Option4); // 66
     virtual void CloseVideo(UCanvas *Canvas);                                // 67
     virtual void GotoVideoFrame(UCanvas *Canvas, INT Frame);                 // 68
-    virtual void VirtualSlot69(INT, INT);                                    // 69
+    virtual void DrawVideo(UCanvas *Canvas, INT);                                    // 69
     virtual void StartVideo(UCanvas *Canvas, INT PosX, INT PosY, UBOOL Centered); // 70
     virtual void StopVideo(UCanvas *Canvas, INT unused_1);                   // 71
     virtual void VirtualSlot72(INT);                                         // 72
-    virtual void VirtualSlot73(INT, INT, INT, INT, INT, INT, INT, INT, INT, INT, INT); // 73
+    virtual void DrawQuad(FLOAT X0, FLOAT Y0, FLOAT X1, FLOAT Y1, FLOAT U0, FLOAT V0, FLOAT U1, FLOAT V1, FLOAT R,
+                          FLOAT G, FLOAT B); // 73
     virtual void GetDisplayModes(TArray<FString> &Names);                    // 74
     virtual void SetShaderLevel(INT Level);                                  // 75
     virtual void GetMultiSampleNames(TArray<FString> &Names);                // 76
@@ -81,7 +82,7 @@ public:
     virtual void VirtualSlot82(bool Value);                                  // 82
     virtual INT VirtualSlot83();                                             // 83
     virtual INT VirtualSlot84();                                             // 84
-    virtual void VirtualSlot85();                                            // 85
+    virtual INT GetVideoMemory();                                            // 85
     virtual UBOOL VirtualSlot86();                                           // 86
     virtual void VirtualSlot87(bool Value);                                  // 87
     virtual void VirtualSlot88(bool Value);                                  // 88
@@ -91,7 +92,8 @@ public:
     virtual UBOOL SupportsTextureFormat(ETextureFormat Format);              // 92
     virtual bool IsVideoVisible();                                           // 93
 
-    BYTE unk_2c[0x8];
+    bool unk_2c;                // 0x2c
+    BYTE unk_30[0x4];
     FString Description;        // 0x34
     INT DescFlags;              // 0x40
     BYTE unk_44[0x58 - 0x44];

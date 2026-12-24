@@ -1,9 +1,9 @@
 // actor_animation_state_natives.cpp -- script native AActor::execStopAnimating.
 
-#include "../script/script_frame_partial.h"
-#include "actor_partial.h"
-#include "../mesh/mesh_classes.h"
-#include "../object/class_partial.h"
+#include "../script/script_frame.h"
+#include "actor.h"
+#include "../mesh/skeletal_mesh.h"
+#include "../object/class.h"
 
 // AActor::execStopAnimating
 void AActor::execStopAnimating(FFrame &Stack, RESULT_DECL)
@@ -66,7 +66,7 @@ void AActor::execLinkSkelAnim(FFrame &Stack, RESULT_DECL)
         if (!Anim)
         {
             USkeletalMesh *SkelMesh = (USkeletalMesh *)Mesh;
-            ((USkeletalMeshInstance *)Mesh->MeshGetInstance(this))->LinkSkelAnim(SkelMesh->unk_210);
+            ((USkeletalMeshInstance *)Mesh->MeshGetInstance(this))->LinkSkelAnim(SkelMesh->Animation);
         }
         ((USkeletalMeshInstance *)Mesh->MeshGetInstance(this))->LinkSkelAnim(Anim);
     }
@@ -101,7 +101,7 @@ void AActor::execGetNotifyChannel(FFrame &Stack, RESULT_DECL)
     if (Mesh && Mesh->IsA(USkeletalMesh::StaticClass()))
     {
         USkeletalMeshInstance *Instance = (USkeletalMeshInstance *)Mesh->MeshGetInstance(this);
-        *(INT *)Result = Instance->unk_bc;
+        *(INT *)Result = Instance->NotifyChannel;
     }
     else
         *(INT *)Result = 0;

@@ -13,9 +13,12 @@ class UTextBuffer;
 // Core.Field: 0x34 bytes, 28 virtual functions
 class UField : public UObject {
 public:
-    UField(UStruct *InSuper = 0);                       // 0x3e3ad0
+    // Constructs the field over its defaults and sets nothing.
+    UField() {}
+    UField(UStruct *InSuper);                           // 0x3e3ad0
     UField(ENativeConstructor, UClass *InClass, const TCHAR *InName, const TCHAR *InPackageName, DWORD InFlags)
         : UObject(EC_NativeConstructor, InName, InPackageName, InFlags), SuperField(0), Next(0), HashNext(0) {}
+    virtual ~UField() { ConditionalDestroy(); }
 
     virtual void AddCppProperty(UProperty *Property);   // 24
     virtual UBOOL MergeBools();                         // 25: 1
@@ -38,6 +41,7 @@ public:
 class UEnum : public UField {
 public:
     UEnum(UField *InSuperField);                        // 0x3dc8a0
+    virtual ~UEnum() { ConditionalDestroy(); }
     void Serialize(FArchive &Ar);                       // 0x3dbf70
 
     TSArray<FName> Names;
@@ -48,6 +52,7 @@ public:
 // Core.Const: 0x40 bytes, 28 virtual functions
 class UConst : public UField {
 public:
+    virtual ~UConst() { ConditionalDestroy(); }
     void Serialize(FArchive &Ar);                       // 0x3e4ae0
 
     FString Value;
@@ -58,12 +63,14 @@ public:
 // Core.Struct: 0x6c bytes, 35 virtual functions (table at 0x11133240)
 class UStruct : public UField {
 public:
-    UStruct(UStruct *InSuper = 0);
+    UStruct() {}
+    UStruct(UStruct *InSuper);
     UStruct(ENativeConstructor, INT InSize, const TCHAR *InName, const TCHAR *InPackageName, DWORD InFlags)
         : UField(EC_NativeConstructor, 0, InName, InPackageName, InFlags), ScriptText(0), CppText(0), TextPos(0),
           Line(0), Children(0), PropertiesSize(InSize), RefLink(0), PropertyLink(0), ConstructorLink(0)
     {
     }
+    virtual ~UStruct() { ConditionalDestroy(); }
 
     virtual UStruct *GetInheritanceSuper();                                             // 28: SuperField
     virtual void Link(FArchive &Ar, UBOOL Props);                                       // 29: 0x3e6900
@@ -119,8 +126,10 @@ enum {
 // Core.State: 0x284 bytes, 35 virtual functions (table at 0x111333d8)
 class UState : public UStruct {
 public:
-    UState(UStruct *InSuper = 0);
+    UState() {}
+    UState(UStruct *InSuper);
     UState(ENativeConstructor, INT InSize, const TCHAR *InName, const TCHAR *InPackageName, DWORD InFlags);    // 0x3e5e00
+    virtual ~UState() { ConditionalDestroy(); }
 
     UBOOL MergeBools();                                 // 0x3e5ce0
     UStruct *GetInheritanceSuper();                     // 0x3e5cf0

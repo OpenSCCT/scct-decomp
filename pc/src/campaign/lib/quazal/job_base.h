@@ -21,8 +21,8 @@ class Job : public ReferenceCounted {
 public:
     enum State {
         Waiting = 0,
-        Ready = 1,
-        Suspended = 2,
+        Suspended = 1,
+        Ready = 2,
         Running = 3,
         Complete = 4
     };
@@ -39,7 +39,7 @@ public:
     Job(const String &name);                                // 0x4c1560
     virtual ~Job();                                         // 0x4c13b0
     virtual void Prepare() = 0;                             // slot 3
-    virtual void unk_slot_4();                              // slot 4
+    virtual void CheckResume();                             // slot 4: called while the job is suspended
     virtual void Trace(unsigned int kinds) const;           // 0x4c14c0: slot 5
     virtual void Execute();                                 // slot 6
     virtual bool IsReady();                                 // slot 7
@@ -48,13 +48,15 @@ public:
     const wchar_t *GetStateName() const;                    // 0x4c1460
     const wchar_t *GetName() const;                         // 0x4c14b0
     void SetState(State state);                             // 0x4c14d0
-    void Suspend();                                         // 0x4c14f0
+    void SetReady();                                        // 0x4c14f0
     void SetCallback(Callback callback, const CallbackData &data);      // 0x4c1500
     void SetCompletionHandler(JobCompletionHandler *handler);     // 0x4c1540
     bool WaitForCompletion(unsigned int milliseconds);      // 0x4c1630
 
     State GetState() const { return m_state; }
     unsigned int GetContext() const { return m_context; }
+    unsigned int GetDelay() const { return m_delay; }
+    void SetDelay(unsigned int milliseconds) { m_delay = milliseconds; }
 
 private:
     static void CallHandler(Job *job, CallbackData &data);            // 0x4c1520

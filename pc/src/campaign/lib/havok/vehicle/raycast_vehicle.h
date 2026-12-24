@@ -1,4 +1,5 @@
-// raycast_vehicle.h -- hkRaycastVehicle, a vehicle that finds the ground under each wheel with a ray
+// raycast_vehicle.h -- hkRaycastVehicle, a vehicle that finds the ground under each wheel with a
+// ray
 #ifndef CAMPAIGN_LIB_HAVOK_RAYCAST_VEHICLE_H
 #define CAMPAIGN_LIB_HAVOK_RAYCAST_VEHICLE_H
 
@@ -6,7 +7,8 @@
 #include "../hk_world.h"
 #include "vehicle.h"
 
-// Something outside the vehicle that steers it. The name comes from the class description at 0x1131c324.
+// Something outside the vehicle that steers it. The name comes from the class description at
+// 0x1131c324.
 class hkExternalVehicleController : public hkSerializable {
 public:
     virtual const hkClass* getClass() const;
@@ -34,6 +36,27 @@ struct hkAxleFrictionStatus {
     hkReal unk_18;
 };
 
+// What the wheels of an axle do in this step, summed up for the friction. The names are invented.
+struct hkAxleFrictionForces {
+    void clear(); // 0x59ca50
+
+    hkVector4 m_contactPoint;
+    hkVector4 m_sideDirection;
+    hkVector4 m_forwardDirection;
+    const void* unk_30;
+    const void* unk_34;
+    hkReal m_friction;
+    hkReal m_viscosityFriction;
+    hkReal m_maxFriction;
+    hkReal m_suspensionForce;
+    hkReal m_forwardForce;
+    hkBool m_isBlocked;
+};
+
+struct hkVehicleFrictionStatus {
+    hkAxleFrictionStatus m_axles[2];
+};
+
 // The numbers of the chassis and its two axles that the friction needs. The names are invented.
 struct hkVehicleFrictionInfo {
     hkVector4 m_axleContactPoints[2];
@@ -54,7 +77,11 @@ struct hkVehicleFrictionDescription {
 };
 
 // Prepares the friction for the solver (0x7170e0). The name is invented.
-void hkInitVehicleFriction(const hkVehicleFrictionInfo& info, hkVehicleFrictionDescription& description);
+void hkInitVehicleFriction(const hkVehicleFrictionInfo& info,
+                           hkVehicleFrictionDescription& description);
+
+// The body to which a part of the collision detection belongs, or none.
+hkRigidBody* hkGetRigidBody(const hkCollidable* collidable);
 
 // Keeps the vehicle's own body out of its phantom (table at 0x11151560). The name is invented.
 class hkVehicleChassisListener : public hkPhantomListener {
@@ -67,8 +94,8 @@ public:
     const hkCollidable* m_chassis;
 };
 
-// The table is at 0x11151568. The class description at 0x1131c144 names and places the members of Cinfo; the members
-// that are copied from it carry the same names. The other names are invented.
+// The table is at 0x11151568. The class description at 0x1131c144 names and places the members of
+// Cinfo; the members that are copied from it carry the same names. The other names are invented.
 class hkRaycastVehicle : public hkHavokVehicle {
 public:
     struct Cinfo : public hkHavokVehicle::Cinfo {
@@ -97,7 +124,8 @@ public:
     virtual void getAabb(hkAabb& aabb) const;
     virtual void castRay(int wheel, hkRayCastOutput& output) const;
     // A place for a game to change the friction of the ground under a wheel.
-    virtual void adjustFriction(hkWheelsComponent::Wheel& wheel, const hkRayCastOutput& output, hkReal& friction);
+    virtual void adjustFriction(hkWheelsComponent::Wheel& wheel, const hkRayCastOutput& output,
+                                hkReal& friction);
 
     void getCinfo(Cinfo& cinfo) const;
     void updateFromCinfo(const Cinfo& cinfo);
@@ -109,7 +137,7 @@ public:
     hkVehicleChassisListener m_chassisListener;
     unsigned int m_wheelCollisionFilterInfo;
     hkVehicleFrictionDescription m_frictionDescription;
-    hkAxleFrictionStatus m_frictionStatus[2];
+    hkVehicleFrictionStatus m_frictionStatus;
     hkReal m_normalClippingAngle;
     hkVector4 m_chassisInvInertia;
     hkVector4 m_torqueFactors;

@@ -1,75 +1,59 @@
-// app_math.cpp -- functions at file offsets 0x3cab10 to 0x3cabc0.
+// app_math.cpp -- the C library's math functions under the engine's names, each expanded in place as x87 code
+#include "core_math.h"
+#include <math.h>
 
-#include "../../unreal_math.h"
+#pragma intrinsic(atan, atan2, cos, exp, log, sin, sqrt, tan)
 
-// The other one-argument math wrappers of the core The compiler expands each C function as an x87
-// intrinsic.
-
-extern "C" double exp(double);
-extern "C" double log(double);
-extern "C" double sin(double);
-extern "C" double cos(double);
-extern "C" double asin(double);
-extern "C" double tan(double);
-extern "C" double atan(double);
-#pragma intrinsic(exp, log, sin, cos, asin, tan, atan)
-
-// appExp
+// appExp: e to the power of Value
 DOUBLE appExp(DOUBLE Value)
 {
     return exp(Value);
 }
 
-// appLoge
+// appLoge: the natural logarithm
 DOUBLE appLoge(DOUBLE Value)
 {
     return log(Value);
 }
 
-// appSin
+// appSin: the sine of an angle in radians
 DOUBLE appSin(DOUBLE Value)
 {
     return sin(Value);
 }
 
-// appCos
+// appCos: the cosine of an angle in radians
 DOUBLE appCos(DOUBLE Value)
 {
     return cos(Value);
 }
 
-// appAsin
+// appAsin: the angle with the sine Value
 DOUBLE appAsin(DOUBLE Value)
 {
     return asin(Value);
 }
 
-// appTan
+// appTan: the tangent of an angle in radians
 DOUBLE appTan(DOUBLE Value)
 {
     return tan(Value);
 }
 
-// appAtan
+// appAtan: the angle with the tangent Value
 DOUBLE appAtan(DOUBLE Value)
 {
     return atan(Value);
 }
 
-// appSqrt and appAtan2 The compiler expands sqrt and atan2 as x87 intrinsics.
-
-extern "C" double sqrt(double);
-extern "C" double atan2(double, double);
-#pragma intrinsic(sqrt, atan2)
-
-// appSqrt
-DOUBLE appSqrt(DOUBLE Value)
-{
-    return sqrt(Value);
-}
-
-// appAtan2
+// appAtan2: the angle of the direction (X, Y)
 DOUBLE appAtan2(DOUBLE Y, DOUBLE X)
 {
     return atan2(Y, X);
+}
+
+// appSqrt: the square root
+DOUBLE appSqrt(DOUBLE Value)
+{
+    return sqrt(Value);
 }

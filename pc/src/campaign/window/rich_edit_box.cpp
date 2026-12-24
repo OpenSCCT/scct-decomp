@@ -35,7 +35,7 @@ extern ANSICHAR *GStreamText;       // 0x113175f8
 extern INT GStreamPosition;         // 0x113175fc
 
 // ReadStream: gives the window the next part of the text.
-static DWORD __stdcall ReadStream(DWORD Cookie, BYTE *Buffer, LONG Count, LONG *Done)
+DWORD __stdcall ReadStream(DWORD Cookie, BYTE *Buffer, LONG Count, LONG *Done)
 {
     if (GStreamSize - GStreamPosition < Count) {
         strncpy((ANSICHAR *)Buffer, GStreamText, GStreamSize - GStreamPosition);
@@ -49,7 +49,7 @@ static DWORD __stdcall ReadStream(DWORD Cookie, BYTE *Buffer, LONG Count, LONG *
 }
 
 // WriteStream: takes a part of the text from the window.
-static DWORD __stdcall WriteStream(DWORD Cookie, BYTE *Buffer, LONG Count, LONG *Done)
+DWORD __stdcall WriteStream(DWORD Cookie, BYTE *Buffer, LONG Count, LONG *Done)
 {
     strncat(GStreamText, (ANSICHAR *)Buffer, Count);
     *Done = Count;

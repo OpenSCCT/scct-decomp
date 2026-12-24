@@ -37,34 +37,98 @@
     }
   },
   {
-    "id": "array-destroy-041d30",
-    "size": 56,
-    "offset": 269616,
-    "rebuilt_symbol": "??$Empty@$1?array_tag_7b7b08@@3QBGB$0FA@@Array@@QAEXXZ",
+    "id": "a-base-civilian-exec-broadcast-event-to-group-40e40",
+    "offset": 265792,
+    "size": 267,
     "inputs": [
-      "src/campaign/containers/array_destroy.cpp",
-      "src/campaign_array_object.h",
-      "src/campaign_globals.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/game/ai/base_civilian_script_functions.cpp",
+      "src/campaign/actor/info_points.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/mission/echelon_game_info.h",
+      "src/campaign/engine/game_info_class.h",
+      "src/campaign/game/echelon_enums.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/objects/action_component.h",
+      "src/campaign/game/objects/base_door.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/objects/flash_light.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/bark_manager.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h",
+      "src/campaign/game/ai/search_manager.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy.obj src/campaign/containers/array_destroy.cpp",
+    "rebuilt_symbol": "?execBroadcastEventToGroup@ABaseCivilian@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_civilian_script_functions_71.obj src/campaign/game/ai/base_civilian_script_functions.cpp",
+    "identification": "ABaseCivilian::execBroadcastEventToGroup (0x40e40) -- script native 2285.",
     "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetGroupMembers@AEAIManager@@QAEXPAVAEPawn@@AAV?$TArray@PAVAEAIPawn@@@@HH@Z": {
+        "va": 280875136,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?eventEventCallBack@AEPattern@@QAEXUFEAIEvent@@PAVAActor@@@Z": {
+        "va": 278090848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArrayStorage@PAVAEAIPawn@@@@QAEXHHH@Z": {
+        "va": 278095360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator used by the recovered FArray removal and release functions."
-      },
-      "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z": {
-        "va": 278095648,
-        "basis": "Direct call to the independently compiled Array::Remove<Tag> specialization in array-remove-036720. The call passes index zero, the current count and element size 80."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra analysis independently identified the isolated range [0x41d30, 0x41d68). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x36720. Removes every element with stride 80 and releases remaining storage.",
-    "match": {
-      "bytes_sha256": "52cdeb1c7dedbcf98044bdcb5dec9eb9af7c42c7057b0cecf9fd874146bf5e78",
-      "inputs_sha256": "43954297f9f632bf746efafd1d3c1f0463466de4b970d97a877e69a61db327fb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -73,6 +137,252 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "724e8b164aca50828272155c2e993cb32426518bcf88f725a00af32b1b389143",
+      "inputs_sha256": "c58ac2c04513a982f307775ced71f2b30085f04ac13238aae219b6562ce76dbe"
+    }
+  },
+  {
+    "id": "a-base-civilian-exec-should-switch-chromatic-419d0",
+    "offset": 268752,
+    "size": 196,
+    "inputs": [
+      "src/campaign/game/ai/base_civilian_script_functions.cpp",
+      "src/campaign/actor/info_points.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/mission/echelon_game_info.h",
+      "src/campaign/engine/game_info_class.h",
+      "src/campaign/game/echelon_enums.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/objects/action_component.h",
+      "src/campaign/game/objects/base_door.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/objects/flash_light.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/bark_manager.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h",
+      "src/campaign/game/ai/search_manager.h"
+    ],
+    "rebuilt_symbol": "?execShouldSwitchChromatic@ABaseCivilian@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_civilian_script_functions_71.obj src/campaign/game/ai/base_civilian_script_functions.cpp",
+    "identification": "ABaseCivilian::execShouldSwitchChromatic (0x419d0) -- script native 2325.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GPropAddr@@3PAEA": {
+        "va": 287507776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindChromaticObj@ABaseCivilian@@QAEHABUFVector@@AAPAVAEGameplayObject@@@Z": {
+        "va": 278082368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsBehindChromaticObj@ABaseCivilian@@QAEHPAVAEGameplayObject@@@Z": {
+        "va": 278104272,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "2a970c45408ebf9ac3ca8033fc4691d87df16c27861d9ccf30ea08339ec3b43e",
+      "inputs_sha256": "2561414163f4a4abd8b9c0f436dc2f2eaa62956611a6948c3aecbd9a68cb3c8c"
+    }
+  },
+  {
+    "id": "array-destroy-041d30",
+    "offset": 269616,
+    "size": 56,
+    "inputs": [
+      "src/campaign/containers/array_destroy.cpp",
+      "src/campaign_array_object.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
+    ],
+    "rebuilt_symbol": "??$Empty@$1?array_tag_7b7b08@@3QBGB$0FA@@Array@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy_71.obj src/campaign/containers/array_destroy.cpp",
+    "identification": "Default Ghidra analysis independently identified the isolated range [0x170060, 0x170098). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x16f290. Removes every element with stride 80 and releases remaining storage.",
+    "link_bindings": {
+      "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z": {
+        "va": 278095648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "52cdeb1c7dedbcf98044bdcb5dec9eb9af7c42c7057b0cecf9fd874146bf5e78",
+      "inputs_sha256": "1dc2a2ea3348bcba061895b851dca484244f711aa756c5c3ca88ea2e3c0a8ea3"
+    }
+  },
+  {
+    "id": "a-base-civilian-exec-team-already-searching-loc-41d80",
+    "offset": 269696,
+    "size": 93,
+    "inputs": [
+      "src/campaign/game/ai/base_civilian_script_functions.cpp",
+      "src/campaign/actor/info_points.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/mission/echelon_game_info.h",
+      "src/campaign/engine/game_info_class.h",
+      "src/campaign/game/echelon_enums.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/objects/action_component.h",
+      "src/campaign/game/objects/base_door.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/objects/flash_light.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/bark_manager.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h",
+      "src/campaign/game/ai/search_manager.h"
+    ],
+    "rebuilt_symbol": "?execTeamAlreadySearchingLoc@ABaseCivilian@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_civilian_script_functions_71.obj src/campaign/game/ai/base_civilian_script_functions.cpp",
+    "identification": "ABaseCivilian::execTeamAlreadySearchingLoc (0x41d80) -- script native 3476.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TeamAlreadySearchingLoc@ABaseCivilian@@QAEHABUFVector@@@Z": {
+        "va": 278114240,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "332372715352e2154592cbf3fd3a19fed4845d125ec0251535ec8611f76ad31b",
+      "inputs_sha256": "89f24b976f7fb9f0429d46f868c67bc53cb62613c8a80089959def4d006494f7"
     }
   },
   {
@@ -110,6 +420,299 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "a-base-civilian-exec-find-armed-npc-to-help-at-location-42950",
+    "offset": 272720,
+    "size": 161,
+    "inputs": [
+      "src/campaign/game/ai/base_civilian_script_functions.cpp",
+      "src/campaign/actor/info_points.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/mission/echelon_game_info.h",
+      "src/campaign/engine/game_info_class.h",
+      "src/campaign/game/echelon_enums.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/objects/action_component.h",
+      "src/campaign/game/objects/base_door.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/objects/flash_light.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/bark_manager.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h",
+      "src/campaign/game/ai/search_manager.h"
+    ],
+    "rebuilt_symbol": "?execFindArmedNPCToHelpAtLocation@ABaseCivilian@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_civilian_script_functions_71.obj src/campaign/game/ai/base_civilian_script_functions.cpp",
+    "identification": "ABaseCivilian::execFindArmedNPCToHelpAtLocation (0x42950) -- script native 1460.",
+    "link_bindings": {
+      "?GPropAddr@@3PAEA": {
+        "va": 287507776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindArmedNPCToHelpAtLocation@ABaseCivilian@@QAEHAAPAVAActor@@ABUFVector@@@Z": {
+        "va": 278135072,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f3cfe60f50552db6157a408724d83e38dcfc2b260f45adc627bea8eba6c04ebc",
+      "inputs_sha256": "4162e714472b19a927caa4d67765434d2d8155f78a7f07f0cbce4ac61f0bb6f2"
+    }
+  },
+  {
+    "id": "a-base-civilian-exec-check-alarm-switch-42a00",
+    "offset": 272896,
+    "size": 253,
+    "inputs": [
+      "src/campaign/game/ai/base_civilian_script_functions.cpp",
+      "src/campaign/actor/info_points.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/mission/echelon_game_info.h",
+      "src/campaign/engine/game_info_class.h",
+      "src/campaign/game/echelon_enums.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/objects/action_component.h",
+      "src/campaign/game/objects/base_door.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/objects/flash_light.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/bark_manager.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h",
+      "src/campaign/game/ai/search_manager.h"
+    ],
+    "rebuilt_symbol": "?execCheckAlarmSwitch@ABaseCivilian@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_civilian_script_functions_71.obj src/campaign/game/ai/base_civilian_script_functions.cpp",
+    "identification": "ABaseCivilian::execCheckAlarmSwitch (0x42a00) -- script native 1461.",
+    "link_bindings": {
+      "?GPropAddr@@3PAEA": {
+        "va": 287507776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckAlarmSwitch@ABaseCivilian@@QAEHAAPAVAActor@@AAUFVector@@MH@Z": {
+        "va": 278135776,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b227851c6152d130dce0aaf69e02d74e15a06e7ea35f1ab00b9e5992176039bb",
+      "inputs_sha256": "3a85068dd411a8861e780f08b86f2b167f7ba5edd6777aa1bba8b64e919a87a8"
+    }
+  },
+  {
+    "id": "a-base-civilian-exec-in-door-radius-42b00",
+    "offset": 273152,
+    "size": 131,
+    "inputs": [
+      "src/campaign/game/ai/base_civilian_script_functions.cpp",
+      "src/campaign/actor/info_points.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/mission/echelon_game_info.h",
+      "src/campaign/engine/game_info_class.h",
+      "src/campaign/game/echelon_enums.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/objects/action_component.h",
+      "src/campaign/game/objects/base_door.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/objects/flash_light.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/bark_manager.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h",
+      "src/campaign/game/ai/search_manager.h"
+    ],
+    "rebuilt_symbol": "?execInDoorRadius@ABaseCivilian@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_civilian_script_functions_71.obj src/campaign/game/ai/base_civilian_script_functions.cpp",
+    "identification": "ABaseCivilian::execInDoorRadius (0x42b00) -- script native 1587.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InDoorRadius@ABaseCivilian@@QAEHUFVector@@AAPAVAActor@@AAU2@H@Z": {
+        "va": 278141600,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "39fee700edc91d13e7c252764409cfe5decafb617ef58ba5ba411f1d19308b04",
+      "inputs_sha256": "85fa476e2d28171d115710d59e8ddfb55b3c9dda239d7b846aca8d1632354ac3"
     }
   },
   {
@@ -269,46 +872,47 @@
     "id": "class-factory-abasecivilian",
     "offset": 274320,
     "size": 105,
-    "rebuilt_symbol": "_create_ABaseCivilian",
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers_partial.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
-      "src/unreal_math.h"
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
+    "rebuilt_symbol": "_create_ABaseCivilian",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories_71.obj src/campaign/classes/class_factories.cpp",
+    "identification": "Native class factory at RVA 0x42f90; its allocation tag and reflected class name identify ABaseCivilian. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "The Campaign factory loads GMalloc at VA 0x111c88a0 and calls its first virtual slot, FMalloc::Malloc, for its 0x2e0-byte class descriptor."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_native_name_ABaseCivilian": {
         "va": 285986672,
-        "basis": "Retail UTF-16 ABaseCivilian allocation tag. The class-name argument skips the first character of this same string."
-      },
-      "_config_System": {
-        "va": 285983088,
-        "basis": "Retail UTF-16 System configuration name passed to the class descriptor constructor."
-      },
-      "_place_ABaseCivilian": {
-        "va": 278146928,
-        "basis": "Placement callback passed to the native descriptor constructor for ABaseCivilian."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@static_init_ABaseCivilian@4": {
         "va": 281897664,
-        "basis": "Static class callback passed together with the placement callback for ABaseCivilian."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_place_ABaseCivilian": {
+        "va": 278146928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_config_System": {
+        "va": 285983088,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Construct@RuntimeClassBuilder@@QAEPAURuntimeClass@@IIIUEngineGuid@@PBG11IP6AXPAUPlacementObject@@@ZP6IX2@Z@Z": {
         "va": 281961024,
-        "basis": "Common native class descriptor constructor called after the successful 0x2e0-byte allocation."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Native class factory at RVA 0x42f90; its allocation tag and reflected class name identify ABaseCivilian. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
-    "match": {
-      "bytes_sha256": "db8d14b3a72d8e415bf5d0fb82abaa2182293b77e57dd2367f3cee777b45749e",
-      "inputs_sha256": "12ed88d23b6a7e26e4617f2a63bd60932b8ca2655af31e72ef57ac6c00f31e32"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -317,6 +921,108 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "db8d14b3a72d8e415bf5d0fb82abaa2182293b77e57dd2367f3cee777b45749e",
+      "inputs_sha256": "68215b2209da87b4680a9dea806ca4957e6b259db88f3ebed50b5bc6b667a4f0"
+    }
+  },
+  {
+    "id": "app-floor-43000",
+    "offset": 274432,
+    "size": 19,
+    "inputs": [
+      "src/campaign/particles/particle_emitter_life.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/particles/particle_emitter.h",
+      "src/campaign/particles/emitter.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/particles/random_ranges.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/particles/random_vectors.h"
+    ],
+    "rebuilt_symbol": "?appFloor@@YAHM@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/particle_emitter_life_71.obj src/campaign/particles/particle_emitter_life.cpp",
+    "identification": "appFloor: the largest whole number that is not above Value, as long as Value is no whole number itself. The original is written in assembly: the same three instructions stand at 18 places in 12 functions, while a cast calls _ftol2.",
+    "link_bindings": {
+      "?Half@?1??appFloor@@YAHM@Z@4MB": {
+        "va": 285986700,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f468c8c9b84057ecfc7c90411aeab9fbd80ce79fb48b09944c546700cc6ac245",
+      "inputs_sha256": "134d34c1fa081b99df61d3f7bf47c409bc5f2d13e67006eeca7bc0415f485eea"
+    }
+  },
+  {
+    "id": "app-memzero-43020",
+    "offset": 274464,
+    "size": 27,
+    "inputs": [
+      "src/campaign/core/async_file_reads.cpp",
+      "src/campaign/core/file_stream.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/unreal_types.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?appMemzero@@YAXPAXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/async_file_reads_71g.obj src/campaign/core/async_file_reads.cpp",
+    "identification": "exact by bytes; the class is named by its window class, the function by its form",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "7766eb79439eccd5e1e01b6b190bf0b0a0ac113f5bd116d6be3dae5307eecd77",
+      "inputs_sha256": "eacd8ac8e4ff5a667ada7946c0d36e3bb43676fa1be946723179f7f2d67c9e60"
     }
   },
   {
@@ -404,6 +1110,105 @@
     }
   },
   {
+    "id": "a-base-soldier-exec-closest-distance-from-location-43450",
+    "offset": 275536,
+    "size": 308,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execClosestDistanceFromLocation@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execClosestDistanceFromLocation (0x43450) -- script native 1685.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindTriangle@UENavMesh@@QAEXUFName@@ABUFVector@@AAHAAU3@HHHHK@Z": {
+        "va": 279281680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindNearestTriangle@UENavMesh@@QAEXUFName@@ABUFVector@@AAHAAU3@KHHH@Z": {
+        "va": 279298944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSqrt@@YANN@Z": {
+        "va": 281848768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f1e9c7f6dabe30f69bc19131ad4ebea98e4891be8e39bf0a519c98cf204b6fda",
+      "inputs_sha256": "0f4e6dc60472904ee37f7a195bb44e3ace22e313dbd3a23da85f547ed1dc5320"
+    }
+  },
+  {
     "id": "campaign-leaf-043610",
     "offset": 275984,
     "size": 90,
@@ -425,6 +1230,809 @@
     "match": {
       "bytes_sha256": "6cf0255ecb4a114fab71af34764de5dd9a6b7b385db29b0261009471d8d17f26",
       "inputs_sha256": "c68282313af9158895403ae0d3441cb613ef52086e730c22a8e0143941b454f2"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-set-partner-43670",
+    "offset": 276080,
+    "size": 50,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execSetPartner@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execSetPartner (0x43670) -- script native 1568.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetPartner@AEAIController@@QAEXXZ": {
+        "va": 280606912,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "352e91c3bdecbb36e3ea31e8fb23e47a164905b25f2c056887b0f89b9734b7ca",
+      "inputs_sha256": "68c0368dbf95bf6313d1ea4a3d6a659774830f90ef7068c7c691590191b7f8e8"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-wait-partner-43740",
+    "offset": 276288,
+    "size": 127,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execWaitPartner@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execWaitPartner (0x43740) -- script native 1412.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "632b6be4fdf3c983c92b982f3e3094e5f3fb83f56f264fd658e7862614c2aed1",
+      "inputs_sha256": "0db5992a7bf751c146cdadc666fefba8ca7d45ce1466c6c0f92ae0309cb694c0"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-are-pawns-close-enough-43910",
+    "offset": 276752,
+    "size": 276,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execArePawnsCloseEnough@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execArePawnsCloseEnough (0x43910) -- script native 1588.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSqrt@@YANN@Z": {
+        "va": 281848768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@43480000": {
+        "va": 285983152,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GDefaultVector@@3UFVector@@A": {
+        "va": 288451064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsWayFree@UENavMesh@@QAEHUFName@@ABUFVector@@1U3@HHH@Z": {
+        "va": 279307728,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "4e3a11abfc4ffa06c69c2f5d3ed6c806fab1326657ecc21ba35bfd39c02686ca",
+      "inputs_sha256": "58a1b05045e11a68dea53fb87c4b7002a1a52c4e1cc0dbd9574369c48a598d5d"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-set-cover-fire-mode-43a30",
+    "offset": 277040,
+    "size": 102,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execSetCoverFireMode@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execSetCoverFireMode (0x43a30) -- script native 1561.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetCoverFireMode@AEAIManager@@QAEXHPAVAEAIController@@@Z": {
+        "va": 280877808,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "1ee9fb69638ee933dfda672b5001542b8d299aea36f23c873645951df0c319c0",
+      "inputs_sha256": "f4fc9c0a3d56d1c51c4585eff8d97366be6e4dfd53497e80fd361b4777e50081"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-is-team-ready-for-cover-fire-43aa0",
+    "offset": 277152,
+    "size": 63,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execIsTeamReadyForCoverFire@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execIsTeamReadyForCoverFire (0x43aa0) -- script native 1562.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsTeamReadyForCoverFire@AEAIManager@@QAEHPAVAEAIController@@@Z": {
+        "va": 280878480,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "4177b1b314a2f3fc995fa9f73c092fcde445aa19f9bda4e8c7d73a8c8b826362",
+      "inputs_sha256": "ab961e52412dd4e680e5ac4c01fa148d0cd9dfc687d4f49110e13e45cfe7a340"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-prepare-team-for-cover-fire-43ae0",
+    "offset": 277216,
+    "size": 102,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execPrepareTeamForCoverFire@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execPrepareTeamForCoverFire (0x43ae0) -- script native 1563.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrepareTeamForCoverFire@AEAIManager@@QAEXHPAVAEAIController@@@Z": {
+        "va": 280878128,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5304fde14d30ef99a48b100b820ec8f49b523e241c2f3d52e3096bb66066e18a",
+      "inputs_sha256": "48b508c112011e5625522bd2bae476b3c76022c68a9e0cb606c89a57e57601e5"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-is-team-in-attack-mode-43b50",
+    "offset": 277328,
+    "size": 63,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execIsTeamInAttackMode@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execIsTeamInAttackMode (0x43b50) -- script native 1566.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsTeamInAttackMode@AEAIManager@@QAEHPAVAEAIController@@@Z": {
+        "va": 280880000,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "1f2e68aafbeb79c9ca21459ae8cc4c97a8811176ed5c40e5289f57d3cd91aef1",
+      "inputs_sha256": "64aeb9369d25f7f2f81bab54f032574156a319ebab3e503e54340835b6782bd4"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-check-for-prone-dive-43b90",
+    "offset": 277392,
+    "size": 329,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execCheckForProneDive@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execCheckForProneDive (0x43b90) -- script native 1582.",
+    "link_bindings": {
+      "?GPropAddr@@3PAEA": {
+        "va": 287507776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SafeNormal@FVector@@QBE?AU1@XZ": {
+        "va": 282039984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@43b40000": {
+        "va": 285986704,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsLocationReachable@ABaseCivilian@@QAEHAAUFVector@@H@Z": {
+        "va": 278095792,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e0150883f4d4fbab158aa5de7b065637ad05e21811f81d293b6922992aa50f83",
+      "inputs_sha256": "3d45dc026bc74c2c4224540087220ef6166813fc105d5c13b6b29d5dc4935cc9"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-un-lock-door-443a0",
+    "offset": 279456,
+    "size": 64,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execUnLockDoor@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execUnLockDoor (0x443a0) -- script native 2105.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UnlockDoor@AEAIController@@QAEXH@Z": {
+        "va": 280635056,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "a1b302fabf53eacf90fd574498f4c1a110f173ec740ea52029690d648d9793d7",
+      "inputs_sha256": "df927043b2fffa03deeb2f15668df4c27090d76137fca3a79440510fe2c39a0f"
     }
   },
   {
@@ -450,6 +2058,60 @@
     "match": {
       "bytes_sha256": "7d34b2742128dc57f936a64c26a4deaf260d936075af25544c5f33a63117e5fe",
       "inputs_sha256": "c9e1a3ba4739f8b00f3dcf54dec49606b92c539fe6fac879af57ae7d66a27933"
+    }
+  },
+  {
+    "id": "f-zone-set-set-44720",
+    "offset": 280352,
+    "size": 29,
+    "inputs": [
+      "src/campaign/level/model_object.cpp",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/actor/volumes.h"
+    ],
+    "rebuilt_symbol": "?Set@FZoneSet@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/model_object_71.obj src/campaign/level/model_object.cpp",
+    "identification": "FZoneSet::Set: marks one zone in the set. The names are taken over from Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "eeb2be5c063afd10e992f21f9dc9d0cd07b640af5c4d411d294c83e0c426bed5",
+      "inputs_sha256": "48b79eeb2236235c3071b3e76d08aa62b2b91f44a60b304b5c3d4736b03c26f2"
     }
   },
   {
@@ -550,28 +2212,29 @@
   },
   {
     "id": "array-release-044840",
-    "size": 43,
     "offset": 280640,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r044840@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "f0db58731d4068ab17eb78f22651943d5991c8f4893702fcdddbe3a409037231"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -580,32 +2243,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "4ae90cbd12bf9334825db73121fbd4875313090aa347c082971cd65ca20a5063"
     }
   },
   {
     "id": "array-release-044870",
-    "size": 43,
     "offset": 280688,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r044870@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "d9ffa205e99316bdfdd25552ff084d272a138dce85f5cc04714a423de9b5637c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -614,32 +2282,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "15a63582082b1ac082da26646fc3fec932442dad67c07e1c918a7ac42652100e"
     }
   },
   {
     "id": "array-release-0448a0",
-    "size": 43,
     "offset": 280736,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r0448a0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "af3a65b915ddc33020e4513de01fd6b7264ec1535c9cd6950174917bfa946be5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -648,6 +2321,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "f655c0c322b099908aba188498c3e14afba33aae5b9aa8afbcee1249fdf69c61"
     }
   },
   {
@@ -731,6 +2408,180 @@
     }
   },
   {
+    "id": "a-base-soldier-exec-path-going-throught-ladder-44db0",
+    "offset": 282032,
+    "size": 59,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execPathGoingThroughtLadder@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execPathGoingThroughtLadder (0x44db0) -- script native 3478.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PathGoingThroughtLadder@ABaseCivilian@@QAEHAAV?$TArrayNoInit@H@@@Z": {
+        "va": 278066144,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "cebc54b1544de7302d54d1eaf948d091d52af76af643b095c61b165f0b2a37c6",
+      "inputs_sha256": "251f9396f0444b447941d1dedc6cc98d35b730888661d81a6b02c730c4660a93"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-am-i-best-npc-to-advance-44e00",
+    "offset": 282112,
+    "size": 69,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execAmIBestNPCToAdvance@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execAmIBestNPCToAdvance (0x44e00) -- script native 1580.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AmIBestNPCToAdvance@AEAIManager@@QAEHPAVAEAIController@@@Z": {
+        "va": 280878816,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "73b60cd05cb222e62f36025255c255e1179aa3a1ec8c2249ad8b818a8e1f9d5c",
+      "inputs_sha256": "6575b7910cb741f4e9eb46c235d1ccebfc48b2039dd30d219e99d65d5c6be246"
+    }
+  },
+  {
     "id": "game-echelonai-basesoldier-settimedshoot",
     "offset": 282192,
     "size": 44,
@@ -761,6 +2612,536 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-merge-attacking-groups-44e80",
+    "offset": 282240,
+    "size": 63,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execMergeAttackingGroups@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execMergeAttackingGroups (0x44e80) -- script native 1523.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MergeAttackingGroups@AEAIManager@@QAEXPAVAEPawn@@@Z": {
+        "va": 280887632,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b13a28391c3ae738c1384392652e2bb16b16624bc3a20f77b7cb5718cb8508b7",
+      "inputs_sha256": "991afae63d640db153c5b5ef3460dc8a587c6f7a982a41ce482d3dad0ab72025"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-should-i-be-firing-44ec0",
+    "offset": 282304,
+    "size": 201,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execShouldIBeFiring@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execShouldIBeFiring (0x44ec0) -- script native 1678.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSqrt@@YANN@Z": {
+        "va": 281848768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@43160000": {
+        "va": 285985748,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "6b9d26630a5608b0d33cf8f74542d910376dae32822353bfdd086b04f8137654",
+      "inputs_sha256": "a3a46e4f8e31e0adb0633942e2471ca5aad6b6418717f0ba35292837d8aec09d"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-check-for-machinery-around-44f90",
+    "offset": 282512,
+    "size": 137,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execCheckForMachineryAround@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execCheckForMachineryAround (0x44f90) -- script native 1677.",
+    "link_bindings": {
+      "?GPropAddr@@3PAEA": {
+        "va": 287507776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "97d2316f4dcc846d9a05d4f68414e33b129fe7de3be5258313aa973d7e85cd84",
+      "inputs_sha256": "e15d392139c9a6cf3660a00df435396a0066a21858bd95ef385832218ae98705"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-shoot-move-to-450e0",
+    "offset": 282848,
+    "size": 349,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execShootMoveTo@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execShootMoveTo (0x450e0) -- script native 1674.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GDefaultVector@@3UFVector@@A": {
+        "va": 288451064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??9FVector@@QBEHABU0@@Z": {
+        "va": 278057056,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "3e71235740b6c27df695c838c5a0499d777ff658c0c64182e3c5c541f404f1ef",
+      "inputs_sha256": "accc907b9a1c3612d114403bcf4c6ec1587180ffc8546bb839905a8c565b41ad"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-gun-is-in-geometry-45730",
+    "offset": 284464,
+    "size": 56,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execGunIsInGeometry@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execGunIsInGeometry (0x45730) -- script native 1496.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GunIsInGeometry@AEAIController@@QAEHXZ": {
+        "va": 280665328,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "dd846acadb9a7161d1a15f94d00ad75f67b2ee37e85ca88b69073233c1229e4e",
+      "inputs_sha256": "f315a770bc75a85b27b1619d8a9976349e2cdd55a51adb141db6ccbbbc9b8c24"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-check-nearest-attack-corner-465e0",
+    "offset": 288224,
+    "size": 528,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execCheckNearestAttackCorner@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execCheckNearestAttackCorner (0x465e0) -- script native 1491.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "1410f6eb6aba4d11f18e4562ce9cfb572523476349400a8a8f425eed2626a5c4",
+      "inputs_sha256": "cc5c3a3c05f04ed7fd908a3a4a2a8c473e8e8438a6e147caf38f2363b628dff0"
     }
   },
   {
@@ -800,38 +3181,94 @@
     }
   },
   {
-    "id": "array-insert-range-048f60",
-    "offset": 298848,
-    "size": 117,
+    "id": "a-base-soldier-exec-get-relocate-pos-46fc0",
+    "offset": 290752,
+    "size": 589,
     "inputs": [
-      "src/campaign/containers/array_insert_range.cpp",
-      "src/campaign_array_object.h",
-      "src/campaign_globals.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
     ],
+    "rebuilt_symbol": "?execGetRelocatePos@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_insert_range.obj src/campaign/containers/array_insert_range.cpp",
-    "rebuilt_symbol": "??$Insert@$1?array_add_tag_7bc158@@3QBGB@Array@@QAEXHHH@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execGetRelocatePos (0x46fc0) -- script native 2112.",
     "link_bindings": {
-      "_array_move": {
-        "va": 281849136,
-        "basis": "Shared overlap-safe campaign mover also used by the matched FArray::Remove. Moves the suffix up by the inserted element count."
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Shared engine allocator; its slot 1 resizes the array when the new count exceeds capacity."
+      "__real@43480000": {
+        "va": 285983152,
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "_array_add_tag_7bc158": {
-        "va": 285983064,
-        "basis": "Read-only UTF-16 allocation name 'FArray::INT' in the Steam campaign."
+      "?GDefaultVector@@3UFVector@@A": {
+        "va": 288451064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41200000": {
+        "va": 285969060,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindTriangle@UENavMesh@@QAEXUFName@@ABUFVector@@AAHAAU3@HHHHK@Z": {
+        "va": 279281680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindNearestTriangle@UENavMesh@@QAEXUFName@@ABUFVector@@AAHAAU3@KHHH@Z": {
+        "va": 279298944,
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Array range insertion at RVA 0x48f60; the inferred Array::Insert<Tag> method extends the live range, grows storage when needed, and moves the suffix to make room.",
-    "match": {
-      "bytes_sha256": "42a2cbd5d3c6d41ac125d2c167ca3c57891785580da7f17b04f5fe500c7dee7a",
-      "inputs_sha256": "823f1f661e423aec51bfb168a7fa3489e853ca5277e37702fb25dace3099ab99"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -840,6 +3277,315 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "2a5ee0f24e6e72e4c8f391955a81b9b30cc7868bec457059f01420a72129055a",
+      "inputs_sha256": "4af0c50f33a44b7a12cd5a14b94cdf52a614eb2c1afce4845fa92a7afd96a5b0"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-what-kind-of-probe-475d0",
+    "offset": 292304,
+    "size": 124,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execWhatKindOfProbe@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execWhatKindOfProbe (0x475d0) -- script native 2101.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "d5d581589d485af4dcc78e6086b41eb20b61782e8c8a722468358f528d3c4ba1",
+      "inputs_sha256": "ad449ed8d384716a80a3a4d1a692910264a53a58d7bcfe9c955ab88e2fdb2949"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-find-closest-contour-point-47650",
+    "offset": 292432,
+    "size": 100,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execFindClosestContourPoint@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execFindClosestContourPoint (0x47650) -- script native 1510.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GDefaultVector@@3UFVector@@A": {
+        "va": 288451064,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "644a98be708a18e2bdf5267d6aab7a5748f407bd477647d84a544ad4fbfc3729",
+      "inputs_sha256": "dfbf32486bc8cde55acc42297f9ba40857bf6d4de2e2d19589e0bcba30717c27"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-get-choke-attack-point-477f0",
+    "offset": 292848,
+    "size": 164,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execGetChokeAttackPoint@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execGetChokeAttackPoint (0x477f0) -- script native 2115.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GDefaultVector@@3UFVector@@A": {
+        "va": 288451064,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "19070087c4e68453bf94a316f37ef5eb725c9c792acbba201c40ad07182d812e",
+      "inputs_sha256": "cebe8285121ff320a6660a93dfd90a56ec246cb6832930a96121327277e6a5a4"
+    }
+  },
+  {
+    "id": "array-insert-range-048f60",
+    "offset": 298848,
+    "size": 117,
+    "inputs": [
+      "src/campaign/containers/array_insert_range.cpp",
+      "src/campaign_array_object.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
+    ],
+    "rebuilt_symbol": "??$Insert@$1?array_add_tag_7bc158@@3QBGB@Array@@QAEXHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_insert_range_71.obj src/campaign/containers/array_insert_range.cpp",
+    "identification": "Array range insertion at RVA 0x48f60; the inferred Array::Insert<Tag> method extends the live range, grows storage when needed, and moves the suffix to make room.",
+    "link_bindings": {
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_array_add_tag_7bc158": {
+        "va": 285983064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_array_move": {
+        "va": 281849136,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "42a2cbd5d3c6d41ac125d2c167ca3c57891785580da7f17b04f5fe500c7dee7a",
+      "inputs_sha256": "b6a1d2d78be28e452e3889844db53797dbf8a22d1b8679d24d0109b465affd52"
     }
   },
   {
@@ -849,32 +3595,33 @@
     "inputs": [
       "src/campaign/containers/array_insert_range.cpp",
       "src/campaign_array_object.h",
-      "src/campaign_globals.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_insert_range.obj src/campaign/containers/array_insert_range.cpp",
     "rebuilt_symbol": "??$Insert@$1?array_add_tag_7bc180@@3QBGB@Array@@QAEXHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_insert_range_71.obj src/campaign/containers/array_insert_range.cpp",
+    "identification": "Array range insertion at RVA 0x48fe0; the inferred Array::Insert<Tag> method extends the live range, grows storage when needed, and moves the suffix to make room.",
     "link_bindings": {
-      "_array_move": {
-        "va": 281849136,
-        "basis": "Shared overlap-safe campaign mover also used by the matched FArray::Remove. Moves the suffix up by the inserted element count."
-      },
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Shared engine allocator; its slot 1 resizes the array when the new count exceeds capacity."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_add_tag_7bc180": {
         "va": 285983104,
-        "basis": "Read-only UTF-16 allocation name 'FArray::FVector' in the Steam campaign."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_array_move": {
+        "va": 281849136,
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Array range insertion at RVA 0x48fe0; the inferred Array::Insert<Tag> method extends the live range, grows storage when needed, and moves the suffix to make room.",
-    "match": {
-      "bytes_sha256": "08eef1f73c6ac04327f2ecee569fe7e348313f3f0ecc39985d1c4bb2881fc830",
-      "inputs_sha256": "b452e21a6a0460a530aa7fa7f014efbbc7039be4df561e36185bb5711f77da83"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -883,6 +3630,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "08eef1f73c6ac04327f2ecee569fe7e348313f3f0ecc39985d1c4bb2881fc830",
+      "inputs_sha256": "a7a1c99aa8c70cf2fb3444be9e2081b80117978fd7788c8e1941d681ca5b331d"
     }
   },
   {
@@ -1072,6 +3823,271 @@
     }
   },
   {
+    "id": "a-base-soldier-exec-can-i-do-final-approach-49500",
+    "offset": 300288,
+    "size": 80,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execCanIDoFinalApproach@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execCanIDoFinalApproach (0x49500) -- script native 2107.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CanIDoFinalApproach@ABaseSoldier@@QAEHPAVAEAIController@@AAM@Z": {
+        "va": 278156224,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5b3a6e7b6822564f2b940a102a97c633fff1410173cdcc0351a1ec7db8e5bdae",
+      "inputs_sha256": "8a365e0a26e4de52b11c3494310445f016432f5400e236607649ab51a79f6c57"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-current-corner-is-valid-49550",
+    "offset": 300368,
+    "size": 113,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execCurrentCornerIsValid@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execCurrentCornerIsValid (0x49550) -- script native 1493.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CurrentCornerIsValid@ABaseSoldier@@QAEHPAVUENavMesh@@AAUFSCorner@@ABUFVector@@@Z": {
+        "va": 278159696,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "889c10674d65724912eaa960c4d07e51e0fdc9b0bc84713cf4a2dfdc29185ac5",
+      "inputs_sha256": "1bd2ad44c4dda54e208852dc5074549c7908c6d3898f49bd7afd85f4c8b8e238"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-compute-peeking-focus-4b610",
+    "offset": 308752,
+    "size": 279,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execComputePeekingFocus@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execComputePeekingFocus (0x4b610) -- script native 1564.",
+    "link_bindings": {
+      "?GPropAddr@@3PAEA": {
+        "va": 287507776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindPeekingFocus@ABaseSoldier@@QAEHPAVUENavMesh@@UFName@@AAUFSCorner@@ABUFVector@@AAU5@AAHHHHH@Z": {
+        "va": 278177776,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "6a81864f115bbc886bbe07145ca193b1eb9c8259e0dc730faca2ed58fd954703",
+      "inputs_sha256": "b04c90e66ea4759ced124ed13532fc4ad295e55380894cdbda200170267b151a"
+    }
+  },
+  {
     "id": "campaign-leaf-04ba30",
     "offset": 309808,
     "size": 73,
@@ -1205,32 +4221,33 @@
     "inputs": [
       "src/campaign/containers/array_insert_range.cpp",
       "src/campaign_array_object.h",
-      "src/campaign_globals.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_insert_range.obj src/campaign/containers/array_insert_range.cpp",
     "rebuilt_symbol": "??$Insert@$1?array_add_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_insert_range_71.obj src/campaign/containers/array_insert_range.cpp",
+    "identification": "Array range insertion at RVA 0x41a4c0; the inferred Array::Insert<Tag> method extends the live range, grows storage when needed, and moves the suffix to make room.",
     "link_bindings": {
-      "_array_move": {
-        "va": 281849136,
-        "basis": "Shared overlap-safe campaign mover also used by the matched FArray::Remove. Moves the suffix up by the inserted element count."
-      },
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Shared engine allocator; its slot 1 resizes the array when the new count exceeds capacity."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_add_tag_7b7b08": {
         "va": 285965064,
-        "basis": "Read-only UTF-16 allocation name 'FArray' in the Steam campaign."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_array_move": {
+        "va": 281849136,
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Array range insertion at RVA 0x4bb30; the inferred Array::Insert<Tag> method extends the live range, grows storage when needed, and moves the suffix to make room.",
-    "match": {
-      "bytes_sha256": "77d4390164097bf35010912f2b3d2886b92ca02aa441b3967bfcb27597c4a8cf",
-      "inputs_sha256": "46b97261c092d05a483e4c8fc8c095e5088344ba7b51c1ef3e3d79145c2925c3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1239,6 +4256,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "77d4390164097bf35010912f2b3d2886b92ca02aa441b3967bfcb27597c4a8cf",
+      "inputs_sha256": "5b3284b80688b33010341f63531d166b369ff844344a187fe7c102690419297b"
     }
   },
   {
@@ -1285,32 +4306,33 @@
     "inputs": [
       "src/campaign/containers/array_insert_range.cpp",
       "src/campaign_array_object.h",
-      "src/campaign_globals.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_insert_range.obj src/campaign/containers/array_insert_range.cpp",
     "rebuilt_symbol": "??$Insert@$1?array_add_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_insert_range_71.obj src/campaign/containers/array_insert_range.cpp",
+    "identification": "Array range insertion at RVA 0x41a4c0; the inferred Array::Insert<Tag> method extends the live range, grows storage when needed, and moves the suffix to make room.",
     "link_bindings": {
-      "_array_move": {
-        "va": 281849136,
-        "basis": "Shared overlap-safe campaign mover also used by the matched FArray::Remove. Moves the suffix up by the inserted element count."
-      },
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Shared engine allocator; its slot 1 resizes the array when the new count exceeds capacity."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_add_tag_7b7b08": {
         "va": 285965064,
-        "basis": "Read-only UTF-16 allocation name 'FArray' in the Steam campaign."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_array_move": {
+        "va": 281849136,
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Array range insertion at RVA 0x4bc00; the inferred Array::Insert<Tag> method extends the live range, grows storage when needed, and moves the suffix to make room.",
-    "match": {
-      "bytes_sha256": "49835831e392cacebff864dc8047ee5e285d4e79b3f0e3875d4631a46b30d8a2",
-      "inputs_sha256": "3e36b5a1b085857ebf71f5772032d36f5624684708ecdafc9babc8fae247eaaf"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1319,6 +4341,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "49835831e392cacebff864dc8047ee5e285d4e79b3f0e3875d4631a46b30d8a2",
+      "inputs_sha256": "a4b2f440782d8ba4a24ae34ad9f1ffcbdefee52163aa55a1cba217e64383a1e6"
     }
   },
   {
@@ -1433,37 +4459,38 @@
   },
   {
     "id": "array-remove-04bd60",
-    "size": 138,
     "offset": 310624,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0x4bd60, including RET. Incoming transfer decoded within analyzed function code at RVA 0x51cbb, 0x52659, 0x553bb. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "4e4071a24042bea36a564d2d18fb88f203c034a39985399b02e1f9539995ff23",
-      "inputs_sha256": "e2268e6fece7f5c4eec25c85e3bdb43edf5615b916cd4239e949defef2e2269c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1472,41 +4499,46 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "4e4071a24042bea36a564d2d18fb88f203c034a39985399b02e1f9539995ff23",
+      "inputs_sha256": "23aeaa6658ac1ffc025994caaf207b1bd11dcac4c090bc795cfaacc7caf49cbd"
     }
   },
   {
     "id": "array-remove-04bdf0",
-    "size": 138,
     "offset": 310768,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0x4bdf0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x51d71. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "999c7b9b493b51ef2780e4e6819281fed8d27a8903e3f891b3a64c05b902e3c9",
-      "inputs_sha256": "f423e5553c9df0ab454598af41e0db006b0c911f3ab0f5926853380b43a5fb7a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1515,41 +4547,46 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "999c7b9b493b51ef2780e4e6819281fed8d27a8903e3f891b3a64c05b902e3c9",
+      "inputs_sha256": "8b24cfba93a95cd76b2c7bff118ea161969dd60d300f022d1bbb0fe5a4db66a4"
     }
   },
   {
     "id": "array-remove-04be80",
-    "size": 138,
     "offset": 310912,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0x4be80, including RET. Incoming transfer decoded within analyzed function code at RVA 0x51cfb, 0x5537b, 0x59f39. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "7ce0e35c8d3d6a153446082a56d1d357694207db5981b893e9c89bdf548d6f99",
-      "inputs_sha256": "75fcb2fd38f554c4057546d0237dc59f711439d66eb199ff9346d1cc85030ebd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1558,6 +4595,188 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "7ce0e35c8d3d6a153446082a56d1d357694207db5981b893e9c89bdf548d6f99",
+      "inputs_sha256": "9a8ff2e21606ef8428bf9cf53e7e0a422a3b19028488ccc2f400f6d1764fbb8c"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-should-force-fire-4bf10",
+    "offset": 311056,
+    "size": 151,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execShouldForceFire@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execShouldForceFire (0x4bf10) -- script native 3494.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ShouldForceFire@ABaseSoldier@@QAEHUFVector@@@Z": {
+        "va": 278172192,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e8710eb44cc21afa626e6cbb8749eac250b4c9592b9d38f86005a59d7584e4ba",
+      "inputs_sha256": "12b3ffd69d314e87591d030e9575540d184a2b7c7a2f4cc55fa645a4608e03fd"
+    }
+  },
+  {
+    "id": "a-base-soldier-exec-compute-focus-4c6d0",
+    "offset": 313040,
+    "size": 167,
+    "inputs": [
+      "src/campaign/game/ai/base_soldier_script_functions.cpp",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/navigation/nav_mesh.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/script/script_params.h",
+      "src/campaign/game/objects/machinery.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/pawn/ai_pawn.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/ai/transition_controller.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/ai/base_soldier.h",
+      "src/campaign/game/ai/base_civilian.h",
+      "src/campaign/game/ai/base_pattern.h",
+      "src/campaign/game/ai/pattern.h",
+      "src/campaign/game/ai/ai_event_names.h",
+      "src/campaign/game/ai/goal.h"
+    ],
+    "rebuilt_symbol": "?execComputeFocus@ABaseSoldier@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/base_soldier_script_functions_71.obj src/campaign/game/ai/base_soldier_script_functions.cpp",
+    "identification": "ABaseSoldier::execComputeFocus (0x4c6d0) -- script native 2113.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GPropAddr@@3PAEA": {
+        "va": 287507776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ComputeFocus@ABaseSoldier@@QAEHUFVector@@AAU2@@Z": {
+        "va": 278176512,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "c6d8220c2810f842f68ec33b29aba48b6079d3f90e96bfec8628c3a10f56778f",
+      "inputs_sha256": "acd64c14daa1c78b3c38b032a5e2074eae5d9cbe02a764fa869c3a63e7b25131"
     }
   }
 ]

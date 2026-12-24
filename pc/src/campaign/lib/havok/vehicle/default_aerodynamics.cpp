@@ -1,7 +1,8 @@
 // default_aerodynamics.cpp -- hkDefaultAerodynamics: drag, lift and an extra gravity
 #include "vehicle.h"
 
-// hkDefaultAerodynamics::getDrag: the force of the air against the direction of travel. The name is invented.
+// hkDefaultAerodynamics::getDrag: the force of the air against the direction of travel. The name is
+// invented.
 hkReal hkDefaultAerodynamics::getDrag(hkReal forwardSpeed) const
 {
     return (hkReal)fabs(forwardSpeed) * m_dragCoefficient * m_frontalArea * m_airDensity * forwardSpeed * -0.5f;
@@ -13,7 +14,8 @@ hkReal hkDefaultAerodynamics::getLift(hkReal forwardSpeed) const
     return m_liftCoefficient * m_frontalArea * m_airDensity * forwardSpeed * forwardSpeed * 0.5f;
 }
 
-// hkDefaultAerodynamics::setMembers: takes the values of a construction record over. The name is invented.
+// hkDefaultAerodynamics::setMembers: takes the values of a construction record over. The name is
+// invented.
 void hkDefaultAerodynamics::setMembers(const Cinfo& cinfo)
 {
     m_airDensity = cinfo.m_airDensity;
@@ -23,8 +25,8 @@ void hkDefaultAerodynamics::setMembers(const Cinfo& cinfo)
     m_extraGravityws = cinfo.m_extraGravityws;
 }
 
-// hkDefaultAerodynamics::getCinfo: fills a construction record that makes the same air. The name comes from the class
-// description.
+// hkDefaultAerodynamics::getCinfo: fills a construction record that makes the same air. The name
+// comes from the class description.
 void hkDefaultAerodynamics::getCinfo(Cinfo& cinfo) const
 {
     hkAerodynamicsComponent::getCinfo(cinfo);
@@ -35,15 +37,16 @@ void hkDefaultAerodynamics::getCinfo(Cinfo& cinfo) const
     cinfo.m_extraGravityws = m_extraGravityws;
 }
 
-// hkDefaultAerodynamics::updateFromCinfo: takes the values of a construction record over. The name comes from the class
-// description.
+// hkDefaultAerodynamics::updateFromCinfo: takes the values of a construction record over. The name
+// comes from the class description.
 void hkDefaultAerodynamics::updateFromCinfo(const Cinfo& cinfo)
 {
     hkAerodynamicsComponent::updateFromCinfo(cinfo);
     setMembers(cinfo);
 }
 
-// hkDefaultAerodynamics::reinitialize: the same once more under a second name. The name is invented.
+// hkDefaultAerodynamics::reinitialize: the same once more under a second name. The name is
+// invented.
 void hkDefaultAerodynamics::reinitialize(const Cinfo& cinfo)
 {
     hkAerodynamicsComponent::updateFromCinfo(cinfo);

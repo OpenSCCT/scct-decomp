@@ -5,8 +5,9 @@
 // USkeletalMesh::GetReferenceCoords: the place of a bone relative to its parent, without a turn. The name is invented.
 FCoords USkeletalMesh::GetReferenceCoords(INT BoneIndex)
 {
+    const FVector &Position = RefSkeleton(BoneIndex).Position;
     FCoords Coords;
-    Coords.Origin = RefSkeleton(BoneIndex).Position;
+    Coords.Origin = Position;
     Coords.XAxis.X = 1.f;
     Coords.XAxis.Y = 0.f;
     Coords.XAxis.Z = 0.f;

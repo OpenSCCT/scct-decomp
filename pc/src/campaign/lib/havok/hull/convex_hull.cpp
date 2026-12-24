@@ -32,6 +32,79 @@ void hkBuildHull(const hkStridedPoints& points, hkHullGeometry& geometry,
     hkGetHullPlanes(tolerances, topology, geometry.m_points, planes);
 }
 
+// hkBuildHullRange: builds the hulls of both halves and merges them. The name is invented.
+void hkBuildHullRange(const hkHullTolerances& tolerances, hkArray<hkVector4>& points, int first,
+                      int last, hkHullTopology& topology)
+{
+    int numPoints = 0;
+    int i = first;
+    int end = last + 1;
+    for (; i < end; ++i) {
+        numPoints += points[i](3) == 0.0f;
+    }
+    if (numPoints > 3) {
+        int middle = (first + last) / 2;
+        hkHullTopology left;
+        left.m_points = points.begin();
+        hkHullTopology right;
+        right.m_points = points.begin();
+        hkBool isChanged = true;
+        while (isChanged) {
+            while (isChanged) {
+                left.m_edges.clear();
+                hkBuildHullRange(tolerances, points, first, middle, left);
+                hkSimplifyHull(left, first, middle, tolerances, isChanged);
+            }
+            isChanged = true;
+            while (isChanged) {
+                right.m_edges.clear();
+                hkBuildHullRange(tolerances, points, middle + 1, last, right);
+                hkSimplifyHull(right, middle + 1, last, tolerances, isChanged);
+            }
+            hkBool isLeftChanged = true;
+            hkSimplifyHull(left, first, last, tolerances, isLeftChanged);
+            hkBool isRightChanged = true;
+            hkSimplifyHull(right, first, last, tolerances, isRightChanged);
+            isChanged = isLeftChanged || isRightChanged;
+        }
+        if (left.m_edges.getSize() == 0) {
+            for (i = 0; i < right.m_edges.getSize(); ++i) {
+                topology.m_edges.pushBack(right.m_edges[i]);
+            }
+        } else if (right.m_edges.getSize() == 0) {
+            for (i = 0; i < left.m_edges.getSize(); ++i) {
+                topology.m_edges.pushBack(left.m_edges[i]);
+            }
+        } else {
+            hkMergeHulls(tolerances, left, right, topology);
+        }
+        if (topology.m_edges.getSize() == 0) {
+            topology.m_edges = left.m_edges;
+        }
+    } else {
+        topology.m_points = points.begin();
+        hkInlineArray<int, 3> found;
+        for (i = first; i < end; ++i) {
+            if (points[i](3) == 0.0f) {
+                found.pushBack(i);
+            }
+        }
+        switch (numPoints) {
+        case 0:
+            break;
+        case 1:
+            topology.initPoint(found[0]);
+            break;
+        case 2:
+            topology.initEdge(found[0], found[1]);
+            break;
+        default:
+            topology.initTriangle(found[0], found[1], found[2]);
+            break;
+        }
+    }
+}
+
 // hkBuildHull: sorts the points, builds the hull and simplifies it until nothing changes twice in a
 // row. The name is invented.
 void hkBuildHull(const hkHullTolerances& tolerances, const hkVector4* points, int numPoints,

@@ -8,8 +8,8 @@ hkReal hkDefaultTransmission::getCurrentRatio() const
     return gearRatio * m_primaryTransmissionRatio;
 }
 
-// hkDefaultTransmission::getMainTorque: the torque of the engine after the gears, or none while the clutch waits. The
-// name is invented.
+// hkDefaultTransmission::getMainTorque: the torque of the engine after the gears, or none while the
+// clutch waits. The name is invented.
 hkReal hkDefaultTransmission::getMainTorque() const
 {
     if (m_isClutchDelayed) {
@@ -19,8 +19,8 @@ hkReal hkDefaultTransmission::getMainTorque() const
     return torque * getCurrentRatio();
 }
 
-// hkDefaultTransmission::changeGear: changes up or down when the engine turns too fast or too slowly. The name is
-// invented.
+// hkDefaultTransmission::changeGear: changes up or down when the engine turns too fast or too
+// slowly. The name is invented.
 void hkDefaultTransmission::changeGear()
 {
     hkReal time = m_vehicle->m_time;
@@ -41,7 +41,8 @@ void hkDefaultTransmission::changeGear()
     }
 }
 
-// hkDefaultTransmission::isReversing: the driver wants to go back and the first gear is in. The name is invented.
+// hkDefaultTransmission::isReversing: the driver wants to go back and the first gear is in. The
+// name is invented.
 hkBool hkDefaultTransmission::isReversing() const
 {
     if (!m_vehicle->m_driverInput->m_reverseInput) {
@@ -67,7 +68,8 @@ hkReal hkDefaultTransmission::getRPM() const
     return rpm * getCurrentRatio();
 }
 
-// hkDefaultTransmission::setMembers: takes the values of a construction record over. The name is invented.
+// hkDefaultTransmission::setMembers: takes the values of a construction record over. The name is
+// invented.
 void hkDefaultTransmission::setMembers(const Cinfo& cinfo)
 {
     m_downshiftRPM = cinfo.m_downshiftRPM;
@@ -79,8 +81,8 @@ void hkDefaultTransmission::setMembers(const Cinfo& cinfo)
     m_wheelsTorqueRatio = cinfo.m_wheelsTorqueRatio;
 }
 
-// hkDefaultTransmission::getCinfo: fills a construction record that makes the same gearbox. The name comes from the
-// class description.
+// hkDefaultTransmission::getCinfo: fills a construction record that makes the same gearbox. The
+// name comes from the class description.
 void hkDefaultTransmission::getCinfo(Cinfo& cinfo) const
 {
     hkTransmissionComponent::getCinfo(cinfo);
@@ -93,15 +95,16 @@ void hkDefaultTransmission::getCinfo(Cinfo& cinfo) const
     cinfo.m_wheelsTorqueRatio = m_wheelsTorqueRatio;
 }
 
-// hkDefaultTransmission::reinitialize: takes the values of a construction record over. The name is invented.
+// hkDefaultTransmission::reinitialize: takes the values of a construction record over. The name is
+// invented.
 void hkDefaultTransmission::reinitialize(const Cinfo& cinfo)
 {
     hkTransmissionComponent::updateFromCinfo(cinfo);
     setMembers(cinfo);
 }
 
-// hkDefaultTransmission::update: chooses the gear and shares the torque of the engine among the wheels. The name is
-// invented.
+// hkDefaultTransmission::update: chooses the gear and shares the torque of the engine among the
+// wheels. The name is invented.
 void hkDefaultTransmission::update(const hkVehicleStepInfo&)
 {
     m_isReversing = isReversing();

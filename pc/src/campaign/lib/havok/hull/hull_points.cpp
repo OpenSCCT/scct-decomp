@@ -86,6 +86,35 @@ void hkRemoveNearHullPoints(hkReal tolerance, hkArray<hkVector4>& points, int& n
     points.setSize(numPoints = to - points.begin());
 }
 
+// hkAddHullPlane: adds the plane that holds the line from b to c and stands upright on normal. The
+// point inside lies behind it. The name is invented.
+void hkAddHullPlane(const hkVector4& normal, const hkVector4& b, const hkVector4& c,
+                    const hkVector4& inside,
+                    hkArray<hkVector4>& planes)
+{
+    hkVector4& plane = *planes.expandBy(1);
+    hkVector4 edge;
+    edge.setSub(b, c);
+    hkReal nx = normal(1) * edge(2) - normal(2) * edge(1);
+    hkReal ny = normal(2) * edge(0) - normal(0) * edge(2);
+    hkReal nz = normal(0) * edge(1) - normal(1) * edge(0);
+    plane.set(nx, ny, nz);
+    hkVector4 toInside;
+    toInside.setSub(inside, c);
+    if (plane.dot3(toInside) > 0.000001f) {
+        plane.setNeg(plane);
+    }
+    if (plane.lengthSquared3() > 0.0001f) {
+        plane.normalize3();
+        hkReal distance = plane.y * b.y;
+        distance += plane.x * b.x;
+        distance += plane.z * b.z;
+        plane(3) = -distance;
+    } else {
+        planes.setSize(planes.getSize() - 1);
+    }
+}
+
 // hkRemoveUnusedHullPoints: keeps the points whose fourth number is zero. The name is invented.
 void hkRemoveUnusedHullPoints(hkArray<hkVector4>& points)
 {

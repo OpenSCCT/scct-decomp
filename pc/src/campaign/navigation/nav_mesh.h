@@ -9,7 +9,9 @@
 
 // One triangle: 0x3c bytes.
 struct FNavTriangle {
-    BYTE unk_0[0x28];
+    BYTE unk_0[0xc];
+    INT Neighbors[3];       // the triangles behind the three sides, or -1; the name is invented
+    BYTE unk_18[0x10];
     INT bCrouchOnly;        // the name is invented
     DWORD Flags;            // 4: a door or the like stands on the way to the next triangle
     BYTE unk_30[4];

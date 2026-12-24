@@ -1,6 +1,6 @@
 // mid_native.cpp -- slice a script string by starting index and optional length
-#include "script_frame_partial.h"
-#include "../core/containers_partial.h"
+#include "script_frame.h"
+#include "../core/containers.h"
 
 // UObject::execMid
 void UObject::execMid(FFrame &Stack, RESULT_DECL)

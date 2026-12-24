@@ -5,7 +5,8 @@
 #include "skid_marks.h"
 #include "vehicle.h"
 
-// The table is at 0x111514c0. The class description at 0x1131c0f4 names the members of the construction record.
+// The table is at 0x111514c0. The class description at 0x1131c0f4 names the members of the
+// construction record.
 class hkVehicleFramework : public hkSerializable {
 public:
     HK_COUNTED_ALLOCATION(HK_USE_VEHICLE)

@@ -1,7 +1,8 @@
 // brake_component.cpp -- hkBrakeComponent, the brakes of a vehicle
 #include "brake_component.h"
 
-// hkBrakeComponent::setMembers: gives every wheel a torque of zero and lets it turn. The name is invented.
+// hkBrakeComponent::setMembers: gives every wheel a torque of zero and lets it turn. The name is
+// invented.
 void hkBrakeComponent::setMembers(const Cinfo& cinfo)
 {
     m_numWheels = cinfo.m_numWheels;
@@ -9,13 +10,15 @@ void hkBrakeComponent::setMembers(const Cinfo& cinfo)
     m_wheelsIsFixed.setSize(m_numWheels, false);
 }
 
-// hkBrakeComponent::getCinfo: fills in the number of wheels. The name comes from the class description.
+// hkBrakeComponent::getCinfo: fills in the number of wheels. The name comes from the class
+// description.
 void hkBrakeComponent::getCinfo(Cinfo& cinfo) const
 {
     cinfo.m_numWheels = (char)m_numWheels;
 }
 
-// hkBrakeComponent::updateFromCinfo: takes the number of wheels over. The name comes from the class description.
+// hkBrakeComponent::updateFromCinfo: takes the number of wheels over. The name comes from the class
+// description.
 void hkBrakeComponent::updateFromCinfo(const Cinfo& cinfo)
 {
     setMembers(cinfo);

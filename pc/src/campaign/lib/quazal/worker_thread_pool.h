@@ -2,9 +2,8 @@
 #ifndef CAMPAIGN_QUAZAL_WORKER_THREAD_POOL_H
 #define CAMPAIGN_QUAZAL_WORKER_THREAD_POOL_H
 
-#include <vector>
-
 #include "object_thread.h"
+#include "vector.h"
 
 namespace Quazal {
 
@@ -33,9 +32,9 @@ public:
 private:
     typedef ObjectThread<WorkerThreads, void *> Thread;
 
-    CriticalSection m_lock;                             // +0x04
-    State m_state;                                      // +0x08
-    std::vector<Thread *, MemAllocator<Thread *> > m_threads;   // +0x0c
+    CriticalSection m_lock;         // +0x04
+    State m_state;                  // +0x08
+    Vector<Thread *> m_threads;     // +0x0c
 };
 
 } // namespace Quazal

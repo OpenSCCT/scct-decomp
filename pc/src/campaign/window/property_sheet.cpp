@@ -1,6 +1,8 @@
 // property_sheet.cpp -- a row of tabs and the pages it chooses from
 //
 // The names of the functions are invented. Those of the classes are the names of their window classes.
+#include <string.h>
+
 #include "window.h"
 #include "window_resources.h"
 #include "../core/app_strings.h"
@@ -13,7 +15,7 @@
 #define GWL_EXSTYLE (-20)
 #define GW_HWNDNEXT 2
 #define GW_CHILD 5
-#define RT_DIALOG 5
+#define RT_DIALOG ((LPCSTR)5)
 #define TCM_GETITEMCOUNT 0x1304
 #define TCM_DELETEALLITEMS 0x1309
 #define TCM_SETCURSEL 0x130c
@@ -226,6 +228,40 @@ void WPropertyPage::ShowLabels()
         Label->SetText(*DialogControls(i).Text);
         SetWindowLongX(*Label, GWL_STYLE, DialogControls(i).Style);
         SetWindowLongX(*Label, GWL_EXSTYLE, DialogControls(i).ExStyle);
+    }
+}
+
+// WPropertyPage::OpenWindow: takes the title and the controls of the page from a dialog template.
+void WPropertyPage::OpenWindow(INT InDialogId, HMODULE Module)
+{
+    MdiChild = 0;
+    DialogId = InDialogId;
+    PerformCreateWindowEx(0, 0, WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN, 0, 0, 0, 0,
+        OwnerWindow ? OwnerWindow->hWnd : 0, 0, hInstance);
+    SendMessageX(hWnd, WM_SETFONT, (WPARAM)GetStockObject(DEFAULT_GUI_FONT), 0);
+    if (InDialogId) {
+        ANSICHAR Name[80] = "";
+        strcpy(Name, appToAnsi(*FString::Printf(L"#%d", InDialogId)));
+        HRSRC Resource = FindResourceA(Module, Name, RT_DIALOG);
+        const void *Template = LockResource(LoadResource(Module, Resource));
+        HWND Dialog = CreateDialogIndirectParamA(hInstance, Template, hWnd, 0, 0);
+        ANSICHAR Text[80] = "";
+        GetWindowTextA(Dialog, Text, 80);
+        Title = appFromAnsi(Text);
+        for (HWND Control = GetWindow(Dialog, GW_CHILD); Control; Control = GetWindow(Control, GW_HWNDNEXT)) {
+            FRect Rect;
+            ::GetWindowRect(Control, Rect);
+            ::ScreenToClient(Dialog, Rect.Min);
+            ::ScreenToClient(Dialog, Rect.Max);
+            INT Id = GetDlgCtrlID(Control);
+            GetWindowTextA(Control, Text, 80);
+            DWORD Style = GetWindowLongX(Control, GWL_STYLE);
+            DWORD ExStyle = GetWindowLongX(Control, GWL_EXSTYLE);
+            new(DialogControls) FDialogControl(Id, Rect, appFromAnsi(Text), Style, ExStyle);
+        }
+        RECT Client;
+        ::GetClientRect(Dialog, &Client);
+        ::MoveWindow(hWnd, 0, 0, Client.right, Client.bottom, 1);
     }
 }
 

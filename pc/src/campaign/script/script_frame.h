@@ -80,7 +80,7 @@ struct FFrame : public FOutputDevice {
 
 // The frame of an object that runs state code (table at 0x11132560): 0x2c bytes.
 struct FStateFrame : public FFrame {
-    FFrame  *CurrentFrame;      // unproved
+    FFrame  *CurrentFrame;      // unproved; the constructor leaves it as it is
     INT      unk_18;            // 0 at first
     UState  *StateNode;         // the state the object is in
     unsigned __int64 ProbeMask; // the probe functions that the state answers, one bit each
@@ -90,6 +90,13 @@ struct FStateFrame : public FFrame {
 };
 
 #pragma pack(pop)
+
+// UObject::IsProbing: whether the state of the object lets a probe function run. Other names always may.
+inline UBOOL UObject::IsProbing(FName ProbeName) const
+{
+    return ProbeName.GetIndex() < NAME_ProbeFirst || ProbeName.GetIndex() >= NAME_ProbeEnd || !StateFrame
+        || (StateFrame->ProbeMask & ((unsigned __int64)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
+}
 
 // The property that the last variable expression named: its value, its object and the property itself.
 extern BYTE      *GPropAddr;    // 0x11230540

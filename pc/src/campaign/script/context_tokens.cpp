@@ -1,6 +1,6 @@
 // context_tokens.cpp -- object and class contexts for script evaluation
-#include "script_frame_partial.h"
-#include "../object/class_partial.h"
+#include "script_frame.h"
+#include "../object/class.h"
 
 // UObject::execContext
 void UObject::execContext(FFrame &Stack, RESULT_DECL)

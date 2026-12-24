@@ -1,13 +1,15 @@
 // actor_animation_natives.cpp -- Campaign script natives: animation, physics and console commands
-#include "../script/script_frame_partial.h"
-#include "../../unreal_math.h"
-#include "../core/containers_partial.h"
-#include "../core/output_device_partial.h"
-#include "actor_partial.h"
-#include "pawn.h"
-#include "../input/interaction.h"
-#include "../object/commandlet_partial.h"
-#include "../engine/engine_classes.h"
+#include "../script/script_frame.h"
+#include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/output_device.h"
+#include "actor.h"
+#include "controllers.h"
+#include "pawns.h"
+#include "../input/interactions.h"
+#include "../object/commandlet.h"
+#include "../engine/engine.h"
+#include "../level/level.h"
 
 // AActor::execSetRelativeRotation
 void AActor::execSetRelativeRotation(FFrame &Stack, RESULT_DECL)
@@ -20,11 +22,11 @@ void AActor::execSetRelativeRotation(FFrame &Stack, RESULT_DECL)
 // AActor::execStopAllSoundsActor
 void AActor::execStopAllSoundsActor(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_INT(Flags);
-    P_GET_FLOAT(FadeTime);
-    P_GET_BYTE(Slot);
+    P_GET_UBOOL(bExceptAmbient);
+    P_GET_FLOAT(Fade);
+    P_GET_BYTE(FadeType);
     P_FINISH;
-    StopAllSoundsActor(Flags, FadeTime, Slot);
+    StopAllSoundsActor(bExceptAmbient, Fade, FadeType);
 }
 
 // AActor::execInterpolateRotator
@@ -43,7 +45,7 @@ void AActor::execSetPhysics(FFrame &Stack, RESULT_DECL)
     P_GET_BYTE(NewPhysics);
     P_GET_UBOOL(bExtra);
     P_FINISH;
-    setPhysics(NewPhysics, 0, FVector(0.0f, 0.0f, 1.0f), bExtra);
+    SetPhysics(NewPhysics, 0, FVector(0.0f, 0.0f, 1.0f), bExtra);
 }
 
 // AActor::execTweenAnim

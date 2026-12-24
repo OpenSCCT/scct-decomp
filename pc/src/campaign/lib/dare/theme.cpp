@@ -88,7 +88,7 @@ void Theme::PartEnded(ThemePart *part)
     if (index >= parts.GetCount()) {
         index = 0;
     }
-    if (part == SoundList<ThemePart *>::GetAt(parts.GetLast())) {
+    if (part == parts.GetAt(parts.GetLast())) {
         if (resource->loop_count == 0) {
             if (resource->loop_start) {
                 Position loop_position = parts.FindIndex(resource->loop_start);
@@ -96,7 +96,7 @@ void Theme::PartEnded(ThemePart *part)
                 time = 0;
                 Position position = parts.GetFirst();
                 while (position && position != loop_position) {
-                    ThemePart *earlier = SoundList<ThemePart *>::GetNext(position);
+                    ThemePart *earlier = parts.GetNext(position);
                     time += GetResourceLength(*earlier->GetResource());
                 }
             } else {
@@ -123,7 +123,7 @@ void Theme::SetIndex(unsigned long new_index)
 // Theme::GetFirstPart
 ThemePart *Theme::GetFirstPart()
 {
-    return SoundList<ThemePart *>::GetAt(parts.GetFirst());
+    return parts.GetAt(parts.GetFirst());
 }
 
 // Theme::GetPartAfter: the part that follows, or the start of the loop
@@ -133,17 +133,17 @@ ThemePart *Theme::GetPartAfter(ThemePart *part)
     if (!position) {
         return 0;
     }
-    SoundList<ThemePart *>::GetNext(position);
+    parts.GetNext(position);
     if (!position) {
         if (!resource->loop_count) {
             position = parts.FindIndex(resource->loop_start);
             if (position) {
-                return SoundList<ThemePart *>::GetAt(position);
+                return parts.GetAt(position);
             }
         }
         return 0;
     }
-    return SoundList<ThemePart *>::GetAt(position);
+    return parts.GetAt(position);
 }
 
 // Theme::Theme: lists the parts in the order they are played

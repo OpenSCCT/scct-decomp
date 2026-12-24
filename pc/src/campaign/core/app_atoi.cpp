@@ -1,6 +1,6 @@
 // app_atoi.cpp -- appAtoi delegates wide-character parsing to the Toolkit CRT.
 
-#include "containers_partial.h"
+#include "containers.h"
 #include <stdlib.h>
 
 // appAtoi

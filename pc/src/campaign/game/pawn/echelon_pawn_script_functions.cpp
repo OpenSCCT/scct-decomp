@@ -11,9 +11,11 @@
 #include "../../object/class.h"
 #include "../../particles/emitter.h"
 #include "../../script/script_params.h"
+#include "../mission/echelon_game_info.h"
 #include "../mission/echelon_level_info.h"
 #include "../objects/flash_light.h"
 #include "../objects/gameplay_object.h"
+#include "../player/echelon_player_controller.h"
 #include "echelon_pawn.h"
 
 
@@ -73,7 +75,7 @@ void AEPawn::execSetNumFeetIKFloorNormal(FFrame &Stack, void *const Result)
     if (Mesh && Mesh->IsA(USkeletalMesh::StaticClass())) {
         Mesh->MeshGetInstance(this);
         if (MeshInstance)
-            ((USkeletalMeshInstance *)MeshInstance)->AllocateBoneWeights(in_num);
+            ((USkeletalMeshInstance *)MeshInstance)->SetNumFeetIKFloorNormal(in_num);
     }
 }
 
@@ -245,6 +247,22 @@ void AEPawn::execRecoil(FFrame &Stack, void *const Result)
     P_FINISH;
 
     Recoil(aimDir, RecoilStrength, RecoilAngle, Alpha, FadeIn, FadeOut);
+}
+
+// AEPawn::execTagAnim (0x283770) -- script native 2517.
+void AEPawn::execTagAnim(FFrame &Stack, void *const Result)
+{
+    P_GET_NAME(inTagName);
+    P_GET_ROTATOR(in_rotateto);
+    P_GET_VECTOR(in_posto);
+    P_GET_FLOAT(in_time);
+    P_GET_FLOAT(in_alpha);
+    P_GET_UBOOL(in_reset);
+    P_FINISH;
+
+    Mesh->MeshGetInstance(this);
+    USkeletalMeshInstance *Instance = Cast<USkeletalMeshInstance>(MeshInstance);
+    Instance->TagAnim(inTagName, in_rotateto, in_posto, in_time, in_alpha, in_reset == 1);
 }
 
 // AEPawn::execRotateTowardsRotator (0x283950) -- script native 3052.

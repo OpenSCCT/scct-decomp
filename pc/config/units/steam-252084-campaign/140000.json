@@ -341,46 +341,47 @@
     "id": "class-factory-ugameengine",
     "offset": 1326832,
     "size": 106,
-    "rebuilt_symbol": "_create_UGameEngine",
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers_partial.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
-      "src/unreal_math.h"
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
+    "rebuilt_symbol": "_create_UGameEngine",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories_71.obj src/campaign/classes/class_factories.cpp",
+    "identification": "Native class factory at RVA 0x143ef0; its allocation tag and reflected class name identify UGameEngine. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "The Campaign factory loads GMalloc at VA 0x111c88a0 and calls its first virtual slot, FMalloc::Malloc, for its 0x2e0-byte class descriptor."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_native_name_UGameEngine": {
         "va": 286090296,
-        "basis": "Retail UTF-16 UGameEngine allocation tag. The class-name argument skips the first character of this same string."
-      },
-      "_config_System": {
-        "va": 285983088,
-        "basis": "Retail UTF-16 System configuration name passed to the class descriptor constructor."
-      },
-      "_place_UGameEngine": {
-        "va": 279199456,
-        "basis": "Placement callback passed to the native descriptor constructor for UGameEngine."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@static_init_UGameEngine@4": {
         "va": 279168832,
-        "basis": "Static class callback passed together with the placement callback for UGameEngine."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_place_UGameEngine": {
+        "va": 279199456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_config_System": {
+        "va": 285983088,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Construct@RuntimeClassBuilder@@QAEPAURuntimeClass@@IIIUEngineGuid@@PBG11IP6AXPAUPlacementObject@@@ZP6IX2@Z@Z": {
         "va": 281961024,
-        "basis": "Common native class descriptor constructor called after the successful 0x2e0-byte allocation."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Native class factory at RVA 0x143ef0; its allocation tag and reflected class name identify UGameEngine. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
-    "match": {
-      "bytes_sha256": "deb59d336b03cf6d85824a13aeb78c38ed0b5e4ad0598dfe7b47a10602f27aba",
-      "inputs_sha256": "99a496b15517d5e8f7d36b3a9f4eea6bdac1815d93f80ae06df593e866d8a11b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -389,6 +390,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "deb59d336b03cf6d85824a13aeb78c38ed0b5e4ad0598dfe7b47a10602f27aba",
+      "inputs_sha256": "e8069d2b70d41fe94f9276d32123639326967352badc4bd42706e34f4b8c837a"
     }
   },
   {
@@ -417,28 +422,29 @@
   },
   {
     "id": "array-release-145560",
-    "size": 43,
     "offset": 1332576,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r145560@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "d8c86919f13825e489f25b8c34993d56ec59e6c57c8830801ef852599056f7e5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -447,6 +453,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "040649456c6476fa14fc71133adbc498bed20e6b3814ed091169d20306165b8f"
     }
   },
   {
@@ -532,46 +542,47 @@
     "id": "class-factory-uviewport",
     "offset": 1332944,
     "size": 106,
-    "rebuilt_symbol": "_create_UViewport",
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers_partial.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
-      "src/unreal_math.h"
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
+    "rebuilt_symbol": "_create_UViewport",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories_71.obj src/campaign/classes/class_factories.cpp",
+    "identification": "Native class factory at RVA 0x1456d0; its allocation tag and reflected class name identify UViewport. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "The Campaign factory loads GMalloc at VA 0x111c88a0 and calls its first virtual slot, FMalloc::Malloc, for its 0x2e0-byte class descriptor."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_native_name_UViewport": {
         "va": 286090404,
-        "basis": "Retail UTF-16 UViewport allocation tag. The class-name argument skips the first character of this same string."
-      },
-      "_config_System": {
-        "va": 285983088,
-        "basis": "Retail UTF-16 System configuration name passed to the class descriptor constructor."
-      },
-      "_place_UViewport": {
-        "va": 278298224,
-        "basis": "Placement callback passed to the native descriptor constructor for UViewport."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@static_init_UViewport@4": {
         "va": 281897664,
-        "basis": "Static class callback passed together with the placement callback for UViewport."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_place_UViewport": {
+        "va": 278298224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_config_System": {
+        "va": 285983088,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Construct@RuntimeClassBuilder@@QAEPAURuntimeClass@@IIIUEngineGuid@@PBG11IP6AXPAUPlacementObject@@@ZP6IX2@Z@Z": {
         "va": 281961024,
-        "basis": "Common native class descriptor constructor called after the successful 0x2e0-byte allocation."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Native class factory at RVA 0x1456d0; its allocation tag and reflected class name identify UViewport. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
-    "match": {
-      "bytes_sha256": "5fbc9c79abab3e41777b6d63386b949520a745b5f68cfb7265472f92d962b1fe",
-      "inputs_sha256": "0e5df14922bfdbde0dc6df867bc6e2f592c11087b1211b343325d7a58da1f0a5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -580,6 +591,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5fbc9c79abab3e41777b6d63386b949520a745b5f68cfb7265472f92d962b1fe",
+      "inputs_sha256": "c0ec1e6774bcf6a2af43e1e18e4a23466d5e97fe144453274bb46c95d9325290"
     }
   },
   {
@@ -1243,37 +1258,38 @@
   },
   {
     "id": "array-remove-1462a0",
-    "size": 138,
     "offset": 1335968,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0x1462a0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x14672b, 0x146acb. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "1b9936b92171e93bba8ee8bf7fddc6fceedd27f5ed27af158dd54ee0b0775dde",
-      "inputs_sha256": "5032c89b3fffc98b1895e3c4e406ad5ca15087d0c9581da0fa8f6e48887b3f71"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1282,6 +1298,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "1b9936b92171e93bba8ee8bf7fddc6fceedd27f5ed27af158dd54ee0b0775dde",
+      "inputs_sha256": "1b523032d8a6fa63a7f74481c69e854e3d8d483a7e9e45e285fbb92975f29980"
     }
   },
   {
@@ -1323,37 +1343,38 @@
   },
   {
     "id": "array-remove-146380",
-    "size": 138,
     "offset": 1336192,
-    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
+    "size": 138,
     "inputs": [
       "src/campaign/containers/array_remove.cpp",
-      "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove.obj src/campaign/containers/array_remove.cpp",
+    "rebuilt_symbol": "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/array_remove_71.obj src/campaign/containers/array_remove.cpp",
+    "identification": "Stock contiguous FArray routine at RVA 0x41a950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x41b17b, 0x4203c4. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
-      },
       "_array_move": {
         "va": 281849136,
-        "basis": "Shared overlap-safe move helper receives the destination, source and byte length of the trailing elements."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_array_tag_7b7b08": {
         "va": 285965064,
-        "basis": "UTF-16 allocation label 'FArray' in the locked image. The reallocation path passes this pointer to allocator slot 1."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Stock contiguous FArray routine at RVA 0x146380, including RET. Incoming transfer decoded within analyzed function code at RVA 0x1487bb, 0x3c12dc. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
-    "match": {
-      "bytes_sha256": "b5568183e349a84efb443df38bef80c55060c66c638f2c2d4f9f359ba5cef995",
-      "inputs_sha256": "5eff321a0af64e228e8fb1546db2473a286c2d963a1f70edeaf95766a7a5cd37"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1362,6 +1383,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b5568183e349a84efb443df38bef80c55060c66c638f2c2d4f9f359ba5cef995",
+      "inputs_sha256": "862085d135f33af9d8d6ca43cd3f64374eb5cc4021fd30812626609e22266770"
     }
   },
   {
@@ -1474,33 +1499,34 @@
   },
   {
     "id": "array-destroy-146720",
-    "size": 56,
     "offset": 1337120,
-    "rebuilt_symbol": "??$Empty@$1?array_tag_7b7b08@@3QBGB$03@Array@@QAEXXZ",
+    "size": 56,
     "inputs": [
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
-      "src/campaign_globals.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy.obj src/campaign/containers/array_destroy.cpp",
+    "rebuilt_symbol": "??$Empty@$1?array_tag_7b7b08@@3QBGB$03@Array@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy_71.obj src/campaign/containers/array_destroy.cpp",
+    "identification": "Default Ghidra analysis independently identified the isolated range [0x414370, 0x4143a8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x412700. Removes every element with stride 4 and releases remaining storage.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator used by the recovered FArray removal and release functions."
-      },
       "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z": {
         "va": 279208608,
-        "basis": "Direct call to the independently compiled Array::Remove<Tag> specialization in array-remove-1462a0. The call passes index zero, the current count and element size 4."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra analysis independently identified the isolated range [0x146720, 0x146758). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x1462a0. Removes every element with stride 4 and releases remaining storage.",
-    "match": {
-      "bytes_sha256": "64728d4be8a3fc156dddfe7426c597e40c3f5f6a9db244e74f6fc2daf83cfc77",
-      "inputs_sha256": "83f44a514a13af93d11642a33baf81e5843cf18bb280e0f3fc4e314f96ab11db"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1509,6 +1535,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "64728d4be8a3fc156dddfe7426c597e40c3f5f6a9db244e74f6fc2daf83cfc77",
+      "inputs_sha256": "60032464e9ede5a19b0671b35c179f7657b314d3df4fa9bb38d979b706151cb7"
     }
   },
   {
@@ -1927,29 +1957,25 @@
     ],
     "rebuilt_symbol": "@delete_UByteProperty@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors.obj src/campaign/classes/class_deleting_destructors.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors_71.obj src/campaign/classes/class_deleting_destructors.c",
     "identification": "Stock UByteProperty UClass factory at RVA 0x3ec4e0 references the named placement constructor at RVA 0x3ec2a0. That constructor installs the vtable at RVA 0x7d67e8, whose slot 3 points to this deleting destructor at RVA 0x147220. Both paths converge before the final RET 4.",
     "link_bindings": {
       "_vtable_UByteProperty": {
         "va": 286091240,
-        "basis": "The placement constructor at RVA 0x3ec2a0 installs this same vtable at RVA 0x3ec2bf."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@conditional_destroy@4": {
         "va": 281901616,
-        "basis": "Shared UObject helper checks the object index and destruction flag before dispatching virtual slot 9."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@destroy_base_UByteProperty@4": {
         "va": 278616464,
-        "basis": "Second direct destruction call receives the same object, immediately before the release-flag test."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_engine_allocator": {
         "va": 287082656,
-        "basis": "Global allocator read on the conditional release path; slot 2 takes the original receiver."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "match": {
-      "bytes_sha256": "0ed3087e177886dd8eb4790aed8d716841e3113e40348cb63dd86a50ade4e8ea",
-      "inputs_sha256": "ec7ff8c743261795326c920c74b841af23fc2aed5e9ff10abec3ab0f80421bed"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1958,6 +1984,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "0ed3087e177886dd8eb4790aed8d716841e3113e40348cb63dd86a50ade4e8ea",
+      "inputs_sha256": "b3701a9fddc5714fb8f113c80ddab6ea533947c76b81837432f63b57d7064c2c"
     }
   },
   {
@@ -2023,29 +2053,25 @@
     ],
     "rebuilt_symbol": "@delete_UFloatProperty@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors.obj src/campaign/classes/class_deleting_destructors.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_deleting_destructors_71.obj src/campaign/classes/class_deleting_destructors.c",
     "identification": "Stock UFloatProperty UClass factory at RVA 0x3ec630 references the named placement constructor at RVA 0x3ec330. That constructor installs the vtable at RVA 0x7d6898, whose slot 3 points to this deleting destructor at RVA 0x1472d0. Both paths converge before the final RET 4.",
     "link_bindings": {
       "_vtable_UFloatProperty": {
         "va": 286091416,
-        "basis": "The placement constructor at RVA 0x3ec330 installs this same vtable at RVA 0x3ec34f."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@conditional_destroy@4": {
         "va": 281901616,
-        "basis": "Shared UObject helper checks the object index and destruction flag before dispatching virtual slot 9."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@destroy_base_UFloatProperty@4": {
         "va": 278616464,
-        "basis": "Second direct destruction call receives the same object, immediately before the release-flag test."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_engine_allocator": {
         "va": 287082656,
-        "basis": "Global allocator read on the conditional release path; slot 2 takes the original receiver."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "match": {
-      "bytes_sha256": "18a4b80b934cf3ef5eec5fe54d4366d6a78bb361162ba3998aca58d70560ab09",
-      "inputs_sha256": "99d07316f6a30ffa2d6ec82848315ab38fcd1e159ef426c8dc6805325f7c6a7a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2054,32 +2080,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "18a4b80b934cf3ef5eec5fe54d4366d6a78bb361162ba3998aca58d70560ab09",
+      "inputs_sha256": "46ee3f04a88dfd4d777311efa978c27d7a0ff59a9696c57a50477652fa35f6b3"
     }
   },
   {
     "id": "array-release-147310",
-    "size": 43,
     "offset": 1340176,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r147310@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "48b06a7e8bb449fbc37927694b2901ddc60a76d2ee1420bfa0003528fe9e1923"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2088,6 +2119,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "35dd75effd15e56774cb685132a05e929e8ee523eaa5f9beb229207ae4a60156"
     }
   },
   {
@@ -2478,53 +2513,54 @@
     },
     "match": {
       "bytes_sha256": "a465fc77d361b869e2caaa21ffb5c997f67524ad5dfa49e2d857c3e1408a9f4f",
-      "inputs_sha256": "d4b9483a5f3720feaf891fe567e741b9cbf2a9c0b24f3e32adec401b631dace2"
+      "inputs_sha256": "1f4bbfe16b7d8fc67e00cc760320f2bd2b9260790f7fbed933a445edf93d3b4e"
     }
   },
   {
     "id": "class-factory-uclient",
     "offset": 1344976,
     "size": 106,
-    "rebuilt_symbol": "_create_UClient",
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers_partial.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
-      "src/unreal_math.h"
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
+    "rebuilt_symbol": "_create_UClient",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories_71.obj src/campaign/classes/class_factories.cpp",
+    "identification": "Native class factory at RVA 0x1485d0; its allocation tag and reflected class name identify UClient. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "The Campaign factory loads GMalloc at VA 0x111c88a0 and calls its first virtual slot, FMalloc::Malloc, for its 0x2e0-byte class descriptor."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_native_name_UClient": {
         "va": 286092176,
-        "basis": "Retail UTF-16 UClient allocation tag. The class-name argument skips the first character of this same string."
-      },
-      "_config_System": {
-        "va": 285983088,
-        "basis": "Retail UTF-16 System configuration name passed to the class descriptor constructor."
-      },
-      "_place_UClient": {
-        "va": 278298224,
-        "basis": "Placement callback passed to the native descriptor constructor for UClient."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@static_init_UClient@4": {
         "va": 279213824,
-        "basis": "Static class callback passed together with the placement callback for UClient."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_place_UClient": {
+        "va": 278298224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_config_System": {
+        "va": 285983088,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Construct@RuntimeClassBuilder@@QAEPAURuntimeClass@@IIIUEngineGuid@@PBG11IP6AXPAUPlacementObject@@@ZP6IX2@Z@Z": {
         "va": 281961024,
-        "basis": "Common native class descriptor constructor called after the successful 0x2e0-byte allocation."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Native class factory at RVA 0x1485d0; its allocation tag and reflected class name identify UClient. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
-    "match": {
-      "bytes_sha256": "39b7b718b78262b820e690a53d706f31d1929317b8742ff663ed9dae794c8161",
-      "inputs_sha256": "83d9f63a5feac31aeb11e63c23d22d9a62ebb69149b8beeec2373f2acff05984"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2533,6 +2569,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "39b7b718b78262b820e690a53d706f31d1929317b8742ff663ed9dae794c8161",
+      "inputs_sha256": "3c2e1ead8fa93201864d3aeb2e6b35a301f40e5027334b6dfacf8da9e6601e8e"
     }
   },
   {
@@ -2690,33 +2730,34 @@
   },
   {
     "id": "array-destroy-1487b0",
-    "size": 56,
     "offset": 1345456,
-    "rebuilt_symbol": "??$Empty@$1?array_tag_7b7b08@@3QBGB$03@Array@@QAEXXZ",
+    "size": 56,
     "inputs": [
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
-      "src/campaign_globals.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign_globals.h"
     ],
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy.obj src/campaign/containers/array_destroy.cpp",
+    "rebuilt_symbol": "??$Empty@$1?array_tag_7b7b08@@3QBGB$03@Array@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_destroy_71.obj src/campaign/containers/array_destroy.cpp",
+    "identification": "Default Ghidra analysis independently identified the isolated range [0x414370, 0x4143a8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x412700. Removes every element with stride 4 and releases remaining storage.",
     "link_bindings": {
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 287082656,
-        "basis": "Engine allocator used by the recovered FArray removal and release functions."
-      },
       "??$Remove@$1?array_tag_7b7b08@@3QBGB@Array@@QAEXHHH@Z": {
         "va": 279208832,
-        "basis": "Direct call to the independently compiled Array::Remove<Tag> specialization in array-remove-146380. The call passes index zero, the current count and element size 4."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Complete stock array destructor at RVA 0x1487b0, called from decoded game code at RVA 0x148851. Removes every element with stride 4 and releases remaining storage.",
-    "match": {
-      "bytes_sha256": "39a09ebe318fa008070623b596e1e30bec2b7d4e6c76ed6d89d9c712763b813b",
-      "inputs_sha256": "94f22ab5d995e324844173b3c9506ace59d297f247946680262006e878a6a66e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2725,6 +2766,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "39a09ebe318fa008070623b596e1e30bec2b7d4e6c76ed6d89d9c712763b813b",
+      "inputs_sha256": "74fbf017f2acb3170b937c55399b0d1cb7b0b43f7ace56dfee59f6fd417dc069"
     }
   },
   {
@@ -2892,7 +2937,7 @@
     },
     "match": {
       "bytes_sha256": "2c5fe67399481ff24431598e28918bf9d01782fe5720e0f4ae4242984daa27ad",
-      "inputs_sha256": "0cba0899a96f07ab03ffce4366e29797c1bd5a981803c8be354c50f2d052ebd3"
+      "inputs_sha256": "2d0fd3ce91ed9c8071d4880985b80fea5f30763346173d75bb4f3f4565868bac"
     }
   },
   {
@@ -2948,7 +2993,7 @@
     },
     "match": {
       "bytes_sha256": "bb10ab01ef9c4cda794518ed204f5f7535ac2cc3d1b4195f2bad7c6fb1262b16",
-      "inputs_sha256": "70ecfd4f08042d46573a1571eaa5e22b999b41d3d436ce43dbb89cfe89dca6f0"
+      "inputs_sha256": "ae5f964672b2eb369c5aec7f22eb3d10984da5eac4b0a1e8be3a91f071955f06"
     }
   },
   {
@@ -3004,7 +3049,7 @@
     },
     "match": {
       "bytes_sha256": "18e7e0b27507493d2c33bb0a4954df2bdc25b5f41ba27742eda1cfd87f347cd3",
-      "inputs_sha256": "515261e2d9f7f3299d61f2032eb197e2549a1787b2fde50e4155e5a7e2404a24"
+      "inputs_sha256": "6f7d42561c6a036079093f291b08c064ed090f7a7429dcc036c93574e5d3254a"
     }
   },
   {
@@ -3060,7 +3105,7 @@
     },
     "match": {
       "bytes_sha256": "4c6085efcdd9cf55e0e031ad7d1c955df28f068a140be9ab5372682900f92d5e",
-      "inputs_sha256": "8f587a58f502e4b83995de46c0b9ef08b4e80b1462799b49c9ba1d8ed853ae82"
+      "inputs_sha256": "61153a4668c20b821380a1024434ff6615eead502d8b69c7e1a1423179c6f360"
     }
   },
   {
@@ -3423,7 +3468,7 @@
     },
     "match": {
       "bytes_sha256": "798c6e9d4b4f985c9a8b0431318aef8b59c6d7e13e120403f973051ebc214560",
-      "inputs_sha256": "a2e04178c62e876ab2e8be78fd1783a8609e23f5263e4b2f0f4dbc1bc4a34318"
+      "inputs_sha256": "42766d520ba0a592329c88ef9408c0ba451432b8344ab80f9bc6d660bdf6db81"
     }
   },
   {
@@ -3479,7 +3524,171 @@
     },
     "match": {
       "bytes_sha256": "95e4809778728d4a94ee5977a874a5ba9671b9ccf83875ab5dec43fd0c3f53d7",
-      "inputs_sha256": "d61b2ae2aa80ebbbcc0838950c98b1ebbb20c4496ac5f2e204c21e7eaa801cf9"
+      "inputs_sha256": "5c3fcdbbc0786971678d0ffd78ef71c10f4bddc56d920fd252bf890ece4115c0"
+    }
+  },
+  {
+    "id": "u-canvas-exec-draw-tile-148e00",
+    "offset": 1347072,
+    "size": 428,
+    "inputs": [
+      "src/campaign/canvas/canvas_text.cpp",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/render/canvas_batches.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/canvas/ucanvas.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/canvas/ufont.h"
+    ],
+    "rebuilt_symbol": "?execDrawTile@UCanvas@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/canvas_text_71.obj src/campaign/canvas/canvas_text.cpp",
+    "identification": "UCanvas::execDrawTile: draws a part of a material and moves the pen.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1DG@PBKNBEFC@?$AAD?$AAr?$AAa?$AAw?$AAT?$AAi?$AAl?$AAe?$AA?3?$AA?5?$AAM?$AAi?$AAs?$AAs?$AAi?$AAn?$AAg?$AA?5?$AAM?$AAa@": {
+        "va": 286093452,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Logf@FOutputDevice@@QAAXPBGZZ": {
+        "va": 281862400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Plane@FColor@@QBE?AUFPlane@@XZ": {
+        "va": 278352032,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "8c0a1abd2f690f53b7e44ae1a5cc4eb007ddba172e857e4184ebb85ba5423140",
+      "inputs_sha256": "22ec21c172447b8c3e6aa09a97117a1d4ab314aca508a2b1de7d319b4e73bbbe"
+    }
+  },
+  {
+    "id": "u-canvas-exec-draw-tile-clipped-148fb0",
+    "offset": 1347504,
+    "size": 690,
+    "inputs": [
+      "src/campaign/canvas/canvas_text.cpp",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/render/canvas_batches.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/canvas/ucanvas.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/canvas/ufont.h"
+    ],
+    "rebuilt_symbol": "?execDrawTileClipped@UCanvas@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/canvas_text_71.obj src/campaign/canvas/canvas_text.cpp",
+    "identification": "UCanvas::execDrawTileClipped: draws the part of a material that lies inside of the clip region.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1EE@NGNAKDGP@?$AAD?$AAr?$AAa?$AAw?$AAT?$AAi?$AAl?$AAe?$AAC?$AAl?$AAi?$AAp?$AAp?$AAe?$AAd?$AA?3?$AA?5?$AAM?$AAi?$AAs@": {
+        "va": 286093512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Logf@FOutputDevice@@QAAXPBGZZ": {
+        "va": 281862400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Plane@FColor@@QBE?AUFPlane@@XZ": {
+        "va": 278352032,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "2a11cc7bbb7dc7812d6167e23ac7fa0810d73bd30714aa90ad270be67bf6e709",
+      "inputs_sha256": "98d573e75242b3330af17d9fe6e9dd2a01d9fc6b93faf9bd1d17d4f83a38cf46"
     }
   },
   {
@@ -3583,19 +3792,45 @@
     "id": "campaign-leaf-149690",
     "offset": 1349264,
     "size": 51,
-    "rebuilt_symbol": "?execVideoStop@UCanvas@@QAEXAAUFFrame@@QAX@Z",
     "inputs": [
       "src/campaign/canvas/canvas_video_natives.cpp",
-      "src/campaign/script/script_frame_partial.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
-      "src/campaign/object/name_partial.h",
-      "src/campaign/object/object_partial.h",
-      "src/campaign/canvas/canvas.h",
-      "src/unreal_math.h"
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/canvas/ucanvas.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/canvas/ufont.h"
     ],
+    "rebuilt_symbol": "?execVideoStop@UCanvas@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/canvas_video_natives.obj src/campaign/canvas/canvas_video_natives.cpp",
-    "identification": "Script native UCanvas::execVideoStop at VA 0x10a49690; the retail native lookup table pairs this address with the name intUCanvasexecVideoStop. Callee and member names marked Unk_/unk_ are placeholders.",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/canvas_video_natives_71.obj src/campaign/canvas/canvas_video_natives.cpp",
+    "identification": "UCanvas::execVideoStop",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -3604,15 +3839,9 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     },
-    "link_bindings": {
-      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
-        "va": 288434104,
-        "basis": "Absolute operand at +0x1f of ?execVideoStop@UCanvas@@QAEXAAUFFrame@@QAX@Z; the retail operand gives VA 0x113127b8."
-      }
-    },
     "match": {
       "bytes_sha256": "24ced898cf935b55f0a41479ce8de97b577e8e3acd657616790f0cb7b86c2d29",
-      "inputs_sha256": "f96387368fd083287c764185c26323995f47d69d1916d8db504ae2288942bc7d"
+      "inputs_sha256": "3e49d03f213ead3f2f8491746bfc2c901f8ee31a0dda7caea267395c5994176a"
     }
   },
   {
@@ -3713,30 +3942,53 @@
   },
   {
     "id": "campaign-script-natives-6-149880",
-    "size": 203,
     "offset": 1349760,
+    "size": 203,
     "inputs": [
       "src/campaign/canvas/canvas_natives.cpp",
-      "src/campaign/script/script_frame_partial.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
-      "src/campaign/object/name_partial.h",
-      "src/campaign/object/object_partial.h",
-      "src/unreal_math.h",
-      "src/campaign/core/containers_partial.h",
-      "src/campaign/actor/actor_partial.h",
-      "src/campaign/containers/link_time_arrays.h",
-      "src/campaign/canvas/canvas.h"
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/canvas/ucanvas.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/canvas/ufont.h",
+      "src/campaign/game/hud/echelon_canvas.h"
     ],
     "rebuilt_symbol": "?execSetDrawColor@UCanvas@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/canvas_natives.obj src/campaign/canvas/canvas_natives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/canvas_natives_71.obj src/campaign/canvas/canvas_natives.cpp",
+    "identification": "UCanvas::execSetDrawColor",
     "link_bindings": {
       "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
         "va": 288434104,
-        "basis": "Retail call target or global referenced by the complete native."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Complete indexed Campaign function at RVA 0x149880; the retail native lookup table pairs it with the name intUCanvasexecSetDrawColor.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -3747,7 +3999,7 @@
     },
     "match": {
       "bytes_sha256": "45df811b17f6328521640989cf681cad73cc857dae0b48d75028e35322e6d0d7",
-      "inputs_sha256": "b2bef8aeeaa66aa782ff93b6d6d1002df68f2cce11fe18a4da3996836e62b436"
+      "inputs_sha256": "74f5a44de73627df45aac4413d3378e7d7ef60282938853fc7bc1a4d5214692f"
     }
   },
   {
@@ -3877,46 +4129,47 @@
     "id": "class-factory-ucanvas",
     "offset": 1350960,
     "size": 106,
-    "rebuilt_symbol": "_create_UCanvas",
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers_partial.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
-      "src/unreal_math.h"
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
+    "rebuilt_symbol": "_create_UCanvas",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories.obj src/campaign/classes/class_factories.cpp",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/class_factories_71.obj src/campaign/classes/class_factories.cpp",
+    "identification": "Native class factory at RVA 0x149d30; its allocation tag and reflected class name identify UCanvas. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "The Campaign factory loads GMalloc at VA 0x111c88a0 and calls its first virtual slot, FMalloc::Malloc, for its 0x2e0-byte class descriptor."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "_native_name_UCanvas": {
         "va": 286093580,
-        "basis": "Retail UTF-16 UCanvas allocation tag. The class-name argument skips the first character of this same string."
-      },
-      "_config_System": {
-        "va": 285983088,
-        "basis": "Retail UTF-16 System configuration name passed to the class descriptor constructor."
-      },
-      "_place_UCanvas": {
-        "va": 279222880,
-        "basis": "Placement callback passed to the native descriptor constructor for UCanvas."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "@static_init_UCanvas@4": {
         "va": 281897664,
-        "basis": "Static class callback passed together with the placement callback for UCanvas."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_place_UCanvas": {
+        "va": 279222880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_config_System": {
+        "va": 285983088,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Construct@RuntimeClassBuilder@@QAEPAURuntimeClass@@IIIUEngineGuid@@PBG11IP6AXPAUPlacementObject@@@ZP6IX2@Z@Z": {
         "va": 281961024,
-        "basis": "Common native class descriptor constructor called after the successful 0x2e0-byte allocation."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Native class factory at RVA 0x149d30; its allocation tag and reflected class name identify UCanvas. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
-    "match": {
-      "bytes_sha256": "df771ab29867845eaeaf394504313d56c74e618d2232232f31a01959cfbc7da3",
-      "inputs_sha256": "2ee2a8e4346965eabb279207425c76c52a687a9dd98dc696784bc4e843a372e3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3925,50 +4178,237 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "df771ab29867845eaeaf394504313d56c74e618d2232232f31a01959cfbc7da3",
+      "inputs_sha256": "659a7ebe2717962b8850ffc5904e56ff8006a58910effdf304a09817c6ea0b2d"
+    }
+  },
+  {
+    "id": "get-char-size-149dd0",
+    "offset": 1351120,
+    "size": 116,
+    "inputs": [
+      "src/campaign/canvas/canvas_text.cpp",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/render/canvas_batches.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/canvas/ucanvas.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/canvas/ufont.h"
+    ],
+    "rebuilt_symbol": "?GetCharSize@@YAXPAVUFont@@GAAH1@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/canvas_text_71.obj src/campaign/canvas/canvas_text.cpp",
+    "identification": "GetCharSize: Asks a font for the size of a character. The name is from Versus.",
+    "link_bindings": {
+      "?Find@FCharacterMap@@QAEPAGABG@Z": {
+        "va": 279222912,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "334d550cf47983c99e6b4a424500bed85bef96b9b47b755b48fd988e255b693d",
+      "inputs_sha256": "2348e4b896ea612e8ce29364894102b09b6b4bc4cd31b2d9307caecedb6ef833"
+    }
+  },
+  {
+    "id": "u-canvas-exec-str-len-149e50",
+    "offset": 1351248,
+    "size": 382,
+    "inputs": [
+      "src/campaign/canvas/canvas_text.cpp",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/render/canvas_batches.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/canvas/ucanvas.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/canvas/ufont.h"
+    ],
+    "rebuilt_symbol": "?execStrLen@UCanvas@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/canvas_text_71.obj src/campaign/canvas/canvas_text.cpp",
+    "identification": "UCanvas::execStrLen: measures a text in lines.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GPropAddr@@3PAEA": {
+        "va": 287507776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_15GANGMFKL@?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 285973248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BM@DIEPENBB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AA_?$AAW?$AAO?$AAR?$AAD?$AA?$AA@": {
+        "va": 285964504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArrayStorage@G@@QAEXHHH@Z": {
+        "va": 277903120,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "a0418528c6dc173994b0123e81def08f48d13eff34bfe62b6459c9633fa0a6b6",
+      "inputs_sha256": "4af86aeb47363b1a342f8b47e0ba5ac636b0ed69d00110992f1bfba2467f285d"
     }
   },
   {
     "id": "campaign-script-natives-6-149fd0",
-    "size": 226,
     "offset": 1351632,
+    "size": 226,
     "inputs": [
       "src/campaign/canvas/canvas_natives.cpp",
-      "src/campaign/script/script_frame_partial.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
-      "src/campaign/object/name_partial.h",
-      "src/campaign/object/object_partial.h",
-      "src/unreal_math.h",
-      "src/campaign/core/containers_partial.h",
-      "src/campaign/actor/actor_partial.h",
-      "src/campaign/containers/link_time_arrays.h",
-      "src/campaign/canvas/canvas.h"
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/canvas/ucanvas.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/canvas/ufont.h",
+      "src/campaign/game/hud/echelon_canvas.h"
     ],
     "rebuilt_symbol": "?execDrawText@UCanvas@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/canvas_natives.obj src/campaign/canvas/canvas_natives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/canvas_natives_71.obj src/campaign/canvas/canvas_natives.cpp",
+    "identification": "UCanvas::execDrawText",
     "link_bindings": {
       "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
         "va": 288434104,
-        "basis": "Retail call target or global referenced by the complete native."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_C@_11LOCGONAA@?$AA?$AA@": {
         "va": 285965112,
-        "basis": "Retail call target or global referenced by the complete native."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Retail call target or global referenced by the complete native."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_C@_1BM@DIEPENBB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AA_?$AAW?$AAO?$AAR?$AAD?$AA?$AA@": {
         "va": 285964504,
-        "basis": "Retail call target or global referenced by the complete native."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?Remove@FArray@@QAEXHHH@Z": {
+      "?Remove@?$TArrayStorage@G@@QAEXHHH@Z": {
         "va": 277903120,
-        "basis": "Retail call target or global referenced by the complete native."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Complete indexed Campaign function at RVA 0x149fd0; the retail native lookup table pairs it with the name intUCanvasexecDrawText.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -3979,55 +4419,78 @@
     },
     "match": {
       "bytes_sha256": "e926845ec77087e3267fd8a25fa4e7d7750ba51755a3e3123e5bc01f5972f174",
-      "inputs_sha256": "8385ecac37178b85b8453576e339425300dcafe2811f6b518eba74014ea5fa47"
+      "inputs_sha256": "4f29f8be0dfa853989275d8b673770949dfa52f51d31a536cccc82c610f3f5e4"
     }
   },
   {
     "id": "campaign-script-natives-6-14a0c0",
-    "size": 309,
     "offset": 1351872,
+    "size": 309,
     "inputs": [
       "src/campaign/canvas/canvas_natives.cpp",
-      "src/campaign/script/script_frame_partial.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
       "src/unreal_types.h",
-      "src/campaign/object/name_partial.h",
-      "src/campaign/object/object_partial.h",
-      "src/unreal_math.h",
-      "src/campaign/core/containers_partial.h",
-      "src/campaign/actor/actor_partial.h",
-      "src/campaign/containers/link_time_arrays.h",
-      "src/campaign/canvas/canvas.h"
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/canvas/ucanvas.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/canvas/ufont.h",
+      "src/campaign/game/hud/echelon_canvas.h"
     ],
     "rebuilt_symbol": "?execTextSize@UCanvas@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/canvas_natives.obj src/campaign/canvas/canvas_natives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/canvas_natives_71.obj src/campaign/canvas/canvas_natives.cpp",
+    "identification": "UCanvas::execTextSize",
     "link_bindings": {
       "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
         "va": 288434104,
-        "basis": "Retail call target or global referenced by the complete native."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GPropAddr@@3PAEA": {
         "va": 287507776,
-        "basis": "Retail call target or global referenced by the complete native."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_C@_11LOCGONAA@?$AA?$AA@": {
         "va": 285965112,
-        "basis": "Retail call target or global referenced by the complete native."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Retail call target or global referenced by the complete native."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_C@_1BM@DIEPENBB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AA_?$AAW?$AAO?$AAR?$AAD?$AA?$AA@": {
         "va": 285964504,
-        "basis": "Retail call target or global referenced by the complete native."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?Remove@FArray@@QAEXHHH@Z": {
+      "?Remove@?$TArrayStorage@G@@QAEXHHH@Z": {
         "va": 277903120,
-        "basis": "Retail call target or global referenced by the complete native."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "Complete indexed Campaign function at RVA 0x14a0c0; the retail native lookup table pairs it with the name intUCanvasexecTextSize.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -4038,7 +4501,171 @@
     },
     "match": {
       "bytes_sha256": "a59866f96cd59a6bb6a7b6c5e8f16d9151e282c7057da8e35f5941ce44c54ddb",
-      "inputs_sha256": "43ec44908d677e921a144a391568ac247527925bfdb239f9fcc5700626d73d17"
+      "inputs_sha256": "402c70b661a4312c57469300da6a5f3f24d90d31254a63b15dfb06f69a1dc0fb"
+    }
+  },
+  {
+    "id": "u-canvas-text-size-14a200",
+    "offset": 1352192,
+    "size": 133,
+    "inputs": [
+      "src/campaign/canvas/canvas_text.cpp",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/render/canvas_batches.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/canvas/ucanvas.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/canvas/ufont.h"
+    ],
+    "rebuilt_symbol": "?TextSize@UCanvas@@UAEXPBGAAM1@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/canvas_text_71.obj src/campaign/canvas/canvas_text.cpp",
+    "identification": "UCanvas::TextSize: the width of a text and the height of its tallest character. Named after its native.",
+    "link_bindings": {
+      "?GetCharSize@@YAXPAVUFont@@GAAH1@Z": {
+        "va": 279223760,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b1c57a6d699796f6c25adf78cc3f1008d3f54fffc3d6e2058fdd0ff53638599f",
+      "inputs_sha256": "fa3207273e91fb4bc41643f3ac8f0b5e1a5a3061a7e7664b9177424deada250a"
+    }
+  },
+  {
+    "id": "wrapped-print-14ae70",
+    "offset": 1355376,
+    "size": 853,
+    "inputs": [
+      "src/campaign/canvas/canvas_text.cpp",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/render/canvas_batches.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/canvas/ucanvas.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/canvas/ufont.h"
+    ],
+    "rebuilt_symbol": "?WrappedPrint@@YAXPAVUCanvas@@HAAH1PAVUFont@@HPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/canvas_text_71.obj src/campaign/canvas/canvas_text.cpp",
+    "identification": "WrappedPrint: draws a text in lines, or measures it when Style is 0. The name is from Versus.",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Plane@FColor@@QBE?AUFPlane@@XZ": {
+        "va": 278352032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@PBG@Z": {
+        "va": 277920256,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 285985376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Left@FString@@QBE?AV1@H@Z": {
+        "va": 277924096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawString@@YAHPAVUCanvas@@PAVUFont@@HHPBGUFPlane@@HHHH@Z": {
+        "va": 279226800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277920368,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "d73ae42f553c3a50da35da85221c0fae6a013ab9ca4715e69e2f7e510f688569",
+      "inputs_sha256": "d737064795913510216de9340e7ba9c17c6d1575e5bbe6be4188ba97167230b1"
     }
   },
   {
@@ -4111,7 +4738,7 @@
     },
     "match": {
       "bytes_sha256": "51bc503708e8076c84e28bc8e49ed3d50e611b2db27186733ddbc52725d040a2",
-      "inputs_sha256": "2af0cdd0cab7b5b52e9b9422905fbb789bc7e7520c8ad71ce1f0dc43ab13d721"
+      "inputs_sha256": "374924b2dce9b6693b7c53200a5a871b8f265bf143d20d066cdcc6f3d03e31ee"
     }
   },
   {
@@ -4184,7 +4811,167 @@
     },
     "match": {
       "bytes_sha256": "678672e07ac312ef070fbb20d59429368b40bbf3f446d849c498e602e8e0a2bb",
-      "inputs_sha256": "4876e36014a5c0c414ff188f704076b3e64e4da493c344f6d83f4adb2a0c21a1"
+      "inputs_sha256": "a2c7551db81d92f9911780ee68819d1e2ab60ca65dc6a99e97124ab1dc35ff92"
+    }
+  },
+  {
+    "id": "u-canvas-draw-text-14b2c0",
+    "offset": 1356480,
+    "size": 144,
+    "inputs": [
+      "src/campaign/canvas/canvas_text.cpp",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/render/canvas_batches.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/canvas/ucanvas.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/canvas/ufont.h"
+    ],
+    "rebuilt_symbol": "?DrawText@UCanvas@@UAEXPBGH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/canvas_text_71.obj src/campaign/canvas/canvas_text.cpp",
+    "identification": "UCanvas::DrawText: draws a text at the pen and moves the pen behind it. Named after its native.",
+    "link_bindings": {
+      "?WrappedPrint@@YAXPAVUCanvas@@HAAH1PAVUFont@@HPBG@Z": {
+        "va": 279228016,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "8e7a16e272d14c44b4373b228567afbf47a76ddc0fd1d357b07fe3f2eaeb2471",
+      "inputs_sha256": "d20b3992b00cf7879d31467dc1b355f4ccf3c28f211245dca83cf53c19fc8a9f"
+    }
+  },
+  {
+    "id": "u-canvas-exec-draw-text-clipped-14b350",
+    "offset": 1356624,
+    "size": 269,
+    "inputs": [
+      "src/campaign/canvas/canvas_text.cpp",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/render/canvas_batches.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/canvas/ucanvas.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/canvas/ufont.h"
+    ],
+    "rebuilt_symbol": "?execDrawTextClipped@UCanvas@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/canvas_text_71.obj src/campaign/canvas/canvas_text.cpp",
+    "identification": "UCanvas::execDrawTextClipped: draws one line of text inside of the clip region.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1DC@PDFMOPAJ@?$AAD?$AAr?$AAa?$AAw?$AAT?$AAe?$AAx?$AAt?$AAC?$AAl?$AAi?$AAp?$AAp?$AAe?$AAd?$AA?3?$AA?5?$AAN?$AAo?$AA?5@": {
+        "va": 286093624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Logf@FOutputDevice@@QAAXPBGZZ": {
+        "va": 281862400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277920368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Plane@FColor@@QBE?AUFPlane@@XZ": {
+        "va": 278352032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawString@@YAHPAVUCanvas@@PAVUFont@@HHPBGUFPlane@@HHHH@Z": {
+        "va": 279226800,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "6f1c91564e1e0a46611fa8ecc8d1909c0dfa84e27f7ad3886639252757862b92",
+      "inputs_sha256": "d74761c93fc09a76c5ed30717d4245b24184f6f1975881cb1bfda3be22ac736b"
     }
   },
   {
@@ -4252,7 +5039,7 @@
     },
     "match": {
       "bytes_sha256": "cd8b38948965834903830aaa422a08475e4f563a80b97d9f2f8d56b6cda8f9bd",
-      "inputs_sha256": "5594944d083be4088901923e397bca69819c2720014cbeca95a671225b1817d8"
+      "inputs_sha256": "4391e26a8cc26248866ba6b960d005a757ce486b8e93e3dab9c37970739ac2c9"
     }
   },
   {
@@ -4314,7 +5101,7 @@
     },
     "match": {
       "bytes_sha256": "5d1035399e46800296fa727508a3e065022ff84ed1ddabdfa2992f71b96f3548",
-      "inputs_sha256": "57653290fc17734e5f4fbd3cd5e9722d721ade32e4e9d7f8aea722e0f1ac497e"
+      "inputs_sha256": "2db0364d9b19213d6e13f4ad9d19cb2ee8e87c82748ad68a63397c4eb17ded6a"
     }
   },
   {
@@ -4705,7 +5492,7 @@
     },
     "match": {
       "bytes_sha256": "9b6b98faa36b6582e3a750533a4f85002b2afbada33a24170c3b26732e09cd8a",
-      "inputs_sha256": "320d34d42cbdbcef14fbd63d99118eff402611872fa1b27f9b733bcaa5be8eb5"
+      "inputs_sha256": "f04dcff412b2748f81c711617569e3fd409dd5e96cb6cb54cb48d18deb2063fe"
     }
   },
   {
@@ -4734,28 +5521,29 @@
   },
   {
     "id": "array-release-14c180",
-    "size": 43,
     "offset": 1360256,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r14c180@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "6223159b1cb9adfd810d79ea9ad585e3355348b6635147e6fe83f2cb00fd6d60"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4764,32 +5552,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "bd22a450269df598348261cafe1704392e7d20e719b8a30846833f2f5bc56702"
     }
   },
   {
     "id": "array-release-14c1b0",
-    "size": 43,
     "offset": 1360304,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r14c1b0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "2d1763cc755662f381dce4bbe7ba7b22bf5dfe5ce2e853a550ed3530c1f3737c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4798,32 +5591,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "86553f7fb99e3e4f682b3434dd498c69ad34d76b47b07a4c7912ad6472381597"
     }
   },
   {
     "id": "array-release-14c1e0",
-    "size": 43,
     "offset": 1360352,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r14c1e0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "e0e6b7d37acfd6f0213a14f946cf91d8eaec34b4bbbf73b4b7cc5a804093b4f6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4832,32 +5630,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "912eb7de25139b35a7b65a7fb9d715b58f2cc82b0d92ca9fea8f22f15cb1ff82"
     }
   },
   {
     "id": "array-release-14c210",
-    "size": 43,
     "offset": 1360400,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r14c210@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "48b50eb2c341c1231034d1bec94375e8c9ba1e339e968e5c8878f09a7e3fa55c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4866,32 +5669,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "7d8111e0e49669dc444581681533dcbbdfdab9c2b5ed5e621fd5173cab56921e"
     }
   },
   {
     "id": "array-release-14c240",
-    "size": 43,
     "offset": 1360448,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r14c240@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "49eadff43d78de9da6d995f332524fb40c468751673b0fda08a6cc0c537b16fb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4900,32 +5708,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "7f0a074f75e99610b72b4ff41bd3561df95a0c3b0b3d368b7905819294fde397"
     }
   },
   {
     "id": "array-release-14c270",
-    "size": 43,
     "offset": 1360496,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r14c270@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "c710ee0ebcc0c110b696d3dcf58081627a975c70d731adb1731f7b7c2aa3dd4b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4934,32 +5747,37 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "6837ea87baa02080fd64db53d8d8c2a0e6b2d250d32f4cf84ad8ffab4dcc8f22"
     }
   },
   {
     "id": "array-release-14c2a0",
-    "size": 43,
     "offset": 1360544,
+    "size": 43,
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers_partial.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h"
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "@array_release_r14c2a0@4",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release.obj src/campaign/containers/array_release.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/array_release_71.obj src/campaign/containers/array_release.cpp",
+    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
-        "basis": "Engine allocator referenced by the registered UClass factories and class destruction callbacks."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
-    "match": {
-      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "a03d231196f4f17679a7fc94c5004261c40eb5c27f3e2595dc5b327bf9630fb8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4968,6 +5786,10 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
+      "inputs_sha256": "829df62c30d3e315c53521a9a2f6c7312562ffc6db8003da80967ce3f20395cb"
     }
   },
   {
@@ -5060,7 +5882,7 @@
     },
     "match": {
       "bytes_sha256": "649a97800c5e998dfcca4387c7775ae5bc744ad7ed3920934f8e0eb035cc2a93",
-      "inputs_sha256": "b25ccc4faa8a69bdeef60d83626fe220ddf063332a12be6e32fb646a28c6d713"
+      "inputs_sha256": "89c6c9b3227966fd28fe037a0f22bd37055992a2b02dda043a72829a514e6c80"
     }
   },
   {
@@ -5128,7 +5950,7 @@
     },
     "match": {
       "bytes_sha256": "3284d6544538e46283ecac8b510289ce9f46e058bae7bed841d8c8c6e601eff0",
-      "inputs_sha256": "1ecf96b6a981a61f33f20f9db0dc39fa289bffc5ba30589e19e240876a5954d5"
+      "inputs_sha256": "e037316d82b2d31d948b799f405931110429bc3b0d7f603332ada689d982d603"
     }
   },
   {
@@ -5196,7 +6018,7 @@
     },
     "match": {
       "bytes_sha256": "d445663747d63fc430ec58b08f8337a3d51f5f3cd09b1314be5757dc472108fb",
-      "inputs_sha256": "6a548bd58ba7aa060172ad6c1a426bdff644166586249700b6a0f692a63ded57"
+      "inputs_sha256": "078b05dd145268483c41258d23190537bdb47d69a13f1199e9776d3ca53e78e0"
     }
   },
   {
@@ -5264,7 +6086,7 @@
     },
     "match": {
       "bytes_sha256": "9a5f05bb70c58113c76b44f70dffc51fd593cc1935e97935807f9d11b1e3520f",
-      "inputs_sha256": "b19b1fb627b57a3968c68f46696fc45bc547682742c3ba7d1a29a3dea93e5329"
+      "inputs_sha256": "168dc3b649e5acb32beebfb7e91aa7f6f12103e11c0c2458fc080e5b379bb591"
     }
   },
   {
@@ -5344,7 +6166,7 @@
     },
     "match": {
       "bytes_sha256": "2491e080e4c9b03ab36e707e997caeee09b31409493ef9c0c4dba76c456566a2",
-      "inputs_sha256": "cc34dcb2fb27394bb8a20b4d24249c1368cf2fd4a381cadd3797ee48f16639e1"
+      "inputs_sha256": "7465ae186747023851a5e6f5a602d29afbe9c9e8ca29fa0aa9fcdcf9e450adac"
     }
   },
   {
@@ -5412,7 +6234,7 @@
     },
     "match": {
       "bytes_sha256": "92e8da2bf94d4aef79cc76e9222e62e4bab1ce6d46c77e935ea9d6630bc3a4c6",
-      "inputs_sha256": "8e2c7704a23f52ed327812f3da62a0cb97cd9a9dc425286d5f12ad9e99199c6e"
+      "inputs_sha256": "4971acecbc08e3ac7c1e296d402e09793db7636257acf6e6068edc609e55c308"
     }
   },
   {
@@ -5488,7 +6310,7 @@
     },
     "match": {
       "bytes_sha256": "45e4488673ea05477460ad1658127eb955b93f95cbe8e8c43ab543231025b88e",
-      "inputs_sha256": "7221701e7c58341fa73742e7907dcbbec50ff066ce23ef657f5ef31c0063eef0"
+      "inputs_sha256": "dcf9f6caf5e249d64fb7364b507f5ee22ca8e1502b37bfbcee03e9d37f16e732"
     }
   },
   {
@@ -5572,7 +6394,7 @@
     },
     "match": {
       "bytes_sha256": "046e7c91941c9b8df383ab9bfd33ac211624fefff22efe0dd3e307a9daf9d6c1",
-      "inputs_sha256": "d189ec43dd223bbbcac6dbc17b8682787f82989efba2afef384fa149476d3218"
+      "inputs_sha256": "249de088f1f1a7b7225b56c6a58c86c7e3abf7b698b0e678be02a0232a4e8c57"
     }
   },
   {
@@ -6192,7 +7014,7 @@
     },
     "match": {
       "bytes_sha256": "504826d04b6283d3d9e41245c1ed184a183d711b0d6c94ec0a3cfa511e60fb0a",
-      "inputs_sha256": "4ecb72669e2e8c32ad989ab33fc5e35991ab9fb806cd4e0a34dcf78263acc025"
+      "inputs_sha256": "564b2d54c269682af0ebae0d0b4a86604dc87b6c57bdfe3257cf60b4adcabeda"
     }
   },
   {
@@ -6276,7 +7098,7 @@
     },
     "match": {
       "bytes_sha256": "55262f1d4f1a8a1993eaa181bdd49ee3710228013663d35f9480191b847ff8a9",
-      "inputs_sha256": "ab855c3f893a81b073a110013af17f938fdc356cd0dc982d813911ec8f2e46ae"
+      "inputs_sha256": "9a7167d728c9b1ed8443e25c85168d7baae0dc4fbe7d9001f1cd09536a36c483"
     }
   }
 ]

@@ -4,18 +4,14 @@
 #ifndef CAMPAIGN_LIB_HAVOK_AABB_PHANTOM_H
 #define CAMPAIGN_LIB_HAVOK_AABB_PHANTOM_H
 
+#include "aabb.h"
 #include "collidable.h"
 #include "hk_array.h"
 #include "hk_math.h"
 #include "hk_serializable.h"
+#include "world/phantom.h"
 
 enum { HK_USE_PHANTOM = 0x2c };
-
-// A box along the axes.
-struct hkAabb {
-    hkVector4 m_min;
-    hkVector4 m_max;
-};
 
 struct hkRayCastInput {
     hkRayCastInput() : m_usesFilter(false) {}
@@ -27,7 +23,10 @@ struct hkRayCastInput {
 };
 
 struct hkRayCastOutput {
-    hkRayCastOutput() : m_hitFraction(1.0f), m_collidable(0) {}
+    hkRayCastOutput();
+
+    // Did the ray meet anything?
+    hkBool hasHit() const;
 
     hkVector4 m_normal;
     int m_shapeKey;
@@ -54,10 +53,8 @@ public:
 };
 
 // The table is at 0x11170a50.
-class hkAabbPhantom : public hkSerializable {
+class hkAabbPhantom : public hkPhantom {
 public:
-    HK_COUNTED_ALLOCATION(HK_USE_PHANTOM)
-
     struct Property {
         int m_key;
         int m_value;
@@ -77,15 +74,20 @@ public:
         hkAabb m_aabb;
     };
 
+    HK_COUNTED_ALLOCATION(HK_USE_PHANTOM)
+
     hkAabbPhantom(const Cinfo& cinfo); // 0x71caa0
+    virtual int getType() const;
+    virtual void calcAabb(hkAabb& aabb);
+    virtual void collidableAdded(hkCollidable* collidable, hkBool isUpdate);
+    virtual void collidableRemoved(hkCollidable* collidable);
 
     void setAabb(const hkAabb& aabb);                                    // 0x71c4c0
     void castRay(const hkRayCastInput& input, hkRayCastOutput& output);  // 0x71c730
     void addListener(hkPhantomListener* listener);                       // 0x71cf30
     void removeListener(hkPhantomListener* listener);                    // 0x71ce60
 
-    void* m_world;
-    int unk_0c[33];
+    int unk_30[24];
 };
 
 #endif // CAMPAIGN_LIB_HAVOK_AABB_PHANTOM_H
